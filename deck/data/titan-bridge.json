@@ -2,7 +2,7 @@
  "schema": 1,
  "project": "titan-reliquary-preview",
  "build": "tr282",
- "generatedAt": "2026-11-29T03:03:28Z",
+ "generatedAt": "2026-11-29T17:07:33Z",
  "url": "https://jpavia10.github.io/titan-reliquary-preview/",
  "metrics": {
   "specimens": 356,
@@ -15,18 +15,18 @@
   "albumFamilies": 12,
   "filledSlots": 917,
   "totalSlots": 1775,
-  "livePhotos": 308,
-  "photographedSpecimens": 277,
-  "bothSidesConfirmed": 31,
-  "missingOrReshoot": 79,
-  "driveStagingReady": 11,
-  "phase1Completed": 274,
+  "livePhotos": 324,
+  "photographedSpecimens": 291,
+  "bothSidesConfirmed": 33,
+  "missingOrReshoot": 65,
+  "driveStagingReady": 0,
+  "phase1Completed": 287,
   "factsCited": 3090,
   "factsTotal": 3988,
   "factsUncovered": 898,
   "provenancePct": 77.5,
   "openQuestions": 19,
-  "truthDiffs": 3,
+  "truthDiffs": 0,
   "orphanTypes": 7
  },
  "valuation": {
@@ -39,13 +39,13 @@
  },
  "topActions": [
   {
-   "id": "tr-staging",
-   "label": "Ingest 11 Oct photos in Drive STAGING (covers 8 unphotographed coins)",
+   "id": "tr-reshoot",
+   "label": "Photograph 65 remaining single-flip specimens on priority queue",
    "href": "https://jpavia10.github.io/titan-reliquary-preview/#audit"
   },
   {
-   "id": "tr-truth",
-   "label": "Reconcile 3 copy_differs mintage contradictions (C314, C318, C344)",
+   "id": "tr-questions",
+   "label": "Settle 19 open research attributions & mintmarks",
    "href": "https://jpavia10.github.io/titan-reliquary-preview/#audit"
   },
   {

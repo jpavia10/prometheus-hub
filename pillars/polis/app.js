@@ -227,4 +227,39 @@
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); emitStore(); } catch (e) { toast(e.message); } };
 
   paint();
+
+  /* California PRC §4291 Mountain WUI Defensible-Space Self-Audit */
+  (function mountPolisWui() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#po-wui-v2")) return;
+    const KEY = "prometheus.polis.wuiV1";
+    const ITEMS = [
+      ["z0_ember", "Zone 0 (0–5 ft): Remove bark mulch, dead leaves & combustible storage against siding/decks"],
+      ["z0_vents", "Zone 0 (0–5 ft): Verify 1/8-inch ember-resistant metal mesh on attic, eave & crawlspace vents"],
+      ["z0_wood", "Zone 0 (0–5 ft): Stack firewood and spare lumber >= 30 ft uphill/away from house & decks"],
+      ["z1_clean", "Zone 1 (5–30 ft): Lean, clean & green — remove dead brush and space shrub islands"],
+      ["z1_chimney", "Zone 1 (5–30 ft): Trim tree branches >= 10 ft clear of chimney/stovepipe outlets"],
+      ["z2_mow", "Zone 2 (30–100 ft): Cut annual grass <= 4 in height; clear 6 ft vertical ladder fuel under pines"],
+      ["signage", "Ingress: High-contrast >= 4-inch reflective street address numbers visible both ways from road"]
+    ];
+    const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (_) { return {}; } };
+    const write = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (_) {} };
+    const sec = h("section.glass", { id: "po-wui-v2", style: "margin-top:14px" });
+    host.appendChild(sec);
+    function render() {
+      const st = read();
+      const done = ITEMS.filter(([k]) => !!st[k]).length;
+      const pct = Math.round((done / ITEMS.length) * 100);
+      sec.innerHTML = `<div class="row-actions" style="justify-content:space-between;align-items:center">
+          <h2 style="margin:0">PRC §4291 WUI Defensible-Space Self-Audit</h2>
+          <span class="pill${pct < 80 ? " soon" : ""}">${pct}% ready (${done}/${ITEMS.length})</span>
+        </div>
+        <p class="stat-s" style="margin:6px 0 10px">California Public Resources Code §4291 &amp; Kern County Fire Department SRA inspection items before annual May 15 clearance.</p>
+        <div style="display:grid;gap:6px">${ITEMS.map(([k, l]) => `<label class="check"><input type="checkbox" data-wui="${k}" ${st[k] ? "checked" : ""}> ${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</label>`).join("")}</div>`;
+      sec.querySelectorAll("[data-wui]").forEach((cb) => {
+        cb.onchange = () => { const cur = read(); cur[cb.dataset.wui] = cb.checked; write(cur); render(); };
+      });
+    }
+    render();
+  })();
 })();

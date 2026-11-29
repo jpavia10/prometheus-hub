@@ -562,4 +562,70 @@
     sub: function (r) { return r.safest ? "Target: " + r.safest : r.where; },
     fields: [["where", "Menu path"], ["does", "Protection"], ["default", "Factory default"], ["cost", "Trade-off"]]
   });
+
+  /* Stateful S24 Ultra 50-Setting Hardening Score & Tri-Bureau Credit Freeze / 48h Thaw Tracker */
+  function mountPrivacyShield() {
+    var app = document.getElementById("app");
+    if (!app || document.getElementById("v-shield-v2")) return;
+    var S24_KEY = "prometheus.privacy.s24DoneV1";
+    var FRZ_KEY = "prometheus.privacy.freezesV1";
+    function rd(k, fb) { try { return JSON.parse(localStorage.getItem(k) || "null") || fb; } catch (_) { return fb; } }
+    function wr(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+
+    var sec = document.createElement("section");
+    sec.id = "v-shield-v2";
+    sec.className = "glass";
+    sec.style.marginTop = "14px";
+    app.appendChild(sec);
+
+    function render() {
+      var doneMap = rd(S24_KEY, {});
+      var freezes = rd(FRZ_KEY, { Equifax: { state: "frozen" }, Experian: { state: "frozen" }, TransUnion: { state: "frozen" } });
+      var doneCount = ROWS.filter(function (r) { return !!doneMap[r.n]; }).length;
+      var pct = Math.round((doneCount / ROWS.length) * 100);
+      sec.innerHTML = '<h2>Tri-Bureau Credit Freeze &amp; S24 Ultra Hardening Score</h2>' +
+        '<p class="stat-s">Keep Equifax, Experian, and TransUnion frozen by default; when temporarily thawed for an application, a 48-hour refreeze reminder publishes automatically.</p>' +
+        '<div style="display:grid;gap:6px;margin:8px 0 12px">' +
+        ["Equifax", "Experian", "TransUnion"].map(function (b) {
+          var st = freezes[b] || { state: "frozen" };
+          var frozen = st.state !== "thawed";
+          return '<div class="kv"><span><b>' + b + '</b> · ' + (frozen ? "Security Freeze Active" : "Temporarily Thawed (refreeze by " + (st.due || "48h") + ")") + '</span>' +
+            '<button type="button" class="btn quiet small" data-frz="' + b + '"><span class="' + (frozen ? "pill" : "pill over") + '">' + (frozen ? "FROZEN" : "THAWED — CLICK TO REFREEZE") + '</span></button></div>';
+        }).join("") +
+        '</div>' +
+        '<details><summary><b>S24 Ultra Hardening Checklist Progress: ' + pct + '% (' + doneCount + ' / ' + ROWS.length + ')</b></summary>' +
+          '<div style="margin-top:8px;display:grid;gap:6px">' +
+          ROWS.map(function (r) {
+            return '<label class="check"><input type="checkbox" data-s24="' + r.n + '" ' + (doneMap[r.n] ? "checked" : "") + '> <b>#' + r.n + ' ' + r.setting + '</b> — <span class="stat-s">Target: ' + (r.safest || "Verify") + '</span></label>';
+          }).join("") +
+          '</div></details>';
+
+      sec.querySelectorAll("[data-frz]").forEach(function (btn) {
+        btn.onclick = function () {
+          var b = btn.getAttribute("data-frz");
+          var cur = (freezes[b] && freezes[b].state) || "frozen";
+          if (cur === "frozen") {
+            var d = new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10);
+            freezes[b] = { state: "thawed", due: d };
+            if (window.PB && PB.deadlines) PB.deadlines.publish({ title: "Privacy: Refreeze " + b + " credit file", date: d, source: "privacy", kind: "security", ref: "frz-" + b });
+          } else {
+            freezes[b] = { state: "frozen" };
+            if (window.PB && PB.deadlines) PB.deadlines.unpublish("privacy", "frz-" + b);
+          }
+          wr(FRZ_KEY, freezes);
+          render();
+        };
+      });
+      sec.querySelectorAll("[data-s24]").forEach(function (cb) {
+        cb.onchange = function () {
+          doneMap[cb.getAttribute("data-s24")] = cb.checked;
+          wr(S24_KEY, doneMap);
+          render();
+        };
+      });
+    }
+    render();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountPrivacyShield);
+  else setTimeout(mountPrivacyShield, 0);
 })();

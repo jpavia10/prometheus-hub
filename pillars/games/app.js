@@ -138,4 +138,92 @@
     try { const f = await pickFile(); if (!f) return; const obj = JSON.parse(await f.text()); if (Array.isArray(obj.backlog)) { S.set("backlog", obj.backlog); paintNext(); toast("Backlog imported."); } }
     catch (e) { toast("That file didn't parse."); }
   };
+
+  /* "Where Was I?" Re-Entry Notes + Playable Vector Micro-Game (Orbital Drift) + Live Gamepad Stick-Drift Tester */
+  (function mountLudusArcadeAndPad() {
+    const RE_KEY = "prometheus.games.reentryV1";
+    const rd = () => { try { return JSON.parse(localStorage.getItem(RE_KEY) || "[]") || []; } catch (_) { return []; } };
+    const wr = (v) => { try { localStorage.setItem(RE_KEY, JSON.stringify(v)); } catch (_) {} };
+
+    const sec = h("section.glass", { id: "g-arcade-v2", style: "margin-top:16px;padding:14px" });
+    sec.innerHTML = `<h2>"Where Was I?" Re-Entry Cards, Vector Micro-Arcade &amp; Gamepad Drift Check</h2>
+      <p class="stat-s">Save your exact quest/objective + controls before pausing an RPG, test controller thumbstick deadzones via HTML5 Gamepad API, or play a 60-second vector round offline.</p>
+      <form class="g-add" id="g-re-form" style="margin-top:8px">
+        <input name="game" required maxlength="80" placeholder="Game title (e.g. Baldur's Gate 3)">
+        <input name="note" required maxlength="180" placeholder="Current quest + keybind reminder">
+        <button class="btn small" type="submit">Save Checkpoint</button>
+      </form>
+      <div id="g-re-list" style="margin-top:8px;display:grid;gap:6px"></div>
+      <div style="margin-top:12px;display:grid;gap:8px">
+        <div class="row-actions" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <b>Micro-Arcade: Vector Starfield Dodge (← / → or Tap Sides)</b>
+          <span class="row-actions"><span class="pill" id="ga-score">Score: 0</span><button type="button" class="btn quiet small" id="ga-play">Play</button><button type="button" class="btn quiet small" id="ga-pad">Check Gamepad Drift</button></span>
+        </div>
+        <canvas id="ga-cv" width="560" height="170" style="width:100%;max-width:560px;height:150px;background:#070a12;border-radius:10px;border:1px solid rgba(255,255,255,.12)"></canvas>
+        <div id="ga-pad-out" class="stat-s"></div>
+      </div>`;
+    app.append(sec);
+
+    function renderRe() {
+      const list = rd();
+      sec.querySelector("#g-re-list").innerHTML = list.map((r, i) =>
+        `<div class="kv"><span><b>${r.game}</b> — <span class="stat-s">${r.note}</span></span><button type="button" class="btn quiet small" data-rdel="${i}">×</button></div>`
+      ).join("");
+      sec.querySelectorAll("[data-rdel]").forEach((b) => { b.onclick = () => { const n = rd(); n.splice(+b.dataset.rdel, 1); wr(n); renderRe(); }; });
+    }
+    sec.querySelector("#g-re-form").onsubmit = (e) => {
+      e.preventDefault(); const f = e.target, n = rd();
+      n.unshift({ game: f.game.value.trim(), note: f.note.value.trim(), at: new Date().toISOString().slice(0, 10) });
+      wr(n); f.reset(); renderRe(); toast("Saved re-entry checkpoint");
+    };
+    renderRe();
+
+    const cv = sec.querySelector("#ga-cv"), cx = cv.getContext("2d");
+    let running = false, shipX = 280, dir = 0, rocks = [], score = 0, raf = 0;
+    function drawIdle(msg) {
+      cx.fillStyle = "#070a12"; cx.fillRect(0, 0, 560, 170);
+      cx.strokeStyle = "#58e6a9"; cx.lineWidth = 2;
+      cx.beginPath(); cx.moveTo(shipX, 142); cx.lineTo(shipX - 11, 160); cx.lineTo(shipX + 11, 160); cx.closePath(); cx.stroke();
+      cx.fillStyle = "rgba(235,242,255,.75)"; cx.font = "13px ui-monospace, monospace";
+      cx.fillText(msg || "Press Play to launch Vector Starfield Dodge", 16, 26);
+    }
+    drawIdle();
+    function step() {
+      if (!running) return;
+      shipX = Math.max(18, Math.min(542, shipX + dir * 5.2));
+      if (Math.random() < 0.08) rocks.push({ x: 16 + Math.random() * 528, y: -10, r: 6 + Math.random() * 7, v: 2.2 + Math.min(3.5, score * 0.04) });
+      cx.fillStyle = "#070a12"; cx.fillRect(0, 0, 560, 170);
+      cx.strokeStyle = "#58e6a9"; cx.lineWidth = 2;
+      cx.beginPath(); cx.moveTo(shipX, 140); cx.lineTo(shipX - 11, 158); cx.lineTo(shipX + 11, 158); cx.closePath(); cx.stroke();
+      cx.strokeStyle = "#8fa8ff";
+      for (let i = rocks.length - 1; i >= 0; i--) {
+        const rk = rocks[i]; rk.y += rk.v;
+        cx.beginPath(); cx.arc(rk.x, rk.y, rk.r, 0, Math.PI * 2); cx.stroke();
+        if (Math.hypot(rk.x - shipX, rk.y - 149) < rk.r + 9) {
+          running = false; sec.querySelector("#ga-play").textContent = "Play Again";
+          drawIdle(`Hull hit! Final score: ${score}`); return;
+        }
+        if (rk.y > 180) { rocks.splice(i, 1); score++; sec.querySelector("#ga-score").textContent = `Score: ${score}`; }
+      }
+      raf = requestAnimationFrame(step);
+    }
+    sec.querySelector("#ga-play").onclick = (e) => {
+      if (running) { running = false; cancelAnimationFrame(raf); e.target.textContent = "Play"; return; }
+      rocks = []; score = 0; shipX = 280; running = true; e.target.textContent = "Pause";
+      sec.querySelector("#ga-score").textContent = "Score: 0"; step();
+    };
+    window.addEventListener("keydown", (e) => { if (!running) return; if (e.key === "ArrowLeft") dir = -1; else if (e.key === "ArrowRight") dir = 1; });
+    window.addEventListener("keyup", (e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") dir = 0; });
+    cv.addEventListener("pointerdown", (e) => { const r = cv.getBoundingClientRect(); dir = (e.clientX - r.left) < r.width / 2 ? -1 : 1; });
+    cv.addEventListener("pointerup", () => { dir = 0; });
+
+    sec.querySelector("#ga-pad").onclick = () => {
+      const pads = (navigator.getGamepads ? [...navigator.getGamepads()] : []).filter(Boolean);
+      const out = sec.querySelector("#ga-pad-out");
+      if (!pads.length) { out.textContent = "No active controller detected — press any button on a USB/Bluetooth gamepad and click Check again."; return; }
+      const p = pads[0], ax = (p.axes || []).slice(0, 4).map((v) => (+v || 0).toFixed(3));
+      const drift = (p.axes || []).slice(0, 4).some((v) => Math.abs(+v || 0) > 0.08);
+      out.innerHTML = `<b>${p.id}</b> · Axes [${ax.join(", ")}] · <span class="pill${drift ? " soon" : ""}">${drift ? "Stick offset >8% (check deadzone)" : "Centered (<8% deadzone)"}</span>`;
+    };
+  })();
 })();

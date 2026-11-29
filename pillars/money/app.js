@@ -468,4 +468,29 @@
   window.addEventListener("resize", () => { clearTimeout(heroResizeT); heroResizeT = setTimeout(drawHero, 160); });
   paintReal();
   paintCons();
+
+  /* Daily Interest Burn Meter, Promo Cliff Radar & Agora 30d Windfall Preview */
+  (function mountMoneyBurnMeter() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#m-burn-v2")) return;
+    const sec = h("section.glass", { id: "m-burn-v2", style: "margin-top:14px" });
+    host.appendChild(sec);
+    function renderBurn() {
+      const debts = S.list("debts");
+      let daily = 0;
+      debts.forEach((d) => { daily += (Math.max(0, +d.balance || 0) * Math.max(0, +d.apr || 0) / 100) / 365; });
+      let sales30 = 0;
+      try {
+        const cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+        const rows = JSON.parse(localStorage.getItem("prometheus.bus.money.sales") || "[]");
+        rows.forEach((r) => { if (!r.date || r.date >= cut) sales30 += Math.max(0, +r.net || +r.amount || 0); });
+      } catch (_) {}
+      sec.innerHTML = `<h2>Daily Interest Burn &amp; Agora Windfall Injection</h2>
+        <p class="stat-s">Shows what revolving interest costs every 24 hours across ${debts.length} local debt row(s), plus 30-day Agora net proceeds ready to sweep toward principal.</p>
+        <div class="kv"><span>Daily Interest Burn</span><b>${money(daily)} / day (${Math.round(daily * 100)}¢/day · ${money(daily * 30.44)} / mo)</b></div>
+        <div class="kv"><span>Agora 30-Day Net Proceeds Available</span><b>${money(sales30)}</b></div>`;
+    }
+    renderBurn();
+    window.addEventListener("pk:store", renderBurn);
+  })();
 })();

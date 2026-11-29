@@ -223,4 +223,50 @@
     sub: function (r) { return "SAME " + r.same_code; },
     fields: [["covers", "Coverage area"]]
   });
+
+  /* Household + Pet (Wolfgang + 4 Cats) Potable Water Gallon-Days & LiFePO4 Wh Autonomy Calculator */
+  function mountBastionAutonomy() {
+    var app = document.getElementById("app");
+    if (!app || document.getElementById("b-autonomy-v2")) return;
+    var aetherCfg = {};
+    try { aetherCfg = JSON.parse(localStorage.getItem("prometheus.aether.solar") || "{}") || {}; } catch (_) {}
+    var defWh = Number(aetherCfg.bankWh) || 2048;
+
+    var sec = document.createElement("section");
+    sec.id = "b-autonomy-v2";
+    sec.className = "glass";
+    sec.style.marginTop = "14px";
+    sec.innerHTML = '<h2>Household + Pet Water Gallon-Days &amp; Power-Station Runtime</h2>' +
+      '<p class="stat-s">Sizes potable water reserves (1 gal/person/day + 0.5 gal Wolfgang + 0.15 gal × 4 cats) and 85% DoD LiFePO4 battery autonomy during extended snow-in or PG&amp;E/SCE PSPS shutoffs.</p>' +
+      '<div class="form" style="margin-top:8px">' +
+        '<label class="f">Stored Water (gal)<input id="ba-gal" type="number" min="0" step="1" value="30"></label>' +
+        '<label class="f">People<input id="ba-ppl" type="number" min="1" max="12" value="3"></label>' +
+        '<label class="f">Dogs / Cats<input id="ba-pets" type="text" value="1 dog · 4 cats" readonly></label>' +
+        '<label class="f">Battery Bank (Wh)<input id="ba-wh" type="number" min="100" step="64" value="' + defWh + '"></label>' +
+        '<label class="f">Critical Load (W avg)<input id="ba-w" type="number" min="5" step="5" value="85"></label>' +
+      '</div>' +
+      '<div id="ba-out" class="stat-s" style="margin-top:10px"></div>';
+    app.appendChild(sec);
+
+    function update() {
+      var gal = +sec.querySelector("#ba-gal").value || 0;
+      var ppl = Math.max(1, +sec.querySelector("#ba-ppl").value || 3);
+      var wh = Math.max(0, +sec.querySelector("#ba-wh").value || 2048);
+      var w = Math.max(5, +sec.querySelector("#ba-w").value || 85);
+      var dailyGal = +(ppl * 1.0 + 0.5 + 4 * 0.15).toFixed(2);
+      var wDays = +(gal / dailyGal).toFixed(1);
+      var usableWh = Math.round(wh * 0.85);
+      var pHours = +(usableWh / w).toFixed(1);
+      var wPill = wDays >= 7 ? "pill" : (wDays >= 3 ? "pill soon" : "pill over");
+      sec.querySelector("#ba-out").innerHTML =
+        '<span class="' + wPill + '">Water: ' + wDays + ' days</span> (' + dailyGal + ' gal/day incl. Wolfgang &amp; 4 cats; 14-day mountain target = ' + Math.ceil(dailyGal * 14) + ' gal) · ' +
+        '<span class="pill">Power (no solar): ' + pHours + ' hrs</span> (' + usableWh + ' Wh usable @ ' + w + 'W continuous Starlink/fridge draw)';
+    }
+    ["ba-gal", "ba-ppl", "ba-wh", "ba-w"].forEach(function (id) {
+      sec.querySelector("#" + id).addEventListener("input", update);
+    });
+    update();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountBastionAutonomy);
+  else setTimeout(mountBastionAutonomy, 0);
 })();

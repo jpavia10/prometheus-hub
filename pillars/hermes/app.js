@@ -355,6 +355,18 @@
     $("#hc-out").innerHTML = `<div class="bill ${cls}"><div class="bill-when">${esc(res.verdict)} (Risk ${res.score}/100)</div>
       ${res.signals.map((s) => `<div class="stat-s">&bull; ${esc(s)}</div>`).join("") || '<div class="stat-s">No red-flag heuristic matched. Still verify links independently.</div>'}
       ${res.matchedLures.length ? `<div class="stat-s" style="margin-top:4px"><b>Related 2026 Lure(s):</b> ${res.matchedLures.map((l) => esc(l.biller + ": " + l.tell)).join(" | ")}</div>` : ""}
+      ${(() => {
+        const raw = String($("#hc-sender").value || "").trim().toLowerCase();
+        const m = raw.match(/@([a-z0-9.-]+\.[a-z]{2,})/) || raw.match(/^([a-z0-9.-]+\.[a-z]{2,})$/);
+        const dom = m ? m[1] : "";
+        const bs = window.BILLERS || [];
+        if (!dom || !bs.length) return "";
+        const hit = bs.find((b) => (b.d || []).some((d) => dom === d.toLowerCase() || dom.endsWith("." + d.toLowerCase())));
+        if (hit) return `<div class="stat-s" style="margin-top:6px"><span class="pill">Verified ${esc(hit.b)} Domain</span> Official fraud line: <b>${esc(hit.fp || hit.ph || "see card back")}</b></div>`;
+        const spoof = bs.find((b) => { const sl = String(b.b || "").toLowerCase().split(/[ (/]/)[0].replace(/[^a-z0-9]/g, ""); return sl.length >= 4 && dom.includes(sl); });
+        if (spoof) return `<div class="stat-s" style="margin-top:6px"><span class="pill over">LOOKALIKE SPOOF WARNING</span> "${esc(dom)}" is NOT an official ${esc(spoof.b)} domain (official: ${esc((spoof.d || []).join(", "))}). Call ${esc(spoof.fp || spoof.ph || "number on card")}.</div>`;
+        return `<div class="stat-s" style="margin-top:6px">Domain "${esc(dom)}" is not in the 97-biller verified directory.</div>`;
+      })()}
     </div>`;
   });
   $("#hc-bench").onclick = runSelfTest80;

@@ -1,4 +1,7 @@
-/* Quartermaster pure logistics math: corridor round-trip cost, shipping break-even, par-level deficit & Agora packaging coverage. */
+/* Quartermaster & Homestead v2 pure logistics/engineering math:
+   corridor round-trip cost, shipping break-even, par-level deficit, Agora packaging coverage,
+   Sorento lumber cabin-fit & payload check, mountain cold-temp tire PSI drop, household+pet water/Wh autonomy,
+   Tejon/PMC black-ice risk, and store-aisle run sheet formatter. */
 (function (root, factory) {
   const api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -27,7 +30,6 @@
     return miles / gals;
   }
 
-  /** Computes true round-trip vehicle cost vs delivery fee and solo-trip savings from bundling N stops. */
   function evaluateRun({ corridorId = "bakersfield", mpg = 36, gasPrice = 4.85, wearPerMile = 0.14, shippingFee = 12.99, stopCount = 1, piggybackTrip = false } = {}) {
     const cor = CORRIDORS.find((c) => c.id === corridorId) || CORRIDORS[0];
     const cleanMpg = Math.max(8, Number(mpg) || 36);
@@ -46,9 +48,7 @@
     const bundleSavings = Math.max(0, unbundledCost - tripCost);
     const perStopDriveCost = tripCost / stops;
 
-    const recommendation = cor.roundTripMiles === 0 || cleanShip < tripCost
-      ? "ship"
-      : "drive";
+    const recommendation = cor.roundTripMiles === 0 || cleanShip < tripCost ? "ship" : "drive";
 
     return {
       corridor: cor,
@@ -91,5 +91,115 @@
     };
   }
 
-  return { CORRIDORS, loggedMpgFromFills, evaluateRun, parDeficits, agoraPackagingCheck };
+  /** 2025 Kia Sorento Hybrid lumber cabin-fit & payload check (max payload ~1,140 lb including occupants). */
+  function lumberFitCheck({ lengthFt = 12, qty = 10, lbsEach = 26, occupantLbs = 200, payloadCapLbs = 1140 } = {}) {
+    const len = Math.max(1, Number(lengthFt) || 8);
+    const count = Math.max(1, Math.round(Number(qty) || 1));
+    const unitLb = Math.max(0, Number(lbsEach) || 0);
+    const cargoLbs = Math.round(count * unitLb);
+    const totalLbs = cargoLbs + Math.max(0, Number(occupantLbs) || 0);
+    const tripsNeeded = Math.max(1, Math.ceil(cargoLbs / Math.max(200, payloadCapLbs - (Number(occupantLbs) || 0))));
+
+    let fitMode = "cabin-flat";
+    let note = "Fits flat inside Sorento with 2nd & 3rd rows folded, tailgate latched.";
+    let redFlagRequired = false;
+    if (len > 8 && len <= 10.2) {
+      fitMode = "console-passthrough";
+      note = "10 ft stock fits diagonal/center-console pass-through (pad dash/armrest) with tailgate latched.";
+    } else if (len > 10.2 && len <= 12.5) {
+      fitMode = "roof-rack-or-delivery";
+      note = "12 ft boards exceed closed cabin (~10.2 ft max). Use rated roof crossbars (check dynamic roof load ~165–220 lb) or lumber yard delivery.";
+    } else if (len > 12.5) {
+      fitMode = "delivery-or-trailer";
+      redFlagRequired = true;
+      note = "14–16 ft stock requires lumber delivery or trailer; CVC §24604 mandates a 12x12 red flag / red lamp if load extends >= 4 ft past rear.";
+    }
+    return { lengthFt: len, qty: count, cargoLbs, totalLbs, payloadCapLbs, overPayload: totalLbs > payloadCapLbs, tripsNeeded, fitMode, redFlagRequired, note };
+  }
+
+  /** Mountain cold-weather tire pressure drop (~1 PSI per 10°F ambient drop). */
+  function coldTirePsiAdjust({ specPsi = 35, valleyTempF = 68, mountainTempF = 24 } = {}) {
+    const base = Math.max(15, Number(specPsi) || 35);
+    const tWarm = Number(valleyTempF);
+    const tCold = Number(mountainTempF);
+    const dropF = tWarm - tCold;
+    const psiDelta = -(dropF * 0.1);
+    const expectedColdPsi = +(base + psiDelta).toFixed(1);
+    const setAtWarmPsi = +(base + Math.max(0, dropF * 0.1)).toFixed(1);
+    const tpmsLikely = expectedColdPsi <= base * 0.82;
+    return { specPsi: base, dropF, expectedColdPsi, setAtWarmPsi, tpmsLikely };
+  }
+
+  /** Household + Pet (Wolfgang + 4 cats) potable water & LiFePO4 battery autonomy. */
+  function waterAndPowerAutonomy({ gallons = 30, people = 3, dogs = 1, cats = 4, bankWh = 2048, dailyLoadWh = 1400, usableDod = 0.85 } = {}) {
+    const dailyGal = Math.max(0.5, Number(people) * 1.0 + Number(dogs) * 0.5 + Number(cats) * 0.15);
+    const waterDays = +(Math.max(0, Number(gallons)) / dailyGal).toFixed(1);
+    const usableWh = Math.round(Math.max(0, Number(bankWh)) * Math.max(0.5, Math.min(1, Number(usableDod) || 0.85)));
+    const loadW = Math.max(1, Number(dailyLoadWh)) / 24;
+    const powerHours = +(usableWh / loadW).toFixed(1);
+    const powerDays = +(usableWh / Math.max(1, Number(dailyLoadWh))).toFixed(2);
+    return { dailyGal: +dailyGal.toFixed(2), waterDays, usableWh, powerHours, powerDays };
+  }
+
+  /** Mountain pass black-ice & radiative frost risk estimator (I-5 Tejon / Mil Potrero). */
+  function blackIceRisk({ tempF = 34, dewPointF = 31, windMph = 12, precipRecent = false, elevationFt = 4632 } = {}) {
+    const t = Number(tempF);
+    const dp = Number(dewPointF);
+    const spread = Math.max(0, t - dp);
+    const wet = !!precipRecent || spread <= 3.5;
+    let level = "low";
+    let reason = "Dry air / above freezing pavement margin.";
+    if (t <= 33 && wet) {
+      level = "high";
+      reason = "Sub-33°F with moisture/dew-point convergence — shaded curves, bridges & pass grades high black-ice risk.";
+    } else if (t <= 37 && (wet || Number(elevationFt) >= 4500)) {
+      level = "watch";
+      reason = "Radiative cooling can drop bridge decks & shaded 4,500+ ft asphalt below 32°F even when air reads 34–37°F.";
+    }
+    return { level, spreadF: +spread.toFixed(1), wet, windMph: Number(windMph) || 0, reason };
+  }
+
+  function aisleForItem(text) {
+    const s = String(text || "").toLowerCase();
+    if (/2x\d|4x\d|6x\d|lumber|board|post|joist|stringer|fascia|trim|plywood|concrete|rebar/.test(s)) return "1 · Lumber & Building Materials";
+    if (/simpson|hanger|screw|bolt|nail|washer|anchor|flashing|tape|bracket/.test(s)) return "2 · Hardware, Fasteners & Tie-Downs";
+    if (/paint|primer|stain|caulk|filler|sealant|brush/.test(s)) return "3 · Paint, Caulking & Sealants";
+    if (/wire|breaker|conduit|led|battery|cell|solar|propane|fuel/.test(s)) return "4 · Electrical, Power & Fuel";
+    if (/mailer|box|packing|usps|ups|parcel|stamp/.test(s)) return "5 · Shipping & Parcel Drop";
+    if (/water|food|grocery|costco|pantry|litter|pet/.test(s)) return "6 · Bulk Pantry, Water & Pet";
+    return "7 · General Errands";
+  }
+
+  function formatAisleRunSheet(stops, corridorName = "All Corridors") {
+    const open = (Array.isArray(stops) ? stops : []).filter((x) => x && !x.done);
+    const groups = new Map();
+    for (const st of open) {
+      const aisle = aisleForItem(`${st.item || ""} ${st.store || ""}`);
+      if (!groups.has(aisle)) groups.set(aisle, []);
+      groups.get(aisle).push(st);
+    }
+    const sortedKeys = [...groups.keys()].sort();
+    const lines = [`QUARTERMASTER VALLEY RUN — ${corridorName} (${open.length} stops)`];
+    for (const k of sortedKeys) {
+      lines.push(`\n[${k}]`);
+      for (const st of groups.get(k)) {
+        lines.push(`  [ ] ${st.item}${Number(st.qty) > 1 ? ` x${st.qty}` : ""}${st.store ? ` (${st.store})` : ""}`);
+      }
+    }
+    return { groups: sortedKeys.map((k) => ({ aisle: k, items: groups.get(k) })), text: lines.join("\n") };
+  }
+
+  return {
+    CORRIDORS,
+    loggedMpgFromFills,
+    evaluateRun,
+    parDeficits,
+    agoraPackagingCheck,
+    lumberFitCheck,
+    coldTirePsiAdjust,
+    waterAndPowerAutonomy,
+    blackIceRisk,
+    aisleForItem,
+    formatAisleRunSheet,
+  };
 });

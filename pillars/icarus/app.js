@@ -447,4 +447,32 @@
 
   tabs(app, () => requestAnimationFrame(paint));
   paint();
+
+  /* Post-Trade Journal Discipline Audit: R-Multiple Expectancy & Cost of Broken Rules */
+  (function mountIcarusDiscipline() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#ic-disc-v2")) return;
+    const sec = h("section.glass", { id: "ic-disc-v2", style: "margin-top:14px" });
+    host.appendChild(sec);
+    function renderDisc() {
+      const trades = S.list("trades");
+      let sumR = 0, brokenCnt = 0, brokenPnl = 0, cleanPnl = 0;
+      trades.forEach((t) => {
+        const pnl = +t.pnl || 0;
+        const risk = Math.abs(+t.risk || 100);
+        sumR += Number.isFinite(+t.rMultiple) ? +t.rMultiple : (risk > 0 ? pnl / risk : 0);
+        if (t.followed === false || t.ruleFollowed === false || t.brokenRule) { brokenCnt++; brokenPnl += pnl; }
+        else cleanPnl += pnl;
+      });
+      const expR = trades.length ? (sumR / trades.length).toFixed(2) : "0.00";
+      sec.innerHTML = `<h2>Post-Trade Discipline Audit · Cost of Broken Rules</h2>
+        <p class="stat-s">Journal-only behavioral accounting (never trading advice): separates P&amp;L when your written checklist was honored vs. broken.</p>
+        <div class="kv"><span>Logged Expectancy</span><b>${expR} R / trade (${trades.length} trades)</b></div>
+        <div class="kv"><span>Rule-Compliant Net P&amp;L</span><b>${PK.money(cleanPnl)}</b></div>
+        <div class="kv"><span>Broken-Rule Drag (${brokenCnt} trade${brokenCnt === 1 ? "" : "s"})</span><b>${PK.money(brokenPnl)}</b></div>`;
+    }
+    renderDisc();
+    if (window.ICARUS && window.ICARUS.onChange) window.ICARUS.onChange(renderDisc);
+    window.addEventListener("pk:store", renderDisc);
+  })();
 })();

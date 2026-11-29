@@ -160,4 +160,33 @@
   $("#export").onclick = () => download(`atlas_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (err) { toast(err.message); } };
   paint();
+
+  /* PTO Accrual Cap Forecast & Holiday-Bridge Planner */
+  (function mountAtlasPtoCap() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#at-cap-v2")) return;
+    const sec = h("section.glass", { id: "at-cap-v2", style: "margin-top:14px" });
+    sec.innerHTML = `<h2>PTO Accrual Cap Warning &amp; Holiday-Bridge Planner</h2>
+      <p class="stat-s">Forecasts how many pay periods remain before hitting your maximum PTO accrual ceiling so zero earned hours are forfeited.</p>
+      <div class="form" style="margin-top:8px">
+        <label class="f">Current PTO (hrs)<input id="atc-cur" type="number" step="0.5" value="112"></label>
+        <label class="f">Accrual / Period (hrs)<input id="atc-acc" type="number" step="0.05" value="6.15"></label>
+        <label class="f">Employer Cap (hrs)<input id="atc-cap" type="number" step="1" value="160"></label>
+      </div>
+      <div id="atc-out" class="stat-s" style="margin-top:8px"></div>`;
+    host.appendChild(sec);
+    function upd() {
+      const pto = S.get("pto", null);
+      const cur = +$("#atc-cur").value || (pto && +pto.hours) || 0;
+      const acc = Math.max(0.1, +$("#atc-acc").value || 6.15);
+      const cap = Math.max(cur, +$("#atc-cap").value || 160);
+      const head = +(cap - cur).toFixed(1);
+      const per = Math.ceil(head / acc);
+      $("#atc-out").innerHTML = `<span class="pill${per <= 4 ? " soon" : ""}">${per} pay period(s) to cap</span> · <b>${head} hrs</b> headroom remaining before ${cap} hr ceiling. Tip: bridging Thu–Fri after Thanksgiving or Dec 24–31 converts 16–24 PTO hrs into a 9-day break.`;
+    }
+    const pto0 = S.get("pto", null);
+    if (pto0 && pto0.hours != null) $("#atc-cur").value = pto0.hours;
+    ["atc-cur", "atc-acc", "atc-cap"].forEach((id) => $("#" + id).addEventListener("input", upd));
+    upd();
+  })();
 })();

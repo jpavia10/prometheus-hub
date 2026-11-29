@@ -486,4 +486,102 @@
     sub: function (r) { return r.book || "CRC / Kern Building"; },
     fields: [["checks", "Inspector verifies"], ["checked", "Verified"]]
   });
+
+  /* Stateful Deck BOM Procurement Tracker + Emergency Shutoff & Breaker Directory */
+  function mountHearthOps() {
+    var app = document.getElementById("app");
+    if (!app || document.getElementById("h-ops-v2")) return;
+    var BOM_KEY = "prometheus.hearth.deckBomV1";
+    var SHUT_KEY = "prometheus.hearth.shutoffsV1";
+    var DEF_SHUTOFFS = [
+      { id: "water-main", label: "Main Potable Water Shutoff", loc: "Ground crawlspace entry / street meter box (keep curb key hung inside garage)" },
+      { id: "gas-propane", label: "Gas / Propane Service Valve", loc: "Exterior regulator valve — quarter-turn wrench strapped to riser" },
+      { id: "main-200a", label: "Main 200A Breaker & Subpanel", loc: "Exterior service panel + garage/mudroom subpanel" },
+      { id: "heat-tape", label: "Crawlspace Pipe Heat-Tape GFCI", loc: "Crawlspace dedicated GFCI circuit — verify indicator lit before Nov 1 frost" }
+    ];
+    function readObj(k, fb) { try { return JSON.parse(localStorage.getItem(k) || "null") || fb; } catch (_) { return fb; } }
+    function writeObj(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+
+    var sec = document.createElement("section");
+    sec.id = "h-ops-v2";
+    sec.className = "glass";
+    sec.style.marginTop = "14px";
+    app.appendChild(sec);
+
+    function render() {
+      var st = readObj(BOM_KEY, {});
+      var shuts = readObj(SHUT_KEY, DEF_SHUTOFFS);
+      var counts = { queued: 0, onhand: 0, installed: 0 };
+      CUTS.forEach(function (c) { var v = st[c.n] || "queued"; counts[v] = (counts[v] || 0) + 1; });
+      sec.innerHTML = '<h2>Deck Procurement Tracker &amp; Homestead Emergency Shutoffs</h2>' +
+        '<p class="stat-s">Track all 37 engineered BOM items from Queued → On Hand → Installed, push remaining pickups to Quartermaster, and keep emergency utility shutoff locations ready.</p>' +
+        '<div class="row-actions" style="gap:8px;flex-wrap:wrap;margin:8px 0">' +
+          '<span class="pill">Installed: ' + counts.installed + ' / ' + CUTS.length + '</span>' +
+          '<span class="pill">On Hand: ' + counts.onhand + '</span>' +
+          '<span class="pill soon">Queued: ' + counts.queued + '</span>' +
+          '<button type="button" class="btn quiet small" id="h-push-qm">Send Queued BOM → Quartermaster</button>' +
+          '<button type="button" class="btn quiet small" id="h-pub-insp">Publish Next Inspection Hold-Point → Kairos</button>' +
+        '</div>' +
+        '<details style="margin-top:8px"><summary><b>Interactive 37-Item Deck BOM Status</b> (click status pill to cycle Queued → On Hand → Installed)</summary>' +
+          '<div style="margin-top:8px;display:grid;gap:6px">' +
+          CUTS.map(function (c) {
+            var cur = st[c.n] || "queued";
+            var cls = cur === "installed" ? "pill" : (cur === "onhand" ? "pill" : "pill soon");
+            return '<div class="kv"><span><b>#' + c.n + ' ' + c.item + '</b> × ' + c.qty + '<br><span class="stat-s">' + c.product + '</span></span>' +
+              '<button type="button" class="btn quiet small" data-bom="' + c.n + '"><span class="' + cls + '">' + cur.toUpperCase() + '</span></button></div>';
+          }).join("") +
+          '</div></details>' +
+        '<details style="margin-top:10px" open><summary><b>Emergency Utility Shutoffs &amp; Frost Circuits (' + shuts.length + ')</b></summary>' +
+          '<div style="margin-top:8px;display:grid;gap:6px">' +
+          shuts.map(function (s, idx) {
+            return '<div class="kv"><span><b>' + s.label + '</b><br><span class="stat-s">' + s.loc + '</span></span>' +
+              '<button type="button" class="btn quiet small" data-shut-idx="' + idx + '">Edit note</button></div>';
+          }).join("") +
+          '</div></details>';
+
+      sec.querySelectorAll("[data-bom]").forEach(function (b) {
+        b.onclick = function () {
+          var n = b.getAttribute("data-bom");
+          var cur = st[n] || "queued";
+          st[n] = cur === "queued" ? "onhand" : (cur === "onhand" ? "installed" : "queued");
+          writeObj(BOM_KEY, st);
+          render();
+        };
+      });
+      sec.querySelectorAll("[data-shut-idx]").forEach(function (b) {
+        b.onclick = function () {
+          var i = +b.getAttribute("data-shut-idx");
+          var next = prompt("Update exact shutoff valve / breaker location:", shuts[i].loc);
+          if (next != null && next.trim()) { shuts[i].loc = next.trim(); writeObj(SHUT_KEY, shuts); render(); }
+        };
+      });
+      var qmBtn = sec.querySelector("#h-push-qm");
+      if (qmBtn) qmBtn.onclick = function () {
+        var qStops = readObj("prometheus.quartermaster.stops", []);
+        var added = 0;
+        CUTS.forEach(function (c) {
+          if ((st[c.n] || "queued") !== "queued") return;
+          var label = c.item + " (" + c.product.slice(0, 48) + ")";
+          if (!qStops.some(function (x) { return !x.done && x.item === label; })) {
+            qStops.push({ id: "hm-" + c.n + "-" + Date.now().toString(36), item: label, corridor: "bakersfield", store: "Home Depot Bakersfield", qty: c.qty || 1, source: "hearth", done: false });
+            added++;
+          }
+        });
+        writeObj("prometheus.quartermaster.stops", qStops);
+        if (window.PK && PK.toast) PK.toast(added ? "Queued " + added + " Deck BOM items in Quartermaster" : "All queued items already in Quartermaster");
+      };
+      var inBtn = sec.querySelector("#h-pub-insp");
+      if (inBtn) inBtn.onclick = function () {
+        var d = new Date(); d.setDate(d.getDate() + 10);
+        var ds = d.toISOString().slice(0, 10);
+        if (window.PB && PB.deadlines) {
+          PB.deadlines.publish({ title: "Hearth: Kern County Deck Framing/Ledger Inspection Hold-Point", date: ds, source: "hearth", kind: "inspection", ref: "deck-insp-hold" });
+          if (window.PK && PK.toast) PK.toast("Published Kern inspection hold-point (" + ds + ") to Kairos");
+        }
+      };
+    }
+    render();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountHearthOps);
+  else setTimeout(mountHearthOps, 0);
 })();

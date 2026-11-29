@@ -757,4 +757,79 @@
     sub: function (r) { return (r.colour && r.colour !== "not stated" ? r.colour + " · " : "") + (r.urgency || ""); },
     fields: [["means", "What it means"], ["do", "What to do"], ["page", "Manual section"]]
   });
+
+  /* Mountain Cold-Temp Tire PSI Drop Calculator & Bay Part-Number / Torque Locker */
+  function mountGarageOps() {
+    var app = document.getElementById("app");
+    if (!app || document.getElementById("g-ops-v2")) return;
+    var PARTS_KEY = "prometheus.garage.partsV1";
+    var DEF_PARTS = [
+      { v: "sorento", item: "Engine Oil (1.6L T-GDI HEV)", spec: "SAE 0W-20 API SP / ILSAC GF-6A (~5.07 qt w/ filter)" },
+      { v: "sorento", item: "Cold Tire Pressure & Wheel Lug Torque", spec: "35 PSI F/R cold · 79–94 lb-ft lug nut torque" },
+      { v: "sorento", item: "Wiper Blades & 12V Reset", spec: "26 in Driver / 16 in Passenger · 12V Batt Reset left of steering column" },
+      { v: "mt07", item: "Engine Oil (689cc CP2 Twin)", spec: "10W-40 Yamalube / JASO MA2 (2.75 qt w/ filter · filter 5GH-13440-80)" },
+      { v: "mt07", item: "Cold Tire Pressure & Drive Chain Slack", spec: "33 PSI Front / 36 PSI Rear · Rear axle nut 77 lb-ft · Chain slack 51–56 mm" }
+    ];
+    function getParts() { try { return JSON.parse(localStorage.getItem(PARTS_KEY) || "null") || DEF_PARTS; } catch (_) { return DEF_PARTS; } }
+    function setParts(v) { try { localStorage.setItem(PARTS_KEY, JSON.stringify(v)); } catch (_) {} }
+
+    var sec = document.createElement("section");
+    sec.id = "g-ops-v2";
+    sec.className = "glass";
+    sec.style.marginTop = "14px";
+    app.appendChild(sec);
+
+    function calcPsi() {
+      var spec = +(sec.querySelector("#gp-spec").value) || 35;
+      var warm = +(sec.querySelector("#gp-warm").value) || 68;
+      var cold = +(sec.querySelector("#gp-cold").value) || 24;
+      var drop = warm - cold;
+      var coldPsi = +(spec - drop * 0.1).toFixed(1);
+      var fillWarm = +(spec + Math.max(0, drop * 0.1)).toFixed(1);
+      var tpms = coldPsi <= spec * 0.82;
+      sec.querySelector("#gp-out").innerHTML =
+        '<b>At ' + cold + '°F mountain morning: ' + coldPsi + ' PSI</b> (Δ ' + (drop > 0 ? '-' : '+') + Math.abs(drop * 0.1).toFixed(1) + ' PSI across ' + drop + '°F) · ' +
+        (tpms ? '<span class="pill over">TPMS chime likely</span> ' : '<span class="pill">Above TPMS threshold</span> ') +
+        'If airing up in a ' + warm + '°F valley/garage for a ' + cold + '°F overnight, inflate to <b>' + fillWarm + ' PSI</b> (never exceed sidewall max).';
+    }
+
+    function render() {
+      var parts = getParts();
+      sec.innerHTML = '<h2>Mountain Cold-Temp Tire PSI &amp; Bay Part/Torque Locker</h2>' +
+        '<p class="stat-s">Tires lose ~1 PSI per 10°F drop between Bakersfield/Valencia (~70°F) and 4,632–5,550 ft frosty mornings.</p>' +
+        '<div class="form" style="margin-top:8px">' +
+          '<label class="f">Door-Jamb Spec (PSI)<input id="gp-spec" type="number" step="1" value="35"></label>' +
+          '<label class="f">Fill Temp (°F)<input id="gp-warm" type="number" step="1" value="68"></label>' +
+          '<label class="f">Mountain Overnight (°F)<input id="gp-cold" type="number" step="1" value="24"></label>' +
+        '</div>' +
+        '<div id="gp-out" class="stat-s" style="margin:8px 0 12px"></div>' +
+        '<h3 class="subhead">Verified Part Numbers, Fluids &amp; Torque Specs</h3>' +
+        '<div id="gp-list" style="display:grid;gap:6px">' +
+          parts.map(function (p) {
+            return '<div class="kv"><span><span class="pill">' + (p.v === "mt07" ? "MT-07" : "Sorento HEV") + '</span> <b>' + p.item + '</b><br><span class="stat-s">' + p.spec + '</span></span></div>';
+          }).join("") +
+        '</div>' +
+        '<form class="form" id="gp-form" style="margin-top:10px">' +
+          '<label class="f">Bay<select name="v"><option value="sorento">Sorento HEV</option><option value="mt07">Yamaha MT-07</option></select></label>' +
+          '<label class="f">Part / Fastener<input name="item" required placeholder="e.g. Cabin filter OEM #"></label>' +
+          '<label class="f wide">Part # / Torque Spec<input name="spec" required placeholder="e.g. 97133-L1000 · swap every 16k mi"></label>' +
+          '<button class="btn quiet small" type="submit">Save Spec</button>' +
+        '</form>';
+
+      ["gp-spec", "gp-warm", "gp-cold"].forEach(function (id) {
+        sec.querySelector("#" + id).addEventListener("input", calcPsi);
+      });
+      sec.querySelector("#gp-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = e.target, next = getParts();
+        next.push({ v: f.v.value, item: f.item.value.trim(), spec: f.spec.value.trim() });
+        setParts(next);
+        render();
+      });
+      calcPsi();
+    }
+    render();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountGarageOps);
+  else setTimeout(mountGarageOps, 0);
 })();

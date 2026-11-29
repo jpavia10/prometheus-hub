@@ -100,6 +100,21 @@
           <div style="display:flex;align-items:end"><button class="btn" type="submit">Queue Stop</button></div>
         </form>
         <div id="qm-corridors" class="qm-corridors"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn quiet small" type="button" id="qm-copy-aisle">Copy Aisle-Sorted Run Sheet</button>
+          <span class="stat-s" id="qm-aisle-hint">Sorted by store aisle (Lumber → Fasteners → Paint → Power → Shipping → Bulk)</span>
+        </div>
+      </div>
+      <div class="glass">
+        <h2>Sorento Cabin Lumber-Fit &amp; Payload Check</h2>
+        <p class="sub">Verify whether 8–16 ft deck lumber fits inside the 2025 Sorento Hybrid cabin, roof rack, or needs yard delivery, and check total cargo lbs against the 1,140 lb payload rating.</p>
+        <div class="qm-form-grid" id="qm-lumber-inputs">
+          <label>Board Length (ft)<select id="ql-len"><option value="8">8 ft stock</option><option value="10">10 ft stock</option><option value="12" selected>12 ft stock (2×6 / 2×8)</option><option value="16">16 ft stock</option></select></label>
+          <label>Board Count<input id="ql-qty" type="number" min="1" max="200" value="21"></label>
+          <label>Est. Weight / Board (lb)<input id="ql-lbs" type="number" min="1" max="250" value="28"></label>
+          <label>Occupants (lb)<input id="ql-occ" type="number" min="100" max="900" value="200"></label>
+        </div>
+        <div id="qm-lumber-out" style="margin-top:10px"></div>
       </div>
       <div class="glass">
         <h2>Schedule Consolidated Valley Run</h2>
@@ -349,7 +364,42 @@
     syncBox.append(agCard);
 
     paintCalc();
+    paintLumber();
   }
+
+  function paintLumber() {
+    const out = $("#qm-lumber-out");
+    if (!out) return;
+    const fit = C.lumberFitCheck({
+      lengthFt: +($("#ql-len") && $("#ql-len").value) || 12,
+      qty: +($("#ql-qty") && $("#ql-qty").value) || 10,
+      lbsEach: +($("#ql-lbs") && $("#ql-lbs").value) || 28,
+      occupantLbs: +($("#ql-occ") && $("#ql-occ").value) || 200,
+    });
+    out.innerHTML = `<div class="qm-verdict ${fit.overPayload || fit.redFlagRequired ? "ship" : ""}">
+      <div class="stat-k">Sorento Fit · ${fit.fitMode.replace(/-/g, " ").toUpperCase()}</div>
+      <b>${fit.cargoLbs} lb lumber + ${fit.totalLbs - fit.cargoLbs} lb occupants = ${fit.totalLbs} / ${fit.payloadCapLbs} lb payload${fit.overPayload ? ` (Split across ${fit.tripsNeeded} trips)` : " (Within single-trip payload)"}</b>
+      <p class="stat-s" style="margin:6px 0 0">${esc(fit.note)}</p>
+    </div>`;
+  }
+
+  const copyBtn = $("#qm-copy-aisle");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const sheet = C.formatAisleRunSheet(S.list("stops"), activeCorridorFilter === "all" ? "All Corridors" : activeCorridorFilter);
+      try {
+        await navigator.clipboard.writeText(sheet.text);
+        toast(`Copied ${sheet.groups.length}-aisle Valley Run checklist to clipboard`);
+      } catch (_) {
+        download(`valley_run_${day()}.txt`, sheet.text);
+        toast("Saved aisle-sorted Valley Run sheet");
+      }
+    });
+  }
+  ["ql-len", "ql-qty", "ql-lbs", "ql-occ"].forEach((id) => {
+    const el = $("#" + id);
+    if (el) { el.addEventListener("input", paintLumber); el.addEventListener("change", paintLumber); }
+  });
 
   $("#qm-stop-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;

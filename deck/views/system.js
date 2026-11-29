@@ -23,6 +23,7 @@ import {
   clearQuarantine,
   loadTitanBridge,
 } from "../core/intel.js";
+import { TOWN_PLATES, getSavedPlatePin, setSavedPlatePin } from "../core/town-plates.js";
 
 export function render(root, route, ctx) {
   const { store } = ctx; const p = store.get("profile"); const t = today(); const sky = ctx.sky();
@@ -71,10 +72,18 @@ export function render(root, route, ctx) {
       h("div.items", ctx.caps.map((c) => h("div.item.tone-" + (c.tone === "mint" ? "bill" : "deadline"), h("span.pip"), h("span.item-main", h("b", c.name), h("small", c.line || "")),
         h("span.item-tags", h("button.btn.ghost.small", { type: "button", "aria-label": `Export ${c.name}`, onclick: () => download(`prometheus-${c.id}-${t}.json`, store.exportSlice(c.id)) }, icon("download", 14), "Export"))))),
       h("p.quiet", "A capability appears here only when it is finished and proven. The rest of the plan, with a verdict for each, is on the ", h("a", { href: "./STATUS.md" }, "status page"), ".")),
-    h("section.panel", h("header.panel-head", h("h2", "Home and sky")),
+    h("section.panel", h("header.panel-head", h("h2", "Home and sky"), chip("12 painted plates")),
       h("div.items",
         h("a.item", { href: "#", onclick: (e) => { e.preventDefault(); locationSheet(ctx); } }, icon("picture", 18), h("span.item-main", h("b", p.place ? p.place.label : "Set the home point"), h("small", p.place ? `${p.place.lat}, ${p.place.lon} · drives the storm watch and the sky` : "Turns on the storm watch and the live sky")), h("span.item-tags", icon("right", 16))),
         h("div.item", icon("cloud", 18), h("span.item-main", h("b", "Sky"), h("small", sky ? `Live, quality tier ${sky.tier()} of 3 (steps down by itself on a slow device)` : "Still gradient: this device has no WebGL, or motion is reduced")))),
+      (() => {
+        const selPlate = h("select", { id: "town-plate-select", value: getSavedPlatePin(), onchange: (e) => { const v = setSavedPlatePin(e.target.value); toast(v === "auto" ? "Living Town returned to Auto Live Sky." : `Living Town pinned to ${e.target.selectedOptions[0].textContent}.`); } },
+          h("option", { value: "auto", selected: getSavedPlatePin() === "auto" }, "Auto Live Sky (Solar Altitude + Open-Meteo Weather)"),
+          ...TOWN_PLATES.map((pl) => h("option", { value: pl.id, selected: getSavedPlatePin() === pl.id }, pl.label))
+        );
+        return h("label.field", h("span.field-label", "Living Town Sky & Weather Plate"), selPlate,
+          h("div.row", { style: { marginTop: "8px" } }, h("a.btn.ghost.small", { href: "#/" }, "View Living Town →")));
+      })(),
       h("label.field", h("span.field-label", "Name"), name)),
     p.demo ? h("section.panel", h("header.panel-head", h("h2", "Demo")), h("p.quiet", "Everything on the deck is invented sample data built around today's date."), h("div.row", h("button.btn.ghost.danger", { type: "button", onclick: () => ctx.leaveDemo() }, "Remove the sample data")))
       : h("section.panel", h("header.panel-head", h("h2", "Sample")), h("p.quiet", "See every instrument with invented data. It replaces what is on this device, so export first."), h("div.row", h("button.btn.ghost", { type: "button", id: "load-sample", onclick: async () => { if (store.pristine() || await ask("Load the sample?", "The sample deck replaces the data on this device. Export your deck first if you want it back.", "Load sample", "danger")) ctx.startDemo(); } }, icon("play", 16), "Load sample"))),

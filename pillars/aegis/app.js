@@ -138,4 +138,32 @@
   $("#export").onclick = () => download(`aegis_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (err) { toast(err.message); } };
   paint();
+
+  /* California FAIR Plan + DIC Wraparound Split-Policy Modeler */
+  (function mountAegisSplitModel() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#ag-fair-v2")) return;
+    const sec = h("section.glass", { id: "ag-fair-v2", style: "margin-top:14px" });
+    sec.innerHTML = `<h2>California FAIR Plan + DIC Wildfire Split-Policy Modeler</h2>
+      <p class="stat-s">Models mountain WUI split coverage: CA FAIR Plan (fire, lightning, smoke) paired with a Difference-in-Conditions (DIC) wraparound policy (water damage, personal liability, theft).</p>
+      <div class="form" style="margin-top:8px">
+        <label class="f">Rebuild Target (USD)<input id="agf-need" type="number" step="5000" value="550000"></label>
+        <label class="f">FAIR Dwelling Limit<input id="agf-fair" type="number" step="5000" value="500000"></label>
+        <label class="f">DIC Liability Limit<input id="agf-dic" type="number" step="25000" value="300000"></label>
+        <label class="f">Wildfire Deductible (pct)<input id="agf-ded" type="number" step="0.5" value="2"></label>
+      </div>
+      <div id="agf-out" class="stat-s" style="margin-top:8px"></div>`;
+    host.appendChild(sec);
+    function upd() {
+      const need = Math.max(0, +$("#agf-need").value || 0);
+      const fair = Math.max(0, +$("#agf-fair").value || 0);
+      const dic = Math.max(0, +$("#agf-dic").value || 0);
+      const pct = Math.max(0, +$("#agf-ded").value || 0);
+      const gap = Math.max(0, need - fair);
+      const dedAmt = Math.round(fair * (pct / 100));
+      $("#agf-out").innerHTML = `<span class="pill${gap > 0 ? " soon" : ""}">${gap > 0 ? "Rebuild Gap: " + PK.money(gap) : "Rebuild Fully Covered"}</span> · Out-of-pocket wildfire deductible: <b>${PK.money(dedAmt)}</b> (${pct} pct of FAIR dwelling) · DIC wrap liability: <b>${PK.money(dic)}</b>.`;
+    }
+    ["agf-need", "agf-fair", "agf-dic", "agf-ded"].forEach((id) => $("#" + id).addEventListener("input", upd));
+    upd();
+  })();
 })();

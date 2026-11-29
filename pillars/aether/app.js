@@ -149,6 +149,16 @@
           <button class="btn quiet" id="ae-sched" type="button">Publish Winter Chain &amp; PSPS Check → Calendar</button>
         </div>
         <div id="ae-alerts"></div>
+        <div class="ae-plate" style="margin:12px 0;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.1)">
+          <h3 style="margin:0 0 6px;font-size:15px">Pass Black-Ice &amp; Radiative Frost Check (I-5 Tejon / Mil Potrero)</h3>
+          <div class="form" id="ae-ice-inputs">
+            <label class="f">Air Temp (°F)<input id="ae-ice-t" type="number" value="34"></label>
+            <label class="f">Dew Point (°F)<input id="ae-ice-dp" type="number" value="31"></label>
+            <label class="f">Elevation (ft)<input id="ae-ice-el" type="number" value="4632"></label>
+            <label class="f">Recent Rain/Snow<select id="ae-ice-wet"><option value="1">Yes — wet road / melt</option><option value="0">No — dry pavement</option></select></label>
+          </div>
+          <div id="ae-ice-out" class="stat-s" style="margin-top:8px"></div>
+        </div>
         <div id="ae-feeds"></div>
         <form class="form ae-plate" id="ae-alert-form" style="margin-top:14px">
           <label class="f">Corridor<select name="id"></select></label>
@@ -395,5 +405,28 @@
     }
   });
 
+  function paintBlackIce() {
+    const out = $("#ae-ice-out");
+    if (!out) return;
+    const t = +($("#ae-ice-t") && $("#ae-ice-t").value) || 34;
+    const dp = +($("#ae-ice-dp") && $("#ae-ice-dp").value) || 31;
+    const el = +($("#ae-ice-el") && $("#ae-ice-el").value) || 4632;
+    const wet = ($("#ae-ice-wet") && $("#ae-ice-wet").value) === "1" || (t - dp) <= 3.5;
+    let level = "LOW", pill = "pill", msg = "Dry air / above freezing pavement margin.";
+    if (t <= 33 && wet) {
+      level = "HIGH BLACK-ICE RISK"; pill = "pill over";
+      msg = "Sub-33°F + moisture/dew-point convergence — shaded curves, bridge decks & Tejon/Mil Potrero grades likely slick.";
+    } else if (t <= 37 && (wet || el >= 4500)) {
+      level = "FROST / ICE WATCH"; pill = "pill soon";
+      msg = "Clear-sky radiative cooling drops 4,500+ ft asphalt & bridge decks below 32°F even when air reads 34–37°F.";
+    }
+    out.innerHTML = `<span class="${pill}">${level}</span> · Dew spread ${(t - dp).toFixed(1)}°F at ${el.toLocaleString()} ft — ${msg}`;
+  }
+  ["ae-ice-t", "ae-ice-dp", "ae-ice-el", "ae-ice-wet"].forEach((id) => {
+    const inp = $("#" + id);
+    if (inp) { inp.addEventListener("input", paintBlackIce); inp.addEventListener("change", paintBlackIce); }
+  });
+
   paint();
+  paintBlackIce();
 })();
