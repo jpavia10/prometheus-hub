@@ -1,8 +1,8 @@
 {
- "built": "2026-11-29T03:20:37Z",
- "checked": "2026-11-29T03:20:37Z",
+ "built": "2026-11-29T12:12:33Z",
+ "checked": "2026-11-29T12:12:33Z",
  "version": 2,
- "today": "2026-11-28",
+ "today": "2026-11-29",
  "sources": {
   "queues": {
    "read": 28,
@@ -25,7 +25,7 @@
  "totals": {
   "todo": 74,
   "late": 2,
-  "due7": 18,
+  "due7": 26,
   "delivered": 0,
   "queued": 9,
   "withdrawn": 183
@@ -34,10 +34,10 @@
   "Gemini": {
    "todo": 55,
    "late": 0,
-   "due7": 10,
+   "due7": 16,
    "delivered": 0,
    "queued": 2,
-   "done7": 194,
+   "done7": 158,
    "withdrawn": 69,
    "items": 882,
    "floor": 50,
@@ -130,7 +130,7 @@
   "ChatGPT": {
    "todo": 1,
    "late": 0,
-   "due7": 0,
+   "due7": 1,
    "delivered": 0,
    "queued": 0,
    "done7": 0,
@@ -161,7 +161,7 @@
   "Gemini API": {
    "todo": 2,
    "late": 0,
-   "due7": 0,
+   "due7": 1,
    "delivered": 0,
    "queued": 1,
    "done7": 0,
