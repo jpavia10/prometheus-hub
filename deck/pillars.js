@@ -31,5 +31,6 @@ export const PILLARS = [
   P("continuity", "Continuity · Sovereign Vault", "Continuity", "Zero-knowledge encrypted emergency instructions, digital inheritance & survival runbook.", "pillars/continuity/", 84, "vault"),
   P("atlas", "Atlas · Work & Pay", "Atlas", "Work and pay: every payday, the stubs, time off banked and the dates work sets.", "pillars/atlas/", 38, "globe"),
   P("aegis", "Aegis · Insurance & Cover", "Aegis", "Insurance: every policy, what it costs and when it renews, claims, warranties, and whether the cover is enough.", "pillars/aegis/", 172, "aegis"),
+  P("quartermaster", "Quartermaster · Supply & Valley Runs", "Quartermaster", "Mountain supply logistics, par-level stock, shipping supplies, and valley-run vs delivery math.", "pillars/quartermaster/", 162, "crate"),
 ];
 export const pillar = (id) => PILLARS.find((p) => p.id === id);

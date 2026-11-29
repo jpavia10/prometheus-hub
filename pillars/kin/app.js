@@ -136,4 +136,45 @@
   $("#export").onclick = () => download(`kin_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
   paint();
+
+  /* Custody-Swap Packing Checklist & Living-Relative Screen Redaction Toggle */
+  (function mountKinOps() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#k-ops-v2")) return;
+    const PACK_KEY = "prometheus.kin.swapPackV1";
+    const ITEMS = [
+      ["folder", "School folder, signed permission slips & reading log"],
+      ["comfort", "Favorite comfort stuffed animal / bedtime book"],
+      ["layers", "Mountain weather layers (warm coat, boots, gloves)"],
+      ["meds", "Any active meds, hairbrush & toothbrush kit"],
+      ["tech", "Tablet / watch + charging cable"]
+    ];
+    const rd = () => { try { return JSON.parse(localStorage.getItem(PACK_KEY) || "{}") || {}; } catch (_) { return {}; } };
+    const wr = (v) => { try { localStorage.setItem(PACK_KEY, JSON.stringify(v)); } catch (_) {} };
+    const sec = h("section.glass", { id: "k-ops-v2", style: "margin-top:14px" });
+    host.appendChild(sec);
+    let redact = false;
+    function render() {
+      const st = rd();
+      const done = ITEMS.filter(([k]) => !!st[k]).length;
+      sec.innerHTML = `<div class="row-actions" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <h2 style="margin:0">Transition Bag Checklist &amp; Living-Relative Privacy</h2>
+          <span class="row-actions"><span class="pill">${done}/${ITEMS.length} packed</span>
+          <button type="button" class="btn quiet small" id="k-redact-btn">${redact ? "Unblur Dates" : "Redact Living Dates"}</button></span>
+        </div>
+        <p class="stat-s" style="margin:6px 0 10px">Zero-forgotten-item custody/school handoff checklist, plus one-tap screen redaction when sharing Kin or Lineage views.</p>
+        <div style="display:grid;gap:6px">${ITEMS.map(([k, l]) => `<label class="check"><input type="checkbox" data-kp="${k}" ${st[k] ? "checked" : ""}> ${l}</label>`).join("")}</div>
+        <div style="margin-top:8px"><button type="button" class="btn quiet small" id="k-pack-reset">Reset bag for next swap</button></div>`;
+      sec.querySelectorAll("[data-kp]").forEach((cb) => {
+        cb.onchange = () => { const c = rd(); c[cb.dataset.kp] = cb.checked; wr(c); render(); };
+      });
+      sec.querySelector("#k-pack-reset").onclick = () => { wr({}); render(); toast("Transition bag reset"); };
+      sec.querySelector("#k-redact-btn").onclick = () => {
+        redact = !redact;
+        document.querySelectorAll("#k-dates .stat-s, #k-people .stat-s").forEach((el) => { el.style.filter = redact ? "blur(6px)" : ""; });
+        render();
+      };
+    }
+    render();
+  })();
 })();

@@ -1,0 +1,456 @@
+/* Quartermaster · Supply & Valley Run Optimizer.
+   Pulls live material, emergency, shipping, fuel, and trip signals across Hearth, Bastion, Agora, Garage, and Odyssey. */
+(function () {
+  "use strict";
+  const { $, h, money, num, day, toast, store, download, pickFile, tabs, field, G } = PK;
+  const S = store("quartermaster");
+  const app = $("#app");
+  const C = window.QM_CALC;
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  field({
+    count: 720,
+    at: [0.74, 0.3],
+    scale: 0.22,
+    glyph: (n) => [
+      ...G.poly(Math.round(n * 0.55), [[-0.9, -0.45], [-0.35, -0.45], [0.25, 0.4], [0.9, 0.4]]),
+      ...G.ring(Math.round(n * 0.45), 0.28, 0.35, -0.15),
+    ],
+  });
+
+  const DEFAULT_STOCK = [
+    { id: "qm-s1", name: "Padded Poly Mailers (8.5×12)", category: "shipping", location: "Office shelf", onHand: 8, par: 20, corridor: "ship" },
+    { id: "qm-s2", name: "2-inch Acrylic Packing Tape Rolls", category: "shipping", location: "Office shelf", onHand: 2, par: 4, corridor: "bakersfield" },
+    { id: "qm-s3", name: "Drinking Water Jugs (5-gal / 1-gal)", category: "homestead", location: "Pantry / Garage", onHand: 6, par: 10, corridor: "bakersfield" },
+    { id: "qm-s4", name: "Propane / Isobutane Canisters", category: "emergency", location: "Garage bay", onHand: 2, par: 4, corridor: "bakersfield" },
+    { id: "qm-s5", name: "Deck Structural Screws (#9 SD / Ledger)", category: "workshop", location: "Workshop bin", onHand: 0, par: 2, corridor: "bakersfield" },
+    { id: "qm-s6", name: "AA / CR123A Headlamp & Radio Cells", category: "emergency", location: "Bastion kit", onHand: 8, par: 16, corridor: "valencia" },
+  ];
+
+  const DEFAULT_STOPS = [
+    { id: "qm-p1", item: "Simpson Strong-Tie ZMAX joist hangers & structural screws", corridor: "bakersfield", store: "Home Depot Bakersfield", qty: 1, estSave: 18, source: "hearth", done: false },
+    { id: "qm-p2", item: "Bulk pantry & potable water rotation restock", corridor: "bakersfield", store: "Costco Bakersfield", qty: 1, estSave: 24, source: "bastion", done: false },
+  ];
+
+  if (!S.get("seedV1")) {
+    if (!S.list("stock").length) S.set("stock", DEFAULT_STOCK);
+    if (!S.list("stops").length) S.set("stops", DEFAULT_STOPS);
+    S.set("seedV1", 1);
+  }
+
+  let activeCorridorFilter = "all";
+  const listeners = new Set();
+  const notify = () => listeners.forEach((fn) => fn());
+
+  function readExternalList(fullKey) {
+    try {
+      const v = JSON.parse(localStorage.getItem(fullKey) || "[]");
+      return Array.isArray(v) ? v : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function garageMpg() {
+    const fills = readExternalList("prometheus.garage.fuel");
+    return C.loggedMpgFromFills(fills) || 36;
+  }
+
+  function upcomingTrips() {
+    const t = day();
+    return readExternalList("prometheus.odyssey.trips")
+      .filter((tr) => tr && tr.start && tr.start >= t)
+      .sort((a, b) => String(a.start).localeCompare(String(b.start)));
+  }
+
+  function crossPillarSignals() {
+    const t = day();
+    const bastion = readExternalList("prometheus.bastion.items").filter((it) => {
+      if (!it) return false;
+      if ((Number(it.qty) || 0) <= 0) return true;
+      if (!it.expiry) return false;
+      const dd = Math.round((new Date(it.expiry + "T12:00:00") - new Date(t + "T12:00:00")) / 864e5);
+      return dd <= 45;
+    });
+    const selling = readExternalList("prometheus.selling.items");
+    const pkg = C.agoraPackagingCheck(selling, S.list("stock"));
+    const cutlist = Array.isArray(window.HEARTH_CUTLIST) ? window.HEARTH_CUTLIST : [];
+    const trips = upcomingTrips();
+    return { bastion, pkg, cutlist, trips };
+  }
+
+  app.innerHTML = `
+    <div class="tabs" role="tablist" aria-label="Quartermaster views">
+      <button class="tab" role="tab" id="t-runs" aria-controls="p-runs" aria-selected="true" type="button">Valley Run Bundler</button>
+      <button class="tab" role="tab" id="t-calc" aria-controls="p-calc" aria-selected="false" type="button">Drive vs. Ship Math</button>
+      <button class="tab" role="tab" id="t-stock" aria-controls="p-stock" aria-selected="false" type="button">Par-Level Stock</button>
+      <button class="tab" role="tab" id="t-sync" aria-controls="p-sync" aria-selected="false" type="button">Cross-Pillar Intake</button>
+    </div>
+
+    <section class="qm-grid" id="p-runs" role="tabpanel" aria-labelledby="t-runs">
+      <div class="glass">
+        <h2>Mountain Dispatch &amp; Stop Queue</h2>
+        <p class="sub">Bundle hardware, bulk groceries, emergency restocks, and parcel pickups onto a single pass descent so you never burn 84 miles for one errand.</p>
+        <div class="qm-kpis" id="qm-kpis"></div>
+        <form id="qm-stop-form" class="qm-form-grid">
+          <label>Pickup / Errand<input name="item" required placeholder="e.g. 2x8x12 PT ledger boards or USPS drop"></label>
+          <label>Corridor<select name="corridor">${C.CORRIDORS.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>
+          <label>Store / Hub<input name="store" placeholder="e.g. Home Depot / Costco"></label>
+          <label>Qty<input name="qty" type="number" min="1" value="1"></label>
+          <div style="display:flex;align-items:end"><button class="btn" type="submit">Queue Stop</button></div>
+        </form>
+        <div id="qm-corridors" class="qm-corridors"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn quiet small" type="button" id="qm-copy-aisle">Copy Aisle-Sorted Run Sheet</button>
+          <span class="stat-s" id="qm-aisle-hint">Sorted by store aisle (Lumber → Fasteners → Paint → Power → Shipping → Bulk)</span>
+        </div>
+      </div>
+      <div class="glass">
+        <h2>Sorento Cabin Lumber-Fit &amp; Payload Check</h2>
+        <p class="sub">Verify whether 8–16 ft deck lumber fits inside the 2025 Sorento Hybrid cabin, roof rack, or needs yard delivery, and check total cargo lbs against the 1,140 lb payload rating.</p>
+        <div class="qm-form-grid" id="qm-lumber-inputs">
+          <label>Board Length (ft)<select id="ql-len"><option value="8">8 ft stock</option><option value="10">10 ft stock</option><option value="12" selected>12 ft stock (2×6 / 2×8)</option><option value="16">16 ft stock</option></select></label>
+          <label>Board Count<input id="ql-qty" type="number" min="1" max="200" value="21"></label>
+          <label>Est. Weight / Board (lb)<input id="ql-lbs" type="number" min="1" max="250" value="28"></label>
+          <label>Occupants (lb)<input id="ql-occ" type="number" min="100" max="900" value="200"></label>
+        </div>
+        <div id="qm-lumber-out" style="margin-top:10px"></div>
+      </div>
+      <div class="glass">
+        <h2>Schedule Consolidated Valley Run</h2>
+        <p class="sub">Publishes your bundled valley run to the Kairos deadline bus and logs the event across Prometheus.</p>
+        <form id="qm-plan-form" class="qm-form-grid">
+          <label>Corridor<select name="corridor">${C.CORRIDORS.filter((c) => c.roundTripMiles > 0).map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>
+          <label>Run Date<input name="date" type="date" required></label>
+          <label>Notes<input name="note" placeholder="Combine Costco + Home Depot lumber"></label>
+          <div style="display:flex;align-items:end"><button class="btn" type="submit">Publish Valley Run</button></div>
+        </form>
+        <div id="qm-runs-list" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <section class="qm-grid" id="p-calc" role="tabpanel" aria-labelledby="t-calc" hidden>
+      <div class="glass">
+        <h2>Valley Drive vs. Delivery Break-Even</h2>
+        <p class="sub">Uses your Garage fuel economy (or 36 MPG hybrid SUV baseline) plus mountain grade tire/brake wear to compare driving down the pass vs. paying delivery.</p>
+        <div class="qm-form-grid" id="qm-calc-inputs">
+          <label>Corridor<select id="qc-cor">${C.CORRIDORS.filter((c) => c.roundTripMiles > 0).map((c) => `<option value="${c.id}">${esc(c.name)} (${c.roundTripMiles} mi RT)</option>`).join("")}</select></label>
+          <label>Vehicle MPG<input id="qc-mpg" type="number" step="0.1" min="8" value="36"></label>
+          <label>Gas (per gal)<input id="qc-gas" type="number" step="0.05" min="2" value="4.85"></label>
+          <label>Wear / Mile<input id="qc-wear" type="number" step="0.01" min="0" value="0.14"></label>
+          <label>Delivery Surcharge<input id="qc-ship" type="number" step="0.5" min="0" value="14.99"></label>
+          <label>Bundled Stops<input id="qc-stops" type="number" step="1" min="1" value="3"></label>
+        </div>
+        <label class="check" style="margin-top:10px;display:inline-flex;align-items:center;gap:8px">
+          <input type="checkbox" id="qc-piggy"> Piggybacking on an existing Odyssey / commute valley trip (only ~6 detour miles)
+        </label>
+        <div id="qm-calc-out"></div>
+      </div>
+    </section>
+
+    <section class="qm-grid" id="p-stock" role="tabpanel" aria-labelledby="t-stock" hidden>
+      <div class="glass">
+        <h2>Consumables &amp; Shipping Par-Level Ledger</h2>
+        <p class="sub">Set minimum mountain buffer ("par") quantities so shipping mailers, water, fuel canisters, and fasteners never hit zero unexpectedly.</p>
+        <form id="qm-stock-form" class="qm-form-grid">
+          <label>Consumable<input name="name" required placeholder="e.g. Bubble wrap roll"></label>
+          <label>Category<select name="category"><option value="homestead">Homestead</option><option value="shipping">Agora Shipping</option><option value="workshop">Hearth / Workshop</option><option value="emergency">Bastion / Emergency</option></select></label>
+          <label>On Hand<input name="onHand" type="number" min="0" value="1"></label>
+          <label>Target Par<input name="par" type="number" min="1" value="4"></label>
+          <label>Default Source<select name="corridor">${C.CORRIDORS.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>
+          <div style="display:flex;align-items:end"><button class="btn" type="submit">Save Stock Item</button></div>
+        </form>
+        <div id="qm-stock-list" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <section class="qm-grid" id="p-sync" role="tabpanel" aria-labelledby="t-sync" hidden>
+      <div class="glass">
+        <h2>Live Cross-Pillar Logistics Intake</h2>
+        <p class="sub">One-tap pulls from Hearth's 37-item Deck Cut List, Bastion's expiring emergency items, Agora's active listing packaging needs, and Odyssey's upcoming drives.</p>
+        <div id="qm-sync-out" class="qm-corridors"></div>
+      </div>
+    </section>
+  `;
+
+  $("#qm-plan-form").date.value = day();
+  $("#qc-mpg").value = num(garageMpg(), 1);
+
+  function paintCalc() {
+    const res = C.evaluateRun({
+      corridorId: $("#qc-cor").value,
+      mpg: +$("#qc-mpg").value || garageMpg(),
+      gasPrice: +$("#qc-gas").value || 4.85,
+      wearPerMile: +$("#qc-wear").value || 0.14,
+      shippingFee: +$("#qc-ship").value || 0,
+      stopCount: +$("#qc-stops").value || 1,
+      piggybackTrip: $("#qc-piggy").checked,
+    });
+    const shipWins = res.recommendation === "ship";
+    $("#qm-calc-out").innerHTML = `
+      <div class="qm-verdict ${shipWins ? "ship" : ""}">
+        <div class="stat-k">Verdict · ${esc(res.corridor.name)}</div>
+        <b style="font-size:18px">${shipWins ? "Order Shipped — Saves " + money(Math.abs(res.netVsShip)) + " vs. Solo Pass Drive" : "Bundle on Valley Run — Saves " + money(Math.abs(res.netVsShip)) + " vs. Delivery"}</b>
+        <p class="stat-s" style="margin:6px 0 0">
+          Round-trip drive (${res.miles} mi @ ${res.mpg} MPG): <b>${money(res.fuelCost)}</b> fuel (${res.gallons} gal) + <b>${money(res.wearCost)}</b> grade/tire wear = <b>${money(res.tripCost)}</b> total
+          (${money(res.perStopDriveCost)} per stop across ${res.stopCount} stop${res.stopCount === 1 ? "" : "s"}).
+          Bundling ${res.stopCount} errands together avoids <b>${money(res.bundleSavings)}</b> in repeat mountain trips.
+        </p>
+      </div>`;
+  }
+
+  function paint() {
+    const stops = S.list("stops");
+    const openStops = stops.filter((s) => s && !s.done);
+    const stock = S.list("stock");
+    const deficits = C.parDeficits(stock);
+    const mpg = garageMpg();
+    const bakStops = openStops.filter((s) => s.corridor === "bakersfield").length;
+    const bakEval = C.evaluateRun({ corridorId: "bakersfield", mpg, stopCount: Math.max(1, bakStops) });
+    const xs = crossPillarSignals();
+
+    $("#qm-kpis").innerHTML = `
+      <div class="qm-kpi"><span class="stat-k">Open Pickup Stops</span><b class="num">${openStops.length}</b></div>
+      <div class="qm-kpi"><span class="stat-k">Below-Par Stock</span><b class="num">${deficits.length}</b></div>
+      <div class="qm-kpi"><span class="stat-k">Bundled Run Savings</span><b class="num">${money(bakEval.bundleSavings)}</b></div>
+      <div class="qm-kpi"><span class="stat-k">Agora Mailer Gap</span><b class="num">${xs.pkg.shortfall}</b></div>
+    `;
+
+    // Corridors
+    const corBox = $("#qm-corridors");
+    corBox.innerHTML = "";
+    if (activeCorridorFilter !== "all") {
+      corBox.append(h("div.row", h("span.pill", null, `Filtered to stage selection: ${activeCorridorFilter}`), h("button.btn.quiet.small", { type: "button", onclick: () => { activeCorridorFilter = "all"; paint(); notify(); } }, "Show all corridors")));
+    }
+    for (const cor of C.CORRIDORS) {
+      if (activeCorridorFilter !== "all" && activeCorridorFilter !== cor.id) continue;
+      const items = openStops.filter((s) => s.corridor === cor.id);
+      if (!items.length && cor.id !== "bakersfield") continue;
+      const ev = C.evaluateRun({ corridorId: cor.id, mpg, stopCount: Math.max(1, items.length) });
+      const card = h("div.qm-corridor" + (activeCorridorFilter === cor.id ? ".active-filter" : ""), null,
+        h("div.qm-cor-head", null,
+          h("span", null, h("b", null, cor.name), h("br"), h("span.stat-s", null, `${cor.hubs}${cor.roundTripMiles ? ` · ${cor.roundTripMiles} mi RT · est. drive ${money(ev.tripCost)}` : ""}`)),
+          h("span.pill", null, `${items.length} open`)
+        )
+      );
+      if (!items.length) {
+        card.append(h("p.empty", null, "No open stops queued on this corridor."));
+      } else {
+        items.forEach((st) => {
+          card.append(h("div.kv", null,
+            h("span", null, h("b", null, st.item), st.qty > 1 ? ` × ${st.qty}` : "", st.store ? h("span.stat-s", null, ` · ${st.store}`) : null),
+            h("span.row-actions", null,
+              h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("stops", st.id, { done: true, doneAt: day() }); toast("Picked up"); paint(); notify(); } }, "Done"),
+              h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("stops", st.id); paint(); notify(); } }, "×")
+            )
+          ));
+        });
+      }
+      corBox.append(card);
+    }
+
+    // Scheduled runs
+    const runs = S.list("runs").slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    $("#qm-runs-list").innerHTML = runs.map((r) => {
+      const cor = C.CORRIDORS.find((c) => c.id === r.corridor) || C.CORRIDORS[0];
+      return `<div class="kv"><span><b>${esc(r.date)}</b> · ${esc(cor.name)}${r.note ? ` · ${esc(r.note)}` : ""}</span><button class="btn quiet small" type="button" data-rdel="${esc(r.id)}">Remove</button></div>`;
+    }).join("") || `<p class="empty">No consolidated valley runs scheduled yet.</p>`;
+    $("#qm-runs-list").querySelectorAll("[data-rdel]").forEach((b) => (b.onclick = () => {
+      const id = b.dataset.rdel;
+      S.remove("runs", id);
+      if (window.PB) PB.deadlines.unpublish("quartermaster", id);
+      paint(); notify();
+    }));
+
+    // Stock par ledger
+    const stBox = $("#qm-stock-list");
+    stBox.innerHTML = "";
+    stock.forEach((it) => {
+      const low = Number(it.onHand || 0) < Number(it.par || 0);
+      stBox.append(h("div.kv" + (low ? ".qm-par-low" : ""), null,
+        h("span", null,
+          h("b", null, it.name), " ",
+          h("span.pill" + (low ? ".soon" : ""), null, `${it.onHand} / ${it.par} par`),
+          h("br"),
+          h("span.stat-s", null, `${it.category} · ${it.location || "homestead"}`)
+        ),
+        h("span.row-actions", null,
+          h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("stock", it.id, { onHand: Math.max(0, (+it.onHand || 0) - 1) }); paint(); notify(); } }, "−1"),
+          h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("stock", it.id, { onHand: (+it.onHand || 0) + 1 }); paint(); notify(); } }, "+1"),
+          low ? h("button.btn.quiet.small", {
+            type: "button",
+            onclick: () => {
+              const need = Math.max(1, (+it.par || 1) - (+it.onHand || 0));
+              S.add("stops", { item: `Restock ${it.name}`, corridor: it.corridor || "bakersfield", store: it.category, qty: need, source: "par", done: false });
+              toast(`Queued ${need} × ${it.name} onto run`); paint(); notify();
+            },
+          }, "Queue restock") : null,
+          h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("stock", it.id); paint(); notify(); } }, "×")
+        )
+      ));
+    });
+
+    // Cross-Pillar Sync Feed
+    const syncBox = $("#qm-sync-out");
+    syncBox.innerHTML = "";
+
+    // Odyssey piggyback card
+    const nextTrip = xs.trips[0];
+    syncBox.append(h("div.qm-corridor", null,
+      h("div.qm-cor-head", null, h("b", null, "Odyssey · Next Scheduled Pass Descent"), h("span.pill", null, nextTrip ? nextTrip.start : "No trip dated")),
+      h("p.stat-s", null, nextTrip ? `${nextTrip.name || nextTrip.dest} (${nextTrip.start}) — enable Piggyback in Drive vs. Ship Math to cut valley detour fuel to ~6 miles.` : "Add a valley or road trip in Odyssey to automatically piggyback hardware & bulk pickups.")
+    ));
+
+    // Hearth 37-row Deck Cut List intake
+    const hearthCard = h("div.qm-corridor", null,
+      h("div.qm-cor-head", null, h("b", null, "Hearth · Engineered Deck Bill of Materials"), h("span.pill", null, `${xs.cutlist.length} BOM rows`)),
+      h("p.stat-s", null, "Pull lumber, Simpson Strong-Tie hardware, and footing materials directly from Hearth's sourced 37-item cut list into your Bakersfield hardware run.")
+    );
+    if (xs.cutlist.length) {
+      hearthCard.append(h("button.btn.quiet.small", {
+        type: "button",
+        onclick: () => {
+          const existing = new Set(S.list("stops").map((x) => x.item));
+          let added = 0;
+          for (const row of xs.cutlist.slice(0, 8)) {
+            const label = `Deck BOM: ${row.item} (${row.product})`;
+            if (!existing.has(label)) {
+              S.add("stops", { item: label, corridor: "bakersfield", store: "Bakersfield Lumber / Home Depot", qty: row.qty || 1, source: "hearth", done: false });
+              added++;
+            }
+          }
+          toast(added ? `Pulled ${added} Hearth deck BOM items into Bakersfield run` : "Top deck BOM items already queued");
+          paint(); notify();
+        },
+      }, "Queue Top 8 Structural Deck BOM Items"));
+    }
+    syncBox.append(hearthCard);
+
+    // Bastion expiring items
+    const basCard = h("div.qm-corridor", null,
+      h("div.qm-cor-head", null, h("b", null, "Bastion · Expiring or Depleted Emergency Supplies"), h("span.pill", null, `${xs.bastion.length} flagged`)),
+      h("p.stat-s", null, xs.bastion.length ? xs.bastion.map((b) => `${b.name} (${b.expiry || "qty 0"})`).slice(0, 4).join(" · ") : "Zero Bastion items expiring within 45 days.")
+    );
+    if (xs.bastion.length) {
+      basCard.append(h("button.btn.quiet.small", {
+        type: "button",
+        onclick: () => {
+          let added = 0;
+          const existing = new Set(S.list("stops").map((x) => x.item));
+          xs.bastion.forEach((b) => {
+            const label = `Bastion replace: ${b.name}`;
+            if (!existing.has(label)) { S.add("stops", { item: label, corridor: "bakersfield", store: "Emergency restock", qty: Math.max(1, +b.qty || 1), source: "bastion", done: false }); added++; }
+          });
+          toast(`Queued ${added} Bastion replacement(s)`); paint(); notify();
+        },
+      }, "Queue Bastion Replacements"));
+    }
+    syncBox.append(basCard);
+
+    // Agora packaging check
+    const agCard = h("div.qm-corridor", null,
+      h("div.qm-cor-head", null, h("b", null, "Agora · Active Listing Packaging Coverage"), h("span.pill", null, `${xs.pkg.activeListings} listed / ${xs.pkg.shippingUnitsOnHand} mailers`)),
+      h("p.stat-s", null, xs.pkg.shortfall > 0 ? `Short by ${xs.pkg.shortfall} shipping mailer(s)/box(es) if all active Agora listings sell.` : "Shipping stock covers 100% of active Agora listings.")
+    );
+    if (xs.pkg.shortfall > 0) {
+      agCard.append(h("button.btn.quiet.small", {
+        type: "button",
+        onclick: () => {
+          S.add("stops", { item: `Poly mailers / boxes for Agora (${xs.pkg.shortfall} needed)`, corridor: "ship", store: "Bulk parcel supply", qty: xs.pkg.shortfall, source: "selling", done: false });
+          toast("Queued Agora shipping supply order"); paint(); notify();
+        },
+      }, "Queue Shipping Supply Order"));
+    }
+    syncBox.append(agCard);
+
+    paintCalc();
+    paintLumber();
+  }
+
+  function paintLumber() {
+    const out = $("#qm-lumber-out");
+    if (!out) return;
+    const fit = C.lumberFitCheck({
+      lengthFt: +($("#ql-len") && $("#ql-len").value) || 12,
+      qty: +($("#ql-qty") && $("#ql-qty").value) || 10,
+      lbsEach: +($("#ql-lbs") && $("#ql-lbs").value) || 28,
+      occupantLbs: +($("#ql-occ") && $("#ql-occ").value) || 200,
+    });
+    out.innerHTML = `<div class="qm-verdict ${fit.overPayload || fit.redFlagRequired ? "ship" : ""}">
+      <div class="stat-k">Sorento Fit · ${fit.fitMode.replace(/-/g, " ").toUpperCase()}</div>
+      <b>${fit.cargoLbs} lb lumber + ${fit.totalLbs - fit.cargoLbs} lb occupants = ${fit.totalLbs} / ${fit.payloadCapLbs} lb payload${fit.overPayload ? ` (Split across ${fit.tripsNeeded} trips)` : " (Within single-trip payload)"}</b>
+      <p class="stat-s" style="margin:6px 0 0">${esc(fit.note)}</p>
+    </div>`;
+  }
+
+  const copyBtn = $("#qm-copy-aisle");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const sheet = C.formatAisleRunSheet(S.list("stops"), activeCorridorFilter === "all" ? "All Corridors" : activeCorridorFilter);
+      try {
+        await navigator.clipboard.writeText(sheet.text);
+        toast(`Copied ${sheet.groups.length}-aisle Valley Run checklist to clipboard`);
+      } catch (_) {
+        download(`valley_run_${day()}.txt`, sheet.text);
+        toast("Saved aisle-sorted Valley Run sheet");
+      }
+    });
+  }
+  ["ql-len", "ql-qty", "ql-lbs", "ql-occ"].forEach((id) => {
+    const el = $("#" + id);
+    if (el) { el.addEventListener("input", paintLumber); el.addEventListener("change", paintLumber); }
+  });
+
+  $("#qm-stop-form").addEventListener("submit", (e) => {
+    e.preventDefault(); const f = e.target;
+    S.add("stops", { item: f.item.value.trim(), corridor: f.corridor.value, store: f.store.value.trim(), qty: +f.qty.value || 1, source: "manual", done: false });
+    f.reset(); f.qty.value = 1; toast("Stop queued"); paint(); notify();
+  });
+
+  $("#qm-plan-form").addEventListener("submit", (e) => {
+    e.preventDefault(); const f = e.target;
+    const cor = C.CORRIDORS.find((c) => c.id === f.corridor.value) || C.CORRIDORS[0];
+    const r = S.add("runs", { corridor: cor.id, date: f.date.value, note: f.note.value.trim() });
+    const title = `Valley Run: ${cor.name.split("(")[0].trim()}${r.note ? " · " + r.note : ""}`;
+    if (window.PB) {
+      PB.deadlines.publish({ title, date: r.date, source: "quartermaster", kind: "errand", ref: r.id });
+      if (PB.events) PB.events.publish({ type: "quartermaster.run.planned", pillar: "quartermaster", ref: r.id, title: `${title} (${r.date})` });
+    }
+    f.note.value = ""; toast("Published valley run to Kairos"); paint(); notify();
+  });
+
+  $("#qm-stock-form").addEventListener("submit", (e) => {
+    e.preventDefault(); const f = e.target;
+    S.add("stock", { name: f.name.value.trim(), category: f.category.value, location: "Homestead", onHand: +f.onHand.value || 0, par: +f.par.value || 1, corridor: f.corridor.value });
+    f.reset(); f.onHand.value = 1; f.par.value = 4; toast("Saved stock item"); paint(); notify();
+  });
+
+  ["qc-cor", "qc-mpg", "qc-gas", "qc-wear", "qc-ship", "qc-stops", "qc-piggy"].forEach((id) => {
+    const el = $("#" + id);
+    if (el) el.addEventListener("input", paintCalc);
+    if (el) el.addEventListener("change", paintCalc);
+  });
+
+  $("#export").onclick = () => download(`quartermaster_${day()}.json`, S.dump());
+  $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); notify(); } catch (err) { toast(err.message); } };
+
+  window.QUARTERMASTER = {
+    onChange(fn) { listeners.add(fn); },
+    selectCorridor(id) { activeCorridorFilter = activeCorridorFilter === id ? "all" : id; paint(); notify(); },
+    data() {
+      const stops = S.list("stops").filter((s) => s && !s.done);
+      const stock = S.list("stock");
+      const deficits = C.parDeficits(stock);
+      const mpg = garageMpg();
+      const nodes = C.CORRIDORS.map((c) => {
+        const n = stops.filter((s) => s.corridor === c.id).length;
+        const ev = C.evaluateRun({ corridorId: c.id, mpg, stopCount: Math.max(1, n) });
+        return { id: c.id, name: c.name.split("(")[0].trim(), miles: c.roundTripMiles, elevDrop: c.elevDropFt, count: n, savings: ev.bundleSavings, active: activeCorridorFilter === c.id };
+      });
+      return { openCount: stops.length, deficitCount: deficits.length, mpg, nodes, filter: activeCorridorFilter };
+    },
+  };
+
+  tabs(app, () => paint());
+  paint();
+})();

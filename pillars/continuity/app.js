@@ -436,4 +436,45 @@
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); emitStore(); } catch (e) { toast(e.message); } };
 
   paint();
+
+  /* 5-Minute Idle Dead-Man RAM Zeroizer & Printable Non-Secret ICE Red-Binder Cover Sheet */
+  (function mountContinuityGuard() {
+    const host = $("#app");
+    let idleTimer = 0;
+    function scrubPlaintextRam() {
+      document.querySelectorAll("textarea, input[type='password']").forEach((el) => {
+        if (el.id && /plain|secret|pass/i.test(el.id) && el.value) {
+          el.value = "";
+          toast("Continuity auto-locked: cleared decrypted RAM fields after inactivity.");
+        }
+      });
+    }
+    function armIdleZeroizer() {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(scrubPlaintextRam, 5 * 60 * 1000);
+    }
+    ["pointerdown", "keydown", "input"].forEach((ev) => document.addEventListener(ev, armIdleZeroizer, { passive: true }));
+    document.addEventListener("visibilitychange", () => { if (document.hidden) scrubPlaintextRam(); });
+    armIdleZeroizer();
+
+    if (!host || typeof host.appendChild !== "function" || $("#co-ice-v2")) return;
+    const sec = h("section.glass", { id: "co-ice-v2", style: "margin-top:14px" });
+    sec.innerHTML = `<h2>Printable Non-Secret Red-Binder Cover Sheet (ICE)</h2>
+      <p class="stat-s">Generates a clean, zero-secret physical cover page listing only your binder section locators and statutory instructions — never passphrases or account numbers.</p>
+      <button type="button" class="btn quiet small" id="co-ice-dl">Download Red-Binder ICE Cover Sheet (.txt)</button>`;
+    host.appendChild(sec);
+    sec.querySelector("#co-ice-dl").onclick = () => {
+      const rows = S.list("sections");
+      const txt = [
+        `SOVEREIGN EMERGENCY BINDER — NON-SECRET LOCATOR COVER SHEET (${day()})`,
+        "IMPORTANT: Zero passphrases or account numbers appear on this page.",
+        "Encrypted vault payload resides locally in Continuity (AES-256-GCM, PBKDF2-SHA256 250k iter).",
+        "",
+        "PHYSICAL & DIGITAL BINDER SECTIONS:",
+        ...rows.map((s, i) => `${i + 1}. [${String(s.status || "pending").toUpperCase()}] ${s.name} — Locator: ${s.locator || "Not recorded"}`)
+      ].join("\n");
+      download(`red_binder_cover_${day()}.txt`, txt);
+      toast("Downloaded non-secret ICE cover sheet");
+    };
+  })();
 })();

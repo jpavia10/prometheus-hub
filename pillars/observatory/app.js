@@ -289,4 +289,50 @@
   $("#export").onclick = () => download(`observatory_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
   paint();
+
+  /* Superforecasting Prediction Calibration & Brier Score Ledger */
+  (function mountObservatoryBrier() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#ob-brier-v2")) return;
+    const KEY = "prometheus.observatory.predictionsV1";
+    const rd = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (_) { return []; } };
+    const wr = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (_) {} };
+    const sec = h("section.glass", { id: "ob-brier-v2", style: "margin-top:14px" });
+    host.appendChild(sec);
+    function render() {
+      const list = rd();
+      const res = list.filter((p) => p.outcome === 0 || p.outcome === 1);
+      let brierTxt = "Unscored (resolve >=1 forecast)";
+      if (res.length) {
+        const b = res.reduce((s, p) => s + Math.pow((p.prob / 100) - p.outcome, 2), 0) / res.length;
+        brierTxt = `${b.toFixed(3)} (${b <= 0.15 ? "Calibrated" : b <= 0.25 ? "Better than coin-flip" : "Overconfident"} · ${res.length} resolved)`;
+      }
+      sec.innerHTML = `<div class="row-actions" style="justify-content:space-between;align-items:center">
+          <h2 style="margin:0">Forecast Calibration &amp; Brier Score Ledger</h2>
+          <span class="pill">${brierTxt}</span>
+        </div>
+        <p class="stat-s" style="margin:6px 0 10px">Log explicit probability forecasts (0–100 pct) on technology, policy, or macro questions; resolve Yes/No to measure Brier calibration (0.000 = ideal, 0.250 = random).</p>
+        <form class="form" id="ob-pred-form">
+          <label class="f wide">Forecast Claim<input name="claim" required maxlength="140" placeholder="e.g. Solid-state EV pack ships under 120 USD/kWh by Q4 2027"></label>
+          <label class="f">Confidence (pct)<input name="prob" type="number" min="1" max="99" value="65"></label>
+          <label class="f">Resolve By<input name="due" type="date"></label>
+          <button class="btn quiet small" type="submit">Log Forecast</button>
+        </form>
+        <div style="margin-top:10px;display:grid;gap:6px">${list.map((p, idx) =>
+          `<div class="kv"><span><b>${p.prob}%</b> · ${p.claim}${p.due ? ` <span class="stat-s">(by ${p.due})</span>` : ""}</span>
+            <span class="row-actions">${p.outcome == null
+              ? `<button type="button" class="btn quiet small" data-res="${idx}:1">Happened</button><button type="button" class="btn quiet small" data-res="${idx}:0">Did Not</button>`
+              : `<span class="pill">${p.outcome ? "YES (1)" : "NO (0)"}</span>`}</span></div>`
+        ).join("")}</div>`;
+      sec.querySelector("#ob-pred-form").onsubmit = (e) => {
+        e.preventDefault(); const f = e.target;
+        const next = rd(); next.unshift({ claim: f.claim.value.trim(), prob: Math.max(1, Math.min(99, +f.prob.value || 50)), due: f.due.value || "", outcome: null, at: day() });
+        wr(next); render(); toast("Forecast logged");
+      };
+      sec.querySelectorAll("[data-res]").forEach((b) => {
+        b.onclick = () => { const [i, o] = b.dataset.res.split(":").map(Number); const next = rd(); if (next[i]) { next[i].outcome = o; wr(next); render(); } };
+      });
+    }
+    render();
+  })();
 })();

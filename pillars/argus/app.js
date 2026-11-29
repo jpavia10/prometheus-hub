@@ -374,7 +374,9 @@
 
   $("#c-batch-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
-    S.add("batches", { date: f.date.value, pairs: +f.pairs.value || 0, note: f.note.value.trim() });
+    const pairs = +f.pairs.value || 0;
+    S.add("batches", { date: f.date.value, pairs, note: f.note.value.trim() });
+    if (window.PB && PB.events) PB.events.publish({ type: "argus.photo.cleaned", pillar: "argus", count: pairs || 1, title: f.note.value.trim() || `${pairs} pairs` });
     f.reset(); toast("Batch logged"); paintBatches();
   });
 
@@ -383,6 +385,44 @@
 
   $("#c-batch-form").date.value = day();
   paintCorpus();
+
+  /* Offline Clean-WebP EXIF & GPS Scrubber */
+  (function mountExifScrubber() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#ar-scrub-v2")) return;
+    const sec = h("section.glass", { id: "ar-scrub-v2", style: "margin-top:14px" });
+    sec.innerHTML = `<h2>Offline Clean-WebP EXIF &amp; GPS Scrubber</h2>
+      <p class="stat-s">Drop or select photos before listing on Agora or sharing publicly: re-encodes via local HTML5 Canvas to strip embedded GPS coordinates and camera EXIF serials without uploading a byte.</p>
+      <div class="row-actions" style="gap:8px;align-items:center;margin-top:8px">
+        <input type="file" id="ar-scrub-in" accept="image/*" multiple>
+        <span class="stat-s" id="ar-scrub-msg">Ready — 100% browser-local</span>
+      </div>`;
+    host.appendChild(sec);
+    sec.querySelector("#ar-scrub-in").onchange = async (e) => {
+      const files = [...(e.target.files || [])];
+      if (!files.length) return;
+      let done = 0;
+      for (const f of files) {
+        const bmp = await createImageBitmap(f);
+        const cv = document.createElement("canvas");
+        cv.width = bmp.width; cv.height = bmp.height;
+        cv.getContext("2d").drawImage(bmp, 0, 0);
+        const blob = await new Promise((r) => cv.toBlob(r, "image/webp", 0.88));
+        if (blob) {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = f.name.replace(/\.[^.]+$/, "") + "_clean.webp";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+          done++;
+        }
+      }
+      sec.querySelector("#ar-scrub-msg").textContent = `Scrubbed & downloaded ${done} clean WebP file(s) (GPS/EXIF stripped).`;
+      if (window.PB && PB.events) PB.events.publish({ type: "argus.photo.cleaned", pillar: "argus", title: `Scrubbed EXIF on ${done} photo(s)` });
+      toast(`Scrubbed EXIF from ${done} photo(s)`);
+    };
+  })();
+
   tabs(app, () => requestAnimationFrame(render));
   allLocal().then((r) => { local = r; syncIdbMirror(local); render(); });
   fetch(TITAN + "data/index.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => {

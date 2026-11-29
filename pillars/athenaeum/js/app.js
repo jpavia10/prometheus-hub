@@ -254,8 +254,14 @@ function paintIndex() {
       out.push(card(i)); }
     return out; };
   const list = h("div.ath-list", null, ...rows()), arch = all.length - live.length;
+  const resurfaceChip = h("button.ath-chip", {
+    type: "button",
+    title: "Surface a dormant idea older than 60 days (or press R)",
+    onclick: () => resurfaceDormantGem(),
+  }, "Resurface gem");
   fill(pageIndex, h("div.ath-pagehead", null, h("h2", null, st.archived ? "Archived" : "Every idea"), folio, q,
     h("div.ath-sorts", { role: "group", "aria-label": "Order" }, ...sorts.map(([id, n]) => h("button.ath-chip" + (st.sort === id ? ".on" : ""), { type: "button", "aria-pressed": String(st.sort === id), onclick: () => { st.sort = id; paintIndex(); } }, n)),
+      resurfaceChip,
       arch || st.archived ? h("button.ath-chip" + (st.archived ? ".on" : ""), { type: "button", "aria-pressed": String(st.archived), onclick: () => { st.archived = !st.archived; paintIndex(); } }, `Archived ${arch}`) : null)), list);
 }
 
@@ -333,10 +339,24 @@ function route(force) {
 }
 window.addEventListener("popstate", () => { st.pushed = !!(history.state && history.state.ath); route(); }); window.addEventListener("hashchange", () => route());
 window.addEventListener("resize", () => { if (!sheetEl.hidden) snap(st.snap); });
+function resurfaceDormantGem() {
+  if (!live.length) return toast("No ideas yet to resurface.");
+  const cutoff = Date.now() - 60 * 864e5;
+  const old = live.filter((i) => {
+    const t = new Date(String(i.created || "").slice(0, 10) + "T12:00:00").getTime();
+    return Number.isFinite(t) && t <= cutoff;
+  });
+  const pool = old.length ? old : live;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  toast(`Resurfaced dormant gem: ${pick.title}`);
+  go("idea/" + encodeURIComponent(pick.id), !!st.sel);
+}
+
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") { if (!finder.hidden) return closeFind(); if (st.sel) return closeRecord(); }
   if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "") || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key; if (k === "/") { e.preventDefault(); openFind(""); } else if (k === "n" || k === "N") { e.preventDefault(); go("new", !!st.sel); }
+  else if (k === "r" || k === "R") { e.preventDefault(); resurfaceDormantGem(); }
   else if (st.mode === "sky" || st.mode === "chronicle") { if (k === "ArrowLeft") sky.nudge(-.18, 0); else if (k === "ArrowRight") sky.nudge(.18, 0); else if (k === "ArrowUp") sky.nudge(0, .12); else if (k === "ArrowDown") sky.nudge(0, -.12); else if (k === "+" || k === "=") sky.nudge(0, 0, .85); else if (k === "-" || k === "_") sky.nudge(0, 0, 1.18); else return; e.preventDefault(); hint.classList.add("gone"); }
 });
 

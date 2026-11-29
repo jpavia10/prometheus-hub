@@ -30,18 +30,18 @@ function makeSandboxCopy() {
   return dir;
 }
 
-test("canonical registry passes validation across all 29 destinations and 27 manifests", () => {
+test("canonical registry passes validation across all 30 destinations and 28 manifests", () => {
   const res = validateRegistry({ rootDir: ROOT });
   assert.equal(res.ok, true, res.errors.join("\n"));
   assert.equal(res.errors.length, 0);
   assert.deepEqual(res.stats, {
-    totalRegistryEntries: 31,
-    activeDestinations: 29,
-    localPillars: 27,
+    totalRegistryEntries: 32,
+    activeDestinations: 30,
+    localPillars: 28,
     externalPillars: 2,
-    manifests: 27,
-    completeManifests: 27,
-    capabilities: 28,
+    manifests: 28,
+    completeManifests: 28,
+    capabilities: 29,
   });
 });
 
@@ -96,7 +96,7 @@ test("registry validator requires records, commands, and events on every local m
     assert.ok(res.errors.some((e) => e.includes("records must be an array")));
     assert.ok(res.errors.some((e) => e.includes("events must be an array")));
     assert.ok(res.errors.some((e) => e.includes("commands must declare")));
-    assert.ok(res.stats.completeManifests < 27);
+    assert.ok(res.stats.completeManifests < 28);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

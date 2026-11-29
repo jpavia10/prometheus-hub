@@ -263,4 +263,31 @@
   $("#export").onclick = () => download(`records_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
   paint();
+
+  /* International Passport 6/9-Month Validity Buffer & Shred-Eligible Batcher */
+  (function mountRecordsPassportGuard() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#r-pass-v2")) return;
+    const sec = h("section.glass", { id: "r-pass-v2", style: "margin-top:14px" });
+    host.appendChild(sec);
+    function upd() {
+      const docs = S.list("docs");
+      const pass = docs.filter((d) => /passport/i.test(String(d.title || "") + " " + String(d.category || "")) && d.expires);
+      const t0 = new Date(day() + "T12:00:00").getTime();
+      const rows = pass.map((p) => {
+        const left = Math.round((new Date(p.expires + "T12:00:00").getTime() - t0) / 864e5);
+        const safe180 = new Date(new Date(p.expires + "T12:00:00").getTime() - 180 * 864e5).toISOString().slice(0, 10);
+        const cls = left < 180 ? "pill over" : (left < 270 ? "pill soon" : "pill");
+        const st = left < 180 ? "6-MO BOARDING CUTOFF PASSED" : (left < 270 ? "RENEW SOON (<9 MO)" : "INTERNATIONAL CLEAR");
+        return `<div class="kv"><span><b>${p.title}</b> · expires ${p.expires}<br><span class="stat-s">Safe 6-month Schengen/Asia boarding until ${safe180}</span></span><span class="${cls}">${st}</span></div>`;
+      });
+      const shred = docs.filter((d) => d.shredAfter && d.shredAfter <= day());
+      sec.innerHTML = `<h2>Passport 6-Month International Boarding Buffer &amp; Shred Queue</h2>
+        <p class="stat-s">Airlines enforce a 180-day validity rule on international passports well before printed expiration; expired retention rows appear in the shred batch below.</p>
+        ${rows.join("") || '<p class="stat-s">Add a document titled "Passport" with an expiration date above to track its 180-day international boarding cutoff automatically.</p>'}
+        <div class="kv" style="margin-top:6px"><span>Shred-eligible expired retention records</span><b>${shred.length}</b></div>`;
+    }
+    upd();
+    window.addEventListener("pk:store", upd);
+  })();
 })();

@@ -692,4 +692,41 @@
   paintDataset();
   atlasReady = true;
   paint();
+
+  /* Mountain Departure Lockup & Return Thaw Checklist */
+  (function mountOdysseyLockup() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#o-lockup-v2")) return;
+    const KEY = "prometheus.odyssey.lockupV1";
+    const ITEMS = [
+      ["water", "Departure: Shut off main interior water valve (leave crawlspace pipe heat-tape circuit ON)"],
+      ["thermostat", "Departure: Set HVAC freeze-guard hold (52–55°F) & latch all deck/storm doors"],
+      ["pets", "Departure: Confirm Wolfgang boarding/harness & 4× cat Petlibro D-cell backups + water fountains"],
+      ["power", "Departure: Unplug non-essential studio/bench loads; verify Starlink/camera UPS"],
+      ["mail", "Departure: Place USPS Hold Mail or alert neighbor for parcel box"],
+      ["thaw", "Welcome Back: Open main water valve slowly, bleed highest faucet air, check crawlspace for frost drips"]
+    ];
+    const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (_) { return {}; } };
+    const write = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (_) {} };
+    const box = h("section.glass", { id: "o-lockup-v2", style: "margin-top:14px" });
+    host.appendChild(box);
+    function render() {
+      const st = read();
+      const done = ITEMS.filter(([k]) => !!st[k]).length;
+      box.innerHTML = `<div class="row-actions" style="justify-content:space-between;align-items:center">
+          <h2 style="margin:0">Mountain House Departure Lockup &amp; Return Thaw</h2>
+          <span class="pill">${done} / ${ITEMS.length} checked</span>
+        </div>
+        <p class="stat-s" style="margin:6px 0 10px">Pre-trip freeze, water, pet, and return checklist for leaving 4,632 ft elevation unattended.</p>
+        <div style="display:grid;gap:6px">${ITEMS.map(([k, label]) =>
+          `<label class="check"><input type="checkbox" data-lk="${k}" ${st[k] ? "checked" : ""}> ${esc(label)}</label>`
+        ).join("")}</div>
+        <div style="margin-top:8px"><button type="button" class="btn quiet small" id="o-lockup-reset">Reset for next trip</button></div>`;
+      box.querySelectorAll("[data-lk]").forEach((cb) => {
+        cb.onchange = () => { const cur = read(); cur[cb.dataset.lk] = cb.checked; write(cur); render(); };
+      });
+      box.querySelector("#o-lockup-reset").onclick = () => { write({}); render(); toast("Reset house lockup checklist"); };
+    }
+    render();
+  })();
 })();

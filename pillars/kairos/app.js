@@ -122,11 +122,21 @@
   const addDays = (ds, n) => { const d = new Date(ds + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
   /* Display only: whole days from a to b, noon-anchored like the engine's own date math. Never feeds a deadline decision. */
   const diffDays = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
+  const readCrossList = (fullKey) => {
+    try { const v = JSON.parse(localStorage.getItem(fullKey) || "[]"); return Array.isArray(v) ? v : []; } catch (_) { return []; }
+  };
   const allDeadlines = () => {
     const t = day();
     const bus = (window.PB ? PB.deadlines.list() : []).filter((b) => !b.done && b.source !== "kairos-fixed" && !(b.source === "kairos" && b.date < t));
+    const haveRefs = new Set(bus.map((b) => `${b.source}:${b.ref || b.title}`));
+    const trips = readCrossList("prometheus.odyssey.trips")
+      .filter((tr) => tr && tr.start && tr.start >= t && !haveRefs.has(`odyssey:${tr.id}`) && !haveRefs.has(`odyssey:${tr.name}`))
+      .map((tr) => ({ id: "od_" + tr.id, title: `Trip: ${tr.name || tr.dest || "Odyssey"}`, date: tr.start, source: "odyssey", kind: "trip", fixed: true }));
+    const kinItems = readCrossList("prometheus.kin.items")
+      .filter((it) => it && !it.done && it.due && it.due >= t && !haveRefs.has(`kin:${it.id}`))
+      .map((it) => ({ id: "kn_" + it.id, title: `Kin: ${it.title || it.text || "Family item"}`, date: it.due, source: "kin", kind: "family", fixed: true }));
     const fixed = fixedRows().filter((f) => f.date >= t).map((f) => ({ id: "fx_" + f.date, title: f.name, date: f.date, source: "kairos-fixed", kind: f.kind, fixed: true, penalty: f.penalty, url: f.url, agency: f.agency, repeats: f.repeats, ref: f.ref }));
-    return [...bus, ...fixed].sort((a, b) => a.date.localeCompare(b.date));
+    return [...bus, ...trips, ...kinItems, ...fixed].sort((a, b) => a.date.localeCompare(b.date));
   };
 
   function parseNL(raw) {
@@ -275,14 +285,20 @@
     e.preventDefault(); const raw = $("#k-nl").value.trim(); if (!raw) return;
     const p = parseNL(raw);
     const ev = S.add("events", { title: p.title, date: p.date, time: p.time, pillar: p.kind });
-    if (window.PB) PB.deadlines.publish({ title: p.title, date: p.date, time: p.time || null, source: "kairos", kind: p.kind, ref: ev.id });
+    if (window.PB) {
+      PB.deadlines.publish({ title: p.title, date: p.date, time: p.time || null, source: "kairos", kind: p.kind, ref: ev.id });
+      if (PB.events) PB.events.publish({ type: "time.event", pillar: "kairos", ref: ev.id, title: `${p.title} (${p.date})` });
+    }
     $("#k-nl").value = ""; toast(`Scheduled: ${p.title} on ${p.date}`); paint();
   });
 
   $("#k-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
     const ev = S.add("events", { title: f.title.value.trim(), date: f.date.value, time: f.time.value || "", pillar: f.pillar.value.trim() });
-    if (window.PB) PB.deadlines.publish({ title: ev.title, date: ev.date, time: ev.time || null, source: "kairos", kind: "event", ref: ev.id });
+    if (window.PB) {
+      PB.deadlines.publish({ title: ev.title, date: ev.date, time: ev.time || null, source: "kairos", kind: "event", ref: ev.id });
+      if (PB.events) PB.events.publish({ type: "time.event", pillar: "kairos", ref: ev.id, title: `${ev.title} (${ev.date})` });
+    }
     f.reset(); toast("Added to calendar"); paint();
   });
 

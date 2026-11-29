@@ -855,4 +855,80 @@
   syncVoicingButtons();
   renderProgRibbon();
   presentVoicing(M.invertChord(currentChord, activeInv), false);
+
+  /* WebMIDI Hardware Input (Yamaha P-145BT USB/BLE MIDI) + Audible 3-2 Bossa Clave & +4 BPM Step-Up Ladder */
+  (function mountPianoMidiAndClave() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#p-midi-v2")) return;
+    const sec = h("section.glass", { id: "p-midi-v2", style: "margin-top:14px" });
+    sec.innerHTML = `<h2>Yamaha P-145BT WebMIDI Bridge &amp; 3-2 Bossa Clave Trainer</h2>
+      <p class="stat-s">Connect a USB or Bluetooth MIDI keyboard to inspect live incoming MIDI notes, or run the authentic 16-step 3-2 Bossa/Son Clave woodblock pulse with +4 BPM step-up rungs.</p>
+      <div class="row-actions" style="gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
+        <button type="button" class="btn quiet small" id="pm-connect">Connect WebMIDI Keyboard</button>
+        <button type="button" class="btn quiet small" id="pm-clave">Start 3-2 Bossa Clave</button>
+        <label class="stat-s">BPM <input type="number" id="pm-bpm" min="44" max="200" step="2" value="84" style="width:64px"></label>
+        <button type="button" class="btn quiet small" id="pm-step">+4 BPM Step-Up</button>
+        <span class="pill" id="pm-status">MIDI standby</span>
+      </div>`;
+    host.appendChild(sec);
+
+    let claveTimer = 0, stepIdx = 0, ac = null;
+    const CLAVE = [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0];
+    function woodblock(accent) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!ac) ac = new AC();
+      if (ac.state === "suspended") ac.resume();
+      const t = ac.currentTime + 0.005, o = ac.createOscillator(), g = ac.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(accent ? 980 : 760, t);
+      o.frequency.exponentialRampToValueAtTime(420, t + 0.055);
+      g.gain.setValueAtTime(accent ? 0.14 : 0.09, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.065);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t); o.stop(t + 0.075);
+    }
+    function restartClave() {
+      clearInterval(claveTimer);
+      const bpm = Math.max(44, Math.min(200, +sec.querySelector("#pm-bpm").value || 84));
+      const sixteenthMs = Math.round((60000 / bpm) / 4);
+      claveTimer = setInterval(() => {
+        if (document.hidden) return;
+        if (CLAVE[stepIdx % 16]) woodblock(stepIdx % 16 === 0);
+        stepIdx = (stepIdx + 1) % 16;
+      }, sixteenthMs);
+    }
+    sec.querySelector("#pm-clave").onclick = (e) => {
+      if (claveTimer) { clearInterval(claveTimer); claveTimer = 0; e.target.textContent = "Start 3-2 Bossa Clave"; }
+      else { stepIdx = 0; restartClave(); e.target.textContent = "Stop Clave"; }
+    };
+    sec.querySelector("#pm-step").onclick = () => {
+      const inp = sec.querySelector("#pm-bpm");
+      inp.value = Math.min(200, (+inp.value || 84) + 4);
+      if (claveTimer) restartClave();
+      toast(`Stepped tempo up to ${inp.value} BPM`);
+    };
+    sec.querySelector("#pm-bpm").onchange = () => { if (claveTimer) restartClave(); };
+    sec.querySelector("#pm-connect").onclick = async () => {
+      const stEl = sec.querySelector("#pm-status");
+      if (!navigator.requestMIDIAccess) { stEl.textContent = "WebMIDI unsupported in this browser"; return; }
+      try {
+        const midi = await navigator.requestMIDIAccess();
+        const names = [];
+        for (const inp of midi.inputs.values()) {
+          names.push(inp.name || "MIDI Input");
+          inp.onmidimessage = (msg) => {
+            const [cmd, note, vel] = msg.data || [];
+            if ((cmd & 0xf0) === 0x90 && vel > 0) {
+              const NM = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+              stEl.textContent = `Note ${NM[note % 12]}${Math.floor(note / 12) - 1} (vel ${vel})`;
+            }
+          };
+        }
+        stEl.textContent = names.length ? `Connected: ${names.join(", ")}` : "MIDI ready (plug in P-145BT)";
+      } catch (_) {
+        stEl.textContent = "MIDI permission denied";
+      }
+    };
+  })();
 })();

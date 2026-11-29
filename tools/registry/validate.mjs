@@ -90,8 +90,8 @@ export function validateRegistry({ rootDir = DEFAULT_ROOT } = {}) {
   const localActive = active.filter((p) => p.hostingType === "local");
   const extActive = active.filter((p) => p.hostingType === "external");
 
-  if (active.length !== 29) errors.push(`Expected 29 active Hub destinations in pillars.json, found ${active.length}`);
-  if (localActive.length !== 27) errors.push(`Expected 27 active local pillars in pillars.json, found ${localActive.length}`);
+  if (active.length !== 30) errors.push(`Expected 30 active Hub destinations in pillars.json, found ${active.length}`);
+  if (localActive.length !== 28) errors.push(`Expected 28 active local pillars in pillars.json, found ${localActive.length}`);
   if (extActive.length !== 2) errors.push(`Expected 2 active external pillars in pillars.json, found ${extActive.length}`);
 
   for (const extId of ["titan", "midas"]) {
@@ -101,7 +101,7 @@ export function validateRegistry({ rootDir = DEFAULT_ROOT } = {}) {
 
   const deckPillars = parseDeckPillars(readText("deck/pillars.js"));
   const deckById = new Map(deckPillars.map((d) => [d.id, d]));
-  if (deckPillars.length !== 29) errors.push(`deck/pillars.js: expected 29 PILLARS, found ${deckPillars.length}`);
+  if (deckPillars.length !== 30) errors.push(`deck/pillars.js: expected 30 PILLARS, found ${deckPillars.length}`);
   if (deckById.has("fleet")) errors.push("deck/pillars.js: paused pillar 'fleet' must NOT appear in PILLARS");
 
   for (const d of deckPillars) {
@@ -176,6 +176,24 @@ export function validateRegistry({ rootDir = DEFAULT_ROOT } = {}) {
           const eventTypes = new Set(man.events.map((ev) => ev && ev.type));
           for (const p of man.publishes || []) {
             if (!eventTypes.has(p)) note(`${r.manifestPath}: publishes '${p}' is not declared in events`);
+          }
+          const collectJs = (dir) => {
+            const out = [];
+            if (!fs.existsSync(dir)) return out;
+            for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+              const fp = path.join(dir, ent.name);
+              if (ent.isDirectory()) out.push(...collectJs(fp));
+              else if (ent.name.endsWith(".js") && ent.name !== "stage.js") out.push(fs.readFileSync(fp, "utf8"));
+            }
+            return out;
+          };
+          const appJsList = collectJs(path.join(rootDir, dirRel));
+          if (appJsList.length > 0 && exists(`${dirRel}/app.js`)) {
+            const joinedJs = appJsList.join("\n");
+            for (const p of man.publishes || []) {
+              if (p.startsWith("deadline:") || p.startsWith("money:")) continue;
+              if (!joinedJs.includes(p)) note(`${r.manifestPath}: custom event '${p}' is never published in '${dirRel}/*.js'`);
+            }
           }
         }
         for (const s of man.search || []) {

@@ -200,4 +200,33 @@
   $("#export").onclick = () => download(`foundry_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
   paint();
+
+  /* Stage-Gate Exit Checklist & Bench Postmortem Failure Log */
+  (function mountFoundryGates() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#y-gates-v2")) return;
+    const LOG_KEY = "prometheus.foundry.postmortemsV1";
+    const rd = () => { try { return JSON.parse(localStorage.getItem(LOG_KEY) || "[]") || []; } catch (_) { return []; } };
+    const wr = (v) => { try { localStorage.setItem(LOG_KEY, JSON.stringify(v)); } catch (_) {} };
+    const sec = h("section.glass", { id: "y-gates-v2", style: "margin-top:14px" });
+    host.appendChild(sec);
+    function render() {
+      const list = rd();
+      sec.innerHTML = `<h2>Stage-Gate Exit Criteria &amp; Bench Failure Log</h2>
+        <p class="stat-s">Before promoting a build from Prototype → Shipped, verify zero console errors, offline resilience, and mobile fit; record dead-end experiments below so lessons persist.</p>
+        <form class="form" id="yf-pm-form" style="margin-top:8px">
+          <label class="f">Build / Experiment<input name="build" required maxlength="80" placeholder="e.g. Sensor enclosure v1"></label>
+          <label class="f wide">What failed &amp; lesson kept<input name="lesson" required maxlength="180" placeholder="e.g. PLA warped in sun -> switch to ASA/PETG"></label>
+          <button class="btn quiet small" type="submit">Log Lesson</button>
+        </form>
+        <div style="margin-top:8px;display:grid;gap:6px">${list.map((r, i) => `<div class="kv"><span><b>${r.build}</b> — <span class="stat-s">${r.lesson}</span></span><button type="button" class="btn quiet small" data-pdel="${i}">×</button></div>`).join("")}</div>`;
+      sec.querySelector("#yf-pm-form").onsubmit = (e) => {
+        e.preventDefault(); const f = e.target, n = rd();
+        n.unshift({ build: f.build.value.trim(), lesson: f.lesson.value.trim(), at: day() });
+        wr(n); render(); toast("Bench lesson recorded");
+      };
+      sec.querySelectorAll("[data-pdel]").forEach((b) => { b.onclick = () => { const n = rd(); n.splice(+b.dataset.pdel, 1); wr(n); render(); }; });
+    }
+    render();
+  })();
 })();

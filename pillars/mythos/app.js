@@ -260,8 +260,9 @@
   $("#my-eform").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target;
-    S.add("entries", { kind: f.kind.value, title: f.title.value.trim(), tag: f.tag.value.trim(), body: f.body.value.trim(), updated: day() });
-    if (window.PB && PB.events) PB.events.publish({ type: "mythos.entry", pillar: "mythos", title: f.title.value.trim() });
+    const title = f.title.value.trim();
+    S.add("entries", { kind: f.kind.value, title, tag: f.tag.value.trim(), body: f.body.value.trim(), updated: day() });
+    if (window.PB && PB.events) PB.events.publish({ type: "mythos.updated", pillar: "mythos", title });
     f.reset();
     toast("Entry committed");
     paint();
@@ -271,7 +272,9 @@
   $("#my-bform").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target;
-    S.add("beats", { arc: +f.arc.value || 0, title: f.title.value.trim(), summary: f.summary.value.trim() });
+    const title = f.title.value.trim();
+    S.add("beats", { arc: +f.arc.value || 0, title, summary: f.summary.value.trim() });
+    if (window.PB && PB.events) PB.events.publish({ type: "mythos.updated", pillar: "mythos", title: "Beat: " + title });
     f.reset();
     toast("Beat added");
     paint();
@@ -281,7 +284,9 @@
   $("#my-mform").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target;
-    S.add("motifs", { key: f.key.value.trim(), note: f.note.value.trim() });
+    const key = f.key.value.trim();
+    S.add("motifs", { key, note: f.note.value.trim() });
+    if (window.PB && PB.events) PB.events.publish({ type: "mythos.updated", pillar: "mythos", title: "Motif: " + key });
     f.reset();
     toast("Motif saved");
     paint();
@@ -292,4 +297,73 @@
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); emitStore(); } catch (e) { toast(e.message); } };
 
   paint();
+
+  /* [[Canon Wiki]] Backlink Index + 6-String Guitar Fretboard & Plucked Audio Preview + Zenith Mode */
+  (function mountMythosStudio() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#my-studio-v2")) return;
+    const SHAPES = {
+      Cmaj7: [-1, 3, 2, 0, 0, 0], Am7: [-1, 0, 2, 0, 1, 0], Dm7: [-1, -1, 0, 2, 1, 1],
+      G7: [3, 2, 0, 0, 0, 1], Em7: [0, 2, 2, 0, 3, 0], Fmaj7: [1, 3, 3, 2, 1, 0]
+    };
+    const OPEN_MIDI = [40, 45, 50, 55, 59, 64];
+    let ac = null, zenith = false;
+    const sec = h("section.glass", { id: "my-studio-v2", style: "margin-top:14px" });
+    host.appendChild(sec);
+
+    function strum(chordName) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!ac) ac = new AC();
+      if (ac.state === "suspended") ac.resume();
+      const shape = SHAPES[chordName] || SHAPES.Cmaj7;
+      let delay = 0;
+      shape.forEach((f, idx) => {
+        if (f < 0) return;
+        const freq = 440 * Math.pow(2, (OPEN_MIDI[idx] + f - 69) / 12);
+        const t = ac.currentTime + 0.01 + delay;
+        const o = ac.createOscillator(), flt = ac.createBiquadFilter(), g = ac.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(freq, t);
+        flt.type = "lowpass"; flt.frequency.setValueAtTime(2200, t); flt.frequency.exponentialRampToValueAtTime(420, t + 1.4);
+        g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+        o.connect(flt); flt.connect(g); g.connect(ac.destination);
+        o.start(t); o.stop(t + 1.65);
+        delay += 0.035;
+      });
+    }
+
+    function renderStudio() {
+      const all = [...S.list("scenes"), ...S.list("chars"), ...S.list("motifs")];
+      const backlinks = {};
+      const re = /\[\[([^\]]+)\]\]/g;
+      all.forEach((e) => {
+        const body = String(e.text || e.note || e.role || "");
+        const src = String(e.title || e.name || e.key || "Entry");
+        let m;
+        while ((m = re.exec(body)) !== null) {
+          const k = m[1].trim();
+          if (k) { backlinks[k] = backlinks[k] || []; if (!backlinks[k].includes(src)) backlinks[k].push(src); }
+        }
+      });
+      const bkEntries = Object.entries(backlinks);
+      sec.innerHTML = `<div class="row-actions" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <h2 style="margin:0">6-String Songwriter Fretboard &amp; [[Canon Wiki]] Backlinks</h2>
+          <button type="button" class="btn quiet small" id="my-zenith">${zenith ? "Exit Zenith Room" : "Zenith Focus Mode"}</button>
+        </div>
+        <p class="stat-s" style="margin:6px 0 10px">Audition warm acoustic voicings for lyric/motif sketches, and link characters or places anywhere with <code>[[Name]]</code> brackets.</p>
+        <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">
+          ${Object.entries(SHAPES).map(([ch, fr]) => `<button type="button" class="btn quiet small" data-strum="${ch}">♪ ${ch} (${fr.map((x) => x < 0 ? "x" : x).join("")})</button>`).join("")}
+        </div>
+        <div class="stat-s">${bkEntries.length ? bkEntries.map(([k, srcs]) => `<div class="kv"><span><b>[[${k}]]</b></span><span>Referenced in: ${srcs.join(", ")}</span></div>`).join("") : "No [[Wiki Links]] yet — wrap any name in [[double brackets]] inside a scene or motif note to auto-build canon backlinks."}</div>`;
+      sec.querySelectorAll("[data-strum]").forEach((b) => { b.onclick = () => strum(b.dataset.strum); });
+      sec.querySelector("#my-zenith").onclick = () => {
+        zenith = !zenith;
+        const stg = document.querySelector(".pk-stage");
+        if (stg) stg.style.display = zenith ? "none" : "";
+        renderStudio();
+      };
+    }
+    renderStudio();
+    window.addEventListener("pk:store", renderStudio);
+  })();
 })();

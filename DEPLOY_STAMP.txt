@@ -1,1 +1,1 @@
-deck d84 2026-11-25 Atlas and Aegis; re-deploy after the Pages API returned 500 on 4f9572a
+deck d131 2026-11-29 Carbon AAA Overhaul: Quartermaster (28th local pillar), 12-plate Living Town GLSL crossfade, Ecosystem Intelligence & Context Modes, storage quarantine, 174 Drive reference rows, PKAudio, and full 28-pillar v2 depth upgrades

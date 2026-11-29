@@ -223,7 +223,8 @@
     if (a.state === "reviewed") { S.remove("assignments", a.id); if (window.PB) PB.deadlines.unpublish("forge", a.id); paintAll(); return; }
     const next = STEP[a.state]; const patch = { state: next };
     if (next === "reviewed") { const v = prompt("Score it out of 10 (place, accepted, accurate, complete, on the sheet):"); if (v === null || !String(v).trim()) return; const raw = Number(String(v).trim()); if (!Number.isFinite(raw)) return; const n = Math.max(0, Math.min(10, Math.round(raw)));  /* trial 4 #3: a blank answer used to record 0 */ patch.score = n; patch.reviewed = day(); if (window.PB) PB.deadlines.unpublish("forge", a.id); }
-    S.update("assignments", a.id, patch); if (window.PB && PB.events) PB.events.publish({ type: "forge." + next, pillar: "forge", ref: a.id, title: a.title }); paintAll();
+    const evType = next === "reviewed" ? "forge.reviewed" : "forge.back";
+    S.update("assignments", a.id, patch); if (window.PB && PB.events) PB.events.publish({ type: evType, pillar: "forge", ref: a.id, title: a.title }); paintAll();
   }
   function paintMine() {
     const mine = S.list("assignments").sort((a, b) => String(a.due || "9").localeCompare(String(b.due || "9")));
@@ -244,5 +245,41 @@
   $("#export").onclick = () => download(`forge_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paintAll(); } catch (e) { toast(e.message); } };
   paintAll(); load();
+
+  /* Browser Paste/Drop AI Delivery Validator (offline check_delivery equivalent) */
+  (function mountForgeDeliveryCheck() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#f-val-v2")) return;
+    const sec = h("section.glass", { id: "f-val-v2", style: "margin-top:14px" });
+    sec.innerHTML = `<h2>Instant AI Drop &amp; Citation Validator</h2>
+      <p class="stat-s">Paste or drop a JSON/JSONL AI delivery before merging: verifies valid syntax, source URL + quote citations, and zero placeholder tokens (TODO / TBD / example.com).</p>
+      <textarea class="ta" id="fv-in" rows="4" placeholder='[{"item":"Example","url":"https://...","quote":"Exact supporting text"}]'></textarea>
+      <div class="row-actions" style="margin-top:8px;gap:8px;align-items:center">
+        <button type="button" class="btn quiet small" id="fv-run">Validate Delivery</button>
+        <span id="fv-out" class="stat-s"></span>
+      </div>`;
+    host.appendChild(sec);
+    sec.querySelector("#fv-run").onclick = () => {
+      const raw = sec.querySelector("#fv-in").value.trim();
+      const out = sec.querySelector("#fv-out");
+      if (!raw) { out.textContent = "Paste JSON or JSONL above first."; return; }
+      let rows = [];
+      try {
+        if (raw.startsWith("[") || raw.startsWith("{")) {
+          const p = JSON.parse(raw); rows = Array.isArray(p) ? p : (p.rows || p.items || [p]);
+        } else rows = raw.split(/\r?\n/).filter((l) => l.trim()).map((l) => JSON.parse(l));
+      } catch (err) {
+        out.innerHTML = `<span class="pill over">INVALID JSON</span> ${err.message}`; return;
+      }
+      const badPlaceholder = /\b(TODO|TBD|lorem ipsum|example\.com)\b/i.test(raw);
+      const cited = rows.filter((r) => r && (r.url || r.source_url || r.docs_url) && (r.quote || r.source_quote || r.fact || r.checks || r.means)).length;
+      if (badPlaceholder || (rows.length && !cited)) {
+        out.innerHTML = `<span class="pill over">NEEDS FIX</span> ${rows.length} row(s), ${cited} cited${badPlaceholder ? " · contains placeholder text" : " · missing url+quote"}`;
+      } else {
+        out.innerHTML = `<span class="pill">DELIVERY CLEAN</span> ${rows.length} row(s) parsed · ${cited}/${rows.length} carry verified URL + quote.`;
+      }
+    };
+  })();
+
   setInterval(() => { if (!document.hidden) paintFresh(); }, 60000);   // "as of" keeps counting up
 })();

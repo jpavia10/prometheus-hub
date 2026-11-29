@@ -954,6 +954,39 @@
    "private": true
   },
   {
+   "id": "quartermaster",
+   "name": "Quartermaster · Supply & Valley Runs",
+   "shortName": "Quartermaster",
+   "what": "Mountain supply logistics, par-level stock, shipping supplies, and valley-run vs delivery math.",
+   "repo": "",
+   "home": "pillars/quartermaster",
+   "route": "pillars/quartermaster/",
+   "live": "https://jpavia10.github.io/prometheus-hub/pillars/quartermaster/",
+   "category": "homestead",
+   "state": "live",
+   "look": "prometheus",
+   "hostingType": "local",
+   "dataOwner": "quartermaster",
+   "manifestPath": "pillars/quartermaster/pillar.json",
+   "visualIdentity": {
+    "hue": 162,
+    "icon": "crate",
+    "look": "prometheus"
+   },
+   "signatureComponent": "pillars/quartermaster/stage.js",
+   "searchEnabled": true,
+   "eventPublishingEnabled": true,
+   "protectionLevel": "private_local",
+   "dependencies": [
+    "hearth",
+    "bastion",
+    "selling",
+    "garage",
+    "odyssey"
+   ],
+   "private": true
+  },
+  {
    "id": "fleet",
    "name": "Fleet Command",
    "what": "Paused fleet dashboard. No AI reports to it.",
@@ -1261,6 +1294,17 @@
    "private": true,
    "dataOwner": "aegis",
    "added": "2026-11-25"
+  },
+  {
+   "id": "quartermaster",
+   "name": "Quartermaster · Supply & Valley Runs",
+   "kind": "capability",
+   "what": "Mountain supply logistics, par-level consumables, Agora shipping stock, and valley-run vs delivery break-even optimizer across Hearth, Bastion, Garage, and Odyssey.",
+   "route": "pillars/quartermaster/",
+   "state": "live",
+   "private": true,
+   "dataOwner": "quartermaster",
+   "added": "2026-11-29"
   }
  ],
  "external": [

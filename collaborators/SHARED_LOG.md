@@ -2,6 +2,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-11-29] Gemini Carbon: d131, AAA ecosystem overhaul, Quartermaster #28 & 12-plate Living Town
+- Added local pillar #28 (`pillars/quartermaster/`), 12-plate Living Town WebGL2 multi-condition crossfade (`deck/core/town-plates.js`, `deck/views/realm.js`), Ecosystem Intelligence (`deck/core/intel.js`), `PKAudio` (`kit/audio.js`), storage quarantine (`PK.store`), Cloak (`Ctrl+Shift+X`), and 174 Drive `_kept` reference rows (`lights`, `deck`, `evac`, `s24`).
+- Wired all 10 missing/misnamed `PB.events`, enabled `takesText` across 14 pillars, fixed `GUARD_OK`, `sw.js` 404s, `KIN-2` and `STAGE-1`, and shipped v2 depth upgrades across all 28 local pillars (`130/130` Node unit tests passing).
+
 ### [2026-11-28] Claude: Kin d129, your mother's memories
 - Mom: Sharon (Grandpa Charles's sister) has died; Della in Windsor (roses, cooking, her 3 o'clock highball and soaps); Aunt Betty's pink lipstick and pink bedroom, in Redford, where David grew up; the family's parties and reunions; Rick's mother is Kathy Seconder; Aunt Sandy's son may be Jeff.
 - New Seconder chapter "A year in Pascagoula" (fishing, the pier, jellyfish, fire ants, the paper mill); Della's chapter carries the Windsor memories; Mom's ask list renewed (L51).

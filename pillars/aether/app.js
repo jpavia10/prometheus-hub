@@ -44,22 +44,25 @@
      AirNow needs Joseph's own free key (stored locally as prometheus.aether.airnowKey,
      never in source — §H). */
   const FEEDS = [
-    { n: 1, feed: "NWS active alerts (point)", endpoint: "https://api.weather.gov/alerts/active?point=34.8228,-118.9448", auth: "none", cors: "yes", limits: "no key; honor user-agent etiquette", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Active watches/warnings for Frazier Park" },
-    { n: 2, feed: "NWS point lookup", endpoint: "https://api.weather.gov/points/34.8228,-118.9448", auth: "none", cors: "yes", limits: "cache the grid mapping", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Grid office + forecast URLs for the point" },
-    { n: 3, feed: "NWS gridpoint forecast — HNX/67,10", endpoint: "https://api.weather.gov/gridpoints/HNX/67,10/forecast", auth: "none", cors: "yes", limits: "updates a few times daily", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Period forecast (Hanford office grid)" },
-    { n: 4, feed: "NWS gridpoint hourly — HNX/67,10", endpoint: "https://api.weather.gov/gridpoints/HNX/67,10/forecast/hourly", auth: "none", cors: "yes", limits: "updates hourly", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Hourly temperature/wind for pass timing" },
-    { n: 5, feed: "NWS station observations (KSDB)", endpoint: "https://api.weather.gov/stations/KSDB/observations/latest", auth: "none", cors: "yes", limits: "latest observation only", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Nearest station ground truth" },
-    { n: 6, feed: "USNO sunrise/sunset + twilight", endpoint: "https://aa.usno.navy.mil/api/rstt/oneday?date={date}&coords=34.82,-118.94&tz={tz}", auth: "none", cors: "yes", limits: "one day per call", docs_url: "https://aa.usno.navy.mil/data/api", gives: "Sun/moon rise-set and twilight for the date" },
+    { n: 1, feed: "NWS active alerts (point)", endpoint: "https://api.weather.gov/alerts/active?point={lat},{lon}", auth: "none", cors: "yes", limits: "no key; honor user-agent etiquette", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Active watches/warnings for saved home point" },
+    { n: 2, feed: "NWS point lookup", endpoint: "https://api.weather.gov/points/{lat},{lon}", auth: "none", cors: "yes", limits: "cache the grid mapping", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Grid office + forecast URLs for the point" },
+    { n: 3, feed: "NWS gridpoint forecast", endpoint: "https://api.weather.gov/points/{lat},{lon}", auth: "none", cors: "yes", limits: "updates a few times daily", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Period forecast resolved via NWS point lookup" },
+    { n: 4, feed: "NWS gridpoint hourly", endpoint: "https://api.weather.gov/points/{lat},{lon}", auth: "none", cors: "yes", limits: "updates hourly", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Hourly temperature/wind resolved via NWS point lookup" },
+    { n: 5, feed: "NWS station observations (KSDB)", endpoint: "https://api.weather.gov/stations/KSDB/observations/latest", auth: "none", cors: "yes", limits: "latest observation only", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Nearest mountain pass station ground truth" },
+    { n: 6, feed: "USNO sunrise/sunset + twilight", endpoint: "https://aa.usno.navy.mil/api/rstt/oneday?date={date}&coords={lat},{lon}&tz={tz}", auth: "none", cors: "yes", limits: "one day per call", docs_url: "https://aa.usno.navy.mil/data/api", gives: "Sun/moon rise-set and twilight for the date" },
     { n: 7, feed: "USNO moon phases", endpoint: "https://aa.usno.navy.mil/api/moon/phases/date?date={date}&nump=12", auth: "none", cors: "yes", limits: "12 phases per call", docs_url: "https://aa.usno.navy.mil/data/api", gives: "Upcoming moon phase dates" },
-    { n: 8, feed: "AirNow current AQI (lat/long)", endpoint: "https://www.airnowapi.org/aq/observation/latLong/current/?format=application/json&latitude=34.8228&longitude=-118.9448&distance=25&API_KEY=<your-key>", auth: "free key", cors: "unknown", limits: "500 requests/hour per key", docs_url: "https://docs.airnowapi.org/webservices", gives: "Current AQI near Frazier Park" },
-    { n: 9, feed: "AirNow AQI forecast (ZIP 93225)", endpoint: "https://www.airnowapi.org/aq/forecast/zipCode/?format=application/json&zipCode=93225&date={date}&distance=25&API_KEY=<your-key>", auth: "free key", cors: "unknown", limits: "500 requests/hour per key", docs_url: "https://docs.airnowapi.org/faq", gives: "AQI forecast for smoke planning" },
+    { n: 8, feed: "AirNow current AQI (lat/long)", endpoint: "https://www.airnowapi.org/aq/observation/latLong/current/?format=application/json&latitude={lat}&longitude={lon}&distance=25&API_KEY=<your-key>", auth: "free key", cors: "unknown", limits: "500 requests/hour per key", docs_url: "https://docs.airnowapi.org/webservices", gives: "Current AQI near saved home point" },
+    { n: 9, feed: "AirNow AQI forecast (lat/long)", endpoint: "https://www.airnowapi.org/aq/forecast/latLong/?format=application/json&latitude={lat}&longitude={lon}&date={date}&distance=25&API_KEY=<your-key>", auth: "free key", cors: "unknown", limits: "500 requests/hour per key", docs_url: "https://docs.airnowapi.org/faq", gives: "AQI forecast for smoke planning" },
     { n: 10, feed: "SWPC aurora (OVATION)", endpoint: "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json", auth: "none", cors: "yes", limits: "refreshes ~30 min", docs_url: "https://www.spaceweather.gov/products/aurora-30-minute-forecast", gives: "30-minute aurora probability grid" },
   ];
   const feedUrl = (f) => {
     const now = new Date();
     const iso = now.toISOString().slice(0, 10);
     const tz = String(-now.getTimezoneOffset() / 60);
-    return f.endpoint.replaceAll("{date}", iso).replaceAll("{tz}", tz);
+    const pl = PK.devicePlace && PK.devicePlace();
+    const lat = pl ? pl.lat.toFixed(4) : "<set-home-lat>";
+    const lon = pl ? pl.lon.toFixed(4) : "<set-home-lon>";
+    return f.endpoint.replaceAll("{date}", iso).replaceAll("{tz}", tz).replaceAll("{lat}", lat).replaceAll("{lon}", lon);
   };
 
   function computeBudget(cfg, catalog) {
@@ -146,6 +149,16 @@
           <button class="btn quiet" id="ae-sched" type="button">Publish Winter Chain &amp; PSPS Check → Calendar</button>
         </div>
         <div id="ae-alerts"></div>
+        <div class="ae-plate" style="margin:12px 0;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.1)">
+          <h3 style="margin:0 0 6px;font-size:15px">Pass Black-Ice &amp; Radiative Frost Check (I-5 Tejon / Mil Potrero)</h3>
+          <div class="form" id="ae-ice-inputs">
+            <label class="f">Air Temp (°F)<input id="ae-ice-t" type="number" value="34"></label>
+            <label class="f">Dew Point (°F)<input id="ae-ice-dp" type="number" value="31"></label>
+            <label class="f">Elevation (ft)<input id="ae-ice-el" type="number" value="4632"></label>
+            <label class="f">Recent Rain/Snow<select id="ae-ice-wet"><option value="1">Yes — wet road / melt</option><option value="0">No — dry pavement</option></select></label>
+          </div>
+          <div id="ae-ice-out" class="stat-s" style="margin-top:8px"></div>
+        </div>
         <div id="ae-feeds"></div>
         <form class="form ae-plate" id="ae-alert-form" style="margin-top:14px">
           <label class="f">Corridor<select name="id"></select></label>
@@ -392,5 +405,28 @@
     }
   });
 
+  function paintBlackIce() {
+    const out = $("#ae-ice-out");
+    if (!out) return;
+    const t = +($("#ae-ice-t") && $("#ae-ice-t").value) || 34;
+    const dp = +($("#ae-ice-dp") && $("#ae-ice-dp").value) || 31;
+    const el = +($("#ae-ice-el") && $("#ae-ice-el").value) || 4632;
+    const wet = ($("#ae-ice-wet") && $("#ae-ice-wet").value) === "1" || (t - dp) <= 3.5;
+    let level = "LOW", pill = "pill", msg = "Dry air / above freezing pavement margin.";
+    if (t <= 33 && wet) {
+      level = "HIGH BLACK-ICE RISK"; pill = "pill over";
+      msg = "Sub-33°F + moisture/dew-point convergence — shaded curves, bridge decks & Tejon/Mil Potrero grades likely slick.";
+    } else if (t <= 37 && (wet || el >= 4500)) {
+      level = "FROST / ICE WATCH"; pill = "pill soon";
+      msg = "Clear-sky radiative cooling drops 4,500+ ft asphalt & bridge decks below 32°F even when air reads 34–37°F.";
+    }
+    out.innerHTML = `<span class="${pill}">${level}</span> · Dew spread ${(t - dp).toFixed(1)}°F at ${el.toLocaleString()} ft — ${msg}`;
+  }
+  ["ae-ice-t", "ae-ice-dp", "ae-ice-el", "ae-ice-wet"].forEach((id) => {
+    const inp = $("#" + id);
+    if (inp) { inp.addEventListener("input", paintBlackIce); inp.addEventListener("change", paintBlackIce); }
+  });
+
   paint();
+  paintBlackIce();
 })();

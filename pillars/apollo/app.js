@@ -236,7 +236,9 @@
     for (const [k] of FIELDS) if (F[k].value !== "") r[k] = +F[k].value;
     if (F.what.value.trim()) r.what = F.what.value.trim();
     if (!Object.keys(r).length) { toast("Nothing to save"); return; }
-    x[F.date.value] = r; S.set("days", x); toast(msg || "Saved " + F.date.value); paint(); notify();
+    x[F.date.value] = r; S.set("days", x);
+    if (window.PB && PB.events) PB.events.publish({ type: "apollo.day.logged", pillar: "apollo", title: `${F.date.value}${r.what ? " · " + r.what : ""}` });
+    toast(msg || "Saved " + F.date.value); paint(); notify();
   }
   F.addEventListener("submit", (e) => { e.preventDefault(); saveForm(); });
 
@@ -299,4 +301,30 @@
 
   tabs(app, (id) => { if (id === "p-today" || id === "p-trend") { fill(); paint(); } });
   paint();
+
+  /* 4,632 ft Mountain Hydration & Zone-2 Aerobic Heart-Rate Calculator */
+  (function mountApolloAltitude() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#ap-alt-v2")) return;
+    const sec = h("section.glass", { id: "ap-alt-v2", style: "margin-top:14px" });
+    sec.innerHTML = `<h2>High-Elevation Hydration &amp; Zone-2 Aerobic Target</h2>
+      <p class="stat-s">Dry air above 4,000 ft increases respiratory water loss (~16 oz/day baseline); pair hydration with Karvonen/Maffetone Zone-2 aerobic pacing.</p>
+      <div class="form" style="margin-top:8px">
+        <label class="f">Body Weight (lb)<input id="apa-wt" type="number" min="80" max="400" value="180"></label>
+        <label class="f">Training (min)<input id="apa-min" type="number" min="0" max="300" value="45"></label>
+        <label class="f">Age (yrs)<input id="apa-age" type="number" min="15" max="95" value="36"></label>
+      </div>
+      <div id="apa-out" class="stat-s" style="margin-top:8px"></div>`;
+    host.appendChild(sec);
+    function upd() {
+      const wt = Math.max(80, +$("#apa-wt").value || 180);
+      const mins = Math.max(0, +$("#apa-min").value || 0);
+      const age = Math.max(15, +$("#apa-age").value || 36);
+      const oz = Math.round(wt * 0.5) + Math.round((mins / 30) * 12) + 16;
+      const z2Hi = 180 - age, z2Lo = z2Hi - 10;
+      $("#apa-out").innerHTML = `<span class="pill">Hydration: ${oz} oz / day (${(oz * 0.0296).toFixed(1)} L)</span> incl. +16 oz mountain altitude buffer · <span class="pill">Zone-2 Aerobic Band: ${z2Lo}–${z2Hi} bpm</span>`;
+    }
+    ["apa-wt", "apa-min", "apa-age"].forEach((id) => $("#" + id).addEventListener("input", upd));
+    upd();
+  })();
 })();

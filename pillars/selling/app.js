@@ -258,4 +258,38 @@
     presets = [...loaded, ...BASE_PRESETS.filter((b) => !b.label.startsWith("eBay Most"))]; fillPresets();
   }).catch(() => {});
   paint();
+
+  /* 4-Platform Fee Comparator & USPS/UPS 166-Divisor Dimensional Weight Calculator */
+  (function mountAgoraComparator() {
+    const host = $("#app");
+    if (!host || typeof host.appendChild !== "function" || $("#s-comp-v2")) return;
+    const sec = h("section.glass", { id: "s-comp-v2", style: "margin-top:14px" });
+    sec.innerHTML = `<h2>4-Platform Fee Comparator &amp; Dimensional Weight Check</h2>
+      <p class="stat-s">Compare net proceeds across eBay, Mercari, Poshmark, and Local Pickup, and check whether parcel box dimensions trigger USPS/UPS 166-divisor dimensional billing.</p>
+      <div class="form" style="margin-top:8px">
+        <label class="f">Ask Price<input id="sc-p" type="number" step="1" value="85"></label>
+        <label class="f">Ship Cost<input id="sc-sh" type="number" step="0.5" value="8.5"></label>
+        <label class="f">Box L×W×H (in)<input id="sc-dim" type="text" value="14x10x6"></label>
+        <label class="f">Scale Wt (lb)<input id="sc-lb" type="number" step="0.25" value="2.5"></label>
+      </div>
+      <div id="sc-out" style="margin-top:10px"></div>`;
+    host.appendChild(sec);
+    function upd() {
+      const p = Math.max(0, +$("#sc-p").value || 0), sh = Math.max(0, +$("#sc-sh").value || 0);
+      const dims = String($("#sc-dim").value || "12x10x6").split(/[x×* ]+/i).map((x) => Math.max(1, +x || 1));
+      const dimLb = Math.ceil(((dims[0] || 12) * (dims[1] || 10) * (dims[2] || 6)) / 166);
+      const actLb = Math.max(0.25, +$("#sc-lb").value || 1);
+      const billLb = Math.max(Math.ceil(actLb), dimLb);
+      const rows = [
+        ["Local Pickup (Cash)", 0, p],
+        ["Mercari", +(p * 0.10).toFixed(2), +(p * 0.90 - sh).toFixed(2)],
+        ["eBay Standard", +(p * 0.136 + (p > 10 ? 0.4 : 0.3)).toFixed(2), +(p - (p * 0.136 + (p > 10 ? 0.4 : 0.3)) - sh).toFixed(2)],
+        ["Poshmark", +(p < 15 ? 2.95 : p * 0.20).toFixed(2), +(p - (p < 15 ? 2.95 : p * 0.20) - sh).toFixed(2)]
+      ].sort((a, b) => b[2] - a[2]);
+      $("#sc-out").innerHTML = `<div class="stat-s" style="margin-bottom:6px"><span class="pill${dimLb > Math.ceil(actLb) ? " soon" : ""}">Billable Wt: ${billLb} lb</span> (Scale ${actLb} lb vs Dim ${dimLb} lb)</div>` +
+        rows.map(([n, fee, net], i) => `<div class="kv"><span>${i === 0 ? "<b>" + n + " (Best Net)</b>" : n} · fee ${money(fee)}</span><b>${money(net)} net</b></div>`).join("");
+    }
+    ["sc-p", "sc-sh", "sc-dim", "sc-lb"].forEach((id) => $("#" + id).addEventListener("input", upd));
+    upd();
+  })();
 })();

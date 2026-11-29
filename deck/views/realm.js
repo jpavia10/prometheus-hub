@@ -13,6 +13,7 @@ import { tick, blip, buzz } from "../core/fx.js";
 import { PILLAR_DOMAINS, domainOf, peersFor, badgeFor, factsFor, brief } from "./orrery.js";
 import * as wx from "../core/weather.js";
 import { seasonOf, lateOf } from "../core/season.js";
+import { selectTownPlate, skyPresetForPlate, getSavedPlatePin, effectivePlateMix, createPlateSlot } from "../core/town-plates.js";
 
 const still = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ART = (f) => new URL(`../../art/realm/${f}`, import.meta.url).href;
@@ -26,6 +27,7 @@ uniform vec2 R; uniform float T; uniform sampler2D IMG; uniform sampler2D DEP; u
 uniform vec2 PAR; uniform float Q; uniform vec2 SP; uniform vec3 SC; uniform float SEL; uniform float DIVE; uniform float HAS;
 uniform float PH; uniform vec4 SKY; uniform float FOG; uniform float WND; uniform float FLASH;
 uniform sampler2D SEA; uniform vec2 SEAS; uniform float LATE;
+uniform sampler2D PLT; uniform float PLTM;
 float h1(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
 void main(){
@@ -53,6 +55,7 @@ void main(){
     vec3 nightC = col * vec3(.34, .4, .62);
     col = mix(nightC, dayC, day);
     col += vec3(1., .46, .22) * tw * (.2 * skyM + .06);
+    if (PLTM > .001) { vec3 pc = texture2D(PLT, u).rgb; col = mix(col, pc, PLTM); }
     /* stars where the sky is clear and dark */
     vec2 sg = floor(uv * IR / 3.);
     float star = step(.9965, h1(sg)) * (.55 + .45 * sin(T * 1.7 + h1(sg + 3.) * 40.));
@@ -191,12 +194,13 @@ export function realm(ctx) {
     if (prog) {
       gl.useProgram(prog); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      for (const nme of ["R", "T", "IMG", "DEP", "LIT", "IR", "VIEW", "PAR", "Q", "SP", "SC", "SEL", "DIVE", "HAS", "PH", "SKY", "FOG", "WND", "FLASH", "SEA", "SEAS", "LATE"]) U[nme] = gl.getUniformLocation(prog, nme);
+      for (const nme of ["R", "T", "IMG", "DEP", "LIT", "IR", "VIEW", "PAR", "Q", "SP", "SC", "SEL", "DIVE", "HAS", "PH", "SKY", "FOG", "WND", "FLASH", "SEA", "SEAS", "LATE", "PLT", "PLTM"]) U[nme] = gl.getUniformLocation(prog, nme);
       for (let i = 0; i < 4; i++) { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([3, 4, 10, 255]));
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); tex.push(t); }
-      gl.uniform1i(U.IMG, 0); gl.uniform1i(U.DEP, 1); gl.uniform1i(U.LIT, 2); gl.uniform1i(U.SEA, 3);
+      gl.uniform1i(U.IMG, 0); gl.uniform1i(U.DEP, 1); gl.uniform1i(U.LIT, 2); gl.uniform1i(U.SEA, 3); gl.uniform1i(U.PLT, 4);
     } else gl = null;
   }
+  const plateSlot = createPlateSlot(gl, 4, gl2);
   if (!gl) el.classList.add("rl-flat");
   const upload = (i, im, mip) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
     if (mip && gl2) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); } };
@@ -232,13 +236,28 @@ export function realm(ctx) {
 
   /* the live sky: the hour from today's sunrise and sunset, the weather from the deck's reading (Open-Meteo, NWS); ?sky=night|dawn|day|golden|dusk
      and ?wx=clear|cloud|rain|snow|fog|storm pin them for the proofs and for a look at any weather */
-  const qs = new URLSearchParams(location.search), SKYQ = { night: 0.02, dawn: 0.255, day: 0.5, golden: 0.7, dusk: 0.76 }[qs.get("sky")], WXQ = qs.get("wx");
+  const qs = new URLSearchParams(location.search), SKYQ = { night: 0.02, dawn: 0.255, day: 0.5, golden: 0.7, dusk: 0.76 }[qs.get("sky")], WXQ = qs.get("wx"), PLTQ = qs.get("plate");
   const WXP = { clear: { cloud: 0, rain: 0, snow: 0, storm: 0, fog: 0 }, cloud: { cloud: 0.85, rain: 0, snow: 0, storm: 0, fog: 0 }, rain: { cloud: 0.9, rain: 0.8, snow: 0, storm: 0, fog: 0.1 },
     snow: { cloud: 0.8, rain: 0, snow: 0.85, storm: 0, fog: 0.15 }, fog: { cloud: 0.6, rain: 0, snow: 0, storm: 0, fog: 0.85 }, storm: { cloud: 1, rain: 1, snow: 0, storm: 1, fog: 0.1, wind: 0.7 } };
   const SK = { ph: 0.5, cloud: 0.1, rain: 0, snow: 0, storm: 0, fog: 0, wind: 0.1, flash: 0 }, SKT = { ...SK };
+  let pltSel = { id: null, file: null, baseMix: 0 }, pltLoaded = null, pltLoading = false, pltMix = 0;
+  function activePin() { return PLTQ || (SKYQ == null && !WXQ ? getSavedPlatePin() : "auto"); }
   function readSky() {
     const w = ctx.weather(), k = wx.skyOf(w), code = w && w.now ? w.now.code : null;
-    Object.assign(SKT, { ph: SKYQ != null ? SKYQ : wx.phaseOf(w), cloud: k.cloud, rain: k.rain, snow: k.snow, storm: k.storm, fog: code === 45 || code === 48 ? 0.8 : 0, wind: k.wind }, WXQ ? WXP[WXQ] || {} : {});
+    const pin = activePin(), preset = pin !== "auto" ? skyPresetForPlate(pin) : null;
+    Object.assign(SKT, { ph: SKYQ != null ? SKYQ : wx.phaseOf(w), cloud: k.cloud, rain: k.rain, snow: k.snow, storm: k.storm, fog: code === 45 || code === 48 ? 0.8 : 0, wind: k.wind }, preset || {}, WXQ ? WXP[WXQ] || {} : {});
+  }
+  function readPlate() {
+    pltSel = selectTownPlate(SKT, activePin());
+    if (gl && pltSel.id && pltSel.id !== pltLoaded && !pltLoading) {
+      const want = pltSel; pltLoading = true;
+      img(ART(want.file)).then((im) => {
+        pltLoading = false; if (dead || !im || !gl || gl.isContextLost()) return;
+        plateSlot.upload(im); pltLoaded = want.id;
+        if (calm || PLTQ) pltMix = want.baseMix;
+        wake();
+      });
+    }
   }
   /* the season painting is fetched only when its season comes (one of the two, after the town itself has loaded) */
   const SEAQ = qs.get("season"); let season = { kind: null, amt: 0, name: "" }, seaKind = null, seaAmt = 0, seaLoading = false, late = 0;
@@ -248,8 +267,8 @@ export function realm(ctx) {
     if (gl && season.kind && season.kind !== seaKind && !seaLoading) { const want = season.kind; seaLoading = true;
       img(ART(`realm_${want}.webp`)).then((im) => { seaLoading = false; if (dead || !im) return; upload(3, im, true); seaKind = want; seaAmt = calm || SEAQ ? (season.kind === want ? season.amt : 0) : seaAmt; wake(); }); }
   }
-  readSky(); Object.assign(SK, SKT); const skyTimer = setInterval(() => { readSky(); readSeason(); wake(); }, 2e4);
-  ready.then(() => { if (!dead) readSeason(); });
+  readSky(); Object.assign(SK, SKT); const skyTimer = setInterval(() => { readSky(); readSeason(); readPlate(); wake(); }, 2e4);
+  ready.then(() => { if (!dead) { readSeason(); readPlate(); } });
   const dprMax = Math.min(2, devicePixelRatio || 1); let dpr = dprMax;
   function size() { const w = stage.clientWidth, hh = stage.clientHeight; if (!w || !hh) return; cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr); if (gl) gl.viewport(0, 0, cv.width, cv.height); places.forEach((pl) => { pl.lw = 0; }); clampV(); }
   const PCA = new Float32Array(MAXP * 3);
@@ -277,7 +296,9 @@ export function realm(ctx) {
       const kk = Math.min(1, dt * 0.6); for (const key of ["cloud", "rain", "snow", "storm", "fog", "wind"]) SK[key] += (SKT[key] - SK[key]) * kk;
       SK.ph = SKT.ph; if (!calm && SK.storm > 0.4 && Math.random() < dt * 0.22) { SK.flash = 1; if (el.onflash) try { el.onflash(); } catch (e) { /* the sound is optional */ } } SK.flash *= Math.pow(0.0005, dt);
       const seaT = seaKind && seaKind === season.kind ? season.amt : 0; seaAmt += (seaT - seaAmt) * (calm ? 1 : Math.min(1, dt * 0.5));
-      gl.uniform2f(U.SEAS, seaAmt, seaKind === "winter" ? 1 : 0); gl.uniform1f(U.LATE, late);
+      const pltT = pltLoaded && pltLoaded === pltSel.id ? effectivePlateMix(pltSel.baseMix, V.z, el.dataset.res === "6k") : 0;
+      pltMix += (pltT - pltMix) * (calm ? 1 : Math.min(1, dt * 0.75));
+      gl.uniform2f(U.SEAS, seaAmt, seaKind === "winter" ? 1 : 0); gl.uniform1f(U.LATE, late); gl.uniform1f(U.PLTM, pltMix);
       gl.uniform1f(U.PH, SK.ph); gl.uniform4f(U.SKY, SK.cloud, calm ? 0 : SK.rain, calm ? 0 : SK.snow, SK.storm); gl.uniform1f(U.FOG, SK.fog); gl.uniform1f(U.WND, SK.wind); gl.uniform1f(U.FLASH, calm ? 0 : SK.flash);
       gl.uniform1f(U.SEL, sel); gl.uniform1f(U.DIVE, V.dive); gl.uniform1f(U.HAS, has); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
@@ -350,8 +371,10 @@ export function realm(ctx) {
   el.ready = ready;
   el.sky = () => ({ ...SK, target: { ...SKT } });
   el.season = () => ({ ...season, shown: seaKind, amt: seaAmt, late });
+  el.plate = () => ({ ...pltSel, loaded: pltLoaded, mix: +pltMix.toFixed(3), activeTextures: 1 + plateSlot.activeCount() });
   el.view = () => ({ cx: V.cx, cy: V.cy, hw: halfW(V.z), hh: halfH(V.z), dive: V.dive });   // where the camera is over the painting: the town's sound places itself by it
   el.cleanup = () => { dead = true; document.body.classList.remove("town-diving"); clearInterval(skyTimer); cancelAnimationFrame(raf); if (io) io.disconnect(); document.removeEventListener("keydown", onKey); document.removeEventListener("visibilitychange", onVis); removeEventListener("resize", onResize); removeEventListener("pageshow", onShow); removeEventListener("deviceorientation", onTilt);
+    plateSlot.dispose();
     try { if (gl && !gl.isContextLost()) { const lc = gl.getExtension("WEBGL_lose_context"); if (lc) lc.loseContext(); } } catch (e) { /* already gone */ } };   // hand the GPU context back: a phone holds only a few
   /* the labels' widths are measured once; when the web font lands they change, so measure again (Gemini, run 8) */
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!dead) { places.forEach((pl) => { pl.lw = 0; }); wake(); } });

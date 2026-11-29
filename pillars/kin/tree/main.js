@@ -22,14 +22,23 @@ const PLC = Object.fromEntries(L.places.map((p) => [p.id, p]));
 
 /* ------------------------------------------------------------------ renderer */
 const cv = $("#tv-gl");
-const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: "high-performance" });
 const DPR = Math.min(devicePixelRatio || 1, LOW ? 1.5 : 2);
-renderer.setPixelRatio(DPR);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
+let renderer = null;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: "high-performance" });
+  if (!renderer.getContext()) renderer = null;
+  else {
+    renderer.setPixelRatio(DPR);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+  }
+} catch (_) {
+  renderer = null;
+}
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 2400);
 const U = ribbonUniforms(DPR);
-const skyMesh = sky(); scene.add(skyMesh);
+const skyMesh = renderer ? sky() : null;
+if (skyMesh) scene.add(skyMesh);
 
 let T = null, world = null, R = null, motes = null, plane = null, beams = null;
 const labels = $(".tv-labels");
@@ -37,6 +46,12 @@ const state = { mode: "roots", sel: null, path: new Set(), selT: 0, grow: RM ? 9
 
 /* ------------------------------------------------------------------ the world, built from the model (rebuilt when you name someone) */
 function makeWorld() {
+  if (!renderer) {
+    T = build();
+    state.strata = [];
+    stats();
+    return;
+  }
   if (world) { scene.remove(world); world.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map && o.material.map !== haloTexture()) o.material.map.dispose(); o.material.dispose(); } }); }
   labels.innerHTML = "";
   T = build();
@@ -269,15 +284,19 @@ function select(id, o = {}) {
   const n = T.byId[id]; if (!n) return;
   state.sel = id; state.path = pathTo(T, id); state.selT = performance.now();
   const relSet = new Set([id, ...T.parents(id), ...T.children(id), ...T.spouses(id)]);
-  R.setHi((l) => {
-    if (l.kind === 0) return state.path.has(l.id) || relSet.has(l.id) ? 1 : 0;
-    if (l.kind === 1 || l.kind === 2) return (state.path.has(l.child) && state.path.has(l.parent)) || l.child === id || l.parent === id ? 1 : 0;
-    if (l.kind === 4) return state.path.has(l.of) ? 1 : 0;
-    return 0;
-  });
-  for (const m of T.nodes) { const lit = state.path.has(m.id) || relSet.has(m.id); m.spr.material.color.setScalar(lit ? 1 : 0.32); m.halo.material.opacity = (m.ghost ? 0.22 : 0.62) * (lit ? 1 : 0.25); }
-  if (o.fly !== false) focusOn(n);
-  cards(n);
+  if (R) {
+    R.setHi((l) => {
+      if (l.kind === 0) return state.path.has(l.id) || relSet.has(l.id) ? 1 : 0;
+      if (l.kind === 1 || l.kind === 2) return (state.path.has(l.child) && state.path.has(l.parent)) || l.child === id || l.parent === id ? 1 : 0;
+      if (l.kind === 4) return state.path.has(l.of) ? 1 : 0;
+      return 0;
+    });
+  }
+  if (renderer) {
+    for (const m of T.nodes) { const lit = state.path.has(m.id) || relSet.has(m.id); m.spr.material.color.setScalar(lit ? 1 : 0.32); m.halo.material.opacity = (m.ghost ? 0.22 : 0.62) * (lit ? 1 : 0.25); }
+    if (o.fly !== false) focusOn(n);
+    cards(n);
+  }
   if (o.open !== false) dossier(id);
   try { history.replaceState(null, "", "#" + id); } catch (_) { /* file:// */ }
 }
@@ -287,9 +306,12 @@ function focusOn(n) {
 }
 function deselect() {
   state.sel = null; state.path = new Set();
-  R.setHi(() => 0);
-  for (const m of T.nodes) { m.spr.material.color.setScalar(1); m.halo.material.opacity = m.ghost ? 0.22 : 0.62; }
-  cards(null); closeDossier();
+  if (R) R.setHi(() => 0);
+  if (renderer) {
+    for (const m of T.nodes) { m.spr.material.color.setScalar(1); m.halo.material.opacity = m.ghost ? 0.22 : 0.62; }
+    cards(null);
+  }
+  closeDossier();
   try { history.replaceState(null, "", location.pathname + location.search); } catch (_) { /* file:// */ }
 }
 
@@ -490,9 +512,9 @@ function setYear(y, follow = true) {
   U.uYear.value = y; U.uTimeOn.value = 1;
   thumb.style.left = `${((y - Y0) / (NOW - Y0)) * 100}%`; yout.textContent = y; track.setAttribute("aria-valuenow", y);
   document.body.classList.add("timing");
-  if (follow && state.mode === "roots") { const first = !state.timeCam; state.timeCam = true; fly = null; want.ty = clamp(yOf(y) - 3, T.yMin - 6, 4); if (first && !state.sel) { want.tx = 0; want.tz = 0; want.d = overview().d * 0.55; want.ph = innerWidth < innerHeight ? 0.82 : 1.0; } }
+  if (follow && state.mode === "roots" && renderer) { const first = !state.timeCam; state.timeCam = true; fly = null; want.ty = clamp(yOf(y) - 3, T.yMin - 6, 4); if (first && !state.sel) { want.tx = 0; want.tz = 0; want.d = overview().d * 0.55; want.ph = innerWidth < innerHeight ? 0.82 : 1.0; } }
   if (state.mode === "places" && state.globe) state.globe.U.uYear.value = y, state.globe.U.uTimeOn.value = 1;
-  for (const n of T.nodes) { const on = n.by <= y && y <= n.dy; n.alive = on; if (!state.sel) n.spr.material.color.setScalar(on ? 1 : 0.38); }
+  for (const n of T.nodes) { const on = n.by <= y && y <= n.dy; n.alive = on; if (renderer && !state.sel && n.spr) n.spr.material.color.setScalar(on ? 1 : 0.38); }
   caption(y);
 }
 function caption(y) {
@@ -510,7 +532,7 @@ function timeOff() {
   state.timeOn = false; state.timeCam = false; state.playing = false; U.uTimeOn.value = 0; if (state.globe) state.globe.U.uTimeOn.value = 0;
   cap.hidden = true; document.body.classList.remove("timing"); $("#tv-play").classList.remove("on"); $("#tv-play").setAttribute("aria-label", "Play through time");
   thumb.style.left = "100%"; yout.textContent = "Today";
-  if (!state.sel) for (const n of T.nodes) n.spr.material.color.setScalar(1);
+  if (renderer && !state.sel) for (const n of T.nodes) if (n.spr) n.spr.material.color.setScalar(1);
 }
 cap.addEventListener("click", (e) => { if (e.target.closest("[data-timeoff]")) timeOff(); });
 (() => {
@@ -536,9 +558,11 @@ async function setMode(m) {
   for (const b of $$(".tv-tabs button")) { const on = b.dataset.m === m; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); }
   $("#tv-records").hidden = m !== "records"; $("#tv-research").hidden = m !== "research";
   $(".tv-placecard").hidden = true;
+  const nogl = $("#tv-nogl");
+  if (nogl) nogl.hidden = m === "records" || m === "research";
   if (m === "records") records();
   if (m === "research") research();
-  if (m === "places") {
+  if (m === "places" && renderer) {
     if (!globeMod) globeMod = await import("./globe.js");
     if (!state.globe) { state.globe = globeMod.makeGlobe(T, DPR, LOW); state.globe.U.uRes.value.set(innerWidth * DPR, innerHeight * DPR); state.gcam = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 500); buildPlaceLabels(); }
     focusPlaces(state.sel);
@@ -683,8 +707,10 @@ function skipIntro() {
 
 /* ------------------------------------------------------------------ the loop */
 function resize() {
-  const w = innerWidth, h = innerHeight;
-  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  const w = innerWidth, h = Math.max(1, innerHeight);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  if (!renderer) return;
+  renderer.setSize(w, h, false);
   U.uRes.value.set(w * DPR, h * DPR);
   if (state.globe) state.globe.U.uRes.value.set(w * DPR, h * DPR);
   if (motes) motes.material.uniforms.uPx.value = DPR;
@@ -748,19 +774,51 @@ function frame(now) {
 }
 
 /* ------------------------------------------------------------------ start */
+function renderNoWebGLFallback() {
+  const intro = $(".tv-intro"); if (intro) intro.remove();
+  state.intro = false; state.grow = 99;
+  const box = document.createElement("section");
+  box.id = "tv-nogl";
+  box.className = "tv-nogl";
+  box.style.cssText = "position:fixed;inset:92px 16px 136px;display:grid;place-items:center;z-index:4;pointer-events:none";
+  box.innerHTML = `<div style="pointer-events:auto;max-width:440px;width:100%;padding:22px 24px;border-radius:18px;background:rgba(11,16,32,.88);border:1px solid rgba(242,207,126,.25);backdrop-filter:blur(14px);color:#e6ecf7;box-shadow:0 18px 48px rgba(0,0,0,.45)">
+    <p style="margin:0 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f2cf7e">3D graphics unavailable</p>
+    <h2 style="margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600">Every person and record is still here</h2>
+    <p style="margin:0 0 16px;font-size:14px;line-height:1.55;color:#b8c4dc">This browser has WebGL disabled, so the 3D tree and globe are resting. You can read every dossier, archival record, and proof below—or open the 2D SVG tree and fan chart.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <a class="tv-btn" href="../#ln-tree">Open 2D Tree &amp; Fan</a>
+      <button type="button" class="tv-btn quiet" data-nogl-mode="records">Records (${allRecords().length})</button>
+      <button type="button" class="tv-btn quiet" data-nogl-mode="research">Research &amp; Proofs</button>
+      <button type="button" class="tv-btn quiet" data-nogl-find>Find a person</button>
+      <a class="tv-btn quiet" href="../album/">Family Album</a>
+    </div>
+  </div>`;
+  document.body.appendChild(box);
+  box.addEventListener("click", (e) => {
+    const m = e.target.closest("[data-nogl-mode]");
+    if (m) return setMode(m.dataset.noglMode);
+    if (e.target.closest("[data-nogl-find]")) openFind();
+  });
+}
+
 (async function start() {
   try { await Promise.all([document.fonts.load('600 80px "Cormorant Garamond"'), document.fonts.load('italic 500 80px "Cormorant Garamond"'), document.fonts.load('500 16px "Outfit"')]); } catch (_) { /* fonts are a nicety */ }
   makeWorld(); timeRange(); resize();
   thumb.style.left = "100%"; yout.textContent = "Today";
-  startIntro();
-  requestAnimationFrame(frame);
+  if (renderer) {
+    startIntro();
+    requestAnimationFrame(frame);
+  } else {
+    renderNoWebGLFallback();
+    document.body.classList.add("no-webgl");
+  }
   const hash = decodeURIComponent(location.hash.slice(1));
-  if (hash && T.byId[hash]) setTimeout(() => { skipIntro(); select(hash); }, RM ? 0 : 400);
+  if (hash && T.byId[hash]) setTimeout(() => { skipIntro(); select(hash); }, RM || !renderer ? 0 : 400);
   document.body.classList.add("ready");
   window.KIN3D = {
-    ready: true, T: () => T, select: (id) => select(id), deselect, mode: (m) => setMode(m), year: (y) => (y == null ? timeOff() : setYear(y)), skip: skipIntro,
-    screen: (id) => { const n = T.byId[id]; return n ? { x: n.sx, y: n.sy, r: n.sr, on: n.on && n.grown, label: !!n.show } : null; },
-    place: (id) => { const p = state.globe && state.globe.pins.find((q) => q.id === id); return p ? { x: p.sx, y: p.sy, on: p.front } : null; },
-    state: () => ({ mode: state.mode, sel: state.sel, frames: state.frames, nodes: T.nodes.length, links: T.links.length, labels: T.nodes.filter((n) => n.show).length, cards: state.cards.length, viewer: !!state.viewer, glines: state.globe ? state.globe.lines.length : 0, pins: state.globe ? state.globe.pins.length : 0, year: state.timeOn ? state.year : null, intro: state.intro, gl: !!renderer.getContext() }),
+    ready: true, fallback: !renderer, T: () => T, select: (id) => select(id), deselect, mode: (m) => setMode(m), year: (y) => (y == null ? timeOff() : setYear(y)), skip: skipIntro,
+    screen: (id) => { if (!renderer) return null; const n = T.byId[id]; return n ? { x: n.sx, y: n.sy, r: n.sr, on: n.on && n.grown, label: !!n.show } : null; },
+    place: (id) => { if (!renderer) return null; const p = state.globe && state.globe.pins.find((q) => q.id === id); return p ? { x: p.sx, y: p.sy, on: p.front } : null; },
+    state: () => ({ mode: state.mode, sel: state.sel, frames: state.frames, nodes: T.nodes.length, links: T.links.length, labels: renderer ? T.nodes.filter((n) => n.show).length : 0, cards: state.cards.length, viewer: !!state.viewer, glines: state.globe ? state.globe.lines.length : 0, pins: state.globe ? state.globe.pins.length : 0, year: state.timeOn ? state.year : null, intro: state.intro, gl: !!(renderer && renderer.getContext()) }),
   };
 })();

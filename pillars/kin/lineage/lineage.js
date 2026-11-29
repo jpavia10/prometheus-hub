@@ -842,7 +842,8 @@
         <div class="kw-faces" role="list">${faces.map((id) => `<button type="button" role="listitem" class="kw-face" data-go="${id}"><img src="${DOCS}t/${FACE[id]}.webp" alt="" decoding="async"><b>${esc(firstName(MM.P[id]))}</b><small>${esc(K ? (K.rel(id, { side: false }) || "").replace(/^Your /, "") : "")}</small></button>`).join("")}</div>
         <div class="kw-strip" role="list">${shots.map((x, i) => `<button type="button" role="listitem" class="ln-doc kw-shot${x.rec ? " rec" : ""}" data-img="${x.img}" data-src="${x.src}" data-cap="${esc(x.cap)}" aria-label="${esc(x.cap)}"><img src="${DOCS}t/${x.img}.webp" width="${Math.round(180 * x.w / x.h)}" height="180" alt="" decoding="async"${i > 3 ? ' loading="lazy"' : ""}><span>${x.rec ? "<i>Record</i> " : ""}${esc(x.when)}</span></button>`).join("")}</div>
         <div class="kw-acts"><a class="btn small" href="album/#show">Play the show</a><a class="btn quiet small" href="tree/">Walk the tree in 3D</a><button type="button" class="btn quiet small" data-kw="stories">Read the family stories</button></div>`;
-      hero.after(sec);
+      const stageEl = document.querySelector(".shell .pk-stage");
+      (stageEl || hero).after(sec);
       sec.addEventListener("click", (e) => { const t = e.target.closest("[data-kw]"); if (t) { const tb = document.querySelector('.pk-tabs [aria-controls="ln-stories"]'); if (tb) { tb.click(); document.querySelector("#ln-stories").scrollIntoView({ behavior: "smooth", block: "start" }); } return; } appClick(e); });
     })();
     const appSubmit = (e) => {
