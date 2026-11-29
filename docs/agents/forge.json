@@ -1,12 +1,12 @@
 {
- "built": "2026-11-29T12:12:33Z",
- "checked": "2026-11-29T20:29:20Z",
+ "built": "2026-11-29T23:30:36Z",
+ "checked": "2026-11-29T23:30:36Z",
  "version": 2,
  "today": "2026-11-29",
  "sources": {
   "queues": {
    "read": 28,
-   "of": 28
+   "of": 29
   },
   "titan_loop": {
    "read": 5,
@@ -461,6 +461,11 @@
    "by": {}
   },
   "Mythos": {
+   "todo": 0,
+   "delivered": 0,
+   "by": {}
+  },
+  "Quartermaster": {
    "todo": 0,
    "delivered": 0,
    "by": {}
@@ -25098,5 +25103,7 @@
    "note": "6 so far, 4 pending"
   }
  ],
- "warnings": []
+ "warnings": [
+  "Quartermaster: queue pillars/quartermaster/docs/agents/queues.json unreadable"
+ ]
 }
