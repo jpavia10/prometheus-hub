@@ -69,6 +69,7 @@ const ICON = {
   risk: "M4 19h16M6 19v-5M10 19V9M14 19v-8M18 19V5", shield: "M12 3l7 3v5.5c0 4.5-3 8-7 9.5c-4-1.5-7-5-7-9.5V6z", globe: "M12 3.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M5.5 10h13M12 3.5c2 2 2.8 4.3 2.8 6.5S14 14.5 12 16.5M12 3.5c-2 2-2.8 4.3-2.8 6.5s.8 4.5 2.8 6.5M6 20.5h12M12 16.5v4", aegis: "M12 3l7 3v5.5c0 4.5-3 8-7 9.5c-4-1.5-7-5-7-9.5V6zM12 8v8M8.5 11.5h7", bell: "M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2h-14zM10 20.5a2 2 0 0 0 4 0",
   aurora: "M3 16c3-6 5-10 9-6s6 0 9-6M3 20c4-4 6-6 10-3s5 1 8-3", civic: "M3 20h18M4 10h16M6 10v10M10 10v10M14 10v10M18 10v10M12 3l9 7H3z",
   feather: "M20 4a6 6 0 0 0-8.5 0L5 10.5V19h8.5L20 12.5A6 6 0 0 0 20 4M16 8L2 22M17.5 15H9", vault: "M4 5h16v14H4zM8 19v1.5M16 19v1.5M12 12a3 3 0 1 0 0 .01M12 9v1M12 14v1M9 12h1M14 12h1",
+  crate: "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8M8 6l8 4",
 };
 export function icon(name, size = 20) {
   return s("svg", { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: "currentColor", "stroke-width": 1.6, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", class: "ic" }, s("path", { d: ICON[name] || ICON.system }));

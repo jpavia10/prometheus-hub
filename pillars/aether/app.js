@@ -44,22 +44,25 @@
      AirNow needs Joseph's own free key (stored locally as prometheus.aether.airnowKey,
      never in source — §H). */
   const FEEDS = [
-    { n: 1, feed: "NWS active alerts (point)", endpoint: "https://api.weather.gov/alerts/active?point=34.8228,-118.9448", auth: "none", cors: "yes", limits: "no key; honor user-agent etiquette", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Active watches/warnings for Frazier Park" },
-    { n: 2, feed: "NWS point lookup", endpoint: "https://api.weather.gov/points/34.8228,-118.9448", auth: "none", cors: "yes", limits: "cache the grid mapping", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Grid office + forecast URLs for the point" },
-    { n: 3, feed: "NWS gridpoint forecast — HNX/67,10", endpoint: "https://api.weather.gov/gridpoints/HNX/67,10/forecast", auth: "none", cors: "yes", limits: "updates a few times daily", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Period forecast (Hanford office grid)" },
-    { n: 4, feed: "NWS gridpoint hourly — HNX/67,10", endpoint: "https://api.weather.gov/gridpoints/HNX/67,10/forecast/hourly", auth: "none", cors: "yes", limits: "updates hourly", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Hourly temperature/wind for pass timing" },
-    { n: 5, feed: "NWS station observations (KSDB)", endpoint: "https://api.weather.gov/stations/KSDB/observations/latest", auth: "none", cors: "yes", limits: "latest observation only", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Nearest station ground truth" },
-    { n: 6, feed: "USNO sunrise/sunset + twilight", endpoint: "https://aa.usno.navy.mil/api/rstt/oneday?date={date}&coords=34.82,-118.94&tz={tz}", auth: "none", cors: "yes", limits: "one day per call", docs_url: "https://aa.usno.navy.mil/data/api", gives: "Sun/moon rise-set and twilight for the date" },
+    { n: 1, feed: "NWS active alerts (point)", endpoint: "https://api.weather.gov/alerts/active?point={lat},{lon}", auth: "none", cors: "yes", limits: "no key; honor user-agent etiquette", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Active watches/warnings for saved home point" },
+    { n: 2, feed: "NWS point lookup", endpoint: "https://api.weather.gov/points/{lat},{lon}", auth: "none", cors: "yes", limits: "cache the grid mapping", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Grid office + forecast URLs for the point" },
+    { n: 3, feed: "NWS gridpoint forecast", endpoint: "https://api.weather.gov/points/{lat},{lon}", auth: "none", cors: "yes", limits: "updates a few times daily", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Period forecast resolved via NWS point lookup" },
+    { n: 4, feed: "NWS gridpoint hourly", endpoint: "https://api.weather.gov/points/{lat},{lon}", auth: "none", cors: "yes", limits: "updates hourly", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Hourly temperature/wind resolved via NWS point lookup" },
+    { n: 5, feed: "NWS station observations (KSDB)", endpoint: "https://api.weather.gov/stations/KSDB/observations/latest", auth: "none", cors: "yes", limits: "latest observation only", docs_url: "https://www.weather.gov/documentation/services-web-API", gives: "Nearest mountain pass station ground truth" },
+    { n: 6, feed: "USNO sunrise/sunset + twilight", endpoint: "https://aa.usno.navy.mil/api/rstt/oneday?date={date}&coords={lat},{lon}&tz={tz}", auth: "none", cors: "yes", limits: "one day per call", docs_url: "https://aa.usno.navy.mil/data/api", gives: "Sun/moon rise-set and twilight for the date" },
     { n: 7, feed: "USNO moon phases", endpoint: "https://aa.usno.navy.mil/api/moon/phases/date?date={date}&nump=12", auth: "none", cors: "yes", limits: "12 phases per call", docs_url: "https://aa.usno.navy.mil/data/api", gives: "Upcoming moon phase dates" },
-    { n: 8, feed: "AirNow current AQI (lat/long)", endpoint: "https://www.airnowapi.org/aq/observation/latLong/current/?format=application/json&latitude=34.8228&longitude=-118.9448&distance=25&API_KEY=<your-key>", auth: "free key", cors: "unknown", limits: "500 requests/hour per key", docs_url: "https://docs.airnowapi.org/webservices", gives: "Current AQI near Frazier Park" },
-    { n: 9, feed: "AirNow AQI forecast (ZIP 93225)", endpoint: "https://www.airnowapi.org/aq/forecast/zipCode/?format=application/json&zipCode=93225&date={date}&distance=25&API_KEY=<your-key>", auth: "free key", cors: "unknown", limits: "500 requests/hour per key", docs_url: "https://docs.airnowapi.org/faq", gives: "AQI forecast for smoke planning" },
+    { n: 8, feed: "AirNow current AQI (lat/long)", endpoint: "https://www.airnowapi.org/aq/observation/latLong/current/?format=application/json&latitude={lat}&longitude={lon}&distance=25&API_KEY=<your-key>", auth: "free key", cors: "unknown", limits: "500 requests/hour per key", docs_url: "https://docs.airnowapi.org/webservices", gives: "Current AQI near saved home point" },
+    { n: 9, feed: "AirNow AQI forecast (lat/long)", endpoint: "https://www.airnowapi.org/aq/forecast/latLong/?format=application/json&latitude={lat}&longitude={lon}&date={date}&distance=25&API_KEY=<your-key>", auth: "free key", cors: "unknown", limits: "500 requests/hour per key", docs_url: "https://docs.airnowapi.org/faq", gives: "AQI forecast for smoke planning" },
     { n: 10, feed: "SWPC aurora (OVATION)", endpoint: "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json", auth: "none", cors: "yes", limits: "refreshes ~30 min", docs_url: "https://www.spaceweather.gov/products/aurora-30-minute-forecast", gives: "30-minute aurora probability grid" },
   ];
   const feedUrl = (f) => {
     const now = new Date();
     const iso = now.toISOString().slice(0, 10);
     const tz = String(-now.getTimezoneOffset() / 60);
-    return f.endpoint.replaceAll("{date}", iso).replaceAll("{tz}", tz);
+    const pl = PK.devicePlace && PK.devicePlace();
+    const lat = pl ? pl.lat.toFixed(4) : "<set-home-lat>";
+    const lon = pl ? pl.lon.toFixed(4) : "<set-home-lon>";
+    return f.endpoint.replaceAll("{date}", iso).replaceAll("{tz}", tz).replaceAll("{lat}", lat).replaceAll("{lon}", lon);
   };
 
   function computeBudget(cfg, catalog) {

@@ -236,7 +236,9 @@
     for (const [k] of FIELDS) if (F[k].value !== "") r[k] = +F[k].value;
     if (F.what.value.trim()) r.what = F.what.value.trim();
     if (!Object.keys(r).length) { toast("Nothing to save"); return; }
-    x[F.date.value] = r; S.set("days", x); toast(msg || "Saved " + F.date.value); paint(); notify();
+    x[F.date.value] = r; S.set("days", x);
+    if (window.PB && PB.events) PB.events.publish({ type: "apollo.day.logged", pillar: "apollo", title: `${F.date.value}${r.what ? " · " + r.what : ""}` });
+    toast(msg || "Saved " + F.date.value); paint(); notify();
   }
   F.addEventListener("submit", (e) => { e.preventDefault(); saveForm(); });
 

@@ -1,1 +1,1 @@
-deck d84 2026-11-25 Atlas and Aegis; re-deploy after the Pages API returned 500 on 4f9572a
+deck d130 2026-11-29 Carbon AAA Overhaul: Quartermaster (28th local pillar), Ecosystem Intelligence & Context Modes, storage quarantine, 174 Drive reference rows, PKAudio, and full event-bus parity

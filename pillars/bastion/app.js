@@ -127,7 +127,11 @@
           h("input", {
             type: "checkbox",
             ...(checks[name] && checks[name][e] ? { checked: "" } : {}),
-            onchange: (ev) => { const c = S.get("checks", {}); c[name] = c[name] || {}; c[name][e] = ev.target.checked; S.set("checks", c); paint(); },
+            onchange: (ev) => {
+              const c = S.get("checks", {}); c[name] = c[name] || {}; c[name][e] = ev.target.checked; S.set("checks", c);
+              if (window.PB && PB.events) PB.events.publish({ type: "bastion.readiness", pillar: "bastion", title: `${name}: ${e}` });
+              paint();
+            },
           }),
           " ", e, " ",
           matched ? h("span.pill", { style: "margin-left:4px" }, "packed in inventory") : null,

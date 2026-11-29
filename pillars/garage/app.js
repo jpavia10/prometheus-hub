@@ -227,11 +227,22 @@
       </div>
     </section>`;
 
+  function upcomingOdysseyTrips() {
+    try {
+      const raw = JSON.parse(localStorage.getItem("prometheus.odyssey.trips") || "[]");
+      if (!Array.isArray(raw)) return [];
+      const t = day();
+      return raw.filter((tr) => tr && tr.start && tr.start >= t && tr.car !== false).sort((a, b) => String(a.start).localeCompare(String(b.start)));
+    } catch (_) { return []; }
+  }
+
   function paintTrip() {
     const est = estimateTrip();
-    if (est.mpg == null) { $("#g-trip-out").innerHTML = `<div class="stat-s">Log two fuel fills on the MT-07 to compute its real trip cost — Yamaha publishes no EPA figure to fall back on.</div>`; return; }
+    const nextTrip = upcomingOdysseyTrips()[0];
+    const tripNote = nextTrip ? `<div class="stat-s" style="margin-top:6px">Next Odyssey drive: <b>${esc(nextTrip.name || nextTrip.dest)}</b> (${esc(nextTrip.start)})</div>` : "";
+    if (est.mpg == null) { $("#g-trip-out").innerHTML = `<div class="stat-s">Log two fuel fills on the MT-07 to compute its real trip cost — Yamaha publishes no EPA figure to fall back on.</div>${tripNote}`; return; }
     $("#g-trip-out").innerHTML = `<div class="trip-read"><span class="stat-k">Estimated fuel · ${num(est.miles)} mi</span><b class="trip-cost">${money(est.cost)}</b></div>
-      <div class="stat-s">${est.source === "logged" ? `Using your logged ${num(est.mpg, 1)} MPG (${money(est.costPerMile, 3)}/mi)` : `Using ${est.mpg} MPG hybrid SUV EPA estimate @ ${money(est.gasPrice)}/gal (${money(est.costPerMile, 3)}/mi)`}</div>`;
+      <div class="stat-s">${est.source === "logged" ? `Using your logged ${num(est.mpg, 1)} MPG (${money(est.costPerMile, 3)}/mi)` : `Using ${est.mpg} MPG hybrid SUV EPA estimate @ ${money(est.gasPrice)}/gal (${money(est.costPerMile, 3)}/mi)`}</div>${tripNote}`;
   }
 
   function paint() {

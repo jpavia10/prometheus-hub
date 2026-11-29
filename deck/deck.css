@@ -1000,3 +1000,21 @@ body.town-home .rail .sky-chip { display: none; }   /* the town's own weather ch
 
 /* the dive takes the hub's chrome with it (2026-11-24): only the town and the place you chose are left as it sinks into the pillar */
 body.town-diving .rail, body.town-diving .dock, body.town-diving .wx-box, body.town-diving .rl-tools, body.town-diving .rl-edge { opacity: 0; transition: opacity .22s var(--ease); pointer-events: none; }
+
+/* Ecosystem Intelligence, Context Modes, Time-Fit & Privacy Cloak on System */
+.intel-panel .intel-modes, .intel-panel .intel-times { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.intel-fit-head, .intel-triage-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.intel-ev { display: block; opacity: .66; font-size: 11px; }
+.intel-sigs { display: grid; gap: 6px; margin-top: 8px; }
+.intel-sig { border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .025); overflow: hidden; }
+.intel-sig > summary { cursor: pointer; list-style: none; padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.intel-sig > summary::-webkit-details-marker { display: none; }
+.intel-sig > summary b { flex: 1 1 160px; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.intel-sig > summary small { color: var(--ink-2); font-size: 11.5px; }
+.intel-tier { font-size: 10px; letter-spacing: .12em; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--cyan); }
+.intel-sig.tier-critical .intel-tier { color: #ff9aa8; border-color: rgba(255, 154, 168, .45); background: rgba(255, 110, 130, .12); }
+.intel-sig-body { padding: 8px 12px 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); display: grid; gap: 4px; }
+.intel-sig-body p { margin: 0; overflow-wrap: anywhere; }
+body.pk-cloak :is(.num, .eco-v, [data-sensitive]) { filter: blur(7px); transition: filter .18s ease; user-select: none; }
+body.pk-cloak :is(.num, .eco-v, [data-sensitive]):hover { filter: none; }
+

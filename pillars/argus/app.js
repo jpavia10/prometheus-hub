@@ -374,7 +374,9 @@
 
   $("#c-batch-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
-    S.add("batches", { date: f.date.value, pairs: +f.pairs.value || 0, note: f.note.value.trim() });
+    const pairs = +f.pairs.value || 0;
+    S.add("batches", { date: f.date.value, pairs, note: f.note.value.trim() });
+    if (window.PB && PB.events) PB.events.publish({ type: "argus.photo.cleaned", pillar: "argus", count: pairs || 1, title: f.note.value.trim() || `${pairs} pairs` });
     f.reset(); toast("Batch logged"); paintBatches();
   });
 

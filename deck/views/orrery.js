@@ -41,6 +41,9 @@ export const SYNAPSES = [
   ["atlas", "midas", "255,200,120"],
   ["aegis", "hearth", "120,230,210"],
   ["aegis", "midas", "160,220,200"],
+  ["quartermaster", "hearth", "92,214,184"],
+  ["quartermaster", "bastion", "127,184,255"],
+  ["quartermaster", "garage", "120,210,235"],
   ["continuity", "bastion", "201,184,234"],
   ["mythos", "piano", "235,150,255"],
   ["mythos", "presence", "220,150,255"],
@@ -60,7 +63,7 @@ export const DOMAIN_BY_ID = {
   money: "finance", midas: "finance", titan: "finance", selling: "finance", icarus: "finance",
   hearth: "homestead", garage: "homestead", bastion: "homestead", aether: "homestead", odyssey: "homestead", records: "homestead", argus: "homestead", kin: "homestead",
   kairos: "mind", apollo: "mind", athenaeum: "mind", piano: "mind", mythos: "mind", foundry: "mind", forge: "mind", observatory: "mind", games: "mind", presence: "mind",
-  polis: "civic", privacy: "civic", continuity: "civic", hermes: "civic", atlas: "finance", aegis: "homestead",
+  polis: "civic", privacy: "civic", continuity: "civic", hermes: "civic", atlas: "finance", aegis: "homestead", quartermaster: "homestead",
 };
 
 export const domainOf = (id) => DOMAIN_BY_ID[id] || "mind";

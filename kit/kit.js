@@ -11,6 +11,14 @@
       navigator.serviceWorker.register(new URL("../sw.js", document.currentScript.src)).catch(function () {});
     }
   }
+  if (typeof document !== "undefined" && document.currentScript && document.currentScript.src && !window.PKAudio) {
+    try {
+      var aud = document.createElement("script");
+      aud.src = new URL("./audio.js", document.currentScript.src).href;
+      aud.defer = true;
+      document.head.appendChild(aud);
+    } catch (_) {}
+  }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -46,18 +54,43 @@
     setTimeout(() => { if (t.isConnected) t.remove(); }, ms);
   }
 
+  /** Non-destructive quarantine for corrupted or wrong-typed localStorage payloads (never loses user bytes). */
+  function quarantine(fullKey, raw, reason) {
+    try {
+      const qk = "prometheus.health.quarantine";
+      const cur = JSON.parse(localStorage.getItem(qk) || "[]");
+      const arr = Array.isArray(cur) ? cur : [];
+      if (!arr.some((x) => x && x.key === fullKey && x.raw === raw)) {
+        arr.push({ key: fullKey, reason, at: new Date().toISOString(), bytes: String(raw || "").length, raw: String(raw || "").slice(0, 8192) });
+        localStorage.setItem(qk, JSON.stringify(arr.slice(-25)));
+      }
+    } catch (_) { /* storage full or blocked */ }
+  }
+
   /** Per-pillar storage: lists of records with ids, kept in localStorage, exportable as one JSON file. */
   function store(pillar) {
     const key = (k) => `prometheus.${pillar}.${k}`;
-    const read = (k, dflt) => { try { const v = localStorage.getItem(key(k)); return v == null ? dflt : JSON.parse(v); } catch (_) { return dflt; } };
+    const read = (k, dflt) => {
+      const fk = key(k);
+      let raw = null;
+      try { raw = localStorage.getItem(fk); } catch (_) { return dflt; }
+      if (raw == null) return dflt;
+      try { return JSON.parse(raw); } catch (_) { quarantine(fk, raw, "corrupt_json"); return dflt; }
+    };
+    const readList = (k) => {
+      const v = read(k, []);
+      if (Array.isArray(v)) return v;
+      try { const raw = localStorage.getItem(key(k)); if (raw != null) quarantine(key(k), raw, "expected_array"); } catch (_) {}
+      return [];
+    };
     const write = (k, v) => { try { localStorage.setItem(key(k), JSON.stringify(v)); try { window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar, k } })); } catch (_) { /* old browser */ } return true; } catch (_) { toast("This browser would not save. Export your data."); return false; } };
     const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     return {
       get: read, set: write,
-      list: (k) => read(k, []),
-      add(k, rec) { const l = read(k, []); const r = { id: uid(), at: new Date().toISOString(), ...rec }; l.push(r); write(k, l); return r; },
-      update(k, id, patch) { const l = read(k, []).map((r) => (r.id === id ? { ...r, ...patch } : r)); write(k, l); },
-      remove(k, id) { write(k, read(k, []).filter((r) => r.id !== id)); },
+      list: readList,
+      add(k, rec) { const l = readList(k); const r = { id: uid(), at: new Date().toISOString(), ...rec }; l.push(r); write(k, l); return r; },
+      update(k, id, patch) { const l = readList(k).map((r) => (r && r.id === id ? { ...r, ...patch } : r)); write(k, l); },
+      remove(k, id) { write(k, readList(k).filter((r) => r && r.id !== id)); },
       dump() { const out = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(`prometheus.${pillar}.`)) out[k.slice(pillar.length + 12)] = read(k.slice(pillar.length + 12)); } return { pillar, exported: new Date().toISOString(), data: out }; },
       load(obj) { if (!obj || obj.pillar !== pillar || !obj.data) throw new Error("This file is not a " + pillar + " export."); for (const [k, v] of Object.entries(obj.data)) write(k, v); },
     };
@@ -189,7 +222,7 @@
   const at = parts.indexOf("pillars");
   if (bar && at >= 0 && parts[at + 1] && !embedded && !bar.querySelector(".compass")) {
     const here = parts[at + 1];
-    const seats = [["kairos", "Kairos"], ["apollo", "Apollo"], ["piano", "Piano"], ["hermes", "Hermes"], ["argus", "Argus"], ["money", "Money"], ["selling", "Agora"], ["icarus", "Icarus"], ["garage", "Garage"], ["odyssey", "Odyssey"], ["bastion", "Bastion"], ["records", "Records"], ["athenaeum", "Athenaeum"], ["privacy", "Privacy"], ["hearth", "Hearth"], ["games", "Games"], ["forge", "Forge"], ["foundry", "Foundry"], ["observatory", "Observatory"], ["kin", "Kin"], ["sylade", "Sylade"], ["aether", "Aether"], ["polis", "Polis"], ["mythos", "Mythos"], ["continuity", "Continuity"], ["atlas", "Atlas"], ["aegis", "Aegis"]];
+    const seats = [["kairos", "Kairos"], ["apollo", "Apollo"], ["piano", "Piano"], ["hermes", "Hermes"], ["argus", "Argus"], ["money", "Money"], ["selling", "Agora"], ["icarus", "Icarus"], ["garage", "Garage"], ["odyssey", "Odyssey"], ["bastion", "Bastion"], ["records", "Records"], ["athenaeum", "Athenaeum"], ["privacy", "Privacy"], ["hearth", "Hearth"], ["games", "Games"], ["forge", "Forge"], ["foundry", "Foundry"], ["observatory", "Observatory"], ["kin", "Kin"], ["sylade", "Sylade"], ["aether", "Aether"], ["polis", "Polis"], ["mythos", "Mythos"], ["continuity", "Continuity"], ["atlas", "Atlas"], ["aegis", "Aegis"], ["quartermaster", "Quartermaster"]];
     const idx = seats.findIndex(([id]) => id === here);
     const link = (id, name, current) => h("a", Object.assign({ href: id ? "../" + id + "/" : "../../#/" }, current ? { "aria-current": "page" } : {}), name);
     const step = (seat, dir) => {
@@ -277,7 +310,7 @@
     piano: "M4 5h16v14H4zM8 5v8M12 5v8M16 5v8M8 13v6M12 13v6M16 13v6", hermes: "M4 6h16v12H4zM4 7l8 6l8-6", argus: "M2.5 12s3.5-6.5 9.5-6.5s9.5 6.5 9.5 6.5s-3.5 6.5-9.5 6.5S2.5 12 2.5 12M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6",
     money: "M4 17a8 8 0 0 1 16 0M12 17V9M12 9l-3 3M12 9l3 3M4 20h16", selling: "M4 4h7l9 9-7 7-9-9zM8 8h.01", icarus: "M3 17c5 0 9-2 12-6c2-2.7 4-4 6-4c-1 5-4 9-9 10.5c-3 1-6 .7-9-.5M9 14.5c2-.5 4-2 5.5-4",
     garage: "M5 16l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 16M4 16h16v3H4zM7 19v1.5M17 19v1.5M7.5 13.5h.01M16.5 13.5h.01", odyssey: "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M15.5 8.5l-2 5l-5 2l2-5z",
-    bastion: "M12 3l7 3v5.5c0 4.5-3 8-7 9.5c-4-1.500-7-5-7-9.500V6z", athenaeum: "M4 20h16M5 8h14L12 4zM7 8v9M12 8v9M17 8v9M5 17h14", privacy: "M6.5 11h11v9h-11zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2", hearth: "M4 11l8-6.5l8 6.5M6 9.5V20h12V9.5M10 20v-5h4v5", sylade: "M9 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9M15 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9", forge: "M12 3c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.6.8-2.4 1.6-3.2c.4 1.6 1.2 2 1.6 2c0-2.4-.8-4 .8-6.800M5 20h14M8 20l1-3h6l1 3", foundry: "M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1", observatory: "M4 16l9-9l3 3l-9 9zM13 7l2.5-2.5l3 3L16 10M6 19l-2 2.5M9 21l1-3M15 4.5a5 5 0 0 1 4.5 4.5", kin: "M8.5 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6M3 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M16.5 10a2.5 2.5 0 1 0 0-5M17 14c2.5.3 4 2.4 4 5", games: "M6 9h12a3 3 0 0 1 3 3v2a3 3 0 0 1-5 2.2L14.5 15h-5L8 16.2A3 3 0 0 1 3 14v-2a3 3 0 0 1 3-3M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01", records: "M7 3.5h7l4 4V20.5H7zM14 3.5v4h4", aether: "M3 16c3-6 5-10 9-6s6 0 9-6M3 20c4-4 6-6 10-3s5 1 8-3", polis: "M3 20h18M4 10h16M6 10v10M10 10v10M14 10v10M18 10v10M12 3l9 7H3z", mythos: "M20 4a6 6 0 0 0-8.5 0L5 10.5V19h8.5L20 12.5A6 6 0 0 0 20 4M16 8L2 22M17.5 15H9", continuity: "M4 5h16v14H4zM8 19v1.5M16 19v1.5M12 12a3 3 0 1 0 0 .01M12 9v1M12 14v1M9 12h1M14 12h1", atlas: "M12 3.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M5.5 10h13M12 3.5c2 2 2.8 4.3 2.8 6.5S14 14.5 12 16.5M12 3.5c-2 2-2.8 4.3-2.8 6.5s.8 4.5 2.8 6.5M6 20.5h12M12 16.5v4", aegis: "M12 3l7 3v5.5c0 4.5-3 8-7 9.5c-4-1.5-7-5-7-9.5V6zM12 8v8M8.5 11.5h7", sylade: "M12 3.5l2.6 5.6l6 .7l-4.5 4.1l1.2 6l-5.3-3l-5.3 3l1.2-6L3.4 9.8l6-.7z", hearth: "M4 8h13a3 3 0 0 0 3-2H4zM7 8c0 3 1 4 3 5v3M15 8c0 3-1 4-3 5M7 19h10M8.5 16h7v3h-7z", games: "M6 9h12a3 3 0 0 1 3 3v2a3 3 0 0 1-5 2.2L14.5 15h-5L8 16.2A3 3 0 0 1 3 14v-2a3 3 0 0 1 3-3M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01", forge: "M12 3c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.6.8-2.4 1.6-3.2c.4 1.6 1.2 2 1.6 2c0-2.4-.8-4 .8-6.8M5 20h14M8 20l1-3h6l1 3", foundry: "M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3", observatory: "M4 16l9-9l3 3l-9 9zM13 7l2.5-2.5l3 3L16 10M6 19l-2 2.5M9 21l1-3", kin: "M8.5 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6M3 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M16.5 10a2.5 2.5 0 1 0 0-5M17 14c2.5.3 4 2.4 4 5" };
+    bastion: "M12 3l7 3v5.5c0 4.5-3 8-7 9.5c-4-1.500-7-5-7-9.500V6z", athenaeum: "M4 20h16M5 8h14L12 4zM7 8v9M12 8v9M17 8v9M5 17h14", privacy: "M6.5 11h11v9h-11zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2", hearth: "M4 11l8-6.5l8 6.5M6 9.5V20h12V9.5M10 20v-5h4v5", sylade: "M9 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9M15 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9", forge: "M12 3c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.6.8-2.4 1.6-3.2c.4 1.6 1.2 2 1.6 2c0-2.4-.8-4 .8-6.800M5 20h14M8 20l1-3h6l1 3", foundry: "M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1", observatory: "M4 16l9-9l3 3l-9 9zM13 7l2.5-2.5l3 3L16 10M6 19l-2 2.5M9 21l1-3M15 4.5a5 5 0 0 1 4.5 4.5", kin: "M8.5 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6M3 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M16.5 10a2.5 2.5 0 1 0 0-5M17 14c2.5.3 4 2.4 4 5", games: "M6 9h12a3 3 0 0 1 3 3v2a3 3 0 0 1-5 2.2L14.5 15h-5L8 16.2A3 3 0 0 1 3 14v-2a3 3 0 0 1 3-3M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01", records: "M7 3.5h7l4 4V20.5H7zM14 3.5v4h4", aether: "M3 16c3-6 5-10 9-6s6 0 9-6M3 20c4-4 6-6 10-3s5 1 8-3", polis: "M3 20h18M4 10h16M6 10v10M10 10v10M14 10v10M18 10v10M12 3l9 7H3z", mythos: "M20 4a6 6 0 0 0-8.5 0L5 10.5V19h8.5L20 12.5A6 6 0 0 0 20 4M16 8L2 22M17.5 15H9", continuity: "M4 5h16v14H4zM8 19v1.5M16 19v1.5M12 12a3 3 0 1 0 0 .01M12 9v1M12 14v1M9 12h1M14 12h1", atlas: "M12 3.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M5.5 10h13M12 3.5c2 2 2.8 4.3 2.8 6.5S14 14.5 12 16.5M12 3.5c-2 2-2.8 4.3-2.8 6.5s.8 4.5 2.8 6.5M6 20.5h12M12 16.5v4", aegis: "M12 3l7 3v5.5c0 4.5-3 8-7 9.5c-4-1.5-7-5-7-9.5V6zM12 8v8M8.5 11.5h7", sylade: "M12 3.5l2.6 5.6l6 .7l-4.5 4.1l1.2 6l-5.3-3l-5.3 3l1.2-6L3.4 9.8l6-.7z", hearth: "M4 8h13a3 3 0 0 0 3-2H4zM7 8c0 3 1 4 3 5v3M15 8c0 3-1 4-3 5M7 19h10M8.5 16h7v3h-7z", games: "M6 9h12a3 3 0 0 1 3 3v2a3 3 0 0 1-5 2.2L14.5 15h-5L8 16.2A3 3 0 0 1 3 14v-2a3 3 0 0 1 3-3M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01", forge: "M12 3c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.6.8-2.4 1.6-3.2c.4 1.6 1.2 2 1.6 2c0-2.4-.8-4 .8-6.8M5 20h14M8 20l1-3h6l1 3", foundry: "M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3", observatory: "M4 16l9-9l3 3l-9 9zM13 7l2.5-2.5l3 3L16 10M6 19l-2 2.5M9 21l1-3", kin: "M8.5 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6M3 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M16.5 10a2.5 2.5 0 1 0 0-5M17 14c2.5.3 4 2.4 4 5", quartermaster: "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8M8 6l8 4" };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   body.classList.add("pk-v2");
 
@@ -746,12 +779,52 @@
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       if (palBack && !palBack.hidden) closePalette(); else openPalette();
-    } else if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      } else if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
       var tag = (document.activeElement && document.activeElement.tagName) || "";
       if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
         e.preventDefault();
         openPalette();
       }
+    } else if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "x") {
+      e.preventDefault();
+      var nextCloak = !body.classList.contains("pk-cloak");
+      body.classList.toggle("pk-cloak", nextCloak);
+      try { localStorage.setItem("prom.deck.cloak", nextCloak ? "1" : "0"); } catch (_) {}
+      if (window.PK && window.PK.toast) window.PK.toast(nextCloak ? "Privacy Cloak on (sensitive figures blurred)" : "Privacy Cloak off");
     }
   });
+
+  /* Sync Privacy Cloak state across every pillar */
+  try {
+    if (localStorage.getItem("prom.deck.cloak") === "1") body.classList.add("pk-cloak");
+  } catch (_) {}
+
+  /* Universal Quick-Capture Handoff: when Hub hands text via sessionStorage["prometheus.handoff"],
+     wait briefly so custom handlers (Athenaeum, Forge) run first, then pre-fill the pillar's primary form input. */
+  setTimeout(function () {
+    try {
+      var rawH = sessionStorage.getItem("prometheus.handoff");
+      if (!rawH) return;
+      var hand = JSON.parse(rawH);
+      if (!hand || hand.pillar !== pillar || !hand.text) return;
+      sessionStorage.removeItem("prometheus.handoff");
+      var target = main.querySelector("#k-nl") ||
+        Array.prototype.find.call(main.querySelectorAll('input[type="text"], input:not([type]), textarea'), function (inp) {
+          if (inp.type === "search" || inp.readOnly || inp.disabled) return false;
+          var nm = (inp.name || inp.id || inp.placeholder || "").toLowerCase();
+          return !/filter|search|find/.test(nm);
+        });
+      if (target) {
+        var hostSec = target.closest(".pk-sec");
+        if (hostSec && hostSec.hidden && tabBtns && tabBtns.length) {
+          var idx = secs.indexOf(hostSec);
+          if (idx >= 0 && tabBtns[idx]) tabBtns[idx].click();
+        }
+        target.value = String(hand.text);
+        target.dispatchEvent(new Event("input", { bubbles: true }));
+        try { target.focus(); } catch (_) {}
+        if (window.PK && window.PK.toast) window.PK.toast("Ready from Hub: " + String(hand.text).slice(0, 56));
+      }
+    } catch (_) {}
+  }, 80);
 })();

@@ -12,6 +12,7 @@ export const MANIFESTS = [
   "pillars/observatory/pillar.json", "pillars/kin/pillar.json", "pillars/sylade/pillar.json",
   "pillars/aether/pillar.json", "pillars/polis/pillar.json", "pillars/mythos/pillar.json",
   "pillars/continuity/pillar.json", "pillars/atlas/pillar.json", "pillars/aegis/pillar.json",
+  "pillars/quartermaster/pillar.json",
 ];
 let loaded = [];
 export function loadManifests() {
@@ -106,6 +107,8 @@ export const SAY = {
   "deadline:records": "renewal date set",
   "deadline:selling": "listing milestone saved",
   "deadline:games/gta-vi": "release countdown set",
+  "deadline:quartermaster": "valley run scheduled",
+  "quartermaster.run.planned": "valley run planned",
 };
 
 /** The newest things that happened in any pillar (the shared event log, kit/bus.js). */

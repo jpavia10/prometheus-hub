@@ -418,6 +418,7 @@
   $("#m-cons").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
     syncCfg({ principal: +f.principal.value, apr: +f.apr.value, term: +f.term.value, actualPayment: +f.actualPayment.value, extra: +f.extra.value || 0, useBus: f.useBus.checked });
+    if (window.PB && PB.events) PB.events.publish({ type: "money.plan.updated", pillar: "money", title: "Payoff simulation updated" });
     toast("Simulation updated"); paintCons();
   });
   $("#m-extra").addEventListener("input", paintStrat);
@@ -433,14 +434,18 @@
   });
   $("#m-add-debt").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
-    S.add("debts", { name: f.name.value.trim(), balance: +f.balance.value, apr: +f.apr.value, min: +f.min.value });
+    const name = f.name.value.trim();
+    S.add("debts", { name, balance: +f.balance.value, apr: +f.apr.value, min: +f.min.value });
+    if (window.PB && PB.events) PB.events.publish({ type: "money.plan.updated", pillar: "money", title: "Debt added: " + name });
     f.reset(); toast("Debt added"); paintStrat(); notify();
   });
   ["d-bal", "d-mo", "d-apr", "d-pay"].forEach((id) => $("#" + id).addEventListener("input", paintDeferred));
   $("#m-iss-q").addEventListener("input", paintIssuers);
   $("#m-bill-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
-    S.add("bills", { name: f.name.value.trim(), amount: +f.amount.value, cadence: f.cadence.value, due: f.due.value || "", cuttable: f.cuttable.checked });
+    const name = f.name.value.trim();
+    S.add("bills", { name, amount: +f.amount.value, cadence: f.cadence.value, due: f.due.value || "", cuttable: f.cuttable.checked });
+    if (window.PB && PB.events) PB.events.publish({ type: "money.plan.updated", pillar: "money", title: "Bill saved: " + name });
     f.reset(); toast("Bill saved"); paintBills();
   });
 

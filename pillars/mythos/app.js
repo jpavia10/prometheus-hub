@@ -260,8 +260,9 @@
   $("#my-eform").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target;
-    S.add("entries", { kind: f.kind.value, title: f.title.value.trim(), tag: f.tag.value.trim(), body: f.body.value.trim(), updated: day() });
-    if (window.PB && PB.events) PB.events.publish({ type: "mythos.entry", pillar: "mythos", title: f.title.value.trim() });
+    const title = f.title.value.trim();
+    S.add("entries", { kind: f.kind.value, title, tag: f.tag.value.trim(), body: f.body.value.trim(), updated: day() });
+    if (window.PB && PB.events) PB.events.publish({ type: "mythos.updated", pillar: "mythos", title });
     f.reset();
     toast("Entry committed");
     paint();
@@ -271,7 +272,9 @@
   $("#my-bform").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target;
-    S.add("beats", { arc: +f.arc.value || 0, title: f.title.value.trim(), summary: f.summary.value.trim() });
+    const title = f.title.value.trim();
+    S.add("beats", { arc: +f.arc.value || 0, title, summary: f.summary.value.trim() });
+    if (window.PB && PB.events) PB.events.publish({ type: "mythos.updated", pillar: "mythos", title: "Beat: " + title });
     f.reset();
     toast("Beat added");
     paint();
@@ -281,7 +284,9 @@
   $("#my-mform").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target;
-    S.add("motifs", { key: f.key.value.trim(), note: f.note.value.trim() });
+    const key = f.key.value.trim();
+    S.add("motifs", { key, note: f.note.value.trim() });
+    if (window.PB && PB.events) PB.events.publish({ type: "mythos.updated", pillar: "mythos", title: "Motif: " + key });
     f.reset();
     toast("Motif saved");
     paint();

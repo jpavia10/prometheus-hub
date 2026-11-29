@@ -88,6 +88,10 @@ export const ALLOW = [
   ["pillars/bastion/research-r7.js", "public reference (Muse-checked 25 Nov): Ready.gov and Red Cross kit items, a retail price quoted in one"],
   ["pillars/privacy/research-r7.js", "public reference (Muse-checked 25 Nov): people-search sites' own published opt-out addresses, no personal data"],
   ["pillars/hermes/billers.js", "billers' public sender domains, service and fraud numbers and report addresses, from their own sites"],
+  ["pillars/kin/lineage/data.js", "historical 1921 Michigan WWI veteran bonus record ($15/month statutory rate), archival evidence, not personal banking"],
+  ["pillars/kin/lineage/stories.js", "historical 1921 Michigan WWI veteran bonus narrative ($15/month statutory rate), archival prose, not personal banking"],
+  ["pillars/hearth/deck-ref.js", "public reference (Drive _kept): Kern County Building Inspection public scheduling contact & CRC deck BOM"],
+  ["pillars/quartermaster/", "mountain valley-run fuel vs shipping break-even calculator examples, not personal banking"],
 ];
 
 const ALLOW_EMAIL = new Set([

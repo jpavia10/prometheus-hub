@@ -223,7 +223,8 @@
     if (a.state === "reviewed") { S.remove("assignments", a.id); if (window.PB) PB.deadlines.unpublish("forge", a.id); paintAll(); return; }
     const next = STEP[a.state]; const patch = { state: next };
     if (next === "reviewed") { const v = prompt("Score it out of 10 (place, accepted, accurate, complete, on the sheet):"); if (v === null || !String(v).trim()) return; const raw = Number(String(v).trim()); if (!Number.isFinite(raw)) return; const n = Math.max(0, Math.min(10, Math.round(raw)));  /* trial 4 #3: a blank answer used to record 0 */ patch.score = n; patch.reviewed = day(); if (window.PB) PB.deadlines.unpublish("forge", a.id); }
-    S.update("assignments", a.id, patch); if (window.PB && PB.events) PB.events.publish({ type: "forge." + next, pillar: "forge", ref: a.id, title: a.title }); paintAll();
+    const evType = next === "reviewed" ? "forge.reviewed" : "forge.back";
+    S.update("assignments", a.id, patch); if (window.PB && PB.events) PB.events.publish({ type: evType, pillar: "forge", ref: a.id, title: a.title }); paintAll();
   }
   function paintMine() {
     const mine = S.list("assignments").sort((a, b) => String(a.due || "9").localeCompare(String(b.due || "9")));

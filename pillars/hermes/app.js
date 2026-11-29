@@ -209,7 +209,7 @@
       const cur = JSON.parse(localStorage.getItem(k) || "[]");
       cur.unshift({ id: "hm-" + Date.now().toString(36), sender: m.from, box: m.box, note: m.about, addedAt: day() });
       localStorage.setItem(k, JSON.stringify(cur.slice(0, 100)));
-      if (window.PB && PB.events) PB.events.publish({ type: "privacy.intake", pillar: "hermes", title: "Opt-out queued: " + m.from });
+      if (window.PB && PB.events) PB.events.publish({ type: "privacy.unsubscribe", pillar: "hermes", title: "Opt-out queued: " + m.from });
       toast(`Sent "${m.from}" to Privacy queue`);
     } catch (_) { toast("Could not queue to Privacy."); }
   }

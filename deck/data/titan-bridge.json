@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "project": "titan-reliquary-preview",
+ "build": "tr282",
+ "generatedAt": "2026-11-29T03:03:28Z",
+ "url": "https://jpavia10.github.io/titan-reliquary-preview/",
+ "metrics": {
+  "specimens": 356,
+  "coins": 350,
+  "tokens": 6,
+  "countries": 55,
+  "lots": 28,
+  "bullionLots": 21,
+  "albums": 33,
+  "albumFamilies": 12,
+  "filledSlots": 917,
+  "totalSlots": 1775,
+  "livePhotos": 308,
+  "photographedSpecimens": 277,
+  "bothSidesConfirmed": 31,
+  "missingOrReshoot": 79,
+  "driveStagingReady": 11,
+  "phase1Completed": 274,
+  "factsCited": 3090,
+  "factsTotal": 3988,
+  "factsUncovered": 898,
+  "provenancePct": 77.5,
+  "openQuestions": 19,
+  "truthDiffs": 3,
+  "orphanTypes": 7
+ },
+ "valuation": {
+  "itemizedSpecimensUsd": 232.58,
+  "bullionSilverMeltUsd": 2715.99,
+  "bullionGoldMeltUsd": 482.53,
+  "albumPolicySlotsUsd": 2031.0,
+  "aggregateEstUsd": 5462.1,
+  "note": "Separated cleanly by valuation basis: itemized cataloged coins (232.58 USD across 356 specimens), precious metal melt (3,198.52 USD), and policy album slot estimates (2,031 USD across 917 filled slots)."
+ },
+ "topActions": [
+  {
+   "id": "tr-staging",
+   "label": "Ingest 11 Oct photos in Drive STAGING (covers 8 unphotographed coins)",
+   "href": "https://jpavia10.github.io/titan-reliquary-preview/#audit"
+  },
+  {
+   "id": "tr-truth",
+   "label": "Reconcile 3 copy_differs mintage contradictions (C314, C318, C344)",
+   "href": "https://jpavia10.github.io/titan-reliquary-preview/#audit"
+  },
+  {
+   "id": "tr-exhibits",
+   "label": "Explore 6 curated Digital Museum exhibitions",
+   "href": "https://jpavia10.github.io/titan-reliquary-preview/#exhibitions"
+  }
+ ]
+}

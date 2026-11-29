@@ -17,7 +17,7 @@ import { demoDeck } from "./data/demo.js";
 import { soundOn, setSound, tick } from "./core/fx.js";
 const MIDAS = "../midas-ledger/";   /* Midas Ledger: the money pillar, same origin (jpavia10.github.io), its book encrypted */
 
-export const BUILD = "d129";
+export const BUILD = "d130";
 const params = new URLSearchParams(location.search);
 if (params.get("now")) clock.set(params.get("now"));
 for (const sl of SLICES) store.define(sl.id, sl.model.slice);
@@ -307,6 +307,16 @@ function demoSheet() {
 /* ------------------------------------------------------------------ boot ------------------------------------------------------------------ */
 async function boot() {
   drawShell(); const reach = loadManifests().catch(() => []);
+  try { if (localStorage.getItem("prom.deck.cloak") === "1") document.body.classList.add("pk-cloak"); } catch (_) {}
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "x") {
+      e.preventDefault();
+      const next = !document.body.classList.contains("pk-cloak");
+      document.body.classList.toggle("pk-cloak", next);
+      try { localStorage.setItem("prom.deck.cloak", next ? "1" : "0"); } catch (_) {}
+      toast(next ? "Privacy Cloak on" : "Privacy Cloak off");
+    }
+  });
   try { state.sky = startSky($("#sky")); } catch (e) { console.warn("[sky]", e); }
   if (!state.sky) document.documentElement.classList.add("no-sky");
   try { state.fixed = await referenceDeadlines(); setFixed(state.fixed); } catch (e) { console.warn("fixed dates unavailable offline on a first visit", e); }

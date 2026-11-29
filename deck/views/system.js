@@ -10,6 +10,19 @@ import { locationSheet, skySheet } from "./parts.js";
 import * as wx from "../core/weather.js";
 import { PILLAR_DOMAINS, domainOf } from "./orrery.js";
 import { briefing } from "./picture.js";
+import {
+  CONTEXT_MODES,
+  getSavedContextMode,
+  setSavedContextMode,
+  resolveContextMode,
+  isCloakOn,
+  toggleCloak,
+  triageSignals,
+  recommendByTime,
+  inspectSystemHealth,
+  clearQuarantine,
+  loadTitanBridge,
+} from "../core/intel.js";
 
 export function render(root, route, ctx) {
   const { store } = ctx; const p = store.get("profile"); const t = today(); const sky = ctx.sky();
@@ -19,8 +32,11 @@ export function render(root, route, ctx) {
   const hasRollback = (() => { try { return !!sessionStorage.getItem("prometheus.backup.rollback"); } catch (e) { return false; } })();
 
   put(root, 
-    h("section.hero.small", h("p.kicker", "System"), h("h1.headline", "Briefing")),
+    h("section.hero.small", h("p.kicker", "System"), h("h1.headline", "Briefing & Command")),
     briefing(ctx),   /* 2026-11-24: the briefing moved here from the home, which is now the town */
+    intelligenceDeck(ctx, t),
+    titanBridgePanel(),
+    systemHealthPanel(ctx, t),
     h("p.kicker.sys-k", "Your data stays on this device"),
     countsPanel(store, t),
     stormTile(ctx, store.get("profile"), t),
@@ -32,7 +48,7 @@ export function render(root, route, ctx) {
         return h("p.quiet", { id: "keep-state" }, k === true ? "This browser has agreed to keep Prometheus's data (it is not cleared when the phone runs low on space). Clearing browsing data still wipes it: keep a backup."
           : k === false ? "This browser has not agreed to keep Prometheus's data yet: it may clear it when space runs low. Installing Prometheus to the home screen usually fixes that. Keep a backup."
           : "Storage protection: not reported by this browser. Keep a backup.", sw && sw.ran ? ` Pillars checked in the background today: ${sw.ran}, deadlines known: ${sw.after}.` : ""); })(),
-      h("div.row", h("button.btn", { type: "button", id: "backup-all", onclick: async () => { await snapshotIndexedDB(); const b = backupAll(); download(`prometheus-everything-${t}.json`, b); toast(`Saved ${b.count} stores and ${b.idbCount || 0} Argus photo blobs.`); } }, icon("download", 18), "Back up everything"),
+      h("div.row", h("button.btn", { type: "button", id: "backup-all", onclick: async () => { await snapshotIndexedDB(); const b = backupAll(); try { localStorage.setItem("prom.deck.lastBackupAt", new Date().toISOString()); } catch (_) {} download(`prometheus-everything-${t}.json`, b); toast(`Saved ${b.count} stores and ${b.idbCount || 0} Argus photo blobs.`); } }, icon("download", 18), "Back up everything"),
         h("button.btn.ghost", { type: "button", id: "restore-all", onclick: async () => { const f = await pickFile(); if (!f) return; let file, pr; try { file = JSON.parse(await f.text()); pr = previewRestore(file); } catch (e) { return toast(e.message || "That file could not be read."); }
           if (!pr.add.length && !pr.change.length && !pr.idbCount) return toast("Nothing to restore: this device already holds the same.");
           const ok = await ask("Restore from this backup?", `${pr.add.length} new, ${pr.change.length} changed stores (${pr.pillars.join(", ") || "deck"}), and ${pr.idbCount || 0} Argus photo blobs. ${pr.same.length} stores unchanged. External (${(pr.excludedExternal || []).join(", ")}) untouched.`, "Restore");
@@ -157,4 +173,145 @@ function commandAtlas(t) {
     h("header.panel-head", h("h2", "Pillars"), atlasCount),
     h("div.atlas-toolbar", atlasSearch, h("div.atlas-tabs", { role: "group", "aria-label": "Domains" }, ...domBtns)),
     atlasGrid);
+}
+
+function intelligenceDeck(ctx, t) {
+  let savedMode = getSavedContextMode();
+  let timeBudget = 15;
+  const host = h("section.panel.intel-panel", { id: "intel-deck", "aria-label": "Ecosystem Intelligence" });
+
+  const paint = () => {
+    const resolved = resolveContextMode({ savedMode, weather: ctx.weather(), todayIso: t });
+    const modeMeta = CONTEXT_MODES.find((m) => m.id === resolved.active) || CONTEXT_MODES[1];
+    const tri = triageSignals({ todayIso: t, weather: ctx.weather(), contextMode: resolved.active });
+    const recs = recommendByTime(tri.signals, timeBudget, resolved.active);
+
+    const modeTabs = h("div.atlas-tabs.intel-modes", { role: "group", "aria-label": "Context mode" },
+      ...CONTEXT_MODES.map((m) => h("button.atlas-tab" + (savedMode === m.id ? ".on" : ""), {
+        type: "button",
+        onclick: () => { savedMode = setSavedContextMode(m.id); paint(); },
+      }, m.label)));
+
+    const timeTabs = h("div.atlas-tabs.intel-times", { role: "group", "aria-label": "Available time" },
+      ...[15, 30, 60].map((mins) => h("button.atlas-tab" + (timeBudget === mins ? ".on" : ""), {
+        type: "button",
+        onclick: () => { timeBudget = mins; paint(); },
+      }, mins === 60 ? "60+ min" : `${mins} min`)));
+
+    const recRows = recs.map((r) => h("a.item.intel-rec", { href: r.href, rel: r.href.startsWith("http") ? "noopener" : null },
+      h("span.pip"),
+      h("span.item-main",
+        h("b", r.what),
+        h("small", `${r.why} · Next: ${r.nextStep}`),
+        h("small.intel-ev", `Source: ${r.evidence}`)),
+      h("span.item-tags", chip(r.reasonBadge || `~${r.minutes}m`))));
+
+    const activeSignals = tri.signals.filter((s) => s.tier !== "completed").slice(0, 6);
+    const sigRows = activeSignals.map((s) => h("details.intel-sig.tier-" + s.tier,
+      h("summary",
+        h("span.intel-tier", s.tier.toUpperCase()),
+        h("b", s.what),
+        h("small", s.when)),
+      h("div.intel-sig-body",
+        h("p", h("b", "Why it matters: "), s.why),
+        h("p", h("b", "Evidence: "), s.evidence),
+        h("p", h("b", "Next step: "), s.nextStep, " · ", h("a.link", { href: s.href }, `Open ${s.pillar}`)))));
+
+    host.replaceChildren(
+      h("header.panel-head",
+        h("h2", "Context & Next Best Action"),
+        chip(savedMode === "auto" ? `Auto → ${modeMeta.label}` : modeMeta.label)),
+      h("p.quiet", `${modeMeta.desc} (${resolved.reason}.)`),
+      modeTabs,
+      h("div.intel-fit-head",
+        h("span.field-label", "What fits my window right now"),
+        timeTabs),
+      h("div.items", ...recRows),
+      h("div.intel-triage-head",
+        h("span.field-label", `Signal triage (${tri.counts.critical} critical · ${tri.counts.action} action · ${tri.counts.upcoming} upcoming)`),
+        tri.suppressedNoise ? h("small.quiet", `${tri.suppressedNoise} low-value/far items suppressed`) : null),
+      sigRows.length ? h("div.intel-sigs", ...sigRows) : h("p.quiet", "Zero open cross-pillar alerts right now.")
+    );
+  };
+
+  paint();
+  return host;
+}
+
+function titanBridgePanel() {
+  const box = h("section.panel.titan-bridge", { id: "titan-bridge", "aria-label": "Titan Reliquary Collection Intelligence" },
+    h("header.panel-head", h("h2", "Titan Reliquary · Live Bridge"), chip("external origin")),
+    h("p.quiet", "Loading verified numismatic collection metrics…"));
+
+  loadTitanBridge().then((d) => {
+    if (!d || !d.metrics) {
+      box.replaceChildren(
+        h("header.panel-head", h("h2", "Titan Reliquary · Live Bridge"), chip("offline")),
+        h("p.quiet", "Titan snapshot unavailable. Open Titan Reliquary directly."),
+        h("div.row", h("a.btn.ghost", { href: "https://jpavia10.github.io/titan-reliquary-preview/", rel: "noopener" }, "Open Titan Reliquary")));
+      return;
+    }
+    const m = d.metrics, v = d.valuation || {};
+    const stat = (k, val) => h("div.eco-stat", h("span.eco-k", k), h("b.eco-v.num", String(val)));
+    box.replaceChildren(
+      h("header.panel-head", h("h2", "Titan Reliquary · Collection Pulse"), chip(`${m.provenancePct}% cited`)),
+      h("p.quiet", v.note || "Verified numismatic archive metrics reconciled from specimen records, albums, and bullion lots."),
+      h("div.eco-grid",
+        stat("Specimens", `${m.specimens} (${m.countries} nations)`),
+        stat("Album slots", `${m.filledSlots} / ${m.totalSlots}`),
+        stat("Live photos", `${m.livePhotos} (${m.photographedSpecimens} coins)`),
+        stat("Reshoot / STAGING", `${m.missingOrReshoot} / ${m.driveStagingReady} queued`),
+        stat("Facts cited", `${m.factsCited} / ${m.factsTotal}`)),
+      h("div.items", ...(d.topActions || []).map((a) => h("a.item", { href: a.href, rel: "noopener" },
+        h("span.pip"),
+        h("span.item-main", h("b", a.label), h("small", "Titan Reliquary")),
+        h("span.item-tags", icon("right", 16))))),
+      h("div.row",
+        h("a.btn", { href: "https://jpavia10.github.io/titan-reliquary-preview/", rel: "noopener" }, "Enter 3D Hall"),
+        h("a.btn.ghost", { href: "https://jpavia10.github.io/titan-reliquary-preview/#exhibitions", rel: "noopener" }, "Digital Exhibitions"),
+        h("a.btn.ghost", { href: "https://jpavia10.github.io/titan-reliquary-preview/#audit", rel: "noopener" }, "Provenance Audit"))
+    );
+  });
+  return box;
+}
+
+function systemHealthPanel(ctx, t) {
+  const host = h("section.panel.health-panel", { id: "system-health", "aria-label": "System Health and Privacy Cloak" });
+  const paint = () => {
+    const deckState = (window.__deck && window.__deck.state) || {};
+    const hl = inspectSystemHealth({ todayIso: t, deckState });
+    const cloak = isCloakOn();
+    const tone = hl.status === "degraded" ? "warn" : "";
+    host.replaceChildren(
+      h("header.panel-head",
+        h("h2", "System Health & Privacy Cloak"),
+        chip(hl.status === "healthy" ? "nominal" : hl.status === "attention" ? "backup due" : "quarantine active", tone)),
+      h("p.quiet", hl.notes.join(" · ")),
+      h("div.eco-grid",
+        h("div.eco-stat", h("span.eco-k", "Local stores"), h("b.eco-v", `${hl.keyCount} (${hl.kbUsed} KB)`)),
+        h("div.eco-stat", h("span.eco-k", "Quarantined"), h("b.eco-v", String(hl.quarantineCount))),
+        h("div.eco-stat", h("span.eco-k", "Last full backup"), h("b.eco-v", hl.backupAgeDays == null ? "Never" : hl.backupAgeDays === 0 ? "Today" : `${hl.backupAgeDays}d ago`)),
+        h("div.eco-stat", h("span.eco-k", "Offline worker"), h("b.eco-v", hl.swActive ? "Active" : "Standby")),
+        h("div.eco-stat", h("span.eco-k", "Privacy Cloak"), h("b.eco-v", cloak ? "On (blurred)" : "Off"))),
+      hl.quarantineCount ? h("div.items", ...hl.quarantine.slice(0, 5).map((q) => h("div.item",
+        h("span.pip"),
+        h("span.item-main", h("b", q.key), h("small", `${q.reason} · ${q.bytes} bytes preserved (${String(q.at || "").slice(0, 16)})`))))) : null,
+      h("div.row",
+        h("button.btn.ghost", {
+          type: "button",
+          id: "toggle-cloak",
+          onclick: () => { const on = toggleCloak(); toast(on ? "Privacy Cloak on (Ctrl+Shift+X)" : "Privacy Cloak off"); paint(); },
+        }, cloak ? "Disable Privacy Cloak" : "Enable Privacy Cloak (Ctrl+Shift+X)"),
+        hl.quarantineCount ? h("button.btn.ghost", {
+          type: "button",
+          onclick: () => { download(`prometheus-quarantine-${t}.json`, hl.quarantine); toast("Exported quarantined payloads."); },
+        }, "Export quarantine") : null,
+        hl.quarantineCount ? h("button.btn.ghost.small", {
+          type: "button",
+          onclick: async () => { if (await ask("Clear quarantine log?", "Export first if you still need the raw malformed strings.", "Clear")) { clearQuarantine(); paint(); } },
+        }, "Clear quarantine") : null)
+    );
+  };
+  paint();
+  return host;
 }

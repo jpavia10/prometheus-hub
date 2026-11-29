@@ -406,7 +406,7 @@
   ["date", "sym", "side", "entry", "stop", "qty", "exit", "fees", "kept", "why"].forEach((n) => F[n].addEventListener("input", riskHint));
   F.addEventListener("submit", (e) => {
     e.preventDefault();
-    S.add("trades", {
+    const rec = {
       date: F.date.value,
       sym: F.sym.value.trim().toUpperCase(),
       side: F.side.value,
@@ -417,7 +417,12 @@
       fees: +F.fees.value || 0,
       kept: F.kept.value,
       why: F.why.value.trim(),
-    });
+    };
+    const hits = evalTradeRules(rec, window.ICARUS.getTrades(), +S.get("bankroll", 0) || 0);
+    S.add("trades", rec);
+    if ((rec.kept === "no" || hits.length) && window.PB && PB.events) {
+      PB.events.publish({ type: "icarus.rule.cost", pillar: "icarus", title: `${rec.sym || "Trade"} · ${rec.kept === "no" ? "rule broken" : hits.length + " rule check(s)"}` });
+    }
     ["sym", "qty", "entry", "stop", "exit", "why"].forEach((n) => (F[n].value = ""));
     toast("Saved to ledger");
     window.ICARUS.notify();

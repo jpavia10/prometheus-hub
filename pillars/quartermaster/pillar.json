@@ -1,0 +1,62 @@
+{
+  "manifest": 1,
+  "id": "quartermaster",
+  "name": "Quartermaster · Supply & Valley Runs",
+  "state": "live",
+  "private": true,
+  "route": "pillars/quartermaster/",
+  "mission": "Mountain supply logistics, par-level consumables, Agora shipping stock, and valley-run vs delivery break-even optimizer across Hearth, Bastion, Garage, and Odyssey.",
+  "signature": "Mountain-to-valley elevation dispatch profile with corridor stop bundling and fuel-vs-shipping break-even gauge.",
+  "owns": [
+    "prometheus.quartermaster.stops",
+    "prometheus.quartermaster.stock",
+    "prometheus.quartermaster.runs",
+    "prometheus.quartermaster.seedV1"
+  ],
+  "reads": [
+    "prometheus.bastion.items",
+    "prometheus.hearth.projects",
+    "prometheus.selling.items",
+    "prometheus.odyssey.trips",
+    "prometheus.garage.fuel",
+    "prometheus.garage.odometer"
+  ],
+  "publishes": [
+    "deadline:quartermaster",
+    "quartermaster.run.planned"
+  ],
+  "search": [
+    {
+      "key": "prometheus.quartermaster.stops",
+      "kind": "valley-stop",
+      "title": "item",
+      "text": ["corridor", "store", "note"],
+      "open": ""
+    },
+    {
+      "key": "prometheus.quartermaster.stock",
+      "kind": "consumable",
+      "title": "name",
+      "text": ["category", "location"],
+      "open": ""
+    }
+  ],
+  "commands": [
+    {
+      "id": "add-stop",
+      "label": "Queue a valley-run pickup",
+      "open": "",
+      "takesText": true,
+      "words": ["pickup", "errand", "supply", "restock", "valley", "hardware"]
+    }
+  ],
+  "records": [
+    { "key": "prometheus.quartermaster.stops", "kind": "valley-stop", "title": "item" },
+    { "key": "prometheus.quartermaster.stock", "kind": "consumable", "title": "name" },
+    { "key": "prometheus.quartermaster.runs", "kind": "valley-run", "title": "corridor" }
+  ],
+  "events": [
+    { "type": "deadline:quartermaster", "pillar": "quartermaster" },
+    { "type": "quartermaster.run.planned", "pillar": "quartermaster" }
+  ]
+}
