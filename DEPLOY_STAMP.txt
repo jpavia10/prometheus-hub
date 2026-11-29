@@ -1,1 +1,1 @@
-deck d130 2026-11-29 Carbon AAA Overhaul: Quartermaster (28th local pillar), Ecosystem Intelligence & Context Modes, storage quarantine, 174 Drive reference rows, PKAudio, and full event-bus parity
+deck d131 2026-11-29 Carbon AAA Overhaul: Quartermaster (28th local pillar), 12-plate Living Town GLSL crossfade, Ecosystem Intelligence & Context Modes, storage quarantine, 174 Drive reference rows, PKAudio, and full 28-pillar v2 depth upgrades
