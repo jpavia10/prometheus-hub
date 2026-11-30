@@ -1,0 +1,716 @@
+/* Prometheus Hub · Wave 2 (d133): Mountain & Homestead Interactive Command Cockpits.
+   Mounts front-and-center at the top of #app (above tabs, below .pk-stage) for:
+   - hearth: 4-Floor Architectural Cross-Section & Live 200A Breaker / Pipe-Freeze Simulator
+   - bastion: 72-Hour Mountain Crisis Radar, Evac Elevation Profile & Autonomy Sim
+   - aether: Interactive 24h Solar Ephemeris Dome, PV Harvest vs Battery SoC Curve & Pass Shear
+   - garage: Interactive Sorento Cabin Cargo X-Ray / Cold PSI Gauge & MT-07 Torque/Chain Bay
+   - quartermaster: Visual 30-Day Supply Runway Horizon & Multi-Stop Valley Run Route Optimizer
+   Zero network dependencies, zero idle DOM mutations (PERF-1), synchronous mount (PERF-2 CLS=0). */
+(function () {
+  "use strict";
+  if (typeof document === "undefined" || document.documentElement.classList.contains("is-embed")) return;
+  var body = document.body;
+  var pillar = body && body.dataset.pillar;
+  var app = document.getElementById("app");
+  if (!pillar || !app) return;
+  if (!/^(hearth|bastion|aether|garage|quartermaster)$/.test(pillar)) return;
+  if (app.querySelector(".pk-cockpit-deck")) return;
+
+  function h(tag, attrs) {
+    var parts = tag.split(".");
+    var el = document.createElement(parts[0] || "div");
+    if (parts.length > 1) el.className = parts.slice(1).join(" ");
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v == null || v === false) return;
+        if (k.indexOf("on") === 0 && typeof v === "function") el.addEventListener(k.slice(2), v);
+        else if (k === "text") el.textContent = v;
+        else if (k === "html") el.innerHTML = v;
+        else el.setAttribute(k, v === true ? "" : String(v));
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c == null || c === false) continue;
+      if (Array.isArray(c)) {
+        for (var j = 0; j < c.length; j++) if (c[j] != null && c[j] !== false) el.appendChild(c[j].nodeType ? c[j] : document.createTextNode(String(c[j])));
+      } else {
+        el.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
+      }
+    }
+    return el;
+  }
+
+  function sfx(kind) {
+    try {
+      if (window.PKAudio && window.PKAudio[kind]) window.PKAudio[kind]();
+      else if (window.PKAudio && window.PKAudio.tap) window.PKAudio.tap();
+    } catch (_) {}
+  }
+
+  function readJson(key, fb) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fb;
+    } catch (_) { return fb; }
+  }
+
+  function prepCanvas(cv, hPx) {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = Math.max(280, Math.round(cv.clientWidth || (app.clientWidth ? app.clientWidth - 28 : 340)));
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(hPx * dpr);
+    var g = cv.getContext("2d");
+    if (g) g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { g: g, w: w, h: hPx };
+  }
+
+  /* ==========================================================================================
+     1. HEARTH: 4-Floor Architectural Cutaway & 200A Subpanel / Freeze Simulator
+     ========================================================================================== */
+  function buildHearth() {
+    var floors = [
+      { id: "roof", name: "L4 · Loft & Roofline", elev: "+24 ft", note: "Snow load pitch, skylight seals, attic ridge vents & Starlink mount", amps: 4 },
+      { id: "upper", name: "L3 · Upper Sleeping Wing", elev: "+14 ft", note: "Primary suite, kid room, bath exhaust, mini-split zone B", amps: 18 },
+      { id: "main", name: "L2 · Great Room, Kitchen & Deck", elev: "+4 ft", note: "Induction/range, hearth insert blower, 19-space main floor & redwood deck", amps: 42 },
+      { id: "crawl", name: "L1 · Crawlspace & Utility Core", elev: "-4 ft", note: "200A panel, heat-tape manifold, PEX shutoffs & water heater", amps: 22 }
+    ];
+    var loads = [
+      { id: "hvac", label: "Heat Pump (32A)", amps: 32, on: true },
+      { id: "range", label: "Range / Oven (36A)", amps: 36, on: false },
+      { id: "wh", label: "Water Heater (24A)", amps: 24, on: true },
+      { id: "tape", label: "Pipe Heat Tape (9A)", amps: 9, on: true },
+      { id: "shop", label: "Deck / Saw Load (15A)", amps: 15, on: false },
+      { id: "ev", label: "240V Aux / Welder (40A)", amps: 40, on: false }
+    ];
+    var selFloor = 2;
+    var extTemp = 24;
+    var sum = readJson("prometheus.hearth.summary", null) || {};
+
+    var cv = h("canvas.pk-cp-cv", { style: "height:190px", "aria-label": "Interactive 4-floor house cutaway and electrical load diagram" });
+    var infoLine = h("p.pk-cp-readout");
+    var floorBtns = h("div.pk-cp-pills", floors.map(function (f, idx) {
+      return h("button.pk-cp-pill" + (idx === selFloor ? ".on" : ""), {
+        type: "button",
+        onclick: function () {
+          sfx("tap"); selFloor = idx;
+          Array.prototype.forEach.call(floorBtns.children, function (b, j) { b.classList.toggle("on", j === idx); });
+          draw();
+        }
+      }, f.name.split(" · ")[0] + " · " + f.name.split(" · ")[1].split(" ")[0]);
+    }));
+
+    var loadBtns = h("div.pk-cp-pills", loads.map(function (ld) {
+      var b = h("button.pk-cp-pill" + (ld.on ? ".on" : ""), {
+        type: "button",
+        onclick: function () {
+          ld.on = !ld.on; sfx(ld.on ? "chime" : "tap");
+          b.classList.toggle("on", ld.on);
+          draw();
+        }
+      }, ld.label);
+      return b;
+    }));
+
+    var tempVal = h("b.num", extTemp + "°F");
+    var tempSlider = h("input.pk-cp-range", {
+      type: "range", min: "5", max: "75", value: String(extTemp),
+      "aria-label": "Outside mountain temperature",
+      oninput: function (e) { extTemp = Number(e.target.value); tempVal.textContent = extTemp + "°F"; draw(); }
+    });
+
+    function draw() {
+      var m = prepCanvas(cv, 190); if (!m.g) return;
+      var g = m.g, W = m.w, H = m.h;
+      g.clearRect(0, 0, W, H);
+
+      var totalAmps = 12 + loads.reduce(function (s, x) { return s + (x.on ? x.amps : 0); }, 0);
+      var pct = Math.min(100, Math.round((totalAmps / 200) * 100));
+      var tapeOn = loads.some(function (x) { return x.id === "tape" && x.on; });
+      var freezeRisk = extTemp <= 26 && !tapeOn;
+
+      /* Left 58%: Architectural cross-section (roof peak + 4 stacked levels + deck) */
+      var bx = 16, bw = Math.round(W * 0.54), topY = 18;
+      g.strokeStyle = "rgba(159, 212, 230, 0.35)";
+      g.lineWidth = 1.4;
+      /* Roof pitch */
+      g.beginPath();
+      g.moveTo(bx - 6, topY + 34);
+      g.lineTo(bx + bw * 0.46, topY + 4);
+      g.lineTo(bx + bw + 8, topY + 34);
+      g.stroke();
+
+      for (var i = 0; i < 4; i++) {
+        var fy = topY + 34 + i * 34, fh = 31;
+        var active = i === selFloor;
+        g.fillStyle = active ? "rgba(159, 212, 230, 0.20)" : (i === 3 && freezeRisk ? "rgba(242, 167, 167, 0.22)" : "rgba(14, 22, 40, 0.65)");
+        g.strokeStyle = active ? "#9fd4e6" : (i === 3 && freezeRisk ? "#f2a7a7" : "rgba(190, 212, 255, 0.22)");
+        g.lineWidth = active ? 1.8 : 1;
+        var wFloor = i === 0 ? bw * 0.78 : bw;
+        var xFloor = i === 0 ? bx + bw * 0.11 : bx;
+        g.beginPath(); g.roundRect(xFloor, fy, wFloor, fh, 6); g.fill(); g.stroke();
+        /* Redwood deck cantilevered off L2 (i === 2) */
+        if (i === 2) {
+          g.fillStyle = active ? "rgba(159, 230, 194, 0.22)" : "rgba(159, 230, 194, 0.09)";
+          g.strokeStyle = "rgba(159, 230, 194, 0.5)";
+          g.beginPath(); g.roundRect(xFloor + wFloor + 3, fy + 12, 34, 10, 3); g.fill(); g.stroke();
+          g.font = "500 8.5px Outfit, sans-serif"; g.fillStyle = "#9fe6c2";
+          g.fillText("DECK", xFloor + wFloor + 6, fy + 9);
+        }
+        g.font = (active ? "600 " : "400 ") + "10.5px Outfit, sans-serif";
+        g.fillStyle = active ? "#ffffff" : "rgba(232, 239, 252, 0.78)";
+        g.fillText(floors[i].name, xFloor + 8, fy + 19);
+      }
+
+      /* Right 38%: 200A Bus Bar Gauge + Pipe Freeze Status */
+      var rx = bx + bw + 48, rw = Math.max(82, W - rx - 12);
+      g.fillStyle = "rgba(10, 15, 28, 0.78)";
+      g.strokeStyle = pct > 80 ? "#f2a7a7" : "rgba(159, 212, 230, 0.28)";
+      g.lineWidth = 1.2;
+      g.beginPath(); g.roundRect(rx, 20, rw, 150, 12); g.fill(); g.stroke();
+
+      g.font = "600 10px Outfit, sans-serif";
+      g.fillStyle = "rgba(214, 226, 250, 0.7)";
+      g.fillText("200A MAIN PANEL", rx + 10, 38);
+
+      g.font = "600 22px Outfit, sans-serif";
+      g.fillStyle = pct > 80 ? "#f2a7a7" : "#9fe6c2";
+      g.fillText(totalAmps + " A  (" + pct + "%)", rx + 10, 65);
+
+      /* Load bar */
+      var barW = rw - 20;
+      g.fillStyle = "rgba(255,255,255,0.08)";
+      g.beginPath(); g.roundRect(rx + 10, 75, barW, 10, 5); g.fill();
+      g.fillStyle = pct > 80 ? "#f2a7a7" : pct > 60 ? "#c9b8ea" : "#9fe6c2";
+      g.beginPath(); g.roundRect(rx + 10, 75, Math.max(6, barW * (pct / 100)), 10, 5); g.fill();
+
+      g.font = "500 10.5px Outfit, sans-serif";
+      g.fillStyle = freezeRisk ? "#f2a7a7" : "#9fd4e6";
+      g.fillText(freezeRisk ? "⚠ PEX FREEZE RISK" : "✓ Crawlspace Protected", rx + 10, 108);
+      g.font = "400 10px Outfit, sans-serif";
+      g.fillStyle = "rgba(222, 232, 250, 0.7)";
+      g.fillText("Outside: " + extTemp + "°F · NEC 80%: 160A", rx + 10, 126);
+      var valTxt = sum.contentsValue ? ("Logged contents: $" + Number(sum.contentsValue).toLocaleString()) : "Tap floor cutaway to inspect";
+      g.fillText(valTxt.slice(0, 26), rx + 10, 146);
+
+      var fl = floors[selFloor];
+      infoLine.textContent = fl.name + " (" + fl.elev + "): " + fl.note + (freezeRisk ? " — Turn on Pipe Heat Tape below 26°F!" : "");
+    }
+
+    cv.addEventListener("click", function (e) {
+      var r = cv.getBoundingClientRect();
+      var y = e.clientY - r.top;
+      var idx = Math.floor((y - 52) / 34);
+      if (idx >= 0 && idx < 4) {
+        sfx("tap"); selFloor = idx;
+        Array.prototype.forEach.call(floorBtns.children, function (b, j) { b.classList.toggle("on", j === idx); });
+        draw();
+      }
+    });
+
+    var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Hearth Architectural & Breaker Cockpit" },
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Interactive Blueprint · 4-Floor Cutaway & 200A Panel"), h("span.pk-cp-live", "4,632 ft Homestead")),
+      cv,
+      infoLine,
+      floorBtns,
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Breaker Sim:"), loadBtns),
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Mountain Temp:"), tempSlider, tempVal)
+    );
+    window.addEventListener("resize", draw, { passive: true });
+    setTimeout(draw, 0);
+    return sec;
+  }
+
+  /* ==========================================================================================
+     2. BASTION: 72-Hour Mountain Crisis Simulator & Evac Elevation Profile
+     ========================================================================================== */
+  function buildBastion() {
+    var scenarios = [
+      { id: "blizzard", name: "72h Blizzard Lock-In", watts: 145, waterMult: 1.0, route: "Chains R-2 · Stay Put", desc: "Grid down, 3 ft snow drift: Starlink + fridge cycling + wood/propane heat." },
+      { id: "psps", name: "SCE PSPS Cutoff", watts: 190, waterMult: 1.0, route: "Hwy 202 Open · High Wind", desc: "55 mph ridge gusts, proactive utility shutoff: full communications & refrigeration on LiFePO4." },
+      { id: "fire", name: "15-Min Wildfire Evac", watts: 65, waterMult: 1.35, route: "Primary: Woodford-Tehachapi / SR-58 W", desc: "Immediate load-out: Wolfgang + 4 cat carriers, Continuity drive, N95s, Sorento tank > 1/2." },
+      { id: "quake", name: "Quake / Road Cut", watts: 110, waterMult: 1.15, route: "Inspect Gas Valve · Local Staging", desc: "Check propane/water shutoffs, bridge & grade rockfall caution, 7-day self-reliance." }
+    ];
+    var scIdx = 0;
+    var whCap = 2048;
+    var galStored = 24;
+
+    var cv = h("canvas.pk-cp-cv", { style: "height:184px", "aria-label": "Bastion autonomy bars and mountain evacuation elevation profile" });
+    var note = h("p.pk-cp-readout");
+    var scBtns = h("div.pk-cp-pills", scenarios.map(function (s, i) {
+      return h("button.pk-cp-pill" + (i === 0 ? ".on" : ""), {
+        type: "button",
+        onclick: function () {
+          sfx("chime"); scIdx = i;
+          Array.prototype.forEach.call(scBtns.children, function (b, j) { b.classList.toggle("on", j === i); });
+          draw();
+        }
+      }, s.name);
+    }));
+
+    var whVal = h("b.num", whCap + " Wh");
+    var whRange = h("input.pk-cp-range", {
+      type: "range", min: "512", max: "6144", step: "256", value: String(whCap),
+      "aria-label": "Battery bank capacity in Watt-hours",
+      oninput: function (e) { whCap = Number(e.target.value); whVal.textContent = whCap + " Wh"; draw(); }
+    });
+    var galVal = h("b.num", galStored + " gal");
+    var galRange = h("input.pk-cp-range", {
+      type: "range", min: "5", max: "60", step: "1", value: String(galStored),
+      "aria-label": "Stored potable water in gallons",
+      oninput: function (e) { galStored = Number(e.target.value); galVal.textContent = galStored + " gal"; draw(); }
+    });
+
+    function draw() {
+      var m = prepCanvas(cv, 184); if (!m.g) return;
+      var g = m.g, W = m.w, H = m.h;
+      g.clearRect(0, 0, W, H);
+      var sc = scenarios[scIdx];
+      /* Household water: 2 adults (2 gal/d) + Wolfgang (0.4 gal/d) + 4 cats (0.25 gal/d) = 2.65 gal/d * mult */
+      var dailyGal = 2.65 * sc.waterMult;
+      var waterDays = +(galStored / dailyGal).toFixed(1);
+      var battHours = Math.round((whCap * 0.88) / sc.watts);
+
+      /* Top half: Autonomy Runway Bars */
+      var bars = [
+        { k: "LiFePO4 Power (" + sc.watts + "W draw)", v: battHours + " hrs", frac: Math.min(1, battHours / 72), ok: battHours >= 36 },
+        { k: "Water (Humans + Wolfgang + 4 Cats)", v: waterDays + " days", frac: Math.min(1, waterDays / 7), ok: waterDays >= 5 }
+      ];
+      bars.forEach(function (b, idx) {
+        var y = 14 + idx * 42;
+        g.font = "500 11px Outfit, sans-serif";
+        g.fillStyle = "rgba(232, 239, 252, 0.86)";
+        g.fillText(b.k, 14, y + 11);
+        g.font = "600 11.5px Outfit, sans-serif";
+        g.fillStyle = b.ok ? "#9fe6c2" : "#f2a7a7";
+        g.textAlign = "right";
+        g.fillText(b.v, W - 14, y + 11);
+        g.textAlign = "left";
+        g.fillStyle = "rgba(255,255,255,0.08)";
+        g.beginPath(); g.roundRect(14, y + 17, W - 28, 10, 5); g.fill();
+        g.fillStyle = b.ok ? "#9fe6c2" : "#f2a7a7";
+        g.beginPath(); g.roundRect(14, y + 17, Math.max(8, (W - 28) * b.frac), 10, 5); g.fill();
+      });
+
+      /* Bottom half: Mountain Descent Elevation Profile (4,632 ft -> 4,064 ft -> 1,200 ft Valley) */
+      var py = 104, ph = 66;
+      g.fillStyle = "rgba(8, 13, 26, 0.72)";
+      g.strokeStyle = "rgba(159, 212, 230, 0.22)";
+      g.beginPath(); g.roundRect(14, py, W - 28, ph, 10); g.fill(); g.stroke();
+
+      var pts = [[28, py + 18, "BVS 4,632'"], [W * 0.36, py + 28, "Gate / 202"], [W * 0.64, py + 24, "SR-58 4,064'"], [W - 34, py + 50, "Valley 850'"]];
+      g.strokeStyle = sc.id === "fire" ? "#f2a7a7" : "#9fd4e6";
+      g.lineWidth = 2;
+      g.beginPath();
+      pts.forEach(function (p, i) { if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); });
+      g.stroke();
+      pts.forEach(function (p) {
+        g.fillStyle = "#ffffff";
+        g.beginPath(); g.arc(p[0], p[1], 3.5, 0, Math.PI * 2); g.fill();
+        g.font = "500 9.5px Outfit, sans-serif";
+        g.fillStyle = "rgba(214, 226, 250, 0.78)";
+        g.fillText(p[2], p[0] - 18, p[1] - 6);
+      });
+      g.font = "600 10px Outfit, sans-serif";
+      g.fillStyle = "#c9b8ea";
+      g.fillText(sc.route, 24, py + ph - 8);
+
+      note.textContent = sc.name + ": " + sc.desc;
+    }
+
+    var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Bastion Crisis & Autonomy Simulator" },
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Mountain Readiness Radar · Scenario & Evac Profile"), h("span.pk-cp-live", "Humans + Wolfgang + 4 Cats")),
+      scBtns,
+      cv,
+      note,
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Battery Bank:"), whRange, whVal),
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Potable Water:"), galRange, galVal)
+    );
+    window.addEventListener("resize", draw, { passive: true });
+    setTimeout(draw, 0);
+    return sec;
+  }
+
+  /* ==========================================================================================
+     3. AETHER: 24-Hour Solar Ephemeris Arc, PV Harvest vs Battery SoC & Pass Advisory
+     ========================================================================================== */
+  function buildAether() {
+    var pvWatts = 800;
+    var cloudPct = 15;
+    var baseLoad = 120;
+    var hourCursor = new Date().getHours() + new Date().getMinutes() / 60;
+
+    var cv = h("canvas.pk-cp-cv", { style: "height:186px", "aria-label": "24-hour solar harvest and off-grid battery state of charge curve" });
+    var note = h("p.pk-cp-readout");
+
+    var pvVal = h("b.num", pvWatts + " W");
+    var pvRange = h("input.pk-cp-range", {
+      type: "range", min: "200", max: "2400", step: "100", value: String(pvWatts),
+      "aria-label": "Solar array rated Watts",
+      oninput: function (e) { pvWatts = Number(e.target.value); pvVal.textContent = pvWatts + " W"; draw(); }
+    });
+    var clVal = h("b.num", cloudPct + "% cloud");
+    var clRange = h("input.pk-cp-range", {
+      type: "range", min: "0", max: "95", step: "5", value: String(cloudPct),
+      "aria-label": "Cloud cover percentage",
+      oninput: function (e) { cloudPct = Number(e.target.value); clVal.textContent = cloudPct + "% cloud"; draw(); }
+    });
+
+    var pubBtn = h("button.pk-cp-pill.on", {
+      type: "button",
+      onclick: function () {
+        sfx("chime");
+        try {
+          if (window.PB && PB.events) {
+            PB.events.publish({ type: "pass.logged", pillar: "aether", title: "Solar/Pass check: " + pvWatts + "W array @ " + cloudPct + "% cloud" });
+          }
+          if (window.PK && PK.toast) PK.toast("Published solar & pass telemetry to Hub bus");
+        } catch (_) {}
+      }
+    }, "↗ Broadcast Telemetry to Hub");
+
+    function solarFactor(hr) {
+      if (hr < 6.5 || hr > 18.5) return 0;
+      var x = (hr - 6.5) / 12;
+      return Math.sin(x * Math.PI) * (1 - cloudPct * 0.0078) * 0.84;
+    }
+
+    function draw() {
+      var m = prepCanvas(cv, 186); if (!m.g) return;
+      var g = m.g, W = m.w, H = m.h;
+      g.clearRect(0, 0, W, H);
+
+      var padL = 16, padR = 16, plotW = W - padL - padR, topY = 24, plotH = 132;
+      /* Grid lines */
+      g.strokeStyle = "rgba(190, 212, 255, 0.10)";
+      g.lineWidth = 1;
+      for (var k = 0; k <= 3; k++) {
+        var gy = topY + (plotH * k) / 3;
+        g.beginPath(); g.moveTo(padL, gy); g.lineTo(W - padR, gy); g.stroke();
+      }
+
+      /* Compute 24h PV generation + 2048Wh battery SoC */
+      var soc = 55, dailyWh = 0;
+      var pvPts = [], socPts = [];
+      for (var i = 0; i <= 48; i++) {
+        var hr = i * 0.5;
+        var pv = pvWatts * solarFactor(hr);
+        dailyWh += pv * 0.5;
+        soc = Math.max(5, Math.min(100, soc + ((pv - baseLoad) * 0.5 / 2048) * 100));
+        var x = padL + (hr / 24) * plotW;
+        pvPts.push([x, topY + plotH - Math.min(1, pv / 2000) * plotH, pv]);
+        socPts.push([x, topY + plotH - (soc / 100) * plotH, soc]);
+      }
+
+      /* Fill PV harvest curve */
+      g.fillStyle = "rgba(159, 212, 230, 0.18)";
+      g.beginPath();
+      g.moveTo(pvPts[0][0], topY + plotH);
+      pvPts.forEach(function (p) { g.lineTo(p[0], p[1]); });
+      g.lineTo(pvPts[pvPts.length - 1][0], topY + plotH);
+      g.closePath(); g.fill();
+
+      g.strokeStyle = "#9fd4e6"; g.lineWidth = 2;
+      g.beginPath(); pvPts.forEach(function (p, i) { if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); }); g.stroke();
+
+      /* Battery SoC line */
+      g.strokeStyle = "#9fe6c2"; g.lineWidth = 2;
+      g.beginPath(); socPts.forEach(function (p, i) { if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); }); g.stroke();
+
+      /* Cursor sun marker */
+      var cx = padL + (hourCursor / 24) * plotW;
+      var curPv = Math.round(pvWatts * solarFactor(hourCursor));
+      var curIdx = Math.min(48, Math.max(0, Math.round(hourCursor * 2)));
+      var curSoc = Math.round(socPts[curIdx][2]);
+      g.strokeStyle = "rgba(244, 247, 251, 0.45)"; g.setLineDash([4, 4]);
+      g.beginPath(); g.moveTo(cx, topY); g.lineTo(cx, topY + plotH); g.stroke(); g.setLineDash([]);
+      g.fillStyle = "#ffffff";
+      g.beginPath(); g.arc(cx, socPts[curIdx][1], 4.5, 0, Math.PI * 2); g.fill();
+
+      /* Axis labels */
+      g.font = "500 10px Outfit, sans-serif"; g.fillStyle = "rgba(214, 226, 250, 0.68)";
+      ["00:00", "06:00", "12:00", "18:00", "24:00"].forEach(function (lbl, idx) {
+        g.fillText(lbl, padL + idx * (plotW / 4) - (idx === 4 ? 26 : idx === 0 ? 0 : 13), H - 8);
+      });
+      g.fillStyle = "#9fd4e6"; g.fillText("■ PV Harvest (" + Math.round(dailyWh) + " Wh/d)", padL, 15);
+      g.fillStyle = "#9fe6c2"; g.fillText("● 2kWh Battery SoC (" + curSoc + "%)", padL + 168, 15);
+
+      var hh = Math.floor(hourCursor), mm = Math.round((hourCursor - hh) * 60);
+      note.textContent = "At " + String(hh).padStart(2, "0") + ":" + String(mm % 60).padStart(2, "0") + " → Solar input " + curPv + " W vs " + baseLoad + " W base draw · Projected SoC " + curSoc + "% (drag chart to scrub hour).";
+    }
+
+    cv.addEventListener("pointermove", function (e) {
+      if (e.buttons !== 1 && e.pointerType === "mouse") return;
+      var r = cv.getBoundingClientRect();
+      hourCursor = Math.max(0, Math.min(24, ((e.clientX - r.left - 16) / Math.max(1, r.width - 32)) * 24));
+      draw();
+    });
+    cv.addEventListener("click", function (e) {
+      sfx("tap");
+      var r = cv.getBoundingClientRect();
+      hourCursor = Math.max(0, Math.min(24, ((e.clientX - r.left - 16) / Math.max(1, r.width - 32)) * 24));
+      draw();
+    });
+
+    var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Aether Solar Ephemeris & Off-Grid Scope" },
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Atmospheric Field Scope · 24h Solar Curve & SoC"), pubBtn),
+      cv,
+      note,
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Solar Array:"), pvRange, pvVal),
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Cloud Cover:"), clRange, clVal)
+    );
+    window.addEventListener("resize", draw, { passive: true });
+    setTimeout(draw, 0);
+    return sec;
+  }
+
+  /* ==========================================================================================
+     4. GARAGE: Interactive Sorento Cabin Cargo X-Ray / Cold PSI & MT-07 Torque Bay
+     ========================================================================================== */
+  function buildGarage() {
+    var veh = "sorento";
+    var cargoIdx = 0;
+    var ambTemp = 28;
+    var cargos = [
+      { name: "10ft Deck Boards (120\")", lenIn: 120, fitMax: 114, note: "Pass-through to dash reaches 114\" closed; use roof rack or flag hatch +6\"." },
+      { name: "8ft Dimensional Studs (96\")", lenIn: 96, fitMax: 114, note: "Fits cleanly inside closed hatch with 2nd & 3rd rows folded flat + passenger center pass." },
+      { name: "4×8 Sheet Goods (48×96\")", lenIn: 96, wide: 48, fitMax: 82, note: "Rear hatch aperture is 43.5\" wide: angle diagonally on foam blocks or roof-rack." },
+      { name: "Mountain Recovery + Chains", lenIn: 38, fitMax: 114, note: "Fits in sub-floor bay behind 2nd row; leaves full seating for family + Wolfgang." }
+    ];
+
+    var cv = h("canvas.pk-cp-cv", { style: "height:182px", "aria-label": "Interactive Sorento cargo blueprint and MT-07 spec bay" });
+    var note = h("p.pk-cp-readout");
+    var cargoRow = h("div.pk-cp-pills");
+
+    var vehBtns = h("div.pk-cp-pills", [
+      h("button.pk-cp-pill.on", { type: "button", onclick: function () { setVeh("sorento"); } }, "Kia Sorento Hybrid · AWD"),
+      h("button.pk-cp-pill", { type: "button", onclick: function () { setVeh("mt07"); } }, "Yamaha MT-07 · CP2")
+    ]);
+
+    function rebuildCargoPills() {
+      cargoRow.innerHTML = "";
+      if (veh === "sorento") {
+        cargos.forEach(function (c, i) {
+          cargoRow.appendChild(h("button.pk-cp-pill" + (i === cargoIdx ? ".on" : ""), {
+            type: "button",
+            onclick: function () { sfx("tap"); cargoIdx = i; rebuildCargoPills(); draw(); }
+          }, c.name.split(" (")[0]));
+        });
+      } else {
+        [
+          ["Rear Axle · 105 Nm", "27mm socket · check chain alignment marks"],
+          ["Front Pinch · 23 Nm", "Hex pinch bolts after fork bounce settle"],
+          ["Drive Chain · 51–56 mm", "Measure midpoint slack on side-stand"],
+          ["Cold Tires · 33 / 36 PSI", "Front 33 PSI · Rear 36 PSI cold spec"]
+        ].forEach(function (sp, i) {
+          cargoRow.appendChild(h("button.pk-cp-pill" + (i === cargoIdx ? ".on" : ""), {
+            type: "button",
+            onclick: function () { sfx("chime"); cargoIdx = i; rebuildCargoPills(); note.textContent = sp[0] + " — " + sp[1]; draw(); }
+          }, sp[0]));
+        });
+      }
+    }
+
+    function setVeh(v) {
+      sfx("chime"); veh = v; cargoIdx = 0;
+      vehBtns.children[0].classList.toggle("on", v === "sorento");
+      vehBtns.children[1].classList.toggle("on", v === "mt07");
+      rebuildCargoPills();
+      draw();
+    }
+
+    var tVal = h("b.num", ambTemp + "°F");
+    var tRange = h("input.pk-cp-range", {
+      type: "range", min: "5", max: "100", value: String(ambTemp),
+      "aria-label": "Morning mountain garage temperature",
+      oninput: function (e) { ambTemp = Number(e.target.value); tVal.textContent = ambTemp + "°F"; draw(); }
+    });
+
+    function draw() {
+      var m = prepCanvas(cv, 182); if (!m.g) return;
+      var g = m.g, W = m.w, H = m.h;
+      g.clearRect(0, 0, W, H);
+      /* Cold PSI drop: ~1 PSI per 10°F below 68°F calibration */
+      var deltaPsi = +((ambTemp - 68) * 0.1).toFixed(1);
+
+      if (veh === "sorento") {
+        var cg = cargos[cargoIdx] || cargos[0];
+        var carX = 18, carY = 26, carW = Math.round(W * 0.58), carH = 124;
+        g.fillStyle = "rgba(12, 20, 38, 0.78)";
+        g.strokeStyle = "rgba(159, 212, 230, 0.42)";
+        g.lineWidth = 1.6;
+        g.beginPath(); g.roundRect(carX, carY, carW, carH, 24); g.fill(); g.stroke();
+        /* Windshield & seats X-ray */
+        g.strokeStyle = "rgba(190, 212, 255, 0.18)";
+        g.strokeRect(carX + carW * 0.72, carY + 14, 2, carH - 28);
+        g.fillStyle = "rgba(255,255,255,0.06)";
+        g.fillRect(carX + carW * 0.52, carY + 14, carW * 0.16, 40);
+
+        /* Cargo beam */
+        var fits = cg.lenIn <= cg.fitMax && !cg.wide;
+        var beamW = Math.min(carW + 16, (cg.lenIn / 120) * (carW * 0.84));
+        g.fillStyle = fits ? "rgba(159, 230, 194, 0.28)" : "rgba(201, 184, 234, 0.28)";
+        g.strokeStyle = fits ? "#9fe6c2" : "#c9b8ea";
+        g.beginPath(); g.roundRect(carX + 8, carY + 64, beamW, 34, 6); g.fill(); g.stroke();
+        g.font = "600 10.5px Outfit, sans-serif";
+        g.fillStyle = "#ffffff";
+        g.fillText(cg.lenIn + "\" load " + (fits ? "✓ CLOSED HATCH" : "⚠ PASS-THRU / RACK"), carX + 14, carY + 85);
+
+        /* Right PSI gauge */
+        var rx = carX + carW + 18, rw = Math.max(88, W - rx - 14);
+        var psiNow = +(35 + deltaPsi).toFixed(1);
+        g.fillStyle = "rgba(10, 15, 28, 0.8)";
+        g.strokeStyle = psiNow < 31.5 ? "#f2a7a7" : "rgba(159, 212, 230, 0.28)";
+        g.beginPath(); g.roundRect(rx, carY, rw, carH, 14); g.fill(); g.stroke();
+        g.font = "600 9.5px Outfit, sans-serif"; g.fillStyle = "rgba(214,226,250,0.68)";
+        g.fillText("COLD TIRE PSI", rx + 10, carY + 22);
+        g.font = "600 24px Outfit, sans-serif";
+        g.fillStyle = psiNow < 31.5 ? "#f2a7a7" : "#9fe6c2";
+        g.fillText(psiNow + " PSI", rx + 10, carY + 54);
+        g.font = "400 10px Outfit, sans-serif"; g.fillStyle = "rgba(222,232,250,0.75)";
+        g.fillText("Door spec: 35 PSI", rx + 10, carY + 76);
+        g.fillText(psiNow < 32 ? ("Add +" + (35 - psiNow).toFixed(1) + " PSI cold") : "Within mountain spec", rx + 10, carY + 94);
+        note.textContent = cg.name + ": " + cg.note;
+      } else {
+        /* MT-07 Drivetrain & Tire Spec Blueprint */
+        var fPsi = +(33 + deltaPsi).toFixed(1), rPsi = +(36 + deltaPsi).toFixed(1);
+        g.strokeStyle = "#9fd4e6"; g.lineWidth = 2;
+        var w1x = W * 0.24, w2x = W * 0.68, wy = 106;
+        g.beginPath(); g.arc(w1x, wy, 38, 0, Math.PI * 2); g.stroke();
+        g.beginPath(); g.arc(w2x, wy, 40, 0, Math.PI * 2); g.stroke();
+        /* Frame trellis + swingarm */
+        g.strokeStyle = "#c9b8ea"; g.lineWidth = 2.2;
+        g.beginPath(); g.moveTo(w1x, wy); g.lineTo(W * 0.42, 52); g.lineTo(W * 0.56, 86); g.lineTo(w2x, wy); g.stroke();
+        /* Highlight selected torque point */
+        var hx = [w2x, w1x, (w1x + W * 0.56) * 0.58, w2x][cargoIdx] || w2x;
+        var hy = [wy, 68, wy + 8, wy - 40][cargoIdx] || wy;
+        g.fillStyle = "#9fe6c2";
+        g.beginPath(); g.arc(hx, hy, 6, 0, Math.PI * 2); g.fill();
+        g.font = "600 11px Outfit, sans-serif"; g.fillStyle = "#ffffff";
+        g.fillText("Front: " + fPsi + " PSI (spec 33)", 16, 26);
+        g.fillText("Rear: " + rPsi + " PSI (spec 36) · Chain 51–56 mm", W * 0.44, 26);
+        if (!note.textContent || note.textContent.indexOf("Nm") < 0 && note.textContent.indexOf("PSI") < 0 && note.textContent.indexOf("mm") < 0) {
+          note.textContent = "Yamaha MT-07 CP2: Rear axle 105 Nm · Front pinch 23 Nm · Chain slack 51–56 mm on side-stand.";
+        }
+      }
+    }
+
+    rebuildCargoPills();
+    var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Garage Vehicle Telemetry & Cargo X-Ray" },
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Telemetry & Bay X-Ray · Cargo Fit, Torque & Cold PSI"), vehBtns),
+      cv,
+      note,
+      cargoRow,
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Morning Temp:"), tRange, tVal)
+    );
+    window.addEventListener("resize", draw, { passive: true });
+    setTimeout(draw, 0);
+    return sec;
+  }
+
+  /* ==========================================================================================
+     5. QUARTERMASTER: Visual 30-Day Supply Depletion Horizon & Valley Run Route Bundler
+     ========================================================================================== */
+  function buildQuartermaster() {
+    var stops = [
+      { id: "hd", name: "Home Depot / Lumber", savedShip: 39, milesExtra: 4, on: true },
+      { id: "costco", name: "Costco Bulk Pantry", savedShip: 28, milesExtra: 9, on: true },
+      { id: "usps", name: "USPS / Agora Drop", savedShip: 12, milesExtra: 1, on: true },
+      { id: "pet", name: "Feed & Pet Supply", savedShip: 18, milesExtra: 3, on: false }
+    ];
+    var cv = h("canvas.pk-cp-cv", { style: "height:186px", "aria-label": "30-day supply runway bars and valley run vs shipping comparison" });
+    var note = h("p.pk-cp-readout");
+
+    var stopBtns = h("div.pk-cp-pills", stops.map(function (st) {
+      var b = h("button.pk-cp-pill" + (st.on ? ".on" : ""), {
+        type: "button",
+        onclick: function () {
+          st.on = !st.on; sfx(st.on ? "chime" : "tap");
+          b.classList.toggle("on", st.on);
+          draw();
+        }
+      }, st.name);
+      return b;
+    }));
+
+    function draw() {
+      var m = prepCanvas(cv, 186); if (!m.g) return;
+      var g = m.g, W = m.w, H = m.h;
+      g.clearRect(0, 0, W, H);
+
+      var stock = readJson("prometheus.quartermaster.stock", null);
+      var rows = Array.isArray(stock) && stock.length ? stock.slice(0, 4).map(function (it) {
+        var qty = Number(it.onHand || it.qty || 4), burn = Math.max(0.05, Number(it.burnPerWeek || 1) / 7);
+        return { name: String(it.name || "Supply").slice(0, 20), days: Math.min(45, Math.round(qty / burn)) };
+      }) : [
+        { name: "Wolfgang + 4 Cats Food", days: 19 },
+        { name: "RO / Fridge Water Filters", days: 34 },
+        { name: "Agora Poly Mailers & Tape", days: 11 },
+        { name: "Propane / Hearth Fuel", days: 26 }
+      ];
+
+      /* 14-day mountain storm buffer line */
+      var barX = 152, barW = Math.max(90, W - barX - 54);
+      var bufX = barX + (14 / 45) * barW;
+      g.strokeStyle = "rgba(201, 184, 234, 0.55)";
+      g.setLineDash([4, 3]);
+      g.beginPath(); g.moveTo(bufX, 12); g.lineTo(bufX, 128); g.stroke();
+      g.setLineDash([]);
+      g.font = "500 9px Outfit, sans-serif"; g.fillStyle = "#c9b8ea";
+      g.fillText("14d Storm Floor", bufX - 28, 10);
+
+      rows.forEach(function (r, idx) {
+        var y = 22 + idx * 27;
+        g.font = "500 11px Outfit, sans-serif";
+        g.fillStyle = "rgba(232, 239, 252, 0.88)";
+        g.fillText(r.name, 12, y + 10);
+        g.fillStyle = "rgba(255,255,255,0.07)";
+        g.beginPath(); g.roundRect(barX, y + 1, barW, 11, 5); g.fill();
+        var ok = r.days >= 14;
+        g.fillStyle = ok ? "#9fe6c2" : "#f2a7a7";
+        g.beginPath(); g.roundRect(barX, y + 1, Math.max(6, (r.days / 45) * barW), 11, 5); g.fill();
+        g.font = "600 10.5px Outfit, sans-serif";
+        g.fillText(r.days + "d", barX + barW + 8, y + 10);
+      });
+
+      /* Bottom Valley Run vs Delivery Verdict */
+      var activeStops = stops.filter(function (s) { return s.on; });
+      var miles = 74 + activeStops.reduce(function (s, x) { return s + x.milesExtra; }, 0);
+      var shipSaved = activeStops.reduce(function (s, x) { return s + x.savedShip; }, 0);
+      var driveCost = +(miles * (4.79 / 34 + 0.14)).toFixed(2);
+      var net = +(shipSaved - driveCost).toFixed(2);
+
+      g.fillStyle = "rgba(10, 15, 28, 0.78)";
+      g.strokeStyle = net >= 0 ? "rgba(159, 230, 194, 0.42)" : "rgba(201, 184, 234, 0.42)";
+      g.beginPath(); g.roundRect(12, 136, W - 24, 40, 10); g.fill(); g.stroke();
+      g.font = "600 11.5px Outfit, sans-serif";
+      g.fillStyle = net >= 0 ? "#9fe6c2" : "#c9b8ea";
+      var verdict = net >= 0
+        ? ("✓ BUNDLED VALLEY RUN WINS (+$" + net.toFixed(2) + " net vs delivery · " + miles + " mi round trip)")
+        : ("↗ SHIP INSTEAD (Driving " + miles + " mi costs $" + driveCost.toFixed(2) + " vs $" + shipSaved.toFixed(2) + " shipping)");
+      g.fillText(verdict.slice(0, 74), 22, 160);
+      note.textContent = activeStops.length + " valley stops bundled (" + miles + " mi @ 34 MPG Sorento Hybrid = $" + driveCost.toFixed(2) + " fuel+wear vs $" + shipSaved + " delivery fees).";
+    }
+
+    var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Quartermaster Runway & Valley Run Optimizer" },
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Logistics Horizon · 30-Day Par Runway & Valley Route Bundler"), h("span.pk-cp-live", "4,632 ft → Valley")),
+      cv,
+      note,
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Bundle Stops:"), stopBtns)
+    );
+    window.addEventListener("resize", draw, { passive: true });
+    setTimeout(draw, 0);
+    return sec;
+  }
+
+  var builders = {
+    hearth: buildHearth,
+    bastion: buildBastion,
+    aether: buildAether,
+    garage: buildGarage,
+    quartermaster: buildQuartermaster
+  };
+  var node = builders[pillar] && builders[pillar]();
+  if (node) app.insertBefore(node, app.firstChild);
+})();
