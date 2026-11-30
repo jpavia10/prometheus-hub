@@ -32,21 +32,44 @@
   window.KIN = { PATTERNS, whoHas, data: () => { const today = new URLSearchParams(location.search).get("today") || day(); return { schoolCal: (window.SCHOOL_CALENDARS || {})[S.get("schoolCal", "")] || null, today, sch: S.get("schedule", null), people: S.list("people"), items: S.list("items"), school: other("docs", "records").filter((d) => d.category === "school"), trips: other("trips", "odyssey").filter((t) => t.kids) }; } };
   app.innerHTML = `
     <section class="grid">
-      <div class="glass lit span-12"><h2>Next connection</h2><div id="k-next"></div></div>
-      <div class="glass span-12"><h2>The next two weeks</h2><div id="k-days"></div></div>
-      <div class="glass span-12"><h2>Add a date</h2>
-        <form class="form" id="k-item"><label class="f wide">What<input name="title" required maxlength="120" placeholder="Field trip form, soccer, dentist, handoff at school…"></label>
-          <label class="f">Kind<select name="kind">${KINDS.map((k) => `<option>${k}</option>`).join("")}</select></label><label class="f">For<select name="who"><option value="">everyone</option></select></label>
-          <label class="f">Date<input name="date" type="date" required></label><label class="f">Time<input name="time" type="time"></label><button class="btn" type="submit">Add</button></form></div>
-      <div class="glass span-12"><h2>The schedule</h2><p class="sub">The repeating pattern for who has the kids. The first day of the pattern is a day they are with you.</p>
-        <form class="form" id="k-sch"><label class="f">Pattern<select name="pattern"><option value="">none set</option>${Object.entries(PATTERNS).map(([k, p]) => `<option value="${k}">${p.label}</option>`).join("")}</select></label>
-          <label class="f">Starting<input name="start" type="date"></label><button class="btn quiet" type="submit">Save the pattern</button></form>
-        <label class="f k-cal">School calendar<select id="k-cal"><option value="">none</option>${Object.entries(window.SCHOOL_CALENDARS || {}).map(([k, c]) => `<option value="${k}">${c.name}</option>`).join("")}</select></label>
-        <p class="sub">The public district calendar: no-school days and minimum days show in the fortnight and the next connection. Your choice stays in this browser.</p></div>
-      <div class="glass span-12"><h2>The family</h2><div id="k-people"></div>
-        <form class="form" id="k-person"><label class="f">Name<input name="name" required maxlength="40"></label><label class="f">Who<select name="role"><option value="kid">kid</option><option value="co-parent">co-parent</option><option value="family">family</option></select></label>
-          <label class="f">Birthday<input name="born" type="date"></label><button class="btn quiet" type="submit">Add</button></form></div>
-      <div class="glass span-12"><h2>From the other pillars</h2><div id="k-other"></div></div>
+      <div class="glass lit span-12">
+        <h2>Household &amp; fortnight</h2>
+        <p class="sub">Your next dated connection, the 14-day custody &amp; school horizon, transition bag readiness, and repeating pattern settings in one workspace.</p>
+        <div class="k-bento">
+          <div class="k-bento-main">
+            <div id="k-next"></div>
+            <h3 class="circle-h">The next two weeks</h3>
+            <div id="k-days"></div>
+          </div>
+          <div class="k-bento-side">
+            <div class="k-subcard">
+              <h3 class="k-subh">Add a household date</h3>
+              <form class="form" id="k-item"><label class="f wide">What<input name="title" required maxlength="120" placeholder="Field trip form, soccer, dentist, handoff at school…"></label>
+                <label class="f">Kind<select name="kind">${KINDS.map((k) => `<option>${k}</option>`).join("")}</select></label><label class="f">For<select name="who"><option value="">everyone</option></select></label>
+                <label class="f">Date<input name="date" type="date" required></label><label class="f">Time<input name="time" type="time"></label><button class="btn" type="submit">Add</button></form>
+            </div>
+            <div class="k-subcard">
+              <h3 class="k-subh">Schedule &amp; district calendar</h3>
+              <form class="form" id="k-sch"><label class="f">Pattern<select name="pattern"><option value="">none set</option>${Object.entries(PATTERNS).map(([k, p]) => `<option value="${k}">${p.label}</option>`).join("")}</select></label>
+                <label class="f">Starting<input name="start" type="date"></label><button class="btn quiet" type="submit">Save pattern</button></form>
+              <label class="f k-cal" style="margin-top:10px">School calendar<select id="k-cal"><option value="">none</option>${Object.entries(window.SCHOOL_CALENDARS || {}).map(([k, c]) => `<option value="${k}">${c.name}</option>`).join("")}</select></label>
+            </div>
+            <div class="k-subcard" id="k-ops-slot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="glass span-12">
+        <h2>Family circle &amp; linked pillars</h2>
+        <p class="sub">Living household roster, upcoming birthdays, school shields from Records, and family journeys from Odyssey.</p>
+        <div id="k-people"></div>
+        <div class="k-subcard" style="margin-top:16px">
+          <h3 class="k-subh">Add to living household register</h3>
+          <form class="form" id="k-person"><label class="f">Name<input name="name" required maxlength="40"></label><label class="f">Who<select name="role"><option value="kid">kid</option><option value="co-parent">co-parent</option><option value="family">family</option></select></label>
+            <label class="f">Birthday<input name="born" type="date"></label><button class="btn quiet" type="submit">Add</button></form>
+        </div>
+        <h3 class="circle-h" style="margin-top:22px">From Records &amp; Odyssey</h3>
+        <div id="k-other"></div>
+      </div>
     </section>`;
   const nextBirthday = (born, today) => { if (!born) return null; let d = today.slice(0, 4) + born.slice(4); if (d < today) d = String(+today.slice(0, 4) + 1) + born.slice(4); return { date: d, days: diff(today, d), age: +d.slice(0, 4) - +born.slice(0, 4) }; };
   /* The register's circles: presentation grouping only — a person's role string is never changed, just shelved. */
@@ -139,7 +162,7 @@
 
   /* Custody-Swap Packing Checklist & Living-Relative Screen Redaction Toggle */
   (function mountKinOps() {
-    const host = $("#app");
+    const host = $("#k-ops-slot") || $("#app");
     if (!host || typeof host.appendChild !== "function" || $("#k-ops-v2")) return;
     const PACK_KEY = "prometheus.kin.swapPackV1";
     const ITEMS = [
@@ -151,7 +174,7 @@
     ];
     const rd = () => { try { return JSON.parse(localStorage.getItem(PACK_KEY) || "{}") || {}; } catch (_) { return {}; } };
     const wr = (v) => { try { localStorage.setItem(PACK_KEY, JSON.stringify(v)); } catch (_) {} };
-    const sec = h("section.glass", { id: "k-ops-v2", style: "margin-top:14px" });
+    const sec = h("div", { id: "k-ops-v2" });
     host.appendChild(sec);
     let redact = false;
     function render() {

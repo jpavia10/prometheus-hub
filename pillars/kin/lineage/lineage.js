@@ -731,17 +731,18 @@
     relp.innerHTML = `<h4>How are we related?</h4><p class="sub">Pick any two people. The tree works out what each is to the other and shows the line between them; tap a name to find them in the tree.</p><div id="ln-relx"></div><p class="ln-askgo"><button type="button" class="btn small" id="ln-askgo">Questions to ask at the table</button></p>`;
     tree.insertBefore(relp, tree.querySelector("#ln-complete"));
     relp.querySelector("#ln-askgo").addEventListener("click", () => { const tb = document.querySelector('.pk-tabs [aria-controls="ln-askp"]'); if (tb) tb.click(); else askp.scrollIntoView({ behavior: "smooth", block: "start" }); });
-    /* the door to the family tree in three dimensions (tree/), the main way in since 2026-11-24 */
+    /* museum portal diptych: 3D family tree (tree/) + curated family album (album/) side by side on wide screens */
+    const doorsWrap = h("div", { class: "ln-doors" });
     const door = h("a", { class: "ln-door", href: "tree/" });
-    door.innerHTML = `<img src="tree/poster.webp" alt="" loading="lazy" decoding="async"><span class="ln-door-in"><span class="kicker">In three dimensions</span><b>Walk through the family tree</b><span class="ln-door-p">${L.people.length} people across ${Math.max(...Object.values(gensFrom(model())))} generations, set in time: every life from birth to death, every record beside the person it proves, the journeys on a globe, and what is still open.</span><span class="btn">Enter the tree</span></span>`;
-    tree.insertBefore(door, tree.querySelector(".ln-stage"));
-    /* the door to the family album (album/, 2026-11-25): every picture from the Kin media folder, and the show for the television */
+    door.innerHTML = `<img src="tree/poster.webp" alt="" loading="lazy" decoding="async"><span class="ln-door-in"><span class="kicker">In three dimensions · WebGL</span><b>Walk through the family tree</b><span class="ln-door-p">${L.people.length} people across ${Math.max(...Object.values(gensFrom(model())))} generations, set in time: every life from birth to death, every record beside the person it proves, the journeys on a globe, and what is still open.</span><span class="btn">Enter 3D Tree →</span></span>`;
+    doorsWrap.appendChild(door);
     if (L.album) {
-      const al = L.album, cover = (al.items.find((x) => x.id === "M-bill-mary-portrait") || al.items[0]).img;
+      const al = L.album, cover = (al.items.find((x) => x.id === "M-bill-culberson-family-1902") || al.items.find((x) => x.id === "M-bill-mary-portrait") || al.items[0]).img;
       const adoor = h("a", { class: "ln-door ln-door-album", href: "album/" });
-      adoor.innerHTML = `<img src="${DOCS}${cover}.webp" alt="" loading="lazy" decoding="async"><span class="ln-door-in"><span class="kicker">The family album</span><b>${al.items.length} pictures, and a show for the table</b><span class="ln-door-p">Bill and Mary Culberson, Ada and Chester Moss, Peter Culberson's cavalry company, the aunts and uncles, Joseph Termenas's convoy: every picture from the Kin folder checked by hand and linked to the person in the tree. ${al.items.filter((x) => x.who).length} are still waiting for someone to say who they are.</span><span class="btn">Open the album</span></span>`;
-      tree.insertBefore(adoor, tree.querySelector(".ln-stage"));
+      adoor.innerHTML = `<img src="${DOCS}${cover}.webp" alt="" loading="lazy" decoding="async"><span class="ln-door-in"><span class="kicker">Curated Archival Gallery</span><b>${al.items.length} pictures, and a show for the table</b><span class="ln-door-p">Bill and Mary Culberson, Ada and Chester Moss, Peter Culberson's cavalry company, the aunts and uncles, Joseph Termenas's convoy: every picture checked by hand and linked to the tree. ${al.items.filter((x) => x.who).length} await identification.</span><span class="btn">Open Family Album →</span></span>`;
+      doorsWrap.appendChild(adoor);
     }
+    tree.insertBefore(doorsWrap, tree.querySelector(".ln-stage"));
     const root = tree, dos = tree.querySelector("#ln-dossier");
     /* the person sheet: a person's full page over the page you are on; closing it leaves you exactly where you were */
     const sheet = h("div", { class: "ln-sheet", role: "dialog", "aria-modal": "true", "aria-label": "Person" }); sheet.hidden = true;

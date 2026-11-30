@@ -11,7 +11,7 @@
   var pillar = body && body.dataset.pillar;
   var app = document.getElementById("app");
   if (!pillar || !app) return;
-  if (!/^(odyssey|kin|forge|foundry)$/.test(pillar)) return;
+  if (!/^(odyssey|forge|foundry)$/.test(pillar)) return;
   if (app.querySelector(".pk-cockpit-deck")) return;
 
   function h(tag, attrs) {
