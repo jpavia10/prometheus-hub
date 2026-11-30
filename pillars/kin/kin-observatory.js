@@ -28,10 +28,23 @@
   const spanOf = (p) => {
     const evs = (L.events || []).filter((e) => (e.who || []).includes(p.id));
     const b = evs.find((e) => e.type === "birth"), d = evs.find((e) => e.type === "death");
-    const by = b && b.date ? String(b.date.sort || "").slice(0, 4) : (p.born_est ? "c. " + ((p.born_est.text || "").match(/\d{4}/) || [""])[0] : "");
-    const dy = d && d.date ? String(d.date.sort || "").slice(0, 4) : "";
-    if (!by && !dy) return p.living ? "Living generation" : "Dates open";
+    let by = b && b.date ? String(b.date.sort || "").slice(0, 4) : (p.born_est ? "c. " + ((p.born_est.text || "").match(/\d{4}/) || [""])[0] : "");
+    let dy = d && d.date ? String(d.date.sort || "").slice(0, 4) : "";
+    if (!by && !dy && p.summary) {
+      const mSpan = String(p.summary).match(/\b(1[6-9]\d\d|20[0-2]\d)\s*[–-]\s*(1[6-9]\d\d|20[0-2]\d)\b/);
+      if (mSpan) { by = mSpan[1]; dy = mSpan[2]; }
+      else {
+        const yrs = (String(p.summary).match(/\b(1[6-9]\d\d|20[0-2]\d)\b/g) || []);
+        if (yrs.length) by = "fl. " + yrs[0];
+      }
+    }
+    if (!by && !dy) return p.living ? "Living generation" : "Archival branch";
+    if (String(by).startsWith("fl.")) return by;
     return `${by || "?"} – ${dy || (p.living ? "living" : "?")}`;
+  };
+  const photoCountOf = (pid) => {
+    const items = (L.album && L.album.items) || [];
+    return items.filter((it) => (it.ppl || []).includes(pid)).length;
   };
   const homePlaceOf = (p) => {
     const ev = (L.events || []).find((e) => (e.who || []).includes(p.id) && e.place && PL[e.place]);
@@ -136,11 +149,11 @@
       /* Default curated showcase: featured ancestors with portraits & primary records */
       const byId = Object.fromEntries(pool.map((p) => [p.id, p]));
       const feat = FEATURED_IDS.map((id) => byId[id]).filter(Boolean);
-      return { total: pool.length, shown: feat.slice(0, 6) };
+      return { total: pool.length, shown: feat.slice(0, 8) };
     }
     /* Sort: faces first, then proven, then event count */
     pool.sort((a, b) => (FACE[b.id] ? 1 : 0) - (FACE[a.id] ? 1 : 0) || (b.status === "proven" ? 1 : 0) - (a.status === "proven" ? 1 : 0) || fullName(a).localeCompare(fullName(b)));
-    return { total: pool.length, shown: pool.slice(0, 6) };
+    return { total: pool.length, shown: pool.slice(0, 8) };
   }
 
   function renderCards() {
@@ -155,6 +168,11 @@
       const rel = p.id === L.root ? "Root · You" : (K ? (K.rel(p.id, { side: true }) || "").replace(/^Your /, "") : p.status);
       const place = homePlaceOf(p);
       const evCount = (L.events || []).filter((e) => (e.who || []).includes(p.id)).length;
+      const phCount = photoCountOf(p.id);
+      const badgeParts = [];
+      if (evCount) badgeParts.push(`${evCount} record${evCount === 1 ? "" : "s"}`);
+      if (phCount) badgeParts.push(`${phCount} photo${phCount === 1 ? "" : "s"}`);
+      badgeParts.push(p.status);
       const avatar = fc
         ? `<img class="ko-face" src="${DOCS}t/${fc}.webp" alt="" loading="lazy" decoding="async">`
         : `<span class="ko-monogram st-${esc(p.status)}">${esc(initials(fullName(p)))}</span>`;
@@ -168,7 +186,7 @@
           </span>
         </button>
         <div class="ko-card-foot">
-          <span class="ko-ev-pill">${evCount} record${evCount === 1 ? "" : "s"} · ${esc(p.status)}</span>
+          <span class="ko-ev-pill">${esc(badgeParts.join(" · "))}</span>
           <span class="ko-card-links">
             <button type="button" class="ko-mini-btn" data-tree-jump="${esc(p.id)}" title="Center on 2D tree">Tree</button>
             <a class="ko-mini-btn" href="tree/#${esc(p.id)}" title="Fly to in 3D tree">3D ↗</a>

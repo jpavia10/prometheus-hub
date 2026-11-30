@@ -6,14 +6,21 @@
 .ln-svg { display: block; width: 100%; height: min(62vh, 560px); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .ln-svg:active { cursor: grabbing; }
 .ln-world.glide { transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
-.ln-stem, .ln-wed { fill: none; stroke: rgba(205, 214, 235, .28); stroke-width: 1.6; }
-.ln-stem.lit, .ln-wed.lit { stroke: var(--gold); stroke-width: 2.4; filter: drop-shadow(0 0 6px rgba(231, 194, 122, .45)); }
-.ln-node { cursor: pointer; outline: none; }
-.ln-card { fill: rgba(16, 20, 34, .94); stroke: rgba(205, 214, 235, .22); stroke-width: 1.2; transition: stroke .2s, fill .2s; }
-.ln-node.lit .ln-card { stroke: rgba(231, 194, 122, .55); }
-.ln-node.sel .ln-card { fill: rgba(40, 34, 22, .96); stroke: var(--gold); stroke-width: 2.2; }
+.ln-stem, .ln-wed { fill: none; stroke: rgba(190, 206, 238, .32); stroke-width: 1.7; stroke-linecap: round; }
+.ln-stem.lit, .ln-wed.lit { stroke: var(--gold); stroke-width: 2.5; filter: drop-shadow(0 0 7px rgba(231, 194, 122, .48)); }
+.ln-stem.kpath, .ln-wed.kpath { stroke: #ffe39e; stroke-width: 3.2; filter: drop-shadow(0 0 11px rgba(255, 227, 158, .85)); }
+.ln-union { fill: #0c1020; stroke: rgba(205, 214, 235, .5); stroke-width: 1.5; pointer-events: none; }
+.ln-union.lit { stroke: var(--gold); fill: #2b2213; }
+.ln-node { cursor: pointer; outline: none; transition: opacity .25s ease; }
+.ln-node.kdim { opacity: .28; }
+.ln-card { fill: url(#ln-cardgrad); stroke: rgba(205, 214, 235, .24); stroke-width: 1.25; transition: stroke .2s, fill .2s; }
+.ln-node.lit .ln-card { fill: url(#ln-cardlit); stroke: rgba(231, 194, 122, .62); }
+.ln-node.kpath .ln-card { fill: url(#ln-cardsel); stroke: #ffe39e; stroke-width: 2.4; }
+.ln-node.sel .ln-card { fill: url(#ln-cardsel); stroke: var(--gold); stroke-width: 2.3; }
 .ln-node:focus-visible .ln-card { stroke: #fff; stroke-width: 2.4; }
-.ln-node:hover .ln-card { stroke: rgba(231, 194, 122, .8); }
+.ln-node:hover .ln-card { stroke: rgba(231, 194, 122, .88); }
+.ln-monoring { fill: rgba(231, 194, 122, .08); stroke: rgba(231, 194, 122, .35); stroke-width: 1.1; }
+.ln-mono { fill: var(--parch); font: 600 11px "Iowan Old Style", Georgia, serif; text-anchor: middle; letter-spacing: .04em; pointer-events: none; }
 .ln-tab { fill: var(--todo); }
 .st-proven .ln-tab { fill: var(--ok); } .st-probable .ln-tab { fill: var(--maybe); } .st-possible .ln-tab { fill: var(--weak); }
 .st-self .ln-tab, .st-named .ln-tab, .st-family .ln-tab { fill: #9fd4e6; }
@@ -108,6 +115,14 @@
 .ln-vcap p { margin: 6px 0; line-height: 1.5; }
 .ln-vcap a { color: var(--gold); }
 .ln-vx { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-strong); background: rgba(8, 10, 20, .86); color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; }
+.ln-vtools { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 3; display: flex; gap: 5px; padding: 4px 6px; border-radius: 999px; background: rgba(8, 10, 20, .88); border: 1px solid rgba(231, 194, 122, .35); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); max-width: calc(100vw - 120px); overflow-x: auto; scrollbar-width: none; }
+.ln-vtools::-webkit-scrollbar { display: none; }
+.ln-vbtn { flex: none; height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--parch); font: 500 12px var(--sans); cursor: pointer; white-space: nowrap; }
+.ln-vbtn:hover { border-color: rgba(231, 194, 122, .5); }
+.ln-vbtn.on { background: var(--gold); color: #161108; font-weight: 600; }
+.ln-minimap { position: absolute; right: 12px; bottom: 38px; z-index: 2; width: 148px; height: 92px; border-radius: 10px; border: 1px solid rgba(231, 194, 122, .32); background: rgba(6, 9, 18, .86); box-shadow: 0 10px 26px rgba(0, 0, 0, .55); cursor: crosshair; }
+.fan-on .ln-minimap { display: none; }
+@media (max-width: 640px) { .ln-minimap { display: none; } }
 
 /* conflicts, sources, the plan */
 .ln-con { margin: 0 0 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, .02); }

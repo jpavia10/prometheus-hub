@@ -161,35 +161,103 @@
 
   /* ------------------------------------------------------------------ the tree */
   let openSheet = () => {}, closeSheet = () => {};
-  const ui = { sel: L.root, view: { s: 1, x: 0, y: 0 }, M: null, lay: null, expand: new Set(), vroot: null };
+  const ui = { sel: L.root, view: { s: 1, x: 0, y: 0 }, M: null, lay: null, expand: new Set(), vroot: null, pathSet: null };
   const depth = () => (window.innerWidth < 600 ? 2 : 3); /* the tree shows the person it is rooted on and two generations above on a phone (three on a wide screen); "↑ older" climbs, "You" comes back */
+  const initialsOf = (s) => (String(s || "").match(/\b[A-Za-z]/g) || ["?"]).slice(0, 2).join("").toUpperCase();
+  const ALBUM_BY_P = {};
+  if (L.album && Array.isArray(L.album.items)) {
+    for (const it of L.album.items) for (const pid of it.ppl || []) ALBUM_BY_P[pid] = (ALBUM_BY_P[pid] || 0) + 1;
+  }
+
+  function paintMinimap(root) {
+    const mm = root && root.querySelector("canvas.ln-minimap");
+    const svg = root && root.querySelector("svg.ln-svg");
+    if (!mm || !svg || !ui.lay || mm.offsetParent === null) return;
+    const vb = JSON.parse(svg.dataset.vb || "null");
+    if (!vb || !vb.w || !vb.h) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const mw = 148, mh = 92;
+    if (mm.width !== mw * dpr) { mm.width = mw * dpr; mm.height = mh * dpr; }
+    const ctx = mm.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, mw, mh);
+    const pad = 8;
+    const sc = Math.min((mw - pad * 2) / vb.w, (mh - pad * 2) / vb.h);
+    const ox = (mw - vb.w * sc) / 2 - vb.x * sc;
+    const oy = (mh - vb.h * sc) / 2 - vb.y * sc;
+    const lit = ui.lit || new Set();
+    for (const pid in ui.lay.pos) {
+      const q = ui.lay.pos[pid];
+      const isSel = ui.sel === pid, isLit = lit.has(pid) || (ui.pathSet && ui.pathSet.has(pid));
+      ctx.fillStyle = isSel ? "#ffffff" : isLit ? "#e7c27a" : "rgba(159, 212, 230, 0.42)";
+      const rw = Math.max(3, W * sc), rh = Math.max(2, H * sc);
+      ctx.fillRect(ox + (q.x - W / 2) * sc, oy + (q.y - H / 2) * sc, rw, rh);
+    }
+    /* Current viewport frame */
+    const sr = svg.getBoundingClientRect();
+    if (sr.width > 0 && sr.height > 0 && ui.view.s > 0) {
+      const vx0 = (-ui.view.x) / ui.view.s, vy0 = (-ui.view.y) / ui.view.s;
+      const vw = sr.width / ui.view.s, vh = sr.height / ui.view.s;
+      ctx.strokeStyle = "#e7c27a";
+      ctx.lineWidth = 1.3;
+      ctx.strokeRect(
+        Math.max(1, ox + vx0 * sc),
+        Math.max(1, oy + vy0 * sc),
+        Math.min(mw - 2, vw * sc),
+        Math.min(mh - 2, vh * sc)
+      );
+    }
+  }
+
   function drawTree(root) {
     const M = ui.M = model(), lay = ui.lay = layout(M), lit = ui.lit = line(M);
+    const pathHi = ui.pathSet;
     const NS = "http://www.w3.org/2000/svg";
     const svg = root.querySelector("svg.ln-svg"), g = svg.querySelector("g.ln-world");
     g.innerHTML = "";
-    if (!svg.querySelector("#ln-faceclip")) svg.insertAdjacentHTML("afterbegin", `<defs><clipPath id="ln-faceclip" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath></defs>`);
+    if (!svg.querySelector("#ln-faceclip")) {
+      svg.insertAdjacentHTML("afterbegin", `<defs>
+        <clipPath id="ln-faceclip" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>
+        <linearGradient id="ln-cardgrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1a2138" stop-opacity="0.96"/>
+          <stop offset="100%" stop-color="#0d1120" stop-opacity="0.98"/>
+        </linearGradient>
+        <linearGradient id="ln-cardlit" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#28221a" stop-opacity="0.97"/>
+          <stop offset="100%" stop-color="#121526" stop-opacity="0.98"/>
+        </linearGradient>
+        <linearGradient id="ln-cardsel" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3a2f1d" stop-opacity="0.98"/>
+          <stop offset="100%" stop-color="#1c1812" stop-opacity="0.99"/>
+        </linearGradient>
+      </defs>`);
+    }
     const add = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); (parent || g).appendChild(e); return e; };
-    /* family connectors: partners joined by a bar, a stem down to the children */
+    /* family connectors: partners joined by a gold-filigree union bar & ring, graceful cubic S-curves down to children */
     const pills = [], pillBox = [];
     for (const f of M.families) {
       const ps = f.partners.map((q) => lay.pos[q]).filter(Boolean), cs = f.children.map((c) => lay.pos[c]).filter(Boolean);
       if (!ps.length) continue;
       const midX = ps.reduce((s, q) => s + q.x, 0) / ps.length, y0 = ps[0].y + H / 2;
       const onLine = f.children.some((c) => lit.has(c)) && f.partners.some((q) => lit.has(q));
-      if (ps.length > 1) add("path", { d: `M${ps[0].x + W / 2} ${ps[0].y}H${ps[ps.length - 1].x - W / 2}`, class: "ln-wed" + (onLine ? " lit" : "") });
+      const onPath = pathHi && f.partners.some((q) => pathHi.has(q)) && (f.children.some((c) => pathHi.has(c)) || f.partners.filter((q) => pathHi.has(q)).length > 1);
+      if (ps.length > 1) {
+        add("path", { d: `M${ps[0].x + W / 2} ${ps[0].y}H${ps[ps.length - 1].x - W / 2}`, class: "ln-wed" + (onLine || onPath ? " lit" : "") + (onPath ? " kpath" : "") });
+        add("circle", { cx: midX, cy: ps[0].y, r: 3.4, class: "ln-union" + (onLine || onPath ? " lit" : "") });
+      }
       if (cs.length && ps.length) pills.push(() => { /* how many children are known, and that more may not be: tap for the family (drawn over the lines) */
-        const k = f.children.filter((c) => M.P[c]).length, t = `${k} ${k === 1 ? "child" : "children"} known · more?`, fw = 18 + t.length * 6.4;
-        /* two families of one person (a first and a second marriage) put their pills side by side: the later one steps down */
-        let py = y0 + 11; while (pillBox.some((q) => Math.abs(q.y - py) < 21 && Math.abs(q.x - midX) < (q.w + fw) / 2 + 4)) py += 22; pillBox.push({ x: midX, y: py, w: fw });
-        const fp = add("g", { class: "ln-fampill", transform: `translate(${midX} ${py})`, tabindex: "0", role: "button", "data-fam": f.id, "aria-label": `Family: ${t}` });
-        add("rect", { x: -fw / 2, y: -10, width: fw, height: 20, rx: 10 }, fp); const ft = add("text", { y: 4 }, fp); ft.textContent = t;
+        const k = f.children.filter((c) => M.P[c]).length, t = `${k} ${k === 1 ? "child" : "children"} known · more?`, fw = 18 + t.length * 6.1;
+        let py = y0 + 12; while (pillBox.some((q) => Math.abs(q.y - py) < 21 && Math.abs(q.x - midX) < (q.w + fw) / 2 + 4)) py += 22; pillBox.push({ x: midX, y: py, w: fw });
+        const fp = add("g", { class: "ln-fampill", transform: `translate(${midX} ${py})`, tabindex: "0", role: "button", "data-fam": f.id, "data-id": "", "aria-label": `Family: ${t}` });
+        fp.removeAttribute("data-id");
+        add("rect", { x: -fw / 2, y: -9.5, width: fw, height: 19, rx: 9.5 }, fp); const ft = add("text", { y: 3.5 }, fp); ft.textContent = t;
       });
       for (const c of cs) {
-        const cid = f.children[cs.indexOf(c)], lt = onLine && lit.has(cid), un = f.uncertain && f.uncertain[cid], my = (y0 + c.y - H / 2) / 2;
-        add("path", { d: `M${midX} ${ps.length > 1 ? ps[0].y : y0}V${my}H${c.x}V${c.y - H / 2}`, class: "ln-stem" + (lt ? " lit" : "") + (un ? " unsure" : "") });
+        const cid = f.children[cs.indexOf(c)], lt = onLine && lit.has(cid), kp = pathHi && pathHi.has(cid) && f.partners.some((q) => pathHi.has(q));
+        const un = f.uncertain && f.uncertain[cid], sy = ps.length > 1 ? ps[0].y : y0, ey = c.y - H / 2, my = sy + (ey - sy) * 0.52;
+        add("path", { d: `M${midX} ${sy} C${midX} ${my}, ${c.x} ${my}, ${c.x} ${ey}`, class: "ln-stem" + (lt || kp ? " lit" : "") + (kp ? " kpath" : "") + (un ? " unsure" : "") });
         if (un) { /* a link the records have not settled: drawn dashed, with the question on it */
-          const q = add("g", { class: "ln-unsure", transform: `translate(${c.x} ${my + (c.y - H / 2 - my) / 2})` });
+          const q = add("g", { class: "ln-unsure", transform: `translate(${c.x} ${my + (ey - my) / 2})` });
           add("rect", { x: -108, y: -12, width: 216, height: 24, rx: 12 }, q); const t = add("text", { y: 5 }, q); t.textContent = un;
         }
       }
@@ -205,17 +273,27 @@
         const sb = add("g", { class: "ln-stub", transform: `translate(${q.x} ${q.y - H / 2 - 17})`, tabindex: "0", role: "button", "data-x": p.id, "aria-label": `Show ${nm(p)}'s parents` });
         add("path", { d: `M0 9V18`, class: "ln-stubline" }, sb); add("rect", { x: -62, y: -9, width: 124, height: 18, rx: 9 }, sb); const st = add("text", { y: 4 }, sb); st.textContent = "+ mother and father";
       }
-      const k = add("g", { class: `ln-node st-${p.status}` + (p.ghost ? " ghost" : "") + (lit.has(p.id) ? " lit" : "") + (ui.sel === p.id ? " sel" : ""), transform: `translate(${q.x - W / 2} ${q.y - H / 2})`, tabindex: "0", role: "button", "data-id": p.id, "aria-label": `${nm(p)} ${life(M, p)}` });
+      const isLit = lit.has(p.id), isPath = !!(pathHi && pathHi.has(p.id)), isDim = !!(pathHi && !isPath);
+      const k = add("g", { class: `ln-node st-${p.status}` + (p.ghost ? " ghost" : "") + (isLit ? " lit" : "") + (isPath ? " kpath" : "") + (isDim ? " kdim" : "") + (ui.sel === p.id ? " sel" : ""), transform: `translate(${q.x - W / 2} ${q.y - H / 2})`, tabindex: "0", role: "button", "data-id": p.id, "aria-label": `${nm(p)} ${life(M, p)}` });
       add("rect", { width: W, height: H, rx: 14, class: "ln-card" }, k);
-      add("rect", { width: 5, height: H - 24, x: 0, y: 12, rx: 2.5, class: "ln-tab" }, k);
+      add("rect", { width: 4.5, height: H - 22, x: 0, y: 11, rx: 2.2, class: "ln-tab" }, k);
       const fc = FACE[p.id];
+      const isGhostUnk = p.status === "placeholder" || (p.ghost && p.status === "inferred");
       if (fc) { /* their face, in a ring at the card's right */
-        add("circle", { cx: W - 27, cy: H / 2, r: 21, class: "ln-facering" }, k);
-        add("image", { href: `${DOCS}t/${fc}.webp`, x: W - 46, y: H / 2 - 19, width: 38, height: 38, "clip-path": "url(#ln-faceclip)", preserveAspectRatio: "xMidYMid slice" }, k);
+        add("circle", { cx: W - 26, cy: H / 2, r: 21, class: "ln-facering" }, k);
+        add("image", { href: `${DOCS}t/${fc}.webp`, x: W - 45, y: H / 2 - 19, width: 38, height: 38, "clip-path": "url(#ln-faceclip)", preserveAspectRatio: "xMidYMid slice" }, k);
+      } else if (!isGhostUnk) { /* engraved monogram medallion for relatives without a portrait crop yet */
+        add("circle", { cx: W - 24, cy: H / 2, r: 17, class: "ln-monoring" }, k);
+        const mt = add("text", { x: W - 24, y: H / 2 + 4.5, class: "ln-mono" }, k);
+        mt.textContent = p.id === L.root ? "YOU" : initialsOf(nm(p));
       }
-      const t1 = add("text", { x: 16, y: 27, class: "ln-name" }, k); t1.textContent = trunc(p.status === "placeholder" || (p.ghost && p.status === "inferred") ? p.placeholder : nm(p), fc ? 15 : 21);
-      const t2 = add("text", { x: 16, y: 47, class: "ln-life" }, k); t2.textContent = p.status === "placeholder" || (p.ghost && p.status === "inferred") ? (p.hint || "tap to name") : life(M, p) || " ";
-      const t3 = add("text", { x: 16, y: 64, class: "ln-badge" }, k); t3.textContent = (CONF[p.status] || p.status).toUpperCase();
+      const hasRight = fc || !isGhostUnk;
+      const t1 = add("text", { x: 14, y: 26, class: "ln-name" }, k); t1.textContent = trunc(isGhostUnk ? p.placeholder : nm(p), hasRight ? 15 : 21);
+      const t2 = add("text", { x: 14, y: 45, class: "ln-life" }, k); t2.textContent = isGhostUnk ? (p.hint || "tap to name") : life(M, p) || " ";
+      const evN = !isGhostUnk ? L.events.filter((e) => e.who.includes(p.id)).length : 0;
+      const phN = ALBUM_BY_P[p.id] || 0;
+      const badgeTxt = (CONF[p.status] || p.status).toUpperCase() + (evN ? ` · ${evN}R` : "") + (phN ? ` · ${phN}P` : "");
+      const t3 = add("text", { x: 14, y: 63, class: "ln-badge" }, k); t3.textContent = trunc(badgeTxt, 20);
     }
     /* the generations, named down the left edge */
     const GEN = ["You", "Parents", "Grandparents", "Great-grandparents"], topGen = Math.max(...Object.values(lay.pos).map((q) => q.gen));
@@ -235,6 +313,7 @@
   function apply(root) {
     const svg = root.querySelector("svg.ln-svg"), g = svg.querySelector("g.ln-world"), v = ui.view;
     g.setAttribute("transform", `translate(${v.x} ${v.y}) scale(${v.s})`);
+    paintMinimap(root);
   }
   function focus(root, pid, s) {
     const svg = root.querySelector("svg.ln-svg"), r = svg.getBoundingClientRect(), q = ui.lay && ui.lay.pos[pid]; if (!q) return;
@@ -420,16 +499,34 @@
       <button class="btn quiet" type="submit">Add</button></form>`;
   }
 
-  /* ------------------------------------------------------------------ documents: a full-screen viewer with zoom */
+  /* ------------------------------------------------------------------ documents: a full-screen viewer with Curator's Loupe & Ink Restorer */
   function viewer(img, srcId, cap) {
     const s0 = ui.M.SRC[srcId] || {}, s = cap ? Object.assign({}, s0, { short: cap.length > 90 ? cap.slice(0, 87) + "…" : cap, read: cap.length > 90 ? cap : "" }) : s0;   /* a picture from a story or the album speaks with its own caption */
     const box = h("div", { class: "ln-view", role: "dialog", "aria-modal": "true", "aria-label": s.short || img, tabindex: "-1" });
     box.innerHTML = `<div class="ln-vstage"><img src="${DOCS}${img}.webp" alt="${esc(s.short || img)}" draggable="false"></div>
+      <div class="ln-vtools" role="toolbar" aria-label="Curator archival inspection tools">
+        <button type="button" class="ln-vbtn" data-vt="1">1×</button>
+        <button type="button" class="ln-vbtn" data-vt="2.5">2.5×</button>
+        <button type="button" class="ln-vbtn" data-vt="4">4× Loupe</button>
+        <button type="button" class="ln-vbtn" data-vt="ink">◐ Ink Enhance</button>
+        <button type="button" class="ln-vbtn" data-vt="rot">↻ Rotate</button>
+      </div>
       <aside class="ln-vcap"><b>${esc(s.short || "")}</b><p>${esc(s.read || "")}</p><p class="ln-cite">${esc(s.cite || "")}</p>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">Open the record</a>` : ""}</aside>
       <button type="button" class="ln-vx" aria-label="Close">×</button>`;
     document.body.appendChild(box); box.focus();
-    const im = box.querySelector("img"), st = { s: 1, x: 0, y: 0 }, pts = new Map(); let d0 = null, p0 = null;
-    const ap = () => { im.style.transform = `translate(${st.x}px, ${st.y}px) scale(${st.s})`; };
+    const im = box.querySelector("img"), st = { s: 1, x: 0, y: 0, rot: 0, ink: false }, pts = new Map(); let d0 = null, p0 = null;
+    const ap = () => {
+      im.style.transform = `translate(${st.x}px, ${st.y}px) scale(${st.s}) rotate(${st.rot}deg)`;
+      im.style.filter = st.ink ? "contrast(1.42) brightness(1.06) sepia(0.08) saturate(0.85)" : "";
+    };
+    box.querySelector(".ln-vtools").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-vt]"); if (!b) return;
+      const act = b.dataset.vt;
+      if (act === "ink") { st.ink = !st.ink; b.classList.toggle("on", st.ink); }
+      else if (act === "rot") { st.rot = (st.rot + 90) % 360; }
+      else { st.s = +act || 1; if (st.s === 1) st.x = st.y = 0; }
+      ap();
+    });
     box.querySelector(".ln-vstage").addEventListener("wheel", (e) => { e.preventDefault(); st.s = Math.max(1, Math.min(6, st.s * Math.exp(-e.deltaY * 0.002))); ap(); }, { passive: false });
     im.addEventListener("pointerdown", (e) => { try { im.setPointerCapture(e.pointerId); } catch (_) { /* a synthetic pointer */ } pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) p0 = { x: e.clientX - st.x, y: e.clientY - st.y }; if (pts.size === 2) { const [a, b] = [...pts.values()]; d0 = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s: st.s }; } });
     im.addEventListener("pointermove", (e) => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
@@ -686,16 +783,53 @@
     }
     return `<p class="ln-rsay">${esc(nm(B))} is <b>${esc(ab)}</b>.</p>${ba ? `<p class="ln-rsay2">And ${esc(nm(A))} is ${esc(ba)}.</p>` : ""}${path}${note ? `<p class="sub ln-rnote">${note}</p>` : ""}`;
   }
+  function shortestKinChain(M, a, b) {
+    if (!a || !b) return null;
+    if (a === b) return new Set([a]);
+    const adj = new Map();
+    const link = (u, v) => { if (!u || !v) return; if (!adj.has(u)) adj.set(u, []); if (!adj.has(v)) adj.set(v, []); adj.get(u).push(v); adj.get(v).push(u); };
+    for (const f of M.families) {
+      for (let i = 0; i < f.partners.length; i++) for (let j = i + 1; j < f.partners.length; j++) link(f.partners[i], f.partners[j]);
+      for (const p of f.partners) for (const c of f.children) link(p, c);
+    }
+    const prev = new Map([[a, null]]);
+    const q = [a];
+    while (q.length) {
+      const cur = q.shift();
+      if (cur === b) {
+        const out = new Set();
+        for (let x = b; x != null; x = prev.get(x)) out.add(x);
+        return out;
+      }
+      for (const nx of adj.get(cur) || []) if (!prev.has(nx)) { prev.set(nx, cur); q.push(nx); }
+    }
+    return null;
+  }
+
   function relatePanel(el) {
     const M = ui.M, ppl = M.people.filter((p) => !p.ghost && (p.names || []).some((n) => n.given || n.surname)).sort((x, y) => nm(x).localeCompare(nm(y)));
     const opts = (sel) => ppl.map((p) => `<option value="${p.id}"${p.id === sel ? " selected" : ""}>${esc(nm(p))}${p.id === L.root ? " (you)" : ""}</option>`).join("");
     let a = L.root, b = "P-tania"; try { const s = JSON.parse(localStorage.getItem("kin.relate") || "null"); if (s && M.P[s[0]] && M.P[s[1]]) { a = s[0]; b = s[1]; } } catch (_) {}
     if (!M.P[b]) b = ppl.find((p) => p.id !== a).id;
-    el.innerHTML = `<div class="ln-relf"><label class="ln-rl">One person<select id="ln-ra">${opts(a)}</select></label><button type="button" class="btn quiet small ln-rswap" id="ln-rswap" aria-label="Swap the two people">⇄</button><label class="ln-rl">and another<select id="ln-rb">${opts(b)}</select></label></div><div class="ln-rout" id="ln-rout" aria-live="polite"></div>`;
+    el.innerHTML = `<div class="ln-relf"><label class="ln-rl">One person<select id="ln-ra">${opts(a)}</select></label><button type="button" class="btn quiet small ln-rswap" id="ln-rswap" aria-label="Swap the two people">⇄</button><label class="ln-rl">and another<select id="ln-rb">${opts(b)}</select></label><button type="button" class="btn small ln-rlight" id="ln-rlight">✦ Light path on tree</button><button type="button" class="btn quiet small" id="ln-rclear" hidden>Clear highlight</button></div><div class="ln-rout" id="ln-rout" aria-live="polite"></div>`;
     const ra = el.querySelector("#ln-ra"), rb = el.querySelector("#ln-rb"), out = el.querySelector("#ln-rout");
+    const lightB = el.querySelector("#ln-rlight"), clearB = el.querySelector("#ln-rclear");
     const run = () => { out.innerHTML = relate(ra.value, rb.value); try { localStorage.setItem("kin.relate", JSON.stringify([ra.value, rb.value])); } catch (_) {} };
     ra.addEventListener("change", run); rb.addEventListener("change", run);
     el.querySelector("#ln-rswap").addEventListener("click", () => { const x = ra.value; ra.value = rb.value; rb.value = x; run(); });
+    lightB.addEventListener("click", () => {
+      const rootEl = document.getElementById("ln-tree"); if (!rootEl) return;
+      ui.pathSet = shortestKinChain(ui.M, ra.value, rb.value);
+      clearB.hidden = !ui.pathSet;
+      drawTree(rootEl);
+      fit(rootEl);
+      const stg = rootEl.querySelector(".ln-stage");
+      if (stg) stg.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    clearB.addEventListener("click", () => {
+      ui.pathSet = null; clearB.hidden = true;
+      const rootEl = document.getElementById("ln-tree"); if (rootEl) drawTree(rootEl);
+    });
     run();
   }
   /* the questions only the family can answer, grouped by whom to ask (data: L.askTable); ticks stay on this device */
@@ -715,6 +849,7 @@
         <svg class="ln-fan" role="group" aria-label="Fan chart: every ancestor's place for seven generations" hidden></svg>
         <div class="ln-view-sw" role="group" aria-label="View"><button type="button" class="segb on" data-v="tree" aria-pressed="true">Tree</button><button type="button" class="segb" data-v="fan" aria-pressed="false">Fan</button></div>
         <div class="ln-tools"><button type="button" class="btn quiet small" data-z="in" aria-label="Zoom in">+</button><button type="button" class="btn quiet small" data-z="out" aria-label="Zoom out">−</button><button type="button" class="btn quiet small" data-z="fit">Whole tree</button><button type="button" class="btn quiet small" data-z="me">You</button></div>
+        <canvas class="ln-minimap" width="148" height="92" aria-label="Tree minimap: click to jump"></canvas>
         <p class="ln-legend"></p>
         <div class="ln-peek" hidden><div><p class="ln-kick"></p><b></b><span></span></div><button type="button" class="btn small" data-peek="open">Full story</button><button type="button" class="btn quiet small ln-px" data-peek="close" aria-label="Close">×</button></div></div>
       <details class="ln-complete" id="ln-complete"></details>
@@ -796,6 +931,20 @@
     try { const u = new URLSearchParams(location.search), sid = u.get("story"); if (sid && ui.openStory) setTimeout(() => { showPanel("ln-stories"); ui.openStory(sid, u.get("ch") != null ? +u.get("ch") : null); }, 60); } catch (_) {} src.querySelector("#ln-srcs").innerHTML = sourcesHtml(); plan.querySelector("#ln-planx").innerHTML = planHtml();
     requestAnimationFrame(() => first(root));
     wire(root, onTree);
+    const mmCv = tree.querySelector("canvas.ln-minimap");
+    if (mmCv) {
+      mmCv.addEventListener("click", (ev) => {
+        const svg = root.querySelector("svg.ln-svg"), vb = JSON.parse(svg.dataset.vb || "null");
+        if (!vb || !vb.w || !vb.h) return;
+        const r = mmCv.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+        const pad = 8, sc = Math.min((148 - pad * 2) / vb.w, (92 - pad * 2) / vb.h);
+        const ox = (148 - vb.w * sc) / 2 - vb.x * sc, oy = (92 - vb.h * sc) / 2 - vb.y * sc;
+        const wx = ((ev.clientX - r.left) * (148 / Math.max(1, r.width)) - ox) / sc;
+        const wy = ((ev.clientY - r.top) * (92 / Math.max(1, r.height)) - oy) / sc;
+        ui.view = { s: ui.view.s, x: sr.width / 2 - wx * ui.view.s, y: sr.height / 2 - wy * ui.view.s };
+        animate(root);
+      });
+    }
     /* the fan: a tap on a place opens that person, or says whose parent is missing */
     const fanEl = tree.querySelector("svg.ln-fan");
     const fanTap = (e) => { const el = e.target.closest && e.target.closest("[data-id], [data-slot]"); if (!el) return;
