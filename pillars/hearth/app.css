@@ -202,3 +202,75 @@ tr.st-purchased .h-status { color: var(--good); border-color: rgba(125, 255, 192
 .h-jobbook > summary::after { content: "Open ▾"; color: #e6b98a; font-size: 13px; margin-top: 4px; }
 .h-jobbook[open] > summary::after { content: "Close ▴"; }
 .h-jobbook-grid { padding: 0 12px 14px; }
+
+/* ---- Hearth v3 (2026-11-30): Native 3D House Viewer & Upgraded Room Controls ---- */
+.h-3d-card { padding: 14px; display: grid; gap: 10px; }
+.h-3d-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.h-3d-modes, .h-3d-floors, .h-3d-presets, .h-3d-toggles { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.h-3d-btn {
+  appearance: none; border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, .04); color: var(--muted);
+  border-radius: 8px; padding: 5px 10px; font: 600 12px/1.15 inherit;
+  cursor: pointer; transition: all .15s ease;
+}
+.h-3d-btn:hover { color: var(--ink); border-color: var(--accent); background: rgba(242, 184, 121, .12); }
+.h-3d-btn.on { background: var(--accent); border-color: var(--accent); color: #05070e; }
+.h-3d-btn.sub-on { color: var(--accent); border-color: var(--accent); background: rgba(242, 184, 121, .14); }
+.h-3d-stage {
+  position: relative; width: 100%; height: clamp(340px, 52vh, 540px);
+  border-radius: var(--radius-s); overflow: hidden;
+  border: 1px solid var(--line-strong); background: #070c18;
+}
+.h-3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.h-3d-canvas:active { cursor: grabbing; }
+.h-3d-canvas canvas { display: block; width: 100%; height: 100%; }
+.h-3d-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 6; }
+.h-3d-lbl {
+  position: absolute; transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer;
+  background: rgba(5, 7, 14, .86); border: 1px solid rgba(242, 184, 121, .42);
+  color: var(--ink); border-radius: 7px; padding: 2px 7px; font: 600 11px/1.25 inherit;
+  white-space: nowrap; display: flex; align-items: center; gap: 4px;
+}
+.h-3d-lbl.sel { border-color: var(--good); color: var(--good); }
+.h-3d-lbl small { color: var(--muted); font-weight: 400; font-size: 9.5px; }
+.h-3d-mini-wrap {
+  position: absolute; right: 10px; bottom: 10px; z-index: 9;
+  background: rgba(5, 7, 14, .84); border: 1px solid var(--line-strong);
+  border-radius: 9px; padding: 6px; width: 174px; backdrop-filter: blur(8px);
+}
+.h-3d-mini-wrap small { display: block; font-size: 10px; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+.h-3d-mini { width: 100%; height: 96px; display: block; border-radius: 5px; cursor: pointer; }
+.h-3d-walk {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 10;
+  display: none; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px;
+  background: rgba(5, 7, 14, .92); border: 1px solid var(--accent); font-size: 11.5px; color: var(--ink);
+  white-space: nowrap;
+}
+.h-3d-walk.open { display: flex; }
+.h-3d-joy {
+  position: absolute; left: 12px; bottom: 54px; z-index: 10; width: 88px; height: 88px;
+  border-radius: 50%; background: rgba(5, 7, 14, .72); border: 1px solid var(--accent);
+  display: none; touch-action: none;
+}
+.h-3d-joy.open { display: block; }
+.h-3d-joy i {
+  position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border-radius: 50%; background: rgba(242, 184, 121, .45); border: 2px solid var(--accent); pointer-events: none;
+}
+.h-3d-bar {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;
+  align-items: center; padding-top: 4px; border-top: 1px solid var(--line);
+}
+.h-3d-slider { display: grid; gap: 3px; font-size: 11.5px; color: var(--muted); }
+.h-3d-slider span { display: flex; justify-content: space-between; }
+.h-3d-slider input[type="range"] { width: 100%; accent-color: var(--accent); }
+.h-3d-note { font-size: 11.5px; color: var(--faint); }
+.h-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.h-filter-bar input[type="search"] { flex: 1 1 180px; min-width: 150px; }
+.h-dim-inline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; }
+.h-dim-inline input { width: 82px; }
+@media (max-width: 640px) {
+  .h-3d-stage { height: 320px; }
+  .h-3d-mini-wrap { width: 132px; }
+  .h-3d-mini { height: 74px; }
+}

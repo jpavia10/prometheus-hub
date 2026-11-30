@@ -304,7 +304,13 @@
       if (!next) for (const p of phases) { const t = (p.tasks || []).find((x) => !x.done); if (t) { const rm = roomList().find((r) => r.id === p.room); next = `${rm ? rm.name : "house"}: ${t.title}`; break; } }
       return { facts, next, floors: FLOORS.map((F) => ({ ...F, rooms: roomList().filter((r) => +r.floor === F.n).map((r) => { const R = roomFacts(r.id); return { id: r.id, name: r.name, short: SHORT[r.name] || r.name, type: r.type, pct: R.pct, items: R.assets.length, value: R.value }; }) })) };
     },
-    inspectRoom: (id) => { inspectedRoomId = id; paintInspector(); },
+    inspectRoom: (id, opts) => {
+      inspectedRoomId = id;
+      paintInspector();
+      if (id && !(opts && opts.from3D) && window.HEARTH && window.HEARTH.focusRoom3D) {
+        window.HEARTH.focusRoom3D(id);
+      }
+    },
     data: () => ({
       deck: deckState(),
       rooms: S.list("rooms"),
@@ -335,7 +341,17 @@
 
     <section id="p-house" role="tabpanel" class="grid">
       <div class="glass lit span-12 h-totals" id="h-totals"></div>
+      <div class="glass span-12 h-3d-card" id="h-3d-host"></div>
       <div class="span-12" id="h-room-view" hidden></div>
+      <div class="glass span-12 h-filter-bar">
+        <input type="search" id="h-room-q" placeholder="Filter 19 spaces by name, note, or floor…" aria-label="Filter rooms">
+        <div class="row-actions" id="h-room-filters">
+          <button class="btn quiet small" type="button" data-rf="all">All</button>
+          <button class="btn quiet small" type="button" data-rf="reno">Active Reno</button>
+          <button class="btn quiet small" type="button" data-rf="inv">Has Items</button>
+          <button class="btn quiet small" type="button" data-rf="fv">Unmeasured (FV)</button>
+        </div>
+      </div>
       <div class="span-12 h-floors" id="h-floors"></div>
       <div class="glass span-12">
         <h2>Room sizes</h2>
@@ -413,7 +429,7 @@
       <div class="glass lit span-12" id="h-inv-top"></div>
       <div class="glass span-12">
         <div class="row-actions" style="justify-content:space-between"><h2>Everything in the house</h2>
-          <form class="row-actions"><label class="f">Room <select id="h-inv-room"><option value="all">All rooms</option></select></label>
+          <form class="row-actions"><label class="f">Search <input type="search" id="h-inv-q" placeholder="model, serial, item…"></label><label class="f">Room <select id="h-inv-room"><option value="all">All rooms</option></select></label>
             <label class="f">Kind <select id="h-inv-kind"><option value="all">All</option><option>appliance</option><option>furniture</option><option>electronics</option><option>fixture</option><option>tools</option><option>decor</option><option>outdoor</option><option>other</option></select></label></form></div>
         <div id="h-assets"></div>
       </div>
@@ -495,7 +511,24 @@
     el.replaceChildren(h("article.glass.lit.h-room", null,
       h("div.h-room-head", null,
         h("div", null, h("p.kicker", null, fl.name), h("h2", null, rm.name), h("p.sub", null, [rm.w && rm.l ? `${rm.w} × ${rm.l} ft (${Math.round(rm.w * rm.l)} ft²)` : "not measured yet", rm.notes].filter(Boolean).join(" · "))),
-        h("button.btn.quiet.small", { type: "button", onclick: () => { inspectedRoomId = null; paintInspector(); } }, "Close")),
+        h("div.row-actions", null,
+          h("button.btn.quiet.small", { type: "button", onclick: () => { if (window.HEARTH && window.HEARTH.focusRoom3D) window.HEARTH.focusRoom3D(rm.id, "walkthrough"); } }, "Walk 3D"),
+          h("button.btn.quiet.small", { type: "button", onclick: () => { if (window.HEARTH && window.HEARTH.focusRoom3D) window.HEARTH.focusRoom3D(rm.id, "dollhouse"); } }, "Focus 3D"),
+          h("button.btn.quiet.small", { type: "button", onclick: () => { inspectedRoomId = null; paintInspector(); } }, "Close"))),
+      h("form.h-dim-inline", {
+        onsubmit: (e) => {
+          e.preventDefault();
+          const wv = parseFloat(e.target.w.value), lv = parseFloat(e.target.l.value);
+          S.update("rooms", rm.id, { w: wv > 0 ? wv : null, l: lv > 0 ? lv : null });
+          toast(`Saved ${rm.name} dimensions`);
+          paint();
+        }
+      },
+        h("span.stat-s", null, "Dimensions (ft):"),
+        h("input", { name: "w", type: "number", step: "0.1", min: "0", placeholder: "W", value: rm.w ?? "" }),
+        h("span.stat-s", null, "×"),
+        h("input", { name: "l", type: "number", step: "0.1", min: "0", placeholder: "L", value: rm.l ?? "" }),
+        h("button.btn.quiet.small", { type: "submit" }, "Save size")),
       h("div.h-stats", null, stat("Renovation", F.pct == null ? "none planned" : F.pct + "%", F.pct === 100 ? "good" : ""), stat("Open steps", String(F.open)), stat("Items", String(F.assets.length)), stat("Contents worth", usd(F.value))),
       h("h3", null, "Projects"), F.projects.length ? h("div", null, ...F.projects.map((p) => projectCard(p, false))) : h("p.h-none", null, "No project in this room yet."),
       h("button.btn.quiet.small", { type: "button", onclick: () => { $("#t-phases").click(); const f = $("#h-proj"); f.room.value = rm.id; f.title.focus(); } }, "+ Add a project here"),
@@ -504,13 +537,25 @@
     try { el.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (_) { /* old browser */ }
   }
   /* the House tab: totals and every floor's rooms */
+  let roomFilter = "all";
   function paintHouse() {
     const f = houseFacts(), box = $("#h-totals"), fl = $("#h-floors"); if (!box || !fl) return;
+    const allRooms = roomList(), measuredN = allRooms.filter((r) => r.w && r.l).length;
     box.replaceChildren(h("p.kicker", null, "The house"), h("div.h-stats", null,
-      stat("Renovation done", f.pct + "%", f.pct === 100 ? "good" : ""), stat("Open steps", String(f.open)), stat("Items recorded", String(f.items)), stat("Contents worth", usd(f.value))),
+      stat("Renovation done", f.pct + "%", f.pct === 100 ? "good" : ""), stat("Measured spaces", `${measuredN} / ${allRooms.length}`), stat("Items recorded", String(f.items)), stat("Contents worth", usd(f.value))),
       h("p.sub", null, f.soon.length ? "Next warranty to end: " + f.soon.map((w) => `${w.name} (${w.until})`).join(", ") + "." : "Tap a room in the drawing or below to see its projects and what is in it."));
+    const rq = ($("#h-room-q") ? $("#h-room-q").value : "").trim().toLowerCase();
     fl.replaceChildren(...FLOORS.map((F) => {
-      const rooms = roomList().filter((r) => +r.floor === F.n);
+      const rooms = roomList().filter((r) => {
+        if (+r.floor !== F.n) return false;
+        if (rq && !(`${r.name} ${r.notes || ""} ${F.name} ${r.type}`).toLowerCase().includes(rq)) return false;
+        const R = roomFacts(r.id);
+        if (roomFilter === "reno") return R.projects.length > 0;
+        if (roomFilter === "inv") return R.assets.length > 0;
+        if (roomFilter === "fv") return !(r.w && r.l);
+        return true;
+      });
+      if (!rooms.length) return null;
       return h("section.glass.h-floor", { "data-floor": F.id }, h("div.h-floor-head", null, h("h2", null, F.name), h("span.stat-s", null, F.sub)),
         h("div.h-room-grid", null, ...rooms.map((r) => {
           const R = roomFacts(r.id);
@@ -518,7 +563,7 @@
             h("b", null, r.name), h("span.h-room-meta", null, `${R.assets.length} item${R.assets.length === 1 ? "" : "s"}${R.value ? " · " + usd(R.value) : ""}`),
             h("span.bar-mini", null, h("i", { style: `width:${R.pct || 0}%` })), h("span.h-room-pct", null, R.pct == null ? "no work planned" : `${R.pct}% renovated · ${R.projects.length} project${R.projects.length === 1 ? "" : "s"}`));
         })));
-    }));
+    }).filter(Boolean));
   }
   function paintInventory() {
     const top = $("#h-inv-top"), list = $("#h-assets"); if (!top || !list) return;
@@ -526,7 +571,8 @@
     const nOpt = selR.querySelectorAll ? selR.querySelectorAll("option").length : 0;
     if (nOpt !== rooms.length + 1) { const keep = selR.value; selR.replaceChildren(h("option", { value: "all" }, "All rooms"), ...rooms.map((r) => h("option", { value: r.id }, `${r.name} (${floorOf(r).name})`))); selR.value = keep || "all"; }
     const rv = selR.value || "all", kv = selK.value || "all";
-    const vis = all.filter((a) => (rv === "all" || a.room === rv) && (kv === "all" || (a.kind || "other") === kv));
+    const iq = ($("#h-inv-q") ? $("#h-inv-q").value : "").trim().toLowerCase();
+    const vis = all.filter((a) => (rv === "all" || a.room === rv) && (kv === "all" || (a.kind || "other") === kv) && (!iq || `${a.name || ""} ${a.model || ""} ${a.serial || ""} ${a.category || ""}`.toLowerCase().includes(iq)));
     const total = all.reduce((s, a) => s + assetValue(a), 0), paidT = all.reduce((s, a) => s + (+a.paid || 0), 0);
     const byKind = {}; for (const a of all) byKind[a.kind || "other"] = (byKind[a.kind || "other"] || 0) + assetValue(a);
     top.replaceChildren(h("p.kicker", null, "Inventory"), h("div.h-stats", null, stat("Items", String(all.length)), stat("Worth now", usd(total)), stat("Paid", usd(paidT)), stat("Rooms with items", String(new Set(all.map((a) => a.room)).size) + " of " + rooms.length)),
@@ -828,6 +874,16 @@
 
   $("#h-ctype").addEventListener("change", paint);
   $("#h-inv-room").addEventListener("change", paint);
+  if ($("#h-inv-q")) $("#h-inv-q").addEventListener("input", paint);
+  if ($("#h-room-q")) $("#h-room-q").addEventListener("input", paint);
+  const rfWrap = $("#h-room-filters");
+  if (rfWrap) rfWrap.querySelectorAll("[data-rf]").forEach((b) => {
+    b.addEventListener("click", () => {
+      roomFilter = b.dataset.rf;
+      rfWrap.querySelectorAll("[data-rf]").forEach((x) => x.classList.toggle("hot", x === b));
+      paintHouse();
+    });
+  });
   $("#h-inv-kind").addEventListener("change", paint);
   $("#h-mat-phase").addEventListener("change", paint);
   $("#h-mat-cat").addEventListener("change", paint);
