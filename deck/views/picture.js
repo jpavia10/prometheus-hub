@@ -151,7 +151,19 @@ export function render(root, route, ctx) {
         slider),
       h("div.rl-sky-fx",
         h("button.rl-fx-btn", { type: "button", onclick: () => { blip(); if (rx.triggerLightning) rx.triggerLightning(); } }, "⚡ Lightning Flash"),
-        h("button.rl-fx-btn", { type: "button", onclick: () => { blip(); if (!snd.on()) { snd.toggle(); sndB.setAttribute("aria-pressed", "true"); sndB.replaceChildren(icon("speaker", 15)); } setTimeout(() => snd.strike(1), 120); } }, "🔔 Tower Chime"))
+        h("button.rl-fx-btn", { type: "button", onclick: () => { blip(); if (!snd.on()) { snd.toggle(); sndB.setAttribute("aria-pressed", "true"); sndB.replaceChildren(icon("speaker", 15)); } setTimeout(() => snd.strike(1), 120); } }, "🔔 Tower Chime")),
+      h("div.rl-sky-scrub",
+        h("div.rl-sky-scrub-top",
+          h("span", "Town Soundscape"),
+          h("small.rl-sky-clock", snd.on() ? ((snd.state().playing || []).slice(0, 3).join(" · ") || "Warming outdoor IR…") : "Muted")),
+        h("input.rl-sky-range", {
+          type: "range", min: "10", max: "100", value: String(Math.round((snd.volume ? snd.volume() : 0.62) * 100)),
+          "aria-label": "Town ambient soundscape volume",
+          oninput: (e) => {
+            if (!snd.on()) { snd.toggle(true); sndB.setAttribute("aria-pressed", "true"); sndB.replaceChildren(icon("speaker", 15)); }
+            if (snd.setVolume) snd.setVolume(Number(e.target.value) / 100);
+          },
+        }))
     );
   }
   skyB.classList.toggle("pinned", getSavedPlatePin() !== "auto");

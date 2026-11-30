@@ -679,7 +679,7 @@
         window.PKWorld.start({ id: slug, url: url, dive: dive, since: since, done: function (cv) {
           var field = document.getElementById("field"); body.insertBefore(cv, field || body.firstChild); body.classList.add("has-world");
           if (dive) cv.classList.add("arrive");
-          requestAnimationFrame(function () { requestAnimationFrame(function () { cv.classList.add("on"); if (held) { held.classList.add("gone"); setTimeout(function () { held.remove(); held = null; }, 450); } }); });
+          requestAnimationFrame(function () { requestAnimationFrame(function () { cv.classList.add("on"); if (held) { held.classList.add("gone"); setTimeout(function () { if (held) { held.remove(); held = null; } }, 1150); } }); });
         } }).then(function (ok) { if (!ok) keepHeld(); });
       };
       s.onerror = keepHeld;

@@ -2,6 +2,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-11-29] Gemini Carbon: d132–d136, Living Town Sky Director, Synapses, Universal World Peek & 22 Interactive Pillar Cockpits
+- Shipped front-screen `#/` Living Town overhaul (`d132`): `✦ SKY` 12-plate Director + 24h Solar Scrubber + Soundscape Mixer, foreground `canvas.rl-fx` Synapse Arcs, `◎ TOUR` Valley Flyover, `◈ 3D` Orbital Reactor, Domain Spotlight, Context Mode switcher, and universal `✦ World` (`Alt+W`) room peek across 27 non-presence pillars.
+- Built front-and-center interactive 2D/WebAudio command cockpits (`d133–d136`) across 22 pillars (`homestead-cockpit.js`, `studio-cockpit.js`, `sovereign-cockpit.js`), expanded `/` Omnibox (`run:`, `supply:`, `sky:`, `cloak`), and fixed all 4 `proofs-live` CI regressions (`TOWN-3`, `WORLD-1`, `PILLAR-1`, `PILLAR-2`).
+
 ### [2026-11-29] Gemini Carbon: d131, AAA ecosystem overhaul, Quartermaster #28 & 12-plate Living Town
 - Added local pillar #28 (`pillars/quartermaster/`), 12-plate Living Town WebGL2 multi-condition crossfade (`deck/core/town-plates.js`, `deck/views/realm.js`), Ecosystem Intelligence (`deck/core/intel.js`), `PKAudio` (`kit/audio.js`), storage quarantine (`PK.store`), Cloak (`Ctrl+Shift+X`), and 174 Drive `_kept` reference rows (`lights`, `deck`, `evac`, `s24`).
 - Wired all 10 missing/misnamed `PB.events`, enabled `takesText` across 14 pillars, fixed `GUARD_OK`, `sw.js` 404s, `KIN-2` and `STAGE-1`, and shipped v2 depth upgrades across all 28 local pillars (`130/130` Node unit tests passing).

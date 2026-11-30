@@ -6,25 +6,28 @@
   let hitZones = [];
 
   const stage = PK.stage({
-    aspect: 0.42,
-    minH: 185,
-    maxH: 270,
+    height: [190, 240],
     label: "Mountain-to-valley supply dispatch profile: tap any corridor node to filter open pickup stops.",
     data() { return window.QUARTERMASTER ? window.QUARTERMASTER.data() : null; },
     readouts(D) {
-      const totalSaved = D.nodes.reduce((s, n) => s + (n.savings || 0), 0);
+      const nodes = Array.isArray(D && D.nodes) ? D.nodes : [];
+      const totalSaved = nodes.reduce((s, n) => s + (n.savings || 0), 0);
       return [
-        ["Queued Stops", String(D.openCount)],
-        ["Below Par", String(D.deficitCount)],
-        ["Vehicle Basis", `${D.mpg.toFixed(1)} MPG`],
-        ["Bundle Savings", `$${Math.round(totalSaved)}`],
+        { v: String((D && D.openCount) || 0), k: "Queued Stops" },
+        { v: String((D && D.deficitCount) || 0), k: "Below Par" },
+        { v: `${Number((D && D.mpg) || 34).toFixed(1)} MPG`, k: "Vehicle Basis" },
+        { v: `$${Math.round(totalSaved)}`, k: "Bundle Savings" },
       ];
     },
-    draw(g, w, h, D, t) {
+    draw(g, S) {
       hitZones = [];
+      const D = S.data || { nodes: [] };
+      const w = Math.max(120, Number(S.w) || 320);
+      const h = Math.max(120, Number(S.h) || 190);
+      const t = Number(S.t) || 0;
       const padX = Math.max(24, w * 0.07);
       const topY = 34;
-      const botY = h - 34;
+      const botY = Math.max(topY + 20, h - 34);
 
       // Subtle elevation grid lines
       g.save();
@@ -114,7 +117,7 @@
       });
       g.restore();
     },
-    click(x, y) {
+    tap(x, y) {
       const hit = hitZones.find((z) => Math.hypot(z.x - x, z.y - y) <= z.r);
       if (hit && window.QUARTERMASTER) window.QUARTERMASTER.selectCorridor(hit.id);
     },

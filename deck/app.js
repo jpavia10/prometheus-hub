@@ -18,7 +18,7 @@ import { soundOn, setSound, tick, blip } from "./core/fx.js";
 import { CONTEXT_MODES, getSavedContextMode, setSavedContextMode, resolveContextMode } from "./core/intel.js";
 const MIDAS = "../midas-ledger/";   /* Midas Ledger: the money pillar, same origin (jpavia10.github.io), its book encrypted */
 
-export const BUILD = "d135";
+export const BUILD = "d136";
 const params = new URLSearchParams(location.search);
 if (params.get("now")) clock.set(params.get("now"));
 for (const sl of SLICES) store.define(sl.id, sl.model.slice);
@@ -284,6 +284,57 @@ function openSearch() {
             toast(`Added to Observatory watch: ${wVal}`);
           }
           render(false);
+        }
+      });
+    }
+
+    /* 6. Quartermaster valley-run / supply quick capture: run: propane + mailers  OR  supply: water filter */
+    const qmM = q.match(/^(?:run|supply):\s*(.+)$/i);
+    if (qmM && qmM[1].trim()) {
+      const itemTxt = qmM[1].trim();
+      items.push({
+        title: `Quartermaster valley-run queue: ${itemTxt}`,
+        sub: "Add to Quartermaster stop bundle & log on Hub bus",
+        tone: "add", icon: "plus",
+        run: () => {
+          const runs = nlRead("prometheus.quartermaster.runs", []);
+          runs.unshift({ id: "q_" + Date.now().toString(36), date: tday, item: itemTxt, done: false });
+          nlWrite("prometheus.quartermaster.runs", runs);
+          nlEvent("supply.queued", "quartermaster", itemTxt);
+          toast(`Queued for next valley run: ${itemTxt}`); render(false);
+        }
+      });
+    }
+
+    /* 7. Living Town Sky command: sky: storm | golden | snow | night | dawn | auto */
+    const skyM = q.match(/^sky:\s*([a-z-]+)$/i);
+    if (skyM) {
+      const want = skyM[1].toLowerCase();
+      const map = { storm: "storm-night", golden: "golden", snow: "snow-night", rain: "rain-night", fog: "fog-day", night: "night", dawn: "dawn", dusk: "dusk", midday: "midday", day: "midday", auto: "auto" };
+      const pid = map[want] || want;
+      items.push({
+        title: `Town Atmosphere → ${pid.toUpperCase()}`,
+        sub: "Crossfade Living Town painted plate immediately",
+        tone: "add", icon: "picture",
+        go: "#/",
+        run: () => {
+          try { if (pid === "auto") localStorage.removeItem("prometheus.town.plate"); else localStorage.setItem("prometheus.town.plate", pid); } catch (_) {}
+          toast(`Living Town sky set to ${pid}`);
+        }
+      });
+    }
+
+    /* 8. Privacy Cloak toggle command: cloak */
+    if (/^(?:cloak|privacy cloak| redact)$/i.test(q)) {
+      items.push({
+        title: document.body.classList.contains("pk-cloak") ? "Disable Privacy Cloak" : "Enable Privacy Cloak (blur sensitive figures)",
+        sub: "Shortcut: Ctrl+Shift+X across Hub and all 28 pillars",
+        tone: "add", icon: "system",
+        run: () => {
+          const next = !document.body.classList.contains("pk-cloak");
+          document.body.classList.toggle("pk-cloak", next);
+          try { localStorage.setItem("prom.deck.cloak", next ? "1" : "0"); } catch (_) {}
+          toast(next ? "Privacy Cloak enabled" : "Privacy Cloak disabled");
         }
       });
     }

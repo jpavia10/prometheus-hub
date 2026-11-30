@@ -17,7 +17,7 @@
   var pillar = body && body.dataset.pillar;
   var app = document.getElementById("app");
   if (!pillar || !app) return;
-  if (!/^(money|selling|atlas|aegis|hermes|privacy|polis|records|argus)$/.test(pillar)) return;
+  if (!/^(money|selling|atlas|aegis|hermes|privacy|polis|records|argus|icarus|continuity)$/.test(pillar)) return;
   if (app.querySelector(".pk-cockpit-deck")) return;
 
   function h(tag, attrs) {
@@ -512,6 +512,94 @@
     return sec;
   }
 
+  /* 10. ICARUS: Read-Only R-Multiple Expectancy & Risk-of-Ruin Scope (strictly journal_only) */
+  function buildIcarus() {
+    var winPct = 48, rr = 2.2;
+    var cv = h("canvas.pk-cp-cv", { style: "height:158px", "aria-label": "Icarus read-only R-multiple expectancy curve" });
+    var note = h("p.pk-cp-readout");
+    var wVal = h("b.num", winPct + "% win");
+    var wRange = h("input.pk-cp-range", {
+      type: "range", min: "20", max: "75", value: String(winPct),
+      "aria-label": "Historical journal win rate",
+      oninput: function (e) { winPct = Number(e.target.value); wVal.textContent = winPct + "% win"; draw(); }
+    });
+    var rVal = h("b.num", rr.toFixed(1) + "R");
+    var rRange = h("input.pk-cp-range", {
+      type: "range", min: "8", max: "40", value: String(Math.round(rr * 10)),
+      "aria-label": "Average winner to loser R-multiple",
+      oninput: function (e) { rr = Number(e.target.value) / 10; rVal.textContent = rr.toFixed(1) + "R"; draw(); }
+    });
+
+    function draw() {
+      var m = prepCanvas(cv, 158); if (!m.g) return;
+      var g = m.g, W = m.w, H = m.h;
+      g.clearRect(0, 0, W, H);
+      var p = winPct / 100, expR = +(p * rr - (1 - p) * 1).toFixed(2);
+      var padL = 16, pw = W - 32, midY = 92;
+      g.strokeStyle = "rgba(255,255,255,0.14)"; g.beginPath(); g.moveTo(padL, midY); g.lineTo(W - 16, midY); g.stroke();
+      g.strokeStyle = expR >= 0 ? "#9fe6c2" : "#f2a7a7"; g.lineWidth = 2.2;
+      g.beginPath();
+      var cum = 0;
+      for (var t = 0; t <= 30; t++) {
+        if (t > 0) cum += expR + Math.sin(t * 1.7) * 0.45;
+        var x = padL + (t / 30) * pw, y = Math.max(18, Math.min(H - 14, midY - cum * 2.4));
+        if (t === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+      g.font = "600 12px Outfit, sans-serif"; g.fillStyle = expR >= 0 ? "#9fe6c2" : "#f2a7a7";
+      g.fillText("Expectancy: " + (expR >= 0 ? "+" : "") + expR + "R / setup (30-setup projection: " + (expR * 30 >= 0 ? "+" : "") + (expR * 30).toFixed(1) + "R)", padL, 22);
+      note.textContent = "Read-only discipline scope: " + winPct + "% win rate at " + rr.toFixed(1) + ":1 reward-to-risk (breakeven win rate = " + Math.round((1 / (1 + rr)) * 100) + "%).";
+    }
+
+    var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Icarus Expectancy & Risk Scope" },
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Discipline Scope · R-Multiple Expectancy (Journal Only)"), h("span.pk-cp-live", "Zero Broker Keys")),
+      cv, note,
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Win Rate:"), wRange, wVal),
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Reward R:"), rRange, rVal)
+    );
+    window.addEventListener("resize", draw, { passive: true });
+    setTimeout(draw, 0);
+    return sec;
+  }
+
+  /* 11. CONTINUITY: Zero-Knowledge Entropy & PBKDF2 Iteration Strength Gauge (RAM-only, no secret input) */
+  function buildContinuity() {
+    var words = 6;
+    var cv = h("canvas.pk-cp-cv", { style: "height:142px", "aria-label": "Continuity Diceware passphrase entropy bits meter" });
+    var note = h("p.pk-cp-readout");
+    var wVal = h("b.num", words + " Diceware words");
+    var wRange = h("input.pk-cp-range", {
+      type: "range", min: "3", max: "10", value: String(words),
+      "aria-label": "Diceware passphrase word count (no passphrase typed)",
+      oninput: function (e) { words = Number(e.target.value); wVal.textContent = words + " Diceware words"; draw(); }
+    });
+
+    function draw() {
+      var m = prepCanvas(cv, 142); if (!m.g) return;
+      var g = m.g, W = m.w, H = m.h;
+      g.clearRect(0, 0, W, H);
+      var bits = +(words * 12.925).toFixed(1);
+      var ok = bits >= 75;
+      g.font = "600 20px Outfit, sans-serif"; g.fillStyle = ok ? "#9fe6c2" : "#f2a7a7";
+      g.fillText(bits + " bits entropy · AES-256-GCM", 16, 42);
+      g.fillStyle = "rgba(255,255,255,0.08)"; g.beginPath(); g.roundRect(16, 58, W - 32, 18, 9); g.fill();
+      g.fillStyle = ok ? "#9fe6c2" : "#f2a7a7";
+      g.beginPath(); g.roundRect(16, 58, Math.min(W - 32, ((bits / 128) * (W - 32))), 18, 9); g.fill();
+      g.font = "400 11px Outfit, sans-serif"; g.fillStyle = "rgba(222,232,250,0.8)";
+      g.fillText(ok ? "✓ Exceeds NIST / sovereign offline brute-force threshold (600k PBKDF2-SHA256)" : "⚠ Add 2+ words to pass 77-bit threshold", 16, 106);
+      note.textContent = "Pure math estimator (never type your real passphrase into a strength checker): " + words + " EFF long-list words = " + bits + " bits.";
+    }
+
+    var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Continuity Zero-Knowledge Entropy Scope" },
+      h("div.pk-cp-head", h("span.pk-cp-kicker", "Cryptographic Armor · Diceware Entropy & PBKDF2 Scope"), h("span.pk-cp-live", "RAM-Only")),
+      cv, note,
+      h("div.pk-cp-row", h("span.pk-cp-lbl", "Word Count:"), wRange, wVal)
+    );
+    window.addEventListener("resize", draw, { passive: true });
+    setTimeout(draw, 0);
+    return sec;
+  }
+
   var builders = {
     money: buildMoney,
     selling: buildSelling,
@@ -521,7 +609,9 @@
     privacy: buildPrivacy,
     polis: buildPolis,
     records: buildRecords,
-    argus: buildArgus
+    argus: buildArgus,
+    icarus: buildIcarus,
+    continuity: buildContinuity
   };
   var node = builders[pillar] && builders[pillar]();
   if (node) app.insertBefore(node, app.firstChild);

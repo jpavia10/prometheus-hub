@@ -1085,9 +1085,9 @@ body.town-diving .rl-domains, body.town-diving .rl-sky-pop, .view-inner[data-cap
 
 @media (max-width: 640px) {
   .rail-mode { display: none; }
-  .view-inner[data-cap="picture"] > .rl-tools { gap: 5px; right: 10px; }
-  .view-inner[data-cap="picture"] > .wx-box { left: 10px; }
-  .rl-tools .rl-sound, .rl-tools .rl-tool-btn, .rl-tools > .rl-levels { width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 0; justify-content: center; }
+  .view-inner[data-cap="picture"] > .rl-tools { gap: 4px; right: 8px; z-index: 9; }
+  .view-inner[data-cap="picture"] > .wx-box { left: 8px; max-width: calc(100% - 196px); }
+  .rl-tools .rl-sound, .rl-tools .rl-tool-btn, .rl-tools > .rl-levels { width: 31px; min-width: 31px; height: 32px; min-height: 32px; padding: 0; justify-content: center; }
   .rl-tools .rl-tool-txt { display: none; }
   .rl-dom-pill { height: 26px; padding: 0 9px; font-size: 9.5px; letter-spacing: .07em; }
 }

@@ -104,7 +104,7 @@ export function strikeBell(a, dest, t, amp = 0.5, prime = 233) {
 /** The engine for one visit to the town. sky() and info() are read twice a second (info: { temp, season, view }); returns
     { toggle, on, state, mix, flash, strike, cleanup }. */
 export function townSound(sky, info) {
-  let ac = null, master = null, verb = null, wetIn = null, on = townSoundOn(), started = false, dead = false, timer = 0, lastFlash = 0;
+  let ac = null, master = null, verb = null, wetIn = null, on = townSoundOn(), started = false, dead = false, timer = 0, lastFlash = 0, userVol = 0.62;
   let gust = 0, gustTo = 0, gustAt = 0, struck = "", fireAt = 0;
   const due = {};                                                   // when each one-shot may come next (performance.now ms)
   const layers = {}, buffers = {}, loading = {};
@@ -215,7 +215,7 @@ export function townSound(sky, info) {
   function flash() { lastFlash = performance.now(); if (target.thunder > 0.2 || (sky().storm || 0) > 0.2) shot("thunder", 0.5 + Math.random() * 0.4, null, 0.6 + Math.random() * 3.4); }
   function start() {
     if (!on || dead) return; if (!context()) return;
-    const go = () => { if (dead || !on) return; started = true; master.gain.cancelScheduledValues(ac.currentTime); master.gain.setTargetAtTime(0.62, ac.currentTime, 0.9); update(); };
+    const go = () => { if (dead || !on) return; started = true; master.gain.cancelScheduledValues(ac.currentTime); master.gain.setTargetAtTime(userVol, ac.currentTime, 0.9); update(); };
     if (ac.state === "suspended") ac.resume().then(go).catch(() => {}); else go();
   }
   /* with the sound on, the first touch anywhere starts it (browsers allow audio only after one) */
@@ -233,6 +233,12 @@ export function townSound(sky, info) {
   }
   return {
     toggle, on: () => on, flash, strike,
+    volume: () => userVol,
+    setVolume(v) {
+      userVol = Math.max(0.05, Math.min(1, Number(v) || 0.62));
+      if (ac && master && on && started) master.gain.setTargetAtTime(userVol, ac.currentTime, 0.12);
+      return userVol;
+    },
     mix: () => ({ ...target }),
     state: () => ({ on, running: !!(ac && ac.state === "running" && started), ext, rate: ac ? ac.sampleRate : 0, room: roomName,
       playing: Object.keys(layers).filter((n) => layers[n].want > 0.01 && layers[n].src), loaded: Object.keys(buffers),
