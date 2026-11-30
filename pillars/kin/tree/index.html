@@ -24,10 +24,19 @@
   <header class="tv-top">
     <a class="tv-ic" href="../" aria-label="Back to Kin"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
     <div class="tv-title"><p class="tv-kick">Kin · the family tree</p><h1>Where we come from</h1></div>
+    <button class="tv-ic" id="tv-audio-b" type="button" aria-pressed="false" aria-label="Cathedral ambient score" title="Ambient 3D cathedral & celesta score">♪</button>
     <a class="tv-ic" href="../album/" aria-label="The family album"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 15.5l4.5-4.2 4 3.6 3-2.6 5.5 4.6"/><circle cx="15.5" cy="9.3" r="1.4"/></svg></a>
     <button class="tv-ic" id="tv-find-b" type="button" aria-label="Find a person"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
   </header>
   <p class="tv-stats"></p>
+  <nav class="tv-flights" id="tv-flights" aria-label="Cinema flights and era presets">
+    <button type="button" class="tv-fpill on" data-fly="overview">◎ Overview</button>
+    <button type="button" class="tv-fpill" data-fly="tour" id="tv-tour-b">✦ Auto-Tour</button>
+    <button type="button" class="tv-fpill" data-fly="paternal">Paternal</button>
+    <button type="button" class="tv-fpill" data-fly="maternal">Maternal</button>
+    <button type="button" class="tv-fpill" data-fly="1917">1917 WWI</button>
+    <button type="button" class="tv-fpill" data-fly="1863">1863 Cavalry</button>
+  </nav>
   <p class="tv-gnote"></p>
 
   <div class="tv-cap" hidden aria-live="polite"></div>
@@ -62,6 +71,12 @@
 
   <div class="tv-viewer" id="tv-viewer" role="dialog" aria-label="Record" hidden>
     <div class="tv-vimg"></div>
+    <div class="tv-vtools" role="toolbar" aria-label="Archival document inspection">
+      <button type="button" class="tv-vbtn" data-vt="1">1×</button>
+      <button type="button" class="tv-vbtn" data-vt="2.5">2.5×</button>
+      <button type="button" class="tv-vbtn" data-vt="4">4× Loupe</button>
+      <button type="button" class="tv-vbtn" data-vt="ink">◐ Ink Enhance</button>
+    </div>
     <button type="button" class="tv-ic tv-vprev" aria-label="Previous"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" class="tv-ic tv-vnext" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button type="button" class="tv-ic tv-vclose" data-vclose aria-label="Close">×</button>

@@ -18,7 +18,7 @@ import { soundOn, setSound, tick, blip } from "./core/fx.js";
 import { CONTEXT_MODES, getSavedContextMode, setSavedContextMode, resolveContextMode } from "./core/intel.js";
 const MIDAS = "../midas-ledger/";   /* Midas Ledger: the money pillar, same origin (jpavia10.github.io), its book encrypted */
 
-export const BUILD = "d139";
+export const BUILD = "d140";
 const params = new URLSearchParams(location.search);
 if (params.get("now")) clock.set(params.get("now"));
 for (const sl of SLICES) store.define(sl.id, sl.model.slice);

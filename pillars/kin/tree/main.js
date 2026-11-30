@@ -478,13 +478,29 @@ function showDoc() {
   $(".tv-vcap", vw).innerHTML = `<p class="tv-vk">${esc(s.year || "")} · ${esc(KIND[s.kind] || "Record")}${V.list.length > 1 ? ` · ${V.i + 1} of ${V.list.length}` : ""}</p><h3>${esc(m.cap || s.short || "")}</h3>
     ${s.read ? `<details open><summary>What it says</summary><p>${esc(s.read)}</p></details>` : ""}${s.cite ? `<details><summary>Citation</summary><p>${esc(s.cite)}</p>${s.url ? `<p><a href="${esc(s.url)}" target="_blank" rel="noopener">Open the source</a></p>` : ""}</details>` : ""}
     ${people.length ? `<div class="tv-vp">${people.slice(0, 6).map(famChip).join("")}</div>` : ""}`;
-  V.s = 1; V.x = 0; V.y = 0; applyDoc();
+  V.s = 1; V.x = 0; V.y = 0; V.ink = false;
+  $$(".tv-vbtn.on", vw).forEach((b) => b.classList.remove("on"));
+  applyDoc();
   $(".tv-vprev", vw).hidden = V.list.length < 2; $(".tv-vnext", vw).hidden = V.list.length < 2;
 }
-function applyDoc() { const V = state.viewer, im = $(".tv-vimg img", vw); if (im) im.style.transform = `translate(${V.x}px,${V.y}px) scale(${V.s})`; }
+function applyDoc() {
+  const V = state.viewer, im = $(".tv-vimg img", vw);
+  if (im && V) {
+    im.style.transform = `translate(${V.x}px,${V.y}px) scale(${V.s})`;
+    im.style.filter = V.ink ? "contrast(1.42) brightness(1.06) sepia(0.08) saturate(0.85)" : "";
+  }
+}
 function viewerStep(k) { const V = state.viewer; if (!V) return; V.i = (V.i + k + V.list.length) % V.list.length; showDoc(); }
 function closeViewer() { vw.classList.remove("on"); state.viewer = null; setTimeout(() => { if (!state.viewer) vw.hidden = true; }, 300); }
 vw.addEventListener("click", (e) => {
+  const vt = e.target.closest("[data-vt]");
+  if (vt && state.viewer) {
+    const V = state.viewer, act = vt.dataset.vt;
+    if (act === "ink") { V.ink = !V.ink; vt.classList.toggle("on", V.ink); }
+    else { V.s = +act || 1; if (V.s === 1) { V.x = 0; V.y = 0; } }
+    applyDoc();
+    return;
+  }
   const b = e.target.closest("[data-vclose],.tv-vprev,.tv-vnext,[data-go]"); if (!b) return;
   if (b.dataset.go) { closeViewer(); setMode("roots"); select(b.dataset.go); return; }
   if (b.hasAttribute("data-vclose")) closeViewer(); else viewerStep(b.classList.contains("tv-vnext") ? 1 : -1);
@@ -689,6 +705,93 @@ function stats() {
   const people = T.nodes.filter((n) => known(n.p) && n.id !== L.root), deep = Math.max(...T.nodes.filter((n) => n.ancestor).map((n) => n.gen));
   $(".tv-stats").innerHTML = `<b>${people.length}</b> people · <b>${deep}</b> generations · <b>${yearOf(T.yMin)}</b> to today · <b>${L.sources.length}</b> sources`;
 }
+
+/* ------------------------------------------------------------------ Cinema Camera Flights, Auto-Tour & Cathedral Ambient Score */
+(() => {
+  const bar = $("#tv-flights"), tourBtn = $("#tv-tour-b"), audBtn = $("#tv-audio-b");
+  let tourTimer = 0, tourIdx = 0;
+  const TOUR_STOPS = ["P-self", "P-glenda", "P-joseph", "P-ada", "P-billc", "P-peterc"];
+  function stopTour() {
+    if (!tourTimer) return;
+    clearInterval(tourTimer); tourTimer = 0;
+    if (tourBtn) { tourBtn.classList.remove("on"); tourBtn.textContent = "✦ Auto-Tour"; }
+  }
+  if (bar) {
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-fly]"); if (!b) return;
+      skipIntro();
+      const act = b.dataset.fly;
+      if (act !== "tour") stopTour();
+      $$(".tv-fpill", bar).forEach((x) => { if (x !== tourBtn) x.classList.toggle("on", x === b && act !== "tour"); });
+      if (act === "overview") {
+        timeOff(); deselect(); setMode("roots"); flyTo(overview(Math.PI / 2), 1.3);
+      } else if (act === "paternal") {
+        timeOff(); deselect(); setMode("roots"); flyTo({ ...overview(Math.PI * 0.24), d: overview().d * 0.78 }, 1.4);
+      } else if (act === "maternal") {
+        timeOff(); deselect(); setMode("roots"); flyTo({ ...overview(Math.PI * 0.76), d: overview().d * 0.78 }, 1.4);
+      } else if (act === "1917") {
+        deselect(); setMode("roots"); setYear(1917);
+      } else if (act === "1863") {
+        deselect(); setMode("roots"); setYear(1863);
+      } else if (act === "tour") {
+        if (tourTimer) { stopTour(); return; }
+        setMode("roots"); timeOff();
+        tourBtn.classList.add("on"); tourBtn.textContent = "■ Stop Tour";
+        const stops = TOUR_STOPS.filter((id) => T && T.byId[id]);
+        tourIdx = 0;
+        if (stops.length) select(stops[0]);
+        tourTimer = setInterval(() => {
+          if (document.hidden || state.mode !== "roots") return;
+          tourIdx = (tourIdx + 1) % stops.length;
+          select(stops[tourIdx]);
+        }, 5200);
+      }
+    });
+    cv.addEventListener("pointerdown", () => stopTour(), { passive: true });
+  }
+
+  let ac = null, padTimer = 0, chordIdx = 0;
+  const VOICES = [
+    [130.81, 196.00, 246.94, 329.63, 392.00], // Cmaj7
+    [110.00, 164.81, 220.00, 261.63, 392.00], // Am9
+    [87.31,  174.61, 220.00, 261.63, 329.63], // Fmaj7
+    [98.00,  196.00, 246.94, 293.66, 392.00], // G6
+  ];
+  function strikeCathedral() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!ac) ac = new AC();
+    if (ac.state === "suspended") ac.resume().catch(() => {});
+    const freqs = VOICES[chordIdx % VOICES.length]; chordIdx++;
+    const eraFactor = state.timeOn ? clamp((state.year - 1650) / 376, 0.25, 1) : 0.85;
+    const now = ac.currentTime + 0.04;
+    freqs.forEach((f, k) => {
+      const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
+      o.type = k === 0 ? "triangle" : "sine";
+      o.frequency.value = f * (k === 4 ? 2 : 1);
+      lp.type = "lowpass";
+      lp.frequency.value = 380 + eraFactor * 1100;
+      const st = now + k * 0.22;
+      g.gain.setValueAtTime(0.0001, st);
+      g.gain.linearRampToValueAtTime(k === 0 ? 0.032 : 0.015, st + 0.65);
+      g.gain.exponentialRampToValueAtTime(0.0001, st + 5.2);
+      o.connect(lp); lp.connect(g); g.connect(ac.destination);
+      o.start(st); o.stop(st + 5.3);
+    });
+  }
+  if (audBtn) {
+    audBtn.addEventListener("click", () => {
+      if (padTimer) {
+        clearInterval(padTimer); padTimer = 0;
+        audBtn.classList.remove("on"); audBtn.setAttribute("aria-pressed", "false");
+        return;
+      }
+      audBtn.classList.add("on"); audBtn.setAttribute("aria-pressed", "true");
+      strikeCathedral();
+      padTimer = setInterval(() => { if (!document.hidden) strikeCathedral(); }, 5000);
+    });
+  }
+})();
 
 /* ------------------------------------------------------------------ the opening: the roots grow from you into the past */
 function startIntro() {
