@@ -858,7 +858,8 @@
 
   /* WebMIDI Hardware Input (Yamaha P-145BT USB/BLE MIDI) + Audible 3-2 Bossa Clave & +4 BPM Step-Up Ladder */
   (function mountPianoMidiAndClave() {
-    const host = $("#app");
+    const grid = document.querySelector("#app > section.grid");
+    const host = (grid && typeof grid.appendChild === "function") ? grid : $("#app");
     if (!host || typeof host.appendChild !== "function" || $("#p-midi-v2")) return;
     const sec = h("section.glass", { id: "p-midi-v2", style: "margin-top:14px" });
     sec.innerHTML = `<h2>Yamaha P-145BT WebMIDI Bridge &amp; 3-2 Bossa Clave Trainer</h2>
