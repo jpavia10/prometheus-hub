@@ -30,9 +30,11 @@
       <p class="al-lede" id="al-lede"></p>
       <div class="al-acts">
         <button class="al-btn primary" id="al-play" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Play the show</button>
+        <button class="al-btn" id="al-play-music" type="button">♪ Play with Cinema Score</button>
         <a class="al-btn" href="#who" id="al-whob">Who is this?</a>
         <a class="al-btn quiet" href="#drive">Everything in Drive</a>
       </div>
+      <div class="al-decades" id="al-decades" role="toolbar" aria-label="Filter album by decade"></div>
     </div>
   </section>
 
@@ -46,7 +48,9 @@
 
   <section class="al-sec" id="who" aria-labelledby="who-h">
     <header class="al-chh"><p class="al-chn">Help wanted</p><h2 id="who-h">Who is this?</h2>
-      <p class="al-chi">Pictures the family kept without a name, or with a name that does not fit. Thanksgiving is the day someone at the table knows. Tell Joseph, and the name goes into Kin with the person who knew it as the source.</p></header>
+      <p class="al-chi">Pictures the family kept without a name, or with a name that does not fit. Open any picture below to record a name or family memory right in this browser, then export your notes for Joseph.</p>
+      <div class="al-who-acts"><button type="button" class="al-btn quiet" id="al-export-notes">Export saved family memories (<span id="al-note-count">0</span>)</button></div>
+    </header>
     <div class="al-grid" id="al-who"></div>
   </section>
 
@@ -66,11 +70,21 @@
   <footer class="al-foot"><span id="al-foot"></span><a href="../">Back to Kin</a></footer>
 
   <div class="al-lb" id="al-lb" role="dialog" aria-modal="true" aria-label="Picture" hidden>
-    <div class="al-lbimg"><img alt="" id="al-lbimg"></div>
+    <div class="al-lbimg">
+      <img alt="" id="al-lbimg" draggable="false">
+      <div class="al-lbtools" id="al-lbtools" role="toolbar" aria-label="Darkroom loupe and restoration">
+        <button type="button" class="al-lbt on" data-lbt="z1">1×</button>
+        <button type="button" class="al-lbt" data-lbt="z2">2.4×</button>
+        <button type="button" class="al-lbt" data-lbt="z4">4× Loupe</button>
+        <button type="button" class="al-lbt" data-lbt="restore">◐ Restore</button>
+        <button type="button" class="al-lbt" data-lbt="silver">◑ Silver B&amp;W</button>
+      </div>
+    </div>
     <div class="al-lbtext">
       <p class="al-lbwhen" id="al-lbwhen"></p>
       <p class="al-lbcap" id="al-lbcap"></p>
       <div class="al-lbppl" id="al-lbppl"></div>
+      <div class="al-lbnote" id="al-lbnote"></div>
       <p class="al-lbsrc" id="al-lbsrc"></p>
     </div>
     <button class="al-ic al-lbx" type="button" data-lb="close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -82,8 +96,9 @@
     <div class="al-sbar"><i id="al-sprog"></i></div>
     <div class="al-sstage" id="al-sstage"></div>
     <div class="al-scard" id="al-scard" hidden></div>
-    <div class="al-stext" id="al-stext"><p class="al-sch" id="al-sch"></p><p class="al-swhen" id="al-swhen"></p><p class="al-scap" id="al-scap"></p></div>
+    <div class="al-stext" id="al-stext"><p class="al-sch" id="al-sch"></p><p class="al-swhen" id="al-swhen"></p><p class="al-scap" id="al-scap"></p><div class="al-sppl" id="al-sppl"></div></div>
     <div class="al-sctl" id="al-sctl">
+      <button class="al-ic" type="button" data-s="music" id="al-smusic" aria-pressed="false" aria-label="Toggle documentary score" title="Documentary piano & strings score">♪</button>
       <button class="al-ic" type="button" data-s="prev" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="al-ic" type="button" data-s="pause" id="al-spause" aria-label="Pause"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg></button>
       <button class="al-ic" type="button" data-s="next" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>

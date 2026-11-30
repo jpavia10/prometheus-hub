@@ -2,6 +2,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-11-29] Gemini Carbon: Kin d138–d141, Sovereign Dynasty Observatory, Illuminated 2D Atlas, 3D Cinema Flights & Darkroom Album
+- Elevated `pillars/kin/` across 4 incremental builds (`d138–d141`): full-width Dynasty Astrolabe & House/GPS stage (`stage.js`), 177-kin instant Observatory search, House filter & WebAudio Chamber Score (`kin-observatory.js`), 2-column Household Bento & Museum Portal Diptych (`app.js`, `lineage.js`).
+- Upgraded 2D SVG tree with curved gold-filigree S-stems, engraved monogram medallions, live minimap, BFS kinship path highlighter & Curator Loupe (`d139`); added 3D WebGL Cinema Flights (`Auto-Tour`, `Paternal/Maternal`, `1917 WWI`, `1863 Cavalry`) & Cathedral Score (`d140`); upgraded Family Album with Decade Histogram, Darkroom Loupe/Restorer, local Memory Tagger & TV Documentary Score (`d141`).
+
 ### [2026-11-29] Gemini Carbon: d132–d137, Living Town Sky Director, Synapses, Universal World Peek & 26 Interactive Pillar Cockpits
 - Shipped front-screen `#/` Living Town overhaul (`d132`): `✦ SKY` 12-plate Director + 24h Solar Scrubber + Soundscape Mixer, foreground `canvas.rl-fx` Synapse Arcs, `◎ TOUR` Valley Flyover, `◈ 3D` Orbital Reactor, Domain Spotlight, Context Mode switcher, and universal `✦ World` (`Alt+W`) room peek across 27 non-presence pillars.
 - Built front-and-center interactive 2D/WebAudio command cockpits (`d133–d137`) across all 26 interactive local pillars (`homestead-cockpit.js`, `studio-cockpit.js`, `sovereign-cockpit.js`, `journey-craft-cockpit.js`), expanded `/` Omnibox (`run:`, `supply:`, `sky:`, `cloak`), and fixed all 4 `proofs-live` CI regressions (`TOWN-3`, `WORLD-1`, `PILLAR-1`, `PILLAR-2`).

@@ -28,15 +28,71 @@
   $("#al-lede").textContent = `${items.length} pictures, ${Math.min(...years)} to ${Math.max(...years)}, in ${A.chapters.length} chapters. Every one opened and checked by hand; the captions are the family's own words, or what is printed on the print. ${people.length} people in the tree are in them, and every face links back to its place on the tree.`;
   const who = items.filter((it) => it.who);
   $("#al-whob").innerHTML = `Who is this? <b>${who.length}</b>`;
-  const heroPick = ["M-bill-mary-portrait", "M-peter-family-postcard", "M-ada-charlie-callie-1988", "M-culberson-boys", "M-charlie-and-aunt-callie", "M-bill-culberson-family-1902", "M-etta-ruby-elizabeth"].map((id) => byId[id]).filter(Boolean);
+  const heroPick = ["M-bill-culberson-family-1902", "M-convoy-1917", "M-peter-family-postcard", "M-ada-charlie-callie-1988", "M-culberson-boys", "M-charlie-and-aunt-callie", "M-bill-mary-portrait"].map((id) => byId[id]).filter(Boolean);
   const hero = $(".al-heroimgs");
   heroPick.forEach((it, i) => { const im = new Image(); im.alt = ""; im.decoding = "async"; if (i) im.loading = "lazy"; im.src = DOCS + it.img + ".webp"; if (!i) im.className = "on"; hero.appendChild(im); });
   if (!RM && heroPick.length > 1) {
     let h = 0; setInterval(() => { if (document.hidden) return; const ims = hero.querySelectorAll("img"); ims[h].classList.remove("on"); h = (h + 1) % ims.length; ims[h].classList.add("on"); }, 7000);
   }
 
-  /* ---------- filters ---------- */
-  const state = { person: null, q: "" };
+  /* ---------- local family memory & "who is this?" identification notes ---------- */
+  const NOTE_KEY = "prometheus.kin.albumNotes";
+  const readNotes = () => { try { return JSON.parse(localStorage.getItem(NOTE_KEY) || "{}") || {}; } catch (_) { return {}; } };
+  const saveNote = (id, obj) => {
+    const all = readNotes();
+    if (!obj || (!obj.who && !obj.memory)) delete all[id];
+    else all[id] = Object.assign({ updated: new Date().toISOString().slice(0, 10) }, obj);
+    try { localStorage.setItem(NOTE_KEY, JSON.stringify(all)); } catch (_) {}
+    syncNoteCount();
+  };
+  function syncNoteCount() {
+    const el = $("#al-note-count");
+    if (el) el.textContent = String(Object.keys(readNotes()).length);
+  }
+  syncNoteCount();
+  const expBtn = $("#al-export-notes");
+  if (expBtn) {
+    expBtn.addEventListener("click", () => {
+      const notes = readNotes();
+      const blob = new Blob([JSON.stringify({ kind: "kin-album-memories", exported: new Date().toISOString(), count: Object.keys(notes).length, notes }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `kin-album-memories-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    });
+  }
+
+  /* ---------- filters & century decade histogram ---------- */
+  const state = { person: null, q: "", era: null };
+  const ERAS = [
+    { id: "", lbl: "All Eras", fn: () => true },
+    { id: "1800s", lbl: "1870–99", fn: (y) => y < 1900 },
+    { id: "1900s", lbl: "1900s", fn: (y) => y >= 1900 && y < 1910 },
+    { id: "1910s", lbl: "1910s", fn: (y) => y >= 1910 && y < 1920 },
+    { id: "1920s", lbl: "1920–39", fn: (y) => y >= 1920 && y < 1940 },
+    { id: "1940s", lbl: "1940–59", fn: (y) => y >= 1940 && y < 1960 },
+    { id: "1960s", lbl: "1960–89", fn: (y) => y >= 1960 && y < 1990 },
+    { id: "1990s", lbl: "1990+", fn: (y) => y >= 1990 },
+  ];
+  const decBox = $("#al-decades");
+  if (decBox) {
+    const counts = ERAS.map((er) => er.id ? items.filter((it) => er.fn(it.y || 1950)).length : items.length);
+    const maxC = Math.max(1, ...counts.slice(1));
+    decBox.innerHTML = ERAS.map((er, idx) => {
+      const n = counts[idx];
+      const bh = er.id ? Math.max(5, Math.round((n / maxC) * 20)) : 14;
+      return `<button type="button" class="al-dec${!er.id ? " on" : ""}" data-era="${er.id}"><i style="height:${bh}px"></i><span>${er.lbl}</span><small>${n}</small></button>`;
+    }).join("");
+    decBox.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-era]"); if (!b) return;
+      state.era = b.dataset.era || null;
+      decBox.querySelectorAll(".al-dec").forEach((x) => x.classList.toggle("on", x === b));
+      render();
+      if (state.era) $("#al-toc").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
+    });
+  }
+
   const count = {}; for (const it of items) for (const id of it.ppl) count[id] = (count[id] || 0) + 1;
   const ppl = people.sort((a, b) => count[b] - count[a] || nm(P[a]).localeCompare(nm(P[b])));
   const face = (id, cls = "") => FACE[id] ? `<img class="${cls}" src="${DOCS + FACE[id]}.webp" alt="" loading="lazy">` : `<span class="al-ini ${cls}">${esc((nm(P[id]).match(/\b\w/g) || []).slice(0, 2).join(""))}</span>`;
@@ -52,10 +108,21 @@
   }
   let qt; $("#al-q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value.trim().toLowerCase(); render(); }, 120); });
   const hay = (it) => (it.cap + " " + it.when + " " + it.ppl.map((id) => nm(P[id])).join(" ") + " " + (CH[it.ch] || {}).title + " " + it.file).toLowerCase();
-  const match = (it) => (!state.person || it.ppl.includes(state.person)) && (!state.q || state.q.split(/\s+/).every((w) => hay(it).includes(w)));
+  const match = (it) => {
+    if (state.person && !it.ppl.includes(state.person)) return false;
+    if (state.era) {
+      const er = ERAS.find((x) => x.id === state.era);
+      if (er && !er.fn(it.y || 1950)) return false;
+    }
+    return !state.q || state.q.split(/\s+/).every((w) => hay(it).includes(w));
+  };
 
   /* ---------- chapters ---------- */
-  const card = (it) => `<button class="al-card" type="button" data-id="${it.id}"><figure><span class="al-print"><img src="${DOCS}t/${it.img}.webp" alt="${esc(shortCap(it.cap))}" width="${it.w}" height="${it.h}" style="aspect-ratio:${it.w}/${it.h}" loading="lazy" decoding="async">${it.who ? '<span class="al-badge">Who?</span>' : it.kind === "doc" || it.kind === "clip" ? '<span class="al-badge doc">Paper</span>' : ""}</span><figcaption><span class="al-when">${esc(it.when)}</span><span class="al-cap">${esc(it.cap)}</span></figcaption></figure></button>`;
+  const card = (it) => {
+    const saved = readNotes()[it.id];
+    const badge = saved ? '<span class="al-badge noted">✓ Noted</span>' : it.who ? '<span class="al-badge">Who?</span>' : it.kind === "doc" || it.kind === "clip" ? '<span class="al-badge doc">Paper</span>' : "";
+    return `<button class="al-card" type="button" data-id="${it.id}"><figure><span class="al-print"><img src="${DOCS}t/${it.img}.webp" alt="${esc(shortCap(it.cap))}" width="${it.w}" height="${it.h}" style="aspect-ratio:${it.w}/${it.h}" loading="lazy" decoding="async">${badge}</span><figcaption><span class="al-when">${esc(it.when)}</span><span class="al-cap">${esc(saved && saved.who ? `[${saved.who}] ` + it.cap : it.cap)}</span></figcaption></figure></button>`;
+  };
   let shown = [];
   function render() {
     const main = $("#al-main"), toc = [];
@@ -72,22 +139,97 @@
   $("#al-who").innerHTML = who.map(card).join("");
   document.addEventListener("click", (e) => { const c = e.target.closest(".al-card"); if (!c) return; const inWho = !!c.closest("#al-who"); openLb(c.dataset.id, inWho ? who : shown); });
 
-  /* ---------- the viewer ---------- */
+  /* ---------- the viewer (with Darkroom Loupe, Photo Restorer & Family Memory Recorder) ---------- */
   const lb = $("#al-lb"); let lbList = [], lbI = 0, lbBack = null;
+  const lbState = { s: 1, x: 0, y: 0, restore: false, silver: false };
+  function applyLbTransform() {
+    const img = $("#al-lbimg");
+    if (!img) return;
+    img.style.transform = `translate(${lbState.x}px, ${lbState.y}px) scale(${lbState.s})`;
+    const flt = [];
+    if (lbState.restore) flt.push("contrast(1.28) brightness(1.06) saturate(1.08)");
+    if (lbState.silver) flt.push("grayscale(1) contrast(1.22)");
+    img.style.filter = flt.join(" ");
+  }
+  function resetLbTransform() {
+    lbState.s = 1; lbState.x = 0; lbState.y = 0; lbState.restore = false; lbState.silver = false;
+    document.querySelectorAll("#al-lbtools .al-lbt").forEach((b) => b.classList.toggle("on", b.dataset.lbt === "z1"));
+    applyLbTransform();
+  }
   function openLb(id, list) { lbList = list.length ? list : items; lbI = Math.max(0, lbList.findIndex((x) => x.id === id)); lbBack = document.activeElement; lb.hidden = false; document.body.style.overflow = "hidden"; paintLb(); lb.querySelector("[data-lb=close]").focus(); }
   function closeLb() { lb.hidden = true; document.body.style.overflow = ""; if (lbBack && lbBack.focus) lbBack.focus(); }
   function paintLb() {
+    resetLbTransform();
     const it = lbList[lbI], s = SRC[it.src] || {};
     const img = $("#al-lbimg"); img.src = DOCS + it.img + ".webp"; img.alt = shortCap(it.cap);
     $("#al-lbwhen").textContent = it.when; $("#al-lbcap").textContent = it.cap;
-    $("#al-lbppl").innerHTML = it.ppl.filter((id) => P[id]).map((id) => `<a class="al-chip" href="../tree/#${id}" title="Open ${esc(nm(P[id]))} in the family tree">${face(id)}${esc(nm(P[id]))}</a>`).join("") + (it.who ? `<span class="al-chip plain">Know who this is? Tell Joseph.</span>` : "");
+    $("#al-lbppl").innerHTML = it.ppl.filter((id) => P[id]).map((id) => `<a class="al-chip" href="../tree/#${id}" title="Open ${esc(nm(P[id]))} in the family tree">${face(id)}${esc(nm(P[id]))}</a>`).join("") + (it.who ? `<span class="al-chip plain">Mystery picture — recognize someone?</span>` : "");
+    const saved = readNotes()[it.id] || {};
+    const noteBox = $("#al-lbnote");
+    if (noteBox) {
+      noteBox.innerHTML = `<details class="al-note-det"${it.who || saved.who || saved.memory ? " open" : ""}>
+        <summary>${saved.who || saved.memory ? "✓ Family identification / memory saved" : (it.who ? "+ Identify who is in this picture" : "+ Add a family memory or story")}</summary>
+        <form class="al-note-form" id="al-note-form">
+          <input type="text" name="who" maxlength="100" value="${esc(saved.who || "")}" placeholder="Who is pictured? (e.g. Aunt Betty & Uncle Tom, told by Mom)">
+          <textarea name="memory" rows="2" maxlength="400" placeholder="Add a date, place, or memory told at the table…">${esc(saved.memory || "")}</textarea>
+          <div class="al-note-btns"><button type="submit" class="al-btn primary small">Save to browser</button><span class="al-note-msg" id="al-note-msg"></span></div>
+        </form>
+      </details>`;
+      const form = noteBox.querySelector("#al-note-form");
+      form.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        saveNote(it.id, { who: form.who.value.trim(), memory: form.memory.value.trim() });
+        noteBox.querySelector("#al-note-msg").textContent = "Saved locally ✓";
+        render();
+        $("#al-who").innerHTML = who.map(card).join("");
+      });
+    }
     $("#al-lbsrc").innerHTML = `${esc(s.short || "")} · ${lbI + 1} of ${lbList.length} · <a href="${drive(it.drive)}" target="_blank" rel="noopener">The original in Drive</a>`;
     const nx = lbList[(lbI + 1) % lbList.length]; if (nx) { const pre = new Image(); pre.src = DOCS + nx.img + ".webp"; }
   }
   const step = (d) => { lbI = (lbI + d + lbList.length) % lbList.length; paintLb(); };
-  lb.addEventListener("click", (e) => { const b = e.target.closest("[data-lb]"); if (b) { if (b.dataset.lb === "close") closeLb(); else step(b.dataset.lb === "next" ? 1 : -1); } else if (e.target === lb || e.target.classList.contains("al-lbimg")) closeLb(); });
+  lb.addEventListener("click", (e) => {
+    const lbt = e.target.closest("[data-lbt]");
+    if (lbt) {
+      const act = lbt.dataset.lbt;
+      if (act === "restore") { lbState.restore = !lbState.restore; lbt.classList.toggle("on", lbState.restore); }
+      else if (act === "silver") { lbState.silver = !lbState.silver; lbt.classList.toggle("on", lbState.silver); }
+      else {
+        lbState.s = act === "z4" ? 4 : act === "z2" ? 2.4 : 1;
+        if (lbState.s === 1) { lbState.x = 0; lbState.y = 0; }
+        document.querySelectorAll('#al-lbtools [data-lbt^="z"]').forEach((x) => x.classList.toggle("on", x === lbt));
+      }
+      applyLbTransform();
+      return;
+    }
+    const b = e.target.closest("[data-lb]");
+    if (b) { if (b.dataset.lb === "close") closeLb(); else step(b.dataset.lb === "next" ? 1 : -1); }
+    else if (e.target === lb || (e.target.classList.contains("al-lbimg") && lbState.s <= 1.02)) closeLb();
+  });
+  (() => {
+    const wrap = lb.querySelector(".al-lbimg"), img = $("#al-lbimg");
+    let drag = null;
+    wrap.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      lbState.s = Math.max(1, Math.min(5, lbState.s * Math.exp(-e.deltaY * 0.0018)));
+      if (lbState.s <= 1.02) { lbState.s = 1; lbState.x = 0; lbState.y = 0; }
+      applyLbTransform();
+    }, { passive: false });
+    img.addEventListener("pointerdown", (e) => {
+      if (lbState.s <= 1.02) return;
+      try { img.setPointerCapture(e.pointerId); } catch (_) {}
+      drag = { x: e.clientX - lbState.x, y: e.clientY - lbState.y };
+    });
+    img.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      lbState.x = e.clientX - drag.x; lbState.y = e.clientY - drag.y;
+      applyLbTransform();
+    });
+    img.addEventListener("pointerup", () => { drag = null; });
+    img.addEventListener("dblclick", () => { lbState.s = lbState.s > 1.2 ? 1 : 2.5; lbState.x = 0; lbState.y = 0; applyLbTransform(); });
+  })();
   let tx = null; lb.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener("touchend", (e) => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); tx = null; });
+  lb.addEventListener("touchend", (e) => { if (tx == null || lbState.s > 1.1) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); tx = null; });
 
   /* ---------- the show ---------- */
   const show = $("#al-show"), stage = $("#al-sstage"), scard = $("#al-scard");
@@ -103,13 +245,54 @@
   if (who.length) reel.push({ card: true, kick: "Before you go", title: "Who is this?", text: `${who.length} pictures are still waiting for a name. If you know one, say so: it goes into Kin with you as the source.` });
   let si = 0, playing = true, timer = null, t0 = 0, dur = 0, raf = 0, wakeT = null;
   const PHOTO = 8000, CARD = 6500;
-  function openShow(at) {
+  /* Procedural Documentary Felt-Piano & Warm Strings Score for TV Show */
+  let showAc = null, showScoreTimer = 0, showChordIdx = 0, musicOn = false;
+  const SHOW_VOICES = [
+    [146.83, 220.00, 293.66, 369.99, 440.00], // Dmaj7
+    [110.00, 164.81, 220.00, 277.18, 329.63], // A
+    [123.47, 185.00, 246.94, 293.66, 369.99], // Bm7
+    [98.00,  196.00, 246.94, 293.66, 392.00], // Gmaj7
+  ];
+  function strikeShowChord() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!showAc) showAc = new AC();
+    if (showAc.state === "suspended") showAc.resume().catch(() => {});
+    const ch = SHOW_VOICES[showChordIdx % SHOW_VOICES.length]; showChordIdx++;
+    const now = showAc.currentTime + 0.04;
+    ch.forEach((f, idx) => {
+      const o = showAc.createOscillator(), g = showAc.createGain(), lp = showAc.createBiquadFilter();
+      o.type = idx < 2 ? "triangle" : "sine";
+      o.frequency.value = f;
+      lp.type = "lowpass"; lp.frequency.value = idx === 0 ? 480 : 1080;
+      const st = now + idx * 0.18;
+      g.gain.setValueAtTime(0.0001, st);
+      g.gain.linearRampToValueAtTime(idx === 0 ? 0.036 : 0.018, st + 0.45);
+      g.gain.exponentialRampToValueAtTime(0.0001, st + 5.0);
+      o.connect(lp); lp.connect(g); g.connect(showAc.destination);
+      o.start(st); o.stop(st + 5.1);
+    });
+  }
+  function setShowMusic(next) {
+    musicOn = typeof next === "boolean" ? next : !musicOn;
+    clearInterval(showScoreTimer); showScoreTimer = 0;
+    const mb = $("#al-smusic");
+    if (mb) { mb.classList.toggle("on", musicOn); mb.setAttribute("aria-pressed", String(musicOn)); }
+    if (musicOn && !show.hidden) {
+      strikeShowChord();
+      showScoreTimer = setInterval(() => { if (!document.hidden && playing && !show.hidden) strikeShowChord(); }, 4800);
+    }
+  }
+
+  function openShow(at, withMusic) {
     show.hidden = false; document.body.style.overflow = "hidden"; si = at || 0; playing = true; setPause();
+    if (withMusic) setShowMusic(true); else if (musicOn) setShowMusic(true);
     const fs = show.requestFullscreen || show.webkitRequestFullscreen; if (fs) { try { const r = fs.call(show); if (r && r.catch) r.catch(() => {}); } catch (_) { /* full screen is a nicety */ } }
     wake(); paintShow();
   }
   function closeShow() {
-    clearTimeout(timer); cancelAnimationFrame(raf); show.hidden = true; stage.innerHTML = ""; document.body.style.overflow = "";
+    clearTimeout(timer); cancelAnimationFrame(raf); clearInterval(showScoreTimer); showScoreTimer = 0;
+    show.hidden = true; stage.innerHTML = ""; document.body.style.overflow = "";
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     if (location.hash === "#show") history.replaceState(null, "", location.pathname + location.search);
   }
@@ -134,6 +317,10 @@
       $("#al-sch").textContent = (CH[r.ch] || {}).title || "";
       $("#al-swhen").textContent = r.when;
       $("#al-scap").textContent = r.who ? r.cap + " Who is this?" : r.cap;
+      const sppl = $("#al-sppl");
+      if (sppl) {
+        sppl.innerHTML = (r.ppl || []).filter((id) => P[id]).slice(0, 4).map((id) => `<span class="al-sppill">${face(id)}${esc(nm(P[id]))}</span>`).join("");
+      }
       dur = PHOTO;
       const nx = reel.slice(si + 1).find((x) => !x.card); if (nx) { const pre = new Image(); pre.src = DOCS + nx.img + ".webp"; }
     }
@@ -153,18 +340,33 @@
   show.addEventListener("pointermove", wake);
   show.addEventListener("click", (e) => {
     const b = e.target.closest("[data-s]");
-    if (b) { const a = b.dataset.s; if (a === "close") closeShow(); else if (a === "pause") toggle(); else sstep(a === "next" ? 1 : -1); return; }
+    if (b) {
+      const a = b.dataset.s;
+      if (a === "close") closeShow();
+      else if (a === "pause") toggle();
+      else if (a === "music") setShowMusic();
+      else sstep(a === "next" ? 1 : -1);
+      return;
+    }
     if (!show.classList.contains("awake")) { wake(); return; }
     sstep(e.clientX < innerWidth * 0.3 ? -1 : 1);
   });
-  $("#al-play").addEventListener("click", () => openShow(0));
+  $("#al-play").addEventListener("click", () => openShow(0, false));
+  const pmBtn = $("#al-play-music");
+  if (pmBtn) pmBtn.addEventListener("click", () => openShow(0, true));
 
   document.addEventListener("keydown", (e) => {
     if (!show.hidden) {
       if (e.key === "Escape") closeShow(); else if (e.key === "ArrowRight") sstep(1); else if (e.key === "ArrowLeft") sstep(-1); else if (e.key === " " || e.key === "k") { e.preventDefault(); toggle(); }
       return;
     }
-    if (!lb.hidden) { if (e.key === "Escape") closeLb(); else if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); }
+    if (!lb.hidden) {
+      if (e.key === "Escape") closeLb();
+      else if (!e.target.closest("input, textarea")) {
+        if (e.key === "ArrowRight") step(1);
+        else if (e.key === "ArrowLeft") step(-1);
+      }
+    }
   });
   document.addEventListener("visibilitychange", () => { if (document.hidden && !show.hidden && playing) { playing = false; setPause(); clearTimeout(timer); cancelAnimationFrame(raf); } });
 

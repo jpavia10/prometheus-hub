@@ -121,7 +121,7 @@ body[data-mode="records"] .tv-cap, body[data-mode="research"] .tv-cap { display:
   .tv-sheet.on, .tv-sheet.on.full { transform: translateX(0); }
   .tv-grip { display: none; }
   .tv-sheet-in { padding-top: 22px; padding-bottom: 40px; }
-  body.has-sheet .tv-time, body.has-sheet .tv-cap { right: 452px; }
+  body.has-sheet .tv-time, body.has-sheet .tv-cap, body.has-sheet .tv-top, body.has-sheet .tv-stats, body.has-sheet .tv-flights { right: 452px; }
 }
 .tv-dh { display: flex; gap: 14px; align-items: center; position: relative; padding-right: 40px; }
 .tv-dh .tv-x { position: absolute; right: 0; top: 0; }
