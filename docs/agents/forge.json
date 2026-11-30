@@ -1,8 +1,8 @@
 {
- "built": "2026-11-30T00:00:49Z",
- "checked": "2026-11-30T04:49:01Z",
+ "built": "2026-11-30T11:29:08Z",
+ "checked": "2026-11-30T11:29:08Z",
  "version": 2,
- "today": "2026-11-29",
+ "today": "2026-11-30",
  "sources": {
   "queues": {
    "read": 28,
@@ -25,7 +25,7 @@
  "totals": {
   "todo": 76,
   "late": 2,
-  "due7": 28,
+  "due7": 30,
   "delivered": 0,
   "queued": 9,
   "withdrawn": 183
@@ -34,10 +34,10 @@
   "Gemini": {
    "todo": 57,
    "late": 0,
-   "due7": 18,
+   "due7": 19,
    "delivered": 0,
    "queued": 2,
-   "done7": 158,
+   "done7": 115,
    "withdrawn": 69,
    "items": 903,
    "floor": 50,
@@ -98,7 +98,7 @@
   "Muse": {
    "todo": 10,
    "late": 0,
-   "due7": 8,
+   "due7": 9,
    "delivered": 0,
    "queued": 5,
    "done7": 4,
