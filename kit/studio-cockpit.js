@@ -701,5 +701,17 @@
     kairos: buildKairos
   };
   var node = builders[pillar] && builders[pillar]();
-  if (node) app.insertBefore(node, app.firstChild);
+  if (node) {
+    if (pillar === "piano") {
+      node.classList.remove("glass");
+      var allGlass = app.querySelectorAll("section.grid > .glass");
+      var targetGlass = allGlass[0] || null;
+      /* Find whichever panel is currently shown on load (sessionStorage active tab, default 0) */
+      for (var gi = 0; gi < allGlass.length; gi++) { if (!allGlass[gi].classList.contains("pk-off")) { targetGlass = allGlass[gi]; break; } }
+      if (targetGlass) targetGlass.insertBefore(node, targetGlass.children[1] || null);
+      else app.insertBefore(node, app.firstChild);
+    } else {
+      app.insertBefore(node, app.firstChild);
+    }
+  }
 })();
