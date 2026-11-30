@@ -634,7 +634,32 @@
     /* 2026-11-23 (owner chose "living painted header"): these pillars run their painting live (kit/world.js); arriving from the
        menu's dive (sessionStorage pk:dive) it starts pushed in and settles back. The rest keep the still backdrop below. */
     var LIVING = { kairos: 1, garage: 1, odyssey: 1, hearth: 1, apollo: 1, money: 1, selling: 1, records: 1, icarus: 1, hermes: 1, piano: 1,
-      bastion: 1, privacy: 1, argus: 1, games: 1, forge: 1, foundry: 1, observatory: 1, kin: 1, presence: 1, aether: 1, polis: 1, mythos: 1, continuity: 1, atlas: 1, aegis: 1 };
+      bastion: 1, privacy: 1, argus: 1, games: 1, forge: 1, foundry: 1, observatory: 1, kin: 1, presence: 1, aether: 1, polis: 1, mythos: 1, continuity: 1, atlas: 1, aegis: 1, quartermaster: 1 };
+    /* Full-bleed Living World Room Peek ("✦ World") in the pillar top bar (every living pillar except sylade/presence per Charter §16) */
+    if (LIVING[slug] && slug !== "presence" && !document.documentElement.classList.contains("is-embed")) {
+      var barEl = shell.querySelector(".bar");
+      if (barEl && !barEl.querySelector(".pk-world-btn")) {
+        var wBtn = el("button", "pk-world-btn", "✦ World");
+        wBtn.type = "button";
+        wBtn.setAttribute("aria-pressed", "false");
+        wBtn.title = "Step inside this pillar's living painted world (Alt+W)";
+        var togglePeek = function (force) {
+          var next = typeof force === "boolean" ? force : !body.classList.contains("pk-world-peek");
+          body.classList.toggle("pk-world-peek", next);
+          wBtn.setAttribute("aria-pressed", String(next));
+          wBtn.textContent = next ? "✕ Exit World" : "✦ World";
+          if (window.PKAudio && window.PKAudio.chime) window.PKAudio.chime();
+          window.dispatchEvent(new Event("scroll"));
+        };
+        wBtn.addEventListener("click", function () { togglePeek(); });
+        document.addEventListener("keydown", function (ke) {
+          if (ke.key === "Escape" && body.classList.contains("pk-world-peek")) { togglePeek(false); }
+          else if (ke.altKey && ke.key.toLowerCase() === "w") { ke.preventDefault(); togglePeek(); }
+        });
+        var backLink = barEl.querySelector("a.back");
+        if (backLink) barEl.insertBefore(wBtn, backLink); else barEl.appendChild(wBtn);
+      }
+    }
     /* not Athenaeum: it draws its own sky over the whole page */
     if (LIVING[slug] && !document.documentElement.classList.contains("is-embed")) {
       body.classList.add("will-live");                  /* the band's room from the first paint (prometheus.css), not when the painting lands */
@@ -699,6 +724,7 @@
     { name: "Continuity · Sovereign Vault", sub: "AES-256-GCM encrypted emergency continuity box", href: "../continuity/", k: "crypto encrypt vault emergency" },
     { name: "Atlas · Work & Pay", sub: "Paydays, pay stubs, time off & work dates", href: "../atlas/", k: "work pay payday paycheck stub salary pto vacation" },
     { name: "Aegis · Insurance & Cover", sub: "Policies, premiums, renewals, claims & warranties", href: "../aegis/", k: "insurance policy premium deductible claim warranty cover" },
+    { name: "Quartermaster · Supply & Runs", sub: "Household consumables runway, valley shopping runs & packs", href: "../quartermaster/", k: "quartermaster supply pantry water filter propane run pack" },
     { name: "Privacy · CA DROP", sub: "Data broker opt-out & digital footprint audit", href: "../privacy/", k: "privacy delete broker security" },
     { name: "Odyssey · Trips & Away", sub: "Pack lists, itineraries & Away mode", href: "../odyssey/", k: "travel trips away mode" },
     { name: "Ludus Arcade", sub: "Focus warmups & reflex challenges", href: "../games/", k: "games reflex play" },

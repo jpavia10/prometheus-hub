@@ -10,10 +10,11 @@ import { PILLARS } from "../pillars.js";
 import { pillarStats, titan } from "../core/legacy.js";
 import { clock, today, fmtTime } from "../core/dates.js";
 import { tick, blip, buzz } from "../core/fx.js";
-import { PILLAR_DOMAINS, domainOf, peersFor, badgeFor, factsFor, brief } from "./orrery.js";
+import { PILLAR_DOMAINS, SYNAPSES, domainOf, peersFor, badgeFor, factsFor, brief } from "./orrery.js";
 import * as wx from "../core/weather.js";
 import { seasonOf, lateOf } from "../core/season.js";
 import { selectTownPlate, skyPresetForPlate, getSavedPlatePin, effectivePlateMix, createPlateSlot } from "../core/town-plates.js";
+import { CONTEXT_MODES, getSavedContextMode, resolveContextMode } from "../core/intel.js";
 
 const still = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ART = (f) => new URL(`../../art/realm/${f}`, import.meta.url).href;
@@ -102,10 +103,39 @@ export function realm(ctx) {
   const list = PILLARS.filter((p) => !p.paused); const n = list.length;
   const places = list.map((p) => ({ p, dom: domainOf(p.id), x: 0.5, y: 0.5, sx: -999, sy: -999, on: false }));
 
-  /* the DOM: canvas, the labels (real links), the spire's command button, the ticker and one card */
+  /* the DOM: canvas, foreground FX/synapse canvas, the labels (real links), the spire's command button, the ticker and one card */
   const cv = h("canvas.rl-gl", { "aria-hidden": "true" });
+  const fxCv = h("canvas.rl-fx", { "aria-hidden": "true" });
+  const fxCtx = fxCv.getContext("2d");
   const now0 = clock.now();
-  let energy = 0;
+  let energy = 0, hoverIdx = -1, domainFilter = "all", manualPh = null, tourTimer = 0, tourOn = false;
+  let contextSet = new Set();
+  const manCache = {};
+  const loadMan = (p) => (!p || p.ext) ? Promise.resolve(null) : (manCache[p.id] || (manCache[p.id] = fetch(p.route + "pillar.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+  function syncContextSpotlight() {
+    const saved = getSavedContextMode();
+    if (saved === "auto") { contextSet = new Set(); }
+    else {
+      const res = resolveContextMode({ savedMode: saved, weather: ctx.weather(), todayIso: t0d });
+      const m = CONTEXT_MODES.find((x) => x.id === res.active);
+      contextSet = new Set((m && m.focusPillars) || []);
+    }
+    applySpotlights();
+  }
+  function isSpotlit(pl) {
+    if (domainFilter !== "all") return pl.dom === domainFilter;
+    if (contextSet.size > 0) return contextSet.has(pl.p.id);
+    return true;
+  }
+  function applySpotlights() {
+    const filtering = domainFilter !== "all" || contextSet.size > 0;
+    places.forEach((pl) => {
+      if (!pl.label) return;
+      const match = isSpotlit(pl);
+      pl.label.classList.toggle("spot", filtering && match);
+      pl.label.classList.toggle("dim", filtering && !match);
+    });
+  }
   const core = h("button.rl-core", { type: "button", "aria-label": "Command: search or add", onclick: () => { energy = 1; blip(); ctx.openSearch(); } },
     h("b.num", fmtTime(`${now0.getHours()}:${String(now0.getMinutes()).padStart(2, "0")}`).replace(/ ?[AP]M/i, "")), h("span", "Command"));
   let held = false, holdTimer = null, sel = -1;
@@ -113,22 +143,25 @@ export function realm(ctx) {
     const badge = h("i.rl-badge", { hidden: true });
     const a = h("a.rl-pl", { href: pl.p.route, dataset: { pillar: pl.p.id, domain: pl.dom }, style: { "--h": pl.p.hue }, "aria-label": `${pl.p.name}: ${pl.p.what}`, draggable: "false",
       oncontextmenu: (e) => e.preventDefault(),
+      onpointerenter: () => { hoverIdx = i; wake(); },
+      onpointerleave: () => { clearTimeout(holdTimer); if (hoverIdx === i) { hoverIdx = -1; wake(); } },
       onpointerdown: () => { held = false; clearTimeout(holdTimer); holdTimer = setTimeout(() => { held = true; buzz(18); brief(pl.p, stats, tn, () => enter(i)); }, 480); },
-      onpointerup: () => clearTimeout(holdTimer), onpointerleave: () => clearTimeout(holdTimer), onpointercancel: () => clearTimeout(holdTimer),
-      onclick: (e) => { e.preventDefault(); clearTimeout(holdTimer); if (held) return; choose(i); } },
+      onpointerup: () => clearTimeout(holdTimer), onpointercancel: () => { clearTimeout(holdTimer); if (hoverIdx === i) hoverIdx = -1; },
+      onclick: (e) => { e.preventDefault(); clearTimeout(holdTimer); if (held) return; stopTour(); choose(i); } },
       h("i.rl-dot"), h("span.rl-name", pl.p.short || pl.p.name.split(" · ")[0]), badge);
     pl.badge = badge; pl.label = a; return a; });
   const labelBox = h("nav.rl-labels", { "aria-label": "Pillars" }, ...labels);
+  syncContextSpotlight();
   /* places off the screen: a marker on each side says how many and the nearest, a tap brings them in (owner: "odyssey is cut off") */
-  const edgeL = h("button.rl-edge.l", { type: "button", hidden: true, onclick: () => panBy(-1) }), edgeR = h("button.rl-edge.r", { type: "button", hidden: true, onclick: () => panBy(1) });
+  const edgeL = h("button.rl-edge.l", { type: "button", hidden: true, onclick: () => { stopTour(); panBy(-1); } }), edgeR = h("button.rl-edge.r", { type: "button", hidden: true, onclick: () => { stopTour(); panBy(1); } });
   /* the opening: the town rises out of the dark with the hour and the weather (once a session) */
   const intro = h("div.rl-intro", { "aria-hidden": "true" });
-  const kick = h("p.rl-kick"), title = h("h2.rl-title"), sub = h("p.rl-sub"), fact = h("p.rl-fact"), syn = h("div.rl-syn");
-  const prevB = h("button.rl-arrow", { type: "button", "aria-label": "Previous pillar", onclick: () => step(-1) }, icon("left", 18));
-  const nextB = h("button.rl-arrow", { type: "button", "aria-label": "Next pillar", onclick: () => step(1) }, icon("right", 18));
-  const enterB = h("button.rl-enter", { type: "button", onclick: () => (sel >= 0 ? enter(sel) : choose(nearestToCentre())) }, h("span", "Enter"), icon("right", 16));
-  const card = h("div.rl-card", { "aria-live": "polite" }, kick, h("div.rl-card-top", title, h("div.rl-nav", prevB, enterB, nextB)), sub, h("div.rl-card-foot", fact, syn));
-  const stage = h("div.rl-stage", cv, labelBox, core, edgeL, edgeR, card, intro);
+  const kick = h("p.rl-kick"), title = h("h2.rl-title"), sub = h("p.rl-sub"), fact = h("p.rl-fact"), syn = h("div.rl-syn"), cmdsBox = h("div.rl-cmds");
+  const prevB = h("button.rl-arrow", { type: "button", "aria-label": "Previous pillar", onclick: () => { stopTour(); step(-1); } }, icon("left", 18));
+  const nextB = h("button.rl-arrow", { type: "button", "aria-label": "Next pillar", onclick: () => { stopTour(); step(1); } }, icon("right", 18));
+  const enterB = h("button.rl-enter", { type: "button", onclick: () => { stopTour(); (sel >= 0 ? enter(sel) : choose(nearestToCentre())); } }, h("span", "Enter"), icon("right", 16));
+  const card = h("div.rl-card", { "aria-live": "polite" }, kick, h("div.rl-card-top", title, h("div.rl-nav", prevB, enterB, nextB)), sub, cmdsBox, h("div.rl-card-foot", fact, syn));
+  const stage = h("div.rl-stage", cv, fxCv, labelBox, core, edgeL, edgeR, card, intro);
   const el = h("section.realm", { "aria-label": "The pillars as places in one realm" }, stage);
 
   function paintCard() {
@@ -139,13 +172,26 @@ export function realm(ctx) {
       kick.textContent = `Prometheus · ${n} places`; title.textContent = "The realm";
       sub.textContent = due.length ? `Next: ${due[0].nx.title}` : "Drag to look around, pinch to come closer, tap a place to go there.";
       fact.textContent = due.length ? "" : "The pearl spire is the command: search or add.";
+      cmdsBox.replaceChildren();
       syn.replaceChildren(...due.map((x) => h("button.rl-chip", { type: "button", style: { "--h": x.q.p.hue }, onclick: () => choose(x.i) }, (x.q.p.short || x.q.p.name.split(" · ")[0]) + " · " + (badgeFor(x.q.p, stats, t0d, tn) || ""))));
       enterB.querySelector("span").textContent = "Go"; card.style.removeProperty("--h"); card.classList.remove("on"); card.classList.add("rest"); return;
     }
     const f = factsFor(pl.p, stats, tn);
-    kick.textContent = LABEL[pl.dom] || "Prometheus"; title.textContent = pl.p.name.split(" · ")[0]; sub.textContent = pl.p.what;
-    fact.textContent = f[0] || (pl.p.ext ? "Lives on its own site; its data stays there." : "Nothing entered on this device yet.");
-    syn.replaceChildren(...peersFor(pl.p.id).slice(0, 3).map((q) => h("button.rl-chip", { type: "button", style: { "--h": q.hue }, onclick: () => choose(list.indexOf(q)) }, q.short || q.name.split(" · ")[0])));
+    kick.textContent = (tourOn ? "Flyover Tour · " : "") + (LABEL[pl.dom] || "Prometheus"); title.textContent = pl.p.name.split(" · ")[0]; sub.textContent = pl.p.what;
+    fact.textContent = f[0] || (pl.p.ext ? "Lives on its own site; its data stays there." : "Ready on this device.");
+    cmdsBox.replaceChildren();
+    loadMan(pl.p).then((m) => {
+      if (places[sel] !== pl || !m || !Array.isArray(m.commands) || !m.commands.length) return;
+      cmdsBox.replaceChildren(...m.commands.slice(0, 3).map((c) => h("button.rl-cmd-chip", {
+        type: "button",
+        onclick: () => {
+          stopTour();
+          try { if (c.label) sessionStorage.setItem("prometheus.handoff", JSON.stringify({ pillar: pl.p.id, text: "", cmd: c.id || c.label })); } catch (_) {}
+          enter(sel);
+        },
+      }, "↗ " + (c.label || c.id))));
+    });
+    syn.replaceChildren(...peersFor(pl.p.id).slice(0, 3).map((q) => h("button.rl-chip", { type: "button", style: { "--h": q.hue }, onclick: () => { stopTour(); choose(list.indexOf(q)); } }, q.short || q.name.split(" · ")[0])));
     enterB.querySelector("span").textContent = pl.p.ext ? "Open" : "Enter"; card.style.setProperty("--h", pl.p.hue); card.classList.add("on"); card.classList.remove("rest");
   }
   function badges() { places.forEach((pl) => { const v = badgeFor(pl.p, stats, t0d, tn); pl.badge.hidden = !v; pl.badge.textContent = v || ""; pl.lw = 0; }); }
@@ -246,6 +292,7 @@ export function realm(ctx) {
     const w = ctx.weather(), k = wx.skyOf(w), code = w && w.now ? w.now.code : null;
     const pin = activePin(), preset = pin !== "auto" ? skyPresetForPlate(pin) : null;
     Object.assign(SKT, { ph: SKYQ != null ? SKYQ : wx.phaseOf(w), cloud: k.cloud, rain: k.rain, snow: k.snow, storm: k.storm, fog: code === 45 || code === 48 ? 0.8 : 0, wind: k.wind }, preset || {}, WXQ ? WXP[WXQ] || {} : {});
+    if (manualPh != null && SKYQ == null) SKT.ph = manualPh;
   }
   function readPlate() {
     pltSel = selectTownPlate(SKT, activePin());
@@ -269,8 +316,31 @@ export function realm(ctx) {
   }
   readSky(); Object.assign(SK, SKT); const skyTimer = setInterval(() => { readSky(); readSeason(); readPlate(); wake(); }, 2e4);
   ready.then(() => { if (!dead) { readSeason(); readPlate(); } });
-  const dprMax = Math.min(2, devicePixelRatio || 1); let dpr = dprMax;
-  function size() { const w = stage.clientWidth, hh = stage.clientHeight; if (!w || !hh) return; cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr); if (gl) gl.viewport(0, 0, cv.width, cv.height); places.forEach((pl) => { pl.lw = 0; }); clampV(); }
+  const dprMax = Math.min(2, devicePixelRatio || 1); let dpr = dprMax, fxDpr = Math.min(1.5, devicePixelRatio || 1);
+  const motes = Array.from({ length: 30 }, (_, i) => ({ x: ((i * 0.618034) % 1), y: 0.42 + ((i * 0.3719) % 0.48), z: 0.5 + (i % 4) * 0.35, s: 1.1 + (i % 3) * 0.7, ph: i * 1.3, hue: i % 3 === 0 ? 196 : i % 3 === 1 ? 262 : 168 }));
+  let meteor = null;
+  const byIdIdx = Object.fromEntries(places.map((pl, i) => [pl.p.id, i]));
+  function stopTour() {
+    if (!tourOn) return;
+    tourOn = false; clearInterval(tourTimer); tourTimer = 0;
+    if (el.ontourchange) try { el.ontourchange(false); } catch (_) {}
+    paintCard();
+  }
+  function startTour() {
+    if (tourOn) return;
+    tourOn = true;
+    const pool = () => places.map((pl, i) => (isSpotlit(pl) ? i : -1)).filter((i) => i >= 0);
+    const nextStop = () => {
+      const p = pool(); if (!p.length) return;
+      const curPos = p.indexOf(sel);
+      choose(p[(curPos + 1) % p.length]);
+    };
+    nextStop();
+    tourTimer = setInterval(() => { if (!document.hidden && tourOn) nextStop(); }, 4400);
+    if (el.ontourchange) try { el.ontourchange(true); } catch (_) {}
+    paintCard();
+  }
+  function size() { const w = stage.clientWidth, hh = stage.clientHeight; if (!w || !hh) return; cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr); fxCv.width = Math.round(w * fxDpr); fxCv.height = Math.round(hh * fxDpr); if (gl) gl.viewport(0, 0, cv.width, cv.height); places.forEach((pl) => { pl.lw = 0; }); clampV(); }
   const PCA = new Float32Array(MAXP * 3);
   places.forEach((pl, i) => { const c = hueRgb(pl.p.hue); PCA.set(c, i * 3); });
   let raf = 0, dead = false, seen = true, last = 0, slow = 0, par = [0, 0], ptx = 0, pty = 0, drift = 1;
@@ -301,6 +371,103 @@ export function realm(ctx) {
       gl.uniform2f(U.SEAS, seaAmt, seaKind === "winter" ? 1 : 0); gl.uniform1f(U.LATE, late); gl.uniform1f(U.PLTM, pltMix);
       gl.uniform1f(U.PH, SK.ph); gl.uniform4f(U.SKY, SK.cloud, calm ? 0 : SK.rain, calm ? 0 : SK.snow, SK.storm); gl.uniform1f(U.FOG, SK.fog); gl.uniform1f(U.WND, SK.wind); gl.uniform1f(U.FLASH, calm ? 0 : SK.flash);
       gl.uniform1f(U.SEL, sel); gl.uniform1f(U.DIVE, V.dive); gl.uniform1f(U.HAS, has); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    /* Foreground living layer: luminous synapse constellation arcs, holographic selection reticle, valley lantern motes & night meteors */
+    if (fxCtx && w > 0 && hh > 0) {
+      fxCtx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
+      fxCtx.clearRect(0, 0, w, hh);
+      if (V.dive < 0.25) {
+        const focusI = hoverIdx >= 0 ? hoverIdx : sel;
+        /* Domain / context constellation web when filtered at rest */
+        if (focusI < 0 && (domainFilter !== "all" || contextSet.size > 0)) {
+          fxCtx.save();
+          fxCtx.lineWidth = 1.1;
+          for (const [aId, bId, rgb] of SYNAPSES) {
+            const ia = byIdIdx[aId], ib = byIdIdx[bId];
+            if (ia == null || ib == null) continue;
+            const pa = places[ia], pb = places[ib];
+            if (!isSpotlit(pa) || !isSpotlit(pb)) continue;
+            const mx = (pa.sx + pb.sx) * 0.5, my = Math.min(pa.sy, pb.sy) - Math.min(64, Math.hypot(pa.sx - pb.sx, pa.sy - pb.sy) * 0.18);
+            fxCtx.strokeStyle = `rgba(${rgb}, 0.28)`;
+            fxCtx.beginPath(); fxCtx.moveTo(pa.sx, pa.sy); fxCtx.quadraticCurveTo(mx, my, pb.sx, pb.sy); fxCtx.stroke();
+          }
+          fxCtx.restore();
+        }
+        /* Active synapse arcs + traveling light pulses from hovered or selected building */
+        if (focusI >= 0 && places[focusI]) {
+          const src = places[focusI];
+          fxCtx.save();
+          let arcIdx = 0;
+          for (const [aId, bId, rgb] of SYNAPSES) {
+            const peerId = aId === src.p.id ? bId : bId === src.p.id ? aId : null;
+            if (!peerId || byIdIdx[peerId] == null) continue;
+            const dst = places[byIdIdx[peerId]];
+            const dist = Math.hypot(dst.sx - src.sx, dst.sy - src.sy);
+            const mx = (src.sx + dst.sx) * 0.5, my = Math.min(src.sy, dst.sy) - Math.min(105, Math.max(28, dist * 0.24));
+            const grad = fxCtx.createLinearGradient(src.sx, src.sy, dst.sx, dst.sy);
+            grad.addColorStop(0, `hsla(${src.p.hue}, 95%, 74%, 0.78)`);
+            grad.addColorStop(0.5, `rgba(${rgb}, 0.55)`);
+            grad.addColorStop(1, `hsla(${dst.p.hue}, 95%, 72%, 0.68)`);
+            fxCtx.strokeStyle = grad;
+            fxCtx.lineWidth = 1.65;
+            fxCtx.beginPath(); fxCtx.moveTo(src.sx, src.sy); fxCtx.quadraticCurveTo(mx, my, dst.sx, dst.sy); fxCtx.stroke();
+            if (!calm) {
+              const u = (t * 0.42 + arcIdx * 0.37) % 1, inv = 1 - u;
+              const px = inv * inv * src.sx + 2 * inv * u * mx + u * u * dst.sx;
+              const py = inv * inv * src.sy + 2 * inv * u * my + u * u * dst.sy;
+              fxCtx.fillStyle = "#f4f8ff";
+              fxCtx.shadowColor = `hsl(${src.p.hue} 95% 70%)`; fxCtx.shadowBlur = 10;
+              fxCtx.beginPath(); fxCtx.arc(px, py, 2.6, 0, Math.PI * 2); fxCtx.fill();
+              fxCtx.shadowBlur = 0;
+            }
+            arcIdx++;
+          }
+          /* Precision dual compass reticle around selected landmark */
+          const rad = 22 + 2.5 * Math.sin(calm ? 0 : t * 2.4);
+          fxCtx.strokeStyle = `hsla(${src.p.hue}, 95%, 76%, 0.62)`;
+          fxCtx.lineWidth = 1.25;
+          fxCtx.setLineDash([7, 5]);
+          fxCtx.save(); fxCtx.translate(src.sx, src.sy); fxCtx.rotate(calm ? 0 : t * 0.45);
+          fxCtx.beginPath(); fxCtx.arc(0, 0, rad, 0, Math.PI * 2); fxCtx.stroke();
+          fxCtx.setLineDash([3, 8]); fxCtx.rotate(calm ? 0 : -t * 0.9);
+          fxCtx.strokeStyle = "rgba(244, 247, 251, 0.42)";
+          fxCtx.beginPath(); fxCtx.arc(0, 0, rad + 7, 0, Math.PI * 2); fxCtx.stroke();
+          fxCtx.restore(); fxCtx.setLineDash([]);
+          fxCtx.restore();
+        }
+        /* Valley lantern motes at twilight/night + shooting stars on clear nights */
+        const nightK = SK.ph < 0.28 ? 1 - SK.ph / 0.28 : SK.ph > 0.70 ? Math.min(1, (SK.ph - 0.70) / 0.12) : 0.18;
+        if (!calm && nightK > 0.1) {
+          fxCtx.save();
+          fxCtx.globalCompositeOperation = "lighter";
+          for (const m of motes) {
+            m.y -= dt * 0.009 * m.z;
+            m.x = (m.x + Math.sin(t * 0.5 + m.ph) * dt * 0.004 + 1) % 1;
+            if (m.y < 0.30) m.y = 0.88;
+            const mx = (m.x - V.cx) * sc + w / 2, my = (m.y - V.cy) * scy + hh / 2;
+            if (mx < -10 || mx > w + 10 || my < TOP || my > hh - 40) continue;
+            const twk = 0.35 + 0.65 * Math.pow(Math.sin(t * 1.9 + m.ph), 2);
+            fxCtx.fillStyle = `hsla(${m.hue}, 95%, 78%, ${(nightK * twk * 0.48).toFixed(3)})`;
+            fxCtx.beginPath(); fxCtx.arc(mx, my, m.s * Math.min(1.6, V.z * 0.85), 0, Math.PI * 2); fxCtx.fill();
+          }
+          if (nightK > 0.65 && SK.cloud < 0.45) {
+            if (!meteor && Math.random() < dt * 0.14) {
+              meteor = { x: (0.15 + Math.random() * 0.7) * w, y: TOP + Math.random() * (hh * 0.22), vx: 260 + Math.random() * 140, vy: 95 + Math.random() * 60, life: 0, max: 0.65 };
+            }
+            if (meteor) {
+              meteor.life += dt; meteor.x += meteor.vx * dt; meteor.y += meteor.vy * dt;
+              const a = Math.sin(Math.min(1, meteor.life / meteor.max) * Math.PI);
+              const mg = fxCtx.createLinearGradient(meteor.x, meteor.y, meteor.x - meteor.vx * 0.14, meteor.y - meteor.vy * 0.14);
+              mg.addColorStop(0, `rgba(244, 248, 255, ${(a * 0.9).toFixed(3)})`);
+              mg.addColorStop(1, "rgba(159, 212, 230, 0)");
+              fxCtx.strokeStyle = mg; fxCtx.lineWidth = 1.6;
+              fxCtx.beginPath(); fxCtx.moveTo(meteor.x, meteor.y); fxCtx.lineTo(meteor.x - meteor.vx * 0.14, meteor.y - meteor.vy * 0.14); fxCtx.stroke();
+              if (meteor.life >= meteor.max) meteor = null;
+            }
+          }
+          fxCtx.restore();
+        }
+      }
     }
     /* the spire's button and the labels follow the view; nearer to the centre wins when two would overlap */
     core.style.transform = `translate3d(${((coreXY[0] - V.cx) * sc + w / 2).toFixed(1)}px, ${((coreXY[1] - V.cy) * scy + hh / 2).toFixed(1)}px, 0) translate(-50%, -50%)`;
@@ -333,7 +500,7 @@ export function realm(ctx) {
     const ix = V.tcx + (px - w / 2) / (IRW * base() * z0), iy = V.tcy + (py - hh / 2) / (IRH * base() * z0);
     V.tz = z1; V.tcx = ix - (px - w / 2) / (IRW * base() * z1); V.tcy = iy - (py - hh / 2) / (IRH * base() * z1); clampV(); wake(); };
   const rel = (e) => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  cv.addEventListener("pointerdown", (e) => { if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, rel(e)); if (ptrs.size === 1) { [downX, downY] = rel(e); moved = false; V.vx = V.vy = 0; } else { const [a, b] = [...ptrs.values()]; span = Math.hypot(a[0] - b[0], a[1] - b[1]); moved = true; } idleAt = performance.now(); wake(); });
+  cv.addEventListener("pointerdown", (e) => { stopTour(); if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, rel(e)); if (ptrs.size === 1) { [downX, downY] = rel(e); moved = false; V.vx = V.vy = 0; } else { const [a, b] = [...ptrs.values()]; span = Math.hypot(a[0] - b[0], a[1] - b[1]); moved = true; } idleAt = performance.now(); wake(); });
   cv.addEventListener("pointermove", (e) => {
     if (!ptrs.has(e.pointerId)) { const [x, y] = rel(e); ptx = (x / stage.clientWidth - 0.5) * 0.6; pty = (y / stage.clientHeight - 0.5) * 0.6; return; }
     const prev = ptrs.get(e.pointerId), cur = rel(e); ptrs.set(e.pointerId, cur); const now = performance.now();
@@ -367,13 +534,22 @@ export function realm(ctx) {
   function fit() { size(); }   /* 2026-11-24 (owner: "the main hub home be like a full screen town"): the town fills the screen; the header and the dock float over it */
   const onResize = () => { stage.style.height = ""; requestAnimationFrame(() => { fit(); size(); wake(); }); }; addEventListener("resize", onResize);
   const onShow = (e) => { if (e.persisted) { going = false; el.classList.remove("diving"); document.body.classList.remove("town-diving"); V.dive = 0; if (sel >= 0) focusOn(sel, 2.1); wake(); } }; addEventListener("pageshow", onShow);
+  const onCtx = () => { syncContextSpotlight(); wake(); };
+  addEventListener("deck:context", onCtx);
   el.fit = () => requestAnimationFrame(() => { fit(); requestAnimationFrame(() => { fit(); size(); wake(); }); });
   el.ready = ready;
   el.sky = () => ({ ...SK, target: { ...SKT } });
   el.season = () => ({ ...season, shown: seaKind, amt: seaAmt, late });
   el.plate = () => ({ ...pltSel, loaded: pltLoaded, mix: +pltMix.toFixed(3), activeTextures: 1 + plateSlot.activeCount() });
+  el.syncPlateNow = () => { readSky(); readPlate(); Object.assign(SK, { ph: SKT.ph }); wake(); return pltSel; };
+  el.setSolarPhase = (ph) => { manualPh = ph == null ? null : Math.max(0, Math.min(1, Number(ph))); readSky(); SK.ph = SKT.ph; readPlate(); wake(); };
+  el.triggerLightning = () => { SK.flash = 1; if (el.onflash) try { el.onflash(); } catch (_) {} wake(); };
+  el.toggleTour = () => { if (tourOn) stopTour(); else startTour(); return tourOn; };
+  el.touring = () => tourOn;
+  el.setDomain = (domId) => { domainFilter = domId || "all"; applySpotlights(); wake(); return domainFilter; };
+  el.domain = () => domainFilter;
   el.view = () => ({ cx: V.cx, cy: V.cy, hw: halfW(V.z), hh: halfH(V.z), dive: V.dive });   // where the camera is over the painting: the town's sound places itself by it
-  el.cleanup = () => { dead = true; document.body.classList.remove("town-diving"); clearInterval(skyTimer); cancelAnimationFrame(raf); if (io) io.disconnect(); document.removeEventListener("keydown", onKey); document.removeEventListener("visibilitychange", onVis); removeEventListener("resize", onResize); removeEventListener("pageshow", onShow); removeEventListener("deviceorientation", onTilt);
+  el.cleanup = () => { dead = true; stopTour(); document.body.classList.remove("town-diving"); clearInterval(skyTimer); cancelAnimationFrame(raf); if (io) io.disconnect(); document.removeEventListener("keydown", onKey); document.removeEventListener("visibilitychange", onVis); removeEventListener("resize", onResize); removeEventListener("pageshow", onShow); removeEventListener("deviceorientation", onTilt); removeEventListener("deck:context", onCtx);
     plateSlot.dispose();
     try { if (gl && !gl.isContextLost()) { const lc = gl.getExtension("WEBGL_lose_context"); if (lc) lc.loseContext(); } } catch (e) { /* already gone */ } };   // hand the GPU context back: a phone holds only a few
   /* the labels' widths are measured once; when the web font lands they change, so measure again (Gemini, run 8) */

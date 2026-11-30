@@ -116,7 +116,7 @@ function world() {
   const gl = cv.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: "low-power" });
   /* a = this world's light, b = the one it is leaving; mix runs 0 -> 1 across a flight between worlds; dive is the push into a world on Enter */
   const st = { a: [0.5, 0.6, 1], b: [0.5, 0.6, 1], px: 0, py: 0, tx: 0, ty: 0, has: 0, has2: 0, ir: [9, 16], ir2: [9, 16], mix: 1, dive: 0, diving: false,
-    on: true, dead: false, hue: 210, want: null, q: 1, slow: 0 };
+    on: true, dead: false, hue: 210, want: null, q: 1, slow: 0, shock: 0 };
   let prog = null, U = {}, cur = [], prv = [], P1 = null, P2 = null;
   const NAMES = ["R", "T", "A", "B", "P", "S", "W", "D", "L", "HAS", "IR", "W2", "D2", "L2", "HAS2", "IR2", "MIX", "DIVE", "Q"];
   if (gl) {
@@ -164,6 +164,15 @@ function world() {
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     const W = fx.width, H = fx.height; g2.clearRect(0, 0, W, H); g2.globalCompositeOperation = "lighter";
+    if (st.shock > 0.005) {
+      st.shock = Math.max(0, Math.min(1, st.shock) - Math.max(0, dt) * 1.35);
+      const progR = Math.max(1, (1 - st.shock) * Math.hypot(W, H) * 0.52);
+      g2.save();
+      g2.strokeStyle = `hsla(${st.hue}, 96%, 76%, ${(st.shock * 0.42).toFixed(3)})`;
+      g2.lineWidth = 2.2 * dprF;
+      g2.beginPath(); g2.arc(W * 0.5, H * 0.42, progR, 0, Math.PI * 2); g2.stroke();
+      g2.restore();
+    }
     const rush = 1 + st.dive * 9 + (1 - st.mix) * 2.5;
     for (const p of dots) { p.y -= dt * 0.018 * p.z * rush; p.x += Math.sin(T * 0.4 + p.w) * dt * 0.006 * p.z; if (p.y < -0.08) { p.y = 1.08; p.x = Math.random(); }
       const x = (p.x + st.px * 0.03 * p.z) * W, y = (p.y + st.py * 0.02 * p.z) * H, r = p.s * p.z * dprF * (p.near ? 2.6 : 3.2), a = (p.near ? 0.22 : 0.35) + (p.near ? 0.18 : 0.5) * Math.sin(T * 1.3 + p.w) ** 2;
@@ -196,7 +205,7 @@ function world() {
   return {
     els: [cv, fx],
     show(p, art) {
-      st.want = p.id; st.hue = p.hue; sprite(p.hue);
+      st.want = p.id; st.hue = p.hue; st.shock = still() ? 0 : 1; sprite(p.hue);
       if (!art) { fly(p, null); return; }
       paintings(p.id).then((ims) => { if (st.want === p.id && !st.dead) fly(p, ims); });
     },
@@ -242,24 +251,52 @@ export function menu(ctx, opts = {}) {
     todayRows.length ? h("span.mn-trows", ...todayRows) : h("span.mn-trows", h("span.mn-trow", h("i.mn-dot.calm"), h("b", "Nothing dated yet"), h("small", "add one with +"))));
 
   /* the level card */
-  const kick = h("p.mn-kick"), title = h("h2.mn-title"), sub = h("p.mn-sub"), what = h("p.mn-what"), live = h("p.mn-live"), crest = h("div.mn-crest");
+  let domFilter = "all";
+  const kick = h("p.mn-kick"), title = h("h2.mn-title"), sub = h("p.mn-sub"), what = h("p.mn-what"), live = h("p.mn-live"), cmds = h("div.mn-cmds"), crest = h("div.mn-crest");
   const enter = h("button.mn-enter", { type: "button", onclick: (e) => go(e) }, h("span", "Enter"), icon("right", 18));
   const prev = h("button.mn-arrow.prev", { type: "button", "aria-label": "Previous pillar", onclick: () => step(-1) }, icon("left", 22));
   const next = h("button.mn-arrow.next", { type: "button", "aria-label": "Next pillar", onclick: () => step(1) }, icon("right", 22));
-  const card = h("div.mn-card", { "aria-live": "polite" }, kick, title, sub, what, live, h("div.mn-cta", enter));
-  const strip = h("div.mn-strip", { role: "tablist", "aria-label": "Pillars" }, ...list.map((p, i) => h("button.mn-lvl", { type: "button", role: "tab", style: { "--h": p.hue }, dataset: { pillar: p.id }, "aria-label": p.name, onclick: () => { if (i === at) go(); else pick(i, true); } }, h("span.mn-lvl-ico", icon(p.icon, 18)), h("small", p.short))));
-  const orbitBtn = h("button.mn-mode", { type: "button", onclick: () => { tick(); ls("prom.deck.home", "orbit"); unpin(); opts.rerender && opts.rerender(); } }, icon("picture", 15), h("span", "Realm"));
+  const card = h("div.mn-card", { "aria-live": "polite" }, kick, title, sub, what, live, cmds, h("div.mn-cta", enter));
+  const strip = h("div.mn-strip", { role: "tablist", "aria-label": "Pillars" }, ...list.map((p, i) => h("button.mn-lvl", { type: "button", role: "tab", style: { "--h": p.hue }, dataset: { pillar: p.id, dom: domainOf(p.id) }, "aria-label": p.name, onclick: () => { if (i === at) go(); else pick(i, true); } }, h("span.mn-lvl-ico", icon(p.icon, 18)), h("small", p.short))));
+  const orbitBtn = h("button.mn-mode", { type: "button", onclick: () => { tick(); ls("prom.deck.home", "orbit"); unpin(); opts.rerender && opts.rerender(); } }, icon("picture", 15), h("span", "Town"));
+  const reactBtn = opts.toReactor ? h("button.mn-mode.mn-3d", { type: "button", onclick: () => { tick(); opts.toReactor(); } }, h("span", "◈ 3D")) : null;
   const more = h("button.mn-more", { type: "button", onclick: () => { const v = document.getElementById("view"); const b = document.getElementById("briefing"); if (v && b) v.scrollTo({ top: b.offsetTop - 70, behavior: still() ? "auto" : "smooth" }); } }, h("span", "Briefing"), icon("down", 14));
+  const domRow = h("div.mn-dom-bar", ...PILLAR_DOMAINS.map((d) => h("button.mn-dom-chip" + (d.id === "all" ? ".on" : ""), {
+    type: "button", dataset: { dom: d.id },
+    onclick: () => {
+      domFilter = d.id;
+      domRow.querySelectorAll(".mn-dom-chip").forEach((b) => b.classList.toggle("on", b.dataset.dom === d.id));
+      strip.querySelectorAll(".mn-lvl").forEach((b) => b.classList.toggle("dim", d.id !== "all" && b.dataset.dom !== d.id));
+      if (d.id !== "all" && domainOf(list[at].id) !== d.id) {
+        const firstIdx = list.findIndex((x) => domainOf(x.id) === d.id);
+        if (firstIdx >= 0) pick(firstIdx, true);
+      } else tick();
+    },
+  }, d.id === "all" ? `All ${list.length}` : d.short)));
   const stage = h("div.mn-stage", prev, crest, next);
-  const el = h("section.menu", { "aria-label": "Prometheus: the pillars" }, h("h1.pk-sr", "Prometheus Hub"), today_, stage, card, h("div.mn-foot", orbitBtn, h("span.mn-count"), more), strip);
+  const el = h("section.menu", { "aria-label": "Prometheus: the pillars" }, h("h1.pk-sr", "Prometheus Hub"), today_, stage, card, h("div.mn-foot", h("div.mn-foot-l", orbitBtn, reactBtn), h("span.mn-count"), more), domRow, strip);
 
   function paint(dir) {
     const p = list[at]; const dom = domainOf(p.id); const dm = PILLAR_DOMAINS.find((d) => d.id === dom);
     el.style.setProperty("--h", p.hue); document.documentElement.style.setProperty("--menu-h", p.hue);
     const parts = p.name.split(" · ");
     kick.textContent = `${dm ? dm.label : "Prometheus"}`; title.textContent = parts[0]; title.style.setProperty("--len", Math.max(8, parts[0].length)); sub.textContent = TAG[p.id] || parts[1] || "";
-    what.textContent = p.what; const setLive = (m) => { const L = liveLine(p, st, t, m); live.replaceChildren(h("i.mn-dot" + (L.hot ? ".hard" : "")), h("b", L.k), h("span", L.v)); };
-    setLive(null); manifest(p).then((m) => { if (list[at] !== p || !m) return; if (m.mission) what.textContent = m.mission; setLive(m); });
+    what.textContent = p.what; cmds.replaceChildren();
+    const setLive = (m) => { const L = liveLine(p, st, t, m); live.replaceChildren(h("i.mn-dot" + (L.hot ? ".hard" : "")), h("b", L.k), h("span", L.v)); };
+    setLive(null); manifest(p).then((m) => {
+      if (list[at] !== p || !m) return;
+      if (m.mission) what.textContent = m.mission;
+      setLive(m);
+      if (Array.isArray(m.commands) && m.commands.length) {
+        cmds.replaceChildren(...m.commands.slice(0, 3).map((c) => h("button.mn-cmd-pill", {
+          type: "button",
+          onclick: (ev) => {
+            try { sessionStorage.setItem("prometheus.handoff", JSON.stringify({ pillar: p.id, text: "", cmd: c.id || c.label })); } catch (_) {}
+            go(ev);
+          },
+        }, "↗ " + (c.label || c.id))));
+      }
+    });
     enter.querySelector("span").textContent = p.ext ? "Open" : "Enter";
     el.querySelector(".mn-count").textContent = `${String(at + 1).padStart(2, "0")} / ${list.length}`;
     crest.replaceChildren(emblem(p)); for (const x of [crest, card]) { x.classList.remove("in-l", "in-r"); void x.offsetWidth; x.classList.add(dir < 0 ? "in-l" : "in-r"); }

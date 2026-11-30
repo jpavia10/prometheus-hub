@@ -31,8 +31,9 @@
     "  vec3 warm=mix(A,vec3(1.,.93,.82),.55);col+=li*fl*warm*.34+li*li*.16;",
     "  if(Q>.5){vec2 stp=(vec2(.5,.18)-u)*.05;float ray=texture2D(L,u+stp).r*.8+texture2D(L,u+stp*2.).r*.55+texture2D(L,u+stp*3.).r*.3;",
     "    col+=mix(A,vec3(1.),.6)*ray*.07*(.75+.25*sin(T*.6+u.x*3.));}",
-    /* mist on the far planes, drifting */
+    /* mist on the far planes, drifting, plus bioluminescent depth motes in the painting's lit shafts */
     "  float m=fbm(vec2(u.x*3.2+T*.025,u.y*5.-T*.012));col+=mix(A,vec3(.85,.9,1.),.6)*.10*pow(m,2.2)*(1.-dep)*smoothstep(.25,.75,u.y);",
+    "  if(Q>.5){for(int k=0;k<2;k++){float fk=float(k),gs=26.+fk*18.;vec2 gp=gl_FragCoord.xy/gs+vec2(sin(T*.22+fk)*0.4,-T*(.12+fk*.08));vec2 gi=floor(gp),gf=fract(gp)-.5;vec2 go=(vec2(h1(gi+fk*7.),h1(gi+19.+fk))-.5)*.55;float gd=length(gf-go);float on=step(.86,h1(gi+41.+fk))*(.4+.6*sin(T*1.8+h1(gi)*25.));col+=mix(A,vec3(.94,.97,1.),.45)*smoothstep(.08,0.,gd)*on*(.18+li*.35);}}",
     /* outside the painting: dark */
     "  float inside=step(0.,u.y)*step(u.y,1.)*step(0.,u.x)*step(u.x,1.);col*=inside;",
     /* reading down: darken; arrival: a soft bloom that fades */
@@ -116,10 +117,14 @@
       var scale = 0.8;
       function size() { var d = Math.min(1, devicePixelRatio || 1) * scale; cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d); gl.viewport(0, 0, cv.width, cv.height); }
       size(); addEventListener("resize", function () { size(); wake(); }, { passive: true });
-      var t0 = performance.now(), last = t0, raf = 0, lastDraw = 0, vis = true;
-      function scr() { return Math.max(0, (window.scrollY || 0) / Math.max(1, innerHeight)); }
+      var t0 = performance.now(), last = t0, raf = 0, lastDraw = 0, vis = true, bandCur = 0.19;
+      function peeking() { return document.body && document.body.classList.contains("pk-world-peek"); }
+      function scr() { return peeking() ? 0 : Math.max(0, (window.scrollY || 0) / Math.max(1, innerHeight)); }
       function draw(now) {
         var T = (now - t0) / 1000;
+        var wantBand = peeking() ? 0.46 : 0.19;
+        bandCur += (wantBand - bandCur) * (still ? 1 : 0.14);
+        gl.uniform1f(U.BAND, bandCur);
         gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.T, still ? 8 : T); gl.uniform2f(U.P, st.px, st.py);
         gl.uniform1f(U.SCR, scr()); gl.uniform1f(U.Z, st.z); gl.uniform1f(U.FL, st.fl); gl.uniform1f(U.Q, st.q);
         gl.drawArrays(gl.TRIANGLES, 0, 3);

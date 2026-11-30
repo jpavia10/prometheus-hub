@@ -14,10 +14,11 @@ import { startSky } from "./core/atmo.js";
 import * as wx from "./core/weather.js";
 import { makeEvent, kindOf } from "./models/time.js";
 import { demoDeck } from "./data/demo.js";
-import { soundOn, setSound, tick } from "./core/fx.js";
+import { soundOn, setSound, tick, blip } from "./core/fx.js";
+import { CONTEXT_MODES, getSavedContextMode, setSavedContextMode, resolveContextMode } from "./core/intel.js";
 const MIDAS = "../midas-ledger/";   /* Midas Ledger: the money pillar, same origin (jpavia10.github.io), its book encrypted */
 
-export const BUILD = "d131";
+export const BUILD = "d132";
 const params = new URLSearchParams(location.search);
 if (params.get("now")) clock.set(params.get("now"));
 for (const sl of SLICES) store.define(sl.id, sl.model.slice);
@@ -77,8 +78,35 @@ function drawShell() {
     h("main", { id: "view", tabindex: "-1" }),
     h("nav.dock", { id: "dock", "aria-label": "Deck" }));
 }
+function modeSheet() {
+  if (sheetOpen()) return;
+  const saved = getSavedContextMode();
+  const res = resolveContextMode({ savedMode: saved, weather: state.weather, todayIso: today() });
+  const sh = sheet({
+    title: "Context Mode",
+    body: h("div.stack",
+      h("p.quiet", "Spotlights the pillars that fit right now across the Living Town, Levels, and System briefing."),
+      ...CONTEXT_MODES.map((m) => {
+        const on = saved === m.id;
+        return h("button.mode-opt" + (on ? ".on" : ""), {
+          type: "button",
+          onclick: () => {
+            blip();
+            setSavedContextMode(m.id);
+            sh.close();
+            drawRail();
+            dispatchEvent(new CustomEvent("deck:context", { detail: { mode: m.id } }));
+            if (state.route && state.route.cap === "system") render(true);
+          },
+        }, h("div.mode-opt-top", h("b", m.label), m.id === res.active && saved === "auto" ? h("span.chip", "Active now") : on ? h("span.chip.warn", "Pinned") : null), h("small.quiet", m.desc));
+      })
+    ),
+  });
+}
 function drawRail() {
   const p = store.get("profile"); const w = state.weather; const here = (state.route || parse(location.hash)).cap; const d = w && w.now ? wx.describe(w.now.code, w.now.isDay) : null;
+  const savedM = getSavedContextMode(), resM = resolveContextMode({ savedMode: savedM, weather: w, todayIso: today() });
+  const curMode = CONTEXT_MODES.find((m) => m.id === resM.active) || CONTEXT_MODES[0];
   const navLink = (label, href, on) => h("a.rail-link" + (on ? ".on" : ""), { href, "aria-current": on ? "page" : null }, label);
   $("#rail").replaceChildren(
     h("a.brand", { href: "#/", "aria-label": "Prometheus: the picture" },
@@ -91,8 +119,10 @@ function drawRail() {
       navLink("Midas", MIDAS, false),
       navLink("Athenaeum", "./pillars/athenaeum/", false),
       navLink("Hearth", "./pillars/hearth/", false),
+      navLink("Quartermaster", "./pillars/quartermaster/", false),
       navLink("System", "#/system", here === "system")),
     h("div.rail-right",
+      h("button.chip.rail-mode" + (savedM !== "auto" ? ".pinned" : ""), { type: "button", title: `Context mode: ${curMode.label} (${resM.reason})`, "aria-label": `Context mode: ${curMode.label}`, onclick: () => { tick(); modeSheet(); } }, h("i.mode-pip"), h("span", savedM === "auto" ? `Auto · ${curMode.label.split(" ")[0]}` : curMode.label)),
       h("button.chip.rail-search", { type: "button", "aria-label": "Search or capture (/)" , onclick: () => { tick(); openSearch(); } }, icon("search", 13), h("span", "Search · Capture"), h("kbd", "/")),
       p.demo ? h("button.chip.demo", { type: "button", onclick: demoSheet, "aria-label": "Demo is active" }, "Demo", h("span.demo-x", " · Active")) : null,
       d ? h("a.sky-chip", { href: "#/system", onclick: (e) => { e.preventDefault(); go("#/system"); setTimeout(() => { const el = $("#sky-watch"); if (el) el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" }); }, 160); }, "aria-label": `${Math.round(w.now.temp)} degrees, ${d.text}` }, icon(d.icon, 18), h("span.num", Math.round(w.now.temp) + "°")) : null,

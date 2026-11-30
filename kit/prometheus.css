@@ -489,3 +489,29 @@ body.pk-cloak :is(.num, .stat-v, .odo-v, .trip-cost, .eco-v, .kin-wall, .tv-lbl 
   filter: none;
 }
 
+/* Full-bleed Living World Room Peek ("✦ World") across all living-world pillars */
+.pk-world-btn {
+  order: 3;
+  margin-left: auto;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--world-accent, var(--accent)) 45%, var(--line-strong));
+  background: rgba(10, 15, 28, 0.65);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.pk-world-btn + a.back { margin-left: 0; }
+.pk-world-btn:hover { border-color: var(--world-accent, var(--accent)); box-shadow: 0 0 16px color-mix(in srgb, var(--world-accent, var(--accent)) 35%, transparent); }
+body.pk-world-peek .pk-world-btn { background: var(--pearl); color: var(--ink-strong); border-color: #fff; font-weight: 600; }
+body.pk-world-peek canvas.pk-living { opacity: 1 !important; -webkit-mask-image: none !important; mask-image: none !important; z-index: 1; }
+body.pk-world-peek .veil { opacity: 0.12; transition: opacity .45s ease; }
+body.pk-world-peek .shell > :not(.bar) { opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .38s ease, transform .38s ease; }
+body.pk-world-peek .bar { background: rgba(5, 7, 14, 0.52); border-bottom-color: transparent; }
+
+
