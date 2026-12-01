@@ -18,6 +18,9 @@
   const items = A.items.slice();
   const byId = Object.fromEntries(items.map((it) => [it.id, it]));
   const drive = (id) => `https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
+  /* Wave 5 pictures live in the Kin Drive archive (the repo push path is text-only), so they are served by Drive thumbnails; every other item uses its repo-local webp. */
+  const fullSrc = (it) => it.src === "S-wave5-gemini" && it.drive ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(it.drive)}&sz=w1400` : DOCS + it.img + ".webp";
+  const thumbSrc = (it) => it.src === "S-wave5-gemini" && it.drive ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(it.drive)}&sz=w480` : DOCS + "t/" + it.img + ".webp";
   const shortCap = (s) => { const m = s.match(/^(.+?[.!?])(\s|$)/); return m && m[1].length > 40 ? m[1] : s; };
 
   /* ---------- hero ---------- */
@@ -30,7 +33,7 @@
   $("#al-whob").innerHTML = `Who is this? <b>${who.length}</b>`;
   const heroPick = ["M-bill-culberson-family-1902", "M-convoy-1917", "M-peter-family-postcard", "M-ada-charlie-callie-1988", "M-culberson-boys", "M-charlie-and-aunt-callie", "M-bill-mary-portrait"].map((id) => byId[id]).filter(Boolean);
   const hero = $(".al-heroimgs");
-  heroPick.forEach((it, i) => { const im = new Image(); im.alt = ""; im.decoding = "async"; if (i) im.loading = "lazy"; im.src = DOCS + it.img + ".webp"; if (!i) im.className = "on"; hero.appendChild(im); });
+  heroPick.forEach((it, i) => { const im = new Image(); im.alt = ""; im.decoding = "async"; if (i) im.loading = "lazy"; im.src = fullSrc(it); if (!i) im.className = "on"; hero.appendChild(im); });
   if (!RM && heroPick.length > 1) {
     let h = 0; setInterval(() => { if (document.hidden) return; const ims = hero.querySelectorAll("img"); ims[h].classList.remove("on"); h = (h + 1) % ims.length; ims[h].classList.add("on"); }, 7000);
   }
@@ -121,7 +124,7 @@
   const card = (it) => {
     const saved = readNotes()[it.id];
     const badge = saved ? '<span class="al-badge noted">✓ Noted</span>' : it.who ? '<span class="al-badge">Who?</span>' : it.kind === "doc" || it.kind === "clip" ? '<span class="al-badge doc">Paper</span>' : "";
-    return `<button class="al-card" type="button" data-id="${it.id}"><figure><span class="al-print"><img src="${DOCS}t/${it.img}.webp" alt="${esc(shortCap(it.cap))}" width="${it.w}" height="${it.h}" style="aspect-ratio:${it.w}/${it.h}" loading="lazy" decoding="async">${badge}</span><figcaption><span class="al-when">${esc(it.when)}</span><span class="al-cap">${esc(saved && saved.who ? `[${saved.who}] ` + it.cap : it.cap)}</span></figcaption></figure></button>`;
+    return `<button class="al-card" type="button" data-id="${it.id}"><figure><span class="al-print"><img src="${thumbSrc(it)}" alt="${esc(shortCap(it.cap))}" width="${it.w}" height="${it.h}" style="aspect-ratio:${it.w}/${it.h}" loading="lazy" decoding="async">${badge}</span><figcaption><span class="al-when">${esc(it.when)}</span><span class="al-cap">${esc(saved && saved.who ? `[${saved.who}] ` + it.cap : it.cap)}</span></figcaption></figure></button>`;
   };
   let shown = [];
   function render() {
@@ -161,7 +164,7 @@
   function paintLb() {
     resetLbTransform();
     const it = lbList[lbI], s = SRC[it.src] || {};
-    const img = $("#al-lbimg"); img.src = DOCS + it.img + ".webp"; img.alt = shortCap(it.cap);
+    const img = $("#al-lbimg"); img.src = fullSrc(it); img.alt = shortCap(it.cap);
     $("#al-lbwhen").textContent = it.when; $("#al-lbcap").textContent = it.cap;
     $("#al-lbppl").innerHTML = it.ppl.filter((id) => P[id]).map((id) => `<a class="al-chip" href="../tree/#${id}" title="Open ${esc(nm(P[id]))} in the family tree">${face(id)}${esc(nm(P[id]))}</a>`).join("") + (it.who ? `<span class="al-chip plain">Mystery picture — recognize someone?</span>` : "");
     const saved = readNotes()[it.id] || {};
@@ -185,7 +188,7 @@
       });
     }
     $("#al-lbsrc").innerHTML = `${esc(s.short || "")} · ${lbI + 1} of ${lbList.length} · <a href="${drive(it.drive)}" target="_blank" rel="noopener">The original in Drive</a>`;
-    const nx = lbList[(lbI + 1) % lbList.length]; if (nx) { const pre = new Image(); pre.src = DOCS + nx.img + ".webp"; }
+    const nx = lbList[(lbI + 1) % lbList.length]; if (nx) { const pre = new Image(); pre.src = fullSrc(nx); }
   }
   const step = (d) => { lbI = (lbI + d + lbList.length) % lbList.length; paintLb(); };
   lb.addEventListener("click", (e) => {
@@ -309,7 +312,7 @@
       const sl = document.createElement("div"); sl.className = "al-sslide";
       const kz = (1.06 + Math.random() * 0.06).toFixed(3), kx = ((Math.random() - 0.5) * 3).toFixed(2) + "%", ky = ((Math.random() - 0.5) * 3).toFixed(2) + "%";
       sl.style.cssText = `--dur:${PHOTO + 1600}ms;--kz:${kz};--kx:${kx};--ky:${ky}`;
-      sl.innerHTML = `<img class="bg" src="${DOCS}t/${r.img}.webp" alt=""><img class="fg" src="${DOCS + r.img}.webp" alt="${esc(shortCap(r.cap))}">`;
+      sl.innerHTML = `<img class="bg" src="${thumbSrc(r)}" alt=""><img class="fg" src="${fullSrc(r)}" alt="${esc(shortCap(r.cap))}">`;
       stage.appendChild(sl);
       const go = () => requestAnimationFrame(() => sl.classList.add("on"));
       const fg = sl.querySelector(".fg"); if (fg.complete) go(); else { fg.onload = go; fg.onerror = go; }
@@ -322,7 +325,7 @@
         sppl.innerHTML = (r.ppl || []).filter((id) => P[id]).slice(0, 4).map((id) => `<span class="al-sppill">${face(id)}${esc(nm(P[id]))}</span>`).join("");
       }
       dur = PHOTO;
-      const nx = reel.slice(si + 1).find((x) => !x.card); if (nx) { const pre = new Image(); pre.src = DOCS + nx.img + ".webp"; }
+      const nx = reel.slice(si + 1).find((x) => !x.card); if (nx) { const pre = new Image(); pre.src = fullSrc(nx); }
     }
     t0 = performance.now();
     const bar = $("#al-sprog");

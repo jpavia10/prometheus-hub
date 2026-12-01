@@ -1,3 +1,9 @@
+## [2026-11-30] Sebastian — deck d143: Kin Wave 5 integrated
+
+- Family Album gains chapter "Wave 5: the places themselves": 25 captioned place pictures gathered by Gemini (Wave 5 manifest v2, 2026-11-29) — Malta 7, Tennessee 7, Michigan 6, Lithuania/Ontario 5 — each caption tied to the record the picture stands for, people linked into the tree where direct. Album now 169 pictures in 11 chapters; Drive catalog 918 → 943 rows.
+- The repo push path available to Sebastian is text-only (binary snapshot rejected), so Wave 5 pictures are served from the Kin Drive archive: the Wave 5 Drive folder is link-shared (reader) and album/app.js routes Wave 5 items to Drive thumbnail URLs (w480 grid / w1400 viewer) via fullSrc/thumbSrc helpers; all other items keep repo-local webps. Verified anonymously served JPEG bytes before pushing.
+- Hearth d142 (previous entry) is live as of this build; d143 bumps the sw cache again so the Wave 5 build shows on next load.
+
 # Prometheus Hub: shared log
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.

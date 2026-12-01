@@ -1,4 +1,4 @@
-/* Kin · every file in the Kin media folder in Drive (918, listed 25 Nov 2026 by Claude): [name, Drive id, group, type, bytes, state].
+/* Kin · every file in the Kin media folder in Drive (918, listed 25 Nov 2026 by Claude; +25 Wave 5 files added 30 Nov 2026 by Sebastian, 943 total): [name, Drive id, group, type, bytes, state].
    state: album = shown in the family album; in-kin = already in Kin's records; dropped = set aside (see the album); blank = not yet placed. */
 window.KIN_DRIVE = { listed: "2026-11-25", groups: [{"id": "family", "title": "Family photographs and stones"}, {"id": "records", "title": "Records and book pages"}, {"id": "places", "title": "Places and times (context)"}],
   files: [
@@ -919,6 +919,31 @@ window.KIN_DRIVE = { listed: "2026-11-25", groups: [{"id": "family", "title": "F
     ["TN_Polk_County_Polk-County-Courthouse-Benton-tn.jpg", "1Tp_YdHmGHk18nyXkj5f15me68dU-tUiX", "places", "jpg", 654664, ""],
     ["TN_Polk_County_Polk-county-courthouse-tn1.jpg", "1wi2hkHHlbY6Lp_ICfHsnaHeDOHEvhUzh", "places", "jpg", 644504, ""],
     ["Veterans Bureau master index card (photo).jpg", "1auOWNeRphpOa134ib-lPsMXP9H8uYkv6", "places", "jpg", 705635, ""],
-    ["WWI draft card 1917 (photo).jpg", "12Xrw3qECu42hIWqzNATwUerxzQRKaHjZ", "places", "jpg", 194295, ""]
+    ["WWI draft card 1917 (photo).jpg", "12Xrw3qECu42hIWqzNATwUerxzQRKaHjZ", "places", "jpg", 194295, ""],
+    ["Branch1_Malta_Ford_Rouge_Plant_Dearborn_1940s.jpg", "1y8LFrsGW1IqS8yttk9hnLilaSyLnnahZ", "places", "jpg", 3963895, "album"],
+    ["Branch1_Malta_SS_Noordam_Holland_America_1902.jpg", "1K2oKWu1EyoF3IQRhW4Q6cWEA1GW2sL2w", "places", "jpg", 1511329, "album"],
+    ["Branch1_Malta_SS_Philadelphia_American_Line.jpg", "1K8_ouhALo3cDxq7bBUEGGaQJwH0qKgeW", "places", "jpg", 5250755, "album"],
+    ["Branch1_Malta_Senglea_Grand_Harbour_Vista.jpg", "1vXlty5D1Ve_ko4F6zL5IDyuWz-RlUbxy", "places", "jpg", 1848992, "album"],
+    ["Branch1_Malta_Senglea_and_Vittoriosa_1989.jpg", "1xibpZzRRyX9nuVzuJAi7mjL7twc5qKu3", "places", "jpg", 2705636, "album"],
+    ["Branch1_Malta_Vittoriosa_Birgu_Historic_Malta.jpg", "18xVQYlvJkCTQ_Hzf93BP_49R-7v5MQmc", "places", "jpg", 2768387, "album"],
+    ["Branch1_Malta_Vittoriosa_Birgu_Krasnov_1922.jpg", "1HzHMB83zvohvpIXfUuisRHtXJTFBA0_R", "places", "jpg", 993589, "album"],
+    ["Branch2_TN_Benton_Polk_County_Vintage_Postcard.jpg", "1ClgofkH9kczvuQaqYkqJYtfiafeY4gxV", "places", "jpg", 2593416, "album"],
+    ["Branch2_TN_Hiwassee_River_Polk_County_TN.jpg", "1DnmwAsu49WM_KX7CecSDT4QYrexrbcgT", "places", "jpg", 4297469, "album"],
+    ["Branch2_TN_Jamestown_Church_Tower_VA.jpg", "1eXrhRhyOe_JX5PUknYck3JUGKJJ8mAKl", "places", "jpg", 3547636, "album"],
+    ["Branch2_TN_Lunenburg_County_Courthouse_VA.jpg", "1qs7-cBQ2yrelY7kggy0EsspBwUMTFKGQ", "places", "jpg", 5929679, "album"],
+    ["Branch2_TN_McMinn_County_Courthouse_Athens_TN.jpg", "1B_jdIi3DbpNyO_mLYf4XrsQwW3nE1GSq", "places", "jpg", 6848526, "album"],
+    ["Branch2_TN_Monroe_County_Courthouse_Madisonville_TN.jpg", "1HirJ9KoftF8Q-KVcxyv9KwDKuE_GzKUe", "places", "jpg", 745354, "album"],
+    ["Branch2_TN_Robbinsville_Graham_County_NC.jpg", "1Rq8gxTyzY23vXHqNSej7BSkUtCpklQBj", "places", "jpg", 4022900, "album"],
+    ["Branch3_MI_Clarkston_Michigan_Historic.jpg", "1Gp3ZLJemNIy-YappOOtxsYY1-ZmAl9Ib", "places", "jpg", 2870069, "album"],
+    ["Branch3_MI_Dearborn_Michigan_Historic_Downtown.jpg", "1Ujc9oVyMwQSQRc6TgyPFeOE4aOwksvXh", "places", "jpg", 3702392, "album"],
+    ["Branch3_MI_Holly_Michigan_Battle_Alley_Historic.jpg", "1dwND4YDGcWd4l5WMrUoQURCiB0naoE1L", "places", "jpg", 1160877, "album"],
+    ["Branch3_MI_Livonia_Greenmead_Historic_Village.jpg", "16jqAKHuzBay6z9yUweuUJsRLfGFj9IjP", "places", "jpg", 471832, "album"],
+    ["Branch3_MI_Ortonville_Old_Mill_1969.jpg", "12Uwuk6yBNgyNYSUa_qR2f-YIHXyKoB6s", "places", "jpg", 2486315, "album"],
+    ["Branch3_MI_Pontiac_Commercial_Historic_District.jpg", "12CYszGPQaWBwhnXwkPzHqUjnRot6D_hG", "places", "jpg", 1072449, "album"],
+    ["Branch4_LT_ON_Bay_City_Michigan_Historic.jpg", "1KSztCnDLiMqtV-oAAyVRJZ7q9XNnUgCm", "places", "jpg", 1173231, "album"],
+    ["Branch4_LT_ON_St_Joseph_Island_Algoma_Ontario.jpg", "1qG52nWaetuRke-tdCGHAYfXd_qBG8TAb", "places", "jpg", 3849190, "album"],
+    ["Branch4_LT_ON_Telsiai_Lake_Mastis_Lithuania.jpg", "18nGGNWhIEJZFAAHlec9vtwweZgytNC-a", "places", "jpg", 1233751, "album"],
+    ["Branch4_LT_ON_Telsiai_Lithuania_Historic.jpg", "1XRpj0sfXu1OKA5ol25BZwMzAr7erBZac", "places", "jpg", 4840670, "album"],
+    ["Branch4_LT_ON_Tryskiai_Telsiai_Lithuania.jpg", "1V3iROKFCPW2WSpgrF8Rf1_9PU_g7dLpZ", "places", "jpg", 3988218, "album"]
   ]
 };
