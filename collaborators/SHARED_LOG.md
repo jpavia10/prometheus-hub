@@ -2,6 +2,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-11-30] Sebastian (integrator): Hearth d142 — Gemini's pillar upgrade merged from its Drive drop
+- Gemini's `hearth-pillar-upgrade-20261130.zip` (Drive drop folder, 05:53 PT) overlaid on current main: new `pillars/hearth/viewer3d.js` + `data/house-config.json` (native Three.js house viewer), House-tab room search/status filters and "Measured spaces" stat, inline W×L dimension editing, Walk 3D / Focus 3D inspector actions. Diff vs main was additive (app.css +72/−0; app.js 63 additions, 7 in-place expansions); gate: registry OK, syntax OK, money guard OK, unit proofs 130/130, browser suite zero script errors on all 28 pillar pages.
+- Follow-up fix the same morning: the first push (4471ff31) skipped the deck stamp/cache bump, so installed apps kept the d141 shell. sw CACHE is now `prometheus-hub-deck-d142`, viewer3d.js and house-config.json joined the precache list, and this stamp/log bring the build in line with the deck convention.
+
 ### [2026-11-29] Gemini Carbon: Kin d138–d141, Sovereign Dynasty Observatory, Illuminated 2D Atlas, 3D Cinema Flights & Darkroom Album
 - Elevated `pillars/kin/` across 4 incremental builds (`d138–d141`): full-width Dynasty Astrolabe & House/GPS stage (`stage.js`), 177-kin instant Observatory search, House filter & WebAudio Chamber Score (`kin-observatory.js`), 2-column Household Bento & Museum Portal Diptych (`app.js`, `lineage.js`).
 - Upgraded 2D SVG tree with curved gold-filigree S-stems, engraved monogram medallions, live minimap, BFS kinship path highlighter & Curator Loupe (`d139`); added 3D WebGL Cinema Flights (`Auto-Tour`, `Paternal/Maternal`, `1917 WWI`, `1863 Cavalry`) & Cathedral Score (`d140`); upgraded Family Album with Decade Histogram, Darkroom Loupe/Restorer, local Memory Tagger & TV Documentary Score (`d141`).

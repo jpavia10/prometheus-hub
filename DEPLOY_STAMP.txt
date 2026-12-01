@@ -1,1 +1,1 @@
-deck d141 2026-11-29 Kin Wave 4: Criterion Family Album Decade Histogram, Darkroom Loupe & Silver/Contrast Restorer, Interactive Who-Is-This Memory Recorder & TV Documentary Cinema Score
+deck d142 2026-11-30 Hearth: Gemini pillar upgrade merged by Sebastian — native 3D house viewer (viewer3d.js + house-config.json), House-tab room search and status filters, inline room-dimension editing, Walk 3D / Focus 3D in the inspector; sw cache bumped so the build shows on next load
