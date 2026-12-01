@@ -1,3 +1,9 @@
+## [2026-11-30] Sebastian — deck d144: Hearth v2 true-layout merged
+
+- Gemini's hearth-pillar-upgrade-v2 (Drive drop, 21:04 PT) merged the same evening at Joseph's word: the 3D house is rebuilt on the Oct 11, 2024 appraisal floorplan (36'-0" x 32'-0", 2,304 sq ft living + 240 sq ft garage), Bear Windows contract dimensions, and the Rev 7 deck drawings.
+- Only viewer3d.js and data/house-config.json change; app.js/app.css/index.html in the v2 zip are byte-identical to main, so all d142 app features (House-tab search/filters, dimension editing, inspector) carry over untouched. Verified before overlay: same 19 room IDs, same 4 levels, all viewer modes present.
+- sw cache bumped to deck-d144 so the build shows on next load.
+
 ## [2026-11-30] Sebastian — deck d143: Kin Wave 5 integrated
 
 - Family Album gains chapter "Wave 5: the places themselves": 25 captioned place pictures gathered by Gemini (Wave 5 manifest v2, 2026-11-29) — Malta 7, Tennessee 7, Michigan 6, Lithuania/Ontario 5 — each caption tied to the record the picture stands for, people linked into the tree where direct. Album now 169 pictures in 11 chapters; Drive catalog 918 → 943 rows.

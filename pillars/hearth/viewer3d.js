@@ -1,6 +1,6 @@
-/* Hephaestus Hearth — Native 3D House Viewer (v3, 2026-11-30)
-   Mounts inside #h-3d-host in pillars/hearth/index.html, reads ./data/house-config.json
-   (with embedded fallback), and syncs bidirectionally with window.HEARTH. */
+/* Hephaestus Hearth — Native 3D House Viewer (v3.1 True Appraisal Layout, 2026-11-30)
+   Grounded in Oct 2024 Appraisal Floorplan Sketch (36x32 ft, 2,304 sq ft living + 240 sq ft garage),
+   Bear Windows measured schedule, Rev 7 23x10 ft deck drawings, and 2024 Drive exterior photos. */
 (function () {
   "use strict";
   const hostCard = document.getElementById("h-3d-host");
@@ -12,22 +12,16 @@
     return;
   }
 
-  const FALLBACK_CONFIG = {"meta": {"project": "Hephaestus Hearth \u2014 Frazier Park Residence", "pillar": "pillars/hearth/", "units": "ft", "northAngleDeg": 0, "revision": "2026-11-30", "disclaimer": "Conceptual home-management visualization grounded in 2024 Drive exterior photos and Rev 7 deck drawings (deck2 23x10 ft verified). Interior room dimensions flagged FV until field-measured."}, "palette": {"siding": "#ecebe7", "trimBurgundy": "#6e242a", "deckWood": "#b4875e", "railWhite": "#f2f1ed", "roofShingle": "#383d46", "concrete": "#9ca2aa", "drywall": "#dde2ea", "hardwood": "#9e7752", "tile": "#7f8c9b", "garageFloor": "#6d747e"}, "levels": [{"n": 0, "id": "ground", "name": "Ground level", "sub": "garage, crawlspace, mudroom", "y": 0, "height": 8.5, "cutHeight": 5.2}, {"n": 1, "id": "first", "name": "First floor", "sub": "entry, office, studio, guest", "y": 8.5, "height": 9.0, "cutHeight": 5.2}, {"n": 2, "id": "second", "name": "Second floor", "sub": "living, kitchen, bedrooms", "y": 17.5, "height": 9.0, "cutHeight": 5.2}, {"n": 3, "id": "top", "name": "Top (Attic)", "sub": "unfinished attic", "y": 26.5, "height": 6.5, "cutHeight": 4.5}], "rooms": [{"id": "garage", "name": "Garage", "floor": 0, "type": "garage", "x": -18, "z": -6, "w": 18, "l": 16, "measured": false, "finish": "Concrete slab", "notes": "White sectional garage door, burgundy trim (~10' head, 8' jambs FV), vault, workbench & motorcycle gear.", "furniture": [{"kind": "car", "x": -9.5, "z": 2.5, "w": 6.2, "h": 4.8, "d": 13.5, "color": "#2d3a4b"}, {"kind": "bench", "x": -15.6, "z": -2.2, "w": 2.4, "h": 3.0, "d": 7.0, "color": "#5c4a38"}, {"kind": "safe", "x": -15.8, "z": -4.8, "w": 2.6, "h": 5.0, "d": 2.2, "color": "#252b34"}]}, {"id": "mudroom", "name": "Mudroom", "floor": 0, "type": "living areas", "x": -18, "z": -16, "w": 18, "l": 10, "measured": false, "finish": "Utility tile", "notes": "Lower entry & stair access from garage.", "furniture": [{"kind": "bench", "x": -12, "z": -14.4, "w": 5.0, "h": 1.6, "d": 1.8, "color": "#7a5c42"}]}, {"id": "crawlspace", "name": "Crawlspace", "floor": 0, "type": "house systems", "x": 0, "z": -16, "w": 23, "l": 18, "measured": false, "finish": "Sub-grade / gravel", "notes": "Under-house mechanical & plumbing access; pre-frost pipe wrap.", "furniture": [{"kind": "hvac", "x": 4.5, "z": -12.5, "w": 3.0, "h": 4.2, "d": 2.5, "color": "#525d6b"}]}, {"id": "deck1", "name": "Large deck", "floor": 1, "type": "outdoor", "x": 0, "z": 2, "w": 23, "l": 10, "measured": false, "finish": "Wood decking \u00b7 white rail", "notes": "Covered 23' footprint below 2nd-floor deck; outward-swinging entry door; detached left-side exterior stairs.", "furniture": [{"kind": "patioTable", "x": 14.5, "z": 7.0, "w": 4.2, "h": 2.4, "d": 2.6, "color": "#6e523b"}]}, {"id": "office", "name": "Office", "floor": 1, "type": "living areas", "x": -18, "z": -2, "w": 18, "l": 12, "measured": false, "finish": "Hardwood", "notes": "Centered wide front window above garage; dual workstation (45\" LG Curved OLED + secondary PC / 32\" Omen).", "furniture": [{"kind": "desk", "x": -11.5, "z": 7.2, "w": 6.2, "h": 2.5, "d": 2.6, "color": "#3d332c"}, {"kind": "monitor", "x": -11.5, "z": 7.9, "w": 3.6, "h": 1.4, "d": 0.3, "color": "#151c29"}, {"kind": "chair", "x": -11.5, "z": 5.0, "w": 2.0, "h": 3.2, "d": 2.0, "color": "#273142"}, {"kind": "desk", "x": -3.2, "z": 3.2, "w": 2.5, "h": 2.5, "d": 5.2, "color": "#3d332c"}]}, {"id": "studio", "name": "Studio", "floor": 1, "type": "living areas", "x": -18, "z": -16, "w": 14, "l": 14, "measured": false, "finish": "Hardwood", "notes": "Rear left studio room; mirrored bypass closet.", "furniture": [{"kind": "desk", "x": -11.0, "z": -13.5, "w": 6.0, "h": 2.5, "d": 2.4, "color": "#4d3e32"}, {"kind": "shelf", "x": -16.8, "z": -9.5, "w": 1.4, "h": 6.0, "d": 5.5, "color": "#3a414f"}]}, {"id": "laundry", "name": "Laundry room", "floor": 1, "type": "laundry", "x": -4, "z": -16, "w": 9, "l": 9, "measured": false, "finish": "Tile", "notes": "Washer & dryer alcove.", "furniture": [{"kind": "washer", "x": -1.5, "z": -14.2, "w": 2.4, "h": 3.2, "d": 2.4, "color": "#e5eaf2"}, {"kind": "washer", "x": 1.3, "z": -14.2, "w": 2.4, "h": 3.2, "d": 2.4, "color": "#e5eaf2"}]}, {"id": "foyer", "name": "Foyer and hallway", "floor": 1, "type": "living areas", "x": 0, "z": -7, "w": 12, "l": 9, "measured": false, "finish": "Hardwood / tile", "notes": "Main entry off 1st-floor deck, interior staircase & under-stairs storage.", "furniture": [{"kind": "console", "x": 2.0, "z": -0.2, "w": 3.5, "h": 2.6, "d": 1.4, "color": "#614734"}]}, {"id": "guest-bed", "name": "Guest bedroom", "floor": 1, "type": "bedrooms", "x": 12, "z": -16, "w": 11, "l": 11, "measured": false, "finish": "Hardwood", "notes": "Guest suite with mirrored bypass closet.", "furniture": [{"kind": "bed", "x": 17.5, "z": -11.5, "w": 5.2, "h": 2.0, "d": 6.5, "color": "#5b6d85"}]}, {"id": "guest-bath", "name": "Guest bathroom", "floor": 1, "type": "bathrooms", "x": 12, "z": -5, "w": 11, "l": 7, "measured": false, "finish": "Tile", "notes": "Frosted bathroom window, vanity & tub/shower.", "furniture": [{"kind": "vanity", "x": 15.0, "z": -4.0, "w": 4.0, "h": 2.8, "d": 1.8, "color": "#d5dce6"}, {"kind": "tub", "x": 20.5, "z": -1.6, "w": 2.8, "h": 1.6, "d": 5.0, "color": "#edf2f7"}]}, {"id": "deck2", "name": "Large deck", "floor": 2, "type": "outdoor", "x": 0, "z": 2, "w": 23, "l": 10, "measured": true, "finish": "2x6x12 staggered (21 courses)", "notes": "Verified Rev 7: 23'-0\" x 10'-0\", 4x6 posts P1/P2/P4/P5, 29\" 2x4 balusters, cap rails, sliding door + 4x4 fireplace vent.", "furniture": [{"kind": "grill", "x": 20.2, "z": 3.6, "w": 3.2, "h": 3.4, "d": 1.8, "color": "#2c333f"}, {"kind": "patioTable", "x": 10.5, "z": 7.2, "w": 5.2, "h": 2.4, "d": 3.0, "color": "#72553c"}]}, {"id": "living", "name": "Living room", "floor": 2, "type": "living areas", "x": 6, "z": -16, "w": 17, "l": 18, "measured": false, "finish": "Hardwood", "notes": "Opens onto 2nd-floor deck via sliding glass door; fireplace with stained wood mantle & stainless flue.", "furniture": [{"kind": "fireplace", "x": 16.5, "z": 1.1, "w": 4.8, "h": 7.8, "d": 1.8, "color": "#585f6b"}, {"kind": "sofa", "x": 15.5, "z": -7.5, "w": 8.2, "h": 2.6, "d": 3.2, "color": "#445368"}, {"kind": "coffeeTable", "x": 15.5, "z": -3.5, "w": 4.2, "h": 1.4, "d": 2.2, "color": "#6c4e35"}, {"kind": "diningTable", "x": 9.8, "z": -11.8, "w": 5.5, "h": 2.5, "d": 3.4, "color": "#7c5b3e"}]}, {"id": "kitchen", "name": "Kitchen", "floor": 2, "type": "kitchen", "x": -4, "z": -16, "w": 10, "l": 14, "measured": false, "finish": "Tile / overhauled counters", "notes": "Overhauled countertops, undermount sink, commercial faucet, GE microwave & dishwasher.", "furniture": [{"kind": "counter", "x": -2.8, "z": -9.5, "w": 2.2, "h": 3.0, "d": 10.5, "color": "#d5dce6"}, {"kind": "counter", "x": 1.0, "z": -14.8, "w": 8.0, "h": 3.0, "d": 2.2, "color": "#d5dce6"}, {"kind": "island", "x": 1.6, "z": -8.8, "w": 3.4, "h": 3.0, "d": 5.6, "color": "#4e5b6e"}, {"kind": "fridge", "x": -2.5, "z": -3.2, "w": 2.8, "h": 6.0, "d": 2.6, "color": "#aeb8c7"}]}, {"id": "violet-room", "name": "Violet's room", "floor": 2, "type": "bedrooms", "x": -18, "z": -1, "w": 14, "l": 11, "measured": false, "finish": "Hardwood", "notes": "Upper-left front bedroom with burgundy-trimmed window, 30\" 6-panel door & mirrored closet.", "furniture": [{"kind": "bed", "x": -11.5, "z": 4.5, "w": 4.2, "h": 2.0, "d": 6.2, "color": "#8c6ea8"}, {"kind": "dresser", "x": -16.6, "z": 2.5, "w": 1.8, "h": 3.2, "d": 4.0, "color": "#c9cfd8"}]}, {"id": "violet-bath", "name": "Violet's bathroom", "floor": 2, "type": "bathrooms", "x": -4, "z": -2, "w": 10, "l": 4, "measured": false, "finish": "Tile", "notes": "Johnson 1500 soft-close pocket door upgrade.", "furniture": [{"kind": "vanity", "x": 0.5, "z": -1.0, "w": 3.6, "h": 2.8, "d": 1.8, "color": "#d5dce6"}]}, {"id": "master-bed", "name": "Master bedroom", "floor": 2, "type": "bedrooms", "x": -18, "z": -16, "w": 14, "l": 10, "measured": false, "finish": "Hardwood", "notes": "30\" 6-panel solid-core door, custom closet & access to future side balcony.", "furniture": [{"kind": "bed", "x": -11.2, "z": -11.2, "w": 6.4, "h": 2.1, "d": 6.8, "color": "#4d617a"}, {"kind": "dresser", "x": -5.4, "z": -11.2, "w": 1.8, "h": 3.2, "d": 4.6, "color": "#684d39"}]}, {"id": "master-bath", "name": "Master bathroom", "floor": 2, "type": "bathrooms", "x": -18, "z": -6, "w": 14, "l": 5, "measured": false, "finish": "Tile", "notes": "Master bath suite with frosted window & double vanity.", "furniture": [{"kind": "vanity", "x": -11.0, "z": -5.0, "w": 5.6, "h": 2.8, "d": 1.8, "color": "#d5dce6"}, {"kind": "tub", "x": -16.2, "z": -3.5, "w": 2.8, "h": 1.6, "d": 4.2, "color": "#edf2f7"}]}, {"id": "master-deck", "name": "Master bedroom deck", "floor": 2, "type": "outdoor", "x": -24, "z": -14, "w": 6, "l": 7, "measured": false, "placeholder": true, "finish": "Planned side balcony (Phase 5 \u00b7 FV)", "notes": "Reserved placeholder side deck off Master Bedroom (Rev 7 sheet A6.0).", "furniture": []}, {"id": "attic", "name": "Attic", "floor": 3, "type": "storage", "x": -18, "z": -16, "w": 41, "l": 18, "measured": false, "finish": "Unfinished framing / insulation", "notes": "Unfinished mountain-pitch roof attic above living & bedrooms.", "furniture": []}]};
-
+  const FALLBACK_CONFIG = {"meta": {"project": "Hephaestus Hearth \u2014 Frazier Park Residence (True Appraisal Layout)", "pillar": "pillars/hearth/", "units": "ft", "northAngleDeg": 0, "revision": "2026-11-30-v2", "certifiedFootprint": "36x32 ft (2,304 sq ft living + 240 sq ft built-in garage per Oct 2024 Appraisal Sketch)", "disclaimer": "Exterior envelope (36x32 ft), level areas (144 / 1,008 / 1,152 ft\u00b2), 12x20 garage, 12x12 mudroom, 23x10 2nd-floor deck (Rev 7), and window/door openings (Bear Windows contract) are grounded in verified records. Individual interior partition lengths remain conceptual (FV) until tape-measured."}, "palette": {"siding": "#ecebe7", "trimBurgundy": "#6e242a", "deckWood": "#b4875e", "railWhite": "#f2f1ed", "roofShingle": "#383d46", "concrete": "#9ca2aa", "drywall": "#dde2ea", "hardwood": "#9e7752", "tile": "#7f8c9b", "garageFloor": "#6d747e"}, "levels": [{"n": 0, "id": "ground", "name": "Ground level", "sub": "garage 240 ft\u00b2 \u00b7 mudroom 144 ft\u00b2 \u00b7 crawlspace", "y": 0, "height": 8.5, "cutHeight": 5.2}, {"n": 1, "id": "first", "name": "First floor", "sub": "L-shaped 1,008 ft\u00b2 \u00b7 office, studio, guest, laundry, deck", "y": 8.5, "height": 9.0, "cutHeight": 5.2}, {"n": 2, "id": "second", "name": "Second floor", "sub": "36\u00d732 ft (1,152 ft\u00b2) \u00b7 kitchen, living, master, Violet", "y": 17.5, "height": 9.0, "cutHeight": 5.2}, {"n": 3, "id": "top", "name": "Top (Attic)", "sub": "unfinished attic under 36\u00d732 ft roof", "y": 26.5, "height": 6.5, "cutHeight": 4.5}], "rooms": [{"id": "garage", "name": "Garage", "floor": 0, "type": "garage", "x": -18, "z": -4, "w": 12, "l": 20, "measured": true, "finish": "Concrete slab \u00b7 240 ft\u00b2 (Appraisal)", "notes": "Verified 12\u00d720 ft built-in 1-car garage; white sectional door with burgundy trim, workbench, vault & motorcycle gear.", "furniture": [{"kind": "car", "x": -12.0, "z": 5.5, "w": 6.0, "h": 4.8, "d": 13.5, "color": "#2d3a4b"}, {"kind": "bench", "x": -16.4, "z": 1.0, "w": 2.2, "h": 3.0, "d": 6.5, "color": "#5c4a38"}, {"kind": "safe", "x": -16.4, "z": -2.5, "w": 2.4, "h": 5.0, "d": 2.2, "color": "#252b34"}]}, {"id": "mudroom", "name": "Mudroom", "floor": 0, "type": "living areas", "x": -18, "z": -16, "w": 12, "l": 12, "measured": true, "finish": "Utility tile \u00b7 144 ft\u00b2 (Appraisal)", "notes": "Verified 12\u00d712 ft rear-left garage entry with interior staircase rising along right wall, 46.5\u00d746.5\" window & utility fridge.", "furniture": [{"kind": "fridge", "x": -7.8, "z": -10.5, "w": 2.6, "h": 5.8, "d": 2.5, "color": "#e5e9f0"}, {"kind": "bench", "x": -15.6, "z": -13.5, "w": 3.5, "h": 1.6, "d": 1.8, "color": "#7a5c42"}]}, {"id": "crawlspace", "name": "Crawlspace", "floor": 0, "type": "house systems", "x": -6, "z": -16, "w": 24, "l": 22, "measured": false, "finish": "Sub-grade / gravel", "notes": "Under-house mechanical & plumbing bay beneath right 24' wing.", "furniture": [{"kind": "hvac", "x": 1.5, "z": -11.5, "w": 3.0, "h": 4.2, "d": 2.5, "color": "#525d6b"}]}, {"id": "deck1", "name": "Large deck (1st)", "floor": 1, "type": "outdoor", "x": -5, "z": 16, "w": 23, "l": 10, "measured": false, "finish": "Wood decking \u00b7 white rail", "notes": "Covered 23' front deck below 2nd-floor deck; leads to front-center entrance; detached left-side exterior wooden stairs.", "furniture": [{"kind": "patioTable", "x": 9.5, "z": 21.0, "w": 4.2, "h": 2.4, "d": 2.6, "color": "#6e523b"}]}, {"id": "office", "name": "Office", "floor": 1, "type": "living areas", "x": -18, "z": -4, "w": 12, "l": 20, "measured": true, "finish": "Hardwood \u00b7 240 ft\u00b2 wing (Appraisal)", "notes": "Front-left 12\u00d720 ft wing above garage; wide 70.5\u00d730.5\" front window, mirrored wall, dual workstation (45\" LG OLED + 32\" Omen).", "furniture": [{"kind": "desk", "x": -12.0, "z": 13.5, "w": 6.0, "h": 2.5, "d": 2.5, "color": "#3d332c"}, {"kind": "monitor", "x": -12.0, "z": 14.2, "w": 3.6, "h": 1.4, "d": 0.3, "color": "#151c29"}, {"kind": "chair", "x": -12.0, "z": 11.2, "w": 2.0, "h": 3.2, "d": 2.0, "color": "#273142"}, {"kind": "desk", "x": -8.0, "z": 4.0, "w": 2.4, "h": 2.5, "d": 5.2, "color": "#3d332c"}]}, {"id": "foyer", "name": "Foyer and hallway", "floor": 1, "type": "living areas", "x": -6, "z": 4, "w": 12, "l": 12, "measured": false, "finish": "Hardwood / tile", "notes": "Main front entrance off 1st-floor deck, hall & under-stairs storage.", "furniture": [{"kind": "console", "x": -4.2, "z": 9.5, "w": 1.5, "h": 2.6, "d": 3.8, "color": "#614734"}]}, {"id": "guest-bed", "name": "Guest bedroom", "floor": 1, "type": "bedrooms", "x": 6, "z": 4, "w": 12, "l": 12, "measured": false, "finish": "Hardwood", "notes": "Front-right bedroom off foyer (46.5\u00d746.5\" window, mirrored bypass closet).", "furniture": [{"kind": "bed", "x": 12.2, "z": 9.5, "w": 5.2, "h": 2.0, "d": 6.5, "color": "#5b6d85"}]}, {"id": "guest-bath", "name": "Guest bathroom", "floor": 1, "type": "bathrooms", "x": 6, "z": -4, "w": 12, "l": 8, "measured": false, "finish": "Tile", "notes": "Middle-right full bath (22.5\u00d722.75\" frosted window, vanity & tub/shower).", "furniture": [{"kind": "vanity", "x": 9.5, "z": -2.8, "w": 4.2, "h": 2.8, "d": 1.8, "color": "#d5dce6"}, {"kind": "tub", "x": 15.8, "z": 0.0, "w": 2.8, "h": 1.6, "d": 5.0, "color": "#edf2f7"}]}, {"id": "studio", "name": "Studio", "floor": 1, "type": "living areas", "x": 6, "z": -16, "w": 12, "l": 12, "measured": false, "finish": "Hardwood", "notes": "Rear-right room (46.5\u00d746.5\" window, studio desk & shelving).", "furniture": [{"kind": "desk", "x": 12.0, "z": -13.5, "w": 6.0, "h": 2.5, "d": 2.4, "color": "#4d3e32"}, {"kind": "shelf", "x": 16.8, "z": -8.5, "w": 1.4, "h": 6.0, "d": 5.0, "color": "#3a414f"}]}, {"id": "laundry", "name": "Laundry room", "floor": 1, "type": "laundry", "x": -6, "z": -16, "w": 12, "l": 20, "measured": false, "finish": "Tile \u00b7 oak cabinets", "notes": "Rear-center staircase & laundry alcove (washer, dryer & oak upper cabinets).", "furniture": [{"kind": "washer", "x": -4.0, "z": -14.2, "w": 2.4, "h": 3.2, "d": 2.4, "color": "#e5eaf2"}, {"kind": "washer", "x": -1.2, "z": -14.2, "w": 2.4, "h": 3.2, "d": 2.4, "color": "#e5eaf2"}]}, {"id": "deck2", "name": "Large deck (2nd)", "floor": 2, "type": "outdoor", "x": -5, "z": 16, "w": 23, "l": 10, "measured": true, "finish": "2\u00d76\u00d712 staggered \u00b7 230 ft\u00b2 (Rev 7)", "notes": "Verified Rev 7: 23'-0\" \u00d7 10'-0\", 21 courses, 4\u00d76 posts P1/P2/P4/P5, 29\" 2\u00d74 balusters, cap rails; 70\u00d779\" sliding glass door off Living Room.", "furniture": [{"kind": "grill", "x": 15.2, "z": 17.8, "w": 3.2, "h": 3.4, "d": 1.8, "color": "#2c333f"}, {"kind": "patioTable", "x": 5.5, "z": 21.2, "w": 5.2, "h": 2.4, "d": 3.0, "color": "#72553c"}]}, {"id": "kitchen", "name": "Kitchen", "floor": 2, "type": "kitchen", "x": -18, "z": 2, "w": 14, "l": 14, "measured": false, "finish": "Tile / overhauled counters", "notes": "Front-left per Appraisal Sketch: U-shaped counter, corner undermount sink under 2\u00d7 34.5\" corner windows + 70.25\u00d746.5\" window, commercial faucet, GE microwave & dishwasher.", "furniture": [{"kind": "counter", "x": -16.8, "z": 9.0, "w": 2.2, "h": 3.0, "d": 12.0, "color": "#d5dce6"}, {"kind": "counter", "x": -11.2, "z": 14.8, "w": 11.0, "h": 3.0, "d": 2.2, "color": "#d5dce6"}, {"kind": "counter", "x": -10.5, "z": 4.2, "w": 8.5, "h": 3.0, "d": 2.2, "color": "#4e5b6e"}, {"kind": "fridge", "x": -6.0, "z": 13.8, "w": 2.8, "h": 6.0, "d": 2.6, "color": "#aeb8c7"}]}, {"id": "living", "name": "Living room", "floor": 2, "type": "living areas", "x": -4, "z": 0, "w": 22, "l": 16, "measured": false, "finish": "Hardwood", "notes": "Front-right per Appraisal Sketch: diagonal stone corner fireplace with stained mantle, 70\u00d779\" sliding glass door to 2nd-floor deck, dining & lounge area.", "furniture": [{"kind": "fireplace", "x": 15.6, "z": 13.8, "w": 4.6, "h": 7.6, "d": 2.4, "color": "#6b6760"}, {"kind": "sofa", "x": 8.5, "z": 5.5, "w": 8.2, "h": 2.6, "d": 3.2, "color": "#445368"}, {"kind": "coffeeTable", "x": 8.5, "z": 9.5, "w": 4.2, "h": 1.4, "d": 2.2, "color": "#6c4e35"}, {"kind": "diningTable", "x": 0.5, "z": 4.5, "w": 5.5, "h": 2.5, "d": 3.4, "color": "#7c5b3e"}]}, {"id": "violet-room", "name": "Violet's room", "floor": 2, "type": "bedrooms", "x": -18, "z": -16, "w": 12, "l": 18, "measured": false, "finish": "Hardwood", "notes": "Rear-left bedroom per Appraisal Sketch; 46.5\u00d746.75\" window, 30\" 6-panel door & mirrored closet.", "furniture": [{"kind": "bed", "x": -12.2, "z": -9.5, "w": 4.2, "h": 2.0, "d": 6.2, "color": "#8c6ea8"}, {"kind": "dresser", "x": -16.8, "z": -3.5, "w": 1.8, "h": 3.2, "d": 4.0, "color": "#c9cfd8"}]}, {"id": "violet-bath", "name": "Violet's bathroom", "floor": 2, "type": "bathrooms", "x": -6, "z": -16, "w": 8, "l": 10, "measured": false, "finish": "Tile", "notes": "Rear-center-left bath per Appraisal Sketch; Johnson 1500 soft-close pocket door upgrade.", "furniture": [{"kind": "vanity", "x": -2.0, "z": -14.8, "w": 3.8, "h": 2.8, "d": 1.8, "color": "#d5dce6"}, {"kind": "tub", "x": -4.4, "z": -9.5, "w": 2.6, "h": 1.6, "d": 4.6, "color": "#edf2f7"}]}, {"id": "master-bath", "name": "Master bathroom", "floor": 2, "type": "bathrooms", "x": 2, "z": -16, "w": 6, "l": 10, "measured": false, "finish": "Tile", "notes": "Rear-center-right bath per Appraisal Sketch (34.5\u00d734.5\" frosted window).", "furniture": [{"kind": "vanity", "x": 5.0, "z": -14.8, "w": 4.4, "h": 2.8, "d": 1.8, "color": "#d5dce6"}]}, {"id": "master-bed", "name": "Master bedroom", "floor": 2, "type": "bedrooms", "x": 8, "z": -16, "w": 10, "l": 16, "measured": false, "finish": "Hardwood", "notes": "Rear-right bedroom per Appraisal Sketch: 46.5\u00d722.5\" high window + 57.75\u00d778.5\" sliding glass door opening to side balcony.", "furniture": [{"kind": "bed", "x": 12.8, "z": -9.5, "w": 6.0, "h": 2.1, "d": 6.8, "color": "#4d617a"}, {"kind": "dresser", "x": 9.4, "z": -2.8, "w": 1.8, "h": 3.2, "d": 4.2, "color": "#684d39"}]}, {"id": "master-deck", "name": "Master bedroom deck", "floor": 2, "type": "outdoor", "x": 18, "z": -12, "w": 6, "l": 8, "measured": false, "placeholder": true, "finish": "Planned side balcony (Phase 5 \u00b7 FV)", "notes": "Side balcony off Master Bedroom 57.75\u00d778.5\" sliding door (Rev 7 sheet A6.0).", "furniture": []}, {"id": "attic", "name": "Attic", "floor": 3, "type": "storage", "x": -18, "z": -16, "w": 36, "l": 32, "measured": true, "finish": "Unfinished framing \u00b7 36\u00d732 ft envelope", "notes": "Unfinished attic under gently sloped 36\u00d732 ft mountain roof.", "furniture": []}]};
   let HOUSE_CONFIG = JSON.parse(JSON.stringify(FALLBACK_CONFIG));
-  let activeFloor = "all";
-  let viewMode = "exterior";
-  let selectedRoomId = null;
-  let showLabels = true;
-  let showFurniture = true;
-  let showOverlay = false;
-  let autoRotate = false;
+  let activeFloor = "all", viewMode = "exterior", selectedRoomId = null;
+  let showLabels = true, showFurniture = true, showOverlay = false, autoRotate = false;
 
   hostCard.innerHTML = `
     <div class="h-3d-head">
       <div>
-        <p class="kicker" style="margin:0">Interactive 3D House · Frazier Park</p>
-        <p class="sub" style="margin:2px 0 0">White T1-11 exterior, burgundy trim, 23×10 ft Rev 7 deck &amp; all 19 rooms synced live with Hearth.</p>
+        <p class="kicker" style="margin:0">Interactive 3D House · 36×32 ft Certified Footprint</p>
+        <p class="sub" style="margin:2px 0 0">2,304 sq ft living + 240 sq ft garage (Oct 2024 Appraisal) · 23×10 ft Rev 7 deck · 19 Hearth rooms synced live.</p>
       </div>
       <div class="h-3d-modes" role="group" aria-label="3D view mode">
         <button class="h-3d-btn on" type="button" data-m="exterior">Exterior</button>
@@ -57,8 +51,8 @@
       <div class="h-3d-canvas" id="h3d-canvas"></div>
       <div class="h-3d-labels" id="h3d-labels"></div>
       <div class="h-3d-mini-wrap">
-        <small id="h3d-mini-title">2nd Floor Minimap</small>
-        <canvas class="h-3d-mini" id="h3d-mini" width="174" height="96"></canvas>
+        <small id="h3d-mini-title">2nd Floor (36×32 ft)</small>
+        <canvas class="h-3d-mini" id="h3d-mini" width="174" height="106"></canvas>
       </div>
       <div class="h-3d-walk" id="h3d-walk">
         <span>Drag look · WASD move</span>
@@ -80,7 +74,7 @@
         <button class="h-3d-btn" type="button" id="h3d-exp">Export Config</button>
       </div>
     </div>
-    <p class="h-3d-note">Click any room in 3D or on the minimap to open its Hearth inspector below. 2nd-floor deck (23×10 ft) verified from Rev 7; other interior dimensions conceptual (FV) until measured in Hearth.</p>
+    <p class="h-3d-note">Click any room in 3D or on the minimap to open its Hearth inspector. Envelope (36×32 ft), Garage (12×20 ft), Mudroom (12×12 ft), 1st-floor left wing (12×20 ft) &amp; 2nd-floor deck (23×10 ft) verified from Appraisal Sketch &amp; Rev 7.</p>
   `;
 
   const host = document.getElementById("h3d-canvas");
@@ -90,7 +84,7 @@
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#0b1324");
-  scene.fog = new THREE.FogExp2("#0b1324", 0.0052);
+  scene.fog = new THREE.FogExp2("#0b1324", 0.0048);
   const camera = new THREE.PerspectiveCamera(44, 1, 0.25, 420);
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
@@ -108,8 +102,8 @@
   const sunLight = new THREE.DirectionalLight("#fff4e0", 1.15);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(1024, 1024);
-  const sc = 46;
-  Object.assign(sunLight.shadow.camera, { near: 5, far: 150, left: -sc, right: sc, top: sc, bottom: -sc });
+  const sc = 48;
+  Object.assign(sunLight.shadow.camera, { near: 5, far: 160, left: -sc, right: sc, top: sc, bottom: -sc });
   scene.add(sunLight);
   const fillLight = new THREE.DirectionalLight("#9fd4e6", 0.28);
   fillLight.position.set(-34, 22, -28);
@@ -139,8 +133,7 @@
 
   function hearthRoomMeta(id) {
     if (!window.HEARTH || !HEARTH.house) return null;
-    const h = HEARTH.house();
-    for (const F of h.floors) {
+    for (const F of HEARTH.house().floors) {
       const hit = F.rooms.find((r) => r.id === id);
       if (hit) return hit;
     }
@@ -153,13 +146,14 @@
   }
 
   function buildSite() {
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), new THREE.MeshStandardMaterial({ map: TEX.ground, roughness: 0.96 }));
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshStandardMaterial({ map: TEX.ground, roughness: 0.96 }));
     ground.rotation.x = -Math.PI / 2; ground.position.y = -0.08; ground.receiveShadow = true; worldGroup.add(ground);
-    const drive = new THREE.Mesh(new THREE.BoxGeometry(19, 0.16, 26), new THREE.MeshStandardMaterial({ color: "#9da4ad", roughness: 0.9 }));
-    drive.position.set(-9, -0.02, 22); drive.receiveShadow = true; worldGroup.add(drive);
+    // Concrete driveway aligned directly in front of the 12'-wide built-in garage (x: -18..-6, z: +16..+40)
+    const drive = new THREE.Mesh(new THREE.BoxGeometry(13.5, 0.16, 26), new THREE.MeshStandardMaterial({ color: "#9da4ad", roughness: 0.9 }));
+    drive.position.set(-12, -0.02, 29); drive.receiveShadow = true; worldGroup.add(drive);
     const trunkMat = new THREE.MeshStandardMaterial({ color: "#4f3a29", roughness: 0.95 });
     const pineMat = new THREE.MeshStandardMaterial({ color: "#2d4c37", roughness: 0.88 });
-    [[34, -8, 1.3], [16, -28, 1.4], [-12, -30, 1.2], [-32, -18, 1.3]].forEach(([x, z, s]) => {
+    [[30, -8, 1.3], [14, -30, 1.4], [-14, -30, 1.2], [-30, -10, 1.3]].forEach(([x, z, s]) => {
       const g = new THREE.Group();
       const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.55 * s, 0.85 * s, 8 * s, 7), trunkMat); tr.position.y = 4 * s; g.add(tr);
       [0, 1, 2].forEach((k) => { const c = new THREE.Mesh(new THREE.ConeGeometry((5 - k) * s, 8 * s, 8), pineMat); c.position.y = (9.5 + k * 4.5) * s; g.add(c); });
@@ -209,6 +203,11 @@
       }
       (r.furniture || []).forEach((f) => {
         const fm = box(furnGroup, f.w, f.h, f.d, f.x, L.y + th + f.h / 2, f.z, trackClip(new THREE.MeshStandardMaterial({ color: f.color || "#64748b", roughness: 0.7 })), true);
+        if (f.kind === "fireplace") {
+          fm.rotation.y = -Math.PI / 4; // Diagonal stone corner fireplace per Appraisal photo!
+          const mantle = box(furnGroup, f.w + 0.7, 0.38, 0.9, f.x - 0.35, L.y + th + 4.3, f.z - 0.35, trackClip(new THREE.MeshStandardMaterial({ color: "#7c4f2b", roughness: 0.6 })), true);
+          mantle.rotation.y = -Math.PI / 4;
+        }
         fm.userData = { roomId: r.id, floor: r.floor };
       });
       const lbl = document.createElement("button");
@@ -218,7 +217,7 @@
       roomMeshes[r.id] = { room: r, floorMesh, baseColor: fMat.color.clone(), lbl, center: new THREE.Vector3(cx, L.y + 2.2, cz), floorY: L.y };
     });
 
-    // Exterior shell (White T1-11 + Burgundy trim)
+    // Exterior shell: Certified 36x32 ft box (x: -18..+18, z: -16..+16)
     const addWin = (x, y, z, w, h, ry = 0) => {
       const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry;
       box(g, w - 0.4, h - 0.4, 0.25, 0, 0, 0, matGlass, false);
@@ -228,27 +227,38 @@
       box(g, 0.35, h + 0.3, 0.45, w / 2, 0, 0.12, matTrim, false);
       houseGroup.add(g);
     };
-    box(houseGroup, 18.2, 26.5, 0.6, -9, 13.25, 10, matSiding);
-    box(houseGroup, 0.6, 26.5, 26.2, -18, 13.25, -3, matSiding);
-    box(houseGroup, 41.2, 26.5, 0.6, 2.5, 13.25, -16, matSiding);
-    box(houseGroup, 0.6, 26.5, 18.2, 23, 13.25, -7, matSiding);
-    box(houseGroup, 23.2, 26.5, 0.6, 11.5, 13.25, 2, matSiding);
-    box(houseGroup, 0.6, 26.5, 8.2, 0, 13.25, 6, matSiding);
-    box(houseGroup, 18.6, 0.48, 0.24, -9, 8.5, 10.32, matTrim, false);
-    box(houseGroup, 18.6, 0.48, 0.24, -9, 17.5, 10.32, matTrim, false);
-    box(houseGroup, 9.6, 7.2, 0.35, -9, 3.6, 10.22, matGarage);
-    box(houseGroup, 10.4, 0.55, 0.5, -9, 7.45, 10.28, matTrim, false);
-    box(houseGroup, 0.5, 7.6, 0.5, -14, 3.8, 10.28, matTrim, false);
-    box(houseGroup, 0.5, 7.6, 0.5, -4, 3.8, 10.28, matTrim, false);
-    addWin(-9, 13.2, 10.3, 6.8, 3.6, 0); addWin(-14.2, 22.8, 10.3, 3.8, 3.1, 0);
-    addWin(8.5, 21.4, 2.3, 6.4, 6.8, 0); addWin(17.5, 22.0, 2.3, 4.4, 3.6, 0);
-    addWin(11.5, 13.0, 2.3, 4.6, 3.4, 0);
+    box(houseGroup, 36.2, 26.5, 0.6, 0, 13.25, 16, matSiding);       // Front wall (z=+16)
+    box(houseGroup, 36.2, 26.5, 0.6, 0, 13.25, -16, matSiding);      // Rear wall (z=-16)
+    box(houseGroup, 0.6, 26.5, 32.2, -18, 13.25, 0, matSiding);      // Left wall (x=-18)
+    box(houseGroup, 0.6, 26.5, 32.2, 18, 13.25, 0, matSiding);       // Right wall (x=+18)
 
-    // Under-deck burgundy posts + 1st-floor white columns + railings + stairs
-    [0.6, 8.0, 15.4, 22.4].forEach((px) => { box(houseGroup, 0.65, 8.5, 0.65, px, 4.25, 11.4, matTrim); box(houseGroup, 1.15, 0.55, 1.15, px, 0.28, 11.4, matConcrete); });
-    box(houseGroup, 23, 0.85, 0.75, 11.5, 8.2, 11.4, matTrim);
-    [0.6, 11.5, 22.4].forEach((px) => box(houseGroup, 0.55, 9, 0.55, px, 13, 11.5, matRail));
-    box(houseGroup, 23.2, 0.9, 0.5, 11.5, 17.4, 11.85, matRail);
+    // Burgundy belly-band & corner trim (exact match to 20241102_100641.jpg)
+    box(houseGroup, 12.6, 0.48, 0.24, -12, 8.5, 16.32, matTrim, false);
+    box(houseGroup, 12.6, 0.48, 0.24, -12, 17.5, 16.32, matTrim, false);
+    [[-18.1, 16.1], [18.1, 16.1], [18.1, -16.1], [-18.1, -16.1]].forEach(([cx, cz]) => box(houseGroup, 0.42, 26.5, 0.42, cx, 13.25, cz, matTrim, false));
+
+    // Built-in 1-car garage door on Ground Left Front (x: -18..-6, z=+16)
+    box(houseGroup, 9.2, 7.2, 0.35, -12, 3.6, 16.22, matGarage);
+    box(houseGroup, 10.0, 0.55, 0.5, -12, 7.45, 16.28, matTrim, false);
+    box(houseGroup, 0.5, 7.6, 0.5, -16.8, 3.8, 16.28, matTrim, false);
+    box(houseGroup, 0.5, 7.6, 0.5, -7.2, 3.8, 16.28, matTrim, false);
+
+    // Measured Bear Windows openings
+    addWin(-12.0, 13.2, 16.3, 5.9, 2.6, 0);          // 1st-floor Office front window (70.5x30.5")
+    addWin(-14.5, 22.8, 16.3, 2.9, 2.9, 0);          // 2nd-floor Kitchen corner window (34.5x34.5")
+    addWin(-18.3, 22.8, 12.5, 2.9, 2.9, -Math.PI/2); // 2nd-floor Kitchen side corner window (34.5x34.5")
+    addWin(6.0, 21.4, 16.3, 5.85, 6.6, 0);           // 2nd-floor Living Room slider to deck2 (70x79")
+    addWin(0.0, 12.1, 16.3, 3.0, 6.6, 0);            // 1st-floor Entrance door off deck1
+    addWin(11.5, 13.0, 16.3, 3.9, 3.9, 0);           // 1st-floor Guest Bed front window (46.5x46.5")
+    addWin(18.3, 21.5, -8.0, 4.8, 6.55, Math.PI/2);  // 2nd-floor Master slider to side deck (57.75x78.5")
+    addWin(13.0, 23.2, -16.3, 3.9, 1.9, Math.PI);    // 2nd-floor Master high rear window (46.5x22.5")
+    addWin(-12.0, 22.0, -16.3, 3.9, 3.9, Math.PI);   // 2nd-floor Violet's room rear window (46.5x46.75")
+
+    // Stacked 23x10 ft Front Decks (x: -5..+18, z: +16..+26) + Burgundy Under-Deck Posts + Detached Left Stairs
+    [-4.4, 3.0, 10.4, 17.4].forEach((px) => { box(houseGroup, 0.65, 8.5, 0.65, px, 4.25, 25.4, matTrim); box(houseGroup, 1.15, 0.55, 1.15, px, 0.28, 25.4, matConcrete); });
+    box(houseGroup, 23, 0.85, 0.75, 6.5, 8.2, 25.4, matTrim);
+    [-4.4, 6.5, 17.4].forEach((px) => box(houseGroup, 0.55, 9, 0.55, px, 13, 25.5, matRail));
+    box(houseGroup, 23.2, 0.9, 0.5, 6.5, 17.4, 25.85, matRail);
 
     const rail = (x1, z1, x2, z2, by, rh = 3.2) => {
       const len = Math.hypot(x2 - x1, z2 - z1), rg = new THREE.Group();
@@ -258,25 +268,23 @@
       for (let pz = -len / 2 + 0.4; pz < len / 2 - 0.3; pz += 0.6) box(rg, 0.14, rh - 0.45, 0.14, 0, rh / 2 + 0.1, pz, matRail, false);
       houseGroup.add(rg);
     };
-    rail(4.6, 11.7, 22.6, 11.7, 9.0); rail(22.6, 2.2, 22.6, 11.7, 9.0);
-    rail(0.4, 11.7, 22.6, 11.7, 18.0, 3.3); rail(22.6, 2.2, 22.6, 11.7, 18.0, 3.3);
-    for (let i = 0; i < 13; i++) { const t = i / 12; box(houseGroup, 0.95, 0.25, 3.2, 1 + t * 8.2, 0.4 + t * 8.3, 10.1, matDeck); }
+    rail(-0.4, 25.7, 17.6, 25.7, 9.0); rail(17.6, 16.2, 17.6, 25.7, 9.0);
+    rail(-4.6, 25.7, 17.6, 25.7, 18.0, 3.3); rail(17.6, 16.2, 17.6, 25.7, 18.0, 3.3);
+    for (let i = 0; i < 13; i++) { const t = i / 12; box(houseGroup, 0.95, 0.25, 3.2, -4.4 + t * 8.2, 0.4 + t * 8.3, 24.1, matDeck); }
 
-    // Pitched mountain roof + stainless chimney
-    const sF = new THREE.Mesh(new THREE.BoxGeometry(44.5, 0.65, 16.5), matRoof); sF.position.set(2.5, 29.8, 1.5); sF.rotation.x = 0.36; houseGroup.add(sF);
-    const sB = new THREE.Mesh(new THREE.BoxGeometry(44.5, 0.65, 15.5), matRoof); sB.position.set(2.5, 29.8, -11.5); sB.rotation.x = -0.36; houseGroup.add(sB);
-    box(houseGroup, 44.8, 0.75, 0.45, 2.5, 26.8, 9.4, matTrim, false);
-    const chim = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 9.5, 14), matMetal); chim.position.set(16.5, 32.5, 0.5); houseGroup.add(chim);
+    // Gently sloped mountain roof over 36x32 ft house + stainless chimney pipe above front-right corner fireplace!
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(39.5, 0.75, 36.0), matRoof);
+    roof.position.set(0, 29.2, 0); roof.rotation.z = -0.10; roof.castShadow = true; houseGroup.add(roof);
+    box(houseGroup, 39.8, 0.8, 0.45, 0, 27.6, 18.0, matTrim, false);
+    const chim = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 9.5, 14), matMetal); chim.position.set(15.6, 32.5, 13.8); houseGroup.add(chim);
 
     syncLiveHearth();
   }
 
   function syncLiveHearth() {
     Object.values(roomMeshes).forEach((rm) => {
-      const meta = hearthRoomMeta(rm.room.id);
-      const dims = hearthRecordedDims(rm.room.id);
-      const pct = meta ? meta.pct : null;
-      const isSel = selectedRoomId === rm.room.id;
+      const meta = hearthRoomMeta(rm.room.id), dims = hearthRecordedDims(rm.room.id);
+      const pct = meta ? meta.pct : null, isSel = selectedRoomId === rm.room.id;
       const dimText = dims ? `${dims.w}×${dims.l}ft` : (rm.room.measured ? `${rm.room.w}×${rm.room.l}ft` : "FV");
       rm.lbl.innerHTML = `${rm.room.name} <small>${pct != null ? pct + "% · " : ""}${dimText}</small>`;
       rm.lbl.classList.toggle("sel", isSel);
@@ -288,11 +296,10 @@
   }
 
   const cam = {
-    target: new THREE.Vector3(2.5, 12, -1), dTarget: new THREE.Vector3(2.5, 12, -1),
-    sph: new THREE.Spherical(64, 1.16, 0.48), dSph: new THREE.Spherical(64, 1.16, 0.48),
-    walkPos: new THREE.Vector3(12, 23, -4), yaw: 0, pitch: -0.04, walkFloor: 2
+    target: new THREE.Vector3(0, 12, 3), dTarget: new THREE.Vector3(0, 12, 3),
+    sph: new THREE.Spherical(68, 1.16, 0.46), dSph: new THREE.Spherical(68, 1.16, 0.46),
+    walkPos: new THREE.Vector3(6, 23, 8), yaw: 0, pitch: -0.04, walkFloor: 2
   };
-
   function applyCut(v) {
     document.getElementById("h3d-cut").value = v;
     document.getElementById("h3d-cut-v").textContent = v >= 35.5 ? "Full" : v.toFixed(1) + " ft";
@@ -305,7 +312,7 @@
     document.getElementById("h3d-mini-title").textContent = (L ? L.name : "2nd Floor") + " Minimap";
     if (L) {
       cam.walkFloor = L.n; cam.walkPos.y = L.y + 5.5;
-      if (viewMode === "dollhouse" || viewMode === "plan") { applyCut(L.y + L.cutHeight); cam.dTarget.set(2.5, L.y + 1.5, -2); }
+      if (viewMode === "dollhouse" || viewMode === "plan") { applyCut(L.y + L.cutHeight); cam.dTarget.set(0, L.y + 1.5, 2); }
     } else if (viewMode === "exterior") applyCut(36);
     drawMinimap();
   }
@@ -316,19 +323,19 @@
     document.getElementById("h3d-walk").classList.toggle("open", wk);
     document.getElementById("h3d-joy").classList.toggle("open", wk);
     if (m === "exterior") { applyCut(36); setPreset("reset"); }
-    else if (m === "dollhouse") { if (activeFloor === "all") setFloor(2); const L = HOUSE_CONFIG.levels.find((x) => x.n === activeFloor) || HOUSE_CONFIG.levels[2]; applyCut(L.y + L.cutHeight); cam.dSph.set(50, 0.86, 0.42); }
-    else if (m === "plan") { if (activeFloor === "all") setFloor(2); const L = HOUSE_CONFIG.levels.find((x) => x.n === activeFloor) || HOUSE_CONFIG.levels[2]; applyCut(L.y + L.cutHeight); cam.dSph.set(56, 0.05, 0.001); }
+    else if (m === "dollhouse") { if (activeFloor === "all") setFloor(2); const L = HOUSE_CONFIG.levels.find((x) => x.n === activeFloor) || HOUSE_CONFIG.levels[2]; applyCut(L.y + L.cutHeight); cam.dSph.set(54, 0.86, 0.42); }
+    else if (m === "plan") { if (activeFloor === "all") setFloor(2); const L = HOUSE_CONFIG.levels.find((x) => x.n === activeFloor) || HOUSE_CONFIG.levels[2]; applyCut(L.y + L.cutHeight); cam.dSph.set(62, 0.05, 0.001); }
     else if (wk) { applyCut(36); const rm = roomMeshes[selectedRoomId] || roomMeshes.living; if (rm) { cam.walkFloor = rm.room.floor; cam.walkPos.set(rm.center.x, rm.floorY + 5.5, rm.center.z); } }
   }
   function setPreset(p) {
     if (viewMode === "walkthrough") setMode("exterior");
-    cam.dTarget.set(2.5, 12, -1);
-    if (p === "front") cam.dSph.set(62, 1.24, 0.08);
-    else if (p === "left") cam.dSph.set(64, 1.22, -Math.PI / 2);
-    else if (p === "back") cam.dSph.set(64, 1.22, Math.PI);
-    else if (p === "right") cam.dSph.set(64, 1.22, Math.PI / 2);
-    else if (p === "top") cam.dSph.set(68, 0.08, 0.01);
-    else cam.dSph.set(64, 1.16, 0.48);
+    cam.dTarget.set(0, 12, 3);
+    if (p === "front") cam.dSph.set(66, 1.24, 0.08);
+    else if (p === "left") cam.dSph.set(68, 1.22, -Math.PI / 2);
+    else if (p === "back") cam.dSph.set(68, 1.22, Math.PI);
+    else if (p === "right") cam.dSph.set(68, 1.22, Math.PI / 2);
+    else if (p === "top") cam.dSph.set(72, 0.08, 0.01);
+    else cam.dSph.set(68, 1.16, 0.46);
   }
   function selectRoom(id, notifyHearth, forceMode) {
     selectedRoomId = id;
@@ -337,19 +344,18 @@
     if (forceMode) setMode(forceMode);
     else if (viewMode === "exterior") setMode("dollhouse");
     cam.dTarget.copy(rm.center);
-    if (viewMode === "dollhouse") cam.dSph.set(30, 0.85, cam.dSph.theta);
+    if (viewMode === "dollhouse") cam.dSph.set(32, 0.85, cam.dSph.theta);
     if (viewMode === "walkthrough") cam.walkPos.set(rm.center.x, rm.floorY + 5.5, rm.center.z);
     syncLiveHearth();
     if (notifyHearth && window.HEARTH && HEARTH.inspectRoom) HEARTH.inspectRoom(id, { from3D: true });
   }
-
   function drawMinimap() {
     const W = miniCanvas.width, H = miniCanvas.height;
     miniCtx.clearRect(0, 0, W, H);
     const fl = activeFloor === "all" ? 2 : activeFloor;
     const rooms = HOUSE_CONFIG.rooms.filter((r) => r.floor === fl);
     miniHits = [];
-    const minX = -25, maxX = 24, minZ = -17, maxZ = 13;
+    const minX = -20, maxX = 25, minZ = -18, maxZ = 28;
     const sc = Math.min((W - 10) / (maxX - minX), (H - 10) / (maxZ - minZ));
     const ox = (W - (maxX - minX) * sc) / 2, oy = (H - (maxZ - minZ) * sc) / 2;
     rooms.forEach((r) => {
@@ -363,7 +369,6 @@
     });
   }
 
-  // Events
   hostCard.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.m)));
   hostCard.querySelectorAll("[data-fl]").forEach((b) => b.addEventListener("click", () => setFloor(b.dataset.fl)));
   hostCard.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => setPreset(b.dataset.p)));
@@ -390,7 +395,6 @@
     if (hit) selectRoom(hit.id, true);
   });
 
-  // Pointer orbit/pan/raycast & walkthrough keys
   let down = false, btn = 0, lx = 0, ly = 0, dist = 0;
   const rc = new THREE.Raycaster(), ndc = new THREE.Vector2(), keys = {};
   host.addEventListener("pointerdown", (e) => { down = true; btn = e.button; lx = e.clientX; ly = e.clientY; dist = 0; host.setPointerCapture(e.pointerId); });
@@ -421,7 +425,6 @@
   window.addEventListener("keydown", (e) => { if (!["INPUT", "TEXTAREA", "SELECT"].includes((e.target || {}).tagName)) keys[e.key.toLowerCase()] = true; });
   window.addEventListener("keyup", (e) => { keys[e.key.toLowerCase()] = false; });
 
-  // Expose two-way hook for app.js & subscribe to live store updates
   if (window.HEARTH) window.HEARTH.focusRoom3D = (id, mode) => selectRoom(id, false, mode);
   window.addEventListener("pk:store", () => syncLiveHearth());
 
@@ -441,8 +444,8 @@
       const sp = (keys.shift ? 18 : 9.5) * dt;
       const mf = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0);
       const mr = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0);
-      cam.walkPos.x = Math.max(-23, Math.min(24, cam.walkPos.x + (-Math.sin(cam.yaw) * mf + Math.cos(cam.yaw) * mr) * sp));
-      cam.walkPos.z = Math.max(-16, Math.min(13, cam.walkPos.z + (-Math.cos(cam.yaw) * mf - Math.sin(cam.yaw) * mr) * sp));
+      cam.walkPos.x = Math.max(-19, Math.min(23, cam.walkPos.x + (-Math.sin(cam.yaw) * mf + Math.cos(cam.yaw) * mr) * sp));
+      cam.walkPos.z = Math.max(-16, Math.min(26, cam.walkPos.z + (-Math.cos(cam.yaw) * mf - Math.sin(cam.yaw) * mr) * sp));
       camera.position.copy(cam.walkPos);
       camera.lookAt(cam.walkPos.x - Math.sin(cam.yaw) * Math.cos(cam.pitch), cam.walkPos.y + Math.sin(cam.pitch), cam.walkPos.z - Math.cos(cam.yaw) * Math.cos(cam.pitch));
     } else {
