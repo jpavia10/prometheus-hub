@@ -443,7 +443,7 @@
       <header class="ln-dhead${FACE[pid] ? " has-face" : ""}">${FACE[pid] ? `<img class="ln-dface" src="${DOCS}${FACE[pid]}.webp" alt="" decoding="async">` : ""}<div><p class="ln-kick">${toYou ? `${esc(toYou)} · ` : ""}${esc(CONF[p.status] || p.status)}${p.local ? " · added on this device" : ""}</p>
         <h3>${esc(p.status === "placeholder" ? p.placeholder : nm(p))}</h3><p class="ln-dlife">${esc(life(M, p))}${p.born_est ? ` · born ${esc(p.born_est.text)}` : ""}</p></div>
         ${names ? `<div class="ln-names">${names}</div>` : ""}</header>
-      ${pics.length ? `<div class="ln-strip" role="list" aria-label="Pictures of ${esc(firstName(p))}">${pics.map((m) => `<button type="button" role="listitem" class="ln-doc ln-shot" data-img="${m.img}" data-src="${m.src}" data-cap="${esc(m.caption)}" aria-label="${esc(m.caption)}"><img loading="lazy" decoding="async" src="${DOCS}t/${m.img}.webp" alt=""><span>${esc(m.when || m.year || "")}</span></button>`).join("")}<a class="ln-strip-more" href="album/#${pid}">${pics.length > 1 ? `All ${pics.length} in the album` : "In the album"} ›</a></div>` : ""}
+      ${pics.length ? `<div class="ln-strip" role="list" aria-label="Pictures of ${esc(firstName(p))}">${pics.map((m) => `<button type="button" role="listitem" class="ln-doc ln-shot" data-img="${m.img}" data-src="${m.src}" data-cap="${esc(m.caption)}" aria-label="${esc(m.caption)}"><img loading="lazy" decoding="async" src="${picUrl(m.img, true)}" alt=""><span>${esc(m.when || m.year || "")}</span></button>`).join("")}<a class="ln-strip-more" href="album/#${pid}">${pics.length > 1 ? `All ${pics.length} in the album` : "In the album"} ›</a></div>` : ""}
       ${p.summary ? `<p class="ln-sum">${esc(p.summary)}</p>` : ""}${storyLinks(pid)}${p.note ? `<p class="ln-note">${esc(p.note)}</p>` : ""}${p.note_local ? `<p class="ln-note">${esc(p.note_local)}</p>` : ""}
       ${p.born_est ? `<p class="ln-note">Basis for the estimate: ${esc(p.born_est.basis)}.</p>` : ""}
       ${p.infer && p.infer.length ? `<h4>What can be inferred</h4><ul class="ln-infer">${p.infer.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
@@ -500,10 +500,14 @@
   }
 
   /* ------------------------------------------------------------------ documents: a full-screen viewer with Curator's Loupe & Ink Restorer */
+  /* Wave 5 pictures (Gemini, 30 Nov) live in the Kin Drive archive, not in docs/: serve them as album/app.js does, by Drive thumbnail */
+  let W5 = null;
+  const w5 = (img) => { if (!W5) { W5 = {}; for (const it of (L.album && L.album.items) || []) if (it.src === "S-wave5-gemini" && it.drive) W5[it.img] = it.drive; } return W5[img]; };
+  const picUrl = (img, thumb) => { const id = w5(img); return id ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=${thumb ? "w480" : "w1400"}` : `${DOCS}${thumb ? "t/" : ""}${img}.webp`; };
   function viewer(img, srcId, cap) {
     const s0 = ui.M.SRC[srcId] || {}, s = cap ? Object.assign({}, s0, { short: cap.length > 90 ? cap.slice(0, 87) + "…" : cap, read: cap.length > 90 ? cap : "" }) : s0;   /* a picture from a story or the album speaks with its own caption */
     const box = h("div", { class: "ln-view", role: "dialog", "aria-modal": "true", "aria-label": s.short || img, tabindex: "-1" });
-    box.innerHTML = `<div class="ln-vstage"><img src="${DOCS}${img}.webp" alt="${esc(s.short || img)}" draggable="false"></div>
+    box.innerHTML = `<div class="ln-vstage"><img src="${picUrl(img)}" alt="${esc(s.short || img)}" draggable="false"></div>
       <div class="ln-vtools" role="toolbar" aria-label="Curator archival inspection tools">
         <button type="button" class="ln-vbtn" data-vt="1">1×</button>
         <button type="button" class="ln-vbtn" data-vt="2.5">2.5×</button>
@@ -714,7 +718,7 @@
       const short = (s2) => (s2.length > 64 ? s2.slice(0, 61).replace(/\s+\S*$/, "") + "…" : s2);
       return `<article class="st-ch" id="st-${s.id}-${i}"><p class="st-when">${esc(c.when)}</p><h3>${esc(c.title)}</h3><p class="st-text">${esc(c.text)}</p>
         ${c.people.length ? `<div class="st-ppl">${c.people.filter((id) => M.P[id]).map((id) => `<button type="button" class="st-p" data-go="${id}"><b>${esc(nm(M.P[id]))}</b><small>${esc(rel(id))}</small></button>`).join("")}</div>` : ""}
-        ${docs.length ? `<div class="ln-docs st-docs">${docs.map((d) => `<button type="button" class="ln-doc" data-img="${d.img}" data-src="${d.sid || ""}" data-cap="${esc(d.cap)}" aria-label="${esc(d.cap)}"><img loading="lazy" decoding="async" src="${DOCS}t/${d.img}.webp" alt=""><span>${esc(short(d.cap))}</span></button>`).join("")}</div>` : ""}
+        ${docs.length ? `<div class="ln-docs st-docs">${docs.map((d) => `<button type="button" class="ln-doc" data-img="${d.img}" data-src="${d.sid || ""}" data-cap="${esc(d.cap)}" aria-label="${esc(d.cap)}"><img loading="lazy" decoding="async" src="${picUrl(d.img, true)}" alt=""><span>${esc(short(d.cap))}</span></button>`).join("")}</div>` : ""}
         ${c.h.length || cx.length ? `<div class="st-hist"><p class="st-hk">The history around it</p><ul>${c.h.map(([ti, u, n]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(ti)}<span aria-hidden="true"> ↗</span></a>${n ? `<small>${esc(n)}</small>` : ""}</li>`).join("")}${cx.map((x) => `<li class="st-ctx"><time>${esc(String(x.date).slice(0, 4))}</time> ${esc(x.text)}${/^https:\/\//.test(x.url || "") ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">source<span aria-hidden="true"> ↗</span></a>` : ""}</li>`).join("")}</ul></div>` : ""}
         ${qs.length ? `<details class="st-open"><summary>Still open here (${qs.length})</summary><ul class="ln-qs">${qs.map((q) => `<li><b>${q}</b> ${esc(Q[q].q)}</li>`).join("")}</ul></details>` : ""}</article>`;
     };
@@ -990,7 +994,7 @@
       sec.className = "kin-wall"; sec.setAttribute("aria-label", "The family in pictures");
       sec.innerHTML = `<div class="kw-head"><p class="kw-kick">The family in pictures</p><a class="kw-all" href="album/">All ${n} in the album ›</a></div>
         <div class="kw-faces" role="list">${faces.map((id) => `<button type="button" role="listitem" class="kw-face" data-go="${id}"><img src="${DOCS}t/${FACE[id]}.webp" alt="" decoding="async"><b>${esc(firstName(MM.P[id]))}</b><small>${esc(K ? (K.rel(id, { side: false }) || "").replace(/^Your /, "") : "")}</small></button>`).join("")}</div>
-        <div class="kw-strip" role="list">${shots.map((x, i) => `<button type="button" role="listitem" class="ln-doc kw-shot${x.rec ? " rec" : ""}" data-img="${x.img}" data-src="${x.src}" data-cap="${esc(x.cap)}" aria-label="${esc(x.cap)}"><img src="${DOCS}t/${x.img}.webp" width="${Math.round(180 * x.w / x.h)}" height="180" alt="" decoding="async"${i > 3 ? ' loading="lazy"' : ""}><span>${x.rec ? "<i>Record</i> " : ""}${esc(x.when)}</span></button>`).join("")}</div>
+        <div class="kw-strip" role="list">${shots.map((x, i) => `<button type="button" role="listitem" class="ln-doc kw-shot${x.rec ? " rec" : ""}" data-img="${x.img}" data-src="${x.src}" data-cap="${esc(x.cap)}" aria-label="${esc(x.cap)}"><img src="${picUrl(x.img, true)}" width="${Math.round(180 * x.w / x.h)}" height="180" alt="" decoding="async"${i > 3 ? ' loading="lazy"' : ""}><span>${x.rec ? "<i>Record</i> " : ""}${esc(x.when)}</span></button>`).join("")}</div>
         <div class="kw-acts"><a class="btn small" href="album/#show">Play the show</a><a class="btn quiet small" href="tree/">Walk the tree in 3D</a><button type="button" class="btn quiet small" data-kw="stories">Read the family stories</button></div>`;
       const stageEl = document.querySelector(".shell .pk-stage");
       (stageEl || hero).after(sec);
