@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-02] Claude: deck d145: Hearth 3D dollhouse (Gemini v16) merged into the page
+- Owner: the v16 zip is the 3D dollhouse, "not a standalone replacement"; incomplete, he rates it 8/100. Only its 3D modules went in (`pillars/hearth/js/`, 7 files + `three-global.js`) with its `data/house-config.json`; the old viewer (`viewer3d.js`) is gone and `house3d.js` mounts the new one in the same House-tab card. The rest of the v16 zip (its index/app/css, which would have dropped the deck job book, permits, snow load, checklists, inventory and upkeep) was not used.
+- Runs on the hub's own Three.js (kit/vendor r170, offline) instead of a CDN; draws only while on screen; a room picked in 3D opens below, Focus 3D / Walk 3D move the camera. The 25 house photos stay in Drive until the owner says they may be public. Rules for the next 3D drop: `pillars/hearth/js/README.md`. Also in d145: the Wave 5 picture fix on the Kin page.
+
 ### [2026-12-02] Claude: Kin research handed to Gemini (owner: "gemini will. Not you")
 - Five new Gemini projects, due 16 Dec: KIN-GEM-56 the Seconders of Pontiac and Waterford (H9, Q45, Q47), 57 Della after Joseph (her second husband, Anthony Rimsha, the Ford Road cemetery; Q44, Q46, Q9), 58 the Holgates (Betty, Tom, Kathy Drobot, David; Q43), 59 Della and Katie's Oklahoma (H10), 60 world history with quotes for the new story places (incl. the two Forsyth entries). KIN-GEM-51 updated with the family's names and the 1973 marriage record; KIN-GEM-52 withdrawn (settled by Grandma Laurie). Muse, modest: KIN-MUS-07, second read of KIN-GEM-56.
 - Pre-existing Forge warning, not from this change: pillars/quartermaster/docs/agents/queues.json unreadable.

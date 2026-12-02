@@ -1,61 +1,77 @@
 {
+  "schemaVersion": "15.1",
   "meta": {
-    "project": "Hephaestus Hearth \u2014 Frazier Park Residence (True Appraisal Layout)",
+    "project": "Hephaestus Hearth",
     "pillar": "pillars/hearth/",
     "units": "ft",
-    "northAngleDeg": 0,
-    "revision": "2026-11-30-v2",
-    "certifiedFootprint": "36x32 ft (2,304 sq ft living + 240 sq ft built-in garage per Oct 2024 Appraisal Sketch)",
-    "disclaimer": "Exterior envelope (36x32 ft), level areas (144 / 1,008 / 1,152 ft\u00b2), 12x20 garage, 12x12 mudroom, 23x10 2nd-floor deck (Rev 7), and window/door openings (Bear Windows contract) are grounded in verified records. Individual interior partition lengths remain conceptual (FV) until tape-measured."
+    "revision": "2026-12-01-arch-audit",
+    "property": "Frazier Park, CA Residence \u00b7 Built 1990 \u00b7 4 Bed / 3 Bath \u00b7 2,304 ft\u00b2 living + 240 ft\u00b2 garage \u00b7 3,485 ft\u00b2 R-1 lot (~50\u00d770 ft)",
+    "envelope": {
+      "widthFt": 36,
+      "depthFt": 32,
+      "xMin": -18,
+      "xMax": 18,
+      "zMin": -16,
+      "zMax": 16,
+      "provenance": "appraisal",
+      "source": "Oct 11, 2024 Appraisal Floorplan Sketch"
+    }
   },
   "palette": {
-    "siding": "#ecebe7",
-    "trimBurgundy": "#6e242a",
-    "deckWood": "#b4875e",
-    "railWhite": "#f2f1ed",
-    "roofShingle": "#383d46",
-    "concrete": "#9ca2aa",
-    "drywall": "#dde2ea",
-    "hardwood": "#9e7752",
-    "tile": "#7f8c9b",
-    "garageFloor": "#6d747e"
+    "sidingWhite": "#ecebe5",
+    "trimBurgundy": "#6b3b36",
+    "railWhite": "#f4f3ef",
+    "roofChestnut": "#6f5648",
+    "drywall": "#eeeae2",
+    "glassTint": "#1d3147",
+    "timber": "#c79e70",
+    "clayAlabaster": "#f1efe9",
+    "plinthSlate": "#181e28",
+    "plinthBrass": "#c9a478"
+  },
+  "legacyRoomIdMap": {
+    "deck2f": "deck2",
+    "deck1f": "deck1",
+    "violets-bath": "violet-bath",
+    "hall-bath": "violet-bath",
+    "mirror-room": "studio"
   },
   "levels": [
     {
       "n": 0,
       "id": "ground",
-      "name": "Ground level",
-      "sub": "garage 240 ft\u00b2 \u00b7 mudroom 144 ft\u00b2 \u00b7 crawlspace",
+      "name": "Ground Level",
+      "sub": "garage, mudroom, crawlspace",
       "y": 0,
       "height": 8.5,
-      "cutHeight": 5.2
+      "cutHeight": 5.8
     },
     {
       "n": 1,
       "id": "first",
-      "name": "First floor",
-      "sub": "L-shaped 1,008 ft\u00b2 \u00b7 office, studio, guest, laundry, deck",
+      "name": "First Floor",
+      "sub": "entry, office, studio, guest",
       "y": 8.5,
       "height": 9.0,
-      "cutHeight": 5.2
+      "cutHeight": 5.8
     },
     {
       "n": 2,
       "id": "second",
-      "name": "Second floor",
-      "sub": "36\u00d732 ft (1,152 ft\u00b2) \u00b7 kitchen, living, master, Violet",
+      "name": "Second Floor",
+      "sub": "living, kitchen, bedrooms, baths",
       "y": 17.5,
       "height": 9.0,
-      "cutHeight": 5.2
+      "cutHeight": 5.8
     },
     {
       "n": 3,
       "id": "top",
-      "name": "Top (Attic)",
-      "sub": "unfinished attic under 36\u00d732 ft roof",
+      "name": "Roof & Attic",
+      "sub": "unfinished gable attic",
       "y": 26.5,
-      "height": 6.5,
-      "cutHeight": 4.5
+      "height": 5.0,
+      "cutHeight": 4.2
     }
   ],
   "rooms": [
@@ -68,38 +84,10 @@
       "z": -4,
       "w": 12,
       "l": 20,
-      "measured": true,
-      "finish": "Concrete slab \u00b7 240 ft\u00b2 (Appraisal)",
-      "notes": "Verified 12\u00d720 ft built-in 1-car garage; white sectional door with burgundy trim, workbench, vault & motorcycle gear.",
-      "furniture": [
-        {
-          "kind": "car",
-          "x": -12.0,
-          "z": 5.5,
-          "w": 6.0,
-          "h": 4.8,
-          "d": 13.5,
-          "color": "#2d3a4b"
-        },
-        {
-          "kind": "bench",
-          "x": -16.4,
-          "z": 1.0,
-          "w": 2.2,
-          "h": 3.0,
-          "d": 6.5,
-          "color": "#5c4a38"
-        },
-        {
-          "kind": "safe",
-          "x": -16.4,
-          "z": -2.5,
-          "w": 2.4,
-          "h": 5.0,
-          "d": 2.2,
-          "color": "#252b34"
-        }
-      ]
+      "provenance": "appraisal",
+      "source": "Oct 2024 Appraisal Sketch (12\u00d720 ft)",
+      "finish": "Concrete slab \u00b7 4-panel door w/ frosted top lites",
+      "notes": "Built-in 1-car garage on front-left flush wall; left shelving; 100A main electrical panel on left exterior wall."
     },
     {
       "id": "mudroom",
@@ -110,29 +98,10 @@
       "z": -16,
       "w": 12,
       "l": 12,
-      "measured": true,
-      "finish": "Utility tile \u00b7 144 ft\u00b2 (Appraisal)",
-      "notes": "Verified 12\u00d712 ft rear-left garage entry with interior staircase rising along right wall, 46.5\u00d746.5\" window & utility fridge.",
-      "furniture": [
-        {
-          "kind": "fridge",
-          "x": -7.8,
-          "z": -10.5,
-          "w": 2.6,
-          "h": 5.8,
-          "d": 2.5,
-          "color": "#e5e9f0"
-        },
-        {
-          "kind": "bench",
-          "x": -15.6,
-          "z": -13.5,
-          "w": 3.5,
-          "h": 1.6,
-          "d": 1.8,
-          "color": "#7a5c42"
-        }
-      ]
+      "provenance": "appraisal",
+      "source": "Oct 2024 Appraisal Sketch (12\u00d712 ft)",
+      "finish": "Utility tile \u00b7 lower stairs",
+      "notes": "Rear-left ground entry behind garage with interior carpeted stairs rising to 1st floor & 46.5\u00d747\" window."
     },
     {
       "id": "crawlspace",
@@ -142,276 +111,123 @@
       "x": -6,
       "z": -16,
       "w": 24,
-      "l": 22,
-      "measured": false,
-      "finish": "Sub-grade / gravel",
-      "notes": "Under-house mechanical & plumbing bay beneath right 24' wing.",
-      "furniture": [
-        {
-          "kind": "hvac",
-          "x": 1.5,
-          "z": -11.5,
-          "w": 3.0,
-          "h": 4.2,
-          "d": 2.5,
-          "color": "#525d6b"
-        }
-      ]
+      "l": 32,
+      "provenance": "appraisal",
+      "source": "Derived from 36\u00d732 envelope minus garage/mudroom",
+      "finish": "Exposed joists \u00b7 concrete piers",
+      "notes": "Under-house mechanical bay housing Reliance cylindrical water heater (Safety 9.4.1) & forced-air furnace."
     },
     {
       "id": "deck1",
-      "name": "Large deck (1st)",
+      "name": "1st-Floor Deck",
       "floor": 1,
       "type": "outdoor",
-      "x": -5,
+      "x": -5.0,
       "z": 16,
-      "w": 23,
-      "l": 10,
-      "measured": false,
-      "finish": "Wood decking \u00b7 white rail",
-      "notes": "Covered 23' front deck below 2nd-floor deck; leads to front-center entrance; detached left-side exterior wooden stairs.",
-      "furniture": [
-        {
-          "kind": "patioTable",
-          "x": 9.5,
-          "z": 21.0,
-          "w": 4.2,
-          "h": 2.4,
-          "d": 2.6,
-          "color": "#6e523b"
-        }
-      ]
+      "w": 23.0,
+      "l": 10.0,
+      "provenance": "appraisal",
+      "source": "Appraisal footprint + Rev 7 alignment (23\u00d710 nominal)",
+      "finish": "White-painted decking \u00b7 1\u00d74 white pickets",
+      "notes": "Covered front deck with front exterior stairs (triangular white slat infill) & 3 burgundy lower support posts (Safety 3.8.1)."
     },
     {
-      "id": "office",
-      "name": "Office",
+      "id": "studio",
+      "name": "Studio (Mirrored Room)",
       "floor": 1,
       "type": "living areas",
       "x": -18,
       "z": -4,
       "w": 12,
       "l": 20,
-      "measured": true,
-      "finish": "Hardwood \u00b7 240 ft\u00b2 wing (Appraisal)",
-      "notes": "Front-left 12\u00d720 ft wing above garage; wide 70.5\u00d730.5\" front window, mirrored wall, dual workstation (45\" LG OLED + 32\" Omen).",
-      "furniture": [
-        {
-          "kind": "desk",
-          "x": -12.0,
-          "z": 13.5,
-          "w": 6.0,
-          "h": 2.5,
-          "d": 2.5,
-          "color": "#3d332c"
-        },
-        {
-          "kind": "monitor",
-          "x": -12.0,
-          "z": 14.2,
-          "w": 3.6,
-          "h": 1.4,
-          "d": 0.3,
-          "color": "#151c29"
-        },
-        {
-          "kind": "chair",
-          "x": -12.0,
-          "z": 11.2,
-          "w": 2.0,
-          "h": 3.2,
-          "d": 2.0,
-          "color": "#273142"
-        },
-        {
-          "kind": "desk",
-          "x": -8.0,
-          "z": 4.0,
-          "w": 2.4,
-          "h": 2.5,
-          "d": 5.2,
-          "color": "#3d332c"
-        }
-      ]
-    },
-    {
-      "id": "foyer",
-      "name": "Foyer and hallway",
-      "floor": 1,
-      "type": "living areas",
-      "x": -6,
-      "z": 4,
-      "w": 12,
-      "l": 12,
-      "measured": false,
-      "finish": "Hardwood / tile",
-      "notes": "Main front entrance off 1st-floor deck, hall & under-stairs storage.",
-      "furniture": [
-        {
-          "kind": "console",
-          "x": -4.2,
-          "z": 9.5,
-          "w": 1.5,
-          "h": 2.6,
-          "d": 3.8,
-          "color": "#614734"
-        }
-      ]
-    },
-    {
-      "id": "guest-bed",
-      "name": "Guest bedroom",
-      "floor": 1,
-      "type": "bedrooms",
-      "x": 6,
-      "z": 4,
-      "w": 12,
-      "l": 12,
-      "measured": false,
-      "finish": "Hardwood",
-      "notes": "Front-right bedroom off foyer (46.5\u00d746.5\" window, mirrored bypass closet).",
-      "furniture": [
-        {
-          "kind": "bed",
-          "x": 12.2,
-          "z": 9.5,
-          "w": 5.2,
-          "h": 2.0,
-          "d": 6.5,
-          "color": "#5b6d85"
-        }
-      ]
-    },
-    {
-      "id": "guest-bath",
-      "name": "Guest bathroom",
-      "floor": 1,
-      "type": "bathrooms",
-      "x": 6,
-      "z": -4,
-      "w": 12,
-      "l": 8,
-      "measured": false,
-      "finish": "Tile",
-      "notes": "Middle-right full bath (22.5\u00d722.75\" frosted window, vanity & tub/shower).",
-      "furniture": [
-        {
-          "kind": "vanity",
-          "x": 9.5,
-          "z": -2.8,
-          "w": 4.2,
-          "h": 2.8,
-          "d": 1.8,
-          "color": "#d5dce6"
-        },
-        {
-          "kind": "tub",
-          "x": 15.8,
-          "z": 0.0,
-          "w": 2.8,
-          "h": 1.6,
-          "d": 5.0,
-          "color": "#edf2f7"
-        }
-      ]
-    },
-    {
-      "id": "studio",
-      "name": "Studio",
-      "floor": 1,
-      "type": "living areas",
-      "x": 6,
-      "z": -16,
-      "w": 12,
-      "l": 12,
-      "measured": false,
-      "finish": "Hardwood",
-      "notes": "Rear-right room (46.5\u00d746.5\" window, studio desk & shelving).",
-      "furniture": [
-        {
-          "kind": "desk",
-          "x": 12.0,
-          "z": -13.5,
-          "w": 6.0,
-          "h": 2.5,
-          "d": 2.4,
-          "color": "#4d3e32"
-        },
-        {
-          "kind": "shelf",
-          "x": 16.8,
-          "z": -8.5,
-          "w": 1.4,
-          "h": 6.0,
-          "d": 5.0,
-          "color": "#3a414f"
-        }
-      ]
+      "provenance": "appraisal",
+      "source": "Directly above 12\u00d720 garage; 70\u00d735\" window verified Oct 2025",
+      "finish": "Blonde laminate \u00b7 full-wall mirror",
+      "notes": "Front-left studio above garage with floor-to-ceiling mirror wall, 70\u00d735\" front window & 2 steps up to hallway."
     },
     {
       "id": "laundry",
-      "name": "Laundry room",
+      "name": "Laundry Room",
       "floor": 1,
       "type": "laundry",
+      "x": -18,
+      "z": -16,
+      "w": 12,
+      "l": 12,
+      "provenance": "estimated",
+      "source": "Walkthrough 20240928 #018, #028 (exact interior tape pending)",
+      "finish": "Utility floor \u00b7 3 oak upper cabinets",
+      "notes": "Rear-left laundry alcove with side-by-side white washer & dryer, 240V/120V box & 3 oak upper cabinets."
+    },
+    {
+      "id": "foyer",
+      "name": "Foyer & Hallway",
+      "floor": 1,
+      "type": "living areas",
       "x": -6,
       "z": -16,
       "w": 12,
-      "l": 20,
-      "measured": false,
-      "finish": "Tile \u00b7 oak cabinets",
-      "notes": "Rear-center staircase & laundry alcove (washer, dryer & oak upper cabinets).",
-      "furniture": [
-        {
-          "kind": "washer",
-          "x": -4.0,
-          "z": -14.2,
-          "w": 2.4,
-          "h": 3.2,
-          "d": 2.4,
-          "color": "#e5eaf2"
-        },
-        {
-          "kind": "washer",
-          "x": -1.2,
-          "z": -14.2,
-          "w": 2.4,
-          "h": 3.2,
-          "d": 2.4,
-          "color": "#e5eaf2"
-        }
-      ]
+      "l": 32,
+      "provenance": "estimated",
+      "source": "Central 12-ft circulation bay between left/right wings",
+      "finish": "18\" charcoal square tile \u00b7 central stairs",
+      "notes": "Main entrance behind white 6-panel sunburst door opening right to Office; floor HVAC register (#068) & central stairs up."
+    },
+    {
+      "id": "office",
+      "name": "Home Office",
+      "floor": 1,
+      "type": "living areas",
+      "x": 6,
+      "z": 2,
+      "w": 12,
+      "l": 14,
+      "provenance": "estimated",
+      "source": "Walkthrough 20241012 #001, #023, #076",
+      "finish": "Blonde laminate \u00b7 charcoal foyer entry",
+      "notes": "Front-right 1st-floor office facing covered front deck; articulating wall TV mount (#076) & dual-OLED workstation."
+    },
+    {
+      "id": "guest-bath",
+      "name": "Guest Bathroom",
+      "floor": 1,
+      "type": "bathrooms",
+      "x": 6,
+      "z": -6,
+      "w": 12,
+      "l": 8,
+      "provenance": "estimated",
+      "source": "Walkthrough 20240928 #020\u2013#022",
+      "finish": "Tile \u00b7 vanity & tub/shower",
+      "notes": "Mid-right full bath with high frosted window, 2-gang switch + GFCI outlet (#020) & white tub/shower."
+    },
+    {
+      "id": "guest-bed",
+      "name": "Guest Bedroom",
+      "floor": 1,
+      "type": "bedrooms",
+      "x": 6,
+      "z": -16,
+      "w": 12,
+      "l": 10,
+      "provenance": "estimated",
+      "source": "Walkthrough #024; 46.5\u00d746.5\" window verified Oct 2025",
+      "finish": "Blonde laminate \u00b7 coral ruffled valance",
+      "notes": "Rear-right 1st-floor bedroom with 46.5\u00d746.5\" rear window & baseboard duplex outlet."
     },
     {
       "id": "deck2",
-      "name": "Large deck (2nd)",
+      "name": "2nd-Floor Deck",
       "floor": 2,
       "type": "outdoor",
-      "x": -5,
+      "x": -5.0,
       "z": 16,
-      "w": 23,
-      "l": 10,
-      "measured": true,
-      "finish": "2\u00d76\u00d712 staggered \u00b7 230 ft\u00b2 (Rev 7)",
-      "notes": "Verified Rev 7: 23'-0\" \u00d7 10'-0\", 21 courses, 4\u00d76 posts P1/P2/P4/P5, 29\" 2\u00d74 balusters, cap rails; 70\u00d779\" sliding glass door off Living Room.",
-      "furniture": [
-        {
-          "kind": "grill",
-          "x": 15.2,
-          "z": 17.8,
-          "w": 3.2,
-          "h": 3.4,
-          "d": 1.8,
-          "color": "#2c333f"
-        },
-        {
-          "kind": "patioTable",
-          "x": 5.5,
-          "z": 21.2,
-          "w": 5.2,
-          "h": 2.4,
-          "d": 3.0,
-          "color": "#72553c"
-        }
-      ]
+      "w": 23.0,
+      "l": 10.0,
+      "provenance": "verified",
+      "source": "Rev 7 Field Measurement (23'-0\" \u00d7 10'-0\", 21 courses)",
+      "finish": "Rev 7 2\u00d76\u00d712 staggered redwood/fir \u00b7 29\" balusters",
+      "notes": "Active Phase 1 rebuild: 21 courses staggered (12+11 / 5+12+6), orange joist prep zone right of door, L-flashing, 4\u00d76 posts."
     },
     {
       "id": "kitchen",
@@ -419,253 +235,1071 @@
       "floor": 2,
       "type": "kitchen",
       "x": -18,
-      "z": 2,
+      "z": 0,
       "w": 14,
-      "l": 14,
-      "measured": false,
-      "finish": "Tile / overhauled counters",
-      "notes": "Front-left per Appraisal Sketch: U-shaped counter, corner undermount sink under 2\u00d7 34.5\" corner windows + 70.25\u00d746.5\" window, commercial faucet, GE microwave & dishwasher.",
-      "furniture": [
-        {
-          "kind": "counter",
-          "x": -16.8,
-          "z": 9.0,
-          "w": 2.2,
-          "h": 3.0,
-          "d": 12.0,
-          "color": "#d5dce6"
-        },
-        {
-          "kind": "counter",
-          "x": -11.2,
-          "z": 14.8,
-          "w": 11.0,
-          "h": 3.0,
-          "d": 2.2,
-          "color": "#d5dce6"
-        },
-        {
-          "kind": "counter",
-          "x": -10.5,
-          "z": 4.2,
-          "w": 8.5,
-          "h": 3.0,
-          "d": 2.2,
-          "color": "#4e5b6e"
-        },
-        {
-          "kind": "fridge",
-          "x": -6.0,
-          "z": 13.8,
-          "w": 2.8,
-          "h": 6.0,
-          "d": 2.6,
-          "color": "#aeb8c7"
-        }
-      ]
+      "l": 16,
+      "provenance": "estimated",
+      "source": "Walkthrough #007\u2013#011; dual 34.5\u00d735\" windows & 24 lin ft quartz spec verified",
+      "finish": "Blonde LVP \u00b7 white shaker \u00b7 Cambria Aurora quartz quoted",
+      "notes": "Front-left U-kitchen w/ corner double sink, black 5-burner gas range, stainless fridge, wood peninsula & 3 backsplash GFCIs."
     },
     {
       "id": "living",
-      "name": "Living room",
+      "name": "Living Room",
       "floor": 2,
       "type": "living areas",
       "x": -4,
       "z": 0,
       "w": 22,
       "l": 16,
-      "measured": false,
-      "finish": "Hardwood",
-      "notes": "Front-right per Appraisal Sketch: diagonal stone corner fireplace with stained mantle, 70\u00d779\" sliding glass door to 2nd-floor deck, dining & lounge area.",
-      "furniture": [
-        {
-          "kind": "fireplace",
-          "x": 15.6,
-          "z": 13.8,
-          "w": 4.6,
-          "h": 7.6,
-          "d": 2.4,
-          "color": "#6b6760"
-        },
-        {
-          "kind": "sofa",
-          "x": 8.5,
-          "z": 5.5,
-          "w": 8.2,
-          "h": 2.6,
-          "d": 3.2,
-          "color": "#445368"
-        },
-        {
-          "kind": "coffeeTable",
-          "x": 8.5,
-          "z": 9.5,
-          "w": 4.2,
-          "h": 1.4,
-          "d": 2.2,
-          "color": "#6c4e35"
-        },
-        {
-          "kind": "diningTable",
-          "x": 0.5,
-          "z": 4.5,
-          "w": 5.5,
-          "h": 2.5,
-          "d": 3.4,
-          "color": "#7c5b3e"
-        }
-      ]
+      "provenance": "estimated",
+      "source": "Walkthrough #013, #029; 70\u00d779\" slider verified Bear Windows",
+      "finish": "Blonde LVP \u00b7 diagonal river-stone corner fireplace",
+      "notes": "Front-right great room w/ wood-burning corner hearth (Safety 22.1), Jan 2025 charcoal L-sectional, 6-arm chandelier & ceiling fan."
     },
     {
-      "id": "violet-room",
-      "name": "Violet's room",
+      "id": "master-bed",
+      "name": "Master Bedroom",
       "floor": 2,
       "type": "bedrooms",
       "x": -18,
       "z": -16,
-      "w": 12,
-      "l": 18,
-      "measured": false,
-      "finish": "Hardwood",
-      "notes": "Rear-left bedroom per Appraisal Sketch; 46.5\u00d746.75\" window, 30\" 6-panel door & mirrored closet.",
-      "furniture": [
-        {
-          "kind": "bed",
-          "x": -12.2,
-          "z": -9.5,
-          "w": 4.2,
-          "h": 2.0,
-          "d": 6.2,
-          "color": "#8c6ea8"
-        },
-        {
-          "kind": "dresser",
-          "x": -16.8,
-          "z": -3.5,
-          "w": 1.8,
-          "h": 3.2,
-          "d": 4.0,
-          "color": "#c9cfd8"
-        }
-      ]
-    },
-    {
-      "id": "violet-bath",
-      "name": "Violet's bathroom",
-      "floor": 2,
-      "type": "bathrooms",
-      "x": -6,
-      "z": -16,
-      "w": 8,
-      "l": 10,
-      "measured": false,
-      "finish": "Tile",
-      "notes": "Rear-center-left bath per Appraisal Sketch; Johnson 1500 soft-close pocket door upgrade.",
-      "furniture": [
-        {
-          "kind": "vanity",
-          "x": -2.0,
-          "z": -14.8,
-          "w": 3.8,
-          "h": 2.8,
-          "d": 1.8,
-          "color": "#d5dce6"
-        },
-        {
-          "kind": "tub",
-          "x": -4.4,
-          "z": -9.5,
-          "w": 2.6,
-          "h": 1.6,
-          "d": 4.6,
-          "color": "#edf2f7"
-        }
-      ]
-    },
-    {
-      "id": "master-bath",
-      "name": "Master bathroom",
-      "floor": 2,
-      "type": "bathrooms",
-      "x": 2,
-      "z": -16,
-      "w": 6,
-      "l": 10,
-      "measured": false,
-      "finish": "Tile",
-      "notes": "Rear-center-right bath per Appraisal Sketch (34.5\u00d734.5\" frosted window).",
-      "furniture": [
-        {
-          "kind": "vanity",
-          "x": 5.0,
-          "z": -14.8,
-          "w": 4.4,
-          "h": 2.8,
-          "d": 1.8,
-          "color": "#d5dce6"
-        }
-      ]
-    },
-    {
-      "id": "master-bed",
-      "name": "Master bedroom",
-      "floor": 2,
-      "type": "bedrooms",
-      "x": 8,
-      "z": -16,
-      "w": 10,
+      "w": 11,
       "l": 16,
-      "measured": false,
-      "finish": "Hardwood",
-      "notes": "Rear-right bedroom per Appraisal Sketch: 46.5\u00d722.5\" high window + 57.75\u00d778.5\" sliding glass door opening to side balcony.",
-      "furniture": [
-        {
-          "kind": "bed",
-          "x": 12.8,
-          "z": -9.5,
-          "w": 6.0,
-          "h": 2.1,
-          "d": 6.8,
-          "color": "#4d617a"
-        },
-        {
-          "kind": "dresser",
-          "x": 9.4,
-          "z": -2.8,
-          "w": 1.8,
-          "h": 3.2,
-          "d": 4.2,
-          "color": "#684d39"
-        }
-      ]
+      "provenance": "estimated",
+      "source": "Walkthrough #015, #018; 57.75\u00d778.5\" slider & 46.5\u00d723\" rear window verified",
+      "finish": "Blonde LVP \u00b7 burgundy drapes \u00b7 twin-dresser alcove",
+      "notes": "Rear-left primary suite w/ recessed closet alcove, left balcony slider, ceiling fan & stub-wall switch (#118)."
     },
     {
       "id": "master-deck",
-      "name": "Master bedroom deck",
+      "name": "Master Side Balcony",
       "floor": 2,
       "type": "outdoor",
-      "x": 18,
-      "z": -12,
+      "x": -22.5,
+      "z": -13,
+      "w": 4.5,
+      "l": 9.5,
+      "provenance": "estimated",
+      "source": "Inspection p.15 & Walkthrough 20241012 #029 (field tape pending)",
+      "finish": "White 1\u00d74 pickets \u00b7 posts & 45\u00b0 knee braces",
+      "notes": "Projecting balcony on LEFT exterior wall off Master Bedroom slider; Phase 5 placeholder."
+    },
+    {
+      "id": "master-bath",
+      "name": "Master Bathroom",
+      "floor": 2,
+      "type": "bathrooms",
+      "x": -7,
+      "z": -16,
       "w": 6,
-      "l": 8,
-      "measured": false,
-      "placeholder": true,
-      "finish": "Planned side balcony (Phase 5 \u00b7 FV)",
-      "notes": "Side balcony off Master Bedroom 57.75\u00d778.5\" sliding door (Rev 7 sheet A6.0).",
-      "furniture": []
+      "l": 16,
+      "provenance": "estimated",
+      "source": "Walkthrough #016\u2013#017 & Jan 2025 remodel photos (non-overlapping bay)",
+      "finish": "Jan 2025 deep navy-slate walls \u00b7 black double vanity",
+      "notes": "En-suite bath remodeled Jan 2025 from olive-green to deep navy-slate walls, black double vanity & built-in linen shelves."
+    },
+    {
+      "id": "violet-bath",
+      "name": "Violet's / Hall Bath",
+      "floor": 2,
+      "type": "bathrooms",
+      "x": -1,
+      "z": -16,
+      "w": 7,
+      "l": 16,
+      "provenance": "estimated",
+      "source": "Walkthrough #076\u2013#078 (bath + upper stair landing bay)",
+      "finish": "Tile \u00b7 espresso vanity \u00b7 white tub/shower",
+      "notes": "2nd-floor hall bath & landing w/ espresso vanity, GFCI outlet (#077), linen closet (#076) & white stairwell safety gate (#022)."
+    },
+    {
+      "id": "violet-room",
+      "name": "Violet's Room",
+      "floor": 2,
+      "type": "bedrooms",
+      "x": 6,
+      "z": -16,
+      "w": 12,
+      "l": 16,
+      "provenance": "estimated",
+      "source": "Walkthrough #081\u2013#086; 46.5\u00d746.5\" window verified Oct 2025",
+      "finish": "Blonde LVP \u00b7 soft blush-pink walls",
+      "notes": "Rear-right 2nd-floor bedroom w/ blush-pink accent wall, 46.5\u00d746.5\" rear window & doorway switch (#086)."
     },
     {
       "id": "attic",
       "name": "Attic",
       "floor": 3,
       "type": "storage",
-      "x": -18,
-      "z": -16,
-      "w": 36,
-      "l": 32,
-      "measured": true,
-      "finish": "Unfinished framing \u00b7 36\u00d732 ft envelope",
-      "notes": "Unfinished attic under gently sloped 36\u00d732 ft mountain roof.",
-      "furniture": []
+      "x": -17,
+      "z": -15,
+      "w": 34,
+      "l": 30,
+      "provenance": "estimated",
+      "source": "Derived from 36\u00d732 E-W 3.5:12 gable roof",
+      "finish": "Unfinished \u00b7 chestnut 3-tab shingle roof",
+      "notes": "Unfinished attic space; Inspection Rec 5.1.2 notes bath/kitchen exhaust fan terminates into attic."
     }
-  ]
+  ],
+  "deckRev7": {
+    "roomId": "deck2",
+    "widthFt": 23,
+    "depthFt": 10,
+    "courses": 21,
+    "staggerPattern": "Alternating 12+11 ft and 5+12+6 ft (2\u00d76\u00d712 boards, every butt joint on framing)",
+    "components": [
+      {
+        "id": "courses",
+        "label": "21 Staggered Decking Courses",
+        "pos": [
+          6.2,
+          18.0,
+          21.0
+        ],
+        "note": "21 rows of 2\u00d76\u00d712 redwood/Douglas fir (lumber delivered Jul 21, 2026); alternating 12+11 / 5+12+6 joints."
+      },
+      {
+        "id": "joists",
+        "label": "Exposed Orange Joist Prep Zone",
+        "pos": [
+          11.5,
+          17.2,
+          17.6
+        ],
+        "note": "Right of living slider near house wall: sand, prime, paint, wood filler & butyl joist tape before decking."
+      },
+      {
+        "id": "flashing",
+        "label": "Simple L-Flashing & 1\u00d74 Ledger Trim",
+        "pos": [
+          6.2,
+          18.2,
+          16.3
+        ],
+        "note": "24 lin ft simple L-flashing over first board & ledger; prime/paint/caulk 1\u00d74 exterior trim."
+      },
+      {
+        "id": "railing",
+        "label": "4\u00d76 Posts & 29\" 2\u00d74 Balusters",
+        "pos": [
+          6.2,
+          20.5,
+          25.8
+        ],
+        "note": "4\u00d76 railing posts (P1/P5 + 2 equidistant), 29\" 2\u00d74 balusters & cap rails; 2\u00d78 bottom rail in on right."
+      },
+      {
+        "id": "piers",
+        "label": "Lower Deck Piers & Stairs (Safety 3.8.1)",
+        "pos": [
+          6.2,
+          4.2,
+          25.6
+        ],
+        "note": "Inspection Safety 3.8.1 & Phase 3: pour concrete footings w/ #4 rebar, replace lower posts & stair stringer clearance."
+      }
+    ]
+  },
+  "mep": [
+    {
+      "id": "sw-entry",
+      "kind": "switch",
+      "room": "foyer",
+      "label": "Front Entry 2-Gang Switch (#008)",
+      "pos": [
+        0.5,
+        13.0,
+        15.65
+      ],
+      "rotY": 3.1416,
+      "gang": 2
+    },
+    {
+      "id": "sw-office",
+      "kind": "switch",
+      "room": "office",
+      "label": "Office Stub-Wall Switch (#081)",
+      "pos": [
+        6.3,
+        13.0,
+        12.2
+      ],
+      "rotY": 1.5708,
+      "gang": 1
+    },
+    {
+      "id": "sw-hall1",
+      "kind": "switch",
+      "room": "foyer",
+      "label": "1st-Fl Hallway Switch (#068)",
+      "pos": [
+        -4.2,
+        13.0,
+        7.2
+      ],
+      "rotY": 1.5708,
+      "gang": 1
+    },
+    {
+      "id": "sw-studio",
+      "kind": "switch",
+      "room": "studio",
+      "label": "Studio Doorway Switch (#003)",
+      "pos": [
+        -6.4,
+        13.0,
+        -1.8
+      ],
+      "rotY": -1.5708,
+      "gang": 1
+    },
+    {
+      "id": "sw-gbath",
+      "kind": "switch",
+      "room": "guest-bath",
+      "label": "Guest Bath 2-Gang Switch (#020)",
+      "pos": [
+        11.8,
+        13.0,
+        -5.8
+      ],
+      "rotY": 1.5708,
+      "gang": 2
+    },
+    {
+      "id": "sw-gar",
+      "kind": "switch",
+      "room": "garage",
+      "label": "Garage/Mudroom 2-Gang Switch (#036)",
+      "pos": [
+        -6.4,
+        4.4,
+        13.8
+      ],
+      "rotY": -1.5708,
+      "gang": 2
+    },
+    {
+      "id": "sw-liv",
+      "kind": "switch",
+      "room": "living",
+      "label": "Living Slider 2-Gang Switch (#091)",
+      "pos": [
+        3.3,
+        22.0,
+        15.65
+      ],
+      "rotY": 3.1416,
+      "gang": 2
+    },
+    {
+      "id": "sw-vio",
+      "kind": "switch",
+      "room": "violet-room",
+      "label": "Violet Room Switch (#086)",
+      "pos": [
+        5.8,
+        22.0,
+        -4.8
+      ],
+      "rotY": -1.5708,
+      "gang": 1
+    },
+    {
+      "id": "sw-mb",
+      "kind": "switch",
+      "room": "master-bed",
+      "label": "Master Stub-Wall Switch (#118)",
+      "pos": [
+        -7.3,
+        22.0,
+        -3.5
+      ],
+      "rotY": 1.5708,
+      "gang": 1
+    },
+    {
+      "id": "sw-mbath",
+      "kind": "switch",
+      "room": "master-bath",
+      "label": "Master Bath 2-Gang Switch (#107)",
+      "pos": [
+        -6.7,
+        22.0,
+        -6.2
+      ],
+      "rotY": -1.5708,
+      "gang": 2
+    },
+    {
+      "id": "ts-hall2",
+      "kind": "tstat",
+      "room": "violet-bath",
+      "label": "2nd-Fl Hall Thermostat (#089)",
+      "pos": [
+        4.6,
+        22.4,
+        -2.2
+      ],
+      "rotY": 0,
+      "gang": 1
+    },
+    {
+      "id": "out-k1",
+      "kind": "gfci",
+      "room": "kitchen",
+      "label": "Kitchen Range Left GFCI (#068)",
+      "pos": [
+        -17.6,
+        21.6,
+        9.6
+      ],
+      "rotY": 1.5708,
+      "gang": 1
+    },
+    {
+      "id": "out-k2",
+      "kind": "gfci",
+      "room": "kitchen",
+      "label": "Kitchen Corner Sink GFCI (#088)",
+      "pos": [
+        -17.6,
+        21.6,
+        12.8
+      ],
+      "rotY": 1.5708,
+      "gang": 1
+    },
+    {
+      "id": "out-k3",
+      "kind": "gfci",
+      "room": "kitchen",
+      "label": "Kitchen Counter GFCI (#072)",
+      "pos": [
+        -13.4,
+        21.6,
+        15.65
+      ],
+      "rotY": 3.1416,
+      "gang": 1
+    },
+    {
+      "id": "out-d2",
+      "kind": "gfci",
+      "room": "deck2",
+      "label": "2nd-Fl Deck Exterior GFCI (#134)",
+      "pos": [
+        11.4,
+        21.2,
+        16.38
+      ],
+      "rotY": 0,
+      "gang": 1
+    },
+    {
+      "id": "out-l1",
+      "kind": "outlet",
+      "room": "living",
+      "label": "Living Media Duplex (#091)",
+      "pos": [
+        17.6,
+        19.6,
+        8.8
+      ],
+      "rotY": -1.5708,
+      "gang": 1
+    },
+    {
+      "id": "out-l2",
+      "kind": "outlet",
+      "room": "living",
+      "label": "Living East Duplex (#091)",
+      "pos": [
+        17.6,
+        19.6,
+        2.5
+      ],
+      "rotY": -1.5708,
+      "gang": 1
+    },
+    {
+      "id": "out-m1",
+      "kind": "outlet",
+      "room": "master-bed",
+      "label": "Master Balcony Duplex (#094)",
+      "pos": [
+        -17.6,
+        19.6,
+        -4.2
+      ],
+      "rotY": 1.5708,
+      "gang": 1
+    },
+    {
+      "id": "out-m2",
+      "kind": "outlet",
+      "room": "master-bed",
+      "label": "Master Rear Duplex (#114)",
+      "pos": [
+        -14.8,
+        19.6,
+        -15.65
+      ],
+      "rotY": 0,
+      "gang": 1
+    },
+    {
+      "id": "out-mb",
+      "kind": "gfci",
+      "room": "master-bath",
+      "label": "Master Bath Vanity GFCI (#103)",
+      "pos": [
+        -4.3,
+        21.4,
+        -5.2
+      ],
+      "rotY": -1.5708,
+      "gang": 1
+    },
+    {
+      "id": "out-vb",
+      "kind": "gfci",
+      "room": "violet-bath",
+      "label": "Hall Bath Vanity GFCI (#077)",
+      "pos": [
+        1.2,
+        21.4,
+        -15.65
+      ],
+      "rotY": 0,
+      "gang": 1
+    },
+    {
+      "id": "out-gb",
+      "kind": "gfci",
+      "room": "guest-bath",
+      "label": "Guest Bath Vanity GFCI (#020)",
+      "pos": [
+        11.8,
+        12.4,
+        -4.6
+      ],
+      "rotY": 1.5708,
+      "gang": 1
+    },
+    {
+      "id": "out-lau",
+      "kind": "outlet",
+      "room": "laundry",
+      "label": "Laundry 240V/120V Box (#018)",
+      "pos": [
+        -12.0,
+        12.4,
+        -15.6
+      ],
+      "rotY": 0,
+      "gang": 1
+    },
+    {
+      "id": "out-off",
+      "kind": "outlet",
+      "room": "office",
+      "label": "Office Front Duplex (#080)",
+      "pos": [
+        12.0,
+        10.6,
+        15.65
+      ],
+      "rotY": 3.1416,
+      "gang": 1
+    },
+    {
+      "id": "out-stu",
+      "kind": "outlet",
+      "room": "studio",
+      "label": "Studio Baseboard Duplex (#001)",
+      "pos": [
+        -17.6,
+        10.6,
+        8.0
+      ],
+      "rotY": 1.5708,
+      "gang": 1
+    },
+    {
+      "id": "hv-foy",
+      "kind": "hvac",
+      "room": "foyer",
+      "label": "Foyer Floor Register (#068)",
+      "pos": [
+        1.8,
+        8.98,
+        12.6
+      ],
+      "rotY": 0,
+      "isFloor": true
+    },
+    {
+      "id": "hv-h1b",
+      "kind": "hvac",
+      "room": "foyer",
+      "label": "1st-Fl Black Return Grille (#013)",
+      "pos": [
+        -5.9,
+        10.6,
+        3.2
+      ],
+      "rotY": 1.5708,
+      "isFloor": false
+    },
+    {
+      "id": "hv-h1w",
+      "kind": "hvac",
+      "room": "foyer",
+      "label": "1st-Fl Louvered Return (#085)",
+      "pos": [
+        5.6,
+        11.2,
+        -2.5
+      ],
+      "rotY": -1.5708,
+      "isFloor": false
+    },
+    {
+      "id": "hv-liv",
+      "kind": "hvac",
+      "room": "living",
+      "label": "2nd-Fl Living Return Grille (#139)",
+      "pos": [
+        -3.9,
+        19.6,
+        1.5
+      ],
+      "rotY": 1.5708,
+      "isFloor": false
+    }
+  ],
+  "systems": [
+    {
+      "id": "sys-deck",
+      "sev": "safety",
+      "title": "Lower Deck Support Piers & Railings (3.8.1 / Rev 7)",
+      "room": "deck1",
+      "pos": [
+        6.2,
+        5.2,
+        25.6
+      ],
+      "detail": "M-C Inspection Safety 3.8.1: Lower deck support piers & loose railings flagged for structural rebuild. Aligned to Rev 7 23\u00d710 ft plan."
+    },
+    {
+      "id": "sys-wh",
+      "sev": "safety",
+      "title": "Reliance Water Heater Exhaust Clearance (9.4.1)",
+      "room": "crawlspace",
+      "pos": [
+        1.5,
+        4.2,
+        -10.5
+      ],
+      "detail": "M-C Inspection Safety 9.4.1: Cylindrical Reliance water heater in crawlspace; exhaust vent <1\" to ceiling & TPRV check required."
+    },
+    {
+      "id": "sys-hearth",
+      "sev": "safety",
+      "title": "Wood-Burning Corner Fireplace & Chimney (22.1)",
+      "room": "living",
+      "pos": [
+        15.2,
+        22.0,
+        13.4
+      ],
+      "detail": "M-C Inspection 22.1\u201322.5: Diagonal river-stone fireplace; recommend chimney sweep & dedicated CO detector."
+    },
+    {
+      "id": "sys-elec",
+      "sev": "system",
+      "title": "100A Main Electrical Panel & PG&E Meter (6.6)",
+      "room": "garage",
+      "pos": [
+        -18.3,
+        6.2,
+        11.0
+      ],
+      "detail": "100A main service panel on left exterior wall (#021); breaker labeling & dead-front filler plate needed."
+    },
+    {
+      "id": "sys-attic",
+      "sev": "rec",
+      "title": "Attic Exhaust Termination (5.1.2)",
+      "room": "attic",
+      "pos": [
+        -4.0,
+        28.2,
+        -6.0
+      ],
+      "detail": "M-C Inspection Rec 5.1.2: Bath/kitchen exhaust fan terminates into unfinished attic instead of exterior."
+    },
+    {
+      "id": "sys-win",
+      "sev": "system",
+      "title": "Bear Windows 14-Unit Paid Contract ($11,200)",
+      "room": "studio",
+      "pos": [
+        -12.0,
+        13.4,
+        16.4
+      ],
+      "detail": "Paid Jan 6, 2025 ($11,200 total): 12 XO windows + 70\u00d779\" Living slider + 57.75\u00d778.5\" Master left-balcony slider."
+    }
+  ],
+  "photos": [
+    {
+      "id": "ext_front",
+      "src": "./media/stills/ext_front.jpg",
+      "date": "2024-10-12",
+      "source": "Walkthrough Video #008",
+      "roomId": "deck1",
+      "elevation": "Front Elevation",
+      "era": "2024-baseline",
+      "caption": "Flush 36' facade, stacked 23x10 decks, sloped concrete driveway & street CMU retaining wall"
+    },
+    {
+      "id": "ext_yard",
+      "src": "./media/stills/ext_yard.jpg",
+      "date": "2024-10-12",
+      "source": "Walkthrough Video #017",
+      "roomId": "deck1",
+      "elevation": "Front Yard",
+      "era": "2024-baseline",
+      "caption": "Full 28-ft open front yard terrace, 3 lower burgundy posts & right cedar fence on CMU curb"
+    },
+    {
+      "id": "ext_left",
+      "src": "./media/stills/ext_left.jpg",
+      "date": "2024-10-12",
+      "source": "Walkthrough Video #021",
+      "roomId": "garage",
+      "elevation": "Left Elevation",
+      "era": "2024-baseline",
+      "caption": "Left side yard: 100A panel / PG&E meter, chain-link side gate & white dog-ear fence"
+    },
+    {
+      "id": "ext_rear",
+      "src": "./media/stills/ext_rear.jpg",
+      "date": "2024-10-12",
+      "source": "Walkthrough Video #019",
+      "roomId": "crawlspace",
+      "elevation": "Rear Elevation",
+      "era": "2024-baseline",
+      "caption": "Rear yard strip, chain-link rear fence & rising Frazier Park hillside"
+    },
+    {
+      "id": "deck1_1",
+      "src": "./media/stills/deck1_1.jpg",
+      "date": "2024-10-12",
+      "source": "Walkthrough Video #004",
+      "roomId": "deck1",
+      "elevation": "1st-Fl Deck",
+      "era": "2024-baseline",
+      "caption": "Covered 1st-floor deck, wide white 1x4 pickets & front exterior stairs"
+    },
+    {
+      "id": "deck2_1",
+      "src": "./media/stills/deck2_1.jpg",
+      "date": "2024-09-28",
+      "source": "Walkthrough Video #025",
+      "roomId": "deck2",
+      "elevation": "2nd-Fl Deck",
+      "era": "2024-baseline",
+      "caption": "23x10 ft 2nd-floor deck surface & Frazier Park Sierra Pelona ridge views"
+    },
+    {
+      "id": "deck2_2",
+      "src": "./media/stills/deck2_2.jpg",
+      "date": "2024-09-28",
+      "source": "Walkthrough Video #027",
+      "roomId": "deck2",
+      "elevation": "2nd-Fl Deck",
+      "era": "2024-baseline",
+      "caption": "2nd-floor deck facade wall: burgundy-trimmed living window & 70x79\" slider"
+    },
+    {
+      "id": "lumber_26",
+      "src": "./media/stills/lumber_26.jpg",
+      "date": "2026-07-21",
+      "source": "Drive Photos 2026",
+      "roomId": "deck2",
+      "elevation": "Front Yard",
+      "era": "2025-26-progress",
+      "caption": "July 2026 Rev 7 redwood / Douglas fir deck lumber delivery stacked beside CMU wall"
+    },
+    {
+      "id": "kitchen_1",
+      "src": "./media/stills/kitchen_1.jpg",
+      "date": "2024-09-28",
+      "source": "Walkthrough Video #007",
+      "roomId": "kitchen",
+      "elevation": "Interior",
+      "era": "2024-baseline",
+      "caption": "Front-left U-shaped kitchen, white shaker cabinets, dual corner windows & peninsula w/ 2 stools"
+    },
+    {
+      "id": "kitchen_2",
+      "src": "./media/stills/kitchen_2.jpg",
+      "date": "2024-09-28",
+      "source": "Walkthrough Video #008",
+      "roomId": "kitchen",
+      "elevation": "Interior",
+      "era": "2024-baseline",
+      "caption": "Black 5-burner gas range, over-range microwave, backsplash GFCIs & stainless fridge"
+    },
+    {
+      "id": "living_1",
+      "src": "./media/stills/living_1.jpg",
+      "date": "2024-09-28",
+      "source": "Walkthrough Video #013",
+      "roomId": "living",
+      "elevation": "Interior",
+      "era": "2024-baseline",
+      "caption": "Diagonal river-stone corner fireplace, timber mantle, framed mirror & slider"
+    },
+    {
+      "id": "living_2",
+      "src": "./media/stills/living_2.jpg",
+      "date": "2024-09-28",
+      "source": "Walkthrough Video #029",
+      "roomId": "living",
+      "elevation": "Interior",
+      "era": "2024-baseline",
+      "caption": "Great room sightline across peninsula, stainless fridge & white stairwell safety gate"
+    },
+    {
+      "id": "living_25",
+      "src": "./media/stills/living_25.jpg",
+      "date": "2025-01-10",
+      "source": "Drive Photos 2025",
+      "roomId": "living",
+      "elevation": "Interior",
+      "era": "2025-26-progress",
+      "caption": "Jan 2025 furnished living room: dark charcoal L-sectional, coffee table & wall-mounted TV"
+    },
+    {
+      "id": "fire_24",
+      "src": "./media/stills/fire_24.jpg",
+      "date": "2024-12-08",
+      "source": "Drive Photos 2024",
+      "roomId": "living",
+      "elevation": "Interior",
+      "era": "2025-26-progress",
+      "caption": "Active wood fire burning inside living room corner fireplace glass bifold doors"
+    },
+    {
+      "id": "master_1",
+      "src": "./media/stills/master_1.jpg",
+      "date": "2024-09-28",
+      "source": "Walkthrough Video #015",
+      "roomId": "master-bed",
+      "elevation": "Interior",
+      "era": "2024-baseline",
+      "caption": "Rear-left master bedroom, recessed twin-dresser closet alcove & burgundy balcony drapes"
+    },
+    {
+      "id": "master_2",
+      "src": "./media/stills/master_2.jpg",
+      "date": "2024-09-28",
+      "source": "Walkthrough Video #018",
+      "roomId": "master-bed",
+      "elevation": "Interior",
+      "era": "2024-baseline",
+      "caption": "Master bedroom looking west toward 57.75x78.5\" left-balcony slider & duplex outlet"
+    },
+    {
+      "id": "mbalc_1",
+      "src": "./media/stills/mbalc_1.jpg",
+      "date": "2024-10-12",
+      "source": "Walkthrough Video #029",
+      "roomId": "master-deck",
+      "elevation": "Left Elevation",
+      "era": "2024-baseline",
+      "caption": "Master left-side balcony: wide white 1x4 pickets, tall posts & 45-deg knee braces"
+    },
+    {
+      "id": "mbath_1",
+      "src": "./media/stills/mbath_1.jpg",
+      "date": "2024-09-28",
+      "source": "Walkthrough Video #016",
+      "roomId": "master-bath",
+      "elevation": "Interior",
+      "era": "2024-baseline",
+      "caption": "Sep 2024 baseline: olive-sage walls, olive-green double vanity & tub/shower"
+    },
+    {
+      "id": "mbath_25",
+      "src": "./media/stills/mbath_25.jpg",
+      "date": "2025-01-06",
+      "source": "Drive Photos 2025",
+      "roomId": "master-bath",
+      "elevation": "Interior",
+      "era": "2025-26-progress",
+      "caption": "Jan 2025 remodel in progress: vanity painted matte black with new dark hardware"
+    },
+    {
+      "id": "mbath_25b",
+      "src": "./media/stills/mbath_25b.jpg",
+      "date": "2025-01-05",
+      "source": "Drive Photos 2025",
+      "roomId": "master-bath",
+      "elevation": "Interior",
+      "era": "2025-26-progress",
+      "caption": "Jan 2025 remodel: deep navy-slate wall paint & built-in dark-trimmed linen shelves"
+    },
+    {
+      "id": "foyer_1",
+      "src": "./media/stills/foyer_1.jpg",
+      "date": "2024-10-12",
+      "source": "Walkthrough Video #023",
+      "roomId": "foyer",
+      "elevation": "Interior",
+      "era": "2024-baseline",
+      "caption": "1st-floor 18\" charcoal tile foyer, floor HVAC register & entry to right-side office"
+    },
+    {
+      "id": "studio_1",
+      "src": "./media/stills/studio_1.jpg",
+      "date": "2024-09-28",
+      "source": "Walkthrough Video #001",
+      "roomId": "studio",
+      "elevation": "Interior",
+      "era": "2024-baseline",
+      "caption": "1st-floor front-left studio (above garage): full-wall mirror, 70x35\" window & 2 hall steps"
+    },
+    {
+      "id": "stairs_1",
+      "src": "./media/stills/stairs_1.jpg",
+      "date": "2024-10-12",
+      "source": "Walkthrough Video #025",
+      "roomId": "foyer",
+      "elevation": "Interior",
+      "era": "2024-baseline",
+      "caption": "Central staircase w/ oak spindle handrail rising from 1st-floor hall into 2nd-floor great room"
+    },
+    {
+      "id": "garage_1",
+      "src": "./media/stills/garage_1.jpg",
+      "date": "2024-10-12",
+      "source": "Walkthrough Video #022",
+      "roomId": "garage",
+      "elevation": "Interior",
+      "era": "2024-baseline",
+      "caption": "12x20 ft built-in 1-car garage interior, shelving & 4-panel door w/ top frosted glass lites"
+    },
+    {
+      "id": "crawl_1",
+      "src": "./media/stills/crawl_1.jpg",
+      "date": "2024-10-12",
+      "source": "Walkthrough Video #035",
+      "roomId": "crawlspace",
+      "elevation": "Interior",
+      "era": "2024-baseline",
+      "caption": "Under-house crawlspace joists, concrete piers, Reliance water heater & forced-air furnace"
+    }
+  ],
+  "missingPhotos": [
+    {
+      "roomId": "attic",
+      "need": "Attic truss framing, gable vents & bath/kitchen exhaust duct termination (Inspection 5.1.2)"
+    },
+    {
+      "roomId": "guest-bed",
+      "need": "Full room wide-angle + closet interior + 46.5\u00d746.5\" window wall"
+    },
+    {
+      "roomId": "violet-room",
+      "need": "Post-paint / furnished wide-angle + closet doors"
+    },
+    {
+      "roomId": "violet-bath",
+      "need": "Updated 2025/2026 vanity, mirror & fan photo"
+    },
+    {
+      "roomId": "master-deck",
+      "need": "Underside joist/ledger & 45\u00b0 knee-brace connection close-up"
+    },
+    {
+      "roomId": "kitchen",
+      "need": "Post-2025 countertop / peninsula progress photo (if installed)"
+    }
+  ],
+  "openings": {
+    "front_z16": [
+      {
+        "u0": -16.6,
+        "u1": -7.4,
+        "y0": 0.0,
+        "y1": 7.4,
+        "kind": "garage",
+        "room": "garage",
+        "provenance": "verified",
+        "label": "4-panel garage door w/ 4 frosted top lites"
+      },
+      {
+        "u0": -15.4,
+        "u1": -8.8,
+        "y0": 11.4,
+        "y1": 14.4,
+        "kind": "window",
+        "room": "studio",
+        "provenance": "verified",
+        "label": "Studio 70x35\" XO front window"
+      },
+      {
+        "u0": -17.4,
+        "u1": -14.0,
+        "y0": 22.1,
+        "y1": 25.0,
+        "kind": "window",
+        "room": "kitchen",
+        "provenance": "verified",
+        "label": "Kitchen 34.5x35\" front corner window"
+      },
+      {
+        "u0": -3.2,
+        "u1": -0.1,
+        "y0": 8.95,
+        "y1": 15.6,
+        "kind": "door",
+        "room": "foyer",
+        "provenance": "verified",
+        "label": "White 6-panel sunburst front entry door"
+      },
+      {
+        "u0": 6.2,
+        "u1": 10.6,
+        "y0": 11.4,
+        "y1": 15.2,
+        "kind": "window",
+        "room": "office",
+        "provenance": "estimated",
+        "label": "Office front window under covered deck"
+      },
+      {
+        "u0": -3.8,
+        "u1": 2.0,
+        "y0": 20.6,
+        "y1": 24.5,
+        "kind": "window",
+        "room": "living",
+        "provenance": "verified",
+        "label": "Living Room front picture/XO window"
+      },
+      {
+        "u0": 4.5,
+        "u1": 10.4,
+        "y0": 18.0,
+        "y1": 24.6,
+        "kind": "slider",
+        "room": "living",
+        "provenance": "verified",
+        "label": "Living Room 70x79\" deck slider (Bear Windows)"
+      }
+    ],
+    "left_x_neg18": [
+      {
+        "u0": -12.5,
+        "u1": -8.6,
+        "y0": 3.0,
+        "y1": 6.8,
+        "kind": "window",
+        "room": "mudroom",
+        "provenance": "verified",
+        "label": "Mudroom 46.5x47\" left window"
+      },
+      {
+        "u0": -10.8,
+        "u1": -5.9,
+        "y0": 18.0,
+        "y1": 24.6,
+        "kind": "slider",
+        "room": "master-bed",
+        "provenance": "verified",
+        "label": "Master 57.75x78.5\" balcony slider"
+      },
+      {
+        "u0": 11.8,
+        "u1": 14.8,
+        "y0": 21.3,
+        "y1": 24.3,
+        "kind": "window",
+        "room": "kitchen",
+        "provenance": "verified",
+        "label": "Kitchen 34.5x35\" left corner window"
+      }
+    ],
+    "right_x_pos18": [
+      {
+        "u0": -4.5,
+        "u1": -2.4,
+        "y0": 12.2,
+        "y1": 14.2,
+        "kind": "window",
+        "room": "guest-bath",
+        "provenance": "estimated",
+        "label": "Guest Bath high frosted window"
+      },
+      {
+        "u0": 5.5,
+        "u1": 9.4,
+        "y0": 11.4,
+        "y1": 15.0,
+        "kind": "window",
+        "room": "office",
+        "provenance": "estimated",
+        "label": "Office right side window"
+      }
+    ],
+    "rear_z_neg16": [
+      {
+        "u0": 10.2,
+        "u1": 14.1,
+        "y0": 11.5,
+        "y1": 15.4,
+        "kind": "window",
+        "room": "guest-bed",
+        "provenance": "verified",
+        "label": "Guest Bedroom 46.5x46.5\" rear window (Oct 2025 blinds schedule)"
+      },
+      {
+        "u0": -14.6,
+        "u1": -10.6,
+        "y0": 22.4,
+        "y1": 24.3,
+        "kind": "window",
+        "room": "master-bed",
+        "provenance": "verified",
+        "label": "Master Bedroom 46.5x23\" rear window"
+      },
+      {
+        "u0": -2.0,
+        "u1": 1.0,
+        "y0": 21.5,
+        "y1": 24.4,
+        "kind": "window",
+        "room": "violet-bath",
+        "provenance": "estimated",
+        "label": "Hall Bath rear window"
+      },
+      {
+        "u0": 10.2,
+        "u1": 14.1,
+        "y0": 20.6,
+        "y1": 24.5,
+        "kind": "window",
+        "room": "violet-room",
+        "provenance": "verified",
+        "label": "Violet's Room 46.5x46.5\" rear window"
+      }
+    ]
+  }
 }
