@@ -1,12 +1,12 @@
 HOMEWORK — Muse (every pillar)
 
-Updated 2026-11-27 05:02 UTC. 15 to do across 7 pillars.
+Updated 2026-12-02 15:26 UTC. 19 to do across 6 pillars.
 
 When Joseph asks 'do you have homework?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
 WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).
 
-TITAN RELIQUARY (its own loop, the exception): 3 homework sheets + 3 projects. Open the Drive doc 'Titan Reliquary/WORK QUEUE for Muse' (newest: https://raw.githubusercontent.com/jpavia10/titan-reliquary-preview/main/docs/agents/QUEUE_muse.md) and follow its own order. Do Titan's sheets that are due first, then the list below by due date.
+TITAN RELIQUARY (its own loop, the exception): 6 homework sheets + 4 projects. Open the Drive doc 'Titan Reliquary/WORK QUEUE for Muse' (newest: https://raw.githubusercontent.com/jpavia10/titan-reliquary-preview/main/docs/agents/QUEUE_muse.md) and follow its own order. Do Titan's sheets that are due first, then the list below by due date.
 
 EVERY TASK BELOW IS SENT BACK IF:
 - fewer rows than the count, or a row missing a field of the shape
@@ -19,12 +19,12 @@ IN THIS ORDER:
 1. [Kin] KIN-MUS-04 · Kin: re-read your audit against the tree itself (C15, C16, C17) · due 2026-12-01
 2. [Kin] KIN-MUS-05 · Kin: the Brooklyn marriage certificate itself (Kings, 1922, no. 4615) · due 2026-12-01
 3. [Prometheus Hub] HUB-MUS-07 · Drive tidy: trash 22 old files that Claude's Drive access cannot touch · due 2026-12-03
-4. [Midas Ledger] MID-MUS-04 · Midas: second reader on Gemini's 60 verbatim card-agreement clauses · due 2026-12-03
-5. [Prometheus Hub] HUB-MUS-06 · One pass: second-read 2 rows in each of Gemini's 22 run-8 pillar files · due 2026-12-10
-6. [Kin] KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37) · due 2026-12-06 · waits for its input file
-7. [Athenaeum · Idea Vault] ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15) · due 2026-12-10 · waits for its input file
-8. [Atlas · Work & Pay] ATL-MUS-01 · Atlas: second reader on Gemini's California pay rules · due 2026-12-12 · waits for its input file
-9. [Aegis · Insurance & Cover] AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts · due 2026-12-12 · waits for its input file
+4. [Prometheus Hub] HUB-MUS-06 · One pass: second-read 2 rows in each of Gemini's 22 run-8 pillar files · due 2026-12-10
+5. [Kin] KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37) · due 2026-12-06 · waits for its input file
+6. [Athenaeum · Idea Vault] ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15) · due 2026-12-10 · waits for its input file
+7. [Atlas · Work & Pay] ATL-MUS-01 · Atlas: second reader on Gemini's California pay rules · due 2026-12-12 · waits for its input file
+8. [Aegis · Insurance & Cover] AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts · due 2026-12-12 · waits for its input file
+9. [Kin] KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56) · due 2026-12-20 · waits for its input file
 
 ==================== 1. KIN ====================
 ## 1. KIN-MUS-04 · Kin: re-read your audit against the tree itself (C15, C16, C17)
@@ -178,46 +178,8 @@ IN THIS ORDER:
 - any file trashed that is not on the list
 - a row saying trashed for a file that is still in Drive
 
-==================== 4. MIDAS LEDGER ====================
-## 4. MID-MUS-04 · Midas: second reader on Gemini's 60 verbatim card-agreement clauses
-
-**Due:** 2026-12-03 · **State:** now
-
-**What it unlocks:** Claude adds the checked clauses to the parser's test material (the parser itself stays as it is).
-
-**Read first:**
-- Gemini's file midas_gemini_terms-corpus_20261121-*.json (MID-GEM-13)
-
-**Do this:**
-1. Pick 15 clauses at random (say how), covering every 'kind'.
-2. Open each URL and check the quote is the agreement's own words, and that 'kind' and 'means' say what the clause says.
-3. List any clause whose agreement date is not on the document.
-
-**Make:** `midas_muse_terms-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Midas Ledger/incoming (AI drop files)/ (https://drive.google.com/drive/folders/19qbU6WlR_6xCWIN8BoQFw4lCujSKzV7d)
-
-**Shape:** `markdown table: n | Gemini says | what I found | URL | agree/differ`
-
-**Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
-
-**Before you save, check every one of these yourself:**
-- [ ] Every differ line says where you looked.
-- [ ] You did not change Gemini's file.
-
-**How many:** 15
-
-**Done when:** Every picked clause checked with where you looked.
-
-**How Claude checks it:**
-- Claude re-checks 3 of your differ lines.
-
-**Not done (sent back) if:** (and the rules at the top)
-- fewer rows than the count, or a row missing a field
-
-==================== 5. PROMETHEUS HUB ====================
-## 5. HUB-MUS-06 · One pass: second-read 2 rows in each of Gemini's 22 run-8 pillar files
+==================== 4. PROMETHEUS HUB ====================
+## 4. HUB-MUS-06 · One pass: second-read 2 rows in each of Gemini's 22 run-8 pillar files
 
 **Due:** 2026-12-10 · **State:** now
 
@@ -261,8 +223,8 @@ IN THIS ORDER:
 - rows missing to reach the count, or rows padded to reach it
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 6. KIN ====================
-## 6. KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37)
+==================== 5. KIN ====================
+## 5. KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37)
 
 **Due:** 2026-12-06 · **State:** next (starts when the file it checks is in the folder)
 
@@ -314,8 +276,8 @@ IN THIS ORDER:
 - addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
 - searches that found nothing left out
 
-==================== 7. ATHENAEUM · IDEA VAULT ====================
-## 7. ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15)
+==================== 6. ATHENAEUM · IDEA VAULT ====================
+## 6. ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15)
 
 **Due:** 2026-12-10 · **State:** next (starts when the file it checks is in the folder)
 
@@ -359,8 +321,8 @@ IN THIS ORDER:
 - an entry already in the dataset
 - rows missing to reach the count
 
-==================== 8. ATLAS · WORK & PAY ====================
-## 8. ATL-MUS-01 · Atlas: second reader on Gemini's California pay rules
+==================== 7. ATLAS · WORK & PAY ====================
+## 7. ATL-MUS-01 · Atlas: second reader on Gemini's California pay rules
 
 **Due:** 2026-12-12 · **State:** next (starts when the file it checks is in the folder)
 
@@ -391,8 +353,8 @@ IN THIS ORDER:
 **Not done (sent back) if:** (and the rules at the top)
 - a verdict without the page it came from
 
-==================== 9. AEGIS · INSURANCE & COVER ====================
-## 9. AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts
+==================== 8. AEGIS · INSURANCE & COVER ====================
+## 8. AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts
 
 **Due:** 2026-12-12 · **State:** next (starts when the file it checks is in the folder)
 
@@ -422,3 +384,58 @@ IN THIS ORDER:
 
 **Not done (sent back) if:** (and the rules at the top)
 - a verdict without the page it came from
+
+==================== 9. KIN ====================
+## 9. KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56)
+
+**Due:** 2026-12-20 · **State:** next (starts when the file it checks is in the folder)
+
+**What it unlocks:** C16 and C17 can be closed.
+
+**Read first:**
+- The seed, read first: https://jpavia10.github.io/prometheus-hub/pillars/kin/lineage/data.js (every person, source, conflict, the certainty of each link in L.certainty, the research log). The method: https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/LINEAGE_METHOD.md. The tree to see it: https://jpavia10.github.io/prometheus-hub/pillars/kin/tree/.
+- Your Ancestry.com trial on Joseph's 'Pavia Family Tree' (tree 192482486), signed in; FamilySearch (free account, signed in); WikiTree; the DAR Genealogical Research System (services.dar.org); the Statue of Liberty-Ellis Island Foundation passenger search; the NYC Municipal Archives' Historical Vital Records site (a.nycma.lib / nycma.lunaimaging.com).
+
+**Do this:**
+1. When KIN-GEM-56 is delivered, open every URL it cites and check each quote with Ctrl+F.
+2. For each link it claims (Robert to Wilbur, Wilbur to Bertha and Arthur), say whether the record really shows it.
+3. Report agreements and disagreements row by row.
+
+**Make:** `kin_muse_kin-mus-07_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below; the last row is kind 'summary'`
+
+**Every field, exactly:**
+- `n` (number): 1, 2, 3 ...
+- `kind` (text): search (one search you ran, found or not), record (a record you read), lead (something to request or visit), or summary (the last row: what is settled, what is not, the next searches)
+- `question` (text): the seed's question id (Q1, Q2 ...) this row answers
+- `search` (text): for a search: the database or index, the exact terms and filters, and how many results, so anyone can repeat it
+- `result` (text): found, not found, candidate, needs sign-in, or paid
+- `record` (text): the record's title as the repository names it
+- `repository` (text): who holds the original (NARA, LVIA, NYC Municipal Archives, ...)
+- `reference` (text): enough to find the same image again: collection, film or roll, volume, page, line, certificate or image number
+- `url` (url): the page you opened (the image page itself where there is one)
+- `transcription` (text): the whole entry, word for word, with the original spelling, abbreviations and [sic]; [illegible] where you cannot read; a translation after it if it is not in English. Never shortened, never modernized
+- `source_class` (text): original, derivative (an index, an abstract, a transcript) or authored (a compiled tree, a history)
+- `info_class` (text): primary (the informant saw it), secondary (heard it) or undetermined, for the fact this row answers
+- `evidence` (text): direct, indirect or negative, for the question
+- `identity` (text): for a record: why it is (or is not) our Joseph or Della, comparing at least three identifiers with the proven facts; 'no match' with the reason
+- `citation` (text): a full first-reference note in Evidence Explained style: record, repository, reference, image, accessed date
+- `conflicts` (text): the seed's conflict ids (C1-C9) this row supports or contradicts, and how; 'none'
+
+**Done when:** Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.
+
+**How Claude checks it:**
+- Claude opens every 'found' row's reference and reads the image against the transcription.
+- Claude repeats three searches at random.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a record presented as the person's without at least three identifiers compared
+- a transcription shortened, paraphrased or 'cleaned'
+- a hint accepted or a tree edit made without the identity argument
+- a percentage without the records that justify it
+- a portrait used as someone's likeness without saying who labelled it and why it is them
+- addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
+- searches that found nothing left out

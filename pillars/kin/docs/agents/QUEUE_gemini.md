@@ -2,7 +2,7 @@
 
 # Kin · homework for Gemini
 
-Updated 2026-11-27 05:02 UTC · 12 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-02 15:26 UTC · 16 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -384,7 +384,7 @@ Updated 2026-11-27 05:02 UTC · 12 open · Rules for every pillar: https://githu
 
 **Due:** 2026-12-14 · **State:** now
 
-**Why:** Joseph, 26 Nov: his grandfather Charles A. Sanders (born about 1953, Michigan, living) has brothers and sisters but does not talk about them. His parents are known only as Charles Sanders and Betty Flemming from a baby-book page. Your 24 Nov sweep found two 1950 candidate households (Dearborn, ED 84-92; Wayne, ED 82-264) and no Michigan marriage to 1952.
+**Why:** Joseph, 26 Nov: his grandfather Charles A. Sanders (born about 1953, Michigan, living) has brothers and sisters but does not talk about them. His parents are known only as Charles Sanders and Betty Flemming from a baby-book page. Your 24 Nov sweep found two 1950 candidate households (Dearborn, ED 84-92; Wayne, ED 82-264) and no Michigan marriage to 1952. Update 2 Dec 2026 (the family): his siblings are Rick (older), Juny (younger; perhaps Junior) and Sharon (has died; her daughter is Angie); each had a different father, Juny and Sharon perhaps the same one. He was raised in Buford, Georgia, then on West Grand Boulevard in Detroit. He married Laurie Seconder in Oakland County in 1973; his mother Betty may not have been born a Coggins (Laurie doubts it).
 
 **What it unlocks:** Your mother's father's side gets its family: his parents' records and his brothers and sisters, the hardest gap in the tree.
 
@@ -393,10 +393,12 @@ Updated 2026-11-27 05:02 UTC · 12 open · Rules for every pillar: https://githu
 - Ancestry (Joseph's Pavia Family Tree 192482486, signed in as before); FamilySearch; Find a Grave; Legacy.com and Michigan funeral-home obituaries; Michiganology; the 1960s Michigan birth indexes where open
 
 **Do this:**
-1. Find the death record or obituary of Charles Sanders (Charles A.'s father) and of Betty (Flemming/Fleming) Sanders: an obituary naming 'son Charles (Laurie)' or grandchildren 'Toni' and 'Jennifer' is the proof. Try Betty, Elizabeth, Betty Jane, Betty Lou; Flemming and Fleming; Sanders and Saunders.
-2. Follow both 1950 candidate households forward: children born 1950-1965 to that couple (birth indexes, later obituaries naming the parents).
-3. List every child found with the record that names their parents. Living people: name and the record only, no dates of birth, no towns, no addresses.
-4. Log every search that found nothing, with spellings and years.
+1. Find Charles A. Sanders and Laurie G. Seconder's 1973 Oakland County marriage record: the ages, birthplaces and parents it gives for Charles.
+2. Search for Sharon (Charles's sister, deceased; mother of Angie): her death record or obituary, which should name her mother Betty and her brothers Rick, Charles and Juny.
+3. Find the death record or obituary of Charles Sanders (Charles A.'s father) and of Betty (Flemming/Fleming) Sanders: an obituary naming 'son Charles (Laurie)' or grandchildren 'Toni' and 'Jennifer' is the proof. Try Betty, Elizabeth, Betty Jane, Betty Lou; Flemming and Fleming; Sanders and Saunders.
+4. Follow both 1950 candidate households forward: children born 1950-1965 to that couple (birth indexes, later obituaries naming the parents).
+5. List every child found with the record that names their parents. Living people: name and the record only, no dates of birth, no towns, no addresses.
+6. Log every search that found nothing, with spellings and years.
 
 **Make:** `kin_gemini_sanders-siblings_{YYYYMMDD-HHMM}.json`
 
@@ -434,62 +436,7 @@ Updated 2026-11-27 05:02 UTC · 12 open · Rules for every pillar: https://githu
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 - a match accepted on the name alone, without age and birthplace
 
-## 9. KIN-GEM-52 · Kin: Joann (Joanne), Tania and Michelle's mother: Seconder or Holgate? and the Holgate line
-
-**Due:** 2026-12-14 · **State:** now
-
-**Why:** Joseph, 26 Nov: his mother's cousin Tania's mother is on his grandmother Laurie (Seconder) Jordan's side; her name is Joann (Joanne), and he does not think she is Barbara Feole's daughter. She is not Ilene Kennedy, and Barbara Feole's 2009 obituary names only three surviving children (Laurie, Ilene, Joseph), so she is Barbara's daughter who died before 2009 or Bob (Robert H.) Seconder's daughter by another marriage. Claude's open-web search (L27) found two Waterford Seconder obituaries it could not open: Tamora 'Tammy' J. Seconder (1957-2012, The Oakland Press / Modetz) and Jack L. Seconder Sr. (1933-2024, Simpson-Modetz). He also asked about a David Holgate (Betty (Termens) Holgate, Barbara's sister, married Thomas Holgate).
-
-**What it unlocks:** Tania's mother named and placed; Bob Seconder's family (H9) tested; Betty Holgate's family in the tree.
-
-**Read first:**
-- pillars/kin/lineage/data.js (P-tania, P-tania-mom, P-gp, P-bob, P-ggm, P-betty; Q38, H9; log L27)
-- Legacy.com and Modetz / Simpson-Modetz funeral homes (Waterford, MI); Find a Grave (Crescent Hills Cemetery, Waterford); Ancestry (Joseph's tree 192482486 and Rachel Denys - Holgate's public tree); FamilySearch; GenealogyBuff Oakland County (Barbara Feole's full obituary)
-
-**Do this:**
-1. Read Barbara J. Feole's full 2009 obituary (GenealogyBuff Oakland no. 32, Dryer Funeral Home): any daughter who 'preceded her in death', and her 8 grandchildren if named.
-2. Find Robert H. (Bob) Seconder's 2003 obituary or death notice (Waterford; Crescent Hills Cemetery): every child named, especially a daughter Joann/Joanne, and granddaughters Tania/Tanya and Michelle.
-3. Read Tamora 'Tammy' J. Seconder's 2012 obituary and Jack L. Seconder Sr.'s 2024 obituary: their parents, children (any Tania/Tanya), brothers and sisters (any Laurie, Ilene, Joe). Say plainly whether either belongs to Laurie's family.
-4. Betty Ann (Termens) Holgate's and Thomas Holgate's obituaries: their children (a Joann/Joanne? a David/Dave?) and grandchildren (Tania, Michelle).
-5. Living people: name and the record only, no dates of birth, no towns, no addresses. Log every empty search.
-
-**Make:** `kin_gemini_holgate-tania_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `kind` (text): find, search, or summary (the last row)
-- `record` (text): obituary, death index, birth index, census, marriage
-- `transcription` (text): the lines naming the family, word for word
-- `identifiers` (text): which names, places and years tie it to Charles A. Sanders and his parents
-- `source_url` (url): the record
-- `checked` (date): YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 10
-
-**Done when:** Tania's mother named and placed from a record (or ruled to be on another line), Betty Holgate's children listed, or every search logged.
-
-**How Claude checks it:**
-- Claude reads every image that opens; Muse second-reads.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)
-- a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler)
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-- a match accepted on the name alone, without age and birthplace
-
-## 10. KIN-GEM-53 · Kin: Peter Culberson's capture, Cahaba, and the Sultana (Q40)
+## 9. KIN-GEM-53 · Kin: Peter Culberson's capture, Cahaba, and the Sultana (Q40)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -543,7 +490,7 @@ Updated 2026-11-27 05:02 UTC · 12 open · Rules for every pillar: https://githu
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 - a match accepted on the name alone, without age and birthplace
 
-## 11. KIN-GEM-54 · Kin: James Pulliam's parents, Hanover and New Kent (Q41)
+## 10. KIN-GEM-54 · Kin: James Pulliam's parents, Hanover and New Kent (Q41)
 
 **Due:** 2026-12-16 · **State:** now
 
@@ -597,7 +544,303 @@ Updated 2026-11-27 05:02 UTC · 12 open · Rules for every pillar: https://githu
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 - a match accepted on the name alone, without age and birthplace
 
-## 12. KIN-GEM-55 · Kin: Betty (Coggins) Flemming, Grandpa Charles's mother: Georgia and Detroit (Q42, Q30)
+## 11. KIN-GEM-56 · Kin: the Seconders of Pontiac and Waterford, with records (H9, Q45, Q47)
+
+**Due:** 2026-12-16 · **State:** now
+
+**Why:** Grandma Laurie (27-28 Nov 2026) named her father's family: Robert (Bob) Seconder, born 1930 in Pontiac to Wilbur and Dorothy Seconder; Dorothy died of cancer and Wilbur married Gladys; Robert's brothers Bruce (wives Margaret, later Decaussin, then Candace 'Candy' Sesak; children Kathy, Douglas, Jeffrey) and Wilbur Jr. 'Junior' (wife Gertrude 'Trudy'; sons Donald, Gary, Michael); an adopted sister Sandy (husbands Jack Walters and a Weaver; children Tina, Melissa 'Missy', a son). Robert never remarried, died about 2005 and lies in Dorothy's grave in Waterford. Wilbur Sr.'s mother was Bertha, known as Bertha Faulkner, who died at about 90 in the 1970s or 80s. A Find a Grave summary (17542437) gives Gladys M. Crotser Suzor Seconder (1921-2007), Crescent Hills Cemetery, Waterford, wife of Wilbur Seconder Sr. H9 (yours) has Robert H. Seconder (1931-2003) at Crescent Hills, son of Wilbur Guy Seconder (1906-1988), son of Arthur George Seconder (the 1892 Barnardo boy) and Bertha Loleta Lawson (1889-1985).
+
+**What it unlocks:** H9 is proven or refuted by records; the Seconder branch gets dates, places and maiden names (Dorothy, Trudy, Margaret); Bertha's second husband Faulkner is named; Arthur George Seconder is tied to Wilbur by a record or not.
+
+**Read first:**
+- pillars/kin/lineage/data.js (search the person ids named below; the family's answers are sources S-laurie-1127 to S-laurie-1128d and S-mom-1128): P-bob, P-wilbursr, P-dorothys, P-gladyss, P-bruces, P-juniors, P-trudys, P-margarets, P-candys, P-sandyw, P-berthas, P-arthurs; H9; Q45, Q47
+- Find a Grave: Crescent Hills Cemetery, Waterford, Oakland County, Michigan (read every Seconder memorial in full, including bios and linked family)
+- The Pontiac Press, scanned by Oakland University Libraries (our.oakland.edu): obituaries and marriage notices, 1950-1990
+- Michigan death index; Social Security Death Index; 1930, 1940 and 1950 censuses for Pontiac and Waterford; Ontario records for Arthur Seconder and Bertha Lawson
+
+**Do this:**
+1. Read every Seconder memorial at Crescent Hills Cemetery in full: Robert H., Wilbur (Sr. and Jr.), Dorothy, Gladys, and any Gertrude or Bruce. Give the memorial number, dates, the bio text word for word and every linked family member.
+2. Find Wilbur Seconder Sr.'s death record or obituary (about 1988): his wives, children and mother. Find Dorothy's death (before Wilbur married Gladys) and her maiden name.
+3. Find Bertha's death record or obituary (about 1985, aged about 90): her full name, her husbands (Seconder; Faulkner), her children. Say whether she is Bertha Loleta Lawson.
+4. Find the 1930, 1940 and 1950 census households of Wilbur and Dorothy Seconder (Pontiac or Waterford): every child, with ages; is Robert there, born about 1930 or 1931?
+5. Find Robert H. Seconder's 2003 death (or about 2005): the record that gives his dates, and any obituary naming Laurie, Ilene and Joseph as his children.
+6. For Arthur George Seconder: one record that names him as Wilbur's father (Wilbur's birth or marriage record, a census with both), or say plainly that none was found.
+7. Living people: names and relationships only. No address, phone number, birth date or current town of anyone living; obituaries of the dead may be quoted in full.
+8. Log every search that found nothing, with the site, the spellings and the years tried.
+
+**Make:** `kin_gemini_kin-gem-56_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `kind` (text): find, search, or summary (the last row)
+- `record` (text): obituary, death index, birth index, census, marriage, burial, newspaper, history
+- `transcription` (text): the lines naming the family, word for word
+- `identifiers` (text): which names, places and years tie the record to the person in the tree (give the person id, e.g. P-wilbursr), and anything that argues against the match
+- `source_url` (url): the record
+- `checked` (date): YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 14
+
+**Done when:** Every Crescent Hills Seconder memorial is transcribed, Wilbur Sr.'s and Bertha's deaths are found or logged as not found, and each of H9's links has a record or a 'not found' row.
+
+**How Claude checks it:**
+- Claude reads every image that opens; Muse second-reads.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)
+- a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler)
+- a value for a period not published yet presented as if it were (write "not published as of {date}")
+- a match accepted on the name alone, without age and birthplace
+- any address, phone number or birth date of a living person
+
+## 12. KIN-GEM-57 · Kin: Della after Joseph: her second husband, Anthony Rimsha, Windsor, and the cemetery on Ford Road (Q46, Q44, Q9)
+
+**Due:** 2026-12-16 · **State:** now
+
+**Why:** Della (Malkitus/Matukaitis) Termens, widow of Joseph Termenas (died 11 June 1935, buried Mt. Olivet, Detroit). Grandma Laurie: after 1935 she married a man she divorced within a year (name forgotten); then, in the 1940s, Anthony Rimsha, who worked for Ford in Canada; she lived in Windsor, Ontario, for many years; Anthony died about 1991-92 and Della about 1995. Della is buried with her daughter Betty (Termens) Holgate and Betty's husband Tom Holgate in a cemetery on Ford Road in Dearborn. In 1950 she was Della E. Rimsha, 45, born Oklahoma, in Detroit with Barbara J. Termens, 17.
+
+**What it unlocks:** Della's second husband is named; her marriages to him and to Anthony Rimsha are dated; her and Anthony's deaths are found; the Ford Road cemetery is named; her real birth year (1901 by the 1922 index, 1905 by the 1950 census) is settled.
+
+**Read first:**
+- pillars/kin/lineage/data.js (search the person ids named below; the family's answers are sources S-laurie-1127 to S-laurie-1128d and S-mom-1128): P-della, P-arimsha, P-betty, P-thomash, P-joseph; Q9, Q44, Q46
+- 1940 census, Detroit and Wayne County (Della with Barbara, about 7, and Betty; her surname then names the second husband)
+- Wayne County marriage and divorce records 1935-1950; Ontario death registrations and the Windsor Star (Della E. Rimsha, Anthony Rimsha, 1990-1996)
+- Cemeteries on Ford Road in Dearborn and Dearborn Heights (their burial searches and Find a Grave)
+
+**Do this:**
+1. Find Della and her daughters in the 1940 census: the surname she used, the head of the household, the address and her stated age.
+2. Find Della's second marriage (1935-1940s) and its divorce; then her marriage to Anthony Rimsha.
+3. Find Anthony Rimsha's and Della E. Rimsha's deaths (about 1991-92 and 1995; Windsor or Detroit) and any obituary.
+4. Identify the cemetery on Ford Road where Della, Betty Holgate and Thomas Holgate lie: give the cemetery, section and stone text for each.
+5. From these records, give Della's birth date and year as each states it.
+6. Living people: names and relationships only. No address, phone number, birth date or current town of anyone living; obituaries of the dead may be quoted in full.
+7. Log every search that found nothing, with the site, the spellings and the years tried.
+
+**Make:** `kin_gemini_kin-gem-57_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `kind` (text): find, search, or summary (the last row)
+- `record` (text): obituary, death index, birth index, census, marriage, burial, newspaper, history
+- `transcription` (text): the lines naming the family, word for word
+- `identifiers` (text): which names, places and years tie the record to the person in the tree (give the person id, e.g. P-wilbursr), and anything that argues against the match
+- `source_url` (url): the record
+- `checked` (date): YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** The 1940 household is found or logged, both later marriages are dated or logged, the three graves on Ford Road are found or logged, and Della's birth year is argued from the records.
+
+**How Claude checks it:**
+- Claude reads every image that opens; Muse second-reads.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)
+- a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler)
+- a value for a period not published yet presented as if it were (write "not published as of {date}")
+- a match accepted on the name alone, without age and birthplace
+- any address, phone number or birth date of a living person
+
+## 13. KIN-GEM-58 · Kin: the Holgates: Aunt Betty, Tom, Kathy (Drobot) and David (Q43)
+
+**Due:** 2026-12-16 · **State:** now
+
+**Why:** Betty (Termens) Holgate, Barbara's sister, died in December 2008 (Grandma Laurie); she and Thomas (Tom) Holgate lived in Redford, Michigan, where their son David grew up, and were 'of Novi' in 1997. Their children: Joanne (married Christopher Werwega; daughters Tania and Michelle), Kathy (married a Drobot; died about 23 September 2026) and David (first wife Darlene, who died of cancer, mother of Ryan and Sara; now married to Rachel). Betty and Tom are buried with Della on Ford Road in Dearborn. Replaces KIN-GEM-52, which the family settled.
+
+**What it unlocks:** Aunt Betty and Tom get dates and an obituary that names all their children; Kathy Drobot's obituary confirms the family; Darlene's name and dates are found.
+
+**Read first:**
+- pillars/kin/lineage/data.js (search the person ids named below; the family's answers are sources S-laurie-1127 to S-laurie-1128d and S-mom-1128): P-betty, P-thomash, P-tania-mom, P-kathyh, P-davidh, P-darlene; Q43
+- Funeral-home and newspaper obituaries (Redford, Novi, Livonia, Dearborn: Observer & Eccentric, Detroit Free Press, Legacy)
+- Michigan death index; Find a Grave (Ford Road cemeteries in Dearborn)
+
+**Do this:**
+1. Find Betty Holgate's obituary or death record (December 2008): her parents, sister, husband, children and grandchildren as named.
+2. Find Thomas Holgate's death record or obituary.
+3. Find Kathy (Holgate) Drobot's obituary (about 23 September 2026): every relative it names.
+4. Find Darlene Holgate's death (David's first wife): her dates and maiden name.
+5. Living people: names and relationships only. No address, phone number, birth date or current town of anyone living; obituaries of the dead may be quoted in full.
+6. Log every search that found nothing, with the site, the spellings and the years tried.
+
+**Make:** `kin_gemini_kin-gem-58_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `kind` (text): find, search, or summary (the last row)
+- `record` (text): obituary, death index, birth index, census, marriage, burial, newspaper, history
+- `transcription` (text): the lines naming the family, word for word
+- `identifiers` (text): which names, places and years tie the record to the person in the tree (give the person id, e.g. P-wilbursr), and anything that argues against the match
+- `source_url` (url): the record
+- `checked` (date): YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** Betty's, Thomas's, Kathy's and Darlene's records are each found or logged as not found, with what each names.
+
+**How Claude checks it:**
+- Claude reads every image that opens; Muse second-reads.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)
+- a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler)
+- a value for a period not published yet presented as if it were (write "not published as of {date}")
+- a match accepted on the name alone, without age and birthplace
+- any address, phone number or birth date of a living person
+
+## 14. KIN-GEM-59 · Kin: Della and Katie in Oklahoma: the Matukaitis family of Hartshorne (Q44, H10)
+
+**Due:** 2026-12-16 · **State:** now
+
+**Why:** Della (born about 1901-1906, Oklahoma) and her sister Katherine 'Katie' M. Springer (1907-1997, married Kenneth Springer, buried in Plymouth, Michigan) grew up in Oklahoma, where they played with Native American children (Grandma Laurie). The 1922 marriage index names Della's parents Michael Malkitus and Eva Vaschaushos; Joseph Termenas's 1935 death certificate gives her maiden name Matukaitis. Your H10: Katherine was born in Hartshorne, Pittsburg County, a coal town in the Choctaw Nation, whose Holy Rosary cemetery has Matewas Matukastes (1867-1907) and Joe Matukas (1881-1918).
+
+**What it unlocks:** Della's parents and birthplace are found in records; the family's move from Oklahoma to Detroit is dated; Katie and Kenneth Springer get their marriage, deaths and Plymouth grave.
+
+**Read first:**
+- pillars/kin/lineage/data.js (search the person ids named below; the family's answers are sources S-laurie-1127 to S-laurie-1128d and S-mom-1128): P-della, P-katies, P-kspringer, P-michael-m, P-eva-v; H8, H10; Q44
+- 1910 and 1920 censuses, Pittsburg County, Oklahoma (Hartshorne and nearby coal camps); Holy Rosary Catholic cemetery, Hartshorne
+- Katherine M. Springer's 1997 obituary (S-springer-obit, Plymouth Crier); Plymouth, Michigan cemeteries (Riverside Cemetery and others)
+
+**Do this:**
+1. Find the Malkitus/Matukaitis household (any spelling: Matukas, Matukastes, Malkitus) in Oklahoma in 1910 and 1920: every member with age and birthplace; are Della and Katherine there?
+2. Read the Holy Rosary cemetery entries for the family in full and say how each could be Della's father or kin.
+3. Find Katherine and Kenneth Springer's marriage and Kenneth's death; find Katie's grave in Plymouth.
+4. Say when and how the family reached Detroit or Brooklyn (Della married in Brooklyn in April 1922).
+5. Living people: names and relationships only. No address, phone number, birth date or current town of anyone living; obituaries of the dead may be quoted in full.
+6. Log every search that found nothing, with the site, the spellings and the years tried.
+
+**Make:** `kin_gemini_kin-gem-59_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `kind` (text): find, search, or summary (the last row)
+- `record` (text): obituary, death index, birth index, census, marriage, burial, newspaper, history
+- `transcription` (text): the lines naming the family, word for word
+- `identifiers` (text): which names, places and years tie the record to the person in the tree (give the person id, e.g. P-wilbursr), and anything that argues against the match
+- `source_url` (url): the record
+- `checked` (date): YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** The family's Oklahoma censuses and graves are transcribed or logged, and Katie and Kenneth Springer's marriage, deaths and grave are found or logged.
+
+**How Claude checks it:**
+- Claude reads every image that opens; Muse second-reads.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)
+- a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler)
+- a value for a period not published yet presented as if it were (write "not published as of {date}")
+- a match accepted on the name alone, without age and birthplace
+- any address, phone number or birth date of a living person
+
+## 15. KIN-GEM-60 · Kin: the places in the new family stories, as world history with quotes
+
+**Due:** 2026-12-16 · **State:** now
+
+**Why:** Kin's family stories draw on Athenaeum's shared world-history dataset (pillars/athenaeum/data/world-history.json) for the years and places of each chapter. New chapters (28 Nov 2026) need entries with verbatim quotes: Della's Windsor and Ford of Canada; the Monte Vista house in Detroit until the 1967 riots, then Walled Lake; Aunt Betty's Redford; Laurie's year in Pascagoula with the paper mill smell (Moss Point) and the Gulf Coast; Della and Katie's Hartshorne coal fields in the Choctaw Nation; Grandpa Charles's Buford, Georgia (Bona Allen tannery) and West Grand Boulevard by Henry Ford Hospital. Two entries were written from search summaries only and need quotes: his-georgia-1912-forsyth-expulsion and his-georgia-1987-forsyth-marches.
+
+**What it unlocks:** Every place in the new chapters has a sourced world-history entry, so the stories show the world around the family; the two Forsyth entries get verbatim quotes.
+
+**Read first:**
+- pillars/athenaeum/data/world-history.json (the entry format: id, date, precision, title, text, regions, themes, place, sources with cite, url and quote)
+- pillars/kin/lineage/stories.js (the chapters: 'Della and her girls', 'A year in Pascagoula', 'Grandpa Charles: Buford to West Grand Boulevard')
+
+**Do this:**
+1. Write one entry for each: Ford of Canada's Windsor plants; the 1967 Detroit uprising; Walled Lake's growth as a suburb after 1967; Redford Township; Pascagoula's Ingalls shipyard and the Moss Point paper mill in the 1970s; the coal mines of Hartshorne and Pittsburg County in the Choctaw Nation, about 1900-1920; Buford's Bona Allen tannery; Henry Ford Hospital's opening in 1915.
+2. For his-georgia-1912-forsyth-expulsion and his-georgia-1987-forsyth-marches: open the New Georgia Encyclopedia exhibition and the Atlanta History Center timeline and give the lines that carry each fact, word for word.
+3. Each entry: a source on the institution's own site, the quote that carries the fact, and the region from the dataset's list (detroit, michigan, ontario, canada, georgia, united-states).
+4. Living people: names and relationships only. No address, phone number, birth date or current town of anyone living; obituaries of the dead may be quoted in full.
+5. Log every search that found nothing, with the site, the spellings and the years tried.
+
+**Make:** `kin_gemini_kin-gem-60_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `id` (text): his-{region}-{year}-{slug}, or the existing id for the two Forsyth entries
+- `date` (text): YYYY, YYYY-MM or YYYY-MM-DD
+- `title` (text): a short title
+- `text` (text): one or two plain sentences, every fact carried by the quote
+- `regions` (text): from the dataset's list: detroit, michigan, ontario, canada, georgia, united-states
+- `place` (text): place name, latitude, longitude
+- `source_url` (url): the institution's own page
+- `quote` (text): the words on that page that carry the fact, exactly
+- `checked` (date): YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** Ten entries are delivered with quotes, and the two Forsyth entries have verbatim quotes.
+
+**How Claude checks it:**
+- Claude reads every image that opens; Muse second-reads.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)
+- a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler)
+- a value for a period not published yet presented as if it were (write "not published as of {date}")
+- a match accepted on the name alone, without age and birthplace
+- any address, phone number or birth date of a living person
+
+## 16. KIN-GEM-55 · Kin: Betty (Coggins) Flemming, Grandpa Charles's mother: Georgia and Detroit (Q42, Q30)
 
 **Due:** 2026-12-17 · **State:** now
 

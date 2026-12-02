@@ -2,14 +2,14 @@
 
 # Homework board: every pillar, every AI
 
-Updated 2026-11-27 05:02 UTC. Open tasks (now + next). Titan counts its homework sheets + projects.
+Updated 2026-12-02 15:26 UTC. Open tasks (now + next). Titan counts its homework sheets + projects.
 
 | Pillar | State | Grok | Gemini | Muse | ChatGPT | Argon | Hydrogen | Claude |
 |---|---|---|---|---|---|---|---|---|
 | Prometheus Hub | live | — | 3 | 2 | 1 | — | — | — |
 | Kairos Meridian | live | — | 2 | — | — | — | — | — |
-| Midas Ledger | live | 2 | 2 | 1 | — | — | — | — |
-| Titan Reliquary | live | — | 4 | 6 | — | — | — | — |
+| Midas Ledger | live | — | — | — | — | — | — | — |
+| Titan Reliquary | live | 23 | 11 | 10 | — | — | — | — |
 | Hephaestus Hearth | live | — | 4 | — | — | — | — | — |
 | Garage | live | — | 2 | — | — | — | — | — |
 | Apollo Temple | live | — | — | — | — | — | — | — |
@@ -28,7 +28,7 @@ Updated 2026-11-27 05:02 UTC. Open tasks (now + next). Titan counts its homework
 | Forge | live | — | — | — | — | — | — | — |
 | Foundry | live | — | — | — | — | — | — | — |
 | Observatory | live | — | — | — | — | — | — | — |
-| Kin | live | — | 12 | 3 | — | — | — | — |
+| Kin | live | — | 16 | 4 | — | — | — | — |
 | Sylade · Presence | live | — | — | — | — | — | — | — |
 | Aether · Atmospheric & Field Lab | live | — | 1 | — | — | — | — | — |
 | Polis · Civic & Legal Watch | live | — | 2 | — | — | — | — | — |
@@ -36,6 +36,7 @@ Updated 2026-11-27 05:02 UTC. Open tasks (now + next). Titan counts its homework
 | Continuity · Sovereign Vault | live | — | 1 | — | — | — | — | — |
 | Atlas · Work & Pay | live | — | 4 | 1 | — | — | — | — |
 | Aegis · Insurance & Cover | live | — | 6 | 1 | — | — | — | — |
+| Quartermaster · Supply & Valley Runs | live | — | — | — | — | — | — | — |
 | Fleet Command | paused | — | — | — | — | — | — | — |
 
 Each AI's full list, every pillar on one page: Drive 'Prometheus Hub/{AI folder}/HOMEWORK — {Name} (every pillar)' (text in docs/agents/drive/HOMEWORK_{ai}.txt).

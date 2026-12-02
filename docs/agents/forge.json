@@ -1,6 +1,6 @@
 {
- "built": "2026-12-02T13:57:57Z",
- "checked": "2026-12-02T13:57:57Z",
+ "built": "2026-12-02T15:25:21Z",
+ "checked": "2026-12-02T15:25:21Z",
  "version": 2,
  "today": "2026-12-02",
  "sources": {
@@ -23,26 +23,26 @@
   "pending_scores": 3
  },
  "totals": {
-  "todo": 76,
+  "todo": 80,
   "late": 5,
   "due7": 36,
   "delivered": 0,
-  "queued": 9,
-  "withdrawn": 183
+  "queued": 10,
+  "withdrawn": 184
  },
  "per": {
   "Gemini": {
-   "todo": 57,
+   "todo": 61,
    "late": 0,
    "due7": 28,
    "delivered": 0,
    "queued": 2,
    "done7": 63,
-   "withdrawn": 69,
-   "items": 903,
+   "withdrawn": 70,
+   "items": 953,
    "floor": 50,
    "by": {
-    "hub": 53,
+    "hub": 57,
     "titan": 3,
     "tproj": 1,
     "board": 0
@@ -100,7 +100,7 @@
    "late": 3,
    "due7": 6,
    "delivered": 0,
-   "queued": 5,
+   "queued": 6,
    "done7": 4,
    "withdrawn": 44,
    "items": 179,
@@ -357,10 +357,10 @@
    }
   },
   "Kin": {
-   "todo": 14,
+   "todo": 18,
    "delivered": 0,
    "by": {
-    "Gemini": 12,
+    "Gemini": 16,
     "Muse": 2
    }
   },
@@ -15475,8 +15475,10 @@
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "Joseph, 26 Nov: his grandfather Charles A. Sanders (born about 1953, Michigan, living) has brothers and sisters but does not talk about them. His parents are known only as Charles Sanders and Betty Flemming from a baby-book page. Your 24 Nov sweep found two 1950 candidate households (Dearborn, ED 84-92; Wayne, ED 82-264) and no Michigan marriage to 1952.",
+    "why": "Joseph, 26 Nov: his grandfather Charles A. Sanders (born about 1953, Michigan, living) has brothers and sisters but does not talk about them. His parents are known only as Charles Sanders and Betty Flemming from a baby-book page. Your 24 Nov sweep found two 1950 candidate households (Dearborn, ED 84-92; Wayne, ED 82-264) and no Michigan marriage to 1952. Update 2 Dec 2026 (the family): his siblings are Rick (older), Juny (younger; perhaps Junior) and Sharon (has died; her daughter is Angie); each had a different father, Juny and Sharon perhaps the same one. He was raised in Buford, Georgia, then on West Grand Boulevard in Detroit. He married Laurie Seconder in Oakland County in 1973; his mother Betty may not have been born a Coggins (Laurie doubts it).",
     "steps": [
+     "Find Charles A. Sanders and Laurie G. Seconder's 1973 Oakland County marriage record: the ages, birthplaces and parents it gives for Charles.",
+     "Search for Sharon (Charles's sister, deceased; mother of Angie): her death record or obituary, which should name her mother Betty and her brothers Rick, Charles and Juny.",
      "Find the death record or obituary of Charles Sanders (Charles A.'s father) and of Betty (Flemming/Fleming) Sanders: an obituary naming 'son Charles (Laurie)' or grandchildren 'Toni' and 'Jennifer' is the proof. Try Betty, Elizabeth, Betty Jane, Betty Lou; Flemming and Fleming; Sanders and Saunders.",
      "Follow both 1950 candidate households forward: children born 1950-1965 to that couple (birth indexes, later obituaries naming the parents).",
      "List every child found with the record that names their parents. Living people: name and the record only, no dates of birth, no towns, no addresses.",
@@ -15500,7 +15502,7 @@
    "pid": "kin",
    "id": "KIN-GEM-52",
    "title": "Kin: Joann (Joanne), Tania and Michelle's mother: Seconder or Holgate? and the Holgate line",
-   "status": "todo",
+   "status": "withdrawn",
    "due": "2026-12-14",
    "items": 10,
    "closed": "",
@@ -15620,6 +15622,183 @@
     "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
     "shape": "JSON array, one object per row, exactly the fields below",
     "done": "Every search above is reported as found or not found with the index or site searched, and every find gives the record's own words and URL.",
+    "checks": [
+     "Claude reads every image that opens; Muse second-reads."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Kin",
+   "pid": "kin",
+   "id": "KIN-GEM-56",
+   "title": "Kin: the Seconders of Pontiac and Waterford, with records (H9, Q45, Q47)",
+   "status": "todo",
+   "due": "2026-12-16",
+   "items": 14,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Grandma Laurie (27-28 Nov 2026) named her father's family: Robert (Bob) Seconder, born 1930 in Pontiac to Wilbur and Dorothy Seconder; Dorothy died of cancer and Wilbur married Gladys; Robert's brothers Bruce (wives Margaret, later Decaussin, then Candace 'Candy' Sesak; children Kathy, Douglas, Jeffrey) and Wilbur Jr. 'Junior' (wife Gertrude 'Trudy'; sons Donald, Gary, Michael); an adopted sister Sandy (husbands Jack Walters and a Weaver; children Tina, Melissa 'Missy', a son). Robert never remarried, died about 2005 and lies in Dorothy's grave in Waterford. Wilbur Sr.'s mother was Bertha, known as Bertha Faulkner, who died at about 90 in the 1970s or 80s. A Find a Grave summary (17542437) gives Gladys M. Crotser Suzor Seconder (1921-2007), Crescent Hills Cemetery, Waterford, wife of Wilbur Seconder Sr. H9 (yours) has Robert H. Seconder (1931-2003) at Crescent Hills, son of Wilbur Guy Seconder (1906-1988), son of Arthur George Seconder (the 1892 Barnardo boy) and Bertha Loleta Lawson (1889-1985).",
+    "steps": [
+     "Read every Seconder memorial at Crescent Hills Cemetery in full: Robert H., Wilbur (Sr. and Jr.), Dorothy, Gladys, and any Gertrude or Bruce. Give the memorial number, dates, the bio text word for word and every linked family member.",
+     "Find Wilbur Seconder Sr.'s death record or obituary (about 1988): his wives, children and mother. Find Dorothy's death (before Wilbur married Gladys) and her maiden name.",
+     "Find Bertha's death record or obituary (about 1985, aged about 90): her full name, her husbands (Seconder; Faulkner), her children. Say whether she is Bertha Loleta Lawson.",
+     "Find the 1930, 1940 and 1950 census households of Wilbur and Dorothy Seconder (Pontiac or Waterford): every child, with ages; is Robert there, born about 1930 or 1931?",
+     "Find Robert H. Seconder's 2003 death (or about 2005): the record that gives his dates, and any obituary naming Laurie, Ilene and Joseph as his children.",
+     "For Arthur George Seconder: one record that names him as Wilbur's father (Wilbur's birth or marriage record, a census with both), or say plainly that none was found.",
+     "Living people: names and relationships only. No address, phone number, birth date or current town of anyone living; obituaries of the dead may be quoted in full.",
+     "Log every search that found nothing, with the site, the spellings and the years tried."
+    ],
+    "make": "kin_gemini_kin-gem-56_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "Every Crescent Hills Seconder memorial is transcribed, Wilbur Sr.'s and Bertha's deaths are found or logged as not found, and each of H9's links has a record or a 'not found' row.",
+    "checks": [
+     "Claude reads every image that opens; Muse second-reads."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Kin",
+   "pid": "kin",
+   "id": "KIN-GEM-57",
+   "title": "Kin: Della after Joseph: her second husband, Anthony Rimsha, Windsor, and the cemetery on Ford Road (Q46, Q44, Q9)",
+   "status": "todo",
+   "due": "2026-12-16",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Della (Malkitus/Matukaitis) Termens, widow of Joseph Termenas (died 11 June 1935, buried Mt. Olivet, Detroit). Grandma Laurie: after 1935 she married a man she divorced within a year (name forgotten); then, in the 1940s, Anthony Rimsha, who worked for Ford in Canada; she lived in Windsor, Ontario, for many years; Anthony died about 1991-92 and Della about 1995. Della is buried with her daughter Betty (Termens) Holgate and Betty's husband Tom Holgate in a cemetery on Ford Road in Dearborn. In 1950 she was Della E. Rimsha, 45, born Oklahoma, in Detroit with Barbara J. Termens, 17.",
+    "steps": [
+     "Find Della and her daughters in the 1940 census: the surname she used, the head of the household, the address and her stated age.",
+     "Find Della's second marriage (1935-1940s) and its divorce; then her marriage to Anthony Rimsha.",
+     "Find Anthony Rimsha's and Della E. Rimsha's deaths (about 1991-92 and 1995; Windsor or Detroit) and any obituary.",
+     "Identify the cemetery on Ford Road where Della, Betty Holgate and Thomas Holgate lie: give the cemetery, section and stone text for each.",
+     "From these records, give Della's birth date and year as each states it.",
+     "Living people: names and relationships only. No address, phone number, birth date or current town of anyone living; obituaries of the dead may be quoted in full.",
+     "Log every search that found nothing, with the site, the spellings and the years tried."
+    ],
+    "make": "kin_gemini_kin-gem-57_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "The 1940 household is found or logged, both later marriages are dated or logged, the three graves on Ford Road are found or logged, and Della's birth year is argued from the records.",
+    "checks": [
+     "Claude reads every image that opens; Muse second-reads."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Kin",
+   "pid": "kin",
+   "id": "KIN-GEM-58",
+   "title": "Kin: the Holgates: Aunt Betty, Tom, Kathy (Drobot) and David (Q43)",
+   "status": "todo",
+   "due": "2026-12-16",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Betty (Termens) Holgate, Barbara's sister, died in December 2008 (Grandma Laurie); she and Thomas (Tom) Holgate lived in Redford, Michigan, where their son David grew up, and were 'of Novi' in 1997. Their children: Joanne (married Christopher Werwega; daughters Tania and Michelle), Kathy (married a Drobot; died about 23 September 2026) and David (first wife Darlene, who died of cancer, mother of Ryan and Sara; now married to Rachel). Betty and Tom are buried with Della on Ford Road in Dearborn. Replaces KIN-GEM-52, which the family settled.",
+    "steps": [
+     "Find Betty Holgate's obituary or death record (December 2008): her parents, sister, husband, children and grandchildren as named.",
+     "Find Thomas Holgate's death record or obituary.",
+     "Find Kathy (Holgate) Drobot's obituary (about 23 September 2026): every relative it names.",
+     "Find Darlene Holgate's death (David's first wife): her dates and maiden name.",
+     "Living people: names and relationships only. No address, phone number, birth date or current town of anyone living; obituaries of the dead may be quoted in full.",
+     "Log every search that found nothing, with the site, the spellings and the years tried."
+    ],
+    "make": "kin_gemini_kin-gem-58_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "Betty's, Thomas's, Kathy's and Darlene's records are each found or logged as not found, with what each names.",
+    "checks": [
+     "Claude reads every image that opens; Muse second-reads."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Kin",
+   "pid": "kin",
+   "id": "KIN-GEM-59",
+   "title": "Kin: Della and Katie in Oklahoma: the Matukaitis family of Hartshorne (Q44, H10)",
+   "status": "todo",
+   "due": "2026-12-16",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Della (born about 1901-1906, Oklahoma) and her sister Katherine 'Katie' M. Springer (1907-1997, married Kenneth Springer, buried in Plymouth, Michigan) grew up in Oklahoma, where they played with Native American children (Grandma Laurie). The 1922 marriage index names Della's parents Michael Malkitus and Eva Vaschaushos; Joseph Termenas's 1935 death certificate gives her maiden name Matukaitis. Your H10: Katherine was born in Hartshorne, Pittsburg County, a coal town in the Choctaw Nation, whose Holy Rosary cemetery has Matewas Matukastes (1867-1907) and Joe Matukas (1881-1918).",
+    "steps": [
+     "Find the Malkitus/Matukaitis household (any spelling: Matukas, Matukastes, Malkitus) in Oklahoma in 1910 and 1920: every member with age and birthplace; are Della and Katherine there?",
+     "Read the Holy Rosary cemetery entries for the family in full and say how each could be Della's father or kin.",
+     "Find Katherine and Kenneth Springer's marriage and Kenneth's death; find Katie's grave in Plymouth.",
+     "Say when and how the family reached Detroit or Brooklyn (Della married in Brooklyn in April 1922).",
+     "Living people: names and relationships only. No address, phone number, birth date or current town of anyone living; obituaries of the dead may be quoted in full.",
+     "Log every search that found nothing, with the site, the spellings and the years tried."
+    ],
+    "make": "kin_gemini_kin-gem-59_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "The family's Oklahoma censuses and graves are transcribed or logged, and Katie and Kenneth Springer's marriage, deaths and grave are found or logged.",
+    "checks": [
+     "Claude reads every image that opens; Muse second-reads."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Kin",
+   "pid": "kin",
+   "id": "KIN-GEM-60",
+   "title": "Kin: the places in the new family stories, as world history with quotes",
+   "status": "todo",
+   "due": "2026-12-16",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Kin's family stories draw on Athenaeum's shared world-history dataset (pillars/athenaeum/data/world-history.json) for the years and places of each chapter. New chapters (28 Nov 2026) need entries with verbatim quotes: Della's Windsor and Ford of Canada; the Monte Vista house in Detroit until the 1967 riots, then Walled Lake; Aunt Betty's Redford; Laurie's year in Pascagoula with the paper mill smell (Moss Point) and the Gulf Coast; Della and Katie's Hartshorne coal fields in the Choctaw Nation; Grandpa Charles's Buford, Georgia (Bona Allen tannery) and West Grand Boulevard by Henry Ford Hospital. Two entries were written from search summaries only and need quotes: his-georgia-1912-forsyth-expulsion and his-georgia-1987-forsyth-marches.",
+    "steps": [
+     "Write one entry for each: Ford of Canada's Windsor plants; the 1967 Detroit uprising; Walled Lake's growth as a suburb after 1967; Redford Township; Pascagoula's Ingalls shipyard and the Moss Point paper mill in the 1970s; the coal mines of Hartshorne and Pittsburg County in the Choctaw Nation, about 1900-1920; Buford's Bona Allen tannery; Henry Ford Hospital's opening in 1915.",
+     "For his-georgia-1912-forsyth-expulsion and his-georgia-1987-forsyth-marches: open the New Georgia Encyclopedia exhibition and the Atlanta History Center timeline and give the lines that carry each fact, word for word.",
+     "Each entry: a source on the institution's own site, the quote that carries the fact, and the region from the dataset's list (detroit, michigan, ontario, canada, georgia, united-states).",
+     "Living people: names and relationships only. No address, phone number, birth date or current town of anyone living; obituaries of the dead may be quoted in full.",
+     "Log every search that found nothing, with the site, the spellings and the years tried."
+    ],
+    "make": "kin_gemini_kin-gem-60_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "Ten entries are delivered with quotes, and the two Forsyth entries have verbatim quotes.",
     "checks": [
      "Claude reads every image that opens; Muse second-reads."
     ],
@@ -15873,6 +16052,39 @@
      "When KIN-GEM-36 and 37 land, read the same WikiTree and DAR pages yourself and compare field by field; every difference is a row."
     ],
     "make": "kin_muse_lineage-second-read-bivens-dar_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below; the last row is kind 'summary'",
+    "done": "Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.",
+    "checks": [
+     "Claude opens every 'found' row's reference and reads the image against the transcription.",
+     "Claude repeats three searches at random."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Kin",
+   "pid": "kin",
+   "id": "KIN-MUS-07",
+   "title": "Kin: second read of Gemini's Seconder records (KIN-GEM-56)",
+   "status": "queued",
+   "due": "2026-12-20",
+   "items": 0,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Gemini's KIN-GEM-56 will settle H9 (Robert H. Seconder, Wilbur, Bertha, Arthur) from records. A second reader opens each cited page and checks the quotes and the links before the tree changes.",
+    "steps": [
+     "When KIN-GEM-56 is delivered, open every URL it cites and check each quote with Ctrl+F.",
+     "For each link it claims (Robert to Wilbur, Wilbur to Bertha and Arthur), say whether the record really shows it.",
+     "Report agreements and disagreements row by row."
+    ],
+    "make": "kin_muse_kin-mus-07_{YYYYMMDD-HHMM}.json",
     "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
     "shape": "JSON array, one object per row, exactly the fields below; the last row is kind 'summary'",
     "done": "Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.",

@@ -1,10 +1,12 @@
 HOMEWORK — Grok (every pillar)
 
-Updated 2026-11-27 05:02 UTC. 2 to do across 1 pillars.
+Updated 2026-12-02 15:26 UTC. 23 to do across 1 pillars.
 
 PHASING OUT (Joseph, 2026-11-23: 'Im planning to cancel grok in 1 month its gonna phase out'): there is no new work for you in any pillar. Start nothing that is not listed below. Your one remaining job is the Midas book (MID-GRK-01, MID-GRK-02) until Joseph names who takes it over. Thank you for the work you did here. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
 WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).
+
+TITAN RELIQUARY (its own loop, the exception): 12 homework sheets + 11 projects. Open the Drive doc 'Titan Reliquary/WORK QUEUE for Grok' (newest: https://raw.githubusercontent.com/jpavia10/titan-reliquary-preview/main/docs/agents/QUEUE_grok.md) and follow its own order. Do Titan's sheets that are due first, then the list below by due date.
 
 EVERY TASK BELOW IS SENT BACK IF:
 - fewer rows than the count, or a row missing a field of the shape
@@ -14,66 +16,3 @@ EVERY TASK BELOW IS SENT BACK IF:
 - a file saved anywhere but the folder named here, or under another name
 
 IN THIS ORDER:
-1. [Midas Ledger] MID-GRK-01 · Give every debt in the book its APR, minimum, due day, limit and promo end · due 2026-11-09
-2. [Midas Ledger] MID-GRK-02 · A fresh book every Monday by noon PT · due 2026-11-09
-
-==================== 1. MIDAS LEDGER ====================
-## 1. MID-GRK-01 · Give every debt in the book its APR, minimum, due day, limit and promo end
-
-**Due:** 2026-11-09 · **State:** now
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/midas-ledger/main/README.md
-- https://raw.githubusercontent.com/jpavia10/midas-ledger/main/docs/BOOK_SCHEMA.md
-
-**Do this:**
-1. For every card and loan in the private ledger, add: apr (percent), min_payment, due_day (1-31), credit_limit (cards), promo_apr and promo_end (YYYY-MM-DD) when there is one, as_of (the statement date you read them from).
-2. Read them from the statements and alerts in Joseph's email or the lender's site, never from memory.
-3. Rebuild and encrypt the book with publish.sh as you do now; the plaintext never goes to Drive, Discord or GitHub.
-
-**Make:** `the encrypted book (index.html #vault) via publish.sh`
-
-**Save in:** jpavia10/midas-ledger, a branch grok/... and a pull request
-
-**Shape:** `docs/BOOK_SCHEMA.md section 'debts'`
-
-**How many:** 1
-
-**Done when:** On the Debt screen, no card or loan shows 'APR missing' or 'minimum missing'.
-
-**How Claude checks it:**
-- Joseph opens the Debt screen; the app lists every debt missing a field.
-- test/book.test.mjs checks the shape of every debt.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a number guessed or carried over without an as_of date
-- plaintext balances anywhere outside the encrypted book
-
-==================== 2. MIDAS LEDGER ====================
-## 2. MID-GRK-02 · A fresh book every Monday by noon PT
-
-**Due:** 2026-11-09 · **State:** now
-
-**Read first:**
-- the 4 Plaid accounts
-- Joseph's email (bills, statements, alerts)
-
-**Do this:**
-1. Every Monday by 12:00 PT: refresh the 4 Plaid accounts, update balances, holds, stale/past-due/need-you marks, rebuild and encrypt with publish.sh.
-2. Add one log line saying what changed (counts only, no amounts).
-
-**Make:** `the encrypted book`
-
-**Save in:** jpavia10/midas-ledger
-
-**Shape:** `as now`
-
-**How many:** 1
-
-**Done when:** The app's 'built' stamp is never older than 7 days.
-
-**How Claude checks it:**
-- the app shows the build age; Claude checks the commit dates
-
-**Not done (sent back) if:** (and the rules at the top)
-- a week missed

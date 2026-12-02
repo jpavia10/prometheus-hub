@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-02] Claude: Kin research handed to Gemini (owner: "gemini will. Not you")
+- Five new Gemini projects, due 16 Dec: KIN-GEM-56 the Seconders of Pontiac and Waterford (H9, Q45, Q47), 57 Della after Joseph (her second husband, Anthony Rimsha, the Ford Road cemetery; Q44, Q46, Q9), 58 the Holgates (Betty, Tom, Kathy Drobot, David; Q43), 59 Della and Katie's Oklahoma (H10), 60 world history with quotes for the new story places (incl. the two Forsyth entries). KIN-GEM-51 updated with the family's names and the 1973 marriage record; KIN-GEM-52 withdrawn (settled by Grandma Laurie). Muse, modest: KIN-MUS-07, second read of KIN-GEM-56.
+- Pre-existing Forge warning, not from this change: pillars/quartermaster/docs/agents/queues.json unreadable.
+
 ### [2026-11-30] Sebastian (integrator): Hearth d142 — Gemini's pillar upgrade merged from its Drive drop
 - Gemini's `hearth-pillar-upgrade-20261130.zip` (Drive drop folder, 05:53 PT) overlaid on current main: new `pillars/hearth/viewer3d.js` + `data/house-config.json` (native Three.js house viewer), House-tab room search/status filters and "Measured spaces" stat, inline W×L dimension editing, Walk 3D / Focus 3D inspector actions. Diff vs main was additive (app.css +72/−0; app.js 63 additions, 7 in-place expansions); gate: registry OK, syntax OK, money guard OK, unit proofs 130/130, browser suite zero script errors on all 28 pillar pages.
 - Follow-up fix the same morning: the first push (4471ff31) skipped the deck stamp/cache bump, so installed apps kept the d141 shell. sw CACHE is now `prometheus-hub-deck-d142`, viewer3d.js and house-config.json joined the precache list, and this stamp/log bring the build in line with the deck convention.

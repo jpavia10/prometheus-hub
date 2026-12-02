@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27 05:02 UTC",
+ "updated": "2026-12-02 15:26 UTC",
  "pillars": [
   {
    "id": "hub",
@@ -36,15 +36,7 @@
    "name": "Midas Ledger",
    "state": "live",
    "live": "https://jpavia10.github.io/midas-ledger/",
-   "open": {
-    "grok": 2,
-    "gemini": 2,
-    "muse": 1,
-    "chatgpt": 0,
-    "argon": 0,
-    "hydrogen": 0,
-    "claude": 0
-   }
+   "open": {}
   },
   {
    "id": "titan",
@@ -52,9 +44,9 @@
    "state": "live",
    "live": "https://jpavia10.github.io/titan-reliquary-preview/",
    "open": {
-    "grok": 0,
-    "gemini": 4,
-    "muse": 6,
+    "grok": 23,
+    "gemini": 11,
+    "muse": 10,
     "chatgpt": 0,
     "argon": null,
     "hydrogen": null
@@ -337,8 +329,8 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/kin/",
    "open": {
     "grok": 0,
-    "gemini": 12,
-    "muse": 3,
+    "gemini": 16,
+    "muse": 4,
     "chatgpt": 0,
     "argon": 0,
     "hydrogen": 0,
@@ -441,6 +433,13 @@
     "hydrogen": 0,
     "claude": 0
    }
+  },
+  {
+   "id": "quartermaster",
+   "name": "Quartermaster · Supply & Valley Runs",
+   "state": "live",
+   "live": "https://jpavia10.github.io/prometheus-hub/pillars/quartermaster/",
+   "open": {}
   },
   {
    "id": "fleet",

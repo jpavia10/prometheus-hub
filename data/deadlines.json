@@ -1,28 +1,6 @@
 {
- "updated": "2026-11-27 05:02 UTC",
+ "updated": "2026-12-02 15:26 UTC",
  "tasks": [
-  {
-   "due": "2026-11-09",
-   "pillar": "midas",
-   "pillar_name": "Midas Ledger",
-   "ai": "grok",
-   "ai_name": "Grok",
-   "id": "MID-GRK-01",
-   "title": "Give every debt in the book its APR, minimum, due day, limit and promo end",
-   "state": "now",
-   "count": 1
-  },
-  {
-   "due": "2026-11-09",
-   "pillar": "midas",
-   "pillar_name": "Midas Ledger",
-   "ai": "grok",
-   "ai_name": "Grok",
-   "id": "MID-GRK-02",
-   "title": "A fresh book every Monday by noon PT",
-   "state": "now",
-   "count": 1
-  },
   {
    "due": "2026-12-01",
    "pillar": "kin",
@@ -88,17 +66,6 @@
    "title": "Drive tidy: trash 22 old files that Claude's Drive access cannot touch",
    "state": "now",
    "count": 22
-  },
-  {
-   "due": "2026-12-03",
-   "pillar": "midas",
-   "pillar_name": "Midas Ledger",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "MID-MUS-04",
-   "title": "Midas: second reader on Gemini's 60 verbatim card-agreement clauses",
-   "state": "now",
-   "count": 15
   },
   {
    "due": "2026-12-03",
@@ -231,17 +198,6 @@
    "title": "Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37)",
    "state": "next",
    "count": 0
-  },
-  {
-   "due": "2026-12-06",
-   "pillar": "midas",
-   "pillar_name": "Midas Ledger",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "MID-GEM-15",
-   "title": "Midas: 30 minimum-payment and payment-due lines from issuers' sample statements",
-   "state": "now",
-   "count": 30
   },
   {
    "due": "2026-12-06",
@@ -601,17 +557,6 @@
    "pillar_name": "Kin",
    "ai": "gemini",
    "ai_name": "Gemini",
-   "id": "KIN-GEM-52",
-   "title": "Kin: Joann (Joanne), Tania and Michelle's mother: Seconder or Holgate? and the Holgate line",
-   "state": "now",
-   "count": 10
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "kin",
-   "pillar_name": "Kin",
-   "ai": "gemini",
-   "ai_name": "Gemini",
    "id": "KIN-GEM-53",
    "title": "Kin: Peter Culberson's capture, Cahaba, and the Sultana (Q40)",
    "state": "now",
@@ -640,6 +585,61 @@
    "count": 12
   },
   {
+   "due": "2026-12-16",
+   "pillar": "kin",
+   "pillar_name": "Kin",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "KIN-GEM-56",
+   "title": "Kin: the Seconders of Pontiac and Waterford, with records (H9, Q45, Q47)",
+   "state": "now",
+   "count": 14
+  },
+  {
+   "due": "2026-12-16",
+   "pillar": "kin",
+   "pillar_name": "Kin",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "KIN-GEM-57",
+   "title": "Kin: Della after Joseph: her second husband, Anthony Rimsha, Windsor, and the cemetery on Ford Road (Q46, Q44, Q9)",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-16",
+   "pillar": "kin",
+   "pillar_name": "Kin",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "KIN-GEM-58",
+   "title": "Kin: the Holgates: Aunt Betty, Tom, Kathy (Drobot) and David (Q43)",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-16",
+   "pillar": "kin",
+   "pillar_name": "Kin",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "KIN-GEM-59",
+   "title": "Kin: Della and Katie in Oklahoma: the Matukaitis family of Hartshorne (Q44, H10)",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-16",
+   "pillar": "kin",
+   "pillar_name": "Kin",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "KIN-GEM-60",
+   "title": "Kin: the places in the new family stories, as world history with quotes",
+   "state": "now",
+   "count": 10
+  },
+  {
    "due": "2026-12-17",
    "pillar": "kin",
    "pillar_name": "Kin",
@@ -651,6 +651,17 @@
    "count": 12
   },
   {
+   "due": "2026-12-20",
+   "pillar": "kin",
+   "pillar_name": "Kin",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "KIN-MUS-07",
+   "title": "Kin: second read of Gemini's Seconder records (KIN-GEM-56)",
+   "state": "next",
+   "count": 0
+  },
+  {
    "due": "2026-12-22",
    "pillar": "games",
    "pillar_name": "Ludus Arcade",
@@ -658,17 +669,6 @@
    "ai_name": "Gemini",
    "id": "GAM-GEM-09",
    "title": "Games: GTA VI updates and fixes from Dec 16 to Jan 15",
-   "state": "now",
-   "count": 0
-  },
-  {
-   "due": "2026-12-28",
-   "pillar": "midas",
-   "pillar_name": "Midas Ledger",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "MID-GEM-16",
-   "title": "Midas: the full 2026 and 2027 federal and California rate tables, not just the headline limits",
    "state": "now",
    "count": 0
   },
