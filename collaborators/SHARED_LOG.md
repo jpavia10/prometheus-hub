@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-02] Claude: deck d150: Hearth's three values and new homework
+- Owner: "Do what you want to do and assign homework to gemini and muse". Items keep paid, to replace (`value`, the insurance number) and would sell for (`market`); an unknown value stays unknown ("no value yet") and the price paid is no longer counted as worth. The summary for Midas and Aegis adds contentsPaid, contentsMarket, itemsNoValue, itemsNoPapers (contentsValue = known replacement values only).
+- Homework: Gemini HEA-GEM-37..40 (3D rebuild from the config, photoreal cutaways with room tap areas, deck code basis, service life); Muse HEA-MUS-05..06 (second reads). Queues rendered, Forge rebuilt.
+
 ### [2026-12-02] Claude: deck d149: Hearth after the outside review
 - ChatGPT's review (Hearth 3.5/10, dollhouse 8/100) checked against the code: `pillars/hearth/docs/HEARTH_PLAN.md` (normative) lists each finding, the fixes and four steps with pass tests; no new Hearth features until steps 1-3 pass.
 - Fixed now: the 3D frame loop stops off screen; starting a project its gate holds asks first; upkeep recurs (ticking logs the day and moves the task on by its cadence). Waiting on the owner: how items are valued (step 3).

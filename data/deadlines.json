@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 15:26 UTC",
+ "updated": "2026-12-02 17:39 UTC",
  "tasks": [
   {
    "due": "2026-12-01",
@@ -575,6 +575,50 @@
   },
   {
    "due": "2026-12-16",
+   "pillar": "hearth",
+   "pillar_name": "Hephaestus Hearth",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "HEA-GEM-37",
+   "title": "Hearth 3D dollhouse: rebuilt from the house config only (step 2 of HEARTH_PLAN.md)",
+   "state": "now",
+   "count": 7
+  },
+  {
+   "due": "2026-12-16",
+   "pillar": "hearth",
+   "pillar_name": "Hephaestus Hearth",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "HEA-GEM-38",
+   "title": "Hearth: photoreal cutaway pictures of the actual house (exterior and one per floor), with tap areas for each room",
+   "state": "now",
+   "count": 4
+  },
+  {
+   "due": "2026-12-16",
+   "pillar": "hearth",
+   "pillar_name": "Hephaestus Hearth",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "HEA-GEM-39",
+   "title": "Hearth: the deck's code basis for a 2026 permit (edition, snow load, frost, wind) from Kern County's and the state's own pages",
+   "state": "now",
+   "count": 8
+  },
+  {
+   "due": "2026-12-16",
+   "pillar": "hearth",
+   "pillar_name": "Hephaestus Hearth",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "HEA-GEM-40",
+   "title": "Hearth: how long each part of the house lasts (service life of 25 systems and finishes)",
+   "state": "now",
+   "count": 25
+  },
+  {
+   "due": "2026-12-16",
    "pillar": "kin",
    "pillar_name": "Kin",
    "ai": "gemini",
@@ -649,6 +693,28 @@
    "title": "Kin: Betty (Coggins) Flemming, Grandpa Charles's mother: Georgia and Detroit (Q42, Q30)",
    "state": "now",
    "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hearth",
+   "pillar_name": "Hephaestus Hearth",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "HEA-MUS-05",
+   "title": "Hearth: second reader on Gemini's deck code basis (HEA-GEM-39)",
+   "state": "now",
+   "count": 8
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hearth",
+   "pillar_name": "Hephaestus Hearth",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "HEA-MUS-06",
+   "title": "Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38)",
+   "state": "now",
+   "count": 4
   },
   {
    "due": "2026-12-20",

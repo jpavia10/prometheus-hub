@@ -2,7 +2,7 @@
 
 # Hephaestus Hearth · homework for Gemini
 
-Updated 2026-12-02 15:26 UTC · 4 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-02 17:39 UTC · 8 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -214,3 +214,205 @@ Updated 2026-12-02 15:26 UTC · 4 open · Rules for every pillar: https://github
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
+
+## 5. HEA-GEM-37 · Hearth 3D dollhouse: rebuilt from the house config only (step 2 of HEARTH_PLAN.md)
+
+**Due:** 2026-12-16 · **State:** now
+
+**Why:** The owner rates the dollhouse 8/100. An outside review found stairs, furniture and walls placed by hard-coded numbers, a 58 x 88 ft lot where the config says about 50 x 70, walk mode through walls and no way to walk on a phone.
+
+**What it unlocks:** Hearth can rebuild the model when the owner measures or adds a room (step 1, Claude), so the 3D house is the house Hearth records.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/HEARTH_PLAN.md (step 2 is the test)
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/hearth/js (the current modules and README.md: the mount API)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/data/house-config.json
+- The Oct 2024 appraisal floor plan sketch and the walkthrough stills in the Hephaestus Hearth Drive folder
+
+**Do this:**
+1. Start from main, not from your v16 zip: the js/ folder there has Claude's changes (offscreen pause, resize).
+2. Move every stair, fixture, partition and opening into house-config.json and build them from it; add rebuild(config) to the mount API.
+3. Put the lot in the config with its source and answer 50 x 70 vs 58 x 88.
+4. Walk mode: stay inside rooms, pass through doors only; add a thumb pad for phones.
+5. Measure on a 384 x 832 phone viewport: frames a second in Dollhouse, shadow map size, time to first frame.
+
+**Make:** `hearth_gemini_3d-config-only_{YYYYMMDD-HHMM}.zip`
+
+**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
+
+**Shape:** `zip holding only pillars/hearth/js/* and pillars/hearth/data/house-config.json, plus CHANGELOG.md with a table: criterion (each line of step 2) | what you changed | how you checked it | result`
+
+**Every field, exactly:**
+- `criterion` (text): one line of step 2, word for word
+- `result` (text): pass with the number measured, or not yet with why
+
+**Before you save, check every one of these yourself:**
+- [ ] Nothing outside pillars/hearth/js/ and data/house-config.json is in the zip.
+- [ ] grep finds no coordinates in js/ except the camera's.
+- [ ] The mount API in js/README.md still works, plus rebuild(config).
+
+**How many:** 7
+
+**Done when:** Every line of step 2 is in the CHANGELOG with a measured result.
+
+**How Claude checks it:**
+- Claude runs the page in a phone-size browser: the rest of Hearth unchanged, the 3D passes step 2, no script errors.
+
+**Not done (sent back) if:**
+- an index.html, app.js or app.css in the zip (Hearth's page is not replaced by a 3D drop)
+- a criterion marked pass without a number or a check
+- coordinates still in js/geometry-*.js
+- a file saved anywhere but the folder named here, or under another name
+
+## 6. HEA-GEM-38 · Hearth: photoreal cutaway pictures of the actual house (exterior and one per floor), with tap areas for each room
+
+**Due:** 2026-12-16 · **State:** now
+
+**Why:** The owner wants the dollhouse to look like a photoreal architectural cutaway (the reference renders in the outside review), and his rule is AI pictures with the app's live layers on top rather than code-built 3D for looks.
+
+**What it unlocks:** Hearth's Dollhouse view shows these pictures with each room tappable; the code 3D stays for Plan and Walk.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/data/house-config.json (rooms, sizes, floors, openings)
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/hearth/media/stills (25 photos: finishes, colours, furniture)
+- The Oct 2024 appraisal floor plan sketch in the Hephaestus Hearth Drive folder
+
+**Do this:**
+1. With Nano Banana Pro, paint 4 pictures at 4K, 4:3: the exterior from the front-left at three-quarter height; then a roofless isometric cutaway of the ground floor, the first floor and the second floor, each from the same angle.
+2. Every room in its real place and size from the config, with its real finishes from the photos (siding, burgundy trim, river-stone fireplace, olive bath before / navy after: use the latest).
+3. For each picture, a JSON file: room id -> polygon of that room in the picture's pixels.
+4. Check each picture against the floor plan; redo any with a room missing, moved or mirrored.
+
+**Make:** `hearth_gemini_cutaway_{floor}_{YYYYMMDD-HHMM}.png plus .json`
+
+**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
+
+**Shape:** `4 PNG pictures and 4 JSON files: {"image": file, "rooms": {"kitchen": [[x,y],...], ...}}`
+
+**Every field, exactly:**
+- `rooms` (object): every room id on that floor in house-config.json, each a polygon in pixels
+
+**Before you save, check every one of these yourself:**
+- [ ] Every room of the floor is in the picture and in the JSON.
+- [ ] No text, labels or watermarks painted into the picture.
+- [ ] Left and right match the floor plan (not mirrored).
+
+**How many:** 4
+
+**Done when:** 4 pictures and 4 JSON files, every room placed.
+
+**How Claude checks it:**
+- Claude lays each JSON over its picture and opens every room.
+
+**Not done (sent back) if:**
+- a room missing, moved to another side, or mirrored
+- painted text or labels
+- a polygon that misses its room
+- a file saved anywhere but the folder named here, or under another name
+
+## 7. HEA-GEM-39 · Hearth: the deck's code basis for a 2026 permit (edition, snow load, frost, wind) from Kern County's and the state's own pages
+
+**Due:** 2026-12-16 · **State:** now
+
+**Why:** Hearth's deck research cites both the 2022 and the 2025 California Residential Code and assumes 100 psf snow; the outside review says no load number is construction-ready until the governing criteria are confirmed for this parcel (step 4 of HEARTH_PLAN.md).
+
+**What it unlocks:** Hearth marks its deck load numbers confirmed, or corrects them.
+
+**Read first:**
+- https://www.kerncounty.com (Planning and Natural Resources, Building Inspection)
+- https://www.dgs.ca.gov/BSC (California Building Standards Commission: code cycles and effective dates)
+- Kern County's snow load ordinance or map
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/snow-rule.js (what Hearth assumes now)
+
+**Do this:**
+1. Which edition of the California Residential Code Kern County enforces for a deck permit filed in December 2026, with its effective date and any Kern amendments for decks.
+2. The ground snow load for Frazier Park at the parcel's elevation under Kern County's own rule, and how it becomes the roof or deck design load.
+3. Frost depth and basic wind speed Kern County uses there.
+4. For each, what Hearth assumes now and whether it agrees.
+
+**Make:** `hearth_gemini_deck-code-basis_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `criterion` (text): code edition, effective date, ground snow load, design snow load, frost depth, wind speed, or a Kern deck amendment
+- `value` (text): as printed, with units
+- `hearth_assumes` (text): what snow-rule.js or the deck research says now
+- `agrees` (text): yes, no or unclear
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row is from Kern County's or the state's own page, not a contractor blog.
+- [ ] Every quote is found with Ctrl+F on its page.
+
+**How many:** 8
+
+**Done when:** Every criterion has a row from an official page.
+
+**How Claude checks it:**
+- Muse reads it second (HEA-MUS-05); Claude opens 5 rows.
+
+**Not done (sent back) if:**
+- fewer rows than the count, or a row missing a field
+- a row copied from another row with the names changed
+- a URL that does not open, is a front page or a search page, or does not say what the row claims
+- a quote that is not on the page it cites (Claude opens 10 rows at random)
+- a file saved anywhere but the folder named here, or under another name
+
+## 8. HEA-GEM-40 · Hearth: how long each part of the house lasts (service life of 25 systems and finishes)
+
+**Due:** 2026-12-16 · **State:** now
+
+**Why:** The review's property-intelligence step: Hearth should know what is near the end of its service life (water heater, furnace, roof, deck boards, windows, appliances).
+
+**What it unlocks:** Each room and item in Hearth shows its expected life and when it comes due, from the install year the owner enters.
+
+**Read first:**
+- InterNACHI's estimated life expectancy chart for home components
+- NAHB's study of life expectancy of home components
+- manufacturers' warranty pages for the brands in the house (Reliance water heater, Bear Windows, TimberTech/Trex)
+
+**Do this:**
+1. 25 parts the house has (house-config.json and the photos show them): typical service life in years (low, typical, high) and the warranty if a maker gives one.
+2. Prefer the maker's own page; else InterNACHI or NAHB.
+
+**Make:** `hearth_gemini_service-life_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `part` (text): e.g. gas water heater (tank)
+- `room` (text): a room id from house-config.json, or house
+- `years_low` (number): as printed
+- `years_typical` (number): as printed
+- `years_high` (number): as printed
+- `warranty` (text): the maker's warranty, or none found
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today.
+- [ ] Every quote is found with Ctrl+F on its page.
+
+**How many:** 25
+
+**Done when:** 25 rows, each sourced.
+
+**How Claude checks it:**
+- Claude opens 5 rows at random.
+
+**Not done (sent back) if:**
+- fewer rows than the count, or a row missing a field
+- a row copied from another row with the names changed
+- a URL that does not open, is a front page or a search page, or does not say what the row claims
+- a quote that is not on the page it cites (Claude opens 10 rows at random)
+- a file saved anywhere but the folder named here, or under another name

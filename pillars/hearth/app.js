@@ -149,7 +149,16 @@
   }
   const roomList = () => S.list("rooms");
   const floorOf = (r) => FLOORS.find((f) => f.n === +r.floor) || FLOORS[2];
-  const assetValue = (a) => (Number.isFinite(+a.value) && a.value !== "" && a.value != null ? +a.value : Number.isFinite(+a.paid) && a.paid !== "" && a.paid != null ? +a.paid : 0);
+  /* Three values per item (HEARTH_PLAN step 3, 2 Dec 2026): paid (the price paid), value (what it would cost to replace: the
+     insurance number, the field "Worth now" always meant) and market (what it would sell for). An unknown value stays unknown:
+     the price paid is never counted as what an item is worth; items without a value are counted as "no value yet". */
+  const known = (v) => v !== "" && v != null && Number.isFinite(+v);
+  const assetValue = (a) => (known(a.value) ? +a.value : 0);
+  const valueTotals = (list) => ({
+    replace: list.reduce((s, a) => s + (known(a.value) ? +a.value : 0), 0), paid: list.reduce((s, a) => s + (known(a.paid) ? +a.paid : 0), 0),
+    market: list.reduce((s, a) => s + (known(a.market) ? +a.market : 0), 0), unvalued: list.filter((a) => !known(a.value)).length,
+    noPapers: list.filter((a) => !(a.receipt || "").trim()).length,
+  });
   /** A project's progress, 0..100: the deck's stages for the deck refurbish, its own tasks otherwise, else its status. */
   function progressOf(p) {
     if (+p.id === 1) { const st = deckState(); const done = DECK.stages.filter((x) => (st[x.id] || {}).done).length; return Math.round((done / DECK.stages.length) * 100); }
@@ -173,7 +182,9 @@
   }
   function publishSummary() {
     const f = houseFacts();
-    try { localStorage.setItem("prometheus.hearth.summary", JSON.stringify({ v: 1, at: new Date().toISOString(), contentsValue: Math.round(f.value * 100) / 100, items: f.items, rooms: f.roomsWithItems, roomsTotal: f.rooms, renoPct: f.pct, openTasks: f.open, warranties: f.soon })); } catch (_) { /* storage optional */ }
+    const T = valueTotals(S.list("assets"));   // contentsValue: replacement cost of the items that have one, nothing guessed
+    try { localStorage.setItem("prometheus.hearth.summary", JSON.stringify({ v: 1, at: new Date().toISOString(), contentsValue: Math.round(f.value * 100) / 100,
+      contentsPaid: Math.round(T.paid * 100) / 100, contentsMarket: Math.round(T.market * 100) / 100, itemsNoValue: T.unvalued, itemsNoPapers: T.noPapers, items: f.items, rooms: f.roomsWithItems, roomsTotal: f.rooms, renoPct: f.pct, openTasks: f.open, warranties: f.soon })); } catch (_) { /* storage optional */ }
   }
 
   const deckState = () => { try { return JSON.parse(localStorage.getItem(DECK.key) || "{}"); } catch (_) { return {}; } };
@@ -500,7 +511,8 @@
           <label class="f">Serial<input name="serial" maxlength="60"></label>
           <label class="f">Bought<input name="purchased" type="date"></label>
           <label class="f">Paid $<input name="paid" type="number" min="0" step="1"></label>
-          <label class="f">Worth now $<input name="value" type="number" min="0" step="1" placeholder="what it would cost to replace"></label>
+          <label class="f">To replace $<input name="value" type="number" min="0" step="1" placeholder="cost to replace today"></label>
+          <label class="f">Would sell for $<input name="market" type="number" min="0" step="1" placeholder="if you know"></label>
           <label class="f">Warranty until<input name="warranty" type="date"></label>
           <label class="f wide">Receipt location<input name="receipt" maxlength="120" placeholder="Drive folder, drawer"></label>
           <button class="btn" type="submit">Add item</button>
@@ -559,9 +571,10 @@
     const v = assetValue(x);
     return h("div.kv.h-asset", { "data-asset": x.id },
       h("span", null, h("b", null, x.name), h("div.stat-s", null, [x.kind || x.category, rm ? rm.name : "", x.model, x.serial ? "SN " + x.serial : "", x.purchased ? "bought " + x.purchased : "", x.receipt].filter(Boolean).join(" · "))),
-      h("span.h-asset-side", null, h("b", null, v ? usd(v) : "—"), x.paid && x.value && +x.paid !== +x.value ? h("small", null, `paid ${usd(x.paid)}`) : null,
+      h("span.h-asset-side", null, h("b", null, known(x.value) ? usd(v) : "no value yet"), known(x.paid) ? h("small", null, `paid ${usd(x.paid)}`) : null,
+        known(x.market) ? h("small", null, `sells ~${usd(x.market)}`) : null,
         left == null ? null : h("span.pill" + (left < 60 ? ".hot" : ""), null, left < 0 ? "warranty over" : `warranty ${left} d`),
-        h("button.btn.quiet.small", { type: "button", "aria-label": "Edit the value of " + x.name, onclick: () => { const nv = prompt(`What is ${x.name} worth now ($)?`, x.value ?? x.paid ?? ""); if (nv === null) return; S.update("assets", x.id, { value: nv === "" ? null : +nv }); paint(); } }, "Value"),
+        h("button.btn.quiet.small", { type: "button", "aria-label": "Edit the value of " + x.name, onclick: () => { const nv = prompt(`What would it cost to replace ${x.name} today ($)? Leave empty if you do not know.`, x.value ?? ""); if (nv === null) return; S.update("assets", x.id, { value: nv === "" || !Number.isFinite(+nv) ? null : +nv }); paint(); } }, "Value"),
         h("button.btn.quiet.small", { type: "button", "aria-label": "Remove " + x.name, onclick: () => { if (confirm("Remove " + x.name + "?")) { S.remove("assets", x.id); paint(); } } }, "×")));
   }
   function paintInspector(still) {   // the room you tapped: in the drawing, or a room card (still: repaint in place, no scroll)
@@ -640,9 +653,9 @@
     const rv = selR.value || "all", kv = selK.value || "all";
     const iq = ($("#h-inv-q") ? $("#h-inv-q").value : "").trim().toLowerCase();
     const vis = all.filter((a) => (rv === "all" || a.room === rv) && (kv === "all" || (a.kind || "other") === kv) && (!iq || `${a.name || ""} ${a.model || ""} ${a.serial || ""} ${a.category || ""}`.toLowerCase().includes(iq)));
-    const total = all.reduce((s, a) => s + assetValue(a), 0), paidT = all.reduce((s, a) => s + (+a.paid || 0), 0);
+    const T = valueTotals(all), total = T.replace, paidT = T.paid;
     const byKind = {}; for (const a of all) byKind[a.kind || "other"] = (byKind[a.kind || "other"] || 0) + assetValue(a);
-    top.replaceChildren(h("p.kicker", null, "Inventory"), h("div.h-stats", null, stat("Items", String(all.length)), stat("Worth now", usd(total)), stat("Paid", usd(paidT)), stat("Rooms with items", String(new Set(all.map((a) => a.room)).size) + " of " + rooms.length)),
+    top.replaceChildren(h("p.kicker", null, "Inventory"), h("div.h-stats", null, stat("Items", String(all.length)), stat("To replace", usd(total)), stat("Paid", usd(paidT)), stat("Would sell for", T.market ? usd(T.market) : "—"), stat("No value yet", String(T.unvalued), T.unvalued ? "warn" : "good"), stat("Rooms with items", String(new Set(all.map((a) => a.room)).size) + " of " + rooms.length)),
       Object.keys(byKind).length ? h("p.sub", null, Object.entries(byKind).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${usd(v)}`).join(" · ")) : h("p.sub", null, "Record what is in each room: it totals for insurance (Aegis) and shows beside net worth in Midas."));
     const groups = rooms.map((r) => ({ r, items: vis.filter((a) => a.room === r.id) })).filter((g) => g.items.length);
     const loose = vis.filter((a) => !rooms.some((r) => r.id === a.room));
@@ -977,7 +990,7 @@
   $("#h-asset").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
     const num = (v) => (v === "" ? null : +v);
-    const a = S.add("assets", { name: f.name.value.trim(), kind: f.kind.value, category: f.category.value, room: f.room.value, model: f.model.value.trim(), serial: f.serial.value.trim(), purchased: f.purchased.value, paid: num(f.paid.value), value: num(f.value.value), warranty: f.warranty.value, receipt: f.receipt.value.trim() });
+    const a = S.add("assets", { name: f.name.value.trim(), kind: f.kind.value, category: f.category.value, room: f.room.value, model: f.model.value.trim(), serial: f.serial.value.trim(), purchased: f.purchased.value, paid: num(f.paid.value), value: num(f.value.value), market: num(f.market.value), warranty: f.warranty.value, receipt: f.receipt.value.trim() });
     if (window.PB && a.warranty) PB.deadlines.publish({ title: "Warranty ends: " + a.name, date: a.warranty, source: "hearth", kind: "warranty", ref: a.id });
     f.reset(); toast("Asset added"); paint();
   });

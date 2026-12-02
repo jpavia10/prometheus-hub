@@ -2,8 +2,86 @@
 
 # Hephaestus Hearth · homework for Muse
 
-Updated 2026-12-02 15:26 UTC · 0 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
+Updated 2026-12-02 17:39 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-No homework for Muse in Hephaestus Hearth right now. Check your HOMEWORK doc for the other pillars.
+## 1. HEA-MUS-05 · Hearth: second reader on Gemini's deck code basis (HEA-GEM-39)
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** Safety numbers for the deck are not built on until a second reader has checked them; Claude's container cannot open these pages.
+
+**What it unlocks:** Hearth marks the deck's code basis confirmed.
+
+**Read first:**
+- Gemini's file hearth_gemini_deck-code-basis_*.json (HEA-GEM-39)
+
+**Do this:**
+1. Open Gemini's file. Check every row (there are about 8): open its URL and compare the value and quote with the page.
+2. Say agree, or what the page says instead, with the line.
+
+**Make:** `hearth_muse_deck-code-basis-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
+
+**Shape:** `markdown table: n | Gemini says | what I found | URL | agree/differ`
+
+**Every field, exactly:**
+- `agree/differ` (agree or differ): differ needs what you found and where
+
+**Before you save, check every one of these yourself:**
+- [ ] Every differ line says where you looked.
+- [ ] You did not change Gemini's file.
+
+**How many:** 8
+
+**Done when:** Every row checked with where you looked.
+
+**How Claude checks it:**
+- Claude re-checks your differ lines.
+
+**Not done (sent back) if:**
+- a row not checked
+- a differ without where you looked
+- a file saved anywhere but the folder named here, or under another name
+
+## 2. HEA-MUS-06 · Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38)
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** A picture with a room in the wrong place or the wrong finish would teach the owner the wrong house; a second eye catches it before it goes on the page.
+
+**What it unlocks:** Claude puts the pictures in Hearth's Dollhouse view.
+
+**Read first:**
+- Gemini's hearth_gemini_cutaway_*.png and .json (HEA-GEM-38)
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/hearth/media/stills
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/data/house-config.json
+
+**Do this:**
+1. For each of the 4 pictures: every room present, on the right side, about the right size; finishes match the latest photo of that room.
+2. List each problem with the room and what is wrong.
+
+**Make:** `hearth_muse_cutaway-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
+
+**Shape:** `markdown table: picture | room | what is right or wrong | photo or config line used`
+
+**Every field, exactly:**
+- `verdict` (text): right, or what is wrong
+
+**Before you save, check every one of these yourself:**
+- [ ] Every room of each floor has a line.
+
+**How many:** 4
+
+**Done when:** Every room of the 4 pictures checked.
+
+**How Claude checks it:**
+- Claude compares 3 of your lines with the pictures.
+
+**Not done (sent back) if:**
+- a room not checked
+- a file saved anywhere but the folder named here, or under another name

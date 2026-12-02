@@ -1,6 +1,6 @@
 {
- "built": "2026-12-02T15:25:21Z",
- "checked": "2026-12-02T15:25:21Z",
+ "built": "2026-12-02T17:39:19Z",
+ "checked": "2026-12-02T17:39:19Z",
  "version": 2,
  "today": "2026-12-02",
  "sources": {
@@ -23,7 +23,7 @@
   "pending_scores": 3
  },
  "totals": {
-  "todo": 80,
+  "todo": 86,
   "late": 5,
   "due7": 36,
   "delivered": 0,
@@ -32,17 +32,17 @@
  },
  "per": {
   "Gemini": {
-   "todo": 61,
+   "todo": 65,
    "late": 0,
    "due7": 28,
    "delivered": 0,
    "queued": 2,
    "done7": 63,
    "withdrawn": 70,
-   "items": 953,
+   "items": 997,
    "floor": 50,
    "by": {
-    "hub": 57,
+    "hub": 61,
     "titan": 3,
     "tproj": 1,
     "board": 0
@@ -96,17 +96,17 @@
    }
   },
   "Muse": {
-   "todo": 10,
+   "todo": 12,
    "late": 3,
    "due7": 6,
    "delivered": 0,
    "queued": 6,
    "done7": 4,
    "withdrawn": 44,
-   "items": 179,
+   "items": 191,
    "floor": 3,
    "by": {
-    "hub": 5,
+    "hub": 7,
     "titan": 3,
     "tproj": 2,
     "board": 0
@@ -280,10 +280,11 @@
    }
   },
   "Hephaestus Hearth": {
-   "todo": 4,
+   "todo": 10,
    "delivered": 0,
    "by": {
-    "Gemini": 4
+    "Gemini": 8,
+    "Muse": 2
    }
   },
   "Garage": {
@@ -3542,6 +3543,137 @@
    "late": false
   },
   {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Hephaestus Hearth",
+   "pid": "hearth",
+   "id": "HEA-GEM-37",
+   "title": "Hearth 3D dollhouse: rebuilt from the house config only (step 2 of HEARTH_PLAN.md)",
+   "status": "todo",
+   "due": "2026-12-16",
+   "items": 7,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The owner rates the dollhouse 8/100. An outside review found stairs, furniture and walls placed by hard-coded numbers, a 58 x 88 ft lot where the config says about 50 x 70, walk mode through walls and no way to walk on a phone.",
+    "steps": [
+     "Start from main, not from your v16 zip: the js/ folder there has Claude's changes (offscreen pause, resize).",
+     "Move every stair, fixture, partition and opening into house-config.json and build them from it; add rebuild(config) to the mount API.",
+     "Put the lot in the config with its source and answer 50 x 70 vs 58 x 88.",
+     "Walk mode: stay inside rooms, pass through doors only; add a thumb pad for phones.",
+     "Measure on a 384 x 832 phone viewport: frames a second in Dollhouse, shadow map size, time to first frame."
+    ],
+    "make": "hearth_gemini_3d-config-only_{YYYYMMDD-HHMM}.zip",
+    "folder": "Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/",
+    "shape": "zip holding only pillars/hearth/js/* and pillars/hearth/data/house-config.json, plus CHANGELOG.md with a table: criterion (each line of step 2) | what you changed | how you checked it | result",
+    "done": "Every line of step 2 is in the CHANGELOG with a measured result.",
+    "checks": [
+     "Claude runs the page in a phone-size browser: the rest of Hearth unchanged, the 3D passes step 2, no script errors."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Hephaestus Hearth",
+   "pid": "hearth",
+   "id": "HEA-GEM-38",
+   "title": "Hearth: photoreal cutaway pictures of the actual house (exterior and one per floor), with tap areas for each room",
+   "status": "todo",
+   "due": "2026-12-16",
+   "items": 4,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The owner wants the dollhouse to look like a photoreal architectural cutaway (the reference renders in the outside review), and his rule is AI pictures with the app's live layers on top rather than code-built 3D for looks.",
+    "steps": [
+     "With Nano Banana Pro, paint 4 pictures at 4K, 4:3: the exterior from the front-left at three-quarter height; then a roofless isometric cutaway of the ground floor, the first floor and the second floor, each from the same angle.",
+     "Every room in its real place and size from the config, with its real finishes from the photos (siding, burgundy trim, river-stone fireplace, olive bath before / navy after: use the latest).",
+     "For each picture, a JSON file: room id -> polygon of that room in the picture's pixels.",
+     "Check each picture against the floor plan; redo any with a room missing, moved or mirrored."
+    ],
+    "make": "hearth_gemini_cutaway_{floor}_{YYYYMMDD-HHMM}.png plus .json",
+    "folder": "Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/",
+    "shape": "4 PNG pictures and 4 JSON files: {\"image\": file, \"rooms\": {\"kitchen\": [[x,y],...], ...}}",
+    "done": "4 pictures and 4 JSON files, every room placed.",
+    "checks": [
+     "Claude lays each JSON over its picture and opens every room."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Hephaestus Hearth",
+   "pid": "hearth",
+   "id": "HEA-GEM-39",
+   "title": "Hearth: the deck's code basis for a 2026 permit (edition, snow load, frost, wind) from Kern County's and the state's own pages",
+   "status": "todo",
+   "due": "2026-12-16",
+   "items": 8,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Hearth's deck research cites both the 2022 and the 2025 California Residential Code and assumes 100 psf snow; the outside review says no load number is construction-ready until the governing criteria are confirmed for this parcel (step 4 of HEARTH_PLAN.md).",
+    "steps": [
+     "Which edition of the California Residential Code Kern County enforces for a deck permit filed in December 2026, with its effective date and any Kern amendments for decks.",
+     "The ground snow load for Frazier Park at the parcel's elevation under Kern County's own rule, and how it becomes the roof or deck design load.",
+     "Frost depth and basic wind speed Kern County uses there.",
+     "For each, what Hearth assumes now and whether it agrees."
+    ],
+    "make": "hearth_gemini_deck-code-basis_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "Every criterion has a row from an official page.",
+    "checks": [
+     "Muse reads it second (HEA-MUS-05); Claude opens 5 rows."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Hephaestus Hearth",
+   "pid": "hearth",
+   "id": "HEA-GEM-40",
+   "title": "Hearth: how long each part of the house lasts (service life of 25 systems and finishes)",
+   "status": "todo",
+   "due": "2026-12-16",
+   "items": 25,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The review's property-intelligence step: Hearth should know what is near the end of its service life (water heater, furnace, roof, deck boards, windows, appliances).",
+    "steps": [
+     "25 parts the house has (house-config.json and the photos show them): typical service life in years (low, typical, high) and the warranty if a maker gives one.",
+     "Prefer the maker's own page; else InterNACHI or NAHB."
+    ],
+    "make": "hearth_gemini_service-life_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "25 rows, each sourced.",
+    "checks": [
+     "Claude opens 5 rows at random."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Grok",
    "src": "hub",
    "where": "Hephaestus Hearth",
@@ -3792,6 +3924,68 @@
     "done": "Every picked item checked with where you looked.",
     "checks": [
      "Claude re-checks 3 of your differ lines."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Hephaestus Hearth",
+   "pid": "hearth",
+   "id": "HEA-MUS-05",
+   "title": "Hearth: second reader on Gemini's deck code basis (HEA-GEM-39)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 8,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Safety numbers for the deck are not built on until a second reader has checked them; Claude's container cannot open these pages.",
+    "steps": [
+     "Open Gemini's file. Check every row (there are about 8): open its URL and compare the value and quote with the page.",
+     "Say agree, or what the page says instead, with the line."
+    ],
+    "make": "hearth_muse_deck-code-basis-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/",
+    "shape": "markdown table: n | Gemini says | what I found | URL | agree/differ",
+    "done": "Every row checked with where you looked.",
+    "checks": [
+     "Claude re-checks your differ lines."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Hephaestus Hearth",
+   "pid": "hearth",
+   "id": "HEA-MUS-06",
+   "title": "Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 4,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "A picture with a room in the wrong place or the wrong finish would teach the owner the wrong house; a second eye catches it before it goes on the page.",
+    "steps": [
+     "For each of the 4 pictures: every room present, on the right side, about the right size; finishes match the latest photo of that room.",
+     "List each problem with the room and what is wrong."
+    ],
+    "make": "hearth_muse_cutaway-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/",
+    "shape": "markdown table: picture | room | what is right or wrong | photo or config line used",
+    "done": "Every room of the 4 pictures checked.",
+    "checks": [
+     "Claude compares 3 of your lines with the pictures."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_muse.md"
    },
@@ -19449,10 +19643,10 @@
    "src": "titan",
    "where": "Titan",
    "pid": "titan",
-   "id": "HW-muse-arbitrate-20261125-1",
+   "id": "HW-muse-arbitrate-20261202-1",
    "title": "Third reader on disagreements · 11 items",
    "status": "todo",
-   "due": "2026-12-02",
+   "due": "2026-12-09",
    "items": 11,
    "closed": "",
    "review": "",
@@ -19461,7 +19655,7 @@
     "why": "Generated by Titan's research loop from a gap in the collection data.",
     "make": "changes_muse_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
     "folder": "Titan Reliquary/collection-incoming (AI change files)/",
-    "sheet": "https://github.com/jpavia10/titan-reliquary-preview/blob/main/docs/agents/homework/sheets/HW-muse-arbitrate-20261125-1.jsonl",
+    "sheet": "https://github.com/jpavia10/titan-reliquary-preview/blob/main/docs/agents/homework/sheets/HW-muse-arbitrate-20261202-1.jsonl",
     "link": "https://github.com/jpavia10/titan-reliquary-preview/blob/main/docs/agents/QUEUE_muse.md"
    },
    "late": false
@@ -19471,10 +19665,10 @@
    "src": "titan",
    "where": "Titan",
    "pid": "titan",
-   "id": "HW-muse-verify-20261125-1",
+   "id": "HW-muse-verify-20261202-1",
    "title": "Verify facts others wrote · 80 items",
    "status": "todo",
-   "due": "2026-12-02",
+   "due": "2026-12-09",
    "items": 80,
    "closed": "",
    "review": "",
@@ -19483,7 +19677,7 @@
     "why": "Generated by Titan's research loop from a gap in the collection data.",
     "make": "changes_muse_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
     "folder": "Titan Reliquary/collection-incoming (AI change files)/",
-    "sheet": "https://github.com/jpavia10/titan-reliquary-preview/blob/main/docs/agents/homework/sheets/HW-muse-verify-20261125-1.jsonl",
+    "sheet": "https://github.com/jpavia10/titan-reliquary-preview/blob/main/docs/agents/homework/sheets/HW-muse-verify-20261202-1.jsonl",
     "link": "https://github.com/jpavia10/titan-reliquary-preview/blob/main/docs/agents/QUEUE_muse.md"
    },
    "late": false
@@ -19493,10 +19687,10 @@
    "src": "titan",
    "where": "Titan",
    "pid": "titan",
-   "id": "HW-muse-story-check-20261125-1",
+   "id": "HW-muse-story-check-20261202-1",
    "title": "Fact-check stories · 7 items",
    "status": "todo",
-   "due": "2026-12-02",
+   "due": "2026-12-09",
    "items": 7,
    "closed": "",
    "review": "",
@@ -19505,7 +19699,7 @@
     "why": "Generated by Titan's research loop from a gap in the collection data.",
     "make": "changes_muse_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
     "folder": "Titan Reliquary/collection-incoming (AI change files)/",
-    "sheet": "https://github.com/jpavia10/titan-reliquary-preview/blob/main/docs/agents/homework/sheets/HW-muse-story-check-20261125-1.jsonl",
+    "sheet": "https://github.com/jpavia10/titan-reliquary-preview/blob/main/docs/agents/homework/sheets/HW-muse-story-check-20261202-1.jsonl",
     "link": "https://github.com/jpavia10/titan-reliquary-preview/blob/main/docs/agents/QUEUE_muse.md"
    },
    "late": false

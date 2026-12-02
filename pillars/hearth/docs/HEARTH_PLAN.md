@@ -15,7 +15,7 @@ Claude checked each finding against the code. This file lists what was true, wha
 | The 3D lot is 58 x 88 ft; the config says about 50 x 70 ft | yes | step 2 (Gemini) |
 | Walk mode passes through walls and has no way to move on a phone | yes | step 2 (Gemini) |
 | The 3D frame loop kept running off screen | yes | **fixed d149**: no frames are requested off screen |
-| "Contents worth" counts the purchase price when there is no value, and sends that to Midas and Aegis | yes | step 3, waits on the owner |
+| "Contents worth" counts the purchase price when there is no value, and sends that to Midas and Aegis | yes | **fixed d150** (step 3) |
 | A project's "before starting" gate could be ignored without a word | yes | **fixed d149**: starting a project the gate holds asks first |
 | Upkeep had fixed 2026 dates and did not recur | yes | **fixed d149**: ticking a task logs the day and moves it to its next date by its cadence |
 | The deck research cites both the 2022 and the 2025 California Residential Code; the 100 psf snow load is not confirmed for the parcel | yes | step 4 |
@@ -38,10 +38,13 @@ Change only `pillars/hearth/js/` and `data/house-config.json`, keep the mount AP
 - With no WebGL the 2D plan shows every room on each floor with no label over another room.
 - **Passes when:** the drop comes with a CHANGELOG that lists each line above and how it was checked, Claude's browser test passes it, and the rest of Hearth is unchanged.
 
-### 3. What things are worth (Claude, after the owner's answer)
+### 3. What things are worth (Claude) — done d150 (owner: "Do what you want")
 - Items keep the price paid, the replacement cost and the market value as three fields; an unknown value stays unknown and is counted as unknown, not as the price paid.
 - Midas and Aegis get the totals by kind (paid, replacement, market) and how many items have no value or no warranty papers.
-- **Passes when:** an item with only a price paid adds nothing to "replacement value" and is counted under "no value yet".
+- **Passes when:** an item with only a price paid adds nothing to "replacement value" and is counted under "no value yet". (Checked d150 in a phone-size browser: a test fridge with only a price paid and a test sofa with all three values: "To replace" holds only the sofa, "Paid" both, "No value yet" 1; the summary carries contentsValue 1200, contentsPaid, contentsMarket, itemsNoValue, itemsNoPapers.)
+
+## Homework (2 Dec 2026)
+Gemini: HEA-GEM-37 (step 2, the 3D rebuild), HEA-GEM-38 (photoreal cutaway pictures of each floor with tap areas per room), HEA-GEM-39 (step 4, the deck's code basis), HEA-GEM-40 (service life of 25 parts of the house). Muse: HEA-MUS-05 (second reader on HEA-GEM-39), HEA-MUS-06 (checks the cutaways against the photos). Queue pages: `pillars/hearth/docs/agents/QUEUE_gemini.md`, `QUEUE_muse.md`.
 
 ### 4. The deck's code basis (research)
 - Which code edition Kern County enforces for a deck permit filed in 2026, and the ground snow load for the parcel's elevation, each from the county's or the state's own page.
