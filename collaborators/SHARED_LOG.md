@@ -14,6 +14,9 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-02] Claude: deck d147: the money guard (checks) on the Hearth merge
+- Gemini's house-config.json carried the window contract's price in two places (sys-win); the price is out, the rest of the entry stays. It was public for a few minutes in d145 (commit 24e4c346 keeps it in history).
+
 ### [2026-12-02] Claude: deck d146: proofs-live green again (red since d143)
 - KIN-2 failed on one source without a GPS kind: Wave 5's S-wave5-gemini said "clip" (an album item kind); now "authored" (Gemini's compiled, captioned set of Commons pictures). KIN-ALBUM still expected 918 Drive files; Wave 5 made it 943.
 

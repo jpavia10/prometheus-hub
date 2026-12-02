@@ -844,14 +844,14 @@
     {
       "id": "sys-win",
       "sev": "system",
-      "title": "Bear Windows 14-Unit Paid Contract ($11,200)",
+      "title": "Bear Windows 14-Unit Contract (paid)",
       "room": "studio",
       "pos": [
         -12.0,
         13.4,
         16.4
       ],
-      "detail": "Paid Jan 6, 2025 ($11,200 total): 12 XO windows + 70\u00d779\" Living slider + 57.75\u00d778.5\" Master left-balcony slider."
+      "detail": "Paid Jan 6, 2025: 12 XO windows + 70\u00d779\" Living slider + 57.75\u00d778.5\" Master left-balcony slider."
     }
   ],
   "photos": [
