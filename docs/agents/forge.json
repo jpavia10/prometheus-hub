@@ -1,8 +1,8 @@
 {
- "built": "2026-12-01T16:16:38Z",
- "checked": "2026-12-01T16:16:38Z",
+ "built": "2026-12-02T13:57:57Z",
+ "checked": "2026-12-02T13:57:57Z",
  "version": 2,
- "today": "2026-12-01",
+ "today": "2026-12-02",
  "sources": {
   "queues": {
    "read": 28,
@@ -24,8 +24,8 @@
  },
  "totals": {
   "todo": 76,
-  "late": 3,
-  "due7": 37,
+  "late": 5,
+  "due7": 36,
   "delivered": 0,
   "queued": 9,
   "withdrawn": 183
@@ -34,7 +34,7 @@
   "Gemini": {
    "todo": 57,
    "late": 0,
-   "due7": 27,
+   "due7": 28,
    "delivered": 0,
    "queued": 2,
    "done7": 63,
@@ -97,8 +97,8 @@
   },
   "Muse": {
    "todo": 10,
-   "late": 1,
-   "due7": 8,
+   "late": 3,
+   "due7": 6,
    "delivered": 0,
    "queued": 5,
    "done7": 4,
@@ -15818,7 +15818,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_muse.md"
    },
-   "late": false
+   "late": true
   },
   {
    "ai": "Muse",
@@ -15851,7 +15851,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_muse.md"
    },
-   "late": false
+   "late": true
   },
   {
    "ai": "Muse",
