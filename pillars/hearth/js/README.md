@@ -15,6 +15,6 @@ Status (owner, 2 Dec 2026): incomplete, rated 8 out of 100. Improve it here, pie
 `index.html`, `app.js`, `app.css` and the rest of `pillars/hearth/` are the page (deck job book, permits, snow load,
 code checklists, inventory, upkeep) and are not replaced by a 3D drop. Keep the mount API above.
 
-Not in the repo: the 25 walkthrough photos the drop's photo library used (`media/stills/`). They show the house inside
-and out and stay in Drive (Hephaestus Hearth / incoming) until the owner decides whether they go on the public site.
-`house-config.json` still lists them under `photos`; nothing on the page loads them.
+The 25 walkthrough photos from the same drop are in `../media/stills/` (owner, 2 Dec 2026: "I dont care whats public").
+`house-config.json` lists them under `photos` (room, date, era, caption) and the photos still wanted under `missingPhotos`;
+the page shows them on each room's page and in "Photos of the house" on the House tab (app.js, `paintPhotos`).

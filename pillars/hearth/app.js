@@ -292,6 +292,50 @@
   }
 
   let inspectedRoomId = null;
+  /* The house's photographs (Gemini's walkthrough stills, the 2024 baseline and 2025-26 progress; merged 2 Dec 2026): listed in
+     data/house-config.json with the room each shows, kept in media/stills/; each room's page shows its own, the House tab all of them,
+     and a tap opens one full size. The same file names the photos still wanted (missingPhotos). */
+  let PHOTOS = [], WANTED = [], photoEra = "all";
+  const ERAS = [["all", "All"], ["2024-baseline", "2024, as bought"], ["2025-26-progress", "2025-26 progress"]];
+  (typeof fetch === "function" ? fetch("./data/house-config.json").then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null)).then((c) => {
+    if (!c) return;
+    PHOTOS = (Array.isArray(c.photos) ? c.photos : []).filter((p) => p && p.src && p.id);
+    WANTED = Array.isArray(c.missingPhotos) ? c.missingPhotos : [];
+    paintPhotos();
+    if (inspectedRoomId) paintInspector(true);
+  });
+  let lb = null;
+  function openPhoto(p) {
+    if (!lb) {
+      lb = h("dialog.h-lb", { "aria-label": "Photo" },
+        h("img", { alt: "" }), h("p.h-lb-cap"), h("button.btn.quiet.small.h-lb-x", { type: "button", onclick: () => lb.close() }, "Close"));
+      lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+      document.body.append(lb);
+    }
+    const rm = roomList().find((r) => r.id === p.roomId);
+    lb.querySelector("img").src = p.src; lb.querySelector("img").alt = p.caption || "";
+    lb.querySelector(".h-lb-cap").textContent = [p.caption, rm ? rm.name : "", p.date].filter(Boolean).join(" · ");
+    if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
+  }
+  const photoTile = (p, withRoom) => {
+    const rm = withRoom && roomList().find((r) => r.id === p.roomId);
+    return h("button.h-photo", { type: "button", onclick: () => openPhoto(p), title: p.caption || "" },
+      h("img", { src: p.src, alt: p.caption || "", loading: "lazy", decoding: "async" }),
+      h("span", null, withRoom ? [rm ? rm.name : "", p.date ? p.date.slice(0, 7) : ""].filter(Boolean).join(" · ") : (p.caption || "")));
+  };
+  function paintPhotos() {
+    const box = $("#h-photos"); if (!box) return;
+    if (!PHOTOS.length) { box.hidden = true; return; }
+    box.hidden = false;
+    const shown = PHOTOS.filter((p) => photoEra === "all" || p.era === photoEra);
+    box.replaceChildren(
+      h("h2", null, "Photos of the house"),
+      h("p.sub", null, `${PHOTOS.length} stills from the walkthrough videos: the house as bought (2024) and the work since. Tap one to see it full size.`),
+      h("div.row-actions", null, ...ERAS.map(([k, label]) => h("button.btn.quiet.small" + (photoEra === k ? ".on" : ""), { type: "button", "aria-pressed": String(photoEra === k), onclick: () => { photoEra = k; paintPhotos(); } }, label))),
+      h("div.h-photos", null, ...shown.map((p) => photoTile(p, true))),
+      WANTED.length ? h("details.h-wanted", null, h("summary", null, `Photos still wanted (${WANTED.length})`),
+        h("ul", null, ...WANTED.map((w) => { const rm = roomList().find((r) => r.id === w.roomId); return h("li", null, h("b", null, rm ? rm.name : w.roomId), ": ", w.need); }))) : null);
+  }
   const SHORT = { "Violet's room": "Violet", "Master bedroom": "Master", "Violet's bathroom": "V. bath", "Master bathroom": "M. bath", "Master bedroom deck": "M. deck",
     "Foyer and hallway": "Foyer", "Guest bedroom": "Guest", "Guest bathroom": "G. bath", "Laundry room": "Laundry", "Living room": "Living", "Large deck": "Deck" };
   window.HEARTH = {
@@ -353,6 +397,7 @@
         </div>
       </div>
       <div class="span-12 h-floors" id="h-floors"></div>
+      <div class="glass span-12" id="h-photos" hidden></div>
       <div class="glass span-12">
         <h2>Room sizes</h2>
         <p class="sub">Measure a room once and the drawing above uses it. Add a space the list is missing.</p>
@@ -503,7 +548,7 @@
         h("button.btn.quiet.small", { type: "button", "aria-label": "Edit the value of " + x.name, onclick: () => { const nv = prompt(`What is ${x.name} worth now ($)?`, x.value ?? x.paid ?? ""); if (nv === null) return; S.update("assets", x.id, { value: nv === "" ? null : +nv }); paint(); } }, "Value"),
         h("button.btn.quiet.small", { type: "button", "aria-label": "Remove " + x.name, onclick: () => { if (confirm("Remove " + x.name + "?")) { S.remove("assets", x.id); paint(); } } }, "×")));
   }
-  function paintInspector() {   // the room you tapped: in the drawing, or a room card
+  function paintInspector(still) {   // the room you tapped: in the drawing, or a room card (still: repaint in place, no scroll)
     const el = $("#h-room-view"); if (!el) return;
     const rm = inspectedRoomId && roomList().find((r) => r.id === inspectedRoomId);
     if (!rm) { el.hidden = true; el.replaceChildren(); return; }
@@ -533,8 +578,14 @@
       h("h3", null, "Projects"), F.projects.length ? h("div", null, ...F.projects.map((p) => projectCard(p, false))) : h("p.h-none", null, "No project in this room yet."),
       h("button.btn.quiet.small", { type: "button", onclick: () => { $("#t-phases").click(); const f = $("#h-proj"); f.room.value = rm.id; f.title.focus(); } }, "+ Add a project here"),
       h("h3", null, "What is in it"), F.assets.length ? h("div", null, ...F.assets.map(assetRow)) : h("p.h-none", null, "Nothing recorded yet: appliances, furniture, electronics, fixtures."),
-      h("button.btn.quiet.small", { type: "button", onclick: () => { $("#t-inv").click(); const f = $("#h-asset"); f.room.value = rm.id; f.name.focus(); } }, "+ Add an item here")));
-    try { el.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (_) { /* old browser */ }
+      h("button.btn.quiet.small", { type: "button", onclick: () => { $("#t-inv").click(); const f = $("#h-asset"); f.room.value = rm.id; f.name.focus(); } }, "+ Add an item here"),
+      ...(() => {
+        const mine = PHOTOS.filter((p) => p.roomId === rm.id), want = WANTED.filter((w) => w.roomId === rm.id);
+        if (!mine.length && !want.length) return [];
+        return [h("h3", null, "Photos"), mine.length ? h("div.h-photos.h-photos-room", null, ...mine.map((p) => photoTile(p, false))) : null,
+          ...want.map((w) => h("p.h-none", null, "Still wanted: " + w.need))];
+      })()));
+    if (!still) try { el.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (_) { /* old browser */ }
   }
   /* the House tab: totals and every floor's rooms */
   let roomFilter = "all";
@@ -595,7 +646,7 @@
     $("#h-plate").textContent = `${D.phases.length} PROJECT${D.phases.length === 1 ? "" : "S"} IN ${new Set(D.phases.map((p) => p.room)).size} ROOMS · ${D.phases.filter((p) => progressOf(p) === 100).length} DONE · DECK ${deckDoneN} / ${DECK.stages.length} STAGES · ${openReqN} FIELD REQUEST${openReqN === 1 ? "" : "S"} OPEN`;
 
     // 1. Projects, room by room (the deck refurbish is project 1)
-    paintHouse(); paintInventory(); publishSummary();
+    paintHouse(); paintPhotos(); paintInventory(); publishSummary();
     const phBox = $("#h-phases-list");
     phBox.replaceChildren(...D.phases.slice().sort((a, b) => (floorOf(D.rooms.find((r) => r.id === b.room) || {}).n - floorOf(D.rooms.find((r) => r.id === a.room) || {}).n) || 0).map((p) => projectCard(p, true)));
 

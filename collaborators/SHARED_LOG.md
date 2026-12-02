@@ -14,6 +14,9 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-02] Claude: deck d148: Hearth photos of the house
+- The 25 walkthrough stills from Gemini's v16 drop are in `pillars/hearth/media/stills/` (owner: "I dont care whats public"; CLAUDE.md privacy rule restated). House tab: "Photos of the house" (All / 2024 as bought / 2025-26 progress, the 6 photos still wanted); each room's page shows its own and what is still wanted; a tap opens one full size.
+
 ### [2026-12-02] Claude: deck d147: the money guard (checks) on the Hearth merge
 - Gemini's house-config.json carried the window contract's price in two places (sys-win); the price is out, the rest of the entry stays. It was public for a few minutes in d145 (commit 24e4c346 keeps it in history).
 
