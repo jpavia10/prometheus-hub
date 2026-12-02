@@ -91,6 +91,15 @@
   ];
 
   // Seasonal home maintenance deadlines. The place is whatever this device is used for.
+  /* Upkeep recurs (review, 2 Dec): ticking a task logs the day it was done and moves it to its next date by its cadence
+     (quarterly 3 months, semi-annual 6, otherwise a year), past today; the last 20 completions stay in its history. */
+  const cadenceMonths = (c) => (/quarter/i.test(c || "") ? 3 : /semi/i.test(c || "") ? 6 : 12);
+  const addMonths = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setMonth(d.getMonth() + n); return d.toISOString().slice(0, 10); };
+  function rollMaint(m, doneOn) {
+    const n = cadenceMonths(m.cadence); let next = addMonths(m.date, n);
+    while (next <= doneOn) next = addMonths(next, n);
+    return { ...m, done: false, last: doneOn, history: [...(m.history || []), { due: m.date, done: doneOn }].slice(-20), date: next };
+  }
   const SEASONAL_MAINT = [
     { id: "fp-pine", title: "Roof, gutter, and defensible-space clear", date: "2026-05-15", cadence: "Annual spring" },
     { id: "fp-deck-seal", title: "Deck UV seal & flashing caulk inspection", date: "2026-08-20", cadence: "Annual summer" },
@@ -369,6 +378,8 @@
   };
 
   for (const s of DECK.stages) { const st = deckState()[s.id]; if (st && st.date) publishDeck(s, st); }
+  { const ms = S.get("maint", SEASONAL_MAINT);   // ticked before upkeep recurred: log it on its date and move it on
+    if (ms.some((m) => m.done)) S.set("maint", ms.map((m) => (m.done ? rollMaint(m, m.date) : m))); }
   if (window.PB) {
     for (const m of S.get("maint", SEASONAL_MAINT)) {
       PB.deadlines.publish({ title: m.title, date: m.date, source: "hearth", kind: "maintenance", ref: m.id, done: !!m.done });
@@ -530,7 +541,12 @@
         full ? h("form.h-task-add", { onsubmit: (e) => { e.preventDefault(); const v = e.target.t.value.trim(); if (!v) return; save({ tasks: [...tasks, { id: "t" + Date.now().toString(36), title: v, done: false }], status: p.status === "not-started" ? "in-progress" : p.status }); } },
           h("input", { name: "t", maxlength: 120, placeholder: "Add a step (buy tile, demo, paint…)" }), h("button.btn.quiet.small", { type: "submit" }, "Add")) : null) : null,
       full ? h("div.row-actions", null,
-        h("select", { "aria-label": `Status for ${p.title}`, onchange: (e) => save({ status: e.target.value }) },
+        h("select", { "aria-label": `Status for ${p.title}`, onchange: (e) => {
+          const v = e.target.value;   // the gate holds: starting a project it lists as not ready asks first
+          if (gate && !gate.ready && p.status === "not-started" && v !== "not-started" &&
+              !confirm(`${p.title} is not ready to start (${gate.missing.join(", ")}). Mark it ${v.replace("-", " ")} anyway?`)) { e.target.value = p.status; return; }
+          save({ status: v });
+        } },
           ...["not-started", "in-progress", "completed"].map((st) => h("option", { value: st, ...(p.status === st ? { selected: "" } : {}) }, st.replace("-", " ")))),
         gate ? h("span.pill." + (gate.ready ? "gate-ok" : "gate-hold"), null, gate.ready ? "Ready to start" : "Before starting: " + gate.missing.join(" · ")) : null,
         p.budget ? h("span.pill", null, `budget ${usd(p.budget)}`) : null, p.due ? h("span.pill", null, `target ${p.due}`) : null,
@@ -895,13 +911,15 @@
           h("input", {
             type: "checkbox", ...(m.done ? { checked: "" } : {}),
             onchange: (e) => {
-              const next = S.get("maint", SEASONAL_MAINT).map((x) => x.id === m.id ? { ...x, done: e.target.checked } : x);
-              S.set("maint", next);
-              if (window.PB) PB.deadlines.publish({ title: m.title, date: m.date, source: "hearth", kind: "maintenance", ref: m.id, done: !!e.target.checked });
+              if (!e.target.checked) return;
+              const done = rollMaint(m, day());   // done today: logged, and the next one comes due by its cadence
+              S.set("maint", S.get("maint", SEASONAL_MAINT).map((x) => x.id === m.id ? done : x));
+              if (window.PB) PB.deadlines.publish({ title: m.title, date: done.date, source: "hearth", kind: "maintenance", ref: m.id, done: false });
+              toast(`${m.title}: done ${day()}, next due ${done.date}`);
               paint();
             },
           }),
-          " ", h("b", null, m.title), h("div.stat-s", null, `${m.date} · ${m.cadence}`)
+          " ", h("b", null, m.title), h("div.stat-s", null, [m.date, m.cadence, m.last ? `last done ${m.last}` : ""].filter(Boolean).join(" · "))
         )
       )
     ));

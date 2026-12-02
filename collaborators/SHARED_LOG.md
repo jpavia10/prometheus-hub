@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-02] Claude: deck d149: Hearth after the outside review
+- ChatGPT's review (Hearth 3.5/10, dollhouse 8/100) checked against the code: `pillars/hearth/docs/HEARTH_PLAN.md` (normative) lists each finding, the fixes and four steps with pass tests; no new Hearth features until steps 1-3 pass.
+- Fixed now: the 3D frame loop stops off screen; starting a project its gate holds asks first; upkeep recurs (ticking logs the day and moves the task on by its cadence). Waiting on the owner: how items are valued (step 3).
+
 ### [2026-12-02] Claude: deck d148: Hearth photos of the house
 - The 25 walkthrough stills from Gemini's v16 drop are in `pillars/hearth/media/stills/` (owner: "I dont care whats public"; CLAUDE.md privacy rule restated). House tab: "Photos of the house" (All / 2024 as bought / 2025-26 progress, the 6 photos still wanted); each room's page shows its own and what is still wanted; a tap opens one full size.
 

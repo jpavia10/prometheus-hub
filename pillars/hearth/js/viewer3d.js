@@ -200,13 +200,17 @@
     /* Claude, 2 Dec (merge into the page): follow the stage itself (the House tab can open hidden), and draw only while it is on screen. */
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null; if (ro) ro.observe(stage);
     let onScreen = true;
-    const io = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; }) : null; if (io) io.observe(stage);
+    /* off screen the frame loop stops altogether (no requestAnimationFrame at all) and starts again when the stage comes back */
+    const io = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver((es) => {
+      onScreen = es[es.length - 1].isIntersecting;
+      if (onScreen && !rafId) { tPrev = performance.now(); rafId = requestAnimationFrame(tick); }
+    }) : null; if (io) io.observe(stage);
 
     let rafId = 0, tPrev = performance.now();
     const pv = new THREE.Vector3();
     function tick(now) {
+      if (!onScreen) { rafId = 0; return; }
       rafId = requestAnimationFrame(tick);
-      if (!onScreen) { tPrev = now; return; }
       const dt = Math.min(0.05, (now - tPrev) / 1000); tPrev = now;
       camCtrl.step(dt);
       renderer.render(scene, camera);

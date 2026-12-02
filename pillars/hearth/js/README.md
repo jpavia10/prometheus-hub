@@ -10,6 +10,7 @@ The 3D model of the house on Hearth's House tab. It is one card on the page (`#h
 - `../house3d.js`: mounts the model and ties it to the page (a room picked in 3D opens below; Focus 3D / Walk 3D move the camera).
 
 Status (owner, 2 Dec 2026): incomplete, rated 8 out of 100. Improve it here, piece by piece.
+What the next 3D drop must pass: step 2 of `../docs/HEARTH_PLAN.md`.
 
 **For any AI sending a Hearth 3D upgrade:** change only the files in this folder and `data/house-config.json`.
 `index.html`, `app.js`, `app.css` and the rest of `pillars/hearth/` are the page (deck job book, permits, snow load,
