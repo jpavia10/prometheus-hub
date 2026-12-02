@@ -14,6 +14,9 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-02] Claude: deck d146: proofs-live green again (red since d143)
+- KIN-2 failed on one source without a GPS kind: Wave 5's S-wave5-gemini said "clip" (an album item kind); now "authored" (Gemini's compiled, captioned set of Commons pictures). KIN-ALBUM still expected 918 Drive files; Wave 5 made it 943.
+
 ### [2026-12-02] Claude: deck d145: Hearth 3D dollhouse (Gemini v16) merged into the page
 - Owner: the v16 zip is the 3D dollhouse, "not a standalone replacement"; incomplete, he rates it 8/100. Only its 3D modules went in (`pillars/hearth/js/`, 7 files + `three-global.js`) with its `data/house-config.json`; the old viewer (`viewer3d.js`) is gone and `house3d.js` mounts the new one in the same House-tab card. The rest of the v16 zip (its index/app/css, which would have dropped the deck job book, permits, snow load, checklists, inventory and upkeep) was not used.
 - Runs on the hub's own Three.js (kit/vendor r170, offline) instead of a CDN; draws only while on screen; a room picked in 3D opens below, Focus 3D / Walk 3D move the camera. The 25 house photos stay in Drive until the owner says they may be public. Rules for the next 3D drop: `pillars/hearth/js/README.md`. Also in d145: the Wave 5 picture fix on the Kin page.

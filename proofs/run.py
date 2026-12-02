@@ -555,7 +555,8 @@ with sync_playwright() as p:
         p5.goto(f"{URL}pillars/kin/?still=1", wait_until="load"); p5.wait_for_selector(".ln-door-album", timeout=15000)
         kd5 = p5.evaluate("() => document.querySelector('.ln-door-album').getAttribute('href')")
         c5.close()
-        ok5 = (a0["items"] >= 140 and a0["cards"] == a0["items"] and a0["chapters"] >= 8 and a0["who"] >= 5 and a0["chips"] >= 8 and a0["files"] == 918 and a0["rows"] >= 100 and a0["wide"] <= 384
+        # 943 since Wave 5 (d143, 30 Nov): 25 place pictures joined the Drive catalogue (918 before)
+        ok5 = (a0["items"] >= 140 and a0["cards"] == a0["items"] and a0["chapters"] >= 8 and a0["who"] >= 5 and a0["chips"] >= 8 and a0["files"] == 943 and a0["rows"] >= 100 and a0["wide"] <= 384
                and lb5["open"] and lb5["img"] and lb5["cap"] > 10 and all(h.startswith("../tree/#P-") for h in lb5["tree"]) and len(lb5["tree"]) >= 1
                and sh5["open"] and sh5["card"] and sh5["reel"] >= 120 and sh5["photo"] and f5["person"] == "P-ada" and 2 <= f5["shown"] < a0["items"] and kd5 == "album/" and not e5)
         proof("KIN-ALBUM", "The family album: every picture in its chapter at phone width, a picture opens with its people linked into the tree, the show plays with its chapter cards, the whole Drive folder is listed, a person's link filters, and the Kin page has the door",
