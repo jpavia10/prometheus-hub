@@ -39,3 +39,27 @@
 - **Original Problem**: No automated tool scored dataset freshness, duplicate IDs, overdue dates, `pillar.json` schema parity, or silent-catch error-handling ratios.
 - **Solution**: Created zero-dependency ESM auditor evaluating 12 core datasets (mean DQ `94.3/100`), `pillar.json` parity (`4/28` missing `reads`), and silent-catch ratios (`54.3%` in `deck/`, `75.0%` in `kin/`).
 - **Verification**: Covered by new regression test in `proofs/unit/expedition-integrity.test.mjs`; full suite `135/135` pass.
+
+---
+## Work Packages 3, 4 & 5 — Shared Infrastructure, Zero-Test Closure & Deep Analysis (`2026-12-02`)
+
+### IMP-08: Backup Integrity Checksums & Restore Dry-Run Verifier (`kit/bus.js`)
+- Added deterministic FNV-1a `checksum`, `argusBinaryWarning`, and `PB.verifyBackup(obj)` dry-run validator (100% backwards-compatible with v2 backups).
+
+### IMP-09: Universal Cross-Pillar Search & Command Indexer (`kit/search-index.js`)
+- Built zero-dependency client-side `PSearch` indexing `pillars.json`, `pillar.json` manifests, `PB.deadlines`, `PB.events`, and `PLinks`.
+
+### IMP-10: Zero-Backend Same-Origin Bridge (`kit/bridge.js`)
+- Built `PBridge` (`prometheus.bridge.<source>`) for `titan`, `hearth`, and opt-in unlocked `midas` with strict zero-knowledge guard rejecting sensitive fields (`midasKey`, `password`, `token`, `secret`, `ssn`, etc.) and 14-day staleness detection.
+
+### IMP-11: Shared Cockpit Primitive Core (`kit/cockpit-core.js`)
+- Extracted `h`, `prepCanvas`, `readJson`, `safeStore`, and `reportError` + `prometheus.bus.diagnostics` capped ring buffer to replace silent catches.
+
+### IMP-12: CI Gate Integration (`.github/workflows/checks.yml`)
+- Wired `node tools/audit/sw-precache-audit.mjs` and `node tools/audit/ecosystem-integrity.mjs` directly into pre-merge CI.
+
+### IMP-13: Zero-Test Pillar Closure (`proofs/unit/zero-test-pillars.test.mjs` & `shared-infra.test.mjs`)
+- Added 10 new unit tests covering all 6 previously untested pillars (`selling`, `hermes`, `games`, `polis`, `mythos`, `sylade`) plus all 4 new WP3 shared-infrastructure modules.
+
+### IMP-14: `pillar.json` Manifest Schema Parity
+- Added `"reads": []` to `athenaeum`, `forge`, `games`, and `hearth` manifests (28/28 schema parity).

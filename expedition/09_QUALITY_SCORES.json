@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-03T01:29:10.505Z",
+  "generated_at": "2026-12-03T03:52:37.704Z",
   "methodology": "12-dimension evidence-based static/structural rubric (0-10 per dimension, equal weight). Blind spots: runtime UX feel, mobile touch ergonomics, and live network latency require Playwright/browser pass (WP6).",
   "destinations_scored": 31,
-  "ecosystem_mean": 8.16,
+  "ecosystem_mean": 8.25,
   "results": [
     {
       "pillar_id": "hearth",
@@ -26,7 +26,7 @@
       "evidence": {
         "file_count": 60,
         "code_lines": 4551,
-        "total_bytes": 2317918,
+        "total_bytes": 2317933,
         "aria_attrs": 9,
         "try_blocks": 16,
         "empty_catches": 2,
@@ -36,7 +36,8 @@
           "backup.test.mjs",
           "expedition-integrity.test.mjs",
           "links.test.mjs",
-          "quartermaster.test.mjs"
+          "quartermaster.test.mjs",
+          "shared-infra.test.mjs"
         ],
         "has_bus": true,
         "has_plinks": true
@@ -150,7 +151,8 @@
           "backup.test.mjs",
           "intel.test.mjs",
           "pillars_depth.test.mjs",
-          "registry.test.mjs"
+          "registry.test.mjs",
+          "shared-infra.test.mjs"
         ],
         "has_bus": true,
         "has_plinks": false
@@ -188,6 +190,42 @@
           "aether-sun.test.mjs",
           "events.test.mjs",
           "pillars_depth.test.mjs"
+        ],
+        "has_bus": true,
+        "has_plinks": false
+      },
+      "confidence": "high (direct monorepo scan)"
+    },
+    {
+      "pillar_id": "argus",
+      "pillar_name": "Argus Album",
+      "hosting_type": "monorepo-pillar",
+      "composite_score": 8.62,
+      "scores": {
+        "functional_completeness": 8,
+        "data_integrity": 10,
+        "architectural_quality": 10,
+        "usability_a11y": 9.3,
+        "visual_stage_quality": 10,
+        "performance_payload": 7.5,
+        "reliability_error_handling": 8.6,
+        "security_privacy": 8,
+        "offline_readiness": 10,
+        "documentation": 10,
+        "testing": 7,
+        "integration_maturity": 5
+      },
+      "evidence": {
+        "file_count": 27,
+        "code_lines": 819,
+        "total_bytes": 199172,
+        "aria_attrs": 13,
+        "try_blocks": 9,
+        "empty_catches": 0,
+        "html_assets_precached": "15/15",
+        "matched_unit_tests": [
+          "backup.test.mjs",
+          "shared-infra.test.mjs"
         ],
         "has_bus": true,
         "has_plinks": false
@@ -268,45 +306,10 @@
       "confidence": "high (direct monorepo scan)"
     },
     {
-      "pillar_id": "argus",
-      "pillar_name": "Argus Album",
-      "hosting_type": "monorepo-pillar",
-      "composite_score": 8.49,
-      "scores": {
-        "functional_completeness": 8,
-        "data_integrity": 10,
-        "architectural_quality": 10,
-        "usability_a11y": 9.3,
-        "visual_stage_quality": 10,
-        "performance_payload": 7.5,
-        "reliability_error_handling": 8.6,
-        "security_privacy": 8,
-        "offline_readiness": 10,
-        "documentation": 10,
-        "testing": 5.5,
-        "integration_maturity": 5
-      },
-      "evidence": {
-        "file_count": 27,
-        "code_lines": 819,
-        "total_bytes": 199172,
-        "aria_attrs": 13,
-        "try_blocks": 9,
-        "empty_catches": 0,
-        "html_assets_precached": "15/15",
-        "matched_unit_tests": [
-          "backup.test.mjs"
-        ],
-        "has_bus": true,
-        "has_plinks": false
-      },
-      "confidence": "high (direct monorepo scan)"
-    },
-    {
       "pillar_id": "kin",
       "pillar_name": "Kin",
       "hosting_type": "monorepo-pillar",
-      "composite_score": 8.42,
+      "composite_score": 8.54,
       "scores": {
         "functional_completeness": 10,
         "data_integrity": 10,
@@ -318,7 +321,7 @@
         "security_privacy": 8,
         "offline_readiness": 10,
         "documentation": 10,
-        "testing": 8.5,
+        "testing": 10,
         "integration_maturity": 5
       },
       "evidence": {
@@ -332,7 +335,8 @@
         "matched_unit_tests": [
           "expedition-integrity.test.mjs",
           "intel.test.mjs",
-          "kin-resilience.test.mjs"
+          "kin-resilience.test.mjs",
+          "shared-infra.test.mjs"
         ],
         "has_bus": true,
         "has_plinks": false
@@ -361,7 +365,7 @@
       "evidence": {
         "file_count": 12,
         "code_lines": 496,
-        "total_bytes": 89502,
+        "total_bytes": 89517,
         "aria_attrs": 3,
         "try_blocks": 4,
         "empty_catches": 0,
@@ -561,6 +565,41 @@
       "confidence": "high (direct monorepo scan)"
     },
     {
+      "pillar_id": "hermes",
+      "pillar_name": "Hermes Post",
+      "hosting_type": "monorepo-pillar",
+      "composite_score": 8.3,
+      "scores": {
+        "functional_completeness": 8,
+        "data_integrity": 10,
+        "architectural_quality": 10,
+        "usability_a11y": 8,
+        "visual_stage_quality": 10,
+        "performance_payload": 7.5,
+        "reliability_error_handling": 6.6,
+        "security_privacy": 9,
+        "offline_readiness": 10,
+        "documentation": 10,
+        "testing": 5.5,
+        "integration_maturity": 5
+      },
+      "evidence": {
+        "file_count": 27,
+        "code_lines": 993,
+        "total_bytes": 209467,
+        "aria_attrs": 8,
+        "try_blocks": 4,
+        "empty_catches": 0,
+        "html_assets_precached": "17/17",
+        "matched_unit_tests": [
+          "zero-test-pillars.test.mjs"
+        ],
+        "has_bus": true,
+        "has_plinks": false
+      },
+      "confidence": "high (direct monorepo scan)"
+    },
+    {
       "pillar_id": "athenaeum",
       "pillar_name": "Athenaeum · Idea Vault",
       "hosting_type": "monorepo-pillar",
@@ -582,7 +621,7 @@
       "evidence": {
         "file_count": 20,
         "code_lines": 1187,
-        "total_bytes": 1188014,
+        "total_bytes": 1188029,
         "aria_attrs": 7,
         "try_blocks": 8,
         "empty_catches": 0,
@@ -638,6 +677,41 @@
       "confidence": "high (direct monorepo scan)"
     },
     {
+      "pillar_id": "mythos",
+      "pillar_name": "Mythos · Creative & Lore Studio",
+      "hosting_type": "monorepo-pillar",
+      "composite_score": 8.22,
+      "scores": {
+        "functional_completeness": 7,
+        "data_integrity": 10,
+        "architectural_quality": 10,
+        "usability_a11y": 8.3,
+        "visual_stage_quality": 10,
+        "performance_payload": 9,
+        "reliability_error_handling": 5.8,
+        "security_privacy": 8,
+        "offline_readiness": 10,
+        "documentation": 10,
+        "testing": 5.5,
+        "integration_maturity": 5
+      },
+      "evidence": {
+        "file_count": 15,
+        "code_lines": 615,
+        "total_bytes": 88006,
+        "aria_attrs": 9,
+        "try_blocks": 2,
+        "empty_catches": 0,
+        "html_assets_precached": "13/13",
+        "matched_unit_tests": [
+          "zero-test-pillars.test.mjs"
+        ],
+        "has_bus": true,
+        "has_plinks": false
+      },
+      "confidence": "high (direct monorepo scan)"
+    },
+    {
       "pillar_id": "icarus",
       "pillar_name": "Icarus Stake",
       "hosting_type": "monorepo-pillar",
@@ -666,6 +740,76 @@
         "html_assets_precached": "18/18",
         "matched_unit_tests": [
           "icarus-metrics.test.mjs"
+        ],
+        "has_bus": true,
+        "has_plinks": false
+      },
+      "confidence": "high (direct monorepo scan)"
+    },
+    {
+      "pillar_id": "polis",
+      "pillar_name": "Polis · Civic & Legal Watch",
+      "hosting_type": "monorepo-pillar",
+      "composite_score": 8.21,
+      "scores": {
+        "functional_completeness": 7,
+        "data_integrity": 10,
+        "architectural_quality": 10,
+        "usability_a11y": 8.3,
+        "visual_stage_quality": 10,
+        "performance_payload": 9,
+        "reliability_error_handling": 5.7,
+        "security_privacy": 8,
+        "offline_readiness": 10,
+        "documentation": 10,
+        "testing": 5.5,
+        "integration_maturity": 5
+      },
+      "evidence": {
+        "file_count": 14,
+        "code_lines": 638,
+        "total_bytes": 102662,
+        "aria_attrs": 9,
+        "try_blocks": 3,
+        "empty_catches": 1,
+        "html_assets_precached": "12/12",
+        "matched_unit_tests": [
+          "zero-test-pillars.test.mjs"
+        ],
+        "has_bus": true,
+        "has_plinks": false
+      },
+      "confidence": "high (direct monorepo scan)"
+    },
+    {
+      "pillar_id": "games",
+      "pillar_name": "Ludus Arcade",
+      "hosting_type": "monorepo-pillar",
+      "composite_score": 8.2,
+      "scores": {
+        "functional_completeness": 8,
+        "data_integrity": 10,
+        "architectural_quality": 10,
+        "usability_a11y": 6.8,
+        "visual_stage_quality": 10,
+        "performance_payload": 9,
+        "reliability_error_handling": 6.1,
+        "security_privacy": 8,
+        "offline_readiness": 10,
+        "documentation": 10,
+        "testing": 5.5,
+        "integration_maturity": 5
+      },
+      "evidence": {
+        "file_count": 17,
+        "code_lines": 818,
+        "total_bytes": 114113,
+        "aria_attrs": 3,
+        "try_blocks": 4,
+        "empty_catches": 1,
+        "html_assets_precached": "16/16",
+        "matched_unit_tests": [
+          "zero-test-pillars.test.mjs"
         ],
         "has_bus": true,
         "has_plinks": false
@@ -814,142 +958,10 @@
       "confidence": "high (direct monorepo scan)"
     },
     {
-      "pillar_id": "hermes",
-      "pillar_name": "Hermes Post",
-      "hosting_type": "monorepo-pillar",
-      "composite_score": 7.92,
-      "scores": {
-        "functional_completeness": 8,
-        "data_integrity": 10,
-        "architectural_quality": 10,
-        "usability_a11y": 8,
-        "visual_stage_quality": 10,
-        "performance_payload": 7.5,
-        "reliability_error_handling": 6.6,
-        "security_privacy": 9,
-        "offline_readiness": 10,
-        "documentation": 10,
-        "testing": 1,
-        "integration_maturity": 5
-      },
-      "evidence": {
-        "file_count": 27,
-        "code_lines": 993,
-        "total_bytes": 209467,
-        "aria_attrs": 8,
-        "try_blocks": 4,
-        "empty_catches": 0,
-        "html_assets_precached": "17/17",
-        "matched_unit_tests": [],
-        "has_bus": true,
-        "has_plinks": false
-      },
-      "confidence": "high (direct monorepo scan)"
-    },
-    {
-      "pillar_id": "mythos",
-      "pillar_name": "Mythos · Creative & Lore Studio",
-      "hosting_type": "monorepo-pillar",
-      "composite_score": 7.84,
-      "scores": {
-        "functional_completeness": 7,
-        "data_integrity": 10,
-        "architectural_quality": 10,
-        "usability_a11y": 8.3,
-        "visual_stage_quality": 10,
-        "performance_payload": 9,
-        "reliability_error_handling": 5.8,
-        "security_privacy": 8,
-        "offline_readiness": 10,
-        "documentation": 10,
-        "testing": 1,
-        "integration_maturity": 5
-      },
-      "evidence": {
-        "file_count": 15,
-        "code_lines": 615,
-        "total_bytes": 88006,
-        "aria_attrs": 9,
-        "try_blocks": 2,
-        "empty_catches": 0,
-        "html_assets_precached": "13/13",
-        "matched_unit_tests": [],
-        "has_bus": true,
-        "has_plinks": false
-      },
-      "confidence": "high (direct monorepo scan)"
-    },
-    {
-      "pillar_id": "games",
-      "pillar_name": "Ludus Arcade",
-      "hosting_type": "monorepo-pillar",
-      "composite_score": 7.83,
-      "scores": {
-        "functional_completeness": 8,
-        "data_integrity": 10,
-        "architectural_quality": 10,
-        "usability_a11y": 6.8,
-        "visual_stage_quality": 10,
-        "performance_payload": 9,
-        "reliability_error_handling": 6.1,
-        "security_privacy": 8,
-        "offline_readiness": 10,
-        "documentation": 10,
-        "testing": 1,
-        "integration_maturity": 5
-      },
-      "evidence": {
-        "file_count": 17,
-        "code_lines": 818,
-        "total_bytes": 113881,
-        "aria_attrs": 3,
-        "try_blocks": 4,
-        "empty_catches": 1,
-        "html_assets_precached": "16/16",
-        "matched_unit_tests": [],
-        "has_bus": true,
-        "has_plinks": false
-      },
-      "confidence": "high (direct monorepo scan)"
-    },
-    {
-      "pillar_id": "polis",
-      "pillar_name": "Polis · Civic & Legal Watch",
-      "hosting_type": "monorepo-pillar",
-      "composite_score": 7.83,
-      "scores": {
-        "functional_completeness": 7,
-        "data_integrity": 10,
-        "architectural_quality": 10,
-        "usability_a11y": 8.3,
-        "visual_stage_quality": 10,
-        "performance_payload": 9,
-        "reliability_error_handling": 5.7,
-        "security_privacy": 8,
-        "offline_readiness": 10,
-        "documentation": 10,
-        "testing": 1,
-        "integration_maturity": 5
-      },
-      "evidence": {
-        "file_count": 14,
-        "code_lines": 638,
-        "total_bytes": 102662,
-        "aria_attrs": 9,
-        "try_blocks": 3,
-        "empty_catches": 1,
-        "html_assets_precached": "12/12",
-        "matched_unit_tests": [],
-        "has_bus": true,
-        "has_plinks": false
-      },
-      "confidence": "high (direct monorepo scan)"
-    },
-    {
       "pillar_id": "selling",
       "pillar_name": "Agora",
       "hosting_type": "monorepo-pillar",
-      "composite_score": 7.61,
+      "composite_score": 7.98,
       "scores": {
         "functional_completeness": 7,
         "data_integrity": 10,
@@ -961,7 +973,7 @@
         "security_privacy": 8,
         "offline_readiness": 10,
         "documentation": 10,
-        "testing": 1,
+        "testing": 5.5,
         "integration_maturity": 5
       },
       "evidence": {
@@ -972,7 +984,44 @@
         "try_blocks": 2,
         "empty_catches": 0,
         "html_assets_precached": "13/13",
-        "matched_unit_tests": [],
+        "matched_unit_tests": [
+          "zero-test-pillars.test.mjs"
+        ],
+        "has_bus": true,
+        "has_plinks": false
+      },
+      "confidence": "high (direct monorepo scan)"
+    },
+    {
+      "pillar_id": "presence",
+      "pillar_name": "Sylade · Presence",
+      "hosting_type": "monorepo-pillar",
+      "composite_score": 7.52,
+      "scores": {
+        "functional_completeness": 5,
+        "data_integrity": 10,
+        "architectural_quality": 9,
+        "usability_a11y": 6.8,
+        "visual_stage_quality": 10,
+        "performance_payload": 9,
+        "reliability_error_handling": 5,
+        "security_privacy": 8,
+        "offline_readiness": 10,
+        "documentation": 7,
+        "testing": 5.5,
+        "integration_maturity": 5
+      },
+      "evidence": {
+        "file_count": 5,
+        "code_lines": 140,
+        "total_bytes": 10386,
+        "aria_attrs": 3,
+        "try_blocks": 0,
+        "empty_catches": 0,
+        "html_assets_precached": "8/8",
+        "matched_unit_tests": [
+          "zero-test-pillars.test.mjs"
+        ],
         "has_bus": true,
         "has_plinks": false
       },
@@ -1017,43 +1066,10 @@
       "confidence": "high (direct monorepo scan)"
     },
     {
-      "pillar_id": "presence",
-      "pillar_name": "Sylade · Presence",
-      "hosting_type": "monorepo-pillar",
-      "composite_score": 7.15,
-      "scores": {
-        "functional_completeness": 5,
-        "data_integrity": 10,
-        "architectural_quality": 9,
-        "usability_a11y": 6.8,
-        "visual_stage_quality": 10,
-        "performance_payload": 9,
-        "reliability_error_handling": 5,
-        "security_privacy": 8,
-        "offline_readiness": 10,
-        "documentation": 7,
-        "testing": 1,
-        "integration_maturity": 5
-      },
-      "evidence": {
-        "file_count": 5,
-        "code_lines": 140,
-        "total_bytes": 10386,
-        "aria_attrs": 3,
-        "try_blocks": 0,
-        "empty_catches": 0,
-        "html_assets_precached": "8/8",
-        "matched_unit_tests": [],
-        "has_bus": true,
-        "has_plinks": false
-      },
-      "confidence": "high (direct monorepo scan)"
-    },
-    {
       "pillar_id": "midas",
       "pillar_name": "Midas Ledger",
       "hosting_type": "standalone-repo",
-      "composite_score": 7.08,
+      "composite_score": 7.21,
       "scores": {
         "functional_completeness": 10,
         "data_integrity": 8.5,
@@ -1065,7 +1081,7 @@
         "security_privacy": 9,
         "offline_readiness": 8,
         "documentation": 7,
-        "testing": 7,
+        "testing": 8.5,
         "integration_maturity": 2
       },
       "evidence": {
@@ -1078,7 +1094,8 @@
         "html_assets_precached": "0/0",
         "matched_unit_tests": [
           "atlas-aegis.test.mjs",
-          "backup.test.mjs"
+          "backup.test.mjs",
+          "shared-infra.test.mjs"
         ],
         "has_bus": false,
         "has_plinks": false
@@ -1089,7 +1106,7 @@
       "pillar_id": "titan",
       "pillar_name": "Titan Reliquary",
       "hosting_type": "standalone-repo",
-      "composite_score": 7,
+      "composite_score": 7.13,
       "scores": {
         "functional_completeness": 10,
         "data_integrity": 8.5,
@@ -1101,7 +1118,7 @@
         "security_privacy": 8,
         "offline_readiness": 8,
         "documentation": 4,
-        "testing": 8.5,
+        "testing": 10,
         "integration_maturity": 2
       },
       "evidence": {
@@ -1115,7 +1132,8 @@
         "matched_unit_tests": [
           "athenaeum.test.mjs",
           "backup.test.mjs",
-          "registry.test.mjs"
+          "registry.test.mjs",
+          "shared-infra.test.mjs"
         ],
         "has_bus": false,
         "has_plinks": false

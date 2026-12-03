@@ -45,7 +45,7 @@ export function runEcosystemIntegrity() {
 
   // 2. Backup regex coverage vs all localStorage keys
   const busSrc = readFileSync(resolve(ROOT, "kit/bus.js"), "utf8");
-  const regexMatch = busSrc.match(/const mine = \(k\) => Boolean\(k && \/(.+?)\/\.test\(k\)\);/);
+  const regexMatch = busSrc.match(/(?:const BACKUP_RE = |const mine = \(k\) => Boolean\(k && )\/(.+?)\/(?:;|\.test\(k\)\);)/);
   const backupRegex = regexMatch ? new RegExp(regexMatch[1]) : /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.)/;
   const jsFiles = [
     ...walk(resolve(ROOT, "deck"), (f) => extname(f) === ".js"),

@@ -59,5 +59,6 @@
       "type": "forge.reviewed",
       "pillar": "forge"
     }
-  ]
+  ],
+  "reads": []
 }

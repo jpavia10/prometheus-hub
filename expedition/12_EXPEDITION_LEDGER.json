@@ -1,7 +1,7 @@
 {
   "schema": "prometheus-expedition-ledger",
   "schema_version": "1.0",
-  "updated_at": "2026-12-02T17:42:00-08:00",
+  "updated_at": "2026-12-02T19:53:00-08:00",
   "base_commit": "55aa960",
   "branch": "expedition/gemini-20261202",
   "completed_packages": [
@@ -48,27 +48,30 @@
         "proofs/unit/expedition-integrity.test.mjs"
       ],
       "test_summary": "135/135 unit tests pass; 11/11 dynamic fetches precached (SHELL 418); 12 core datasets DQ mean 94.3/100."
+    },
+    {
+      "id": "WP3",
+      "name": "Shared Infrastructure \u2014 Backup Checksum/Verify, PSearch, PBridge, PCockpitCore & CI Gates",
+      "completed_at": "2026-12-02T19:53:00-08:00",
+      "test_summary": "All 4 shared modules + CI gates verified."
+    },
+    {
+      "id": "WP4",
+      "name": "Pillar Development \u2014 100% Zero-Test Pillar Closure (6/6) & pillar.json Schema Parity (28/28)",
+      "completed_at": "2026-12-02T19:53:00-08:00",
+      "test_summary": "145/145 unit tests pass; 0 untested local pillars."
+    },
+    {
+      "id": "WP5",
+      "name": "Hub, Hearth, Frontier, Quality Framework & Grand Roadmap (All 14/14 Required Deliverables Complete)",
+      "completed_at": "2026-12-02T19:53:00-08:00",
+      "test_summary": "All 14 required expedition documents completed with measured evidence."
     }
   ],
   "next_packages": [
     {
-      "id": "WP3",
-      "name": "Shared Infrastructure (Universal Cmd+K Search Indexer, Backup Checksum + IDB Manifest, PLinks rollout, CI audit integration)",
-      "status": "queued"
-    },
-    {
-      "id": "WP4",
-      "name": "Pillar Development (Zero-test pillars: selling, hermes, games, polis, mythos, sylade; same-origin Midas/Titan read-only bridge prototype)",
-      "status": "queued"
-    },
-    {
-      "id": "WP5",
-      "name": "Hub & Hearth Deep Expedition (06_HUB_DEEP_ANALYSIS.md, 07_HEARTH_TECHNICAL_ANALYSIS.md, 08_FRONTIER_OPPORTUNITIES.md, canonical provenance schema)",
-      "status": "queued"
-    },
-    {
       "id": "WP6",
-      "name": "Independent Verification & Grand Roadmap (09_QUALITY_FRAMEWORK.md, 10_GRAND_IMPLEMENTATION_ROADMAP.md, Playwright runtime audit, final Claude handoff)",
+      "name": "Independent Runtime Verification \u2014 Headless Chromium Playwright Audit (Desktop + 390x844 Mobile) & Final Claude Handoff Consolidation",
       "status": "queued"
     }
   ],

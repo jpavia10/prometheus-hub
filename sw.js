@@ -20,7 +20,7 @@ var SHELL = [
   "./deck/views/picture.js", "./deck/views/realm.js", "./deck/views/townsound.js", "./deck/core/season.js", "./deck/views/wxchip.js", "./deck/views/menu.js", "./art/worlds/index.json", "./art/worlds/world_home.webp", "./art/worlds/strip.webp", "./art/worlds/strip.json", "./deck/views/parts.js", "./deck/views/orrery.js", "./deck/splash.js", "./deck/views/time.js", "./deck/views/money.js", "./deck/views/system.js",
   "./deck/data/focus.js", "./deck/data/demo.js", "./deck/data/money-words.js", "./deck/data/fixed-dates.json", "./deck/data/issuers.json", "./deck/data/offers.json", "./deck/data/payoff-cases.json",
   "./deck/fonts/outfit-latin-wght-normal.woff2",
-  "./kit/prometheus.css", "./kit/kit.js", "./kit/audio.js", "./kit/homestead-cockpit.js", "./kit/studio-cockpit.js", "./kit/sovereign-cockpit.js", "./kit/journey-craft-cockpit.js", "./kit/civic-wealth-v2.js", "./kit/creative-mind-v2.js", "./kit/world.js", "./kit/bus.js", "./kit/links.js", "./kit/stage.js", "./kit/refs.js",
+  "./kit/prometheus.css", "./kit/kit.js", "./kit/audio.js", "./kit/homestead-cockpit.js", "./kit/studio-cockpit.js", "./kit/sovereign-cockpit.js", "./kit/journey-craft-cockpit.js", "./kit/civic-wealth-v2.js", "./kit/creative-mind-v2.js", "./kit/world.js", "./kit/bus.js", "./kit/links.js", "./kit/cockpit-core.js", "./kit/search-index.js", "./kit/bridge.js", "./kit/stage.js", "./kit/refs.js",
   "./kit/fonts/outfit-latin-300-normal.woff2", "./kit/fonts/outfit-latin-400-normal.woff2", "./kit/fonts/outfit-latin-500-normal.woff2",
   "./icons/favicon-32.png", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"
 ].concat(PILLAR_IDS.reduce(function (acc, id) {

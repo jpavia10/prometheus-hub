@@ -47,6 +47,10 @@ jobs:
         run: python3 tools/history/build.py --check
       - name: Money and contact guard
         run: node tools/guard/money.mjs
+      - name: Service Worker precache completeness (Expedition gate)
+        run: node tools/audit/sw-precache-audit.mjs
+      - name: Ecosystem integrity & backup audit (Expedition gate)
+        run: node tools/audit/ecosystem-integrity.mjs
       - name: Erased history stays erased
         # 2026-11-20 (owner): history was rewritten to remove a street address. A clone made before then still holds
         # the old commits; merging it would bring them back. Rebase such a branch onto the current main instead.

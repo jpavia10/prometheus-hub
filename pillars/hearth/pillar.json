@@ -97,5 +97,6 @@
       "type": "deadline:hearth",
       "pillar": "hearth"
     }
-  ]
+  ],
+  "reads": []
 }

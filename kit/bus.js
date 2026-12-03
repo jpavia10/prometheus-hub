@@ -111,9 +111,22 @@
   };
   migrateEvents();
 
+  const BACKUP_RE = /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/;
+  function checksumKeys(keysObj) {
+    const sorted = Object.keys(keysObj || {}).sort();
+    let h = 0x811c9dc5;
+    for (const k of sorted) {
+      const s = k + "=" + String(keysObj[k]);
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 0x01000193) >>> 0;
+      }
+    }
+    return "fnv1a-" + h.toString(16).padStart(8, "0");
+  }
   function dumpAll() {
     const keys = {};
-    const mine = (k) => Boolean(k && /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/.test(k));
+    const mine = (k) => Boolean(k && BACKUP_RE.test(k));
     const collect = (k) => { if (mine(k)) { const v = get(k); if (v != null) keys[k] = v; } };
     if (LS) { for (let i = 0; i < LS.length; i++) collect(LS.key(i)); } else for (const k of mem.keys()) collect(k);
     let idb = {};
@@ -121,16 +134,30 @@
       const snap = keys["prometheus.argus.idbSnapshot"] || keys["prometheus.argus.idbMeta"];
       if (snap) idb["prometheus-argus/photos"] = JSON.parse(snap);
     } catch (_) {}
-    return { format: "prometheus-device", schema: "prometheus-backup", v: 2, version: 2, exported: new Date().toISOString(), count: Object.keys(keys).length, excludedExternal: ["titan", "midas"], keys, idb };
+    const checksum = checksumKeys(keys);
+    const argusBinaryWarning = Boolean(idb["prometheus-argus/photos"]);
+    return { format: "prometheus-device", schema: "prometheus-backup", v: 2, version: 2, exported: new Date().toISOString(), count: Object.keys(keys).length, checksum, argusBinaryWarning, excludedExternal: ["titan", "midas"], keys, idb };
+  }
+  function verifyBackup(obj) {
+    if (!obj || (obj.schema !== "prometheus-backup" && obj.format !== "prometheus-device") || !obj.keys || typeof obj.keys !== "object") {
+      return { valid: false, reason: "invalid_schema", wouldRestore: 0, wouldSkip: 0, checksumMatch: false, argusBinaryWarning: false };
+    }
+    const entries = Object.entries(obj.keys);
+    let wouldRestore = 0, wouldSkip = 0;
+    for (const [k] of entries) { if (BACKUP_RE.test(k)) wouldRestore++; else wouldSkip++; }
+    const expected = checksumKeys(obj.keys);
+    const checksumMatch = obj.checksum ? obj.checksum === expected : true;
+    const argusBinaryWarning = Boolean((obj.idb && obj.idb["prometheus-argus/photos"]) || obj.keys["prometheus.argus.idbMeta"]);
+    return { valid: checksumMatch, checksumMatch, expectedChecksum: expected, wouldRestore, wouldSkip, argusBinaryWarning };
   }
   function loadAll(obj) {
     if (!obj || (obj.schema !== "prometheus-backup" && obj.format !== "prometheus-device") || !obj.keys) throw new Error("not a prometheus-backup file");
-    const mine = (k) => Boolean(k && /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/.test(k));
+    const mine = (k) => Boolean(k && BACKUP_RE.test(k));
     for (const [k, v] of Object.entries(obj.keys)) if (mine(k)) set(k, v);
     return Object.keys(obj.keys).filter(mine).length;
   }
 
-  const PB = { deadlines, money, meta, events, dumpAll, loadAll, today, addDays, _keys: { DKEY, MKEY, METAKEY, EKEY } };
+  const PB = { deadlines, money, meta, events, dumpAll, loadAll, verifyBackup, today, addDays, _keys: { DKEY, MKEY, METAKEY, EKEY } };
   if (typeof window !== "undefined") window.PB = PB;
   if (typeof globalThis !== "undefined") globalThis.PB = PB;
 })();

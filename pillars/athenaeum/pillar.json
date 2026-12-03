@@ -95,5 +95,6 @@
       "type": "import.merged",
       "pillar": "athenaeum"
     }
-  ]
+  ],
+  "reads": []
 }
