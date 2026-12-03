@@ -1,0 +1,1507 @@
+{
+  "schema": "prometheus-dependency-graph",
+  "schema_version": "1.0",
+  "generated_at": "2026-12-02T17:30:00-08:00",
+  "metrics": {
+    "total_nodes": 45,
+    "measured_edges": 195,
+    "inferred_missing_edges": 4,
+    "most_concentrated_shared_modules": [
+      [
+        "kit/kit.js",
+        28
+      ],
+      [
+        "kit/bus.js",
+        28
+      ],
+      [
+        "kit/prometheus.css",
+        28
+      ],
+      [
+        "kit/stage.js",
+        27
+      ],
+      [
+        "kit/refs.js",
+        21
+      ],
+      [
+        "kit/vendor/three",
+        17
+      ],
+      [
+        "kit/ref.js",
+        11
+      ],
+      [
+        "kit/sovereign-cockpit.js",
+        11
+      ],
+      [
+        "kit/studio-cockpit.js",
+        6
+      ],
+      [
+        "kit/homestead-cockpit.js",
+        5
+      ]
+    ],
+    "data_isolated_active_pillars_count": 20,
+    "data_isolated_active_pillars": [
+      "midas",
+      "garage",
+      "apollo",
+      "money",
+      "selling",
+      "records",
+      "icarus",
+      "hermes",
+      "piano",
+      "odyssey",
+      "privacy",
+      "games",
+      "forge",
+      "kin",
+      "presence",
+      "polis",
+      "continuity",
+      "atlas",
+      "aegis",
+      "quartermaster"
+    ],
+    "circular_dependencies_measured": 0,
+    "single_points_of_failure": [
+      "kit/kit.js (28/28 local pillars)",
+      "kit/bus.js (28/28 local pillars + full-deck backup/restore)",
+      "kit/prometheus.css (28/28 local pillars)",
+      "sw.js (global offline shell for all 28 local pillars)",
+      "pillars.json (master registry driving Hub navigation + validators)"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "hub",
+      "type": "hub",
+      "name": "Prometheus Hub"
+    },
+    {
+      "id": "kairos",
+      "type": "monorepo_pillar",
+      "name": "Kairos Meridian"
+    },
+    {
+      "id": "midas",
+      "type": "external_repo",
+      "name": "Midas Ledger"
+    },
+    {
+      "id": "titan",
+      "type": "external_repo",
+      "name": "Titan Reliquary"
+    },
+    {
+      "id": "hearth",
+      "type": "monorepo_pillar",
+      "name": "Hephaestus Hearth"
+    },
+    {
+      "id": "garage",
+      "type": "monorepo_pillar",
+      "name": "Garage"
+    },
+    {
+      "id": "apollo",
+      "type": "monorepo_pillar",
+      "name": "Apollo Temple"
+    },
+    {
+      "id": "money",
+      "type": "monorepo_pillar",
+      "name": "Money \u00b7 payoff simulator"
+    },
+    {
+      "id": "selling",
+      "type": "monorepo_pillar",
+      "name": "Agora"
+    },
+    {
+      "id": "records",
+      "type": "monorepo_pillar",
+      "name": "Records \u00b7 Paper Killer"
+    },
+    {
+      "id": "icarus",
+      "type": "monorepo_pillar",
+      "name": "Icarus Stake"
+    },
+    {
+      "id": "hermes",
+      "type": "monorepo_pillar",
+      "name": "Hermes Post"
+    },
+    {
+      "id": "piano",
+      "type": "monorepo_pillar",
+      "name": "Bossa Piano Studio"
+    },
+    {
+      "id": "bastion",
+      "type": "monorepo_pillar",
+      "name": "Bastion \u00b7 Mountain Prep"
+    },
+    {
+      "id": "athenaeum",
+      "type": "monorepo_pillar",
+      "name": "Athenaeum \u00b7 Idea Vault"
+    },
+    {
+      "id": "odyssey",
+      "type": "monorepo_pillar",
+      "name": "Odyssey \u00b7 Trips & Away Mode"
+    },
+    {
+      "id": "privacy",
+      "type": "monorepo_pillar",
+      "name": "Privacy \u00b7 CA DROP"
+    },
+    {
+      "id": "argus",
+      "type": "monorepo_pillar",
+      "name": "Argus Album"
+    },
+    {
+      "id": "games",
+      "type": "monorepo_pillar",
+      "name": "Ludus Arcade"
+    },
+    {
+      "id": "forge",
+      "type": "monorepo_pillar",
+      "name": "Forge"
+    },
+    {
+      "id": "foundry",
+      "type": "monorepo_pillar",
+      "name": "Foundry"
+    },
+    {
+      "id": "observatory",
+      "type": "monorepo_pillar",
+      "name": "Observatory"
+    },
+    {
+      "id": "kin",
+      "type": "monorepo_pillar",
+      "name": "Kin"
+    },
+    {
+      "id": "presence",
+      "type": "monorepo_pillar",
+      "name": "Sylade \u00b7 Presence"
+    },
+    {
+      "id": "aether",
+      "type": "monorepo_pillar",
+      "name": "Aether \u00b7 Atmospheric & Field Lab"
+    },
+    {
+      "id": "polis",
+      "type": "monorepo_pillar",
+      "name": "Polis \u00b7 Civic & Legal Watch"
+    },
+    {
+      "id": "mythos",
+      "type": "monorepo_pillar",
+      "name": "Mythos \u00b7 Creative & Lore Studio"
+    },
+    {
+      "id": "continuity",
+      "type": "monorepo_pillar",
+      "name": "Continuity \u00b7 Sovereign Vault"
+    },
+    {
+      "id": "atlas",
+      "type": "monorepo_pillar",
+      "name": "Atlas \u00b7 Work & Pay"
+    },
+    {
+      "id": "aegis",
+      "type": "monorepo_pillar",
+      "name": "Aegis \u00b7 Insurance & Cover"
+    },
+    {
+      "id": "quartermaster",
+      "type": "monorepo_pillar",
+      "name": "Quartermaster \u00b7 Supply & Valley Runs"
+    },
+    {
+      "id": "fleet",
+      "type": "external_repo",
+      "name": "Fleet Command"
+    },
+    {
+      "id": "kit/kit.js",
+      "type": "shared_infra",
+      "name": "kit/kit.js"
+    },
+    {
+      "id": "kit/bus.js",
+      "type": "shared_infra",
+      "name": "kit/bus.js"
+    },
+    {
+      "id": "kit/prometheus.css",
+      "type": "shared_infra",
+      "name": "kit/prometheus.css"
+    },
+    {
+      "id": "kit/stage.js",
+      "type": "shared_infra",
+      "name": "kit/stage.js"
+    },
+    {
+      "id": "kit/refs.js",
+      "type": "shared_infra",
+      "name": "kit/refs.js"
+    },
+    {
+      "id": "kit/ref.js",
+      "type": "shared_infra",
+      "name": "kit/ref.js"
+    },
+    {
+      "id": "kit/links.js",
+      "type": "shared_infra",
+      "name": "kit/links.js"
+    },
+    {
+      "id": "kit/sovereign-cockpit.js",
+      "type": "shared_infra",
+      "name": "kit/sovereign-cockpit.js"
+    },
+    {
+      "id": "kit/studio-cockpit.js",
+      "type": "shared_infra",
+      "name": "kit/studio-cockpit.js"
+    },
+    {
+      "id": "kit/homestead-cockpit.js",
+      "type": "shared_infra",
+      "name": "kit/homestead-cockpit.js"
+    },
+    {
+      "id": "kit/journey-craft-cockpit.js",
+      "type": "shared_infra",
+      "name": "kit/journey-craft-cockpit.js"
+    },
+    {
+      "id": "kit/vendor/three",
+      "type": "shared_infra",
+      "name": "kit/vendor/three"
+    },
+    {
+      "id": "sw.js",
+      "type": "shared_infra",
+      "name": "sw.js"
+    }
+  ],
+  "edges": [
+    {
+      "from": "kairos",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/kairos/"
+    },
+    {
+      "from": "kairos",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/kairos/"
+    },
+    {
+      "from": "kairos",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/kairos/"
+    },
+    {
+      "from": "kairos",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/kairos/"
+    },
+    {
+      "from": "kairos",
+      "to": "kit/studio-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/kairos/"
+    },
+    {
+      "from": "hearth",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/hearth/"
+    },
+    {
+      "from": "hearth",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/hearth/"
+    },
+    {
+      "from": "hearth",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/hearth/"
+    },
+    {
+      "from": "hearth",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/hearth/"
+    },
+    {
+      "from": "hearth",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/hearth/"
+    },
+    {
+      "from": "hearth",
+      "to": "kit/ref.js",
+      "kind": "measured_import",
+      "evidence": "pillars/hearth/"
+    },
+    {
+      "from": "hearth",
+      "to": "kit/links.js",
+      "kind": "measured_import",
+      "evidence": "pillars/hearth/"
+    },
+    {
+      "from": "hearth",
+      "to": "kit/homestead-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/hearth/"
+    },
+    {
+      "from": "hearth",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/hearth/"
+    },
+    {
+      "from": "hearth",
+      "to": "sw.js",
+      "kind": "measured_import",
+      "evidence": "pillars/hearth/"
+    },
+    {
+      "from": "garage",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/garage/"
+    },
+    {
+      "from": "garage",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/garage/"
+    },
+    {
+      "from": "garage",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/garage/"
+    },
+    {
+      "from": "garage",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/garage/"
+    },
+    {
+      "from": "garage",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/garage/"
+    },
+    {
+      "from": "garage",
+      "to": "kit/ref.js",
+      "kind": "measured_import",
+      "evidence": "pillars/garage/"
+    },
+    {
+      "from": "garage",
+      "to": "kit/homestead-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/garage/"
+    },
+    {
+      "from": "garage",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/garage/"
+    },
+    {
+      "from": "apollo",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/apollo/"
+    },
+    {
+      "from": "apollo",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/apollo/"
+    },
+    {
+      "from": "apollo",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/apollo/"
+    },
+    {
+      "from": "apollo",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/apollo/"
+    },
+    {
+      "from": "apollo",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/apollo/"
+    },
+    {
+      "from": "apollo",
+      "to": "kit/studio-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/apollo/"
+    },
+    {
+      "from": "money",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/money/"
+    },
+    {
+      "from": "money",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/money/"
+    },
+    {
+      "from": "money",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/money/"
+    },
+    {
+      "from": "money",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/money/"
+    },
+    {
+      "from": "money",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/money/"
+    },
+    {
+      "from": "money",
+      "to": "kit/sovereign-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/money/"
+    },
+    {
+      "from": "selling",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/selling/"
+    },
+    {
+      "from": "selling",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/selling/"
+    },
+    {
+      "from": "selling",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/selling/"
+    },
+    {
+      "from": "selling",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/selling/"
+    },
+    {
+      "from": "selling",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/selling/"
+    },
+    {
+      "from": "selling",
+      "to": "kit/sovereign-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/selling/"
+    },
+    {
+      "from": "records",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/records/"
+    },
+    {
+      "from": "records",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/records/"
+    },
+    {
+      "from": "records",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/records/"
+    },
+    {
+      "from": "records",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/records/"
+    },
+    {
+      "from": "records",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/records/"
+    },
+    {
+      "from": "records",
+      "to": "kit/ref.js",
+      "kind": "measured_import",
+      "evidence": "pillars/records/"
+    },
+    {
+      "from": "records",
+      "to": "kit/sovereign-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/records/"
+    },
+    {
+      "from": "records",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/records/"
+    },
+    {
+      "from": "icarus",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/icarus/"
+    },
+    {
+      "from": "icarus",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/icarus/"
+    },
+    {
+      "from": "icarus",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/icarus/"
+    },
+    {
+      "from": "icarus",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/icarus/"
+    },
+    {
+      "from": "icarus",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/icarus/"
+    },
+    {
+      "from": "icarus",
+      "to": "kit/sovereign-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/icarus/"
+    },
+    {
+      "from": "hermes",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/hermes/"
+    },
+    {
+      "from": "hermes",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/hermes/"
+    },
+    {
+      "from": "hermes",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/hermes/"
+    },
+    {
+      "from": "hermes",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/hermes/"
+    },
+    {
+      "from": "hermes",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/hermes/"
+    },
+    {
+      "from": "hermes",
+      "to": "kit/sovereign-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/hermes/"
+    },
+    {
+      "from": "piano",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/piano/"
+    },
+    {
+      "from": "piano",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/piano/"
+    },
+    {
+      "from": "piano",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/piano/"
+    },
+    {
+      "from": "piano",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/piano/"
+    },
+    {
+      "from": "piano",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/piano/"
+    },
+    {
+      "from": "piano",
+      "to": "kit/ref.js",
+      "kind": "measured_import",
+      "evidence": "pillars/piano/"
+    },
+    {
+      "from": "piano",
+      "to": "kit/studio-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/piano/"
+    },
+    {
+      "from": "piano",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/piano/"
+    },
+    {
+      "from": "bastion",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/bastion/"
+    },
+    {
+      "from": "bastion",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/bastion/"
+    },
+    {
+      "from": "bastion",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/bastion/"
+    },
+    {
+      "from": "bastion",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/bastion/"
+    },
+    {
+      "from": "bastion",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/bastion/"
+    },
+    {
+      "from": "bastion",
+      "to": "kit/ref.js",
+      "kind": "measured_import",
+      "evidence": "pillars/bastion/"
+    },
+    {
+      "from": "bastion",
+      "to": "kit/homestead-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/bastion/"
+    },
+    {
+      "from": "bastion",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/bastion/"
+    },
+    {
+      "from": "athenaeum",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/athenaeum/"
+    },
+    {
+      "from": "athenaeum",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/athenaeum/"
+    },
+    {
+      "from": "athenaeum",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/athenaeum/"
+    },
+    {
+      "from": "athenaeum",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/athenaeum/"
+    },
+    {
+      "from": "odyssey",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/odyssey/"
+    },
+    {
+      "from": "odyssey",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/odyssey/"
+    },
+    {
+      "from": "odyssey",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/odyssey/"
+    },
+    {
+      "from": "odyssey",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/odyssey/"
+    },
+    {
+      "from": "odyssey",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/odyssey/"
+    },
+    {
+      "from": "odyssey",
+      "to": "kit/ref.js",
+      "kind": "measured_import",
+      "evidence": "pillars/odyssey/"
+    },
+    {
+      "from": "odyssey",
+      "to": "kit/journey-craft-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/odyssey/"
+    },
+    {
+      "from": "odyssey",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/odyssey/"
+    },
+    {
+      "from": "privacy",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/privacy/"
+    },
+    {
+      "from": "privacy",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/privacy/"
+    },
+    {
+      "from": "privacy",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/privacy/"
+    },
+    {
+      "from": "privacy",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/privacy/"
+    },
+    {
+      "from": "privacy",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/privacy/"
+    },
+    {
+      "from": "privacy",
+      "to": "kit/ref.js",
+      "kind": "measured_import",
+      "evidence": "pillars/privacy/"
+    },
+    {
+      "from": "privacy",
+      "to": "kit/sovereign-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/privacy/"
+    },
+    {
+      "from": "privacy",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/privacy/"
+    },
+    {
+      "from": "argus",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/argus/"
+    },
+    {
+      "from": "argus",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/argus/"
+    },
+    {
+      "from": "argus",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/argus/"
+    },
+    {
+      "from": "argus",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/argus/"
+    },
+    {
+      "from": "argus",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/argus/"
+    },
+    {
+      "from": "argus",
+      "to": "kit/sovereign-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/argus/"
+    },
+    {
+      "from": "games",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/games/"
+    },
+    {
+      "from": "games",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/games/"
+    },
+    {
+      "from": "games",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/games/"
+    },
+    {
+      "from": "games",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/games/"
+    },
+    {
+      "from": "games",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/games/"
+    },
+    {
+      "from": "games",
+      "to": "kit/ref.js",
+      "kind": "measured_import",
+      "evidence": "pillars/games/"
+    },
+    {
+      "from": "games",
+      "to": "kit/studio-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/games/"
+    },
+    {
+      "from": "games",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/games/"
+    },
+    {
+      "from": "forge",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/forge/"
+    },
+    {
+      "from": "forge",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/forge/"
+    },
+    {
+      "from": "forge",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/forge/"
+    },
+    {
+      "from": "forge",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/forge/"
+    },
+    {
+      "from": "forge",
+      "to": "kit/journey-craft-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/forge/"
+    },
+    {
+      "from": "foundry",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/foundry/"
+    },
+    {
+      "from": "foundry",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/foundry/"
+    },
+    {
+      "from": "foundry",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/foundry/"
+    },
+    {
+      "from": "foundry",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/foundry/"
+    },
+    {
+      "from": "foundry",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/foundry/"
+    },
+    {
+      "from": "foundry",
+      "to": "kit/links.js",
+      "kind": "measured_import",
+      "evidence": "pillars/foundry/"
+    },
+    {
+      "from": "foundry",
+      "to": "kit/journey-craft-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/foundry/"
+    },
+    {
+      "from": "foundry",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/foundry/"
+    },
+    {
+      "from": "observatory",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/observatory/"
+    },
+    {
+      "from": "observatory",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/observatory/"
+    },
+    {
+      "from": "observatory",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/observatory/"
+    },
+    {
+      "from": "observatory",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/observatory/"
+    },
+    {
+      "from": "observatory",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/observatory/"
+    },
+    {
+      "from": "observatory",
+      "to": "kit/studio-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/observatory/"
+    },
+    {
+      "from": "observatory",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/observatory/"
+    },
+    {
+      "from": "kin",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/kin/"
+    },
+    {
+      "from": "kin",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/kin/"
+    },
+    {
+      "from": "kin",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/kin/"
+    },
+    {
+      "from": "kin",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/kin/"
+    },
+    {
+      "from": "kin",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/kin/"
+    },
+    {
+      "from": "kin",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/kin/"
+    },
+    {
+      "from": "presence",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/sylade/"
+    },
+    {
+      "from": "presence",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/sylade/"
+    },
+    {
+      "from": "presence",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/sylade/"
+    },
+    {
+      "from": "presence",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/sylade/"
+    },
+    {
+      "from": "presence",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/sylade/"
+    },
+    {
+      "from": "aether",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/aether/"
+    },
+    {
+      "from": "aether",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/aether/"
+    },
+    {
+      "from": "aether",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/aether/"
+    },
+    {
+      "from": "aether",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/aether/"
+    },
+    {
+      "from": "aether",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/aether/"
+    },
+    {
+      "from": "aether",
+      "to": "kit/ref.js",
+      "kind": "measured_import",
+      "evidence": "pillars/aether/"
+    },
+    {
+      "from": "aether",
+      "to": "kit/homestead-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/aether/"
+    },
+    {
+      "from": "aether",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/aether/"
+    },
+    {
+      "from": "polis",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/polis/"
+    },
+    {
+      "from": "polis",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/polis/"
+    },
+    {
+      "from": "polis",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/polis/"
+    },
+    {
+      "from": "polis",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/polis/"
+    },
+    {
+      "from": "polis",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/polis/"
+    },
+    {
+      "from": "polis",
+      "to": "kit/sovereign-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/polis/"
+    },
+    {
+      "from": "polis",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/polis/"
+    },
+    {
+      "from": "mythos",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/mythos/"
+    },
+    {
+      "from": "mythos",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/mythos/"
+    },
+    {
+      "from": "mythos",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/mythos/"
+    },
+    {
+      "from": "mythos",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/mythos/"
+    },
+    {
+      "from": "mythos",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/mythos/"
+    },
+    {
+      "from": "mythos",
+      "to": "kit/studio-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/mythos/"
+    },
+    {
+      "from": "continuity",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/continuity/"
+    },
+    {
+      "from": "continuity",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/continuity/"
+    },
+    {
+      "from": "continuity",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/continuity/"
+    },
+    {
+      "from": "continuity",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/continuity/"
+    },
+    {
+      "from": "continuity",
+      "to": "kit/refs.js",
+      "kind": "measured_import",
+      "evidence": "pillars/continuity/"
+    },
+    {
+      "from": "continuity",
+      "to": "kit/ref.js",
+      "kind": "measured_import",
+      "evidence": "pillars/continuity/"
+    },
+    {
+      "from": "continuity",
+      "to": "kit/sovereign-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/continuity/"
+    },
+    {
+      "from": "continuity",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/continuity/"
+    },
+    {
+      "from": "atlas",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/atlas/"
+    },
+    {
+      "from": "atlas",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/atlas/"
+    },
+    {
+      "from": "atlas",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/atlas/"
+    },
+    {
+      "from": "atlas",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/atlas/"
+    },
+    {
+      "from": "atlas",
+      "to": "kit/sovereign-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/atlas/"
+    },
+    {
+      "from": "atlas",
+      "to": "kit/vendor/three",
+      "kind": "measured_import",
+      "evidence": "pillars/atlas/"
+    },
+    {
+      "from": "aegis",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/aegis/"
+    },
+    {
+      "from": "aegis",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/aegis/"
+    },
+    {
+      "from": "aegis",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/aegis/"
+    },
+    {
+      "from": "aegis",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/aegis/"
+    },
+    {
+      "from": "aegis",
+      "to": "kit/sovereign-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/aegis/"
+    },
+    {
+      "from": "quartermaster",
+      "to": "kit/kit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/quartermaster/"
+    },
+    {
+      "from": "quartermaster",
+      "to": "kit/bus.js",
+      "kind": "measured_import",
+      "evidence": "pillars/quartermaster/"
+    },
+    {
+      "from": "quartermaster",
+      "to": "kit/prometheus.css",
+      "kind": "measured_import",
+      "evidence": "pillars/quartermaster/"
+    },
+    {
+      "from": "quartermaster",
+      "to": "kit/stage.js",
+      "kind": "measured_import",
+      "evidence": "pillars/quartermaster/"
+    },
+    {
+      "from": "quartermaster",
+      "to": "kit/ref.js",
+      "kind": "measured_import",
+      "evidence": "pillars/quartermaster/"
+    },
+    {
+      "from": "quartermaster",
+      "to": "kit/homestead-cockpit.js",
+      "kind": "measured_import",
+      "evidence": "pillars/quartermaster/"
+    },
+    {
+      "from": "hub",
+      "to": "kairos",
+      "kind": "measured_shared_storage",
+      "detail": "prometheus.kairos.events"
+    },
+    {
+      "from": "argus",
+      "to": "hearth",
+      "kind": "measured_shared_storage",
+      "detail": "prometheus.argus.idbMeta"
+    },
+    {
+      "from": "foundry",
+      "to": "athenaeum",
+      "kind": "measured_shared_storage",
+      "detail": "prometheus.athenaeum.ideas"
+    },
+    {
+      "from": "mythos",
+      "to": "athenaeum",
+      "kind": "measured_shared_storage",
+      "detail": "prometheus.athenaeum.ideas"
+    },
+    {
+      "from": "observatory",
+      "to": "athenaeum",
+      "kind": "measured_shared_storage",
+      "detail": "prometheus.athenaeum.ideas"
+    },
+    {
+      "from": "aether",
+      "to": "bastion",
+      "kind": "measured_shared_storage",
+      "detail": "prometheus.shared.wx"
+    },
+    {
+      "from": "hub",
+      "to": "titan",
+      "kind": "measured_static_bridge",
+      "detail": "deck/data/titan-bridge.json"
+    },
+    {
+      "from": "hearth",
+      "to": "records",
+      "kind": "inferred_missing_integration",
+      "detail": "permits/warranties/receipts"
+    },
+    {
+      "from": "hearth",
+      "to": "midas",
+      "kind": "inferred_missing_integration",
+      "detail": "capex vs market/replacement value"
+    },
+    {
+      "from": "hearth",
+      "to": "aegis",
+      "kind": "inferred_missing_integration",
+      "detail": "wildfire/homeowners insurance & inspection risks"
+    },
+    {
+      "from": "titan",
+      "to": "midas",
+      "kind": "inferred_missing_integration",
+      "detail": "collection bullion/numismatic net-worth feed"
+    }
+  ],
+  "mermaid": "graph TD\n  HUB[\"Prometheus Hub (deck/)\"] --> KIT[\"kit/kit.js + bus.js + prometheus.css (28/28)\"]\n  HUB -.->|shared LS: kairos.events| KAIROS[\"Kairos\"]\n  HUB -.->|static bridge JSON| TITAN[\"Titan Reliquary (ext repo)\"]\n  HUB -.->|link only (same origin!)| MIDAS[\"Midas Ledger (ext repo)\"]\n  SOV[\"sovereign-cockpit.js (11)\"] --> KIT\n  STU[\"studio-cockpit.js (6)\"] --> KIT\n  HOM[\"homestead-cockpit.js (5)\"] --> KIT\n  JRN[\"journey-craft-cockpit.js (3)\"] --> KIT\n  ARGUS[\"Argus\"] -.->|prometheus.argus.idbMeta| HEARTH[\"Hearth\"]\n  AETHER[\"Aether\"] -.->|prometheus.shared.wx| BASTION[\"Bastion\"]\n  FOUNDRY[\"Foundry\"] -.->|athenaeum.ideas| ATHENAEUM[\"Athenaeum\"]\n  MYTHOS[\"Mythos\"] -.->|athenaeum.ideas| ATHENAEUM\n  OBS[\"Observatory\"] -.->|athenaeum.ideas| ATHENAEUM\n  HEARTH -->|PLinks (only 2/28!)| LINKS[\"kit/links.js\"]\n  FOUNDRY -->|PLinks (only 2/28!)| LINKS"
+}

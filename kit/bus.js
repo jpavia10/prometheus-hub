@@ -113,7 +113,7 @@
 
   function dumpAll() {
     const keys = {};
-    const mine = (k) => Boolean(k && /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.)/.test(k));
+    const mine = (k) => Boolean(k && /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/.test(k));
     const collect = (k) => { if (mine(k)) { const v = get(k); if (v != null) keys[k] = v; } };
     if (LS) { for (let i = 0; i < LS.length; i++) collect(LS.key(i)); } else for (const k of mem.keys()) collect(k);
     let idb = {};
@@ -125,7 +125,7 @@
   }
   function loadAll(obj) {
     if (!obj || (obj.schema !== "prometheus-backup" && obj.format !== "prometheus-device") || !obj.keys) throw new Error("not a prometheus-backup file");
-    const mine = (k) => Boolean(k && /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.)/.test(k));
+    const mine = (k) => Boolean(k && /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/.test(k));
     for (const [k, v] of Object.entries(obj.keys)) if (mine(k)) set(k, v);
     return Object.keys(obj.keys).filter(mine).length;
   }

@@ -1,0 +1,338 @@
+{
+  "schema": "prometheus-integration-opportunities",
+  "schema_version": "1.0",
+  "generated_at": "2026-12-02T17:30:00-08:00",
+  "count": 26,
+  "ranking_methodology": "Composite priority score (0-10) weighting practical user value, data availability today, low-risk static feasibility, and architectural reuse.",
+  "opportunities": [
+    {
+      "id": "INT-01",
+      "pillars": [
+        "hearth",
+        "records"
+      ],
+      "title": "Hearth <-> Records: Permits, Warranties & Inspection Evidence Links",
+      "priority_score": 9.6,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "PLinks already loaded in Hearth; link permits.js & house-config.json systems to Records retention rows."
+    },
+    {
+      "id": "INT-06",
+      "pillars": [
+        "hub",
+        "all"
+      ],
+      "title": "Hub Universal Command Palette (Cmd+K) + Cross-Pillar Local Index",
+      "priority_score": 9.5,
+      "difficulty": "medium",
+      "data_availability": "high",
+      "rationale": "Index pillars.json, PB.deadlines, PB.events, PLinks, and pillar manifests client-side for sub-20ms cross-ecosystem jump & record search."
+    },
+    {
+      "id": "INT-02",
+      "pillars": [
+        "hearth",
+        "midas"
+      ],
+      "title": "Hearth <-> Midas: Same-Origin CapEx & Replacement-Value Read-Only Bridge",
+      "priority_score": 9.4,
+      "difficulty": "medium",
+      "data_availability": "high",
+      "rationale": "Both hosted on https://jpavia10.github.io; expose read-only summary key separating purchase price, capex, and replacement cost without duplicating ledger rows."
+    },
+    {
+      "id": "INT-26",
+      "pillars": [
+        "hub",
+        "kit"
+      ],
+      "title": "Unified Backup Integrity & Cross-Origin Export Packager (JSON + IDB Manifest)",
+      "priority_score": 9.4,
+      "difficulty": "medium",
+      "data_availability": "high",
+      "rationale": "Extend PB.dumpAll() with schema checksum, backup-age warning, and optional Argus IDB binary zip export so full disaster recovery is provable."
+    },
+    {
+      "id": "INT-03",
+      "pillars": [
+        "hearth",
+        "aegis"
+      ],
+      "title": "Hearth <-> Aegis: Home/Wildfire Insurance Coverage & Inspection Risk Sync",
+      "priority_score": 9.3,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Connect Hearth inspection findings (e.g. attic exhaust duct 5.1.2, deck Rev 7) and WUI defensible-space metrics to Aegis policy limits."
+    },
+    {
+      "id": "INT-04",
+      "pillars": [
+        "hearth",
+        "kairos"
+      ],
+      "title": "Hearth <-> Kairos: Automated Component Maintenance & Warranty Expiry Deadlines",
+      "priority_score": 9.2,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Publish Hearth system service-life dates (HVAC, water heater, deck reseal) to PB.deadlines for Hub/Kairos alerts."
+    },
+    {
+      "id": "INT-05",
+      "pillars": [
+        "titan",
+        "midas"
+      ],
+      "title": "Titan <-> Midas: Live Same-Origin Precious-Metals & Collection Net-Worth Feed",
+      "priority_score": 9.1,
+      "difficulty": "medium",
+      "data_availability": "high",
+      "rationale": "Upgrade static deck/data/titan-bridge.json into a live same-origin localStorage/BroadcastChannel summary from Titan to Midas & Hub."
+    },
+    {
+      "id": "INT-07",
+      "pillars": [
+        "argus",
+        "hearth",
+        "garage",
+        "kin",
+        "records"
+      ],
+      "title": "Argus Universal Photo Evidence Picker (Shared IDB Thumbnail Bridge)",
+      "priority_score": 9.0,
+      "difficulty": "medium",
+      "data_availability": "high",
+      "rationale": "Hearth already reads prometheus.argus.idbMeta; generalize into a shared kit/media-picker.js so Garage, Kin, and Records attach verified Argus photos."
+    },
+    {
+      "id": "INT-11",
+      "pillars": [
+        "bastion",
+        "aether",
+        "hearth"
+      ],
+      "title": "Bastion + Aether + Hearth: Mountain Freeze/Wildfire/Snow-Load Tactical Alerting",
+      "priority_score": 9.0,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Aether & Bastion already share prometheus.shared.wx; wire Hearth snow-rule.js (Frazier Park snow load) + freeze alerts into Bastion."
+    },
+    {
+      "id": "INT-12",
+      "pillars": [
+        "continuity",
+        "records",
+        "aegis",
+        "midas"
+      ],
+      "title": "Continuity Emergency Binder Auto-Completeness Audit",
+      "priority_score": 8.9,
+      "difficulty": "medium",
+      "data_availability": "high",
+      "rationale": "Continuity binder-seed.js reads presence/freshness of Records wills/titles, Aegis policies, and Midas account list to score estate readiness."
+    },
+    {
+      "id": "INT-14",
+      "pillars": [
+        "money",
+        "kairos"
+      ],
+      "title": "Money <-> Kairos: 0% Promo Cliff & Bill Due-Date Countdown Bus",
+      "priority_score": 8.9,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Emit money/engine.js 45-day promo cliff warnings directly onto PB.deadlines + Hub daily briefing."
+    },
+    {
+      "id": "INT-08",
+      "pillars": [
+        "garage",
+        "kairos"
+      ],
+      "title": "Garage <-> Kairos: Vehicle Service Intervals, Smog & Registration Deadlines",
+      "priority_score": 8.8,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Push garage/schedule.js & fees.js due dates directly to PB.deadlines."
+    },
+    {
+      "id": "INT-16",
+      "pillars": [
+        "kin",
+        "kairos"
+      ],
+      "title": "Kin <-> Kairos: School Calendars & Family Milestone Auto-Feed",
+      "priority_score": 8.7,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Publish kin/school-calendars.js breaks/events onto PB.deadlines so Kairos and Hub show unified family schedule."
+    },
+    {
+      "id": "INT-09",
+      "pillars": [
+        "garage",
+        "aegis"
+      ],
+      "title": "Garage <-> Aegis: Auto/Moto Policy, Deductible & Recall Cross-Check",
+      "priority_score": 8.6,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Link garage/recalls.js & MT-07/vehicle records to Aegis auto/moto coverage via PLinks."
+    },
+    {
+      "id": "INT-10",
+      "pillars": [
+        "garage",
+        "records"
+      ],
+      "title": "Garage <-> Records: Titles, Smog Certificates & Service Receipts",
+      "priority_score": 8.5,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Attach permanent vehicle titles and maintenance invoices in Records to Garage VIN profiles."
+    },
+    {
+      "id": "INT-20",
+      "pillars": [
+        "atlas",
+        "kairos",
+        "money"
+      ],
+      "title": "Atlas <-> Kairos <-> Money: PTO Cap Forecast & Paycheck/Tax Withholding Sync",
+      "priority_score": 8.5,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Push Atlas PTO-cap warning dates to Kairos and net-pay projections to Money payoff simulator."
+    },
+    {
+      "id": "INT-15",
+      "pillars": [
+        "hermes",
+        "privacy",
+        "records"
+      ],
+      "title": "Hermes <-> Privacy <-> Records: Verified Biller Allowlist & Spoof-Domain Defense",
+      "priority_score": 8.4,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Share hermes/billers.js verified sender registry with Privacy breach/broker workflows and Records tax-sender verification."
+    },
+    {
+      "id": "INT-22",
+      "pillars": [
+        "foundry",
+        "mythos",
+        "athenaeum",
+        "observatory"
+      ],
+      "title": "Creative Mind Graph: Unified PLinks Across Foundry, Mythos, Athenaeum & Observatory",
+      "priority_score": 8.4,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Foundry/Mythos/Observatory already share prometheus.athenaeum.ideas; wire PLinks so DORADO lore, mechanics, and research notes cross-reference cleanly."
+    },
+    {
+      "id": "INT-13",
+      "pillars": [
+        "selling",
+        "money",
+        "records"
+      ],
+      "title": "Selling <-> Money <-> Records: Net-Proceeds Pipeline & Tax-Basis Tracker",
+      "priority_score": 8.3,
+      "difficulty": "low",
+      "data_availability": "medium",
+      "rationale": "Feed selling/calc.js net proceeds into Money payoff-case acceleration and Records 1099-K/tax-forms-2026.js."
+    },
+    {
+      "id": "INT-19",
+      "pillars": [
+        "quartermaster",
+        "bastion",
+        "hearth"
+      ],
+      "title": "Quartermaster <-> Bastion <-> Hearth: Mountain Supply Stockpile & Generator Fuel Readiness",
+      "priority_score": 8.3,
+      "difficulty": "low",
+      "data_availability": "medium",
+      "rationale": "Link Quartermaster emergency inventory burn rates to Bastion 72h/14d outage scenarios and Hearth snow-in periods."
+    },
+    {
+      "id": "INT-17",
+      "pillars": [
+        "kin",
+        "athenaeum"
+      ],
+      "title": "Kin <-> Athenaeum: Ancestor Timelines Overlaid on World History",
+      "priority_score": 8.2,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Both already share kit/history.js & world-history.js; expose bidirectional deep-link anchors between ancestor life spans and historical events."
+    },
+    {
+      "id": "INT-24",
+      "pillars": [
+        "icarus",
+        "money",
+        "records"
+      ],
+      "title": "Icarus <-> Money <-> Records: Trading Discipline Guardrails & Wash-Sale/Tax Export",
+      "priority_score": 8.2,
+      "difficulty": "medium",
+      "data_availability": "medium",
+      "rationale": "Surface Icarus rule-break alerts on Hub and export realized P&L summaries for Records tax-forms-2026.js."
+    },
+    {
+      "id": "INT-18",
+      "pillars": [
+        "odyssey",
+        "kairos",
+        "aegis"
+      ],
+      "title": "Odyssey <-> Kairos <-> Aegis: Passport Buffer, Trip Deadlines & Travel Coverage",
+      "priority_score": 8.1,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Emit passport-expiry buffer checks and trip bookings from Odyssey to PB.deadlines and verify travel/medical coverage in Aegis."
+    },
+    {
+      "id": "INT-23",
+      "pillars": [
+        "polis",
+        "kairos",
+        "hearth"
+      ],
+      "title": "Polis <-> Kairos <-> Hearth: Kern County Election Dates, Board Meetings & Permit Rules",
+      "priority_score": 8.0,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Sync polis/kern-rules.js & election deadlines to Kairos and link Kern County building/zoning rules into Hearth permits.js."
+    },
+    {
+      "id": "INT-21",
+      "pillars": [
+        "apollo",
+        "kairos",
+        "quartermaster"
+      ],
+      "title": "Apollo <-> Kairos <-> Quartermaster: Training Blocks & Nutrition Pantry Planning",
+      "priority_score": 7.8,
+      "difficulty": "medium",
+      "data_availability": "medium",
+      "rationale": "Sync Apollo training/nutrition targets with Kairos weekly blocks and Quartermaster staple lists."
+    },
+    {
+      "id": "INT-25",
+      "pillars": [
+        "piano",
+        "kairos",
+        "foundry"
+      ],
+      "title": "Piano <-> Kairos: Practice Streak & Repertoire Cadence on Hub",
+      "priority_score": 7.5,
+      "difficulty": "low",
+      "data_availability": "high",
+      "rationale": "Publish lightweight PB.events practice logs from piano/bossa-ladder.js to Hub activity history."
+    }
+  ]
+}
