@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { auditSwPrecache } from "../../tools/audit/sw-precache-audit.mjs";
 import { runEcosystemIntegrity } from "../../tools/audit/ecosystem-integrity.mjs";
+import { runDataQualityAudit } from "../../tools/audit/data-quality-audit.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -48,9 +49,10 @@ test("PB.dumpAll() and PB.loadAll() preserve kin.* user-data keys across backup/
   assert.equal(localStorage.getItem("kin.lineage.view"), "tree");
 });
 
-test("sw.js SHELL precaches 100% of local code/manifest assets loaded by index.html and pillars/*/index.html", () => {
+test("sw.js SHELL precaches 100% of static HTML assets AND dynamic same-origin fetch() targets", () => {
   const res = auditSwPrecache();
-  assert.equal(res.brokenHtmlRefs.length, 0, `Broken HTML refs: ${JSON.stringify(res.brokenHtmlRefs)}`);
+  assert.ok(res.dynamicFetchCount >= 10, `Expected >=10 dynamic fetches scanned, got ${res.dynamicFetchCount}`);
+  assert.equal(res.brokenHtmlRefs.length, 0, `Broken HTML/fetch refs: ${JSON.stringify(res.brokenHtmlRefs)}`);
   assert.equal(res.missingOnDisk.length, 0, `Missing on disk: ${JSON.stringify(res.missingOnDisk)}`);
   assert.equal(res.missingFromSw.length, 0, `Missing from sw.js SHELL: ${res.missingFromSw.map((x) => x.asset).join(", ")}`);
 });
@@ -67,4 +69,13 @@ test("Ecosystem integrity scanner reports zero unbacked storage keys and zero in
   const res = runEcosystemIntegrity();
   assert.equal(res.backupAudit.unbackedKeys.length, 0, `Unbacked keys: ${JSON.stringify(res.backupAudit.unbackedKeys)}`);
   assert.equal(res.jsonValidation.errorCount, 0, `JSON errors: ${JSON.stringify(res.jsonValidation.errors)}`);
+});
+
+test("Data-Quality auditor evaluates core datasets cleanly with zero duplicate IDs", () => {
+  const dq = runDataQualityAudit("2026-12-02");
+  assert.ok(dq.datasetCount >= 10);
+  assert.ok(dq.meanDatasetDqScore >= 90, `Mean DQ score too low: ${dq.meanDatasetDqScore}`);
+  for (const d of dq.datasets) {
+    assert.equal(d.dupes, 0, `Duplicate IDs in ${d.file}`);
+  }
 });

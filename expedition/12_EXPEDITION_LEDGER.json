@@ -1,7 +1,7 @@
 {
   "schema": "prometheus-expedition-ledger",
   "schema_version": "1.0",
-  "updated_at": "2026-12-02T17:32:00-08:00",
+  "updated_at": "2026-12-02T17:42:00-08:00",
   "base_commit": "55aa960",
   "branch": "expedition/gemini-20261202",
   "completed_packages": [
@@ -29,14 +29,28 @@
         "sw.js"
       ],
       "test_summary": "134/134 unit tests pass; REGISTRY_OK; GUARD_OK; SW missing assets 114->0; unbacked keys 4->0."
+    },
+    {
+      "id": "WP2",
+      "name": "Data Intelligence Deep Dive \u2014 Architecture Audit, Data Quality Report, Dynamic Fetch SW Sync & DQ Auditor",
+      "completed_at": "2026-12-02T17:42:00-08:00",
+      "deliverables_created": [
+        "expedition/02_ARCHITECTURE_AUDIT.md",
+        "expedition/04_DATA_QUALITY_REPORT.md",
+        "expedition/04_DATA_QUALITY_METRICS.json",
+        "expedition/04_DQ_AUDIT_OUTPUT.json",
+        "expedition/scripts/deep_data_intelligence.py",
+        "tools/audit/data-quality-audit.mjs"
+      ],
+      "files_modified": [
+        "tools/audit/sw-precache-audit.mjs",
+        "sw.js",
+        "proofs/unit/expedition-integrity.test.mjs"
+      ],
+      "test_summary": "135/135 unit tests pass; 11/11 dynamic fetches precached (SHELL 418); 12 core datasets DQ mean 94.3/100."
     }
   ],
   "next_packages": [
-    {
-      "id": "WP2",
-      "name": "Data Intelligence Deep Dive (02_ARCHITECTURE_AUDIT.md, 04_DATA_QUALITY_REPORT.md, deep dataset validation across all 28 pillars + 4 external repos)",
-      "status": "queued"
-    },
     {
       "id": "WP3",
       "name": "Shared Infrastructure (Universal Cmd+K Search Indexer, Backup Checksum + IDB Manifest, PLinks rollout, CI audit integration)",

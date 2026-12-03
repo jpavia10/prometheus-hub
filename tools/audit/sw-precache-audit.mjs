@@ -1,19 +1,32 @@
 #!/usr/bin/env node
 /**
- * Prometheus Service Worker Precache Completeness Auditor
+ * Prometheus Service Worker Precache Completeness Auditor (v2 — Static HTML + Dynamic fetch())
  * Verifies that every local code/manifest asset referenced by index.html and pillars/star/index.html
- * is included in sw.js SHELL (eliminating silent offline breakage), and that every SHELL entry exists on disk.
+ * AND every static-string same-origin fetch() target in deck/, kit/, and pillars/ JS files
+ * is included in sw.js SHELL, and that every SHELL entry exists on disk.
  * Usage:
  *   node tools/audit/sw-precache-audit.mjs          # audit only (exit 1 if missing)
  *   node tools/audit/sw-precache-audit.mjs --json   # JSON output
  *   node tools/audit/sw-precache-audit.mjs --fix    # append missing entries to sw.js SHELL
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from "node:fs";
-import { resolve, relative, dirname } from "node:path";
+import { resolve, relative, dirname, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const MEDIA_RE = /\.(webp|png|jpe?g|gif|svg|woff2?|mp3|m4a|webm|glb|ico)$/i;
+
+function walkJs(dir, acc = []) {
+  if (!existsSync(dir)) return acc;
+  for (const name of readdirSync(dir)) {
+    if (name === ".git" || name === "node_modules" || name === "vendor" || name === "expedition") continue;
+    const full = resolve(dir, name);
+    const st = statSync(full);
+    if (st.isDirectory()) walkJs(full, acc);
+    else if (extname(full) === ".js") acc.push(full);
+  }
+  return acc;
+}
 
 export function parseSwShell(swPath = resolve(ROOT, "sw.js")) {
   const txt = readFileSync(swPath, "utf8");
@@ -45,6 +58,23 @@ export function auditSwPrecache() {
 
   const missingFromSw = new Map();
   const brokenHtmlRefs = [];
+
+  function checkRef(abs, owner, rawRef) {
+    if (!abs.startsWith(ROOT)) return;
+    const rel = "./" + relative(ROOT, abs).replace(/\\/g, "/");
+    if (!existsSync(abs)) {
+      brokenHtmlRefs.push({ owner, ref: rawRef, resolved: rel });
+      return;
+    }
+    if (!statSync(abs).isFile()) return;
+    if (MEDIA_RE.test(rel)) return;
+    if (!shell.has(rel)) {
+      if (!missingFromSw.has(rel)) missingFromSw.set(rel, []);
+      missingFromSw.get(rel).push(owner);
+    }
+  }
+
+  // 1. Static HTML <script>/<link> scan
   for (const htmlFile of htmlFiles) {
     const html = readFileSync(htmlFile, "utf8");
     const baseDir = dirname(htmlFile);
@@ -52,19 +82,27 @@ export function auditSwPrecache() {
     for (const m of html.matchAll(/(?:src|href)=["']([^"'#?]+)["']/g)) {
       const ref = m[1];
       if (/^(https?:|mailto:|data:|javascript:|blob:)/i.test(ref)) continue;
-      const abs = resolve(baseDir, ref);
-      if (!abs.startsWith(ROOT)) continue;
-      const rel = "./" + relative(ROOT, abs).replace(/\\/g, "/");
-      if (!existsSync(abs)) {
-        brokenHtmlRefs.push({ owner, ref, resolved: rel });
-        continue;
-      }
-      if (!statSync(abs).isFile()) continue;
-      if (MEDIA_RE.test(rel)) continue; // handled by MEDIA cache
-      if (!shell.has(rel)) {
-        if (!missingFromSw.has(rel)) missingFromSw.set(rel, []);
-        missingFromSw.get(rel).push(owner);
-      }
+      checkRef(resolve(baseDir, ref), owner, ref);
+    }
+  }
+
+  // 2. Dynamic fetch("...") scan in deck/, kit/, pillars/ JS files
+  const jsFiles = [
+    ...walkJs(resolve(ROOT, "deck")),
+    ...walkJs(resolve(ROOT, "kit")),
+    ...walkJs(resolve(ROOT, "pillars")),
+  ];
+  let dynamicFetchCount = 0;
+  for (const jf of jsFiles) {
+    const txt = readFileSync(jf, "utf8");
+    const relJs = relative(ROOT, jf).replace(/\\/g, "/");
+    const parts = relJs.split("/");
+    const pageDir = parts[0] === "pillars" ? resolve(ROOT, "pillars", parts[1]) : ROOT;
+    for (const m of txt.matchAll(/fetch\s*\(\s*["']([^"'${}]+)["']/g)) {
+      const rawRef = m[1].split("?")[0];
+      if (/^(https?:|data:|blob:)/i.test(rawRef)) continue;
+      dynamicFetchCount++;
+      checkRef(resolve(pageDir, rawRef), `${relJs} (fetch)`, rawRef);
     }
   }
 
@@ -78,6 +116,7 @@ export function auditSwPrecache() {
   return {
     shellCount: shell.size,
     htmlScanned: htmlFiles.length,
+    dynamicFetchCount,
     missingFromSw: [...missingFromSw.entries()]
       .sort((a, b) => a[0].localeCompare(b[0]))
       .map(([asset, referencedBy]) => ({ asset, referencedBy })),
@@ -97,7 +136,7 @@ function applyFix(res) {
   }
   const patched = res.raw.replace(
     marker,
-    `]).concat([\n  /* Auto-synced by tools/audit/sw-precache-audit.mjs (Expedition WP1) */\n${additions}\n]);\n\nself.addEventListener("install"`
+    `]).concat([\n  /* Auto-synced by tools/audit/sw-precache-audit.mjs */\n${additions}\n]);\n\nself.addEventListener("install"`
   );
   writeFileSync(swPath, patched, "utf8");
   return true;
@@ -109,15 +148,14 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (args.has("--fix")) {
     const changed = applyFix(res);
     const after = auditSwPrecache();
-    console.log(JSON.stringify({ fixed: changed, beforeMissing: res.missingFromSw.length, afterMissing: after.missingFromSw.length, shellCount: after.shellCount }, null, 2));
+    console.log(JSON.stringify({ fixed: changed, beforeMissing: res.missingFromSw.length, afterMissing: after.missingFromSw.length, shellCount: after.shellCount, dynamicFetchCount: after.dynamicFetchCount }, null, 2));
     process.exit(after.missingFromSw.length === 0 && after.missingOnDisk.length === 0 ? 0 : 1);
   }
   if (args.has("--json")) {
-    console.log(JSON.stringify({ shellCount: res.shellCount, htmlScanned: res.htmlScanned, missingFromSwCount: res.missingFromSw.length, missingFromSw: res.missingFromSw, missingOnDisk: res.missingOnDisk, brokenHtmlRefs: res.brokenHtmlRefs }, null, 2));
+    console.log(JSON.stringify({ shellCount: res.shellCount, htmlScanned: res.htmlScanned, dynamicFetchCount: res.dynamicFetchCount, missingFromSwCount: res.missingFromSw.length, missingFromSw: res.missingFromSw, missingOnDisk: res.missingOnDisk, brokenHtmlRefs: res.brokenHtmlRefs }, null, 2));
   } else {
-    console.log(`SW_PRECACHE_AUDIT shell=${res.shellCount} html=${res.htmlScanned} missingFromSw=${res.missingFromSw.length} missingOnDisk=${res.missingOnDisk.length} brokenRefs=${res.brokenHtmlRefs.length}`);
+    console.log(`SW_PRECACHE_AUDIT shell=${res.shellCount} html=${res.htmlScanned} dynFetch=${res.dynamicFetchCount} missingFromSw=${res.missingFromSw.length} missingOnDisk=${res.missingOnDisk.length} brokenRefs=${res.brokenHtmlRefs.length}`);
     for (const m of res.missingFromSw.slice(0, 20)) console.log(`  MISSING_IN_SW: ${m.asset} (used by ${m.referencedBy.join(", ")})`);
-    if (res.missingFromSw.length > 20) console.log(`  ... and ${res.missingFromSw.length - 20} more`);
   }
   process.exit(res.missingFromSw.length === 0 && res.missingOnDisk.length === 0 && res.brokenHtmlRefs.length === 0 ? 0 : 1);
 }

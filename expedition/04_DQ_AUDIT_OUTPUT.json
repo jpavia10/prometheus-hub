@@ -1,0 +1,137 @@
+{
+  "checkedAt": "2026-12-03T01:39:51.511Z",
+  "today": "2026-12-02",
+  "datasetCount": 12,
+  "meanDatasetDqScore": 96.9,
+  "datasets": [
+    {
+      "file": "pillars.json",
+      "rows": 32,
+      "metaDate": "2026-11-13",
+      "overdue": 0,
+      "dupes": 0,
+      "dqScore": 94,
+      "findings": [
+        "Metadata updated=2026-11-13 (19d old)"
+      ]
+    },
+    {
+      "file": "data/deadlines.json",
+      "rows": 71,
+      "metaDate": "2026-12-02",
+      "overdue": 2,
+      "dupes": 0,
+      "dqScore": 96,
+      "findings": [
+        "Past-due rows (<2026-12-02): 2"
+      ]
+    },
+    {
+      "file": "data/board.json",
+      "rows": 32,
+      "metaDate": "2026-12-02",
+      "overdue": 0,
+      "dupes": 0,
+      "dqScore": 100,
+      "findings": []
+    },
+    {
+      "file": "deck/data/fixed-dates.json",
+      "rows": 58,
+      "metaDate": null,
+      "overdue": 0,
+      "dupes": 0,
+      "dqScore": 100,
+      "findings": []
+    },
+    {
+      "file": "deck/data/issuers.json",
+      "rows": 25,
+      "metaDate": null,
+      "overdue": 0,
+      "dupes": 0,
+      "dqScore": 100,
+      "findings": []
+    },
+    {
+      "file": "deck/data/offers.json",
+      "rows": 22,
+      "metaDate": "2026-11-10",
+      "overdue": 0,
+      "dupes": 0,
+      "dqScore": 91,
+      "findings": [
+        "Metadata as_of=2026-11-10 (22d old)"
+      ]
+    },
+    {
+      "file": "deck/data/payoff-cases.json",
+      "rows": 12,
+      "metaDate": null,
+      "overdue": 0,
+      "dupes": 0,
+      "dqScore": 100,
+      "findings": []
+    },
+    {
+      "file": "deck/data/titan-bridge.json",
+      "rows": 3,
+      "metaDate": "2026-11-29",
+      "overdue": 0,
+      "dupes": 0,
+      "dqScore": 100,
+      "findings": []
+    },
+    {
+      "file": "pillars/hearth/data/house-config.json",
+      "rows": 19,
+      "metaDate": null,
+      "overdue": 0,
+      "dupes": 0,
+      "dqScore": 100,
+      "findings": []
+    },
+    {
+      "file": "pillars/bastion/data/readiness.json",
+      "rows": 5,
+      "metaDate": "2026-11-10",
+      "overdue": 0,
+      "dupes": 0,
+      "dqScore": 91,
+      "findings": [
+        "Metadata asOf=2026-11-10 (22d old)"
+      ]
+    },
+    {
+      "file": "pillars/selling/data/fees-nov2026.json",
+      "rows": 0,
+      "metaDate": "2026-11-10",
+      "overdue": 0,
+      "dupes": 0,
+      "dqScore": 91,
+      "findings": [
+        "Metadata asOf=2026-11-10 (22d old)"
+      ]
+    },
+    {
+      "file": "pillars/athenaeum/data/cause-event-consequence.json",
+      "rows": 0,
+      "metaDate": null,
+      "overdue": 0,
+      "dupes": 0,
+      "dqScore": 100,
+      "findings": []
+    }
+  ],
+  "pillarJsonMissingReads": [
+    "athenaeum",
+    "forge",
+    "games",
+    "hearth"
+  ],
+  "errorHandling": {
+    "totalTryBlocks": 305,
+    "totalSilentCatches": 148,
+    "silentCatchRatioPct": 48.5
+  }
+}

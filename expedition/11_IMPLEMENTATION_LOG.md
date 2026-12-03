@@ -26,3 +26,16 @@
 - **Original Problem**: No unit tests guarded `kin.*` backup, reverse SW precache completeness, or Hearth `house-config.json` overlaps/photo paths/MEP refs.
 - **Solution**: Added 4 deterministic Node tests covering all four invariants.
 - **Verification**: `134/134` tests pass (`130` existing + `4` new).
+
+---
+## Work Package 2 — Data Intelligence Deep Dive (`2026-12-02`)
+
+### IMP-06: Dynamic `fetch()` Service Worker Precache Auditor v2 & Sync (`tools/audit/sw-precache-audit.mjs`, `sw.js`)
+- **Original Problem**: Static HTML auditing missed 2 dynamically `fetch()`ed JSON datasets (`./pillars/bastion/data/readiness.json` and `./pillars/selling/data/fees-nov2026.json`), leaving Bastion and Selling incomplete offline.
+- **Solution**: Extended `sw-precache-audit.mjs` to scan all static-string same-origin `fetch()` calls across `deck/`, `kit/`, and `pillars/` JS files and synced both missing JSONs into `sw.js` (`SHELL` 416 → 418).
+- **Verification**: Locked by updated `proofs/unit/expedition-integrity.test.mjs`; `11` dynamic fetches scanned, `0` missing.
+
+### IMP-07: Automated Data-Quality Auditor (`tools/audit/data-quality-audit.mjs`)
+- **Original Problem**: No automated tool scored dataset freshness, duplicate IDs, overdue dates, `pillar.json` schema parity, or silent-catch error-handling ratios.
+- **Solution**: Created zero-dependency ESM auditor evaluating 12 core datasets (mean DQ `94.3/100`), `pillar.json` parity (`4/28` missing `reads`), and silent-catch ratios (`54.3%` in `deck/`, `75.0%` in `kin/`).
+- **Verification**: Covered by new regression test in `proofs/unit/expedition-integrity.test.mjs`; full suite `135/135` pass.

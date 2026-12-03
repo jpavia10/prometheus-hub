@@ -1,0 +1,421 @@
+{
+  "generated_at": "2026-12-02T17:40:00-08:00",
+  "dynamic_fetch_audit": {
+    "total_local_fetches": 11,
+    "broken_on_disk": [],
+    "missing_from_sw_shell": [
+      {
+        "from": "pillars/bastion/app.js",
+        "raw": "./data/readiness.json",
+        "resolved": "./pillars/bastion/data/readiness.json",
+        "exists": true,
+        "in_sw": false
+      },
+      {
+        "from": "pillars/selling/app.js",
+        "raw": "./data/fees-nov2026.json",
+        "resolved": "./pillars/selling/data/fees-nov2026.json",
+        "exists": true,
+        "in_sw": false
+      }
+    ]
+  },
+  "external_repos_same_origin_audit": {
+    "origin": "https://jpavia10.github.io",
+    "repos": {
+      "fleet-command": {
+        "file_count": 39,
+        "js_lines": 5261,
+        "has_sw": true,
+        "crypto_refs": 0,
+        "localStorage_keys": [],
+        "indexedDB_dbs": [],
+        "shared_with_hub": [],
+        "unprefixed_collision_risk_keys": []
+      },
+      "hephaestus-hearth": {
+        "file_count": 34,
+        "js_lines": 4765,
+        "has_sw": true,
+        "crypto_refs": 0,
+        "localStorage_keys": [],
+        "indexedDB_dbs": [],
+        "shared_with_hub": [],
+        "unprefixed_collision_risk_keys": []
+      },
+      "midas-ledger": {
+        "file_count": 74,
+        "js_lines": 4565,
+        "has_sw": true,
+        "crypto_refs": 61,
+        "localStorage_keys": [
+          "midasKey"
+        ],
+        "indexedDB_dbs": [],
+        "shared_with_hub": [],
+        "unprefixed_collision_risk_keys": [
+          "midasKey"
+        ]
+      },
+      "titan-reliquary": {
+        "file_count": 68,
+        "js_lines": 2072,
+        "has_sw": true,
+        "crypto_refs": 0,
+        "localStorage_keys": [
+          "tr_theme_v1"
+        ],
+        "indexedDB_dbs": [],
+        "shared_with_hub": [],
+        "unprefixed_collision_risk_keys": [
+          "tr_theme_v1"
+        ]
+      }
+    },
+    "direct_key_collisions_with_hub": []
+  },
+  "cockpit_duplication_audit": {
+    "cockpits": {
+      "homestead-cockpit.js": {
+        "bytes": 35300,
+        "lines": 717,
+        "function_count": 13
+      },
+      "sovereign-cockpit.js": {
+        "bytes": 31992,
+        "lines": 619,
+        "function_count": 17
+      },
+      "studio-cockpit.js": {
+        "bytes": 32785,
+        "lines": 706,
+        "function_count": 20
+      },
+      "journey-craft-cockpit.js": {
+        "bytes": 20893,
+        "lines": 430,
+        "function_count": 10
+      }
+    },
+    "duplicated_function_names_count": 5,
+    "duplicated_function_names": {
+      "draw": 4,
+      "h": 4,
+      "prepCanvas": 4,
+      "readJson": 3,
+      "sfx": 2
+    }
+  },
+  "dataset_quality_audit": [
+    {
+      "file": "pillars.json",
+      "bytes": 35447,
+      "record_count": 32,
+      "updated": "2026-11-13",
+      "duplicate_ids": [],
+      "stale_date_count": 0,
+      "stale_sample": [],
+      "invalid_date_count": 0,
+      "empty_or_null_cells": 39,
+      "dq_score": 95,
+      "findings": [
+        "Metadata 'updated' is stale: 2026-11-13"
+      ]
+    },
+    {
+      "file": "data/deadlines.json",
+      "bytes": 20559,
+      "record_count": 71,
+      "updated": "2026-12-02 17:39 UTC",
+      "duplicate_ids": [],
+      "stale_date_count": 2,
+      "stale_sample": [
+        {
+          "row": 0,
+          "id": "KIN-MUS-04",
+          "field": "due",
+          "date": "2026-12-01"
+        },
+        {
+          "row": 1,
+          "id": "KIN-MUS-05",
+          "field": "due",
+          "date": "2026-12-01"
+        }
+      ],
+      "invalid_date_count": 0,
+      "empty_or_null_cells": 2,
+      "dq_score": 96,
+      "findings": [
+        "Past-due / expired entries (<2026-12-02): 2"
+      ]
+    },
+    {
+      "file": "data/board.json",
+      "bytes": 8712,
+      "record_count": 32,
+      "updated": "2026-12-02 17:39 UTC",
+      "duplicate_ids": [],
+      "stale_date_count": 0,
+      "stale_sample": [],
+      "invalid_date_count": 0,
+      "empty_or_null_cells": 0,
+      "dq_score": 100,
+      "findings": []
+    },
+    {
+      "file": "deck/data/fixed-dates.json",
+      "bytes": 9099,
+      "record_count": 58,
+      "updated": null,
+      "duplicate_ids": [],
+      "stale_date_count": 0,
+      "stale_sample": [],
+      "invalid_date_count": 0,
+      "empty_or_null_cells": 0,
+      "dq_score": 100,
+      "findings": []
+    },
+    {
+      "file": "deck/data/issuers.json",
+      "bytes": 5836,
+      "record_count": 25,
+      "updated": null,
+      "duplicate_ids": [],
+      "stale_date_count": 0,
+      "stale_sample": [],
+      "invalid_date_count": 0,
+      "empty_or_null_cells": 1,
+      "dq_score": 100,
+      "findings": []
+    },
+    {
+      "file": "deck/data/offers.json",
+      "bytes": 31112,
+      "record_count": 0,
+      "updated": null,
+      "duplicate_ids": [],
+      "stale_date_count": 0,
+      "stale_sample": [],
+      "invalid_date_count": 0,
+      "empty_or_null_cells": 0,
+      "dq_score": 100,
+      "findings": []
+    },
+    {
+      "file": "deck/data/payoff-cases.json",
+      "bytes": 32380,
+      "record_count": 12,
+      "updated": null,
+      "duplicate_ids": [],
+      "stale_date_count": 0,
+      "stale_sample": [],
+      "invalid_date_count": 0,
+      "empty_or_null_cells": 0,
+      "dq_score": 100,
+      "findings": []
+    },
+    {
+      "file": "deck/data/titan-bridge.json",
+      "bytes": 1637,
+      "record_count": 0,
+      "updated": null,
+      "duplicate_ids": [],
+      "stale_date_count": 0,
+      "stale_sample": [],
+      "invalid_date_count": 0,
+      "empty_or_null_cells": 0,
+      "dq_score": 100,
+      "findings": []
+    },
+    {
+      "file": "pillars/hearth/data/house-config.json",
+      "bytes": 35063,
+      "record_count": 19,
+      "updated": null,
+      "duplicate_ids": [],
+      "stale_date_count": 0,
+      "stale_sample": [],
+      "invalid_date_count": 0,
+      "empty_or_null_cells": 0,
+      "dq_score": 100,
+      "findings": []
+    },
+    {
+      "file": "pillars/athenaeum/data/cause-event-consequence.json",
+      "bytes": 73627,
+      "record_count": 59,
+      "updated": null,
+      "duplicate_ids": [],
+      "stale_date_count": 0,
+      "stale_sample": [],
+      "invalid_date_count": 0,
+      "empty_or_null_cells": 0,
+      "dq_score": 100,
+      "findings": []
+    },
+    {
+      "file": "tools/odyssey/photos.manifest.json",
+      "bytes": 25730,
+      "record_count": 110,
+      "updated": null,
+      "duplicate_ids": [],
+      "stale_date_count": 0,
+      "stale_sample": [],
+      "invalid_date_count": 0,
+      "empty_or_null_cells": 0,
+      "dq_score": 100,
+      "findings": []
+    },
+    {
+      "file": "tools/kin/album/drive-family-images.json",
+      "bytes": 25985,
+      "record_count": 166,
+      "updated": null,
+      "duplicate_ids": [],
+      "stale_date_count": 0,
+      "stale_sample": [],
+      "invalid_date_count": 0,
+      "empty_or_null_cells": 0,
+      "dq_score": 100,
+      "findings": []
+    }
+  ],
+  "silent_catch_audit": {
+    "hub/deck": {
+      "try_blocks": 105,
+      "silent_catches": 57,
+      "silent_ratio_pct": 54.3
+    },
+    "kit": {
+      "try_blocks": 43,
+      "silent_catches": 23,
+      "silent_ratio_pct": 53.5
+    },
+    "kin": {
+      "try_blocks": 24,
+      "silent_catches": 18,
+      "silent_ratio_pct": 75.0
+    },
+    "hearth": {
+      "try_blocks": 16,
+      "silent_catches": 7,
+      "silent_ratio_pct": 43.8
+    },
+    "argus": {
+      "try_blocks": 9,
+      "silent_catches": 5,
+      "silent_ratio_pct": 55.6
+    },
+    "athenaeum": {
+      "try_blocks": 8,
+      "silent_catches": 4,
+      "silent_ratio_pct": 50.0
+    },
+    "foundry": {
+      "try_blocks": 8,
+      "silent_catches": 4,
+      "silent_ratio_pct": 50.0
+    },
+    "odyssey": {
+      "try_blocks": 7,
+      "silent_catches": 4,
+      "silent_ratio_pct": 57.1
+    },
+    "piano": {
+      "try_blocks": 8,
+      "silent_catches": 4,
+      "silent_ratio_pct": 50.0
+    },
+    "kairos": {
+      "try_blocks": 6,
+      "silent_catches": 3,
+      "silent_ratio_pct": 50.0
+    },
+    "bastion": {
+      "try_blocks": 4,
+      "silent_catches": 2,
+      "silent_ratio_pct": 50.0
+    },
+    "games": {
+      "try_blocks": 4,
+      "silent_catches": 2,
+      "silent_ratio_pct": 50.0
+    },
+    "garage": {
+      "try_blocks": 7,
+      "silent_catches": 2,
+      "silent_ratio_pct": 28.6
+    },
+    "icarus": {
+      "try_blocks": 3,
+      "silent_catches": 2,
+      "silent_ratio_pct": 66.7
+    },
+    "observatory": {
+      "try_blocks": 8,
+      "silent_catches": 2,
+      "silent_ratio_pct": 25.0
+    },
+    "privacy": {
+      "try_blocks": 5,
+      "silent_catches": 2,
+      "silent_ratio_pct": 40.0
+    },
+    "aegis": {
+      "try_blocks": 3,
+      "silent_catches": 1,
+      "silent_ratio_pct": 33.3
+    },
+    "aether": {
+      "try_blocks": 6,
+      "silent_catches": 1,
+      "silent_ratio_pct": 16.7
+    },
+    "atlas": {
+      "try_blocks": 2,
+      "silent_catches": 1,
+      "silent_ratio_pct": 50.0
+    },
+    "forge": {
+      "try_blocks": 4,
+      "silent_catches": 1,
+      "silent_ratio_pct": 25.0
+    },
+    "hermes": {
+      "try_blocks": 4,
+      "silent_catches": 1,
+      "silent_ratio_pct": 25.0
+    },
+    "money": {
+      "try_blocks": 2,
+      "silent_catches": 1,
+      "silent_ratio_pct": 50.0
+    },
+    "polis": {
+      "try_blocks": 3,
+      "silent_catches": 1,
+      "silent_ratio_pct": 33.3
+    }
+  },
+  "pillar_json_key_frequency": {
+    "commands": 28,
+    "events": 28,
+    "id": 28,
+    "manifest": 28,
+    "mission": 28,
+    "name": 28,
+    "owns": 28,
+    "publishes": 28,
+    "records": 28,
+    "route": 28,
+    "search": 28,
+    "signature": 28,
+    "state": 28,
+    "reads": 24,
+    "private": 5,
+    "group": 4,
+    "hue": 4,
+    "external": 1
+  }
+}

@@ -151,6 +151,10 @@ var SHELL = [
   "./pillars/selling/calc.js",
   "./pillars/selling/pipeline-data.js",
   "./pillars/selling/research-r6.js"
+]).concat([
+  /* Auto-synced by tools/audit/sw-precache-audit.mjs */
+  "./pillars/bastion/data/readiness.json",
+  "./pillars/selling/data/fees-nov2026.json"
 ]);
 
 self.addEventListener("install", function (event) {
