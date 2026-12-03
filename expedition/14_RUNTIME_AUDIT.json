@@ -1,0 +1,744 @@
+{
+  "generated_at": "2026-12-03T11:40:00-08:00",
+  "chromium_version": "Chromium 156.0.8078.73 built on Debian GNU/Linux 12 (bookworm)",
+  "pages_audited": 29,
+  "summary": {
+    "desktop_uncaught_exceptions": 0,
+    "mobile_uncaught_exceptions": 0,
+    "same_origin_http_errors_count": 0,
+    "desktop_horizontal_overflow_pages": [],
+    "mobile_horizontal_overflow_pages": [],
+    "broken_images_pages": [],
+    "service_worker": {
+      "supported": false
+    },
+    "offline_reload_tests": [
+      {
+        "id": "hub",
+        "rendered_offline": false,
+        "title": "localhost",
+        "body_len": 75,
+        "exceptions": []
+      },
+      {
+        "id": "hearth",
+        "rendered_offline": false,
+        "title": "localhost",
+        "body_len": 75,
+        "exceptions": []
+      },
+      {
+        "id": "bastion",
+        "rendered_offline": false,
+        "title": "localhost",
+        "body_len": 75,
+        "exceptions": []
+      },
+      {
+        "id": "selling",
+        "rendered_offline": false,
+        "title": "localhost",
+        "body_len": 75,
+        "exceptions": []
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "hub",
+      "url": "http://127.0.0.1:8399/",
+      "desktop": {
+        "load_ms": 976,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 977,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "aegis",
+      "url": "http://127.0.0.1:8399/pillars/aegis/",
+      "desktop": {
+        "load_ms": 655,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 648,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "aether",
+      "url": "http://127.0.0.1:8399/pillars/aether/",
+      "desktop": {
+        "load_ms": 666,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 659,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "apollo",
+      "url": "http://127.0.0.1:8399/pillars/apollo/",
+      "desktop": {
+        "load_ms": 661,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 657,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "argus",
+      "url": "http://127.0.0.1:8399/pillars/argus/",
+      "desktop": {
+        "load_ms": 667,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 661,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "athenaeum",
+      "url": "http://127.0.0.1:8399/pillars/athenaeum/",
+      "desktop": {
+        "load_ms": 973,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 971,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "atlas",
+      "url": "http://127.0.0.1:8399/pillars/atlas/",
+      "desktop": {
+        "load_ms": 656,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 666,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "bastion",
+      "url": "http://127.0.0.1:8399/pillars/bastion/",
+      "desktop": {
+        "load_ms": 650,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 653,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "continuity",
+      "url": "http://127.0.0.1:8399/pillars/continuity/",
+      "desktop": {
+        "load_ms": 675,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 666,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "forge",
+      "url": "http://127.0.0.1:8399/pillars/forge/",
+      "desktop": {
+        "load_ms": 656,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 664,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "foundry",
+      "url": "http://127.0.0.1:8399/pillars/foundry/",
+      "desktop": {
+        "load_ms": 655,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 664,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "games",
+      "url": "http://127.0.0.1:8399/pillars/games/",
+      "desktop": {
+        "load_ms": 658,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 667,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "garage",
+      "url": "http://127.0.0.1:8399/pillars/garage/",
+      "desktop": {
+        "load_ms": 652,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 668,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "hearth",
+      "url": "http://127.0.0.1:8399/pillars/hearth/",
+      "desktop": {
+        "load_ms": 968,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 962,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "hermes",
+      "url": "http://127.0.0.1:8399/pillars/hermes/",
+      "desktop": {
+        "load_ms": 660,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 668,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "icarus",
+      "url": "http://127.0.0.1:8399/pillars/icarus/",
+      "desktop": {
+        "load_ms": 669,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 653,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "kairos",
+      "url": "http://127.0.0.1:8399/pillars/kairos/",
+      "desktop": {
+        "load_ms": 665,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 660,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "kin",
+      "url": "http://127.0.0.1:8399/pillars/kin/",
+      "desktop": {
+        "load_ms": 955,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 957,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "money",
+      "url": "http://127.0.0.1:8399/pillars/money/",
+      "desktop": {
+        "load_ms": 653,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 657,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "mythos",
+      "url": "http://127.0.0.1:8399/pillars/mythos/",
+      "desktop": {
+        "load_ms": 657,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 658,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "observatory",
+      "url": "http://127.0.0.1:8399/pillars/observatory/",
+      "desktop": {
+        "load_ms": 655,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 673,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "odyssey",
+      "url": "http://127.0.0.1:8399/pillars/odyssey/",
+      "desktop": {
+        "load_ms": 657,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 659,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "piano",
+      "url": "http://127.0.0.1:8399/pillars/piano/",
+      "desktop": {
+        "load_ms": 660,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 660,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "polis",
+      "url": "http://127.0.0.1:8399/pillars/polis/",
+      "desktop": {
+        "load_ms": 662,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 659,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "privacy",
+      "url": "http://127.0.0.1:8399/pillars/privacy/",
+      "desktop": {
+        "load_ms": 659,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 655,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "quartermaster",
+      "url": "http://127.0.0.1:8399/pillars/quartermaster/",
+      "desktop": {
+        "load_ms": 660,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 660,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "records",
+      "url": "http://127.0.0.1:8399/pillars/records/",
+      "desktop": {
+        "load_ms": 664,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 656,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "selling",
+      "url": "http://127.0.0.1:8399/pillars/selling/",
+      "desktop": {
+        "load_ms": 664,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 663,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    },
+    {
+      "id": "sylade",
+      "url": "http://127.0.0.1:8399/pillars/sylade/",
+      "desktop": {
+        "load_ms": 669,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      },
+      "mobile": {
+        "load_ms": 664,
+        "exceptions": [],
+        "console_errors": [],
+        "same_origin_http_errors": [],
+        "overflow_px": 0,
+        "has_title": true,
+        "has_h1": true,
+        "broken_imgs": []
+      }
+    }
+  ]
+}

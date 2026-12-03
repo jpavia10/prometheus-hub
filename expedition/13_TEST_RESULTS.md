@@ -25,3 +25,11 @@ Branch: `expedition/gemini-20261202` (branched from `55aa960`)
 | `pillar.json` Schema Parity (`reads`) | 24/28 | **28/28** | PASS |
 | SW Precache `SHELL` | 418 entries | **421 entries** (includes 3 new `kit/` modules, 0 missing) | PASS |
 | Quality Framework Mean | 8.16 / 10 | **8.25 / 10** across 31 active destinations | PASS |
+
+### Work Package 6 — Live Chromium 156 Runtime Verification (`2026-12-03`)
+| Check | Scope | Result | Status |
+|---|---|---|---|
+| Chromium 156 CDP Desktop (`1440×900`) | 29/29 local pages | 0 exceptions, 0 console errors, 0 HTTP 4xx/5xx, 0 overflow, 0 broken imgs | PASS |
+| Chromium 156 CDP Mobile (`390×844`) | 29/29 local pages | 0 exceptions, 0 console errors, 0 HTTP 4xx/5xx, 0 overflow, 0 broken imgs | PASS |
+| Expedition JS/MJS Syntax (`node --check`) | All 11 added/modified JS/MJS files | 0 syntax errors | PASS |
+| Live SW Offline Reload (HTTP container) | `localhost` / `127.0.0.1` | `navigator.serviceWorker` unavailable on plain HTTP in container (verify on HTTPS post-merge) | NOTED |
