@@ -439,17 +439,42 @@ export function clearQuarantine(storage) {
   try { if (s) s.removeItem("prometheus.health.quarantine"); } catch (_) {}
 }
 
-/** Loads the verified Titan Reliquary collection intelligence bridge (local snapshot + optional live refresh). */
+/** Loads Titan Reliquary collection intelligence: prefers live same-origin bridge, falls back to static snapshot. */
 export async function loadTitanBridge(storage) {
   const s = ls(storage);
+  const liveEnv = readJson(s, "prometheus.bridge.titan", null);
   const cached = readJson(s, "prometheus.titan.bridgeCache", null);
+  let base = cached;
   try {
     const r = await fetch("./deck/data/titan-bridge.json", { cache: "no-cache" });
     if (r.ok) {
-      const localData = await r.json();
-      try { if (s) s.setItem("prometheus.titan.bridgeCache", JSON.stringify(localData)); } catch (_) {}
-      return localData;
+      base = await r.json();
+      try { if (s) s.setItem("prometheus.titan.bridgeCache", JSON.stringify(base)); } catch (_) {}
     }
   } catch (_) {}
-  return cached;
+  if (liveEnv && liveEnv.schema === "prometheus-bridge" && liveEnv.source === "titan" && liveEnv.summary) {
+    return {
+      ...(base || {}),
+      live: true,
+      liveUpdatedAt: liveEnv.updatedAt || null,
+      metrics: { ...((base && base.metrics) || {}), ...(liveEnv.summary.metrics || {}) },
+      valuation: { ...((base && base.valuation) || {}), ...(liveEnv.summary.valuation || {}) },
+      spot: liveEnv.summary.spot || (base && base.spot) || null,
+    };
+  }
+  return base;
+}
+
+/** Reads Midas Ledger opt-in unlocked summary (native prometheus.midas.summary or prometheus.bridge.midas). */
+export function loadMidasBridge(storage) {
+  const s = ls(storage);
+  const env = readJson(s, "prometheus.bridge.midas", null);
+  if (env && env.schema === "prometheus-bridge" && env.source === "midas" && env.summary) {
+    return { live: true, updatedAt: env.updatedAt || null, summary: env.summary };
+  }
+  const nat = readJson(s, "prometheus.midas.summary", null);
+  if (nat && typeof nat === "object" && (nat.spendable != null || nat.owed != null || nat.netWorth != null)) {
+    return { live: true, updatedAt: nat.at || null, summary: nat };
+  }
+  return null;
 }

@@ -34,13 +34,13 @@ export function runEcosystemIntegrity() {
 
   // 1. Registry vs local directory parity
   const idToHome = new Map(reg.pillars.map((p) => [p.id, (p.home || "").replace(/\/$/, "")]));
-  const homeToId = new Map(reg.pillars.filter((p) => p.home).map((p) => [p.home.replace(/\/$/, ""), p.id]));
+  const homeToEntry = new Map(reg.pillars.filter((p) => p.home).map((p) => [p.home.replace(/\/$/, ""), p]));
   const idFolderMismatches = [];
   for (const dir of localDirs) {
     const expectedHome = `pillars/${dir}`;
-    const regId = homeToId.get(expectedHome);
-    if (!regId) idFolderMismatches.push({ dir, issue: "unregistered_local_dir" });
-    else if (regId !== dir) idFolderMismatches.push({ dir, regId, issue: "id_folder_name_mismatch" });
+    const entry = homeToEntry.get(expectedHome);
+    if (!entry) idFolderMismatches.push({ dir, issue: "unregistered_local_dir" });
+    else if (entry.id !== dir && entry.dir !== dir) idFolderMismatches.push({ dir, regId: entry.id, issue: "id_folder_name_mismatch" });
   }
 
   // 2. Backup regex coverage vs all localStorage keys

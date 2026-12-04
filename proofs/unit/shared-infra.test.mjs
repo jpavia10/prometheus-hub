@@ -92,3 +92,36 @@ test("PCockpitCore logs structured diagnostics instead of silently swallowing co
   assert.equal(diags[0].source, "test-pillar");
   assert.equal(diags[0].op, "readJson:prometheus.test.corrupt");
 });
+
+test("PBridge.read('midas') seamlessly reads Midas Ledger's native prometheus.midas.summary key", () => {
+  const { ctx, localStorage } = makeSandbox(["kit/bridge.js"]);
+  localStorage.setItem("prometheus.midas.summary", JSON.stringify({
+    v: 1, at: new Date().toISOString(), spendable: 1200, owed: { plan: 2400 }, netWorth: { net: 5000, complete: false }
+  }));
+  const rec = ctx.PBridge.read("midas");
+  assert.ok(rec && rec.source === "midas" && rec.isStale === false);
+  assert.equal(rec.summary.spendable, 1200);
+});
+
+test("deck/core/intel.js loadTitanBridge & loadMidasBridge read live same-origin bridge payloads", async () => {
+  const { loadTitanBridge, loadMidasBridge } = await import("../../deck/core/intel.js");
+  const store = new Map();
+  const mockStorage = {
+    getItem: (k) => store.has(k) ? store.get(k) : null,
+    setItem: (k, v) => store.set(k, String(v)),
+    removeItem: (k) => store.delete(k),
+  };
+  mockStorage.setItem("prometheus.bridge.titan", JSON.stringify({
+    schema: "prometheus-bridge", v: 1, source: "titan", updatedAt: "2026-12-03T21:00:00Z",
+    summary: { metrics: { specimens: 360 }, spot: { ag: 31.5, au: 2650 } }
+  }));
+  mockStorage.setItem("prometheus.midas.summary", JSON.stringify({
+    v: 1, at: "2026-12-03T21:00:00Z", spendable: 1500, owed: { plan: 1800 }
+  }));
+  const titan = await loadTitanBridge(mockStorage);
+  assert.equal(titan.live, true);
+  assert.equal(titan.metrics.specimens, 360);
+  const midas = loadMidasBridge(mockStorage);
+  assert.equal(midas.live, true);
+  assert.equal(midas.summary.spendable, 1500);
+});

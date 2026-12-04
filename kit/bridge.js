@@ -48,7 +48,22 @@
     const ls = getLS();
     if (!ls) return null;
     const raw = ls.getItem(PREFIX + source);
-    if (!raw) return null;
+    if (!raw) {
+      if (source === "midas") {
+        const nativeRaw = ls.getItem("prometheus.midas.summary");
+        if (nativeRaw) {
+          try {
+            const nat = JSON.parse(nativeRaw);
+            if (nat && typeof nat === "object" && !hasForbiddenField(nat)) {
+              const ts = Date.parse(nat.at || "");
+              const ageMs = Number.isFinite(ts) ? Math.max(0, nowMs - ts) : Infinity;
+              return { schema: "prometheus-midas-native", v: nat.v || 1, source: "midas", updatedAt: nat.at || null, summary: nat, ageMs, isStale: ageMs > MAX_STALE_MS };
+            }
+          } catch (_) {}
+        }
+      }
+      return null;
+    }
     try {
       const env = JSON.parse(raw);
       if (!env || env.schema !== "prometheus-bridge" || env.source !== source || !env.summary) return null;
