@@ -4,7 +4,7 @@ const P = (id, name, short, what, route, hue, icon, more = {}) => ({ id, name, s
 export const PILLARS = [
   P("kairos", "Kairos Meridian", "Kairos", "Time: calendar, deadlines and the day.", "pillars/kairos/", 268, "hourglass"),
   P("midas", "Midas Ledger", "Midas", "Money: cash, debt and the way out.", "https://jpavia10.github.io/midas-ledger/", 46, "scale", { ext: true }),
-  P("titan", "Titan Reliquary", "Titan", "Coin and precious-metals collection.", "https://jpavia10.github.io/titan-reliquary-preview/", 36, "coin", { ext: true }),
+  P("titan", "Titan Reliquary", "Titan", "Coin and precious-metals collection.", "https://jpavia10.github.io/titan-reliquary/", 36, "coin", { ext: true }),
   P("hearth", "Hephaestus Hearth", "Hearth", "The house room by room: renovation progress and what each room holds.", "pillars/hearth/", 16, "anvil"),
   P("garage", "Garage", "Garage", "The car: service, fuel and paperwork.", "pillars/garage/", 200, "garage"),
   P("apollo", "Apollo Temple", "Apollo", "Health, fitness and nutrition.", "pillars/apollo/", 54, "sun"),

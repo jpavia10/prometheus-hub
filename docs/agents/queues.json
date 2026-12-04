@@ -141,9 +141,9 @@
           "unlocks": "If this model clears the bar, it does Titan's Phase 2 coin research (variety and catalogue numbers) instead of only checking facts.",
           "inputs": [
             "https://drive.google.com/drive/folders/1J8GyMMRBMhpMXCZRaaKZf3xemV24gunZ (the same photos and PROMPT.md in Drive, added 2026-11-20 because raw GitHub images did not open in the Gemini app: open each photo here)",
-            "https://github.com/jpavia10/titan-reliquary-preview/tree/main/docs/bakeoff/pack-20261008-main (the 30 photos, BK-xxxx.webp)",
-            "https://raw.githubusercontent.com/jpavia10/titan-reliquary-preview/main/docs/bakeoff/pack-20261008-main/PROMPT.md (the test's own prompt and answer format: follow it exactly)",
-            "each photo opens at https://raw.githubusercontent.com/jpavia10/titan-reliquary-preview/main/docs/bakeoff/pack-20261008-main/BK-xxxx.webp"
+            "https://github.com/jpavia10/titan-reliquary/tree/main/docs/bakeoff/pack-20261008-main (the 30 photos, BK-xxxx.webp)",
+            "https://raw.githubusercontent.com/jpavia10/titan-reliquary/main/docs/bakeoff/pack-20261008-main/PROMPT.md (the test's own prompt and answer format: follow it exactly)",
+            "each photo opens at https://raw.githubusercontent.com/jpavia10/titan-reliquary/main/docs/bakeoff/pack-20261008-main/BK-xxxx.webp"
           ],
           "steps": [
             "Read PROMPT.md and follow it word for word: it is the same prompt every model got (version BAKEOFF@2026-10-08).",
@@ -218,9 +218,9 @@
           "unlocks": "If this model clears the bar, it does Titan's Phase 2 coin research (variety and catalogue numbers) instead of only checking facts.",
           "inputs": [
             "https://drive.google.com/drive/folders/1E0w_bOzomSEZhwMmFzu10eEW-nPDC8vz (the same photos and PROMPT.md in Drive, added 2026-11-20 because raw GitHub images did not open in the Gemini app: open each photo here)",
-            "https://github.com/jpavia10/titan-reliquary-preview/tree/main/docs/bakeoff/pack-20261008-locked (the 15 photos, BK-xxxx.webp)",
-            "https://raw.githubusercontent.com/jpavia10/titan-reliquary-preview/main/docs/bakeoff/pack-20261008-locked/PROMPT.md (the test's own prompt and answer format: follow it exactly)",
-            "each photo opens at https://raw.githubusercontent.com/jpavia10/titan-reliquary-preview/main/docs/bakeoff/pack-20261008-locked/BK-xxxx.webp"
+            "https://github.com/jpavia10/titan-reliquary/tree/main/docs/bakeoff/pack-20261008-locked (the 15 photos, BK-xxxx.webp)",
+            "https://raw.githubusercontent.com/jpavia10/titan-reliquary/main/docs/bakeoff/pack-20261008-locked/PROMPT.md (the test's own prompt and answer format: follow it exactly)",
+            "each photo opens at https://raw.githubusercontent.com/jpavia10/titan-reliquary/main/docs/bakeoff/pack-20261008-locked/BK-xxxx.webp"
           ],
           "steps": [
             "Read PROMPT.md and follow it word for word: it is the same prompt every model got (version BAKEOFF@2026-10-08).",
@@ -1913,7 +1913,7 @@
             "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/README.md",
             "https://raw.githubusercontent.com/jpavia10/midas-ledger/main/README.md",
             "https://raw.githubusercontent.com/jpavia10/hephaestus-hearth/main/README.md",
-            "https://raw.githubusercontent.com/jpavia10/titan-reliquary-preview/main/README.md"
+            "https://raw.githubusercontent.com/jpavia10/titan-reliquary/main/README.md"
           ],
           "steps": [
             "For each of the 11 doors in pillars.json plus Sylade and the Drive door: a title (as is), a purpose line of at most 12 words, and up to 3 lines 'what you can do there today'.",

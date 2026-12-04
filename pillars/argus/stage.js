@@ -1,7 +1,7 @@
 /* Argus signature: the hundred eyes. Every picture the pillars hold turning on one ring in depth (Titan's coin photographs as they are
    published, plus what you added here); the nearest one comes forward. With nothing yet, the eye itself, following your finger. */
 (function () {
-  const I = PK.ink, TITAN = new URLSearchParams(location.search).get("titan") || "https://jpavia10.github.io/titan-reliquary-preview/";
+  const I = PK.ink, TITAN = new URLSearchParams(location.search).get("titan") || "https://jpavia10.github.io/titan-reliquary/";
   let pics = [], local = 0, titan = 0, tried = false;
   const add = (src, label) => { const im = new Image(); im.decoding = "async"; im.src = src; pics.push({ im, label }); };
   function load(api) { if (tried) return; tried = true;

@@ -360,7 +360,7 @@ export function recommendByTime(signals, budgetMinutes = 15, contextMode = "home
 
   const defaults = [
     { id: "tf-kairos", pillar: "kairos", what: "Run a 15-minute inbox & calendar sweep", why: "Clears untracked mental loops before they become overdue.", evidence: "Zero blocking deadlines in this time window", nextStep: "Open Kairos quick-add", href: "pillars/kairos/", minutes: 15, reasonBadge: "15m maintenance" },
-    { id: "tf-titan", pillar: "titan", what: "Verify 3 uncovered coin facts or shoot 2 missing reverses", why: "Titan has 898 uncovered facts and 79 specimens awaiting initial/reverse photos.", evidence: "Titan Reliquary collection audit", nextStep: "Open Titan Reliquary Audit", href: "https://jpavia10.github.io/titan-reliquary-preview/#audit", minutes: 30, reasonBadge: "30m archive batch" },
+    { id: "tf-titan", pillar: "titan", what: "Verify 3 uncovered coin facts or shoot 2 missing reverses", why: "Titan has 898 uncovered facts and 79 specimens awaiting initial/reverse photos.", evidence: "Titan Reliquary collection audit", nextStep: "Open Titan Reliquary Audit", href: "https://jpavia10.github.io/titan-reliquary/#audit", minutes: 30, reasonBadge: "30m archive batch" },
     { id: "tf-hearth", pillar: "quartermaster", what: "Consolidate Hearth cut-list & Bastion restocks for next valley run", why: "Bundling hardware + supply pickups saves a 90-mile mountain round trip.", evidence: "Quartermaster valley run optimizer", nextStep: "Open Quartermaster", href: "pillars/quartermaster/", minutes: 45, reasonBadge: "Valley run prep" },
   ];
 

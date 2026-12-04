@@ -6,7 +6,7 @@ then prepare the three files the menu reads (deck/views/menu.js): art/worlds/wor
   python3 tools/art/worlds.py prep ID [ID ...] [--src DIR]      write the three webp files from DIR/world_{id}.png and list the id in index.json
 
 The request went to Gemini, Grok and Muse on 2026-11-16 and nobody had started it by 2026-11-19, so Claude paints it through the Gemini
-API (owner's rule 13 in jpavia10/titan-reliquary-preview CLAUDE.md: the paid key is for the best models only, Nano Banana Pro among them;
+API (owner's rule 13 in jpavia10/titan-reliquary CLAUDE.md: the paid key is for the best models only, Nano Banana Pro among them;
 the free keys go first and have no image quota). Every picture is looked at before it is used; one with letters, a person or a cheap
 render look is made again.
 

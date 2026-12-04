@@ -12,7 +12,7 @@
      matters for fresh devices. */
   if (!S.get("corpusSeedV1") && window.ARGUS_CORPUS) { S.set("corpus", window.ARGUS_CORPUS); S.set("corpusSeedV1", 1); }
   const corpus = () => S.get("corpus", null) || window.ARGUS_CORPUS || null;
-  const TITAN = new URLSearchParams(location.search).get("titan") || "https://jpavia10.github.io/titan-reliquary-preview/";
+  const TITAN = new URLSearchParams(location.search).get("titan") || "https://jpavia10.github.io/titan-reliquary/";
 
   field({ count: 900, at: [0.72, 0.34], scale: 0.3, glyph: (n) => [
     ...G.ring(Math.round(n * 0.3), 1.1, 0, 0.62, -Math.PI * 0.79, -Math.PI * 0.21), ...G.ring(Math.round(n * 0.3), 1.1, 0, -0.62, Math.PI * 0.21, Math.PI * 0.79),

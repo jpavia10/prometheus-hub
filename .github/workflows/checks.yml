@@ -70,10 +70,10 @@ jobs:
           grep -q '[[:space:]]prometheus\.test$' /etc/hosts || echo '127.0.0.1 prometheus.test' | sudo tee -a /etc/hosts >/dev/null
           # NEW-1 reads Titan's public score sheet. On prometheus.test the proof fulfills that
           # request from a sibling checkout. Download the published file only; do not clone or edit Titan.
-          score_dir="$(dirname "$GITHUB_WORKSPACE")/titan-reliquary-preview/collaborators"
+          score_dir="$(dirname "$GITHUB_WORKSPACE")/titan-reliquary/collaborators"
           mkdir -p "$score_dir"
           curl -fsSL -o "$score_dir/CONTRIBUTOR_SCORES.md" \
-            https://jpavia10.github.io/titan-reliquary-preview/collaborators/CONTRIBUTOR_SCORES.md
+            https://jpavia10.github.io/titan-reliquary/collaborators/CONTRIBUTOR_SCORES.md
           python3 -m http.server 8377 --bind 127.0.0.1 >/tmp/http-server.log 2>&1 &
           for _ in $(seq 1 50); do
             curl -sf -o /dev/null http://127.0.0.1:8377/ && break

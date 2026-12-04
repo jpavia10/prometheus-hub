@@ -3,7 +3,7 @@
 
 You are an AI helping Joseph Pavia build **Prometheus**, his own set of apps. This page is enough to start work today without asking
 anyone anything. `AI_START_HERE.md` (same folder) has the folder layout in more detail; Titan Reliquary, his coin collection, has its
-own rules (`jpavia10/titan-reliquary-preview`, `AI_START_HERE.md`).
+own rules (`jpavia10/titan-reliquary`, `AI_START_HERE.md`).
 
 ## 1. What Prometheus is
 

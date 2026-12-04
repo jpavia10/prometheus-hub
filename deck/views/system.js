@@ -90,7 +90,7 @@ export function render(root, route, ctx) {
     h("section.panel", h("header.panel-head", h("h2", "Danger")),
       h("p.quiet", `${(bytes / 1024).toFixed(1)} KB of deck data on this device.`),
       h("div.row", h("button.btn.ghost.danger", { type: "button", onclick: async () => { if (await ask("Erase the deck on this device?", "Every event, plan and setting is removed from this browser. A deck file you exported is not touched.", "Erase", "danger")) { store.wipe(); toast("Erased."); ctx.go("#/"); } } }, icon("trash", 16), "Erase this device"))),
-    h("footer.foot", h("span.quiet", `Prometheus deck · build ${ctx.build}`), h("a.link", { href: "https://jpavia10.github.io/titan-reliquary-preview/", rel: "noopener" }, "Titan Reliquary")));
+    h("footer.foot", h("span.quiet", `Prometheus deck · build ${ctx.build}`), h("a.link", { href: "https://jpavia10.github.io/titan-reliquary/", rel: "noopener" }, "Titan Reliquary")));
   void pickFile;
 }
 
@@ -257,7 +257,7 @@ function titanBridgePanel() {
       box.replaceChildren(
         h("header.panel-head", h("h2", "Titan Reliquary · Live Bridge"), chip("offline")),
         h("p.quiet", "Titan snapshot unavailable. Open Titan Reliquary directly."),
-        h("div.row", h("a.btn.ghost", { href: "https://jpavia10.github.io/titan-reliquary-preview/", rel: "noopener" }, "Open Titan Reliquary")));
+        h("div.row", h("a.btn.ghost", { href: "https://jpavia10.github.io/titan-reliquary/", rel: "noopener" }, "Open Titan Reliquary")));
       return;
     }
     const m = d.metrics, v = d.valuation || {};
@@ -276,9 +276,9 @@ function titanBridgePanel() {
         h("span.item-main", h("b", a.label), h("small", "Titan Reliquary")),
         h("span.item-tags", icon("right", 16))))),
       h("div.row",
-        h("a.btn", { href: "https://jpavia10.github.io/titan-reliquary-preview/", rel: "noopener" }, "Enter 3D Hall"),
-        h("a.btn.ghost", { href: "https://jpavia10.github.io/titan-reliquary-preview/#exhibitions", rel: "noopener" }, "Digital Exhibitions"),
-        h("a.btn.ghost", { href: "https://jpavia10.github.io/titan-reliquary-preview/#audit", rel: "noopener" }, "Provenance Audit"))
+        h("a.btn", { href: "https://jpavia10.github.io/titan-reliquary/", rel: "noopener" }, "Enter 3D Hall"),
+        h("a.btn.ghost", { href: "https://jpavia10.github.io/titan-reliquary/#exhibitions", rel: "noopener" }, "Digital Exhibitions"),
+        h("a.btn.ghost", { href: "https://jpavia10.github.io/titan-reliquary/#audit", rel: "noopener" }, "Provenance Audit"))
     );
   });
   return box;

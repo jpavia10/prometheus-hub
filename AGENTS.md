@@ -6,7 +6,7 @@
 - **Architecture:** Zero-build static PWA on GitHub Pages (`main` branch, root `/`) using native ES modules (`index.html`, `deck/`, `kit/`, `pillars/<id>/`).
 - **Ecosystem (`27` active Hub destinations):**
   - **`25` local pillars** under `pillars/<id>/`: `kairos`, `hearth`, `garage`, `apollo`, `money`, `selling`, `records`, `icarus`, `hermes`, `piano`, `bastion`, `athenaeum`, `odyssey`, `privacy`, `argus`, `games`, `forge`, `foundry`, `observatory`, `kin`, `sylade` (`id: "presence"`), `aether`, `polis`, `mythos`, and `continuity`.
-  - **`2` external protected pillars:** `titan` (`jpavia10/titan-reliquary-preview`) and `midas` (`jpavia10/midas-ledger`).
+  - **`2` external protected pillars:** `titan` (`jpavia10/titan-reliquary`) and `midas` (`jpavia10/midas-ledger`).
   - **Desk:** `hub` (`./`).
   - **Paused (excluded from active Hub navigation):** `fleet` (`jpavia10/fleet-command`).
 - **Local-First & Privacy Rules:** No mandatory backend or external account. Personal financial/family/health/message/passphrase data never leaves the browser except user-initiated external scans (`observatory` HN search when requested) or explicit exports.

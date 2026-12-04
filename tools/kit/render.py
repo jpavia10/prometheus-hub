@@ -155,7 +155,8 @@ def drive_queue(p, ai, tasks, stamp):
 
 def titan_count(root, ai):
     """Open Titan assignments and projects for one AI, from its own QUEUE page (Titan's loop writes it)."""
-    f = os.path.join(root, "titan-reliquary-preview", "docs", "agents", f"QUEUE_{ai}.md")
+    f = os.path.join(root, "titan-reliquary", "docs", "agents", f"QUEUE_{ai}.md")   # the Titan checkout beside this one
+    if not os.path.exists(f): f = os.path.join(root, "titan-reliquary-preview", "docs", "agents", f"QUEUE_{ai}.md")   # its name before 4 Dec 2026
     if not os.path.exists(f):
         return None
     s = open(f, encoding="utf-8").read()
@@ -236,7 +237,7 @@ def main(argv):
         if titan:
             for p, _, c in titan:
                 L += [f"TITAN RELIQUARY (its own loop, the exception): {c[0]} homework sheets + {c[1]} projects. Open the Drive doc 'Titan Reliquary/WORK QUEUE for {a['name']}' "
-                      f"(newest: https://raw.githubusercontent.com/jpavia10/titan-reliquary-preview/main/docs/agents/QUEUE_{a['id']}.md) and follow its own order. Do Titan's sheets that are due first, then the list below by due date.", ""]
+                      f"(newest: https://raw.githubusercontent.com/jpavia10/titan-reliquary/main/docs/agents/QUEUE_{a['id']}.md) and follow its own order. Do Titan's sheets that are due first, then the list below by due date.", ""]
         L += ["EVERY TASK BELOW IS SENT BACK IF:"] + [f"- {x}" for x in COMMON_REJECT if x not in ("fewer items than the count", "a source URL that does not open or does not say what the row claims")] + [""]
         L += ["IN THIS ORDER:"]
         for i, (p, t, _) in enumerate(work, 1):

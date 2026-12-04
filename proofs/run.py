@@ -31,11 +31,11 @@ with sync_playwright() as p:
     pg = ctx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text + " @ " + ((m.location or {}).get("url") or "?")) if m.type == "error" and "ERR_" not in m.text and not third_party_limit(m) else None)
     if MOCK:
-        pg.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); pg.route("https://api.weather.gov/**", lambda route, request: route.abort()); pg.route("**/titan-reliquary-preview/**", lambda route, request: route.abort())   # a local server has no Titan next door
+        pg.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); pg.route("https://api.weather.gov/**", lambda route, request: route.abort()); pg.route("**/titan-reliquary/**", lambda route, request: route.abort())   # a local server has no Titan next door
     # CORE: the hub as it opens on a clean device: every pillar, no sample data
     c2 = b.new_context(viewport={"width": 384, "height": 832}, timezone_id="America/Los_Angeles", locale="en-US"); p2 = c2.new_page(); p2.on("pageerror", lambda e: errs.append("core: " + str(e)))
     if MOCK:
-        p2.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); p2.route("https://api.weather.gov/**", lambda route, request: route.abort()); p2.route("**/titan-reliquary-preview/**", lambda route, request: route.abort())
+        p2.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); p2.route("https://api.weather.gov/**", lambda route, request: route.abort()); p2.route("**/titan-reliquary/**", lambda route, request: route.abort())
     p2.goto(f"{URL}?now={NOW}&home=orbit#/", wait_until="load"); p2.wait_for_selector(".realm .rl-pl", timeout=20000); p2.wait_for_selector(".wx-chip", timeout=20000); p2.wait_for_timeout(900)
     ci = p2.evaluate("""async () => { if (document.fonts && document.fonts.ready) await document.fonts.ready;
       const view = document.querySelector('#view'); const card = document.querySelector('.context-card'); const dockTop = document.querySelector('.dock').getBoundingClientRect().top;
@@ -65,7 +65,7 @@ with sync_playwright() as p:
     # every pillar page is dark before its stylesheet; the pillar opens on the held painting, pushed in, then its living one.
     ct = b.new_context(viewport={"width": 384, "height": 832}, timezone_id="America/Los_Angeles", locale="en-US"); pt = ct.new_page(); bt = []
     pt.on("pageerror", lambda e: bt.append(str(e)[:120]))
-    if MOCK: pt.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); pt.route("https://api.weather.gov/**", lambda route, request: route.abort()); pt.route("**/titan-reliquary-preview/**", lambda route, request: route.abort())
+    if MOCK: pt.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); pt.route("https://api.weather.gov/**", lambda route, request: route.abort()); pt.route("**/titan-reliquary/**", lambda route, request: route.abort())
     pt.add_init_script("if (location.pathname.includes('/pillars/')) { window.__dive0 = sessionStorage.getItem('pk:dive'); document.addEventListener('DOMContentLoaded', () => { window.__held0 = !!document.querySelector('.pk-world.pk-held'); }); }")   # the flag as the page starts, before the kit uses it
     try:
         pt.goto(f"{URL}?now={NOW}&home=orbit&nosweep=1#/", wait_until="load"); pt.wait_for_selector(".realm .rl-pl[data-pillar=apollo]", timeout=20000); pt.wait_for_timeout(2500)
@@ -97,7 +97,7 @@ with sync_playwright() as p:
     _seed = ("(() => { const w = " + json.dumps(_wx) + "; w.at = Date.now(); localStorage.setItem('prom.deck.wx', JSON.stringify(w));"
              " localStorage.setItem('prom.deck.profile', JSON.stringify({ schema: 1, saved: new Date().toISOString(), data: { place: { label: 'Proof town', lat: 42.79, lon: -83.63 } } })); })()")
     ctw = b.new_context(viewport={"width": 384, "height": 832}, timezone_id="America/Detroit", locale="en-US"); ctw.add_init_script(_seed); ptw = ctw.new_page(); badw = []
-    ptw.on("pageerror", lambda e: badw.append(str(e)[:120])); ptw.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); ptw.route("https://api.weather.gov/**", lambda route, request: route.abort()); ptw.route("**/titan-reliquary-preview/**", lambda route, request: route.abort())
+    ptw.on("pageerror", lambda e: badw.append(str(e)[:120])); ptw.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); ptw.route("https://api.weather.gov/**", lambda route, request: route.abort()); ptw.route("**/titan-reliquary/**", lambda route, request: route.abort())
     town = {}
     for key, q in (("night", "now=2026-11-24T21:30"), ("noon", "now=2026-11-24T12:15"), ("pinned", "now=2026-11-24T12:15&sky=dusk&wx=rain")):
         ptw.goto(f"{URL}?{q}&home=orbit&nosweep=1#/", wait_until="load"); ptw.wait_for_selector(".realm .rl-pl", timeout=20000); ptw.wait_for_selector(".wx-chip", timeout=20000); ptw.wait_for_timeout(500)
@@ -114,7 +114,7 @@ with sync_playwright() as p:
           HTMLCanvasElement.prototype.getContext = function (k, o) { if (/webgl/.test(k) && this.classList.contains('rl-gl') && !this.__counted) { this.__counted = 1; window.__townGL++; } return og.call(this, k, o); };
           addEventListener('storage', () => { window.__storageEvents++; }); })()""")
         ps2 = cs2.new_page(); bs2 = []; ps2.on("pageerror", lambda e: bs2.append(str(e)[:120]))
-        if MOCK: ps2.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); ps2.route("https://api.weather.gov/**", lambda route, request: route.abort()); ps2.route("**/titan-reliquary-preview/**", lambda route, request: route.abort())
+        if MOCK: ps2.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); ps2.route("https://api.weather.gov/**", lambda route, request: route.abort()); ps2.route("**/titan-reliquary/**", lambda route, request: route.abort())
         ps2.goto(f"{URL}?sweep=now&home=orbit#/", wait_until="load"); ps2.wait_for_selector(".realm .rl-core", timeout=20000); ps2.evaluate("window.__core0 = document.querySelector('.rl-core')")
         try: ps2.wait_for_function("!!(window.__deck && window.__deck.state.sweep)", timeout=120000)
         except Exception: pass
@@ -131,7 +131,7 @@ with sync_playwright() as p:
     try:
         c3 = b.new_context(viewport={"width": 384, "height": 832}, timezone_id="America/Los_Angeles", locale="en-US"); p3 = c3.new_page(); b3 = []; aud = []
         p3.on("pageerror", lambda e: b3.append(str(e)[:120])); p3.on("request", lambda r: aud.append(r.url.split("/")[-1]) if "/audio/town/" in r.url else None)
-        if MOCK: p3.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); p3.route("https://api.weather.gov/**", lambda route, request: route.abort()); p3.route("**/titan-reliquary-preview/**", lambda route, request: route.abort())
+        if MOCK: p3.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); p3.route("https://api.weather.gov/**", lambda route, request: route.abort()); p3.route("**/titan-reliquary/**", lambda route, request: route.abort())
         p3.goto(f"{URL}?now=2026-11-25T18:00&sky=night&wx=storm&home=orbit&nosweep=1#/", wait_until="load"); p3.wait_for_selector(".realm .rl-core", timeout=20000); p3.wait_for_selector(".rl-sound", timeout=20000); p3.wait_for_timeout(2500)
         # the season painting is fetched in the background; on the live site it can take longer than 2.5 s (run 45765196486: shown None)
         try: p3.wait_for_function("(() => { const r = document.querySelector('.realm'); return !!(r.season && r.season().shown); })()", timeout=15000)
@@ -296,7 +296,7 @@ with sync_playwright() as p:
     # gets the two new trips once, keeps its own trip, and a deleted seed stays deleted. The hub's search finds a trip by a city on it.
     co = b.new_context(viewport={"width": 384, "height": 832}, timezone_id="America/Los_Angeles", locale="en-US"); po = co.new_page(); bo = []
     po.on("pageerror", lambda e: bo.append(str(e)[:120]))
-    if MOCK: po.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); po.route("https://api.weather.gov/**", lambda route, request: route.abort()); po.route("**/titan-reliquary-preview/**", lambda route, request: route.abort())
+    if MOCK: po.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); po.route("https://api.weather.gov/**", lambda route, request: route.abort()); po.route("**/titan-reliquary/**", lambda route, request: route.abort())
     try:
         po.goto(f"{URL}pillars/odyssey/", wait_until="load"); po.wait_for_selector(".trip .tmap", state="attached", timeout=15000)
         o1 = po.evaluate("""() => { const e = document.querySelector('.trip[data-trip="seed-eurotrip-2015"]'), m = e.querySelector('.tmap');
@@ -631,7 +631,7 @@ with sync_playwright() as p:
         cp = b.new_context(viewport={"width": 412, "height": 915}, timezone_id="America/Los_Angeles", locale="en-US", is_mobile=True, has_touch=True)
         cp.add_init_script("""window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });""")
         pp = cp.new_page(); bp = []; fonts = {}; pp.on("pageerror", lambda e: bp.append(str(e)[:120]))
-        if MOCK: pp.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); pp.route("https://api.weather.gov/**", lambda route, request: route.abort()); pp.route("**/titan-reliquary-preview/**", lambda route, request: route.abort())
+        if MOCK: pp.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); pp.route("https://api.weather.gov/**", lambda route, request: route.abort()); pp.route("**/titan-reliquary/**", lambda route, request: route.abort())
         pp.goto(f"{URL}?home=orbit&nosweep=1#/", wait_until="load"); pp.wait_for_selector(".realm .rl-core", timeout=20000); pp.wait_for_timeout(1500)
         f0 = pp.evaluate("+((document.getElementById('sky') || {}).dataset || {}).frames || 0"); pp.wait_for_timeout(2000)
         f1 = pp.evaluate("+((document.getElementById('sky') || {}).dataset || {}).frames || 0"); res = pp.evaluate("document.querySelector('.realm').dataset.res || '4k'")
@@ -740,8 +740,8 @@ with sync_playwright() as p:
     c8 = b.new_context(viewport={"width": 384, "height": 832}); p8 = c8.new_page(); bad8 = []; p8.on("pageerror", lambda e: bad8.append(str(e)[:100]))
     if MOCK:
         import pathlib as _pl
-        _ledger = _pl.Path(__file__).resolve().parents[2] / "titan-reliquary-preview" / "collaborators" / "CONTRIBUTOR_SCORES.md"
-        p8.route("**/titan-reliquary-preview/collaborators/CONTRIBUTOR_SCORES.md", lambda route, request: route.fulfill(status=200, body=_ledger.read_text() if _ledger.exists() else "", headers={"content-type": "text/plain"}))
+        _ledger = _pl.Path(__file__).resolve().parents[2] / "titan-reliquary" / "collaborators" / "CONTRIBUTOR_SCORES.md"
+        p8.route("**/titan-reliquary/collaborators/CONTRIBUTOR_SCORES.md", lambda route, request: route.fulfill(status=200, body=_ledger.read_text() if _ledger.exists() else "", headers={"content-type": "text/plain"}))
     p8.goto(f"{URL}pillars/forge/?still=1", wait_until="load"); p8.wait_for_function("window.FORGE && FORGE.data().scoreState !== 'loading' && FORGE.data().queueState !== 'loading'", timeout=20000)
     fg = p8.evaluate("() => { const d = FORGE.data(); const by = {}; for (const s of d.scores) by[s.ai] = (by[s.ai] || 0) + 1; return { scores: d.scores.length, by, tasks: d.tasks.length, open: d.tasks.filter((t) => t.state !== 'done').length }; }")
     p8.goto(f"{URL}pillars/forge/?still=1", wait_until="load"); p8.wait_for_function("window.FORGE && FORGE.data().queueState !== 'loading'", timeout=30000); p8.wait_for_timeout(300)
@@ -784,7 +784,7 @@ with sync_playwright() as p:
     # SINCE-1 and BACKUP-1: the hub says what changed in the pillars since the last visit; one file backs up and restores everything
     c9 = b.new_context(viewport={"width": 384, "height": 832}, accept_downloads=True); p9 = c9.new_page(); bad9 = []; p9.on("pageerror", lambda e: bad9.append(str(e)[:100]))
     if MOCK:
-        p9.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); p9.route("https://api.weather.gov/**", lambda route, request: route.abort()); p9.route("**/titan-reliquary-preview/**", lambda route, request: route.abort())
+        p9.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); p9.route("https://api.weather.gov/**", lambda route, request: route.abort()); p9.route("**/titan-reliquary/**", lambda route, request: route.abort())
     p9.goto(f"{URL}?now={NOW}#/system", wait_until="load"); p9.wait_for_selector(".briefing", timeout=20000); p9.wait_for_timeout(400)
     first_visit = p9.evaluate("!!document.querySelector('.since')")
     p9.goto(f"{URL}pillars/kin/?still=1", wait_until="load"); p9.wait_for_timeout(300); p9.evaluate("PB.events.publish({ type: 'idea.captured', pillar: 'athenaeum', ref: 'x', title: 'Proof: a new idea' })")
@@ -856,7 +856,7 @@ with sync_playwright() as p:
     # CORE-5: the hub reaches into a pillar through its manifest: finds a record, hands words over, shows what last happened
     c6 = b.new_context(viewport={"width": 384, "height": 832}); p6 = c6.new_page(); p6.on("pageerror", lambda e: errs.append("reach: " + str(e)[:160]))
     if MOCK:
-        p6.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); p6.route("https://api.weather.gov/**", lambda route, request: route.abort()); p6.route("**/titan-reliquary-preview/**", lambda route, request: route.abort())
+        p6.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); p6.route("https://api.weather.gov/**", lambda route, request: route.abort()); p6.route("**/titan-reliquary/**", lambda route, request: route.abort())
     p6.goto(A, wait_until="load"); p6.wait_for_function("window.__ath && window.__ath.ready", timeout=30000); p6.evaluate("PB.events.publish({ type: 'idea.refined', pillar: 'athenaeum', ref: 'x', title: 'Proof event' })")
     p6.goto(f"{URL}?now={NOW}#/system", wait_until="load"); p6.wait_for_selector(".briefing .ticker", timeout=20000); p6.wait_for_timeout(700)
     tick_line = p6.evaluate("document.querySelector('.ticker').getAttribute('aria-label')"); hits = p6.evaluate("window.__deck.reach.searchRecords('blind audits')"); deep = p6.evaluate("window.__deck.reach.searchRecords('anti-corrosion')")

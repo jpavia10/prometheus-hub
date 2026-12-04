@@ -69,6 +69,6 @@ Canonical registry: [pillars.json](pillars.json) (validated against `deck/pillar
 | Quartermaster · Supply & Valley Runs | `pillars/quartermaster/` | Mountain supply par levels, shipping stock & valley-run vs delivery math |
 
 ### External Protected Pillars & Paused Systems
-- **Titan Reliquary** (`https://jpavia10.github.io/titan-reliquary-preview/`) — separate repo, protected (`locked_link_only`).
+- **Titan Reliquary** (`https://jpavia10.github.io/titan-reliquary/`) — separate repo, protected (`locked_link_only`).
 - **Midas Ledger** (`https://jpavia10.github.io/midas-ledger/`) — separate repo, protected (`link_only`).
 - **Fleet Command** (`https://jpavia10.github.io/fleet-command/`) — paused (`state: "paused"`, excluded from active Hub destinations).
