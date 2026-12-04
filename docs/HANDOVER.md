@@ -16,8 +16,7 @@ You are taking over as lead engineer and designer for Joseph's Prometheus (this 
 - **Live build d9 (was d8)** (`BUILD` in `deck/app.js`); Athenaeum holds the owner's 70 ideas (seed `ideasSeedV3`, pushed from his account 2026-11-13), main = `claude/deck`. 22 browser proofs and 26 unit proofs pass, also against the live site.
 - **Athenaeum** (`pillars/athenaeum/`) is rebuilt: a WebGL 3D sky of the owner's ideas, codex, time replay, chronicle, index, shelf, backup.
   Built and proven, **not accepted**: the charter's independent review never ran (the reviewer agent hit a usage limit before reporting).
-- **Titan is paused by the owner** ("leave it for now ... frustrated by your titan work overall"). Do not continue its new front (`next.html`) or
-  change the app until he says. Fleet stays paused. Midas internals, Sylade's scope and Icarus's limits: see the charter.
+- **Titan is not paused** (owner, 2026-12-04: "Titan is unpaused. I never actually paused it I just wanted you to redirect your focus at the time"): the 2026-11-12 note moved the focus to the hub; Titan work goes on. Fleet stays paused. Midas internals, Sylade's scope and Icarus's limits: see the charter.
 
 ## What the owner wants, in his words
 - "The over the top futuristic dopamine loaded theme and transitions"; "advanced motion and gui not a 1990s basic shit".
