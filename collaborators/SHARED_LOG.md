@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-04] Claude: deck d151: Gemini's Grand Expedition merged (5 commits), companion patches held
+- Handoff `prometheus_grand_expedition_claude_handoff_20261203.zip` (Hub desk incoming): the 5 hub patches applied cleanly on main; Claude put pillars.json and four pillar.json files back in their own formatting (the patch re-indented 2,664 lines for 3 real changes: hearth.repo -> prometheus-hub with legacy_repo, presence dir alias "sylade", and `reads: []`). 147/147 unit proofs, registry, money guard, forge, kin intake, history, the two new CI gates (SW precache, ecosystem integrity) and all 29 pages at 384 px in a browser: clean. Precache grows 134 -> 253 files (4.6 -> 6.6 MB), the scripts the pages load. Backups now carry `kin.*` keys and a checksum; `PB.verifyBackup`, `PSearch`, `PCockpitCore` are in the kit but not wired yet.
+- Not applied: `companion_hephaestus_hearth_redirect.patch` (the repo already forwards, and the patch drops its cleanup of the old offline copy) and `companion_titan_reliquary_bridge.patch` (written for the retired `titan-reliquary`, not `titan-reliquary-preview`; Titan is paused).
+
 ### [2026-12-02] Claude: deck d150: Hearth's three values and new homework
 - Owner: "Do what you want to do and assign homework to gemini and muse". Items keep paid, to replace (`value`, the insurance number) and would sell for (`market`); an unknown value stays unknown ("no value yet") and the price paid is no longer counted as worth. The summary for Midas and Aegis adds contentsPaid, contentsMarket, itemsNoValue, itemsNoPapers (contentsValue = known replacement values only).
 - Homework: Gemini HEA-GEM-37..40 (3D rebuild from the config, photoreal cutaways with room tap areas, deck code basis, service life); Muse HEA-MUS-05..06 (second reads). Queues rendered, Forge rebuilt.
