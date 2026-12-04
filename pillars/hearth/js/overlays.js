@@ -1,4 +1,4 @@
-/* Hearth 3D Module 5: Rev 7 Deck Structural Overlay, 29 MEP Beacons & Safety Pins */
+/* Hearth 3D Module 5: Config-Driven Rev 7 Deck Overlay, MEP Beacons & Safety Pins */
 (function () {
   "use strict";
 
@@ -25,27 +25,29 @@
     });
     sysGroup.visible = false;
 
-    // Rev 7 Deck: True 21-course staggered 2x6x12 plank layout (alternating 12+11 and 5+12+6 across x=-5..+18)
-    const matFirst = new THREE.MeshBasicMaterial({ color: "#6ec4de" });
-    const matAlt = new THREE.MeshStandardMaterial({ color: "#bf7d4e", roughness: 0.65 });
-    for (let c = 0; c < 21; c++) {
-      const bz = 16.24 + c * (9.52 / 21);
-      const isAlt = c % 2 === 1;
-      const mat = c === 0 ? matFirst : (isAlt ? matAlt : mats.redwood);
-      if (!isAlt) {
-        // 12 ft + 11 ft with visible butt joint gap
-        box(deckHiGroup, 11.9, 0.14, 0.39, -5.0 + 5.95, 18.08, bz, mat);
-        box(deckHiGroup, 10.9, 0.14, 0.39, 7.0 + 5.45, 18.08, bz, mat);
-      } else {
-        // 5 ft + 12 ft + 6 ft with visible staggered butt joints
-        box(deckHiGroup, 4.9, 0.14, 0.39, -5.0 + 2.45, 18.08, bz, mat);
-        box(deckHiGroup, 11.9, 0.14, 0.39, 0.0 + 5.95, 18.08, bz, mat);
-        box(deckHiGroup, 5.9, 0.14, 0.39, 12.0 + 2.95, 18.08, bz, mat);
+    const dk = cfg.deckRev7;
+    const ov = dk && dk.overlay;
+    if (ov) {
+      const matFirst = new THREE.MeshBasicMaterial({ color: "#6ec4de" });
+      const matAlt = new THREE.MeshStandardMaterial({ color: "#bf7d4e", roughness: 0.65 });
+      const nCourses = dk.courses || 21;
+      for (let c = 0; c < nCourses; c++) {
+        const bz = ov.zStart + c * (ov.zSpan / nCourses);
+        const pat = c % 2 === 1 ? ov.oddPattern : ov.evenPattern;
+        const mat = c === 0 ? matFirst : (c % 2 === 1 ? matAlt : mats.redwood);
+        let curX = ov.xStart;
+        pat.forEach((len) => {
+          box(deckHiGroup, len, ov.boardH, ov.boardD, curX + len / 2, ov.y, bz, mat);
+          curX += len + ov.gap;
+        });
+      }
+      if (ov.orangeZone) {
+        box(deckHiGroup, ...ov.orangeZone.size, ...ov.orangeZone.pos, new THREE.MeshBasicMaterial({ color: "#ff8c2e", transparent: true, opacity: 0.76 }));
+      }
+      if (ov.flashingBar) {
+        box(deckHiGroup, ...ov.flashingBar.size, ...ov.flashingBar.pos, new THREE.MeshBasicMaterial({ color: "#63cf9d" }));
       }
     }
-    // Orange joist prep zone (right of living slider near house wall) + 24 lin ft simple L-flashing
-    box(deckHiGroup, 9.0, 0.68, 3.2, 11.5, 17.22, 17.6, new THREE.MeshBasicMaterial({ color: "#ff8c2e", transparent: true, opacity: 0.76 }));
-    box(deckHiGroup, 23.0, 0.26, 0.30, 6.5, 18.25, 16.15, new THREE.MeshBasicMaterial({ color: "#63cf9d" }));
     deckHiGroup.visible = false;
   }
 

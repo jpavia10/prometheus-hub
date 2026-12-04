@@ -1,10 +1,10 @@
 {
-  "schemaVersion": "15.1",
+  "schemaVersion": "16.0",
   "meta": {
     "project": "Hephaestus Hearth",
     "pillar": "pillars/hearth/",
     "units": "ft",
-    "revision": "2026-12-01-arch-audit",
+    "revision": "2026-12-02-config-only",
     "property": "Frazier Park, CA Residence \u00b7 Built 1990 \u00b7 4 Bed / 3 Bath \u00b7 2,304 ft\u00b2 living + 240 ft\u00b2 garage \u00b7 3,485 ft\u00b2 R-1 lot (~50\u00d770 ft)",
     "envelope": {
       "widthFt": 36,
@@ -399,7 +399,49 @@
         ],
         "note": "Inspection Safety 3.8.1 & Phase 3: pour concrete footings w/ #4 rebar, replace lower posts & stair stringer clearance."
       }
-    ]
+    ],
+    "overlay": {
+      "xStart": -5.0,
+      "zStart": 16.24,
+      "zSpan": 9.52,
+      "y": 18.08,
+      "boardH": 0.14,
+      "boardD": 0.39,
+      "evenPattern": [
+        11.9,
+        10.9
+      ],
+      "oddPattern": [
+        4.9,
+        11.9,
+        5.9
+      ],
+      "gap": 0.1,
+      "orangeZone": {
+        "size": [
+          9.0,
+          0.68,
+          3.2
+        ],
+        "pos": [
+          11.5,
+          17.22,
+          17.6
+        ]
+      },
+      "flashingBar": {
+        "size": [
+          23.0,
+          0.26,
+          0.3
+        ],
+        "pos": [
+          6.5,
+          18.25,
+          16.15
+        ]
+      }
+    }
   },
   "mep": [
     {
@@ -1301,5 +1343,1323 @@
         "label": "Violet's Room 46.5x46.5\" rear window"
       }
     ]
-  }
+  },
+  "lot": {
+    "widthFt": 50,
+    "depthFt": 70,
+    "areaSqFt": 3485,
+    "cx": 1.0,
+    "cz": 12.0,
+    "provenance": "appraisal",
+    "source": "Oct 11, 2024 Appraisal (3,485 sq ft R-1 parcel, ~50x70 ft). Replaces the earlier 58x88 ft visual diorama pad so the 3D lot matches the recorded parcel dimensions.",
+    "terrain": {
+      "segX": 48,
+      "segZ": 64,
+      "baseY": -0.04,
+      "streetZ": 44.0,
+      "streetY": -2.3,
+      "drivewayXMin": -19.0,
+      "drivewayXMax": -4.2,
+      "drivewayZStart": 16.0,
+      "drivewayZLen": 28.0,
+      "drivewayDropY": 2.2,
+      "hillZStart": -20.0,
+      "hillRiseScale": 0.9,
+      "hillMaxY": 5.5
+    },
+    "plinth": {
+      "pad": 1.2,
+      "height": 4.8,
+      "y": -4.82,
+      "brassPad": 1.8,
+      "brassHeight": 0.3,
+      "brassY": -7.25
+    },
+    "driveway": {
+      "w": 13.6,
+      "h": 0.28,
+      "run": 28.0,
+      "drop": 2.2,
+      "x": -11.4,
+      "y": -1.06,
+      "z": 30.0
+    },
+    "drain": {
+      "w": 13.7,
+      "h": 0.3,
+      "d": 0.62,
+      "x": -11.4,
+      "y": -1.75,
+      "z": 40.5
+    },
+    "retainingWalls": [
+      {
+        "w": 30.0,
+        "h": 2.8,
+        "d": 0.88,
+        "x": 10.8,
+        "y": -0.95,
+        "z": 44.0,
+        "mat": "cmu"
+      },
+      {
+        "w": 30.4,
+        "h": 0.24,
+        "d": 1.12,
+        "x": 10.8,
+        "y": 0.52,
+        "z": 44.0,
+        "mat": "cap"
+      },
+      {
+        "w": 0.88,
+        "h": 2.8,
+        "d": 6.0,
+        "x": -4.3,
+        "y": -0.95,
+        "z": 41.2,
+        "mat": "cmu"
+      }
+    ],
+    "fences": [
+      {
+        "w": 0.75,
+        "h": 1.3,
+        "d": 64.0,
+        "x": 25.5,
+        "y": 0.55,
+        "z": 12.0,
+        "mat": "cmu"
+      },
+      {
+        "w": 0.28,
+        "h": 5.4,
+        "d": 64.0,
+        "x": 25.5,
+        "y": 3.8,
+        "z": 12.0,
+        "mat": "cedar"
+      },
+      {
+        "w": 0.28,
+        "h": 5.2,
+        "d": 64.0,
+        "x": -23.6,
+        "y": 2.55,
+        "z": 12.0,
+        "mat": "whiteFence"
+      }
+    ]
+  },
+  "exterior": {
+    "wallThickness": 0.62,
+    "floorBands": [
+      [
+        0,
+        8.5
+      ],
+      [
+        8.5,
+        17.5
+      ],
+      [
+        17.5,
+        26.5
+      ]
+    ],
+    "walls": [
+      {
+        "axis": "z",
+        "fixedPos": 16,
+        "outDir": 1,
+        "uMin": -18,
+        "uMax": 18,
+        "yMin": 0,
+        "yMax": 26.5,
+        "openingsKey": "front_z16"
+      },
+      {
+        "axis": "x",
+        "fixedPos": -18,
+        "outDir": -1,
+        "uMin": -16,
+        "uMax": 16,
+        "yMin": 0,
+        "yMax": 26.5,
+        "openingsKey": "left_x_neg18"
+      },
+      {
+        "axis": "x",
+        "fixedPos": 18,
+        "outDir": 1,
+        "uMin": -16,
+        "uMax": 16,
+        "yMin": 0,
+        "yMax": 26.5,
+        "openingsKey": "right_x_pos18"
+      },
+      {
+        "axis": "z",
+        "fixedPos": -16,
+        "outDir": -1,
+        "uMin": -18,
+        "uMax": 18,
+        "yMin": 0,
+        "yMax": 26.5,
+        "openingsKey": "rear_z_neg16"
+      }
+    ],
+    "bellyBandYs": [
+      8.55,
+      17.55
+    ],
+    "bellyBandSpan": {
+      "w": 36.75,
+      "d": 32.75,
+      "h": 0.34,
+      "thick": 0.16,
+      "zOffset": 16.36,
+      "xOffset": 18.36
+    },
+    "cornerPosts": [
+      [
+        -18.34,
+        16.34
+      ],
+      [
+        18.34,
+        16.34
+      ],
+      [
+        -18.34,
+        -16.34
+      ],
+      [
+        18.34,
+        -16.34
+      ]
+    ],
+    "cornerPostHeight": 26.5,
+    "electricalPanel": {
+      "box": [
+        0.45,
+        2.2,
+        1.35
+      ],
+      "pos": [
+        -18.5,
+        5.4,
+        11.0
+      ],
+      "meterPos": [
+        -18.78,
+        5.8,
+        11.0
+      ],
+      "meterR": 0.32,
+      "meterH": 0.42
+    },
+    "decks": {
+      "supportPostXs": [
+        -4.6,
+        6.5,
+        17.6
+      ],
+      "supportPostZ": 25.6,
+      "lowerPost": {
+        "size": 0.54,
+        "h": 8.5,
+        "y": 4.25
+      },
+      "upperPost": {
+        "size": 0.6,
+        "h": 9.0,
+        "y": 13.0
+      },
+      "rimJoistYs": [
+        8.68,
+        17.68
+      ],
+      "rimFront": {
+        "w": 23.2,
+        "h": 0.92,
+        "d": 0.32,
+        "x": 6.5,
+        "z": 25.92
+      },
+      "rimSides": [
+        {
+          "w": 0.32,
+          "h": 0.92,
+          "d": 10.0,
+          "x": -4.92,
+          "z": 21.0
+        },
+        {
+          "w": 0.32,
+          "h": 0.92,
+          "d": 10.0,
+          "x": 17.92,
+          "z": 21.0
+        }
+      ],
+      "exposedJoists": {
+        "xMin": -4.6,
+        "xMax": 17.6,
+        "step": 1.35,
+        "w": 0.22,
+        "h": 0.78,
+        "d": 9.8,
+        "y": 17.28,
+        "z": 21.0
+      },
+      "railings": [
+        {
+          "x1": -5.0,
+          "z1": 25.8,
+          "x2": 17.9,
+          "z2": 25.8,
+          "y": 9.0,
+          "h": 3.2
+        },
+        {
+          "x1": 17.9,
+          "z1": 16.2,
+          "x2": 17.9,
+          "z2": 25.8,
+          "y": 9.0,
+          "h": 3.2
+        },
+        {
+          "x1": -5.0,
+          "z1": 16.2,
+          "x2": -5.0,
+          "z2": 22.5,
+          "y": 9.0,
+          "h": 3.2
+        },
+        {
+          "x1": -5.0,
+          "z1": 25.8,
+          "x2": 17.9,
+          "z2": 25.8,
+          "y": 18.0,
+          "h": 3.35
+        },
+        {
+          "x1": 17.9,
+          "z1": 16.2,
+          "x2": 17.9,
+          "z2": 25.8,
+          "y": 18.0,
+          "h": 3.35
+        },
+        {
+          "x1": -5.0,
+          "z1": 16.2,
+          "x2": -5.0,
+          "z2": 25.8,
+          "y": 18.0,
+          "h": 3.35
+        }
+      ],
+      "upperRailPostXs": [
+        -4.85,
+        2.75,
+        10.35,
+        17.75
+      ],
+      "upperRailPost": {
+        "size": 0.48,
+        "h": 3.55,
+        "y": 19.75,
+        "z": 25.75
+      },
+      "exteriorStairs": {
+        "runX": 7.8,
+        "riseY": 8.2,
+        "stringerPos": [
+          -0.7,
+          4.15,
+          25.55
+        ],
+        "stringerH": 0.56,
+        "stringerD": 0.26,
+        "steps": 11,
+        "xStart": -4.3,
+        "xSpan": 7.2,
+        "yStart": 0.45,
+        "ySpan": 7.6,
+        "treadZ": 24.15,
+        "treadSize": [
+          0.82,
+          0.2,
+          2.8
+        ],
+        "slatTopY": 8.22,
+        "slatZ": 25.55
+      }
+    },
+    "masterBalcony": {
+      "railings": [
+        {
+          "x1": -22.4,
+          "z1": -12.9,
+          "x2": -18.1,
+          "z2": -12.9,
+          "y": 18.0,
+          "h": 3.2
+        },
+        {
+          "x1": -22.4,
+          "z1": -12.9,
+          "x2": -22.4,
+          "z2": -3.6,
+          "y": 18.0,
+          "h": 3.2
+        },
+        {
+          "x1": -22.4,
+          "z1": -3.6,
+          "x2": -18.1,
+          "z2": -3.6,
+          "y": 18.0,
+          "h": 3.2
+        }
+      ],
+      "fascia": {
+        "size": [
+          0.28,
+          0.85,
+          9.5
+        ],
+        "pos": [
+          -22.4,
+          17.65,
+          -8.25
+        ]
+      },
+      "postZs": [
+        -4.0,
+        -12.5
+      ],
+      "postX": -22.1,
+      "postSize": 0.48,
+      "postH": 17.5,
+      "postY": 8.75,
+      "braceX": -20.1,
+      "braceY": 15.6,
+      "braceSize": [
+        0.36,
+        4.6,
+        0.36
+      ],
+      "braceRotZ": 0.72
+    },
+    "roof": {
+      "baseY": 26.5,
+      "ridgeH": 4.6,
+      "halfSpan": 17.5,
+      "roofW": 38.8,
+      "thick": 0.42,
+      "fasciaY": 26.35,
+      "fasciaH": 0.56,
+      "fasciaD": 0.22,
+      "ridgeCapH": 0.32,
+      "ridgeCapD": 0.55,
+      "soffitY": 26.22,
+      "soffitD": 1.55,
+      "soffitZ": 16.75,
+      "gableHalfSpan": 16.1,
+      "gableDepth": 0.55,
+      "gableY": 26.4,
+      "gableLeftX": -18.25,
+      "gableRightX": 17.7,
+      "chimney": {
+        "x": 15.2,
+        "z": 13.2,
+        "r": 0.32,
+        "h": 3.2,
+        "y": 28.9,
+        "capR": 0.56,
+        "capH": 0.34,
+        "capY": 30.62,
+        "bootSize": [
+          1.35,
+          0.18,
+          1.35
+        ],
+        "bootY": 27.55
+      }
+    }
+  },
+  "partitions": [
+    {
+      "floor": 0,
+      "axis": "x",
+      "fixedPos": -6.0,
+      "u0": -16,
+      "u1": 16,
+      "floorY": 0.42,
+      "wallH": 8.0,
+      "doorCenter": -10.0,
+      "doorW": 3.0,
+      "doorH": 6.8,
+      "mat": "drywall"
+    },
+    {
+      "floor": 0,
+      "axis": "z",
+      "fixedPos": -4.0,
+      "u0": -18,
+      "u1": -6,
+      "floorY": 0.42,
+      "wallH": 8.0,
+      "doorCenter": -10.5,
+      "doorW": 3.0,
+      "doorH": 6.8,
+      "mat": "drywall"
+    },
+    {
+      "floor": 1,
+      "axis": "x",
+      "fixedPos": -6.0,
+      "u0": -16,
+      "u1": 16,
+      "floorY": 8.92,
+      "wallH": 8.4,
+      "doorCenter": -1.5,
+      "doorW": 3.2,
+      "doorH": 6.8,
+      "mat": "drywall"
+    },
+    {
+      "floor": 1,
+      "axis": "z",
+      "fixedPos": -4.0,
+      "u0": -18,
+      "u1": -6,
+      "floorY": 8.92,
+      "wallH": 8.4,
+      "doorCenter": -9.5,
+      "doorW": 3.0,
+      "doorH": 6.8,
+      "mat": "drywall"
+    },
+    {
+      "floor": 1,
+      "axis": "x",
+      "fixedPos": 6.0,
+      "u0": 2,
+      "u1": 16,
+      "floorY": 8.92,
+      "wallH": 8.4,
+      "doorCenter": 11.5,
+      "doorW": 3.4,
+      "doorH": 6.8,
+      "mat": "drywall"
+    },
+    {
+      "floor": 1,
+      "axis": "x",
+      "fixedPos": 6.0,
+      "u0": -6,
+      "u1": 2,
+      "floorY": 8.92,
+      "wallH": 8.4,
+      "doorCenter": -2.0,
+      "doorW": 2.8,
+      "doorH": 6.8,
+      "mat": "drywall"
+    },
+    {
+      "floor": 1,
+      "axis": "x",
+      "fixedPos": 6.0,
+      "u0": -16,
+      "u1": -6,
+      "floorY": 8.92,
+      "wallH": 8.4,
+      "doorCenter": -9.5,
+      "doorW": 3.0,
+      "doorH": 6.8,
+      "mat": "drywall"
+    },
+    {
+      "floor": 1,
+      "axis": "z",
+      "fixedPos": 2.0,
+      "u0": 6,
+      "u1": 18,
+      "floorY": 8.92,
+      "wallH": 8.4,
+      "doorCenter": 0,
+      "doorW": 0,
+      "doorH": 0,
+      "mat": "drywall"
+    },
+    {
+      "floor": 1,
+      "axis": "z",
+      "fixedPos": -6.0,
+      "u0": 6,
+      "u1": 18,
+      "floorY": 8.92,
+      "wallH": 8.4,
+      "doorCenter": 0,
+      "doorW": 0,
+      "doorH": 0,
+      "mat": "drywall"
+    },
+    {
+      "floor": 2,
+      "axis": "z",
+      "fixedPos": 0.0,
+      "u0": -18,
+      "u1": -7,
+      "floorY": 17.92,
+      "wallH": 8.4,
+      "doorCenter": -9.2,
+      "doorW": 3.0,
+      "doorH": 6.8,
+      "mat": "drywall"
+    },
+    {
+      "floor": 2,
+      "axis": "z",
+      "fixedPos": 0.0,
+      "u0": -7,
+      "u1": -1,
+      "floorY": 17.92,
+      "wallH": 8.4,
+      "doorCenter": 0,
+      "doorW": 0,
+      "doorH": 0,
+      "mat": "drywall"
+    },
+    {
+      "floor": 2,
+      "axis": "z",
+      "fixedPos": 0.0,
+      "u0": 6,
+      "u1": 18,
+      "floorY": 17.92,
+      "wallH": 8.4,
+      "doorCenter": 8.2,
+      "doorW": 3.0,
+      "doorH": 6.8,
+      "mat": "drywall"
+    },
+    {
+      "floor": 2,
+      "axis": "x",
+      "fixedPos": -7.0,
+      "u0": -16,
+      "u1": 0,
+      "floorY": 17.92,
+      "wallH": 8.4,
+      "doorCenter": -5.5,
+      "doorW": 2.8,
+      "doorH": 6.8,
+      "mat": "drywall"
+    },
+    {
+      "floor": 2,
+      "axis": "x",
+      "fixedPos": -1.0,
+      "u0": -16,
+      "u1": 0,
+      "floorY": 17.92,
+      "wallH": 8.4,
+      "doorCenter": 0,
+      "doorW": 0,
+      "doorH": 0,
+      "mat": "navyWall"
+    },
+    {
+      "floor": 2,
+      "axis": "x",
+      "fixedPos": 6.0,
+      "u0": -16,
+      "u1": 0,
+      "floorY": 17.92,
+      "wallH": 8.4,
+      "doorCenter": 0,
+      "doorW": 0,
+      "doorH": 0,
+      "mat": "blushWall"
+    }
+  ],
+  "stairs": [
+    {
+      "id": "stair-mudroom",
+      "roomId": "mudroom",
+      "floor": 0,
+      "steps": 12,
+      "x": -8.0,
+      "yStart": 0.8,
+      "ySpan": 7.8,
+      "zStart": -14.5,
+      "zSpan": 9.2,
+      "treadSize": [
+        3.2,
+        0.35,
+        0.85
+      ],
+      "mat": "woodRail"
+    },
+    {
+      "id": "stair-central",
+      "roomId": "foyer",
+      "floor": 1,
+      "steps": 13,
+      "x": 1.5,
+      "yStart": 9.3,
+      "ySpan": 8.4,
+      "zStart": 4.2,
+      "zSpan": -11.2,
+      "treadSize": [
+        3.6,
+        0.32,
+        0.92
+      ],
+      "mat": "woodRail",
+      "handrail": {
+        "x": -0.25,
+        "y": 16.5,
+        "z": -1.4,
+        "run": 11.2,
+        "rise": 8.4,
+        "spindleH": 3.0,
+        "spindleOffsetY": 1.55
+      },
+      "safetyGate": {
+        "roomId": "violet-bath",
+        "floor": 2,
+        "size": [
+          3.6,
+          2.7,
+          0.14
+        ],
+        "pos": [
+          1.5,
+          19.3,
+          0.1
+        ],
+        "mat": "rail"
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "kind": "fireplace",
+      "roomId": "living",
+      "floor": 2,
+      "pos": [
+        15.2,
+        17.95,
+        13.4
+      ],
+      "rotY": -2.3562
+    },
+    {
+      "kind": "box",
+      "roomId": "living",
+      "floor": 2,
+      "size": [
+        8.2,
+        1.1,
+        3.1
+      ],
+      "pos": [
+        7.0,
+        18.5,
+        5.8
+      ],
+      "mat": "charcoalFabric"
+    },
+    {
+      "kind": "box",
+      "roomId": "living",
+      "floor": 2,
+      "size": [
+        8.2,
+        1.3,
+        0.85
+      ],
+      "pos": [
+        7.0,
+        19.5,
+        4.65
+      ],
+      "mat": "charcoalFabric"
+    },
+    {
+      "kind": "box",
+      "roomId": "living",
+      "floor": 2,
+      "size": [
+        3.1,
+        1.1,
+        6.2
+      ],
+      "pos": [
+        4.4,
+        18.5,
+        8.8
+      ],
+      "mat": "charcoalFabric"
+    },
+    {
+      "kind": "box",
+      "roomId": "living",
+      "floor": 2,
+      "size": [
+        0.85,
+        1.3,
+        6.2
+      ],
+      "pos": [
+        3.25,
+        19.5,
+        8.8
+      ],
+      "mat": "charcoalFabric"
+    },
+    {
+      "kind": "box",
+      "roomId": "living",
+      "floor": 2,
+      "size": [
+        3.8,
+        1.2,
+        2.2
+      ],
+      "pos": [
+        8.6,
+        18.55,
+        9.2
+      ],
+      "mat": "woodRail"
+    },
+    {
+      "kind": "box",
+      "roomId": "living",
+      "floor": 2,
+      "size": [
+        0.18,
+        2.8,
+        4.8
+      ],
+      "pos": [
+        17.45,
+        22.35,
+        7.2
+      ],
+      "mat": "dark",
+      "cast": false
+    },
+    {
+      "kind": "box",
+      "roomId": "kitchen",
+      "floor": 2,
+      "size": [
+        2.2,
+        2.85,
+        13.0
+      ],
+      "pos": [
+        -16.4,
+        19.37,
+        8.6
+      ],
+      "mat": "rail"
+    },
+    {
+      "kind": "box",
+      "roomId": "kitchen",
+      "floor": 2,
+      "size": [
+        2.3,
+        0.18,
+        13.1
+      ],
+      "pos": [
+        -16.4,
+        20.89,
+        8.6
+      ],
+      "mat": "quartz",
+      "cast": false
+    },
+    {
+      "kind": "box",
+      "roomId": "kitchen",
+      "floor": 2,
+      "size": [
+        10.8,
+        2.85,
+        2.2
+      ],
+      "pos": [
+        -12.0,
+        19.37,
+        14.3
+      ],
+      "mat": "rail"
+    },
+    {
+      "kind": "box",
+      "roomId": "kitchen",
+      "floor": 2,
+      "size": [
+        10.9,
+        0.18,
+        2.3
+      ],
+      "pos": [
+        -12.0,
+        20.89,
+        14.3
+      ],
+      "mat": "quartz",
+      "cast": false
+    },
+    {
+      "kind": "box",
+      "roomId": "kitchen",
+      "floor": 2,
+      "size": [
+        2.4,
+        2.85,
+        8.6
+      ],
+      "pos": [
+        -6.8,
+        19.37,
+        8.6
+      ],
+      "mat": "woodRail"
+    },
+    {
+      "kind": "box",
+      "roomId": "kitchen",
+      "floor": 2,
+      "size": [
+        2.6,
+        0.18,
+        8.8
+      ],
+      "pos": [
+        -6.8,
+        20.89,
+        8.6
+      ],
+      "mat": "quartz",
+      "cast": false
+    },
+    {
+      "kind": "box",
+      "roomId": "kitchen",
+      "floor": 2,
+      "size": [
+        2.6,
+        3.0,
+        2.5
+      ],
+      "pos": [
+        -16.2,
+        19.45,
+        8.0
+      ],
+      "mat": "dark"
+    },
+    {
+      "kind": "box",
+      "roomId": "kitchen",
+      "floor": 2,
+      "size": [
+        1.4,
+        1.2,
+        2.6
+      ],
+      "pos": [
+        -16.6,
+        23.35,
+        8.0
+      ],
+      "mat": "dark",
+      "cast": false
+    },
+    {
+      "kind": "box",
+      "roomId": "kitchen",
+      "floor": 2,
+      "size": [
+        2.2,
+        0.22,
+        1.8
+      ],
+      "pos": [
+        -15.6,
+        20.97,
+        13.8
+      ],
+      "mat": "metal",
+      "cast": false
+    },
+    {
+      "kind": "box",
+      "roomId": "kitchen",
+      "floor": 2,
+      "size": [
+        2.8,
+        6.0,
+        2.6
+      ],
+      "pos": [
+        -6.8,
+        20.95,
+        2.2
+      ],
+      "mat": "metal"
+    },
+    {
+      "kind": "box",
+      "roomId": "kitchen",
+      "floor": 2,
+      "size": [
+        1.2,
+        2.1,
+        1.2
+      ],
+      "pos": [
+        -4.6,
+        19.0,
+        6.6
+      ],
+      "mat": "dark"
+    },
+    {
+      "kind": "box",
+      "roomId": "kitchen",
+      "floor": 2,
+      "size": [
+        1.2,
+        2.1,
+        1.2
+      ],
+      "pos": [
+        -4.6,
+        19.0,
+        10.2
+      ],
+      "mat": "dark"
+    },
+    {
+      "kind": "bed",
+      "roomId": "master-bed",
+      "floor": 2,
+      "pos": [
+        -12.8,
+        17.95,
+        -10.5
+      ],
+      "w": 6.4,
+      "l": 7.2,
+      "rotY": 0
+    },
+    {
+      "kind": "box",
+      "roomId": "master-bed",
+      "floor": 2,
+      "size": [
+        1.6,
+        2.6,
+        4.4
+      ],
+      "pos": [
+        -16.8,
+        19.25,
+        -2.8
+      ],
+      "mat": "woodRail"
+    },
+    {
+      "kind": "bathSet",
+      "roomId": "master-bath",
+      "floor": 2,
+      "y": 17.95,
+      "vanity": [
+        -5.8,
+        -8.0
+      ],
+      "toilet": [
+        -5.6,
+        -13.4
+      ],
+      "tub": [
+        -2.8,
+        -12.5
+      ],
+      "vanMat": "dark"
+    },
+    {
+      "kind": "bathSet",
+      "roomId": "violet-bath",
+      "floor": 2,
+      "y": 17.95,
+      "vanity": [
+        0.4,
+        -13.0
+      ],
+      "toilet": [
+        2.6,
+        -13.8
+      ],
+      "tub": [
+        4.4,
+        -12.5
+      ],
+      "vanMat": "woodRail"
+    },
+    {
+      "kind": "bed",
+      "roomId": "violet-room",
+      "floor": 2,
+      "pos": [
+        12.2,
+        17.95,
+        -10.2
+      ],
+      "w": 4.8,
+      "l": 6.6,
+      "rotY": 0
+    },
+    {
+      "kind": "box",
+      "roomId": "violet-room",
+      "floor": 2,
+      "size": [
+        1.6,
+        2.8,
+        4.2
+      ],
+      "pos": [
+        7.2,
+        19.35,
+        -4.5
+      ],
+      "mat": "rail"
+    },
+    {
+      "kind": "box",
+      "roomId": "office",
+      "floor": 1,
+      "size": [
+        6.4,
+        2.4,
+        2.4
+      ],
+      "pos": [
+        12.2,
+        10.15,
+        12.2
+      ],
+      "mat": "woodRail"
+    },
+    {
+      "kind": "box",
+      "roomId": "office",
+      "floor": 1,
+      "size": [
+        2.8,
+        1.4,
+        0.14
+      ],
+      "pos": [
+        10.8,
+        12.05,
+        12.8
+      ],
+      "mat": "dark",
+      "cast": false
+    },
+    {
+      "kind": "box",
+      "roomId": "office",
+      "floor": 1,
+      "size": [
+        2.8,
+        1.4,
+        0.14
+      ],
+      "pos": [
+        13.8,
+        12.05,
+        12.8
+      ],
+      "mat": "dark",
+      "cast": false
+    },
+    {
+      "kind": "box",
+      "roomId": "office",
+      "floor": 1,
+      "size": [
+        0.18,
+        2.4,
+        4.0
+      ],
+      "pos": [
+        17.45,
+        13.35,
+        7.5
+      ],
+      "mat": "dark",
+      "cast": false
+    },
+    {
+      "kind": "box",
+      "roomId": "studio",
+      "floor": 1,
+      "size": [
+        0.14,
+        7.6,
+        14.0
+      ],
+      "pos": [
+        -6.3,
+        12.75,
+        6.0
+      ],
+      "mat": "mirror",
+      "cast": false
+    },
+    {
+      "kind": "box",
+      "roomId": "laundry",
+      "floor": 1,
+      "size": [
+        2.4,
+        3.2,
+        2.5
+      ],
+      "pos": [
+        -14.2,
+        10.55,
+        -14.2
+      ],
+      "mat": "ceramic"
+    },
+    {
+      "kind": "box",
+      "roomId": "laundry",
+      "floor": 1,
+      "size": [
+        2.4,
+        3.2,
+        2.5
+      ],
+      "pos": [
+        -11.4,
+        10.55,
+        -14.2
+      ],
+      "mat": "ceramic"
+    },
+    {
+      "kind": "box",
+      "roomId": "laundry",
+      "floor": 1,
+      "size": [
+        6.8,
+        2.4,
+        1.2
+      ],
+      "pos": [
+        -12.8,
+        14.75,
+        -15.0
+      ],
+      "mat": "oakCab"
+    },
+    {
+      "kind": "bathSet",
+      "roomId": "guest-bath",
+      "floor": 1,
+      "y": 8.95,
+      "vanity": [
+        7.4,
+        -2.0
+      ],
+      "toilet": [
+        10.6,
+        -4.4
+      ],
+      "tub": [
+        14.8,
+        -2.0
+      ],
+      "vanMat": "woodRail"
+    },
+    {
+      "kind": "bed",
+      "roomId": "guest-bed",
+      "floor": 1,
+      "pos": [
+        12.2,
+        8.95,
+        -11.2
+      ],
+      "w": 5.2,
+      "l": 6.8,
+      "rotY": 0
+    },
+    {
+      "kind": "cylinder",
+      "roomId": "crawlspace",
+      "floor": 0,
+      "r": 1.0,
+      "h": 5.2,
+      "pos": [
+        1.5,
+        3.05,
+        -10.5
+      ],
+      "mat": "metal"
+    },
+    {
+      "kind": "box",
+      "roomId": "crawlspace",
+      "floor": 0,
+      "size": [
+        2.2,
+        5.0,
+        2.4
+      ],
+      "pos": [
+        4.4,
+        2.95,
+        -10.5
+      ],
+      "mat": "metal"
+    },
+    {
+      "kind": "box",
+      "roomId": "garage",
+      "floor": 0,
+      "size": [
+        1.8,
+        5.8,
+        12.0
+      ],
+      "pos": [
+        -16.8,
+        3.1,
+        4.0
+      ],
+      "mat": "woodRail"
+    }
+  ]
 }

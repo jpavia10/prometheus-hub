@@ -1,18 +1,49 @@
-/* Hearth 3D Module 6: Camera Controller, Orbit, First-Person Walk & Raycast Picking */
+/* Hearth 3D Module 6: Camera Controller, Walk Collision (Doors Only) & Phone Thumb Pad */
 (function () {
   "use strict";
 
-  function createCameraController(canvas, camera, houseGroup, onPickRoom) {
+  function createCameraController(canvas, camera, houseGroup, getConfig, onPickRoom) {
     const cam = {
-      target: new THREE.Vector3(2, 12, 18),
-      dTarget: new THREE.Vector3(2, 12, 18),
-      sph: new THREE.Spherical(96, 1.16, 0.42),
-      dSph: new THREE.Spherical(96, 1.16, 0.42),
+      target: new THREE.Vector3(1, 12, 14),
+      dTarget: new THREE.Vector3(1, 12, 14),
+      sph: new THREE.Spherical(90, 1.16, 0.42),
+      dSph: new THREE.Spherical(90, 1.16, 0.42),
       walkPos: new THREE.Vector3(4, 23.2, 8),
-      yaw: 0, pitch: -0.05, mode: "exterior"
+      walkFloor: 2,
+      yaw: 0, pitch: -0.05, mode: "exterior",
+      padMove: { x: 0, z: 0 }
     };
     const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), keys = {};
     let down = false, moved = false, lx = 0, ly = 0, pinch = 0;
+
+    function canWalkTo(nx, nz, floorN) {
+      const cfg = getConfig ? getConfig() : null;
+      if (!cfg) return true;
+      const env = cfg.meta.envelope;
+      const m = 0.75;
+      // Stay inside house envelope (or on valid floor rooms)
+      if (nx < env.xMin + m || nx > env.xMax - m || nz < env.zMin + m || nz > env.zMax - m) return false;
+      // Check partitions on current floor: allow crossing ONLY inside door opening!
+      const parts = (cfg.partitions || []).filter((p) => p.floor === floorN);
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        const halfT = 0.65;
+        if (p.axis === "x") {
+          const crosses = (cam.walkPos.x <= p.fixedPos + halfT && nx >= p.fixedPos - halfT) || (cam.walkPos.x >= p.fixedPos - halfT && nx <= p.fixedPos + halfT);
+          if (crosses && nz >= p.u0 && nz <= p.u1) {
+            const inDoor = p.doorW > 0 && nz >= (p.doorCenter - p.doorW / 2 + 0.3) && nz <= (p.doorCenter + p.doorW / 2 - 0.3);
+            if (!inDoor) return false;
+          }
+        } else {
+          const crosses = (cam.walkPos.z <= p.fixedPos + halfT && nz >= p.fixedPos - halfT) || (cam.walkPos.z >= p.fixedPos - halfT && nz <= p.fixedPos + halfT);
+          if (crosses && nx >= p.u0 && nx <= p.u1) {
+            const inDoor = p.doorW > 0 && nx >= (p.doorCenter - p.doorW / 2 + 0.3) && nx <= (p.doorCenter + p.doorW / 2 - 0.3);
+            if (!inDoor) return false;
+          }
+        }
+      }
+      return true;
+    }
 
     const onDown = (e) => { down = true; moved = false; lx = e.clientX; ly = e.clientY; };
     const onMove = (e) => {
@@ -66,13 +97,17 @@
 
     function step(dt) {
       if (cam.mode === "walk") {
-        const sp = 12 * dt;
+        const sp = 10 * dt;
         const fw = new THREE.Vector3(-Math.sin(cam.yaw), 0, -Math.cos(cam.yaw));
         const rt = new THREE.Vector3(Math.cos(cam.yaw), 0, -Math.sin(cam.yaw));
-        if (keys.KeyW) cam.walkPos.addScaledVector(fw, sp);
-        if (keys.KeyS) cam.walkPos.addScaledVector(fw, -sp);
-        if (keys.KeyD) cam.walkPos.addScaledVector(rt, sp);
-        if (keys.KeyA) cam.walkPos.addScaledVector(rt, -sp);
+        let dz = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) + cam.padMove.z;
+        let dx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + cam.padMove.x;
+        if (dx !== 0 || dz !== 0) {
+          const candX = cam.walkPos.x + (fw.x * dz + rt.x * dx) * sp;
+          const candZ = cam.walkPos.z + (fw.z * dz + rt.z * dx) * sp;
+          if (canWalkTo(candX, cam.walkPos.z, cam.walkFloor)) cam.walkPos.x = candX;
+          if (canWalkTo(cam.walkPos.x, candZ, cam.walkFloor)) cam.walkPos.z = candZ;
+        }
         camera.position.copy(cam.walkPos);
         camera.lookAt(cam.walkPos.x - Math.sin(cam.yaw) * Math.cos(cam.pitch), cam.walkPos.y + Math.sin(cam.pitch), cam.walkPos.z - Math.cos(cam.yaw) * Math.cos(cam.pitch));
       } else {
@@ -96,7 +131,7 @@
       window.removeEventListener("keyup", onKeyUp);
     }
 
-    return { cam, step, dispose };
+    return { cam, canWalkTo, step, dispose };
   }
 
   window.HearthCamera = { createCameraController };

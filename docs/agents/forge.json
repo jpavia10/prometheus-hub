@@ -1,6 +1,6 @@
 {
- "built": "2026-12-04T08:57:29Z",
- "checked": "2026-12-04T15:36:16Z",
+ "built": "2026-12-04T15:55:23Z",
+ "checked": "2026-12-04T15:55:23Z",
  "version": 2,
  "today": "2026-12-04",
  "sources": {
@@ -23,7 +23,7 @@
   "pending_scores": 3
  },
  "totals": {
-  "todo": 86,
+  "todo": 85,
   "late": 12,
   "due7": 36,
   "delivered": 0,
@@ -32,17 +32,17 @@
  },
  "per": {
   "Gemini": {
-   "todo": 65,
+   "todo": 64,
    "late": 5,
    "due7": 29,
    "delivered": 0,
    "queued": 2,
-   "done7": 2,
+   "done7": 3,
    "withdrawn": 70,
-   "items": 997,
+   "items": 990,
    "floor": 50,
    "by": {
-    "hub": 61,
+    "hub": 60,
     "titan": 3,
     "tproj": 1,
     "board": 0
@@ -280,10 +280,10 @@
    }
   },
   "Hephaestus Hearth": {
-   "todo": 10,
+   "todo": 9,
    "delivered": 0,
    "by": {
-    "Gemini": 8,
+    "Gemini": 7,
     "Muse": 2
    }
   },
@@ -3549,11 +3549,11 @@
    "pid": "hearth",
    "id": "HEA-GEM-37",
    "title": "Hearth 3D dollhouse: rebuilt from the house config only (step 2 of HEARTH_PLAN.md)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-16",
    "items": 7,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-04",
+   "review": "Accepted 2026-12-04 (Claude): every line of step 2 checked in a phone-size browser (config-only geometry with rebuild(), 50 x 70 lot from the appraisal, walk stops at walls with a thumb pad, 1024 shadows, no frames off screen, 2D labels clipped to their rooms); merged as d152 and Hearth now rebuilds the model when a room is measured or added. Open for the next round: names cut off in narrow rooms in the 2D plan, overlapping room labels in the Dollhouse view, and 30 fps on a real S24 Ultra not yet shown.",
    "reopened": "",
    "delivered": null,
    "detail": {

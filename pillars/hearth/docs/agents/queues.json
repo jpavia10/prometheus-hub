@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-02",
+ "updated": "2026-12-04",
  "pillar": "hearth",
  "agents": [
   {
@@ -2169,7 +2169,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-02",
      "id": "HEA-GEM-37",
      "title": "Hearth 3D dollhouse: rebuilt from the house config only (step 2 of HEARTH_PLAN.md)",
@@ -2221,7 +2221,9 @@
       "a criterion marked pass without a number or a check",
       "coordinates still in js/geometry-*.js",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "closed": "2026-12-04",
+     "review": "Accepted 2026-12-04 (Claude): every line of step 2 checked in a phone-size browser (config-only geometry with rebuild(), 50 x 70 lot from the appraisal, walk stops at walls with a thumb pad, 1024 shadows, no frames off screen, 2D labels clipped to their rooms); merged as d152 and Hearth now rebuilds the model when a room is measured or added. Open for the next round: names cut off in narrow rooms in the 2D plan, overlapping room labels in the Dollhouse view, and 30 fps on a real S24 Ultra not yet shown."
     },
     {
      "state": "now",

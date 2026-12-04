@@ -2,7 +2,7 @@
 
 # Hephaestus Hearth · homework for Gemini
 
-Updated 2026-12-02 17:39 UTC · 8 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-04 15:55 UTC · 7 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -215,56 +215,7 @@ Updated 2026-12-02 17:39 UTC · 8 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-## 5. HEA-GEM-37 · Hearth 3D dollhouse: rebuilt from the house config only (step 2 of HEARTH_PLAN.md)
-
-**Due:** 2026-12-16 · **State:** now
-
-**Why:** The owner rates the dollhouse 8/100. An outside review found stairs, furniture and walls placed by hard-coded numbers, a 58 x 88 ft lot where the config says about 50 x 70, walk mode through walls and no way to walk on a phone.
-
-**What it unlocks:** Hearth can rebuild the model when the owner measures or adds a room (step 1, Claude), so the 3D house is the house Hearth records.
-
-**Read first:**
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/HEARTH_PLAN.md (step 2 is the test)
-- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/hearth/js (the current modules and README.md: the mount API)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/data/house-config.json
-- The Oct 2024 appraisal floor plan sketch and the walkthrough stills in the Hephaestus Hearth Drive folder
-
-**Do this:**
-1. Start from main, not from your v16 zip: the js/ folder there has Claude's changes (offscreen pause, resize).
-2. Move every stair, fixture, partition and opening into house-config.json and build them from it; add rebuild(config) to the mount API.
-3. Put the lot in the config with its source and answer 50 x 70 vs 58 x 88.
-4. Walk mode: stay inside rooms, pass through doors only; add a thumb pad for phones.
-5. Measure on a 384 x 832 phone viewport: frames a second in Dollhouse, shadow map size, time to first frame.
-
-**Make:** `hearth_gemini_3d-config-only_{YYYYMMDD-HHMM}.zip`
-
-**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
-
-**Shape:** `zip holding only pillars/hearth/js/* and pillars/hearth/data/house-config.json, plus CHANGELOG.md with a table: criterion (each line of step 2) | what you changed | how you checked it | result`
-
-**Every field, exactly:**
-- `criterion` (text): one line of step 2, word for word
-- `result` (text): pass with the number measured, or not yet with why
-
-**Before you save, check every one of these yourself:**
-- [ ] Nothing outside pillars/hearth/js/ and data/house-config.json is in the zip.
-- [ ] grep finds no coordinates in js/ except the camera's.
-- [ ] The mount API in js/README.md still works, plus rebuild(config).
-
-**How many:** 7
-
-**Done when:** Every line of step 2 is in the CHANGELOG with a measured result.
-
-**How Claude checks it:**
-- Claude runs the page in a phone-size browser: the rest of Hearth unchanged, the 3D passes step 2, no script errors.
-
-**Not done (sent back) if:**
-- an index.html, app.js or app.css in the zip (Hearth's page is not replaced by a 3D drop)
-- a criterion marked pass without a number or a check
-- coordinates still in js/geometry-*.js
-- a file saved anywhere but the folder named here, or under another name
-
-## 6. HEA-GEM-38 · Hearth: photoreal cutaway pictures of the actual house (exterior and one per floor), with tap areas for each room
+## 5. HEA-GEM-38 · Hearth: photoreal cutaway pictures of the actual house (exterior and one per floor), with tap areas for each room
 
 **Due:** 2026-12-16 · **State:** now
 
@@ -310,7 +261,7 @@ Updated 2026-12-02 17:39 UTC · 8 open · Rules for every pillar: https://github
 - a polygon that misses its room
 - a file saved anywhere but the folder named here, or under another name
 
-## 7. HEA-GEM-39 · Hearth: the deck's code basis for a 2026 permit (edition, snow load, frost, wind) from Kern County's and the state's own pages
+## 6. HEA-GEM-39 · Hearth: the deck's code basis for a 2026 permit (edition, snow load, frost, wind) from Kern County's and the state's own pages
 
 **Due:** 2026-12-16 · **State:** now
 
@@ -364,7 +315,7 @@ Updated 2026-12-02 17:39 UTC · 8 open · Rules for every pillar: https://github
 - a quote that is not on the page it cites (Claude opens 10 rows at random)
 - a file saved anywhere but the folder named here, or under another name
 
-## 8. HEA-GEM-40 · Hearth: how long each part of the house lasts (service life of 25 systems and finishes)
+## 7. HEA-GEM-40 · Hearth: how long each part of the house lasts (service life of 25 systems and finishes)
 
 **Due:** 2026-12-16 · **State:** now
 

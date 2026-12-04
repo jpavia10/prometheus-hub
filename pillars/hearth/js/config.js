@@ -36,9 +36,19 @@
     const src = (raw && typeof raw === "object") ? raw : {};
     if (!raw) warnings.push("Config missing; using minimal safe defaults.");
     const palette = { ...DEFAULT_PALETTE, ...(src.palette || {}) };
-    if (!src.palette) warnings.push("palette missing; applied DEFAULT_PALETTE.");
     const levels = Array.isArray(src.levels) && src.levels.length ? src.levels : DEFAULT_LEVELS;
-    const rooms = Array.isArray(src.rooms) ? src.rooms.filter((r) => r && r.id && Number.isFinite(+r.w) && Number.isFinite(+r.l)) : [];
+    const env = (src.meta && src.meta.envelope) || { widthFt: 36, depthFt: 32, xMin: -18, xMax: 18, zMin: -16, zMax: 16 };
+    let unplacedIdx = 0;
+    const rooms = (Array.isArray(src.rooms) ? src.rooms : []).filter((r) => r && r.id).map((r) => {
+      const w = Number.isFinite(+r.w) && +r.w > 0 ? +r.w : 10;
+      const l = Number.isFinite(+r.l) && +r.l > 0 ? +r.l : 10;
+      const floor = Number.isFinite(+r.floor) ? +r.floor : 1;
+      const hasPos = Number.isFinite(+r.x) && Number.isFinite(+r.z);
+      const x = hasPos ? +r.x : env.xMax + 2 + (unplacedIdx % 2) * (w + 1);
+      const z = hasPos ? +r.z : env.zMin + Math.floor(unplacedIdx / 2) * (l + 1);
+      if (!hasPos) unplacedIdx++;
+      return { ...r, w, l, floor, x, z, unplaced: !hasPos };
+    });
     const overlaps = checkOverlaps(rooms);
     overlaps.forEach((o) => warnings.push(o));
     const roomIds = new Set(rooms.map((r) => r.id));
@@ -48,13 +58,18 @@
       return true;
     });
     return {
-      schemaVersion: src.schemaVersion || "15.1",
-      meta: src.meta || { project: "Hephaestus Hearth", units: "ft", envelope: { widthFt: 36, depthFt: 32, xMin: -18, xMax: 18, zMin: -16, zMax: 16 } },
+      schemaVersion: src.schemaVersion || "16.0",
+      meta: { ...(src.meta || { project: "Hephaestus Hearth", units: "ft" }), envelope: env },
       palette,
       legacyRoomIdMap: src.legacyRoomIdMap || { deck2f: "deck2", deck1f: "deck1", "violets-bath": "violet-bath", "hall-bath": "violet-bath", "mirror-room": "studio" },
       levels,
       rooms,
+      lot: src.lot || null,
+      exterior: src.exterior || null,
       openings: src.openings || {},
+      partitions: Array.isArray(src.partitions) ? src.partitions : [],
+      stairs: Array.isArray(src.stairs) ? src.stairs : [],
+      fixtures: Array.isArray(src.fixtures) ? src.fixtures : [],
       deckRev7: src.deckRev7 || { roomId: "deck2", widthFt: 23, depthFt: 10, courses: 21, components: [] },
       mep: Array.isArray(src.mep) ? src.mep : [],
       systems: Array.isArray(src.systems) ? src.systems : [],

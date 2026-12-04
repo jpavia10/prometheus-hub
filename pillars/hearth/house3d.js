@@ -12,7 +12,22 @@
   if (!window.HearthViewer3D || !window.HearthConfig) { say("The 3D house did not load. The rooms below still work."); return; }
 
   const MODE = { walkthrough: "walk", walk: "walk", dollhouse: "dollhouse", plan: "plan", exterior: "exterior" };
-  let api = null, rooms = [];
+  let api = null, rooms = [], baseCfg = null, sig = "";
+  /* One room list (HEARTH_PLAN step 1, 4 Dec 2026): data/house-config.json is the house; a size measured in Hearth overrides
+     that room's size, and a room added in Hearth joins the model (placed beside the house until it has a position, which
+     config.js does). The model rebuilds whenever those change (rebuild(), Gemini HEA-GEM-37). */
+  const hearthRooms = () => { const H = window.HEARTH; try { return (H && H.data && H.data().rooms) || []; } catch (_) { return []; } };
+  const roomsSig = () => JSON.stringify(hearthRooms().map((r) => [r.id, +r.w || 0, +r.l || 0, +r.floor || 0]));
+  function merged() {
+    const cfg = JSON.parse(JSON.stringify(baseCfg));
+    for (const r of hearthRooms()) {
+      const w = +r.w > 0 ? +r.w : null, l = +r.l > 0 ? +r.l : null, c = cfg.rooms.find((x) => x.id === r.id);
+      if (c) { if (w && l && (w !== +c.w || l !== +c.l)) Object.assign(c, { w, l, provenance: "measured in Hearth" }); }
+      else cfg.rooms.push({ id: r.id, name: r.name || r.id, floor: Number.isFinite(+r.floor) ? +r.floor : 1, w: w || 10, l: l || 10,
+        type: r.type === "outdoor" ? "outdoor" : "room", provenance: w && l ? "measured in Hearth" : "added in Hearth, not measured" });
+    }
+    return cfg;
+  }
 
   const three = new Promise((done) => {
     if (window.THREE) return done();
@@ -24,16 +39,28 @@
   Promise.all([three, config]).then(([, cfg]) => {
     if (!cfg || !Array.isArray(cfg.rooms)) { say("The house plan (data/house-config.json) did not load. The rooms below still work."); return; }
     try {
-      api = window.HearthViewer3D.mount(host, cfg, {
+      baseCfg = cfg; sig = roomsSig();
+      const start = merged();
+      api = window.HearthViewer3D.mount(host, start, {
         onSelectRoom: (id) => { if (window.HEARTH && HEARTH.inspectRoom) HEARTH.inspectRoom(id, { from3D: true }); },
       });
-      rooms = window.HearthConfig.validateConfig(cfg).rooms;
+      rooms = window.HearthConfig.validateConfig(start).rooms;
     } catch (e) {
       say("The 3D house hit an error (" + (e && e.message ? e.message : e) + "). The rooms below still work.");
       api = null;
     }
   });
 
+  let pending = 0;
+  addEventListener("pk:store", () => {   // a room measured or added in Hearth: rebuild once things settle
+    if (!api || !api.rebuild || !baseCfg) return;
+    clearTimeout(pending);
+    pending = setTimeout(() => {
+      const now = roomsSig(); if (now === sig) return;
+      sig = now; const next = merged();
+      try { api.rebuild(next); rooms = window.HearthConfig.validateConfig(next).rooms; } catch (_) { /* the model stays as it was */ }
+    }, 250);
+  });
   const focus = (id, mode) => {
     if (!api) return;
     const r = rooms.find((x) => x.id === id);

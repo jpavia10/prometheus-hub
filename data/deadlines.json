@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 17:39 UTC",
+ "updated": "2026-12-04 15:55 UTC",
  "tasks": [
   {
    "due": "2026-12-01",
@@ -572,17 +572,6 @@
    "title": "Piano: the songs that enter the US public domain on 1 January 2027 (works of 1931)",
    "state": "now",
    "count": 20
-  },
-  {
-   "due": "2026-12-16",
-   "pillar": "hearth",
-   "pillar_name": "Hephaestus Hearth",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "HEA-GEM-37",
-   "title": "Hearth 3D dollhouse: rebuilt from the house config only (step 2 of HEARTH_PLAN.md)",
-   "state": "now",
-   "count": 7
   },
   {
    "due": "2026-12-16",

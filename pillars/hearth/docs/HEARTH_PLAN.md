@@ -10,10 +10,10 @@ Claude checked each finding against the code. This file lists what was true, wha
 
 | Finding | True? | State |
 |---|---|---|
-| Room sizes live in two places (Hearth's store and `data/house-config.json`); editing or adding a room does not change the 3D model | yes | step 1 |
-| Stairs, furniture and some walls are placed by hard-coded numbers in `js/geometry-*.js`, not read from the config | yes | step 2 (Gemini) |
-| The 3D lot is 58 x 88 ft; the config says about 50 x 70 ft | yes | step 2 (Gemini) |
-| Walk mode passes through walls and has no way to move on a phone | yes | step 2 (Gemini) |
+| Room sizes live in two places (Hearth's store and `data/house-config.json`); editing or adding a room does not change the 3D model | yes | **fixed d152** (step 1) |
+| Stairs, furniture and some walls are placed by hard-coded numbers in `js/geometry-*.js`, not read from the config | yes | **fixed d152** (Gemini HEA-GEM-37) |
+| The 3D lot is 58 x 88 ft; the config says about 50 x 70 ft | yes | **fixed d152**: 50 x 70 from the appraisal, in the config |
+| Walk mode passes through walls and has no way to move on a phone | yes | **fixed d152**: walls stop you, doors let you through, a thumb pad moves you |
 | The 3D frame loop kept running off screen | yes | **fixed d149**: no frames are requested off screen |
 | "Contents worth" counts the purchase price when there is no value, and sends that to Midas and Aegis | yes | **fixed d150** (step 3) |
 | A project's "before starting" gate could be ignored without a word | yes | **fixed d149**: starting a project the gate holds asks first |
@@ -23,13 +23,14 @@ Claude checked each finding against the code. This file lists what was true, wha
 
 ## Steps
 
-### 1. One room list (Claude)
+### 1. One room list (Claude) — done d152
 - `data/house-config.json` is the one list of rooms: id, name, floor, size, position, and where each size came from (`provenance`).
 - A size measured in Hearth is saved as an override of that room and the 3D model is rebuilt from config plus overrides.
 - A room added in Hearth appears in the 3D model (as a box on its floor until it has a position).
 - **Passes when:** changing the kitchen to 15 x 16 in Hearth changes the kitchen's walls in 3D and its label without a reload; a new room shows in 3D; the 19 rooms keep their ids, and every project, item and photo still opens its room.
+- Checked d152 in a phone-size browser: the kitchen measured 15 x 16 reads "15x16 ft (measured in Hearth)" in 3D; a room added in Hearth (Workshop, 8 x 12) appears beside the house; all 20 rooms open their pages; 25 photos. (`house3d.js`)
 
-### 2. A 3D model built only from the config (Gemini, one drop)
+### 2. A 3D model built only from the config (Gemini, one drop) — passed d152 (HEA-GEM-37)
 Change only `pillars/hearth/js/` and `data/house-config.json`, keep the mount API in `js/README.md`, and add `rebuild(config)`.
 - Every wall, opening, stair and fixture is read from the config; no coordinates in `js/` except the camera's.
 - The lot comes from the config with its source; the 50 x 70 vs 58 x 88 question is answered there.
@@ -37,6 +38,7 @@ Change only `pillars/hearth/js/` and `data/house-config.json`, keep the mount AP
 - On a Galaxy S24 Ultra (384 x 832 CSS px): at least 30 frames a second in Dollhouse, shadows no larger than 1024 px, the model up within 2 s of the config.
 - With no WebGL the 2D plan shows every room on each floor with no label over another room.
 - **Passes when:** the drop comes with a CHANGELOG that lists each line above and how it was checked, Claude's browser test passes it, and the rest of Hearth is unchanged.
+- Checked d152: only js/ and the config changed; rebuild(config) works; the lot is 50 x 70 from the appraisal; walk stops at walls with a thumb pad on phones; shadows 1024; no frames off screen; the 2D plan clips every label to its room. Not yet proven: 30 frames a second on a real S24 Ultra (only software rendering here). Next round: names in narrow rooms are cut off in the 2D plan, and room labels overlap in the Dollhouse view.
 
 ### 3. What things are worth (Claude) — done d150 (owner: "Do what you want")
 - Items keep the price paid, the replacement cost and the market value as three fields; an unknown value stays unknown and is counted as unknown, not as the price paid.

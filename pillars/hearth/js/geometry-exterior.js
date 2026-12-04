@@ -1,4 +1,4 @@
-/* Hearth 3D Module 3: Exterior Architecture, Roof, Stacked Rev 7 Decks, Stairs & Parcel */
+/* Hearth 3D Module 3: Config-Driven Exterior Architecture, Roof, Decks & Parcel */
 (function () {
   "use strict";
 
@@ -8,42 +8,50 @@
     par.add(m); return m;
   }
 
-  function buildParcel(siteGroup, mats) {
-    const lotW = 58, lotD = 88, lcx = 2, lcz = 18;
-    const tGeo = new THREE.PlaneGeometry(lotW, lotD, 56, 72);
+  function buildParcel(siteGroup, cfg, mats) {
+    const lot = cfg.lot;
+    if (!lot) return;
+    const t = lot.terrain;
+    const tGeo = new THREE.PlaneGeometry(lot.widthFt, lot.depthFt, t.segX, t.segZ);
     tGeo.rotateX(-Math.PI / 2);
     const tp = tGeo.attributes.position;
     for (let i = 0; i < tp.count; i++) {
-      const wx = tp.getX(i) + lcx, wz = tp.getZ(i) + lcz;
-      let y = -0.04;
-      if (wz > 54) y = -2.38;
-      else if (wz > 16 && wx >= -19.2 && wx <= -4.1) y = -0.18 - Math.max(0, Math.min(1, (wz - 16) / 38)) * 2.28;
-      else if (wz < -22.5) y = Math.min(6.2, ((-22.5 - wz) / 4.0) * 4.0);
+      const wx = tp.getX(i) + lot.cx, wz = tp.getZ(i) + lot.cz;
+      let y = t.baseY;
+      if (wz > t.streetZ) y = t.streetY;
+      else if (wz > t.drivewayZStart && wx >= t.drivewayXMin && wx <= t.drivewayXMax) {
+        const frac = Math.max(0, Math.min(1, (wz - t.drivewayZStart) / t.drivewayZLen));
+        y = t.baseY - frac * t.drivewayDropY;
+      } else if (wz < t.hillZStart) {
+        y = Math.min(t.hillMaxY, (t.hillZStart - wz) * t.hillRiseScale);
+      }
       tp.setXYZ(i, wx, y, wz);
     }
     tGeo.computeVertexNormals();
     const terrain = new THREE.Mesh(tGeo, new THREE.MeshStandardMaterial({ color: "#bfb59f", roughness: 0.95 }));
     terrain.receiveShadow = true; siteGroup.add(terrain);
 
-    // Slate & brass architectural plinth
-    box(siteGroup, lotW + 1.2, 4.8, lotD + 1.2, lcx, -4.82, lcz, mats.plinthSlate, true);
-    box(siteGroup, lotW + 1.8, 0.3, lotD + 1.8, lcx, -7.25, lcz, mats.plinthBrass, false);
+    const pl = lot.plinth;
+    box(siteGroup, lot.widthFt + pl.pad, pl.height, lot.depthFt + pl.pad, lot.cx, pl.y, lot.cz, mats.plinthSlate, true);
+    box(siteGroup, lot.widthFt + pl.brassPad, pl.brassHeight, lot.depthFt + pl.brassPad, lot.cx, pl.brassY, lot.cz, mats.plinthBrass, false);
 
-    // Sloped concrete driveway + trench drain
-    const driveLen = Math.hypot(38, 2.35), driveSlope = Math.atan2(2.35, 38);
-    const drive = new THREE.Mesh(new THREE.BoxGeometry(13.6, 0.28, driveLen), mats.concrete);
-    drive.position.set(-11.4, -1.06, 35.0); drive.rotation.x = driveSlope; drive.receiveShadow = true; siteGroup.add(drive);
-    const drain = new THREE.Mesh(new THREE.BoxGeometry(13.7, 0.30, 0.62), new THREE.MeshStandardMaterial({ color: "#3d444d", roughness: 0.4, metalness: 0.78 }));
-    drain.position.set(-11.4, -1.84, 48.0); drain.rotation.x = driveSlope; siteGroup.add(drain);
+    const drv = lot.driveway;
+    const driveLen = Math.hypot(drv.run, drv.drop), driveSlope = Math.atan2(drv.drop, drv.run);
+    const drive = new THREE.Mesh(new THREE.BoxGeometry(drv.w, drv.h, driveLen), mats.concrete);
+    drive.position.set(drv.x, drv.y, drv.z); drive.rotation.x = driveSlope; drive.receiveShadow = true; siteGroup.add(drive);
 
-    // Street-front CMU retaining wall + return + right cedar fence + left white dog-ear fence
-    box(siteGroup, 35.0, 2.9, 0.88, 13.3, -0.95, 54.0, mats.cmu, true);
-    box(siteGroup, 35.4, 0.24, 1.12, 13.3, 0.58, 54.0, new THREE.MeshStandardMaterial({ color: "#c4c8ce", roughness: 0.82 }), true);
-    box(siteGroup, 0.88, 2.9, 6.0, -4.3, -0.95, 51.2, mats.cmu, true);
-    const matCedar = new THREE.MeshStandardMaterial({ color: "#8c765f", roughness: 0.88 });
-    box(siteGroup, 0.75, 1.3, 76, 30.2, 0.55, 16.0, mats.cmu, true);
-    box(siteGroup, 0.28, 5.4, 76, 30.2, 3.8, 16.0, matCedar, true);
-    box(siteGroup, 0.28, 5.2, 76, -26.2, 2.55, 16.0, new THREE.MeshStandardMaterial({ color: "#eae8e2", roughness: 0.74 }), true);
+    const drn = lot.drain;
+    const drain = new THREE.Mesh(new THREE.BoxGeometry(drn.w, drn.h, drn.d), new THREE.MeshStandardMaterial({ color: "#3d444d", roughness: 0.4, metalness: 0.78 }));
+    drain.position.set(drn.x, drn.y, drn.z); drain.rotation.x = driveSlope; siteGroup.add(drain);
+
+    const wallMatMap = {
+      cmu: mats.cmu,
+      cap: new THREE.MeshStandardMaterial({ color: "#c4c8ce", roughness: 0.82 }),
+      cedar: new THREE.MeshStandardMaterial({ color: "#8c765f", roughness: 0.88 }),
+      whiteFence: new THREE.MeshStandardMaterial({ color: "#eae8e2", roughness: 0.74 })
+    };
+    (lot.retainingWalls || []).forEach((w) => box(siteGroup, w.w, w.h, w.d, w.x, w.y, w.z, wallMatMap[w.mat] || mats.cmu, true));
+    (lot.fences || []).forEach((f) => box(siteGroup, f.w, f.h, f.d, f.x, f.y, f.z, wallMatMap[f.mat] || mats.cmu, true));
   }
 
   function buildOpening(houseGroup, axis, fixedPos, outDir, half, op, mats) {
@@ -52,14 +60,12 @@
     if (axis === "z") { g.position.set(mu, my, fixedPos); g.rotation.y = outDir > 0 ? 0 : Math.PI; }
     else { g.position.set(fixedPos, my, mu); g.rotation.y = outDir > 0 ? Math.PI / 2 : -Math.PI / 2; }
     const f = half + 0.06;
-    // Burgundy exterior casing (matching ext_front.jpg)
     box(g, uw + 0.68, 0.36, 0.20, 0, oh / 2 + 0.16, f, mats.trim, false);
     box(g, 0.34, oh + 0.32, 0.20, -uw / 2 - 0.15, 0, f, mats.trim, false);
     box(g, 0.34, oh + 0.32, 0.20, uw / 2 + 0.15, 0, f, mats.trim, false);
 
     if (op.kind === "window" || op.kind === "slider") {
       if (op.kind === "window") box(g, uw + 0.80, 0.26, 0.36, 0, -oh / 2 - 0.13, f + 0.06, mats.trim, false);
-      // Recessed vinyl/aluminum frame + XO sliding meeting stile + inner sashes
       box(g, uw - 0.04, 0.14, 0.26, 0, oh / 2 - 0.07, 0.04, mats.dark, false);
       box(g, uw - 0.04, 0.14, 0.26, 0, -oh / 2 + 0.07, 0.04, mats.dark, false);
       box(g, 0.14, oh, 0.26, -uw / 2 + 0.07, 0, 0.04, mats.dark, false);
@@ -68,22 +74,15 @@
       const pane = new THREE.Mesh(new THREE.PlaneGeometry(uw - 0.18, oh - 0.18), mats.glass);
       pane.position.z = 0.01; g.add(pane);
     } else if (op.kind === "door") {
-      // White 6-panel sunburst front door + recessed panels + brass handle + threshold
       box(g, uw - 0.08, oh - 0.08, 0.22, 0, 0, 0.04, mats.rail, true);
       box(g, uw + 0.2, 0.12, 0.55, 0, -oh / 2 + 0.04, 0.12, mats.dark, false);
-      [-0.62, 0.62].forEach((px) => {
-        [-1.75, 0.0].forEach((py) => {
-          box(g, 0.92, 1.35, 0.05, px, py, 0.15, mats.deckBoard, false);
-        });
-      });
-      const fan = new THREE.Mesh(new THREE.CircleGeometry(0.92, 18, 0, Math.PI), mats.frostedGlass);
+      [-0.2, 0.2].forEach((px) => [-0.26, 0].forEach((py) => box(g, uw * 0.3, oh * 0.2, 0.05, uw * px, oh * py, 0.15, mats.deckBoard, false)));
+      const fan = new THREE.Mesh(new THREE.CircleGeometry(uw * 0.29, 16, 0, Math.PI), mats.frostedGlass);
       fan.position.set(0, oh * 0.22, 0.17); g.add(fan);
-      box(g, 0.12, 0.42, 0.18, uw / 2 - 0.32, -0.25, 0.18, mats.plinthBrass, false);
-      // Exterior black coach sconce light to the right of the front door (verified in ext_front.jpg)
-      box(g, 0.42, 0.85, 0.42, uw / 2 + 1.4, 1.35, f + 0.26, mats.dark, false);
-      box(g, 0.26, 0.52, 0.26, uw / 2 + 1.4, 1.32, f + 0.26, new THREE.MeshBasicMaterial({ color: "#ffe3a8" }), false);
+      box(g, 0.12, 0.42, 0.18, uw * 0.38, -0.25, 0.18, mats.plinthBrass, false);
+      box(g, 0.42, 0.85, 0.42, uw / 2 + 1.4, oh * 0.2, f + 0.26, mats.dark, false);
+      box(g, 0.26, 0.52, 0.26, uw / 2 + 1.4, oh * 0.2, f + 0.26, new THREE.MeshBasicMaterial({ color: "#ffe3a8" }), false);
     } else if (op.kind === "garage") {
-      // 4-panel sectional garage door with 4 top-row frosted glass lites
       box(g, uw - 0.1, oh - 0.1, 0.24, 0, 0, -0.02, mats.deckBoard, true);
       for (let r = 0; r < 4; r++) {
         const py = -oh / 2 + (r + 0.5) * (oh / 4);
@@ -99,12 +98,11 @@
     houseGroup.add(g);
   }
 
-  function buildWallBand(houseGroup, axis, fixedPos, outDir, uMin, uMax, yMin, yMax, thick, openings, mats) {
-    const bands = (yMin === 0 && yMax === 26.5) ? [[0, 8.5], [8.5, 17.5], [17.5, 26.5]] : [[yMin, yMax]];
-    if (bands.length > 1) {
+  function buildWallBand(houseGroup, axis, fixedPos, outDir, uMin, uMax, yMin, yMax, thick, openings, bands, mats) {
+    if (bands && bands.length > 1) {
       bands.forEach(([b0, b1]) => {
         const subOps = (openings || []).filter((o) => ((o.y0 + o.y1) / 2) >= b0 && ((o.y0 + o.y1) / 2) < b1);
-        buildWallBand(houseGroup, axis, fixedPos, outDir, uMin, uMax, b0, b1, thick, subOps, mats);
+        buildWallBand(houseGroup, axis, fixedPos, outDir, uMin, uMax, b0, b1, thick, subOps, null, mats);
       });
       return;
     }
@@ -134,132 +132,112 @@
   }
 
   function buildExteriorShell(houseGroup, cfg, mats) {
-    const t = 0.62;
+    const ext = cfg.exterior;
+    if (!ext) return;
     const ops = cfg.openings || {};
-    buildWallBand(houseGroup, "z", 16, +1, -18, 18, 0, 26.5, t, ops.front_z16 || [], mats);
-    buildWallBand(houseGroup, "x", -18, -1, -16, 16, 0, 26.5, t, ops.left_x_neg18 || [], mats);
-    buildWallBand(houseGroup, "x", 18, +1, -16, 16, 0, 26.5, t, ops.right_x_pos18 || [], mats);
-    buildWallBand(houseGroup, "z", -16, -1, -18, 18, 0, 26.5, t, ops.rear_z_neg16 || [], mats);
-
-    // Signature horizontal burgundy belly-band trim between Floor 0/1 and Floor 1/2 + corner boards (ext_front.jpg)
-    [8.55, 17.55].forEach((by) => {
-      box(houseGroup, 36.75, 0.34, 0.16, 0, by, 16.36, mats.trim, false);
-      box(houseGroup, 36.75, 0.34, 0.16, 0, by, -16.36, mats.trim, false);
-      box(houseGroup, 0.16, 0.34, 32.75, -18.36, by, 0, mats.trim, false);
-      box(houseGroup, 0.16, 0.34, 32.75, 18.36, by, 0, mats.trim, false);
+    (ext.walls || []).forEach((w) => {
+      buildWallBand(houseGroup, w.axis, w.fixedPos, w.outDir, w.uMin, w.uMax, w.yMin, w.yMax, ext.wallThickness, ops[w.openingsKey] || [], ext.floorBands, mats);
     });
-    // Vertical burgundy corner trim boards at all 4 exterior corners
-    [[-18.34, 16.34], [18.34, 16.34], [-18.34, -16.34], [18.34, -16.34]].forEach(([cx, cz]) => {
-      box(houseGroup, 0.36, 26.5, 0.36, cx, 13.25, cz, mats.trim, false);
+    const bb = ext.bellyBandSpan;
+    (ext.bellyBandYs || []).forEach((by) => {
+      box(houseGroup, bb.w, bb.h, bb.thick, 0, by, bb.zOffset, mats.trim, false);
+      box(houseGroup, bb.w, bb.h, bb.thick, 0, by, -bb.zOffset, mats.trim, false);
+      box(houseGroup, bb.thick, bb.h, bb.d, -bb.xOffset, by, 0, mats.trim, false);
+      box(houseGroup, bb.thick, bb.h, bb.d, bb.xOffset, by, 0, mats.trim, false);
     });
-    // 100A main electrical panel + PG&E meter box on left exterior wall (ext_left.jpg)
-    box(houseGroup, 0.45, 2.2, 1.35, -18.5, 5.4, 11.0, mats.slabGray, true);
-    const meter = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.42, 14), mats.glass);
-    meter.rotation.z = Math.PI / 2; meter.position.set(-18.78, 5.8, 11.0); houseGroup.add(meter);
+    (ext.cornerPosts || []).forEach(([cx, cz]) => {
+      box(houseGroup, 0.36, ext.cornerPostHeight, 0.36, cx, ext.cornerPostHeight / 2, cz, mats.trim, false);
+    });
+    const ep = ext.electricalPanel;
+    if (ep) {
+      box(houseGroup, ep.box[0], ep.box[1], ep.box[2], ep.pos[0], ep.pos[1], ep.pos[2], mats.slabGray, true);
+      const meter = new THREE.Mesh(new THREE.CylinderGeometry(ep.meterR, ep.meterR, ep.meterH, 12), mats.glass);
+      meter.rotation.z = Math.PI / 2; meter.position.set(...ep.meterPos); houseGroup.add(meter);
+    }
   }
 
-  function buildDecksAndBalcony(houseGroup, mats) {
-    // Wide flat 1x4 white exterior pickets mounted outside heavy 2x6 horizontal rails (ext_front.jpg & deck2_1.jpg)
-    const addRailing = (x1, z1, x2, z2, by, rh = 3.25) => {
-      const len = Math.hypot(x2 - x1, z2 - z1), rg = new THREE.Group();
-      rg.position.set((x1 + x2) / 2, by, (z1 + z2) / 2);
-      rg.rotation.y = Math.atan2(x2 - x1, z2 - z1);
-      // Heavy top cap rail + upper & lower horizontal stringers
-      box(rg, 0.48, 0.24, len + 0.15, 0, rh, 0, mats.rail, true);
-      box(rg, 0.22, 0.26, len, 0, rh - 0.34, 0, mats.rail, false);
-      box(rg, 0.22, 0.32, len, 0, 0.42, 0, mats.rail, false);
-      // Wide flat 1x4 vertical pickets (0.34 ft wide, 0.56 ft OC)
-      for (let pz = -len / 2 + 0.38; pz < len / 2 - 0.28; pz += 0.56) {
-        box(rg, 0.10, rh - 0.32, 0.34, 0.14, rh / 2 + 0.08, pz, mats.rail, true);
-      }
-      houseGroup.add(rg);
-    };
-
-    // Exact 23'-0" x 10'-0" stacked front decks: x in [-5.0, +18.0], z in [16.0, 26.0]
-    // 3 Ground-level burgundy support posts + 3 First-floor white support posts + heavy double beams
-    [-4.6, 6.5, 17.6].forEach((px) => {
-      box(houseGroup, 0.54, 8.5, 0.54, px, 4.25, 25.6, mats.trim, true);
-      box(houseGroup, 0.60, 9.0, 0.60, px, 13.0, 25.6, mats.rail, true);
-    });
-    // Heavy perimeter rim joists / fascia boards on both decks (makes the decks read as real framed timber!)
-    [8.68, 17.68].forEach((ry) => {
-      box(houseGroup, 23.2, 0.92, 0.32, 6.5, ry, 25.92, mats.rail, true);
-      box(houseGroup, 0.32, 0.92, 10.0, -4.92, ry, 21.0, mats.rail, true);
-      box(houseGroup, 0.32, 0.92, 10.0, 17.92, ry, 21.0, mats.rail, true);
-    });
-    // Exposed white ceiling joists under 2nd-floor deck (prominent in ext_front.jpg!)
-    for (let jx = -4.6; jx <= 17.6; jx += 1.35) {
-      box(houseGroup, 0.22, 0.78, 9.8, jx, 17.28, 21.0, mats.rail, false);
+  function addRailing(houseGroup, r, mats) {
+    const len = Math.hypot(r.x2 - r.x1, r.z2 - r.z1), rg = new THREE.Group();
+    rg.position.set((r.x1 + r.x2) / 2, r.y, (r.z1 + r.z2) / 2);
+    rg.rotation.y = Math.atan2(r.x2 - r.x1, r.z2 - r.z1);
+    box(rg, 0.48, 0.24, len + 0.15, 0, r.h, 0, mats.rail, true);
+    box(rg, 0.22, 0.26, len, 0, r.h - 0.34, 0, mats.rail, false);
+    box(rg, 0.22, 0.32, len, 0, 0.42, 0, mats.rail, false);
+    for (let pz = -len / 2 + 0.38; pz < len / 2 - 0.28; pz += 0.56) {
+      box(rg, 0.10, r.h - 0.32, 0.34, 0.14, r.h / 2 + 0.08, pz, mats.rail, true);
     }
-
-    // 1st-Floor Deck Railings (opening on left front for stairs landing)
-    addRailing(-5.0, 25.8, 17.9, 25.8, 9.0, 3.2);
-    addRailing(17.9, 16.2, 17.9, 25.8, 9.0, 3.2);
-    addRailing(-5.0, 16.2, -5.0, 22.5, 9.0, 3.2);
-
-    // 2nd-Floor Deck Railings (full 3-sided enclosure + 4x6 corner/mid posts P1..P5)
-    addRailing(-5.0, 25.8, 17.9, 25.8, 18.0, 3.35);
-    addRailing(17.9, 16.2, 17.9, 25.8, 18.0, 3.35);
-    addRailing(-5.0, 16.2, -5.0, 25.8, 18.0, 3.35);
-    [-4.85, 2.75, 10.35, 17.75].forEach((px) => {
-      box(houseGroup, 0.48, 3.55, 0.48, px, 19.75, 25.75, mats.rail, true);
-    });
-
-    // Tucked Flush Exterior Front Stairs (matching ext_front.jpg: rises left-to-right UNDER front deck edge)
-    // Runs from x = -4.6 (grade y = 0.0) up to x = +3.2 (y = 8.4) at z = 23.8..25.6
-    const stLen = Math.hypot(7.8, 8.2), stAng = Math.atan2(8.2, 7.8);
-    const strg = new THREE.Mesh(new THREE.BoxGeometry(stLen, 0.56, 0.26), mats.rail);
-    strg.position.set(-0.7, 4.15, 25.55); strg.rotation.z = stAng; strg.castShadow = true; houseGroup.add(strg);
-    for (let i = 0; i < 11; i++) {
-      const ts = i / 10, sx = -4.3 + ts * 7.2, sy = 0.45 + ts * 7.6;
-      box(houseGroup, 0.82, 0.20, 2.8, sx, sy, 24.15, mats.deckBoard, true);
-      // Clean vertical white triangular slat screen tucked strictly ABOVE the stringer under the 1st-fl beam
-      const slatTop = 8.22;
-      const slatH = slatTop - (sy + 0.25);
-      if (slatH > 0.4) {
-        box(houseGroup, 0.24, slatH, 0.12, sx, sy + 0.25 + slatH / 2, 25.55, mats.rail, false);
-      }
-    }
-
-    // Master Left Balcony (x: -22.5..-18.0, z: -13.0..-3.5) with wide 1x4 pickets + 45-deg knee braces
-    addRailing(-22.4, -12.9, -18.1, -12.9, 18.0, 3.2);
-    addRailing(-22.4, -12.9, -22.4, -3.6, 18.0, 3.2);
-    addRailing(-22.4, -3.6, -18.1, -3.6, 18.0, 3.2);
-    box(houseGroup, 0.28, 0.85, 9.5, -22.4, 17.65, -8.25, mats.rail, true);
-    [-4.0, -12.5].forEach((bz) => {
-      box(houseGroup, 0.48, 17.5, 0.48, -22.1, 8.75, bz, mats.rail, true);
-      const brace = new THREE.Mesh(new THREE.BoxGeometry(0.36, 4.6, 0.36), mats.rail);
-      brace.position.set(-20.1, 15.6, bz); brace.rotation.z = 0.72; houseGroup.add(brace);
-    });
+    houseGroup.add(rg);
   }
 
-  function buildRoof(houseGroup, mats) {
-    const ridgeH = 4.6, halfSpan = 17.5, slopeLen = Math.hypot(halfSpan, ridgeH), slopeAng = Math.atan2(ridgeH, halfSpan), roofW = 38.8;
-    const rF = new THREE.Mesh(new THREE.BoxGeometry(roofW, 0.42, slopeLen), mats.roof);
-    rF.position.set(0, 26.5 + ridgeH / 2 - 0.12, halfSpan / 2); rF.rotation.x = slopeAng; rF.castShadow = true; houseGroup.add(rF);
-    const rR = new THREE.Mesh(new THREE.BoxGeometry(roofW, 0.42, slopeLen), mats.roof);
-    rR.position.set(0, 26.5 + ridgeH / 2 - 0.12, -halfSpan / 2); rR.rotation.x = -slopeAng; rR.castShadow = true; houseGroup.add(rR);
+  function buildDecksAndBalcony(houseGroup, cfg, mats) {
+    const ext = cfg.exterior;
+    if (!ext) return;
+    const dk = ext.decks;
+    if (dk) {
+      (dk.supportPostXs || []).forEach((px) => {
+        box(houseGroup, dk.lowerPost.size, dk.lowerPost.h, dk.lowerPost.size, px, dk.lowerPost.y, dk.supportPostZ, mats.trim, true);
+        box(houseGroup, dk.upperPost.size, dk.upperPost.h, dk.upperPost.size, px, dk.upperPost.y, dk.supportPostZ, mats.rail, true);
+      });
+      (dk.rimJoistYs || []).forEach((ry) => {
+        const rf = dk.rimFront;
+        box(houseGroup, rf.w, rf.h, rf.d, rf.x, ry, rf.z, mats.rail, true);
+        (dk.rimSides || []).forEach((rs) => box(houseGroup, rs.w, rs.h, rs.d, rs.x, ry, rs.z, mats.rail, true));
+      });
+      const ej = dk.exposedJoists;
+      for (let jx = ej.xMin; jx <= ej.xMax; jx += ej.step) box(houseGroup, ej.w, ej.h, ej.d, jx, ej.y, ej.z, mats.rail, false);
+      (dk.railings || []).forEach((r) => addRailing(houseGroup, r, mats));
+      const up = dk.upperRailPost;
+      (dk.upperRailPostXs || []).forEach((px) => box(houseGroup, up.size, up.h, up.size, px, up.y, up.z, mats.rail, true));
+      const st = dk.exteriorStairs;
+      if (st) {
+        const stLen = Math.hypot(st.runX, st.riseY), stAng = Math.atan2(st.riseY, st.runX);
+        const strg = new THREE.Mesh(new THREE.BoxGeometry(stLen, st.stringerH, st.stringerD), mats.rail);
+        strg.position.set(...st.stringerPos); strg.rotation.z = stAng; strg.castShadow = true; houseGroup.add(strg);
+        for (let i = 0; i < st.steps; i++) {
+          const ts = i / (st.steps - 1), sx = st.xStart + ts * st.xSpan, sy = st.yStart + ts * st.ySpan;
+          box(houseGroup, st.treadSize[0], st.treadSize[1], st.treadSize[2], sx, sy, st.treadZ, mats.deckBoard, true);
+          const slatH = st.slatTopY - (sy + 0.25);
+          if (slatH > 0.4) box(houseGroup, 0.24, slatH, 0.12, sx, sy + 0.25 + slatH / 2, st.slatZ, mats.rail, false);
+        }
+      }
+    }
+    const mb = ext.masterBalcony;
+    if (mb) {
+      (mb.railings || []).forEach((r) => addRailing(houseGroup, r, mats));
+      box(houseGroup, mb.fascia.size[0], mb.fascia.size[1], mb.fascia.size[2], mb.fascia.pos[0], mb.fascia.pos[1], mb.fascia.pos[2], mats.rail, true);
+      (mb.postZs || []).forEach((bz) => {
+        box(houseGroup, mb.postSize, mb.postH, mb.postSize, mb.postX, mb.postY, bz, mats.rail, true);
+        const brace = new THREE.Mesh(new THREE.BoxGeometry(...mb.braceSize), mats.rail);
+        brace.position.set(mb.braceX, mb.braceY, bz); brace.rotation.z = mb.braceRotZ; houseGroup.add(brace);
+      });
+    }
+  }
 
-    // Crisp burgundy roof fascia boards (front & rear eaves) + ridge cap
-    box(houseGroup, roofW + 0.12, 0.56, 0.22, 0, 26.35, halfSpan, mats.trim, false);
-    box(houseGroup, roofW + 0.12, 0.56, 0.22, 0, 26.35, -halfSpan, mats.trim, false);
-    box(houseGroup, roofW + 0.12, 0.32, 0.55, 0, 26.5 + ridgeH + 0.02, 0, mats.trim, false);
-    // White eave soffits closing the underside overhang
-    box(houseGroup, roofW, 0.14, 1.55, 0, 26.22, 16.75, mats.rail, false);
-    box(houseGroup, roofW, 0.14, 1.55, 0, 26.22, -16.75, mats.rail, false);
-
-    // Gable end triangles + burgundy rake trim boards
-    const gShape = new THREE.Shape(); gShape.moveTo(-16.1, 0); gShape.lineTo(16.1, 0); gShape.lineTo(0, ridgeH); gShape.closePath();
-    const gGeom = new THREE.ExtrudeGeometry(gShape, { depth: 0.55, bevelEnabled: false });
-    const gL = new THREE.Mesh(gGeom, mats.siding); gL.rotation.y = Math.PI / 2; gL.position.set(-18.25, 26.4, 0); houseGroup.add(gL);
-    const gR = new THREE.Mesh(gGeom, mats.siding); gR.rotation.y = Math.PI / 2; gR.position.set(17.7, 26.4, 0); houseGroup.add(gR);
-
-    // Realistic, properly proportioned stainless fireplace flue + flashing boot & rain cap (not an oversized smokestack)
-    const chim = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 3.2, 14), mats.metal);
-    chim.position.set(15.2, 28.9, 13.2); houseGroup.add(chim);
-    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.56, 0.34, 14), mats.metal);
-    cap.position.set(15.2, 30.62, 13.2); houseGroup.add(cap);
-    box(houseGroup, 1.35, 0.18, 1.35, 15.2, 27.55, 13.2, mats.dark, false);
+  function buildRoof(houseGroup, cfg, mats) {
+    const rf = cfg.exterior && cfg.exterior.roof;
+    if (!rf) return;
+    const slopeLen = Math.hypot(rf.halfSpan, rf.ridgeH), slopeAng = Math.atan2(rf.ridgeH, rf.halfSpan);
+    const rF = new THREE.Mesh(new THREE.BoxGeometry(rf.roofW, rf.thick, slopeLen), mats.roof);
+    rF.position.set(0, rf.baseY + rf.ridgeH / 2 - 0.12, rf.halfSpan / 2); rF.rotation.x = slopeAng; rF.castShadow = true; houseGroup.add(rF);
+    const rR = new THREE.Mesh(new THREE.BoxGeometry(rf.roofW, rf.thick, slopeLen), mats.roof);
+    rR.position.set(0, rf.baseY + rf.ridgeH / 2 - 0.12, -rf.halfSpan / 2); rR.rotation.x = -slopeAng; rR.castShadow = true; houseGroup.add(rR);
+    box(houseGroup, rf.roofW + 0.12, rf.fasciaH, rf.fasciaD, 0, rf.fasciaY, rf.halfSpan, mats.trim, false);
+    box(houseGroup, rf.roofW + 0.12, rf.fasciaH, rf.fasciaD, 0, rf.fasciaY, -rf.halfSpan, mats.trim, false);
+    box(houseGroup, rf.roofW + 0.12, rf.ridgeCapH, rf.ridgeCapD, 0, rf.baseY + rf.ridgeH + 0.02, 0, mats.trim, false);
+    box(houseGroup, rf.roofW, 0.14, rf.soffitD, 0, rf.soffitY, rf.soffitZ, mats.rail, false);
+    box(houseGroup, rf.roofW, 0.14, rf.soffitD, 0, rf.soffitY, -rf.soffitZ, mats.rail, false);
+    const gShape = new THREE.Shape(); gShape.moveTo(-rf.gableHalfSpan, 0); gShape.lineTo(rf.gableHalfSpan, 0); gShape.lineTo(0, rf.ridgeH); gShape.closePath();
+    const gGeom = new THREE.ExtrudeGeometry(gShape, { depth: rf.gableDepth, bevelEnabled: false });
+    const gL = new THREE.Mesh(gGeom, mats.siding); gL.rotation.y = Math.PI / 2; gL.position.set(rf.gableLeftX, rf.gableY, 0); houseGroup.add(gL);
+    const gR = new THREE.Mesh(gGeom, mats.siding); gR.rotation.y = Math.PI / 2; gR.position.set(rf.gableRightX, rf.gableY, 0); houseGroup.add(gR);
+    const ch = rf.chimney;
+    if (ch) {
+      const chim = new THREE.Mesh(new THREE.CylinderGeometry(ch.r, ch.r, ch.h, 14), mats.metal);
+      chim.position.set(ch.x, ch.y, ch.z); houseGroup.add(chim);
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(ch.capR, ch.capH, 14), mats.metal);
+      cap.position.set(ch.x, ch.capY, ch.z); houseGroup.add(cap);
+      box(houseGroup, ch.bootSize[0], ch.bootSize[1], ch.bootSize[2], ch.x, ch.bootY, ch.z, mats.dark, false);
+    }
   }
 
   window.HearthGeomExterior = { buildParcel, buildExteriorShell, buildDecksAndBalcony, buildRoof };
