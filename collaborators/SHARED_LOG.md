@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-05] Claude: deck d154: Gemini's v19 look on Hearth's config-only 3D model
+- Gemini's v17-v19 zips (Drive incoming, 4 Dec) were built on d149 and undid step 2 of HEARTH_PLAN; ported instead: v19's materials, sky and four light looks, sculpted furniture, pines, deck boards, gutters and Roof / Furniture / Yard toggles, with every position in `data/house-config.json` (fixtures 38 -> 137, lot trees/shrubs/boulders/fence posts/mailbox, deck plank fields, roof gutters, `lighting.points`). rebuild(), walk walls, thumb pad, the 50 x 70 lot and 1024 shadows kept.
+- Static pieces merged per material and room after each build (1,275 -> 192 draw calls). Phone-size browser: matches v19's own renders view for view; no errors. Score row 211 (7/10); next round HEA-GEM-41; rules for 3D drops in `pillars/hearth/js/README.md`.
+
 ### [2026-12-05] Claude: deck d153: Titan's card and Titan in the device backup
 - The Titan card reads Titan's own `/titan-reliquary/data/titan-bridge.json` first (same origin, fresh with every Titan publish), then the hub's copy (refreshed), then the last one seen.
 - Device backups (deck `reach.js` and `kit/bus.js`) now carry Kin's keys (`kin.*`, missing from the deck's backup until now) and Titan's on-device settings and unsent answers (`titan.*`, `tr_*`); Midas stays out (encrypted, own export). New unit proof; 148/148. Titan tr284 has a Prometheus button in both fronts.

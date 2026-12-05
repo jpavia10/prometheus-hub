@@ -70,6 +70,7 @@
       partitions: Array.isArray(src.partitions) ? src.partitions : [],
       stairs: Array.isArray(src.stairs) ? src.stairs : [],
       fixtures: Array.isArray(src.fixtures) ? src.fixtures : [],
+      lighting: src.lighting || { points: [] },
       deckRev7: src.deckRev7 || { roomId: "deck2", widthFt: 23, depthFt: 10, courses: 21, components: [] },
       mep: Array.isArray(src.mep) ? src.mep : [],
       systems: Array.isArray(src.systems) ? src.systems : [],

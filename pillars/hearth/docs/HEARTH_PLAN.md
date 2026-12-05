@@ -39,6 +39,15 @@ Change only `pillars/hearth/js/` and `data/house-config.json`, keep the mount AP
 - With no WebGL the 2D plan shows every room on each floor with no label over another room.
 - **Passes when:** the drop comes with a CHANGELOG that lists each line above and how it was checked, Claude's browser test passes it, and the rest of Hearth is unchanged.
 - Checked d152: only js/ and the config changed; rebuild(config) works; the lot is 50 x 70 from the appraisal; walk stops at walls with a thumb pad on phones; shadows 1024; no frames off screen; the 2D plan clips every label to its room. Not yet proven: 30 frames a second on a real S24 Ultra (only software rendering here). Next round: names in narrow rooms are cut off in the 2D plan, and room labels overlap in the Dollhouse view.
+- **d154 (5 Dec): Gemini's v17-v19 "studio" look merged onto this model** (owner: "Gemini did hearth work"). Gemini built v17-v19 on the
+  d149 code, so as delivered they undid this step (stairs, furniture, decks and roof back to fixed numbers in js/, a 58 x 88 ft lot, no
+  rebuild(), walk through walls, no thumb pad, 2048 shadows). Claude ported the look instead: v19's materials, sky, four light looks,
+  sculpted furniture, pines, deck boards, gutters and Roof / Furniture / Yard toggles, with every position moved into the config
+  (`fixtures` 38 -> 137, `lot.trees`/`shrubs`/`boulders`/`fencePosts`/`mailbox`, deck `plankFields`, roof `gutter`/`downspouts`/`rakes`,
+  `lighting.points`; the trees moved inside the 50 x 70 lot). Static pieces are merged per material and room after each build: 192 draw
+  calls a frame instead of about 1,300. Checked in a phone-size browser: v19's own pictures and the merge match view for view; rebuild()
+  still widens the kitchen; walls still stop the walk; 2D plan without WebGL; no script errors. Software rendering: 7 frames a second
+  outside (v19 as delivered: 4; d152: 13.5), so 30 on the S24 is still to be shown on the phone itself. Next round: HEA-GEM-41.
 
 ### 3. What things are worth (Claude) — done d150 (owner: "Do what you want")
 - Items keep the price paid, the replacement cost and the market value as three fields; an unknown value stays unknown and is counted as unknown, not as the price paid.
