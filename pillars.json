@@ -204,7 +204,8 @@
     "records",
     "aether"
    ],
-   "legacy_repo": "jpavia10/hephaestus-hearth"
+   "legacy_repo": "jpavia10/hephaestus-hearth",
+   "legacy_repo_note": "jpavia10/hephaestus-hearth was deleted on 2026-12-04 (owner); its full git history is in Drive Prometheus Hub/Pillars/Hephaestus Hearth, and the old address forwards here from jpavia10.github.io."
   },
   {
    "id": "garage",
