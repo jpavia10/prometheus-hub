@@ -1,6 +1,6 @@
 {
- "built": "2026-12-05T08:01:47Z",
- "checked": "2026-12-05T17:00:33Z",
+ "built": "2026-12-05T22:59:01Z",
+ "checked": "2026-12-05T22:59:01Z",
  "version": 2,
  "today": "2026-12-05",
  "sources": {
@@ -15,8 +15,8 @@
   "titan_projects": true,
   "workboard": true,
   "ledger": {
-   "entries": 163,
-   "synced": "2026-11-25T05:37:41Z"
+   "entries": 166,
+   "synced": "2026-12-05T22:59:01Z"
   },
   "titan_scores": 181,
   "hub_scores": 226,
