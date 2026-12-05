@@ -134,8 +134,11 @@ export function eventsSince(iso, n = 8) {
 
 /* Unified whole-device backup across localStorage AND Argus IndexedDB photo blobs.
    External origins (Titan Reliquary, Midas Ledger) maintain separate backups and are explicitly excluded. */
-const OURS = (k) => /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.)/.test(k);
-export const EXCLUDED_EXTERNAL = ["titan", "midas"];
+/* What a device backup carries (Claude, 2026-12-05): every hub pillar, Kin's own keys (kin.*: the asked questions, tree view, relationship tool),
+   and Titan's on-device settings and unsent answers (titan.*, tr_*), so a new phone gets them back. Midas stays out: its book is encrypted
+   and has its own export. */
+const OURS = (k) => /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.|titan\.|tr_)/.test(k);
+export const EXCLUDED_EXTERNAL = ["midas"];
 let idbCache = null;
 
 function stableChecksum(keys, idb) {

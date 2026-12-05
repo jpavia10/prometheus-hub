@@ -64,7 +64,7 @@ test("unified backupAll preserves prometheus.*, prom.deck.*, hearth.* and Argus 
   assert.ok(preview.add.includes("hearth.deck.stages.v1"));
   assert.ok(preview.change.includes("prometheus.athenaeum.ideas"));
   assert.equal(preview.idbCount, 1);
-  assert.deepEqual(preview.excludedExternal, ["titan", "midas"]);
+  assert.deepEqual(preview.excludedExternal, ["midas"]);
 
   const restored = restoreAll(archive);
   assert.equal(restored.rollbackSaved, true);
@@ -99,11 +99,27 @@ test("kit/bus.js PB.dumpAll and PB.loadAll handle extended namespaces and Argus 
   const dump = globalThis.PB.dumpAll();
   assert.equal(dump.format, "prometheus-device");
   assert.equal(dump.schema, "prometheus-backup");
-  assert.deepEqual(dump.excludedExternal, ["titan", "midas"]);
+  assert.deepEqual(dump.excludedExternal, ["midas"]);
   assert.equal(dump.idb["prometheus-argus/photos"].length, 1);
 
   globalThis.localStorage.clear();
   const count = globalThis.PB.loadAll(dump);
   assert.equal(count, 4);
   assert.equal(JSON.parse(globalThis.localStorage.getItem("hearth.deck.stages.v1")).active, true);
+});
+
+test("backupAll carries Kin's keys and Titan's on-device settings and unsent answers, never Midas (2026-12-05)", () => {
+  installMockStorage({
+    "kin.asked": JSON.stringify(["Q12"]),
+    "kin.lineage.view": "tree",
+    "tr_atmo_v1": "afterhours",
+    "titan.answers": JSON.stringify({ "q-c351-date": "1923" }),
+    "midas.vault": "ciphertext",
+    "midas-ledger.key": "x",
+  });
+  const archive = backupAll();
+  for (const k of ["kin.asked", "kin.lineage.view", "tr_atmo_v1", "titan.answers"]) assert.ok(k in archive.keys, k + " is backed up");
+  for (const k of ["midas.vault", "midas-ledger.key"]) assert.equal(archive.keys[k], undefined, k + " stays out");
+  assert.deepEqual(archive.excludedExternal, ["midas"]);
+  assert.deepEqual(EXCLUDED_EXTERNAL, ["midas"]);
 });

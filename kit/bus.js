@@ -111,7 +111,7 @@
   };
   migrateEvents();
 
-  const BACKUP_RE = /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/;
+  const BACKUP_RE = /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.|titan\.|tr_)/;   // Titan's settings too (2026-12-05); Midas stays out
   function checksumKeys(keysObj) {
     const sorted = Object.keys(keysObj || {}).sort();
     let h = 0x811c9dc5;
@@ -136,7 +136,7 @@
     } catch (_) {}
     const checksum = checksumKeys(keys);
     const argusBinaryWarning = Boolean(idb["prometheus-argus/photos"]);
-    return { format: "prometheus-device", schema: "prometheus-backup", v: 2, version: 2, exported: new Date().toISOString(), count: Object.keys(keys).length, checksum, argusBinaryWarning, excludedExternal: ["titan", "midas"], keys, idb };
+    return { format: "prometheus-device", schema: "prometheus-backup", v: 2, version: 2, exported: new Date().toISOString(), count: Object.keys(keys).length, checksum, argusBinaryWarning, excludedExternal: ["midas"], keys, idb };
   }
   function verifyBackup(obj) {
     if (!obj || (obj.schema !== "prometheus-backup" && obj.format !== "prometheus-device") || !obj.keys || typeof obj.keys !== "object") {

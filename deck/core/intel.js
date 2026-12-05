@@ -445,13 +445,19 @@ export async function loadTitanBridge(storage) {
   const liveEnv = readJson(s, "prometheus.bridge.titan", null);
   const cached = readJson(s, "prometheus.titan.bridgeCache", null);
   let base = cached;
-  try {
-    const r = await fetch("./deck/data/titan-bridge.json", { cache: "no-cache" });
-    if (r.ok) {
-      base = await r.json();
+  /* Titan's own summary first (same origin: written by Titan's publish, so the card is as fresh as Titan; Claude, 2026-12-05),
+     then the hub's copy, then the last one seen (offline). */
+  for (const url of ["/titan-reliquary/data/titan-bridge.json", "./deck/data/titan-bridge.json"]) {
+    try {
+      const r = await fetch(url, { cache: "no-cache" });
+      if (!r.ok) continue;
+      const j = await r.json();
+      if (!j || !j.metrics) continue;
+      base = j;
       try { if (s) s.setItem("prometheus.titan.bridgeCache", JSON.stringify(base)); } catch (_) {}
-    }
-  } catch (_) {}
+      break;
+    } catch (_) {}
+  }
   if (liveEnv && liveEnv.schema === "prometheus-bridge" && liveEnv.source === "titan" && liveEnv.summary) {
     return {
       ...(base || {}),

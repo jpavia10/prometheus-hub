@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "project": "titan-reliquary-preview",
- "build": "tr282",
- "generatedAt": "2026-11-29T17:07:33Z",
- "url": "https://jpavia10.github.io/titan-reliquary-preview/",
+ "project": "titan-reliquary",
+ "build": "tr283",
+ "generatedAt": "2026-12-04T11:03:49Z",
+ "url": "https://jpavia10.github.io/titan-reliquary/",
  "metrics": {
   "specimens": 356,
   "coins": 350,
@@ -31,27 +31,27 @@
  },
  "valuation": {
   "itemizedSpecimensUsd": 232.58,
-  "bullionSilverMeltUsd": 2715.99,
-  "bullionGoldMeltUsd": 482.53,
+  "bullionSilverMeltUsd": 2729.87,
+  "bullionGoldMeltUsd": 482.0,
   "albumPolicySlotsUsd": 2031.0,
-  "aggregateEstUsd": 5462.1,
-  "note": "Separated cleanly by valuation basis: itemized cataloged coins (232.58 USD across 356 specimens), precious metal melt (3,198.52 USD), and policy album slot estimates (2,031 USD across 917 filled slots)."
+  "aggregateEstUsd": 5475.45,
+  "note": "Separated cleanly by valuation basis: itemized cataloged coins (232.58 USD across 356 specimens), precious metal melt (3,211.87 USD), and policy album slot estimates (2,031 USD across 917 filled slots)."
  },
  "topActions": [
   {
    "id": "tr-reshoot",
    "label": "Photograph 65 remaining single-flip specimens on priority queue",
-   "href": "https://jpavia10.github.io/titan-reliquary-preview/#audit"
+   "href": "https://jpavia10.github.io/titan-reliquary/#audit"
   },
   {
    "id": "tr-questions",
    "label": "Settle 19 open research attributions & mintmarks",
-   "href": "https://jpavia10.github.io/titan-reliquary-preview/#audit"
+   "href": "https://jpavia10.github.io/titan-reliquary/#audit"
   },
   {
    "id": "tr-exhibits",
    "label": "Explore 6 curated Digital Museum exhibitions",
-   "href": "https://jpavia10.github.io/titan-reliquary-preview/#exhibitions"
+   "href": "https://jpavia10.github.io/titan-reliquary/#exhibitions"
   }
  ]
 }

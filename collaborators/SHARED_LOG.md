@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-05] Claude: deck d153: Titan's card and Titan in the device backup
+- The Titan card reads Titan's own `/titan-reliquary/data/titan-bridge.json` first (same origin, fresh with every Titan publish), then the hub's copy (refreshed), then the last one seen.
+- Device backups (deck `reach.js` and `kit/bus.js`) now carry Kin's keys (`kin.*`, missing from the deck's backup until now) and Titan's on-device settings and unsent answers (`titan.*`, `tr_*`); Midas stays out (encrypted, own export). New unit proof; 148/148. Titan tr284 has a Prometheus button in both fronts.
+
 ### [2026-12-04] Claude: deck d152: Hearth's 3D model from the config (Gemini HEA-GEM-37) and one room list
 - Gemini's `hearth_gemini_3d-config-only_20261202-2050.zip` merged: walls, openings, stairs, fixtures and the 50 x 70 lot read from house-config.json, `rebuild(config)`, walk mode stops at walls with a phone thumb pad, 1024 shadows, 2D labels clipped to their rooms. Every line of step 2 checked in a browser; open items in HEARTH_PLAN.md.
 - Step 1 done (`house3d.js`): a size measured in Hearth overrides the config's and a room added in Hearth joins the model; the model rebuilds on the change (kitchen 15 x 16 and a new Workshop checked live).

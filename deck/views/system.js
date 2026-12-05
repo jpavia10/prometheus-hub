@@ -44,7 +44,7 @@ export function render(root, route, ctx) {
     homesteadTile(t),
     commandAtlas(t),
     h("section.panel", h("header.panel-head", h("h2", "Everything on this device"), chip("all local pillars + argus idb")),
-      h("p.quiet", "One integrity-checked archive covering every local pillar's localStorage stores, shared buses, deck settings, and Argus IndexedDB photo blobs. External Titan Reliquary and Midas Ledger maintain separate backups on their own origins and are excluded."),
+      h("p.quiet", "One integrity-checked archive covering every local pillar's localStorage stores, shared buses, deck settings, and Argus IndexedDB photo blobs, plus Titan Reliquary's settings and unsent answers on this phone (its collection has its own daily backup). Midas Ledger is left out: its book is encrypted and has its own export."),
       (() => { const S = (window.__deck && window.__deck.state) || {}, k = S.kept, sw = S.sweep;                                  // 2026-11-19: core/deadlines.js
         return h("p.quiet", { id: "keep-state" }, k === true ? "This browser has agreed to keep Prometheus's data (it is not cleared when the phone runs low on space). Clearing browsing data still wipes it: keep a backup."
           : k === false ? "This browser has not agreed to keep Prometheus's data yet: it may clear it when space runs low. Installing Prometheus to the home screen usually fixes that. Keep a backup."
