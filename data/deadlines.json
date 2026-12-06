@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 18:41 UTC",
+ "updated": "2026-12-06 18:47 UTC",
  "tasks": [
   {
    "due": "2026-12-01",
@@ -363,6 +363,17 @@
    "title": "Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38)",
    "state": "now",
    "count": 4
+  },
+  {
+   "due": "2026-12-20",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "HUB-MUS-08",
+   "title": "Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan)",
+   "state": "now",
+   "count": 78
   },
   {
    "due": "2026-12-20",

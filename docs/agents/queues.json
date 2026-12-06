@@ -2360,6 +2360,42 @@
             "any file trashed that is not on the list",
             "a row saying trashed for a file that is still in Drive"
           ]
+        },
+        {
+          "state": "now",
+          "added": "2026-12-06",
+          "id": "HUB-MUS-08",
+          "title": "Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan)",
+          "due": "2026-12-20",
+          "why": "Claude checked every branch not merged by ancestry (docs/agents/review/branch-cleanup-20261206.md): none holds wanted work missing from main. Claude does not delete branches; Muse or Joseph does.",
+          "unlocks": "Clean branch lists on both repositories; Titan's repository gets lighter once its old media is reachable only from tags.",
+          "inputs": [
+            "docs/agents/review/branch-cleanup-20261206.md"
+          ],
+          "steps": [
+            "Before deleting anything, spot-check three branches from the list with your own eyes (git log main..branch) and say if you disagree.",
+            "For each listed branch: push a tag archive/<branch name> at its last commit, then delete the branch.",
+            "Leave main, claude/titan-reliquary-7nkug7 and claude/hearth-v19 alone."
+          ],
+          "deliver": {
+            "file": "hub_muse_branch-cleanup_{YYYYMMDD-HHMM}.md",
+            "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+            "shape": "Markdown: the three spot checks, then each branch with tagged yes/no and deleted yes/no"
+          },
+          "count": 78,
+          "fields": [],
+          "self_check": [
+            "Every deleted branch has its archive/ tag on the same commit.",
+            "No branch outside the list was touched."
+          ],
+          "done_when": "Every listed branch tagged and deleted, or a reason given.",
+          "checks": [
+            "Claude lists the branches and tags afterwards."
+          ],
+          "rejected_if": [
+            "a branch deleted without its archive/ tag",
+            "a branch deleted that is not on the list"
+          ]
         }
       ]
     },

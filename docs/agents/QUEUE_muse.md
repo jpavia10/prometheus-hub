@@ -2,7 +2,7 @@
 
 # Prometheus Hub · homework for Muse
 
-Updated 2026-12-06 18:41 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
+Updated 2026-12-06 18:47 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -94,3 +94,40 @@ Updated 2026-12-06 18:41 UTC · 2 open · Rules for every pillar: https://github
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows missing to reach the count, or rows padded to reach it
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
+
+## 3. HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan)
+
+**Due:** 2026-12-20 · **State:** now
+
+**Why:** Claude checked every branch not merged by ancestry (docs/agents/review/branch-cleanup-20261206.md): none holds wanted work missing from main. Claude does not delete branches; Muse or Joseph does.
+
+**What it unlocks:** Clean branch lists on both repositories; Titan's repository gets lighter once its old media is reachable only from tags.
+
+**Read first:**
+- docs/agents/review/branch-cleanup-20261206.md
+
+**Do this:**
+1. Before deleting anything, spot-check three branches from the list with your own eyes (git log main..branch) and say if you disagree.
+2. For each listed branch: push a tag archive/<branch name> at its last commit, then delete the branch.
+3. Leave main, claude/titan-reliquary-7nkug7 and claude/hearth-v19 alone.
+
+**Make:** `hub_muse_branch-cleanup_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown: the three spot checks, then each branch with tagged yes/no and deleted yes/no`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every deleted branch has its archive/ tag on the same commit.
+- [ ] No branch outside the list was touched.
+
+**How many:** 78
+
+**Done when:** Every listed branch tagged and deleted, or a reason given.
+
+**How Claude checks it:**
+- Claude lists the branches and tags afterwards.
+
+**Not done (sent back) if:**
+- a branch deleted without its archive/ tag
+- a branch deleted that is not on the list
