@@ -8,43 +8,43 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Grok in Bossa Piano Studio right now.
 
 ## Gemini
 
-Updated 2026-12-05 07:53 UTC · 1 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 1 open in this pillar.
 
 
-- PIA-GEM-09 · Piano: the songs that enter the US public domain on 1 January 2027 (works of 1931) · due 2026-12-15
-    make: piano_gemini_pd-2027_{YYYYMMDD-HHMM}.json · how many: 20 · done when: 20 songs, each with its 1931 publication sourced.
+- PIA-GEM-10 · Piano: the 1931 songs' copyright records (are they really public domain on 1 January 2027?) · due 2026-12-13
+    make: piano_gemini_pd-2027-proof_{YYYYMMDD-HHMM}.json · how many: 20 · done when: 20 rows, each with its registration.
 
 ## Muse
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Muse in Bossa Piano Studio right now.
 
 ## ChatGPT
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for ChatGPT in Bossa Piano Studio right now.
 
 ## Argon
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Argon in Bossa Piano Studio right now.
 
 ## Hydrogen
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Hydrogen in Bossa Piano Studio right now.

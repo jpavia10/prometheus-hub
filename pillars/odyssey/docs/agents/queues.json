@@ -1,6 +1,6 @@
 {
   "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
   "pillar": "odyssey",
   "agents": [
     {
@@ -2686,7 +2686,7 @@
           "review": "Done 2026-11-25 (Claude): delivered at its count with the exact fields (checker exit 0). Its sources cannot be opened from Claude's container, so Muse second-reads a sample (HUB-MUS-06) before it is built on. Score in #207."
         },
         {
-          "state": "now",
+          "state": "done",
           "added": "2026-11-26",
           "id": "ODY-GEM-31",
           "title": "Odyssey: entering Europe and the UK on a US passport from 2027 (EES, ETIAS, UK ETA)",
@@ -2757,6 +2757,78 @@
             "rows padded to reach the count (fewer true rows beat filler)",
             "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
             "an application site that is not the official one"
+          ],
+          "review": "Used (Claude, 6 Dec 2026): Odyssey panel \"Entering Europe and the UK\" (d155).",
+          "closed": "2026-12-06"
+        },
+        {
+          "state": "now",
+          "added": "2026-12-06",
+          "id": "ODY-GEM-32",
+          "title": "Odyssey: entering the Philippines on a US passport in 2027",
+          "due": "2026-12-13",
+          "why": "Joseph has been to the Philippines twice; a next trip needs the current entry rules (eTravel, the visa-free stay, onward ticket, passport validity).",
+          "unlocks": "Odyssey's next-trip card for the Philippines.",
+          "inputs": [
+            "https://etravel.gov.ph/"
+          ],
+          "steps": [
+            "The visa-free stay for a US citizen, passport validity, onward ticket, eTravel registration and when, customs declaration, and any fee: from the Philippine government's own pages or the US embassy."
+          ],
+          "deliver": {
+            "file": "odyssey_gemini_philippines-entry_{YYYYMMDD-HHMM}.json",
+            "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+            "shape": "JSON array, one object per row, exactly the fields below"
+          },
+          "count": 10,
+          "fields": [
+            {
+              "name": "n",
+              "type": "number",
+              "rule": "row"
+            },
+            {
+              "name": "rule",
+              "type": "text",
+              "rule": "the rule"
+            },
+            {
+              "name": "value",
+              "type": "text",
+              "rule": "as printed"
+            },
+            {
+              "name": "source_url",
+              "type": "url",
+              "rule": "the page that shows the value"
+            },
+            {
+              "name": "quote",
+              "type": "text",
+              "rule": "under 300 characters, word for word"
+            },
+            {
+              "name": "checked",
+              "type": "date",
+              "rule": "the day you read it, YYYY-MM-DD"
+            }
+          ],
+          "self_check": [
+            "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+            "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+            "The file is valid JSON and is named exactly as asked."
+          ],
+          "done_when": "10 rows from official pages.",
+          "checks": [
+            "Claude checks three rows against their pages."
+          ],
+          "rejected_if": [
+            "a value without a source URL that shows it",
+            "a quote you cannot find with Ctrl+F on the cited page as served today",
+            "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
+            "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+            "rows padded to reach the count (fewer true rows beat filler)",
+            "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
           ]
         }
       ]

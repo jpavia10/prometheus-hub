@@ -2,54 +2,57 @@
 
 # Privacy · CA DROP · homework for Gemini
 
-Updated 2026-12-05 07:53 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-06 18:41 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. PRI-GEM-16 · Privacy: Galaxy S24 'Maximum restrictions' row 4, only what Samsung says it does
+## 1. PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24
 
-**Due:** 2026-12-03 · **State:** now
+**Due:** 2026-12-13 · **State:** now
 
-**Why:** HUB-MUS-05: row 4 lists blocking 2G and Wi-Fi auto-reconnect under Auto Blocker's Maximum restrictions; the Knox page it cites does not.
+**Why:** Privacy's S24 list was written for One UI 6. One UI 7 added settings (Knox Matrix, privacy dashboard changes, theft protection).
 
-**What it unlocks:** The S24 hardening list can be built into Privacy.
+**What it unlocks:** The S24 checklist is current.
 
 **Read first:**
-- privacy_gemini_s24-hardening_20261121-1205.json
+- https://www.samsung.com/us/support/
 
 **Do this:**
-1. Read Samsung's own page for Auto Blocker Maximum restrictions.
-2. List exactly what it says the setting does and costs; drop anything it does not say, or cite the Samsung page that does.
+1. Each privacy or security setting new or changed in One UI 7 on the S24: where it is, what it does, its default, and the safest choice, from Samsung's own pages.
 
-**Make:** `privacy_gemini_s24-row4-fix_{YYYYMMDD-HHMM}.json`
+**Make:** `privacy_gemini_oneui7_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
 **Every field, exactly:**
-- `n` (number): 4
-- `does` (text list): only what the page lists
-- `cost` (text list): only what the page lists
+- `n` (number): row
+- `setting` (text): its name
+- `where` (text): Settings path
+- `does` (text): as Samsung says
+- `default` (text): on or off
+- `safest` (text): on or off
 - `source_url` (url): the page that shows the value
 - `quote` (text): under 300 characters, word for word
 - `checked` (date): the day you read it, YYYY-MM-DD
 
 **Before you save, check every one of these yourself:**
 - [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is copied word for word from that page and is there now.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 1
+**How many:** 12
 
-**Done when:** Row 4 matches its page.
+**Done when:** 12 rows from Samsung.
 
 **How Claude checks it:**
-- Muse re-reads it.
+- Claude checks three rows against their pages.
 
 **Not done (sent back) if:**
 - a value without a source URL that shows it
-- a quote that is not word for word on the page as served today
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows missing to reach the count, or rows padded to reach it
+- rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")

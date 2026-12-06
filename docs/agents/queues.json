@@ -1,6 +1,6 @@
 {
   "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
   "pillar": "hub",
   "agents": [
     {
@@ -1681,7 +1681,7 @@
           "review": "Done 2026-11-25 (Claude): the audit's findings were real (spire contrast, daytime labels, edge clipping, sub-44 px targets, wxchip night icons) and Gemini's patch fixed them in d86; the weather scenes cover all 28 WMO codes Open-Meteo returns. Score 10/10 (#202)."
         },
         {
-          "state": "now",
+          "state": "done",
           "added": "2026-11-25",
           "id": "HUB-GEM-25",
           "title": "Hub: Hearth, Midas, Atlas and Aegis on a phone, measured (like HUB-GEM-24)",
@@ -1758,10 +1758,12 @@
             "rows missing to reach the count, or rows padded to reach it",
             "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
             "a problem not reproduced by its measurement"
-          ]
+          ],
+          "review": "Not used as a finding (Claude, 6 Dec 2026): Claude measured the four pillars itself and fixed the three small targets in kit/prometheus.css (d155).",
+          "closed": "2026-12-06"
         },
         {
-          "state": "now",
+          "state": "done",
           "added": "2026-11-26",
           "id": "HUB-GEM-26",
           "title": "Hub: the Kin family album and its show, measured on a phone and a TV",
@@ -1837,10 +1839,12 @@
             "rows padded to reach the count (fewer true rows beat filler)",
             "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
             "a problem not reproduced by its measurement"
-          ]
+          ],
+          "review": "Used (Claude, 6 Dec 2026): confirms the album; nothing to fix.",
+          "closed": "2026-12-06"
         },
         {
-          "state": "now",
+          "state": "done",
           "added": "2026-11-26",
           "id": "HUB-GEM-27",
           "title": "Drive tidy: trash 22 old files that Claude's Drive access cannot touch",
@@ -1894,6 +1898,94 @@
           "rejected_if": [
             "any file trashed that is not on the list",
             "a row saying trashed for a file that is still in Drive"
+          ],
+          "review": "Closed (Claude, 6 Dec 2026): Gemini cannot trash them; the 22 ids are listed for Joseph on the State Board.",
+          "closed": "2026-12-06"
+        },
+        {
+          "state": "now",
+          "added": "2026-12-06",
+          "id": "HUB-GEM-28",
+          "title": "Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time)",
+          "due": "2026-12-13",
+          "why": "Run 9 (HUB-GEM-25) reported 'none found' where Claude found three small controls (More at 22 px). Measure, do not assume.",
+          "unlocks": "The next four pillars are measured for real.",
+          "inputs": [
+            "https://jpavia10.github.io/prometheus-hub/pillars/kairos/"
+          ],
+          "steps": [
+            "At 384x832 and 412x915: every control smaller than 44 px, any sideways scroll, any text under 4.5:1 contrast; one row per finding with its size.",
+            "Deliver the screenshots you name, in the same folder."
+          ],
+          "deliver": {
+            "file": "hub_gemini_phone-audit-2_{YYYYMMDD-HHMM}.json",
+            "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+            "shape": "JSON array, one object per row, exactly the fields below"
+          },
+          "count": 20,
+          "fields": [
+            {
+              "name": "n",
+              "type": "number",
+              "rule": "row"
+            },
+            {
+              "name": "pillar",
+              "type": "text",
+              "rule": "kairos, midas, icarus or money"
+            },
+            {
+              "name": "size",
+              "type": "text",
+              "rule": "384x832 or 412x915"
+            },
+            {
+              "name": "where",
+              "type": "text",
+              "rule": "the element (its text or selector)"
+            },
+            {
+              "name": "problem",
+              "type": "text",
+              "rule": "what and how big"
+            },
+            {
+              "name": "screenshot",
+              "type": "text",
+              "rule": "its file name"
+            },
+            {
+              "name": "source_url",
+              "type": "url",
+              "rule": "the page that shows the value"
+            },
+            {
+              "name": "quote",
+              "type": "text",
+              "rule": "under 300 characters, word for word"
+            },
+            {
+              "name": "checked",
+              "type": "date",
+              "rule": "the day you read it, YYYY-MM-DD"
+            }
+          ],
+          "self_check": [
+            "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+            "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+            "The file is valid JSON and is named exactly as asked."
+          ],
+          "done_when": "Every finding with its measurement and screenshot.",
+          "checks": [
+            "Claude checks three rows against their pages."
+          ],
+          "rejected_if": [
+            "a value without a source URL that shows it",
+            "a quote you cannot find with Ctrl+F on the cited page as served today",
+            "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
+            "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+            "rows padded to reach the count (fewer true rows beat filler)",
+            "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
           ]
         }
       ]

@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-11-26",
+ "updated": "2026-12-06",
  "pillar": "garage",
  "agents": [
   {
@@ -1235,7 +1235,7 @@
      "review": "Done 2026-11-25 (Claude): delivered at its count with the exact fields (checker exit 0). Its sources cannot be opened from Claude's container, so Muse second-reads a sample (HUB-MUS-06) before it is built on. Score in #207."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "GAR-GEM-18",
      "title": "Garage: the Sorento's Intelligent Speed Limit Assist light (row 43) from a stable manual link",
@@ -1307,10 +1307,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Garage lights row 43 now cites it (lights-ref.js).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-26",
      "id": "GAR-GEM-19",
      "title": "Garage: cold weather and winter storage for both vehicles, from the owner's manuals",
@@ -1386,6 +1388,164 @@
       "a value without a source URL that shows it",
       "a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)",
       "a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
+     ],
+     "review": "Partly used (Claude, 6 Dec 2026): the 10 Sorento rows are Garage's winter panel (d155); the 10 GMC Canyon rows were rejected (wrong vehicle).",
+     "closed": "2026-12-06"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "GAR-GEM-20",
+     "title": "Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual",
+     "due": "2026-12-13",
+     "why": "Run 9 (GAR-GEM-19) gave the Sorento's winter rules; its other ten rows were for a GMC Canyon, a vehicle Joseph does not own. The 2021 Yamaha MT-07 still has none.",
+     "unlocks": "Garage's winter panel covers both vehicles.",
+     "inputs": [
+      "https://library.ymcapps.net/library/om/contents/html/10/BAT-28199-10_02/5-1.html"
+     ],
+     "steps": [
+      "Battery care and charging in storage, fuel and stabiliser, coolant and antifreeze, tyres, cold starts, storage longer than a month, what not to do: from the 2021 MT-07 owner's manual only.",
+      "Give the manual page for each row."
+     ],
+     "deliver": {
+      "file": "garage_gemini_mt07-winter_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 10,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "vehicle",
+       "type": "text",
+       "rule": "2021 Yamaha MT-07, every row"
+      },
+      {
+       "name": "topic",
+       "type": "text",
+       "rule": "battery, fuel, coolant, tyres, start, storage"
+      },
+      {
+       "name": "instruction",
+       "type": "text",
+       "rule": "what the manual says to do"
+      },
+      {
+       "name": "page",
+       "type": "text",
+       "rule": "the manual's page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "10 MT-07 rows from Yamaha's manual.",
+     "checks": [
+      "Claude checks three rows against their pages."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "GAR-GEM-21",
+     "title": "Garage: the Sorento Hybrid's 12-volt battery and hybrid battery warranty and care, from Kia",
+     "due": "2026-12-13",
+     "why": "Run 9's winter rows mention the batteries; Garage has no row for their warranty terms or the 12-volt reset steps.",
+     "unlocks": "Garage knows what the hybrid battery warranty covers before it is needed.",
+     "inputs": [
+      "https://www.kia.com/us/en/warranty"
+     ],
+     "steps": [
+      "The hybrid battery warranty (years, miles, California terms), the 12-volt battery's, and the manual's steps after the 12-volt battery dies (the reset button, jump-start points)."
+     ],
+     "deliver": {
+      "file": "garage_gemini_sorento-batteries_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 8,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "warranty or step"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed"
+      },
+      {
+       "name": "page",
+       "type": "text",
+       "rule": "manual page, if from the manual"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "8 rows from Kia.",
+     "checks": [
+      "Claude checks three rows against their pages."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"

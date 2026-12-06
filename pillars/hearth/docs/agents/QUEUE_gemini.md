@@ -2,183 +2,28 @@
 
 # Hephaestus Hearth · homework for Gemini
 
-Updated 2026-12-05 07:53 UTC · 7 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-06 18:41 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HEA-GEM-33 · Hearth: the six deck inspections again, each with the code's own words (guard height is 36 in)
+## 1. HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other)
 
-**Due:** 2026-12-04 · **State:** now
+**Due:** 2026-12-13 · **State:** now
 
-**Why:** Run 8 (HEA-GEM-32): row 5 says guards must be 42 in 'per CRC R312.1.2'; the residential code asks for 36 in (42 in is the commercial code). None of the six rows quotes its source.
+**Why:** Run 9 (HEA-GEM-38): the exterior picture is right, but the ground floor shows three garage doors and olive siding, the first floor dark siding and stone. The house has one garage door, white board-and-batten siding and maroon trim, decks on the front.
 
-**What it unlocks:** Hearth's deck renovation shows the inspection checklist the county will use.
-
-**Read first:**
-- hearth_gemini_deck-inspections_20261125-0432.json
-- https://codes.iccsafe.org/content/CARC2025P1
-
-**Do this:**
-1. Keep the six inspections in order.
-2. For each check that names a number (footing depth, guard height, opening size, ledger fasteners), quote the CRC section that sets it.
-3. Correct the guard height.
-
-**Make:** `hearth_gemini_deck-inspections-2_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): 1-6
-- `inspection` (text): its name
-- `checks` (text): what the inspector checks
-- `code` (text): the CRC sections
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is copied word for word from that page and is there now.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 6
-
-**Done when:** Six rows, every number quoted from its section.
-
-**How Claude checks it:**
-- Claude checks the guard height and two more numbers against the CRC text.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote that is not word for word on the page as served today
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows missing to reach the count, or rows padded to reach it
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 2. HEA-GEM-34 · Hearth: how long home components last (appliances, roof, water heater, HVAC), from the studies
-
-**Due:** 2026-12-08 · **State:** now
-
-**Why:** Hearth now tracks every room's appliances and furniture with their value; it should also say when each is near the end of its life.
-
-**What it unlocks:** Each asset in Hearth shows its expected life and the years left.
+**What it unlocks:** Hearth's dollhouse can use the AI pictures with the live layers on top.
 
 **Read first:**
-- NAHB/Bank of America 'Study of Life Expectancy of Home Components'
-- InterNACHI's life expectancy chart
-- manufacturers' own pages where they state a life
+- hearth_gemini_cutaway_exterior_20261202-2050.png (your own exterior: the reference)
+- pillars/hearth/data/house-config.json (the rooms per floor)
 
 **Do this:**
-1. 40 component categories that appear in a home (refrigerator, range, dishwasher, washer, dryer, water heater tank and tankless, furnace, heat pump, roof by material, deck by material, windows, garage door opener and so on).
-2. The expected life in years as the source states it (a range is fine).
+1. Three isometric cutaways (ground, first, second) of the same house as your exterior picture: one single garage door, white board-and-batten, maroon trim, the same deck and stair.
+2. Rooms as house-config.json lists them for each floor; same camera angle and lighting on all three.
+3. A JSON per image with the room boxes, as before.
 
-**Make:** `hearth_gemini_life-expectancy_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `component` (text): as named
-- `years` (text): life as stated, e.g. 10-13
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is copied word for word from that page and is there now.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 40
-
-**Done when:** 40 rows.
-
-**How Claude checks it:**
-- Claude checks 8 against the study.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote that is not word for word on the page as served today
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows missing to reach the count, or rows padded to reach it
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 3. HEA-GEM-35 · Hearth: smoke and carbon monoxide alarms room by room under California law
-
-**Due:** 2026-12-08 · **State:** now
-
-**Why:** Hearth's rooms each need their safety checks; California law says where smoke and CO alarms go (bedrooms, hallways, each level) and what kind.
-
-**What it unlocks:** Each room in Hearth shows the alarms it should have.
-
-**Read first:**
-- California Health and Safety Code 13113.7 and 17926
-- California Residential Code R314, R315
-- CAL FIRE / State Fire Marshal pages
-
-**Do this:**
-1. One row per rule: where an alarm is required, what type (10-year sealed battery, hardwired, interconnected), and when it applies (sale, remodel, permit).
-2. Quote the section.
-
-**Make:** `hearth_gemini_alarms_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `where` (text): the room or place
-- `requirement` (text): what is required
-- `when` (text): when it applies
-- `section` (text): the code section
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is copied word for word from that page and is there now.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows.
-
-**How Claude checks it:**
-- Claude checks every section number.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote that is not word for word on the page as served today
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows missing to reach the count, or rows padded to reach it
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 4. HEA-GEM-36 · Hearth: energy rebates and programs a Kern County home can use in 2027
-
-**Due:** 2026-12-14 · **State:** now
-
-**Why:** Hearth tracks the house by room and the renovation's costs. Heat pumps, insulation, panels and water heaters each have state, utility or federal programs, and several federal credits ended after 2025; only programs open now are useful.
-
-**What it unlocks:** Each renovation item in Hearth shows the programs that still pay toward it.
-
-**Read first:**
-- https://www.energy.ca.gov
-- https://switchison.org / TECH Clean California
-- https://www.sce.com rebates
-- https://www.socalgas.com rebates
-- https://www.irs.gov (credit status)
-
-**Do this:**
-1. Every program open to a homeowner in Kern County for heating, cooling, water heating, insulation, windows, solar or panels: who runs it, what it pays, the conditions, and whether it is open as of today.
-2. Write "ended" with its end date for any program that closed, quoting the page.
-
-**Make:** `hearth_gemini_rebates-2027_{YYYYMMDD-HHMM}.json`
+**Make:** `hearth_gemini_cutaway2_{floor}_{YYYYMMDD-HHMM}.png (+ a .json per image)`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -186,184 +31,79 @@ Updated 2026-12-05 07:53 UTC · 7 open · Rules for every pillar: https://github
 
 **Every field, exactly:**
 - `n` (number): row
-- `program` (text): its name
-- `runs_it` (text): agency or utility
-- `pays` (text): amount as printed
-- `conditions` (text): who qualifies
-- `status` (text): open, waitlist or ended (date)
+- `floor` (text): ground, first or second
+- `image` (text): the PNG's file name
+- `rooms` (list): [{name, x, y, w, h}] in image pixels
 - `source_url` (url): the page that shows the value
 - `quote` (text): under 300 characters, word for word
 - `checked` (date): the day you read it, YYYY-MM-DD
 
 **Before you save, check every one of these yourself:**
 - [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 20
+**How many:** 3
 
-**Done when:** 20 programs, each with its status quoted.
+**Done when:** Three pictures that match the exterior and each other.
 
 **How Claude checks it:**
-- Claude checks 5 rows, including any federal credit's end date.
+- Claude compares each against the exterior and house-config.json.
 
 **Not done (sent back) if:**
 - a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)
-- a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-## 5. HEA-GEM-38 · Hearth: photoreal cutaway pictures of the actual house (exterior and one per floor), with tap areas for each room
+## 2. HEA-GEM-43 · Hearth: the 2027 electric and gas baseline for Frazier Park (SCE and SoCalGas)
 
-**Due:** 2026-12-16 · **State:** now
+**Due:** 2026-12-13 · **State:** now
 
-**Why:** The owner wants the dollhouse to look like a photoreal architectural cutaway (the reference renders in the outside review), and his rule is AI pictures with the app's live layers on top rather than code-built 3D for looks.
+**Why:** Hearth tracks the house's energy; the bill depends on the baseline allowance for its climate zone and the tier prices.
 
-**What it unlocks:** Hearth's Dollhouse view shows these pictures with each room tappable; the code 3D stays for Plan and Walk.
-
-**Read first:**
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/data/house-config.json (rooms, sizes, floors, openings)
-- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/hearth/media/stills (25 photos: finishes, colours, furniture)
-- The Oct 2024 appraisal floor plan sketch in the Hephaestus Hearth Drive folder
-
-**Do this:**
-1. With Nano Banana Pro, paint 4 pictures at 4K, 4:3: the exterior from the front-left at three-quarter height; then a roofless isometric cutaway of the ground floor, the first floor and the second floor, each from the same angle.
-2. Every room in its real place and size from the config, with its real finishes from the photos (siding, burgundy trim, river-stone fireplace, olive bath before / navy after: use the latest).
-3. For each picture, a JSON file: room id -> polygon of that room in the picture's pixels.
-4. Check each picture against the floor plan; redo any with a room missing, moved or mirrored.
-
-**Make:** `hearth_gemini_cutaway_{floor}_{YYYYMMDD-HHMM}.png plus .json`
-
-**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
-
-**Shape:** `4 PNG pictures and 4 JSON files: {"image": file, "rooms": {"kitchen": [[x,y],...], ...}}`
-
-**Every field, exactly:**
-- `rooms` (object): every room id on that floor in house-config.json, each a polygon in pixels
-
-**Before you save, check every one of these yourself:**
-- [ ] Every room of the floor is in the picture and in the JSON.
-- [ ] No text, labels or watermarks painted into the picture.
-- [ ] Left and right match the floor plan (not mirrored).
-
-**How many:** 4
-
-**Done when:** 4 pictures and 4 JSON files, every room placed.
-
-**How Claude checks it:**
-- Claude lays each JSON over its picture and opens every room.
-
-**Not done (sent back) if:**
-- a room missing, moved to another side, or mirrored
-- painted text or labels
-- a polygon that misses its room
-- a file saved anywhere but the folder named here, or under another name
-
-## 6. HEA-GEM-39 · Hearth: the deck's code basis for a 2026 permit (edition, snow load, frost, wind) from Kern County's and the state's own pages
-
-**Due:** 2026-12-16 · **State:** now
-
-**Why:** Hearth's deck research cites both the 2022 and the 2025 California Residential Code and assumes 100 psf snow; the outside review says no load number is construction-ready until the governing criteria are confirmed for this parcel (step 4 of HEARTH_PLAN.md).
-
-**What it unlocks:** Hearth marks its deck load numbers confirmed, or corrects them.
+**What it unlocks:** Hearth can estimate a month's bill.
 
 **Read first:**
-- https://www.kerncounty.com (Planning and Natural Resources, Building Inspection)
-- https://www.dgs.ca.gov/BSC (California Building Standards Commission: code cycles and effective dates)
-- Kern County's snow load ordinance or map
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/snow-rule.js (what Hearth assumes now)
+- https://www.sce.com/regulatory/tariff-books/rates-pricing-choices
+- https://www.socalgas.com/regulatory/tariffs
 
 **Do this:**
-1. Which edition of the California Residential Code Kern County enforces for a deck permit filed in December 2026, with its effective date and any Kern amendments for decks.
-2. The ground snow load for Frazier Park at the parcel's elevation under Kern County's own rule, and how it becomes the roof or deck design load.
-3. Frost depth and basic wind speed Kern County uses there.
-4. For each, what Hearth assumes now and whether it agrees.
+1. SCE's baseline region for Frazier Park and its summer and winter daily allowance, the current residential tier prices; SoCalGas's climate zone, baseline therms per day by season, and the current price per therm.
 
-**Make:** `hearth_gemini_deck-code-basis_{YYYYMMDD-HHMM}.json`
+**Make:** `hearth_gemini_energy-baseline_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
 **Every field, exactly:**
 - `n` (number): row
-- `criterion` (text): code edition, effective date, ground snow load, design snow load, frost depth, wind speed, or a Kern deck amendment
-- `value` (text): as printed, with units
-- `hearth_assumes` (text): what snow-rule.js or the deck research says now
-- `agrees` (text): yes, no or unclear
+- `utility` (text): SCE or SoCalGas
+- `item` (text): the figure
+- `value` (text): as printed
 - `source_url` (url): the page that shows the value
 - `quote` (text): under 300 characters, word for word
 - `checked` (date): the day you read it, YYYY-MM-DD
 
 **Before you save, check every one of these yourself:**
-- [ ] Every row is from Kern County's or the state's own page, not a contractor blog.
-- [ ] Every quote is found with Ctrl+F on its page.
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 8
+**How many:** 12
 
-**Done when:** Every criterion has a row from an official page.
-
-**How Claude checks it:**
-- Muse reads it second (HEA-MUS-05); Claude opens 5 rows.
-
-**Not done (sent back) if:**
-- fewer rows than the count, or a row missing a field
-- a row copied from another row with the names changed
-- a URL that does not open, is a front page or a search page, or does not say what the row claims
-- a quote that is not on the page it cites (Claude opens 10 rows at random)
-- a file saved anywhere but the folder named here, or under another name
-
-## 7. HEA-GEM-40 · Hearth: how long each part of the house lasts (service life of 25 systems and finishes)
-
-**Due:** 2026-12-16 · **State:** now
-
-**Why:** The review's property-intelligence step: Hearth should know what is near the end of its service life (water heater, furnace, roof, deck boards, windows, appliances).
-
-**What it unlocks:** Each room and item in Hearth shows its expected life and when it comes due, from the install year the owner enters.
-
-**Read first:**
-- InterNACHI's estimated life expectancy chart for home components
-- NAHB's study of life expectancy of home components
-- manufacturers' warranty pages for the brands in the house (Reliance water heater, Bear Windows, TimberTech/Trex)
-
-**Do this:**
-1. 25 parts the house has (house-config.json and the photos show them): typical service life in years (low, typical, high) and the warranty if a maker gives one.
-2. Prefer the maker's own page; else InterNACHI or NAHB.
-
-**Make:** `hearth_gemini_service-life_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `part` (text): e.g. gas water heater (tank)
-- `room` (text): a room id from house-config.json, or house
-- `years_low` (number): as printed
-- `years_typical` (number): as printed
-- `years_high` (number): as printed
-- `warranty` (text): the maker's warranty, or none found
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today.
-- [ ] Every quote is found with Ctrl+F on its page.
-
-**How many:** 25
-
-**Done when:** 25 rows, each sourced.
+**Done when:** 12 rows from the utilities' own tariffs.
 
 **How Claude checks it:**
-- Claude opens 5 rows at random.
+- Claude checks three rows against their pages.
 
 **Not done (sent back) if:**
-- fewer rows than the count, or a row missing a field
-- a row copied from another row with the names changed
-- a URL that does not open, is a front page or a search page, or does not say what the row claims
-- a quote that is not on the page it cites (Claude opens 10 rows at random)
-- a file saved anywhere but the folder named here, or under another name
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler)
+- a value for a period not published yet presented as if it were (write "not published as of {date}")

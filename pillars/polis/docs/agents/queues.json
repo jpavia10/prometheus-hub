@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-11-25",
+ "updated": "2026-12-06",
  "pillar": "polis",
  "agents": [
   {
@@ -595,7 +595,7 @@
      "review": "Scored 8/10 (#165)"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-22",
      "why": "Polis should say when there is a vote and the last day to register for it.",
      "unlocks": "Polis and Kairos count down to each 2027 election and its deadlines.",
@@ -667,7 +667,9 @@
      ],
      "id": "POL-GEM-10",
      "title": "Polis: every 2027 election date and deadline for Kern County voters",
-     "due": "2026-12-06"
+     "due": "2026-12-06",
+     "review": "Used (Claude, 6 Dec 2026): Polis panel \"2027 election dates\" (d155).",
+     "closed": "2026-12-06"
     },
     {
      "state": "now",
@@ -730,6 +732,76 @@
      "id": "POL-GEM-11",
      "title": "Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities",
      "due": "2027-01-20"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "POL-GEM-12",
+     "title": "Polis: the Kern County Board of Supervisors' 2027 meetings and how to speak at one",
+     "due": "2026-12-13",
+     "why": "Polis tracks Kern's rules and votes; the board's calendar and public-comment rules are how Joseph takes part.",
+     "unlocks": "Polis shows the next board meeting.",
+     "inputs": [
+      "https://www.kerncounty.com/government/board-of-supervisors"
+     ],
+     "steps": [
+      "The 2027 meeting dates (or the published pattern if the calendar is not out), where and when, how to comment in person, by e-mail and remotely, and which supervisor's district covers Frazier Park."
+     ],
+     "deliver": {
+      "file": "polis_gemini_board-2027_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "date or rule"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows from the county's pages.",
+     "checks": [
+      "Claude checks three rows against their pages."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
+     ]
     }
    ]
   },

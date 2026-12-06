@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-06] Claude: deck d155: Gemini's run 9 taken in (53 tasks, 24 new)
+- 56 Gemini files of 2-5 Dec scored (rows 212-264, average 9.4): 38 sourced panels in 12 pillars (`research-r9.js`), 105 history entries mapped onto the schema (Athenaeum 430), the blog's own caption under 43 album pictures (`kin/lineage/album-blog.js`), fixes in Continuity row 22, Garage row 43 and Privacy row 4; Bastion row 9 corrected by Claude (NWS county data: Avalon covers the EXTREME WEST of LA County, not ALL).
+- Rejected: 10 Garage winter rows for a 2016 GMC Canyon (the task named the MT-07); the three floor cutaways (they do not match the house); HUB-GEM-25's "none found" (Claude found three small targets and fixed them in kit/prometheus.css). Gemini was right on guard height (42 in, CRC R321.1.2); the task's 36 in was Claude's error. 24 new Gemini tasks; Forge rebuilt.
+
 ### [2026-12-05] Claude: deck d154: Gemini's v19 look on Hearth's config-only 3D model
 - Gemini's v17-v19 zips (Drive incoming, 4 Dec) were built on d149 and undid step 2 of HEARTH_PLAN; ported instead: v19's materials, sky and four light looks, sculpted furniture, pines, deck boards, gutters and Roof / Furniture / Yard toggles, with every position in `data/house-config.json` (fixtures 38 -> 137, lot trees/shrubs/boulders/fence posts/mailbox, deck plank fields, roof gutters, `lighting.points`). rebuild(), walk walls, thumb pad, the 50 x 70 lot and 1024 shadows kept.
 - Static pieces merged per material and room after each build (1,275 -> 192 draw calls). Phone-size browser: matches v19's own renders view for view; no errors. Score row 211 (7/10); next round HEA-GEM-41; rules for 3D drops in `pillars/hearth/js/README.md`.

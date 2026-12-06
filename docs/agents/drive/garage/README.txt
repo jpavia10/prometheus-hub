@@ -8,45 +8,45 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Grok in Garage right now.
 
 ## Gemini
 
-Updated 2026-12-05 07:53 UTC · 2 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 2 open in this pillar.
 
 
-- GAR-GEM-18 · Garage: the Sorento's Intelligent Speed Limit Assist light (row 43) from a stable manual link · due 2026-12-03
-    make: garage_gemini_lights-row43-fix_{YYYYMMDD-HHMM}.json · how many: 1 · done when: Row 43 opens and matches.
-- GAR-GEM-19 · Garage: cold weather and winter storage for both vehicles, from the owner's manuals · due 2026-12-08
-    make: garage_gemini_winter_{YYYYMMDD-HHMM}.json · how many: 20 · done when: Every cold-weather instruction in both manuals.
+- GAR-GEM-20 · Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual · due 2026-12-13
+    make: garage_gemini_mt07-winter_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 MT-07 rows from Yamaha's manual.
+- GAR-GEM-21 · Garage: the Sorento Hybrid's 12-volt battery and hybrid battery warranty and care, from Kia · due 2026-12-13
+    make: garage_gemini_sorento-batteries_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows from Kia.
 
 ## Muse
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Muse in Garage right now.
 
 ## ChatGPT
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for ChatGPT in Garage right now.
 
 ## Argon
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Argon in Garage right now.
 
 ## Hydrogen
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Hydrogen in Garage right now.

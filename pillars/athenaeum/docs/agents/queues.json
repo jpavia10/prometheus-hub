@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-11-26",
+ "updated": "2026-12-06",
  "pillar": "athenaeum",
  "agents": [
   {
@@ -1267,7 +1267,7 @@
      "review": "Done 2026-11-25 (Claude): 265 entries merged into world-history.json (315 now) and sources attached to the 10 Kin seed entries; titles and dates read by Claude. One title corrected (13 Jan 1991 crackdown vs the September recognition); GM's date and the Telsiai yeshiva's year carry a note. Second read pending (ATH-MUS-02). Score 9/10 (#206)."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "ATH-GEM-16",
      "title": "History: Kern County and the Tejon Pass, 1850-2025 (40 entries)",
@@ -1356,10 +1356,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): 40 entries in Athenaeum's world history (pillars/athenaeum/data/world-history.json, 430 entries now), mapped onto the schema.",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "ATH-GEM-17",
      "title": "History: the Philippines, 1898-2024 (30 entries)",
@@ -1438,10 +1440,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): 30 entries in the world history (mapped onto the schema).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-26",
      "id": "ATH-GEM-18",
      "title": "History: United States immigration law, 1882-1965 (25 entries)",
@@ -1524,6 +1528,216 @@
       "a value without a source URL that shows it",
       "a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)",
       "a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
+     ],
+     "review": "Used (Claude, 6 Dec 2026): 25 entries in the world history (mapped onto the schema).",
+     "closed": "2026-12-06"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "ATH-GEM-19",
+     "title": "History: the Mountain communities (Frazier Park, Lebec, Lake of the Woods, Pine Mountain Club, Fort Tejon), 1850-2025",
+     "due": "2026-12-13",
+     "why": "Run 9 gave Kern County and the Tejon Pass (ATH-GEM-16); the mountain towns themselves have almost nothing.",
+     "unlocks": "Joseph's own town in the world history.",
+     "inputs": [
+      "https://www.parks.ca.gov/?page_id=585"
+     ],
+     "steps": [
+      "25 entries: founding, roads, fires, floods, the ski area, schools, Fort Tejon, the towns' own milestones.",
+      "Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision (day, month, year, decade, century), title, text, regions only from: california, united-states, philippines, world (and the others listed in tools/history/build.py REGIONS), themes only from: war, disease, economy, politics, climate, technology, migration, law, labor, religion, society, industry, culture; place as {place, lat, lon} numbers; sources as [{cite, url}] with https only; quotes as a list of strings."
+     ],
+     "deliver": {
+      "file": "athenaeum_gemini_history-mountain_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 25,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "id",
+       "type": "text",
+       "rule": "his-<place>-<year>-<slug>"
+      },
+      {
+       "name": "date",
+       "type": "text",
+       "rule": "YYYY or YYYY-MM-DD"
+      },
+      {
+       "name": "precision",
+       "type": "text",
+       "rule": "day, month, year, decade"
+      },
+      {
+       "name": "title",
+       "type": "text",
+       "rule": "short"
+      },
+      {
+       "name": "text",
+       "type": "text",
+       "rule": "two sentences"
+      },
+      {
+       "name": "regions",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "themes",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "place",
+       "type": "object",
+       "rule": "{place, lat, lon}"
+      },
+      {
+       "name": "sources",
+       "type": "list",
+       "rule": "[{cite, url}]"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "25 entries in the schema exactly.",
+     "checks": [
+      "Claude checks three rows against their pages."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "ATH-GEM-20",
+     "title": "History: the Philippines under Spain, 1521-1898",
+     "due": "2026-12-13",
+     "why": "Run 9's Philippine entries start in 1898 (ATH-GEM-17); the Spanish centuries are empty.",
+     "unlocks": "The Philippines' history runs unbroken in Athenaeum.",
+     "inputs": [
+      "https://www.britannica.com/place/Philippines/History"
+     ],
+     "steps": [
+      "20 entries from Magellan (1521) to the revolution (1896-98).",
+      "Prefer the Philippine government's or the National Historical Commission's pages; Britannica only where nothing official exists.",
+      "Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision (day, month, year, decade, century), title, text, regions only from: california, united-states, philippines, world (and the others listed in tools/history/build.py REGIONS), themes only from: war, disease, economy, politics, climate, technology, migration, law, labor, religion, society, industry, culture; place as {place, lat, lon} numbers; sources as [{cite, url}] with https only; quotes as a list of strings."
+     ],
+     "deliver": {
+      "file": "athenaeum_gemini_history-spanish-philippines_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 20,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "id",
+       "type": "text",
+       "rule": "his-philippines-<year>-<slug>"
+      },
+      {
+       "name": "date",
+       "type": "text",
+       "rule": "YYYY or YYYY-MM-DD"
+      },
+      {
+       "name": "precision",
+       "type": "text",
+       "rule": "day, month, year, decade"
+      },
+      {
+       "name": "title",
+       "type": "text",
+       "rule": "short"
+      },
+      {
+       "name": "text",
+       "type": "text",
+       "rule": "two sentences"
+      },
+      {
+       "name": "regions",
+       "type": "list",
+       "rule": "philippines (and world)"
+      },
+      {
+       "name": "themes",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "sources",
+       "type": "list",
+       "rule": "[{cite, url}]"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "20 entries in the schema exactly.",
+     "checks": [
+      "Claude checks three rows against their pages."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"

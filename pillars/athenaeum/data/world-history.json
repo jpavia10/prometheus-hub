@@ -1,7 +1,7 @@
 {
  "schema": "prometheus.history/1",
  "about": "The one world-history dataset in Prometheus (owner, 2026-11-24: Athenaeum's world history, refined and expanded, used by every pillar; denser for recent centuries). Every entry: a date and its precision, a title and one-paragraph text, the regions and themes it touches, a place, its sources with the page's own words, who found it and whether it is checked. Edit this file, then run tools/history/build.py: it checks every entry and writes world-history.js (any page) and cause-event-consequence.json (Athenaeum's chronicle).",
- "asOf": "2026-11-26",
+ "asOf": "2026-12-06",
  "chronicle_pack": {
   "pack": "ATHENAEUM-GROK-cause-event-consequence",
   "asOf": "2026-11-10",
@@ -11079,6 +11079,2548 @@
    ],
    "by": "Claude (27 Nov 2026, for Kin)",
    "check": "sourced from search summaries of these pages (the session could not open them, 27 Nov 2026); verbatim quotes wanted (KIN-GEM-55)"
+  },
+  {
+   "id": "his-kern-01",
+   "date": "1850-09-09",
+   "precision": "day",
+   "title": "California Statehood and Original County Boundaries",
+   "text": "Congress admitted California to the Union as the 31st state under the Compromise of 1850. The future territory of Kern County and the Tejon Pass initially fell under the vast original jurisdictions of Mariposa and Los Angeles counties.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "National Archives - Compromise of 1850",
+     "url": "https://www.archives.gov/milestone-documents/compromise-of-1850"
+    }
+   ],
+   "note": "Place: Southern San Joaquin Valley and Tejon Pass",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-02",
+   "date": "1853",
+   "precision": "year",
+   "title": "Sebastian Indian Reservation and Lt. Williamson's Tejon Pass Survey",
+   "text": "Superintendent of Indian Affairs Edward F. Beale established the 75,000-acre Sebastian Indian Reservation at the foot of Tejon Pass, while Lt. Robert S. Williamson surveyed the Cañada de las Uvas (Tejon Pass) corridor for the Pacific Railroad Surveys.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "society",
+    "technology"
+   ],
+   "sources": [
+    {
+     "cite": "Library of Congress - Map and Profile of the Cañada de las Uvas (Williamson, 1853)",
+     "url": "https://www.loc.gov/resource/g4360.rr001490/?st=text"
+    }
+   ],
+   "note": "Place: Tejon Pass and Cañada de las Uvas",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-03",
+   "date": "1854-08-10",
+   "end": "1864",
+   "precision": "day",
+   "title": "U.S. Army Garrisons Fort Tejon in Grapevine Canyon",
+   "text": "The U.S. Army garrisoned Fort Tejon in Grapevine Canyon as regimental headquarters of the First Dragoons to oversee the reservation and patrol the mountain pass, hosting the experimental U.S. Camel Corps in 1858 before closing on September 11, 1864.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "war",
+    "society",
+    "culture"
+   ],
+   "sources": [
+    {
+     "cite": "California State Parks - Fort Tejon State Historic Park",
+     "url": "https://www.parks.ca.gov/?page_id=585"
+    }
+   ],
+   "note": "Place: Fort Tejon, Grapevine Canyon",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-04",
+   "date": "1857-01-09",
+   "precision": "day",
+   "title": "Great M7.9 Fort Tejon Earthquake Ruptures the San Andreas Fault",
+   "text": "A magnitude 7.9 strike-slip earthquake ruptured roughly 225 miles of the San Andreas Fault from Parkfield to Wrightwood with horizontal offsets up to 30 feet, severely damaging adobe barracks at Fort Tejon and collapsing an adobe house at Gorman.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate"
+   ],
+   "sources": [
+    {
+     "cite": "USGS - M7.9 1857 Fort Tejon Earthquake",
+     "url": "https://www.usgs.gov/programs/earthquake-hazards/science/m79-1857-fort-tejon-earthquake"
+    }
+   ],
+   "note": "Place: San Andreas Fault, Fort Tejon and Gorman",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-05",
+   "date": "1858",
+   "end": "1861",
+   "precision": "year",
+   "title": "Butterfield Overland Mail Connects Tejon Pass to the Nation",
+   "text": "The Butterfield Overland Mail Company inaugurated twice-weekly transcontinental stagecoach service between St. Louis and San Francisco directly through Tejon Pass, transforming the corridor into a national communications artery until 1861.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "technology",
+    "society"
+   ],
+   "sources": [
+    {
+     "cite": "National Park Service - Butterfield Overland National Historic Trail",
+     "url": "https://www.nps.gov/buov/"
+    }
+   ],
+   "note": "Place: Sinks of the Tejón and Tejon Pass",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-06",
+   "date": "1864",
+   "precision": "year",
+   "title": "Havilah Gold Discovery Ignites the Clear Creek Mining Boom",
+   "text": "Rich gold deposits discovered at Havilah in 1864 drew hundreds of prospectors into the mountains south of the Kern River, creating the population and mineral-wealth momentum that led to Kern County's creation.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "industry",
+    "migration",
+    "economy"
+   ],
+   "sources": [
+    {
+     "cite": "California Office of Historic Preservation - Kern County Landmarks",
+     "url": "https://ohp.parks.ca.gov/?page_id=21423"
+    }
+   ],
+   "note": "Place: Havilah, Clear Creek Mining District",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-07",
+   "date": "1866-04-02",
+   "precision": "day",
+   "title": "Kern County Formally Created with Havilah as County Seat",
+   "text": "The California Legislature organized Kern County on April 2, 1866, uniting territory from Tulare and Los Angeles counties around the Kern River watershed and naming the mining town of Havilah as its inaugural county seat.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "politics",
+    "society"
+   ],
+   "sources": [
+    {
+     "cite": "California Office of Historic Preservation - Kern County Landmarks",
+     "url": "https://ohp.parks.ca.gov/?page_id=21423"
+    }
+   ],
+   "note": "Place: Havilah, Kern County",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-08",
+   "date": "1869",
+   "precision": "year",
+   "title": "Bakersfield Founded Along the Kern River",
+   "text": "Civil engineer Colonel Thomas Baker formally laid out the townsite of Bakersfield in 1869 along the Los Angeles-Stockton stage road, turning reclaimed Kern River swampland into a strategic agricultural hub.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "economy",
+    "society"
+   ],
+   "sources": [
+    {
+     "cite": "Encyclopaedia Britannica - Bakersfield",
+     "url": "https://www.britannica.com/place/Bakersfield"
+    }
+   ],
+   "note": "Place: Bakersfield",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-09",
+   "date": "1874",
+   "precision": "year",
+   "title": "Kern County Seat Moves from Havilah to Bakersfield",
+   "text": "As mountain gold yields declined and valley agriculture expanded, voters approved relocating the county seat from Havilah to Bakersfield in 1874, shifting civic and commercial power permanently to the valley floor.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "politics",
+    "society",
+    "economy"
+   ],
+   "sources": [
+    {
+     "cite": "Encyclopaedia Britannica - Bakersfield",
+     "url": "https://www.britannica.com/place/Bakersfield"
+    }
+   ],
+   "note": "Place: Havilah and Bakersfield",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-10",
+   "date": "1876",
+   "precision": "year",
+   "title": "Southern Pacific Railroad Completes the Tehachapi Loop",
+   "text": "Engineered by William Hood and built largely by Chinese laborers, the 0.73-mile Tehachapi Loop opened in 1876 to climb 77 feet in a single spiral, forging the first rail link between Northern and Southern California.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "industry",
+    "technology"
+   ],
+   "sources": [
+    {
+     "cite": "California Office of Historic Preservation - Tehachapi Loop (Landmark No. 508)",
+     "url": "https://ohp.parks.ca.gov/?page_id=21423"
+    }
+   ],
+   "note": "Place: Walong / Keene, Tehachapi Mountains",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-11",
+   "date": "1889-07-07",
+   "precision": "day",
+   "title": "Great Bakersfield Fire Reshapes the City in Brick",
+   "text": "On July 7, 1889, a fire raced through Bakersfield's wood-frame downtown after hydrant pressure failed, destroying 196 buildings and prompting civic leaders to rebuild the commercial core in brick.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate",
+    "society",
+    "culture"
+   ],
+   "sources": [
+    {
+     "cite": "Library of Congress - Sanborn Fire Insurance Map of Bakersfield (1888)",
+     "url": "https://www.loc.gov/item/sanborn00404_002/"
+    }
+   ],
+   "note": "Place: Downtown Bakersfield",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-12",
+   "date": "1899-06-01",
+   "precision": "day",
+   "title": "Kern River Oil Field Discovery Launches California's Petroleum Era",
+   "text": "Prospectors struck shallow heavy crude northeast of Bakersfield in 1899, launching the prolific Kern River Oil Field and making petroleum a twin pillar of Kern County's economy alongside agriculture.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "industry",
+    "economy"
+   ],
+   "sources": [
+    {
+     "cite": "California Office of Historic Preservation - Discovery Well of Kern River Oilfield (No. 290)",
+     "url": "https://ohp.parks.ca.gov/ListedResources/Detail/290"
+    }
+   ],
+   "note": "Place: Kern River Oil Field, northeast of Bakersfield",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-13",
+   "date": "1909-11-27",
+   "precision": "day",
+   "title": "Well 2-6 Ignites the Midway-Sunset Oil Field Boom",
+   "text": "On November 27, 1909, wildcat Well 2-6 blew in at 2,000 barrels per day in western Kern County, sparking one of California's greatest oil rushes across the Midway-Sunset Oil Field.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "industry",
+    "economy"
+   ],
+   "sources": [
+    {
+     "cite": "California Office of Historic Preservation - Well 2-6 (Landmark No. 581)",
+     "url": "https://ohp.parks.ca.gov/?page_id=21423"
+    }
+   ],
+   "note": "Place: Midway-Sunset Oil Field, Western Kern County",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-14",
+   "date": "1910-03-14",
+   "end": "1911",
+   "precision": "day",
+   "title": "Lakeview Gusher No. 1 Erupts Near Maricopa",
+   "text": "Union Oil Company's Lakeview Gusher No. 1 blew out on March 14, 1910, peaking at 100,000 barrels per day and discharging roughly nine million barrels over 18 months—still the largest accidental oil gusher in U.S. history.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "industry",
+    "climate"
+   ],
+   "sources": [
+    {
+     "cite": "California Office of Historic Preservation - Lakeview Gusher 1 (Landmark No. 485)",
+     "url": "https://ohp.parks.ca.gov/listedresources/Detail/485"
+    }
+   ],
+   "note": "Place: Maricopa, Midway-Sunset Oil Field",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-15",
+   "date": "1915",
+   "end": "1921",
+   "precision": "year",
+   "title": "Old Ridge Route Opens Over Tejon Pass",
+   "text": "Opened in 1915 and paved with concrete by 1921, the Old Ridge Route became the first direct all-weather automobile highway linking Los Angeles with Bakersfield over Tejon Pass.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "technology"
+   ],
+   "sources": [
+    {
+     "cite": "National Park Service - National Register of Historic Places: Ridge Route",
+     "url": "https://npgallery.nps.gov/nrhp/GetAsset?assetID=16adb22b-8d8c-4a31-9277-8e6ecb7d454d"
+    }
+   ],
+   "note": "Place: Old Ridge Route, Tejon Pass to Castaic",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-16",
+   "date": "1924",
+   "end": "1926",
+   "precision": "year",
+   "title": "Frazier Mountain Park Subdivided in Cuddy Canyon",
+   "text": "In 1924–1926, developer Harry G. MacBain subdivided 800 acres of former Cuddy ranchland in Cuddy Canyon west of Tejon Pass into Frazier Mountain Park, which grew into the commercial hub of the Kern County Mountain Communities.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "society",
+    "culture"
+   ],
+   "sources": [
+    {
+     "cite": "The Mountain Enterprise - Story of Frazier Mountain Park",
+     "url": "https://mountainenterprise.com/story/collectors-issue-the-story-of-frazier-mountain-park-and-its-beloved-pond-2/"
+    }
+   ],
+   "note": "Place: Frazier Park, Cuddy Canyon",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-17",
+   "date": "1933-10-29",
+   "precision": "day",
+   "title": "Highway 99 Ridge Route Alternate Opens Over the Liebre Mountains",
+   "text": "On October 29, 1933, California opened the three-lane U.S. Route 99 Ridge Route Alternate through the Liebre Mountains, bypassing the winding 1915 Old Ridge Route and serving as the state's mid-century transport spine.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "technology"
+   ],
+   "sources": [
+    {
+     "cite": "Calisphere - Ridge Route and Highway 99, Tejon Pass",
+     "url": "https://calisphere.org/item/7112bc3cbcd2c8489bc4e9fea2148c31/"
+    }
+   ],
+   "note": "Place: U.S. Route 99, Tejon Pass and Liebre Mountains",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-18",
+   "date": "1938",
+   "precision": "year",
+   "title": "Dust Bowl Migration Peaks at Arvin Federal Camp (Weedpatch)",
+   "text": "Tens of thousands of Dust Bowl migrants settled in Kern County in the late 1930s, where the New Deal's Arvin Federal Camp (Weedpatch Camp) provided clean housing and self-governance immortalized in The Grapes of Wrath.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "economy",
+    "society"
+   ],
+   "sources": [
+    {
+     "cite": "Library of Congress - Climate Migrants of the 1930s Dust Bowl",
+     "url": "https://blogs.loc.gov/maps/2023/12/climate-migrants-of-the-1930s-dust-bowl/"
+    }
+   ],
+   "note": "Place: Weedpatch / Lamont, southeast of Bakersfield",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-19",
+   "date": "1941",
+   "end": "1942",
+   "precision": "year",
+   "title": "Wartime Expansion of Muroc Army Air Field (Edwards AFB)",
+   "text": "Muroc expanded rapidly in 1941–1942 on Rogers Dry Lake into a major WWII training and classified flight-test center, hosting America's first jet aircraft (XP-59A) before becoming Edwards Air Force Base.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "technology",
+    "war"
+   ],
+   "sources": [
+    {
+     "cite": "National Park Service - Rogers Dry Lake",
+     "url": "https://www.nps.gov/articles/rogers-dry-lake.htm"
+    }
+   ],
+   "note": "Place: Muroc / Rogers Dry Lake, Mojave Desert",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-20",
+   "date": "1943",
+   "precision": "year",
+   "title": "U.S. Navy Establishes Naval Ordnance Test Station China Lake",
+   "text": "In November 1943, the U.S. Navy and Caltech established NOTS China Lake in northeastern Kern County for aviation rocket research and live-fire testing, later developing the AIM-9 Sidewinder missile.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "war",
+    "technology"
+   ],
+   "sources": [
+    {
+     "cite": "U.S. Navy Region Southwest - NAWS China Lake History",
+     "url": "https://cnrsw.cnic.navy.mil/Installations/NAWS-China-Lake/About/History/"
+    }
+   ],
+   "note": "Place: China Lake / Ridgecrest, Mojave Desert",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-21",
+   "date": "1947-10-14",
+   "precision": "day",
+   "title": "Capt. Chuck Yeager Breaks the Sound Barrier Over Muroc Dry Lake",
+   "text": "On October 14, 1947, Capt. Chuck Yeager piloted the rocket-powered Bell X-1 past Mach 1 in level flight above Muroc Army Air Field, ushering in the supersonic age.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "technology"
+   ],
+   "sources": [
+    {
+     "cite": "NASA History - Breaking of the Sound Barrier",
+     "url": "https://www.nasa.gov/history/SP-4219/Chapter3.html"
+    }
+   ],
+   "note": "Place: Muroc Army Air Field (Edwards AFB)",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-22",
+   "date": "1952-07-21",
+   "precision": "day",
+   "title": "M7.5 Kern County (Arvin-Tehachapi) Earthquake Strikes White Wolf Fault",
+   "text": "On July 21, 1952, a magnitude 7.5 earthquake ruptured the White Wolf Fault south of Bakersfield, claiming 12 lives, collapsing unreinforced brick buildings in Tehachapi and Arvin, and driving California seismic code reforms.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate"
+   ],
+   "sources": [
+    {
+     "cite": "USGS - M 7.5 The 1952 Kern County, California Earthquake",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci3319401/impact"
+    }
+   ],
+   "note": "Place: Arvin, Tehachapi, and Bakersfield",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-23",
+   "date": "1960",
+   "end": "1970",
+   "precision": "year",
+   "title": "Interstate 5 Grapevine Freeway Upgrade Begins",
+   "text": "Backed by Federal-Aid Highway Act funding, California launched a decade-long reconstruction in 1960 replacing four-lane Highway 99 over the Grapevine with an eight-lane Interstate 5 freeway.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "technology"
+   ],
+   "sources": [
+    {
+     "cite": "Caltrans - California Interstate 5 Exit List",
+     "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/exit/f0017888-5.pdf"
+    }
+   ],
+   "note": "Place: Grapevine Canyon and Tejon Pass",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-24",
+   "date": "1965",
+   "end": "1970",
+   "precision": "year",
+   "title": "Delano Grape Strike Launches the Modern Farmworker Rights Movement",
+   "text": "In September 1965, Filipino American farmworkers led by Larry Itliong walked out of Delano table-grape vineyards and joined Cesar Chavez and Dolores Huerta to form the United Farm Workers, winning landmark collective bargaining contracts.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "labor",
+    "law",
+    "economy"
+   ],
+   "sources": [
+    {
+     "cite": "National Park Service - Workers United: The Delano Grape Strike and Boycott",
+     "url": "https://www.nps.gov/articles/000/workers-united-the-delano-grape-strike-and-boycott.htm"
+    }
+   ],
+   "note": "Place: Delano, Northern Kern County",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-25",
+   "date": "1967",
+   "end": "1970",
+   "precision": "year",
+   "title": "California State College, Bakersfield Established",
+   "text": "Dr. Paul Romberg was appointed founding president in 1967 and the Bakersfield campus opened October 1, 1970 on a 375-acre parcel along Stockdale Highway, attaining university status as CSUB in 1987.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "society",
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "CSU Bakersfield - CSUB History",
+     "url": "https://www.csub.edu/about/history.shtml"
+    }
+   ],
+   "note": "Place: Bakersfield",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-26",
+   "date": "1970",
+   "precision": "year",
+   "title": "Eight-Lane Interstate 5 Freeway Completed Over Tejon Pass",
+   "text": "In 1970, California completed the eight-lane Interstate 5 freeway over 4,144-foot Tejon Pass and down the Grapevine grade, retiring Highway 99 from mainline service and expanding commercial freight capacity.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "technology"
+   ],
+   "sources": [
+    {
+     "cite": "Calisphere - Ridge Route and Highway 99, Tejon Pass",
+     "url": "https://calisphere.org/item/7112bc3cbcd2c8489bc4e9fea2148c31/"
+    }
+   ],
+   "note": "Place: Interstate 5, Tejon Pass and Lebec",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-27",
+   "date": "1973",
+   "precision": "year",
+   "title": "California Aqueduct and Edmonston Pumping Plant Reach Full Operation",
+   "text": "By 1973, the State Water Project's California Aqueduct and A.D. Edmonston Pumping Plant reached full operation, lifting Northern California water nearly 2,000 feet over the Tehachapi summit.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "economy",
+    "technology"
+   ],
+   "sources": [
+    {
+     "cite": "Encyclopaedia Britannica - California Aqueduct",
+     "url": "https://www.britannica.com/topic/California-Aqueduct"
+    }
+   ],
+   "note": "Place: Edmonston Pumping Plant, Foot of the Tehachapi Mountains",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-28",
+   "date": "1981-04-14",
+   "precision": "day",
+   "title": "Space Shuttle Columbia Lands at Edwards Air Force Base",
+   "text": "On April 14, 1981, astronauts John Young and Robert Crippen landed Space Shuttle Columbia on Runway 23 at Edwards Air Force Base, completing the historic STS-1 maiden orbital flight.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "technology"
+   ],
+   "sources": [
+    {
+     "cite": "NASA - STS-1 Mission Overview",
+     "url": "https://www.nasa.gov/mission/sts-1/"
+    }
+   ],
+   "note": "Place: Edwards Air Force Base, Mojave Desert",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-29",
+   "date": "1987",
+   "precision": "year",
+   "title": "California Condor Captive Breeding Anchors Sespe and Tejon Recovery",
+   "text": "Federal and state biologists brought the last wild California condors into captive breeding in 1987, enabling wild reintroductions starting in 1992 across historic Sespe and Tejon Pass foraging habitat.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate"
+   ],
+   "sources": [
+    {
+     "cite": "National Park Service - California Condor Recovery",
+     "url": "https://home.nps.gov/articles/california-condor-recovery.htm"
+    }
+   ],
+   "note": "Place: Sespe Condor Sanctuary and Tejon Mountains",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-30",
+   "date": "1995",
+   "precision": "year",
+   "title": "Fort Tejon State Historic Park Preservation and Living History Milestones",
+   "text": "By the mid-1990s, state adobe restoration and interpretive living-history programs safeguarded the 1850s barracks and officers' quarters at Fort Tejon State Historic Park in Grapevine Canyon.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "culture"
+   ],
+   "sources": [
+    {
+     "cite": "California State Parks - Fort Tejon State Historic Park",
+     "url": "https://www.parks.ca.gov/?page_id=585"
+    }
+   ],
+   "note": "Place: Fort Tejon State Historic Park, Lebec",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-31",
+   "date": "2008-06-17",
+   "precision": "day",
+   "title": "Tejon Ranch Conservation and Land Use Agreement Protects 240,000 Acres",
+   "text": "On June 17, 2008, Tejon Ranch Company and five environmental organizations signed a landmark agreement permanently conserving up to 240,000 acres (nearly 90%) of the ranch under the Tejon Ranch Conservancy.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate",
+    "economy"
+   ],
+   "sources": [
+    {
+     "cite": "SEC Filings - Tejon Ranch Conservation Agreement (June 17, 2008)",
+     "url": "https://www.sec.gov/Archives/edgar/data/96869/000119312508138009/dex1028.htm"
+    }
+   ],
+   "note": "Place: Tejon Ranch, Tehachapi Mountains and Tejon Pass",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-32",
+   "date": "2011",
+   "precision": "year",
+   "title": "Mojave and Tehachapi Renewable Energy Transmission and Storage Boom",
+   "text": "Around 2011, eastern Kern County emerged as a national clean-energy hub with the 500-kV Tehachapi Renewable Transmission Project, utility-scale Mojave solar plants, and the Tehachapi Wind Energy Storage Project.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "industry",
+    "technology",
+    "economy"
+   ],
+   "sources": [
+    {
+     "cite": "U.S. Department of Energy - Tehachapi Wind Energy Storage Project",
+     "url": "https://www.energy.gov/sites/prod/files/Tehachapi.pdf"
+    }
+   ],
+   "note": "Place: Tehachapi Pass and Mojave Desert",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-33",
+   "date": "2015",
+   "precision": "year",
+   "title": "Severe Tejon Pass Mudslides and Debris Flows Close Interstate 5",
+   "text": "Intense October 2015 storms triggered mudslides and debris flows across Tejon Pass and SR-58, burying lanes of Interstate 5 and spurring major Caltrans culvert-repair and slope-stabilization projects.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate",
+    "technology"
+   ],
+   "sources": [
+    {
+     "cite": "Caltrans District 6 - I-5 Grapevine Culvert Repair Project",
+     "url": "https://dot.ca.gov/caltrans-near-me/district-6/district-6-projects/d6-i5-grapevine-culvert-repair"
+    }
+   ],
+   "note": "Place: Interstate 5, Tejon Pass and Grapevine",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-34",
+   "date": "2016-06-23",
+   "precision": "day",
+   "title": "Erskine Fire Devastates Kern River Valley Communities",
+   "text": "Igniting June 23, 2016 during severe drought, the wind-driven Erskine Fire burned 48,019 acres south of Lake Isabella, claiming two lives and destroying hundreds of homes.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate",
+    "society"
+   ],
+   "sources": [
+    {
+     "cite": "CAL FIRE - 2016 Fire Season Incident Archive",
+     "url": "https://www.fire.ca.gov/incidents/2016"
+    }
+   ],
+   "note": "Place: Lake Isabella, Kern River Valley",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-35",
+   "date": "2019-07-04",
+   "end": "2019",
+   "precision": "day",
+   "title": "Ridgecrest Earthquake Sequence (M6.4 and M7.1) Strikes Eastern Kern County",
+   "text": "On July 4–5, 2019, M6.4 and M7.1 earthquakes struck near Ridgecrest and NAWS China Lake, causing billions in base damage and accelerating California's ShakeAlert early warning rollout.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate"
+   ],
+   "sources": [
+    {
+     "cite": "USGS - Five Years After the Ridgecrest Earthquake Sequence",
+     "url": "https://www.usgs.gov/news/featured-story/five-years-after-ridgecrest-earthquake-sequence"
+    }
+   ],
+   "note": "Place: Ridgecrest and NAWS China Lake",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-36",
+   "date": "2020",
+   "precision": "year",
+   "title": "COVID-19 Pandemic Emergency Response Across Kern County",
+   "text": "Beginning March 2020, Kern County Public Health activated pandemic response across valley and mountain communities, accelerating remote-work migration into Frazier Park and Lebec and underscoring rural broadband needs.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "disease",
+    "society",
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "Kern County - COVID-19 Information (March 2020)",
+     "url": "https://www.kerncounty.com/Home/Components/News/News/225/34810?arch=1"
+    }
+   ],
+   "note": "Place: Kern County and Mountain Communities",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-37",
+   "date": "2021-08-18",
+   "precision": "day",
+   "title": "French Fire Accelerates Kern Wildfire Resilience and Forest Restoration",
+   "text": "The French Fire ignited August 18, 2021 west of Lake Isabella and burned for 63 days across Sequoia National Forest, prompting long-term federal and county fuel-reduction and reforestation initiatives.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate",
+    "economy",
+    "society"
+   ],
+   "sources": [
+    {
+     "cite": "CAL FIRE - French Fire Incident Archive",
+     "url": "https://www.fire.ca.gov/incidents/2021/8/18/french-fire/"
+    }
+   ],
+   "note": "Place: West of Lake Isabella, Sequoia National Forest",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-38",
+   "date": "2023",
+   "precision": "year",
+   "title": "Winter Atmospheric Rivers Trigger Grapevine Snow Closures and Flooding",
+   "text": "Repeated 2023 winter atmospheric rivers brought heavy low-elevation snow across Tejon Pass and the Tehachapi Mountains, forcing multi-day I-5 Grapevine closures while ending multi-year drought.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate",
+    "technology"
+   ],
+   "sources": [
+    {
+     "cite": "National Weather Service Hanford - January 2023 Weather Summary",
+     "url": "https://www.weather.gov/media/hnx/JANUARY%202023%20WEATHER%20SUMMARY.pdf"
+    }
+   ],
+   "note": "Place: Tejon Pass, Grapevine, and Tehachapi Mountains",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-39",
+   "date": "2024-06-15",
+   "precision": "day",
+   "title": "Post Fire Burns 15,610 Acres Near Gorman and Tejon Pass",
+   "text": "On June 15, 2024, the wind-driven Post Fire erupted along southbound I-5 near Gorman at the southern gateway to Tejon Pass, burning 15,610 acres across Hungry Valley before full containment June 26.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate",
+    "society",
+    "technology"
+   ],
+   "sources": [
+    {
+     "cite": "CAL FIRE - Post Fire Incident Page (June 15, 2024)",
+     "url": "https://www.fire.ca.gov/incidents/2024/6/15/post-fire"
+    }
+   ],
+   "note": "Place: Gorman and Tejon Pass Corridor",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-kern-40",
+   "date": "2025",
+   "precision": "year",
+   "title": "2025 Building Code Adoption, Grapevine Upgrades, and Rural Broadband Expansion",
+   "text": "In 2025, Kern County enacted Title 17 adopting the 2025 California Building Standards Code effective Jan 1, 2026, while CTC allocated $102M for I-5 Grapevine upgrades and the county expanded rural broadband.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "technology",
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "Kern County - Board of Supervisors Recap (Nov 4, 2025)",
+     "url": "https://www.kerncounty.com/Home/Components/News/News/4223/34810?arch=1"
+    },
+    {
+     "cite": "Caltrans - $102M I-5 Grapevine Upgrades (Aug 18, 2025)",
+     "url": "https://dot.ca.gov/news-releases/news-release-2025-011"
+    }
+   ],
+   "note": "Place: Kern County and Interstate 5 Grapevine Corridor",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-16)",
+   "check": "sourced by Gemini with its links (ATH-GEM-16); not second-read yet"
+  },
+  {
+   "id": "his-ph-01",
+   "date": "1898-05-01",
+   "precision": "day",
+   "title": "Battle of Manila Bay",
+   "text": "On May 1, 1898, U.S. Commodore George Dewey destroyed the Spanish Pacific fleet near Cavite during the Spanish-American War, ending over three centuries of Spanish naval dominance in the archipelago.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "war",
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Battle of Manila Bay",
+     "url": "https://www.britannica.com/event/Battle-of-Manila-Bay-1899"
+    }
+   ],
+   "note": "Place: Manila Bay, Cavite",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-02",
+   "date": "1898-06-12",
+   "precision": "day",
+   "title": "Declaration of Philippine Independence and the Treaty of Paris",
+   "text": "Emilio Aguinaldo proclaimed Philippine independence from Spain at Kawit, Cavite on June 12, 1898, but Spain ceded the Philippines to the United States for $20 million in the December 10, 1898 Treaty of Paris.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Independence Day (Philippines)",
+     "url": "https://www.britannica.com/topic/Independence-Day-Philippines"
+    }
+   ],
+   "note": "Place: Kawit, Cavite / Paris",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-03",
+   "date": "1899-02-04",
+   "precision": "day",
+   "title": "Malolos Republic and Outbreak of the Philippine-American War",
+   "text": "After inaugurating the First Philippine Republic at Malolos in January 1899, fighting erupted outside Manila on February 4, 1899, sparking the three-year Philippine-American War.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "war",
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "Office of the Historian: The Philippine-American War, 1899–1902",
+     "url": "https://history.state.gov/milestones/1899-1913/war"
+    }
+   ],
+   "note": "Place: Malolos, Bulacan / Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-04",
+   "date": "1901-03-23",
+   "precision": "day",
+   "title": "Capture of Emilio Aguinaldo and the Taft Commission",
+   "text": "U.S. forces captured President Emilio Aguinaldo at Palanan, Isabela on March 23, 1901, while the Second Philippine Commission chaired by William Howard Taft assumed civil governance in July 1901.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "war",
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Emilio Aguinaldo",
+     "url": "https://www.britannica.com/biography/Emilio-Aguinaldo"
+    }
+   ],
+   "note": "Place: Palanan, Isabela / Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-05",
+   "date": "1902-07-01",
+   "precision": "day",
+   "title": "Philippine Organic Act of 1902",
+   "text": "Enacted by Congress in July 1902, the Philippine Organic Act established civil territorial government, extended a bill of rights, and created an elected all-Filipino Philippine Assembly alongside the Philippine Commission.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "law",
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "National Archives: Manuel Quezon and Philippine Independence",
+     "url": "https://prologue.blogs.archives.gov/2023/10/31/manuel-quezon-and-the-push-for-philippine-independence/"
+    }
+   ],
+   "note": "Place: Manila / Washington, D.C.",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-06",
+   "date": "1916-08-29",
+   "precision": "day",
+   "title": "Jones Law (Philippine Autonomy Act)",
+   "text": "The Philippine Autonomy Act of 1916 declared U.S. intent to grant independence once a stable government formed and replaced the Philippine Commission with an elected Philippine Senate.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "law",
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Jones Act (United States, 1916)",
+     "url": "https://www.britannica.com/event/Jones-Act-United-States-1916"
+    }
+   ],
+   "note": "Place: Manila / Washington, D.C.",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-07",
+   "date": "1934-03-24",
+   "precision": "day",
+   "title": "Tydings-McDuffie Act",
+   "text": "Signed March 24, 1934 by President Franklin D. Roosevelt, the Tydings-McDuffie Act established a 10-year transitional Philippine Commonwealth leading to full independence on July 4, 1946.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "law",
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Tydings-McDuffie Act",
+     "url": "https://www.britannica.com/topic/Tydings-McDuffie-Act"
+    }
+   ],
+   "note": "Place: Washington, D.C. / Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-08",
+   "date": "1935-11-15",
+   "precision": "day",
+   "title": "Inauguration of the Commonwealth of the Philippines",
+   "text": "Following ratification of the 1935 Constitution, the Commonwealth of the Philippines was inaugurated in Manila on November 15, 1935 under President Manuel L. Quezon and Vice President Sergio Osmeña.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Manuel Quezon",
+     "url": "https://www.britannica.com/biography/Manuel-Quezon"
+    }
+   ],
+   "note": "Place: Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-09",
+   "date": "1941-12-08",
+   "precision": "day",
+   "title": "Japanese Invasion of the Philippines",
+   "text": "Hours after Pearl Harbor, Japanese aircraft bombed Clark Field on December 8, 1941 and ground forces invaded Luzon, forcing U.S. and Filipino troops to withdraw to Bataan and Corregidor.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "war"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Clark Air Base",
+     "url": "https://www.britannica.com/topic/Clark-Air-Base"
+    }
+   ],
+   "note": "Place: Luzon",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-10",
+   "date": "1942-04-09",
+   "precision": "day",
+   "title": "Fall of Bataan and the Bataan Death March",
+   "text": "After a 99-day defense, roughly 76,000 Filipino and American troops surrendered on Bataan on April 9, 1942 and were forced on the brutal 66-mile Bataan Death March to Camp O'Donnell.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "war",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Bataan Death March",
+     "url": "https://www.britannica.com/event/Bataan-Death-March"
+    }
+   ],
+   "note": "Place: Bataan Peninsula / Tarlac",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-11",
+   "date": "1944-10-20",
+   "precision": "day",
+   "title": "Battle of Leyte Gulf and MacArthur's Return",
+   "text": "U.S. forces landed on Leyte with Gen. Douglas MacArthur on October 20, 1944, followed by the decisive Allied naval victory at the Battle of Leyte Gulf (October 23–26).",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "war"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Battle of Leyte Gulf",
+     "url": "https://www.britannica.com/event/Battle-of-Leyte-Gulf"
+    }
+   ],
+   "note": "Place: Leyte / Leyte Gulf",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-12",
+   "date": "1945-02-03",
+   "precision": "day",
+   "title": "Battle of Manila and Liberation of the Philippines",
+   "text": "From February 3 to March 3, 1945, intense urban combat liberated Manila from entrenched Japanese forces at the cost of roughly 100,000 Filipino civilian lives and the destruction of Intramuros.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "war"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: History of the Philippines - World War II",
+     "url": "https://www.britannica.com/topic/history-of-Philippines/World-War-II"
+    }
+   ],
+   "note": "Place: Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-13",
+   "date": "1946-07-04",
+   "precision": "day",
+   "title": "Treaty of Manila and Full Philippine Independence",
+   "text": "On July 4, 1946, U.S. Proclamation 2695 and the Treaty of Manila recognized the full independence of the Republic of the Philippines under President Manuel Roxas.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "National Archives: Proclamation 2695",
+     "url": "https://www.archives.gov/federal-register/codification/proclamations/02695.html"
+    }
+   ],
+   "note": "Place: Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-14",
+   "date": "1951-08-30",
+   "precision": "day",
+   "title": "U.S.-Philippines Mutual Defense Treaty",
+   "text": "Signed August 30, 1951 in Washington, D.C., the Mutual Defense Treaty committed the United States and the Philippines to mutual support in the event of armed attack in the Pacific.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics",
+    "war"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica / Avalon Project: Mutual Defense Treaty (1951)",
+     "url": "https://cdn.britannica.com/primary_source/avalon/20th_century/phil001.asp"
+    }
+   ],
+   "note": "Place: Washington, D.C. / Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-15",
+   "date": "1965-12-30",
+   "precision": "day",
+   "title": "Ferdinand Marcos Elected President",
+   "text": "Ferdinand E. Marcos defeated incumbent Diosdado Macapagal in 1965 and took office December 30, 1965, becoming the first Philippine president reelected in 1969 amid mounting economic and political unrest.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Ferdinand Marcos",
+     "url": "https://www.britannica.com/biography/Ferdinand-E-Marcos"
+    }
+   ],
+   "note": "Place: Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-16",
+   "date": "1972-09-21",
+   "precision": "day",
+   "title": "Declaration of Martial Law (Proclamation No. 1081)",
+   "text": "President Ferdinand Marcos placed the Philippines under martial law in September 1972 via Proclamation No. 1081, shuttering Congress, censoring media, and jailing thousands of political opponents.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Philippines - Martial Law",
+     "url": "https://www.britannica.com/place/Philippines/Martial-law"
+    }
+   ],
+   "note": "Place: Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-17",
+   "date": "1983-08-21",
+   "precision": "day",
+   "title": "Assassination of Benigno Aquino Jr.",
+   "text": "Opposition leader Benigno 'Ninoy' Aquino Jr. was assassinated on the Manila International Airport tarmac on August 21, 1983 upon returning from exile, sparking nationwide protests against the Marcos regime.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Benigno Aquino, Jr.",
+     "url": "https://www.britannica.com/biography/Benigno-Aquino-Jr"
+    }
+   ],
+   "note": "Place: Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-18",
+   "date": "1986-02-25",
+   "precision": "day",
+   "title": "EDSA People Power Revolution and Corazon Aquino Presidency",
+   "text": "Following a disputed snap election, millions of peaceful demonstrators rallied along EDSA in February 1986, forcing Ferdinand Marcos into exile and swearing in Corazon Aquino as president on February 25.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Corazon Aquino",
+     "url": "https://www.britannica.com/biography/Corazon-Aquino"
+    }
+   ],
+   "note": "Place: Metro Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-19",
+   "date": "1987-02-02",
+   "precision": "day",
+   "title": "1987 Constitution of the Republic of the Philippines",
+   "text": "Ratified February 2, 1987, the post-Marcos constitution restored a bicameral Congress, independent judiciary, single six-year presidential term, and strict checks on martial law powers.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "law",
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "Official Gazette of the Philippines: 1987 Constitution",
+     "url": "https://www.officialgazette.gov.ph/constitutions/1987-constitution/"
+    }
+   ],
+   "note": "Place: Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-20",
+   "date": "1991-06-15",
+   "precision": "day",
+   "title": "Mount Pinatubo Eruption and U.S. Base Closures",
+   "text": "Mount Pinatubo's cataclysmic June 1991 eruption buried Clark Air Base in ash, and the Philippine Senate's rejection of a Subic Bay renewal treaty ended permanent U.S. military bases in the islands.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "climate",
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Mount Pinatubo, Philippines, 1991",
+     "url": "https://www.britannica.com/science/volcano/Mount-Pinatubo-Philippines-1991"
+    }
+   ],
+   "note": "Place: Zambales / Pampanga, Luzon",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-21",
+   "date": "1998-06-30",
+   "precision": "day",
+   "title": "Independence Centennial and Joseph Estrada Presidency",
+   "text": "In June 1998, the Philippines celebrated the centennial of its 1898 independence declaration as populist former actor Joseph Estrada assumed the presidency.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics",
+    "culture"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Joseph Estrada",
+     "url": "https://www.britannica.com/biography/Joseph-Estrada"
+    }
+   ],
+   "note": "Place: Manila / Kawit, Cavite",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-22",
+   "date": "2001-01-20",
+   "precision": "day",
+   "title": "EDSA II and Gloria Macapagal Arroyo Presidency",
+   "text": "After the collapse of President Estrada's Senate impeachment trial triggered the EDSA II protests, the Supreme Court swore in Vice President Gloria Macapagal Arroyo on January 20, 2001.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Gloria Macapagal Arroyo",
+     "url": "https://www.britannica.com/biography/Gloria-Macapagal-Arroyo"
+    }
+   ],
+   "note": "Place: Metro Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-23",
+   "date": "2010-06-30",
+   "precision": "day",
+   "title": "Benigno Aquino III Presidency",
+   "text": "Benigno 'Noynoy' Aquino III took office June 30, 2010 on a good-governance platform, overseeing strong economic growth, Bangsamoro peace talks, and international South China Sea arbitration.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics",
+    "economy"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Benigno Aquino III",
+     "url": "https://www.britannica.com/biography/Benigno-Aquino-III"
+    }
+   ],
+   "note": "Place: Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-24",
+   "date": "2012-10-15",
+   "precision": "day",
+   "title": "Framework Agreement on the Bangsamoro",
+   "text": "On October 15, 2012, the Philippine government and the Moro Islamic Liberation Front signed the Framework Agreement on the Bangsamoro to establish autonomous self-governance in southern Mindanao.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "UN Peacemaker: Framework Agreement on the Bangsamoro",
+     "url": "https://peacemaker.un.org/sites/default/files/document/files/2024/05/ph121015frameworkagreementbangsamoro.pdf"
+    }
+   ],
+   "note": "Place: Manila / Mindanao",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-25",
+   "date": "2013-11-08",
+   "precision": "day",
+   "title": "Super Typhoon Haiyan (Yolanda)",
+   "text": "On November 8, 2013, Super Typhoon Haiyan (Yolanda) struck the central Visayas with 195 mph winds and devastating storm surges in Tacloban City, killing over 6,000 people and displacing four million.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "climate",
+    "society"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Super Typhoon Haiyan",
+     "url": "https://www.britannica.com/event/Super-Typhoon-Haiyan"
+    }
+   ],
+   "note": "Place: Tacloban, Leyte / Central Visayas",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-26",
+   "date": "2016-07-12",
+   "precision": "day",
+   "title": "Permanent Court of Arbitration South China Sea Ruling",
+   "text": "On July 12, 2016, a UNCLOS arbitral tribunal ruled unanimously in favor of the Philippines, rejecting China's 'nine-dash line' claim and affirming Philippine sovereign rights in its exclusive economic zone.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "law",
+    "war",
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "UN Office of Legal Affairs: South China Sea Arbitration Award (2016)",
+     "url": "https://legal.un.org/riaa/cases/vol_XXXIII/153-617.pdf"
+    }
+   ],
+   "note": "Place: The Hague / West Philippine Sea",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-27",
+   "date": "2016-06-30",
+   "precision": "day",
+   "title": "Rodrigo Duterte Presidency",
+   "text": "Former Davao City Mayor Rodrigo Duterte was inaugurated June 30, 2016, launching a controversial nationwide 'war on drugs' alongside major infrastructure spending and a foreign-policy pivot.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Rodrigo Duterte",
+     "url": "https://www.britannica.com/topic/Rodrigo-Duterte"
+    }
+   ],
+   "note": "Place: Manila",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-28",
+   "date": "2017-05-23",
+   "precision": "day",
+   "title": "Battle of Marawi",
+   "text": "ISIS-affiliated militants seized parts of Marawi City in May 2017, prompting martial law across Mindanao and five months of intense urban combat that killed over 1,100 people and displaced hundreds of thousands.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "war"
+   ],
+   "sources": [
+    {
+     "cite": "United Nations: Philippines Statement on 2017 Marawi Siege",
+     "url": "https://www.un.org/en/ga/sixth/78/pdfs/statements/int_terrorism/02mtg_philippines.pdf"
+    }
+   ],
+   "note": "Place: Marawi City, Lanao del Sur",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-29",
+   "date": "2019-01-21",
+   "precision": "day",
+   "title": "Establishment of the Bangsamoro Autonomous Region (BARMM)",
+   "text": "Following the 2018 Bangsamoro Organic Law and January–February 2019 plebiscite, BARMM replaced ARMM with expanded parliamentary autonomy in southern Mindanao.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "UN Peacebuilding: Community Reintegration and Peace in BARMM",
+     "url": "https://www.un.org/peacebuilding/en/Philippines-Community-Reintegration-and-Peace-in-Bangsamoro-Autonomous-Region"
+    }
+   ],
+   "note": "Place: Cotabato City, Mindanao",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-ph-30",
+   "date": "2022-06-30",
+   "precision": "day",
+   "title": "Ferdinand Marcos Jr. Presidency, EDCA Expansion, and West Philippine Sea Tensions",
+   "text": "Ferdinand Marcos Jr. took office June 30, 2022, expanding U.S. defense cooperation under EDCA in 2023–2024 as maritime confrontations with Chinese coast guard vessels intensified in the West Philippine Sea.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics",
+    "war"
+   ],
+   "sources": [
+    {
+     "cite": "Britannica: Ferdinand Marcos, Jr.",
+     "url": "https://www.britannica.com/biography/Ferdinand-Marcos-Jr"
+    },
+    {
+     "cite": "Britannica: Territorial Disputes in the South China Sea",
+     "url": "https://www.britannica.com/topic/territorial-disputes-in-the-South-China-Sea"
+    }
+   ],
+   "note": "Place: Manila / West Philippine Sea",
+   "by": "Gemini (2 Dec 2026, ATH-GEM-17)",
+   "check": "sourced by Gemini with its links (ATH-GEM-17); not second-read yet"
+  },
+  {
+   "id": "his-imm-01",
+   "date": "1882-05-06",
+   "precision": "day",
+   "title": "Chinese Exclusion Act of 1882",
+   "text": "Signed by President Chester A. Arthur, the Chinese Exclusion Act imposed a 10-year suspension on the immigration of skilled and unskilled Chinese laborers, marking the first major federal statute barring entry to a specific ethnic working group. It also required departing Chinese residents to obtain re-entry certificates and prohibited state and federal courts from granting U.S. citizenship to Chinese resident aliens.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "National Archives — Chinese Exclusion Act (1882)",
+     "url": "https://www.archives.gov/milestone-documents/chinese-exclusion-act"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-02",
+   "date": "1882-08-03",
+   "precision": "day",
+   "title": "Immigration Act of 1882",
+   "text": "Enacted months after the Chinese Exclusion Act, the general Immigration Act of 1882 levied a 50-cent head tax on incoming immigrants to fund federal oversight. It also barred the entry of convicts, people labeled as lunatics or idiots, and persons likely to become a public charge, establishing the enduring federal public-charge exclusion standard.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "USCIS — Early American Immigration Policies",
+     "url": "https://www.uscis.gov/about-us/our-history/explore-agency-history/overview-of-agency-history/early-american-immigration-policies"
+    },
+    {
+     "cite": "National Archives — Immigration from Asia and the Pacific, 1870s to 1950s",
+     "url": "https://www.archives.gov/research/aapi/immigration"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-03",
+   "date": "1885",
+   "precision": "year",
+   "title": "Alien Contract Labor Law of 1885 (Foran Act)",
+   "text": "Congress passed the Alien Contract Labor Law of 1885, followed by amendments in 1887, to prohibit American employers from importing foreign laborers under pre-arranged work contracts. Designed to protect domestic wages and workers during economic downturns, the law expanded federal restrictions on labor migration and helped spur centralized federal enforcement.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "USCIS — Overview of INS History",
+     "url": "https://www.uscis.gov/sites/default/files/document/fact-sheets/INSHistory.pdf"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-04",
+   "date": "1891",
+   "precision": "year",
+   "title": "Immigration Act of 1891",
+   "text": "The Immigration Act of 1891 placed the inspection, admission, rejection, and processing of immigrants under direct federal control by creating the Office of the Superintendent of Immigration within the Treasury Department. It also expanded excludable classes to bar polygamists, individuals convicted of crimes of moral turpitude, and people suffering from loathsome or contagious diseases.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "USCIS — Overview of INS History",
+     "url": "https://www.uscis.gov/sites/default/files/document/fact-sheets/INSHistory.pdf"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-05",
+   "date": "1892-01-02",
+   "precision": "day",
+   "title": "Opening of Ellis Island Immigration Station",
+   "text": "Following the 1891 federal takeover of immigration inspection, the Immigration Service opened the Ellis Island Immigration Station in New York Harbor on January 2, 1892. Operating as the nation's largest and busiest port of entry for decades, Ellis Island housed inspection halls, hospitals, detention facilities, and Boards of Special Inquiry that processed millions of arriving immigrants.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "USCIS — Overview of INS History",
+     "url": "https://www.uscis.gov/sites/default/files/document/fact-sheets/INSHistory.pdf"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-06",
+   "date": "1892",
+   "precision": "year",
+   "title": "Geary Act of 1892",
+   "text": "When the original 1882 Chinese Exclusion Act expired after ten years, Congress enacted the Geary Act to extend Chinese exclusion for another decade. The law imposed a new internal registration mandate requiring every Chinese resident in the United States to obtain and carry a certificate of residence or face deportation, and Congress later made exclusion permanent in 1902.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "National Archives — Chinese Exclusion Act (1882)",
+     "url": "https://www.archives.gov/milestone-documents/chinese-exclusion-act"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-07",
+   "date": "1903",
+   "precision": "year",
+   "title": "Immigration Act of 1903 (Anarchist Exclusion Act)",
+   "text": "Enacted in reaction to the 1901 assassination of President William McKinley, the Immigration Act of 1903 became the first federal statute to exclude immigrants based on political beliefs or associations. It barred anarchists from entering the United States and authorized their deportation within three years of arrival, while a separate February 14, 1903 act transferred the Bureau of Immigration to the Department of Commerce and Labor.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "National Archives — When the 'Enemy' Landed at Angel Island",
+     "url": "https://www.archives.gov/publications/prologue/2009/summer/angel.html"
+    },
+    {
+     "cite": "USCIS — Overview of INS History",
+     "url": "https://www.uscis.gov/sites/default/files/document/fact-sheets/INSHistory.pdf"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-08",
+   "date": "1906",
+   "precision": "year",
+   "title": "Basic Naturalization Act of 1906",
+   "text": "To end widespread fraud and inconsistency across more than 5,000 decentralized naturalization courts, Congress enacted the Basic Naturalization Act of 1906 to standardize citizenship procedures nationwide. The law required uniform naturalization forms, mandated proof of lawful arrival, and established the Federal Naturalization Service within the expanded Bureau of Immigration and Naturalization.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "USCIS — Overview of INS History",
+     "url": "https://www.uscis.gov/sites/default/files/document/fact-sheets/INSHistory.pdf"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-09",
+   "date": "1907-03-02",
+   "precision": "day",
+   "title": "Expatriation Act of 1907 and the Gentlemen's Agreement (1907–1908)",
+   "text": "On March 2, 1907, Congress passed the Expatriation Act, which stripped U.S. citizenship from any American woman who married a foreign national, regardless of where the couple lived. Later in 1907 and early 1908, diplomatic notes known as the Gentlemen's Agreement committed Japan to restrict labor emigration to the United States in exchange for U.S. pressure on San Francisco to end Japanese school segregation.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "National Archives — When Saying 'I Do' Meant Giving Up Your Citizenship",
+     "url": "https://www.archives.gov/publications/prologue/2014/spring/women-citizenship-repatration"
+    },
+    {
+     "cite": "Office of the Historian — Japanese-American Relations, 1900–1922",
+     "url": "https://history.state.gov/milestones/1899-1913/japanese-relations"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-10",
+   "date": "1910",
+   "precision": "year",
+   "title": "Opening of Angel Island Immigration Station",
+   "text": "Opening in San Francisco Bay in 1910, the Angel Island Immigration Station served for three decades until 1940 as the primary Pacific Coast entry, detention, and interrogation center for immigrants arriving from Asia and the Pacific Rim. Over half a million Asian and non-Asian migrants passed through Angel Island, where Chinese and other Asian arrivals faced intensive interrogations and lengthy detentions under federal exclusion laws.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "National Archives — When the 'Enemy' Landed at Angel Island",
+     "url": "https://www.archives.gov/publications/prologue/2009/summer/angel.html"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-11",
+   "date": "1917",
+   "precision": "year",
+   "title": "Immigration Act of 1917 (Asiatic Barred Zone and Literacy Test)",
+   "text": "Enacted amid World War I security concerns, the Immigration Act of 1917 instituted a literacy test requiring immigrants over age 16 to demonstrate basic reading comprehension in any language. It also increased the immigrant head tax, broadened anti-radical exclusions, and barred entry from a vast geographically defined Asiatic Barred Zone.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "Office of the Historian — The Immigration Act of 1924",
+     "url": "https://history.state.gov/milestones/1921-1936/immigration-act"
+    },
+    {
+     "cite": "National Archives — Immigration from Asia and the Pacific",
+     "url": "https://www.archives.gov/research/aapi/immigration"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-12",
+   "date": "1921",
+   "precision": "year",
+   "title": "Emergency Quota Act of 1921",
+   "text": "Passed during a special session called by President Warren Harding, the Emergency Quota Act of 1921 introduced the first numerical limits on U.S. immigration. It capped annual visas for each Eastern Hemisphere nationality at 3 percent of that group's foreign-born population in the 1910 census—about 350,000 visas annually—while exempting the Western Hemisphere.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "Office of the Historian — The Immigration Act of 1924",
+     "url": "https://history.state.gov/milestones/1921-1936/immigration-act"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-13",
+   "date": "1922-09-22",
+   "precision": "day",
+   "title": "Cable Act of 1922 (Married Women's Independent Nationality Act)",
+   "text": "Enacted on September 22, 1922, the Cable Act repealed the marital expatriation mandate of 1907 so that an American woman marrying a non-U.S. citizen eligible for citizenship no longer lost her U.S. nationality. Women who married men racially ineligible for citizenship still faced barriers until reforms in 1931, 1936, and 1940.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "National Archives — When Saying 'I Do' Meant Giving Up Your Citizenship",
+     "url": "https://www.archives.gov/publications/prologue/2014/spring/women-citizenship-repatration"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-14",
+   "date": "1924-05-26",
+   "precision": "day",
+   "title": "Immigration Act of 1924 (Johnson-Reed Act) and Creation of the U.S. Border Patrol",
+   "text": "Signed on May 26, 1924 (Pub. L. 68-139), the Johnson-Reed National Origins Act tightened annual quotas to 2 percent of each nationality's 1890 census population, sharply curtailing Southern and Eastern European migration while effectively ending Asian immigration. Congress also created the U.S. Border Patrol within the Immigration Service in 1924.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "Office of the Historian — The Immigration Act of 1924",
+     "url": "https://history.state.gov/milestones/1921-1936/immigration-act"
+    },
+    {
+     "cite": "USCIS — Overview of INS History",
+     "url": "https://www.uscis.gov/sites/default/files/document/fact-sheets/INSHistory.pdf"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-15",
+   "date": "1929-03-02",
+   "precision": "day",
+   "title": "Registry Act of 1929",
+   "text": "Enacted on March 2, 1929 (45 Stat. 1512), the Registry Act created Congress's first legalization program to relieve long-term residents blocked from naturalization by the 1906 Certificate of Arrival requirement. It allowed eligible immigrants who had arrived before the statutory cutoff date to establish an official record of lawful admission after the fact.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "USCIS — Registry Files, March 2, 1929 - March 31, 1944",
+     "url": "https://www.uscis.gov/records/genealogy/historical-record-series/registry-files-march-2-1929-march-31-1944"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-16",
+   "date": "1934",
+   "precision": "year",
+   "title": "Tydings-McDuffie Act of 1934",
+   "text": "The Tydings-McDuffie Act initiated the transition toward Philippine independence while immediately reshaping Filipino migration status. It reclassified Filipinos from U.S. nationals to aliens and imposed a strict annual quota of 50 immigrants to the U.S. mainland.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "National Archives — Immigration from Asia and the Pacific",
+     "url": "https://www.archives.gov/research/aapi/immigration"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-17",
+   "date": "1940",
+   "precision": "year",
+   "title": "Alien Registration Act and Nationality Act of 1940",
+   "text": "In 1940, as the INS moved from the Department of Labor to the Department of Justice, Congress enacted the Alien Registration Act requiring all noncitizens aged 14 and older to register and be fingerprinted at local post offices—establishing the A-Number system—alongside the Nationality Act of 1940 codifying citizenship and naturalization rules.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "National Archives — The A-Files",
+     "url": "https://www.archives.gov/publications/prologue/2013/spring/a-files"
+    },
+    {
+     "cite": "USCIS — Overview of INS History",
+     "url": "https://www.uscis.gov/sites/default/files/document/fact-sheets/INSHistory.pdf"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-18",
+   "date": "1942",
+   "precision": "year",
+   "title": "Bracero Program (Mexican Agricultural Labor Program)",
+   "text": "Facing severe wartime agricultural labor shortages in 1942, the United States and Mexico jointly established the Bracero Program to admit Mexican nationals as temporary contract farmworkers. Extended until 1964, the program brought millions of Mexican seasonal laborers to U.S. farms.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "Library of Congress — Mexican Immigration: Expansion and Expulsion",
+     "url": "https://www.loc.gov/classroom-materials/immigration/mexican/expansion-and-expulsion/"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-19",
+   "date": "1943",
+   "precision": "year",
+   "title": "Magnuson Act (Repeal of the Chinese Exclusion Act)",
+   "text": "Prompted by World War II alliance imperatives with the Republic of China, Congress repealed the Chinese Exclusion Acts in 1943. The law granted Chinese nationals the right to naturalize as U.S. citizens and established an annual ethnic quota of approximately 105 visas.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "Office of the Historian — Repeal of the Chinese Exclusion Act, 1943",
+     "url": "https://history.state.gov/milestones/1937-1945/chinese-exclusion-act-repeal"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-20",
+   "date": "1945",
+   "precision": "year",
+   "title": "War Brides Act of 1945",
+   "text": "Enacted at the close of World War II, the War Brides Act of 1945—followed by the Fiancées Act of 1946—facilitated family reunification by allowing foreign-born spouses and families of returning U.S. military personnel to enter outside regular national origins quotas.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "USCIS — Overview of INS History",
+     "url": "https://www.uscis.gov/sites/default/files/document/fact-sheets/INSHistory.pdf"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-21",
+   "date": "1948",
+   "precision": "year",
+   "title": "Displaced Persons Act of 1948",
+   "text": "The Displaced Persons Act of 1948 was the first refugee-specific legislation enacted by Congress, responding to the postwar crisis of nearly 7 million displaced Europeans and enabling the admission of more than 350,000 displaced persons before expiring in 1952.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "USCIS — Refugee Timeline",
+     "url": "https://www.uscis.gov/about-us/our-history/stories-from-the-archives/refugee-timeline"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-22",
+   "date": "1952-06-27",
+   "precision": "day",
+   "title": "Immigration and Nationality Act of 1952 (McCarran-Walter Act)",
+   "text": "Passed over President Harry S. Truman's veto on June 27, 1952 (Pub. L. 82-414), the McCarran-Walter Act consolidated U.S. immigration and nationality laws and eliminated all remaining racial bars to naturalization while retaining the national origins quota system and adding skill- and family-based preferences.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "Office of the Historian — Immigration and Nationality Act of 1952",
+     "url": "https://history.state.gov/milestones/1945-1952/immigration-act"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-23",
+   "date": "1953",
+   "precision": "year",
+   "title": "Refugee Relief Act of 1953",
+   "text": "Because the 1952 Immigration and Nationality Act omitted dedicated refugee provisions, Congress passed the Refugee Relief Act of 1953 to authorize nearly 200,000 special non-quota immigrant visas for postwar refugees and Cold War escapees from communist countries.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "USCIS — Refugee Timeline",
+     "url": "https://www.uscis.gov/about-us/our-history/stories-from-the-archives/refugee-timeline"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-24",
+   "date": "1962",
+   "precision": "year",
+   "title": "Migration and Refugee Assistance Act of 1962",
+   "text": "Enacted during the Cold War, the Migration and Refugee Assistance Act of 1962 authorized federal monetary assistance for refugees and institutionalized U.S. support for international refugee relief while extending the Fair Share Refugee Act.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "USCIS — Refugee Timeline",
+     "url": "https://www.uscis.gov/about-us/our-history/stories-from-the-archives/refugee-timeline"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-imm-25",
+   "date": "1965-10-03",
+   "precision": "day",
+   "title": "Immigration and Nationality Act of 1965 (Hart-Celler Act)",
+   "text": "Signed by President Lyndon B. Johnson on October 3, 1965 (Pub. L. 89-236), the Hart-Celler Amendments abolished the discriminatory national origins quota system in favor of family reunification and occupational skill preferences, setting an Eastern Hemisphere cap of 170,000 visas with a 20,000 per-country limit.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "USCIS Policy Manual — Volume 6, Part B, Chapter 1",
+     "url": "https://www.uscis.gov/policy-manual/volume-6-part-b-chapter-1"
+    },
+    {
+     "cite": "USCIS — Refugee Timeline",
+     "url": "https://www.uscis.gov/about-us/our-history/stories-from-the-archives/refugee-timeline"
+    }
+   ],
+   "by": "Gemini (2 Dec 2026, ATH-GEM-18)",
+   "check": "sourced by Gemini with its links (ATH-GEM-18); not second-read yet",
+   "note": "Series: us-immigration-1882-1965"
+  },
+  {
+   "id": "his-ontario-1904-ford-of-canada-windsor",
+   "date": "1904-08-14",
+   "precision": "day",
+   "title": "Ford of Canada Founded in Walkerville (Windsor)",
+   "text": "On August 14, 1904, Walkerville native Gordon Morton McGregor negotiated an agreement with the Ford Motor Company for the Canadian franchise to assemble Ford cars. Under the agreement, the parent company held 51 percent of the shares.",
+   "regions": [
+    "ontario",
+    "canada"
+   ],
+   "themes": [],
+   "place": {
+    "place": "Walkerville, Windsor, Ontario, Canada",
+    "lat": 42.3239,
+    "lon": -83.0124
+   },
+   "sources": [
+    {
+     "cite": "source page",
+     "url": "https://projects.windsorpubliclibrary.com/digi/wow/plants/ford.htm"
+    }
+   ],
+   "quotes": [
+    "Walkerville native Gordon Morton McGregor negotiated an historic agreement with the Ford Motor Co. on August 14, 1904, to obtain the Canadian franchise to assemble Ford cars with the parent company holding 51 per cent of the shares."
+   ],
+   "by": "Gemini (2 Dec 2026, KIN-GEM-60)",
+   "check": "sourced by Gemini with its links (KIN-GEM-60); not second-read yet"
+  },
+  {
+   "id": "his-detroit-1967-uprising",
+   "date": "1967-07-23",
+   "precision": "day",
+   "title": "The Detroit Uprising of 1967",
+   "text": "Beginning after a police raid on an unlicensed bar known locally as a blind pig, the five-day Uprising of 1967 became the largest civil disturbance of twentieth-century America and involved Detroit police and fire departments, the Michigan State Police, the Michigan National Guard, and the U.S. Army. The crisis caused 43 deaths, hundreds of injuries, nearly 1,700 fires, and more than 7,000 arrests.",
+   "regions": [
+    "detroit",
+    "michigan",
+    "united-states"
+   ],
+   "themes": [],
+   "place": {
+    "place": "12th Street and Clairmount, Detroit, Michigan",
+    "lat": 42.3712,
+    "lon": -83.0986
+   },
+   "sources": [
+    {
+     "cite": "source page",
+     "url": "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/uprising-1967"
+    }
+   ],
+   "quotes": [
+    "The Uprising of 1967 is also known as the Detroit Rebellion of 1967 and the 12th Street Riot. It began following a police raid on an unlicensed bar, known locally as a “blind pig.” Over the course of five days, the Detroit police and fire departments, the Michigan State Police, the Michigan National Guard, and the US Army were involved in quelling what became the largest civil disturbance of twentieth century America. The crisis resulted in forty-three deaths, hundreds of injuries, almost seventeen hundred fires, and over seven thousand arrests."
+   ],
+   "by": "Gemini (2 Dec 2026, KIN-GEM-60)",
+   "check": "sourced by Gemini with its links (KIN-GEM-60); not second-read yet"
+  },
+  {
+   "id": "his-michigan-1970-walled-lake-suburban-growth",
+   "date": "1970",
+   "precision": "year",
+   "title": "Walled Lake's Suburban Growth in Metro Detroit",
+   "text": "Along with Novi, Wixom, Commerce Township, and Oakland County, Walled Lake has been shaped by the continuing expansion of the Detroit metropolitan area. Its growth drew home buyers looking for a change from more urbanized areas of Detroit to its community character, lake, and open spaces.",
+   "regions": [
+    "michigan",
+    "detroit",
+    "united-states"
+   ],
+   "themes": [],
+   "place": {
+    "place": "Walled Lake, Oakland County, Michigan",
+    "lat": 42.5378,
+    "lon": -83.4811
+   },
+   "sources": [
+    {
+     "cite": "City of Walled Lake Master Plan (February 2014), at walledlake.us (served over http only)"
+    }
+   ],
+   "quotes": [
+    "Like Novi, Wixom, Commerce Township, and Oakland County, the City is affected by the continuing expansion of the Detroit metropolitan area. The continued growth of the City has a great deal to do with the amenities it has to offer, especially the character of the community and its lake and open spaces, which are attractive to home buyers looking for a change from the more urbanized areas of Detroit."
+   ],
+   "by": "Gemini (2 Dec 2026, KIN-GEM-60)",
+   "check": "quoted by Gemini from the city master plan (KIN-GEM-60); the page is served over http only, so the link is in the note; not second-read yet",
+   "note": "Source: http://walledlake.us/Master%20Plan%20February%202014.pdf (no https copy)"
+  },
+  {
+   "id": "his-michigan-1926-redford-township",
+   "date": "1926",
+   "precision": "year",
+   "title": "Redford Township Charter Status Ends Detroit Annexation",
+   "text": "Renamed from Pekin in March 1833 because people forded the River Rouge there, Redford Township originally extended to Greenfield Road before Detroit annexed its eastern portions in the 1920s. Those annexations stopped in 1926 when the Michigan legislature granted the township charter status.",
+   "regions": [
+    "michigan",
+    "detroit",
+    "united-states"
+   ],
+   "themes": [],
+   "place": {
+    "place": "Redford Township, Wayne County, Michigan",
+    "lat": 42.3834,
+    "lon": -83.2966
+   },
+   "sources": [
+    {
+     "cite": "source page",
+     "url": "https://www.waynecountymi.gov/Government/Departments/Economic-Development/Our-Communities/Redford-Township"
+    }
+   ],
+   "quotes": [
+    "In March of 1833, Pekin was renamed Redford and the southern half became Dearborn Township on April 1. The name Redford was chosen because Indians and pioneers forded the River Rouge where the river runs through Redford. \"Rouge\" is French for \"red.\" The township used to go all the way to Greenfield Road, but in the 1920s the eastern portions of the township were annexed by Detroit. This annexation ceased in 1926 when the township was given \"charter\" status by the Michigan legislature."
+   ],
+   "by": "Gemini (2 Dec 2026, KIN-GEM-60)",
+   "check": "sourced by Gemini with its links (KIN-GEM-60); not second-read yet"
+  },
+  {
+   "id": "his-united-states-1970-pascagoula-ingalls-shipbuilding",
+   "date": "1970-03-12",
+   "precision": "day",
+   "title": "Ingalls Shipbuilding 1970s Naval Boom in Pascagoula",
+   "text": "Production at Ingalls Shipbuilding's new facility began on March 12, 1970, to fill two major U.S. Navy contracts for assault ships and multimission destroyers along with Maritime Administration contracts for eight commercial container ships. Between 1975 and 1980 Ingalls delivered 60 percent of all U.S. Navy ships built and reached an all-time high of 25,000 employees in 1977.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [],
+   "place": {
+    "place": "Pascagoula, Jackson County, Mississippi",
+    "lat": 30.3658,
+    "lon": -88.5561
+   },
+   "sources": [
+    {
+     "cite": "source page",
+     "url": "https://mississippiencyclopedia.org/entries/ingalls-shipbuilding/"
+    }
+   ],
+   "quotes": [
+    "Production at the new facility began 12 March 1970 as the shipyard worked to fill two large US Navy contracts to design and build a series of assault ships and multimission destroyers. In addition, the Maritime Administration issued contracts for eight commercial container ships. Between 1975 and 1980 Ingalls delivered 60 percent of all US Navy ships constructed, employing an all-time high of twenty-five thousand people in 1977."
+   ],
+   "by": "Gemini (2 Dec 2026, KIN-GEM-60)",
+   "check": "sourced by Gemini with its links (KIN-GEM-60); not second-read yet"
+  },
+  {
+   "id": "his-united-states-1900-hartshorne-coal-mines",
+   "date": "1900-03-01",
+   "precision": "day",
+   "title": "Hartshorne Coal Mines and Incorporation in Indian Territory",
+   "text": "As coal mines opened around Hartshorne in Pittsburg County, mine operators recruited immigrants from Italy, Ireland, Poland, Lithuania, and other countries, with early rail transport provided by the Choctaw Coal and Railway line. The town was incorporated by order of the U.S. District Court for the Central District of Indian Territory on March 1, 1900.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [],
+   "place": {
+    "place": "Hartshorne, Pittsburg County, Oklahoma",
+    "lat": 34.8445,
+    "lon": -95.5572
+   },
+   "sources": [
+    {
+     "cite": "source page",
+     "url": "https://www.okhistory.org/publications/enc/entry?entry=HA039"
+    }
+   ],
+   "quotes": [
+    "Hartshorne, in Pittsburg County, is located fifteen miles east of the county seat, McAlester, on U.S. Highway 270. As coal mines opened in the mid-nineteenth century, mine operators recruited immigrants from Italy, Ireland, Poland, Lithuania, and other countries to the area. A post office was opened on March 5, 1850. The town was incorporated by order of the U.S. District Court, Central District, Indian Territory, on March 1, 1900. The Choctaw Coal and Railway line, later acquired by the Choctaw, Oklahoma and Gulf Railroad, provided early transportation to the town."
+   ],
+   "by": "Gemini (2 Dec 2026, KIN-GEM-60)",
+   "check": "sourced by Gemini with its links (KIN-GEM-60); not second-read yet"
+  },
+  {
+   "id": "his-georgia-1900-buford-bona-allen",
+   "date": "1900",
+   "precision": "year",
+   "title": "Bona Allen and Buford, \"The Leather City\"",
+   "text": "Leather tanning anchored a broader manufacturing complex that made Buford nationally and internationally known as \"The Leather City.\" At its peak, Bona Allen, Inc. produced nationally known shoes, saddles with national and Hollywood reputations, harnesses, horse collars, and other leather goods, and operated the only glue factory in the South.",
+   "regions": [
+    "georgia",
+    "united-states"
+   ],
+   "themes": [],
+   "place": {
+    "place": "Buford, Gwinnett County, Georgia",
+    "lat": 34.1207,
+    "lon": -84.0044
+   },
+   "sources": [
+    {
+     "cite": "source page",
+     "url": "https://www.cityofbuford.com/historical-information"
+    }
+   ],
+   "quotes": [
+    "While leather tanning was an important part of the city's industrial complex and provided the leather for the other operations, it was only a part of the extensive manufacturers which made Buford nationally, even internationally known as “The Leather City”. At its zenith, Bona Allen, Inc. produced nationally known shoes, saddles of national and Hollywood reputation, harness, horse collars, and other leather products. The company also operated the only glue factory in the south."
+   ],
+   "by": "Gemini (2 Dec 2026, KIN-GEM-60)",
+   "check": "sourced by Gemini with its links (KIN-GEM-60); not second-read yet"
+  },
+  {
+   "id": "his-detroit-1915-henry-ford-hospital",
+   "date": "1915-10",
+   "precision": "month",
+   "title": "Henry Ford Hospital Opens on West Grand Boulevard",
+   "text": "Henry Ford Hospital opened to patients in October 1915 at Hamilton and West Grand Boulevard on what was then the edge of Detroit, featuring a 48-patient Private Patient Building alongside surgical, research, kitchen, laundry, power, and garage buildings. Financed and built by Henry Ford, the hospital organized a closed staff of physicians and surgeons, many of whom came from Johns Hopkins.",
+   "regions": [
+    "detroit",
+    "michigan",
+    "united-states"
+   ],
+   "themes": [],
+   "place": {
+    "place": "Henry Ford Hospital, West Grand Boulevard, Detroit, Michigan",
+    "lat": 42.3673,
+    "lon": -83.0846
+   },
+   "sources": [
+    {
+     "cite": "source page",
+     "url": "https://www.henryford.com/locations/henry-ford-hospital/about/history"
+    }
+   ],
+   "quotes": [
+    "Henry Ford Hospital, located at what was then the edge of the city of Detroit at Hamilton and West Grand Boulevard, opened its doors to patients in October 1915. A Private Patient Building accommodated 48 patients, and several other small buildings housed the surgical pavilion, research quarters, kitchens and laundry facilities, the power plant, and garage. The Hospital was financed and built by Henry Ford, who organized a closed staff of physicians and surgeons, many of whom came from Johns Hopkins."
+   ],
+   "by": "Gemini (2 Dec 2026, KIN-GEM-60)",
+   "check": "sourced by Gemini with its links (KIN-GEM-60); not second-read yet"
+  },
+  {
+   "id": "his-georgia-1912-forsyth-expulsion-g",
+   "date": "1912",
+   "precision": "year",
+   "title": "1912 Racial Expulsion in Forsyth County",
+   "text": "Following Reconstruction, Forsyth County—located forty miles north of the state capital—was home to a small Black community that included dozens of landholders. In 1912, the murder of a young white woman sparked a campaign of terror against Black citizens, and by the end of the year nearly all of the county's Black residents were gone.",
+   "regions": [
+    "georgia",
+    "united-states"
+   ],
+   "themes": [],
+   "place": {
+    "place": "Cumming, Forsyth County, Georgia",
+    "lat": 34.2073,
+    "lon": -84.1402
+   },
+   "sources": [
+    {
+     "cite": "source page",
+     "url": "https://www.georgiaencyclopedia.org/exhibition/race-and-reckoning-in-forsyth-county-1912-2020/"
+    }
+   ],
+   "quotes": [
+    "Throughout the twentieth century, Forsyth County, located forty miles north of the state capital, was the site of horrific racial violence. Following Reconstruction, it was home to a small Black community that included dozens of landholders. But in 1912, the murder of a young white woman precipitated a campaign of terror against the county's Black citizens. By the end of the year, nearly all of the county's Black residents were gone."
+   ],
+   "by": "Gemini (2 Dec 2026, KIN-GEM-60)",
+   "check": "sourced by Gemini with its links (KIN-GEM-60); not second-read yet"
+  },
+  {
+   "id": "his-georgia-1987-forsyth-marches-g",
+   "date": "1987-01-24",
+   "precision": "day",
+   "title": "1987 Forsyth County Brotherhood Marches",
+   "text": "One week after white supremacists violently obstructed a civil rights demonstration on January 17, 1987, more than 15,000 civil rights activists participated in the Brotherhood March on January 24. The march focused national attention on Forsyth County's reputation for racial intolerance and violence.",
+   "regions": [
+    "georgia",
+    "united-states"
+   ],
+   "themes": [],
+   "place": {
+    "place": "Cumming, Forsyth County, Georgia",
+    "lat": 34.2073,
+    "lon": -84.1402
+   },
+   "sources": [
+    {
+     "cite": "source page",
+     "url": "https://www.georgiaencyclopedia.org/articles/history-archaeology/brotherhood-march/"
+    }
+   ],
+   "quotes": [
+    "On January 24, 1987, over 15,000 civil rights activists participated in the Brotherhood March, which focused national attention on Forsyth County's reputation for racial intolerance and violence. A week prior to this march, on January 17, white supremacists had violently obstructed another civil rights demonstration."
+   ],
+   "by": "Gemini (2 Dec 2026, KIN-GEM-60)",
+   "check": "sourced by Gemini with its links (KIN-GEM-60); not second-read yet"
   }
  ]
 }

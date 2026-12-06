@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-02",
+ "updated": "2026-12-06",
  "pillar": "kin",
  "agents": [
   {
@@ -4303,7 +4303,7 @@
      "review": "Done 2026-11-25 (Claude): delivered at its count and passing the checker. Records whose image opens are settled by Claude's read plus Muse's blind read (KIN-MUS-04 to 06) before the tree changes. Score in #203."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "KIN-GEM-41",
      "title": "Kin, the albums again: the family's own pictures for Pavia, Sanders and the Termenas line",
@@ -4389,10 +4389,12 @@
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
       "a map, skyline or generic town picture"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Kin panel \"Family pictures for the albums\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "KIN-GEM-42",
      "title": "Kin: the Sanders candidates (A and B in 1950), settled with records",
@@ -4469,10 +4471,12 @@
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
       "addresses of living people, phone numbers or people-search sites"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Kin panel \"The Sanders candidates\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "KIN-GEM-43",
      "title": "Kin, Malta: the Pavia and Calleja baptisms and marriages in the parish books",
@@ -4547,10 +4551,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Kin panel \"Malta: Pavia and Calleja parish records\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "KIN-GEM-44",
      "title": "Kin, Lithuania: Termenas births in the Tryškiai and Telšiai metrical books, 1885-1900",
@@ -4625,10 +4631,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Kin panel \"Termenas births in Tryškiai and Telšiai\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "KIN-GEM-45",
      "title": "Kin album: the Interwoven Family blog's own caption for each of the album's 145 pictures",
@@ -4705,10 +4713,12 @@
       "a caption that is not word for word on the post",
       "a name guessed from a face",
       "rows padded to reach the count"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): the album viewer shows the blog's own caption under 43 pictures (lineage/album-blog.js, d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-26",
      "id": "KIN-GEM-48",
      "title": "Kin: Joseph Termena's Michigan World War I bonus file (1921)",
@@ -4779,10 +4789,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Kin panel \"Michigan WWI bonus file\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-26",
      "id": "KIN-GEM-50",
      "title": "Kin: Joseph Pavia's crossing from Malta and his naturalization",
@@ -4860,10 +4872,12 @@
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
       "a match accepted on the name alone, without age and birthplace"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Kin panel \"Joseph Pavia's crossing\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-26",
      "id": "KIN-GEM-51",
      "title": "Kin: Charles A. Sanders's brothers and sisters (the Sanders link Joseph calls hard to crack)",
@@ -4942,7 +4956,9 @@
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
       "a match accepted on the name alone, without age and birthplace"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Kin panel \"Charles A. Sanders's brothers and sisters\" (d155).",
+     "closed": "2026-12-06"
     },
     {
      "state": "withdrawn",
@@ -5027,7 +5043,7 @@
      "withdrawn": "2026-12-02: settled by Grandma Laurie (Joanne is Aunt Betty Holgate's daughter; Christopher Werwega is Tania and Michelle's father); the Holgate records moved to KIN-GEM-58."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-26",
      "id": "KIN-GEM-53",
      "title": "Kin: Peter Culberson's capture, Cahaba, and the Sultana (Q40)",
@@ -5104,10 +5120,12 @@
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
       "a match accepted on the name alone, without age and birthplace"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Kin panel \"Peter Culberson\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-26",
      "id": "KIN-GEM-54",
      "title": "Kin: James Pulliam's parents, Hanover and New Kent (Q41)",
@@ -5184,10 +5202,12 @@
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
       "a match accepted on the name alone, without age and birthplace"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Kin panel \"James Pulliam's parents\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-27",
      "id": "KIN-GEM-55",
      "title": "Kin: Betty (Coggins) Flemming, Grandpa Charles's mother: Georgia and Detroit (Q42, Q30)",
@@ -5266,10 +5286,12 @@
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
       "a match accepted on the name alone, without age and birthplace",
       "any address, phone number or birth date of a living person"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Kin panel \"Betty (Coggins) Flemming\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-02",
      "id": "KIN-GEM-56",
      "title": "Kin: the Seconders of Pontiac and Waterford, with records (H9, Q45, Q47)",
@@ -5353,10 +5375,12 @@
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
       "a match accepted on the name alone, without age and birthplace",
       "any address, phone number or birth date of a living person"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Kin panel \"The Seconders\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-02",
      "id": "KIN-GEM-57",
      "title": "Kin: Della after Joseph: her second husband, Anthony Rimsha, Windsor, and the cemetery on Ford Road (Q46, Q44, Q9)",
@@ -5439,10 +5463,12 @@
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
       "a match accepted on the name alone, without age and birthplace",
       "any address, phone number or birth date of a living person"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Kin panel \"Della after Joseph\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-02",
      "id": "KIN-GEM-58",
      "title": "Kin: the Holgates: Aunt Betty, Tom, Kathy (Drobot) and David (Q43)",
@@ -5523,10 +5549,12 @@
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
       "a match accepted on the name alone, without age and birthplace",
       "any address, phone number or birth date of a living person"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Kin panel \"The Holgates\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-02",
      "id": "KIN-GEM-59",
      "title": "Kin: Della and Katie in Oklahoma: the Matukaitis family of Hartshorne (Q44, H10)",
@@ -5607,10 +5635,12 @@
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
       "a match accepted on the name alone, without age and birthplace",
       "any address, phone number or birth date of a living person"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Kin panel \"Della and Katie in Oklahoma\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-02",
      "id": "KIN-GEM-60",
      "title": "Kin: the places in the new family stories, as world history with quotes",
@@ -5704,6 +5734,165 @@
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")",
       "a match accepted on the name alone, without age and birthplace",
       "any address, phone number or birth date of a living person"
+     ],
+     "review": "Used (Claude, 6 Dec 2026): 10 entries in the world history (mapped onto the schema).",
+     "closed": "2026-12-06"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "KIN-GEM-61",
+     "title": "Kin album: the pictures the blog did not match by file name, searched by surname",
+     "due": "2026-12-13",
+     "why": "Run 9 (KIN-GEM-45) matched 49 pictures to the Interwoven Family blog by the blog's own file names; 134 had no match. Many of those are on posts under the family's surnames.",
+     "unlocks": "More of the album shows the family's own words.",
+     "inputs": [
+      "kin_gemini_album-captions_20261202-2205.json (your file: the 'no match' rows)",
+      "https://interwovenfamily.blogspot.com/"
+     ],
+     "steps": [
+      "For each 'no match' picture: search the blog by the surname and the people in the file name; give the post and the caption next to the same picture, or 'not on the blog'.",
+      "Do the first 40 in file order."
+     ],
+     "deliver": {
+      "file": "kin_gemini_album-captions-2_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 40,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "drive_file",
+       "type": "text",
+       "rule": "as in your first file"
+      },
+      {
+       "name": "blog_image",
+       "type": "text",
+       "rule": "the blog's image name or 'not on the blog'"
+      },
+      {
+       "name": "caption",
+       "type": "text",
+       "rule": "word for word"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "40 rows, matched or 'not on the blog'.",
+     "checks": [
+      "Claude checks three rows against their pages."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "KIN-GEM-62",
+     "title": "Kin: the Matukaitis family in Hartshorne in the 1910 and 1920 censuses",
+     "due": "2026-12-13",
+     "why": "Della (born about 1901-1906, Oklahoma) and Katie grew up in Hartshorne (KIN-GEM-59); the household in the 1910 and 1920 censuses would settle Della's year and her parents' names.",
+     "unlocks": "Kin's Della gets her parents and a birth year.",
+     "inputs": [
+      "https://www.familysearch.org/"
+     ],
+     "steps": [
+      "The Matukaitis (or spelling variants) household in Hartshorne, Pittsburg County, in 1910 and 1920: every person, age, birthplace, and the sheet's ED and line."
+     ],
+     "deliver": {
+      "file": "kin_gemini_hartshorne-census_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 8,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "year",
+       "type": "text",
+       "rule": "1910 or 1920"
+      },
+      {
+       "name": "record",
+       "type": "text",
+       "rule": "household and sheet"
+      },
+      {
+       "name": "transcription",
+       "type": "text",
+       "rule": "the line as written"
+      },
+      {
+       "name": "identifiers",
+       "type": "text",
+       "rule": "ED, sheet, line, film"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "Up to 8 rows, or a negative search that says where you looked.",
+     "checks": [
+      "Claude checks three rows against their pages."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
      ]
     }
    ]

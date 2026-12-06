@@ -200,7 +200,7 @@
   "frequency": "162.525 MHz",
   "site": "Avalon (Catalina Island, CA)",
   "same_code": "006037",
-  "covers": "Los Angeles County (ALL) — WFO Los Angeles CA",
+  "covers": "Los Angeles County, extreme west only (NWS county listing: EXTREME WEST) — WFO Los Angeles CA",
   "url": "https://www.weather.gov/nwr/sites?site=WNG584",
   "quote": "Transmitter Details Station ID WNG584 Station Name Avalon Frequency 162.525 State California Station Location Catalina Island, CA Operating Status NORMAL Weather Forecast Office Los Angeles CA"
  }

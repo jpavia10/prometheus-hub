@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-11-25",
+ "updated": "2026-12-06",
  "pillar": "atlas",
  "agents": [
   {
@@ -8,7 +8,7 @@
    "name": "Gemini",
    "tasks": [
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "ATL-GEM-01",
      "title": "Atlas: the Federal Reserve bank holidays 2026 to 2030, as observed (55 rows) to check the payday arithmetic",
@@ -81,10 +81,12 @@
       "rows missing to reach the count",
       "a source that is a blog, forum, law-firm marketing page or AI summary where an official page exists",
       "a value for a year that has not been published yet presented as if it had (write \"not published as of {date}\" instead)"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Atlas panel \"Federal Reserve bank holidays 2026 to 2030\" (d155), and the check of pay.js passed.",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "ATL-GEM-02",
      "title": "Atlas: the 2026 and 2027 payroll numbers for a California employee (wage bases, rates, plan limits) with their official pages",
@@ -152,10 +154,12 @@
       "rows missing to reach the count",
       "a source that is a blog, forum, law-firm marketing page or AI summary where an official page exists",
       "a value for a year that has not been published yet presented as if it had (write \"not published as of {date}\" instead)"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Atlas panel \"Payroll numbers for 2026 and 2027\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "ATL-GEM-03",
      "title": "Atlas: California pay rules that touch a paycheck and time off (Labor Code), with the statute for each",
@@ -222,10 +226,12 @@
       "a source that is a blog, forum, law-firm marketing page or AI summary where an official page exists",
       "a value for a year that has not been published yet presented as if it had (write \"not published as of {date}\" instead)",
       "a quote that is not on the page word for word"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Atlas panel \"California pay rules\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "ATL-GEM-04",
      "title": "Atlas: an employee's 2027 tax calendar (federal and California)",
@@ -298,6 +304,155 @@
       "a quote that is not word for word on the page as served today",
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows missing to reach the count, or rows padded to reach it",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Atlas panel \"An employee's 2027 tax calendar\" (d155).",
+     "closed": "2026-12-06"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "ATL-GEM-05",
+     "title": "Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T)",
+     "due": "2027-01-10",
+     "why": "Atlas checks each stub's withholding; 2027's tables come out in December and January.",
+     "unlocks": "Atlas checks January's first stubs against 2027's numbers.",
+     "inputs": [
+      "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
+      "https://www.irs.gov/publications/p15t"
+     ],
+     "steps": [
+      "California: the 2027 low-income exemption, standard deduction and exemption allowance from the DE 44. Federal: the 2027 percentage-method standard withholding amounts.",
+      "Where a figure is not published yet, say so with the date."
+     ],
+     "deliver": {
+      "file": "atlas_gemini_withholding-2027_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 10,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "the figure's name"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed"
+      },
+      {
+       "name": "form",
+       "type": "text",
+       "rule": "DE 44 or Pub 15-T"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "10 rows, published or 'not published as of'.",
+     "checks": [
+      "Claude checks three rows against their pages."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "ATL-GEM-06",
+     "title": "Atlas: California's 2027 minimum wage, exempt salary floor and sick-leave rules",
+     "due": "2026-12-13",
+     "why": "Atlas checks pay stubs against California rules; the minimum wage and the exempt salary threshold change every January.",
+     "unlocks": "Atlas flags a stub below the 2027 floor.",
+     "inputs": [
+      "https://www.dir.ca.gov/dlse/faq_minimumwage.htm"
+     ],
+     "steps": [
+      "The 2027 state minimum wage, the exempt salary threshold it implies (2x minimum), and the paid sick leave minimum (hours or days per year, accrual and carry-over)."
+     ],
+     "deliver": {
+      "file": "atlas_gemini_ca-2027-floors_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 6,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "the rule"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "6 rows from the DIR.",
+     "checks": [
+      "Claude checks three rows against their pages."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
      ]
     }

@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-04",
+ "updated": "2026-12-06",
  "pillar": "hearth",
  "agents": [
   {
@@ -1848,7 +1848,7 @@
      "review": "Done 2026-11-25 (Claude): six inspections in order, but row 5 says guards must be 42 in 'per CRC R312.1.2'; that section asks for 36 in (42 in is the commercial code). Fix in HEA-GEM-33. Score in #207. Waits for the redo (HEA-GEM-33) before it is shown."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "HEA-GEM-33",
      "title": "Hearth: the six deck inspections again, each with the code's own words (guard height is 36 in)",
@@ -1922,10 +1922,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Hearth panel \"The six deck inspections\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "HEA-GEM-34",
      "title": "Hearth: how long home components last (appliances, roof, water heater, HVAC), from the studies",
@@ -1994,10 +1996,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Hearth panel \"Life expectancy of home components\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "HEA-GEM-35",
      "title": "Hearth: smoke and carbon monoxide alarms room by room under California law",
@@ -2076,10 +2080,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Hearth panel \"Smoke and CO alarms\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-26",
      "id": "HEA-GEM-36",
      "title": "Hearth: energy rebates and programs a Kern County home can use in 2027",
@@ -2166,7 +2172,9 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Hearth panel \"Energy rebates 2027\" (d155).",
+     "closed": "2026-12-06"
     },
     {
      "state": "done",
@@ -2226,7 +2234,7 @@
      "review": "Accepted 2026-12-04 (Claude): every line of step 2 checked in a phone-size browser (config-only geometry with rebuild(), 50 x 70 lot from the appraisal, walk stops at walls with a thumb pad, 1024 shadows, no frames off screen, 2D labels clipped to their rooms); merged as d152 and Hearth now rebuilds the model when a room is measured or added. Open for the next round: names cut off in narrow rooms in the 2D plan, overlapping room labels in the Dollhouse view, and 30 fps on a real S24 Ultra not yet shown."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-02",
      "id": "HEA-GEM-38",
      "title": "Hearth: photoreal cutaway pictures of the actual house (exterior and one per floor), with tap areas for each room",
@@ -2271,10 +2279,12 @@
       "painted text or labels",
       "a polygon that misses its room",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Partly used (Claude, 6 Dec 2026): the exterior is kept as the reference picture; the three floor cutaways go back for a remake that matches it (HEA-GEM-42).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-02",
      "id": "HEA-GEM-39",
      "title": "Hearth: the deck's code basis for a 2026 permit (edition, snow load, frost, wind) from Kern County's and the state's own pages",
@@ -2355,10 +2365,12 @@
       "a URL that does not open, is a front page or a search page, or does not say what the row claims",
       "a quote that is not on the page it cites (Claude opens 10 rows at random)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Hearth panel \"The deck's code basis\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-02",
      "id": "HEA-GEM-40",
      "title": "Hearth: how long each part of the house lasts (service life of 25 systems and finishes)",
@@ -2446,7 +2458,9 @@
       "a URL that does not open, is a front page or a search page, or does not say what the row claims",
       "a quote that is not on the page it cites (Claude opens 10 rows at random)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Hearth panel \"How long each part of the house lasts\" (d155).",
+     "closed": "2026-12-06"
     },
     {
      "state": "open",
@@ -2507,6 +2521,160 @@
       "positions added to js/ instead of the config",
       "an index.html, app.js or app.css in the zip",
       "a criterion marked pass without a number"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "HEA-GEM-42",
+     "title": "Hearth: remake the three floor cutaways so they match the house (and each other)",
+     "due": "2026-12-13",
+     "why": "Run 9 (HEA-GEM-38): the exterior picture is right, but the ground floor shows three garage doors and olive siding, the first floor dark siding and stone. The house has one garage door, white board-and-batten siding and maroon trim, decks on the front.",
+     "unlocks": "Hearth's dollhouse can use the AI pictures with the live layers on top.",
+     "inputs": [
+      "hearth_gemini_cutaway_exterior_20261202-2050.png (your own exterior: the reference)",
+      "pillars/hearth/data/house-config.json (the rooms per floor)"
+     ],
+     "steps": [
+      "Three isometric cutaways (ground, first, second) of the same house as your exterior picture: one single garage door, white board-and-batten, maroon trim, the same deck and stair.",
+      "Rooms as house-config.json lists them for each floor; same camera angle and lighting on all three.",
+      "A JSON per image with the room boxes, as before."
+     ],
+     "deliver": {
+      "file": "hearth_gemini_cutaway2_{floor}_{YYYYMMDD-HHMM}.png (+ a .json per image)",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 3,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "floor",
+       "type": "text",
+       "rule": "ground, first or second"
+      },
+      {
+       "name": "image",
+       "type": "text",
+       "rule": "the PNG's file name"
+      },
+      {
+       "name": "rooms",
+       "type": "list",
+       "rule": "[{name, x, y, w, h}] in image pixels"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "Three pictures that match the exterior and each other.",
+     "checks": [
+      "Claude compares each against the exterior and house-config.json."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "HEA-GEM-43",
+     "title": "Hearth: the 2027 electric and gas baseline for Frazier Park (SCE and SoCalGas)",
+     "due": "2026-12-13",
+     "why": "Hearth tracks the house's energy; the bill depends on the baseline allowance for its climate zone and the tier prices.",
+     "unlocks": "Hearth can estimate a month's bill.",
+     "inputs": [
+      "https://www.sce.com/regulatory/tariff-books/rates-pricing-choices",
+      "https://www.socalgas.com/regulatory/tariffs"
+     ],
+     "steps": [
+      "SCE's baseline region for Frazier Park and its summer and winter daily allowance, the current residential tier prices; SoCalGas's climate zone, baseline therms per day by season, and the current price per therm."
+     ],
+     "deliver": {
+      "file": "hearth_gemini_energy-baseline_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "utility",
+       "type": "text",
+       "rule": "SCE or SoCalGas"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "the figure"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows from the utilities' own tariffs.",
+     "checks": [
+      "Claude checks three rows against their pages."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
      ]
     }
    ]

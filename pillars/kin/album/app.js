@@ -166,6 +166,13 @@
     const it = lbList[lbI], s = SRC[it.src] || {};
     const img = $("#al-lbimg"); img.src = fullSrc(it); img.alt = shortCap(it.cap);
     $("#al-lbwhen").textContent = it.when; $("#al-lbcap").textContent = it.cap;
+    { /* the family blog's own caption, where Gemini matched the picture to the blog (KIN-GEM-45) */
+      const B = (window.KIN_BLOG_CAPS || {})[it.file], cap = $("#al-lbcap"); let p = $("#al-lbblog");
+      if (!p) { p = document.createElement("p"); p.id = "al-lbblog"; p.className = "al-lbblog"; cap.after(p); }
+      p.textContent = ""; p.hidden = !B;
+      if (B) { p.append("On the family blog: \u201c" + B.cap + "\u201d" + (B.date ? " (" + B.date + ")" : "") + " ");
+        if (/^https:\/\//.test(B.url)) { const a = document.createElement("a"); a.href = B.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "the post \u2197"; p.append(a); } }
+    }
     $("#al-lbppl").innerHTML = it.ppl.filter((id) => P[id]).map((id) => `<a class="al-chip" href="../tree/#${id}" title="Open ${esc(nm(P[id]))} in the family tree">${face(id)}${esc(nm(P[id]))}</a>`).join("") + (it.who ? `<span class="al-chip plain">Mystery picture — recognize someone?</span>` : "");
     const saved = readNotes()[it.id] || {};
     const noteBox = $("#al-lbnote");

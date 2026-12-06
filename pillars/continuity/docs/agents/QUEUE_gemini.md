@@ -2,57 +2,54 @@
 
 # Continuity · Sovereign Vault · homework for Gemini
 
-Updated 2026-12-05 07:53 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-06 18:41 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. CON-GEM-12 · Continuity: Vanguard and Robinhood after a death, quoted from their own pages
+## 1. CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages
 
-**Due:** 2026-12-04 · **State:** now
+**Due:** 2026-12-13 · **State:** now
 
-**Why:** HUB-MUS-05: rows 22 and 23 quoted sentences their pages do not carry (Robinhood's page says the opposite about sending estate documents). Claude rewrote both rows to what the pages say in d86; they need a primary quote each.
+**Why:** Run 9 (CON-GEM-12) re-sourced Vanguard and Robinhood well. The other brokerages and banks in Continuity were never second-read.
 
-**What it unlocks:** Continuity's Accounts After Death tab shows a checked quote for every provider.
+**What it unlocks:** Continuity's after-death steps are all on the companies' own words.
 
 **Read first:**
-- pillars/continuity/legacy-policies.js rows 22 and 23 (live)
-- https://investor.vanguard.com
-- https://robinhood.com/us/en/support/
+- pillars/continuity/legacy-policies.js (the rows to check)
 
 **Do this:**
-1. For each provider, find the page that explains what happens to an account when the owner dies (beneficiaries, transfer on death, estate team).
-2. Quote the sentence that says it, word for word, and give the steps the page lists.
+1. For Fidelity, Schwab, Chase and Wells Fargo: what a survivor sends, to whom, and what the company does, each quoted from its own page.
 
-**Make:** `continuity_gemini_vanguard-robinhood_{YYYYMMDD-HHMM}.json`
+**Make:** `continuity_gemini_brokers-banks_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
 **Every field, exactly:**
-- `n` (number): 22 or 23
-- `provider` (text): Vanguard or Robinhood
-- `feature` (text): what the page offers
-- `steps` (text): what a survivor does, as the page lists it
+- `n` (number): row
+- `provider` (text): the company
+- `steps` (text): what the page says to do
 - `source_url` (url): the page that shows the value
 - `quote` (text): under 300 characters, word for word
 - `checked` (date): the day you read it, YYYY-MM-DD
 
 **Before you save, check every one of these yourself:**
 - [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is copied word for word from that page and is there now.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 2
+**How many:** 4
 
-**Done when:** Two rows, each quote on its page.
+**Done when:** 4 rows on the companies' own pages.
 
 **How Claude checks it:**
-- Muse re-reads both.
+- Claude checks three rows against their pages.
 
 **Not done (sent back) if:**
 - a value without a source URL that shows it
-- a quote that is not word for word on the page as served today
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows missing to reach the count, or rows padded to reach it
+- rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")

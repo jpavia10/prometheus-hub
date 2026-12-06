@@ -514,9 +514,10 @@
   "means": "Illuminates ~3 seconds at ON; yellow when off, disabled, or malfunction detected; while operating, indicates the speed limit and displays it in red when exceeding the speed limit.",
   "do": "None stated (observe speed limit; check system if yellow malfunction persists).",
   "urgency": "soon",
-  "page": "5-107 (PDF p. 232)",
-  "url": "https://www.kiatechinfo.com/ext_If/kma_owner_portal/content_pop.aspx",
-  "quote": "Yellow: When Intelligent Speed Limit Assist is off, disabled, or a malfunction is detected."
+  "page": "30 (2026 Sorento Hybrid Features & Functions Guide; the 2025 owner's manual has it on 5-107)",
+  "url": "https://dealervideos.kia.com/ffg/mq4hev13/2026/2026_sorento_hev_ffg.pdf",
+  "quote": "When ISLA is on and active, the system will display an alert on the Instrument Cluster LCD of the detected speed limit. If the vehicle's current speed exceeds the detected speed limit, the speed limit information will illuminate red on the LCD.",
+  "corrected": "The old link was a Kia portal pop-up that never opens; Gemini (GAR-GEM-18, 2026-12-02) found Kia's own guide as a stable PDF. It is the 2026 model's guide, so the yellow malfunction colour stays from the 2025 manual."
  },
  {
   "n": 44,

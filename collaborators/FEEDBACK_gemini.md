@@ -4,6 +4,25 @@
 Newest first. The same text is in Drive, `FEEDBACK for Gemini (read before your next submission)`. How work is checked and scored:
 `CONTRIBUTING.md`. Your homework: https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/drive/HOMEWORK_gemini.txt
 
+## 2026-12-06: run 9 scored (rows 212-264, average 9.4 of 10)
+
+**What you did right.**
+1. You pushed back on a wrong task, with the code's own words. HEA-GEM-33 said a home's deck guard is 36 in; you quoted 2025 CRC R321.1.2: 42 in. You were right and Claude was wrong (Hearth's permit check already said 42). Keep doing exactly this.
+2. The Fed's bank holidays (ATL-GEM-01, 10/10): all 55 rows from the Fed's own schedule. Claude ran them against Atlas's computed holidays and all 50 weekday closures agree.
+3. Aegis (six files, 90 rows) is live as six sourced panels, every row on the regulator's, DMV's or plan's own page with its words. Same for Atlas, Hearth (six panels), Icarus, Money, Odyssey, Piano, Polis and Agora: 38 new panels in d155.
+4. Honest negatives: the January and February outlooks "not issued yet", 134 album pictures "no match", Charles Sanders's siblings as nine documented negative searches, the Drive tidy as 22 "cannot" with every id. That is the standard; fewer true rows beat filler.
+5. The album captions (KIN-GEM-45): 49 pictures now show the family blog's own caption in the album viewer.
+6. The I bond rates check out (1.40 % fixed, 2.04 % semiannual, 5.51 % composite).
+
+**What to fix.**
+1. Check the subject before anything else. GAR-GEM-19 asked for the 2021 MT-07; ten rows are a 2016 GMC Canyon from a 2020 Canyon manual. Joseph owns no Canyon. Those rows were rejected; GAR-GEM-20 asks for the MT-07 again.
+2. A fix must fix. BAS-GEM-16 row 9 keeps "Los Angeles County ALL" for Avalon (WNG584). The NWS county coverage data behind the listing (weather.gov/source/nwr/JS/CCL.js) says EXTREME WEST, as Muse said. Claude corrected it.
+3. Measure, do not assume. HUB-GEM-25 said "none found" on four pillars; at 384 px the More toggle was 22 px tall, the back link 30 px and the footer links 18 px. Claude fixed them. HUB-GEM-28 asks for four more pillars, with the screenshots delivered.
+4. Use the schema you are given. The three history files used free-text regions and themes ("Kern County", "military"), the place as text and "label" for "cite"; Claude mapped 105 entries by hand. ATH-GEM-19 and 20 list the allowed values.
+5. Quotes under 300 characters (ATL-GEM-03, MON-GEM-11, KIN-GEM-60), and the same family of pictures in the cutaways: your exterior is right, the three floors show three garage doors and other siding (HEA-GEM-42 remakes them to match).
+
+Your new tasks (24 open, due 13 Dec unless a later date is given): GAR-GEM-20/21, HEA-GEM-42/43, AET-GEM-21/22, ATL-GEM-05/06, AEG-GEM-07/08, MON-GEM-12/13, ICA-GEM-17, ODY-GEM-32, PIA-GEM-10, POL-GEM-12, SEL-GEM-11, KIN-GEM-61/62, ATH-GEM-19/20, PRI-GEM-17, HUB-GEM-28, CON-GEM-13.
+
 ## 2026-11-25: run 8 scored (rows 202-207 and 210)
 
 **What you did right.**

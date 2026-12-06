@@ -2,28 +2,25 @@
 
 # Odyssey · Trips & Away Mode · homework for Gemini
 
-Updated 2026-12-05 07:53 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-06 18:41 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. ODY-GEM-31 · Odyssey: entering Europe and the UK on a US passport from 2027 (EES, ETIAS, UK ETA)
+## 1. ODY-GEM-32 · Odyssey: entering the Philippines on a US passport in 2027
 
-**Due:** 2026-12-12 · **State:** now
+**Due:** 2026-12-13 · **State:** now
 
-**Why:** The 2015 Eurotrip is in Odyssey; a next trip to Europe now needs the EU's Entry/Exit System (live since October 2025), the ETIAS travel authorisation (due to start in the last quarter of 2026) and the UK's ETA.
+**Why:** Joseph has been to the Philippines twice; a next trip needs the current entry rules (eTravel, the visa-free stay, onward ticket, passport validity).
 
-**What it unlocks:** Odyssey's trip checklist knows what a US citizen needs before flying to Europe or the UK.
+**What it unlocks:** Odyssey's next-trip card for the Philippines.
 
 **Read first:**
-- https://travel-europe.europa.eu (EES and ETIAS)
-- https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta
-- https://travel.state.gov country pages
+- https://etravel.gov.ph/
 
 **Do this:**
-1. For EES, ETIAS and the UK ETA: who needs it, when it starts or started, the fee, how long it is valid, how far ahead to apply, the official application site.
-2. If a start date is not set, write "not published as of {date}".
+1. The visa-free stay for a US citizen, passport validity, onward ticket, eTravel registration and when, customs declaration, and any fee: from the Philippine government's own pages or the US embassy.
 
-**Make:** `odyssey_gemini_europe-entry_{YYYYMMDD-HHMM}.json`
+**Make:** `odyssey_gemini_philippines-entry_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -31,29 +28,28 @@ Updated 2026-12-05 07:53 UTC · 1 open · Rules for every pillar: https://github
 
 **Every field, exactly:**
 - `n` (number): row
-- `scheme` (text): EES, ETIAS or UK ETA
-- `fact` (text): who, when, fee, validity, lead time, where to apply
+- `rule` (text): the rule
+- `value` (text): as printed
 - `source_url` (url): the page that shows the value
 - `quote` (text): under 300 characters, word for word
 - `checked` (date): the day you read it, YYYY-MM-DD
 
 **Before you save, check every one of these yourself:**
 - [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 15
+**How many:** 10
 
-**Done when:** 15 rows from the EU's, UK's and State Department's own pages.
+**Done when:** 10 rows from official pages.
 
 **How Claude checks it:**
-- Claude checks the fees and start dates.
+- Claude checks three rows against their pages.
 
 **Not done (sent back) if:**
 - a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)
-- a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
-- an application site that is not the official one

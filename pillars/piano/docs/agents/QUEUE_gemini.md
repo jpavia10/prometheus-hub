@@ -2,28 +2,25 @@
 
 # Bossa Piano Studio · homework for Gemini
 
-Updated 2026-12-05 07:53 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-06 18:41 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. PIA-GEM-09 · Piano: the songs that enter the US public domain on 1 January 2027 (works of 1931)
+## 1. PIA-GEM-10 · Piano: the 1931 songs' copyright records (are they really public domain on 1 January 2027?)
 
-**Due:** 2026-12-15 · **State:** now
+**Due:** 2026-12-13 · **State:** now
 
-**Why:** On 1 January 2027, works published in 1931 enter the US public domain. Piano and Mythos can then use their melodies and lyrics freely; Duke's Center for the Study of the Public Domain publishes the list each year.
+**Why:** Run 9 (PIA-GEM-09) listed 20 songs published in 1931. A song is free only if it was first published in 1931 (not earlier unpublished and registered later); the Catalog of Copyright Entries shows the date.
 
-**What it unlocks:** Piano can add the 1931 standards as playable pieces from New Year's Day.
+**What it unlocks:** Piano can play them without a doubt.
 
 **Read first:**
-- https://web.law.duke.edu/cspd/publicdomainday/
-- the Copyright Office's catalog of copyright entries for 1931 (archive.org)
-- the Library of Congress
+- https://onlinebooks.library.upenn.edu/cce/
 
 **Do this:**
-1. The songs published in 1931 that a jazz or bossa pianist would play, with composer, lyricist and first publication. If the 2027 list is not published yet, say so and give the 1931 songs from the 1931 catalog of copyright entries.
-2. Note any song whose sound recording or later arrangement is still protected.
+1. For each of the 20 songs: the publisher and the registration date in the 1931 Catalog of Copyright Entries (or the Copyright Office's records), and whether anything suggests an earlier publication.
 
-**Make:** `piano_gemini_pd-2027_{YYYYMMDD-HHMM}.json`
+**Make:** `piano_gemini_pd-2027-proof_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -31,30 +28,29 @@ Updated 2026-12-05 07:53 UTC · 1 open · Rules for every pillar: https://github
 
 **Every field, exactly:**
 - `n` (number): row
-- `song` (text): title
-- `composer` (text): and lyricist
-- `published` (text): first publication, 1931
-- `note` (text): what stays protected
+- `song` (text): as in PIA-GEM-09
+- `publisher` (text): as registered
+- `registered` (text): date and entry number
 - `source_url` (url): the page that shows the value
 - `quote` (text): under 300 characters, word for word
 - `checked` (date): the day you read it, YYYY-MM-DD
 
 **Before you save, check every one of these yourself:**
 - [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
 **How many:** 20
 
-**Done when:** 20 songs, each with its 1931 publication sourced.
+**Done when:** 20 rows, each with its registration.
 
 **How Claude checks it:**
-- Claude checks 5 against the 1931 catalog.
+- Claude checks three rows against their pages.
 
 **Not done (sent back) if:**
 - a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)
-- a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")

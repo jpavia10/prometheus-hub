@@ -199,3 +199,7 @@ button { font: inherit; color: inherit; }
   .al-sslide, .al-heroimgs img { transition-duration: 0.3s; }
   .al-print, .al-card:hover .al-print { transition: none; transform: none; }
 }
+
+/* the family blog's own caption under the picture's (KIN-GEM-45) */
+.al-lbblog { margin: 6px 0 0; font-size: 13px; opacity: .85; font-style: italic; }
+.al-lbblog a { color: inherit; }

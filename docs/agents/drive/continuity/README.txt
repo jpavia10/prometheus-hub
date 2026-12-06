@@ -8,43 +8,43 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Grok in Continuity · Sovereign Vault right now.
 
 ## Gemini
 
-Updated 2026-12-05 07:53 UTC · 1 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 1 open in this pillar.
 
 
-- CON-GEM-12 · Continuity: Vanguard and Robinhood after a death, quoted from their own pages · due 2026-12-04
-    make: continuity_gemini_vanguard-robinhood_{YYYYMMDD-HHMM}.json · how many: 2 · done when: Two rows, each quote on its page.
+- CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages · due 2026-12-13
+    make: continuity_gemini_brokers-banks_{YYYYMMDD-HHMM}.json · how many: 4 · done when: 4 rows on the companies' own pages.
 
 ## Muse
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Muse in Continuity · Sovereign Vault right now.
 
 ## ChatGPT
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for ChatGPT in Continuity · Sovereign Vault right now.
 
 ## Argon
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Argon in Continuity · Sovereign Vault right now.
 
 ## Hydrogen
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Hydrogen in Continuity · Sovereign Vault right now.

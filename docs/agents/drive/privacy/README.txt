@@ -8,43 +8,43 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Grok in Privacy · CA DROP right now.
 
 ## Gemini
 
-Updated 2026-12-05 07:53 UTC · 1 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 1 open in this pillar.
 
 
-- PRI-GEM-16 · Privacy: Galaxy S24 'Maximum restrictions' row 4, only what Samsung says it does · due 2026-12-03
-    make: privacy_gemini_s24-row4-fix_{YYYYMMDD-HHMM}.json · how many: 1 · done when: Row 4 matches its page.
+- PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24 · due 2026-12-13
+    make: privacy_gemini_oneui7_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows from Samsung.
 
 ## Muse
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Muse in Privacy · CA DROP right now.
 
 ## ChatGPT
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for ChatGPT in Privacy · CA DROP right now.
 
 ## Argon
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Argon in Privacy · CA DROP right now.
 
 ## Hydrogen
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Hydrogen in Privacy · CA DROP right now.

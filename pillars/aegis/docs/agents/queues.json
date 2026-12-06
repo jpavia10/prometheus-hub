@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-11-26",
+ "updated": "2026-12-06",
  "pillar": "aegis",
  "agents": [
   {
@@ -8,7 +8,7 @@
    "name": "Gemini",
    "tasks": [
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "AEG-GEM-01",
      "title": "Aegis: California homeowners insurance as the Department of Insurance explains it (coverages A to F, replacement cost, extended replacement, the FAIR Plan, the home inventory, claim deadlines)",
@@ -71,10 +71,12 @@
       "a source that is a blog, forum, law-firm marketing page or AI summary where an official page exists",
       "a value for a year that has not been published yet presented as if it had (write \"not published as of {date}\" instead)",
       "a quote that is not on the page word for word"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Aegis research panel \"Homeowners insurance, as the regulator explains it\" (research-r9.js, d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "AEG-GEM-02",
      "title": "Aegis: California auto insurance requirements in force for 2026 (the minimum limits after SB 1107, proof of insurance, the good driver discount)",
@@ -141,10 +143,12 @@
       "rows missing to reach the count",
       "a source that is a blog, forum, law-firm marketing page or AI summary where an official page exists",
       "a value for a year that has not been published yet presented as if it had (write \"not published as of {date}\" instead)"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Aegis panel \"California auto insurance minimums\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "AEG-GEM-03",
      "title": "Aegis: what California and federal law say about warranties and service contracts (Song-Beverly, Magnuson-Moss), with the section for each",
@@ -211,10 +215,12 @@
       "a source that is a blog, forum, law-firm marketing page or AI summary where an official page exists",
       "a value for a year that has not been published yet presented as if it had (write \"not published as of {date}\" instead)",
       "a quote that is not on the page word for word"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Aegis panel \"Warranty law\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "AEG-GEM-04",
      "title": "Aegis: the California FAIR Plan, what it covers and what it leaves out",
@@ -282,10 +288,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Aegis panel \"The California FAIR Plan\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "AEG-GEM-05",
      "title": "Aegis: California earthquake insurance (CEA): coverages, deductibles, what it pays",
@@ -352,10 +360,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Aegis panel \"Earthquake insurance (CEA)\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-26",
      "id": "AEG-GEM-06",
      "title": "Aegis: after a car accident in California, the driver's own duties and the deadlines",
@@ -428,6 +438,154 @@
       "a value without a source URL that shows it",
       "a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)",
       "a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Aegis panel \"After a car accident in California\" (d155).",
+     "closed": "2026-12-06"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "AEG-GEM-07",
+     "title": "Aegis: the 'Safer from Wildfires' discounts and the steps that earn them",
+     "due": "2026-12-13",
+     "why": "Frazier Park is high fire risk. California's regulation requires insurers to give discounts for mitigation; Aegis should say which steps count.",
+     "unlocks": "Aegis can show which wildfire steps lower the premium.",
+     "inputs": [
+      "https://www.insurance.ca.gov/01-consumers/200-wrr/Safer-from-Wildfires.cfm"
+     ],
+     "steps": [
+      "Each mitigation step the program lists (home, property and community levels) and what it requires.",
+      "How to ask an insurer for the discount."
+     ],
+     "deliver": {
+      "file": "aegis_gemini_wildfire-discounts_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "level",
+       "type": "text",
+       "rule": "structure, property or community"
+      },
+      {
+       "name": "step",
+       "type": "text",
+       "rule": "the mitigation"
+      },
+      {
+       "name": "requires",
+       "type": "text",
+       "rule": "what counts"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows from the Department of Insurance.",
+     "checks": [
+      "Claude checks three rows against their pages."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "AEG-GEM-08",
+     "title": "Aegis: motorcycle insurance in California (the MT-07)",
+     "due": "2026-12-13",
+     "why": "Aegis has the car minimums (AEG-GEM-02); the MT-07 is a second vehicle with its own policy.",
+     "unlocks": "Aegis checks the motorcycle policy too.",
+     "inputs": [
+      "https://www.dmv.ca.gov/portal/vehicle-registration/insurance-requirements/"
+     ],
+     "steps": [
+      "The liability minimum for a motorcycle in California, proof of insurance, what happens without it, and any motorcycle-specific rule the DMV or CDI prints."
+     ],
+     "deliver": {
+      "file": "aegis_gemini_motorcycle_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 6,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "the rule"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "6 rows from the DMV and CDI.",
+     "checks": [
+      "Claude checks three rows against their pages."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"

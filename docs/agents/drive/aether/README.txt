@@ -8,43 +8,45 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Grok in Aether · Atmospheric & Field Lab right now.
 
 ## Gemini
 
-Updated 2026-12-05 07:53 UTC · 1 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 2 open in this pillar.
 
 
-- AET-GEM-20 · Aether: NOAA's winter outlook for the Kern mountains, December 2026 to February 2027 · due 2026-12-06
-    make: aether_gemini_winter-outlook_{YYYYMMDD-HHMM}.json · how many: 10 · done when: Every period with its issue date.
+- AET-GEM-22 · Aether: snow at Frazier Park by month (NOAA normals and records) · due 2026-12-13
+    make: aether_gemini_snow-normals_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 months from one named station.
+- AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued · due 2027-01-03
+    make: aether_gemini_outlook-jan-feb_{YYYYMMDD-HHMM}.json · how many: 4 · done when: Four rows, issued or 'not issued as of'.
 
 ## Muse
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Muse in Aether · Atmospheric & Field Lab right now.
 
 ## ChatGPT
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for ChatGPT in Aether · Atmospheric & Field Lab right now.
 
 ## Argon
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Argon in Aether · Atmospheric & Field Lab right now.
 
 ## Hydrogen
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Hydrogen in Aether · Atmospheric & Field Lab right now.

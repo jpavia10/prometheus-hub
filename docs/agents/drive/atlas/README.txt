@@ -8,28 +8,24 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Grok in Atlas · Work & Pay right now.
 
 ## Gemini
 
-Updated 2026-12-05 07:53 UTC · 4 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 2 open in this pillar.
 
 
-- ATL-GEM-01 · Atlas: the Federal Reserve bank holidays 2026 to 2030, as observed (55 rows) to check the payday arithmetic · due 2026-12-05
-    make: atlas_gemini_bank-holidays_{YYYYMMDD-HHMM}.json · how many: 55 · done when: 55 rows, 11 a year for five years.
-- ATL-GEM-02 · Atlas: the 2026 and 2027 payroll numbers for a California employee (wage bases, rates, plan limits) with their official pages · due 2026-12-07
-    make: atlas_gemini_payroll-numbers_{YYYYMMDD-HHMM}.json · how many: 24 · done when: Both years, every item above.
-- ATL-GEM-03 · Atlas: California pay rules that touch a paycheck and time off (Labor Code), with the statute for each · due 2026-12-09
-    make: atlas_gemini_ca-pay-rules_{YYYYMMDD-HHMM}.json · how many: 20 · done when: At least 20 rows covering all five topics, every pay-stub item one row.
-- ATL-GEM-04 · Atlas: an employee's 2027 tax calendar (federal and California) · due 2026-12-12
-    make: atlas_gemini_tax-calendar-2027_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows.
+- ATL-GEM-06 · Atlas: California's 2027 minimum wage, exempt salary floor and sick-leave rules · due 2026-12-13
+    make: atlas_gemini_ca-2027-floors_{YYYYMMDD-HHMM}.json · how many: 6 · done when: 6 rows from the DIR.
+- ATL-GEM-05 · Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T) · due 2027-01-10
+    make: atlas_gemini_withholding-2027_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, published or 'not published as of'.
 
 ## Muse
 
-Updated 2026-12-05 07:53 UTC · 1 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 1 open in this pillar.
 
 
 - ATL-MUS-01 · Atlas: second reader on Gemini's California pay rules · due 2026-12-12 · waits for its input file
@@ -37,21 +33,21 @@ Updated 2026-12-05 07:53 UTC · 1 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for ChatGPT in Atlas · Work & Pay right now.
 
 ## Argon
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Argon in Atlas · Work & Pay right now.
 
 ## Hydrogen
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Hydrogen in Atlas · Work & Pay right now.

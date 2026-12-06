@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-11-26",
+ "updated": "2026-12-06",
  "pillar": "money",
  "agents": [
   {
@@ -531,7 +531,7 @@
      "review": "Done 2026-11-25 (Claude): delivered at its count with the exact fields (checker exit 0). Its sources cannot be opened from Claude's container, so Muse second-reads a sample (HUB-MUS-06) before it is built on. Score in #207."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "MON-GEM-09",
      "title": "Money: fix the two issuer-pricing rows Muse could not match (Discover it APR, the FNBO card)",
@@ -605,10 +605,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Money panel \"Card pricing: two rows corrected\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "MON-GEM-10",
      "title": "Money: how a card payment is applied (CARD Act, Regulation Z 1026.53)",
@@ -676,10 +678,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Money panel \"How a card payment is applied\" (d155).",
+     "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-26",
      "id": "MON-GEM-11",
      "title": "Money: California consumer debt rules a payoff plan needs (limits, collectors, medical debt)",
@@ -758,6 +762,148 @@
       "a value without a source URL that shows it",
       "a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)",
       "a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
+     ],
+     "review": "Used (Claude, 6 Dec 2026): Money panel \"California consumer debt rules\" (d155).",
+     "closed": "2026-12-06"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "MON-GEM-12",
+     "title": "Money: when a card may raise the rate on an existing balance (Regulation Z, the penalty rate rules)",
+     "due": "2026-12-13",
+     "why": "Midas plans payoffs; a payment 60 days late can raise the rate on the existing balance. The notice and review rules decide when it can and when it must come down.",
+     "unlocks": "Midas can warn before a late payment triggers a penalty rate.",
+     "inputs": [
+      "https://www.consumerfinance.gov/rules-policy/regulations/1026/55/"
+     ],
+     "steps": [
+      "When a card may raise the APR on an existing balance, the 45-day notice, the 60-day late rule, the six-month review and the cure after six on-time payments."
+     ],
+     "deliver": {
+      "file": "money_gemini_penalty-apr_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 10,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "rule",
+       "type": "text",
+       "rule": "the rule"
+      },
+      {
+       "name": "section",
+       "type": "text",
+       "rule": "1026.x(y)"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "10 rows from the CFPB's Regulation Z.",
+     "checks": [
+      "Claude checks three rows against their pages."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler)",
+      "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-06",
+     "id": "MON-GEM-13",
+     "title": "Money: California's medical debt rules since 2025 (credit reports and collection)",
+     "due": "2026-12-13",
+     "why": "Midas plans the way out of debt; California barred medical debt from credit reports (SB 1061) and set collection limits.",
+     "unlocks": "Midas knows which debts cannot hurt the credit report.",
+     "inputs": [
+      "https://leginfo.legislature.ca.gov/"
+     ],
+     "steps": [
+      "What SB 1061 and the Hospital Fair Pricing rules say about reporting, collection and interest on medical debt, with the code sections."
+     ],
+     "deliver": {
+      "file": "money_gemini_medical-debt_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 8,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "rule",
+       "type": "text",
+       "rule": "the rule"
+      },
+      {
+       "name": "section",
+       "type": "text",
+       "rule": "code section"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "8 rows from the codes (leginfo).",
+     "checks": [
+      "Claude checks three rows against their pages."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)",
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"

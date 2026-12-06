@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-11-25",
+ "updated": "2026-12-06",
  "pillar": "bastion",
  "agents": [
   {
@@ -1069,7 +1069,7 @@
      "review": "Done 2026-11-25 (Claude): delivered at its count with the exact fields (checker exit 0). Its sources cannot be opened from Claude's container, so Muse second-reads a sample (HUB-MUS-06) before it is built on. Score in #207."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-25",
      "id": "BAS-GEM-16",
      "title": "Bastion: fix the shelters quote (row 3) and the Avalon transmitter's coverage (row 9)",
@@ -1143,7 +1143,9 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows missing to reach the count, or rows padded to reach it",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Partly used (Claude, 6 Dec 2026): row 9 corrected by Claude from the NWS county data (EXTREME WEST), not from this file; row 3 accepted for the shelters panel.",
+     "closed": "2026-12-06"
     }
    ]
   },

@@ -2,258 +2,26 @@
 
 # Aegis · Insurance & Cover · homework for Gemini
 
-Updated 2026-12-05 07:53 UTC · 6 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-06 18:41 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. AEG-GEM-01 · Aegis: California homeowners insurance as the Department of Insurance explains it (coverages A to F, replacement cost, extended replacement, the FAIR Plan, the home inventory, claim deadlines)
+## 1. AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them
 
-**Due:** 2026-12-06 · **State:** now
+**Due:** 2026-12-13 · **State:** now
 
-**Why:** Aegis checks the house's contents against the personal-property limit. Joseph should also see, from the regulator, what each coverage letter means, what replacement cost versus actual cash value changes, and how long an insurer has to answer a claim.
+**Why:** Frazier Park is high fire risk. California's regulation requires insurers to give discounts for mitigation; Aegis should say which steps count.
 
-**What it unlocks:** Aegis's cover panel explains each limit it reads and the claim timeline in the Claims section.
-
-**Read first:**
-- https://www.insurance.ca.gov (the residential insurance consumer pages and guides)
-- California Code of Regulations, title 10, sections 2695.5 and 2695.7 (Fair Claims Settlement Practices)
-- https://www.cfpnet.com (the FAIR Plan's own pages)
-
-**Do this:**
-1. One row per point: each coverage A to F (what it pays for); replacement cost and actual cash value; extended replacement cost; what the FAIR Plan is and what it does not cover; what CDI says to put in a home inventory; the claim deadlines (acknowledge, accept or deny, pay) with the regulation section.
-
-**Make:** `aegis_gemini_ca-homeowners_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): 1, 2, 3 ...
-- `topic` (text): coverage, valuation, FAIR Plan, inventory or claims
-- `point` (text): one plain sentence
-- `quote` (text): the words on the page that say it, copied exactly
-- `source_url` (url): the official page that shows the value (a .gov, the statute, or the agency's own page)
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**How many:** 18
-
-**Done when:** At least 18 rows covering all five topics.
-
-**How Claude checks it:**
-- Claude opens ten source URLs at random and finds each quote on the page.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- rows missing to reach the count
-- a source that is a blog, forum, law-firm marketing page or AI summary where an official page exists
-- a value for a year that has not been published yet presented as if it had (write "not published as of {date}" instead)
-- a quote that is not on the page word for word
-
-## 2. AEG-GEM-02 · Aegis: California auto insurance requirements in force for 2026 (the minimum limits after SB 1107, proof of insurance, the good driver discount)
-
-**Due:** 2026-12-08 · **State:** now
-
-**Why:** Aegis keeps the auto policy's liability limit; it should say when that limit is below the state minimum, and the minimums changed on January 1, 2025.
-
-**What it unlocks:** Aegis flags an auto policy below California's minimum and shows the minimum beside the limit.
+**What it unlocks:** Aegis can show which wildfire steps lower the premium.
 
 **Read first:**
-- https://www.dmv.ca.gov (insurance requirements)
-- https://www.insurance.ca.gov (auto insurance consumer pages)
-- Vehicle Code section 16056 on https://leginfo.legislature.ca.gov
+- https://www.insurance.ca.gov/01-consumers/200-wrr/Safer-from-Wildfires.cfm
 
 **Do this:**
-1. Rows: bodily injury per person, per accident, property damage (the minimums in force in 2026, with the date they took effect and what they were before); the proof of insurance rules; uninsured motorist coverage (offered, may be waived in writing?); the good driver discount (who qualifies, how much).
+1. Each mitigation step the program lists (home, property and community levels) and what it requires.
+2. How to ask an insurer for the discount.
 
-**Make:** `aegis_gemini_ca-auto_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): 1, 2, 3 ...
-- `item` (text): what it is
-- `value` (text): the amount or rule
-- `since` (date or empty): when it took effect
-- `quote` (text): the words on the page, copied exactly
-- `source_url` (url): the official page that shows the value (a .gov, the statute, or the agency's own page)
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**How many:** 10
-
-**Done when:** At least 10 rows, the three minimum limits included.
-
-**How Claude checks it:**
-- Claude opens every source URL and checks the value.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- rows missing to reach the count
-- a source that is a blog, forum, law-firm marketing page or AI summary where an official page exists
-- a value for a year that has not been published yet presented as if it had (write "not published as of {date}" instead)
-
-## 3. AEG-GEM-04 · Aegis: the California FAIR Plan, what it covers and what it leaves out
-
-**Due:** 2026-12-08 · **State:** now
-
-**Why:** Frazier Park is a high fire-risk area; many homes there end up on the FAIR Plan. Aegis checks Hearth's contents against the policy limit and needs the FAIR Plan's own limits and gaps.
-
-**What it unlocks:** Aegis can say what a FAIR Plan policy leaves uncovered and what a difference-in-conditions policy adds.
-
-**Read first:**
-- https://www.cfpnet.com
-- https://www.insurance.ca.gov
-
-**Do this:**
-1. From the FAIR Plan's and the Department of Insurance's own pages: the dwelling and contents limits, the perils covered, what is excluded (liability, water, theft and others), and how a difference-in-conditions policy fills the gap.
-2. One row per fact.
-
-**Make:** `aegis_gemini_fair-plan_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `topic` (text): limit, peril, exclusion, DIC
-- `fact` (text): what the page says
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is copied word for word from that page and is there now.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 20
-
-**Done when:** 20 rows, each quoted.
-
-**How Claude checks it:**
-- Muse second-reads 4 rows.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote that is not word for word on the page as served today
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows missing to reach the count, or rows padded to reach it
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 4. AEG-GEM-03 · Aegis: what California and federal law say about warranties and service contracts (Song-Beverly, Magnuson-Moss), with the section for each
-
-**Due:** 2026-12-10 · **State:** now
-
-**Why:** Aegis lists the warranties Hearth and Records hold. Joseph should know what the law adds on top: implied warranties and how long they last, what a written warranty must state, and the rules for extended warranties (service contracts).
-
-**What it unlocks:** Aegis's warranty list explains what is still covered after a written warranty ends, and when a service contract can be cancelled.
-
-**Read first:**
-- California Civil Code sections 1790 to 1795.8 (Song-Beverly Consumer Warranty Act) on https://leginfo.legislature.ca.gov
-- 15 U.S.C. 2301 to 2312 and the FTC's guide https://www.ftc.gov/business-guidance/resources/businesspersons-guide-federal-warranty-law
-
-**Do this:**
-1. Rows: the implied warranty of merchantability and of fitness (what each is, how long it lasts in California, 1791.1); full versus limited written warranties (Magnuson-Moss); what a written warranty must disclose; service contracts in California (who must be licensed, cancellation and refund rules, 1794.4 and 1794.41); repair time and the number of attempts before a replacement or refund (1793.2).
-
-**Make:** `aegis_gemini_warranty-law_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): 1, 2, 3 ...
-- `law` (text): Song-Beverly or Magnuson-Moss
-- `point` (text): one plain sentence
-- `section` (text): the section number
-- `quote` (text): the words of the section, copied exactly
-- `source_url` (url): the official page that shows the value (a .gov, the statute, or the agency's own page)
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**How many:** 12
-
-**Done when:** At least 12 rows, both laws.
-
-**How Claude checks it:**
-- Claude opens every source URL and finds each quote.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- rows missing to reach the count
-- a source that is a blog, forum, law-firm marketing page or AI summary where an official page exists
-- a value for a year that has not been published yet presented as if it had (write "not published as of {date}" instead)
-- a quote that is not on the page word for word
-
-## 5. AEG-GEM-05 · Aegis: California earthquake insurance (CEA): coverages, deductibles, what it pays
-
-**Due:** 2026-12-10 · **State:** now
-
-**Why:** The house sits between the San Andreas and Garlock faults; ordinary homeowners policies exclude earthquake. Aegis should show what a CEA policy would add.
-
-**What it unlocks:** Aegis shows earthquake cover next to the homeowners policy.
-
-**Read first:**
-- https://www.earthquakeauthority.com
-
-**Do this:**
-1. From the CEA's own pages: the coverages (dwelling, contents, loss of use), the deductible choices, what is not covered, and how the premium is set.
-2. One row per fact.
-
-**Make:** `aegis_gemini_earthquake_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `topic` (text): coverage, deductible, exclusion, premium
-- `fact` (text): what the page says
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is copied word for word from that page and is there now.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 15
-
-**Done when:** 15 rows, each quoted.
-
-**How Claude checks it:**
-- Muse second-reads 3 rows.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote that is not word for word on the page as served today
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows missing to reach the count, or rows padded to reach it
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 6. AEG-GEM-06 · Aegis: after a car accident in California, the driver's own duties and the deadlines
-
-**Due:** 2026-12-10 · **State:** now
-
-**Why:** Aegis has the auto insurance minimums (AEG-GEM-02) but not what a driver must do after a crash: the SR-1 report to the DMV within 10 days when someone is hurt or damage tops a thousand dollars, the police report, the exchange of information, the claim deadlines the insurer must meet.
-
-**What it unlocks:** Aegis gets an 'after a crash' card: what to do today, this week, this month.
-
-**Read first:**
-- https://www.dmv.ca.gov (SR-1)
-- California Vehicle Code 16000, 20001-20008
-- https://www.insurance.ca.gov (auto claims)
-- 10 CCR 2695.5 and 2695.7
-
-**Do this:**
-1. Every duty and deadline: at the scene, within 10 days, the insurer's acknowledgment and decision deadlines, and what the driver can do if the insurer misses them.
-2. One row per rule with its code section.
-
-**Make:** `aegis_gemini_after-crash_{YYYYMMDD-HHMM}.json`
+**Make:** `aegis_gemini_wildfire-discounts_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -261,29 +29,77 @@ Updated 2026-12-05 07:53 UTC · 6 open · Rules for every pillar: https://github
 
 **Every field, exactly:**
 - `n` (number): row
-- `when` (text): at the scene / 10 days / 15 days / 40 days ...
-- `rule` (text): what must be done and by whom
-- `section` (text): the code section
+- `level` (text): structure, property or community
+- `step` (text): the mitigation
+- `requires` (text): what counts
 - `source_url` (url): the page that shows the value
 - `quote` (text): under 300 characters, word for word
 - `checked` (date): the day you read it, YYYY-MM-DD
 
 **Before you save, check every one of these yourself:**
 - [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 15
+**How many:** 12
 
-**Done when:** 15 rows, each quoted from its code or agency page.
+**Done when:** 12 rows from the Department of Insurance.
 
 **How Claude checks it:**
-- Claude checks the SR-1 threshold and two insurer deadlines.
+- Claude checks three rows against their pages.
 
 **Not done (sent back) if:**
 - a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)
-- a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler)
+- a value for a period not published yet presented as if it were (write "not published as of {date}")
+
+## 2. AEG-GEM-08 · Aegis: motorcycle insurance in California (the MT-07)
+
+**Due:** 2026-12-13 · **State:** now
+
+**Why:** Aegis has the car minimums (AEG-GEM-02); the MT-07 is a second vehicle with its own policy.
+
+**What it unlocks:** Aegis checks the motorcycle policy too.
+
+**Read first:**
+- https://www.dmv.ca.gov/portal/vehicle-registration/insurance-requirements/
+
+**Do this:**
+1. The liability minimum for a motorcycle in California, proof of insurance, what happens without it, and any motorcycle-specific rule the DMV or CDI prints.
+
+**Make:** `aegis_gemini_motorcycle_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): the rule
+- `value` (text): as printed
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 6
+
+**Done when:** 6 rows from the DMV and CDI.
+
+**How Claude checks it:**
+- Claude checks three rows against their pages.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")

@@ -2,25 +2,25 @@
 
 # Homework board: every pillar, every AI
 
-Updated 2026-12-05 07:53 UTC. Open tasks (now + next). Titan counts its homework sheets + projects.
+Updated 2026-12-06 18:41 UTC. Open tasks (now + next). Titan counts its homework sheets + projects.
 
 | Pillar | State | Grok | Gemini | Muse | ChatGPT | Argon | Hydrogen | Claude |
 |---|---|---|---|---|---|---|---|---|
-| Prometheus Hub | live | — | 3 | 2 | 1 | — | — | — |
+| Prometheus Hub | live | — | 1 | 2 | 1 | — | — | — |
 | Kairos Meridian | live | — | 2 | — | — | — | — | — |
 | Midas Ledger | live | — | — | — | — | — | — | — |
-| Titan Reliquary | live | 8 | 6 | 6 | — | — | — | — |
-| Hephaestus Hearth | live | — | 7 | 2 | — | — | — | — |
+| Titan Reliquary | live | 4 | 5 | 6 | — | — | — | — |
+| Hephaestus Hearth | live | — | 2 | 2 | — | — | — | — |
 | Garage | live | — | 2 | — | — | — | — | — |
 | Apollo Temple | live | — | — | — | — | — | — | — |
-| Money · payoff simulator | live | — | 3 | — | — | — | — | — |
+| Money · payoff simulator | live | — | 2 | — | — | — | — | — |
 | Agora | live | — | 2 | — | — | — | — | — |
 | Records · Paper Killer | live | — | — | — | — | — | — | — |
 | Icarus Stake | live | — | 1 | — | — | — | — | — |
 | Hermes Post | live | — | — | — | — | — | — | — |
 | Bossa Piano Studio | live | — | 1 | — | — | — | — | — |
-| Bastion · Mountain Prep | live | — | 1 | — | — | — | — | — |
-| Athenaeum · Idea Vault | live | — | 3 | 1 | — | — | — | — |
+| Bastion · Mountain Prep | live | — | — | — | — | — | — | — |
+| Athenaeum · Idea Vault | live | — | 2 | 1 | — | — | — | — |
 | Odyssey · Trips & Away Mode | live | — | 1 | — | — | — | — | — |
 | Privacy · CA DROP | live | — | 1 | — | — | — | — | — |
 | Argus Album | live | — | — | — | — | — | — | — |
@@ -28,14 +28,14 @@ Updated 2026-12-05 07:53 UTC. Open tasks (now + next). Titan counts its homework
 | Forge | live | — | — | — | — | — | — | — |
 | Foundry | live | — | — | — | — | — | — | — |
 | Observatory | live | — | — | — | — | — | — | — |
-| Kin | live | — | 16 | 4 | — | — | — | — |
+| Kin | live | — | 2 | 4 | — | — | — | — |
 | Sylade · Presence | live | — | — | — | — | — | — | — |
-| Aether · Atmospheric & Field Lab | live | — | 1 | — | — | — | — | — |
+| Aether · Atmospheric & Field Lab | live | — | 2 | — | — | — | — | — |
 | Polis · Civic & Legal Watch | live | — | 2 | — | — | — | — | — |
 | Mythos · Creative & Lore Studio | live | — | — | — | — | — | — | — |
 | Continuity · Sovereign Vault | live | — | 1 | — | — | — | — | — |
-| Atlas · Work & Pay | live | — | 4 | 1 | — | — | — | — |
-| Aegis · Insurance & Cover | live | — | 6 | 1 | — | — | — | — |
+| Atlas · Work & Pay | live | — | 2 | 1 | — | — | — | — |
+| Aegis · Insurance & Cover | live | — | 2 | 1 | — | — | — | — |
 | Quartermaster · Supply & Valley Runs | live | — | — | — | — | — | — | — |
 | Fleet Command | paused | — | — | — | — | — | — | — |
 

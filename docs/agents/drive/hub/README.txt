@@ -8,26 +8,22 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Grok in Prometheus Hub right now.
 
 ## Gemini
 
-Updated 2026-12-05 07:53 UTC · 3 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 1 open in this pillar.
 
 
-- HUB-GEM-27 · Drive tidy: trash 22 old files that Claude's Drive access cannot touch · due 2026-12-03
-    make: hub_gemini_drive-tidy_{YYYYMMDD-HHMM}.json · how many: 22 · done when: Every file on the list is trashed or reported as one you cannot trash.
-- HUB-GEM-25 · Hub: Hearth, Midas, Atlas and Aegis on a phone, measured (like HUB-GEM-24) · due 2026-12-06
-    make: hub_gemini_new-pillars-audit_{YYYYMMDD-HHMM}.json · how many: 20 · done when: Every pillar measured at both sizes.
-- HUB-GEM-26 · Hub: the Kin family album and its show, measured on a phone and a TV · due 2026-12-08
-    make: hub_gemini_album-audit_{YYYYMMDD-HHMM}.json · how many: 15 · done when: Every size measured; every row reproducible.
+- HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time) · due 2026-12-13
+    make: hub_gemini_phone-audit-2_{YYYYMMDD-HHMM}.json · how many: 20 · done when: Every finding with its measurement and screenshot.
 
 ## Muse
 
-Updated 2026-12-05 07:53 UTC · 2 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 2 open in this pillar.
 
 
 - HUB-MUS-07 · Drive tidy: trash 22 old files that Claude's Drive access cannot touch · due 2026-12-03
@@ -37,7 +33,7 @@ Updated 2026-12-05 07:53 UTC · 2 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-05 07:53 UTC · 1 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 1 open in this pillar.
 
 
 - HUB-GPT-02 · TRIAL: blind second read of 45 rows from 15 Gemini files nobody has read yet · due 2026-12-06
@@ -45,14 +41,14 @@ Updated 2026-12-05 07:53 UTC · 1 open in this pillar.
 
 ## Argon
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Argon in Prometheus Hub right now.
 
 ## Hydrogen
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Hydrogen in Prometheus Hub right now.

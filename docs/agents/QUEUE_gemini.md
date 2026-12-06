@@ -2,156 +2,58 @@
 
 # Prometheus Hub · homework for Gemini
 
-Updated 2026-12-05 07:53 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-06 18:41 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HUB-GEM-27 · Drive tidy: trash 22 old files that Claude's Drive access cannot touch
+## 1. HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time)
 
-**Due:** 2026-12-03 · **State:** now
+**Due:** 2026-12-13 · **State:** now
 
-**Why:** Claude cleaned about 1,550 processed files out of Drive on 26 Nov, but Drive only lets an app trash files that app created. These 22 were made by other apps (most likely you, Grok or Antigravity) between Sep 25 and Nov 14. All are finished: every one is superseded by the repositories. Joseph does not want to do it by hand.
+**Why:** Run 9 (HUB-GEM-25) reported 'none found' where Claude found three small controls (More at 22 px). Measure, do not assume.
 
-**What it unlocks:** A clean Drive: no stale copies in searches, less for every AI to wade through.
+**What it unlocks:** The next four pillars are measured for real.
 
 **Read first:**
-- The list below (Drive file IDs). Open a file with https://drive.google.com/file/d/<id>/view (a Google Doc: https://docs.google.com/document/d/<id>/edit; the folder: https://drive.google.com/drive/folders/<id>).
+- https://jpavia10.github.io/prometheus-hub/pillars/kairos/
 
 **Do this:**
-1. Trash each file on this list that your Drive access lets you trash: HANDOFF_ACTING_INTEGRATOR_NON_TITAN_20261109.md (Google Doc) in 'Prometheus Hub/Sebastian' (id 1GLrcAULROM6PbQ_g4Fv3BXB4dtmWy10jXkyxmiuLIk4); HANDOFF_ACTING_INTEGRATOR_NON_TITAN_20261109.md in 'Prometheus Hub/Sebastian' (id 1IDr9BWIIuP3URl5uUnRvEx0TFhj4MCrn); PROMPT_FOR_MUSE_EXPAND_CURRENT_UI_20261109.md in 'Prometheus Hub/Sebastian' (id 17-r-DtUrlWj-7-VVMqoI33jheYg7VAny); prometheus_repo_expansion_commit_ready_20261109.zip in 'Prometheus Hub/Sebastian' (id 1MKRotQ_6If2wQCFCf591bNNPCWl1KELk); prometheus_command_deck_repo_bundle_v3_3d.zip in 'Prometheus Hub/Sebastian' (id 1q0epZ8XqGEMWvv3DaF-tqglNR7RTzsoA); prometheus_command_deck_repo_bundle.zip in 'Prometheus Hub/Sebastian' (id 1TxxF0szz8PCVBjZDFuKKO1LNlBiBTKLl); apply_expansion_to_repos.py in 'Prometheus Hub/Sebastian' (id 1LCwa-r3cxCoWndfXwnpD60V_11dIDgPt); index_elevated_3d.html in 'Prometheus Hub/Sebastian' (id 1uWR8WmGj2L7LY4nHDLqO6J3tQXVindvy); index.html (Nov 10, the old command-deck page) in 'Prometheus Hub/Sebastian' (id 1BXita84QcZJiFRdgRnDgzoj8p6oKcsvL); MERGE_LOG_NON_TITAN_20261109.md (Google Doc) in 'Prometheus Hub/Shared' (id 1So7N2drC_pQDIRFzyhdumVrOF5IrGRsbIBYfN8bb2Io); MERGE_LOG_NON_TITAN_20261109.md in 'Prometheus Hub/Shared' (id 1jOGCYQSDBdqzPosbm4UYu0Co69E4Hc2n); prometheus_hub_build_d13_20261113.zip in 'Prometheus Hub' (id 1GcKM_h6-S-bu1t1QaPqme9XU9UyMYAhA); prometheus_hub_build_d14_20261113.zip in 'Prometheus Hub' (id 1JByM1LOJI-wnePyyQPGCSXvkgdUKUY_v); prometheus_hub_build_d15_20261113.zip in 'Prometheus Hub' (id 176NCcjTP7EIrxokRJTFwOctHEqCnVFxA); prometheus_hub_build_d16_20261113.zip in 'Prometheus Hub' (id 1rObiCFvr2BJ2XRHKM9gpmcO8GAy4advl); prometheus_hub_build_d17_20261113.zip in 'Prometheus Hub' (id 1GTQMQXE8uUKpzXKSfpXPlf8sPv90EDQo); DEEP ANALYSIS for Claude (2026-10-06).md in 'Titan Reliquary' (id 12yrj0rYhppQ7KpMT9h3vX_3jw0Fwgfbi); STORY_CHECK_grok_20261009.md in 'Titan Reliquary' (id 1bei8ltVRGNeihwQt5zYMrB8S8iFhhIBn); PHASE1_GAPS_muse_20261009.md in 'Titan Reliquary' (id 1Ik9yrnu9SVT5mtWSU67EHJjfgxW7ryK7); PHASE1_GAPS_muse_20261009.jsonl in 'Titan Reliquary' (id 1LCD3W4nFr6vZjna_O6CpbcS21P7xSClB); superseded_changes_gemini_20261024 (folder, with its 4 SUPERSEDED_PARTIAL files) in 'My Drive (top)' (id 1m4o9bPejTKuNaHAl7wFVj4nJehTRbYUf); REVIEW_ARGON_SUPREME_RUNBOOK_v3_20261013.md (Google Doc) in 'My Drive (top)' (id 1jz1Z5M8Utl23h6KwjsI_if_jRO4xKZP1fpYQX-SS5wA).
-2. Trash nothing that is not on this list, even if it looks old. Instructions — Sebastian, HOMEWORK — Muse, every README and START HERE stay.
-3. For each file, write one row: trashed, cannot (say what Drive answered), or not found.
+1. At 384x832 and 412x915: every control smaller than 44 px, any sideways scroll, any text under 4.5:1 contrast; one row per finding with its size.
+2. Deliver the screenshots you name, in the same folder.
 
-**Make:** `hub_gemini_drive-tidy_{YYYYMMDD-HHMM}.json`
+**Make:** `hub_gemini_phone-audit-2_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
 **Every field, exactly:**
-- `n` (number): 1 to 22, in the list's order
-- `title` (text): the file's name as listed
-- `result` (text): trashed, cannot, or not found
-- `note` (text): what Drive said when it refused, or 'none'
-
-**Before you save, check every one of these yourself:**
-- [ ] Only files on the list were touched.
-- [ ] 22 rows, valid JSON, named exactly as asked.
-
-**How many:** 22
-
-**Done when:** Every file on the list is trashed or reported as one you cannot trash.
-
-**How Claude checks it:**
-- Claude searches Drive for every listed file and confirms its state.
-
-**Not done (sent back) if:**
-- any file trashed that is not on the list
-- a row saying trashed for a file that is still in Drive
-
-## 2. HUB-GEM-25 · Hub: Hearth, Midas, Atlas and Aegis on a phone, measured (like HUB-GEM-24)
-
-**Due:** 2026-12-06 · **State:** now
-
-**Why:** HUB-GEM-24 found real problems on the town and every one was fixed (d86). The four newest pillars have not been measured that way.
-
-**What it unlocks:** A fix list for the four newest pillars, measured not guessed.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/hearth/
-- /pillars/midas/
-- /pillars/atlas/
-- /pillars/aegis/
-
-**Do this:**
-1. Open each at 384x832 and 412x915 in Chromium with WebGL.
-2. Measure: text contrast below 4.5:1, anything wider than the screen, tap targets under 44 px, overlapping text, console errors.
-3. One row per problem with the selector, the measured value and a screenshot file name; say 'none found' per pillar where none.
-
-**Make:** `hub_gemini_new-pillars-audit_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
 - `n` (number): row
-- `pillar` (text): hearth, midas, atlas or aegis
+- `pillar` (text): kairos, midas, icarus or money
 - `size` (text): 384x832 or 412x915
-- `where` (text): the selector
-- `problem` (text): what is wrong, measured
-- `severity` (text): P0-P3
-- `screenshot` (text): file name in the same folder
+- `where` (text): the element (its text or selector)
+- `problem` (text): what and how big
+- `screenshot` (text): its file name
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
 
 **Before you save, check every one of these yourself:**
 - [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is copied word for word from that page and is there now.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
 **How many:** 20
 
-**Done when:** Every pillar measured at both sizes.
+**Done when:** Every finding with its measurement and screenshot.
 
 **How Claude checks it:**
-- Claude reproduces every P0 and P1.
+- Claude checks three rows against their pages.
 
 **Not done (sent back) if:**
 - a value without a source URL that shows it
-- a quote that is not word for word on the page as served today
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows missing to reach the count, or rows padded to reach it
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-- a problem not reproduced by its measurement
-
-## 3. HUB-GEM-26 · Hub: the Kin family album and its show, measured on a phone and a TV
-
-**Due:** 2026-12-08 · **State:** now
-
-**Why:** The family album (Kin > Open the album) shipped in d88 for Thanksgiving: a grid, a viewer and a full-screen show for the television. It has not been measured the way you measured the town (HUB-GEM-24).
-
-**What it unlocks:** A fix list for the album, measured, before the next family gathering.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/kin/album/
-- the show: Play the show on that page
-
-**Do this:**
-1. Open it at 384x832, 412x915 and 1920x1080 in Chromium.
-2. Measure: text contrast below 4.5:1, anything wider than the screen, tap targets under 44 px, captions cut off, images that fail to load, the show's timing and controls (pause, next, close) with a keyboard and a remote's arrow keys, console errors.
-3. One row per problem with the selector, the measured value and a suggested fix.
-
-**Make:** `hub_gemini_album-audit_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `size` (text): 384x832, 412x915 or 1920x1080
-- `where` (text): the selector or screen
-- `problem` (text): what is wrong, measured
-- `value` (text): the measured number
-- `fix` (text): suggested change
-- `severity` (text): P0/P1/P2
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 15
-
-**Done when:** Every size measured; every row reproducible.
-
-**How Claude checks it:**
-- Claude reproduces every P0 and P1.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)
-- a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
-- a problem not reproduced by its measurement

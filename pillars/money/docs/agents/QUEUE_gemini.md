@@ -2,130 +2,25 @@
 
 # Money · payoff simulator · homework for Gemini
 
-Updated 2026-12-05 07:53 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-06 18:41 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. MON-GEM-09 · Money: fix the two issuer-pricing rows Muse could not match (Discover it APR, the FNBO card)
+## 1. MON-GEM-12 · Money: when a card may raise the rate on an existing balance (Regulation Z, the penalty rate rules)
 
-**Due:** 2026-12-03 · **State:** now
+**Due:** 2026-12-13 · **State:** now
 
-**Why:** Muse's second read (HUB-MUS-05, 25 Nov): row 11's APR is not on the Discover page it cites; row 13 prices FNBO GreenSelect under the Greenlight Family Cash name.
+**Why:** Midas plans payoffs; a payment 60 days late can raise the rate on the existing balance. The notice and review rules decide when it can and when it must come down.
 
-**What it unlocks:** The issuer table in Midas can show every row as checked.
-
-**Read first:**
-- money_gemini_issuer-pricing_20261121-1136.json (your file)
-- docs/agents/QUEUE_muse.md HUB-MUS-05 result in jpavia10/prometheus-hub (hub incoming: hub_muse_second-read_20261125-0525.md)
-
-**Do this:**
-1. Row 11: find the Discover page or cardmember agreement that prints the purchase APR range and quote it.
-2. Row 13: either retitle the row FNBO GreenSelect (its numbers are right for that card) or find the Greenlight Family Cash card's own published terms.
-3. Send only the two corrected rows, numbered 11 and 13.
-
-**Make:** `money_gemini_issuer-pricing-fix_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): 11 or 13
-- `issuer` (text): the issuer
-- `card` (text): the card's exact name on the page
-- `apr` (text): as printed
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is copied word for word from that page and is there now.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 2
-
-**Done when:** Both rows source-matched.
-
-**How Claude checks it:**
-- Claude and Muse open both URLs and find the quotes.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote that is not word for word on the page as served today
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows missing to reach the count, or rows padded to reach it
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 2. MON-GEM-10 · Money: how a card payment is applied (CARD Act, Regulation Z 1026.53)
-
-**Due:** 2026-12-10 · **State:** now
-
-**Why:** Midas's payoff plan assumes the amount above the minimum goes to the highest-APR balance first; that is the CARD Act rule, and its exceptions (deferred interest in the last two cycles) change the plan.
-
-**What it unlocks:** Midas's payoff engine gets a unit test per rule.
+**What it unlocks:** Midas can warn before a late payment triggers a penalty rate.
 
 **Read first:**
-- https://www.consumerfinance.gov/rules-policy/regulations/1026/53/
-- 12 CFR 1026.53 on ecfr.gov
+- https://www.consumerfinance.gov/rules-policy/regulations/1026/55/
 
 **Do this:**
-1. Every rule in 1026.53 and its official commentary that decides where a payment goes: the minimum, the excess, deferred-interest balances, the last two billing cycles, consumer requests.
-2. One row per rule with a worked example in the commentary's own words where it gives one.
+1. When a card may raise the APR on an existing balance, the 45-day notice, the 60-day late rule, the six-month review and the cure after six on-time payments.
 
-**Make:** `money_gemini_payment-allocation_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `rule` (text): what the rule says
-- `section` (text): 1026.53(x) or comment
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is copied word for word from that page and is there now.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows.
-
-**How Claude checks it:**
-- Claude turns each into a test of the payoff engine.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote that is not word for word on the page as served today
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows missing to reach the count, or rows padded to reach it
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 3. MON-GEM-11 · Money: California consumer debt rules a payoff plan needs (limits, collectors, medical debt)
-
-**Due:** 2026-12-12 · **State:** now
-
-**Why:** Midas plans the way out of debt. California rules change what an old or medical debt can do: the four-year statute of limitations on written contracts, the Rosenthal Act's collector rules, the Debt Collection Licensing Act, time-barred debt disclosures, and medical debt kept off credit reports (SB 1061).
-
-**What it unlocks:** Midas can mark which debts a collector may still sue on and which cannot be reported.
-
-**Read first:**
-- California Code of Civil Procedure 337
-- Civil Code 1788 et seq. (Rosenthal Act)
-- https://dfpi.ca.gov (Debt Collection Licensing Act)
-- SB 1061 (2024) on leginfo.legislature.ca.gov
-- https://www.consumerfinance.gov
-
-**Do this:**
-1. One row per rule: what it says, who it protects, the time limit or threshold, and its section.
-2. Quote the statute or the regulator's page.
-
-**Make:** `money_gemini_ca-debt-rules_{YYYYMMDD-HHMM}.json`
+**Make:** `money_gemini_penalty-apr_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -133,30 +28,76 @@ Updated 2026-12-05 07:53 UTC · 3 open · Rules for every pillar: https://github
 
 **Every field, exactly:**
 - `n` (number): row
-- `rule` (text): what it says
-- `applies_to` (text): which debts
-- `limit` (text): the time limit or threshold, or none
-- `section` (text): the code section
+- `rule` (text): the rule
+- `section` (text): 1026.x(y)
 - `source_url` (url): the page that shows the value
 - `quote` (text): under 300 characters, word for word
 - `checked` (date): the day you read it, YYYY-MM-DD
 
 **Before you save, check every one of these yourself:**
 - [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 15
+**How many:** 10
 
-**Done when:** 15 rules, each quoted.
+**Done when:** 10 rows from the CFPB's Regulation Z.
 
 **How Claude checks it:**
-- Claude reads the sections for the four-year limit and SB 1061.
+- Claude checks three rows against their pages.
 
 **Not done (sent back) if:**
 - a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today (Muse, 25 Nov: quotation marks only around words the page carries)
-- a row whose subject differs from the page's subject, even when the numbers are right (Muse, 25 Nov: the right card's terms under another card's name void the row)
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler)
+- a value for a period not published yet presented as if it were (write "not published as of {date}")
+
+## 2. MON-GEM-13 · Money: California's medical debt rules since 2025 (credit reports and collection)
+
+**Due:** 2026-12-13 · **State:** now
+
+**Why:** Midas plans the way out of debt; California barred medical debt from credit reports (SB 1061) and set collection limits.
+
+**What it unlocks:** Midas knows which debts cannot hurt the credit report.
+
+**Read first:**
+- https://leginfo.legislature.ca.gov/
+
+**Do this:**
+1. What SB 1061 and the Hospital Fair Pricing rules say about reporting, collection and interest on medical debt, with the code sections.
+
+**Make:** `money_gemini_medical-debt_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `rule` (text): the rule
+- `section` (text): code section
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 8
+
+**Done when:** 8 rows from the codes (leginfo).
+
+**How Claude checks it:**
+- Claude checks three rows against their pages.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")

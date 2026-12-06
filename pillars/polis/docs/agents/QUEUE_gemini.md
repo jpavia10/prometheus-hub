@@ -2,60 +2,57 @@
 
 # Polis · Civic & Legal Watch · homework for Gemini
 
-Updated 2026-12-05 07:53 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-06 18:41 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. POL-GEM-10 · Polis: every 2027 election date and deadline for Kern County voters
+## 1. POL-GEM-12 · Polis: the Kern County Board of Supervisors' 2027 meetings and how to speak at one
 
-**Due:** 2026-12-06 · **State:** now
+**Due:** 2026-12-13 · **State:** now
 
-**Why:** Polis should say when there is a vote and the last day to register for it.
+**Why:** Polis tracks Kern's rules and votes; the board's calendar and public-comment rules are how Joseph takes part.
 
-**What it unlocks:** Polis and Kairos count down to each 2027 election and its deadlines.
+**What it unlocks:** Polis shows the next board meeting.
 
 **Read first:**
-- Kern County Elections (kernvote.com)
-- California Secretary of State (sos.ca.gov/elections/upcoming-elections)
+- https://www.kerncounty.com/government/board-of-supervisors
 
 **Do this:**
-1. Every 2027 election a Kern voter could see on the ballot (statewide special, county, school or water district, special elections).
-2. For each: election day, last day to register (15 days before), when ballots are mailed, and the last day to vote by mail.
-3. If no 2027 election is scheduled yet, one row saying so with the pages read.
+1. The 2027 meeting dates (or the published pattern if the calendar is not out), where and when, how to comment in person, by e-mail and remotely, and which supervisor's district covers Frazier Park.
 
-**Make:** `polis_gemini_2027-elections_{YYYYMMDD-HHMM}.json`
+**Make:** `polis_gemini_board-2027_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
 **Every field, exactly:**
-- `n` (number): 1, 2, 3 ...
-- `date` (date): YYYY-MM-DD
-- `what` (text): election day, registration deadline, ballots mailed...
-- `election` (text): its name
-- `url` (url): the page you opened, on the official site
-- `quote` (text): copied word for word from that page, 300 characters at most
+- `n` (number): row
+- `item` (text): date or rule
+- `value` (text): as printed
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
 
 **Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the maker's, agency's or store's own site (never a blog, forum, wiki, reseller, or AI summary).
-- [ ] Every quote is copied word for word from that page or PDF page and is there now.
-- [ ] Every number has its unit in its own field; anything worked out shows its arithmetic in the field that says 'math'.
-- [ ] No row is a copy of another with the names changed.
-- [ ] The file is valid JSON (or exactly the Markdown asked for) and is named exactly as asked.
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
 
-**Done when:** Every 2027 date both offices publish, or a row saying none yet.
+**How many:** 12
+
+**Done when:** 12 rows from the county's pages.
 
 **How Claude checks it:**
-- Claude opens 12 rows at random against their pages and redoes every 'math' field.
+- Claude checks three rows against their pages.
 
 **Not done (sent back) if:**
-- fewer rows than the count, or a row missing a field
-- a URL that does not open, is a home page or a search page, or does not say what the row claims
-- a quote that is not on the page it cites (Claude opens rows at random)
-- arithmetic that does not add up when Claude redoes it
-- a file saved anywhere but the folder named here, or under another name
-- a guess written as a fact (write 'not stated' and name the page you checked)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler)
+- a value for a period not published yet presented as if it were (write "not published as of {date}")
 
 ## 2. POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities
 

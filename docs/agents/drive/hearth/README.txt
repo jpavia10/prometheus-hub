@@ -8,34 +8,24 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Grok in Hephaestus Hearth right now.
 
 ## Gemini
 
-Updated 2026-12-05 07:53 UTC · 7 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 2 open in this pillar.
 
 
-- HEA-GEM-33 · Hearth: the six deck inspections again, each with the code's own words (guard height is 36 in) · due 2026-12-04
-    make: hearth_gemini_deck-inspections-2_{YYYYMMDD-HHMM}.json · how many: 6 · done when: Six rows, every number quoted from its section.
-- HEA-GEM-34 · Hearth: how long home components last (appliances, roof, water heater, HVAC), from the studies · due 2026-12-08
-    make: hearth_gemini_life-expectancy_{YYYYMMDD-HHMM}.json · how many: 40 · done when: 40 rows.
-- HEA-GEM-35 · Hearth: smoke and carbon monoxide alarms room by room under California law · due 2026-12-08
-    make: hearth_gemini_alarms_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows.
-- HEA-GEM-36 · Hearth: energy rebates and programs a Kern County home can use in 2027 · due 2026-12-14
-    make: hearth_gemini_rebates-2027_{YYYYMMDD-HHMM}.json · how many: 20 · done when: 20 programs, each with its status quoted.
-- HEA-GEM-38 · Hearth: photoreal cutaway pictures of the actual house (exterior and one per floor), with tap areas for each room · due 2026-12-16
-    make: hearth_gemini_cutaway_{floor}_{YYYYMMDD-HHMM}.png plus .json · how many: 4 · done when: 4 pictures and 4 JSON files, every room placed.
-- HEA-GEM-39 · Hearth: the deck's code basis for a 2026 permit (edition, snow load, frost, wind) from Kern County's and the state's own pages · due 2026-12-16
-    make: hearth_gemini_deck-code-basis_{YYYYMMDD-HHMM}.json · how many: 8 · done when: Every criterion has a row from an official page.
-- HEA-GEM-40 · Hearth: how long each part of the house lasts (service life of 25 systems and finishes) · due 2026-12-16
-    make: hearth_gemini_service-life_{YYYYMMDD-HHMM}.json · how many: 25 · done when: 25 rows, each sourced.
+- HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other) · due 2026-12-13
+    make: hearth_gemini_cutaway2_{floor}_{YYYYMMDD-HHMM}.png (+ a .json per image) · how many: 3 · done when: Three pictures that match the exterior and each other.
+- HEA-GEM-43 · Hearth: the 2027 electric and gas baseline for Frazier Park (SCE and SoCalGas) · due 2026-12-13
+    make: hearth_gemini_energy-baseline_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows from the utilities' own tariffs.
 
 ## Muse
 
-Updated 2026-12-05 07:53 UTC · 2 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 2 open in this pillar.
 
 
 - HEA-MUS-05 · Hearth: second reader on Gemini's deck code basis (HEA-GEM-39) · due 2026-12-18
@@ -45,21 +35,21 @@ Updated 2026-12-05 07:53 UTC · 2 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for ChatGPT in Hephaestus Hearth right now.
 
 ## Argon
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Argon in Hephaestus Hearth right now.
 
 ## Hydrogen
 
-Updated 2026-12-05 07:53 UTC · 0 open in this pillar.
+Updated 2026-12-06 18:41 UTC · 0 open in this pillar.
 
 
 No homework for Hydrogen in Hephaestus Hearth right now.

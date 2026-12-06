@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 07:53 UTC",
+ "updated": "2026-12-06 18:41 UTC",
  "pillars": [
   {
    "id": "hub",
@@ -8,7 +8,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/",
    "open": {
     "grok": 0,
-    "gemini": 3,
+    "gemini": 1,
     "muse": 2,
     "chatgpt": 1,
     "argon": 0,
@@ -44,8 +44,8 @@
    "state": "live",
    "live": "https://jpavia10.github.io/titan-reliquary/",
    "open": {
-    "grok": 8,
-    "gemini": 6,
+    "grok": 4,
+    "gemini": 5,
     "muse": 6,
     "chatgpt": 0,
     "argon": null,
@@ -59,7 +59,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/hearth/",
    "open": {
     "grok": 0,
-    "gemini": 7,
+    "gemini": 2,
     "muse": 2,
     "chatgpt": 0,
     "argon": 0,
@@ -104,7 +104,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/money/",
    "open": {
     "grok": 0,
-    "gemini": 3,
+    "gemini": 2,
     "muse": 0,
     "chatgpt": 0,
     "argon": 0,
@@ -194,7 +194,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/bastion/",
    "open": {
     "grok": 0,
-    "gemini": 1,
+    "gemini": 0,
     "muse": 0,
     "chatgpt": 0,
     "argon": 0,
@@ -209,7 +209,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/",
    "open": {
     "grok": 0,
-    "gemini": 3,
+    "gemini": 2,
     "muse": 1,
     "chatgpt": 0,
     "argon": 0,
@@ -329,7 +329,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/kin/",
    "open": {
     "grok": 0,
-    "gemini": 16,
+    "gemini": 2,
     "muse": 4,
     "chatgpt": 0,
     "argon": 0,
@@ -351,7 +351,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/aether/",
    "open": {
     "grok": 0,
-    "gemini": 1,
+    "gemini": 2,
     "muse": 0,
     "chatgpt": 0,
     "argon": 0,
@@ -411,7 +411,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/atlas/",
    "open": {
     "grok": 0,
-    "gemini": 4,
+    "gemini": 2,
     "muse": 1,
     "chatgpt": 0,
     "argon": 0,
@@ -426,7 +426,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/aegis/",
    "open": {
     "grok": 0,
-    "gemini": 6,
+    "gemini": 2,
     "muse": 1,
     "chatgpt": 0,
     "argon": 0,

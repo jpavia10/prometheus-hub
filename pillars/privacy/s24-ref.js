@@ -43,8 +43,9 @@
   "default": "Disabled by default",
   "safest": "On",
   "cost": "Disables 2G cellular fallback, enterprise/BYOD work profiles, clickable links and previews in Messages, auto-downloaded attachments, and shared Gallery albums.",
-  "url": "https://docs.samsungknox.com/admin/fundamentals/whitepaper/samsung-knox-mobile-security/system-security/samsung-auto-blocker/",
-  "quote": "For users looking to have additional security protections, Auto Blocker has the option to enable Maximum restrictions. Enabling this setting may impact app usability and various device capabilities. Maximum restriction is disabled by default and can be enabled in Auto Blocker's settings menu."
+  "url": "https://www.samsung.com/latin_en/support/mobile-devices/protect-your-galaxy-device-with-the-new-auto-blocker-feature/",
+  "quote": "Blocks 2G networks: Prevents your device from connecting to older 2G networks, helping reduce the risk of network interception and personal data theft.",
+  "corrected": "Second read (Muse, 2026-11-25): the Knox page cited before does not list 2G or Wi-Fi blocking. Gemini (PRI-GEM-16, 2026-12-02) found Samsung's own support page that lists all seven, including 2G and non-secure Wi-Fi."
  },
  {
   "n": 5,

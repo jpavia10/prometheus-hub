@@ -201,12 +201,12 @@ window.CONTINUITY_POLICIES = [
  {
   "n": 22,
   "service": "Vanguard",
-  "feature": "Primary and contingent beneficiaries",
+  "feature": "Inheritance transfer for named beneficiaries, TOD beneficiaries and executors",
   "set_up_now": "Name a primary and a contingent beneficiary on each account.",
-  "after_death": "The cited page does not describe the process after a death: call Vanguard and ask.",
-  "url": "https://investor.vanguard.com/investor-resources-education/beneficiaries",
-  "quote": null,
-  "corrected": "Second read (Muse, 2026-11-25): the quoted sentence and the TOD and 10-year-rule claims are not on the cited page, which covers primary and contingent beneficiaries only. Rewritten to what the page says; re-sourcing is with Gemini."
+  "after_death": "A beneficiary named by name or relationship, or the estate's executor, starts the inheritance transfer online (or calls 877-662-7447) with the death certificate and the decedent's details; Vanguard freezes the account and moves the assets.",
+  "url": "https://investor.vanguard.com/inheriting-accounts",
+  "quote": "To complete this process online, you must be listed as a beneficiary by name or relationship, or be an executor/administrator for the estate.",
+  "corrected": "Second read (Muse, 2026-11-25) found the old quote was not on the cited page; Gemini re-sourced the row from Vanguard's inheriting-accounts page (CON-GEM-12, 2026-12-02)."
  },
  {
   "n": 23,
