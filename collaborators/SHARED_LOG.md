@@ -14,6 +14,9 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-07] Claude: deck d157: the last 20 family pictures in the album
+- Kin's 26 unplaced family files: 20 pictures opened at full size and placed in a new chapter, "From the family blog, still to place" (Wash Cook's memorial card, 1919, age 85; the Cook family groups; Ruby Lee Durham and the Pierces; Kenneth Ray Casteel), captions only from the file and the print. Two were already in the album (Larkin Cook's family, Elizabeth's portrait); four are record PDFs left for the next records pass. Album: 189 pictures in 12 chapters.
+
 ### [2026-12-07] Claude: deck d156: the US places from your photos on Odyssey's atlas; Bastion's storm check; every task names its reader
 - Odyssey: Gemini's 18 US places from the photo folders (ODY-GEM-06) join the atlas (`us-photo-places.js`): hollow dots where no trip stopped, an "In your photos" line where one did.
 - Bastion: when the next three days of the NWS forecast say snow, ice, freezing or a storm, or a winter, wind or flood alert is active, the storm watch lists the prep and gear to check, ticked or not.
