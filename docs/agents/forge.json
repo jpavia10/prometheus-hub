@@ -1,8 +1,8 @@
 {
- "built": "2026-12-07T07:03:26Z",
- "checked": "2026-12-07T07:03:26Z",
+ "built": "2026-12-07T11:45:19Z",
+ "checked": "2026-12-07T11:45:19Z",
  "version": 2,
- "today": "2026-12-06",
+ "today": "2026-12-07",
  "sources": {
   "queues": {
    "read": 29,
@@ -15,26 +15,26 @@
   "titan_projects": true,
   "workboard": true,
   "ledger": {
-   "entries": 166,
-   "synced": "2026-12-05T22:59:01Z"
+   "entries": 170,
+   "synced": "2026-12-07T11:45:19Z"
   },
   "titan_scores": 184,
-  "hub_scores": 279,
+  "hub_scores": 280,
   "pending_scores": 3
  },
  "totals": {
-  "todo": 221,
+  "todo": 218,
   "late": 8,
-  "due7": 33,
-  "delivered": 0,
+  "due7": 139,
+  "delivered": 3,
   "queued": 43,
   "withdrawn": 184
  },
  "per": {
   "Gemini": {
    "todo": 120,
-   "late": 1,
-   "due7": 25,
+   "late": 2,
+   "due7": 109,
    "delivered": 0,
    "queued": 2,
    "done7": 56,
@@ -66,7 +66,7 @@
   "Grok": {
    "todo": 59,
    "late": 2,
-   "due7": 2,
+   "due7": 3,
    "delivered": 0,
    "queued": 1,
    "done7": 1,
@@ -95,41 +95,41 @@
    }
   },
   "Muse": {
-   "todo": 35,
-   "late": 5,
-   "due7": 4,
-   "delivered": 0,
+   "todo": 32,
+   "late": 3,
+   "due7": 26,
+   "delivered": 3,
    "queued": 38,
    "done7": 1,
    "withdrawn": 44,
-   "items": 597,
+   "items": 516,
    "floor": 54,
    "by": {
-    "hub": 30,
+    "hub": 27,
     "titan": 3,
     "tproj": 2,
     "board": 0
    },
    "probation": false,
    "scores": {
-    "n": 65,
-    "avg": 8.6,
+    "n": 66,
+    "avg": 8.61,
     "last10": 9.4,
     "last": {
      "ai": "Muse",
-     "n": 209,
-     "date": "2026-11-25",
-     "what": "kin_muse_lineage-blind-1919_20261125-0524.json, kin_muse_lineage-1950-blind_20261125-0530.json",
-     "task": "KIN-MUS-02, KIN-MUS-03",
+     "n": 268,
+     "date": "2026-12-07",
+     "what": "piano_muse_city-of-stars-follow-along_20261206-2246.md (supplemental, not assigned)",
+     "task": "PIA (none)",
      "where": "Prometheus Hub",
-     "score": 10.0
+     "score": 9.0
     }
    }
   },
   "ChatGPT": {
    "todo": 1,
-   "late": 0,
-   "due7": 1,
+   "late": 1,
+   "due7": 0,
    "delivered": 0,
    "queued": 0,
    "done7": 0,
@@ -263,12 +263,12 @@
  },
  "places": {
   "Prometheus Hub": {
-   "todo": 10,
-   "delivered": 0,
+   "todo": 8,
+   "delivered": 2,
    "by": {
     "Grok": 2,
     "Gemini": 4,
-    "Muse": 3,
+    "Muse": 1,
     "ChatGPT": 1
    }
   },
@@ -510,12 +510,11 @@
    }
   },
   "Midas Ledger": {
-   "todo": 5,
-   "delivered": 0,
+   "todo": 4,
+   "delivered": 1,
    "by": {
     "Gemini": 2,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Titan": {
@@ -1934,13 +1933,17 @@
    "pid": "hub",
    "id": "HUB-MUS-06",
    "title": "One pass: second-read 2 rows in each of Gemini's 22 run-8 pillar files",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-10",
    "items": 44,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "hub_muse_second-read-run8_20261206-2320.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-07T07:23:51Z"
+   },
    "detail": {
     "why": "Run 8 delivered 22 pillar datasets whose sources Claude's container cannot open. Your HUB-MUS-05 pass (39 rows, 9 real differences) is the model.",
     "steps": [
@@ -1965,13 +1968,17 @@
    "pid": "hub",
    "id": "HUB-MUS-07",
    "title": "Drive tidy: trash 22 old files that Claude's Drive access cannot touch",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-03",
    "items": 22,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "hub_muse_drive-tidy_20261206-2321.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-07T07:21:17Z"
+   },
    "detail": {
     "why": "Claude cleaned about 1,550 processed files out of Drive on 26 Nov, but Drive only lets an app trash files that app created. These 22 were made by other apps (most likely you, Grok or Antigravity) between Sep 25 and Nov 14. All are finished: every one is superseded by the repositories. Joseph does not want to do it by hand.",
     "steps": [
@@ -1988,7 +1995,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_muse.md"
    },
-   "late": true
+   "late": false
   },
   {
    "ai": "Muse",
@@ -2148,7 +2155,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_chatgpt.md"
    },
-   "late": false
+   "late": true
   },
   {
    "ai": "Claude",
@@ -26061,7 +26068,7 @@
     ],
     "link": "https://github.com/jpavia10/midas-ledger/blob/main/docs/agents/QUEUE_gemini.md"
    },
-   "late": false
+   "late": true
   },
   {
    "ai": "Gemini",
@@ -26295,13 +26302,17 @@
    "pid": "midas",
    "id": "MID-MUS-04",
    "title": "Midas: second reader on Gemini's 60 verbatim card-agreement clauses",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-03",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "midas_muse_terms-check_20261207-0730.md in Prometheus Hub/Pillars/Midas Ledger/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-07T07:28:38Z"
+   },
    "detail": {
     "why": "The clauses become test material for the statement parser; a wrong clause would teach the tests a wrong case.",
     "steps": [
@@ -26318,7 +26329,7 @@
     ],
     "link": "https://github.com/jpavia10/midas-ledger/blob/main/docs/agents/QUEUE_muse.md"
    },
-   "late": true
+   "late": false
   },
   {
    "ai": "ChatGPT",
@@ -32863,6 +32874,15 @@
    "task": "SEL-GEM-10",
    "where": "Prometheus Hub",
    "score": 10.0
+  },
+  {
+   "ai": "Muse",
+   "n": 268,
+   "date": "2026-12-07",
+   "what": "piano_muse_city-of-stars-follow-along_20261206-2246.md (supplemental, not assigned)",
+   "task": "PIA (none)",
+   "where": "Prometheus Hub",
+   "score": 9.0
   },
   {
    "ai": "Gemini",
