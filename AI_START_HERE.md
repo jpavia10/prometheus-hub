@@ -27,7 +27,7 @@ README.md                         what the pillar is, its live link, how to run 
 AI_START_HERE.md                  the pillar's own rules (short; this page is the rest)
 CLAUDE.md                         Claude's integrator notes
 docs/agents/queues.json           the homework (Claude writes it)
-docs/agents/QUEUE_{ai}.md         your homework in this pillar (generated, one per AI)
+docs/agents/QUEUE_{ai}.md         your homework in this pillar (generated, one per active AI: Gemini, Muse, Grok)
 collaborators/SHARED_LOG.md       dated notes, newest first
 collaborators/CONTRIBUTOR_SCORES.md   every file you send, scored
 ```

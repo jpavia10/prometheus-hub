@@ -2,10 +2,155 @@
 
 # Hermes Post · homework for Gemini
 
-**NO FLOOR (Joseph, 7 Dec 2026, State Board t-floor): you are no longer filled up to a number of open tasks. Every task here is work a pillar will use and that someone checks; when there is none, you have none.**
+**LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-07 02:54 UTC · 0 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-07 07:04 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-No homework for Gemini in Hermes Post right now. Check your HOMEWORK doc for the other pillars.
+## 1. HER-GEM-16 · Hermes Post: reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** Hermes sorts mail; spam texts and calls have their own report routes.
+
+**What it unlocks:** Hermes Post shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://www.verizon.com/support/spam-text-messages/
+
+**Do this:**
+1. From each carrier's and Samsung's support pages: how to report a spam text (7726), block numbers, and turn on the carrier's spam filter.
+
+**Make:** `hermes_gemini_carrier-spam_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 2. HER-GEM-17 · Hermes Post: 30 package and delivery scam texts and each company's own 'how we contact you' statement (USPS, UPS, FedEx, Amazon)
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** Delivery scams are the most common texts; the companies say exactly how they contact you.
+
+**What it unlocks:** Hermes Post shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://www.uspis.gov/news/scam-article/smishing
+
+**Do this:**
+1. From USPS, UPS, FedEx, Amazon and the FTC: real example messages they publish, and each company's statement on how it contacts customers.
+
+**Make:** `hermes_gemini_delivery-scams_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 30
+
+**Done when:** 30 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 3. HER-GEM-18 · Hermes Post: California utilities' grace periods and late-fee rules (CPUC, SCE, SoCalGas)
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** Hermes reminds about bills; the real grace periods decide how urgent a reminder is.
+
+**What it unlocks:** Hermes Post shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://www.cpuc.ca.gov/
+
+**Do this:**
+1. From the CPUC's rules and SCE's and SoCalGas's tariffs and help pages: when a bill is late, the late charge, and the disconnection notice rules.
+
+**Make:** `hermes_gemini_late-fees_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name

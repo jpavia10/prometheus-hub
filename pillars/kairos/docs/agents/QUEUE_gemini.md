@@ -2,13 +2,162 @@
 
 # Kairos Meridian · homework for Gemini
 
-**NO FLOOR (Joseph, 7 Dec 2026, State Board t-floor): you are no longer filled up to a number of open tasks. Every task here is work a pillar will use and that someone checks; when there is none, you have none.**
+**LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-07 02:54 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-07 07:04 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published
+## 1. KAI-GEM-18 · Kairos Meridian: the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** Kairos shows the day; the sky's dates for the year are not in it.
+
+**What it unlocks:** Kairos Meridian shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://aa.usno.navy.mil/data/MoonPhases
+- https://eclipse.gsfc.nasa.gov/
+
+**Do this:**
+1. From USNO (aa.usno.navy.mil), NASA's eclipse pages and the American Meteor Society: every 2027 equinox and solstice, full and new moon, any eclipse visible from California, and the major shower peaks.
+2. Times in Pacific time, as the source gives them.
+
+**Make:** `kairos_gemini_sky-2027_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `event` (text): what happens
+- `date` (date): YYYY-MM-DD (a range as start/end)
+- `source_url` (url): the page that shows the date
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 40
+
+**Done when:** 40 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 2. KAI-GEM-19 · Kairos Meridian: 2027 USPS, UPS and FedEx holiday closures and no-delivery days
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** Packages and mail stop on carrier holidays that are not all federal holidays.
+
+**What it unlocks:** Kairos Meridian shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://www.ups.com/us/en/support/shipping-support/shipping-special-care-regulations/holiday-schedule.page
+
+**Do this:**
+1. From usps.com, ups.com and fedex.com: every 2027 day each carrier is closed or does not deliver, and any modified-service day.
+
+**Make:** `kairos_gemini_carriers-2027_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `event` (text): what happens
+- `date` (date): YYYY-MM-DD (a range as start/end)
+- `source_url` (url): the page that shows the date
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 24
+
+**Done when:** 24 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 3. KAI-GEM-20 · Kairos Meridian: El Tejon Unified's 2026-27 board meetings and minimum days
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** Kairos has the school calendar; the minimum days and board meetings are missing.
+
+**What it unlocks:** Kairos Meridian shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://www.etusd.org/
+
+**Do this:**
+1. From etusd.org: every 2026-27 regular board meeting (date, time, place) and every minimum or early-release day.
+
+**Make:** `kairos_gemini_etusd-board_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `event` (text): what happens
+- `date` (date): YYYY-MM-DD (a range as start/end)
+- `source_url` (url): the page that shows the date
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 20
+
+**Done when:** 20 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 4. KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published
 
 **Due:** 2026-12-31 · **State:** now
 
@@ -56,7 +205,7 @@ Updated 2026-12-07 02:54 UTC · 2 open · Rules for every pillar: https://github
 - a file saved anywhere but the folder named here, or under another name
 - a guess written as a fact (write 'not stated' and name the page you checked)
 
-## 2. KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them
+## 5. KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them
 
 **Due:** 2027-01-15 · **State:** now
 

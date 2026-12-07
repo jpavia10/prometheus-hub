@@ -1,10 +1,12 @@
 HOMEWORK — Grok (every pillar)
 
-Updated 2026-12-07 02:54 UTC. 4 to do across 1 pillars.
+Updated 2026-12-07 07:04 UTC. 58 to do across 28 pillars.
 
-PHASING OUT (Joseph, 2026-11-23: 'Im planning to cancel grok in 1 month its gonna phase out'): there is no new work for you in any pillar. Start nothing that is not listed below. Your one remaining job is the Midas book (MID-GRK-01, MID-GRK-02) until Joseph names who takes it over. Thank you for the work you did here. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
+Work only when Joseph opens a session and asks (Joseph, 2026-11-19: you used 84.6 % of his quota without being prompted). When he asks, work this list top to bottom, one file per task, and say what you saved. Never start work on your own. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
 WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).
+
+UNTIL 20 DEC 2026 (Joseph, 7 Dec 2026: 'Grok is still used til Dec 20'): at least 2 open tasks in every pillar, every one due by 19 Dec. Your strength here is what is true today: live pages, recalls, news and posts from official accounts.
 
 TITAN RELIQUARY (its own loop, the exception): 4 homework sheets + 0 projects. Open the Drive doc 'Titan Reliquary/WORK QUEUE for Grok' (newest: https://raw.githubusercontent.com/jpavia10/titan-reliquary/main/docs/agents/QUEUE_grok.md) and follow its own order. Do Titan's sheets that are due first, then the list below by due date.
 
@@ -16,3 +18,2408 @@ EVERY TASK BELOW IS SENT BACK IF:
 - a file saved anywhere but the folder named here, or under another name
 
 IN THIS ORDER:
+1. [Prometheus Hub] HUB-GRK-04 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today · due 2026-12-18
+2. [Prometheus Hub] HUB-GRK-05 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day · due 2026-12-18
+3. [Kairos Meridian] KAI-GRK-04 · Kairos Meridian: official 2027 dates that moved in the last 30 days (IRS, FTB, DMV, Kern County, El Tejon Unified) · due 2026-12-18
+4. [Kairos Meridian] KAI-GRK-05 · Kairos Meridian: the 2027 clock changes for the places Joseph travels (US, Mexico, EU, UK, the Philippines) · due 2026-12-18
+5. [Hephaestus Hearth] HEA-GRK-05 · Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages · due 2026-12-18
+6. [Hephaestus Hearth] HEA-GRK-06 · Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators · due 2026-12-18
+7. [Garage] GAR-GRK-05 · Garage: NHTSA recalls, TSBs and investigations opened since 1 Nov 2026 for the 2025 Sorento Hybrid and the MT-07 · due 2026-12-18
+8. [Garage] GAR-GRK-06 · Garage: I-5 Grapevine closures and chain controls in the last 30 days (Caltrans and CHP) · due 2026-12-18
+9. [Apollo Temple] APO-GRK-03 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages · due 2026-12-18
+10. [Apollo Temple] APO-GRK-04 · Apollo Temple: FDA and USDA food recalls in the last 30 days that touch foods Apollo lists · due 2026-12-18
+11. [Agora] SEL-GRK-04 · Agora: What changed in '2026 shipping and seller fees' against today's pages · due 2026-12-18
+12. [Agora] SEL-GRK-05 · Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027 · due 2026-12-18
+13. [Records · Paper Killer] REC-GRK-04 · Records: What changed in 'California DMV renewal rules' against today's pages · due 2026-12-18
+14. [Records · Paper Killer] REC-GRK-05 · Records: DMV, IRS and State Department notices in the last 30 days that change a renewal or filing step Records shows · due 2026-12-18
+15. [Icarus Stake] ICA-GRK-04 · Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages · due 2026-12-18
+16. [Icarus Stake] ICA-GRK-05 · Icarus Stake: the last 10 official releases (BLS, BEA, Fed, Treasury): did each come out on the date Icarus lists? · due 2026-12-18
+17. [Hermes Post] HER-GRK-04 · Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff · due 2026-12-18
+18. [Hermes Post] HER-GRK-05 · Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows · due 2026-12-18
+19. [Bossa Piano Studio] PIA-GRK-03 · Bossa Piano Studio: What changed in 'Songs entering the US public domain on 1 Jan 2027' against today's pages · due 2026-12-18
+20. [Bossa Piano Studio] PIA-GRK-04 · Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages) · due 2026-12-18
+21. [Bastion · Mountain Prep] BAS-GRK-05 · Bastion: What changed in 'Evacuation zones for the towns around you' against today's pages · due 2026-12-18
+22. [Bastion · Mountain Prep] BAS-GRK-06 · Bastion: official posts in the last 30 days about the mountain communities (Kern Fire, Kern OES, NWS, Caltrans, SCE) · due 2026-12-18
+23. [Athenaeum · Idea Vault] ATH-GRK-03 · Athenaeum: check 20 chronicle entries' dates against their sources today · due 2026-12-18
+24. [Athenaeum · Idea Vault] ATH-GRK-04 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations · due 2026-12-18
+25. [Odyssey · Trips & Away Mode] ODY-GRK-03 · Odyssey: What changed in 'Entering Europe and the UK on a US passport from 2027' against today's pages · due 2026-12-18
+26. [Odyssey · Trips & Away Mode] ODY-GRK-04 · Odyssey: travel advisories and entry changes in the last 30 days for the Philippines, Mexico, the EU and the UK · due 2026-12-18
+27. [Privacy · CA DROP] PRI-GRK-05 · Privacy: What changed in 'Sign-in security for the 25 accounts' against today's pages · due 2026-12-18
+28. [Privacy · CA DROP] PRI-GRK-06 · Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers · due 2026-12-18
+29. [Argus Album] ARG-GRK-04 · Argus Album: What changed in 'Which phone browsers can open a HEIC photo' against today's pages · due 2026-12-18
+30. [Argus Album] ARG-GRK-05 · Argus Album: do Argus's album pictures open, at the right size, on a phone today: 25 checked · due 2026-12-18
+31. [Ludus Arcade] GAM-GRK-03 · Ludus Arcade: What changed in 'GTA VI updates since launch' against today's pages · due 2026-12-18
+32. [Ludus Arcade] GAM-GRK-04 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 · due 2026-12-18
+33. [Forge] FOR-GRK-03 · Forge: check 25 Forge rows against their queue files (state, due, owner) · due 2026-12-18
+34. [Forge] FOR-GRK-04 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) · due 2026-12-18
+35. [Foundry] FDY-GRK-04 · Foundry: What changed in 'What it takes to sell each invention' against today's pages · due 2026-12-18
+36. [Foundry] FDY-GRK-05 · Foundry: patents and products from the last 12 months that overlap each of the 11 inventions · due 2026-12-18
+37. [Observatory] OBS-GRK-04 · Observatory: What changed in 'The official feeds for every subject' against today's pages · due 2026-12-18
+38. [Observatory] OBS-GRK-05 · Observatory: the 22 feeds still answer today: status, last item date and any move · due 2026-12-18
+39. [Kin] KIN-GRK-03 · Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses · due 2026-12-18
+40. [Aether · Atmospheric & Field Lab] AET-GRK-04 · Aether: the 12 sensors Aether reads: live or offline today, and their last reading time · due 2026-12-18
+41. [Aether · Atmospheric & Field Lab] AET-GRK-05 · Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record · due 2026-12-18
+42. [Polis · Civic & Legal Watch] POL-GRK-04 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities · due 2026-12-18
+43. [Polis · Civic & Legal Watch] POL-GRK-05 · Polis: re-check 12 of the Kern rules Polis shows against the county code today · due 2026-12-18
+44. [Mythos · Creative & Lore Studio] MYT-GRK-03 · Mythos: What changed in 'Registering your work' against today's pages · due 2026-12-18
+45. [Mythos · Creative & Lore Studio] MYT-GRK-04 · Mythos: books and films from 1931 entering the US public domain on 1 Jan 2027 that fit the canon · due 2026-12-18
+46. [Continuity · Sovereign Vault] CON-GRK-05 · Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages · due 2026-12-18
+47. [Continuity · Sovereign Vault] CON-GRK-06 · Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies · due 2026-12-18
+48. [Atlas · Work & Pay] ATL-GRK-01 · Atlas: What changed in 'California pay rules (Labor Code)' against today's pages · due 2026-12-18
+49. [Atlas · Work & Pay] ATL-GRK-02 · Atlas: EDD and IRS announcements in the last 30 days that change 2027 payroll numbers · due 2026-12-18
+50. [Aegis · Insurance & Cover] AEG-GRK-01 · Aegis: What changed in 'The California FAIR Plan' against today's pages · due 2026-12-18
+51. [Aegis · Insurance & Cover] AEG-GRK-02 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy · due 2026-12-18
+52. [Quartermaster · Supply & Valley Runs] QMR-GRK-01 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums · due 2026-12-18
+53. [Quartermaster · Supply & Valley Runs] QMR-GRK-02 · Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi · due 2026-12-18
+54. [Kin] KIN-GRK-04 · Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65) · due 2026-12-18 · waits for its input file
+
+==================== 1. PROMETHEUS HUB ====================
+## 1. HUB-GRK-04 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/
+
+**Do this:**
+1. Open https://jpavia10.github.io/prometheus-hub/ and open every pillar door.
+2. Per pillar: opens (yes/no), the page title, and any error or blank area you see, with a screenshot description.
+
+**Make:** `hub_grok_links_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 28
+
+**Done when:** 28 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 2. PROMETHEUS HUB ====================
+## 2. HUB-GRK-05 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://forecast.weather.gov/MapClick.php?lat=34.82&lon=-118.94
+- https://jpavia10.github.io/prometheus-hub/
+
+**Do this:**
+1. At three times on one day, note the desk's weather chip and NWS's forecast for Frazier Park (forecast.weather.gov, lat 34.82, lon -118.94).
+2. Per check: time, the chip's words, NWS's words, match or not.
+
+**Make:** `hub_grok_weather-chip_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 3
+
+**Done when:** 3 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 3. KAIROS MERIDIAN ====================
+## 3. KAI-GRK-04 · Kairos Meridian: official 2027 dates that moved in the last 30 days (IRS, FTB, DMV, Kern County, El Tejon Unified)
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://www.irs.gov/newsroom
+- https://www.ftb.ca.gov/about-ftb/newsroom/
+- https://www.etusd.org/
+
+**Do this:**
+1. Search each agency's news page for notices from the last 30 days that move a 2027 date Kairos shows (filing deadlines, holidays, school days).
+2. One row per moved date, or one row saying none found per agency.
+
+**Make:** `kairos_grok_moved-dates_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 4. KAIROS MERIDIAN ====================
+## 4. KAI-GRK-05 · Kairos Meridian: the 2027 clock changes for the places Joseph travels (US, Mexico, EU, UK, the Philippines)
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://www.iana.org/time-zones
+
+**Do this:**
+1. From timeanddate.com is not enough: use each government's or the IANA tz database's own page.
+2. Per place: the 2027 change dates, or 'no DST', with the page.
+
+**Make:** `kairos_grok_dst-2027_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 6
+
+**Done when:** 6 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 5. HEPHAESTUS HEARTH ====================
+## 5. HEA-GRK-05 · Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/hearth/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r7.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `hearth_grok_r7-fee-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 6. HEPHAESTUS HEARTH ====================
+## 6. HEA-GRK-06 · Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://www.cpsc.gov/Recalls
+
+**Do this:**
+1. From cpsc.gov/Recalls, every recall in the last 60 days for those product types.
+2. Per recall: product, brands and models, hazard, remedy, date.
+
+**Make:** `hearth_grok_recalls_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 15
+
+**Done when:** 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 7. GARAGE ====================
+## 7. GAR-GRK-05 · Garage: NHTSA recalls, TSBs and investigations opened since 1 Nov 2026 for the 2025 Sorento Hybrid and the MT-07
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://www.nhtsa.gov/recalls
+
+**Do this:**
+1. From nhtsa.gov (search by VIN-free make/model/year): every recall, technical service bulletin and investigation opened since 1 Nov 2026 for both vehicles.
+2. Per row: campaign or TSB number, date, component, summary, remedy.
+
+**Make:** `garage_grok_nhtsa_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 8. GARAGE ====================
+## 8. GAR-GRK-06 · Garage: I-5 Grapevine closures and chain controls in the last 30 days (Caltrans and CHP)
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://quickmap.dot.ca.gov/
+- https://dot.ca.gov/caltrans-near-me/district-7
+
+**Do this:**
+1. From Caltrans District 7/6 posts, QuickMap notices and CHP incident pages: every closure or chain control on I-5 over Tejon Pass in the last 30 days, with start and end times.
+
+**Make:** `garage_grok_grapevine_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 9. APOLLO TEMPLE ====================
+## 9. APO-GRK-03 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/apollo/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/apollo/research-r7.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `apollo_grok_r5-nutrients-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Apollo Temple/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 10. APOLLO TEMPLE ====================
+## 10. APO-GRK-04 · Apollo Temple: FDA and USDA food recalls in the last 30 days that touch foods Apollo lists
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts
+- https://www.fsis.usda.gov/recalls
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/apollo/foods.js
+
+**Do this:**
+1. From fda.gov/safety/recalls and fsis.usda.gov/recalls: every recall in the last 30 days for a food in Apollo's list (pillars/apollo/foods.js).
+
+**Make:** `apollo_grok_recalls_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Apollo Temple/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 15
+
+**Done when:** 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 11. AGORA ====================
+## 11. SEL-GRK-04 · Agora: What changed in '2026 shipping and seller fees' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/selling/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/selling/research-r6.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `selling_grok_r4-fees-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 12. AGORA ====================
+## 12. SEL-GRK-05 · Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://www.ebay.com/sellercenter/resources/seller-updates
+- https://about.usps.com/newsroom/
+
+**Do this:**
+1. From eBay's seller announcements, USPS postal news and PayPal's policy updates: every change announced in the last 30 days, with its effective date.
+
+**Make:** `selling_grok_fee-changes_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 13. RECORDS · PAPER KILLER ====================
+## 13. REC-GRK-04 · Records: What changed in 'California DMV renewal rules' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/records/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/research-r6.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `records_grok_r6-dmv-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 14. RECORDS · PAPER KILLER ====================
+## 14. REC-GRK-05 · Records: DMV, IRS and State Department notices in the last 30 days that change a renewal or filing step Records shows
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://www.dmv.ca.gov/portal/news-and-media/
+- https://www.irs.gov/newsroom
+- https://travel.state.gov/content/travel/en/News.html
+
+**Do this:**
+1. From each agency's newsroom: notices from the last 30 days that change a step, fee or form Records lists.
+
+**Make:** `records_grok_changes_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 15. ICARUS STAKE ====================
+## 15. ICA-GRK-04 · Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/icarus/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/icarus/research-r9.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `icarus_grok_r9-ibonds-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 16. ICARUS STAKE ====================
+## 16. ICA-GRK-05 · Icarus Stake: the last 10 official releases (BLS, BEA, Fed, Treasury): did each come out on the date Icarus lists?
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/icarus/market-days.js
+- https://www.bls.gov/schedule/news_release/
+
+**Do this:**
+1. Take the 10 most recent releases on Icarus's calendar. For each, the agency's page showing when it was actually released.
+
+**Make:** `icarus_grok_release-check_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 17. HERMES POST ====================
+## 17. HER-GRK-04 · Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://consumer.ftc.gov/consumer-alerts
+- https://www.ic3.gov/PSA
+- https://oag.ca.gov/consumers
+
+**Do this:**
+1. From each agency's alerts page: every scam warning in the last 30 days, with the lure's own words where published.
+
+**Make:** `hermes_grok_scams-30d_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 15
+
+**Done when:** 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 18. HERMES POST ====================
+## 18. HER-GRK-05 · Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hermes/billers.js
+
+**Do this:**
+1. Take 15 numbers from pillars/hermes/billers.js at random. Open each company's own contact page today: same, changed (with the new number) or gone.
+
+**Make:** `hermes_grok_biller-numbers_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 15
+
+**Done when:** 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 19. BOSSA PIANO STUDIO ====================
+## 19. PIA-GRK-03 · Bossa Piano Studio: What changed in 'Songs entering the US public domain on 1 Jan 2027' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/piano/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/piano/research-r9.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `piano_grok_r9-pd2027-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 20. BOSSA PIANO STUDIO ====================
+## 20. PIA-GRK-04 · Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages)
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/piano/sources.js
+
+**Do this:**
+1. For each book in pillars/piano/sources.js: the publisher's page today, in print or not, list price, ISBN.
+
+**Make:** `piano_grok_songbooks_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 21. BASTION · MOUNTAIN PREP ====================
+## 21. BAS-GRK-05 · Bastion: What changed in 'Evacuation zones for the towns around you' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/bastion/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/bastion/research-r7.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `bastion_grok_r7-zones-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 22. BASTION · MOUNTAIN PREP ====================
+## 22. BAS-GRK-06 · Bastion: official posts in the last 30 days about the mountain communities (Kern Fire, Kern OES, NWS, Caltrans, SCE)
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://www.kerncountyfire.org/
+- https://www.weather.gov/lox/
+- https://www.sce.com/outage-center/outage-information/psps
+
+**Do this:**
+1. From each agency's site and official X account: every post in the last 30 days naming Frazier Park, Lebec, Pine Mountain Club, Lake of the Woods or the Grapevine.
+
+**Make:** `bastion_grok_official-posts_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 15
+
+**Done when:** 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 23. ATHENAEUM · IDEA VAULT ====================
+## 23. ATH-GRK-03 · Athenaeum: check 20 chronicle entries' dates against their sources today
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json
+
+**Do this:**
+1. Take 20 entries at random from pillars/athenaeum/data/world-history.json. Open each entry's source: does the date and the quote hold?
+
+**Make:** `athenaeum_grok_verify-20_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 20
+
+**Done when:** 20 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 24. ATHENAEUM · IDEA VAULT ====================
+## 24. ATH-GRK-04 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json
+
+**Do this:**
+1. From the chronicle's entries dated 1777, 1827, 1877, 1902, 1927, 1952 and 1977: any official 2027 commemoration (agency, museum, government page).
+
+**Make:** `athenaeum_grok_anniversaries-2027_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 25. ODYSSEY · TRIPS & AWAY MODE ====================
+## 25. ODY-GRK-03 · Odyssey: What changed in 'Entering Europe and the UK on a US passport from 2027' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/odyssey/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/research-r9.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `odyssey_grok_r9-europe-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 26. ODYSSEY · TRIPS & AWAY MODE ====================
+## 26. ODY-GRK-04 · Odyssey: travel advisories and entry changes in the last 30 days for the Philippines, Mexico, the EU and the UK
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html
+
+**Do this:**
+1. From travel.state.gov advisories and each government's immigration page: changes in the last 30 days.
+
+**Make:** `odyssey_grok_advisories_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 8
+
+**Done when:** 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 27. PRIVACY · CA DROP ====================
+## 27. PRI-GRK-05 · Privacy: What changed in 'Sign-in security for the 25 accounts' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/privacy/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/privacy/research-r6.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `privacy_grok_r4-signin-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 28. PRIVACY · CA DROP ====================
+## 28. PRI-GRK-06 · Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://cppa.ca.gov/announcements/
+- https://cppa.ca.gov/data_broker_registry/
+
+**Do this:**
+1. From cppa.ca.gov announcements and the Data Broker Registry: actions, DROP status and brokers registered in the last 30 days.
+
+**Make:** `privacy_grok_cppa-news_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 29. ARGUS ALBUM ====================
+## 29. ARG-GRK-04 · Argus Album: What changed in 'Which phone browsers can open a HEIC photo' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/argus/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/argus/research-r6.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `argus_grok_r6-heif-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 30. ARGUS ALBUM ====================
+## 30. ARG-GRK-05 · Argus Album: do Argus's album pictures open, at the right size, on a phone today: 25 checked
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/argus/
+
+**Do this:**
+1. Open 25 pictures from Argus's album on a phone. Per picture: opens, size shown, any blur or error.
+
+**Make:** `argus_grok_pixel-check_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 25
+
+**Done when:** 25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 31. LUDUS ARCADE ====================
+## 31. GAM-GRK-03 · Ludus Arcade: What changed in 'GTA VI updates since launch' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/games/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/games/research-r7.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `games_grok_r7-gta6-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 32. LUDUS ARCADE ====================
+## 32. GAM-GRK-04 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/games/games-data.js
+- https://www.rockstargames.com/newswire
+
+**Do this:**
+1. From each game's official news page: patches in the last 30 days, version, date and the headline changes.
+
+**Make:** `games_grok_patches-30d_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 15
+
+**Done when:** 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 33. FORGE ====================
+## 33. FOR-GRK-03 · Forge: check 25 Forge rows against their queue files (state, due, owner)
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/forge/
+- https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/forge.json
+
+**Do this:**
+1. Open the Forge and pick 25 tasks across pillars. For each, open the pillar's queues.json on GitHub: do state, due and AI match?
+
+**Make:** `forge_grok_forge-audit_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 25
+
+**Done when:** 25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 34. FORGE ====================
+## 34. FOR-GRK-04 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages)
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://one.google.com/about/ai-premium
+- https://x.ai/grok
+- https://openai.com/chatgpt/pricing/
+- https://www.anthropic.com/pricing
+
+**Do this:**
+1. From each company's pricing page: the plan Joseph is on (ask nothing; list each paid tier), message or usage limits, and the price.
+
+**Make:** `forge_grok_ai-plans_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 8
+
+**Done when:** 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 35. FOUNDRY ====================
+## 35. FDY-GRK-04 · Foundry: What changed in 'What it takes to sell each invention' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/foundry/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/foundry/research-r7.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `foundry_grok_r7-cert-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 36. FOUNDRY ====================
+## 36. FDY-GRK-05 · Foundry: patents and products from the last 12 months that overlap each of the 11 inventions
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://patents.google.com/
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/foundry/blueprints.js
+
+**Do this:**
+1. From Google Patents and makers' pages: anything published in the last 12 months overlapping an invention, with its number or page.
+
+**Make:** `foundry_grok_new-patents_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 11
+
+**Done when:** 11 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 37. OBSERVATORY ====================
+## 37. OBS-GRK-04 · Observatory: What changed in 'The official feeds for every subject' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/observatory/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/research-r6.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `observatory_grok_r4-feeds-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 38. OBSERVATORY ====================
+## 38. OBS-GRK-05 · Observatory: the 22 feeds still answer today: status, last item date and any move
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/observatory/
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/research-r6.js
+
+**Do this:**
+1. Open each feed in pillars/observatory (the r4-feeds panel): HTTP status, the newest item's date, and any redirect to a new address.
+
+**Make:** `observatory_grok_feeds-alive_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 22
+
+**Done when:** 22 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 39. KIN ====================
+## 39. KIN-GRK-03 · Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/REQUESTS.md
+
+**Do this:**
+1. For Barnardo's Making Connections, the Mt. Elliott Cemetery Association, MDHHS Vital Records, the Malta Public Registry, the USCIS Genealogy Program, the VA FOIA office, NARA Chicago and the Archives of Michigan: the form, fee and address today, against pillars/kin/docs/REQUESTS.md.
+
+**Make:** `kin_grok_archives_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 8
+
+**Done when:** 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 40. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 40. AET-GRK-04 · Aether: the 12 sensors Aether reads: live or offline today, and their last reading time
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/stations-data.js
+
+**Do this:**
+1. Open each sensor's own page (the list in pillars/aether/stations-data.js): online or not, last reading time.
+
+**Make:** `aether_grok_sensors_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 41. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 41. AET-GRK-05 · Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://quickmap.dot.ca.gov/
+- https://www.sce.com/outage-center/outage-information/psps
+
+**Do this:**
+1. From Caltrans, CHP and SCE's PSPS pages: closures and shut-offs in the last 30 days for the RIDGE and TEJON circuits and Tejon Pass.
+
+**Make:** `aether_grok_closures-30d_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 42. POLIS · CIVIC & LEGAL WATCH ====================
+## 42. POL-GRK-04 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://kern.granicus.com/ViewPublisher.php?view_id=2
+
+**Do this:**
+1. From Kern County's agenda pages: every item in the last 30 days naming Frazier Park, Lebec, Pine Mountain Club, Lake of the Woods or the Tejon area.
+
+**Make:** `polis_grok_agendas-30d_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 43. POLIS · CIVIC & LEGAL WATCH ====================
+## 43. POL-GRK-05 · Polis: re-check 12 of the Kern rules Polis shows against the county code today
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/polis/kern-rules.js
+- https://library.municode.com/ca/kern_county/codes/code_of_ordinances
+
+**Do this:**
+1. Take 12 rules from pillars/polis/kern-rules.js at random; open each in the county code today: same or changed (with the new words).
+
+**Make:** `polis_grok_rules-check_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 44. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 44. MYT-GRK-03 · Mythos: What changed in 'Registering your work' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/mythos/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/research-r7.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `mythos_grok_r7-copyright-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 45. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 45. MYT-GRK-04 · Mythos: books and films from 1931 entering the US public domain on 1 Jan 2027 that fit the canon
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://web.law.duke.edu/cspd/
+
+**Do this:**
+1. From Duke's Center for the Study of the Public Domain and the Copyright Office: 1931 works that relate to myth, horror, adventure or folklore.
+
+**Make:** `mythos_grok_pd-2027_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 46. CONTINUITY · SOVEREIGN VAULT ====================
+## 46. CON-GRK-05 · Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/continuity/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/continuity/research-r6.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `continuity_grok_r6-probate-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 47. CONTINUITY · SOVEREIGN VAULT ====================
+## 47. CON-GRK-06 · Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/continuity/legacy-policies.js
+- https://support.google.com/accounts/answer/3036546
+
+**Do this:**
+1. Open each company's legacy or inactive-account help page today; compare with Continuity's quote (pillars/continuity/legacy-policies.js): same or changed.
+
+**Make:** `continuity_grok_legacy-changes_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 48. ATLAS · WORK & PAY ====================
+## 48. ATL-GRK-01 · Atlas: What changed in 'California pay rules (Labor Code)' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/atlas/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/atlas/research-r9.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `atlas_grok_r9-payrules-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 49. ATLAS · WORK & PAY ====================
+## 49. ATL-GRK-02 · Atlas: EDD and IRS announcements in the last 30 days that change 2027 payroll numbers
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://edd.ca.gov/en/newsroom/
+- https://www.irs.gov/newsroom
+
+**Do this:**
+1. From EDD's and the IRS's newsrooms: announcements in the last 30 days changing a payroll number Atlas shows.
+
+**Make:** `atlas_grok_payroll-news_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 8
+
+**Done when:** 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 50. AEGIS · INSURANCE & COVER ====================
+## 50. AEG-GRK-01 · Aegis: What changed in 'The California FAIR Plan' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/aegis/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aegis/research-r9.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `aegis_grok_r9-fair-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 51. AEGIS · INSURANCE & COVER ====================
+## 51. AEG-GRK-02 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://www.insurance.ca.gov/0400-news/0100-press-releases/
+
+**Do this:**
+1. From insurance.ca.gov's press releases: every item in the last 30 days on homeowners rates, the FAIR Plan or the strategy.
+
+**Make:** `aegis_grok_cdi-news_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 52. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 52. QMR-GRK-01 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://www.instacart.com/
+- https://www.walmart.com/plus
+
+**Do this:**
+1. Check Amazon Fresh, Walmart+, Instacart (Costco, Smart & Final, Vons), Target and Costco's own delivery for ZIP 93225: delivers or not, fee, minimum, days.
+
+**Make:** `quartermaster_grok_delivery-93225_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Quartermaster · Supply & Valley Runs/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 8
+
+**Done when:** 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 53. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 53. QMR-GRK-02 · Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://gasprices.aaa.com/?state=CA
+
+**Do this:**
+1. From AAA or GasBuddy's station pages: the lowest and typical regular price today in each town, with the station.
+
+**Make:** `quartermaster_grok_gas-prices_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Quartermaster · Supply & Valley Runs/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 54. KIN ====================
+## 54. KIN-GRK-04 · Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65)
+
+**Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
+
+**What it unlocks:** Claude builds the panel from the file only after this check.
+
+**Read first:**
+- Gemini's file kin_gemini_graves_*.json in the folder below (KIN-GEM-65), once it is there
+
+**Do this:**
+1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
+2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
+3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
+
+**Make:** `kin_grok_graves-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
+
+**Every field, exactly:**
+- `agree/differ` (agree or differ): differ needs what you found and where
+
+**Done when:** 10 rows read against their pages.
+
+**How Claude checks it:**
+- Claude re-reads three of your 'differ' rows against the page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row Gemini missed that has no URL and quote of its own

@@ -32,5 +32,5 @@ Follow all rules in `AGENTS.md` and `docs/CHARTER.md`. Execute stages sequential
 
 ## Stage 6 — Argon Review & Delivery Contract
 1. Score major transformations against the 100-point Charter rubric (`docs/CHARTER.md` §12) and record findings (e.g., `docs/pillars/<id>/REVIEW.md`).
-2. Update `DEPLOY_STAMP.txt`, `STATUS.md`, `SHARED_LOG.md`, and `docs/antigravity/WORKBOARD.md`.
+2. Update `DEPLOY_STAMP.txt`, `STATUS.md`, `collaborators/SHARED_LOG.md`, and `docs/antigravity/WORKBOARD.md`.
 3. Commit cleanly, verify `git status`, export archive if requested, push to remote when authenticated, and emit the structured Final Execution Contract report.

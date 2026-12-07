@@ -2,9 +2,9 @@
 
 # Hephaestus Hearth · homework for Gemini
 
-**NO FLOOR (Joseph, 7 Dec 2026, State Board t-floor): you are no longer filled up to a number of open tasks. Every task here is work a pillar will use and that someone checks; when there is none, you have none.**
+**LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-07 02:54 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-07 07:04 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -109,3 +109,152 @@ Updated 2026-12-07 02:54 UTC · 2 open · Rules for every pillar: https://github
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
+
+## 3. HEA-GEM-44 · Hephaestus Hearth: freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS)
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** Frazier Park winters freeze; Hearth has no freeze plan for the house.
+
+**What it unlocks:** Hephaestus Hearth shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://disastersafety.org/
+
+**Do this:**
+1. From energy.gov, redcross.org, disastersafety.org (IBHS) and the water heater maker's pages: insulating pipes, hose bibs, crawl spaces, the water heater, letting taps drip, and thawing a frozen pipe safely.
+
+**Make:** `hearth_gemini_winterize_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 20
+
+**Done when:** 20 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 4. HEA-GEM-45 · Hephaestus Hearth: when Kern County needs a permit for a water heater, furnace, reroof, windows, solar or an EV charger, and the fee
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** The deck has its permit answers; the next jobs on the house do not.
+
+**What it unlocks:** Hephaestus Hearth shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://kernpublicworks.com/building-and-development/
+
+**Do this:**
+1. From Kern County Public Works / Building Inspection pages and the fee schedule: per job, permit needed or exempt (quote the rule), and the fee.
+
+**Make:** `hearth_gemini_kern-permits_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 5. HEA-GEM-46 · Hephaestus Hearth: wood stoves and fireplaces at Frazier Park: which air district, burn-day rules and EPA-certified stove rules
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** A mountain house heats with wood on the coldest days; the burn rules depend on the air district.
+
+**What it unlocks:** Hephaestus Hearth shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://www.valleyair.org/
+- https://kernair.org/
+
+**Do this:**
+1. Find which air district covers Frazier Park (San Joaquin Valley APCD or Eastern Kern APCD) from the district's own map or rule.
+2. Its burn-day or no-burn rules, the EPA certification rule for new stoves, and any rebate.
+
+**Make:** `hearth_gemini_woodstove_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name

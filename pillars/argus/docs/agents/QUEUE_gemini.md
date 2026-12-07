@@ -2,10 +2,155 @@
 
 # Argus Album · homework for Gemini
 
-**NO FLOOR (Joseph, 7 Dec 2026, State Board t-floor): you are no longer filled up to a number of open tasks. Every task here is work a pillar will use and that someone checks; when there is none, you have none.**
+**LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-07 02:54 UTC · 0 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-07 07:04 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-No homework for Gemini in Argus Album right now. Check your HOMEWORK doc for the other pillars.
+## 1. ARG-GEM-15 · Argus Album: AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes)
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** Argus decides the album's formats; support changes with every release.
+
+**What it unlocks:** Argus Album shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://chromestatus.com/
+
+**Do this:**
+1. From each browser's release notes or platform status page: AVIF and JPEG XL decode support, version and date.
+
+**Make:** `argus_gemini_avif-jxl_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 2. ARG-GEM-16 · Argus Album: Google Photos: storage, quality settings and export limits (Google's help pages)
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** Argus pulls from Google Photos; its quality and export limits shape the album.
+
+**What it unlocks:** Argus Album shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://support.google.com/photos/
+
+**Do this:**
+1. From support.google.com/photos: storage saver vs original, what counts against storage, Takeout export limits, and download sizes.
+
+**Make:** `argus_gemini_gphotos_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 3. ARG-GEM-17 · Argus Album: archiving photos: the Library of Congress's recommended formats and sustainability factors
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** Titan's pro photos and Kin's scans must last decades.
+
+**What it unlocks:** Argus Album shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://www.loc.gov/preservation/resources/rfs/
+
+**Do this:**
+1. From loc.gov's Recommended Formats Statement and the Sustainability of Digital Formats site: preferred and acceptable still-image formats and why.
+
+**Make:** `argus_gemini_archival_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name

@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "pillar": "athenaeum",
  "agents": [
   {
@@ -1742,6 +1742,315 @@
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
      ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-07",
+     "id": "ATH-GEM-21",
+     "title": "Athenaeum: History: California from the Mexican era to the railroad, 1821-1876 (25 entries)",
+     "due": "2026-12-14",
+     "why": "The chronicle has Kern from 1850; the state's founding years are thin.",
+     "unlocks": "Athenaeum shows it as a sourced panel once Claude and a second reader have checked it.",
+     "inputs": [
+      "https://www.parks.ca.gov/"
+     ],
+     "steps": [
+      "25 entries: Mexican California, the war, the Gold Rush, statehood, Fort Tejon, the railroad.",
+      "Prefer California State Library, Parks and archives pages.",
+      "Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision, title, text, regions and themes only from the allowed lists in tools/history/build.py, place as {place, lat, lon}, sources as [{cite, url}] with https only, quotes as a list of strings."
+     ],
+     "deliver": {
+      "file": "athenaeum_gemini_history-goldrush_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 25,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "id",
+       "type": "text",
+       "rule": "his-<place>-<year>-<slug>"
+      },
+      {
+       "name": "date",
+       "type": "text",
+       "rule": "YYYY or YYYY-MM-DD"
+      },
+      {
+       "name": "precision",
+       "type": "text",
+       "rule": "day, month, year, decade"
+      },
+      {
+       "name": "title",
+       "type": "text",
+       "rule": "short"
+      },
+      {
+       "name": "text",
+       "type": "text",
+       "rule": "two sentences"
+      },
+      {
+       "name": "regions",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "themes",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "sources",
+       "type": "list",
+       "rule": "[{cite, url}]"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "25 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-07",
+     "id": "ATH-GEM-22",
+     "title": "Athenaeum: History: Mexico, 1810-2000 (25 entries)",
+     "due": "2026-12-14",
+     "why": "Joseph's Mexico trips have no history behind them in the chronicle.",
+     "unlocks": "Athenaeum shows it as a sourced panel once Claude and a second reader have checked it.",
+     "inputs": [
+      "https://www.gob.mx/"
+     ],
+     "steps": [
+      "25 entries from independence to 2000.",
+      "Prefer Mexican government pages (gob.mx, INAH); Britannica only where nothing official exists.",
+      "Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision, title, text, regions and themes only from the allowed lists in tools/history/build.py, place as {place, lat, lon}, sources as [{cite, url}] with https only, quotes as a list of strings."
+     ],
+     "deliver": {
+      "file": "athenaeum_gemini_history-mexico_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 25,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "id",
+       "type": "text",
+       "rule": "his-<place>-<year>-<slug>"
+      },
+      {
+       "name": "date",
+       "type": "text",
+       "rule": "YYYY or YYYY-MM-DD"
+      },
+      {
+       "name": "precision",
+       "type": "text",
+       "rule": "day, month, year, decade"
+      },
+      {
+       "name": "title",
+       "type": "text",
+       "rule": "short"
+      },
+      {
+       "name": "text",
+       "type": "text",
+       "rule": "two sentences"
+      },
+      {
+       "name": "regions",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "themes",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "sources",
+       "type": "list",
+       "rule": "[{cite, url}]"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "25 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-07",
+     "id": "ATH-GEM-23",
+     "title": "Athenaeum: History: World War I and the US Army engineers, 1914-1919 (25 entries)",
+     "due": "2026-12-14",
+     "why": "Joseph Termenas served with the 29th Engineers in France; the chronicle has no war around him.",
+     "unlocks": "Athenaeum shows it as a sourced panel once Claude and a second reader have checked it.",
+     "inputs": [
+      "https://history.army.mil/"
+     ],
+     "steps": [
+      "25 entries, at least 8 on the AEF's engineers and the Langres map plant.",
+      "Prefer the US Army Center of Military History and the National Archives.",
+      "Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision, title, text, regions and themes only from the allowed lists in tools/history/build.py, place as {place, lat, lon}, sources as [{cite, url}] with https only, quotes as a list of strings."
+     ],
+     "deliver": {
+      "file": "athenaeum_gemini_history-ww1_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 25,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "id",
+       "type": "text",
+       "rule": "his-<place>-<year>-<slug>"
+      },
+      {
+       "name": "date",
+       "type": "text",
+       "rule": "YYYY or YYYY-MM-DD"
+      },
+      {
+       "name": "precision",
+       "type": "text",
+       "rule": "day, month, year, decade"
+      },
+      {
+       "name": "title",
+       "type": "text",
+       "rule": "short"
+      },
+      {
+       "name": "text",
+       "type": "text",
+       "rule": "two sentences"
+      },
+      {
+       "name": "regions",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "themes",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "sources",
+       "type": "list",
+       "rule": "[{cite, url}]"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "25 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
     }
    ]
   },
@@ -1832,6 +2141,146 @@
      "started": "2026-11-19: its input was delivered on 2026-11-16 (the task had stayed 'next' by mistake)",
      "closed": "2026-11-23",
      "review": "Withdrawn 2026-11-23 (Claude): Grok is being phased out (Joseph cancels it in about a month), so it gets no more work. The spec was scored by Claude; Claude reads it against the code when it builds that pillar."
+    },
+    {
+     "state": "now",
+     "added": "2026-12-07",
+     "id": "ATH-GRK-03",
+     "title": "Athenaeum: check 20 chronicle entries' dates against their sources today",
+     "due": "2026-12-18",
+     "why": "Every entry carries a date and a source; a wrong date breaks the timeline.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json"
+     ],
+     "steps": [
+      "Take 20 entries at random from pillars/athenaeum/data/world-history.json. Open each entry's source: does the date and the quote hold?"
+     ],
+     "deliver": {
+      "file": "athenaeum_grok_verify-20_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 20,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "20 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-07",
+     "id": "ATH-GRK-04",
+     "title": "Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations",
+     "due": "2026-12-18",
+     "why": "Athenaeum could mark the year's anniversaries.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json"
+     ],
+     "steps": [
+      "From the chronicle's entries dated 1777, 1827, 1877, 1902, 1927, 1952 and 1977: any official 2027 commemoration (agency, museum, government page)."
+     ],
+     "deliver": {
+      "file": "athenaeum_grok_anniversaries-2027_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
     }
    ]
   },
@@ -1977,6 +2426,80 @@
      "id": "ATH-MUS-02",
      "title": "History: second read of a fifth of each history batch (ATH-GEM-08 to 15)",
      "due": "2026-12-10"
+    },
+    {
+     "state": "next",
+     "added": "2026-12-07",
+     "id": "ATH-MUS-03",
+     "title": "Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21)",
+     "due": "2026-12-18",
+     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
+     "unlocks": "Claude builds the panel from the file only after this check.",
+     "inputs": [
+      "Gemini's file athenaeum_gemini_history-goldrush_*.json in the folder below (ATH-GEM-21), once it is there"
+     ],
+     "steps": [
+      "Open Gemini's file. Pick 10 rows at random (every row if fewer).",
+      "For each, open its source URL and compare every field with the page: agree, or what the page says instead.",
+      "Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote."
+     ],
+     "deliver": {
+      "file": "athenaeum_muse_history-goldrush-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed"
+     },
+     "fields": [
+      {
+       "name": "agree/differ",
+       "type": "agree or differ",
+       "rule": "differ needs what you found and where"
+      }
+     ],
+     "done_when": "10 rows read against their pages.",
+     "checks": [
+      "Claude re-reads three of your 'differ' rows against the page."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row Gemini missed that has no URL and quote of its own"
+     ]
+    },
+    {
+     "state": "next",
+     "added": "2026-12-07",
+     "id": "ATH-MUS-04",
+     "title": "Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22)",
+     "due": "2026-12-18",
+     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
+     "unlocks": "Claude builds the panel from the file only after this check.",
+     "inputs": [
+      "Gemini's file athenaeum_gemini_history-mexico_*.json in the folder below (ATH-GEM-22), once it is there"
+     ],
+     "steps": [
+      "Open Gemini's file. Pick 10 rows at random (every row if fewer).",
+      "For each, open its source URL and compare every field with the page: agree, or what the page says instead.",
+      "Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote."
+     ],
+     "deliver": {
+      "file": "athenaeum_muse_history-mexico-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed"
+     },
+     "fields": [
+      {
+       "name": "agree/differ",
+       "type": "agree or differ",
+       "rule": "differ needs what you found and where"
+      }
+     ],
+     "done_when": "10 rows read against their pages.",
+     "checks": [
+      "Claude re-reads three of your 'differ' rows against the page."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row Gemini missed that has no URL and quote of its own"
+     ]
     }
    ]
   },

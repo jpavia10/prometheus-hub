@@ -52,6 +52,8 @@ Every outside file, scored by Claude (same rubric as Titan Reliquary): **place**
 | # | Date | AI | File | Task | Place | Accepted | Accurate | Complete | On sheet | Score | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 """
+    if p.get("home"):        # a pillar in the hub uses the hub's one log and one scorecard (2026-12-07)
+        out.pop("collaborators/SHARED_LOG.md", None); out.pop("collaborators/CONTRIBUTOR_SCORES.md", None)
     if p.get("home"):        # a seat: its README lives here too
         out["README.md"] = f"""# {name}
 

@@ -2,10 +2,96 @@
 
 # Apollo Temple · homework for Grok
 
-**PHASING OUT (Joseph, 2026-11-23: 'Im planning to cancel grok in 1 month its gonna phase out'): there is no new work for you in any pillar. Start nothing that is not listed below. Your one remaining job is the Midas book (MID-GRK-01, MID-GRK-02) until Joseph names who takes it over. Thank you for the work you did here.**
+**UNTIL 20 DEC 2026 (Joseph, 7 Dec 2026: 'Grok is still used til Dec 20'): at least 2 open tasks in every pillar, every one due by 19 Dec. Your strength here is what is true today: live pages, recalls, news and posts from official accounts.**
 
-Updated 2026-12-07 02:54 UTC · 0 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
+Updated 2026-12-07 07:04 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-No homework for Grok in Apollo Temple right now. Check your HOMEWORK doc for the other pillars.
+## 1. APO-GRK-03 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** 'Daily targets and upper limits for a man' is live in Apollo Temple. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/apollo/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/apollo/research-r7.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `apollo_grok_r5-nutrients-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Apollo Temple/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:**
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+## 2. APO-GRK-04 · Apollo Temple: FDA and USDA food recalls in the last 30 days that touch foods Apollo lists
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** Apollo lists 420 foods; a recall on one should show.
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts
+- https://www.fsis.usda.gov/recalls
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/apollo/foods.js
+
+**Do this:**
+1. From fda.gov/safety/recalls and fsis.usda.gov/recalls: every recall in the last 30 days for a food in Apollo's list (pillars/apollo/foods.js).
+
+**Make:** `apollo_grok_recalls_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Apollo Temple/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 15
+
+**Done when:** 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name

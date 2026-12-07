@@ -2,10 +2,106 @@
 
 # Hermes Post · homework for Grok
 
-**PHASING OUT (Joseph, 2026-11-23: 'Im planning to cancel grok in 1 month its gonna phase out'): there is no new work for you in any pillar. Start nothing that is not listed below. Your one remaining job is the Midas book (MID-GRK-01, MID-GRK-02) until Joseph names who takes it over. Thank you for the work you did here.**
+**UNTIL 20 DEC 2026 (Joseph, 7 Dec 2026: 'Grok is still used til Dec 20'): at least 2 open tasks in every pillar, every one due by 19 Dec. Your strength here is what is true today: live pages, recalls, news and posts from official accounts.**
 
-Updated 2026-12-07 02:54 UTC · 0 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
+Updated 2026-12-07 07:04 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-No homework for Grok in Hermes Post right now. Check your HOMEWORK doc for the other pillars.
+## 1. HER-GRK-04 · Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** Hermes's lure list must include this month's scams.
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://consumer.ftc.gov/consumer-alerts
+- https://www.ic3.gov/PSA
+- https://oag.ca.gov/consumers
+
+**Do this:**
+1. From each agency's alerts page: every scam warning in the last 30 days, with the lure's own words where published.
+
+**Make:** `hermes_grok_scams-30d_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 15
+
+**Done when:** 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 2. HER-GRK-05 · Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** A wrong phone number on a fraud page is the worst error Hermes can make.
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hermes/billers.js
+
+**Do this:**
+1. Take 15 numbers from pillars/hermes/billers.js at random. Open each company's own contact page today: same, changed (with the new number) or gone.
+
+**Make:** `hermes_grok_biller-numbers_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 15
+
+**Done when:** 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name

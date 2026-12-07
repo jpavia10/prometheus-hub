@@ -8,43 +8,34 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Grok in Continuity · Sovereign Vault right now.
+- CON-GRK-05 · Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages · due 2026-12-18
+    make: continuity_grok_r6-probate-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- CON-GRK-06 · Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies · due 2026-12-18
+    make: continuity_grok_legacy-changes_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-07 02:54 UTC · 1 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 4 open in this pillar.
 
 
 - CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages · due 2026-12-13
     make: continuity_gemini_brokers-banks_{YYYYMMDD-HHMM}.json · how many: 4 · done when: 4 rows on the companies' own pages.
+- CON-GEM-14 · Continuity: California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access · due 2026-12-14
+    make: continuity_gemini_rufadaa_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
+- CON-GEM-15 · Continuity: finding lost life insurance, pensions and unclaimed property (NAIC locator, the State Controller, PBGC) · due 2026-12-14
+    make: continuity_gemini_lost-money_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it.
+- CON-GEM-16 · Continuity: emergency access in password managers: Bitwarden, 1Password, Google Password Manager and Samsung Pass · due 2026-12-14
+    make: continuity_gemini_password-emergency_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows, each from the page that publishes it.
 
 ## Muse
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Muse in Continuity · Sovereign Vault right now.
-
-## ChatGPT
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for ChatGPT in Continuity · Sovereign Vault right now.
-
-## Argon
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Argon in Continuity · Sovereign Vault right now.
-
-## Hydrogen
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Hydrogen in Continuity · Sovereign Vault right now.
+- CON-MUS-04 · Continuity: Audit 'Beneficiary designations, account by account' against today's pages · due 2026-12-14
+    make: continuity_muse_r7-benef-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14) · due 2026-12-18 · waits for its input file
+    make: continuity_muse_rufadaa-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

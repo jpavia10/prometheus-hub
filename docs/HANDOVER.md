@@ -52,7 +52,7 @@ You are taking over as lead engineer and designer for Joseph's Prometheus (this 
   starts the Pages build; confirm the `proofs-live` run for that commit succeeds before saying "live". Never force-push. No pull requests
   unless asked. Never print or commit tokens or API keys.
 - Known open item: in the test browser the animated page change from the hub into a pillar is sometimes dropped (cause not found).
-- After every change: a 2-3 line entry in `SHARED_LOG.md`, and keep `STATUS.md` honest (proved, built-not-reviewed, or not done).
+- After every change: a 2-3 line entry in `collaborators/SHARED_LOG.md`, and keep `STATUS.md` honest (proved, built-not-reviewed, or not done).
 
 ## Homework workflow (owner, 2026-11-16)
-After every intake, catch-up or processing round: new homework for every active AI across the hub, every pillar and Titan, Gemini the main worker (floors: none for Gemini since 2026-12-07, only work a pillar will use and someone can check; Muse 3, Gemini API 1; Grok and ChatGPT 0). Check it on the Forge (`pillars/forge/`): every AI above its floor, no pillar row empty. Details in CLAUDE.md under Homework.
+After every intake, catch-up or processing round: new homework for every active AI across the hub, every pillar and Titan, Gemini the main worker and pushed hardest; every pillar holds at least Gemini 3, Muse 2 and Grok 2 open tasks (Grok until 20 Dec), checked by `tools/kit/render.py --check` in CI (owner, 2026-12-07). Check it on the Forge (`pillars/forge/`): every AI above its floor, no pillar row empty. Details in CLAUDE.md under Homework.

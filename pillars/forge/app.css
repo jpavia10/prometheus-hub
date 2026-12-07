@@ -78,6 +78,7 @@ table.matrix { border-collapse: collapse; width: 100%; font-size: 12.5px; font-v
 .matrix th:first-child, .matrix td:first-child { text-align: left; position: sticky; left: 0; background: var(--panel, #0b0f1c); }
 .matrix td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--accent) calc(var(--k, 0) * 40%), transparent); white-space: nowrap; }
 .matrix td.nil { color: var(--faint); background: none; }
+.matrix td.low { color: #ffd2d2; background: color-mix(in srgb, #ff4d4d 38%, transparent); font-weight: 600; }
 .matrix tr { cursor: pointer; } .matrix tr:hover td { outline: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
 .matrix tr.zero td { color: var(--bad); } .matrix tr.zero td:first-child::after { content: "  · nothing assigned"; font-size: 10.5px; }
 @media (max-width: 520px) { .lrow { grid-template-columns: 78px minmax(0, 1fr) auto; gap: 8px; } .frow2 { grid-template-columns: 1fr; } }

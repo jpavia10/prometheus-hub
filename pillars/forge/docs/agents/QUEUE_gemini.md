@@ -2,10 +2,151 @@
 
 # Forge · homework for Gemini
 
-**NO FLOOR (Joseph, 7 Dec 2026, State Board t-floor): you are no longer filled up to a number of open tasks. Every task here is work a pillar will use and that someone checks; when there is none, you have none.**
+**LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-07 02:54 UTC · 0 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-07 07:04 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-No homework for Gemini in Forge right now. Check your HOMEWORK doc for the other pillars.
+## 1. FOR-GEM-09 · Forge: the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** Joseph (7 Dec): 'upgrade the forge or assign gemini to do it'. The Forge shows load; it does not show quality.
+
+**What it unlocks:** Forge shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/forge/app.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/tools/forge/build.py
+
+**Do this:**
+1. Read pillars/forge/app.js, stage.js and tools/forge/build.py (it builds docs/agents/forge.json).
+2. Add a Quality section: per AI and per pillar, the last 10 scores as a trend, the share sent back, and the share delivered on time; keep the minimum matrix and every existing section working.
+3. Deliver the changed files (pillars/forge/app.js, app.css, stage.js and tools/forge/build.py if you change it) as a zip, or as a pull request from a branch named gemini/forge-quality. Never push to main.
+
+**Make:** `forge_gemini_forge-quality_{YYYYMMDD-HHMM}.zip`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `a zip of the changed files, or a pull request from branch gemini/forge-quality; plus a one-page note listing each file and what changed`
+
+**Every field, exactly:**
+- `file` (text): each file you changed
+- `what` (text): what you changed in it
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 1
+
+**Done when:** The Forge shows a Quality section for every AI and pillar, every existing section still works, and proof FORGE-1 passes.
+
+**How Claude checks it:**
+- Claude runs the Forge locally at phone width and the proofs (FORGE-1) before merging.
+- Muse reads the Quality numbers against the score sheets for three AIs.
+
+**Not done (sent back) if:**
+- a change that breaks the minimum matrix or any existing section
+- numbers that do not match the score sheets
+- a push to main
+
+## 2. FOR-GEM-10 · Forge: every task sent back in the last three weeks: why, and what its text should have said
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** Sent-back work wastes Joseph's quota twice; better task text prevents it.
+
+**What it unlocks:** Forge shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/collaborators/CONTRIBUTOR_SCORES.md
+
+**Do this:**
+1. From the hub's and Titan's CONTRIBUTOR_SCORES.md and the queues (tasks with 'reopened'): every task sent back since 16 Nov.
+2. Per task: the reason, and the one line the task should have said to prevent it.
+
+**Make:** `forge_gemini_sent-back_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `task` (text): task id
+- `reason` (text): why it was sent back
+- `better_line` (text): the line the task should have had
+- `source` (text): the score row number
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 20
+
+**Done when:** 20 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 3. FOR-GEM-11 · Forge: the Gemini API's free-tier models, rate limits and daily quotas as published today
+
+**Due:** 2026-12-14 · **State:** now
+
+**Why:** Joseph (7 Dec): 'utilize all free api everyday for all models'. Claude needs today's limits to plan the daily run.
+
+**What it unlocks:** Forge shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://ai.google.dev/gemini-api/docs/rate-limits
+
+**Do this:**
+1. From ai.google.dev (pricing and rate-limits pages): every model on the free tier, its requests per minute and per day, tokens per minute, and what the paid tier adds.
+
+**Make:** `forge_gemini_gemini-api-limits_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 15
+
+**Done when:** 15 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name

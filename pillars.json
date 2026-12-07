@@ -6,39 +6,55 @@
    "id": "grok",
    "name": "Grok",
    "also": "Grok Bot",
-   "drive_folder": "Grok"
+   "drive_folder": "Grok",
+   "status": "active",
+   "until": "2026-12-20",
+   "min": 2,
+   "note": "Joseph, 7 Dec 2026: in use until 20 Dec; every task due by 19 Dec"
   },
   {
    "id": "gemini",
    "name": "Gemini",
    "also": "Argon",
-   "drive_folder": "Gemini"
+   "drive_folder": "Gemini",
+   "status": "active",
+   "min": 3,
+   "note": "Joseph, 7 Dec 2026: the main worker, pushed hardest; at least 3 open tasks in every pillar, more wherever there is real work"
   },
   {
    "id": "muse",
    "name": "Muse",
    "also": "Sebastian",
-   "drive_folder": "Sebastian"
+   "drive_folder": "Sebastian",
+   "status": "active",
+   "min": 2,
+   "note": "Joseph, 7 Dec 2026: always available, good analysis; at least 2 open tasks in every pillar"
   },
   {
    "id": "chatgpt",
    "name": "ChatGPT",
    "also": "",
-   "drive_folder": "ChatGPT"
+   "drive_folder": "ChatGPT",
+   "status": "parked",
+   "note": "Joseph, 7 Dec 2026: gets the Codex upgrade on 20 Dec; homework resumes then"
   },
   {
    "id": "argon",
    "name": "Argon",
    "also": "Orchestrator",
    "role": "planner_reviewer",
-   "drive_folder": "Argon"
+   "drive_folder": "Argon",
+   "status": "retired",
+   "note": "Joseph, 7 Dec 2026: retired"
   },
   {
    "id": "hydrogen",
    "name": "Hydrogen",
    "also": "Executor",
    "role": "implementer_verifier",
-   "drive_folder": "Hydrogen"
+   "drive_folder": "Hydrogen",
+   "status": "api",
+   "note": "Gemini API models are Claude's to run (Joseph, 7 Dec 2026: every free model, every day)"
   }
  ],
  "pillars": [
@@ -295,7 +311,9 @@
    "dependencies": [
     "selling",
     "garage"
-   ]
+   ],
+   "homework": false,
+   "homework_note": "retiring into Midas Ledger (State Board t-money-retire)"
   },
   {
    "id": "selling",
@@ -775,7 +793,9 @@
    "dependencies": [
     "mythos"
    ],
-   "dir": "sylade"
+   "dir": "sylade",
+   "homework": false,
+   "homework_note": "presence only (no homework)"
   },
   {
    "id": "aether",

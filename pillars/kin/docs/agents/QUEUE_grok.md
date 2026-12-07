@@ -2,10 +2,90 @@
 
 # Kin · homework for Grok
 
-**PHASING OUT (Joseph, 2026-11-23: 'Im planning to cancel grok in 1 month its gonna phase out'): there is no new work for you in any pillar. Start nothing that is not listed below. Your one remaining job is the Midas book (MID-GRK-01, MID-GRK-02) until Joseph names who takes it over. Thank you for the work you did here.**
+**UNTIL 20 DEC 2026 (Joseph, 7 Dec 2026: 'Grok is still used til Dec 20'): at least 2 open tasks in every pillar, every one due by 19 Dec. Your strength here is what is true today: live pages, recalls, news and posts from official accounts.**
 
-Updated 2026-12-07 02:54 UTC · 0 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
+Updated 2026-12-07 07:04 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-No homework for Grok in Kin right now. Check your HOMEWORK doc for the other pillars.
+## 1. KIN-GRK-03 · Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** Joseph is about to send six requests; each must match today's rules.
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/REQUESTS.md
+
+**Do this:**
+1. For Barnardo's Making Connections, the Mt. Elliott Cemetery Association, MDHHS Vital Records, the Malta Public Registry, the USCIS Genealogy Program, the VA FOIA office, NARA Chicago and the Archives of Michigan: the form, fee and address today, against pillars/kin/docs/REQUESTS.md.
+
+**Make:** `kin_grok_archives_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 8
+
+**Done when:** 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 2. KIN-GRK-04 · Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65)
+
+**Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
+
+**Why:** Nothing Gemini delivers is built on until a second reader has checked it.
+
+**What it unlocks:** Claude builds the panel from the file only after this check.
+
+**Read first:**
+- Gemini's file kin_gemini_graves_*.json in the folder below (KIN-GEM-65), once it is there
+
+**Do this:**
+1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
+2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
+3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
+
+**Make:** `kin_grok_graves-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
+
+**Every field, exactly:**
+- `agree/differ` (agree or differ): differ needs what you found and where
+
+**Done when:** 10 rows read against their pages.
+
+**How Claude checks it:**
+- Claude re-reads three of your 'differ' rows against the page.
+
+**Not done (sent back) if:**
+- a verdict without the page it came from
+- a row Gemini missed that has no URL and quote of its own

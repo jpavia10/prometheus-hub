@@ -2,7 +2,8 @@
 """Prometheus homework renderer (Claude, 2026-11-05; owner: "I can ask do you have homework and it checks each folder for each pillar").
 
 Every pillar keeps its homework in docs/agents/queues.json (in its own repo, or under pillars/{id}/ here until it has one). This script:
-  1. writes each pillar's docs/agents/QUEUE_{ai}.md (one page per AI, every AI, even when it has nothing there: predictable),
+  1. writes each pillar's docs/agents/QUEUE_{ai}.md for every active AI (pillars.json ais[].status; an inactive AI's empty page is removed),
+     and fails --check when an active AI has fewer open tasks in a pillar than its minimum (ais[].min; Joseph, 7 Dec 2026),
   2. writes HOMEWORK.md here (the board: every pillar x every AI) and data/board.json (the desk reads it),
   3. writes docs/agents/drive/HOMEWORK_{ai}.txt (the text of each AI's Drive doc 'HOMEWORK — {Name} (every pillar)') and
      docs/agents/drive/{pillar}/README.txt (the text of 'Prometheus Hub/Pillars/{Pillar}/README — {Pillar}': what it is + each AI's list).
@@ -116,11 +117,12 @@ def task_md(i, t, p, folder, common=False):
 
 # Owner, 2026-11-18: finished work shows on the Forge by itself, from one Drive file every AI edits in place (docs/agents/COMPLETIONS.md).
 PROBATION_ONE = {"grok"}   # owner 2026-11-19: one task per session, only when Joseph asks (Titan roles.json pace "one")
-NOTE = {"gemini": "NO FLOOR (Joseph, 7 Dec 2026, State Board t-floor): you are no longer filled up to a number of open tasks. "
-                  "Every task here is work a pillar will use and that someone checks; when there is none, you have none."}   # shown at the top of the AI's pages
-LEAVING = {"grok": "PHASING OUT (Joseph, 2026-11-23: 'Im planning to cancel grok in 1 month its gonna phase out'): there is no new work for you in any pillar. "
-                   "Start nothing that is not listed below. Your one remaining job is the Midas book (MID-GRK-01, MID-GRK-02) until Joseph names who takes it over. "
-                   "Thank you for the work you did here."}   # an AI on its way out is told so before anything else
+NOTE = {"gemini": "LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, "
+                  "and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.",
+        "muse": "Joseph, 7 Dec 2026: at least 2 open tasks in every pillar. Most are second reads and audits of sourced data the app already shows: "
+                "open every page you cite, today.",
+        "grok": "UNTIL 20 DEC 2026 (Joseph, 7 Dec 2026: 'Grok is still used til Dec 20'): at least 2 open tasks in every pillar, every one due by 19 Dec. "
+                "Your strength here is what is true today: live pages, recalls, news and posts from official accounts."}   # shown at the top of the AI's pages
 LEDGER_RULE = ("WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json "
                "(Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "
                "\"done\" list, {\"key\": \"<task id>\", \"by\": \"<your name>\", \"what\": \"<file name> in <folder>\", \"ts\": \"<now, UTC, ISO 8601>\"}, set \"updated\", save. "
@@ -130,7 +132,7 @@ LEDGER_RULE = ("WHEN A TASK IS DONE (this is what makes the Forge show it as don
 def queue_page(p, ai, tasks, stamp):
     folder = DRIVE_ROOT.format(name=p["name"]) + "incoming (AI drop files)/"
     start = GH.format(repo="jpavia10/prometheus-hub", path="AI_START_HERE.md")
-    L = [GEN, "", f"# {p['name']} · homework for {ai['name']}", ""] + ([f"**{LEAVING[ai['id']]}**", ""] if ai.get("id") in LEAVING else []) + ([f"**{NOTE[ai['id']]}**", ""] if ai.get("id") in NOTE else []) + [
+    L = [GEN, "", f"# {p['name']} · homework for {ai['name']}", ""] + ([f"**{NOTE[ai['id']]}**", ""] if ai.get("id") in NOTE else []) + [
          f"Updated {stamp} · {len(tasks)} open · Rules for every pillar: {start}. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/{ai['drive_folder']}/HOMEWORK — {ai['name']} (every pillar)'.", "", "**" + LEDGER_RULE + "**", ""]
     if not tasks:
         L += [f"No homework for {ai['name']} in {p['name']} right now. Check your HOMEWORK doc for the other pillars.", ""]
@@ -171,6 +173,10 @@ def main(argv):
     root = argv[argv.index("--root") + 1] if "--root" in argv else os.path.dirname(HUB)
     check = "--check" in argv
     reg = load(os.path.join(HUB, "pillars.json"))
+    today = datetime.date.today().isoformat()
+    active = {a["id"] for a in reg["ais"] if a.get("status") == "active" and (not a.get("until") or today < a["until"])}
+    gaps = []           # (pillar, ai, open, minimum): an active AI below its minimum in a pillar that takes homework
+    gone = []           # generated pages of AIs that are not active (deleted when writing; out of date in --check)
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC") if not check else None
     out = {}            # path -> text
     board = {"updated": None, "pillars": []}
@@ -191,6 +197,8 @@ def main(argv):
         d = pillar_dir(p, root)
         qf = d and os.path.join(d, "docs", "agents", "queues.json")
         if not qf or not os.path.exists(qf):
+            if p.get("home") and p.get("homework", True):    # a pillar in this repo with no homework file at all
+                gaps += [(p["name"], a["name"], 0, a.get("min", 0)) for a in reg["ais"] if a["id"] in active and a.get("min")]
             board["pillars"].append(row); continue
         q = load(qf)
         for a in reg["ais"] + [{"id": "claude", "name": "Claude", "drive_folder": "Claude"}]:
@@ -201,7 +209,13 @@ def main(argv):
                                   "id": t["id"], "title": t["title"], "state": t.get("state"), "count": t.get("count")})
             if a["id"] == "claude":
                 continue
-            out[os.path.join(d, "docs", "agents", f"QUEUE_{a['id']}.md")] = queue_page(p, a, tasks, stamp or "{stamp}")
+            page = os.path.join(d, "docs", "agents", f"QUEUE_{a['id']}.md")
+            if a["id"] not in active and not tasks:
+                if os.path.exists(page): gone.append(page)
+                continue
+            if a["id"] in active and p.get("homework", True) and len(tasks) < a.get("min", 0):
+                gaps.append((p["name"], a["name"], len(tasks), a["min"]))
+            out[page] = queue_page(p, a, tasks, stamp or "{stamp}")
             drive_parts.setdefault(p["id"], (p, []))[1].append(drive_queue(p, a, tasks, stamp or "{stamp}"))
             for t in tasks:
                 per_ai[a["id"]].append((p, t, None))
@@ -229,9 +243,8 @@ def main(argv):
         n = len(work) + sum(c[0] + c[1] for _, _, c in titan)
         L = [f"HOMEWORK — {a['name']} (every pillar)", "", f"Updated {stamp or '{stamp}'}. {n} to do across {len({x[0]['id'] for x in items if not (x[1] and awaiting(x[1]))})} pillars"
              + (f"; {len(waits)} more delivered and waiting for their check (listed at the end: do not redo them)." if waits else "."), "",
-             (LEAVING[a.get("id")] + " Rules for every pillar:" if a.get("id") in LEAVING else
-              ("PROBATION (Joseph, 2026-11-19: 'grok is on probation because it used 84.6 of my quota without being prompted and likely no results'): "
-               "do ONE task per session and only when Joseph asks; save its one file, say what you saved, then STOP. Never start work on your own or keep going. Rules for every pillar:")
+             (("Work only when Joseph opens a session and asks (Joseph, 2026-11-19: you used 84.6 % of his quota without being prompted). "
+               "When he asks, work this list top to bottom, one file per task, and say what you saved. Never start work on your own. Rules for every pillar:")
               if a.get("id") in PROBATION_ONE else
               "When Joseph asks 'do you have homework?', this page is the answer. Read it top to bottom and start on number 1 without asking. "
               "When one is done, start the next. Rules for every pillar:") + " https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md "
@@ -255,7 +268,7 @@ def main(argv):
         out[os.path.join(HUB, "docs", "agents", "drive", f"HOMEWORK_{a['id']}.txt")] = "\n".join(L).rstrip() + "\n"
 
     # the board
-    ais = reg["ais"] + [{"id": "claude", "name": "Claude"}]
+    ais = [a for a in reg["ais"] if a["id"] in active] + [{"id": "claude", "name": "Claude"}]
     B = [GEN, "", "# Homework board: every pillar, every AI", "", f"Updated {stamp or '{stamp}'}. Open tasks (now + next). Titan counts its homework sheets + projects.", "",
          "| Pillar | State | " + " | ".join(a["name"] for a in ais) + " |", "|---|---|" + "---|" * len(ais)]
     for r in board["pillars"]:
@@ -268,7 +281,16 @@ def main(argv):
     deadlines.sort(key=lambda d: (d["due"] or "9", d["pillar"], d["id"]))
     out[os.path.join(HUB, "data", "deadlines.json")] = json.dumps({"updated": stamp, "tasks": deadlines}, indent=1, ensure_ascii=False) + "\n"
 
+    for a in reg["ais"]:    # each inactive AI's Drive page text goes too when it has nothing left anywhere
+        f = os.path.join(HUB, "docs", "agents", "drive", f"HOMEWORK_{a['id']}.txt")
+        if a["id"] not in active and a.get("status") != "parked" and not per_ai[a["id"]]:
+            out.pop(f, None)
+            if os.path.exists(f): gone.append(f)
+
     stale = []
+    for path in gone:
+        if check: stale.append(path + " (should be removed: its AI is " + "not active)"); continue
+        os.remove(path)
     for path, text in out.items():
         if check:
             try:
@@ -282,10 +304,11 @@ def main(argv):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)
+    for g in gaps: print(f"below minimum: {g[0]}: {g[1]} has {g[2]} open, minimum {g[3]} (pillars.json ais[].min)")
     if check:
         for s in stale: print("out of date:", s)
-        return 1 if stale else 0
-    print(f"wrote {len(out)} files")
+        return 1 if (stale or gaps) else 0
+    print(f"wrote {len(out)} files" + (f", removed {len(gone)}" if gone else "") + (f"; {len(gaps)} pillar slots below their minimum" if gaps else ""))
     return 0
 
 

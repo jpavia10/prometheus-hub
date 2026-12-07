@@ -8,42 +8,32 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Grok in Hermes Post right now.
+- HER-GRK-04 · Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff · due 2026-12-18
+    make: hermes_grok_scams-30d_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- HER-GRK-05 · Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows · due 2026-12-18
+    make: hermes_grok_biller-numbers_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
 
 
-No homework for Gemini in Hermes Post right now.
+- HER-GEM-16 · Hermes Post: reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection · due 2026-12-14
+    make: hermes_gemini_carrier-spam_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
+- HER-GEM-17 · Hermes Post: 30 package and delivery scam texts and each company's own 'how we contact you' statement (USPS, UPS, FedEx, Amazon) · due 2026-12-14
+    make: hermes_gemini_delivery-scams_{YYYYMMDD-HHMM}.json · how many: 30 · done when: 30 rows, each from the page that publishes it.
+- HER-GEM-18 · Hermes Post: California utilities' grace periods and late-fee rules (CPUC, SCE, SoCalGas) · due 2026-12-14
+    make: hermes_gemini_late-fees_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
 
 ## Muse
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Muse in Hermes Post right now.
-
-## ChatGPT
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for ChatGPT in Hermes Post right now.
-
-## Argon
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Argon in Hermes Post right now.
-
-## Hydrogen
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Hydrogen in Hermes Post right now.
+- HER-MUS-03 · Hermes Post: Audit 'Where to report each kind of lure' against today's pages · due 2026-12-14
+    make: hermes_muse_r6-report-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16) · due 2026-12-18 · waits for its input file
+    make: hermes_muse_carrier-spam-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

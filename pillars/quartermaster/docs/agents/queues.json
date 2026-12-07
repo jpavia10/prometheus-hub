@@ -1,0 +1,453 @@
+{
+ "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py turns it into docs/agents/QUEUE_{ai}.md and the Drive docs).",
+ "updated": "2026-12-07",
+ "pillar": "quartermaster",
+ "agents": [
+  {
+   "id": "gemini",
+   "name": "Gemini",
+   "tasks": [
+    {
+     "state": "now",
+     "added": "2026-12-07",
+     "id": "QMR-GEM-01",
+     "title": "Quartermaster: how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance",
+     "due": "2026-12-14",
+     "why": "Par levels need shelf lives.",
+     "unlocks": "Quartermaster shows it as a sourced panel once Claude and a second reader have checked it.",
+     "inputs": [
+      "https://www.ready.gov/food"
+     ],
+     "steps": [
+      "From USDA FoodKeeper, ready.gov and extension services: 30 staples, shelf life sealed and opened, storage rule."
+     ],
+     "deliver": {
+      "file": "quartermaster_gemini_staples_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Quartermaster · Supply & Valley Runs/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 30,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "30 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-07",
+     "id": "QMR-GEM-02",
+     "title": "Quartermaster: the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs",
+     "due": "2026-12-14",
+     "why": "Quartermaster weighs a trip to the valley against delivery fees.",
+     "unlocks": "Quartermaster shows it as a sourced panel once Claude and a second reader have checked it.",
+     "inputs": [
+      "https://www.irs.gov/tax-professionals/standard-mileage-rates"
+     ],
+     "steps": [
+      "From irs.gov (2027 standard mileage rates) and AAA's Your Driving Costs 2026: the rates, with the parts of the per-mile cost."
+     ],
+     "deliver": {
+      "file": "quartermaster_gemini_run-cost_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Quartermaster · Supply & Valley Runs/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-07",
+     "id": "QMR-GEM-03",
+     "title": "Quartermaster: free USPS shipping supplies and the Priority Mail box sizes and weights",
+     "due": "2026-12-14",
+     "why": "Shipping from the mountain starts with the right box.",
+     "unlocks": "Quartermaster shows it as a sourced panel once Claude and a second reader have checked it.",
+     "inputs": [
+      "https://store.usps.com/store/results/free-shipping-supplies/_/N-alnx4j"
+     ],
+     "steps": [
+      "From usps.com and store.usps.com: every free Priority and Flat Rate box, its inside size and limits."
+     ],
+     "deliver": {
+      "file": "quartermaster_gemini_ship-supplies_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Quartermaster · Supply & Valley Runs/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "15 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "muse",
+   "name": "Muse",
+   "tasks": [
+    {
+     "state": "next",
+     "added": "2026-12-07",
+     "id": "QMR-MUS-01",
+     "title": "Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01)",
+     "due": "2026-12-18",
+     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
+     "unlocks": "Claude builds the panel from the file only after this check.",
+     "inputs": [
+      "Gemini's file quartermaster_gemini_staples_*.json in the folder below (QMR-GEM-01), once it is there"
+     ],
+     "steps": [
+      "Open Gemini's file. Pick 10 rows at random (every row if fewer).",
+      "For each, open its source URL and compare every field with the page: agree, or what the page says instead.",
+      "Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote."
+     ],
+     "deliver": {
+      "file": "quartermaster_muse_staples-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Quartermaster · Supply & Valley Runs/incoming (AI drop files)/",
+      "shape": "markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed"
+     },
+     "fields": [
+      {
+       "name": "agree/differ",
+       "type": "agree or differ",
+       "rule": "differ needs what you found and where"
+      }
+     ],
+     "done_when": "10 rows read against their pages.",
+     "checks": [
+      "Claude re-reads three of your 'differ' rows against the page."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row Gemini missed that has no URL and quote of its own"
+     ]
+    },
+    {
+     "state": "next",
+     "added": "2026-12-07",
+     "id": "QMR-MUS-02",
+     "title": "Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02)",
+     "due": "2026-12-18",
+     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
+     "unlocks": "Claude builds the panel from the file only after this check.",
+     "inputs": [
+      "Gemini's file quartermaster_gemini_run-cost_*.json in the folder below (QMR-GEM-02), once it is there"
+     ],
+     "steps": [
+      "Open Gemini's file. Pick 10 rows at random (every row if fewer).",
+      "For each, open its source URL and compare every field with the page: agree, or what the page says instead.",
+      "Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote."
+     ],
+     "deliver": {
+      "file": "quartermaster_muse_run-cost-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Quartermaster · Supply & Valley Runs/incoming (AI drop files)/",
+      "shape": "markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed"
+     },
+     "fields": [
+      {
+       "name": "agree/differ",
+       "type": "agree or differ",
+       "rule": "differ needs what you found and where"
+      }
+     ],
+     "done_when": "10 rows read against their pages.",
+     "checks": [
+      "Claude re-reads three of your 'differ' rows against the page."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row Gemini missed that has no URL and quote of its own"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grok",
+   "name": "Grok",
+   "tasks": [
+    {
+     "state": "now",
+     "added": "2026-12-07",
+     "id": "QMR-GRK-01",
+     "title": "Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums",
+     "due": "2026-12-18",
+     "why": "Delivery against a valley run is Quartermaster's whole question.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://www.instacart.com/",
+      "https://www.walmart.com/plus"
+     ],
+     "steps": [
+      "Check Amazon Fresh, Walmart+, Instacart (Costco, Smart & Final, Vons), Target and Costco's own delivery for ZIP 93225: delivers or not, fee, minimum, days."
+     ],
+     "deliver": {
+      "file": "quartermaster_grok_delivery-93225_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Quartermaster · Supply & Valley Runs/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 8,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-07",
+     "id": "QMR-GRK-02",
+     "title": "Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi",
+     "due": "2026-12-18",
+     "why": "Fuel is the biggest part of a valley run.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://gasprices.aaa.com/?state=CA"
+     ],
+     "steps": [
+      "From AAA or GasBuddy's station pages: the lowest and typical regular price today in each town, with the station."
+     ],
+     "deliver": {
+      "file": "quartermaster_grok_gas-prices_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Quartermaster · Supply & Valley Runs/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 10,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    }
+   ]
+  }
+ ]
+}

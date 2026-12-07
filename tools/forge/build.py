@@ -33,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 RAW_TITAN = "https://raw.githubusercontent.com/jpavia10/titan-reliquary/main/"
 RAW_MIDAS = "https://raw.githubusercontent.com/jpavia10/midas-ledger/main/"
 AIS = ["Gemini", "Grok", "Muse", "ChatGPT", "Gemini API", "Argon", "Hydrogen", "Claude"]
-FLOOR = {"Gemini": 0, "Grok": 0, "Muse": 3, "ChatGPT": 0, "Gemini API": 1, "Argon": 1, "Hydrogen": 1}   # owner, 2026-11-16; Gemini 50 from 2026-11-21 ("Load the slave up") to 2026-12-07, then no floor (State Board t-floor: only work a pillar will use and someone can check); 2026-11-23 "Rely on gemini mostly ... Muse can do a modest amount ... Im planning to cancel grok in 1 month": Grok 0 (no new work, only the Midas book until it goes), Muse 3, ChatGPT 0 (parked)
+FLOOR = {"Gemini": 0, "Grok": 0, "Muse": 0, "ChatGPT": 0, "Gemini API": 1, "Argon": 0, "Hydrogen": 1}   # since 2026-12-07 the active AIs' floors are pillars.json ais[].min x the pillars that take homework (main() fills them); owner, 2026-11-16; Gemini 50 from 2026-11-21 to 2026-12-07; 2026-11-23 "Rely on gemini mostly ... Muse can do a modest amount ... Im planning to cancel grok in 1 month": Grok 0 (no new work, only the Midas book until it goes), Muse 3, ChatGPT 0 (parked)
 OPEN = {"now"}; LATER = {"next", "later", "always"}; CLOSED = {"done"}; GONE = {"withdrawn", "parked", "dropped", "cancelled"}
 KIND = {"cite": "Cite catalogue facts", "catno": "Settle catalogue numbers", "verify": "Verify facts others wrote", "read-mint": "Read mint marks from photos",
         "story-check": "Fact-check stories", "plain-story": "Rewrite stories in plain English", "research": "Research open questions", "value": "Price coins with a dated source",
@@ -241,6 +241,10 @@ def main(argv):
     roles = read(titan, "docs/agents/roles.json") or {}
     prob = {ai_name(k): bool(v.get("probation")) for k, v in (roles.get("agents") or {}).items() if ai_name(k)}
     week = (dt.date.fromisoformat(today) + dt.timedelta(days=7)).isoformat(); ago7 = (dt.date.fromisoformat(today) - dt.timedelta(days=7)).isoformat()
+    today_d = today
+    mins = {ai_name(a["id"]): a.get("min", 0) for a in reg.get("ais", []) if a.get("status") == "active" and a.get("min") and (not a.get("until") or today_d < a["until"])}
+    hw = [(p.get("name") or p["id"]).split(" · ")[0] for p in lst if (p.get("id") == "hub" or (p.get("home") and p.get("state") != "paused")) and p.get("homework", True)]
+    for a, m in mins.items(): FLOOR[a] = m * len(hw)    # Joseph, 7 Dec 2026: "a lot of homework for all agents for all pillars"
     per = {}
     for a in AIS:
         mine = [t for t in tasks if t["ai"] == a]
@@ -266,7 +270,7 @@ def main(argv):
                         "ledger": {"entries": len(led), "synced": synced}, "titan_scores": len(ts), "hub_scores": len(hs), "pending_scores": len(pending)},
             "totals": {"todo": sum(t["status"] == "todo" for t in tasks), "late": sum(t["late"] for t in tasks), "due7": sum(p["due7"] for p in per.values()),
                        "delivered": sum(t["status"] == "delivered" for t in tasks), "queued": sum(t["status"] == "queued" for t in tasks), "withdrawn": sum(t["status"] == "withdrawn" for t in tasks)},
-            "per": per, "places": places, "tasks": tasks, "scores": ts, "hub_scores": hs, "pending_scores": pending, "warnings": sorted(set(WARN))}
+            "per": per, "places": places, "minimum": mins, "homework_places": hw, "tasks": tasks, "scores": ts, "hub_scores": hs, "pending_scores": pending, "warnings": sorted(set(WARN))}
     old = None
     try: old = json.load(open(out_path))
     except Exception: pass

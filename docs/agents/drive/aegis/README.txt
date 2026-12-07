@@ -8,46 +8,38 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Grok in Aegis · Insurance & Cover right now.
+- AEG-GRK-01 · Aegis: What changed in 'The California FAIR Plan' against today's pages · due 2026-12-18
+    make: aegis_grok_r9-fair-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- AEG-GRK-02 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy · due 2026-12-18
+    make: aegis_grok_cdi-news_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-07 02:54 UTC · 2 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 5 open in this pillar.
 
 
 - AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them · due 2026-12-13
     make: aegis_gemini_wildfire-discounts_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows from the Department of Insurance.
 - AEG-GEM-08 · Aegis: motorcycle insurance in California (the MT-07) · due 2026-12-13
     make: aegis_gemini_motorcycle_{YYYYMMDD-HHMM}.json · how many: 6 · done when: 6 rows from the DMV and CDI.
+- AEG-GEM-09 · Aegis: Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums · due 2026-12-14
+    make: aegis_gemini_covered-ca_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from the page that publishes it.
+- AEG-GEM-10 · Aegis: umbrella insurance in California: what it covers and the usual underlying limits (CDI, III) · due 2026-12-14
+    make: aegis_gemini_umbrella_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it.
+- AEG-GEM-11 · Aegis: life insurance in California: term vs whole, the free-look period and the CDI's consumer guide · due 2026-12-14
+    make: aegis_gemini_life_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it.
 
 ## Muse
 
-Updated 2026-12-07 02:54 UTC · 1 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
 
 
+- AEG-MUS-02 · Aegis: Audit 'Earthquake insurance (CEA)' against today's pages · due 2026-12-14
+    make: aegis_muse_r9-quake-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts · due 2026-12-12 · waits for its input file
     make: aegis_muse_ca-homeowners-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 12 rows read against their pages.
-
-## ChatGPT
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for ChatGPT in Aegis · Insurance & Cover right now.
-
-## Argon
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Argon in Aegis · Insurance & Cover right now.
-
-## Hydrogen
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Hydrogen in Aegis · Insurance & Cover right now.
+- AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09) · due 2026-12-18 · waits for its input file
+    make: aegis_muse_covered-ca-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

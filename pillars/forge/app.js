@@ -65,7 +65,7 @@
     <section class="grid">
       <div class="glass span-12"><h2>Workload</h2><p class="sub f-fresh" id="f-src"></p><div id="f-warn"></div><div id="f-load"></div></div>
       <div class="glass span-12"><h2>Tasks</h2><div id="f-filters"></div><div id="f-tasks"></div></div>
-      <div class="glass span-12"><h2>Pillars</h2><p class="sub">To-do per place and AI, and what is delivered but not checked. A row with nothing to do is a pillar nobody is working on.</p><div id="f-matrix"></div></div>
+      <div class="glass span-12"><h2>Pillars</h2><p class="sub">To-do per place and AI, and what is delivered but not checked. A red cell is an AI below its minimum in that pillar (Gemini 3, Muse 2, Grok 2).</p><div id="f-matrix"></div></div>
       <div class="glass span-12"><h2>Scores</h2><p class="sub" id="f-sstate"></p><div id="f-scores"></div></div>
       <div class="glass span-12"><h2>Hand out work</h2>
         <form class="form" id="f-form"><label class="f">To<select name="ai">${AIS.filter((a) => a !== "Gemini API").map((a) => `<option value="${a}">${a}${ROLE_TAG[a] ? " (" + ROLE_TAG[a] + ")" : ""}</option>`).join("")}</select></label>
@@ -173,11 +173,14 @@
     const cols = AIS.filter((a) => allTasks().some((t) => t.ai === a && isTodo(t)));
     const cell = (w, a) => allTasks().filter((t) => isTodo(t) && t.where === w && (!a || t.ai === a)).length;
     const dl = (w) => allTasks().filter((t) => t.status === "delivered" && t.where === w).length;
-    const places = snap ? Object.keys(snap.places).sort((a, b) => cell(b) - cell(a) || a.localeCompare(b)) : [];
+    const mins = (snap && snap.minimum) || {}, hw = new Set((snap && snap.homework_places) || []);
+    for (const a of Object.keys(mins)) if (!cols.includes(a)) cols.push(a);
+    const low = (w, a) => hw.has(w) && mins[a] && cell(w, a) < mins[a];   /* Joseph, 7 Dec 2026: every active AI has homework in every pillar */
+    const places = snap ? [...new Set([...Object.keys(snap.places), ...hw])].sort((a, b) => cols.filter((c) => low(b, c)).length - cols.filter((c) => low(a, c)).length || cell(b) - cell(a) || a.localeCompare(b)) : [];
     const head = h("tr", null, h("th", null, "Place"), ...cols.map((c) => h("th", null, c)), h("th", null, "To do"), h("th", null, "Delivered"));
     const body = places.map((w) => { const tot = cell(w), d = dl(w); const pick = () => { F.where = w; F.ai = "all"; F.state = "todo"; paintAll(); toTasks(); };
       return h("tr" + (tot ? "" : ".zero"), { tabindex: "0", role: "button", "aria-label": "Show the tasks for " + w, onclick: pick, onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } } },
-      h("td", null, w), ...cols.map((c) => { const n = cell(w, c); return h("td" + (n ? "" : ".nil"), { style: n ? `--k:${Math.min(1, n / 12)}` : "" }, n ? String(n) : "·"); }), h("td", null, h("b", null, String(tot))), h("td" + (d ? ".dl" : ".nil"), null, d ? String(d) : "·")); });
+      h("td", null, w), ...cols.map((c) => { const n = cell(w, c), lo = low(w, c); return h("td" + (lo ? ".low" : n ? "" : ".nil"), { style: n ? `--k:${Math.min(1, n / 12)}` : "", title: lo ? `below the minimum of ${mins[c]}` : null }, n ? String(n) : lo ? "0" : "·"); }), h("td", null, h("b", null, String(tot))), h("td" + (d ? ".dl" : ".nil"), null, d ? String(d) : "·")); });
     $("#f-matrix").replaceChildren(h("div.mwrap", null, h("table.matrix", null, h("thead", null, head), h("tbody", null, ...body))));
   }
   function paintScores() {

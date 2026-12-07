@@ -8,42 +8,32 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Grok in Apollo Temple right now.
+- APO-GRK-03 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages · due 2026-12-18
+    make: apollo_grok_r5-nutrients-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- APO-GRK-04 · Apollo Temple: FDA and USDA food recalls in the last 30 days that touch foods Apollo lists · due 2026-12-18
+    make: apollo_grok_recalls_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
 
 
-No homework for Gemini in Apollo Temple right now.
+- APO-GEM-17 · Apollo Temple: fridge and freezer times for 30 common foods (USDA FoodKeeper) · due 2026-12-14
+    make: apollo_gemini_foodkeeper_{YYYYMMDD-HHMM}.json · how many: 30 · done when: 30 rows, each from the page that publishes it.
+- APO-GEM-18 · Apollo Temple: caffeine, alcohol, added sugar and sodium: the official daily limits and the amount in 30 common drinks and foods · due 2026-12-14
+    make: apollo_gemini_limits_{YYYYMMDD-HHMM}.json · how many: 30 · done when: 30 rows, each from the page that publishes it.
+- APO-GEM-19 · Apollo Temple: sleep: the AASM and CDC hours by age and 15 sleep-hygiene rules · due 2026-12-14
+    make: apollo_gemini_sleep_{YYYYMMDD-HHMM}.json · how many: 20 · done when: 20 rows, each from the page that publishes it.
 
 ## Muse
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Muse in Apollo Temple right now.
-
-## ChatGPT
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for ChatGPT in Apollo Temple right now.
-
-## Argon
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Argon in Apollo Temple right now.
-
-## Hydrogen
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Hydrogen in Apollo Temple right now.
+- APO-MUS-04 · Apollo Temple: Audit 'The five richest common foods for each nutrient' against today's pages · due 2026-12-14
+    make: apollo_muse_r6-foods-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- APO-MUS-05 · Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17) · due 2026-12-18 · waits for its input file
+    make: apollo_muse_foodkeeper-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

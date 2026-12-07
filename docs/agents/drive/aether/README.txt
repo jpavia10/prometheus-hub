@@ -8,45 +8,36 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Grok in Aether · Atmospheric & Field Lab right now.
+- AET-GRK-04 · Aether: the 12 sensors Aether reads: live or offline today, and their last reading time · due 2026-12-18
+    make: aether_grok_sensors_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- AET-GRK-05 · Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record · due 2026-12-18
+    make: aether_grok_closures-30d_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-07 02:54 UTC · 2 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 5 open in this pillar.
 
 
 - AET-GEM-22 · Aether: snow at Frazier Park by month (NOAA normals and records) · due 2026-12-13
     make: aether_gemini_snow-normals_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 months from one named station.
+- AET-GEM-23 · Aether: wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record · due 2026-12-14
+    make: aether_gemini_wind_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
+- AET-GEM-24 · Aether: the air-quality stations nearest Frazier Park and their 2025-26 days over AQI 100 (EPA AirData) · due 2026-12-14
+    make: aether_gemini_aqi_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
+- AET-GEM-25 · Aether: earthquakes near Frazier Park: the San Andreas and Garlock faults and USGS shaking hazard for the town · due 2026-12-14
+    make: aether_gemini_quakes_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
 - AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued · due 2027-01-03
     make: aether_gemini_outlook-jan-feb_{YYYYMMDD-HHMM}.json · how many: 4 · done when: Four rows, issued or 'not issued as of'.
 
 ## Muse
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Muse in Aether · Atmospheric & Field Lab right now.
-
-## ChatGPT
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for ChatGPT in Aether · Atmospheric & Field Lab right now.
-
-## Argon
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Argon in Aether · Atmospheric & Field Lab right now.
-
-## Hydrogen
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Hydrogen in Aether · Atmospheric & Field Lab right now.
+- AET-MUS-05 · Aether: Audit 'Snow at the nearest stations, winter by winter' against today's pages · due 2026-12-14
+    make: aether_muse_r7-snow-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- AET-MUS-06 · Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23) · due 2026-12-18 · waits for its input file
+    make: aether_muse_wind-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

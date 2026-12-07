@@ -8,52 +8,44 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Grok in Kin right now.
+- KIN-GRK-03 · Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses · due 2026-12-18
+    make: kin_grok_archives_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- KIN-GRK-04 · Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65) · due 2026-12-18 · waits for its input file
+    make: kin_grok_graves-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
 
 ## Gemini
 
-Updated 2026-12-07 02:54 UTC · 2 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 5 open in this pillar.
 
 
 - KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname · due 2026-12-13
     make: kin_gemini_album-captions-2_{YYYYMMDD-HHMM}.json · how many: 40 · done when: 40 rows, matched or 'not on the blog'.
 - KIN-GEM-62 · Kin: the Matukaitis family in Hartshorne in the 1910 and 1920 censuses · due 2026-12-13
     make: kin_gemini_hartshorne-census_{YYYYMMDD-HHMM}.json · how many: 8 · done when: Up to 8 rows, or a negative search that says where you looked.
+- KIN-GEM-63 · Kin: ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) · due 2026-12-14
+    make: kin_gemini_bonus-packet_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows, each from the page that publishes it.
+- KIN-GEM-64 · Kin: Joseph Pavia's naturalization in Detroit: his petition number from the index (Eastern District of Michigan) and the NARA series · due 2026-12-14
+    make: kin_gemini_pavia-petition_{YYYYMMDD-HHMM}.json · how many: 6 · done when: 6 rows, each from the page that publishes it.
+- KIN-GEM-65 · Kin: Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) · due 2026-12-14
+    make: kin_gemini_graves_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it.
 
 ## Muse
 
-Updated 2026-12-07 02:54 UTC · 4 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 6 open in this pillar.
 
 
 - KIN-MUS-04 · Kin: re-read your audit against the tree itself (C15, C16, C17) · due 2026-12-01
     make: kin_muse_lineage-recheck-c15-c17_{YYYYMMDD-HHMM}.json · how many: 0 · done when: Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.
 - KIN-MUS-05 · Kin: the Brooklyn marriage certificate itself (Kings, 1922, no. 4615) · due 2026-12-01
     make: kin_muse_lineage-brooklyn-certificate_{YYYYMMDD-HHMM}.json · how many: 0 · done when: Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.
+- KIN-MUS-08 · Kin: Audit 'A child's passport: the rules' against today's pages · due 2026-12-14
+    make: kin_muse_r7-passport-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37) · due 2026-12-06 · waits for its input file
     make: kin_muse_lineage-second-read-bivens-dar_{YYYYMMDD-HHMM}.json · how many: 0 · done when: Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.
+- KIN-MUS-09 · Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63) · due 2026-12-18 · waits for its input file
+    make: kin_muse_bonus-packet-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
 - KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56) · due 2026-12-20 · waits for its input file
     make: kin_muse_kin-mus-07_{YYYYMMDD-HHMM}.json · how many: 0 · done when: Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.
-
-## ChatGPT
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for ChatGPT in Kin right now.
-
-## Argon
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Argon in Kin right now.
-
-## Hydrogen
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Hydrogen in Kin right now.

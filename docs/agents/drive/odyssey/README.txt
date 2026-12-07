@@ -8,43 +8,34 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Grok in Odyssey · Trips & Away Mode right now.
+- ODY-GRK-03 · Odyssey: What changed in 'Entering Europe and the UK on a US passport from 2027' against today's pages · due 2026-12-18
+    make: odyssey_grok_r9-europe-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- ODY-GRK-04 · Odyssey: travel advisories and entry changes in the last 30 days for the Philippines, Mexico, the EU and the UK · due 2026-12-18
+    make: odyssey_grok_advisories_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-07 02:54 UTC · 1 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 4 open in this pillar.
 
 
 - ODY-GEM-32 · Odyssey: entering the Philippines on a US passport in 2027 · due 2026-12-13
     make: odyssey_gemini_philippines-entry_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows from official pages.
+- ODY-GEM-33 · Odyssey: entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) · due 2026-12-14
+    make: odyssey_gemini_mexico-entry_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
+- ODY-GEM-34 · Odyssey: the 10 California State Parks nearest Frazier Park: fees, hours and reservations · due 2026-12-14
+    make: odyssey_gemini_state-parks_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it.
+- ODY-GEM-35 · Odyssey: away mode: USPS Hold Mail, package holds and Informed Delivery rules · due 2026-12-14
+    make: odyssey_gemini_away-mail_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it.
 
 ## Muse
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Muse in Odyssey · Trips & Away Mode right now.
-
-## ChatGPT
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for ChatGPT in Odyssey · Trips & Away Mode right now.
-
-## Argon
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Argon in Odyssey · Trips & Away Mode right now.
-
-## Hydrogen
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Hydrogen in Odyssey · Trips & Away Mode right now.
+- ODY-MUS-04 · Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages · due 2026-12-14
+    make: odyssey_muse_r7-parks27-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- ODY-MUS-05 · Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33) · due 2026-12-18 · waits for its input file
+    make: odyssey_muse_mexico-entry-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

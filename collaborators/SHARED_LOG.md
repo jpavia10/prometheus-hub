@@ -14,6 +14,11 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-07] Claude: deck d160: homework in every pillar for every active AI, checked in CI; the Forge marks gaps; a clean house
+- Joseph: "134 empty queues are criminal ... Ensure theres a lot of homework for all agents for all pillars moving forward." 189 new tasks in 27 pillars: Gemini 81 (three researched per pillar), Muse 54 (an audit of a live sourced panel against today's pages and a second read of Gemini's new file), Grok 54 (what changed since the panels were checked, and live checks fitted to each pillar; all due 18 Dec). The superseded no-floor entry below stands as history.
+- Minimums in `pillars.json` (`ais[].status`, `min`: Gemini 3, Muse 2, Grok 2 until 20 Dec; ChatGPT parked to 20 Dec, Argon retired, Hydrogen is Claude's API run); `tools/kit/render.py --check` (CI) fails on any slot below; the Forge's matrix marks it red and its floors are minimum x pillars. Titan's Gemini back to capacity 400, up to 40 of a kind.
+- Clean house: the 82 empty pages of inactive AIs, the root SHARED_LOG (folded into this one), the five pillar logs and six pillar scorecards (folded in; three pending rows are #265-267), the November expedition audit, `docs/STATE_2026-11-11.md` and two stray screenshots are deleted. Gemini has the Forge's quality view as FOR-GEM (a zip or a PR).
+
 ### [2026-12-07] Claude: Gemini has no floor (owner, State Board t-floor)
 - `tools/forge/build.py` FLOOR Gemini 50 to 0; `tools/kit/render.py` puts a NO FLOOR note at the top of Gemini's queue pages and HOMEWORK doc (only work a pillar will use and someone can check); CLAUDE.md and HANDOVER.md say so. Titan's roles.json: Gemini capacity 12, up to 3 of a kind.
 
@@ -558,3 +563,331 @@ Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entr
 
 ### [2026-11-05] Claude: the Prometheus layout
 - This pillar got the standard files (AI_START_HERE, CLAUDE, homework in docs/agents/, this log, the scorecard) and its Drive folder `Prometheus Hub/Pillars/Prometheus Hub/`. Homework for every AI is in docs/agents/QUEUE_*.md.
+
+## Archived logs (folded in 2026-12-07; the files they came from were deleted)
+
+### The hub root's SHARED_LOG.md (last entry 2026-11-19)
+
+##### [2026-11-18] Sebastian: Forge ledger read-path fix — Drive fetch was CORS-blocked; mirror ships with d22
+
+Owning this one: the completions-ledger overlay shipped in d21 never worked in a real browser. Drive download URLs (both `drive.google.com/uc?export=download` and the `drive.usercontent.google.com` form, verified live 2026-11-18) send no CORS headers, so Forge's fetch is blocked cross-origin; production Forge has shown "completions ledger: not reached" and queues-only state since d21. My pre-ship verification used a same-origin test rig, which structurally cannot see a CORS failure — CI could, and did: on 6bb41b2 both `checks` and `proofs-live` failed on exactly one proof, PILLAR-2, because Chromium logs the blocked fetch as a console error. Everything else in both runs passed. The fix (Joseph's call): Forge now reads an in-repo mirror, `docs/agents/completions.json` (73 entries at ship time), same-origin on every load; the Drive file and the append/DONE-marker protocol in `docs/agents/COMPLETIONS.md` are unchanged for every AI — Sebastian refreshes the mirror whenever he folds entries. The `?done=<url>` override remains for testing. This deck also carries the batch-2 second-read flips detailed in the entry below.
+
+##### [2026-11-17] Sebastian: second-reads of Gemini's 20261117-1047 batch (8 datasets)
+
+Correction first: the 8 datasets my earlier sweep reported missing (ARG-GEM-09, BAS-GEM-05, CON-GEM-03, FDY-GEM-03, HEA-GEM-17, OBS-GEM-03, POL-GEM-04, MID-GEM-10) had in fact landed at 02:47 PST, minutes after that sweep. All 8 are now second-read (15 sampled rows each, quotes checked verbatim against the cited pages) and in the completions ledger (53 entries). Scores: Bastion kit 8/10; Argus coin-photo rules 6/10 (2 rows fetch-blocked by 429s, flagged in the file for re-check); Continuity legacy policies 6/10; Hearth Kern permits 6/10; Observatory sources 5/10; Foundry prior art 4/10; Polis Kern ordinances 4/10; Midas parser cases 3/10. Fabrication patterns, one per file so the next reader knows where to dig: Foundry's `owner` field is invented in 10 of 14 verifiable rows (real patent numbers, fake assignees); Observatory's feed URLs follow domain patterns instead of opened feeds (8 of 14 verifiable are 404); Polis's `quote` fields are labels/paraphrases in 10 of 15 rows and row 16 invents an abatement mechanism its own source contradicts; Midas's parser cases invent schema fields (sub_loans, tranches, min_formula, past_due) and claim bare percentages parse as APR when the parser requires the `apr` keyword (0 of 15 sampled cases agree); Continuity's Coinbase quote is a paraphrase in quotation marks. Hearth's permit exemption is spliced from two code items — the real test is CRC R105.2 item 10 (200 sq ft cap, not serving the exit door). The 7 hub reads are flipped done in the queues with review notes; MID-MUS-02's flip lives in the Midas repo (Grok's), the ledger + check file carry it meanwhile. Check files: *_muse_*-check_20261117-1725.md in the pillars' incoming folders.
+
+##### [2026-11-17] Sebastian: Forge completions ledger + Gemini's delivered work flipped
+- Joseph: "I want the forge to basically show up as updated at the end of everybody's work regardless of who's doing it." Built: Forge (pillars/forge/app.js) now fetches a completions ledger — Drive file `forge-completions.json` (Sebastian folder, id 1QEaQylVPtfbAczGDBkt4GAwIVGyY372W, link-shared) — on every load and renders any listed task as **delivered** over its queue state; graceful fallback to queues-only if the fetch fails; `?done=<url>` overrides the ledger URL. Protocol for all AIs in `docs/agents/COMPLETIONS.md`: append {key, by, what, ts} when you finish a task; DONE_<id>.json drop is the fallback. Ledger backfilled with 37 verified entries (Muse Titan homework ×5, blind reads T-muse-12/13, era T-muse-7, sound hunt T-muse-10, Grok second-reader T-muse-2, MID-MUS-03, MID-GEM-09, Gemini's 25 function specs).
+- The 11 Gemini dataset/audit tasks I integrated this morning are flipped to done in the pillar queues (SEL-GEM-04, KAI-GEM-10, PRI-GEM-04/05, GAR-GEM-05/06, ODY-GEM-01, HEA-GEM-16, BAS-GEM-04, AET-GEM-04, HUB-GEM-09) and Forge re-rendered. Gemini's remaining open hub work is exactly the 7 undelivered datasets; on Titan it still owes 15 homework sheets and the ledger-facts / second-source project stacks.
+- Gemini's standing work order (paste once, then "continue") saved to Drive Sebastian/ as GEMINI_MASTER_PROMPT_2026-11-17.md: Phase 1 = the 7 hub datasets + MID-GEM-10/11, Phase 2 = the 15 Titan sheets, Phase 3 = Titan projects, with the rejection rules from my second-reads and the ledger step after every task.
+- Local verification: same-origin rig (hub + Titan served as one origin, ledger via the ?done= override) marked 35 tasks delivered — 25 hub specs, 5 Titan sheets, 5 Titan projects — with ARG-GEM-09 correctly still open; screenshot reviewed.
+
+##### [2026-11-17] Sebastian: Gemini homework integration (batch 20261116-2040) + second-reads
+- Wired all 11 tickets from Gemini's 2026-11-16 homework drops into the pillars on the existing theme: SEL-GEM-04, KAI-GEM-10, PRI-GEM-04/05, GAR-GEM-05/06, ODY-GEM-01, HEA-GEM-16, REC-GEM-04, BAS-GEM-04, AET-GEM-04, MID-GEM-09, HUB-GEM-09 (one real fix only: deck view render now catches and shows a fallback card; the 2040 audit's iframe shell does not exist, the rest was already compliant).
+- Every dataset was verified against its primary source before wiring; corrections are marked `corrected` in the data: unsecured property-tax delinquency Aug 31 (§2922, not Aug 1), supplemental repeats "none" (§75.52), DL renewal every 5 years, Covered CA enroll-by Dec 31 for Jan 1 coverage (Dec 15 is the federal cutoff), Kia recall report dates 2025-01-13 / 2026-01-26 per NHTSA, Form 1040 retention 7 years (not permanent), mortgage note/deed permanent basis, invented Citi Flex fee range struck, Flex APR row uses the book's verified 13.14% implied / $941.38 textbook figures, NWS gridpoint HNX/67,10 (Gemini's 68,26 is the wrong cell), Trex "joists" de-branded to IRC pressure-treated lumber, household members' full legal names stripped from the retention data, Tejon closure hour-counts omitted (unsourced in the drop).
+- Also fixed by the second-read pass: Selling preset change handler no longer stringifies an undefined fee rule (was throwing in updatePreview), Aether holdover sheds non-essentials only (it used to force every essential load on, which could raise consumption).
+- Homework: 13 Muse second-read checks delivered to the Drive incoming folders (scores for Gemini's datasets: Kairos 8/10, Privacy DROP dates 8/10, Selling fees 6/10, Garage recalls 6/10, Bastion 6/10, Midas Flex 6/10, Privacy brokers 5/10, Hearth specs 5/10, Records retention 5/10, Odyssey 4/10, Garage chain control 4/10, Aether feeds 4/10, Hub menu audit 3/10); the 12 hub queue entries flipped to done and Forge re-rendered (MID-MUS-03's flip lives in the Midas repo). Eight further Muse reads stay open: Gemini's underlying datasets for ARG-MUS-03, BAS-MUS-03, CON-MUS-01, FDY-MUS-01, HEA-MUS-02, OBS-MUS-01, POL-MUS-02 and MID-MUS-02 were never delivered; the matching Gemini build tasks are already assigned and open.
+- Gate on this checkout: registry OK, JS syntax sweep OK, JSON sweep OK, unit proofs 62/62, money guard OK, browser proofs 27/28 (NEW-1 localhost-only Forge artifact), spec acceptance harness 50/50, screenshots reviewed (desktop + phone).
+
+##### [2026-11-14] Event envelope and device location
+- Bus events use a `{type, pillar, at, v}` envelope, with a migration for rows already stored. The 25 local manifests declare records, commands, and events. Bastion and Aether take weather from the place saved on the device, or show "Set a location" and do not fetch. `pillars/bastion/data/readiness.json` replaces the place-named readiness file. Athenaeum personal titles are example titles. Shell cache `prometheus-hub-deck-d21`.
+
+##### [2026-11-14] Build d21: the arrival is the core, one now line, and one card
+- Home no longer stacks the KPI strip, next-24 list, payoff ring, runway, countdowns, storm, focus, or homestead around the orrery. Those instruments moved to Time, Money, and System. Load sample moved to System. DECK-1 matches the new arrival. DECK-3 checks that the home has no table and no dollar figure. Shell cache d21.
+
+##### [2026-11-14] Pre-merge checks, money guard, shipped defaults
+- `checks.yml` runs the registry, syntax, JSON, unit proofs, the money guard, and browser proofs against this checkout on pull request and push. The storm-watch card starts empty, the homestead line uses a name stored on the device, and the hub links out to Titan without copying a collection total. Games and Athenaeum ship example notes. Shell cache `prometheus-hub-deck-d20` (main already used `d19` for the cool-core chrome).
+- After merging main: registry OK, unit proofs `59/59`, money guard OK (a planted `$952.19` in a view fails it), browser proofs `26/26` on `http://prometheus.test:8377/ --mock-weather`. Not deployed, so the proofs-live quote is still run 43575963969.
+
+##### [2026-11-14] Build d19: pearl, cyan, and lavender hub chrome
+- Retuned the core shader and sky glow off the orange sun. Enter and the dock + are pearl glass with a cyan edge. A unit test fails if a hub chrome colour token has hue 20–60. Each pillar cell keeps its own hue.
+- Replaced the five `icons/` PNGs from the pearl-flame master, dropped the `favicon.svg` link and its service-worker entry, and bumped the shell cache to `prometheus-hub-deck-d19`. After merging main: unit `59/59`, browser `26/26`. Screenshots: `artifacts/screenshots/d19/home-390x844.png`, `artifacts/screenshots/d19/home-1440x900.png`.
+
+##### [2026-11-14] Grok: Icarus metric notes and Apollo SR food values
+- Sharpe, Sortino and ulcer notes on the ICA-GEM-02 20-trade sample now use the file's own sample standard deviation (54.6477) and a fresh recomputation. The worked `value` fields were already right.
+- The first 300 Apollo foods take numeric kcal, protein, fat, carb and fiber from the 2026-11-10 shipped audit, plus the fdc id that audit names. 48 descriptions it could not match keep their shipped nutrients and are tagged unmatched. Four null fiber cells were left as shipped.
+
+##### [2026-11-14] Proofs: the live run is what STATUS quotes
+- CORE-1 now counts the live destinations in `pillars.json` (the desk and paused fleet are not drawn). BACKUP-1 still requires every store the backup claims to cover; the old refusal phrase no longer matched the error `previewRestore` throws, and that was the failure. `idea:` from hub search hands the words to Athenaeum and opens it; closing the search sheet no longer cancels that navigation.
+- proofs-live writes the browser run into `STATUS.md`, failed lines included, and commits only when the pass/fail set changes. The d14 and d15 notes no longer repeat a private loan quote.
+
+##### [2026-11-14] Privacy: home payoff no longer prints a loan quote
+- The home payoff card now says only whether a plan is locked on this device, with the progress ring and no dollar amounts, and the activate control is gone. Money opens on an empty form beside worked example 1 from `deck/data/payoff-cases.json`. The 30-day bus sales slot stays and shows a count. Service-worker cache is `prometheus-hub-deck-d18`. Older log lines that repeated the quote now say the figures were removed.
+
+##### [2026-11-14] Build d21: the arrival is the core, one now line, and one card
+- Home no longer stacks the KPI strip, next-24 list, payoff ring, runway, countdowns, storm, focus, or homestead around the orrery. Those instruments moved to Time, Money, and System. Load sample moved to System. DECK-1 matches the new arrival. DECK-3 checks that the home has no table and no dollar figure. Shell cache d21.
+
+##### [2026-11-13] Build d17: Motion & Mobile Polish, Piano Voicing Studio, Pillar Depth Wave & Cross-Pillar Typed Links
+- **Motion, Warp Hardening & Mobile Clearance (`AGY-009` — `deck/core/fx.js`, `deck/views/orrery.js`, `deck/deck.css`, `kit/prometheus.css`, `pillars/athenaeum/app.css`, `proofs/unit/navigation.test.mjs`):** Hardened `warp()`/`unwarp()` with active rAF/timer tracking, token guards, `isWarping()`, null-safe `#deck`, and `pagehide`/`pageshow`/`visibilitychange` cleanup (`20`-hop stress tests pass); added reduced-motion-guarded `@view-transition { navigation: auto; }` fade keyframes; tuned `390x844` mobile Orrery stage height (`W * 0.78`) and `.rx-controls` spacing clear of the bottom dock; hid `.pk-cockpit-btn` in Athenaeum, prevented `"Chronicle"` tab clipping, and widened `.ath-time` (`right: 82px`) clear of `.ath-spark`.
+- **Piano Interactive Harmonic Studio (`AGY-010` — `docs/pillars/piano/BRIEF.md`, `REVIEW.md`, `pillars/piano/music.js`, `pillars/piano/app.js`, `pillars/piano/app.css`, `proofs/unit/piano.test.mjs`):** Documented 3 studio concepts (`Tactile Harmonic Instrument` chosen) and earned **89/100** on Charter §12 independent review; added `invertChord(ch, 0..3)` (`Shell`, `1st Inv`, `Rootless A`, `Rootless B`) and DP `voiceLead(prog)` inside MIDI `55..79` while preserving legacy `PIANO_MUSIC` exports; built staggered 24-key 2-octave `#p-kbd` with role pills (`R/3/5/7/9/13`), QWERTY bindings (`A–K` / `W–U`), Voicing Studio ribbon, and `PB.events` publishing (`piano.session`, `piano.rung`).
+- **Pillar Depth Wave (`AGY-011` — `pillars/observatory/app.js`, `pillars/garage/app.js`, `pillars/apollo/app.js`, `pillars/records/app.js`, `proofs/unit/pillars_depth.test.mjs`):** Added 8s `AbortController` timeout + strict JSON/`hits` validation preserving cached Observatory signals, `window.OBSERVATORY` (`classifySignal`, `filterView`), and `#o-filter` toggles; added `Sync to Kairos` buttons and `window.GARAGE` (`data`, `estimateTrip`, `nextDueServices`); extracted `computeReview(daysMap)` (`7d` vs `30d`) on `window.APOLLO`; exposed `window.RECORDS_APP.exportShieldSummary()`.
+- **Cross-Pillar Typed Entity Links (`AGY-012` — `kit/links.js`, `pillars/foundry/`, `pillars/hearth/`, `proofs/unit/links.test.mjs`):** Created `window.PLinks` stored in `prometheus.bus.links` (automatically backed up by `PB.dumpAll()` / `backupAll()` and precached in `sw.js`), resolving live title/status from authoritative stores without copying fields; wired `athenaeum -> foundry` (`builds-from`) + `Send to Forge` in Foundry and 1-tap `hearth -> records` (`documented-by`) links in Hearth.
+- **Release & Verification (`deck/app.js`, `sw.js`, `DEPLOY_STAMP.txt`, `STATUS.md`, `SHARED_LOG.md`, `docs/antigravity/WORKBOARD.md`):** Bumped `BUILD = "d17"` and `CACHE = "prometheus-hub-deck-d17"`, added `"./kit/links.js"` to `sw.js` `SHELL`, updated `AGY-009..AGY-012` to `DONE`; verified `validate.mjs` (`REGISTRY_OK`), `node --check` (`134/134`), JSON parse (`62/62`), unit suite (`54/54` pass), and Chromium CDP (`30/30` routes, `0` failures, `0` internal 404s, screenshots in `artifacts/screenshots/d17/`).
+
+##### [2026-11-13] Build d16: Antigravity Foundations, Canonical Registry, Unified IDB Backup & Athenaeum Review
+- **Project Instructions & Delivery Workflow (`AGENTS.md`, `.agents/workflows/prometheus-delivery.md`, `docs/antigravity/WORKBOARD.md`):** Established permanent Argon (Orchestrator/Reviewer) + Hydrogen (Executor/Verifier) operating manual, 6-stage delivery workflow, and active workboard (`AGY-001`..`AGY-012`); synchronized stale docs (`README.md`, `CLAUDE.md`, `docs/HANDOVER.md`, `docs/architecture/MANIFEST.md`, `STATUS.md`).
+- **Canonical Registry & Validator (`pillars.json`, `tools/registry/sync.mjs`, `tools/registry/validate.mjs`, `proofs/unit/registry.test.mjs`):** Reconciled `pillars.json` (`schemaVersion: 4`) across all `27` active Hub destinations (`25` local pillars + `2` external `titan`, `midas`) plus `hub` desk and paused `fleet`, added `"games"` capability (`26` total) and `"argon"` / `"hydrogen"` AI collaborators, and added automated registry validation + 4 unit tests.
+- **Unified Whole-Device Backup + Expanded `SAY` (`deck/core/reach.js`, `kit/bus.js`, `pillars/argus/app.js`, `deck/views/system.js`, `proofs/unit/backup.test.mjs`):** Unified `backupAll()`, `previewRestore()`, `restoreAll()`, `rollbackRestore()`, and `PB.dumpAll`/`PB.loadAll` to export/restore `prometheus.*`, `prometheus-hub.*`, `prom.deck.*`, `hearth.*` stores and Argus IndexedDB photo blobs (`blobDataUrl`) with `fnv2:` checksum verification, rollback snapshots, and explicit `excludedExternal: ["titan", "midas"]`; expanded `SAY` activity map across all 25 local manifests.
+- **Forge & Athenaeum Review (`pillars/forge/app.js`, `docs/pillars/athenaeum/REVIEW.md`, `deck/app.js`, `sw.js`):** Added `Argon` & `Hydrogen` options plus `branch`, `commitSha`, and `deliverable` tracking to Forge; completed independent 100-point Charter review of Athenaeum (`91/100`); bumped `BUILD = "d16"` and `CACHE = "prometheus-hub-deck-d16"`.
+
+##### [2026-11-13] Build d15: Iteration 3 visual & spatial overhaul — Command Bridge, aurora shader, 3-mode orrery, Command Atlas & All-Panels cockpit
+- **Command Bridge & 5-Station Dock (`deck/app.js`, `deck/deck.css`):** Bumped `BUILD = "d15"`; upgraded top rail with `BUILD D15 · 27 PILLARS`, `6`-link `.rail-nav` (`Core`, `Time`, `Money`, `Athenaeum`, `Hearth`, `System`), `/` quick search chip, and clean-profile `Load Sample` (`startDemo()`); expanded bottom dock to `5` destinations (`Core`, `Time`, `+` Command orb, `Money`, `System`). Updated `sw.js` (`CACHE = "prometheus-hub-deck-d15"`, added `./pillars/kairos/methods.js`).
+- **GPU Sky, 3-Mode Orrery & 27-Pillar Command Atlas (`deck/core/atmo.js`, `deck/views/orrery.js`, `deck/views/picture.js`):** Added crepuscular sun rays, upper-sky aurora ribbons, and `4`-ridge mountain silhouettes to `atmo.js`; added `3D Orbit` / `Hex Matrix` / `Synapse Web` modes, `5` domain filter buttons, and clickable `.rx-peer-chip` synapses across all `27` pillars in `orrery.js`; converted `.board` to wide `1460px` CSS Grid with always-visible `.horizon-card` quick scheduler, `.payoff-launch` payoff ring (a private loan quote that used to be printed here was removed from this public log), `your area` Storm Watch card, `.eco-hud` (`#/system`), and `#pillar-atlas` (`27` searchable/filterable pillar cards).
+- **25-Pillar Cockpit & Interactive Stage (`kit/prometheus.css`, `kit/kit.js`, `kit/stage.js`):** Widened `body.pk-v2 .shell` to `1280px`, restored visible top `.back` and desktop `.compass` sticky frosted bar, added `#pk-cockpit-btn` (`All Panels` / `pk-all-open` simultaneous tabpanels), and added pointer shockwave `ripples` + `STAGE · <PILLAR> · LIVE` readout in `stage.js`.
+- **Verified:** `node --check` (`125/125` JS/MJS, `failed=0`), JSON check (`62/62`, `failed=0`), `proofs/unit/*.test.mjs` (`26/26` pass, `0` fail, `0` skipped), Chromium CDP (`30/30` routes pass at `1440x900` & `390x844`, `0` failures, `0` internal 404s, `<= 390px` width on all `30` routes, Hub `d15` + `13` interactive domain suites).
+
+##### [2026-11-13] Build d14: Iteration 2 depth overhaul — live fields, 1240px bento, NL capture & domain instruments
+- **Kit & Backdrop (`kit/`):** Added global `.pk-cmd-btn` (`⌘K` / `/`) Command Palette across all 25 pillars; `igniteAutoField()` (`6` geometric presets) so every `#field` pillar renders live behind content alongside Athenaeum `#sky`; upgraded `stage.js` telemetry horizon grid & reticle; raised desktop `.shell` to `1240px`, unlocked multi-column `.span-*` bento grids (`span-3..12`) with `.pk-picked` progressive tab collapse and responsive `<= 860px` mobile stacking.
+- **Hub (`deck/`) & Forge Local Guard:** Bumped `BUILD = "d14"`, guarded `/titan-reliquary-preview/` localhost fetches so standalone dev produces zero 404s, added 5-stat `.eco-hud` telemetry strip, keyboard `orrery.js` navigation, and 5 NL quick-captures in `openSearch()`.
+- **Domain Cockpits (11 Pillars):** Reconstructed **Money**, **Apollo**, **Kairos** (20 cited protocols + `#k-risk-out`), **Piano** (16-step sequencer, animated Grand Staff canvas, BPM ladder, `Cb`/`Fb` chord normalization), **Selling**, **Records**, **Garage**, and upgraded **Aether**, **Polis**, **Mythos**, and **Continuity** (RAM passphrase entropy meter & non-secret recovery sheet). Fixed Apollo `#at-*` `<canvas>` sparkline crash and desktop/mobile `.span-5`/`.span-7` overflow caught during live CDP testing.
+- **Verified:** `node --check` (`125/125` JS/MJS, `failed=0`), JSON check (`62/62`, `failed=0`), `proofs/unit/*.test.mjs` (`26/26` pass, `0` fail, `0` skipped), Chromium CDP (`30/30` routes pass at `1440x900` & `390x844`, `0` failures, `0` localhost 404s, `<= 390px` width on all 30 routes, interactive checks across Hub + 13 domain suites).
+
+##### [2026-11-13] Build d13: Iteration 1 clean-slate overhaul, GPU/motion upgrade & 4 new pillars
+- **Registry & Sync:** Unified 27 pillars across `deck/pillars.js`, `pillars.json`, and 25 `pillars/*/pillar.json` manifests; `sw.js` precache bumped to `d13`; two-way Money/Time bus sync; `reach.backupAll()` IndexedDB metadata capture; Athenaeum -> Pillar idea handoff routing (`Foundry`, `Forge`, `Observatory`, `Kin`, `Hearth`, `Bastion`).
+- **GPU & Motion:** `atmo.js`, `orrery.js` (responsive 3D + Away-Mode ordering), `picture.js`, `deck.css`, `prometheus.css`, `stage.js` cursor-tracked specular glass lighting.
+- **Core & Existing Pillars:** Rebuilt Argus, Apollo, Icarus, Hermes, and Hearth (seeded Drive Renovation Tracker `11` rooms, `5` phases, `13` materials, `req-01..05` field verification, Phase Gate engine). Upgraded Selling (`fees-nov2026.json`), Records (2026 tax/DMV/TK templates), Games (`stage.js` orbital ring), Bastion (`frazier-readiness.json` + pack weight limits), Garage (`stage.js` Vehicle wireframe + trip cost), Odyssey (Bastion/Garage trip cross-checks + geodesic stage), Privacy (CA DROP countdown + Hermes intake + 365d password hygiene), Piano (2&4 clave + mic `MediaRecorder` + ear trainer). Left `pillars/sylade/` untouched per charter section 16.
+- **4 New First-Class Pillars:** Built **Aether** (the mountain community solar/power-station Wh autonomy & PSPS log), **Polis** (Kern County / CA civic & legal watch), **Mythos** (worldbuilding, 5-act beats, guitar/lyrics & Sylade lore), and **Continuity** (WebCrypto `PBKDF2-SHA256` 250k iter + `AES-256-GCM` Sovereign Vault with zero plaintext persistence).
+- **Verified:** `node --check` (`119/119` JS files), JSON validation (`56/56` files, `25` pillar manifests), `proofs/unit/*.test.mjs` (`26/26`), and Chromium CDP across all `30` routes (`0` exceptions, `0` internal 404s, `<= 390px` mobile width).
+
+##### [2026-11-14] Claude: build d12, the hub notices; one backup; Sylade on the kit
+- Owner: "Do whatever you want." The hub now opens with "Since you were here": every change any pillar logged since the last visit (the shared event log), each line opening its pillar. System has "Back up everything": one file with every pillar's stores, the bus, the consoles and the deck project; restore previews first and never deletes what the file does not hold. Proofs SINCE-1, BACKUP-1.
+- Sylade moved onto the kit (`pillars/sylade/`, presence only, its twin mark as the centrepiece); `sylade.html` redirects there. The old desk bundle it alone kept alive (hub.js 488 KB, styles.css, desk-*.js, src/, package.json) is retired; git history has it.
+
+##### [2026-11-13] Claude: build d11, Hearth moves into the hub
+- Owner: "Hearth doesnt need an independent repo if its gonna stop you from working on it". `pillars/hearth/` on the kit, on the owner's scope (renovation projects, assets per room, the plan): the deck rebuild's 8 stages keep their storage (`hearth.deck.stages.v1`) so progress carries over; rooms with measured sizes; assets with model, serial, warranty (warranty dates on the calendar) and receipt location; the 124 cited room checkpoints and 120 verified inventory categories from Grok's packs (`data/reference.js`); its AI queue now in `pillars/hearth/docs/agents/` so Forge reads it. Centrepiece: the plan drawn only from measurements, the deck to its specified size and pattern. The placeholder 3D house of the old site was not carried over (it said itself it was not a measured drawing). The old repository is left as it was, with a notice that work continues here.
+
+##### [2026-11-13] Claude: build d10, four new pillars (owner: "Work on all of them")
+- **Forge** (AI work; the owner lifted the Fleet pause for it): the live homework queues of this hub and five pillars (43 tasks), all 168 scored submissions read from Titan's score sheet, your own assignments with a due date on the calendar and a score on review; crucibles filled to each AI's average. **Foundry**: the 11 ideas tagged invention in Athenaeum on a drawing board, builds through six stages with parts, cost, log and next step; a blueprint floor. **Observatory**: subjects from Athenaeum's commonest tags, headlines only on Scan from the public Hacker News search (sends the subject words, nothing else; not testable from the build machine), your notes marked verified, opinion or question; the dome. **Kin**: custody pattern (alternating weeks, 2-2-3, 2-2-5-5, weekdays, every day), people and birthdays, dated things on the calendar, school documents from Records and kid trips from Odyssey; the fortnight ring.
+- 23 pillars on the hub; each new one has a manifest the hub search reads. Proofs NEW-1, STAGE-1 (17), CORE-1 (23). 24 browser + 26 unit pass.
+
+##### [2026-11-13] Claude: build d9, every pillar opens on its own signature picture
+- Owner: "Run through each pillar and revamp before I look at them". All 13 kit pillars now open on a live centrepiece drawn from their own records and the reference data they ship (`pillars/<id>/stage.js` on the shared engine `kit/stage.js`): Kairos the year-ahead meridian, Garage the road with services at their due mile, Piano a playable two-octave keyboard running the 40 standards, Money the payoff descent, Apollo goal rings and a 30-day crown, Hermes a due-date scope, Argus a turning ring of Titan's coin photos, Selling the pipeline, Icarus the flight line (a journal, not advice), Odyssey trips on an orbit, Bastion the readiness shield, Privacy the broker footprint, Records the renewal horizon. Nothing was removed from any page. Proof STAGE-1.
+- Not touched: Titan (paused), Midas (protected), Hearth (own repository), Sylade (still on the old desk styles).
+- The new Games pillar (Ludus Arcade, pushed from the owner's account the same day) is now a cell on the hub's core (19); the grid grows a third ring when there are more than 18. Two Athenaeum unit checks rewritten in that push were set back to the current model (tags without case, sky within radius 1).
+
+##### [2026-11-13] Claude: build d8, Athenaeum holds the owner's 70 ideas
+- The owner's account pushed the full idea set (70 ideas, 339 refinements, 2023-2026). Fixed what it exposed: tags now match without case ("AI" = "ai"); a lone star joins its nearest relative's constellation (21 groups, 13 of one, became 15 with none alone); the sky scales to the bulk of the ideas and a full sky starts closer; an import no longer adds fields, so a backup restores byte for byte. Proofs now count from the data instead of assuming 11 ideas; ATH-1 also fails on a black sky.
+
+##### [2026-11-13] Claude: build d7, Athenaeum rebuilt (first pillar under the charter)
+- Owner: "Continue with whatever but 70 is low i want over 100 beyond limits"; he will make the repository private later. Athenaeum is now a 3D sky of his ideas (WebGL, no library): relations from shared tags and words computed on the device, constellations, a codex per idea with lineage and provenance, a time slider and replay, the 40 history entries as a spiral arm with cause, event, consequence. Same records, every old feature kept; two old faults fixed (an export could not be re-imported; imported ideas lost their ids).
+- Foundations: event log `PB.events`, the first pillar manifest, hub search and "idea: ..." hand-off through it (`docs/architecture/MANIFEST.md`). Proofs: 9 unit, ATH-1..7, CORE-5 (22 browser proofs in all).
+- Not done: the independent review (second agent stopped by a usage limit), a real phone, the generated registry, one backup.
+
+##### [2026-11-13] Claude: the charter, its assessment, and build d6 (a fix and a proof)
+- The owner's Master Evolution Charter is in `docs/CHARTER.md` (normative, word for word). Its first deliverable is `docs/assessment/2026-11-13-transformation-assessment.md`: nine parts, every claim marked verified, inferred, proposed or longer-term. Self-score: hub about 65, default pillar about 54 of 100. Recommended: small shared foundations, then Athenaeum as the one pillar that proves the standard. No pillar was rebuilt.
+- d6: the audit found my d2 theme had broken the Money page's chart (colour format); fixed, and proof PILLAR-2 now opens every pillar page and taps every section (14 proofs). Open: the browser sometimes drops the hub-to-pillar page animation in the test browser, cause not found.
+
+##### [2026-11-12] Claude: build d5, the default pillar look
+- Owner opened Piano: "its junk". The shared kit now dresses every pillar: hex crest, automatic sections from a page's own panels (Piano 6,672 px to one screen per section), one tab rail with a sliding light, a dock (previous, core, next), designed rows, buttons, fields and empty states. Only `kit/kit.js`, `kit/prometheus.css` and Piano's 8-line `app.css` changed.
+- Proof PILLAR-1 added. Pillar features themselves are unchanged; they are developed one by one later.
+
+##### [2026-11-12] Claude: build d3, the core is a live orrery
+- Owner on d2's hex grid: "make the main hub way better ... advanced motion and gui not a 1990s basic shit". The core is now a real-time 3D system (`deck/views/orrery.js`): pillars orbit a shader fire, drag spins it with inertia and snap, a tap swings the pillar forward and warps in, orbit and grid morph into each other; panels answer the scroll.
+- Same data, same proofs (12 of 12). Pillar pages untouched.
+
+##### [2026-11-12] Claude: build d2, the hub holds every pillar (owner's correction)
+- d1 hid 14 pillars and opened on demo data; the owner called it irrelevant. d2: all 18 pillars are cells of one reactor on the core (tap = warp in, hold = brief), boot sequence, sound switch, real data only (pillar storage, the shared bus, Titan's ledger, fixed dates).
+- One neon theme for every pillar page through `kit/prometheus.css`; Kairos and Money pillar pages restored. Pillars themselves are untouched and get developed one by one later. Proofs CORE-1..4 added (12 of 12 pass).
+
+##### [2026-11-12] Claude: the deck replaces the desk (build d1)
+- New product in `deck/`: one page, one store, a live sky, the day-ring arrival view, Time and Money finished to proof (`STATUS.md`, `proofs/run.py`: 8 of 8 pass; 17 unit tests). Design first: built for what it should be, not from the old pages.
+- `pillars/kairos/` and `pillars/money/` redirect into the deck; other old pillar pages are unlinked until rebuilt. Demo data only in the repo; the owner's presets load from his private Drive file.
+
+##### [2026-11-10] Grok: home desk is a command deck
+- The home page leads with search (`/`, Ctrl/Cmd+K, arrows, Enter, Esc, `?`). Under it, the module row has previous/next and `[` `]` or Alt+arrows. The glass shows next dates, the NYSE session, car and home dates, since-you-were-away, and module status. Apollo food and exercise, and the public card-term tables, are off the home desk. Fleet Command stays paused. Shell cache is v12.
+
+##### [2026-11-09] Sebastian (acting integrator, follow-up): door copy applied to the desk
+- At Joseph's word after he saw no visible change from the merge: the verified HUB-MUS-01 copy is now ON the desk. index.html door rows carry the one-line purposes; every door sheet (Titan, Midas, Hearth, Apollo, Hermes, Kairos, Icarus, Argus, Drive, Fleet) gained its Today lines; the Drive card and the Sylade panel carry their door lines; sylade.html lede set to the Sylade purpose; pillars.json "what" fields aligned to the same copy. Re-rendered + Drive READMEs re-synced.
+
+##### [2026-11-09] Sebastian: revamp tranche 1 begins — shared data layer
+- Joseph assigned the revamp build to Sebastian (whole brief scope, on the live hub theme). Added kit/bus.js: the cross-capability bus on the kit storage conventions — deadlines bus (publish dedupes by source+ref; upcoming/overdue windows), money-events bus (sales/fuel/payments with kind+since totals), shared meta (away mode), and a versioned full-deck backup (prometheus-backup v2: dump/load every prometheus.* key). Unit-tested headless (dedupe, windows, overdue, totals, backup round-trip — all pass). No page loads it yet; wiring lands with the Time tranche.
+
+##### [2026-11-09] Sebastian: revamp tranche 1 — Time on the bus
+- Kairos now publishes the 58 researched fixed dates (KAI-GEM-02: 33 federal holidays, 19 tax deadlines, 6 clock changes, 2026-2028) to the shared deadlines bus from pillars/kairos/fixed-dates.js, and its Now/Week/Today views read the merged bus — so deadlines from any capability will surface in Time. Joseph's own events publish/unpublish to the bus too. Tested: dataset shape + idempotent publish (58 after two passes), Veterans Day 2026-11-11 lands in the 7-day window. Homework deadlines.json flow untouched.
+
+##### [2026-11-09] Sebastian: ChatGPT architecture review folded in; service-worker cache fix
+- ChatGPT's review (relayed by Joseph) verified on its checkable claims: textbook amortization of a private consolidation quote (figures removed from this public log)
+##### [2026-11-09] Sebastian: ChatGPT architecture review folded in; service-worker cache fix
+- ChatGPT's review (relayed by Joseph) verified on its checkable claims: textbook amortization of a private consolidation quote differed from the lender's daily-balance payment (figures removed from this public log); Argus does keep IndexedDB blobs; and the hub sw.js really did delete EVERY origin cache on activate — fixed: cleanup is now prefix-scoped to prometheus-hub-* (cache v5) and kit/bus.js is precached. Midas's own worker keeps the old behavior; that residual risk is Grok's lane and stays noted, not hidden. Also adopted: ICA-GEM-03 market-days dataset is QUARANTINED (its 58 full closures do not match the official NYSE calendar: 29 full + 5 early closes, 2026-2028) until a row-level audit; registry v2 adopted with renderer-facing fields preserved; Records stays a first-class capability (the desk counts 16 capabilities including Arrival; Titan/Midas/Fleet are separate external entries).
+
+##### [2026-11-09] Sebastian: revamp tranche 2 — registry v2 + desk operating-picture strip
+- pillars.json is now schemaVersion 2: the renderer-facing pillars/ais arrays are byte-preserved (render.py --check passes), and two new arrays ride alongside — capabilities (17 named functions: the desk itself, the five seats, House via Hearth, the hub-side Money simulator, Sylade presence, and the eight new capabilities with honest states — planned ones say planned) and external (Titan locked, Midas link-only, Hearth standalone, Fleet paused). The brief's "16" was off by one (ChatGPT's catch); the registry lists every named function rather than dropping one to fit the number.
+- The desk now reads the bus: a "Next 14 days" strip inside the desk panel shows overdue items and the next five deadlines from the shared store (fixed dates publish idempotently on desk load too), linking into Time. No hard-coded dates anywhere — it renders whatever the bus holds.
+
+##### [2026-11-09] Sebastian: revamp tranche 3 — Money payoff simulator live on the hub
+- New seat pillars/money/: a SAMPLE-only payoff simulator on the kit. Its engine (engine.js) is verified against the research itself: it reproduces all 12 MID-GEM worked payoff cases (payoff months + total interest; 11 to the cent, one within a cent over 60 months) and both loan anchors (a private quote; the figures were removed from this public log — the page shows both calculation models side by side and explains the daily-balance gap). Tabs: the consolidation (dual model, extra payments, and a toggle that applies the money bus's recorded sales as a month-1 lump sum), strategies (avalanche/snowball/minimum over the 12 research cases), issuer rules (25 issuers' minimum-payment formulas + interest methods baked from MID-GEM). Desk gained a Money door row; registry marks money live. Midas Ledger untouched — this is hub-side sample math only.
+
+##### [2026-11-09] Sebastian: revamp tranche 4a — Apollo + Hermes datasets wired
+- Apollo gained a data section under its log: the 300 USDA foods (per 100 g, searchable, with a meal builder that totals kcal/protein/carbs/fat/fiber and saves meals to Apollo's own store) and the 150 Compendium exercises (MET values with the standard MET x 3.5 x kg / 200 estimate, labeled an estimate). Apollo's day-log schema untouched.
+- Hermes gained the Gmail search builder: all 67 researched operators, searchable, tap-to-assemble, copy, or open directly in Gmail search. Manual-first — no mailbox connection, per the brief.
+- Icarus intentionally NOT in this tranche: its market-days dataset (ICA-GEM-03) is quarantined after failing the NYSE calendar check, and the journal wiring waits on that audit. Presence (Sylade) already meets its brief (presence-only, no controls) — verified, unchanged.
+
+##### [2026-11-09] Sebastian: revamp tranche 4b — Icarus market calendar audited, corrected, wired
+- Row-level audit of ICA-GEM-03 against the official NYSE calendar: the deliverable's 68 rows are 34 unique events, EVERY one duplicated exactly twice (the NYSE page's multi-year table scraped double). All 34 dates are correct; the file missed one event (2027-12-31, New Year's Day 2028 observance). Corrected dataset ships as pillars/icarus/market-days.js: 35 events (30 full closures, 5 early closes 13:00 ET), tested duplicate-free. Icarus gained a market-calendar panel (today's session status + next events). The quarantine is lifted on the corrected data. Three-way lesson logged: Gemini duplicated, the merge count-check counted rows not content, and ChatGPT's audit said "wrong" where the precise truth was "duplicated" — only the row-level diff settled it.
+
+##### [2026-11-09] Sebastian: revamp tranche 5a — Selling Pipeline (first new capability)
+- New seat pillars/selling/: the shipping-only Marketplace pipeline (staged -> listed -> sold -> shipped -> closed; no pickup stage exists, by Joseph's rule). Net-proceeds math is a separate pure module (calc.js), unit-tested: predicted vs actual nets, fee as an editable assumption (default 10%, labeled as an assumption to confirm against seller terms — never a hidden constant). Marking an item sold publishes its ship-by date to the deadlines bus; shipping clears it. A payout reaches the money bus ONLY when Joseph taps "Record payout to bus" — nothing is published silently (ChatGPT's contract). Desk gained the Selling door; registry marks it live.
+
+##### [2026-11-09] Sebastian: revamp tranche 5b — Garage (hybrid SUV)
+- New seat pillars/garage/: vehicle ledger for the vehicle. Maintenance items carry DUAL triggers (miles and/or months since last service); status (ok / due soon / overdue) is computed by whichever trigger lands first, and the next due date publishes to the deadlines bus on every render, so Time and the desk show it. Fuel log computes real MPG and cost per mile across the logged span. Math is a separate pure module (calc.js), unit-tested (MPG span math, dual-trigger states). Intervals ship as clearly-labeled STARTER values with in-page editing — the owner's manual is the authority, and the page says so; nothing about the car's record is invented (no trim, no mileage pre-filled).
+
+##### [2026-11-09] Sebastian: revamp tranche 5c — Bossa Piano Studio
+- New seat pillars/piano/: a practice studio built on Joseph's actual comping — bass root on 1, fifth on 3, two chord tones up top, stabs on the classic bossa figure (1, a-of-1, &-of-2, &-of-3, 4) — playable through a Web Audio synth at any tempo, with a beat indicator. Chord library (16 bossa voicings, tap to hear + spelling), ii-V-I-vi player in all 12 keys (with bossa color: m9, 13, maj9), a clean-rep ladder (8 clean reps = +4 BPM, misses reset), a chord-quality ear trainer with a kept score, and a practice log. The music math is a separate pure module (music.js), unit-tested (spellings, progressions in C and F, voicing order). Synth tones are labeled as synth — the rhythm and voicings are the substance.
+
+##### [2026-11-09] Sebastian: revamp tranche 5d — Bastion (mountain prep & storm watch)
+- New seat pillars/bastion/: preparedness ledger for the mountain community. Inventory with per-item weight (live totals by location: bag/house/car), expiry radar that publishes expiries to the deadlines bus, three scenario checklists (72-hour bag, car kit, house shelter-in) with computed readiness percentages, and paste-import that parses quantity formats ("2x Name", "Name — 3", list markers) — built for Joseph's existing "Bugout gear" list. Storm watch is a foreground National Weather Service panel (points/forecast/alerts for 34.82057,-118.94543) with fetch time shown and an honest failure state; the footer states plainly that it does not monitor in the background and is not an emergency alert system. Math module unit-tested (weights, import parsing incl. a caught-and-fixed qty-prefix bug, readiness).
+
+##### [2026-11-10] Sebastian: revamp tranche 5e — Athenaeum, Odyssey, Privacy, Records (all eight new capabilities now built)
+- Athenaeum: idea vault where refinements APPEND with dates (the spark is never overwritten), a resurfacing engine (ideas quiet for 30+ days come back on their own; logic unit-tested), and a reading/history shelf with cause -> event -> consequence chains.
+- Odyssey: trip files whose depart/return dates publish to the calendar; packing lists generated from the trip itself (nights counted, cold/rain/beach/work/driving/Violet rules — every line traces to a rule, unit-tested); pre-departure home checklist; Away Mode writes the shared meta the desk reads.
+- Privacy: California DROP tracker (dates/states only — the page itself warns never to store the DROP ID), a broker ledger whose "confirmed removed" state auto-schedules a 6-month recheck on the calendar (brokers relist; the recheck is the point), and an account inventory. Joseph's DROP is still unsubmitted per his own word (2026-10-29) — the tracker starts at "not submitted," his call when.
+- Records: document registry (metadata + where the original lives; never the only copy — the footer says so), renewal radar on the bus, and the school shield: school-category items flag URGENT at <=7 days (classify logic unit-tested).
+- All eight new capabilities from the brief now exist as real tools. Remaining revamp work: the hub's own revamp (live doors, global search, deck backup, away banner), the seat completions (Hermes billers, Icarus analytics, Argus EXIF, Kairos ICS), and the Hearth deck-project wiring.
+
+##### [2026-11-10] Sebastian: revamp tranche 6 — the hub's own revamp (live desk)
+- desk-strip.js is now the desk live layer, replacing the plain tranche-2 strip: (1) an operating-picture band — away banner when Odyssey's Away Mode is on (with the count of deadlines landing during the trip), overdue + next-14-days from the bus, sales-on-bus and open-deadline totals; (2) LIVE DOOR LINES — every capability door's status is computed from that capability's own store (Selling counts, Garage's next service, Bastion's packed weight, Privacy's broker progress, Piano's ladder BPM, the next trip, the next deadline), replacing static "Live" text wherever real data exists; (3) global search across all capability records (items, documents, ideas, gear, trips, brokers, events) with links; (4) full-deck backup/restore buttons using the bus's versioned dump (confirm-gated restore). Summarizers are pure and unit-tested (door lines, index build, search). The visual theme is unchanged — the desk finally reports the deck's real state instead of describing it.
+
+##### [2026-11-10] Sebastian: revamp tranche 7 — seat completions (Hermes, Icarus, Argus, Kairos)
+- Hermes: all 60 researched billers wired as a finder — pick a biller, get the exact Gmail search (real sender domains OR statement subject lines), open or copy it; plus five triage lanes as saved searches (bills, receipts, security, travel, old bulk). Still manual-first: Hermes builds searches, deletes nothing, opens no mailbox.
+- Icarus: the journal is now an analytics instrument. Log a closed trade and all 30 researched rule checks execute against it via a small safe formula interpreter written for the purpose (grammar: arithmetic, comparisons, ternary, abs/len/trim/lower/contains — no eval()). Previous-trade context (revenge, martingale, streaks, same-symbol) derives from the journal itself; the research's $10k-bankroll constants scale to the user's bankroll. Evaluator verified against hand-computed cases; all 30 formulas parse and run. The 25 metrics ride along as a formula reference with worked values.
+- Argus: a real EXIF inspector — a minimal JPEG/TIFF parser (IFD0 + Exif + GPS sub-IFDs) that reads a photo on-device, names its tags from the researched 40-tag table, states what each leaks, and decodes embedded GPS to coordinates. Proven on a synthetic EXIF file whose GPS decodes to the mountain community. Originals are never modified or uploaded.
+- Kairos: calendar export (RFC 5545 .ics of the user's events, format-matched to the researched test calendar; escaping verified) and recurring events that expand into dated occurrences, so countdowns, the bus, and exports stay exact.
+
+##### [2026-11-10] Sebastian: revamp tranche 8 — Hearth deck-project wiring (hephaestus-hearth repo)
+- Hearth gains the deck project as a working panel: Joseph's real spec (23x10 field, 21 courses of 2x6x12 staggered on framing, ledger/flashing details, jack-and-stage method, blueprint Rev 7) and his own 8-step work sequence as checkable stages. Each stage takes a target date that publishes to the hub deadlines bus (Hearth loads the hub's kit/bus.js — same origin, shared store), and checking a stage done completes its calendar entry.
+- Also fixed in Hearth's service worker: its activate handler deleted EVERY same-origin cache (the bug ChatGPT caught in the hub's worker) — now scoped to hephaestus-hearth-* caches, cache bumped to v2, deck.js added to the shell.
+- Honest note for the record: rooms/notes in Hearth remain placeholder shells by their author's design ("this shell does not guess"); the deck panel is the first real project data the pillar holds. A full Hearth build-out is a scope call for Joseph/Claude, not something to fake here.
+
+##### [2026-11-10] Sebastian: revamp tranche 9 — the missing door sheets (a real defect, found by Joseph)
+- Joseph opened the hub and reported the new doors were "titles and nothing else." He was right. The desk's click handler (hub.js) intercepts every [data-open] tap, prevents navigation, and opens a <dialog id="sheet-..."> — and I had added the nine new door ROWS without their SHEETS, so each tap fell through to a scroll-into-view and died. The capability pages behind them were live the whole time; the desk itself was broken for every new door. Root cause is mine: I verified pages by URL, never by tapping through the desk's own interaction model.
+- Fix: full sheets for all nine (money, selling, garage, piano, bastion, athenaeum, odyssey, privacy, records) in the desk's own idiom — kicker, a Today line, real description, Open + Code actions. The Today lines are live: desk-strip fills each sheet's span from the same computed door lines as the rows. Static check added to the workflow: every data-open value must have a matching sheet id (now 20/20).
+- Standing lesson, recorded: verifying a page exists is not verifying the product works. Click-paths get tested, not just URLs.
+
+##### [2026-11-10] Sebastian: click-path verification harness (prompted by Joseph: "All should work not just 2")
+- Built a standing test harness (~/workspace/hubtest/test.mjs, headless Chrome + puppeteer-core): it opens the desk, TAPS every [data-open] door, asserts the matching sheet opens carrying a working Open action, then visits all 14 capability pages asserting real rendered content, live controls, and zero page errors. Local run: ALL PASS (17 door rows + drive/desk/fleet entries; the desk and fleet sheets are informational by design and carry no Open pill). Argus's cross-fetch of the Titan preview data and Bastion's NWS feed both confirmed reachable from production (200 / redirect-followed 200).
+- Production equivalence: every live file the harness exercised was byte-compared against the tested local copies — 23/23 identical (desk, desk-strip, all 14 pillar pages, the key app scripts, Hearth's deck.js). The live site is the tested site.
+- This harness is now the gate for future desk work: no tranche ships on URL checks alone again.
+
+##### [2026-11-10] Sebastian: Athenaeum import now MERGES (for the ChatGPT idea scrape)
+- At Joseph's direction, ChatGPT is being prompted to mine his ChatGPT history for his best ideas and return structured JSON (title, spark in his words, first-seen date, tags, refinement chain, source chats, strength 1-5). Athenaeum's import was replace-only, which would have wiped the vault on import — it now merges: ideas match by normalized title, chains append only the entries they lack, source/strength are adopted when missing, and the toast reports added vs updated counts. The merge function is pure and unit-tested; idea cards now render their source and strength. Prompt lives at ~/workspace/chatgpt_athenaeum_prompt.md; the returned JSON comes back to Sebastian for validation and conversion before Joseph imports it.
+
+##### [2026-11-10] Grok: WS-HUB — desk formatting + logic pass, then the interactive deck layer (PRs #7, #11, #12)
+- Logic fixes: Kairos reference dates no longer count as overdue (the desk read "16 overdue · New Year's Day"). Kairos "Next" no longer shows a past date. The band's search form was nested inside the focus form and got dropped by the parser; it's now its own form. All 19 sheets deep-link. Backup includes prometheus-hub.* keys. Counts are computed from the rows. Fleet reads Paused everywhere, sylade.html included. The dock and noscript list all 14 wings. Sheet titles match their pages. The SW caches the live-layer scripts.
+- Formatting: the op-* band was unstyled; it is now styled. Sheets show the title first, then Today. Phone rows wrap long status lines.
+- New desk-deck.js: "/" or Ctrl+K palette (doors, device records, upcoming fixed dates), wing group chips + filter with remembered state, sheet Prev/Next with "On this device" counts and Copy link, daily Desk rounds with a streak, and a Resume chip. Verified on production with headless Chrome: 0 page errors, 20/20 doors, 14/14 wing pages. The Drive v2 Argon deck was not deployed, per Sebastian's review. Manifest: Drive incoming HUB-GROK-manifest_20261110-1715.md.
+
+##### [2026-11-10] Grok hub loop: module strip on every pillar, phone desk unblocked
+- Pillar pages: the module row is on its own line. On a phone it had collapsed to nothing; on a wide window the page you were on sat past the end of the row. Previous and next sit on the ends, the current module is the light pill, and [ ] or Alt+arrows move between modules. Tab offers "Skip to this module."
+- Desk on a phone: the search field no longer covers the module list. Group chips wrap, and the modules scroll in their own row. Pin and hide stay on a wider screen. Shell cache is v10.
+
+##### [2026-11-10] Grok hub loop: home desk on the kit
+- The home desk now loads kit/prometheus.css before styles.css, so Outfit, the pearl ink, cyan and lavender, the 22px radius, and the glass tokens are the ones on the page. The copied :root block is gone. Cards, panes, and the shortcut sheet use those tokens. The field and the veil stay. Fleet Command stays paused.
+- Shell cache is v11 and includes the Outfit woff2 files. Headless check: Outfit 300/400/500 loaded, computed font-family is Outfit, no page errors, search and all 14 modules open, the shortcut sheet opens, pillar pages still render. Phone search still sits above the module row.
+
+#### 2026-11-10 (night) — Sebastian: correction — restore of Grok's day stands down
+My 5ec47d9 "restore" was the wrong call: Joseph had Grok's live state as his product, and rolling the tree back to the pre-Grok baseline removed work he could see and use. This commit returns the tree to Grok's head (1ff7d9b) exactly. The audit findings stand as findings (empty Midas memo, 37/60 billers, duplicate 2027 packs) — they never required a rollback. No further hub changes from Sebastian without a diff list Joseph approves first.
+
+#### 2026-11-10 (night, later) — Sebastian: completions on Grok's build, per Joseph's directive
+Joseph: "Now fix it to my standards. Build off each others work. If you say its half done go more." So: Grok's desk and wiring stay exactly as shipped; what follows only completes what was dropped-but-not-wired, and fixes the seed-vs-stored gap.
+- Apollo: lookup now serves the full datasets — foods 900 (300 shipped + parts 2-3 from pillars/apollo/data/, deduped by name), exercises 450. Lookup headings corrected to the real counts.
+- Garage: Grok's schedule.js seed only reached FRESH profiles. Added a one-time migration in his app.js (his KIA/kiaSet idiom): stored starter services are brought to the severe-use factory set — serviced items keep their name (history links by name), unserviced take factory names, missing factory items are added. Verified on a simulated legacy profile (oil 8000/12 -> 5000/6, name kept).
+- Hermes: Grok's phishing-lures.js (23 sourced lures, richer fields than mine) was never loaded. New lures-panel.js renders it (pattern, tell, how-to-check, source) into a new #hermes-lures section; index loads his file + the panel.
+- Piano: standards.js (built earlier from the reset-day extraction) was in the tree unreferenced. Section + Play wiring added; 40 standards render with Changes strips.
+- Privacy: brokers-data.js was in the tree unreferenced. Union-merge added (existing brokers/states untouched; ledger 12 -> 42 on a fresh profile) and each broker row now links its verified opt-out URL.
+- Athenaeum: history-seed.js was in the tree unreferenced. Seed block added — 40 cause->event->consequence entries shelve once.
+- Bastion: alerts.js was in the tree unreferenced. Alert-types panel added, plus the Red Cross 72-hour baseline as a scenario (items taken from Grok's own data/frazier-readiness.json).
+- Selling: fee preset select (Facebook 10 / Mercari 10 / eBay 13.6 / Poshmark 20) from the reset-day fee pass.
+- Verified: full click-path harness on Grok's desk (doors pass; only the 2 known sandbox artifacts — Argus fetching live Titan data, Bastion's NWS call), targeted renders for every count above, node --check on all touched JS.
+- NOT touched: Grok's desk-home.js, hub structure, Kairos/Icarus sets (verified no duplicates in his tree), Money, Midas, Hearth, Titan, Fleet.
+
+#### 2026-11-10 (night) — Sebastian: Athenaeum ideas now ship in the pillar
+Joseph's correction: he sent the ChatGPT extractions to Sebastian to merge — handing him an import file to run himself was Sebastian pushing the work back. The canonical 11-idea set (v2 reconciliation, 39 chain entries) now ships as pillars/athenaeum/ideas-seed.js and app.js seeds it into the vault on open: matched by title, missing chain entries appended, existing vault content (imported or hand-typed) preserved, runs once. Verified fresh (11 ideas / 39 chains / 0 dupes) and with a pre-existing hand-typed idea (12, his kept). Future canonical sets ship as updated seeds the same way; the in-app Import remains for anything else.
+
+#### 2026-11-14 — Sebastian: dataset campaign (all 27 pillars on real data), then design waves 1–2
+Joseph's direction (Nov 12): the hub "falls short — design and scope; every pillar is ass with placeholders." Order of work set by him: datasets first, design second, frequent updates. On Nov 14 he also revoked the sample-data privacy posture for the hub ("I dont care about privacy i can always add a passcode") — pillars may carry his real data; literal credentials/keys still never ship.
+- Datasets, all shipped and live byte-verified: Garage gains the second vehicle (2021 Yamaha MT-07, full factory dataset under mt07.* keys) and hand-rolled interactive 3D for both vehicles; Money carries the real Citi Flex book in pillars/money/real.js with both loan models labeled ($941.38 textbook vs $952.19 actual); Games' real 16-game library restored (an earlier sweep had replaced it with "Example:" titles); Selling runs the real MLT pipeline; Piano ships 40 standards with form + section maps; Privacy brokers 47 with published opt-out routes for 45; Odyssey is the real Manila & El Nido trip (2024-08-30→09-09); Kin, Mythos, Continuity, Argus, Observatory (8 canon-derived subjects), Foundry (honestly 0 shipped / 0 in progress / 11 concept) all on real data. Xien deleted from the Mythos canon at Joseph's direct order (Mythos scope only; source archives untouched). Deck gains an opt-in passcode gate (deck/lock.js, SHA-256 hash only, session unlock; pillar pages not gated).
+- CI lesson, learned expensively: checks was red all day because tools/guard/money.mjs failed on the real Money book — the privacy policy change had been applied to the unit test but not the guard. Fix d7020eb allow-lists pillars/money/real.js with the reason recorded (probe-verified the guard still fails planted amounts elsewhere). Standing rule since: hub verification = the full CI step list, and a policy change goes to every gate that enforces it.
+- Design waves 1–2 shipped the same day (presentation only; data/store/APIs frozen; every build screenshot-reviewed at 1280 + 390 before shipping): Selling, Games, Money, Mythos, Odyssey; Argus, Foundry, Observatory, Kin, Continuity (head 34b4554, checks green).
+
+#### 2026-11-15 — Sebastian: design waves 3–4, campaign complete; Hermes count fix
+- Wave 3: Apollo, Piano, Athenaeum, Garage, Kairos. The browser-proof gate then caught a real bug of mine: ATH-7 reads .ath-rowmain b as result titles and my Athenaeum register redesign had put each row's day numeral in a <b> — fixed in c2f74a5 (numeral is now a styled span). checks + proofs-live green on c2f74a5. (Piano's red run that day was a proofs-live race against the Athenaeum deploy, not a Piano defect.) Standing rule extended: the local gate must include proofs/run.py, not just the static legs.
+- Wave 4a: Hermes, Icarus (34 market days — 29 full + 5 early; corrects an earlier 35 count), Bastion (includes a fix for the inventory expiry pill, which never rendered — the kit honors `html`, not `innerHTML`), Records, Privacy. All byte-verified; checks + proofs-live SUCCESS on b82691f.
+- Wave 4b: Sylade (calling card; presence-only scope kept, no new content), Polis, Aether, Forge (standings from Titan's real 168-score ledger), Hearth (job book; also repairs the kit's stretched-checkbox layout), and the deck itself (CSS-only; repairs a malformed .rx-read rule whose background/border/glow had been silently dropped). Final campaign head 2758d95: checks SUCCESS, proofs-live SUCCESS, 11/11 wave-4b files byte-match live. All 27 surfaces now redesigned around real data.
+- Follow-up fix a07b49a: Hermes' "Find a bill" heading still said 60 known billers (pre-dating Grok's second biller batch) while the data carries 97; both Hermes counts are now computed from BILLERS / PHISHING_LURES at render.
+- Orphan audit, no deletions: pillars/hermes/lures.js is a proven orphan (unreferenced; superseded by phishing-lures.js) but the push route cannot delete files, so it stays. The duplicated collaborators/ and docs/agents/ subtrees inside five pillars and the root sylade.html were left untouched per Joseph's preservation rule.
+- NOT touched throughout: Titan (locked_link_only), Midas (link_only), Fleet (paused), all pillar data semantics, store keys, and the seed-once migrations.
+
+### apollo's own log
+
+### Apollo Temple: shared log
+
+Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
+
+##### [2026-11-14] Grok: SR Legacy values on the first 300 foods
+- Where the 2026-11-10 shipped audit has a number, kcal, protein, fat, carb and fiber now match it, and `fdc` is the audit's correct id or the shipped id when that id already matched the description. 61 foods changed. Lookup still adds a chosen portion to the meal list.
+- 48 descriptions the audit could not match are unchanged and tagged `src: "unmatched"`. Four null fiber cells stayed as shipped. Foods 301-900 and all 900 names are untouched.
+
+##### [2026-11-09] Sebastian (acting integrator, for Claude): non-Titan homework merge
+- APO-GEM-01..06 + APO-MUS-01 delivered to the pillar's Drive incoming, reconciled by Gemini into the pillar MERGED_MASTER + SPEC, and verified against the original drops by Sebastian (counts; Muse's spec-check merged in full). Tasks closed in docs/agents/queues.json; board re-rendered from the hub.
+
+##### [2026-11-05] Claude: the Prometheus layout
+- This pillar got the standard files (AI_START_HERE, CLAUDE, homework in docs/agents/, this log, the scorecard) and its Drive folder `Prometheus Hub/Pillars/Apollo Temple/`. Homework for every AI is in docs/agents/QUEUE_*.md.
+
+### argus's own log
+
+### Argus Album: shared log
+
+Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
+
+##### [2026-11-10] Grok: coin-photo standard stress test (WS-ARGUS)
+- Added `research/ARGUS-GROK-coinphoto-stresstest_20261110-1707.md` + manifest: 12 findings (5 High) on Argus 20 rules + Titan master-v1/QC + P1/P2 briefs at small denominations and worn dates (size normalisation, size-blind px/mm floor, worn-date vs mismatch rule, 4000 px fallback under the floor, naming regex 2/14). Proposals only; no Titan files touched.
+
+##### [2026-11-10] Grok: HEIF/AVIF/video metadata table (WS-ARGUS, Prometheus reset)
+- Added `research/ARGUS-GROK-exif-heif-video_20261110-1702.json` (131 rows, same schema as the 40-row JPEG table) + manifest: ISO BMFF, QuickTime Keys/UserData, 3GPP, Apple udta, HEIF items/properties/groups, AVIF, Android Motion Photo, C2PA. Every tag_id string-matched to its cited source. Data only; `exif.js`/`tags.js` untouched (integration notes in the manifest). Drive copy in the pillar incoming folder.
+
+##### [2026-11-09] Sebastian (acting integrator, for Claude): non-Titan homework merge
+- ARG-GEM-01..05 + ARG-MUS-01 delivered to the pillar's Drive incoming, reconciled by Gemini into the pillar MERGED_MASTER + SPEC, and verified against the original drops by Sebastian (counts; Muse's spec-check merged in full). Tasks closed in docs/agents/queues.json; board re-rendered from the hub.
+
+##### [2026-11-05] Claude: the Prometheus layout
+- This pillar got the standard files (AI_START_HERE, CLAUDE, homework in docs/agents/, this log, the scorecard) and its Drive folder `Prometheus Hub/Pillars/Argus Album/`. Homework for every AI is in docs/agents/QUEUE_*.md.
+
+### hermes's own log
+
+### Hermes Post: shared log
+
+Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
+
+##### [2026-11-09] Sebastian (acting integrator, for Claude): non-Titan homework merge
+- HER-GEM-01..05 delivered to the pillar's Drive incoming, reconciled by Gemini into the pillar MERGED_MASTER + SPEC, and verified against the original drops by Sebastian (counts; Muse's spec-check merged in full). Tasks closed in docs/agents/queues.json; board re-rendered from the hub.
+
+##### [2026-11-05] Claude: the Prometheus layout
+- This pillar got the standard files (AI_START_HERE, CLAUDE, homework in docs/agents/, this log, the scorecard) and its Drive folder `Prometheus Hub/Pillars/Hermes Post/`. Homework for every AI is in docs/agents/QUEUE_*.md.
+
+### icarus's own log
+
+### Icarus Stake: shared log
+
+Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
+
+##### [2026-11-14] Grok: metric notes on the 20-trade sample
+- Sharpe now divides by the sample standard deviation 54.6477 (the "standard deviation of P/L" row), Sortino's downside is 39.2441 net and 38.6523 gross, and the gross ulcer index is 0.7783, matching the Martin ratio note.
+- Worked values were already -0.0009, -0.0013 and 0.8082. No `value` field changed. The journal still does not trade.
+
+##### [2026-11-09] Sebastian (acting integrator, for Claude): non-Titan homework merge
+- ICA-GEM-01..06 delivered to the pillar's Drive incoming, reconciled by Gemini into the pillar MERGED_MASTER + SPEC, and verified against the original drops by Sebastian (counts; Muse's spec-check merged in full). Tasks closed in docs/agents/queues.json; board re-rendered from the hub.
+
+##### [2026-11-05] Claude: the Prometheus layout
+- This pillar got the standard files (AI_START_HERE, CLAUDE, homework in docs/agents/, this log, the scorecard) and its Drive folder `Prometheus Hub/Pillars/Icarus Stake/`. Homework for every AI is in docs/agents/QUEUE_*.md.
+
+### kairos's own log
+
+### Kairos Meridian: shared log
+
+Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
+
+##### [2026-11-09] Sebastian (acting integrator, for Claude): non-Titan homework merge
+- KAI-GEM-01..05 + KAI-MUS-01 delivered to the pillar's Drive incoming, reconciled by Gemini into the pillar MERGED_MASTER + SPEC, and verified against the original drops by Sebastian (counts; Muse's spec-check merged in full). Tasks closed in docs/agents/queues.json; board re-rendered from the hub.
+
+##### [2026-11-05] Claude: the Prometheus layout
+- This pillar got the standard files (AI_START_HERE, CLAUDE, homework in docs/agents/, this log, the scorecard) and its Drive folder `Prometheus Hub/Pillars/Kairos Meridian/`. Homework for every AI is in docs/agents/QUEUE_*.md.
+

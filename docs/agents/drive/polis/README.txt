@@ -8,45 +8,36 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Grok in Polis · Civic & Legal Watch right now.
+- POL-GRK-04 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities · due 2026-12-18
+    make: polis_grok_agendas-30d_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- POL-GRK-05 · Polis: re-check 12 of the Kern rules Polis shows against the county code today · due 2026-12-18
+    make: polis_grok_rules-check_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-07 02:54 UTC · 2 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 5 open in this pillar.
 
 
 - POL-GEM-12 · Polis: the Kern County Board of Supervisors' 2027 meetings and how to speak at one · due 2026-12-13
     make: polis_gemini_board-2027_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows from the county's pages.
+- POL-GEM-13 · Polis: California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent · due 2026-12-14
+    make: polis_gemini_ca-laws-2027_{YYYYMMDD-HHMM}.json · how many: 25 · done when: 25 rows, each from the page that publishes it.
+- POL-GEM-14 · Polis: the certified November 2026 results for Kern County and the state measures · due 2026-12-14
+    make: polis_gemini_nov-results_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from the page that publishes it.
+- POL-GEM-15 · Polis: California's consumer laws on auto-renewals, junk fees and cancelling online (AG, statutes) · due 2026-12-14
+    make: polis_gemini_junk-fees_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
 - POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities · due 2027-01-20
     make: polis_gemini_board-2_{YYYYMMDD-HHMM}.json · how many: 0 · done when: Every item.
 
 ## Muse
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Muse in Polis · Civic & Legal Watch right now.
-
-## ChatGPT
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for ChatGPT in Polis · Civic & Legal Watch right now.
-
-## Argon
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Argon in Polis · Civic & Legal Watch right now.
-
-## Hydrogen
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Hydrogen in Polis · Civic & Legal Watch right now.
+- POL-MUS-04 · Polis: Audit '2027 election dates for Kern County voters' against today's pages · due 2026-12-14
+    make: polis_muse_r9-elections-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- POL-MUS-05 · Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13) · due 2026-12-18 · waits for its input file
+    make: polis_muse_ca-laws-2027-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

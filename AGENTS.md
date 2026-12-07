@@ -30,4 +30,4 @@ No UI, registry, backup, or pillar task is complete until ALL checks run **after
 2. `node --check` passes on `100%` of `.js`/`.mjs` files, and JSON parsing passes on `100%` of `.json`/`.webmanifest` files.
 3. `node --test proofs/unit/*.test.mjs` passes with `0` failures and `0` skipped tests.
 4. Headless Chromium CDP verification passes all routes (`5` Hub routes + `25` pillars = `30/30`), `0` JS/console exceptions, `0` internal `404`s, `mobileScrollW <= 390px`, plus interactive feature assertions and PNG screenshots saved under `artifacts/screenshots/<build>/`.
-5. `DEPLOY_STAMP.txt`, `STATUS.md`, `SHARED_LOG.md`, and `docs/antigravity/WORKBOARD.md` are updated honestly.
+5. `DEPLOY_STAMP.txt`, `STATUS.md`, `collaborators/SHARED_LOG.md`, and `docs/antigravity/WORKBOARD.md` are updated honestly.

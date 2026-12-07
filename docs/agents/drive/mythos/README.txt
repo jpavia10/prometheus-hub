@@ -8,42 +8,32 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Grok in Mythos · Creative & Lore Studio right now.
+- MYT-GRK-03 · Mythos: What changed in 'Registering your work' against today's pages · due 2026-12-18
+    make: mythos_grok_r7-copyright-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- MYT-GRK-04 · Mythos: books and films from 1931 entering the US public domain on 1 Jan 2027 that fit the canon · due 2026-12-18
+    make: mythos_grok_pd-2027_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
 
 
-No homework for Gemini in Mythos · Creative & Lore Studio right now.
+- MYT-GEM-07 · Mythos: 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions · due 2026-12-14
+    make: mythos_gemini_craft-texts_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from the page that publishes it.
+- MYT-GEM-08 · Mythos: self-publishing terms in 2027: Kindle Direct Publishing and IngramSpark (royalties, ISBN, print cost) · due 2026-12-14
+    make: mythos_gemini_publishing_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from the page that publishes it.
+- MYT-GEM-09 · Mythos: 15 sources of fonts and art safe for a book cover, with their exact licence terms · due 2026-12-14
+    make: mythos_gemini_cover-licences_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from the page that publishes it.
 
 ## Muse
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Muse in Mythos · Creative & Lore Studio right now.
-
-## ChatGPT
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for ChatGPT in Mythos · Creative & Lore Studio right now.
-
-## Argon
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Argon in Mythos · Creative & Lore Studio right now.
-
-## Hydrogen
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Hydrogen in Mythos · Creative & Lore Studio right now.
+- MYT-MUS-01 · Mythos: Audit 'The public-domain texts behind the canon' against today's pages · due 2026-12-14
+    make: mythos_muse_r4-texts-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07) · due 2026-12-18 · waits for its input file
+    make: mythos_muse_craft-texts-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

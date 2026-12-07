@@ -8,43 +8,34 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Grok in Privacy · CA DROP right now.
+- PRI-GRK-05 · Privacy: What changed in 'Sign-in security for the 25 accounts' against today's pages · due 2026-12-18
+    make: privacy_grok_r4-signin-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- PRI-GRK-06 · Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers · due 2026-12-18
+    make: privacy_grok_cppa-news_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-07 02:54 UTC · 1 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 4 open in this pillar.
 
 
 - PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24 · due 2026-12-13
     make: privacy_gemini_oneui7_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows from Samsung.
+- PRI-GEM-18 · Privacy: a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) · due 2026-12-14
+    make: privacy_gemini_meta_{YYYYMMDD-HHMM}.json · how many: 25 · done when: 25 rows, each from the page that publishes it.
+- PRI-GEM-19 · Privacy: credit freezes: Equifax, Experian, TransUnion, Innovis, ChexSystems and NCTUE (official pages) · due 2026-12-14
+    make: privacy_gemini_freezes_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
+- PRI-GEM-20 · Privacy: Californians' privacy rights under the CCPA and the Delete Act, and how to use each (CPPA, AG) · due 2026-12-14
+    make: privacy_gemini_ccpa-rights_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
 
 ## Muse
 
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
+Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 
-No homework for Muse in Privacy · CA DROP right now.
-
-## ChatGPT
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for ChatGPT in Privacy · CA DROP right now.
-
-## Argon
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Argon in Privacy · CA DROP right now.
-
-## Hydrogen
-
-Updated 2026-12-07 02:54 UTC · 0 open in this pillar.
-
-
-No homework for Hydrogen in Privacy · CA DROP right now.
+- PRI-MUS-07 · Privacy: Audit 'More people-search sites to opt out of' against today's pages · due 2026-12-14
+    make: privacy_muse_r5-optouts-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18) · due 2026-12-18 · waits for its input file
+    make: privacy_muse_meta-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

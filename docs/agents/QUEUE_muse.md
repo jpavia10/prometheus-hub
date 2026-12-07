@@ -2,7 +2,9 @@
 
 # Prometheus Hub · homework for Muse
 
-Updated 2026-12-07 02:54 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
+**Joseph, 7 Dec 2026: at least 2 open tasks in every pillar. Most are second reads and audits of sourced data the app already shows: open every page you cite, today.**
+
+Updated 2026-12-07 07:04 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -131,3 +133,71 @@ Updated 2026-12-07 02:54 UTC · 3 open · Rules for every pillar: https://github
 **Not done (sent back) if:**
 - a branch deleted without its archive/ tag
 - a branch deleted that is not on the list
+
+## 4. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)
+
+**Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
+
+**Why:** Nothing Gemini delivers is built on until a second reader has checked it.
+
+**What it unlocks:** Claude builds the panel from the file only after this check.
+
+**Read first:**
+- Gemini's file hub_gemini_forge-phone-audit_*.json in the folder below (HUB-GEM-29), once it is there
+
+**Do this:**
+1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
+2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
+3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
+
+**Make:** `hub_muse_forge-phone-audit-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
+
+**Every field, exactly:**
+- `agree/differ` (agree or differ): differ needs what you found and where
+
+**Done when:** 10 rows read against their pages.
+
+**How Claude checks it:**
+- Claude re-reads three of your 'differ' rows against the page.
+
+**Not done (sent back) if:**
+- a verdict without the page it came from
+- a row Gemini missed that has no URL and quote of its own
+
+## 5. HUB-MUS-10 · Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30)
+
+**Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
+
+**Why:** Nothing Gemini delivers is built on until a second reader has checked it.
+
+**What it unlocks:** Claude builds the panel from the file only after this check.
+
+**Read first:**
+- Gemini's file hub_gemini_pillar-lines_*.json in the folder below (HUB-GEM-30), once it is there
+
+**Do this:**
+1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
+2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
+3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
+
+**Make:** `hub_muse_pillar-lines-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
+
+**Every field, exactly:**
+- `agree/differ` (agree or differ): differ needs what you found and where
+
+**Done when:** 10 rows read against their pages.
+
+**How Claude checks it:**
+- Claude re-reads three of your 'differ' rows against the page.
+
+**Not done (sent back) if:**
+- a verdict without the page it came from
+- a row Gemini missed that has no URL and quote of its own
