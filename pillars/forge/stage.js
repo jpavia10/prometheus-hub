@@ -1,5 +1,5 @@
 /* Forge signature: the crucibles. One per AI, filled with molten metal to its open homework (withdrawn and delivered tasks are not
-   counted), all on one scale; a white line marks its floor, the load the owner set for it (Gemini 50); embers rise for every task to
+   counted), all on one scale; a white line marks its floor, the load the owner set for it (Gemini has none since 7 Dec 2026); embers rise for every task to
    do; a cracked rim when it is on probation. 2026-11-24 (owner: "Is this accurate?"): the metal used to show the average score, so an
    AI with 2 tasks looked as full as one with 60; scores are in the Scores tab and the tiles. */
 (function () {

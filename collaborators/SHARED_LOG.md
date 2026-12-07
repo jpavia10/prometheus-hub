@@ -14,6 +14,9 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-07] Claude: Gemini has no floor (owner, State Board t-floor)
+- `tools/forge/build.py` FLOOR Gemini 50 to 0; `tools/kit/render.py` puts a NO FLOOR note at the top of Gemini's queue pages and HOMEWORK doc (only work a pillar will use and someone can check); CLAUDE.md and HANDOVER.md say so. Titan's roles.json: Gemini capacity 12, up to 3 of a kind.
+
 ### [2026-12-07] Claude: Kin's six record requests drafted (docs only)
 - `pillars/kin/docs/REQUESTS.md`: ready-to-send letters for Barnardo's (Arthur Seconder, Q34), Mt. Olivet's lot record (Q9), Michigan's 1935 death record with the 1945 affidavit (Q17), Malta's birth record and USCIS's naturalization file for Joseph Pavia (Q33), and the VA's XC 756 521 (Q10). Addresses and fees checked on the web today. The Wayne County search (Q36) waits on Joseph's answer.
 

@@ -116,6 +116,8 @@ def task_md(i, t, p, folder, common=False):
 
 # Owner, 2026-11-18: finished work shows on the Forge by itself, from one Drive file every AI edits in place (docs/agents/COMPLETIONS.md).
 PROBATION_ONE = {"grok"}   # owner 2026-11-19: one task per session, only when Joseph asks (Titan roles.json pace "one")
+NOTE = {"gemini": "NO FLOOR (Joseph, 7 Dec 2026, State Board t-floor): you are no longer filled up to a number of open tasks. "
+                  "Every task here is work a pillar will use and that someone checks; when there is none, you have none."}   # shown at the top of the AI's pages
 LEAVING = {"grok": "PHASING OUT (Joseph, 2026-11-23: 'Im planning to cancel grok in 1 month its gonna phase out'): there is no new work for you in any pillar. "
                    "Start nothing that is not listed below. Your one remaining job is the Midas book (MID-GRK-01, MID-GRK-02) until Joseph names who takes it over. "
                    "Thank you for the work you did here."}   # an AI on its way out is told so before anything else
@@ -128,7 +130,7 @@ LEDGER_RULE = ("WHEN A TASK IS DONE (this is what makes the Forge show it as don
 def queue_page(p, ai, tasks, stamp):
     folder = DRIVE_ROOT.format(name=p["name"]) + "incoming (AI drop files)/"
     start = GH.format(repo="jpavia10/prometheus-hub", path="AI_START_HERE.md")
-    L = [GEN, "", f"# {p['name']} · homework for {ai['name']}", ""] + ([f"**{LEAVING[ai['id']]}**", ""] if ai.get("id") in LEAVING else []) + [
+    L = [GEN, "", f"# {p['name']} · homework for {ai['name']}", ""] + ([f"**{LEAVING[ai['id']]}**", ""] if ai.get("id") in LEAVING else []) + ([f"**{NOTE[ai['id']]}**", ""] if ai.get("id") in NOTE else []) + [
          f"Updated {stamp} · {len(tasks)} open · Rules for every pillar: {start}. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/{ai['drive_folder']}/HOMEWORK — {ai['name']} (every pillar)'.", "", "**" + LEDGER_RULE + "**", ""]
     if not tasks:
         L += [f"No homework for {ai['name']} in {p['name']} right now. Check your HOMEWORK doc for the other pillars.", ""]
@@ -233,7 +235,7 @@ def main(argv):
               if a.get("id") in PROBATION_ONE else
               "When Joseph asks 'do you have homework?', this page is the answer. Read it top to bottom and start on number 1 without asking. "
               "When one is done, start the next. Rules for every pillar:") + " https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md "
-             "(read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.", "", LEDGER_RULE, ""]
+             "(read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.", "", LEDGER_RULE, ""] + ([NOTE[a.get("id")], ""] if a.get("id") in NOTE else [])
         if titan:
             for p, _, c in titan:
                 L += [f"TITAN RELIQUARY (its own loop, the exception): {c[0]} homework sheets + {c[1]} projects. Open the Drive doc 'Titan Reliquary/WORK QUEUE for {a['name']}' "
