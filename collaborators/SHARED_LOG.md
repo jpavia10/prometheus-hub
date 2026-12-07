@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-07] Claude: deck d158: Joseph's own 1919 notice for his cousin Leon; every family file in Kin's folder placed
+- Darbininkas, 27 Nov 1919, p. 3 (PDF in the Kin media folder): Joseph M. Termenas, 237 Congress Ave., Waterbury, Conn., seeking his cousin (pusbrolis) Leon Termenas, last in Detroit when Joseph left for the war in France. New source S-darbininkas-1919, residence E-res1919b (Waterbury), log L52; the cousin Muse found (Leon Anton Termenas, b. 1888 Tryškiai) is now named as a cousin in Joseph's own words.
+- The other three PDFs were already in Kin (Katie Springer's obituary, S-springer-obit; Susanna Boston's DixieGens proof, twice); the Kin folder has no unplaced family file left.
+
 ### [2026-12-07] Claude: deck d157: the last 20 family pictures in the album
 - Kin's 26 unplaced family files: 20 pictures opened at full size and placed in a new chapter, "From the family blog, still to place" (Wash Cook's memorial card, 1919, age 85; the Cook family groups; Ruby Lee Durham and the Pierces; Kenneth Ray Casteel), captions only from the file and the print. Two were already in the album (Larkin Cook's family, Elizabeth's portrait); four are record PDFs left for the next records pass. Album: 189 pictures in 12 chapters.
 
