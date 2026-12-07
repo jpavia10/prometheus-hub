@@ -43,7 +43,7 @@ Canonical registry: [pillars.json](pillars.json) (validated against `deck/pillar
 | Hephaestus Hearth | `pillars/hearth/` | House renovations, rooms, assets, and measured floor plans |
 | Garage | `pillars/garage/` | Vehicle maintenance, service timeline, and paperwork |
 | Apollo Temple | `pillars/apollo/` | Health, fitness, training load, and nutrition logging |
-| Money · Payoff Simulator | `pillars/money/` | Client-side debt payoff curves, APR trap lab & issuer library |
+| Money (retired 7 Dec 2026) | `pillars/money/` | Now a link to Midas Ledger, which holds its plan, what-if, bills, library and rules |
 | Agora (`selling`) | `pillars/selling/` | Items from listing to shipped, marketplace fees & windfalls |
 | Records · Paper Killer | `pillars/records/` | Document vault, renewal alerts, and metadata extraction |
 | Icarus Stake | `pillars/icarus/` | Analytical trading journal & rule checks (never executes trades) |

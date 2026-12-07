@@ -4,7 +4,7 @@
    never loads a pillar's code; the pillar's record stays the authority and every result opens it there. */
 export const MANIFESTS = [
   "pillars/kairos/pillar.json", "pillars/hearth/pillar.json", "pillars/garage/pillar.json",
-  "pillars/apollo/pillar.json", "pillars/money/pillar.json", "pillars/selling/pillar.json",
+  "pillars/apollo/pillar.json", "pillars/selling/pillar.json",
   "pillars/records/pillar.json", "pillars/icarus/pillar.json", "pillars/hermes/pillar.json",
   "pillars/piano/pillar.json", "pillars/bastion/pillar.json", "pillars/athenaeum/pillar.json",
   "pillars/odyssey/pillar.json", "pillars/privacy/pillar.json", "pillars/argus/pillar.json",

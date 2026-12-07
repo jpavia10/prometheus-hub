@@ -225,7 +225,7 @@
   const at = parts.indexOf("pillars");
   if (bar && at >= 0 && parts[at + 1] && !embedded && !bar.querySelector(".compass")) {
     const here = parts[at + 1];
-    const seats = [["kairos", "Kairos"], ["apollo", "Apollo"], ["piano", "Piano"], ["hermes", "Hermes"], ["argus", "Argus"], ["money", "Money"], ["selling", "Agora"], ["icarus", "Icarus"], ["garage", "Garage"], ["odyssey", "Odyssey"], ["bastion", "Bastion"], ["records", "Records"], ["athenaeum", "Athenaeum"], ["privacy", "Privacy"], ["hearth", "Hearth"], ["games", "Games"], ["forge", "Forge"], ["foundry", "Foundry"], ["observatory", "Observatory"], ["kin", "Kin"], ["sylade", "Sylade"], ["aether", "Aether"], ["polis", "Polis"], ["mythos", "Mythos"], ["continuity", "Continuity"], ["atlas", "Atlas"], ["aegis", "Aegis"], ["quartermaster", "Quartermaster"]];
+    const seats = [["kairos", "Kairos"], ["apollo", "Apollo"], ["piano", "Piano"], ["hermes", "Hermes"], ["argus", "Argus"], ["selling", "Agora"], ["icarus", "Icarus"], ["garage", "Garage"], ["odyssey", "Odyssey"], ["bastion", "Bastion"], ["records", "Records"], ["athenaeum", "Athenaeum"], ["privacy", "Privacy"], ["hearth", "Hearth"], ["games", "Games"], ["forge", "Forge"], ["foundry", "Foundry"], ["observatory", "Observatory"], ["kin", "Kin"], ["sylade", "Sylade"], ["aether", "Aether"], ["polis", "Polis"], ["mythos", "Mythos"], ["continuity", "Continuity"], ["atlas", "Atlas"], ["aegis", "Aegis"], ["quartermaster", "Quartermaster"]];
     const idx = seats.findIndex(([id]) => id === here);
     const link = (id, name, current) => h("a", Object.assign({ href: id ? "../" + id + "/" : "../../#/" }, current ? { "aria-current": "page" } : {}), name);
     const step = (seat, dir) => {

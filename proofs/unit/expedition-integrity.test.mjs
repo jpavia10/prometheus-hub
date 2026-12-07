@@ -51,7 +51,7 @@ test("PB.dumpAll() and PB.loadAll() preserve kin.* user-data keys across backup/
 
 test("sw.js SHELL precaches 100% of static HTML assets AND dynamic same-origin fetch() targets", () => {
   const res = auditSwPrecache();
-  assert.ok(res.dynamicFetchCount >= 10, `Expected >=10 dynamic fetches scanned, got ${res.dynamicFetchCount}`);
+  assert.ok(res.dynamicFetchCount >= 8, `Expected >=8 dynamic fetches scanned, got ${res.dynamicFetchCount}`);   // 8 since Money (2 fetches) retired into Midas, 2026-12-07
   assert.equal(res.brokenHtmlRefs.length, 0, `Broken HTML/fetch refs: ${JSON.stringify(res.brokenHtmlRefs)}`);
   assert.equal(res.missingOnDisk.length, 0, `Missing on disk: ${JSON.stringify(res.missingOnDisk)}`);
   assert.equal(res.missingFromSw.length, 0, `Missing from sw.js SHELL: ${res.missingFromSw.map((x) => x.asset).join(", ")}`);

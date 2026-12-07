@@ -5,7 +5,7 @@
 export const CONTEXT_MODES = [
   { id: "auto", label: "Auto", desc: "Adapts to Away Mode, mountain weather, active focus blocks, or home.", focusPillars: [] },
   { id: "home", label: "Home", desc: "Homestead, hearth projects, kitchen/supplies, garage, and family.", focusPillars: ["hearth", "quartermaster", "garage", "kin", "apollo", "bastion"] },
-  { id: "work", label: "Work & Admin", desc: "Deadlines, bills, mail triage, AI delegations,Agora, and records.", focusPillars: ["kairos", "hermes", "money", "forge", "selling", "records", "atlas"] },
+  { id: "work", label: "Work & Admin", desc: "Deadlines, bills, mail triage, AI delegations,Agora, and records.", focusPillars: ["kairos", "hermes", "midas", "forge", "selling", "records", "atlas"] },
   { id: "parenting", label: "Parenting", desc: "Custody handoffs, school shield records, family lineage, and trips.", focusPillars: ["kin", "records", "kairos", "odyssey", "hearth"] },
   { id: "mountain", label: "Mountain / Storm", desc: "Pass weather, power & water readiness, evacuation routes, and valley runs.", focusPillars: ["aether", "bastion", "quartermaster", "garage", "hearth", "odyssey"] },
   { id: "away", label: "Away / Travel", desc: "Itinerary, house-check lockup, emergency docs, and mobile security.", focusPillars: ["odyssey", "bastion", "records", "garage", "privacy", "continuity"] },

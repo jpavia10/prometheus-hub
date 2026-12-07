@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-07] Claude: deck d165: Money retired into Midas (State Board t-money-retire, Joseph: "Do next")
+- Money's last rooms moved to Midas Ledger (its library's new "The rules" tab: the Citi Flex rules and the five research panels, 78 sourced rows; the one Flex row that quoted his own loan rewritten around a made-up example). The deck's money card was already Midas (MONEY-1).
+- Hub: Money is `paused` with a `retired` note in pillars.json (29 destinations, 27 local, validator and registry test updated), gone from deck/pillars.js, reach MANIFESTS, the town seats, orrery and places; pillars/money/ is one page that sends old links to Midas; real.js and the simulator removed; the deck's issuer and offer sources moved to tools/deck/sources/. PERF-1 now measures Apollo; STAGE-1 walks 20 pillars. Midas homework refilled (MID-GEM-17/18, MID-MUS-05/06).
+
 ### [2026-12-07] Claude: deck d164: Kin's places and times (State Board t-kin-context, Joseph: "Do next")
 - 35 of the 425 place and period pictures in the Kin media folder opened at full size (picked by name for the tree's own places and years); 18 placed as the album's new chapter "Places and times" (pillars/kin/lineage/album.js, ctx-*.webp, 5.2 MB), each caption tied to a person by facts already in data.js: Telšiai, the 29th Engineers at Langres and their 1919 Meuse-Argonne map for Joseph Termenas; Hartshorne's 1894 Sanborn sheet and coal-lease blueprint for Della and Katherine; Barnardo children for Arthur Seconder; Cahaba and the Sultana for Peter Culberson (not aboard, per the tree); East Tennessee, Athens and Polk County for the Kirklands and Mosses; Fry-Jefferson 1755 and Collet 1770 for Lunenburg and Anson counties.
 - Set aside after opening: 6 (one mislabelled: the "Bruce 1880" plate is Stanstead County, Quebec). Already in Kin: 11 (the WWI-era record photos and five family pictures under other names). About 390 are still unopened; the Veterans Bureau card photo is for the records pass.

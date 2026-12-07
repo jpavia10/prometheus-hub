@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-07 15:10 UTC",
+ "updated": "2026-12-07 15:35 UTC",
  "tasks": [
+  {
+   "due": "2026-11-09",
+   "pillar": "midas",
+   "pillar_name": "Midas Ledger",
+   "ai": "grok",
+   "ai_name": "Grok",
+   "id": "MID-GRK-01",
+   "title": "Give every debt in the book its APR, minimum, due day, limit and promo end",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-11-09",
+   "pillar": "midas",
+   "pillar_name": "Midas Ledger",
+   "ai": "grok",
+   "ai_name": "Grok",
+   "id": "MID-GRK-02",
+   "title": "A fresh book every Monday by noon PT",
+   "state": "now",
+   "count": 1
+  },
   {
    "due": "2026-12-01",
    "pillar": "kin",
@@ -44,6 +66,17 @@
    "title": "Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37)",
    "state": "next",
    "count": 0
+  },
+  {
+   "due": "2026-12-06",
+   "pillar": "midas",
+   "pillar_name": "Midas Ledger",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "MID-GEM-15",
+   "title": "Midas: 30 minimum-payment and payment-due lines from issuers' sample statements",
+   "state": "now",
+   "count": 30
   },
   {
    "due": "2026-12-10",
@@ -99,6 +132,17 @@
    "title": "Prometheus Hub: fix the 23 run-8 rows Muse's second read rejected (each row re-sourced to a page that says it, or trimmed to what its page says)",
    "state": "now",
    "count": 23
+  },
+  {
+   "due": "2026-12-12",
+   "pillar": "midas",
+   "pillar_name": "Midas Ledger",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "MID-MUS-05",
+   "title": "Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)",
+   "state": "now",
+   "count": 12
   },
   {
    "due": "2026-12-13",
@@ -262,28 +306,6 @@
    "ai_name": "Gemini",
    "id": "KIN-GEM-62",
    "title": "Kin: the Matukaitis family in Hartshorne in the 1910 and 1920 censuses",
-   "state": "now",
-   "count": 8
-  },
-  {
-   "due": "2026-12-13",
-   "pillar": "money",
-   "pillar_name": "Money · payoff simulator",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "MON-GEM-12",
-   "title": "Money: when a card may raise the rate on an existing balance (Regulation Z, the penalty rate rules)",
-   "state": "now",
-   "count": 10
-  },
-  {
-   "due": "2026-12-13",
-   "pillar": "money",
-   "pillar_name": "Money · payoff simulator",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "MON-GEM-13",
-   "title": "Money: California's medical debt rules since 2025 (credit reports and collection)",
    "state": "now",
    "count": 8
   },
@@ -1092,6 +1114,17 @@
   },
   {
    "due": "2026-12-14",
+   "pillar": "midas",
+   "pillar_name": "Midas Ledger",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "MID-GEM-17",
+   "title": "Midas: 12 more rows for the library's rules tab: Regulation Z on promotional and deferred-interest balances, late fees and penalty rates, from the regulation text",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-14",
    "pillar": "mythos",
    "pillar_name": "Mythos · Creative & Lore Studio",
    "ai": "gemini",
@@ -1474,6 +1507,28 @@
    "title": "Agora: Audit 'California sales tax for a seller' against today's pages",
    "state": "now",
    "count": 15
+  },
+  {
+   "due": "2026-12-16",
+   "pillar": "midas",
+   "pillar_name": "Midas Ledger",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "MID-GEM-18",
+   "title": "Midas: the newest card agreement on file for each of the 25 issuers in the library, from the CFPB's agreement database",
+   "state": "now",
+   "count": 25
+  },
+  {
+   "due": "2026-12-16",
+   "pillar": "midas",
+   "pillar_name": "Midas Ledger",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "MID-MUS-06",
+   "title": "Midas: second reader on Gemini's 30 statement lines (MID-GEM-15) once they land: 8 rows",
+   "state": "now",
+   "count": 8
   },
   {
    "due": "2026-12-18",
@@ -2473,6 +2528,17 @@
    "ai_name": "Gemini",
    "id": "GAM-GEM-09",
    "title": "Games: GTA VI updates and fixes from Dec 16 to Jan 15",
+   "state": "now",
+   "count": 0
+  },
+  {
+   "due": "2026-12-28",
+   "pillar": "midas",
+   "pillar_name": "Midas Ledger",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "MID-GEM-16",
+   "title": "Midas: the full 2026 and 2027 federal and California rate tables, not just the headline limits",
    "state": "now",
    "count": 0
   },

@@ -1,6 +1,6 @@
 HOMEWORK — Gemini (every pillar)
 
-Updated 2026-12-07 15:27 UTC. 122 to do across 29 pillars.
+Updated 2026-12-07 15:35 UTC. 124 to do across 29 pillars.
 
 When Joseph asks 'do you have homework?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -18,36 +18,36 @@ EVERY TASK BELOW IS SENT BACK IF:
 - a file saved anywhere but the folder named here, or under another name
 
 IN THIS ORDER:
-1. [Prometheus Hub] HUB-GEM-32 · Prometheus Hub: fix the 23 run-8 rows Muse's second read rejected (each row re-sourced to a page that says it, or trimmed to what its page says) · due 2026-12-12
-2. [Bastion · Mountain Prep] BAS-GEM-20 · Bastion: re-source every dated closure on the ten ways out (one row per closure, from the notice that announced it) · due 2026-12-12
-3. [Prometheus Hub] HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time) · due 2026-12-13
-4. [Hephaestus Hearth] HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other) · due 2026-12-13
-5. [Hephaestus Hearth] HEA-GEM-43 · Hearth: the 2027 electric and gas baseline for Frazier Park (SCE and SoCalGas) · due 2026-12-13
-6. [Garage] GAR-GEM-20 · Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual · due 2026-12-13
-7. [Garage] GAR-GEM-21 · Garage: the Sorento Hybrid's 12-volt battery and hybrid battery warranty and care, from Kia · due 2026-12-13
-8. [Money · payoff simulator] MON-GEM-12 · Money: when a card may raise the rate on an existing balance (Regulation Z, the penalty rate rules) · due 2026-12-13
-9. [Money · payoff simulator] MON-GEM-13 · Money: California's medical debt rules since 2025 (credit reports and collection) · due 2026-12-13
-10. [Agora] SEL-GEM-11 · Agora: the Form 1099-K thresholds for 2026 and 2027 · due 2026-12-13
-11. [Icarus Stake] ICA-GEM-17 · Icarus: the latest Treasury bill auction rates · due 2026-12-13
-12. [Bossa Piano Studio] PIA-GEM-10 · Piano: the 1931 songs' copyright records (are they really public domain on 1 January 2027?) · due 2026-12-13
-13. [Athenaeum · Idea Vault] ATH-GEM-19 · History: the Mountain communities (Frazier Park, Lebec, Lake of the Woods, Pine Mountain Club, Fort Tejon), 1850-2025 · due 2026-12-13
-14. [Athenaeum · Idea Vault] ATH-GEM-20 · History: the Philippines under Spain, 1521-1898 · due 2026-12-13
-15. [Odyssey · Trips & Away Mode] ODY-GEM-32 · Odyssey: entering the Philippines on a US passport in 2027 · due 2026-12-13
-16. [Privacy · CA DROP] PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24 · due 2026-12-13
-17. [Kin] KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname · due 2026-12-13
-18. [Kin] KIN-GEM-62 · Kin: the Matukaitis family in Hartshorne in the 1910 and 1920 censuses · due 2026-12-13
-19. [Aether · Atmospheric & Field Lab] AET-GEM-22 · Aether: snow at Frazier Park by month (NOAA normals and records) · due 2026-12-13
-20. [Polis · Civic & Legal Watch] POL-GEM-12 · Polis: the Kern County Board of Supervisors' 2027 meetings and how to speak at one · due 2026-12-13
-21. [Continuity · Sovereign Vault] CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages · due 2026-12-13
-22. [Atlas · Work & Pay] ATL-GEM-06 · Atlas: California's 2027 minimum wage, exempt salary floor and sick-leave rules · due 2026-12-13
-23. [Aegis · Insurance & Cover] AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them · due 2026-12-13
-24. [Aegis · Insurance & Cover] AEG-GEM-08 · Aegis: motorcycle insurance in California (the MT-07) · due 2026-12-13
-25. [Prometheus Hub] HUB-GEM-29 · Prometheus Hub: the Forge on a phone after the minimum matrix (build d160): 15 findings · due 2026-12-14
-26. [Prometheus Hub] HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each) · due 2026-12-14
-27. [Prometheus Hub] HUB-GEM-31 · Prometheus Hub: five key pages measured with PageSpeed Insights (mobile) on today's build · due 2026-12-14
-28. [Kairos Meridian] KAI-GEM-18 · Kairos Meridian: the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks · due 2026-12-14
-29. [Kairos Meridian] KAI-GEM-19 · Kairos Meridian: 2027 USPS, UPS and FedEx holiday closures and no-delivery days · due 2026-12-14
-30. [Kairos Meridian] KAI-GEM-20 · Kairos Meridian: El Tejon Unified's 2026-27 board meetings and minimum days · due 2026-12-14
+1. [Midas Ledger] MID-GEM-15 · Midas: 30 minimum-payment and payment-due lines from issuers' sample statements · due 2026-12-06
+2. [Prometheus Hub] HUB-GEM-32 · Prometheus Hub: fix the 23 run-8 rows Muse's second read rejected (each row re-sourced to a page that says it, or trimmed to what its page says) · due 2026-12-12
+3. [Bastion · Mountain Prep] BAS-GEM-20 · Bastion: re-source every dated closure on the ten ways out (one row per closure, from the notice that announced it) · due 2026-12-12
+4. [Prometheus Hub] HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time) · due 2026-12-13
+5. [Hephaestus Hearth] HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other) · due 2026-12-13
+6. [Hephaestus Hearth] HEA-GEM-43 · Hearth: the 2027 electric and gas baseline for Frazier Park (SCE and SoCalGas) · due 2026-12-13
+7. [Garage] GAR-GEM-20 · Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual · due 2026-12-13
+8. [Garage] GAR-GEM-21 · Garage: the Sorento Hybrid's 12-volt battery and hybrid battery warranty and care, from Kia · due 2026-12-13
+9. [Agora] SEL-GEM-11 · Agora: the Form 1099-K thresholds for 2026 and 2027 · due 2026-12-13
+10. [Icarus Stake] ICA-GEM-17 · Icarus: the latest Treasury bill auction rates · due 2026-12-13
+11. [Bossa Piano Studio] PIA-GEM-10 · Piano: the 1931 songs' copyright records (are they really public domain on 1 January 2027?) · due 2026-12-13
+12. [Athenaeum · Idea Vault] ATH-GEM-19 · History: the Mountain communities (Frazier Park, Lebec, Lake of the Woods, Pine Mountain Club, Fort Tejon), 1850-2025 · due 2026-12-13
+13. [Athenaeum · Idea Vault] ATH-GEM-20 · History: the Philippines under Spain, 1521-1898 · due 2026-12-13
+14. [Odyssey · Trips & Away Mode] ODY-GEM-32 · Odyssey: entering the Philippines on a US passport in 2027 · due 2026-12-13
+15. [Privacy · CA DROP] PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24 · due 2026-12-13
+16. [Kin] KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname · due 2026-12-13
+17. [Kin] KIN-GEM-62 · Kin: the Matukaitis family in Hartshorne in the 1910 and 1920 censuses · due 2026-12-13
+18. [Aether · Atmospheric & Field Lab] AET-GEM-22 · Aether: snow at Frazier Park by month (NOAA normals and records) · due 2026-12-13
+19. [Polis · Civic & Legal Watch] POL-GEM-12 · Polis: the Kern County Board of Supervisors' 2027 meetings and how to speak at one · due 2026-12-13
+20. [Continuity · Sovereign Vault] CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages · due 2026-12-13
+21. [Atlas · Work & Pay] ATL-GEM-06 · Atlas: California's 2027 minimum wage, exempt salary floor and sick-leave rules · due 2026-12-13
+22. [Aegis · Insurance & Cover] AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them · due 2026-12-13
+23. [Aegis · Insurance & Cover] AEG-GEM-08 · Aegis: motorcycle insurance in California (the MT-07) · due 2026-12-13
+24. [Prometheus Hub] HUB-GEM-29 · Prometheus Hub: the Forge on a phone after the minimum matrix (build d160): 15 findings · due 2026-12-14
+25. [Prometheus Hub] HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each) · due 2026-12-14
+26. [Prometheus Hub] HUB-GEM-31 · Prometheus Hub: five key pages measured with PageSpeed Insights (mobile) on today's build · due 2026-12-14
+27. [Kairos Meridian] KAI-GEM-18 · Kairos Meridian: the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks · due 2026-12-14
+28. [Kairos Meridian] KAI-GEM-19 · Kairos Meridian: 2027 USPS, UPS and FedEx holiday closures and no-delivery days · due 2026-12-14
+29. [Kairos Meridian] KAI-GEM-20 · Kairos Meridian: El Tejon Unified's 2026-27 board meetings and minimum days · due 2026-12-14
+30. [Midas Ledger] MID-GEM-17 · Midas: 12 more rows for the library's rules tab: Regulation Z on promotional and deferred-interest balances, late fees and penalty rates, from the regulation text · due 2026-12-14
 31. [Hephaestus Hearth] HEA-GEM-44 · Hephaestus Hearth: freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) · due 2026-12-14
 32. [Hephaestus Hearth] HEA-GEM-45 · Hephaestus Hearth: when Kern County needs a permit for a water heater, furnace, reroof, windows, solar or an EV charger, and the fee · due 2026-12-14
 33. [Hephaestus Hearth] HEA-GEM-46 · Hephaestus Hearth: wood stoves and fireplaces at Frazier Park: which air district, burn-day rules and EPA-certified stove rules · due 2026-12-14
@@ -123,16 +123,68 @@ IN THIS ORDER:
 103. [Quartermaster · Supply & Valley Runs] QMR-GEM-01 · Quartermaster: how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance · due 2026-12-14
 104. [Quartermaster · Supply & Valley Runs] QMR-GEM-02 · Quartermaster: the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs · due 2026-12-14
 105. [Quartermaster · Supply & Valley Runs] QMR-GEM-03 · Quartermaster: free USPS shipping supplies and the Priority Mail box sizes and weights · due 2026-12-14
-106. [Ludus Arcade] GAM-GEM-09 · Games: GTA VI updates and fixes from Dec 16 to Jan 15 · due 2026-12-22
-107. [Kairos Meridian] KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published · due 2026-12-31
-108. [Aether · Atmospheric & Field Lab] AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued · due 2027-01-03
-109. [Atlas · Work & Pay] ATL-GEM-05 · Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T) · due 2027-01-10
-110. [Kairos Meridian] KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them · due 2027-01-15
-111. [Agora] SEL-GEM-07 · Selling: USPS retail prices after the holiday price ends (from 2027-01-18) · due 2027-01-20
-112. [Polis · Civic & Legal Watch] POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities · due 2027-01-20
+106. [Midas Ledger] MID-GEM-18 · Midas: the newest card agreement on file for each of the 25 issuers in the library, from the CFPB's agreement database · due 2026-12-16
+107. [Ludus Arcade] GAM-GEM-09 · Games: GTA VI updates and fixes from Dec 16 to Jan 15 · due 2026-12-22
+108. [Midas Ledger] MID-GEM-16 · Midas: the full 2026 and 2027 federal and California rate tables, not just the headline limits · due 2026-12-28
+109. [Kairos Meridian] KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published · due 2026-12-31
+110. [Aether · Atmospheric & Field Lab] AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued · due 2027-01-03
+111. [Atlas · Work & Pay] ATL-GEM-05 · Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T) · due 2027-01-10
+112. [Kairos Meridian] KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them · due 2027-01-15
+113. [Agora] SEL-GEM-07 · Selling: USPS retail prices after the holiday price ends (from 2027-01-18) · due 2027-01-20
+114. [Polis · Civic & Legal Watch] POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities · due 2027-01-20
 
-==================== 1. PROMETHEUS HUB ====================
-## 1. HUB-GEM-32 · Prometheus Hub: fix the 23 run-8 rows Muse's second read rejected (each row re-sourced to a page that says it, or trimmed to what its page says)
+==================== 1. MIDAS LEDGER ====================
+## 1. MID-GEM-15 · Midas: 30 minimum-payment and payment-due lines from issuers' sample statements
+
+**Due:** 2026-12-06 · **State:** now
+
+**What it unlocks:** Claude adds them to the parser's test material (the parser itself stays protected).
+
+**Read first:**
+- Issuers' public sample statements and 'how to read your statement' pages (Synchrony, Citi, Chase, Capital One, Discover, Amex, Wells Fargo, Bread, Barclays)
+- Regulation Z model forms G-18 (minimum payment warning)
+
+**Do this:**
+1. Find 30 lines from at least 6 issuers that state the minimum payment, the payment due date, the late fee, or the minimum payment warning.
+2. Copy each line exactly as printed.
+
+**Make:** `midas_gemini_payment-lines_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Midas Ledger/incoming (AI drop files)/ (https://drive.google.com/drive/folders/19qbU6WlR_6xCWIN8BoQFw4lCujSKzV7d)
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): 1, 2, 3 ...
+- `issuer` (text): 
+- `line` (text): exactly as printed
+- `kind` (text): minimum, due date, late fee or warning
+- `url` (url): the page you opened, on the official site
+- `quote` (text): copied word for word from that page, 300 characters at most
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the maker's, agency's or store's own site (never a blog, forum, wiki, reseller, or AI summary).
+- [ ] Every quote is copied word for word from that page or PDF page and is there now.
+- [ ] Every number has its unit in its own field; anything worked out shows its arithmetic in the field that says 'math'.
+- [ ] No row is a copy of another with the names changed.
+- [ ] The file is valid JSON (or exactly the Markdown asked for) and is named exactly as asked.
+
+**How many:** 30
+
+**Done when:** 30 lines from at least 6 issuers.
+
+**How Claude checks it:**
+- Claude opens 12 rows at random against their pages and redoes every 'math' field.
+
+**Not done (sent back) if:** (and the rules at the top)
+- fewer rows than the count, or a row missing a field
+- a URL that does not open, is a home page or a search page, or does not say what the row claims
+- a quote that is not on the page it cites (Claude opens rows at random)
+- arithmetic that does not add up when Claude redoes it
+- a guess written as a fact (write 'not stated' and name the page you checked)
+
+==================== 2. PROMETHEUS HUB ====================
+## 2. HUB-GEM-32 · Prometheus Hub: fix the 23 run-8 rows Muse's second read rejected (each row re-sourced to a page that says it, or trimmed to what its page says)
 
 **Due:** 2026-12-12 · **State:** now
 
@@ -185,8 +237,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a row whose quote does not carry its value
 
-==================== 2. BASTION · MOUNTAIN PREP ====================
-## 2. BAS-GEM-20 · Bastion: re-source every dated closure on the ten ways out (one row per closure, from the notice that announced it)
+==================== 3. BASTION · MOUNTAIN PREP ====================
+## 3. BAS-GEM-20 · Bastion: re-source every dated closure on the ten ways out (one row per closure, from the notice that announced it)
 
 **Due:** 2026-12-12 · **State:** now
 
@@ -240,8 +292,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a date that is not in the quote
 
-==================== 3. PROMETHEUS HUB ====================
-## 3. HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time)
+==================== 4. PROMETHEUS HUB ====================
+## 4. HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time)
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -291,8 +343,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 4. HEPHAESTUS HEARTH ====================
-## 4. HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other)
+==================== 5. HEPHAESTUS HEARTH ====================
+## 5. HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other)
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -342,8 +394,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 5. HEPHAESTUS HEARTH ====================
-## 5. HEA-GEM-43 · Hearth: the 2027 electric and gas baseline for Frazier Park (SCE and SoCalGas)
+==================== 6. HEPHAESTUS HEARTH ====================
+## 6. HEA-GEM-43 · Hearth: the 2027 electric and gas baseline for Frazier Park (SCE and SoCalGas)
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -391,8 +443,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 6. GARAGE ====================
-## 6. GAR-GEM-20 · Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual
+==================== 7. GARAGE ====================
+## 7. GAR-GEM-20 · Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -441,8 +493,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 7. GARAGE ====================
-## 7. GAR-GEM-21 · Garage: the Sorento Hybrid's 12-volt battery and hybrid battery warranty and care, from Kia
+==================== 8. GARAGE ====================
+## 8. GAR-GEM-21 · Garage: the Sorento Hybrid's 12-volt battery and hybrid battery warranty and care, from Kia
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -489,102 +541,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 8. MONEY · PAYOFF SIMULATOR ====================
-## 8. MON-GEM-12 · Money: when a card may raise the rate on an existing balance (Regulation Z, the penalty rate rules)
-
-**Due:** 2026-12-13 · **State:** now
-
-**What it unlocks:** Midas can warn before a late payment triggers a penalty rate.
-
-**Read first:**
-- https://www.consumerfinance.gov/rules-policy/regulations/1026/55/
-
-**Do this:**
-1. When a card may raise the APR on an existing balance, the 45-day notice, the 60-day late rule, the six-month review and the cure after six on-time payments.
-
-**Make:** `money_gemini_penalty-apr_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `rule` (text): the rule
-- `section` (text): 1026.x(y)
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 10
-
-**Done when:** 10 rows from the CFPB's Regulation Z.
-
-**How Claude checks it:**
-- Claude checks three rows against their pages.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler)
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-==================== 9. MONEY · PAYOFF SIMULATOR ====================
-## 9. MON-GEM-13 · Money: California's medical debt rules since 2025 (credit reports and collection)
-
-**Due:** 2026-12-13 · **State:** now
-
-**What it unlocks:** Midas knows which debts cannot hurt the credit report.
-
-**Read first:**
-- https://leginfo.legislature.ca.gov/
-
-**Do this:**
-1. What SB 1061 and the Hospital Fair Pricing rules say about reporting, collection and interest on medical debt, with the code sections.
-
-**Make:** `money_gemini_medical-debt_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `rule` (text): the rule
-- `section` (text): code section
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 8
-
-**Done when:** 8 rows from the codes (leginfo).
-
-**How Claude checks it:**
-- Claude checks three rows against their pages.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler)
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-==================== 10. AGORA ====================
-## 10. SEL-GEM-11 · Agora: the Form 1099-K thresholds for 2026 and 2027
+==================== 9. AGORA ====================
+## 9. SEL-GEM-11 · Agora: the Form 1099-K thresholds for 2026 and 2027
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -631,8 +589,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 11. ICARUS STAKE ====================
-## 11. ICA-GEM-17 · Icarus: the latest Treasury bill auction rates
+==================== 10. ICARUS STAKE ====================
+## 10. ICA-GEM-17 · Icarus: the latest Treasury bill auction rates
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -680,8 +638,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 12. BOSSA PIANO STUDIO ====================
-## 12. PIA-GEM-10 · Piano: the 1931 songs' copyright records (are they really public domain on 1 January 2027?)
+==================== 11. BOSSA PIANO STUDIO ====================
+## 11. PIA-GEM-10 · Piano: the 1931 songs' copyright records (are they really public domain on 1 January 2027?)
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -728,8 +686,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 13. ATHENAEUM · IDEA VAULT ====================
-## 13. ATH-GEM-19 · History: the Mountain communities (Frazier Park, Lebec, Lake of the Woods, Pine Mountain Club, Fort Tejon), 1850-2025
+==================== 12. ATHENAEUM · IDEA VAULT ====================
+## 12. ATH-GEM-19 · History: the Mountain communities (Frazier Park, Lebec, Lake of the Woods, Pine Mountain Club, Fort Tejon), 1850-2025
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -783,8 +741,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 14. ATHENAEUM · IDEA VAULT ====================
-## 14. ATH-GEM-20 · History: the Philippines under Spain, 1521-1898
+==================== 13. ATHENAEUM · IDEA VAULT ====================
+## 13. ATH-GEM-20 · History: the Philippines under Spain, 1521-1898
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -838,8 +796,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 15. ODYSSEY · TRIPS & AWAY MODE ====================
-## 15. ODY-GEM-32 · Odyssey: entering the Philippines on a US passport in 2027
+==================== 14. ODYSSEY · TRIPS & AWAY MODE ====================
+## 14. ODY-GEM-32 · Odyssey: entering the Philippines on a US passport in 2027
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -885,8 +843,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 16. PRIVACY · CA DROP ====================
-## 16. PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24
+==================== 15. PRIVACY · CA DROP ====================
+## 15. PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -935,8 +893,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 17. KIN ====================
-## 17. KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname
+==================== 16. KIN ====================
+## 16. KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -985,8 +943,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 18. KIN ====================
-## 18. KIN-GEM-62 · Kin: the Matukaitis family in Hartshorne in the 1910 and 1920 censuses
+==================== 17. KIN ====================
+## 17. KIN-GEM-62 · Kin: the Matukaitis family in Hartshorne in the 1910 and 1920 censuses
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -1034,8 +992,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 19. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 19. AET-GEM-22 · Aether: snow at Frazier Park by month (NOAA normals and records)
+==================== 18. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 18. AET-GEM-22 · Aether: snow at Frazier Park by month (NOAA normals and records)
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -1082,8 +1040,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 20. POLIS · CIVIC & LEGAL WATCH ====================
-## 20. POL-GEM-12 · Polis: the Kern County Board of Supervisors' 2027 meetings and how to speak at one
+==================== 19. POLIS · CIVIC & LEGAL WATCH ====================
+## 19. POL-GEM-12 · Polis: the Kern County Board of Supervisors' 2027 meetings and how to speak at one
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -1129,8 +1087,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 21. CONTINUITY · SOVEREIGN VAULT ====================
-## 21. CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages
+==================== 20. CONTINUITY · SOVEREIGN VAULT ====================
+## 20. CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -1176,8 +1134,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 22. ATLAS · WORK & PAY ====================
-## 22. ATL-GEM-06 · Atlas: California's 2027 minimum wage, exempt salary floor and sick-leave rules
+==================== 21. ATLAS · WORK & PAY ====================
+## 21. ATL-GEM-06 · Atlas: California's 2027 minimum wage, exempt salary floor and sick-leave rules
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -1223,8 +1181,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 23. AEGIS · INSURANCE & COVER ====================
-## 23. AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them
+==================== 22. AEGIS · INSURANCE & COVER ====================
+## 22. AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -1272,8 +1230,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 24. AEGIS · INSURANCE & COVER ====================
-## 24. AEG-GEM-08 · Aegis: motorcycle insurance in California (the MT-07)
+==================== 23. AEGIS · INSURANCE & COVER ====================
+## 23. AEG-GEM-08 · Aegis: motorcycle insurance in California (the MT-07)
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -1319,8 +1277,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 25. PROMETHEUS HUB ====================
-## 25. HUB-GEM-29 · Prometheus Hub: the Forge on a phone after the minimum matrix (build d160): 15 findings
+==================== 24. PROMETHEUS HUB ====================
+## 24. HUB-GEM-29 · Prometheus Hub: the Forge on a phone after the minimum matrix (build d160): 15 findings
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1367,8 +1325,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 26. PROMETHEUS HUB ====================
-## 26. HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)
+==================== 25. PROMETHEUS HUB ====================
+## 25. HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1414,8 +1372,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 27. PROMETHEUS HUB ====================
-## 27. HUB-GEM-31 · Prometheus Hub: five key pages measured with PageSpeed Insights (mobile) on today's build
+==================== 26. PROMETHEUS HUB ====================
+## 26. HUB-GEM-31 · Prometheus Hub: five key pages measured with PageSpeed Insights (mobile) on today's build
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1465,8 +1423,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 28. KAIROS MERIDIAN ====================
-## 28. KAI-GEM-18 · Kairos Meridian: the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks
+==================== 27. KAIROS MERIDIAN ====================
+## 27. KAI-GEM-18 · Kairos Meridian: the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1514,8 +1472,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 29. KAIROS MERIDIAN ====================
-## 29. KAI-GEM-19 · Kairos Meridian: 2027 USPS, UPS and FedEx holiday closures and no-delivery days
+==================== 28. KAIROS MERIDIAN ====================
+## 28. KAI-GEM-19 · Kairos Meridian: 2027 USPS, UPS and FedEx holiday closures and no-delivery days
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1561,8 +1519,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 30. KAIROS MERIDIAN ====================
-## 30. KAI-GEM-20 · Kairos Meridian: El Tejon Unified's 2026-27 board meetings and minimum days
+==================== 29. KAIROS MERIDIAN ====================
+## 29. KAI-GEM-20 · Kairos Meridian: El Tejon Unified's 2026-27 board meetings and minimum days
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1607,6 +1565,56 @@ IN THIS ORDER:
 - a row whose subject differs from the task's subject
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 30. MIDAS LEDGER ====================
+## 30. MID-GEM-17 · Midas: 12 more rows for the library's rules tab: Regulation Z on promotional and deferred-interest balances, late fees and penalty rates, from the regulation text
+
+**Due:** 2026-12-14 · **State:** now
+
+**What it unlocks:** Midas shows them as a seventh section of the rules tab once Claude and Muse have checked them.
+
+**Read first:**
+- https://www.ecfr.gov/current/title-12/chapter-X/part-1026
+
+**Do this:**
+1. From the eCFR text of 12 CFR 1026 and its official interpretations (Supplement I): one row per rule a cardholder meets, in plain English, with the paragraph number and its own words.
+
+**Make:** `midas_gemini_regz-rules_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Midas Ledger/incoming (AI drop files)/ (https://drive.google.com/drive/folders/19qbU6WlR_6xCWIN8BoQFw4lCujSKzV7d)
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `rule` (text): the rule in one plain sentence
+- `section` (text): the paragraph, e.g. 1026.55(b)(1)
+- `source_url` (url): the eCFR page
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the maker's, agency's or store's own site (never a blog, forum, wiki, reseller, or AI summary).
+- [ ] Every quote is copied word for word from that page or PDF page and is there now.
+- [ ] Every number has its unit in its own field; anything worked out shows its arithmetic in the field that says 'math'.
+- [ ] No row is a copy of another with the names changed.
+- [ ] The file is valid JSON (or exactly the Markdown asked for) and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each quoted from the regulation or its official interpretation.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- fewer rows than the count, or a row missing a field
+- a URL that does not open, is a home page or a search page, or does not say what the row claims
+- a quote that is not on the page it cites (Claude opens rows at random)
+- arithmetic that does not add up when Claude redoes it
+- a guess written as a fact (write 'not stated' and name the page you checked)
+- a rule paraphrased from a bank's or a blog's page instead of the regulation
 
 ==================== 31. HEPHAESTUS HEARTH ====================
 ## 31. HEA-GEM-44 · Hephaestus Hearth: freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS)
@@ -5159,8 +5167,58 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 106. LUDUS ARCADE ====================
-## 106. GAM-GEM-09 · Games: GTA VI updates and fixes from Dec 16 to Jan 15
+==================== 106. MIDAS LEDGER ====================
+## 106. MID-GEM-18 · Midas: the newest card agreement on file for each of the 25 issuers in the library, from the CFPB's agreement database
+
+**Due:** 2026-12-16 · **State:** now
+
+**What it unlocks:** The issuers tab shows when each issuer's terms were last filed, and Claude re-reads any that changed.
+
+**Read first:**
+- https://www.consumerfinance.gov/credit-cards/agreements/
+
+**Do this:**
+1. For each issuer named in data/issuers.json, open its page in the CFPB credit card agreement database and record the newest agreement's product, its posting quarter and its penalty APR as printed.
+
+**Make:** `midas_gemini_agreements-dates_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Midas Ledger/incoming (AI drop files)/ (https://drive.google.com/drive/folders/19qbU6WlR_6xCWIN8BoQFw4lCujSKzV7d)
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `issuer` (text): as named in data/issuers.json
+- `product` (text): the newest agreement's product name
+- `posted` (text): the quarter the database gives, e.g. Q3 2026
+- `penalty_apr` (text): as printed, or 'none' or 'not stated'
+- `source_url` (url): the agreement or the issuer's database page
+- `checked` (date): YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the maker's, agency's or store's own site (never a blog, forum, wiki, reseller, or AI summary).
+- [ ] Every quote is copied word for word from that page or PDF page and is there now.
+- [ ] Every number has its unit in its own field; anything worked out shows its arithmetic in the field that says 'math'.
+- [ ] No row is a copy of another with the names changed.
+- [ ] The file is valid JSON (or exactly the Markdown asked for) and is named exactly as asked.
+
+**How many:** 25
+
+**Done when:** 25 rows, one per issuer, each from the CFPB database.
+
+**How Claude checks it:**
+- Claude opens five rows' pages.
+- Muse second-reads a sample before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- fewer rows than the count, or a row missing a field
+- a URL that does not open, is a home page or a search page, or does not say what the row claims
+- a quote that is not on the page it cites (Claude opens rows at random)
+- arithmetic that does not add up when Claude redoes it
+- a guess written as a fact (write 'not stated' and name the page you checked)
+
+==================== 107. LUDUS ARCADE ====================
+## 107. GAM-GEM-09 · Games: GTA VI updates and fixes from Dec 16 to Jan 15
 
 **Due:** 2026-12-22 · **State:** now
 
@@ -5195,8 +5253,63 @@ IN THIS ORDER:
 - rows missing to reach the count
 - a source that is a blog, forum or AI summary where an official page exists
 
-==================== 107. KAIROS MERIDIAN ====================
-## 107. KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published
+==================== 108. MIDAS LEDGER ====================
+## 108. MID-GEM-16 · Midas: the full 2026 and 2027 federal and California rate tables, not just the headline limits
+
+**Due:** 2026-12-28 · **State:** now
+
+**What it unlocks:** Midas computes the household's 2026 tax and projects 2027 from official tables alone.
+
+**Read first:**
+- IRS Rev. Proc. 2025-32 (2026 inflation adjustments) and the 2027 revenue procedure (released October 2026), irs.gov
+- FTB's 2026 and 2027 tax rate schedules and exemption credits (ftb.ca.gov; 2027 posts in late December)
+- SSA's 2027 fact sheet (wage base, earnings test)
+
+**Do this:**
+1. Federal 2026 and 2027: every bracket edge for Single, Married filing jointly and Head of household; 0/15/20 % capital-gains thresholds; the 3.8 % NIIT thresholds (statutory, not indexed: say so); AMT exemption and phase-out; Child Tax Credit and its phase-out; the earned income credit table for 0-3 children.
+2. California 2026 and 2027: every bracket edge for Single and Joint, the personal and dependent exemption credits and their phase-out, the mental health services tax threshold.
+3. Each row from the revenue procedure or FTB page with section or table number; a 2027 California row is 'not stated' until FTB posts it, with the date you checked.
+
+**Make:** `midas_gemini_rate-tables-2026-2027_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Midas Ledger/incoming (AI drop files)/ (https://drive.google.com/drive/folders/19qbU6WlR_6xCWIN8BoQFw4lCujSKzV7d)
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): 1, 2, 3 ...
+- `tax_year` (number): 2026 or 2027
+- `jurisdiction` (text): Federal or California
+- `table` (text): brackets, capital gains, AMT, credit, ...
+- `filing_status` (text): Single, MFJ, HOH
+- `rate_pct` (number): the rate, or blank for a threshold row
+- `from_usd` (number): lower edge
+- `to_usd` (number): upper edge, blank for the top
+- `authority` (text): Rev. Proc. section or FTB table
+- `url` (url): the page or PDF you opened
+- `quote` (text): copied word for word, 300 characters at most
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the maker's, agency's or store's own site (never a blog, forum, wiki, reseller, or AI summary).
+- [ ] Every quote is copied word for word from that page or PDF page and is there now.
+- [ ] Every number has its unit in its own field; anything worked out shows its arithmetic in the field that says 'math'.
+- [ ] No row is a copy of another with the names changed.
+- [ ] The file is valid JSON (or exactly the Markdown asked for) and is named exactly as asked.
+
+**Done when:** Every federal table for both years and California's 2026 tables; California 2027 filled once FTB posts it (check again after Dec 20).
+
+**How Claude checks it:**
+- Claude opens 12 rows at random against their pages and redoes every 'math' field.
+
+**Not done (sent back) if:** (and the rules at the top)
+- fewer rows than the count, or a row missing a field
+- a URL that does not open, is a home page or a search page, or does not say what the row claims
+- a quote that is not on the page it cites (Claude opens rows at random)
+- arithmetic that does not add up when Claude redoes it
+- a guess written as a fact (write 'not stated' and name the page you checked)
+
+==================== 109. KAIROS MERIDIAN ====================
+## 109. KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published
 
 **Due:** 2026-12-31 · **State:** now
 
@@ -5241,8 +5354,8 @@ IN THIS ORDER:
 - a quote that is not on the page it cites (Claude opens rows at random)
 - a guess written as a fact (write 'not stated' and name the page you checked)
 
-==================== 108. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 108. AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued
+==================== 110. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 110. AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued
 
 **Due:** 2027-01-03 · **State:** now
 
@@ -5291,8 +5404,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 109. ATLAS · WORK & PAY ====================
-## 109. ATL-GEM-05 · Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T)
+==================== 111. ATLAS · WORK & PAY ====================
+## 111. ATL-GEM-05 · Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T)
 
 **Due:** 2027-01-10 · **State:** now
 
@@ -5341,8 +5454,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 110. KAIROS MERIDIAN ====================
-## 110. KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them
+==================== 112. KAIROS MERIDIAN ====================
+## 112. KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them
 
 **Due:** 2027-01-15 · **State:** now
 
@@ -5388,8 +5501,8 @@ IN THIS ORDER:
 - arithmetic that does not add up when Claude redoes it
 - a guess written as a fact (write 'not stated' and name the page you checked)
 
-==================== 111. AGORA ====================
-## 111. SEL-GEM-07 · Selling: USPS retail prices after the holiday price ends (from 2027-01-18)
+==================== 113. AGORA ====================
+## 113. SEL-GEM-07 · Selling: USPS retail prices after the holiday price ends (from 2027-01-18)
 
 **Due:** 2027-01-20 · **State:** now
 
@@ -5440,8 +5553,8 @@ IN THIS ORDER:
 - arithmetic that does not add up when Claude redoes it
 - a guess written as a fact (write 'not stated' and name the page you checked)
 
-==================== 112. POLIS · CIVIC & LEGAL WATCH ====================
-## 112. POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities
+==================== 114. POLIS · CIVIC & LEGAL WATCH ====================
+## 114. POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities
 
 **Due:** 2027-01-20 · **State:** now
 

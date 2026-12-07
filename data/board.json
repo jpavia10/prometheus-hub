@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 15:27 UTC",
+ "updated": "2026-12-07 15:35 UTC",
  "pillars": [
   {
    "id": "hub",
@@ -36,7 +36,15 @@
    "name": "Midas Ledger",
    "state": "live",
    "live": "https://jpavia10.github.io/midas-ledger/",
-   "open": {}
+   "open": {
+    "grok": 2,
+    "gemini": 4,
+    "muse": 2,
+    "chatgpt": 0,
+    "argon": 0,
+    "hydrogen": 0,
+    "claude": 0
+   }
   },
   {
    "id": "titan",
@@ -100,17 +108,9 @@
   {
    "id": "money",
    "name": "Money · payoff simulator",
-   "state": "live",
+   "state": "paused",
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/money/",
-   "open": {
-    "grok": 0,
-    "gemini": 2,
-    "muse": 0,
-    "chatgpt": 0,
-    "argon": 0,
-    "hydrogen": 0,
-    "claude": 0
-   }
+   "open": {}
   },
   {
    "id": "selling",

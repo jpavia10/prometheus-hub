@@ -36,7 +36,7 @@ const DEPS = {
   continuity: ["privacy", "bastion"],
   forge: ["foundry"],
   foundry: ["athenaeum", "forge"],
-  garage: ["records", "odyssey", "money"],
+  garage: ["records", "odyssey", "midas"],
   hearth: ["argus", "records", "aether"],
   hermes: ["privacy", "polis"],
   icarus: ["observatory"],
@@ -51,7 +51,7 @@ const DEPS = {
   presence: ["mythos"],
   privacy: ["hermes", "continuity", "polis"],
   records: ["garage", "hearth", "kin"],
-  selling: ["money"],
+  selling: ["midas"],
 };
 
 const regPath = path.join(ROOT, "pillars.json");

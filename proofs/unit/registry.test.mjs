@@ -30,17 +30,17 @@ function makeSandboxCopy() {
   return dir;
 }
 
-test("canonical registry passes validation across all 30 destinations and 28 manifests", () => {
+test("canonical registry passes validation across all 29 destinations and 27 manifests (Money retired into Midas, 7 Dec 2026)", () => {
   const res = validateRegistry({ rootDir: ROOT });
   assert.equal(res.ok, true, res.errors.join("\n"));
   assert.equal(res.errors.length, 0);
   assert.deepEqual(res.stats, {
     totalRegistryEntries: 32,
-    activeDestinations: 30,
-    localPillars: 28,
+    activeDestinations: 29,
+    localPillars: 27,
     externalPillars: 2,
-    manifests: 28,
-    completeManifests: 28,
+    manifests: 27,
+    completeManifests: 27,
     capabilities: 29,
   });
 });

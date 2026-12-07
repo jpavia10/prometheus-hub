@@ -18,8 +18,7 @@ const back = (k) => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c
 const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 const S = { yaw: 0.26, vel: 0.5, pitch: 0, zoom: 1, born: false };                                    // survives a redraw of the view
 export const SYNAPSES = [
-  ["selling", "money", "105,240,195"],
-  ["money", "midas", "87,239,192"],
+  ["selling", "midas", "105,240,195"],
   ["midas", "titan", "201,184,234"],
   ["titan", "argus", "184,206,234"],
   ["selling", "titan", "159,212,230"],

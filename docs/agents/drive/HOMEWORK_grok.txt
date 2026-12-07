@@ -1,6 +1,6 @@
 HOMEWORK — Grok (every pillar)
 
-Updated 2026-12-07 07:04 UTC. 58 to do across 28 pillars.
+Updated 2026-12-07 15:35 UTC. 60 to do across 29 pillars.
 
 Work only when Joseph opens a session and asks (Joseph, 2026-11-19: you used 84.6 % of his quota without being prompted). When he asks, work this list top to bottom, one file per task, and say what you saved. Never start work on your own. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -18,63 +18,126 @@ EVERY TASK BELOW IS SENT BACK IF:
 - a file saved anywhere but the folder named here, or under another name
 
 IN THIS ORDER:
-1. [Prometheus Hub] HUB-GRK-04 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today · due 2026-12-18
-2. [Prometheus Hub] HUB-GRK-05 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day · due 2026-12-18
-3. [Kairos Meridian] KAI-GRK-04 · Kairos Meridian: official 2027 dates that moved in the last 30 days (IRS, FTB, DMV, Kern County, El Tejon Unified) · due 2026-12-18
-4. [Kairos Meridian] KAI-GRK-05 · Kairos Meridian: the 2027 clock changes for the places Joseph travels (US, Mexico, EU, UK, the Philippines) · due 2026-12-18
-5. [Hephaestus Hearth] HEA-GRK-05 · Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages · due 2026-12-18
-6. [Hephaestus Hearth] HEA-GRK-06 · Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators · due 2026-12-18
-7. [Garage] GAR-GRK-05 · Garage: NHTSA recalls, TSBs and investigations opened since 1 Nov 2026 for the 2025 Sorento Hybrid and the MT-07 · due 2026-12-18
-8. [Garage] GAR-GRK-06 · Garage: I-5 Grapevine closures and chain controls in the last 30 days (Caltrans and CHP) · due 2026-12-18
-9. [Apollo Temple] APO-GRK-03 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages · due 2026-12-18
-10. [Apollo Temple] APO-GRK-04 · Apollo Temple: FDA and USDA food recalls in the last 30 days that touch foods Apollo lists · due 2026-12-18
-11. [Agora] SEL-GRK-04 · Agora: What changed in '2026 shipping and seller fees' against today's pages · due 2026-12-18
-12. [Agora] SEL-GRK-05 · Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027 · due 2026-12-18
-13. [Records · Paper Killer] REC-GRK-04 · Records: What changed in 'California DMV renewal rules' against today's pages · due 2026-12-18
-14. [Records · Paper Killer] REC-GRK-05 · Records: DMV, IRS and State Department notices in the last 30 days that change a renewal or filing step Records shows · due 2026-12-18
-15. [Icarus Stake] ICA-GRK-04 · Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages · due 2026-12-18
-16. [Icarus Stake] ICA-GRK-05 · Icarus Stake: the last 10 official releases (BLS, BEA, Fed, Treasury): did each come out on the date Icarus lists? · due 2026-12-18
-17. [Hermes Post] HER-GRK-04 · Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff · due 2026-12-18
-18. [Hermes Post] HER-GRK-05 · Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows · due 2026-12-18
-19. [Bossa Piano Studio] PIA-GRK-03 · Bossa Piano Studio: What changed in 'Songs entering the US public domain on 1 Jan 2027' against today's pages · due 2026-12-18
-20. [Bossa Piano Studio] PIA-GRK-04 · Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages) · due 2026-12-18
-21. [Bastion · Mountain Prep] BAS-GRK-05 · Bastion: What changed in 'Evacuation zones for the towns around you' against today's pages · due 2026-12-18
-22. [Bastion · Mountain Prep] BAS-GRK-06 · Bastion: official posts in the last 30 days about the mountain communities (Kern Fire, Kern OES, NWS, Caltrans, SCE) · due 2026-12-18
-23. [Athenaeum · Idea Vault] ATH-GRK-03 · Athenaeum: check 20 chronicle entries' dates against their sources today · due 2026-12-18
-24. [Athenaeum · Idea Vault] ATH-GRK-04 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations · due 2026-12-18
-25. [Odyssey · Trips & Away Mode] ODY-GRK-03 · Odyssey: What changed in 'Entering Europe and the UK on a US passport from 2027' against today's pages · due 2026-12-18
-26. [Odyssey · Trips & Away Mode] ODY-GRK-04 · Odyssey: travel advisories and entry changes in the last 30 days for the Philippines, Mexico, the EU and the UK · due 2026-12-18
-27. [Privacy · CA DROP] PRI-GRK-05 · Privacy: What changed in 'Sign-in security for the 25 accounts' against today's pages · due 2026-12-18
-28. [Privacy · CA DROP] PRI-GRK-06 · Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers · due 2026-12-18
-29. [Argus Album] ARG-GRK-04 · Argus Album: What changed in 'Which phone browsers can open a HEIC photo' against today's pages · due 2026-12-18
-30. [Argus Album] ARG-GRK-05 · Argus Album: do Argus's album pictures open, at the right size, on a phone today: 25 checked · due 2026-12-18
-31. [Ludus Arcade] GAM-GRK-03 · Ludus Arcade: What changed in 'GTA VI updates since launch' against today's pages · due 2026-12-18
-32. [Ludus Arcade] GAM-GRK-04 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 · due 2026-12-18
-33. [Forge] FOR-GRK-03 · Forge: check 25 Forge rows against their queue files (state, due, owner) · due 2026-12-18
-34. [Forge] FOR-GRK-04 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) · due 2026-12-18
-35. [Foundry] FDY-GRK-04 · Foundry: What changed in 'What it takes to sell each invention' against today's pages · due 2026-12-18
-36. [Foundry] FDY-GRK-05 · Foundry: patents and products from the last 12 months that overlap each of the 11 inventions · due 2026-12-18
-37. [Observatory] OBS-GRK-04 · Observatory: What changed in 'The official feeds for every subject' against today's pages · due 2026-12-18
-38. [Observatory] OBS-GRK-05 · Observatory: the 22 feeds still answer today: status, last item date and any move · due 2026-12-18
-39. [Kin] KIN-GRK-03 · Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses · due 2026-12-18
-40. [Aether · Atmospheric & Field Lab] AET-GRK-04 · Aether: the 12 sensors Aether reads: live or offline today, and their last reading time · due 2026-12-18
-41. [Aether · Atmospheric & Field Lab] AET-GRK-05 · Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record · due 2026-12-18
-42. [Polis · Civic & Legal Watch] POL-GRK-04 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities · due 2026-12-18
-43. [Polis · Civic & Legal Watch] POL-GRK-05 · Polis: re-check 12 of the Kern rules Polis shows against the county code today · due 2026-12-18
-44. [Mythos · Creative & Lore Studio] MYT-GRK-03 · Mythos: What changed in 'Registering your work' against today's pages · due 2026-12-18
-45. [Mythos · Creative & Lore Studio] MYT-GRK-04 · Mythos: books and films from 1931 entering the US public domain on 1 Jan 2027 that fit the canon · due 2026-12-18
-46. [Continuity · Sovereign Vault] CON-GRK-05 · Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages · due 2026-12-18
-47. [Continuity · Sovereign Vault] CON-GRK-06 · Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies · due 2026-12-18
-48. [Atlas · Work & Pay] ATL-GRK-01 · Atlas: What changed in 'California pay rules (Labor Code)' against today's pages · due 2026-12-18
-49. [Atlas · Work & Pay] ATL-GRK-02 · Atlas: EDD and IRS announcements in the last 30 days that change 2027 payroll numbers · due 2026-12-18
-50. [Aegis · Insurance & Cover] AEG-GRK-01 · Aegis: What changed in 'The California FAIR Plan' against today's pages · due 2026-12-18
-51. [Aegis · Insurance & Cover] AEG-GRK-02 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy · due 2026-12-18
-52. [Quartermaster · Supply & Valley Runs] QMR-GRK-01 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums · due 2026-12-18
-53. [Quartermaster · Supply & Valley Runs] QMR-GRK-02 · Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi · due 2026-12-18
-54. [Kin] KIN-GRK-04 · Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65) · due 2026-12-18 · waits for its input file
+1. [Midas Ledger] MID-GRK-01 · Give every debt in the book its APR, minimum, due day, limit and promo end · due 2026-11-09
+2. [Midas Ledger] MID-GRK-02 · A fresh book every Monday by noon PT · due 2026-11-09
+3. [Prometheus Hub] HUB-GRK-04 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today · due 2026-12-18
+4. [Prometheus Hub] HUB-GRK-05 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day · due 2026-12-18
+5. [Kairos Meridian] KAI-GRK-04 · Kairos Meridian: official 2027 dates that moved in the last 30 days (IRS, FTB, DMV, Kern County, El Tejon Unified) · due 2026-12-18
+6. [Kairos Meridian] KAI-GRK-05 · Kairos Meridian: the 2027 clock changes for the places Joseph travels (US, Mexico, EU, UK, the Philippines) · due 2026-12-18
+7. [Hephaestus Hearth] HEA-GRK-05 · Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages · due 2026-12-18
+8. [Hephaestus Hearth] HEA-GRK-06 · Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators · due 2026-12-18
+9. [Garage] GAR-GRK-05 · Garage: NHTSA recalls, TSBs and investigations opened since 1 Nov 2026 for the 2025 Sorento Hybrid and the MT-07 · due 2026-12-18
+10. [Garage] GAR-GRK-06 · Garage: I-5 Grapevine closures and chain controls in the last 30 days (Caltrans and CHP) · due 2026-12-18
+11. [Apollo Temple] APO-GRK-03 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages · due 2026-12-18
+12. [Apollo Temple] APO-GRK-04 · Apollo Temple: FDA and USDA food recalls in the last 30 days that touch foods Apollo lists · due 2026-12-18
+13. [Agora] SEL-GRK-04 · Agora: What changed in '2026 shipping and seller fees' against today's pages · due 2026-12-18
+14. [Agora] SEL-GRK-05 · Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027 · due 2026-12-18
+15. [Records · Paper Killer] REC-GRK-04 · Records: What changed in 'California DMV renewal rules' against today's pages · due 2026-12-18
+16. [Records · Paper Killer] REC-GRK-05 · Records: DMV, IRS and State Department notices in the last 30 days that change a renewal or filing step Records shows · due 2026-12-18
+17. [Icarus Stake] ICA-GRK-04 · Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages · due 2026-12-18
+18. [Icarus Stake] ICA-GRK-05 · Icarus Stake: the last 10 official releases (BLS, BEA, Fed, Treasury): did each come out on the date Icarus lists? · due 2026-12-18
+19. [Hermes Post] HER-GRK-04 · Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff · due 2026-12-18
+20. [Hermes Post] HER-GRK-05 · Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows · due 2026-12-18
+21. [Bossa Piano Studio] PIA-GRK-03 · Bossa Piano Studio: What changed in 'Songs entering the US public domain on 1 Jan 2027' against today's pages · due 2026-12-18
+22. [Bossa Piano Studio] PIA-GRK-04 · Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages) · due 2026-12-18
+23. [Bastion · Mountain Prep] BAS-GRK-05 · Bastion: What changed in 'Evacuation zones for the towns around you' against today's pages · due 2026-12-18
+24. [Bastion · Mountain Prep] BAS-GRK-06 · Bastion: official posts in the last 30 days about the mountain communities (Kern Fire, Kern OES, NWS, Caltrans, SCE) · due 2026-12-18
+25. [Athenaeum · Idea Vault] ATH-GRK-03 · Athenaeum: check 20 chronicle entries' dates against their sources today · due 2026-12-18
+26. [Athenaeum · Idea Vault] ATH-GRK-04 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations · due 2026-12-18
+27. [Odyssey · Trips & Away Mode] ODY-GRK-03 · Odyssey: What changed in 'Entering Europe and the UK on a US passport from 2027' against today's pages · due 2026-12-18
+28. [Odyssey · Trips & Away Mode] ODY-GRK-04 · Odyssey: travel advisories and entry changes in the last 30 days for the Philippines, Mexico, the EU and the UK · due 2026-12-18
+29. [Privacy · CA DROP] PRI-GRK-05 · Privacy: What changed in 'Sign-in security for the 25 accounts' against today's pages · due 2026-12-18
+30. [Privacy · CA DROP] PRI-GRK-06 · Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers · due 2026-12-18
+31. [Argus Album] ARG-GRK-04 · Argus Album: What changed in 'Which phone browsers can open a HEIC photo' against today's pages · due 2026-12-18
+32. [Argus Album] ARG-GRK-05 · Argus Album: do Argus's album pictures open, at the right size, on a phone today: 25 checked · due 2026-12-18
+33. [Ludus Arcade] GAM-GRK-03 · Ludus Arcade: What changed in 'GTA VI updates since launch' against today's pages · due 2026-12-18
+34. [Ludus Arcade] GAM-GRK-04 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 · due 2026-12-18
+35. [Forge] FOR-GRK-03 · Forge: check 25 Forge rows against their queue files (state, due, owner) · due 2026-12-18
+36. [Forge] FOR-GRK-04 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) · due 2026-12-18
+37. [Foundry] FDY-GRK-04 · Foundry: What changed in 'What it takes to sell each invention' against today's pages · due 2026-12-18
+38. [Foundry] FDY-GRK-05 · Foundry: patents and products from the last 12 months that overlap each of the 11 inventions · due 2026-12-18
+39. [Observatory] OBS-GRK-04 · Observatory: What changed in 'The official feeds for every subject' against today's pages · due 2026-12-18
+40. [Observatory] OBS-GRK-05 · Observatory: the 22 feeds still answer today: status, last item date and any move · due 2026-12-18
+41. [Kin] KIN-GRK-03 · Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses · due 2026-12-18
+42. [Aether · Atmospheric & Field Lab] AET-GRK-04 · Aether: the 12 sensors Aether reads: live or offline today, and their last reading time · due 2026-12-18
+43. [Aether · Atmospheric & Field Lab] AET-GRK-05 · Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record · due 2026-12-18
+44. [Polis · Civic & Legal Watch] POL-GRK-04 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities · due 2026-12-18
+45. [Polis · Civic & Legal Watch] POL-GRK-05 · Polis: re-check 12 of the Kern rules Polis shows against the county code today · due 2026-12-18
+46. [Mythos · Creative & Lore Studio] MYT-GRK-03 · Mythos: What changed in 'Registering your work' against today's pages · due 2026-12-18
+47. [Mythos · Creative & Lore Studio] MYT-GRK-04 · Mythos: books and films from 1931 entering the US public domain on 1 Jan 2027 that fit the canon · due 2026-12-18
+48. [Continuity · Sovereign Vault] CON-GRK-05 · Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages · due 2026-12-18
+49. [Continuity · Sovereign Vault] CON-GRK-06 · Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies · due 2026-12-18
+50. [Atlas · Work & Pay] ATL-GRK-01 · Atlas: What changed in 'California pay rules (Labor Code)' against today's pages · due 2026-12-18
+51. [Atlas · Work & Pay] ATL-GRK-02 · Atlas: EDD and IRS announcements in the last 30 days that change 2027 payroll numbers · due 2026-12-18
+52. [Aegis · Insurance & Cover] AEG-GRK-01 · Aegis: What changed in 'The California FAIR Plan' against today's pages · due 2026-12-18
+53. [Aegis · Insurance & Cover] AEG-GRK-02 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy · due 2026-12-18
+54. [Quartermaster · Supply & Valley Runs] QMR-GRK-01 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums · due 2026-12-18
+55. [Quartermaster · Supply & Valley Runs] QMR-GRK-02 · Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi · due 2026-12-18
+56. [Kin] KIN-GRK-04 · Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65) · due 2026-12-18 · waits for its input file
 
-==================== 1. PROMETHEUS HUB ====================
-## 1. HUB-GRK-04 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today
+==================== 1. MIDAS LEDGER ====================
+## 1. MID-GRK-01 · Give every debt in the book its APR, minimum, due day, limit and promo end
+
+**Due:** 2026-11-09 · **State:** now
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/midas-ledger/main/README.md
+- https://raw.githubusercontent.com/jpavia10/midas-ledger/main/docs/BOOK_SCHEMA.md
+
+**Do this:**
+1. For every card and loan in the private ledger, add: apr (percent), min_payment, due_day (1-31), credit_limit (cards), promo_apr and promo_end (YYYY-MM-DD) when there is one, as_of (the statement date you read them from).
+2. Read them from the statements and alerts in Joseph's email or the lender's site, never from memory.
+3. Rebuild and encrypt the book with publish.sh as you do now; the plaintext never goes to Drive, Discord or GitHub.
+
+**Make:** `the encrypted book (index.html #vault) via publish.sh`
+
+**Save in:** jpavia10/midas-ledger, a branch grok/... and a pull request
+
+**Shape:** `docs/BOOK_SCHEMA.md section 'debts'`
+
+**How many:** 1
+
+**Done when:** On the Debt screen, no card or loan shows 'APR missing' or 'minimum missing'.
+
+**How Claude checks it:**
+- Joseph opens the Debt screen; the app lists every debt missing a field.
+- test/book.test.mjs checks the shape of every debt.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a number guessed or carried over without an as_of date
+- plaintext balances anywhere outside the encrypted book
+
+==================== 2. MIDAS LEDGER ====================
+## 2. MID-GRK-02 · A fresh book every Monday by noon PT
+
+**Due:** 2026-11-09 · **State:** now
+
+**Read first:**
+- the 4 Plaid accounts
+- Joseph's email (bills, statements, alerts)
+
+**Do this:**
+1. Every Monday by 12:00 PT: refresh the 4 Plaid accounts, update balances, holds, stale/past-due/need-you marks, rebuild and encrypt with publish.sh.
+2. Add one log line saying what changed (counts only, no amounts).
+
+**Make:** `the encrypted book`
+
+**Save in:** jpavia10/midas-ledger
+
+**Shape:** `as now`
+
+**How many:** 1
+
+**Done when:** The app's 'built' stamp is never older than 7 days.
+
+**How Claude checks it:**
+- the app shows the build age; Claude checks the commit dates
+
+**Not done (sent back) if:** (and the rules at the top)
+- a week missed
+
+==================== 3. PROMETHEUS HUB ====================
+## 3. HUB-GRK-04 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -120,8 +183,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 2. PROMETHEUS HUB ====================
-## 2. HUB-GRK-05 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day
+==================== 4. PROMETHEUS HUB ====================
+## 4. HUB-GRK-05 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -168,8 +231,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 3. KAIROS MERIDIAN ====================
-## 3. KAI-GRK-04 · Kairos Meridian: official 2027 dates that moved in the last 30 days (IRS, FTB, DMV, Kern County, El Tejon Unified)
+==================== 5. KAIROS MERIDIAN ====================
+## 5. KAI-GRK-04 · Kairos Meridian: official 2027 dates that moved in the last 30 days (IRS, FTB, DMV, Kern County, El Tejon Unified)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -217,8 +280,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 4. KAIROS MERIDIAN ====================
-## 4. KAI-GRK-05 · Kairos Meridian: the 2027 clock changes for the places Joseph travels (US, Mexico, EU, UK, the Philippines)
+==================== 6. KAIROS MERIDIAN ====================
+## 6. KAI-GRK-05 · Kairos Meridian: the 2027 clock changes for the places Joseph travels (US, Mexico, EU, UK, the Philippines)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -264,8 +327,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 5. HEPHAESTUS HEARTH ====================
-## 5. HEA-GRK-05 · Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages
+==================== 7. HEPHAESTUS HEARTH ====================
+## 7. HEA-GRK-05 · Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -301,8 +364,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 6. HEPHAESTUS HEARTH ====================
-## 6. HEA-GRK-06 · Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators
+==================== 8. HEPHAESTUS HEARTH ====================
+## 8. HEA-GRK-06 · Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -348,8 +411,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 7. GARAGE ====================
-## 7. GAR-GRK-05 · Garage: NHTSA recalls, TSBs and investigations opened since 1 Nov 2026 for the 2025 Sorento Hybrid and the MT-07
+==================== 9. GARAGE ====================
+## 9. GAR-GRK-05 · Garage: NHTSA recalls, TSBs and investigations opened since 1 Nov 2026 for the 2025 Sorento Hybrid and the MT-07
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -395,8 +458,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 8. GARAGE ====================
-## 8. GAR-GRK-06 · Garage: I-5 Grapevine closures and chain controls in the last 30 days (Caltrans and CHP)
+==================== 10. GARAGE ====================
+## 10. GAR-GRK-06 · Garage: I-5 Grapevine closures and chain controls in the last 30 days (Caltrans and CHP)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -442,8 +505,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 9. APOLLO TEMPLE ====================
-## 9. APO-GRK-03 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages
+==================== 11. APOLLO TEMPLE ====================
+## 11. APO-GRK-03 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -479,8 +542,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 10. APOLLO TEMPLE ====================
-## 10. APO-GRK-04 · Apollo Temple: FDA and USDA food recalls in the last 30 days that touch foods Apollo lists
+==================== 12. APOLLO TEMPLE ====================
+## 12. APO-GRK-04 · Apollo Temple: FDA and USDA food recalls in the last 30 days that touch foods Apollo lists
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -527,8 +590,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 11. AGORA ====================
-## 11. SEL-GRK-04 · Agora: What changed in '2026 shipping and seller fees' against today's pages
+==================== 13. AGORA ====================
+## 13. SEL-GRK-04 · Agora: What changed in '2026 shipping and seller fees' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -564,8 +627,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 12. AGORA ====================
-## 12. SEL-GRK-05 · Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027
+==================== 14. AGORA ====================
+## 14. SEL-GRK-05 · Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -611,8 +674,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 13. RECORDS · PAPER KILLER ====================
-## 13. REC-GRK-04 · Records: What changed in 'California DMV renewal rules' against today's pages
+==================== 15. RECORDS · PAPER KILLER ====================
+## 15. REC-GRK-04 · Records: What changed in 'California DMV renewal rules' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -648,8 +711,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 14. RECORDS · PAPER KILLER ====================
-## 14. REC-GRK-05 · Records: DMV, IRS and State Department notices in the last 30 days that change a renewal or filing step Records shows
+==================== 16. RECORDS · PAPER KILLER ====================
+## 16. REC-GRK-05 · Records: DMV, IRS and State Department notices in the last 30 days that change a renewal or filing step Records shows
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -696,8 +759,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 15. ICARUS STAKE ====================
-## 15. ICA-GRK-04 · Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages
+==================== 17. ICARUS STAKE ====================
+## 17. ICA-GRK-04 · Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -733,8 +796,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 16. ICARUS STAKE ====================
-## 16. ICA-GRK-05 · Icarus Stake: the last 10 official releases (BLS, BEA, Fed, Treasury): did each come out on the date Icarus lists?
+==================== 18. ICARUS STAKE ====================
+## 18. ICA-GRK-05 · Icarus Stake: the last 10 official releases (BLS, BEA, Fed, Treasury): did each come out on the date Icarus lists?
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -780,8 +843,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 17. HERMES POST ====================
-## 17. HER-GRK-04 · Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff
+==================== 19. HERMES POST ====================
+## 19. HER-GRK-04 · Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -828,8 +891,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 18. HERMES POST ====================
-## 18. HER-GRK-05 · Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows
+==================== 20. HERMES POST ====================
+## 20. HER-GRK-05 · Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -874,8 +937,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 19. BOSSA PIANO STUDIO ====================
-## 19. PIA-GRK-03 · Bossa Piano Studio: What changed in 'Songs entering the US public domain on 1 Jan 2027' against today's pages
+==================== 21. BOSSA PIANO STUDIO ====================
+## 21. PIA-GRK-03 · Bossa Piano Studio: What changed in 'Songs entering the US public domain on 1 Jan 2027' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -911,8 +974,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 20. BOSSA PIANO STUDIO ====================
-## 20. PIA-GRK-04 · Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages)
+==================== 22. BOSSA PIANO STUDIO ====================
+## 22. PIA-GRK-04 · Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -957,8 +1020,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 21. BASTION · MOUNTAIN PREP ====================
-## 21. BAS-GRK-05 · Bastion: What changed in 'Evacuation zones for the towns around you' against today's pages
+==================== 23. BASTION · MOUNTAIN PREP ====================
+## 23. BAS-GRK-05 · Bastion: What changed in 'Evacuation zones for the towns around you' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -994,8 +1057,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 22. BASTION · MOUNTAIN PREP ====================
-## 22. BAS-GRK-06 · Bastion: official posts in the last 30 days about the mountain communities (Kern Fire, Kern OES, NWS, Caltrans, SCE)
+==================== 24. BASTION · MOUNTAIN PREP ====================
+## 24. BAS-GRK-06 · Bastion: official posts in the last 30 days about the mountain communities (Kern Fire, Kern OES, NWS, Caltrans, SCE)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1042,8 +1105,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 23. ATHENAEUM · IDEA VAULT ====================
-## 23. ATH-GRK-03 · Athenaeum: check 20 chronicle entries' dates against their sources today
+==================== 25. ATHENAEUM · IDEA VAULT ====================
+## 25. ATH-GRK-03 · Athenaeum: check 20 chronicle entries' dates against their sources today
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1088,8 +1151,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 24. ATHENAEUM · IDEA VAULT ====================
-## 24. ATH-GRK-04 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations
+==================== 26. ATHENAEUM · IDEA VAULT ====================
+## 26. ATH-GRK-04 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1134,8 +1197,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 25. ODYSSEY · TRIPS & AWAY MODE ====================
-## 25. ODY-GRK-03 · Odyssey: What changed in 'Entering Europe and the UK on a US passport from 2027' against today's pages
+==================== 27. ODYSSEY · TRIPS & AWAY MODE ====================
+## 27. ODY-GRK-03 · Odyssey: What changed in 'Entering Europe and the UK on a US passport from 2027' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1171,8 +1234,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 26. ODYSSEY · TRIPS & AWAY MODE ====================
-## 26. ODY-GRK-04 · Odyssey: travel advisories and entry changes in the last 30 days for the Philippines, Mexico, the EU and the UK
+==================== 28. ODYSSEY · TRIPS & AWAY MODE ====================
+## 28. ODY-GRK-04 · Odyssey: travel advisories and entry changes in the last 30 days for the Philippines, Mexico, the EU and the UK
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1217,8 +1280,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 27. PRIVACY · CA DROP ====================
-## 27. PRI-GRK-05 · Privacy: What changed in 'Sign-in security for the 25 accounts' against today's pages
+==================== 29. PRIVACY · CA DROP ====================
+## 29. PRI-GRK-05 · Privacy: What changed in 'Sign-in security for the 25 accounts' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1254,8 +1317,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 28. PRIVACY · CA DROP ====================
-## 28. PRI-GRK-06 · Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers
+==================== 30. PRIVACY · CA DROP ====================
+## 30. PRI-GRK-06 · Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1301,8 +1364,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 29. ARGUS ALBUM ====================
-## 29. ARG-GRK-04 · Argus Album: What changed in 'Which phone browsers can open a HEIC photo' against today's pages
+==================== 31. ARGUS ALBUM ====================
+## 31. ARG-GRK-04 · Argus Album: What changed in 'Which phone browsers can open a HEIC photo' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1338,8 +1401,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 30. ARGUS ALBUM ====================
-## 30. ARG-GRK-05 · Argus Album: do Argus's album pictures open, at the right size, on a phone today: 25 checked
+==================== 32. ARGUS ALBUM ====================
+## 32. ARG-GRK-05 · Argus Album: do Argus's album pictures open, at the right size, on a phone today: 25 checked
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1384,8 +1447,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 31. LUDUS ARCADE ====================
-## 31. GAM-GRK-03 · Ludus Arcade: What changed in 'GTA VI updates since launch' against today's pages
+==================== 33. LUDUS ARCADE ====================
+## 33. GAM-GRK-03 · Ludus Arcade: What changed in 'GTA VI updates since launch' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1421,8 +1484,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 32. LUDUS ARCADE ====================
-## 32. GAM-GRK-04 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10
+==================== 34. LUDUS ARCADE ====================
+## 34. GAM-GRK-04 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1468,8 +1531,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 33. FORGE ====================
-## 33. FOR-GRK-03 · Forge: check 25 Forge rows against their queue files (state, due, owner)
+==================== 35. FORGE ====================
+## 35. FOR-GRK-03 · Forge: check 25 Forge rows against their queue files (state, due, owner)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1515,8 +1578,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 34. FORGE ====================
-## 34. FOR-GRK-04 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages)
+==================== 36. FORGE ====================
+## 36. FOR-GRK-04 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1564,8 +1627,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 35. FOUNDRY ====================
-## 35. FDY-GRK-04 · Foundry: What changed in 'What it takes to sell each invention' against today's pages
+==================== 37. FOUNDRY ====================
+## 37. FDY-GRK-04 · Foundry: What changed in 'What it takes to sell each invention' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1601,8 +1664,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 36. FOUNDRY ====================
-## 36. FDY-GRK-05 · Foundry: patents and products from the last 12 months that overlap each of the 11 inventions
+==================== 38. FOUNDRY ====================
+## 38. FDY-GRK-05 · Foundry: patents and products from the last 12 months that overlap each of the 11 inventions
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1648,8 +1711,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 37. OBSERVATORY ====================
-## 37. OBS-GRK-04 · Observatory: What changed in 'The official feeds for every subject' against today's pages
+==================== 39. OBSERVATORY ====================
+## 39. OBS-GRK-04 · Observatory: What changed in 'The official feeds for every subject' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1685,8 +1748,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 38. OBSERVATORY ====================
-## 38. OBS-GRK-05 · Observatory: the 22 feeds still answer today: status, last item date and any move
+==================== 40. OBSERVATORY ====================
+## 40. OBS-GRK-05 · Observatory: the 22 feeds still answer today: status, last item date and any move
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1732,8 +1795,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 39. KIN ====================
-## 39. KIN-GRK-03 · Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses
+==================== 41. KIN ====================
+## 41. KIN-GRK-03 · Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1778,8 +1841,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 40. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 40. AET-GRK-04 · Aether: the 12 sensors Aether reads: live or offline today, and their last reading time
+==================== 42. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 42. AET-GRK-04 · Aether: the 12 sensors Aether reads: live or offline today, and their last reading time
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1824,8 +1887,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 41. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 41. AET-GRK-05 · Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record
+==================== 43. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 43. AET-GRK-05 · Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1871,8 +1934,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 42. POLIS · CIVIC & LEGAL WATCH ====================
-## 42. POL-GRK-04 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities
+==================== 44. POLIS · CIVIC & LEGAL WATCH ====================
+## 44. POL-GRK-04 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1917,8 +1980,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 43. POLIS · CIVIC & LEGAL WATCH ====================
-## 43. POL-GRK-05 · Polis: re-check 12 of the Kern rules Polis shows against the county code today
+==================== 45. POLIS · CIVIC & LEGAL WATCH ====================
+## 45. POL-GRK-05 · Polis: re-check 12 of the Kern rules Polis shows against the county code today
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1964,8 +2027,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 44. MYTHOS · CREATIVE & LORE STUDIO ====================
-## 44. MYT-GRK-03 · Mythos: What changed in 'Registering your work' against today's pages
+==================== 46. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 46. MYT-GRK-03 · Mythos: What changed in 'Registering your work' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2001,8 +2064,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 45. MYTHOS · CREATIVE & LORE STUDIO ====================
-## 45. MYT-GRK-04 · Mythos: books and films from 1931 entering the US public domain on 1 Jan 2027 that fit the canon
+==================== 47. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 47. MYT-GRK-04 · Mythos: books and films from 1931 entering the US public domain on 1 Jan 2027 that fit the canon
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2047,8 +2110,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 46. CONTINUITY · SOVEREIGN VAULT ====================
-## 46. CON-GRK-05 · Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages
+==================== 48. CONTINUITY · SOVEREIGN VAULT ====================
+## 48. CON-GRK-05 · Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2084,8 +2147,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 47. CONTINUITY · SOVEREIGN VAULT ====================
-## 47. CON-GRK-06 · Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies
+==================== 49. CONTINUITY · SOVEREIGN VAULT ====================
+## 49. CON-GRK-06 · Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2131,8 +2194,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 48. ATLAS · WORK & PAY ====================
-## 48. ATL-GRK-01 · Atlas: What changed in 'California pay rules (Labor Code)' against today's pages
+==================== 50. ATLAS · WORK & PAY ====================
+## 50. ATL-GRK-01 · Atlas: What changed in 'California pay rules (Labor Code)' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2168,8 +2231,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 49. ATLAS · WORK & PAY ====================
-## 49. ATL-GRK-02 · Atlas: EDD and IRS announcements in the last 30 days that change 2027 payroll numbers
+==================== 51. ATLAS · WORK & PAY ====================
+## 51. ATL-GRK-02 · Atlas: EDD and IRS announcements in the last 30 days that change 2027 payroll numbers
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2215,8 +2278,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 50. AEGIS · INSURANCE & COVER ====================
-## 50. AEG-GRK-01 · Aegis: What changed in 'The California FAIR Plan' against today's pages
+==================== 52. AEGIS · INSURANCE & COVER ====================
+## 52. AEG-GRK-01 · Aegis: What changed in 'The California FAIR Plan' against today's pages
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2252,8 +2315,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 51. AEGIS · INSURANCE & COVER ====================
-## 51. AEG-GRK-02 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy
+==================== 53. AEGIS · INSURANCE & COVER ====================
+## 53. AEG-GRK-02 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2298,8 +2361,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 52. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 52. QMR-GRK-01 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums
+==================== 54. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 54. QMR-GRK-01 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2345,8 +2408,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 53. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 53. QMR-GRK-02 · Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi
+==================== 55. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 55. QMR-GRK-02 · Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2391,8 +2454,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 54. KIN ====================
-## 54. KIN-GRK-04 · Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65)
+==================== 56. KIN ====================
+## 56. KIN-GRK-04 · Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 

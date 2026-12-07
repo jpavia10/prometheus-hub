@@ -616,7 +616,7 @@ with sync_playwright() as p:
     # full-screen 2x canvas at 60 fps. At rest: no DOM mutations inside the page for a second, the field at 1x, the stage governed.
     try:
         c5 = b.new_context(viewport={"width": 384, "height": 832}, device_scale_factor=2); p5 = c5.new_page()
-        p5.goto(f"{URL}pillars/money/", wait_until="load"); p5.wait_for_selector(".pk-dock", timeout=15000); p5.wait_for_timeout(1500)
+        p5.goto(f"{URL}pillars/apollo/", wait_until="load")   # Money retired into Midas on 2026-12-07; p5.wait_for_selector(".pk-dock", timeout=15000); p5.wait_for_timeout(1500)
         r5 = p5.evaluate("""() => new Promise((res) => { let n = 0; const mo = new MutationObserver((l) => { n += l.length; });
           mo.observe(document.getElementById('app'), { childList: true, subtree: true, attributes: true, characterData: true });
           setTimeout(() => { mo.disconnect(); const f = document.getElementById('field');
@@ -676,7 +676,7 @@ with sync_playwright() as p:
 
     # STAGE-1: every kit pillar opens on its own signature picture (drawn from its data), with readouts, and no script errors
     c7 = b.new_context(viewport={"width": 384, "height": 832}); bare = []; shown = []
-    for pid in "kairos garage piano money apollo hermes argus selling icarus odyssey bastion privacy records forge foundry observatory kin hearth sylade atlas aegis".split():
+    for pid in "kairos garage piano apollo hermes argus selling icarus odyssey bastion privacy records forge foundry observatory kin hearth sylade atlas aegis".split():
         p7 = c7.new_page(); mine = []; p7.on("pageerror", lambda e, mine=mine: mine.append(str(e)[:100]))
         if MOCK: p7.route("https://jpavia10.github.io/**", lambda route, request: route.abort()); p7.route("https://api.weather.gov/**", lambda route, request: route.abort())
         p7.goto(f"{URL}pillars/{pid}/?still=1&today=2026-11-13", wait_until="load"); p7.wait_for_timeout(500)
@@ -685,7 +685,7 @@ with sync_playwright() as p:
         if not st or st["lit"] < 40 or st["reads"] < 3 or not st["after"] or mine: bare.append(f"{pid}: {st} {mine[:1]}")
         else: shown.append(pid)
         p7.close()
-    proof("STAGE-1", "Every pillar opens on its own signature picture drawn from its data, with live readouts, and no script errors", not bare and len(shown) == 21, f"{len(shown)} of 21 drawn: {', '.join(shown)}" + ("; missing: " + " | ".join(bare) if bare else "")); c7.close()
+    proof("STAGE-1", "Every pillar opens on its own signature picture drawn from its data, with live readouts, and no script errors", not bare and len(shown) == 20, f"{len(shown)} of 20 drawn: {', '.join(shown)}" + ("; missing: " + " | ".join(bare) if bare else "")); c7.close()
 
     # ATLAS-1 / AEGIS-1 (2026-11-25, owner: "Are there any additional pillars you recommend to add? If yes just do it"): the two new pillars
     # share what the others need. Atlas: a two-week payday that falls on New Year's Day 2027 is paid Dec 31, and that next pay is what it

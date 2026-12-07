@@ -250,7 +250,7 @@
    "dependencies": [
     "records",
     "odyssey",
-    "money"
+    "midas"
    ]
   },
   {
@@ -288,13 +288,13 @@
    "id": "money",
    "name": "Money · payoff simulator",
    "shortName": "Payoff",
-   "what": "The payoff simulator and the issuer library.",
+   "what": "Retired 7 Dec 2026: its rooms live in Midas Ledger (the plan, what-if, bills, the library and its rules).",
    "repo": "",
    "home": "pillars/money",
    "route": "pillars/money/",
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/money/",
    "category": "finance",
-   "state": "live",
+   "state": "paused",
    "look": "prometheus",
    "hostingType": "local",
    "dataOwner": "money",
@@ -313,7 +313,12 @@
     "garage"
    ],
    "homework": false,
-   "homework_note": "retiring into Midas Ledger (State Board t-money-retire)"
+   "homework_note": "retiring into Midas Ledger (State Board t-money-retire)",
+   "retired": {
+    "on": "2026-12-07",
+    "into": "midas",
+    "why": "Joseph, State Board t-money-retire: \"Do next\" (Midas took over Money's rooms)"
+   }
   },
   {
    "id": "selling",
@@ -340,7 +345,7 @@
    "eventPublishingEnabled": true,
    "protectionLevel": "standard",
    "dependencies": [
-    "money"
+    "midas"
    ]
   },
   {

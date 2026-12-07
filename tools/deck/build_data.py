@@ -3,8 +3,9 @@
 
     python3 tools/deck/build_data.py [--payoff PATH_TO_midas_gemini_payoff-cases.json]
 
-Sources: pillars/kairos/fixed-dates.js (KAI-GEM-02 + Grok's 2027 re-check), pillars/money/issuers.js (MID-GEM-04/05),
-pillars/money/offers.js (MID-GEM-06/07 re-read by Grok 2026-11-10), the payoff ledgers (MID-GEM-01, Drive; kept in
+Sources: pillars/kairos/fixed-dates.js (KAI-GEM-02 + Grok's 2027 re-check), tools/deck/sources/money-issuers.js (MID-GEM-04/05),
+tools/deck/sources/money-offers.js (MID-GEM-06/07 re-read by Grok 2026-11-10; both moved
+here from the retired Money pillar on 2026-12-07; Midas Ledger serves the same data), the payoff ledgers (MID-GEM-01, Drive; kept in
 deck/data/payoff-cases.json once built). Only public research data: nothing personal passes through here."""
 import json, os, sys
 
@@ -30,12 +31,12 @@ def main(argv):
     assert len(fixed) == 58, len(fixed)
     dump("fixed-dates.json", [{"date": r["date"], "name": r["name"], "kind": r["kind"], "url": r.get("url", "")} for r in sorted(fixed, key=lambda r: r["date"])])
 
-    iss = js_value("pillars/money/issuers.js")
+    iss = js_value("tools/deck/sources/money-issuers.js")
     assert len(iss) == 25
     dump("issuers.json", [{"issuer": i["issuer"], "method": i["interest"]["method"], "daily": i["interest"].get("daily"), "grace": i["interest"].get("grace_days"),
                            "minimums": [{"product": m["product"], "formula": m["formula"], "floor": m.get("floor_usd")} for m in i["minimums"]]} for i in iss])
 
-    off = js_value("pillars/money/offers.js")
+    off = js_value("tools/deck/sources/money-offers.js")
     dump("offers.json", {"as_of": off["as_of"],
                          "promos": [{k: r.get(k) for k in ("issuer", "product", "type", "months", "months_unit", "bt_window", "go_to_apr_range", "fee", "url", "quote")} for r in off["balance_transfer"]],
                          "hardship": [{k: r.get(k) for k in ("lender", "program", "offers", "qualifies", "how_to_ask", "account_effect", "url", "quote")} for r in off["hardship"]],
