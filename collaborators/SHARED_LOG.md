@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-07] Claude: deck d161: Piano's Follow along (Muse's supplemental page)
+- `pillars/piano/follow.js`: a falling-note player; each hand can be switched off (grey and silent; Joseph plays it), tempo 50-100 %, a bar-to-bar loop, a count-in, a click, Follow mode (with the P-145BT on Web MIDI the music waits at each note of a hand that is off), and a run log with the best tempo per hand setting. Built in: Beethoven's Ode to Joy (public domain, a beginner arrangement written for the page). Any other piece is a MIDI file Joseph loads; it stays in his browser.
+- City of Stars itself is not shipped: the hub is a public repository and the song is under copyright. Scored #268 (9).
+
 ### [2026-12-07] Claude: deck d160: homework in every pillar for every active AI, checked in CI; the Forge marks gaps; a clean house
 - Joseph: "134 empty queues are criminal ... Ensure theres a lot of homework for all agents for all pillars moving forward." 189 new tasks in 27 pillars: Gemini 81 (three researched per pillar), Muse 54 (an audit of a live sourced panel against today's pages and a second read of Gemini's new file), Grok 54 (what changed since the panels were checked, and live checks fitted to each pillar; all due 18 Dec). The superseded no-floor entry below stands as history.
 - Minimums in `pillars.json` (`ais[].status`, `min`: Gemini 3, Muse 2, Grok 2 until 20 Dec; ChatGPT parked to 20 Dec, Argon retired, Hydrogen is Claude's API run); `tools/kit/render.py --check` (CI) fails on any slot below; the Forge's matrix marks it red and its floors are minimum x pillars. Titan's Gemini back to capacity 400, up to 40 of a kind.
