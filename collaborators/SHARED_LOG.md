@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-07] Claude: deck d167: Kin C3 resolved: Della was born a Matukaitis (State Board t-kin-c3)
+- Weighed by the method, not by the majority: her own 1935 statement on an original record (primary, direct) against the 1922 index's Malkitus (derivative; the certificate image is unseen because the NYC archive site refuses automated readers, so Q5 stays the record that could overturn it). Corroboration: Katherine M. Springer's M., the Hartshorne Matukas/Matukastes graves, a member tree's Adelle E. Matukaitis, and a new original: Baby Girl Matukaitis's 1943 Detroit death certificate (father Andrew Matukaitis, born Lithuania), from the Kin media folder.
+- Della's birth name now Matukaitis (Malkitus a variant), Michael Malkitus gains Matukaitis as a variant, Q48 asks whether Andrew was her brother, log L53.
+
 ### [2026-12-07] Claude: deck d166: Glenda Pavia's grave marker in Kin
 - From Joseph's own photo (Odyssey, Michigan 2023, 13 May 2023), read at full size: GLENDA PAVIA / JUNE 9 1946 / SEPT 1 2022, with a nurse's RN emblem. New source S-glenda-marker (original; image lineage/docs/glenda-marker.webp) asserted on E-birth-glenda (secondary information) and E-death-glenda (primary); both agree with the tree. The photo does not name the cemetery, so the burial place still rests on the obituary.
 
