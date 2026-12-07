@@ -1,6 +1,6 @@
 HOMEWORK — Muse (every pillar)
 
-Updated 2026-12-07 07:04 UTC. 72 to do across 28 pillars.
+Updated 2026-12-07 15:02 UTC. 70 to do across 28 pillars; 2 more delivered and waiting for their check (listed at the end: do not redo them).
 
 When Joseph asks 'do you have homework?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -20,70 +20,68 @@ EVERY TASK BELOW IS SENT BACK IF:
 IN THIS ORDER:
 1. [Kin] KIN-MUS-04 · Kin: re-read your audit against the tree itself (C15, C16, C17) · due 2026-12-01
 2. [Kin] KIN-MUS-05 · Kin: the Brooklyn marriage certificate itself (Kings, 1922, no. 4615) · due 2026-12-01
-3. [Prometheus Hub] HUB-MUS-07 · Drive tidy: trash 22 old files that Claude's Drive access cannot touch · due 2026-12-03
-4. [Prometheus Hub] HUB-MUS-06 · One pass: second-read 2 rows in each of Gemini's 22 run-8 pillar files · due 2026-12-10
-5. [Hephaestus Hearth] HEA-MUS-07 · Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages · due 2026-12-14
-6. [Garage] GAR-MUS-06 · Garage: Audit 'Cold weather and winter: the Sorento Hybrid' against today's pages · due 2026-12-14
-7. [Apollo Temple] APO-MUS-04 · Apollo Temple: Audit 'The five richest common foods for each nutrient' against today's pages · due 2026-12-14
-8. [Agora] SEL-MUS-04 · Agora: Audit 'California sales tax for a seller' against today's pages · due 2026-12-14
-9. [Records · Paper Killer] REC-MUS-04 · Records: Audit 'Passport renewal rules' against today's pages · due 2026-12-14
-10. [Icarus Stake] ICA-MUS-03 · Icarus Stake: Audit '2027 release dates from the BLS' against today's pages · due 2026-12-14
-11. [Hermes Post] HER-MUS-03 · Hermes Post: Audit 'Where to report each kind of lure' against today's pages · due 2026-12-14
-12. [Bossa Piano Studio] PIA-MUS-03 · Bossa Piano Studio: Audit 'The published key of each bossa tune' against today's pages · due 2026-12-14
-13. [Bastion · Mountain Prep] BAS-MUS-05 · Bastion: Audit 'Every official alert channel, and how to sign up' against today's pages · due 2026-12-14
-14. [Odyssey · Trips & Away Mode] ODY-MUS-04 · Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages · due 2026-12-14
-15. [Privacy · CA DROP] PRI-MUS-07 · Privacy: Audit 'More people-search sites to opt out of' against today's pages · due 2026-12-14
-16. [Argus Album] ARG-MUS-05 · Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages · due 2026-12-14
-17. [Ludus Arcade] GAM-MUS-02 · Ludus Arcade: Audit 'Anno 117: the DLC and the season pass' against today's pages · due 2026-12-14
-18. [Foundry] FDY-MUS-03 · Foundry: Audit 'The power budget for each stage-1 build' against today's pages · due 2026-12-14
-19. [Observatory] OBS-MUS-03 · Observatory: Audit 'Each feed's terms' against today's pages · due 2026-12-14
-20. [Kin] KIN-MUS-08 · Kin: Audit 'A child's passport: the rules' against today's pages · due 2026-12-14
-21. [Aether · Atmospheric & Field Lab] AET-MUS-05 · Aether: Audit 'Snow at the nearest stations, winter by winter' against today's pages · due 2026-12-14
-22. [Polis · Civic & Legal Watch] POL-MUS-04 · Polis: Audit '2027 election dates for Kern County voters' against today's pages · due 2026-12-14
-23. [Mythos · Creative & Lore Studio] MYT-MUS-01 · Mythos: Audit 'The public-domain texts behind the canon' against today's pages · due 2026-12-14
-24. [Continuity · Sovereign Vault] CON-MUS-04 · Continuity: Audit 'Beneficiary designations, account by account' against today's pages · due 2026-12-14
-25. [Atlas · Work & Pay] ATL-MUS-02 · Atlas: Audit 'Payroll numbers for 2026 and 2027' against today's pages · due 2026-12-14
-26. [Aegis · Insurance & Cover] AEG-MUS-02 · Aegis: Audit 'Earthquake insurance (CEA)' against today's pages · due 2026-12-14
-27. [Hephaestus Hearth] HEA-MUS-05 · Hearth: second reader on Gemini's deck code basis (HEA-GEM-39) · due 2026-12-18
-28. [Hephaestus Hearth] HEA-MUS-06 · Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38) · due 2026-12-18
-29. [Prometheus Hub] HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan) · due 2026-12-20
-30. [Kin] KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37) · due 2026-12-06 · waits for its input file
-31. [Athenaeum · Idea Vault] ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15) · due 2026-12-10 · waits for its input file
-32. [Atlas · Work & Pay] ATL-MUS-01 · Atlas: second reader on Gemini's California pay rules · due 2026-12-12 · waits for its input file
-33. [Aegis · Insurance & Cover] AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts · due 2026-12-12 · waits for its input file
-34. [Prometheus Hub] HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29) · due 2026-12-18 · waits for its input file
-35. [Prometheus Hub] HUB-MUS-10 · Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30) · due 2026-12-18 · waits for its input file
-36. [Kairos Meridian] KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18) · due 2026-12-18 · waits for its input file
-37. [Kairos Meridian] KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19) · due 2026-12-18 · waits for its input file
-38. [Hephaestus Hearth] HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44) · due 2026-12-18 · waits for its input file
-39. [Garage] GAR-MUS-07 · Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22) · due 2026-12-18 · waits for its input file
-40. [Apollo Temple] APO-MUS-05 · Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17) · due 2026-12-18 · waits for its input file
-41. [Agora] SEL-MUS-05 · Agora: second reader on Gemini's PCGS and NGC coin grading fees and service tiers for 2027 (SEL-GEM-12) · due 2026-12-18 · waits for its input file
-42. [Records · Paper Killer] REC-MUS-05 · Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13) · due 2026-12-18 · waits for its input file
-43. [Icarus Stake] ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18) · due 2026-12-18 · waits for its input file
-44. [Hermes Post] HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16) · due 2026-12-18 · waits for its input file
-45. [Bossa Piano Studio] PIA-MUS-04 · Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11) · due 2026-12-18 · waits for its input file
-46. [Bastion · Mountain Prep] BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17) · due 2026-12-18 · waits for its input file
-47. [Athenaeum · Idea Vault] ATH-MUS-03 · Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21) · due 2026-12-18 · waits for its input file
-48. [Athenaeum · Idea Vault] ATH-MUS-04 · Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22) · due 2026-12-18 · waits for its input file
-49. [Odyssey · Trips & Away Mode] ODY-MUS-05 · Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33) · due 2026-12-18 · waits for its input file
-50. [Privacy · CA DROP] PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18) · due 2026-12-18 · waits for its input file
-51. [Argus Album] ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15) · due 2026-12-18 · waits for its input file
-52. [Ludus Arcade] GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10) · due 2026-12-18 · waits for its input file
-53. [Forge] FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09) · due 2026-12-18 · waits for its input file
-54. [Forge] FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10) · due 2026-12-18 · waits for its input file
-55. [Foundry] FDY-MUS-04 · Foundry: second reader on Gemini's price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) (FDY-GEM-09) · due 2026-12-18 · waits for its input file
-56. [Observatory] OBS-MUS-04 · Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09) · due 2026-12-18 · waits for its input file
-57. [Kin] KIN-MUS-09 · Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63) · due 2026-12-18 · waits for its input file
-58. [Aether · Atmospheric & Field Lab] AET-MUS-06 · Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23) · due 2026-12-18 · waits for its input file
-59. [Polis · Civic & Legal Watch] POL-MUS-05 · Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13) · due 2026-12-18 · waits for its input file
-60. [Mythos · Creative & Lore Studio] MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07) · due 2026-12-18 · waits for its input file
-61. [Continuity · Sovereign Vault] CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14) · due 2026-12-18 · waits for its input file
-62. [Atlas · Work & Pay] ATL-MUS-03 · Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07) · due 2026-12-18 · waits for its input file
-63. [Aegis · Insurance & Cover] AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09) · due 2026-12-18 · waits for its input file
-64. [Quartermaster · Supply & Valley Runs] QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01) · due 2026-12-18 · waits for its input file
-65. [Quartermaster · Supply & Valley Runs] QMR-MUS-02 · Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02) · due 2026-12-18 · waits for its input file
-66. [Kin] KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56) · due 2026-12-20 · waits for its input file
+3. [Hephaestus Hearth] HEA-MUS-07 · Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages · due 2026-12-14
+4. [Garage] GAR-MUS-06 · Garage: Audit 'Cold weather and winter: the Sorento Hybrid' against today's pages · due 2026-12-14
+5. [Apollo Temple] APO-MUS-04 · Apollo Temple: Audit 'The five richest common foods for each nutrient' against today's pages · due 2026-12-14
+6. [Agora] SEL-MUS-04 · Agora: Audit 'California sales tax for a seller' against today's pages · due 2026-12-14
+7. [Records · Paper Killer] REC-MUS-04 · Records: Audit 'Passport renewal rules' against today's pages · due 2026-12-14
+8. [Icarus Stake] ICA-MUS-03 · Icarus Stake: Audit '2027 release dates from the BLS' against today's pages · due 2026-12-14
+9. [Hermes Post] HER-MUS-03 · Hermes Post: Audit 'Where to report each kind of lure' against today's pages · due 2026-12-14
+10. [Bossa Piano Studio] PIA-MUS-03 · Bossa Piano Studio: Audit 'The published key of each bossa tune' against today's pages · due 2026-12-14
+11. [Bastion · Mountain Prep] BAS-MUS-05 · Bastion: Audit 'Every official alert channel, and how to sign up' against today's pages · due 2026-12-14
+12. [Odyssey · Trips & Away Mode] ODY-MUS-04 · Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages · due 2026-12-14
+13. [Privacy · CA DROP] PRI-MUS-07 · Privacy: Audit 'More people-search sites to opt out of' against today's pages · due 2026-12-14
+14. [Argus Album] ARG-MUS-05 · Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages · due 2026-12-14
+15. [Ludus Arcade] GAM-MUS-02 · Ludus Arcade: Audit 'Anno 117: the DLC and the season pass' against today's pages · due 2026-12-14
+16. [Foundry] FDY-MUS-03 · Foundry: Audit 'The power budget for each stage-1 build' against today's pages · due 2026-12-14
+17. [Observatory] OBS-MUS-03 · Observatory: Audit 'Each feed's terms' against today's pages · due 2026-12-14
+18. [Kin] KIN-MUS-08 · Kin: Audit 'A child's passport: the rules' against today's pages · due 2026-12-14
+19. [Aether · Atmospheric & Field Lab] AET-MUS-05 · Aether: Audit 'Snow at the nearest stations, winter by winter' against today's pages · due 2026-12-14
+20. [Polis · Civic & Legal Watch] POL-MUS-04 · Polis: Audit '2027 election dates for Kern County voters' against today's pages · due 2026-12-14
+21. [Mythos · Creative & Lore Studio] MYT-MUS-01 · Mythos: Audit 'The public-domain texts behind the canon' against today's pages · due 2026-12-14
+22. [Continuity · Sovereign Vault] CON-MUS-04 · Continuity: Audit 'Beneficiary designations, account by account' against today's pages · due 2026-12-14
+23. [Atlas · Work & Pay] ATL-MUS-02 · Atlas: Audit 'Payroll numbers for 2026 and 2027' against today's pages · due 2026-12-14
+24. [Aegis · Insurance & Cover] AEG-MUS-02 · Aegis: Audit 'Earthquake insurance (CEA)' against today's pages · due 2026-12-14
+25. [Hephaestus Hearth] HEA-MUS-05 · Hearth: second reader on Gemini's deck code basis (HEA-GEM-39) · due 2026-12-18
+26. [Hephaestus Hearth] HEA-MUS-06 · Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38) · due 2026-12-18
+27. [Prometheus Hub] HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan) · due 2026-12-20
+28. [Kin] KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37) · due 2026-12-06 · waits for its input file
+29. [Athenaeum · Idea Vault] ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15) · due 2026-12-10 · waits for its input file
+30. [Atlas · Work & Pay] ATL-MUS-01 · Atlas: second reader on Gemini's California pay rules · due 2026-12-12 · waits for its input file
+31. [Aegis · Insurance & Cover] AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts · due 2026-12-12 · waits for its input file
+32. [Prometheus Hub] HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29) · due 2026-12-18 · waits for its input file
+33. [Prometheus Hub] HUB-MUS-10 · Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30) · due 2026-12-18 · waits for its input file
+34. [Kairos Meridian] KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18) · due 2026-12-18 · waits for its input file
+35. [Kairos Meridian] KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19) · due 2026-12-18 · waits for its input file
+36. [Hephaestus Hearth] HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44) · due 2026-12-18 · waits for its input file
+37. [Garage] GAR-MUS-07 · Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22) · due 2026-12-18 · waits for its input file
+38. [Apollo Temple] APO-MUS-05 · Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17) · due 2026-12-18 · waits for its input file
+39. [Agora] SEL-MUS-05 · Agora: second reader on Gemini's PCGS and NGC coin grading fees and service tiers for 2027 (SEL-GEM-12) · due 2026-12-18 · waits for its input file
+40. [Records · Paper Killer] REC-MUS-05 · Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13) · due 2026-12-18 · waits for its input file
+41. [Icarus Stake] ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18) · due 2026-12-18 · waits for its input file
+42. [Hermes Post] HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16) · due 2026-12-18 · waits for its input file
+43. [Bossa Piano Studio] PIA-MUS-04 · Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11) · due 2026-12-18 · waits for its input file
+44. [Bastion · Mountain Prep] BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17) · due 2026-12-18 · waits for its input file
+45. [Athenaeum · Idea Vault] ATH-MUS-03 · Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21) · due 2026-12-18 · waits for its input file
+46. [Athenaeum · Idea Vault] ATH-MUS-04 · Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22) · due 2026-12-18 · waits for its input file
+47. [Odyssey · Trips & Away Mode] ODY-MUS-05 · Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33) · due 2026-12-18 · waits for its input file
+48. [Privacy · CA DROP] PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18) · due 2026-12-18 · waits for its input file
+49. [Argus Album] ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15) · due 2026-12-18 · waits for its input file
+50. [Ludus Arcade] GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10) · due 2026-12-18 · waits for its input file
+51. [Forge] FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09) · due 2026-12-18 · waits for its input file
+52. [Forge] FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10) · due 2026-12-18 · waits for its input file
+53. [Foundry] FDY-MUS-04 · Foundry: second reader on Gemini's price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) (FDY-GEM-09) · due 2026-12-18 · waits for its input file
+54. [Observatory] OBS-MUS-04 · Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09) · due 2026-12-18 · waits for its input file
+55. [Kin] KIN-MUS-09 · Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63) · due 2026-12-18 · waits for its input file
+56. [Aether · Atmospheric & Field Lab] AET-MUS-06 · Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23) · due 2026-12-18 · waits for its input file
+57. [Polis · Civic & Legal Watch] POL-MUS-05 · Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13) · due 2026-12-18 · waits for its input file
+58. [Mythos · Creative & Lore Studio] MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07) · due 2026-12-18 · waits for its input file
+59. [Continuity · Sovereign Vault] CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14) · due 2026-12-18 · waits for its input file
+60. [Atlas · Work & Pay] ATL-MUS-03 · Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07) · due 2026-12-18 · waits for its input file
+61. [Aegis · Insurance & Cover] AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09) · due 2026-12-18 · waits for its input file
+62. [Quartermaster · Supply & Valley Runs] QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01) · due 2026-12-18 · waits for its input file
+63. [Quartermaster · Supply & Valley Runs] QMR-MUS-02 · Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02) · due 2026-12-18 · waits for its input file
+64. [Kin] KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56) · due 2026-12-20 · waits for its input file
 
 ==================== 1. KIN ====================
 ## 1. KIN-MUS-04 · Kin: re-read your audit against the tree itself (C15, C16, C17)
@@ -195,95 +193,8 @@ IN THIS ORDER:
 - addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
 - searches that found nothing left out
 
-==================== 3. PROMETHEUS HUB ====================
-## 3. HUB-MUS-07 · Drive tidy: trash 22 old files that Claude's Drive access cannot touch
-
-**Due:** 2026-12-03 · **State:** now
-
-**What it unlocks:** A clean Drive: no stale copies in searches, less for every AI to wade through.
-
-**Read first:**
-- The list below (Drive file IDs). Open a file with https://drive.google.com/file/d/<id>/view (a Google Doc: https://docs.google.com/document/d/<id>/edit; the folder: https://drive.google.com/drive/folders/<id>).
-
-**Do this:**
-1. Trash each file on this list that your Drive access lets you trash: HANDOFF_ACTING_INTEGRATOR_NON_TITAN_20261109.md (Google Doc) in 'Prometheus Hub/Sebastian' (id 1GLrcAULROM6PbQ_g4Fv3BXB4dtmWy10jXkyxmiuLIk4); HANDOFF_ACTING_INTEGRATOR_NON_TITAN_20261109.md in 'Prometheus Hub/Sebastian' (id 1IDr9BWIIuP3URl5uUnRvEx0TFhj4MCrn); PROMPT_FOR_MUSE_EXPAND_CURRENT_UI_20261109.md in 'Prometheus Hub/Sebastian' (id 17-r-DtUrlWj-7-VVMqoI33jheYg7VAny); prometheus_repo_expansion_commit_ready_20261109.zip in 'Prometheus Hub/Sebastian' (id 1MKRotQ_6If2wQCFCf591bNNPCWl1KELk); prometheus_command_deck_repo_bundle_v3_3d.zip in 'Prometheus Hub/Sebastian' (id 1q0epZ8XqGEMWvv3DaF-tqglNR7RTzsoA); prometheus_command_deck_repo_bundle.zip in 'Prometheus Hub/Sebastian' (id 1TxxF0szz8PCVBjZDFuKKO1LNlBiBTKLl); apply_expansion_to_repos.py in 'Prometheus Hub/Sebastian' (id 1LCwa-r3cxCoWndfXwnpD60V_11dIDgPt); index_elevated_3d.html in 'Prometheus Hub/Sebastian' (id 1uWR8WmGj2L7LY4nHDLqO6J3tQXVindvy); index.html (Nov 10, the old command-deck page) in 'Prometheus Hub/Sebastian' (id 1BXita84QcZJiFRdgRnDgzoj8p6oKcsvL); MERGE_LOG_NON_TITAN_20261109.md (Google Doc) in 'Prometheus Hub/Shared' (id 1So7N2drC_pQDIRFzyhdumVrOF5IrGRsbIBYfN8bb2Io); MERGE_LOG_NON_TITAN_20261109.md in 'Prometheus Hub/Shared' (id 1jOGCYQSDBdqzPosbm4UYu0Co69E4Hc2n); prometheus_hub_build_d13_20261113.zip in 'Prometheus Hub' (id 1GcKM_h6-S-bu1t1QaPqme9XU9UyMYAhA); prometheus_hub_build_d14_20261113.zip in 'Prometheus Hub' (id 1JByM1LOJI-wnePyyQPGCSXvkgdUKUY_v); prometheus_hub_build_d15_20261113.zip in 'Prometheus Hub' (id 176NCcjTP7EIrxokRJTFwOctHEqCnVFxA); prometheus_hub_build_d16_20261113.zip in 'Prometheus Hub' (id 1rObiCFvr2BJ2XRHKM9gpmcO8GAy4advl); prometheus_hub_build_d17_20261113.zip in 'Prometheus Hub' (id 1GTQMQXE8uUKpzXKSfpXPlf8sPv90EDQo); DEEP ANALYSIS for Claude (2026-10-06).md in 'Titan Reliquary' (id 12yrj0rYhppQ7KpMT9h3vX_3jw0Fwgfbi); STORY_CHECK_grok_20261009.md in 'Titan Reliquary' (id 1bei8ltVRGNeihwQt5zYMrB8S8iFhhIBn); PHASE1_GAPS_muse_20261009.md in 'Titan Reliquary' (id 1Ik9yrnu9SVT5mtWSU67EHJjfgxW7ryK7); PHASE1_GAPS_muse_20261009.jsonl in 'Titan Reliquary' (id 1LCD3W4nFr6vZjna_O6CpbcS21P7xSClB); superseded_changes_gemini_20261024 (folder, with its 4 SUPERSEDED_PARTIAL files) in 'My Drive (top)' (id 1m4o9bPejTKuNaHAl7wFVj4nJehTRbYUf); REVIEW_ARGON_SUPREME_RUNBOOK_v3_20261013.md (Google Doc) in 'My Drive (top)' (id 1jz1Z5M8Utl23h6KwjsI_if_jRO4xKZP1fpYQX-SS5wA).
-2. Trash nothing that is not on this list, even if it looks old. Instructions — Sebastian, HOMEWORK — Muse, every README and START HERE stay.
-3. For each file, write one row: trashed, cannot (say what Drive answered), or not found.
-
-**Make:** `hub_muse_drive-tidy_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): 1 to 22, in the list's order
-- `title` (text): the file's name as listed
-- `result` (text): trashed, cannot, or not found
-- `note` (text): what Drive said when it refused, or 'none'
-
-**Before you save, check every one of these yourself:**
-- [ ] Only files on the list were touched.
-- [ ] 22 rows, valid JSON, named exactly as asked.
-
-**How many:** 22
-
-**Done when:** Every file on the list is trashed or reported as one you cannot trash.
-
-**How Claude checks it:**
-- Claude searches Drive for every listed file and confirms its state.
-
-**Not done (sent back) if:** (and the rules at the top)
-- any file trashed that is not on the list
-- a row saying trashed for a file that is still in Drive
-
-==================== 4. PROMETHEUS HUB ====================
-## 4. HUB-MUS-06 · One pass: second-read 2 rows in each of Gemini's 22 run-8 pillar files
-
-**Due:** 2026-12-10 · **State:** now
-
-**What it unlocks:** Every run-8 file is accepted or sent back before it is built into a pillar.
-
-**Read first:**
-- Gemini's run-8 files in the hub incoming folder: aether alert-types, apollo nutrients-120 and fdc-values, argus takeout-cases, bastion routes, continuity small-estate, foundry showcase, garage schedule and ca-fees-2027, hermes senders, icarus 2027-auctions-cpi, kairos 2027-school-board, money hardship, mythos copyright-2, observatory freshness, odyssey city-cards, polis 2027-meetings, privacy google, records vital-records, selling specifics, hearth deck-inspections
-
-**Do this:**
-1. For each file, pick 2 rows at random (say how), open the URL and check every value in the row against the page.
-2. Agree or differ per row, with what you found; a file is REJECT if any row differs, with the fix list.
-
-**Make:** `hub_muse_second-read-run8_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `file` (text): the Gemini file
-- `row` (number): n
-- `verdict` (text): agree or differ
-- `found` (text): what the page says
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is copied word for word from that page and is there now.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 44
-
-**Done when:** 44 rows read, a verdict per file.
-
-**How Claude checks it:**
-- Claude spot-checks 4 of your rows.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote that is not word for word on the page as served today
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows missing to reach the count, or rows padded to reach it
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-==================== 5. HEPHAESTUS HEARTH ====================
-## 5. HEA-MUS-07 · Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages
+==================== 3. HEPHAESTUS HEARTH ====================
+## 3. HEA-MUS-07 · Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -319,8 +230,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 6. GARAGE ====================
-## 6. GAR-MUS-06 · Garage: Audit 'Cold weather and winter: the Sorento Hybrid' against today's pages
+==================== 4. GARAGE ====================
+## 4. GAR-MUS-06 · Garage: Audit 'Cold weather and winter: the Sorento Hybrid' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -356,8 +267,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 7. APOLLO TEMPLE ====================
-## 7. APO-MUS-04 · Apollo Temple: Audit 'The five richest common foods for each nutrient' against today's pages
+==================== 5. APOLLO TEMPLE ====================
+## 5. APO-MUS-04 · Apollo Temple: Audit 'The five richest common foods for each nutrient' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -393,8 +304,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 8. AGORA ====================
-## 8. SEL-MUS-04 · Agora: Audit 'California sales tax for a seller' against today's pages
+==================== 6. AGORA ====================
+## 6. SEL-MUS-04 · Agora: Audit 'California sales tax for a seller' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -430,8 +341,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 9. RECORDS · PAPER KILLER ====================
-## 9. REC-MUS-04 · Records: Audit 'Passport renewal rules' against today's pages
+==================== 7. RECORDS · PAPER KILLER ====================
+## 7. REC-MUS-04 · Records: Audit 'Passport renewal rules' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -467,8 +378,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 10. ICARUS STAKE ====================
-## 10. ICA-MUS-03 · Icarus Stake: Audit '2027 release dates from the BLS' against today's pages
+==================== 8. ICARUS STAKE ====================
+## 8. ICA-MUS-03 · Icarus Stake: Audit '2027 release dates from the BLS' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -504,8 +415,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 11. HERMES POST ====================
-## 11. HER-MUS-03 · Hermes Post: Audit 'Where to report each kind of lure' against today's pages
+==================== 9. HERMES POST ====================
+## 9. HER-MUS-03 · Hermes Post: Audit 'Where to report each kind of lure' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -541,8 +452,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 12. BOSSA PIANO STUDIO ====================
-## 12. PIA-MUS-03 · Bossa Piano Studio: Audit 'The published key of each bossa tune' against today's pages
+==================== 10. BOSSA PIANO STUDIO ====================
+## 10. PIA-MUS-03 · Bossa Piano Studio: Audit 'The published key of each bossa tune' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -578,8 +489,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 13. BASTION · MOUNTAIN PREP ====================
-## 13. BAS-MUS-05 · Bastion: Audit 'Every official alert channel, and how to sign up' against today's pages
+==================== 11. BASTION · MOUNTAIN PREP ====================
+## 11. BAS-MUS-05 · Bastion: Audit 'Every official alert channel, and how to sign up' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -615,8 +526,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 14. ODYSSEY · TRIPS & AWAY MODE ====================
-## 14. ODY-MUS-04 · Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages
+==================== 12. ODYSSEY · TRIPS & AWAY MODE ====================
+## 12. ODY-MUS-04 · Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -652,8 +563,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 15. PRIVACY · CA DROP ====================
-## 15. PRI-MUS-07 · Privacy: Audit 'More people-search sites to opt out of' against today's pages
+==================== 13. PRIVACY · CA DROP ====================
+## 13. PRI-MUS-07 · Privacy: Audit 'More people-search sites to opt out of' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -689,8 +600,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 16. ARGUS ALBUM ====================
-## 16. ARG-MUS-05 · Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages
+==================== 14. ARGUS ALBUM ====================
+## 14. ARG-MUS-05 · Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -726,8 +637,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 17. LUDUS ARCADE ====================
-## 17. GAM-MUS-02 · Ludus Arcade: Audit 'Anno 117: the DLC and the season pass' against today's pages
+==================== 15. LUDUS ARCADE ====================
+## 15. GAM-MUS-02 · Ludus Arcade: Audit 'Anno 117: the DLC and the season pass' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -763,8 +674,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 18. FOUNDRY ====================
-## 18. FDY-MUS-03 · Foundry: Audit 'The power budget for each stage-1 build' against today's pages
+==================== 16. FOUNDRY ====================
+## 16. FDY-MUS-03 · Foundry: Audit 'The power budget for each stage-1 build' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -800,8 +711,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 19. OBSERVATORY ====================
-## 19. OBS-MUS-03 · Observatory: Audit 'Each feed's terms' against today's pages
+==================== 17. OBSERVATORY ====================
+## 17. OBS-MUS-03 · Observatory: Audit 'Each feed's terms' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -837,8 +748,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 20. KIN ====================
-## 20. KIN-MUS-08 · Kin: Audit 'A child's passport: the rules' against today's pages
+==================== 18. KIN ====================
+## 18. KIN-MUS-08 · Kin: Audit 'A child's passport: the rules' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -874,8 +785,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 21. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 21. AET-MUS-05 · Aether: Audit 'Snow at the nearest stations, winter by winter' against today's pages
+==================== 19. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 19. AET-MUS-05 · Aether: Audit 'Snow at the nearest stations, winter by winter' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -911,8 +822,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 22. POLIS · CIVIC & LEGAL WATCH ====================
-## 22. POL-MUS-04 · Polis: Audit '2027 election dates for Kern County voters' against today's pages
+==================== 20. POLIS · CIVIC & LEGAL WATCH ====================
+## 20. POL-MUS-04 · Polis: Audit '2027 election dates for Kern County voters' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -948,8 +859,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 23. MYTHOS · CREATIVE & LORE STUDIO ====================
-## 23. MYT-MUS-01 · Mythos: Audit 'The public-domain texts behind the canon' against today's pages
+==================== 21. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 21. MYT-MUS-01 · Mythos: Audit 'The public-domain texts behind the canon' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -985,8 +896,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 24. CONTINUITY · SOVEREIGN VAULT ====================
-## 24. CON-MUS-04 · Continuity: Audit 'Beneficiary designations, account by account' against today's pages
+==================== 22. CONTINUITY · SOVEREIGN VAULT ====================
+## 22. CON-MUS-04 · Continuity: Audit 'Beneficiary designations, account by account' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1022,8 +933,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 25. ATLAS · WORK & PAY ====================
-## 25. ATL-MUS-02 · Atlas: Audit 'Payroll numbers for 2026 and 2027' against today's pages
+==================== 23. ATLAS · WORK & PAY ====================
+## 23. ATL-MUS-02 · Atlas: Audit 'Payroll numbers for 2026 and 2027' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1059,8 +970,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 26. AEGIS · INSURANCE & COVER ====================
-## 26. AEG-MUS-02 · Aegis: Audit 'Earthquake insurance (CEA)' against today's pages
+==================== 24. AEGIS · INSURANCE & COVER ====================
+## 24. AEG-MUS-02 · Aegis: Audit 'Earthquake insurance (CEA)' against today's pages
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1096,8 +1007,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 27. HEPHAESTUS HEARTH ====================
-## 27. HEA-MUS-05 · Hearth: second reader on Gemini's deck code basis (HEA-GEM-39)
+==================== 25. HEPHAESTUS HEARTH ====================
+## 25. HEA-MUS-05 · Hearth: second reader on Gemini's deck code basis (HEA-GEM-39)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1134,8 +1045,8 @@ IN THIS ORDER:
 - a row not checked
 - a differ without where you looked
 
-==================== 28. HEPHAESTUS HEARTH ====================
-## 28. HEA-MUS-06 · Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38)
+==================== 26. HEPHAESTUS HEARTH ====================
+## 26. HEA-MUS-06 · Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1172,8 +1083,8 @@ IN THIS ORDER:
 **Not done (sent back) if:** (and the rules at the top)
 - a room not checked
 
-==================== 29. PROMETHEUS HUB ====================
-## 29. HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan)
+==================== 27. PROMETHEUS HUB ====================
+## 27. HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan)
 
 **Due:** 2026-12-20 · **State:** now
 
@@ -1208,8 +1119,8 @@ IN THIS ORDER:
 - a branch deleted without its archive/ tag
 - a branch deleted that is not on the list
 
-==================== 30. KIN ====================
-## 30. KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37)
+==================== 28. KIN ====================
+## 28. KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37)
 
 **Due:** 2026-12-06 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1261,8 +1172,8 @@ IN THIS ORDER:
 - addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
 - searches that found nothing left out
 
-==================== 31. ATHENAEUM · IDEA VAULT ====================
-## 31. ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15)
+==================== 29. ATHENAEUM · IDEA VAULT ====================
+## 29. ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15)
 
 **Due:** 2026-12-10 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1306,8 +1217,8 @@ IN THIS ORDER:
 - an entry already in the dataset
 - rows missing to reach the count
 
-==================== 32. ATLAS · WORK & PAY ====================
-## 32. ATL-MUS-01 · Atlas: second reader on Gemini's California pay rules
+==================== 30. ATLAS · WORK & PAY ====================
+## 30. ATL-MUS-01 · Atlas: second reader on Gemini's California pay rules
 
 **Due:** 2026-12-12 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1338,8 +1249,8 @@ IN THIS ORDER:
 **Not done (sent back) if:** (and the rules at the top)
 - a verdict without the page it came from
 
-==================== 33. AEGIS · INSURANCE & COVER ====================
-## 33. AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts
+==================== 31. AEGIS · INSURANCE & COVER ====================
+## 31. AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts
 
 **Due:** 2026-12-12 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1370,8 +1281,8 @@ IN THIS ORDER:
 **Not done (sent back) if:** (and the rules at the top)
 - a verdict without the page it came from
 
-==================== 34. PROMETHEUS HUB ====================
-## 34. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)
+==================== 32. PROMETHEUS HUB ====================
+## 32. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1403,8 +1314,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 35. PROMETHEUS HUB ====================
-## 35. HUB-MUS-10 · Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30)
+==================== 33. PROMETHEUS HUB ====================
+## 33. HUB-MUS-10 · Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1436,8 +1347,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 36. KAIROS MERIDIAN ====================
-## 36. KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18)
+==================== 34. KAIROS MERIDIAN ====================
+## 34. KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1469,8 +1380,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 37. KAIROS MERIDIAN ====================
-## 37. KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19)
+==================== 35. KAIROS MERIDIAN ====================
+## 35. KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1502,8 +1413,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 38. HEPHAESTUS HEARTH ====================
-## 38. HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44)
+==================== 36. HEPHAESTUS HEARTH ====================
+## 36. HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1535,8 +1446,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 39. GARAGE ====================
-## 39. GAR-MUS-07 · Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22)
+==================== 37. GARAGE ====================
+## 37. GAR-MUS-07 · Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1568,8 +1479,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 40. APOLLO TEMPLE ====================
-## 40. APO-MUS-05 · Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17)
+==================== 38. APOLLO TEMPLE ====================
+## 38. APO-MUS-05 · Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1601,8 +1512,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 41. AGORA ====================
-## 41. SEL-MUS-05 · Agora: second reader on Gemini's PCGS and NGC coin grading fees and service tiers for 2027 (SEL-GEM-12)
+==================== 39. AGORA ====================
+## 39. SEL-MUS-05 · Agora: second reader on Gemini's PCGS and NGC coin grading fees and service tiers for 2027 (SEL-GEM-12)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1634,8 +1545,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 42. RECORDS · PAPER KILLER ====================
-## 42. REC-MUS-05 · Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13)
+==================== 40. RECORDS · PAPER KILLER ====================
+## 40. REC-MUS-05 · Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1667,8 +1578,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 43. ICARUS STAKE ====================
-## 43. ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18)
+==================== 41. ICARUS STAKE ====================
+## 41. ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1700,8 +1611,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 44. HERMES POST ====================
-## 44. HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16)
+==================== 42. HERMES POST ====================
+## 42. HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1733,8 +1644,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 45. BOSSA PIANO STUDIO ====================
-## 45. PIA-MUS-04 · Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11)
+==================== 43. BOSSA PIANO STUDIO ====================
+## 43. PIA-MUS-04 · Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1766,8 +1677,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 46. BASTION · MOUNTAIN PREP ====================
-## 46. BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17)
+==================== 44. BASTION · MOUNTAIN PREP ====================
+## 44. BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1799,8 +1710,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 47. ATHENAEUM · IDEA VAULT ====================
-## 47. ATH-MUS-03 · Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21)
+==================== 45. ATHENAEUM · IDEA VAULT ====================
+## 45. ATH-MUS-03 · Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1832,8 +1743,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 48. ATHENAEUM · IDEA VAULT ====================
-## 48. ATH-MUS-04 · Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22)
+==================== 46. ATHENAEUM · IDEA VAULT ====================
+## 46. ATH-MUS-04 · Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1865,8 +1776,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 49. ODYSSEY · TRIPS & AWAY MODE ====================
-## 49. ODY-MUS-05 · Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33)
+==================== 47. ODYSSEY · TRIPS & AWAY MODE ====================
+## 47. ODY-MUS-05 · Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1898,8 +1809,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 50. PRIVACY · CA DROP ====================
-## 50. PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18)
+==================== 48. PRIVACY · CA DROP ====================
+## 48. PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1931,8 +1842,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 51. ARGUS ALBUM ====================
-## 51. ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15)
+==================== 49. ARGUS ALBUM ====================
+## 49. ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1964,8 +1875,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 52. LUDUS ARCADE ====================
-## 52. GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10)
+==================== 50. LUDUS ARCADE ====================
+## 50. GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1997,8 +1908,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 53. FORGE ====================
-## 53. FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09)
+==================== 51. FORGE ====================
+## 51. FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2030,8 +1941,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 54. FORGE ====================
-## 54. FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10)
+==================== 52. FORGE ====================
+## 52. FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2063,8 +1974,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 55. FOUNDRY ====================
-## 55. FDY-MUS-04 · Foundry: second reader on Gemini's price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) (FDY-GEM-09)
+==================== 53. FOUNDRY ====================
+## 53. FDY-MUS-04 · Foundry: second reader on Gemini's price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) (FDY-GEM-09)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2096,8 +2007,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 56. OBSERVATORY ====================
-## 56. OBS-MUS-04 · Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09)
+==================== 54. OBSERVATORY ====================
+## 54. OBS-MUS-04 · Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2129,8 +2040,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 57. KIN ====================
-## 57. KIN-MUS-09 · Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63)
+==================== 55. KIN ====================
+## 55. KIN-MUS-09 · Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2162,8 +2073,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 58. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 58. AET-MUS-06 · Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23)
+==================== 56. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 56. AET-MUS-06 · Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2195,8 +2106,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 59. POLIS · CIVIC & LEGAL WATCH ====================
-## 59. POL-MUS-05 · Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13)
+==================== 57. POLIS · CIVIC & LEGAL WATCH ====================
+## 57. POL-MUS-05 · Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2228,8 +2139,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 60. MYTHOS · CREATIVE & LORE STUDIO ====================
-## 60. MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07)
+==================== 58. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 58. MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2261,8 +2172,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 61. CONTINUITY · SOVEREIGN VAULT ====================
-## 61. CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14)
+==================== 59. CONTINUITY · SOVEREIGN VAULT ====================
+## 59. CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2294,8 +2205,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 62. ATLAS · WORK & PAY ====================
-## 62. ATL-MUS-03 · Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07)
+==================== 60. ATLAS · WORK & PAY ====================
+## 60. ATL-MUS-03 · Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2327,8 +2238,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 63. AEGIS · INSURANCE & COVER ====================
-## 63. AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09)
+==================== 61. AEGIS · INSURANCE & COVER ====================
+## 61. AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2360,8 +2271,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 64. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 64. QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01)
+==================== 62. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 62. QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2393,8 +2304,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 65. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 65. QMR-MUS-02 · Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02)
+==================== 63. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 63. QMR-MUS-02 · Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2426,8 +2337,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 66. KIN ====================
-## 66. KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56)
+==================== 64. KIN ====================
+## 64. KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56)
 
 **Due:** 2026-12-20 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2480,3 +2391,8 @@ IN THIS ORDER:
 - a portrait used as someone's likeness without saying who labelled it and why it is them
 - addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
 - searches that found nothing left out
+
+
+DELIVERED, WAITING FOR THEIR CHECK (do not redo these; if a check needs a redo, the task comes back above with the reason):
+- [Prometheus Hub] HUB-MUS-07 · Drive tidy: trash 22 old files that Claude's Drive access cannot touch · delivered 2026-12-07: hub_muse_drive-tidy_20261206-2321.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+- [Prometheus Hub] HUB-MUS-06 · One pass: second-read 2 rows in each of Gemini's 22 run-8 pillar files · delivered 2026-12-07: hub_muse_second-read-run8_20261206-2320.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/

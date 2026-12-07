@@ -4,13 +4,13 @@
 
 **Joseph, 7 Dec 2026: at least 2 open tasks in every pillar. Most are second reads and audits of sourced data the app already shows: open every page you cite, today.**
 
-Updated 2026-12-07 07:04 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
+Updated 2026-12-07 15:02 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
 ## 1. HUB-MUS-07 · Drive tidy: trash 22 old files that Claude's Drive access cannot touch
 
-**Due:** 2026-12-03 · **State:** now
+**Due:** 2026-12-03 · **State:** delivered 2026-12-07, waiting for its check: do not redo it unless a review reopens it
 
 **Why:** Claude cleaned about 1,550 processed files out of Drive on 26 Nov, but Drive only lets an app trash files that app created. These 22 were made by other apps (most likely you, Grok or Antigravity) between Sep 25 and Nov 14. All are finished: every one is superseded by the repositories. Joseph does not want to do it by hand.
 
@@ -53,7 +53,7 @@ Updated 2026-12-07 07:04 UTC · 5 open · Rules for every pillar: https://github
 
 ## 2. HUB-MUS-06 · One pass: second-read 2 rows in each of Gemini's 22 run-8 pillar files
 
-**Due:** 2026-12-10 · **State:** now
+**Due:** 2026-12-10 · **State:** delivered 2026-12-07, waiting for its check: do not redo it unless a review reopens it
 
 **Why:** Run 8 delivered 22 pillar datasets whose sources Claude's container cannot open. Your HUB-MUS-05 pass (39 rows, 9 real differences) is the model.
 
