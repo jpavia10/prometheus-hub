@@ -179,7 +179,7 @@
           <div><div class="stat-k">Net result (closed trades)</div><div class="stat-v big" id="i-net">—</div><div class="stat-s" id="i-net-s"></div></div>
           <button class="btn quiet small" id="i-bench" type="button">Load 20-Trade Benchmark</button>
         </div>
-        <canvas class="spark" id="i-curve" style="margin-top:12px"></canvas>
+        <canvas class="spark" id="i-curve" style="margin-top:12px"></canvas><p class="stat-s" id="i-curve-key"></p>
       </div>
       <div class="glass span-4">
         <h2>Discipline delta</h2>
@@ -296,7 +296,9 @@
     let eq = 0, peak = 0, dd = 0;
     const curve = [{ x: 0, y: 0 }];
     res.forEach((r, i) => { eq += r; peak = Math.max(peak, eq); dd = Math.min(dd, eq - peak); curve.push({ x: i + 1, y: eq }); });
-    spark($("#i-curve"), closed.length ? curve : [], { zero: 0, empty: "Equity curve starts with your first closed trade (or load benchmark)." });
+    const breaks = closed.map((t, i) => (t.kept === "yes" ? null : i + 1)).filter((x) => x != null);   // the trades where a rule was broken, on the curve
+    spark($("#i-curve"), closed.length ? curve : [], { zero: 0, marks: breaks, markColor: "#ffd166", empty: "Equity curve starts with your first closed trade (or load benchmark)." });
+    const ck = $("#i-curve-key"); if (ck) ck.textContent = breaks.length ? `Yellow dots: the ${breaks.length} trade${breaks.length === 1 ? "" : "s"} where a rule was broken.` : (closed.length ? "No rule broken on any closed trade." : "");
 
     const winRate = closed.length ? (wins.length / closed.length) * 100 : null;
     $("#i-win").textContent = winRate != null ? num(winRate, 0) + "%" : "—";

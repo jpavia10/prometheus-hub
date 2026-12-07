@@ -152,6 +152,9 @@
     c.beginPath(); series.forEach((p, i) => (i ? c.lineTo(X(p.x), Y(p.y)) : c.moveTo(X(p.x), Y(p.y))));
     c.strokeStyle = acc; c.lineWidth = 2; c.shadowColor = acc; c.shadowBlur = 10; c.stroke(); c.shadowBlur = 0;
     const L = series[series.length - 1]; c.fillStyle = "#f4f7fb"; c.beginPath(); c.arc(X(L.x), Y(L.y), 3.5, 0, 7); c.fill();
+    /* o.marks: x values to flag on the line (Icarus marks the trades where a rule was broken, 2026-12-07) */
+    if (Array.isArray(o.marks) && o.marks.length) { const set = new Set(o.marks); c.fillStyle = o.markColor || "#ff6b6b"; c.strokeStyle = "#0b1020"; c.lineWidth = 1.5;
+      for (const p of series) if (set.has(p.x)) { c.beginPath(); c.arc(X(p.x), Y(p.y), 4.5, 0, 7); c.fill(); c.stroke(); } }
   }
 
   /** The field: drifting points in the pillar's accent that gather into its glyph (glyph(n, rand) -> [x,y] in -1..1) and part around the pointer. */

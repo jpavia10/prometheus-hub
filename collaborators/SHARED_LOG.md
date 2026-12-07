@@ -14,6 +14,9 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-07] Claude: deck d159: Icarus marks the trades where a rule was broken
+- The equity curve now carries a yellow dot on every closed trade not marked "kept the rules" (kit spark() gained optional `marks`), with a one-line key under the chart. Benchmark data shows 6 marks; no console errors.
+
 ### [2026-12-07] Claude: deck d158: Joseph's own 1919 notice for his cousin Leon; every family file in Kin's folder placed
 - Darbininkas, 27 Nov 1919, p. 3 (PDF in the Kin media folder): Joseph M. Termenas, 237 Congress Ave., Waterbury, Conn., seeking his cousin (pusbrolis) Leon Termenas, last in Detroit when Joseph left for the war in France. New source S-darbininkas-1919, residence E-res1919b (Waterbury), log L52; the cousin Muse found (Leon Anton Termenas, b. 1888 Tryškiai) is now named as a cousin in Joseph's own words.
 - The other three PDFs were already in Kin (Katie Springer's obituary, S-springer-obit; Susanna Boston's DixieGens proof, twice); the Kin folder has no unplaced family file left.
