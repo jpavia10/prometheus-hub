@@ -366,7 +366,8 @@ with sync_playwright() as p:
     # ODY-3 (2026-11-23): every place he has been. The atlas shows each region's places on its own outline map (Europe 20, Philippines 4,
     # US West & Mexico 23 and US East 6 since d66 added six trips (d65: Cabo San Lucas); 54 places, 13 countries. d78: the LA 2015 stops
     # day by day (Malibu, Long Beach) make the West 24, and the East map reaches Miami Beach (it fell south of the old map): 7; 55 places;
-    # it opens on the biggest region); a place opens its visits with a way into the trip file; lighting one trip
+    # it opens on the biggest region). d156: the US places read from the photos add Joshua Tree, Death Valley, Fillmore, Santa Barbara and
+    # Bakersfield (West 29) and Dahlonega (East 8): 61 places; the globe still holds the trips' 55 stops. A place opens its visits with a way into the trip file; lighting one trip
     # dims the others. The globe at the top holds all 13 trips and turns to the next one on a tap.
     try:
         po.goto(f"{URL}pillars/odyssey/", wait_until="load"); po.wait_for_selector("#o-atlas .at-map", state="attached", timeout=15000)
@@ -387,7 +388,7 @@ with sync_playwright() as p:
         before = po.evaluate("document.querySelector('.pk-stage canvas').toDataURL().length"); po.mouse.click(box[0], box[1]); po.wait_for_timeout(2400)
         after = po.evaluate("document.querySelector('.pk-stage canvas').toDataURL().length")
         wide = po.evaluate("document.documentElement.scrollWidth")
-        ok = (a1["regs"] == {"europe": 20, "philippines": 4, "west": 24, "east": 7} and a1["stats"] == ["55", "13"] and a1["shown"] == "west" and a1["dots"] == 24
+        ok = (a1["regs"] == {"europe": 20, "philippines": 4, "west": 29, "east": 8} and a1["stats"] == ["61", "13"] and a1["shown"] == "west" and a1["dots"] == 29
               and a2["name"].startswith("Manila") and a2["visits"] == 2 and a3["on"] >= 2 and a3["off"] >= 1 and a4 == ["seed-eurotrip-2015"]
               and g1 and g1["trips"] == 19 and g1["places"] == 55 and before != after and wide <= 384 and not bo)
         proof("ODY-3", "Every place he has been: the atlas draws each region's places on its outline map, a place opens its visits and its trip file, one trip can be lit; the globe holds every trip and turns on a tap",
