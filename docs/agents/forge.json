@@ -1,6 +1,6 @@
 {
- "built": "2026-12-07T07:03:26Z",
- "checked": "2026-12-07T07:03:26Z",
+ "built": "2026-12-07T07:09:14Z",
+ "checked": "2026-12-07T07:09:14Z",
  "version": 2,
  "today": "2026-12-06",
  "sources": {
@@ -19,7 +19,7 @@
    "synced": "2026-12-05T22:59:01Z"
   },
   "titan_scores": 184,
-  "hub_scores": 279,
+  "hub_scores": 280,
   "pending_scores": 3
  },
  "totals": {
@@ -112,17 +112,17 @@
    },
    "probation": false,
    "scores": {
-    "n": 65,
-    "avg": 8.6,
+    "n": 66,
+    "avg": 8.61,
     "last10": 9.4,
     "last": {
      "ai": "Muse",
-     "n": 209,
-     "date": "2026-11-25",
-     "what": "kin_muse_lineage-blind-1919_20261125-0524.json, kin_muse_lineage-1950-blind_20261125-0530.json",
-     "task": "KIN-MUS-02, KIN-MUS-03",
+     "n": 268,
+     "date": "2026-12-07",
+     "what": "piano_muse_city-of-stars-follow-along_20261206-2246.md (supplemental, not assigned)",
+     "task": "PIA (none)",
      "where": "Prometheus Hub",
-     "score": 10.0
+     "score": 9.0
     }
    }
   },
@@ -32863,6 +32863,15 @@
    "task": "SEL-GEM-10",
    "where": "Prometheus Hub",
    "score": 10.0
+  },
+  {
+   "ai": "Muse",
+   "n": 268,
+   "date": "2026-12-07",
+   "what": "piano_muse_city-of-stars-follow-along_20261206-2246.md (supplemental, not assigned)",
+   "task": "PIA (none)",
+   "where": "Prometheus Hub",
+   "score": 9.0
   },
   {
    "ai": "Gemini",
