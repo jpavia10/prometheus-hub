@@ -980,28 +980,6 @@
   "src": "20180328_184348.jpg"
  },
  {
-  "id": "det20-20200131223256",
-  "trip": "photos-detroit-2020",
-  "at": "2020-01-31",
-  "t": "22:32",
-  "w": 1908,
-  "h": 2930,
-  "cap": "Dinner at Buddy's in Livonia",
-  "src": "20200131_223256.jpg",
-  "leg": "LIV"
- },
- {
-  "id": "det20-20200201125203",
-  "trip": "photos-detroit-2020",
-  "at": "2020-02-01",
-  "t": "12:52",
-  "w": 1908,
-  "h": 4032,
-  "cap": "A new puppy, Livonia",
-  "src": "20200201_125203.jpg",
-  "leg": "LIV"
- },
- {
   "id": "det20-20200203103317",
   "trip": "photos-detroit-2020",
   "at": "2020-02-03",
@@ -1010,39 +988,6 @@
   "h": 2626,
   "cap": "Lake Mead under the wing on the flight home",
   "src": "20200203_103317.jpg"
- },
- {
-  "id": "zio20-20200710135210",
-  "trip": "photos-zion-2020",
-  "at": "2020-07-10",
-  "t": "13:52",
-  "w": 2820,
-  "h": 1908,
-  "cap": "Alien Fresh Jerky in Baker, on the drive out",
-  "src": "20200710_135210.jpg",
-  "leg": "BKR"
- },
- {
-  "id": "zio20-20200711084542",
-  "trip": "photos-zion-2020",
-  "at": "2020-07-11",
-  "t": "08:45",
-  "w": 3968,
-  "h": 1880,
-  "cap": "On the Riverside Walk, Zion Canyon",
-  "src": "20200711_084542.jpg",
-  "leg": "ZIO"
- },
- {
-  "id": "zio20-20200711095821",
-  "trip": "photos-zion-2020",
-  "at": "2020-07-11",
-  "t": "09:58",
-  "w": 1908,
-  "h": 4032,
-  "cap": "Wading the Narrows of the Virgin River",
-  "src": "20200711_095821.jpg",
-  "leg": "ZIO"
  },
  {
   "id": "zio20-20200712095743",
@@ -1151,5 +1096,665 @@
   "cap": "A spiny-tailed iguana on Lummus Park's coral-rock wall",
   "src": "20230904_153419.jpg",
   "leg": "MIA"
+ },
+ {
+  "id": "atl15-20151023124326",
+  "trip": "photos-atlanta-2015",
+  "at": "2015-10-23",
+  "t": "12:43",
+  "w": 5312,
+  "h": 2988,
+  "cap": "A stone-wall overlook in the Georgia Blue Ridge, the first red sumac turning",
+  "src": "20151023_124326_1.jpg"
+ },
+ {
+  "id": "atl15-20151023133905",
+  "trip": "photos-atlanta-2015",
+  "at": "2015-10-23",
+  "t": "13:39",
+  "w": 5312,
+  "h": 2988,
+  "cap": "A twin cascade over boulders in the north Georgia woods",
+  "src": "20151023_133905_1.jpg"
+ },
+ {
+  "id": "atl15-20151023170601",
+  "trip": "photos-atlanta-2015",
+  "at": "2015-10-23",
+  "t": "17:06",
+  "w": 5312,
+  "h": 2988,
+  "cap": "The lip of a cascade under rhododendron, fallen leaves on the rock",
+  "src": "20151023_170601_1.jpg"
+ },
+ {
+  "id": "atl15-20151025154626",
+  "trip": "photos-atlanta-2015",
+  "at": "2015-10-25",
+  "t": "15:46",
+  "w": 5312,
+  "h": 2988,
+  "cap": "A brass band playing on a Midtown sidewalk, Sunday afternoon",
+  "src": "20151025_154626_1.jpg"
+ },
+ {
+  "id": "atl15-20151025161030",
+  "trip": "photos-atlanta-2015",
+  "at": "2015-10-25",
+  "t": "16:10",
+  "w": 5312,
+  "h": 2988,
+  "cap": "The water wall in Woodruff Park, downtown Atlanta, under turning maples",
+  "src": "20151025_161030_1.jpg"
+ },
+ {
+  "id": "atl15-20151025161616",
+  "trip": "photos-atlanta-2015",
+  "at": "2015-10-25",
+  "t": "16:16",
+  "w": 5312,
+  "h": 2988,
+  "cap": "Atlanta from the Ashes, the phoenix statue in Woodruff Park",
+  "src": "20151025_161616_1.jpg"
+ },
+ {
+  "id": "atl15-20151025162659",
+  "trip": "photos-atlanta-2015",
+  "at": "2015-10-25",
+  "t": "16:26",
+  "w": 5312,
+  "h": 2988,
+  "cap": "The reflecting pool at the King Center, Atlanta, with Dr. King's tomb at its far end",
+  "src": "20151025_162659_1.jpg"
+ },
+ {
+  "id": "atl15-20151025164612",
+  "trip": "photos-atlanta-2015",
+  "at": "2015-10-25",
+  "t": "16:46",
+  "w": 5312,
+  "h": 2988,
+  "cap": "Cartoon faces painted on the BeltLine's bridge piers",
+  "src": "20151025_164612_1.jpg"
+ },
+ {
+  "id": "atl15-20151025180247",
+  "trip": "photos-atlanta-2015",
+  "at": "2015-10-25",
+  "t": "18:02",
+  "w": 5312,
+  "h": 2988,
+  "cap": "An Emergency Drinking Beer (Wild Heaven, Avondale Estates) at the market's bar",
+  "src": "20151025_180247_1.jpg"
+ },
+ {
+  "id": "atl15-20151025181347",
+  "trip": "photos-atlanta-2015",
+  "at": "2015-10-25",
+  "t": "18:13",
+  "w": 5312,
+  "h": 2988,
+  "cap": "Into Ponce City Market from the BeltLine walk",
+  "src": "20151025_181347_1.jpg"
+ },
+ {
+  "id": "atl15-20151025181843",
+  "trip": "photos-atlanta-2015",
+  "at": "2015-10-25",
+  "t": "18:18",
+  "w": 5312,
+  "h": 2988,
+  "cap": "Ponce City Market, the old Sears building, its neon sign lit at dusk",
+  "src": "20151025_181843_1.jpg"
+ },
+ {
+  "id": "atl15-20151025182301",
+  "trip": "photos-atlanta-2015",
+  "at": "2015-10-25",
+  "t": "18:23",
+  "w": 5312,
+  "h": 2988,
+  "cap": "Koi and calligraphy painted along a BeltLine underpass",
+  "src": "20151025_182301_1.jpg"
+ },
+ {
+  "id": "atl15-20151025182850",
+  "trip": "photos-atlanta-2015",
+  "at": "2015-10-25",
+  "t": "18:28",
+  "w": 2988,
+  "h": 5312,
+  "cap": "The rainbow crosswalk at 10th and Piedmont, Midtown Atlanta",
+  "src": "20151025_182850_1.jpg"
+ },
+ {
+  "id": "bsr18-20180620083905",
+  "trip": "photos-bigsur-2018",
+  "at": "2018-06-20",
+  "t": "08:39",
+  "w": 4032,
+  "h": 1960,
+  "cap": "The Santa Lucia Mountains in the morning sun",
+  "src": "20180620_083905.jpg"
+ },
+ {
+  "id": "bsr18-20180620090624",
+  "trip": "photos-bigsur-2018",
+  "at": "2018-06-20",
+  "t": "09:06",
+  "w": 4032,
+  "h": 1960,
+  "cap": "Above the marine layer on a Big Sur ridge",
+  "src": "20180620_090624_1.jpg"
+ },
+ {
+  "id": "bsr18-20180620090918",
+  "trip": "photos-bigsur-2018",
+  "at": "2018-06-20",
+  "t": "09:09",
+  "w": 4032,
+  "h": 1960,
+  "cap": "A golden ridge above the fog on the road down to the coast",
+  "src": "20180620_090918_1.jpg"
+ },
+ {
+  "id": "bsr18-20180620101852",
+  "trip": "photos-bigsur-2018",
+  "at": "2018-06-20",
+  "t": "10:18",
+  "w": 4032,
+  "h": 1960,
+  "cap": "A Big Sur beach and river mouth as the morning fog lifts off the ridge",
+  "src": "20180620_101852~2_1.jpg"
+ },
+ {
+  "id": "bsr18-20180620144829",
+  "trip": "photos-bigsur-2018",
+  "at": "2018-06-20",
+  "t": "14:48",
+  "w": 1960,
+  "h": 4032,
+  "cap": "The Golden Gate Bridge from the Marin end, looking back to San Francisco",
+  "src": "20180620_144829_1.jpg"
+ },
+ {
+  "id": "bsr18-20180620154329",
+  "trip": "photos-bigsur-2018",
+  "at": "2018-06-20",
+  "t": "15:43",
+  "w": 1960,
+  "h": 4032,
+  "cap": "The Columbus statue at the foot of Coit Tower, Telegraph Hill",
+  "src": "20180620_154329.jpg"
+ },
+ {
+  "id": "bsr18-20180620172803",
+  "trip": "photos-bigsur-2018",
+  "at": "2018-06-20",
+  "t": "17:28",
+  "w": 1960,
+  "h": 4032,
+  "cap": "Chinatown's edge under the Transamerica Pyramid",
+  "src": "20180620_172803_1.jpg"
+ },
+ {
+  "id": "bsr18-20180620173948",
+  "trip": "photos-bigsur-2018",
+  "at": "2018-06-20",
+  "t": "17:39",
+  "w": 4032,
+  "h": 1960,
+  "cap": "A dragon, Guanyin and a phoenix on a Chinatown wall",
+  "src": "20180620_173948_1.jpg"
+ },
+ {
+  "id": "bsr18-20180621164304",
+  "trip": "photos-bigsur-2018",
+  "at": "2018-06-21",
+  "t": "16:43",
+  "w": 1960,
+  "h": 4032,
+  "cap": "A cove under the Marin Headlands cliffs",
+  "src": "20180621_164304_2.jpg"
+ },
+ {
+  "id": "bsr18-20180621164756",
+  "trip": "photos-bigsur-2018",
+  "at": "2018-06-21",
+  "t": "16:47",
+  "w": 1960,
+  "h": 4032,
+  "cap": "The cliff dropping straight to the Pacific off the Marin Headlands",
+  "src": "20180621_164756_2.jpg"
+ },
+ {
+  "id": "seq18-20180814115936",
+  "trip": "photos-sequoia-2018",
+  "at": "2018-08-14",
+  "t": "11:59",
+  "w": 4032,
+  "h": 1960,
+  "cap": "Lake Kaweah under the golden foothills, on the way up",
+  "src": "20180814_115936.jpg"
+ },
+ {
+  "id": "seq18-20180814131717",
+  "trip": "photos-sequoia-2018",
+  "at": "2018-08-14",
+  "t": "13:17",
+  "w": 4032,
+  "h": 1960,
+  "cap": "The Generals Highway switchbacks below the Kaweah canyon",
+  "src": "20180814_131717.jpg"
+ },
+ {
+  "id": "seq18-20180814135202",
+  "trip": "photos-sequoia-2018",
+  "at": "2018-08-14",
+  "t": "13:52",
+  "w": 4032,
+  "h": 1960,
+  "cap": "A grove of giant sequoias around a meadow, a fallen giant's root in front",
+  "src": "20180814_135202_1.jpg"
+ },
+ {
+  "id": "seq18-20180814185212",
+  "trip": "photos-sequoia-2018",
+  "at": "2018-08-14",
+  "t": "18:52",
+  "w": 1960,
+  "h": 4032,
+  "cap": "The campfire catching at the campsite, bear box behind",
+  "src": "20180814_185212.jpg"
+ },
+ {
+  "id": "seq18-20180815132730",
+  "trip": "photos-sequoia-2018",
+  "at": "2018-08-15",
+  "t": "13:27",
+  "w": 1960,
+  "h": 4032,
+  "cap": "A giant sequoia in Grant Grove",
+  "src": "20180815_132730_002_2.jpg"
+ },
+ {
+  "id": "seq18-20180815133828",
+  "trip": "photos-sequoia-2018",
+  "at": "2018-08-15",
+  "t": "13:38",
+  "w": 1960,
+  "h": 4032,
+  "cap": "A sequoia's trunk rising out of the green, Grant Grove",
+  "src": "20180815_133828_001_2.jpg"
+ },
+ {
+  "id": "seq18-20180815140115",
+  "trip": "photos-sequoia-2018",
+  "at": "2018-08-15",
+  "t": "14:01",
+  "w": 1960,
+  "h": 4032,
+  "cap": "Burned snags over the canyon on the Kings Canyon road",
+  "src": "20180815_140115.jpg"
+ },
+ {
+  "id": "seq18-20180815165600",
+  "trip": "photos-sequoia-2018",
+  "at": "2018-08-15",
+  "t": "16:56",
+  "w": 1960,
+  "h": 4032,
+  "cap": "Grizzly Falls pouring down the granite",
+  "src": "20180815_165600~2_2.jpg"
+ },
+ {
+  "id": "seq18-20180815180400",
+  "trip": "photos-sequoia-2018",
+  "at": "2018-08-15",
+  "t": "18:04",
+  "w": 4032,
+  "h": 1960,
+  "cap": "The South Fork of the Kings River running clear in the evening",
+  "src": "20180815_180400.jpg"
+ },
+ {
+  "id": "gcn19-20190609082549",
+  "trip": "photos-vegas-2019",
+  "at": "2019-06-09",
+  "t": "08:25",
+  "w": 4608,
+  "h": 2184,
+  "cap": "Red cliffs along the highway in northern Arizona, the morning drive",
+  "src": "20190609_082549.jpg"
+ },
+ {
+  "id": "gcn19-20190609142113",
+  "trip": "photos-vegas-2019",
+  "at": "2019-06-09",
+  "t": "14:21",
+  "w": 3968,
+  "h": 1880,
+  "cap": "Under the Eiffel Tower at Paris Las Vegas",
+  "src": "20190609_142113.jpg"
+ },
+ {
+  "id": "gcn19-20190610113952",
+  "trip": "photos-vegas-2019",
+  "at": "2019-06-10",
+  "t": "11:39",
+  "w": 4608,
+  "h": 2184,
+  "cap": "The Flamingo's wildlife habitat: flamingos, palms and a koi pond",
+  "src": "20190610_113952.jpg"
+ },
+ {
+  "id": "gcn19-20190610140638",
+  "trip": "photos-vegas-2019",
+  "at": "2019-06-10",
+  "t": "14:06",
+  "w": 4608,
+  "h": 2184,
+  "cap": "Lake Mead behind Hoover Dam, the intake towers and the white bathtub ring of the drought",
+  "src": "20190610_140638.jpg"
+ },
+ {
+  "id": "gcn19-20190610141806",
+  "trip": "photos-vegas-2019",
+  "at": "2019-06-10",
+  "t": "14:18",
+  "w": 4608,
+  "h": 2184,
+  "cap": "The road down to Hoover Dam through the red rock",
+  "src": "20190610_141806_1.jpg"
+ },
+ {
+  "id": "mex19-20190826112848",
+  "trip": "photos-mexico-2019",
+  "at": "2019-08-26",
+  "t": "11:28",
+  "w": 4608,
+  "h": 2184,
+  "cap": "The tender docks in Cabo San Lucas marina",
+  "src": "20190826_112848.jpg"
+ },
+ {
+  "id": "mex19-20190827083721",
+  "trip": "photos-mexico-2019",
+  "at": "2019-08-27",
+  "t": "08:37",
+  "w": 4200,
+  "h": 2184,
+  "cap": "The tiled plaza and bandstand at the Mazatl\u00e1n cruise port",
+  "src": "20190827_083721.jpg"
+ },
+ {
+  "id": "mex19-20190827092727",
+  "trip": "photos-mexico-2019",
+  "at": "2019-08-27",
+  "t": "09:27",
+  "w": 4608,
+  "h": 2184,
+  "cap": "Palapa frames on the beach, the islands off Mazatl\u00e1n beyond",
+  "src": "20190827_092727.jpg"
+ },
+ {
+  "id": "mex19-20190827113329",
+  "trip": "photos-mexico-2019",
+  "at": "2019-08-27",
+  "t": "11:33",
+  "w": 4608,
+  "h": 2184,
+  "cap": "On the harbour boat in Mazatl\u00e1n, the Crest\u00f3n behind",
+  "src": "20190827_113329.jpg"
+ },
+ {
+  "id": "mex19-20190827120014",
+  "trip": "photos-mexico-2019",
+  "at": "2019-08-27",
+  "t": "12:00",
+  "w": 2184,
+  "h": 4608,
+  "cap": "The vaults and gilded rosettes of Mazatl\u00e1n's cathedral",
+  "src": "20190827_120014.jpg"
+ },
+ {
+  "id": "mex19-20190828135541",
+  "trip": "photos-mexico-2019",
+  "at": "2019-08-28",
+  "t": "13:55",
+  "w": 4608,
+  "h": 2184,
+  "cap": "A margarita and guacamole on the terrace over the river rocks",
+  "src": "20190828_135541.jpg"
+ },
+ {
+  "id": "mex19-20190829225131",
+  "trip": "photos-mexico-2019",
+  "at": "2019-08-29",
+  "t": "22:51",
+  "w": 4032,
+  "h": 1908,
+  "cap": "A band in the ship's atrium on the last night at sea",
+  "src": "20190829_225131.jpg"
+ },
+ {
+  "id": "ncal21-20210306085822",
+  "trip": "photos-norcal-2021",
+  "at": "2021-03-06",
+  "t": "08:58",
+  "w": 4000,
+  "h": 1800,
+  "cap": "Atascadero's domed city hall on a grey morning, the drive north",
+  "src": "20210306_085822.jpg"
+ },
+ {
+  "id": "ncal21-20210306133531",
+  "trip": "photos-norcal-2021",
+  "at": "2021-03-06",
+  "t": "13:35",
+  "w": 4000,
+  "h": 1800,
+  "cap": "The Golden Gate from the Marin Headlands trail, sails all over the bay",
+  "src": "20210306_133531.jpg"
+ },
+ {
+  "id": "ncal21-20210306133937",
+  "trip": "photos-norcal-2021",
+  "at": "2021-03-06",
+  "t": "13:39",
+  "w": 4000,
+  "h": 1800,
+  "cap": "Cypress and cliffs down to the Pacific on the Marin Headlands",
+  "src": "20210306_133937.jpg"
+ },
+ {
+  "id": "ncal21-20210306141148",
+  "trip": "photos-norcal-2021",
+  "at": "2021-03-06",
+  "t": "14:11",
+  "w": 4000,
+  "h": 1800,
+  "cap": "The Golden Gate and the city from a picnic lawn on the Marin shore",
+  "src": "20210306_141148.jpg"
+ },
+ {
+  "id": "ncal21-20210306141240",
+  "trip": "photos-norcal-2021",
+  "at": "2021-03-06",
+  "t": "14:12",
+  "w": 4000,
+  "h": 1800,
+  "cap": "A cove beach under the cypress on the Marin side",
+  "src": "20210306_141240.jpg"
+ },
+ {
+  "id": "ncal21-20210306141351",
+  "trip": "photos-norcal-2021",
+  "at": "2021-03-06",
+  "t": "14:13",
+  "w": 3968,
+  "h": 1784,
+  "cap": "Above the Marin beach, the Golden Gate and the city behind",
+  "src": "20210306_141351~2.jpg"
+ },
+ {
+  "id": "ncal21-20210306145536",
+  "trip": "photos-norcal-2021",
+  "at": "2021-03-06",
+  "t": "14:55",
+  "w": 1800,
+  "h": 4000,
+  "cap": "The north tower over a hidden cove, the city behind",
+  "src": "20210306_145536.jpg"
+ },
+ {
+  "id": "ncal21-20210307094409",
+  "trip": "photos-norcal-2021",
+  "at": "2021-03-07",
+  "t": "09:44",
+  "w": 4000,
+  "h": 1800,
+  "cap": "A raven and blackbirds working the picnic lawn on the headlands",
+  "src": "20210307_094409.jpg"
+ },
+ {
+  "id": "ncal21-20210307121542",
+  "trip": "photos-norcal-2021",
+  "at": "2021-03-07",
+  "t": "12:15",
+  "w": 4000,
+  "h": 1800,
+  "cap": "A blue merle puppy sniffing the bluff above the Pacific, Mendocino coast",
+  "src": "20210307_121542.jpg"
+ },
+ {
+  "id": "ncal21-20210307173916",
+  "trip": "photos-norcal-2021",
+  "at": "2021-03-07",
+  "t": "17:39",
+  "w": 4000,
+  "h": 1800,
+  "cap": "Down Fulton Street from Fillmore at sunset, City Hall's dome at the end",
+  "src": "20210307_173916.jpg"
+ },
+ {
+  "id": "san22-20220410110237",
+  "trip": "photos-sandiego-2022",
+  "at": "2022-04-10",
+  "t": "11:02",
+  "w": 4000,
+  "h": 1868,
+  "cap": "The California Tower and its tiled dome from the Cabrillo Bridge, Balboa Park",
+  "src": "20220410_110237.jpg"
+ },
+ {
+  "id": "san22-20220410110334",
+  "trip": "photos-sandiego-2022",
+  "at": "2022-04-10",
+  "t": "11:03",
+  "w": 4000,
+  "h": 1868,
+  "cap": "The arch into the California Quadrangle, banners for the Museum of Man's new name",
+  "src": "20220410_110334.jpg"
+ },
+ {
+  "id": "san22-20220410113102",
+  "trip": "photos-sandiego-2022",
+  "at": "2022-04-10",
+  "t": "11:31",
+  "w": 4000,
+  "h": 1868,
+  "cap": "An airliner on approach over the Air & Space Museum, Balboa Park",
+  "src": "20220410_113102.jpg"
+ },
+ {
+  "id": "san22-20220410120912",
+  "trip": "photos-sandiego-2022",
+  "at": "2022-04-10",
+  "t": "12:09",
+  "w": 4000,
+  "h": 1868,
+  "cap": "World War I fighters in the San Diego Air & Space Museum",
+  "src": "20220410_120912.jpg"
+ },
+ {
+  "id": "san22-20220410162000",
+  "trip": "photos-sandiego-2022",
+  "at": "2022-04-10",
+  "t": "16:20",
+  "w": 1868,
+  "h": 4000,
+  "cap": "The carved entrance of the Museum of Us under the California Tower",
+  "src": "20220410_162000.jpg"
+ },
+ {
+  "id": "mi22-20220601103851",
+  "trip": "photos-michigan-2022",
+  "at": "2022-06-01",
+  "t": "10:38",
+  "w": 1868,
+  "h": 4000,
+  "cap": "Cinder cones from the plane on the way to Detroit",
+  "src": "20220601_103851.jpg"
+ },
+ {
+  "id": "mmh22-20220916214212",
+  "trip": "photos-mammoth-2022",
+  "at": "2022-09-16",
+  "t": "21:42",
+  "w": 1868,
+  "h": 4000,
+  "cap": "The first night's campfire at Mammoth",
+  "src": "20220916_214212.jpg"
+ },
+ {
+  "id": "mmh22-20220917160041",
+  "trip": "photos-mammoth-2022",
+  "at": "2022-09-17",
+  "t": "16:00",
+  "w": 4000,
+  "h": 1868,
+  "cap": "A still lake under the granite crags, a fallen log in the shallows",
+  "src": "20220917_160041.jpg"
+ },
+ {
+  "id": "mmh22-20220917161752",
+  "trip": "photos-mammoth-2022",
+  "at": "2022-09-17",
+  "t": "16:17",
+  "w": 1868,
+  "h": 4000,
+  "cap": "At the John Muir Wilderness sign, the baby in the carrier and the puppy in arms",
+  "src": "20220917_161752.jpg"
+ },
+ {
+  "id": "mi23-20230513161943",
+  "trip": "photos-michigan-2023",
+  "at": "2023-05-13",
+  "t": "16:19",
+  "w": 1868,
+  "h": 4000,
+  "cap": "Grandma Glenda Pavia's marker (June 9, 1946 to Sept. 1, 2022), visited in May 2023",
+  "src": "20230513_161943.jpg"
+ },
+ {
+  "id": "mi23-20230513214526",
+  "trip": "photos-michigan-2023",
+  "at": "2023-05-13",
+  "t": "21:45",
+  "w": 3000,
+  "h": 4000,
+  "cap": "Around the fire pit on a cool May night",
+  "src": "20230513_214526_01.jpg"
+ },
+ {
+  "id": "mi23-20230515145208",
+  "trip": "photos-michigan-2023",
+  "at": "2023-05-15",
+  "t": "14:52",
+  "w": 4000,
+  "h": 1868,
+  "cap": "A white-limbed sycamore on the riverbank, from the kayak",
+  "src": "20230515_145208.jpg"
  }
 ]

@@ -354,11 +354,13 @@ with sync_playwright() as p:
         wide = po.evaluate("document.documentElement.scrollWidth")
         # 2026-11-23: 71 photos on 13 trips (the Eurotrip 18, April 2024 15, September 2024 5, and the ten trips found in his photos);
         # d66: 84, with his photos of people (owner: privacy in Odyssey is not a limit while building; 2026-11-24: no one else in the April
-        # 2024 trip's photos): Eurotrip 20, April 17, September 14. d78: 110, the six newer trips' run-7 picks checked by eye (26 kept of 31)
-        PHN = {"seed-eurotrip-2015": 20, "seed-philippines-2024-04": 17, "seed-philippines-2024": 14, "photos-atlanta-2015": 4, "photos-bigsur-2018": 4, "photos-sequoia-2018": 4,
-               "photos-vegas-2019": 5, "photos-mexico-2019": 3, "photos-norcal-2021": 4, "photos-sandiego-2022": 4, "photos-michigan-2022": 2, "photos-mammoth-2022": 2, "photos-michigan-2023": 1,
-               "photos-la-2015": 6, "photos-monroe-2018": 4, "photos-detroit-2020": 3, "photos-zion-2020": 5, "photos-michigan-2022-09": 4, "photos-miami-2023": 4}
-        ok = ({k: v for k, v in j1["n"].items() if v} == PHN and j1["files"] == 110 and shut == 0 and j1["bad"] == 0 and j2["place"].startswith("ROME") and j2["here"] == ["ROM"]
+        # 2024 trip's photos): Eurotrip 20, April 17, September 14. d78: 110, the six newer trips' run-7 picks checked by eye (26 kept of 31).
+        # d162 (2026-12-07): 171. 66 more frames for the ten older trips, each read by eye (121 looked at); 5 photos of his ex-wife taken
+        # out of Detroit 2020 and Zion 2020 (owner: "Too many pics of my ex wife ... Id spend less tokens on my ex wife").
+        PHN = {"seed-eurotrip-2015": 20, "seed-philippines-2024-04": 17, "seed-philippines-2024": 14, "photos-atlanta-2015": 17, "photos-bigsur-2018": 14, "photos-sequoia-2018": 13,
+               "photos-vegas-2019": 10, "photos-mexico-2019": 10, "photos-norcal-2021": 14, "photos-sandiego-2022": 9, "photos-michigan-2022": 3, "photos-mammoth-2022": 5, "photos-michigan-2023": 4,
+               "photos-la-2015": 6, "photos-monroe-2018": 4, "photos-detroit-2020": 1, "photos-zion-2020": 2, "photos-michigan-2022-09": 4, "photos-miami-2023": 4}
+        ok = ({k: v for k, v in j1["n"].items() if v} == PHN and j1["files"] == 171 and shut == 0 and j1["bad"] == 0 and j2["place"].startswith("ROME") and j2["here"] == ["ROM"]
               and j2["todo"] == 15 and j3.startswith("PRAGUE") and lb and gone and played.startswith("2 /") and wide <= 384 and not bo)
         proof("ODY-2", "His trip photos as a journey: each past trip opens on its own photos, every photo is served, the map follows the photo (route drawn to that stop, the stop ringed), a stop on the map opens its photos, full screen steps and closes from the keyboard, Play walks the trip",
               ok, f"photos per trip {j1['n']}, {j1['files']} photos and their thumbnails served, {j1['bad']} missing; trip files open at first: {shut}; photo 7 -> {j2['place']}, ringed {j2['here']}, {j2['todo']} legs still ahead; tapping Prague on the map -> {j3}; full screen next -> {lb!r}, Escape closes: {gone}; Play after 4.7 s -> {played}; page {wide}px wide" + (f"; errors {bo[:2]}" if bo else ""))

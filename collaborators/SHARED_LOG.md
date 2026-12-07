@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-07] Claude: deck d162: Odyssey photo picks (State Board t-ody-picks): 110 -> 171 photos
+- 121 frames from the ten older trips read by eye, 66 kept (Atlanta 17, Big Sur 14, Norcal 14, Sequoia 13, Vegas 10, Mexico 10, San Diego 9, Mammoth 5, Michigan 2022 3, Michigan 2023 4); `tools/odyssey/photos.py --merge`, re-encoded from pixels (no EXIF).
+- Joseph: "Too many pics of my ex wife ... Id spend less tokens on my ex wife because im gonna delete these": none of her in the new picks, and the 5 live ones taken out (Detroit 2020 3 -> 1, Zion 2020 5 -> 2); the second Philippines trip stays as it is. ODY-2 now expects 171.
+
 ### [2026-12-07] Claude: deck d161: Piano's Follow along (Muse's supplemental page)
 - `pillars/piano/follow.js`: a falling-note player; each hand can be switched off (grey and silent; Joseph plays it), tempo 50-100 %, a bar-to-bar loop, a count-in, a click, Follow mode (with the P-145BT on Web MIDI the music waits at each note of a hand that is off), and a run log with the best tempo per hand setting. Built in: Beethoven's Ode to Joy (public domain, a beginner arrangement written for the page). Any other piece is a MIDI file Joseph loads; it stays in his browser.
 - City of Stars itself is not shipped: the hub is a public repository and the song is under copyright. Scored #268 (9).
