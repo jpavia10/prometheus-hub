@@ -14,6 +14,9 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-07] Claude: deck d166: Glenda Pavia's grave marker in Kin
+- From Joseph's own photo (Odyssey, Michigan 2023, 13 May 2023), read at full size: GLENDA PAVIA / JUNE 9 1946 / SEPT 1 2022, with a nurse's RN emblem. New source S-glenda-marker (original; image lineage/docs/glenda-marker.webp) asserted on E-birth-glenda (secondary information) and E-death-glenda (primary); both agree with the tree. The photo does not name the cemetery, so the burial place still rests on the obituary.
+
 ### [2026-12-07] Claude: deck d165: Money retired into Midas (State Board t-money-retire, Joseph: "Do next")
 - Money's last rooms moved to Midas Ledger (its library's new "The rules" tab: the Citi Flex rules and the five research panels, 78 sourced rows; the one Flex row that quoted his own loan rewritten around a made-up example). The deck's money card was already Midas (MONEY-1).
 - Hub: Money is `paused` with a `retired` note in pillars.json (29 destinations, 27 local, validator and registry test updated), gone from deck/pillars.js, reach MANIFESTS, the town seats, orrery and places; pillars/money/ is one page that sends old links to Midas; real.js and the simulator removed; the deck's issuer and offer sources moved to tools/deck/sources/. PERF-1 now measures Apollo; STAGE-1 walks 20 pillars. Midas homework refilled (MID-GEM-17/18, MID-MUS-05/06).
