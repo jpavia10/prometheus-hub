@@ -183,6 +183,27 @@
       ${(d.risk_profile || []).map((r) => { const tone = /^high/i.test(r.level) ? "bad" : /^med/i.test(r.level) ? "warn" : ""; return `<div class="kv risk ${tone}"><span><b>${esc(r.hazard)}</b><br><span class="stat-s">${esc(r.evidence.slice(0, 100))}</span></span><b class="risk-level">${esc(r.level)}</b></div>`; }).join("")}`;
   }).catch(() => {});
 
+  /* The storm check (Claude, 2026-12-07; State Board "a winter-storm readiness check tied to the live weather"): when the next three days of
+     the NWS forecast say snow, ice, freezing or a storm, or a winter, wind or flood alert is active, list what to check from the gear and the
+     prep lists here, ticked or not. Nothing is stored; it reads the same checks and items as the lists below. */
+  const STORM_WORDS = /snow|blizzard|ice|icy|freezing|sleet|thunderstorm|storm|high wind|heavy rain|flood/i;
+  const STORM_ALERTS = /winter|blizzard|ice storm|freeze|frost|wind chill|high wind|wind advisory|flood|storm/i;
+  const PREP = /chain|scraper|blanket|freeze|pipe|propane|heat|generator|power station|flashlight|lantern|batter|fuel|water|pantry|jumper|warm layer|radio/i;
+  function stormCheck(periods, alerts) {
+    const hits = periods.filter((p) => STORM_WORDS.test(`${p.shortForecast || ""} ${p.detailedForecast || ""}`));
+    const warn = alerts.map((a) => a.properties.event).filter((e) => STORM_ALERTS.test(e || ""));
+    if (!hits.length && !warn.length) return `<div class="kv" style="margin-top:8px"><span>Storm check</span><b>No snow or storm in the next 3 days</b></div>`;
+    const why = warn.length ? warn.join(", ") : hits.map((p) => `${p.name}: ${p.shortForecast}`).slice(0, 2).join("; ");
+    const checks = S.get("checks", {}), rows = [];
+    for (const name of ["House shelter-in", "Car kit", "72-hour bag"]) for (const e of SCENARIOS[name] || []) if (PREP.test(e)) rows.push({ what: e, where: name, ok: !!(checks[name] || {})[e] });
+    const gear = S.list("items").filter((it) => ["warmth", "light", "power"].includes(it.category));
+    const open = rows.filter((r) => !r.ok).length;
+    return `<div class="board ${open ? "partial" : "ready"}" style="margin-top:10px"><div class="board-head"><h3>Storm check</h3><span class="board-meta"><span class="board-count">${rows.length - open} / ${rows.length} ready</span></span></div>
+      <p class="stat-s">${esc(why)}</p>
+      ${rows.map((r) => `<div class="kv"><span>${r.ok ? "✓" : "○"} ${esc(r.what)}</span><b class="stat-s">${esc(r.where)}</b></div>`).join("")}
+      ${gear.length ? `<p class="stat-s" style="margin-top:6px">Your warmth, light and power gear: ${gear.map((it) => esc(it.name + (it.location ? " (" + it.location + ")" : ""))).join(", ")}</p>` : ""}</div>`;
+  }
+
   (async () => {
     const el = $("#b-wx");
     const place = PK.devicePlace && PK.devicePlace();
@@ -211,7 +232,8 @@
       } catch (_) {}
       el.innerHTML = (alerts.length ? alerts.map((a) => `<div class="kv"><span><b>${esc(a.properties.event)}</b> — ${esc(a.properties.headline || "")}</span></div>`).join("") : `<div class="kv"><span>Active NWS alerts</span><b>None</b></div>`)
         + periods.map((p) => `<div class="kv"><span>${esc(p.name)}</span><b>${p.temperature}°${p.temperatureUnit} · ${esc(p.shortForecast)}</b></div>`).join("")
-        + `<div class="stat-s" style="margin-top:6px">NWS · fetched ${new Date().toLocaleTimeString("en-US")}</div>`;
+        + `<div class="stat-s" style="margin-top:6px">NWS · fetched ${new Date().toLocaleTimeString("en-US")}</div>`
+        + stormCheck((fc.properties.periods || []).slice(0, 6), alerts);
     } catch (_) {
       el.textContent = "Weather unavailable right now (offline or unreachable). All offline checklists remain active.";
     }

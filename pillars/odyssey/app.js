@@ -591,6 +591,11 @@
         if (v) { v.nights += l.nights || 0; v.last = l.at; } else q.visits.push({ t, at: l.at, last: l.at, nights: l.nights || 0 });
       }
     }
+    for (const p of window.ODYSSEY_PHOTO_PLACES || []) {      // places seen in your photos (ODY-GEM-06): their own hollow dot, or a note on a trip's place
+      if (!Number.isFinite(p.lat) || !Number.isFinite(p.lon)) continue;
+      const q = places.find((x) => Math.abs(x.lat - p.lat) < 0.2 && Math.abs(x.lon - p.lon) < 0.2);
+      if (q) q.seen = p; else places.push({ id: "p" + places.length, name: p.name, country: "United States", lat: p.lat, lon: p.lon, approx: false, visits: [], seen: p, photoOnly: true });
+    }
     for (const q of places) { const r = base.find((b) => q.lon >= b.bbox[0] && q.lon <= b.bbox[2] && q.lat >= b.bbox[1] && q.lat <= b.bbox[3]); q.reg = r ? r.id : null; q.stay = q.visits.reduce((a, v) => a + v.nights, 0); }
     const far = OD ? places.reduce((m, q) => { const d = miles(OD.home, q); return d > m.d ? { q, d } : m; }, { q: null, d: 0 }) : { q: null, d: 0 };
     return { trips, places, dist, far, countries: new Set(places.map((q) => q.country).filter(Boolean)).size };
@@ -632,7 +637,7 @@
         boxes.push(box); labels += `<text class="map-lab${inTrip(q) ? "" : " off"}" x="${f1(lx)}" y="${f1(ly)}" text-anchor="${an}" font-size="${f1(fs)}" stroke-width="${f1(fs * 0.24)}">${esc(q.name)}</text>`; break;
       }
     }
-    const dots = pl.map((q) => `<circle class="at-dot${inTrip(q) ? (sel ? " on" : "") : " off"}${q.id === at.pl ? " sel" : ""}${q.approx ? " approx" : ""}" data-pl="${q.id}" vector-effect="non-scaling-stroke" cx="${f1(X(q.lon))}" cy="${f1(Y(q.lat))}" r="${f1(size(q))}"><title>${esc(q.name)}${q.country ? ", " + esc(q.country) : ""}</title></circle>`).join("");
+    const dots = pl.map((q) => `<circle class="at-dot${inTrip(q) ? (sel ? " on" : "") : " off"}${q.id === at.pl ? " sel" : ""}${q.approx ? " approx" : ""}${q.photoOnly ? " ph" : ""}" data-pl="${q.id}" vector-effect="non-scaling-stroke" cx="${f1(X(q.lon))}" cy="${f1(Y(q.lat))}" r="${f1(size(q))}"><title>${esc(q.name)}${q.country ? ", " + esc(q.country) : ""}</title></circle>`).join("");
     const hitArea = pl.map((q) => `<circle class="at-hit" data-pl="${q.id}" cx="${f1(X(q.lon))}" cy="${f1(Y(q.lat))}" r="${f1(Math.max(rad * 3, W / 26))}"/>`).join("");
     return `<svg class="tmap at-map" viewBox="${f1(x0)} ${f1(y0)} ${f1(W)} ${f1(H)}" role="img" data-region="${reg}" data-places="${pl.length}" aria-label="Map of ${esc(REG.find((r) => r[0] === reg)[1])}: ${esc(pl.map((q) => q.name).join(", "))}">
       <rect class="map-sea" x="${f1(x0)}" y="${f1(y0)}" width="${f1(W)}" height="${f1(H)}"/>
@@ -658,9 +663,10 @@
       </div>
       <div class="at-regs" role="tablist" aria-label="Region">${REG.filter(([id]) => counts[id]).map(([id, name]) => `<button type="button" class="at-reg${id === at.reg ? " on" : ""}" role="tab" aria-selected="${id === at.reg}" data-reg="${id}">${esc(name)} <i>${counts[id]}</i></button>`).join("")}</div>
       <figure class="tmap-wrap at-wrap">${atlasMap(A, at.reg)}
-        <figcaption class="map-key"><span class="mk"><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="at-dot" cx="5" cy="5" r="3.4"/></svg>A place (bigger: more nights)</span><span class="mk"><svg viewBox="0 0 10 10" aria-hidden="true"><path class="map-lm" d="M5 1L9 5L5 9L1 5Z"/></svg>Landmark in your photos</span><span class="mk">straight-line routes between stops</span></figcaption></figure>
+        <figcaption class="map-key"><span class="mk"><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="at-dot" cx="5" cy="5" r="3.4"/></svg>A place (bigger: more nights)</span><span class="mk"><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="at-dot ph" cx="5" cy="5" r="3.4"/></svg>Only in your photos</span><span class="mk"><svg viewBox="0 0 10 10" aria-hidden="true"><path class="map-lm" d="M5 1L9 5L5 9L1 5Z"/></svg>Landmark in your photos</span><span class="mk">straight-line routes between stops</span></figcaption></figure>
       <div class="at-trips" aria-label="Light one trip">${trips.length > 1 ? `<button type="button" class="chip${at.trip ? "" : " on"}" aria-pressed="${!at.trip}" data-trip="">All trips</button>` : ""}${trips.map((t) => `<button type="button" class="chip${at.trip === t.id ? " on" : ""}" aria-pressed="${at.trip === t.id}" data-trip="${esc(t.id)}">${t.start.slice(0, 4)} · ${nm(t)}</button>`).join("")}</div>
       <div class="at-pick" aria-live="polite">${pick ? `<b>${esc(pick.name)}</b>${pick.country ? `<span class="stat-s"> · ${esc(pick.country)}${pick.approx ? " · approximate spot" : ""}</span>` : ""}
+        ${pick.seen ? `<div class="at-visit"><span>In your photos: ${pick.seen.first === pick.seen.last ? md(pick.seen.first) + ", " + pick.seen.first.slice(0, 4) : md(pick.seen.first) + ", " + pick.seen.first.slice(0, 4) + " to " + md(pick.seen.last) + ", " + pick.seen.last.slice(0, 4)} · at least ${pick.seen.photos} photo${pick.seen.photos === 1 ? "" : "s"}${pick.seen.visits > 1 ? ` on ${pick.seen.visits} visits` : ""}</span></div>` : ""}
         ${pick.visits.map((v) => `<div class="at-visit"><span>${nm(v.t)} · ${md(v.at)}${v.last !== v.at ? "–" + md(v.last) : ""}, ${v.at.slice(0, 4)}${v.nights ? ` · ${v.nights} night${v.nights === 1 ? "" : "s"}` : ""}</span><button type="button" class="pk-ref-btn" data-open="${esc(v.t.id)}">Open trip file</button></div>`).join("")}`
         : `<span class="stat-s">Tap a place on the map for when you were there.</span>`}</div>`;
   }

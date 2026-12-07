@@ -14,6 +14,11 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-07] Claude: deck d156: the US places from your photos on Odyssey's atlas; Bastion's storm check; every task names its reader
+- Odyssey: Gemini's 18 US places from the photo folders (ODY-GEM-06) join the atlas (`us-photo-places.js`): hollow dots where no trip stopped, an "In your photos" line where one did.
+- Bastion: when the next three days of the NWS forecast say snow, ice, freezing or a storm, or a winter, wind or flood alert is active, the storm watch lists the prep and gear to check, ticked or not.
+- New rule and test: every task added from 6 Dec names who checks it, what voids it and an openable source (`proofs/unit/queues-reader.test.mjs`, CLAUDE.md homework quality).
+
 ### [2026-12-06] Claude: deck d155: Gemini's run 9 taken in (53 tasks, 24 new)
 - 56 Gemini files of 2-5 Dec scored (rows 212-264, average 9.4): 38 sourced panels in 12 pillars (`research-r9.js`), 105 history entries mapped onto the schema (Athenaeum 430), the blog's own caption under 43 album pictures (`kin/lineage/album-blog.js`), fixes in Continuity row 22, Garage row 43 and Privacy row 4; Bastion row 9 corrected by Claude (NWS county data: Avalon covers the EXTREME WEST of LA County, not ALL).
 - Rejected: 10 Garage winter rows for a 2016 GMC Canyon (the task named the MT-07); the three floor cutaways (they do not match the house); HUB-GEM-25's "none found" (Claude found three small targets and fixed them in kit/prometheus.css). Gemini was right on guard height (42 in, CRC R321.1.2); the task's 36 in was Claude's error. 24 new Gemini tasks; Forge rebuilt.

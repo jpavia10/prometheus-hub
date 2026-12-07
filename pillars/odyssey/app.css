@@ -234,6 +234,7 @@
 .at-dot.on{fill:#ffc552}
 .at-dot.off{fill:color-mix(in srgb,var(--muted) 35%,var(--bg))}
 .at-dot.approx{stroke:var(--accent);stroke-dasharray:2 2}
+.at-dot.ph{fill:var(--bg);stroke:color-mix(in srgb,var(--accent) 80%,var(--ink));stroke-width:1.6}  /* only in your photos (ODY-GEM-06) */
 .at-dot.sel{stroke:#fff;stroke-width:2.4}
 .map-lab.off{opacity:.45}
 .at-hit{fill:transparent;cursor:pointer}

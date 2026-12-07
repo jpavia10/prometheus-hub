@@ -8,14 +8,14 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-06 18:47 UTC · 0 open in this pillar.
+Updated 2026-12-07 02:00 UTC · 0 open in this pillar.
 
 
 No homework for Grok in Aegis · Insurance & Cover right now.
 
 ## Gemini
 
-Updated 2026-12-06 18:47 UTC · 2 open in this pillar.
+Updated 2026-12-07 02:00 UTC · 2 open in this pillar.
 
 
 - AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them · due 2026-12-13
@@ -25,7 +25,7 @@ Updated 2026-12-06 18:47 UTC · 2 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-06 18:47 UTC · 1 open in this pillar.
+Updated 2026-12-07 02:00 UTC · 1 open in this pillar.
 
 
 - AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts · due 2026-12-12 · waits for its input file
@@ -33,21 +33,21 @@ Updated 2026-12-06 18:47 UTC · 1 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-06 18:47 UTC · 0 open in this pillar.
+Updated 2026-12-07 02:00 UTC · 0 open in this pillar.
 
 
 No homework for ChatGPT in Aegis · Insurance & Cover right now.
 
 ## Argon
 
-Updated 2026-12-06 18:47 UTC · 0 open in this pillar.
+Updated 2026-12-07 02:00 UTC · 0 open in this pillar.
 
 
 No homework for Argon in Aegis · Insurance & Cover right now.
 
 ## Hydrogen
 
-Updated 2026-12-06 18:47 UTC · 0 open in this pillar.
+Updated 2026-12-07 02:00 UTC · 0 open in this pillar.
 
 
 No homework for Hydrogen in Aegis · Insurance & Cover right now.
