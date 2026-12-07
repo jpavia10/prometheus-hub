@@ -4,11 +4,67 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-07 07:04 UTC · 4 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-07 15:10 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time)
+## 1. HUB-GEM-32 · Prometheus Hub: fix the 23 run-8 rows Muse's second read rejected (each row re-sourced to a page that says it, or trimmed to what its page says)
+
+**Due:** 2026-12-12 · **State:** now
+
+**Why:** Muse's HUB-MUS-06 (7 Dec) checked 2 rows in each of 21 run-8 files: 17 agree, 25 differ. The pattern is the citation, not the value: the value is often right somewhere else, but the page cited does not carry it. Bastion's two rows are BAS-GEM-20. These are the other 23: apollo nutrients-120 rows 9 and 97, apollo fdc-values rows 35 and 84 (FDC food-details pages 404 to a reader: cite an FDC address that opens, e.g. the API or the CSV download page); argus takeout-cases rows 11 and 18 (neither page says it: cite Google's Takeout help or the tool's own docs); continuity small-estate row 4 (VS 112 and $26 are on CDPH's fees page, not the courts page); garage schedule rows 8 and 40 (the Kia portal is not the manual; the MT-07 PDF has no readable chart: cite the HTML chart page); hermes senders rows 42 and 83 (domains not on the contact page; Evergy's no-texting line is not in the news release); kairos 2027-school-board rows 5 and 7 (kerncounty.com 403s; and these are Board of Supervisors committee dates, not school board: rename or re-scope); money hardship row 13 (the help center's number is 888-295-5540, not 1-800-642-0014); mythos copyright-2 rows 2 and 6 (fees are on the Copyright Office fees page, deposits in 37 CFR 202.20); observatory freshness rows 3 and 9 (cadence is on OpenAlex's data docs and arXiv's mailing schedule page); odyssey city-cards row 7 (the entrances list is not on the NPS basic-info page) and row 3's elevation; records vital-records row 1 (cite CDPH's birth-certificate page for eligibility and timing); selling specifics row 12 (a browse page carries no item specifics); hearth deck-inspections rows 2 and 6 (ICC chapter 1 is paywalled; give the Kern main office and the BID office each from the page that prints it).
+
+**What it unlocks:** Each fixed row replaces its live panel row; a row that cannot be sourced comes out of the pillar.
+
+**Read first:**
+- https://drive.google.com/file/d/1ft1o2AF_yH7m3LKE9oezvmBPloWBMXbi/view
+
+**Do this:**
+1. Open Muse's second read (the input) for each row's finding and its fix list.
+2. For each of the 23 rows: find the page that prints the value and quote it, or change the value to what the cited page says; say which you did.
+3. Where only a blocked page has it (403 or 404 to a reader), say so in note and give the closest page a reader can open.
+
+**Make:** `hub_gemini_run8-fixes_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `file` (text): the run-8 file, e.g. apollo_gemini_nutrients-120
+- `row` (number): the row number in that file
+- `field` (text): the field changed or re-sourced
+- `value` (text): the value now, as the page prints it
+- `action` (text): re-sourced | corrected | trimmed | dropped
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word, carrying the value
+- `note` (text): what was wrong and what changed, one line
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 23
+
+**Done when:** 23 rows, each value on the page it cites.
+
+**How Claude checks it:**
+- Claude opens every row's page and finds each quote.
+- Muse second-reads a sample before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+- a row whose quote does not carry its value
+
+## 2. HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time)
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -60,7 +116,7 @@ Updated 2026-12-07 07:04 UTC · 4 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-## 2. HUB-GEM-29 · Prometheus Hub: the Forge on a phone after the minimum matrix (build d160): 15 findings
+## 3. HUB-GEM-29 · Prometheus Hub: the Forge on a phone after the minimum matrix (build d160): 15 findings
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -110,7 +166,7 @@ Updated 2026-12-07 07:04 UTC · 4 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 3. HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)
+## 4. HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -159,7 +215,7 @@ Updated 2026-12-07 07:04 UTC · 4 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 4. HUB-GEM-31 · Prometheus Hub: five key pages measured with PageSpeed Insights (mobile) on today's build
+## 5. HUB-GEM-31 · Prometheus Hub: five key pages measured with PageSpeed Insights (mobile) on today's build
 
 **Due:** 2026-12-14 · **State:** now
 

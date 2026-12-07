@@ -1,6 +1,6 @@
 HOMEWORK — Muse (every pillar)
 
-Updated 2026-12-07 15:02 UTC. 70 to do across 28 pillars; 2 more delivered and waiting for their check (listed at the end: do not redo them).
+Updated 2026-12-07 15:10 UTC. 70 to do across 28 pillars.
 
 When Joseph asks 'do you have homework?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -2391,8 +2391,3 @@ IN THIS ORDER:
 - a portrait used as someone's likeness without saying who labelled it and why it is them
 - addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
 - searches that found nothing left out
-
-
-DELIVERED, WAITING FOR THEIR CHECK (do not redo these; if a check needs a redo, the task comes back above with the reason):
-- [Prometheus Hub] HUB-MUS-07 · Drive tidy: trash 22 old files that Claude's Drive access cannot touch · delivered 2026-12-07: hub_muse_drive-tidy_20261206-2321.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-- [Prometheus Hub] HUB-MUS-06 · One pass: second-read 2 rows in each of Gemini's 22 run-8 pillar files · delivered 2026-12-07: hub_muse_second-read-run8_20261206-2320.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/

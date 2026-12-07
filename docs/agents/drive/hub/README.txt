@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 15:02 UTC · 2 open in this pillar.
+Updated 2026-12-07 15:10 UTC · 2 open in this pillar.
 
 
 - HUB-GRK-04 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today · due 2026-12-18
@@ -18,9 +18,11 @@ Updated 2026-12-07 15:02 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-07 15:02 UTC · 4 open in this pillar.
+Updated 2026-12-07 15:10 UTC · 5 open in this pillar.
 
 
+- HUB-GEM-32 · Prometheus Hub: fix the 23 run-8 rows Muse's second read rejected (each row re-sourced to a page that says it, or trimmed to what its page says) · due 2026-12-12
+    make: hub_gemini_run8-fixes_{YYYYMMDD-HHMM}.json · how many: 23 · done when: 23 rows, each value on the page it cites.
 - HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time) · due 2026-12-13
     make: hub_gemini_phone-audit-2_{YYYYMMDD-HHMM}.json · how many: 20 · done when: Every finding with its measurement and screenshot.
 - HUB-GEM-29 · Prometheus Hub: the Forge on a phone after the minimum matrix (build d160): 15 findings · due 2026-12-14
@@ -32,13 +34,9 @@ Updated 2026-12-07 15:02 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-07 15:02 UTC · 5 open in this pillar.
+Updated 2026-12-07 15:10 UTC · 3 open in this pillar.
 
 
-- HUB-MUS-07 · Drive tidy: trash 22 old files that Claude's Drive access cannot touch · due 2026-12-03 · DELIVERED 2026-12-07, waiting for its check (do not redo)
-    make: hub_muse_drive-tidy_{YYYYMMDD-HHMM}.json · how many: 22 · done when: Every file on the list is trashed or reported as one you cannot trash.
-- HUB-MUS-06 · One pass: second-read 2 rows in each of Gemini's 22 run-8 pillar files · due 2026-12-10 · DELIVERED 2026-12-07, waiting for its check (do not redo)
-    make: hub_muse_second-read-run8_{YYYYMMDD-HHMM}.md · how many: 44 · done when: 44 rows read, a verdict per file.
 - HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan) · due 2026-12-20
     make: hub_muse_branch-cleanup_{YYYYMMDD-HHMM}.md · how many: 78 · done when: Every listed branch tagged and deleted, or a reason given.
 - HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29) · due 2026-12-18 · waits for its input file
@@ -48,7 +46,7 @@ Updated 2026-12-07 15:02 UTC · 5 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-07 15:02 UTC · 1 open in this pillar.
+Updated 2026-12-07 15:10 UTC · 1 open in this pillar.
 
 
 - HUB-GPT-02 · TRIAL: blind second read of 45 rows from 15 Gemini files nobody has read yet · due 2026-12-06

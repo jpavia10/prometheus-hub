@@ -1359,6 +1359,97 @@
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
      ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-07",
+     "id": "BAS-GEM-20",
+     "title": "Bastion: re-source every dated closure on the ten ways out (one row per closure, from the notice that announced it)",
+     "due": "2026-12-12",
+     "why": "Muse's second read (HUB-MUS-06, 7 Dec) rejected BAS-GEM-15: its closure dates cite a county contact page and a campground page that do not carry them. Claude kept only the four dates whose own pages say them (now live in Bastion, routes.js). The rest (the Feb 24-25 2023 blizzard on I-5, the June 2024 Post Fire, the Jan 22-23 2025 Hughes Fire, the Dec 23-26 2025 storm, the Lockwood Valley forest closure 2025-03-27 to 2027-03-26, county road snow closures) need the notice itself.",
+     "unlocks": "Each confirmed closure joins its road's card in Bastion's 'Every way out' panel.",
+     "inputs": [
+      "https://dot.ca.gov/caltrans-near-me/district-7/district-7-news",
+      "https://www.fs.usda.gov/r05/lospadres",
+      "https://kerncountyfire.org/"
+     ],
+     "steps": [
+      "For each of the ten roads in BAS-GEM-15, find closures since 2020 in Caltrans district news releases, CHP incident releases, Kern County Fire or Kern County Public Works notices, and Los Padres National Forest closure orders.",
+      "One row per closure: the road, the dates as the notice gives them, the stretch closed, why, and the notice's own address and words.",
+      "Write 'not found' for a road with none; never cite a contact page, a campground page or a news aggregator."
+     ],
+     "deliver": {
+      "file": "bastion_gemini_closures_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "road",
+       "type": "text",
+       "rule": "one of the ten roads, as named in Bastion (e.g. 'I-5 north: the Grapevine', 'Lockwood Valley Road')"
+      },
+      {
+       "name": "from",
+       "type": "date",
+       "rule": "first day closed, YYYY-MM-DD, as the notice gives it"
+      },
+      {
+       "name": "to",
+       "type": "text",
+       "rule": "last day closed, YYYY-MM-DD, or 'not stated'"
+      },
+      {
+       "name": "stretch",
+       "type": "text",
+       "rule": "where it was closed, in the notice's words"
+      },
+      {
+       "name": "why",
+       "type": "text",
+       "rule": "the cause the notice names"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the notice itself (news release, incident page, closure order)"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word, carrying the dates"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows, each a closure its own notice states, with the dates in the quote.",
+     "checks": [
+      "Claude opens every row's page and finds each quote and its dates.",
+      "Muse second-reads a sample before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name",
+      "a date that is not in the quote"
+     ]
     }
    ]
   },

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 07:04 UTC",
+ "updated": "2026-12-07 15:10 UTC",
  "pillars": [
   {
    "id": "hub",
@@ -8,8 +8,8 @@
    "live": "https://jpavia10.github.io/prometheus-hub/",
    "open": {
     "grok": 2,
-    "gemini": 4,
-    "muse": 5,
+    "gemini": 5,
+    "muse": 3,
     "chatgpt": 1,
     "argon": 0,
     "hydrogen": 0,
@@ -194,7 +194,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/bastion/",
    "open": {
     "grok": 2,
-    "gemini": 3,
+    "gemini": 4,
     "muse": 2,
     "chatgpt": 0,
     "argon": 0,

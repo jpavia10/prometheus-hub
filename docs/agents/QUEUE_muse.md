@@ -4,100 +4,11 @@
 
 **Joseph, 7 Dec 2026: at least 2 open tasks in every pillar. Most are second reads and audits of sourced data the app already shows: open every page you cite, today.**
 
-Updated 2026-12-07 15:02 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
+Updated 2026-12-07 15:10 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HUB-MUS-07 · Drive tidy: trash 22 old files that Claude's Drive access cannot touch
-
-**Due:** 2026-12-03 · **State:** delivered 2026-12-07, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** Claude cleaned about 1,550 processed files out of Drive on 26 Nov, but Drive only lets an app trash files that app created. These 22 were made by other apps (most likely you, Grok or Antigravity) between Sep 25 and Nov 14. All are finished: every one is superseded by the repositories. Joseph does not want to do it by hand.
-
-**What it unlocks:** A clean Drive: no stale copies in searches, less for every AI to wade through.
-
-**Read first:**
-- The list below (Drive file IDs). Open a file with https://drive.google.com/file/d/<id>/view (a Google Doc: https://docs.google.com/document/d/<id>/edit; the folder: https://drive.google.com/drive/folders/<id>).
-
-**Do this:**
-1. Trash each file on this list that your Drive access lets you trash: HANDOFF_ACTING_INTEGRATOR_NON_TITAN_20261109.md (Google Doc) in 'Prometheus Hub/Sebastian' (id 1GLrcAULROM6PbQ_g4Fv3BXB4dtmWy10jXkyxmiuLIk4); HANDOFF_ACTING_INTEGRATOR_NON_TITAN_20261109.md in 'Prometheus Hub/Sebastian' (id 1IDr9BWIIuP3URl5uUnRvEx0TFhj4MCrn); PROMPT_FOR_MUSE_EXPAND_CURRENT_UI_20261109.md in 'Prometheus Hub/Sebastian' (id 17-r-DtUrlWj-7-VVMqoI33jheYg7VAny); prometheus_repo_expansion_commit_ready_20261109.zip in 'Prometheus Hub/Sebastian' (id 1MKRotQ_6If2wQCFCf591bNNPCWl1KELk); prometheus_command_deck_repo_bundle_v3_3d.zip in 'Prometheus Hub/Sebastian' (id 1q0epZ8XqGEMWvv3DaF-tqglNR7RTzsoA); prometheus_command_deck_repo_bundle.zip in 'Prometheus Hub/Sebastian' (id 1TxxF0szz8PCVBjZDFuKKO1LNlBiBTKLl); apply_expansion_to_repos.py in 'Prometheus Hub/Sebastian' (id 1LCwa-r3cxCoWndfXwnpD60V_11dIDgPt); index_elevated_3d.html in 'Prometheus Hub/Sebastian' (id 1uWR8WmGj2L7LY4nHDLqO6J3tQXVindvy); index.html (Nov 10, the old command-deck page) in 'Prometheus Hub/Sebastian' (id 1BXita84QcZJiFRdgRnDgzoj8p6oKcsvL); MERGE_LOG_NON_TITAN_20261109.md (Google Doc) in 'Prometheus Hub/Shared' (id 1So7N2drC_pQDIRFzyhdumVrOF5IrGRsbIBYfN8bb2Io); MERGE_LOG_NON_TITAN_20261109.md in 'Prometheus Hub/Shared' (id 1jOGCYQSDBdqzPosbm4UYu0Co69E4Hc2n); prometheus_hub_build_d13_20261113.zip in 'Prometheus Hub' (id 1GcKM_h6-S-bu1t1QaPqme9XU9UyMYAhA); prometheus_hub_build_d14_20261113.zip in 'Prometheus Hub' (id 1JByM1LOJI-wnePyyQPGCSXvkgdUKUY_v); prometheus_hub_build_d15_20261113.zip in 'Prometheus Hub' (id 176NCcjTP7EIrxokRJTFwOctHEqCnVFxA); prometheus_hub_build_d16_20261113.zip in 'Prometheus Hub' (id 1rObiCFvr2BJ2XRHKM9gpmcO8GAy4advl); prometheus_hub_build_d17_20261113.zip in 'Prometheus Hub' (id 1GTQMQXE8uUKpzXKSfpXPlf8sPv90EDQo); DEEP ANALYSIS for Claude (2026-10-06).md in 'Titan Reliquary' (id 12yrj0rYhppQ7KpMT9h3vX_3jw0Fwgfbi); STORY_CHECK_grok_20261009.md in 'Titan Reliquary' (id 1bei8ltVRGNeihwQt5zYMrB8S8iFhhIBn); PHASE1_GAPS_muse_20261009.md in 'Titan Reliquary' (id 1Ik9yrnu9SVT5mtWSU67EHJjfgxW7ryK7); PHASE1_GAPS_muse_20261009.jsonl in 'Titan Reliquary' (id 1LCD3W4nFr6vZjna_O6CpbcS21P7xSClB); superseded_changes_gemini_20261024 (folder, with its 4 SUPERSEDED_PARTIAL files) in 'My Drive (top)' (id 1m4o9bPejTKuNaHAl7wFVj4nJehTRbYUf); REVIEW_ARGON_SUPREME_RUNBOOK_v3_20261013.md (Google Doc) in 'My Drive (top)' (id 1jz1Z5M8Utl23h6KwjsI_if_jRO4xKZP1fpYQX-SS5wA).
-2. Trash nothing that is not on this list, even if it looks old. Instructions — Sebastian, HOMEWORK — Muse, every README and START HERE stay.
-3. For each file, write one row: trashed, cannot (say what Drive answered), or not found.
-
-**Make:** `hub_muse_drive-tidy_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): 1 to 22, in the list's order
-- `title` (text): the file's name as listed
-- `result` (text): trashed, cannot, or not found
-- `note` (text): what Drive said when it refused, or 'none'
-
-**Before you save, check every one of these yourself:**
-- [ ] Only files on the list were touched.
-- [ ] 22 rows, valid JSON, named exactly as asked.
-
-**How many:** 22
-
-**Done when:** Every file on the list is trashed or reported as one you cannot trash.
-
-**How Claude checks it:**
-- Claude searches Drive for every listed file and confirms its state.
-
-**Not done (sent back) if:**
-- any file trashed that is not on the list
-- a row saying trashed for a file that is still in Drive
-
-## 2. HUB-MUS-06 · One pass: second-read 2 rows in each of Gemini's 22 run-8 pillar files
-
-**Due:** 2026-12-10 · **State:** delivered 2026-12-07, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** Run 8 delivered 22 pillar datasets whose sources Claude's container cannot open. Your HUB-MUS-05 pass (39 rows, 9 real differences) is the model.
-
-**What it unlocks:** Every run-8 file is accepted or sent back before it is built into a pillar.
-
-**Read first:**
-- Gemini's run-8 files in the hub incoming folder: aether alert-types, apollo nutrients-120 and fdc-values, argus takeout-cases, bastion routes, continuity small-estate, foundry showcase, garage schedule and ca-fees-2027, hermes senders, icarus 2027-auctions-cpi, kairos 2027-school-board, money hardship, mythos copyright-2, observatory freshness, odyssey city-cards, polis 2027-meetings, privacy google, records vital-records, selling specifics, hearth deck-inspections
-
-**Do this:**
-1. For each file, pick 2 rows at random (say how), open the URL and check every value in the row against the page.
-2. Agree or differ per row, with what you found; a file is REJECT if any row differs, with the fix list.
-
-**Make:** `hub_muse_second-read-run8_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `file` (text): the Gemini file
-- `row` (number): n
-- `verdict` (text): agree or differ
-- `found` (text): what the page says
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is copied word for word from that page and is there now.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 44
-
-**Done when:** 44 rows read, a verdict per file.
-
-**How Claude checks it:**
-- Claude spot-checks 4 of your rows.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote that is not word for word on the page as served today
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows missing to reach the count, or rows padded to reach it
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 3. HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan)
+## 1. HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan)
 
 **Due:** 2026-12-20 · **State:** now
 
@@ -134,7 +45,7 @@ Updated 2026-12-07 15:02 UTC · 5 open · Rules for every pillar: https://github
 - a branch deleted without its archive/ tag
 - a branch deleted that is not on the list
 
-## 4. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)
+## 2. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -168,7 +79,7 @@ Updated 2026-12-07 15:02 UTC · 5 open · Rules for every pillar: https://github
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-## 5. HUB-MUS-10 · Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30)
+## 3. HUB-MUS-10 · Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 07:04 UTC",
+ "updated": "2026-12-07 15:10 UTC",
  "tasks": [
   {
    "due": "2026-12-01",
@@ -22,17 +22,6 @@
    "title": "Kin: the Brooklyn marriage certificate itself (Kings, 1922, no. 4615)",
    "state": "now",
    "count": 0
-  },
-  {
-   "due": "2026-12-03",
-   "pillar": "hub",
-   "pillar_name": "Prometheus Hub",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "HUB-MUS-07",
-   "title": "Drive tidy: trash 22 old files that Claude's Drive access cannot touch",
-   "state": "now",
-   "count": 22
   },
   {
    "due": "2026-12-06",
@@ -68,17 +57,6 @@
    "count": 0
   },
   {
-   "due": "2026-12-10",
-   "pillar": "hub",
-   "pillar_name": "Prometheus Hub",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "HUB-MUS-06",
-   "title": "One pass: second-read 2 rows in each of Gemini's 22 run-8 pillar files",
-   "state": "now",
-   "count": 44
-  },
-  {
    "due": "2026-12-12",
    "pillar": "aegis",
    "pillar_name": "Aegis · Insurance & Cover",
@@ -99,6 +77,28 @@
    "title": "Atlas: second reader on Gemini's California pay rules",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-12",
+   "pillar": "bastion",
+   "pillar_name": "Bastion · Mountain Prep",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "BAS-GEM-20",
+   "title": "Bastion: re-source every dated closure on the ten ways out (one row per closure, from the notice that announced it)",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-12",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "HUB-GEM-32",
+   "title": "Prometheus Hub: fix the 23 run-8 rows Muse's second read rejected (each row re-sourced to a page that says it, or trimmed to what its page says)",
+   "state": "now",
+   "count": 23
   },
   {
    "due": "2026-12-13",

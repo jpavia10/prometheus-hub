@@ -87,3 +87,23 @@ textarea.ta{width:100%;min-height:90px;background:rgba(10,16,28,.5);border:1px s
   .check{font-size:14.5px}
   .risk-level{max-width:38%}
 }
+
+/* The ten ways out (routes.js, 7 Dec 2026): a diagram of how the roads join, not to scale. */
+.b-ways{margin:10px 0 4px;padding:0}
+.b-ways svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.b-ways figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.45}
+.b-ways figcaption a{color:var(--accent)}
+.b-way{cursor:pointer;outline:none}
+.b-way-hit{fill:none;stroke:transparent;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.b-way-line{fill:none;stroke:var(--line-strong);stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.b-way-i .b-way-line{stroke-width:6}
+.b-way-s .b-way-line{stroke-width:4}
+.b-way-c .b-way-line{stroke-width:2.4}
+.b-way-dot{fill:var(--bg-2);stroke:var(--line-strong);stroke-width:1.4}
+.b-way-n{font:600 9px var(--sans);fill:var(--ink);text-anchor:middle;pointer-events:none}
+.b-way:hover .b-way-line,.b-way:focus-visible .b-way-line,.b-way.on .b-way-line{stroke:var(--accent)}
+.b-way.on .b-way-dot,.b-way:focus-visible .b-way-dot{stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 30%,var(--bg-2))}
+.b-way-x{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:4 4}
+.b-way-town{fill:var(--ink);pointer-events:none}
+.b-way-label{font:600 10.5px var(--sans);fill:var(--ink);pointer-events:none}
+.b-way-end{font:italic 10px var(--sans);fill:var(--muted);pointer-events:none}

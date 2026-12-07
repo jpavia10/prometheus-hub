@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-07] Claude: deck d163: Bastion's every way out, on a map (State Board t-bastion-routes); Muse's four overnight files scored
+- Joseph: "Approve". Muse's HUB-MUS-06 rejected Gemini's routes file (closure dates cited to a county contact page and a campground page); Claude opened every cited page: the ten roads and detours stay, and only four closure facts whose own page says them are shown (SR-33 closed Jan 10 to Dec 18 2023; the Route Fire's Castaic night closures Sep 2022; the Grapevine culvert and SR-166 Maricopa projects). `pillars/bastion/routes.js` (moved out of evac-ref.js, which had the unchecked file since d131): a diagram of how the roads join (not to scale), tap a road for its card, Caltrans QuickMap for live status.
+- Gemini: BAS-GEM-20 (re-source every dated closure from its notice) and HUB-GEM-32 (the other 23 run-8 rows Muse rejected). Scores #269 HUB-MUS-06 (9), #270 HUB-MUS-07 Drive tidy (9, checked in Drive), #271 MID-MUS-04 terms check (10: 15/15 clauses hold).
+
 ### [2026-12-07] Claude: deck d162: Odyssey photo picks (State Board t-ody-picks): 110 -> 171 photos
 - 121 frames from the ten older trips read by eye, 66 kept (Atlanta 17, Big Sur 14, Norcal 14, Sequoia 13, Vegas 10, Mexico 10, San Diego 9, Mammoth 5, Michigan 2022 3, Michigan 2023 4); `tools/odyssey/photos.py --merge`, re-encoded from pixels (no EXIF).
 - Joseph: "Too many pics of my ex wife ... Id spend less tokens on my ex wife because im gonna delete these": none of her in the new picks, and the 5 live ones taken out (Detroit 2020 3 -> 1, Zion 2020 5 -> 2); the second Philippines trip stays as it is. ODY-2 now expects 171.
