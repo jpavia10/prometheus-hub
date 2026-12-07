@@ -55,6 +55,7 @@ export const ALLOW = [
   ["pillars/odyssey/cities.js", "place cards quoting official tourism pages (a city's history can name a price, e.g. Las Vegas's $70-million canopy)"],
   ["pillars/athenaeum/data/", "chronicle reference"],
   ["pillars/bastion/data/", "public-agency contacts in the readiness reference"],
+  ["pillars/kin/docs/REQUESTS.md", "record-request letters: public office fees and the offices' own public addresses (Barnardo's, Mt. Elliott, MDHHS, USCIS, VA); no account or card numbers"],
   ["pillars/sylade/", "public presence address, not a private inbox"],
   ["pillars/hermes/research/", "public vendor quotas and prices (second-reader checks)"],
   ["pillars/hearth/research/", "public scan-app prices (second-reader checks)"],
