@@ -99,3 +99,7 @@ before it reported. Until a reviewer other than the builder scores this pillar, 
 Trails (a saved path through ideas that can be replayed) · ideas that cite a chronicle entry or a shelf item · sources with their own
 provenance class · relations to records in other pillars once those have manifests · an optional local model for "same meaning,
 different words", marked as machine-suggested.
+
+## 11. The Library (Grok, 2026-12-07)
+
+A second way in beside the sky. `data/ideas-curated.js` is a read-only catalog (181 ideas, never written to storage) merged at runtime with the vault's ideas. `js/library.js` holds the pure functions (libraryItems, filterItems, byMonth, eras, related, onThisDay, themeMap) and the view. Quotes are saved to the shelf as `kind: "quote"`. Captured ideas may carry `why` and `status`, both additive. Tests: `proofs/unit/athenaeum-library.test.mjs`.

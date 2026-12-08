@@ -1,3 +1,11 @@
+## [2026-12-07] Grok — Athenaeum revamp: the Library (at Joseph's word, published straight to main)
+
+- Joseph asked Grok to curate his best ideas from the chats and revamp the pillar (Dec 7, 7:03 PM PT), and chose to publish to main instead of waiting for a PR review.
+- New `data/ideas-curated.js`: 181 ideas from his chats with the Grok bots (Titan, Prometheus, Midas, Icarus, Hearth), his Nov 9 hub brief, his Drive Ideas folder (2025 Top 100 + top-5 PDF) and the 27 built pillars. Each one has a theme, status, how developed it is (1-5), the next step, a why-it-matters line, a source and a date. Summaries are paraphrased, with no message text and no money, health, address or family details.
+- New Library tab (`js/library.js`): Best-of top 20 with blurbs, Spark me, On this day, a theme map (theme x status), a timeline by month, theme/status/source filters, search, related ideas, pillar links, quote capture to the shelf, and Knowledge (the chronicle by era). Quick capture gains why-it-matters and status (live/parked/merged/done). Sky stays the landing view.
+- Seed: identifying detail stripped from the parenting idea, and the child's name removed from two seed notes (Joseph's call). All other titles are kept as he wants.
+- Proofs: unit tests 158/158 (4 new in `athenaeum-library.test.mjs`), registry OK, browser ATH-1 to ATH-7 pass. KIN-3D, PILLAR-1 (Piano page height) and DECK-2 (a local titan-bridge 404) failed in the local run; they are outside Athenaeum and were not checked against main.
+
 ## [2026-11-30] Sebastian — deck d144: Hearth v2 true-layout merged
 
 - Gemini's hearth-pillar-upgrade-v2 (Drive drop, 21:04 PT) merged the same evening at Joseph's word: the 3D house is rebuilt on the Oct 11, 2024 appraisal floorplan (36'-0" x 32'-0", 2,304 sq ft living + 240 sq ft garage), Bear Windows contract dimensions, and the Rev 7 deck drawings.
