@@ -327,7 +327,7 @@ function setMode(m, quiet) {
   if (changed || !quiet) { if (m === "sky") { sky.flyHome("sky"); } if (m === "chronicle") { stop(); setT(1); rideTo(Math.max(0, railAt)); } }
   if (m === "index") paintIndex(); if (m === "shelf") paintShelf(); if (m === "library") paintLib();
 }
-function paintLib() { paintLibrary(pageLib, { h, fill, fmt, go: (x, r) => go(x, r === undefined ? !!st.sel : r), PILLARS, st, live, chron }); }
+function paintLib() { paintLibrary(pageLib, { h, fill, fmt, go: (x, r) => go(x, r === undefined ? !!st.sel : r), PILLARS, st, live, chron, shelf, today: TODAY, addQuote: (t, who) => { const rec = S.add("shelf", { title: t, author: who, kind: "quote", status: "done", chain: "" }); emit("shelf.added", rec.id, rec.title); shelf = S.list("shelf"); toast("Quote kept."); paintLib(); } }); }
 function closeRecord() { if (st.pushed) { st.pushed = false; history.back(); return; } go(st.mode === "sky" ? "" : st.mode, true); }
 function go(hash, replace) { const url = location.pathname + location.search + (hash ? "#" + hash : ""); if (replace) history.replaceState(history.state, "", url); else { history.pushState({ ath: 1 }, "", url); st.pushed = true; } route(); }
 function route(force) {

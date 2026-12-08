@@ -24,6 +24,20 @@ export function eras(chron) {
   const name = (y) => y == null ? "Undated" : y < -500 ? "Deep antiquity" : y < 500 ? "The classical world" : y < 1450 ? "The middle ages" : y < 1750 ? "Early modern" : y < 1900 ? "Revolutions and empires" : y < 1946 ? "The world wars era" : "The modern world";
   const g = new Map(); for (const e of chron) { const n = name(e.year); if (!g.has(n)) g.set(n, []); g.get(n).push(e); } return [...g.entries()];
 }
+const STOP = new Set("a an and the of to in for on with as by from is be it its that this into one each every all his not no or at are can more".split(" "));
+const words = (i) => new Set(String(i.title + " " + (i.summary || "")).toLowerCase().match(/[a-z0-9]{4,}/g)?.filter((w) => !STOP.has(w)) || []);
+export function related(items, i, n = 3) {
+  const wi = i._w || (i._w = words(i)), pi = new Set(i.pillars || []);
+  return items.filter((o) => o !== i).map((o) => { const wo = o._w || (o._w = words(o)); let sh = 0; for (const w of wi) if (wo.has(w)) sh++;
+    const pp = (o.pillars || []).filter((p) => pi.has(p) && p !== "hub").length; return { o, s: sh * 1.2 + pp * 2 + (o.theme === i.theme ? 0.8 : 0) }; })
+    .filter((x) => x.s >= 2.4).sort((a, b) => b.s - a.s).slice(0, n).map((x) => x.o);
+}
+export function onThisDay(items, today, span = 3) {
+  const [, tm, td] = String(today).split("-").map(Number), ty = Number(String(today).slice(0, 4)), base = Date.UTC(2000, tm - 1, td);
+  return items.filter((i) => /^\d{4}-\d{2}-\d{2}$/.test(i.date || "") && i.date < today).map((i) => { const [y, m, d] = i.date.split("-").map(Number); let off = Math.round((Date.UTC(2000, m - 1, d) - base) / 864e5); if (off > 182) off -= 366; if (off < -182) off += 366; return { i, off: Math.abs(off), ago: ty - y }; })
+    .filter((x) => x.off <= span && x.ago >= 0).sort((a, b) => a.off - b.off || b.ago - a.ago).slice(0, 6);
+}
+export function themeMap(items) { const m = {}; for (const t of THEMES) m[t] = Object.fromEntries(STATUS.map((s) => [s, 0])); for (const i of items) if (m[i.theme]) m[i.theme][i.status] = (m[i.theme][i.status] || 0) + 1; return m; }
 const KINDS = [["chat", "From our chats"], ["brief", "His brief"], ["list", "Top 100 list"], ["pillar", "Built pillars"], ["seed", "ChatGPT export"], ["mine", "Typed here"]];
 const MON = (k) => { const d = new Date(k + "-15T12:00:00"); return d.toLocaleDateString("en-US", { month: "short", year: "2-digit" }); };
 
@@ -32,13 +46,15 @@ export function paintLibrary(page, ctx) {
   const items = libraryItems(window.ATHENAEUM_CURATED, ctx.live), pmap = new Map(PILLARS.map((p) => [p.id, p]));
   const pillLink = (id) => { const p = pmap.get(id) || (id === "hub" ? { name: "Prometheus Hub", route: "" } : null); if (!p) return null; const href = /^https?:/.test(p.route) ? p.route : "../../" + p.route; return h("a.lib-pill", { href }, p.short || p.name); };
   const dots = (n) => h("span.lib-dev", { title: `How developed: ${n} of 5`, "aria-label": `How developed: ${n} of 5` }, ...[1, 2, 3, 4, 5].map((k) => h("i" + (k <= n ? ".on" : ""))));
-  const card = (i) => h("article.lib-card", { "data-status": i.status },
+  const card = (i, opt = {}) => h("article.lib-card", { "data-status": i.status, id: "lib-" + i.id },
     h("div.lib-top", null, h("span.lib-theme", null, i.theme), h("span.lib-status", null, i.status), dots(i.dev || 1), i.score ? h("span.lib-score", { title: "Score on his 2025 list" }, i.score) : null),
     i.vaultId ? h("button.lib-title", { type: "button", onclick: () => go("idea/" + encodeURIComponent(i.vaultId)) }, i.title) : h("h3.lib-title", null, i.title),
     i.summary ? h("p.lib-sum", null, i.summary) : null,
-    i.featured ? h("p.lib-why", null, h("b", null, "Why it's a pick: "), i.featured) : null,
+    (i.why || i.featured) ? h("p.lib-why", null, h("b", null, "Why it matters: "), i.why || i.featured) : null,
+    opt.feat && i.featured ? h("p.lib-blurb", null, i.featured) : null,
     i.next ? h("p.lib-next", null, h("b", null, "Next: "), i.next) : null,
-    h("p.lib-src", null, `${i.source} · ${i.date ? fmt(i.date) : "undated"}`, ...(i.pillars || []).map(pillLink)));
+    h("p.lib-src", null, `${i.source} · ${i.date ? fmt(i.date) : "undated"}`, ...(i.pillars || []).map(pillLink)),
+    (() => { const r = related(items, i); return r.length ? h("p.lib-rel", null, h("b", null, "Related: "), ...r.map((o) => h("button.lib-rlink", { type: "button", onclick: () => { f.q = o.title; f.theme = f.status = f.kind = f.month = ""; paintLibrary(page, ctx); page.scrollTo({ top: page.querySelector(".lib-count").offsetTop - 80, behavior: "smooth" }); } }, o.title))) : null; })());
   const list = h("div.lib-list"), count = h("p.lib-count", { "aria-live": "polite" });
   const chips = (label, opts, key) => h("div.lib-chips", { role: "group", "aria-label": label }, h("button.ath-chip" + (!f[key] ? ".on" : ""), { type: "button", "aria-pressed": String(!f[key]), onclick: () => { f[key] = ""; paintLibrary(page, ctx); } }, "All"),
     ...opts.map(([v, n]) => { const c = items.filter((i) => i[key === "kind" ? "kind" : key] === v).length; return c ? h("button.ath-chip" + (f[key] === v ? ".on" : ""), { type: "button", "aria-pressed": String(f[key] === v), onclick: () => { f[key] = f[key] === v ? "" : v; paintLibrary(page, ctx); } }, n, h("b", null, c)) : null; }));
@@ -52,10 +68,26 @@ export function paintLibrary(page, ctx) {
   const knowledge = h("section.lib-know", { "aria-label": "Knowledge: the chronicle by era" }, h("h2", null, "Knowledge"), h("p.lib-lede", null, `${(ctx.chron || []).length} history entries as cause, event and consequence, by era. Each opens on the chronicle arm.`),
     ...groups.map(([n, es]) => h("details.lib-era", null, h("summary", null, n, h("b", null, es.length)), h("div.lib-era-list", null, ...es.map((e) => h("button.ath-hit", { type: "button", onclick: () => go("event/" + e.id) }, h("b", null, e.name || e.event), h("small", null, `${e.date || ""}${e.civilization ? " · " + e.civilization : ""}`)))))),
     h("p", null, h("button.ath-chip", { type: "button", onclick: () => go("shelf", true) }, "Reading shelf"), " ", h("button.ath-chip", { type: "button", onclick: () => go("chronicle", true) }, "Walk the chronicle")));
+  const sparkBox = h("div.lib-spark", { "aria-live": "polite" });
+  const sparkMe = () => { const pool = items.filter((i) => i.status !== "dropped"); const i = pool[Math.floor(Math.random() * pool.length)]; fill(sparkBox, h("p.lib-eyebrow", null, "A spark, at random"), card(i), h("button.ath-chip", { type: "button", onclick: sparkMe }, "Another")); };
+  const tday = ctx.today || new Date().toISOString().slice(0, 10); let otd = onThisDay(items, tday), wide = false; if (!otd.length) { otd = onThisDay(items, tday, 21); wide = true; }
+  const otdSec = h("section.lib-otd", { "aria-label": "On this day" }, h("h2", null, "On this day"), wide && otd.length ? h("p.lib-lede", null, "Nothing landed on this exact date, so here is what came up around this time in earlier years.") : null,
+    otd.length ? h("div.lib-otd-row", null, ...otd.map(({ i, ago, off }) => h("button.lib-otd-card", { type: "button", onclick: () => { f.q = i.title; f.theme = f.status = f.kind = f.month = ""; paintLibrary(page, ctx); } }, h("span.lib-otd-when", null, `${ago > 0 ? `${ago} year${ago === 1 ? "" : "s"} ago` : "this year"} · ${off === 0 ? "this very day" : wide ? `${off} days off` : "this week"}`), h("b", null, i.title), h("small", null, i.theme))))
+      : h("p.lib-lede", null, "Nothing came up on this day in earlier years. Try a spark instead."));
+  const tm = themeMap(items), tmax = Math.max(1, ...THEMES.flatMap((t) => STATUS.map((s) => tm[t][s])));
+  const mapSec = h("section.lib-map", { "aria-label": "Theme map: themes by status" }, h("h2", null, "Theme map"), h("p.lib-lede", null, "Where the ideas cluster, and how far each theme has got. Tap a cell to filter."),
+    h("div.lib-grid", { role: "table" }, h("div.lib-gh", { role: "row" }, h("span", { role: "columnheader" }, ""), ...STATUS.map((s) => h("span", { role: "columnheader" }, s))),
+      ...THEMES.map((t) => h("div.lib-gr", { role: "row" }, h("span.lib-gt", { role: "rowheader" }, t), ...STATUS.map((s) => { const n = tm[t][s]; return h("button.lib-cell" + (f.theme === t && f.status === s ? ".on" : ""), { type: "button", role: "cell", disabled: !n, "aria-label": `${t}, ${s}: ${n}`, style: `--a:${n ? (0.12 + 0.88 * n / tmax).toFixed(2) : 0}`, onclick: () => { f.theme = t; f.status = s; paintLibrary(page, ctx); } }, n || ""); })))));
+  const quotes = (ctx.shelf || []).filter((b) => b.kind === "quote").slice(-5).reverse();
+  const qText = h("textarea", { rows: "2", maxlength: "600", placeholder: "A line worth keeping", "aria-label": "Quote" }), qWho = h("input", { maxlength: "120", placeholder: "Who said it, or where it's from", "aria-label": "Source of the quote" });
+  const quoteSec = h("section.lib-quotes", { "aria-label": "Quotes" }, h("h2", null, "Quotes"),
+    h("form.ath-form.lib-qform", { onsubmit: (e) => { e.preventDefault(); const t = qText.value.trim(); if (!t || !ctx.addQuote) return; ctx.addQuote(t, qWho.value.trim()); } }, qText, h("div.ath-two", null, qWho, h("button.btn", { type: "submit" }, "Keep the quote"))),
+    ...quotes.map((b) => h("blockquote.lib-quote", null, h("p", null, b.title), b.author ? h("cite", null, b.author) : null)));
   const built = items.filter((i) => i.status === "built").length, prog = items.filter((i) => i.status === "in progress").length;
   fill(page, h("div.ath-pagehead.lib-head", null, h("h2", null, "The Library"), h("p.lib-lede", null, `Every idea in one room: ${items.length} in all, ${built} built, ${prog} in progress. Curated from the chats with the Grok bots, the Nov 9 brief, the Drive idea lists and the pillars, beside everything kept here.`), q),
-    feat.length ? h("section.lib-feat", { "aria-label": "Best ideas" }, h("h2", null, "Best ideas"), h("div.lib-feat-row", null, ...feat.map(card))) : null,
+    feat.length ? h("section.lib-feat", { "aria-label": "Best ideas" }, h("h2", null, `Best of: the top ${feat.length}`), h("p.lib-lede", null, "Editor's picks, each with a line on why it earns its place."), h("div.lib-feat-row", null, ...feat.map((i, k) => { const c = card(i, { feat: true }); c.prepend(h("span.lib-rank", null, String(k + 1).padStart(2, "0"))); return c; }))) : null,
     h("section.lib-filters", { "aria-label": "Filters" }, chips("Theme", THEMES.map((t) => [t, t]), "theme"), chips("Status", STATUS.map((s) => [s, s]), "status"), chips("Source", KINDS, "kind")),
-    h("section.lib-when", null, h("h2", null, "When they came up"), timeline), count, list, knowledge);
+    h("div.lib-tools", null, h("button.btn.lib-sparkbtn", { type: "button", onclick: sparkMe }, "Spark me"), h("button.btn.quiet", { type: "button", onclick: () => page.querySelector(".lib-otd").scrollIntoView({ behavior: "smooth" }) }, "On this day")), sparkBox,
+    otdSec, mapSec, h("section.lib-when", null, h("h2", null, "When they came up"), timeline), count, list, quoteSec, knowledge);
   paintList();
 }
