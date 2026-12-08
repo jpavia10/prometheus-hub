@@ -218,7 +218,7 @@ export function mountPrometheusSplash(options = {}) {
   if (pillars.length) { const names = el("p", "pm-splash-names", { "aria-hidden": "true" }); pillars.forEach((n, i) => { const s = el("span"); s.style.setProperty("--i", i); s.textContent = n; names.appendChild(s); }); namesEl = names; }
   const sound = el("button", "pm-splash-sound", { type: "button", "aria-pressed": "false", "aria-label": "Turn the sound on" });
   sound.innerHTML = '<span class="pm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pm-sound-label">Tap for sound</span>';
-  const hint = el("button", "pm-splash-hint", { type: "button" }); hint.innerHTML = "Tap to enter <kbd>Esc</kbd>";
+  const hint = el("button", "pm-splash-hint", { type: "button" }); hint.innerHTML = (typeof matchMedia === "function" && matchMedia("(pointer: fine)").matches ? "Click to enter <kbd>Esc</kbd>" : "Tap to enter");
   const progress = el("div", "pm-splash-progress");
   root.append(...[video || still, canvas, vignette, scrim, pulseEl, cap, brand].filter(Boolean));
   if (video) root.append(sound);
