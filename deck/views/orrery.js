@@ -361,8 +361,9 @@ export function titanTile(d) {
     h("span.coins", (d.newest || []).map((c) => h("img", { src: c.img, alt: "", loading: "lazy", decoding: "async", width: 96, height: 96 }))), h("small.quiet", "newest arrivals"));
 }
 
-/** The boot: once a session (d85, owner: "Gemini made a new intro splash i dont see that yet"). Gemini's splash (deck/splash.js): a spark
-    ignites over the ridges, the rings and the pillar nodes open, PROMETHEUS settles; tap, Escape, Space or Enter skips it. While it plays
+/** The boot: once a session (d85, owner: "Gemini made a new intro splash i dont see that yet"; 2026-12-07 rebuilt as a film, "3 out of 100 ...
+    make it way better"). deck/splash.js plays the intro film (9:16 on an upright phone, 16:9 elsewhere; Gemini's shader if the film cannot play),
+    PROMETHEUS ignites over the calm ending; tap, Escape, Space or Enter skips it. While it plays
     the body carries "booting"; when it is gone "prom:booted" fires and the town's own opening (realm.js) rises. Skipped when the clock is
     pinned (the proofs) or motion is reduced, unless ?boot=1 forces it. */
 export function boot(force) {
@@ -371,7 +372,7 @@ export function boot(force) {
   if ((seen && !force) || (still() && !force) || (clock.pinned && clock.pinned() && !force)) return;
   document.body.classList.add("booting"); bootSound(); let over = false;
   const end = () => { if (over) return; over = true; document.body.classList.remove("booting"); dispatchEvent(new Event("prom:booted")); };
-  import("../splash.js").then((m) => m.mountPrometheusSplash({ subtitle: PILLARS.length + " pillars · one fire", onComplete: end }))
+  import("../splash.js").then((m) => m.mountPrometheusSplash({ subtitle: PILLARS.length + " pillars · one fire", pillars: PILLARS.map((p) => p.short || p.name), onComplete: end }))
     .catch((e) => { console.warn("[splash]", e); end(); });
-  setTimeout(end, 9000);                       // whatever happens, the town is never held back longer than this
+  setTimeout(end, 32000);                      // whatever happens, the town is never held back longer than this (the film runs 15 s wide, 23 s on a phone; any tap skips)
 }
