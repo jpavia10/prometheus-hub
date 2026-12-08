@@ -300,3 +300,21 @@ body[data-mode="library"] #ath-layer { display: none; }
   .lib-bar { flex-basis: 22px; }
 }
 @media (pointer: coarse), (max-width: 600px) { button.lib-title { min-height: 36px; padding: 6px 0; } }
+
+/* Real world research on idea cards (calm: pearl type, cool hairlines, no glow) */
+.lib-rw { margin: 6px 0 0; border-top: 1px solid var(--hair); padding-top: 8px; font: 400 13px/1.5 var(--sans); color: #d6dcea; font-variant-numeric: tabular-nums; }
+.lib-rw > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; list-style: none; font: 500 12px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #eef2fb; }
+.lib-rw > summary::-webkit-details-marker { display: none; }
+.lib-rw > summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--hair); border-radius: 50%; color: var(--dim); font-size: 13px; }
+.lib-rw[open] > summary::before { content: "\2212"; }
+.lib-rw > summary:focus-visible { outline: 2px solid #c8d6ff; outline-offset: 2px; border-radius: 8px; }
+.lib-feas, .lib-open { padding: 3px 9px; border: 1px solid rgba(200, 214, 255, .28); border-radius: 999px; background: rgba(200, 214, 255, .06); color: #dfe6f5; font-size: 11px; letter-spacing: .04em; text-transform: none; }
+.lib-open { border-color: rgba(238, 242, 251, .5); background: rgba(238, 242, 251, .12); color: #fff; }
+.lib-rw p { margin: 6px 0 0; color: #d6dcea; } .lib-rw p b { font-weight: 500; color: #eef2fb; }
+.lib-rw-list { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.lib-rw-list li { display: grid; gap: 2px; padding-left: 10px; border-left: 1px solid var(--hair); }
+.lib-rw-list a { color: #eef2fb; text-decoration: underline; text-decoration-color: rgba(238, 242, 251, .3); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.lib-rw-list a:hover, .lib-rw-list a:focus-visible { text-decoration-color: #eef2fb; }
+.lib-rw-list span { color: var(--dim); font-size: 12.5px; }
+.lib-rw-lever { color: #dfe6f5; }
+@media (max-width: 480px) { .lib-rw-list a { display: inline-block; min-height: 36px; padding: 6px 0; } }

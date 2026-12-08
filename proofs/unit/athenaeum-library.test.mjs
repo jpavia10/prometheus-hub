@@ -46,3 +46,20 @@ test("round 3 ideas: full schema, hand links that resolve, no duplicate titles, 
   const titles = CUR.map((c) => c.title.toLowerCase()); assert.equal(new Set(titles).size, titles.length);
   const lib = libraryItems(CUR, []); assert.ok(lib.filter((i) => i.kind === "docs").length >= 15);
 });
+
+test("real-world research: every Top 100 entry is researched with sourced links, a 1-5 score, prior art and a lever; no private details", () => {
+  const RW = load("data/ideas-realworld.js", "ATHENAEUM_REALWORLD"), ids = new Set(CUR.map((c) => c.id));
+  const top = CUR.filter((c) => /^(top-|t5-)/.test(c.id)); assert.ok(top.filter((c) => RW[c.id]).length >= 100, "top list coverage");
+  for (const [id, r] of Object.entries(RW)) { assert.ok(ids.has(id), id);
+    assert.ok(Array.isArray(r.realWorld) && r.realWorld.length >= 1, id); assert.ok(Number.isInteger(r.feasibility) && r.feasibility >= 1 && r.feasibility <= 5, id);
+    assert.ok(r.priorArt && r.feasibilityWhy && r.lever, id); assert.equal(typeof r.open, "boolean", id);
+    for (const w of r.realWorld) { assert.match(w.url, /^https:\/\/[^\s]+$/, id); assert.ok(w.name && w.note && w.note.length > 20, id); }
+    assert.equal(new Set(r.realWorld.map((w) => w.url)).size, r.realWorld.length, id); }
+  assert.doesNotMatch(JSON.stringify(RW), /violet|custody|joseph|tehachapi|\bmy kid\b/i);
+  assert.doesNotMatch(JSON.stringify(RW), /[\u2013\u2014]/);
+  const all = libraryItems(CUR, SEED, RW), a = all.find((i) => i.id === "top-021"); assert.ok(a.realWorld.length && a.feasibility >= 1);
+  assert.ok(filterItems(all, { rw: "researched" }).length >= 100); assert.ok(filterItems(all, { rw: "open" }).every((i) => i.open) && filterItems(all, { rw: "open" }).length >= 5);
+  assert.ok(filterItems(all, { rw: "easy" }).every((i) => i.feasibility >= 4));
+  assert.match(toMarkdown(all.filter((i) => i.id === "top-021"), "T"), /\*\*Real world:\*\* feasibility \d\/5/);
+  assert.equal(libraryItems(CUR, SEED, {}).filter((i) => i.realWorld).length, 0);
+});

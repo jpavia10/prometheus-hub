@@ -6,8 +6,8 @@ const THEMES = ["AI systems & agents", "Collecting & history", "Apps & interface
 const STATUS = ["idea", "in progress", "built", "dropped"];
 const TAGMAP = [[/\b(ai|agent|llm|model|compute|automation|verification|audit)/i, 0], [/coin|numism|collect|history|provenance/i, 1], [/ui|3d|theme|design|software|app|interface|photo/i, 2], [/game|story|fiction|world/i, 3], [/energy|climate|environment|ocean|geoeng|nano|agri|farm|food|water/i, 4], [/road|traffic|freight|car|vehicle|infrastructure|highway|safety/i, 5], [/space|hypersonic|aircraft|propulsion|physics/i, 6], [/policy|tariff|tax|law|justice|govern|politic|geopolit|homeless|student|school|religion|gene|ethic/i, 7], [/philosoph|worldview|conscious|simulation|self|meaning|method|communication/i, 8], [/home|renovation|privacy|health|parent|digital/i, 9], [/finance|money|income|budget|debt/i, 10]];
 export const themeOf = (i) => { if (i.theme) return i.theme; const s = (i.tags || []).join(" ") + " " + i.title; for (const [re, k] of TAGMAP) if (re.test(s)) return THEMES[k]; return THEMES[8]; };
-export function libraryItems(curated, vault) {
-  const out = (curated || []).map((c) => ({ ...c, kind: c.source.startsWith("Drive · Ideas") ? "list" : c.source.startsWith("prometheus-hub") ? "pillar" : c.source.startsWith("Drive · Prometheus") ? "brief" : c.source.startsWith("Drive · ") ? "docs" : "chat" }));
+export function libraryItems(curated, vault, rw = globalThis.ATHENAEUM_REALWORLD) {
+  const out = (curated || []).map((c) => ({ ...c, ...((rw && rw[c.id]) || {}), kind: c.source.startsWith("Drive · Ideas") ? "list" : c.source.startsWith("prometheus-hub") ? "pillar" : c.source.startsWith("Drive · Prometheus") ? "brief" : c.source.startsWith("Drive · ") ? "docs" : "chat" }));
   const seen = new Set(out.map((c) => c.title.toLowerCase()));
   for (const i of vault || []) { if (seen.has(String(i.title).toLowerCase())) continue;
     out.push({ id: "v-" + i.id, vaultId: i.id, title: i.title, summary: /^Example note/.test(i.body || "") ? "" : (i.why || i.body || ""), theme: themeOf(i), status: i.status && STATUS.includes(i.status) ? i.status : i.status === "live" || i.status === "parked" ? "idea" : i.status === "done" ? "built" : i.status === "merged" ? "built" : "idea",
@@ -17,7 +17,7 @@ export function libraryItems(curated, vault) {
 const hasTag = (i, t) => { const k = String(t).toLowerCase(); return (i.tags || []).some((x) => String(x).toLowerCase() === k) || new RegExp("\\b" + k.replace(/[^a-z0-9 ]/g, "") + "\\b", "i").test(i.title + " " + (i.summary || "")); };
 export function filterItems(items, f) {
   const q = String(f.q || "").toLowerCase().trim();
-  return items.filter((i) => (!f.theme || i.theme === f.theme) && (!f.status || i.status === f.status) && (!f.kind || i.kind === f.kind) && (!f.month || String(i.date).slice(0, 7) === f.month) && (!f.tag || hasTag(i, f.tag))
+  return items.filter((i) => (!f.theme || i.theme === f.theme) && (!f.status || i.status === f.status) && (!f.kind || i.kind === f.kind) && (!f.month || String(i.date).slice(0, 7) === f.month) && (!f.rw || (f.rw === "researched" ? !!i.realWorld : f.rw === "open" ? !!i.open : (i.feasibility || 0) >= 4)) && (!f.tag || hasTag(i, f.tag))
     && (!q || JSON.stringify([i.title, i.summary, i.next, i.theme, i.source, i.tags || []]).toLowerCase().includes(q)));
 }
 export function byMonth(items) { const m = new Map(); for (const i of items) { const k = String(i.date || "").slice(0, 7); if (!/^\d{4}-\d{2}$/.test(k)) continue; m.set(k, (m.get(k) || 0) + 1); } return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])); }
@@ -43,7 +43,7 @@ export function related(items, i, n = 4) {
 export function toMarkdown(items, title = "Athenaeum Library") {
   const L = [`# ${title}`, "", `${items.length} ideas · exported ${new Date().toISOString().slice(0, 10)}`, ""]; const by = new Map();
   for (const i of items) { if (!by.has(i.theme)) by.set(i.theme, []); by.get(i.theme).push(i); }
-  for (const [t, list] of [...by.entries()].sort()) { L.push(`## ${t}`, ""); for (const i of list) { L.push(`### ${i.title}`, `*${i.status} · developed ${i.dev || 1}/5 · ${i.source}${i.date ? " · " + i.date : ""}*`, ""); if (i.summary) L.push(i.summary, ""); if (i.why) L.push(`**Why it matters:** ${i.why}`, ""); if (i.next) L.push(`**Next:** ${i.next}`, ""); } }
+  for (const [t, list] of [...by.entries()].sort()) { L.push(`## ${t}`, ""); for (const i of list) { L.push(`### ${i.title}`, `*${i.status} · developed ${i.dev || 1}/5 · ${i.source}${i.date ? " · " + i.date : ""}*`, ""); if (i.summary) L.push(i.summary, ""); if (i.why) L.push(`**Why it matters:** ${i.why}`, ""); if (i.next) L.push(`**Next:** ${i.next}`, ""); if (i.realWorld) { L.push(`**Real world:** feasibility ${i.feasibility}/5${i.open ? " · open territory" : ""}. ${i.feasibilityWhy || ""}`, ""); if (i.priorArt) L.push(`Closest prior art: ${i.priorArt}`, ""); for (const r of i.realWorld) L.push(`- [${r.name}](${r.url}): ${r.note}`); if (i.lever) L.push("", `Lever: ${i.lever}`); L.push(""); } } }
   return L.join("\n");
 }
 export function onThisDay(items, today, span = 3) {
@@ -60,6 +60,12 @@ export function paintLibrary(page, ctx) {
   const items = libraryItems(window.ATHENAEUM_CURATED, ctx.live), pmap = new Map(PILLARS.map((p) => [p.id, p]));
   const pillLink = (id) => { const p = pmap.get(id) || (id === "hub" ? { name: "Prometheus Hub", route: "" } : null); if (!p) return null; const href = /^https?:/.test(p.route) ? p.route : "../../" + p.route; return h("a.lib-pill", { href }, p.short || p.name); };
   const dots = (n) => h("span.lib-dev", { title: `How developed: ${n} of 5`, "aria-label": `How developed: ${n} of 5` }, ...[1, 2, 3, 4, 5].map((k) => h("i" + (k <= n ? ".on" : ""))));
+  const realWorld = (i) => !i.realWorld ? null : h("details.lib-rw", null,
+    h("summary", null, h("span", null, "Real world"), h("span.lib-feas", { title: i.feasibilityWhy || "", "aria-label": `Feasibility today: ${i.feasibility} of 5` }, `Feasible ${i.feasibility}/5`), i.open ? h("span.lib-open", { title: "No one seems to be doing this yet" }, "Open territory") : null),
+    i.feasibilityWhy ? h("p.lib-rw-why", null, h("b", null, "Why that score: "), i.feasibilityWhy) : null,
+    i.priorArt ? h("p.lib-rw-prior", null, h("b", null, "Closest prior art: "), i.priorArt) : null,
+    h("ul.lib-rw-list", null, ...i.realWorld.map((r) => h("li", null, h("a", { href: r.url, target: "_blank", rel: "noopener noreferrer" }, r.name), h("span", null, r.note)))),
+    i.lever ? h("p.lib-rw-lever", null, h("b", null, "A lever to pull next: "), i.lever) : null);
   const card = (i, opt = {}) => h("article.lib-card", { "data-status": i.status, id: "lib-" + i.id },
     h("div.lib-top", null, h("span.lib-theme", null, i.theme), h("span.lib-status", null, i.status), dots(i.dev || 1), i.score ? h("span.lib-score", { title: "Score on his 2025 list" }, i.score) : null),
     i.vaultId ? h("button.lib-title", { type: "button", onclick: () => go("idea/" + encodeURIComponent(i.vaultId)) }, i.title) : h("h3.lib-title", null, i.title),
@@ -67,13 +73,18 @@ export function paintLibrary(page, ctx) {
     (i.why || i.featured) ? h("p.lib-why", null, h("b", null, "Why it matters: "), i.why || i.featured) : null,
     opt.feat && i.featured && i.featured !== i.why ? h("p.lib-blurb", null, i.featured) : null,
     i.next ? h("p.lib-next", null, h("b", null, "Next: "), i.next) : null,
+    realWorld(i),
     h("p.lib-src", null, `${i.source} · ${i.date ? fmt(i.date) : "undated"}`, ...(i.pillars || []).map(pillLink), h("button.lib-perma", { type: "button", "aria-label": `Copy a link to ${i.title}`, title: "Copy a link to this idea", onclick: () => ctx.permalink && ctx.permalink(i.id) }, "Link")),
     (() => { const r = related(items, i); return r.length ? h("p.lib-rel", null, h("b", null, "Related: "), ...r.map((o) => h("button.lib-rlink", { type: "button", onclick: () => ctx.go("library/" + encodeURIComponent(o.id), true) }, o.title))) : null; })());
   const list = h("div.lib-list"), count = h("p.lib-count", { "aria-live": "polite" });
   const chips = (label, opts, key) => h("div.lib-chips", { role: "group", "aria-label": label }, h("button.ath-chip" + (!f[key] ? ".on" : ""), { type: "button", "aria-pressed": String(!f[key]), onclick: () => { f[key] = ""; paintLibrary(page, ctx); } }, "All"),
     ...opts.map(([v, n]) => { const c = items.filter((i) => i[key === "kind" ? "kind" : key] === v).length; return c ? h("button.ath-chip" + (f[key] === v ? ".on" : ""), { type: "button", "aria-pressed": String(f[key] === v), onclick: () => { f[key] = f[key] === v ? "" : v; paintLibrary(page, ctx); } }, n, h("b", null, c)) : null; }));
-  const paintList = () => { const r = filterItems(items, f).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.date).localeCompare(String(a.date)));
+  const paintList = () => { const r = filterItems(items, f).sort(f.sort === "feas" ? (a, b) => (b.feasibility || 0) - (a.feasibility || 0) || String(b.date).localeCompare(String(a.date)) : (a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.date).localeCompare(String(a.date)));
     count.textContent = `${r.length} of ${items.length} ideas${f.month ? " · " + MON(f.month) : ""}${f.tag ? " · tag “" + f.tag + "”" : ""}`; if (f.tag) count.append(" ", h("button.lib-clear", { type: "button", onclick: () => { f.tag = ""; paintLibrary(page, ctx); } }, "Clear tag ✕")); fill(list, r.length ? r.slice(0, 400).map(card) : [h("p.empty", null, "Nothing matches.")]); };
+  const rwOpts = [["researched", "Researched"], ["open", "Open territory"], ["easy", "Feasible now (4 to 5)"]], rwCount = (v) => filterItems(items, { rw: v }).length;
+  const rwChips = () => h("div.lib-chips", { role: "group", "aria-label": "Real world" }, h("button.ath-chip" + (!f.rw ? ".on" : ""), { type: "button", "aria-pressed": String(!f.rw), onclick: () => { f.rw = ""; paintLibrary(page, ctx); } }, "All"),
+    ...rwOpts.map(([v, n]) => rwCount(v) ? h("button.ath-chip" + (f.rw === v ? ".on" : ""), { type: "button", "aria-pressed": String(f.rw === v), onclick: () => { f.rw = f.rw === v ? "" : v; paintLibrary(page, ctx); } }, n, h("b", null, rwCount(v))) : null),
+    h("button.ath-chip" + (f.sort === "feas" ? ".on" : ""), { type: "button", "aria-pressed": String(f.sort === "feas"), title: "Order the list by how feasible each idea is today", onclick: () => { f.sort = f.sort === "feas" ? "" : "feas"; paintLibrary(page, ctx); } }, "Sort by feasibility"));
   const q = h("input.lib-q", { type: "search", value: f.q, placeholder: "Search every idea", "aria-label": "Search the library", oninput: (e) => { f.q = e.target.value; paintList(); } });
   const months = byMonth(items), maxM = Math.max(1, ...months.map((m) => m[1]));
   const timeline = h("div.lib-time", { role: "group", "aria-label": "When ideas came up, by month" }, ...months.map(([k, n]) => h("button.lib-bar" + (f.month === k ? ".on" : ""), { type: "button", title: `${MON(k)}: ${n}`, "aria-label": `${MON(k)}: ${n} ideas`, onclick: () => { f.month = f.month === k ? "" : k; paintLibrary(page, ctx); } }, h("i", { style: `height:${Math.max(6, Math.round((n / maxM) * 100))}%` }), h("span", null, MON(k)))));
@@ -100,7 +111,7 @@ export function paintLibrary(page, ctx) {
   const built = items.filter((i) => i.status === "built").length, prog = items.filter((i) => i.status === "in progress").length;
   fill(page, h("div.ath-pagehead.lib-head", null, h("h2", null, "The Library"), h("p.lib-lede", null, `Every idea in one room: ${items.length} in all, ${built} built, ${prog} in progress. Curated from the chats with the Grok bots, the Nov 9 brief, the Drive idea lists and the pillars, beside everything kept here.`), q),
     feat.length ? h("section.lib-feat", { "aria-label": "Best ideas" }, h("h2", null, `Best of: the top ${feat.length}`), h("p.lib-lede", null, "Editor's picks, each with a line on why it earns its place."), h("div.lib-feat-row", null, ...feat.map((i, k) => { const c = card(i, { feat: true }); c.prepend(h("span.lib-rank", null, String(k + 1).padStart(2, "0"))); return c; }))) : null,
-    h("section.lib-filters", { "aria-label": "Filters" }, chips("Theme", THEMES.map((t) => [t, t]), "theme"), chips("Status", STATUS.map((s) => [s, s]), "status"), chips("Source", KINDS, "kind")),
+    h("section.lib-filters", { "aria-label": "Filters" }, chips("Theme", THEMES.map((t) => [t, t]), "theme"), chips("Status", STATUS.map((s) => [s, s]), "status"), chips("Source", KINDS, "kind"), rwChips()),
     h("div.lib-tools", null, h("button.btn.lib-sparkbtn", { type: "button", onclick: sparkMe }, "Spark me"), h("button.btn.quiet", { type: "button", onclick: () => page.querySelector(".lib-otd").scrollIntoView({ behavior: "smooth" }) }, "On this day"), h("button.btn.quiet", { type: "button", onclick: () => { const r = filterItems(items, f); const a = h("a", { href: URL.createObjectURL(new Blob([toMarkdown(r, "Athenaeum Library" + (r.length < items.length ? " (filtered)" : ""))], { type: "text/markdown" })), download: `athenaeum-library_${tday}.md` }); document.body.append(a); a.click(); a.remove(); ctx.toast && ctx.toast(`Exported ${r.length} ideas as Markdown.`); } }, "Export Markdown")), sparkBox,
     otdSec, mapSec, h("section.lib-when", null, h("h2", null, "When they came up"), timeline), count, list, quoteSec, knowledge);
   paintList();
