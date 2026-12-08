@@ -286,3 +286,17 @@ body[data-mode="library"] #ath-layer { display: none; }
 .lib-quote { margin: 10px 0 0; padding: 10px 14px; border-left: 2px solid var(--violet); background: rgba(185, 162, 255, .05); border-radius: 0 12px 12px 0; }
 .lib-quote p { margin: 0; font: italic 400 16px/1.45 var(--serif); color: #fff; } .lib-quote cite { display: block; margin-top: 4px; font: normal 400 12px/1.3 var(--sans); color: var(--dim); }
 @media (prefers-reduced-motion: reduce) { .lib-cell { transition: none; } }
+
+.lib-perma { margin-left: auto; padding: 3px 9px; border: 1px solid var(--hair); border-radius: 999px; background: none; color: var(--dim); font: 400 11px/1.3 var(--sans); cursor: pointer; }
+.lib-perma:hover, .lib-perma:focus-visible { color: #fff; border-color: rgba(255, 255, 255, .3); }
+.lib-card.lib-hit { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 28px rgba(255, 197, 82, .22); }
+
+.lib-clear { margin-left: 6px; padding: 4px 10px; border: 1px solid var(--hair); border-radius: 999px; background: none; color: var(--gold); font: 500 11px/1.2 var(--sans); cursor: pointer; text-transform: none; letter-spacing: 0; }
+.lib-bar:first-child span { left: 0; transform: none; }
+@media (pointer: coarse), (max-width: 600px) {
+  .lib-pill, .lib-perma, .lib-rlink, .lib-clear { min-height: 36px; display: inline-flex; align-items: center; padding-left: 12px; padding-right: 12px; }
+  .lib-src, .lib-rel { gap: 8px; }
+  .lib .ath-chip { min-height: 38px; }
+  .lib-bar { flex-basis: 22px; }
+}
+@media (pointer: coarse), (max-width: 600px) { button.lib-title { min-height: 36px; padding: 6px 0; } }

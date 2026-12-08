@@ -83,7 +83,8 @@ function applyDim() {
 }
 function paintChrome() {
   const s = stats(all, shelf, chron); $("#ath-count").textContent = `${plural(s.ideas, "idea")} · ${plural(s.refinements, "refinement")}`;
-  legend.replaceChildren(...(groups.list.length > 1 ? groups.list.filter((g) => g.members.length > 1 || st.cluster === g.index).slice(0, 10).map((g) => h("button.ath-chip.c" + (st.cluster === g.index ? ".on" : ""), { type: "button", style: `--c:${css(PAL[g.index % PAL.length])}`, "aria-pressed": String(st.cluster === g.index), onclick: () => pickCluster(g.index) }, h("i"), g.name, h("b", null, g.members.length))) : []));
+  const toLib = st.cluster >= 0 && groups.list[st.cluster] ? h("button.ath-chip.on", { type: "button", onclick: () => { st.lib = { q: "", tag: groups.list[st.cluster].tag || groups.list[st.cluster].name, theme: "", status: "", kind: "", month: "" }; st.libScroll = true; go("library", true); } }, "See these in the Library →") : null;
+  legend.replaceChildren(...(toLib ? [toLib] : []), ...(groups.list.length > 1 ? groups.list.filter((g) => g.members.length > 1 || st.cluster === g.index).slice(0, 10).map((g) => h("button.ath-chip.c" + (st.cluster === g.index ? ".on" : ""), { type: "button", style: `--c:${css(PAL[g.index % PAL.length])}`, "aria-pressed": String(st.cluster === g.index), onclick: () => pickCluster(g.index) }, h("i"), g.name, h("b", null, g.members.length))) : []));
   const res = VAULT.pickResurface(all, TODAY); resBtn.hidden = !res.length; resBtn.textContent = res.length ? `${res.length} worth revisiting` : ""; resBtn.title = "Ideas you have not come back to in 30 days";
   ticks.replaceChildren(...live.flatMap((i) => [h("i.s", { style: `left:${(tOf(sp, i.created) * 100).toFixed(2)}%` }), ...(i.chain || []).map((c) => h("i", { style: `left:${(tOf(sp, c.date || i.created) * 100).toFixed(2)}%` }))]));
   if (!live.length) { hint.textContent = "Nothing kept yet. The + button keeps your first idea."; hint.classList.remove("gone"); } else if (hint.textContent.startsWith("Nothing")) hint.textContent = "Drag to turn · pinch to zoom · tap a star";
@@ -162,6 +163,7 @@ function codex(k) {
             location.href = `../${pillar}/`;
           }
         }, label + " →")))),
+    h("section", null, h("h3", null, "In the Library"), h("button.ath-jump", { type: "button", onclick: () => go("library/" + encodeURIComponent(i.id), true) }, h("b", null, "Open in the Library"), h("span", null, "Its theme, status, next step and related ideas, beside everything else."))),
     h("section.ath-prov", null, h("h3", null, "Where this comes from"), h("p", null, pv.label + "."), pv.kind === "imported" ? h("p", null, "The words above are a summary made from your conversations, not text you typed here. Refinements you append are marked as yours.") : null, h("p", null, "Kept in this browser only.")),
     h("div.ath-actions", null,
       res ? h("button.btn.quiet.small", { type: "button", onclick: () => { i.lastResurfaced = TODAY; save("Seen. It will come back in 30 days."); paintChrome(); showIdea(k, true); } }, "Seen · resurface later") : null,
@@ -327,7 +329,7 @@ function setMode(m, quiet) {
   if (changed || !quiet) { if (m === "sky") { sky.flyHome("sky"); } if (m === "chronicle") { stop(); setT(1); rideTo(Math.max(0, railAt)); } }
   if (m === "index") paintIndex(); if (m === "shelf") paintShelf(); if (m === "library") paintLib();
 }
-function paintLib() { paintLibrary(pageLib, { h, fill, fmt, go: (x, r) => go(x, r === undefined ? !!st.sel : r), PILLARS, st, live, chron, shelf, today: TODAY, addQuote: (t, who) => { const rec = S.add("shelf", { title: t, author: who, kind: "quote", status: "done", chain: "" }); emit("shelf.added", rec.id, rec.title); shelf = S.list("shelf"); toast("Quote kept."); paintLib(); } }); }
+function paintLib() { paintLibrary(pageLib, { h, fill, fmt, toast, calm: CALM, permalink: (id) => { const u = location.origin + location.pathname + "#library/" + encodeURIComponent(id); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Link copied."), () => toast(u, 6000)); }, go: (x, r) => go(x, r === undefined ? !!st.sel : r), PILLARS, st, live, chron, shelf, today: TODAY, addQuote: (t, who) => { const rec = S.add("shelf", { title: t, author: who, kind: "quote", status: "done", chain: "" }); emit("shelf.added", rec.id, rec.title); shelf = S.list("shelf"); toast("Quote kept."); paintLib(); } }); }
 function closeRecord() { if (st.pushed) { st.pushed = false; history.back(); return; } go(st.mode === "sky" ? "" : st.mode, true); }
 function go(hash, replace) { const url = location.pathname + location.search + (hash ? "#" + hash : ""); if (replace) history.replaceState(history.state, "", url); else { history.pushState({ ath: 1 }, "", url); st.pushed = true; } route(); }
 function route(force) {
@@ -335,6 +337,7 @@ function route(force) {
   if (a === "idea" && b) { const k = live.findIndex((i) => i.id === decodeURIComponent(b)); if (k >= 0) { if (st.mode !== "index" || !sky.ok) setMode(sky.ok ? "sky" : "index", true); return showIdea(k); } }
   if (a === "event" && b) { const k = chron.findIndex((e) => e.id === b); if (k >= 0) { setMode("chronicle", true); return showEvent(k, true); } if (!chron.length) return; }
   if (a === "new") { if (st.mode !== "index") setMode("sky", true); st.sel = { kind: "new" }; sky.focus(null); openSheet("new", capture(), "full"); setTimeout(() => { const t = sheetBody.querySelector("input"); if (t) t.focus(); }, CALM ? 0 : 350); return; }
+  if (a === "library") { st.lib = st.lib || {}; if (b) { st.libFocus = decodeURIComponent(b); st.lib.q = ""; st.lib.theme = st.lib.status = st.lib.kind = st.lib.month = st.lib.tag = ""; } st.sel = null; hideSheet(); if (st.mode !== "library") setMode("library", true); else paintLib(); return; }
   if (a === "menu") { st.sel = { kind: "menu" }; return openSheet("menu", menu(), "half"); }
   const had = st.sel; st.sel = null; hideSheet(); const m = ["chronicle", "index", "shelf", "library"].includes(a) ? a : "sky";
   if (m !== st.mode) setMode(m); else if (had) { if (m === "sky") sky.flyHome("sky"); else if (m === "chronicle") rideTo(Math.max(0, railAt)); }

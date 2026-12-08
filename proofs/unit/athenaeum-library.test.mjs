@@ -1,5 +1,5 @@
 import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
-import { libraryItems, filterItems, byMonth, eras, related, onThisDay, themeMap, themeOf } from "../../pillars/athenaeum/js/library.js";
+import { libraryItems, filterItems, byMonth, eras, related, onThisDay, themeMap, themeOf, toMarkdown } from "../../pillars/athenaeum/js/library.js";
 const load = (file, name) => { const w = {}; new Function("window", "globalThis", readFileSync(new URL("../../pillars/athenaeum/" + file, import.meta.url), "utf8"))(w, w); return w[name]; };
 const CUR = load("data/ideas-curated.js", "ATHENAEUM_CURATED"), SEED = load("ideas-seed.js", "ATHENAEUM_IDEAS");
 
@@ -25,4 +25,17 @@ test("related ideas share words, pillars or a theme; on-this-day finds dated ide
   const tm = themeMap(all); assert.equal(Object.values(tm).reduce((s, r) => s + Object.values(r).reduce((a, b) => a + b, 0), 0), all.length);
   assert.equal(themeOf({ title: "Ocean cleanup", tags: ["environment"] }), "Energy & climate");
   assert.deepEqual(eras([{ year: -3000 }, { year: 1453 }, { year: 2001 }]).map((e) => e[0]), ["Deep antiquity", "Early modern", "The modern world"]);
+});
+
+test("the 100 list is fully enriched: why, next step, development, pillars, tags and hand-picked links that resolve", () => {
+  const top = CUR.filter((c) => c.id.startsWith("top-")); assert.equal(top.length, 100); const ids = new Set([...CUR.map((c) => c.id), ...SEED.map((s) => s.id)]);
+  for (const c of top) { assert.ok(c.why && c.why.length > 40 && !/^Scored \d+ of 100/.test(c.why), c.id); assert.ok(c.next && !/^Unexplored/.test(c.next), c.id); assert.ok(c.pillars.length && c.tags.length && c.links.length, c.id); }
+  for (const c of CUR) for (const l of c.links || []) assert.ok(ids.has(l), c.id + " -> " + l);
+});
+test("related puts hand-picked links first (both directions), then tag, pillar and theme matches", () => {
+  const all = libraryItems(CUR, SEED), ocean = all.find((i) => i.id === "top-021"), r = related(all, ocean);
+  assert.ok(r.length >= 3); assert.ok(r.slice(0, 3).some((i) => ["top-022", "top-026", "t5-ocean"].includes(i.id) || i.vaultId)); const back = related(all, all.find((i) => i.id === "t5-ocean")); assert.ok(back.some((i) => i.id === "top-021"));
+});
+test("markdown export groups by theme and keeps why and next", () => {
+  const md = toMarkdown(libraryItems(CUR, []).slice(0, 8), "T"); assert.match(md, /^# T/); assert.match(md, /^## /m); assert.match(md, /\*\*Why it matters:\*\*/); assert.match(md, /\*\*Next:\*\*/);
 });

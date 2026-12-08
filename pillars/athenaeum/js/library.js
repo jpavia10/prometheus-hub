@@ -14,9 +14,10 @@ export function libraryItems(curated, vault) {
       dev: Math.max(1, Math.min(5, Math.round(((i.chain || []).length + 1) / 3))), next: i.origin === "typed" ? "Add a refinement when it moves." : "Revisit and add a refinement.", source: i.origin === "typed" ? "Typed here" : "ChatGPT export (2023–2026)", date: String(i.created || "").slice(0, 10), pillars: [], kind: i.origin === "typed" ? "mine" : "seed", tags: i.tags || [] }); }
   return out;
 }
+const hasTag = (i, t) => { const k = String(t).toLowerCase(); return (i.tags || []).some((x) => String(x).toLowerCase() === k) || new RegExp("\\b" + k.replace(/[^a-z0-9 ]/g, "") + "\\b", "i").test(i.title + " " + (i.summary || "")); };
 export function filterItems(items, f) {
   const q = String(f.q || "").toLowerCase().trim();
-  return items.filter((i) => (!f.theme || i.theme === f.theme) && (!f.status || i.status === f.status) && (!f.kind || i.kind === f.kind) && (!f.month || String(i.date).slice(0, 7) === f.month)
+  return items.filter((i) => (!f.theme || i.theme === f.theme) && (!f.status || i.status === f.status) && (!f.kind || i.kind === f.kind) && (!f.month || String(i.date).slice(0, 7) === f.month) && (!f.tag || hasTag(i, f.tag))
     && (!q || JSON.stringify([i.title, i.summary, i.next, i.theme, i.source, i.tags || []]).toLowerCase().includes(q)));
 }
 export function byMonth(items) { const m = new Map(); for (const i of items) { const k = String(i.date || "").slice(0, 7); if (!/^\d{4}-\d{2}$/.test(k)) continue; m.set(k, (m.get(k) || 0) + 1); } return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])); }
@@ -26,11 +27,24 @@ export function eras(chron) {
 }
 const STOP = new Set("a an and the of to in for on with as by from is be it its that this into one each every all his not no or at are can more".split(" "));
 const words = (i) => new Set(String(i.title + " " + (i.summary || "")).toLowerCase().match(/[a-z0-9]{4,}/g)?.filter((w) => !STOP.has(w)) || []);
-export function related(items, i, n = 3) {
-  const wi = i._w || (i._w = words(i)), pi = new Set(i.pillars || []);
-  return items.filter((o) => o !== i).map((o) => { const wo = o._w || (o._w = words(o)); let sh = 0; for (const w of wi) if (wo.has(w)) sh++;
-    const pp = (o.pillars || []).filter((p) => pi.has(p) && p !== "hub").length; return { o, s: sh * 1.2 + pp * 2 + (o.theme === i.theme ? 0.8 : 0) }; })
-    .filter((x) => x.s >= 2.4).sort((a, b) => b.s - a.s).slice(0, n).map((x) => x.o);
+const keyOf = (i) => i.vaultId || i.id;
+export function related(items, i, n = 4) {
+  const idx = new Map(); for (const o of items) { idx.set(o.id, o); if (o.vaultId) idx.set(o.vaultId, o); }
+  const hand = new Map(); const bump = (o, w) => { if (o && o !== i) hand.set(o, Math.max(hand.get(o) || 0, w)); };
+  for (const l of i.links || []) bump(idx.get(l), 99);
+  for (const o of items) if ((o.links || []).some((l) => l === i.id || l === i.vaultId)) bump(o, 98);
+  const wi = i._w || (i._w = words(i)), pi = new Set(i.pillars || []), ti = new Set((i.tags || []).map((t) => String(t).toLowerCase()));
+  const scored = items.filter((o) => o !== i && !hand.has(o)).map((o) => { const wo = o._w || (o._w = words(o)); let sh = 0; for (const w of wi) if (wo.has(w)) sh++;
+    const pp = (o.pillars || []).filter((p) => pi.has(p) && p !== "hub").length, tg = (o.tags || []).filter((t) => ti.has(String(t).toLowerCase())).length;
+    return { o, s: tg * 2.2 + pp * 1.6 + sh * 1.1 + (o.theme === i.theme ? 0.9 : 0) + (o.source === i.source ? 0.2 : 0) }; })
+    .filter((x) => x.s >= 3.2).sort((a, b) => b.s - a.s).map((x) => x.o);
+  return [...[...hand.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]), ...scored].slice(0, n);
+}
+export function toMarkdown(items, title = "Athenaeum Library") {
+  const L = [`# ${title}`, "", `${items.length} ideas · exported ${new Date().toISOString().slice(0, 10)}`, ""]; const by = new Map();
+  for (const i of items) { if (!by.has(i.theme)) by.set(i.theme, []); by.get(i.theme).push(i); }
+  for (const [t, list] of [...by.entries()].sort()) { L.push(`## ${t}`, ""); for (const i of list) { L.push(`### ${i.title}`, `*${i.status} · developed ${i.dev || 1}/5 · ${i.source}${i.date ? " · " + i.date : ""}*`, ""); if (i.summary) L.push(i.summary, ""); if (i.why) L.push(`**Why it matters:** ${i.why}`, ""); if (i.next) L.push(`**Next:** ${i.next}`, ""); } }
+  return L.join("\n");
 }
 export function onThisDay(items, today, span = 3) {
   const [, tm, td] = String(today).split("-").map(Number), ty = Number(String(today).slice(0, 4)), base = Date.UTC(2000, tm - 1, td);
@@ -51,15 +65,15 @@ export function paintLibrary(page, ctx) {
     i.vaultId ? h("button.lib-title", { type: "button", onclick: () => go("idea/" + encodeURIComponent(i.vaultId)) }, i.title) : h("h3.lib-title", null, i.title),
     i.summary ? h("p.lib-sum", null, i.summary) : null,
     (i.why || i.featured) ? h("p.lib-why", null, h("b", null, "Why it matters: "), i.why || i.featured) : null,
-    opt.feat && i.featured ? h("p.lib-blurb", null, i.featured) : null,
+    opt.feat && i.featured && i.featured !== i.why ? h("p.lib-blurb", null, i.featured) : null,
     i.next ? h("p.lib-next", null, h("b", null, "Next: "), i.next) : null,
-    h("p.lib-src", null, `${i.source} · ${i.date ? fmt(i.date) : "undated"}`, ...(i.pillars || []).map(pillLink)),
-    (() => { const r = related(items, i); return r.length ? h("p.lib-rel", null, h("b", null, "Related: "), ...r.map((o) => h("button.lib-rlink", { type: "button", onclick: () => { f.q = o.title; f.theme = f.status = f.kind = f.month = ""; paintLibrary(page, ctx); page.scrollTo({ top: page.querySelector(".lib-count").offsetTop - 80, behavior: "smooth" }); } }, o.title))) : null; })());
+    h("p.lib-src", null, `${i.source} · ${i.date ? fmt(i.date) : "undated"}`, ...(i.pillars || []).map(pillLink), h("button.lib-perma", { type: "button", "aria-label": `Copy a link to ${i.title}`, title: "Copy a link to this idea", onclick: () => ctx.permalink && ctx.permalink(i.id) }, "Link")),
+    (() => { const r = related(items, i); return r.length ? h("p.lib-rel", null, h("b", null, "Related: "), ...r.map((o) => h("button.lib-rlink", { type: "button", onclick: () => ctx.go("library/" + encodeURIComponent(o.id), true) }, o.title))) : null; })());
   const list = h("div.lib-list"), count = h("p.lib-count", { "aria-live": "polite" });
   const chips = (label, opts, key) => h("div.lib-chips", { role: "group", "aria-label": label }, h("button.ath-chip" + (!f[key] ? ".on" : ""), { type: "button", "aria-pressed": String(!f[key]), onclick: () => { f[key] = ""; paintLibrary(page, ctx); } }, "All"),
     ...opts.map(([v, n]) => { const c = items.filter((i) => i[key === "kind" ? "kind" : key] === v).length; return c ? h("button.ath-chip" + (f[key] === v ? ".on" : ""), { type: "button", "aria-pressed": String(f[key] === v), onclick: () => { f[key] = f[key] === v ? "" : v; paintLibrary(page, ctx); } }, n, h("b", null, c)) : null; }));
   const paintList = () => { const r = filterItems(items, f).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.date).localeCompare(String(a.date)));
-    count.textContent = `${r.length} of ${items.length} ideas${f.month ? " · " + MON(f.month) : ""}`; fill(list, r.length ? r.slice(0, 400).map(card) : [h("p.empty", null, "Nothing matches.")]); };
+    count.textContent = `${r.length} of ${items.length} ideas${f.month ? " · " + MON(f.month) : ""}${f.tag ? " · tag “" + f.tag + "”" : ""}`; if (f.tag) count.append(" ", h("button.lib-clear", { type: "button", onclick: () => { f.tag = ""; paintLibrary(page, ctx); } }, "Clear tag ✕")); fill(list, r.length ? r.slice(0, 400).map(card) : [h("p.empty", null, "Nothing matches.")]); };
   const q = h("input.lib-q", { type: "search", value: f.q, placeholder: "Search every idea", "aria-label": "Search the library", oninput: (e) => { f.q = e.target.value; paintList(); } });
   const months = byMonth(items), maxM = Math.max(1, ...months.map((m) => m[1]));
   const timeline = h("div.lib-time", { role: "group", "aria-label": "When ideas came up, by month" }, ...months.map(([k, n]) => h("button.lib-bar" + (f.month === k ? ".on" : ""), { type: "button", title: `${MON(k)}: ${n}`, "aria-label": `${MON(k)}: ${n} ideas`, onclick: () => { f.month = f.month === k ? "" : k; paintLibrary(page, ctx); } }, h("i", { style: `height:${Math.max(6, Math.round((n / maxM) * 100))}%` }), h("span", null, MON(k)))));
@@ -87,7 +101,9 @@ export function paintLibrary(page, ctx) {
   fill(page, h("div.ath-pagehead.lib-head", null, h("h2", null, "The Library"), h("p.lib-lede", null, `Every idea in one room: ${items.length} in all, ${built} built, ${prog} in progress. Curated from the chats with the Grok bots, the Nov 9 brief, the Drive idea lists and the pillars, beside everything kept here.`), q),
     feat.length ? h("section.lib-feat", { "aria-label": "Best ideas" }, h("h2", null, `Best of: the top ${feat.length}`), h("p.lib-lede", null, "Editor's picks, each with a line on why it earns its place."), h("div.lib-feat-row", null, ...feat.map((i, k) => { const c = card(i, { feat: true }); c.prepend(h("span.lib-rank", null, String(k + 1).padStart(2, "0"))); return c; }))) : null,
     h("section.lib-filters", { "aria-label": "Filters" }, chips("Theme", THEMES.map((t) => [t, t]), "theme"), chips("Status", STATUS.map((s) => [s, s]), "status"), chips("Source", KINDS, "kind")),
-    h("div.lib-tools", null, h("button.btn.lib-sparkbtn", { type: "button", onclick: sparkMe }, "Spark me"), h("button.btn.quiet", { type: "button", onclick: () => page.querySelector(".lib-otd").scrollIntoView({ behavior: "smooth" }) }, "On this day")), sparkBox,
+    h("div.lib-tools", null, h("button.btn.lib-sparkbtn", { type: "button", onclick: sparkMe }, "Spark me"), h("button.btn.quiet", { type: "button", onclick: () => page.querySelector(".lib-otd").scrollIntoView({ behavior: "smooth" }) }, "On this day"), h("button.btn.quiet", { type: "button", onclick: () => { const r = filterItems(items, f); const a = h("a", { href: URL.createObjectURL(new Blob([toMarkdown(r, "Athenaeum Library" + (r.length < items.length ? " (filtered)" : ""))], { type: "text/markdown" })), download: `athenaeum-library_${tday}.md` }); document.body.append(a); a.click(); a.remove(); ctx.toast && ctx.toast(`Exported ${r.length} ideas as Markdown.`); } }, "Export Markdown")), sparkBox,
     otdSec, mapSec, h("section.lib-when", null, h("h2", null, "When they came up"), timeline), count, list, quoteSec, knowledge);
   paintList();
+  if (st.libScroll) { st.libScroll = false; setTimeout(() => page.scrollTo({ top: Math.max(0, page.querySelector(".lib-count").offsetTop - 70), behavior: ctx.calm ? "auto" : "smooth" }), 60); }
+  if (st.libFocus) { const id = st.libFocus; st.libFocus = null; const el = page.querySelector("#lib-" + CSS.escape(id)) || page.querySelector("#lib-" + CSS.escape("v-" + id)); if (el) { el.classList.add("lib-hit"); setTimeout(() => el.scrollIntoView({ block: "center", behavior: ctx.calm ? "auto" : "smooth" }), 60); } }
 }
