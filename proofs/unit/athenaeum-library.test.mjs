@@ -39,3 +39,10 @@ test("related puts hand-picked links first (both directions), then tag, pillar a
 test("markdown export groups by theme and keeps why and next", () => {
   const md = toMarkdown(libraryItems(CUR, []).slice(0, 8), "T"); assert.match(md, /^# T/); assert.match(md, /^## /m); assert.match(md, /\*\*Why it matters:\*\*/); assert.match(md, /\*\*Next:\*\*/);
 });
+test("round 3 ideas: full schema, hand links that resolve, no duplicate titles, Drive docs get their own source kind", () => {
+  const R3 = CUR.filter((c) => c.id.startsWith("r3-")); assert.ok(R3.length >= 25);
+  const ids = new Set([...CUR.map((c) => c.id), ...SEED.map((s) => s.id)]);
+  for (const c of R3) { assert.ok(c.summary && c.why && c.next && c.date && c.source, c.id); assert.ok((c.tags || []).length >= 2, c.id); assert.ok((c.links || []).length >= 1, c.id); for (const l of c.links) assert.ok(ids.has(l), c.id + " -> " + l); }
+  const titles = CUR.map((c) => c.title.toLowerCase()); assert.equal(new Set(titles).size, titles.length);
+  const lib = libraryItems(CUR, []); assert.ok(lib.filter((i) => i.kind === "docs").length >= 15);
+});

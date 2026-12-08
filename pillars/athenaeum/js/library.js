@@ -7,7 +7,7 @@ const STATUS = ["idea", "in progress", "built", "dropped"];
 const TAGMAP = [[/\b(ai|agent|llm|model|compute|automation|verification|audit)/i, 0], [/coin|numism|collect|history|provenance/i, 1], [/ui|3d|theme|design|software|app|interface|photo/i, 2], [/game|story|fiction|world/i, 3], [/energy|climate|environment|ocean|geoeng|nano|agri|farm|food|water/i, 4], [/road|traffic|freight|car|vehicle|infrastructure|highway|safety/i, 5], [/space|hypersonic|aircraft|propulsion|physics/i, 6], [/policy|tariff|tax|law|justice|govern|politic|geopolit|homeless|student|school|religion|gene|ethic/i, 7], [/philosoph|worldview|conscious|simulation|self|meaning|method|communication/i, 8], [/home|renovation|privacy|health|parent|digital/i, 9], [/finance|money|income|budget|debt/i, 10]];
 export const themeOf = (i) => { if (i.theme) return i.theme; const s = (i.tags || []).join(" ") + " " + i.title; for (const [re, k] of TAGMAP) if (re.test(s)) return THEMES[k]; return THEMES[8]; };
 export function libraryItems(curated, vault) {
-  const out = (curated || []).map((c) => ({ ...c, kind: c.source.startsWith("Drive · Ideas") ? "list" : c.source.startsWith("prometheus-hub") ? "pillar" : c.source.startsWith("Drive · Prometheus") ? "brief" : "chat" }));
+  const out = (curated || []).map((c) => ({ ...c, kind: c.source.startsWith("Drive · Ideas") ? "list" : c.source.startsWith("prometheus-hub") ? "pillar" : c.source.startsWith("Drive · Prometheus") ? "brief" : c.source.startsWith("Drive · ") ? "docs" : "chat" }));
   const seen = new Set(out.map((c) => c.title.toLowerCase()));
   for (const i of vault || []) { if (seen.has(String(i.title).toLowerCase())) continue;
     out.push({ id: "v-" + i.id, vaultId: i.id, title: i.title, summary: /^Example note/.test(i.body || "") ? "" : (i.why || i.body || ""), theme: themeOf(i), status: i.status && STATUS.includes(i.status) ? i.status : i.status === "live" || i.status === "parked" ? "idea" : i.status === "done" ? "built" : i.status === "merged" ? "built" : "idea",
@@ -52,7 +52,7 @@ export function onThisDay(items, today, span = 3) {
     .filter((x) => x.off <= span && x.ago >= 0).sort((a, b) => a.off - b.off || b.ago - a.ago).slice(0, 6);
 }
 export function themeMap(items) { const m = {}; for (const t of THEMES) m[t] = Object.fromEntries(STATUS.map((s) => [s, 0])); for (const i of items) if (m[i.theme]) m[i.theme][i.status] = (m[i.theme][i.status] || 0) + 1; return m; }
-const KINDS = [["chat", "From our chats"], ["brief", "His brief"], ["list", "Top 100 list"], ["pillar", "Built pillars"], ["seed", "ChatGPT export"], ["mine", "Typed here"]];
+const KINDS = [["chat", "From our chats"], ["brief", "His brief"], ["docs", "His Drive docs"], ["list", "Top 100 list"], ["pillar", "Built pillars"], ["seed", "ChatGPT export"], ["mine", "Typed here"]];
 const MON = (k) => { const d = new Date(k + "-15T12:00:00"); return d.toLocaleDateString("en-US", { month: "short", year: "2-digit" }); };
 
 export function paintLibrary(page, ctx) {
