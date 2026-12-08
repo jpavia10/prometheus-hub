@@ -1,6 +1,6 @@
 {
- "built": "2026-12-07T15:36:42Z",
- "checked": "2026-12-08T00:16:01Z",
+ "built": "2026-12-08T03:17:11Z",
+ "checked": "2026-12-08T03:17:11Z",
  "version": 2,
  "today": "2026-12-07",
  "sources": {
@@ -15,19 +15,19 @@
   "titan_projects": true,
   "workboard": true,
   "ledger": {
-   "entries": 170,
-   "synced": "2026-12-07T11:45:19Z"
+   "entries": 206,
+   "synced": "2026-12-08T03:17:11Z"
   },
   "titan_scores": 186,
   "hub_scores": 283,
   "pending_scores": 3
  },
  "totals": {
-  "todo": 223,
-  "late": 8,
-  "due7": 142,
-  "delivered": 0,
-  "queued": 43,
+  "todo": 195,
+  "late": 6,
+  "due7": 119,
+  "delivered": 35,
+  "queued": 36,
   "withdrawn": 176
  },
  "per": {
@@ -95,17 +95,17 @@
    }
   },
   "Muse": {
-   "todo": 34,
-   "late": 3,
-   "due7": 27,
-   "delivered": 0,
-   "queued": 38,
+   "todo": 6,
+   "late": 1,
+   "due7": 4,
+   "delivered": 35,
+   "queued": 31,
    "done7": 4,
    "withdrawn": 42,
-   "items": 528,
+   "items": 166,
    "floor": 54,
    "by": {
-    "hub": 29,
+    "hub": 1,
     "titan": 3,
     "tproj": 2,
     "board": 0
@@ -264,7 +264,7 @@
  "places": {
   "Prometheus Hub": {
    "todo": 9,
-   "delivered": 0,
+   "delivered": 1,
    "by": {
     "Grok": 2,
     "Gemini": 5,
@@ -281,128 +281,115 @@
    }
   },
   "Hephaestus Hearth": {
-   "todo": 11,
-   "delivered": 0,
+   "todo": 8,
+   "delivered": 3,
    "by": {
     "Gemini": 6,
-    "Grok": 2,
-    "Muse": 3
+    "Grok": 2
    }
   },
   "Garage": {
-   "todo": 8,
-   "delivered": 0,
+   "todo": 7,
+   "delivered": 1,
    "by": {
     "Gemini": 5,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Apollo Temple": {
-   "todo": 6,
-   "delivered": 0,
+   "todo": 5,
+   "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Muse": 1,
     "Grok": 2
    }
   },
   "Agora": {
-   "todo": 8,
-   "delivered": 0,
+   "todo": 7,
+   "delivered": 1,
    "by": {
     "Gemini": 5,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Records": {
-   "todo": 6,
-   "delivered": 0,
+   "todo": 5,
+   "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Icarus Stake": {
-   "todo": 7,
-   "delivered": 0,
+   "todo": 6,
+   "delivered": 1,
    "by": {
     "Gemini": 4,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Hermes Post": {
-   "todo": 6,
-   "delivered": 0,
+   "todo": 5,
+   "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Bossa Piano Studio": {
-   "todo": 7,
-   "delivered": 0,
+   "todo": 6,
+   "delivered": 1,
    "by": {
     "Gemini": 4,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Bastion": {
-   "todo": 7,
-   "delivered": 0,
+   "todo": 6,
+   "delivered": 1,
    "by": {
     "Gemini": 4,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Athenaeum": {
    "todo": 7,
-   "delivered": 0,
+   "delivered": 1,
    "by": {
     "Gemini": 5,
     "Grok": 2
    }
   },
   "Odyssey": {
-   "todo": 7,
-   "delivered": 0,
+   "todo": 6,
+   "delivered": 1,
    "by": {
     "Gemini": 4,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Privacy": {
-   "todo": 7,
-   "delivered": 0,
+   "todo": 6,
+   "delivered": 1,
    "by": {
     "Gemini": 4,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Argus Album": {
-   "todo": 6,
-   "delivered": 0,
+   "todo": 5,
+   "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Muse": 1,
     "Grok": 2
    }
   },
   "Ludus Arcade": {
-   "todo": 7,
-   "delivered": 0,
+   "todo": 6,
+   "delivered": 1,
    "by": {
     "Gemini": 4,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Forge": {
@@ -414,84 +401,75 @@
    }
   },
   "Foundry": {
-   "todo": 6,
-   "delivered": 0,
+   "todo": 5,
+   "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Observatory": {
-   "todo": 6,
-   "delivered": 0,
+   "todo": 5,
+   "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Kin": {
-   "todo": 9,
-   "delivered": 0,
+   "todo": 6,
+   "delivered": 6,
    "by": {
     "Gemini": 5,
-    "Grok": 1,
-    "Muse": 3
+    "Grok": 1
    }
   },
   "Aether": {
-   "todo": 8,
-   "delivered": 0,
+   "todo": 7,
+   "delivered": 1,
    "by": {
     "Gemini": 5,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Polis": {
-   "todo": 8,
-   "delivered": 0,
+   "todo": 7,
+   "delivered": 1,
    "by": {
     "Gemini": 5,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Mythos": {
-   "todo": 6,
-   "delivered": 0,
+   "todo": 5,
+   "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Continuity": {
-   "todo": 7,
-   "delivered": 0,
+   "todo": 6,
+   "delivered": 1,
    "by": {
     "Gemini": 4,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Atlas": {
-   "todo": 8,
-   "delivered": 0,
+   "todo": 7,
+   "delivered": 2,
    "by": {
     "Gemini": 5,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Aegis": {
-   "todo": 8,
-   "delivered": 0,
+   "todo": 7,
+   "delivered": 2,
    "by": {
     "Gemini": 5,
-    "Grok": 2,
-    "Muse": 1
+    "Grok": 2
    }
   },
   "Quartermaster": {
@@ -503,12 +481,11 @@
    }
   },
   "Midas Ledger": {
-   "todo": 8,
-   "delivered": 0,
+   "todo": 6,
+   "delivered": 2,
    "by": {
     "Gemini": 4,
-    "Grok": 2,
-    "Muse": 2
+    "Grok": 2
    }
   },
   "Titan": {
@@ -2087,13 +2064,17 @@
    "pid": "hub",
    "id": "HUB-MUS-10",
    "title": "Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "hub_muse_pillar-lines-check_20261207-1755.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T01:56:08Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -4818,13 +4799,17 @@
    "pid": "hearth",
    "id": "HEA-MUS-05",
    "title": "Hearth: second reader on Gemini's deck code basis (HEA-GEM-39)",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 8,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "hearth_muse_deck-code-basis-check_20261207-1753.md in Hephaestus Hearth/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T01:54:27Z"
+   },
    "detail": {
     "why": "Safety numbers for the deck are not built on until a second reader has checked them; Claude's container cannot open these pages.",
     "steps": [
@@ -4849,13 +4834,17 @@
    "pid": "hearth",
    "id": "HEA-MUS-06",
    "title": "Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38)",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 4,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "hearth_muse_cutaway-check_20261207-1755.md in Hephaestus Hearth/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T01:56:08Z"
+   },
    "detail": {
     "why": "A picture with a room in the wrong place or the wrong finish would teach the owner the wrong house; a second eye catches it before it goes on the page.",
     "steps": [
@@ -4880,13 +4869,17 @@
    "pid": "hearth",
    "id": "HEA-MUS-07",
    "title": "Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "hearth_muse_r9-alarms-check_20261207-1802.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:03:22Z"
+   },
    "detail": {
     "why": "'Smoke and CO alarms, room by room' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -6008,13 +6001,17 @@
    "pid": "garage",
    "id": "GAR-MUS-06",
    "title": "Garage: Audit 'Cold weather and winter: the Sorento Hybrid' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "garage_muse_r9-winter-check_20261207-1802.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:02:55Z"
+   },
    "detail": {
     "why": "'Cold weather and winter: the Sorento Hybrid' is live in Garage. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -6796,13 +6793,17 @@
    "pid": "apollo",
    "id": "APO-MUS-04",
    "title": "Apollo Temple: Audit 'The five richest common foods for each nutrient' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "apollo_muse_r6-foods-check_20261207-1802.md in Apollo Temple/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:03:22Z"
+   },
    "detail": {
     "why": "'The five richest common foods for each nutrient' is live in Apollo Temple. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -7645,13 +7646,17 @@
    "pid": "selling",
    "id": "SEL-MUS-04",
    "title": "Agora: Audit 'California sales tax for a seller' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "selling_muse_r9-salestax-check_20261207-1802.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:02:55Z"
+   },
    "detail": {
     "why": "'California sales tax for a seller' is live in Agora. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -8395,13 +8400,17 @@
    "pid": "records",
    "id": "REC-MUS-04",
    "title": "Records: Audit 'Passport renewal rules' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "records_muse_r7-passport-check_20261207-1803.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:06:18Z"
+   },
    "detail": {
     "why": "'Passport renewal rules' is live in Records. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -9307,13 +9316,17 @@
    "pid": "icarus",
    "id": "ICA-MUS-03",
    "title": "Icarus Stake: Audit '2027 release dates from the BLS' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "icarus_muse_r7-bls-check_20261207-1801.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:02:55Z"
+   },
    "detail": {
     "why": "'2027 release dates from the BLS' is live in Icarus Stake. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -10157,13 +10170,17 @@
    "pid": "hermes",
    "id": "HER-MUS-03",
    "title": "Hermes Post: Audit 'Where to report each kind of lure' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "hermes_muse_r6-report-check_20261207-1807.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:08:31Z"
+   },
    "detail": {
     "why": "'Where to report each kind of lure' is live in Hermes Post. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -10819,13 +10836,17 @@
    "pid": "piano",
    "id": "PIA-MUS-03",
    "title": "Bossa Piano Studio: Audit 'The published key of each bossa tune' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "piano_muse_r6-keys-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:11:37Z"
+   },
    "detail": {
     "why": "'The published key of each bossa tune' is live in Bossa Piano Studio. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -11758,13 +11779,17 @@
    "pid": "bastion",
    "id": "BAS-MUS-05",
    "title": "Bastion: Audit 'Every official alert channel, and how to sign up' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "bastion_muse_r6-alerts-check_20261207-1809.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:11:37Z"
+   },
    "detail": {
     "why": "'Every official alert channel, and how to sign up' is live in Bastion. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -12714,13 +12739,17 @@
    "pid": "athenaeum",
    "id": "ATH-MUS-02",
    "title": "History: second read of a fifth of each history batch (ATH-GEM-08 to 15)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-10",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "athenaeum_muse_history-second-read_20261207-1801.json in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:02:55Z"
+   },
    "detail": {
     "why": "Every history batch Gemini delivers gets an independent reader before it reaches Kin and Athenaeum.",
     "steps": [
@@ -14091,13 +14120,17 @@
    "pid": "odyssey",
    "id": "ODY-MUS-04",
    "title": "Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "odyssey_muse_r7-parks27-check_20261207-1808.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:09:46Z"
+   },
    "detail": {
     "why": "'National parks in 2027: passes and reservations' is live in Odyssey. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -15097,13 +15130,17 @@
    "pid": "privacy",
    "id": "PRI-MUS-07",
    "title": "Privacy: Audit 'More people-search sites to opt out of' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "privacy_muse_r5-optouts-check_20261207-1806.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:07:42Z"
+   },
    "detail": {
     "why": "'More people-search sites to opt out of' is live in Privacy. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -15819,13 +15856,17 @@
    "pid": "argus",
    "id": "ARG-MUS-05",
    "title": "Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "argus_muse_r7-takeout-check_20261207-1807.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:07:42Z"
+   },
    "detail": {
     "why": "'Google Takeout: what a photo's sidecar keeps' is live in Argus Album. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -16541,13 +16582,17 @@
    "pid": "games",
    "id": "GAM-MUS-02",
    "title": "Ludus Arcade: Audit 'Anno 117: the DLC and the season pass' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "games_muse_r6-anno-check_20261207-1809.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:11:37Z"
+   },
    "detail": {
     "why": "'Anno 117: the DLC and the season pass' is live in Ludus Arcade. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -17674,13 +17719,17 @@
    "pid": "foundry",
    "id": "FDY-MUS-03",
    "title": "Foundry: Audit 'The power budget for each stage-1 build' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "foundry_muse_r6-power-check_20261207-1811.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:13:12Z"
+   },
    "detail": {
     "why": "'The power budget for each stage-1 build' is live in Foundry. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -18271,13 +18320,17 @@
    "pid": "observatory",
    "id": "OBS-MUS-03",
    "title": "Observatory: Audit 'Each feed's terms' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "observatory_muse_r7-terms-check_20261207-1809.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:11:37Z"
+   },
    "detail": {
     "why": "'Each feed's terms' is live in Observatory. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -20641,13 +20694,17 @@
    "pid": "kin",
    "id": "KIN-MUS-04",
    "title": "Kin: re-read your audit against the tree itself (C15, C16, C17)",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-01",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "kin_muse_lineage-recheck-c15-c17_20261207-1752.json in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T01:53:17Z"
+   },
    "detail": {
     "why": "Your audit (score 9) read Gemini's Drive files but not the tree, so it missed that the 1922 marriage is in the New York City index (Brooklyn, certificate 4615; FamilySearch 1:1:Q2C2-FQ1P is a record ark) and that his own 1919 petition gives the 1912 arrival. Your findings are now conflicts C15-C17 in the tree.",
     "steps": [
@@ -20665,7 +20722,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_muse.md"
    },
-   "late": true
+   "late": false
   },
   {
    "ai": "Muse",
@@ -20674,13 +20731,17 @@
    "pid": "kin",
    "id": "KIN-MUS-05",
    "title": "Kin: the Brooklyn marriage certificate itself (Kings, 1922, no. 4615)",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-01",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "kin_muse_lineage-brooklyn-certificate_20261207-1753.json in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T01:55:25Z"
+   },
    "detail": {
     "why": "The NYC Municipal Archives has put its historical marriage certificates online free; certificate 4615 of 1922 (Kings) names both of Joseph Termena's parents and both of Della's in their own hand, which settles C15 without the index.",
     "steps": [
@@ -20698,7 +20759,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_muse.md"
    },
-   "late": true
+   "late": false
   },
   {
    "ai": "Muse",
@@ -20707,13 +20768,17 @@
    "pid": "kin",
    "id": "KIN-MUS-06",
    "title": "Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-06",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "kin_muse_lineage-second-read-bivens-dar_20261207-1754.json in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T01:56:08Z"
+   },
    "detail": {
     "why": "An independent reading of the same records, so C16 and C17 rest on two readers, not one.",
     "steps": [
@@ -20738,13 +20803,17 @@
    "pid": "kin",
    "id": "KIN-MUS-07",
    "title": "Kin: second read of Gemini's Seconder records (KIN-GEM-56)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-20",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "kin_muse_kin-mus-07_20261207-1753.json in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T01:55:25Z"
+   },
    "detail": {
     "why": "Gemini's KIN-GEM-56 will settle H9 (Robert H. Seconder, Wilbur, Bertha, Arthur) from records. A second reader opens each cited page and checks the quotes and the links before the tree changes.",
     "steps": [
@@ -20771,13 +20840,17 @@
    "pid": "kin",
    "id": "KIN-MUS-08",
    "title": "Kin: Audit 'A child's passport: the rules' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "kin_muse_r7-passport-check_20261207-1809.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:11:37Z"
+   },
    "detail": {
     "why": "'A child's passport: the rules' is live in Kin. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -20803,13 +20876,17 @@
    "pid": "kin",
    "id": "KIN-MUS-09",
    "title": "Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "kin_muse_bonus-packet-check_20261207-1812.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:13:47Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -21838,13 +21915,17 @@
    "pid": "aether",
    "id": "AET-MUS-05",
    "title": "Aether: Audit 'Snow at the nearest stations, winter by winter' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "aether_muse_r7-snow-check_20261207-1808.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:09:46Z"
+   },
    "detail": {
     "why": "'Snow at the nearest stations, winter by winter' is live in Aether. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -22589,13 +22670,17 @@
    "pid": "polis",
    "id": "POL-MUS-04",
    "title": "Polis: Audit '2027 election dates for Kern County voters' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "polis_muse_r9-elections-check_20261207-1811.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:12:31Z"
+   },
    "detail": {
     "why": "'2027 election dates for Kern County voters' is live in Polis. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -23060,13 +23145,17 @@
    "pid": "mythos",
    "id": "MYT-MUS-01",
    "title": "Mythos: Audit 'The public-domain texts behind the canon' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "mythos_muse_r4-texts-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:11:37Z"
+   },
    "detail": {
     "why": "'The public-domain texts behind the canon' is live in Mythos. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -23872,13 +23961,17 @@
    "pid": "continuity",
    "id": "CON-MUS-04",
    "title": "Continuity: Audit 'Beneficiary designations, account by account' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "continuity_muse_r7-benef-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:11:37Z"
+   },
    "detail": {
     "why": "'Beneficiary designations, account by account' is live in Continuity. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -24276,13 +24369,17 @@
    "pid": "atlas",
    "id": "ATL-MUS-01",
    "title": "Atlas: second reader on Gemini's California pay rules",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-12",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "atlas_muse_ca-pay-rules-check_20261207-1753.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T01:54:27Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -24308,13 +24405,17 @@
    "pid": "atlas",
    "id": "ATL-MUS-02",
    "title": "Atlas: Audit 'Payroll numbers for 2026 and 2027' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "atlas_muse_r9-payroll-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:11:37Z"
+   },
    "detail": {
     "why": "'Payroll numbers for 2026 and 2027' is live in Atlas. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -24771,13 +24872,17 @@
    "pid": "aegis",
    "id": "AEG-MUS-01",
    "title": "Aegis: second reader on Gemini's California homeowners insurance facts",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-12",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "aegis_muse_ca-homeowners-check_20261207-1753.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T01:54:27Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -24803,13 +24908,17 @@
    "pid": "aegis",
    "id": "AEG-MUS-02",
    "title": "Aegis: Audit 'Earthquake insurance (CEA)' against today's pages",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-14",
    "items": 15,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "aegis_muse_r9-quake-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T02:11:37Z"
+   },
    "detail": {
     "why": "'Earthquake insurance (CEA)' is live in Aegis. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
     "steps": [
@@ -25885,13 +25994,17 @@
    "pid": "midas",
    "id": "MID-MUS-05",
    "title": "Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-12",
    "items": 12,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "midas_muse_rules-check_20261207-1749.md in Midas Ledger/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T01:51:34Z"
+   },
    "detail": {
     "why": "78 rows moved from the hub's retired Money pillar into Midas on 7 Dec; Muse read some of them in November, but not all, and never as one set.",
     "steps": [
@@ -25915,13 +26028,17 @@
    "pid": "midas",
    "id": "MID-MUS-06",
    "title": "Midas: second reader on Gemini's 30 statement lines (MID-GEM-15) once they land: 8 rows",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-16",
    "items": 8,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "midas_muse_statement-check_20261207-1753.md in Midas Ledger/incoming (AI drop files)",
+    "by": "muse",
+    "ts": "2026-12-08T01:54:27Z"
+   },
    "detail": {
     "why": "MID-GEM-15 reads minimum-payment and due-date lines from issuers' published sample statements; nothing is built on a Gemini file before a second read.",
     "steps": [

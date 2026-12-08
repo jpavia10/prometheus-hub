@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-07T07:28:38Z",
+ "updated": "2026-12-08T02:19:57Z",
  "about": "Forge completions ledger. When ANY fleet AI finishes a task, it appends one entry here: {key, by, what, ts}. key = the task id exactly as Forge shows it (hub/Midas task id like KAI-GEM-10 or MID-MUS-03; Titan homework id like HW-muse-verify-20261113-1; Titan project key T-<ai>-<n> like T-muse-12). Forge (Prometheus Hub, pillars/forge) reads this file live and shows a listed task as 'delivered' even before the integrator flips the queue in its repo. An entry means DELIVERED (the file is in the named Drive folder), not accepted: the integrator's check still decides acceptance, and the queue flip in the repo remains the permanent record. If you cannot edit this file, save DONE_<key>.json with the same fields into the same Drive folder as your deliverable and say so in your report; Sebastian folds those in.",
  "done": [
   {
@@ -1268,7 +1268,223 @@
    "by": "muse",
    "what": "midas_muse_terms-check_20261207-0730.md in Prometheus Hub/Pillars/Midas Ledger/incoming (AI drop files)/",
    "ts": "2026-12-07T07:28:38Z"
+  },
+  {
+   "key": "MID-MUS-05",
+   "by": "muse",
+   "what": "midas_muse_rules-check_20261207-1749.md in Midas Ledger/incoming (AI drop files)",
+   "ts": "2026-12-08T01:51:34Z"
+  },
+  {
+   "key": "KIN-MUS-04",
+   "by": "muse",
+   "what": "kin_muse_lineage-recheck-c15-c17_20261207-1752.json in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T01:53:17Z"
+  },
+  {
+   "key": "AEG-MUS-01",
+   "by": "muse",
+   "what": "aegis_muse_ca-homeowners-check_20261207-1753.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T01:54:27Z"
+  },
+  {
+   "key": "ATL-MUS-01",
+   "by": "muse",
+   "what": "atlas_muse_ca-pay-rules-check_20261207-1753.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T01:54:27Z"
+  },
+  {
+   "key": "HEA-MUS-05",
+   "by": "muse",
+   "what": "hearth_muse_deck-code-basis-check_20261207-1753.md in Hephaestus Hearth/incoming (AI drop files)",
+   "ts": "2026-12-08T01:54:27Z"
+  },
+  {
+   "key": "MID-MUS-06",
+   "by": "muse",
+   "what": "midas_muse_statement-check_20261207-1753.md in Midas Ledger/incoming (AI drop files)",
+   "ts": "2026-12-08T01:54:27Z"
+  },
+  {
+   "key": "KIN-MUS-05",
+   "by": "muse",
+   "what": "kin_muse_lineage-brooklyn-certificate_20261207-1753.json in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T01:55:25Z"
+  },
+  {
+   "key": "KIN-MUS-07",
+   "by": "muse",
+   "what": "kin_muse_kin-mus-07_20261207-1753.json in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T01:55:25Z"
+  },
+  {
+   "key": "HEA-MUS-06",
+   "by": "muse",
+   "what": "hearth_muse_cutaway-check_20261207-1755.md in Hephaestus Hearth/incoming (AI drop files)",
+   "ts": "2026-12-08T01:56:08Z"
+  },
+  {
+   "key": "HUB-MUS-10",
+   "by": "muse",
+   "what": "hub_muse_pillar-lines-check_20261207-1755.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T01:56:08Z"
+  },
+  {
+   "key": "KIN-MUS-06",
+   "by": "muse",
+   "what": "kin_muse_lineage-second-read-bivens-dar_20261207-1754.json in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T01:56:08Z"
+  },
+  {
+   "key": "ATH-MUS-02",
+   "by": "muse",
+   "what": "athenaeum_muse_history-second-read_20261207-1801.json in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:02:55Z"
+  },
+  {
+   "key": "GAR-MUS-06",
+   "by": "muse",
+   "what": "garage_muse_r9-winter-check_20261207-1802.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:02:55Z"
+  },
+  {
+   "key": "ICA-MUS-03",
+   "by": "muse",
+   "what": "icarus_muse_r7-bls-check_20261207-1801.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:02:55Z"
+  },
+  {
+   "key": "SEL-MUS-04",
+   "by": "muse",
+   "what": "selling_muse_r9-salestax-check_20261207-1802.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:02:55Z"
+  },
+  {
+   "key": "APO-MUS-04",
+   "by": "muse",
+   "what": "apollo_muse_r6-foods-check_20261207-1802.md in Apollo Temple/incoming (AI drop files)",
+   "ts": "2026-12-08T02:03:22Z"
+  },
+  {
+   "key": "HEA-MUS-07",
+   "by": "muse",
+   "what": "hearth_muse_r9-alarms-check_20261207-1802.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:03:22Z"
+  },
+  {
+   "key": "REC-MUS-04",
+   "by": "muse",
+   "what": "records_muse_r7-passport-check_20261207-1803.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:06:18Z"
+  },
+  {
+   "key": "ARG-MUS-05",
+   "by": "muse",
+   "what": "argus_muse_r7-takeout-check_20261207-1807.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:07:42Z"
+  },
+  {
+   "key": "PRI-MUS-07",
+   "by": "muse",
+   "what": "privacy_muse_r5-optouts-check_20261207-1806.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:07:42Z"
+  },
+  {
+   "key": "HER-MUS-03",
+   "by": "muse",
+   "what": "hermes_muse_r6-report-check_20261207-1807.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:08:31Z"
+  },
+  {
+   "key": "AET-MUS-05",
+   "by": "muse",
+   "what": "aether_muse_r7-snow-check_20261207-1808.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:09:46Z"
+  },
+  {
+   "key": "ODY-MUS-04",
+   "by": "muse",
+   "what": "odyssey_muse_r7-parks27-check_20261207-1808.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:09:46Z"
+  },
+  {
+   "key": "AEG-MUS-02",
+   "by": "muse",
+   "what": "aegis_muse_r9-quake-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:11:37Z"
+  },
+  {
+   "key": "ATL-MUS-02",
+   "by": "muse",
+   "what": "atlas_muse_r9-payroll-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:11:37Z"
+  },
+  {
+   "key": "BAS-MUS-05",
+   "by": "muse",
+   "what": "bastion_muse_r6-alerts-check_20261207-1809.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:11:37Z"
+  },
+  {
+   "key": "CON-MUS-04",
+   "by": "muse",
+   "what": "continuity_muse_r7-benef-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:11:37Z"
+  },
+  {
+   "key": "GAM-MUS-02",
+   "by": "muse",
+   "what": "games_muse_r6-anno-check_20261207-1809.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:11:37Z"
+  },
+  {
+   "key": "KIN-MUS-08",
+   "by": "muse",
+   "what": "kin_muse_r7-passport-check_20261207-1809.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:11:37Z"
+  },
+  {
+   "key": "MYT-MUS-01",
+   "by": "muse",
+   "what": "mythos_muse_r4-texts-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:11:37Z"
+  },
+  {
+   "key": "OBS-MUS-03",
+   "by": "muse",
+   "what": "observatory_muse_r7-terms-check_20261207-1809.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:11:37Z"
+  },
+  {
+   "key": "PIA-MUS-03",
+   "by": "muse",
+   "what": "piano_muse_r6-keys-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:11:37Z"
+  },
+  {
+   "key": "POL-MUS-04",
+   "by": "muse",
+   "what": "polis_muse_r9-elections-check_20261207-1811.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:12:31Z"
+  },
+  {
+   "key": "FDY-MUS-03",
+   "by": "muse",
+   "what": "foundry_muse_r6-power-check_20261207-1811.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:13:12Z"
+  },
+  {
+   "key": "KIN-MUS-09",
+   "by": "muse",
+   "what": "kin_muse_bonus-packet-check_20261207-1812.md in Prometheus Hub/incoming (AI drop files)",
+   "ts": "2026-12-08T02:13:47Z"
+  },
+  {
+   "key": "HW-muse-arbitrate-20261207-1",
+   "by": "muse",
+   "what": "changes_muse_20261208-0157.jsonl in Titan Reliquary/collection-incoming (AI change files)",
+   "ts": "2026-12-08T02:19:57Z"
   }
  ],
- "synced": "2026-12-07T11:45:19Z"
+ "synced": "2026-12-08T03:17:11Z"
 }
