@@ -125,3 +125,25 @@ test("deck/core/intel.js loadTitanBridge & loadMidasBridge read live same-origin
   assert.equal(midas.live, true);
   assert.equal(midas.summary.spendable, 1500);
 });
+
+test("loadTitanBridge asks the sibling Titan site only where the hub is published, never on a local server (no console 404)", async () => {
+  const { loadTitanBridge } = await import("../../deck/core/intel.js");
+  const store = new Map();
+  const st = { getItem: (k) => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
+  const realFetch = globalThis.fetch, hadLoc = Object.getOwnPropertyDescriptor(globalThis, "location");
+  const asked = [];
+  globalThis.fetch = async (url) => { asked.push(url); return { ok: false }; };
+  try {
+    for (const host of ["127.0.0.1", "localhost", "prometheus.test", "pc.local"]) {
+      asked.length = 0; Object.defineProperty(globalThis, "location", { value: { hostname: host }, configurable: true });
+      await loadTitanBridge(st);
+      assert.deepEqual(asked, ["./deck/data/titan-bridge.json"], host);
+    }
+    asked.length = 0; Object.defineProperty(globalThis, "location", { value: { hostname: "jpavia10.github.io" }, configurable: true });
+    await loadTitanBridge(st);
+    assert.deepEqual(asked, ["/titan-reliquary/data/titan-bridge.json", "./deck/data/titan-bridge.json"]);
+  } finally {
+    globalThis.fetch = realFetch;
+    if (hadLoc) Object.defineProperty(globalThis, "location", hadLoc); else delete globalThis.location;
+  }
+});

@@ -447,7 +447,12 @@ export async function loadTitanBridge(storage) {
   let base = cached;
   /* Titan's own summary first (same origin: written by Titan's publish, so the card is as fresh as Titan; Claude, 2026-12-05),
      then the hub's copy, then the last one seen (offline). */
-  for (const url of ["/titan-reliquary/data/titan-bridge.json", "./deck/data/titan-bridge.json"]) {
+  /* Titan is a sibling site on the same origin only where the hub is published. A local server (localhost, 127.x, a .test or .local
+     name, a file) has no Titan next door, so asking it only logs a 404 in the console; there the hub's own copy is the source. */
+  const host = typeof location !== "undefined" && location.hostname ? location.hostname : "";
+  const noTitanNextDoor = !!host && (host === "localhost" || /^127\./.test(host) || host === "[::1]" || /\.(test|local|localhost)$/.test(host));
+  const sources = noTitanNextDoor ? ["./deck/data/titan-bridge.json"] : ["/titan-reliquary/data/titan-bridge.json", "./deck/data/titan-bridge.json"];
+  for (const url of sources) {
     try {
       const r = await fetch(url, { cache: "no-cache" });
       if (!r.ok) continue;
