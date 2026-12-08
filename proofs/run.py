@@ -526,7 +526,12 @@ with sync_playwright() as p:
         rs = p3.evaluate("() => ({ kpis: document.querySelectorAll('.tv-kpis div').length, cons: document.querySelectorAll('#tv-research .tv-con').length, all: window.KIN_LINEAGE.conflicts.length, own: document.querySelectorAll('#tv-research .tv-qs li.own').length, ged: !!document.querySelector('#tv-ged') })")
         p3.evaluate("KIN3D.mode('roots')"); p3.wait_for_timeout(300)
         frames = p3.evaluate("KIN3D.state().frames"); wide3 = p3.evaluate("document.documentElement.scrollWidth")
-        p3.goto(f"{URL}pillars/kin/?still=1", wait_until="load"); p3.wait_for_selector(".ln-door", timeout=15000); p3.wait_for_timeout(500)
+        p3.goto(f"{URL}pillars/kin/?still=1", wait_until="load"); p3.wait_for_selector(".ln-door", timeout=15000)
+        # the door's poster is loading="lazy" and the door sits far down the page: a browser only fetches it as it nears the screen (the distance depends on the browser and the connection), so bring the door into view like a visitor scrolling, then wait for the picture
+        p3.evaluate("document.querySelector('.ln-door').scrollIntoView({ block: 'center' })")
+        try: p3.wait_for_function("(() => { const im = document.querySelector('.ln-door img'); return !!(im && im.complete && im.naturalWidth > 0); })()", timeout=10000)
+        except Exception: pass
+        p3.wait_for_timeout(300); p3.evaluate("scrollTo(0, 0)")
         p3.evaluate("document.querySelector('#ln-tree .ln-view-sw [data-v=fan]').click()"); p3.wait_for_timeout(300)
         kd = p3.evaluate("() => { const d = document.querySelector('.ln-door'), im = d && d.querySelector('img'); return { href: d && d.getAttribute('href'), img: !!(im && im.complete && im.naturalWidth > 600), curved: document.querySelectorAll('.ln-fan text textPath').length, straight: document.querySelectorAll('.ln-fan text[transform]').length }; }")
         ok3 = (s0["gl"] and s0["nodes"] >= 55 and s0["links"] >= 50 and lit > 400 and who and tap["sel"] == who[0] and len(tap["h"]) > 2
@@ -865,7 +870,11 @@ with sync_playwright() as p:
     tick_line = p6.evaluate("document.querySelector('.ticker').getAttribute('aria-label')"); hits = p6.evaluate("window.__deck.reach.searchRecords('blind audits')"); deep = p6.evaluate("window.__deck.reach.searchRecords('anti-corrosion')")
     p6.click("#open-search"); p6.wait_for_selector(".search-input"); p6.fill(".search-input", "idea: test the handoff from the hub"); p6.wait_for_timeout(250); first = p6.evaluate("document.querySelector('.results .result b').textContent")
     p6.evaluate("document.querySelector('.results .result').click()")
-    try: p6.wait_for_url("**/pillars/athenaeum/**", timeout=30000); p6.wait_for_selector(".ath-form input[name=title]", timeout=20000); p6.wait_for_timeout(300); landed = p6.evaluate("({ title: document.querySelector('.ath-form input[name=title]').value, kept: JSON.parse(localStorage.getItem('prometheus.athenaeum.ideas')).length })")
+    try:
+        p6.wait_for_url("**/pillars/athenaeum/**", timeout=30000); p6.wait_for_selector(".ath-form input[name=title]", timeout=20000)
+        # the pillar fills the field after its own start-up (a slow runner can be late), so wait for the words to arrive instead of a fixed pause
+        p6.wait_for_function("(document.querySelector('.ath-form input[name=title]') || {}).value", timeout=15000)
+        landed = p6.evaluate("({ title: document.querySelector('.ath-form input[name=title]').value, kept: JSON.parse(localStorage.getItem('prometheus.athenaeum.ideas')).length })")
     except Exception as e: landed = {"title": "did not land: " + str(e)[:60], "kept": -1}
     proof("CORE-5", "The hub reaches into a pillar through its manifest: finds an idea by its title or its text, hands typed words to the pillar without writing its records, and shows what last happened there",
           len(hits) >= 1 and hits[0]["title"].startswith("Example: Independent blind audits") and "#idea/" in hits[0]["href"] and len(deep) >= 1 and "Athenaeum · idea" in deep[0]["sub"] and "Athenaeum · idea refined: Proof event" in tick_line and first.startswith("Capture an idea: test the handoff") and landed["title"] == "test the handoff from the hub" and landed["kept"] == a1["n"],
