@@ -14,6 +14,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-08] Claude: deck d168: Kin, the 22 Michiganology records read (Arthur Seconder in his own records)
+- Kin media folder files 164-187, each read at full size. Arthur Seconder's 1915 declaration of intention (Lime Island, Chippewa County; came over from Richards Landing, Ontario, in 1913) and his son Clayton F. Seconder's 1948 death certificate, which names Arthur Seconder (England) and Bertha Lawson (Canada): H9's couple in an original record. Arthur raised to probable, Clayton added, Arthur's birth year is conflict C19 (1885 by his oath, about 1880 by the Barnardo index).
+- Leads kept with their images: Vincent Pavia (Malta 1889 to Detroit 1927, Q33) and two infants of Mrs. Bessie (Clark) Seconder in Pontiac, 1936 and 1938 (new Q49). The 1919 Detroit map goes to the album's places chapter; 16 records of other families with the same surnames set aside with reasons. Log L54.
+
 ### [2026-12-07] Claude: deck d167: Kin C3 resolved: Della was born a Matukaitis (State Board t-kin-c3)
 - Weighed by the method, not by the majority: her own 1935 statement on an original record (primary, direct) against the 1922 index's Malkitus (derivative; the certificate image is unseen because the NYC archive site refuses automated readers, so Q5 stays the record that could overturn it). Corroboration: Katherine M. Springer's M., the Hartshorne Matukas/Matukastes graves, a member tree's Adelle E. Matukaitis, and a new original: Baby Girl Matukaitis's 1943 Detroit death certificate (father Andrew Matukaitis, born Lithuania), from the Kin media folder.
 - Della's birth name now Matukaitis (Malkitus a variant), Michael Malkitus gains Matukaitis as a variant, Q48 asks whether Andrew was her brother, log L53.
