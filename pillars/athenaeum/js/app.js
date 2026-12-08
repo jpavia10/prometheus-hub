@@ -5,6 +5,7 @@
 import { createSky } from "./sky.js";
 import { relate, skeleton, clusters, layout, span, tOf, dateAt, provenance, refinementBy, mentions, arm, stats } from "./model.js";
 import { PILLARS } from "../../../deck/pillars.js";
+import { paintLibrary } from "./library.js";
 import { tick, blip, soundOn, setSound } from "../../../deck/core/fx.js";
 
 const { $, h, day, toast, store, download, pickFile } = window.PK, VAULT = window.VAULT, MERGE = window.ATH_MERGE;
@@ -40,7 +41,7 @@ const st = { mode: "sky", sel: null, snap: "half", cluster: -1, q: "", sort: "ne
 let all = [], live = [], shelf = [], edges = [], drawn = [], groups = { list: [], of: [] }, nodes = [], sp = span([], TODAY), chron = [], pack = null, routed = null;
 
 /* ---- the frame of the place ---- */
-const modes = h("div.tabs.ath-modes", { role: "tablist", "aria-label": "Views" }, ...[["sky", "Sky"], ["chronicle", "Chronicle"], ["index", "Index"], ["shelf", "Shelf"]].map(([m, n]) => h("button.tab", { type: "button", role: "tab", "data-mode": m, "aria-selected": m === "sky" ? "true" : "false", onclick: () => go(m === "sky" ? "" : m, true) }, n)));
+const modes = h("div.tabs.ath-modes", { role: "tablist", "aria-label": "Views" }, ...[["sky", "Sky"], ["library", "Library"], ["chronicle", "Chronicle"], ["index", "Index"], ["shelf", "Shelf"]].map(([m, n]) => h("button.tab", { type: "button", role: "tab", "data-mode": m, "aria-selected": m === "sky" ? "true" : "false", onclick: () => go(m === "sky" ? "" : m, true) }, n)));
 const legend = h("div.ath-legend", { role: "group", "aria-label": "Constellations" });
 const resBtn = h("button.ath-res", { type: "button", hidden: true, onclick: () => { const r = VAULT.pickResurface(all, TODAY); if (!r.length) return; const pick = r[st.resAt++ % r.length]; go("idea/" + encodeURIComponent(pick.id), !!st.sel); } });
 const hint = h("p.ath-hint", { "aria-hidden": "true" }, "Drag to turn · pinch to zoom · tap a star");
@@ -51,12 +52,12 @@ const ticks = h("div.ath-ticks", { "aria-hidden": "true" }), readout = h("output
 const timebar = h("div.ath-time", null, playBtn, h("div.ath-track", null, ticks, range), readout);
 const rail = h("div.ath-rail", { hidden: true, role: "list", "aria-label": "The chronicle, oldest first" });
 const spark = h("button.ath-spark", { type: "button", "aria-label": "Capture a spark", onclick: () => go("new", !!st.sel) }, icon("M12 5v14M5 12h14", 22));
-const pageIndex = h("section.ath-page", { id: "ath-index", hidden: true, "aria-label": "Index of ideas" }), pageShelf = h("section.ath-page", { id: "ath-shelf", hidden: true, "aria-label": "Reading and history shelf" });
+const pageIndex = h("section.ath-page", { id: "ath-index", hidden: true, "aria-label": "Index of ideas" }), pageShelf = h("section.ath-page", { id: "ath-shelf", hidden: true, "aria-label": "Reading and history shelf" }), pageLib = h("section.ath-page.lib", { id: "ath-library", hidden: true, "aria-label": "The Library: every idea" });
 const sheetBody = h("div.ath-body"), grab = h("button.ath-grab", { type: "button", "aria-label": "Make this panel taller or shorter" }, h("i"));
 const sheetEl = h("div.ath-sheet", { hidden: true, role: "dialog", "aria-label": "Record" }, grab, h("button.ath-x", { type: "button", "aria-label": "Close", onclick: () => closeRecord() }, icon("M6 6l12 12M18 6L6 18", 18)), sheetBody);
 const findIn = h("input", { type: "search", placeholder: "Search ideas, refinements, the chronicle…", "aria-label": "Search", autocomplete: "off" }), findOut = h("div.ath-found");
 const finder = h("div.ath-find", { hidden: true, role: "dialog", "aria-label": "Search" }, h("div.ath-findbar", null, findIn, h("button.ath-ic", { type: "button", "aria-label": "Close search", onclick: () => closeFind() }, icon("M6 6l12 12M18 6L6 18", 18))), findOut);
-app.append(modes, hud, timebar, rail, spark, pageIndex, pageShelf, sheetEl, finder);
+app.append(modes, hud, timebar, rail, spark, pageIndex, pageShelf, pageLib, sheetEl, finder);
 
 const sky = createSky($("#sky"), $("#ath-layer"), { still: STILL, onPick: (kind, i) => {
   hint.classList.add("gone");
@@ -86,7 +87,7 @@ function paintChrome() {
   const res = VAULT.pickResurface(all, TODAY); resBtn.hidden = !res.length; resBtn.textContent = res.length ? `${res.length} worth revisiting` : ""; resBtn.title = "Ideas you have not come back to in 30 days";
   ticks.replaceChildren(...live.flatMap((i) => [h("i.s", { style: `left:${(tOf(sp, i.created) * 100).toFixed(2)}%` }), ...(i.chain || []).map((c) => h("i", { style: `left:${(tOf(sp, c.date || i.created) * 100).toFixed(2)}%` }))]));
   if (!live.length) { hint.textContent = "Nothing kept yet. The + button keeps your first idea."; hint.classList.remove("gone"); } else if (hint.textContent.startsWith("Nothing")) hint.textContent = "Drag to turn · pinch to zoom · tap a star";
-  paintWhen(); if (st.mode === "index") paintIndex(); if (st.mode === "shelf") paintShelf();
+  paintWhen(); if (st.mode === "index") paintIndex(); if (st.mode === "shelf") paintShelf(); if (st.mode === "library") paintLib();
 }
 function pickCluster(k) {
   st.cluster = st.cluster === k ? -1 : k; applyDim(); paintChrome(); tick(); if (st.mode !== "sky" || st.sel) return;
@@ -215,12 +216,12 @@ async function loadChronicle() {
 /* ---- capture ---- */
 function capture() {
   const tally = new Map(); for (const i of live) for (const t of i.tags || []) tally.set(t, (tally.get(t) || 0) + 1);
-  const title = h("input", { name: "title", required: true, maxlength: "120", placeholder: "Name it", "aria-label": "Title" }), body = h("textarea", { name: "body", required: true, maxlength: "2000", rows: "5", placeholder: "The idea, in your words", "aria-label": "The idea" }), tags = h("input", { name: "tags", maxlength: "120", placeholder: "tags, separated by commas", "aria-label": "Tags" });
+  const title = h("input", { name: "title", required: true, maxlength: "120", placeholder: "Name it", "aria-label": "Title" }), body = h("textarea", { name: "body", required: true, maxlength: "2000", rows: "5", placeholder: "The idea, in your words", "aria-label": "The idea" }), tags = h("input", { name: "tags", maxlength: "120", placeholder: "tags, separated by commas", "aria-label": "Tags" }), why = h("input", { name: "why", maxlength: "240", placeholder: "Why it matters (optional)", "aria-label": "Why it matters" }), status = h("select", { name: "status", "aria-label": "Status" }, ...["live", "parked", "merged", "done"].map((x) => h("option", null, x)));
   try { const hand = JSON.parse(sessionStorage.getItem("prometheus.handoff") || "null"); if (hand && hand.pillar === "athenaeum" && hand.text) { sessionStorage.removeItem("prometheus.handoff"); title.value = String(hand.text).slice(0, 120); body.value = String(hand.text).slice(0, 2000); } } catch (e) { /* nothing was handed over */ }   // words typed on the hub ("idea: ...") arrive here, still to be kept by hand
   const form = h("form.ath-form", { onsubmit: (e) => { e.preventDefault(); const t = title.value.trim(), b = body.value.trim(); if (!t || !b) return;
-    const rec = S.add("ideas", { title: t, body: b, tags: tags.value.split(",").map((x) => x.trim().toLowerCase().replace(/\s+/g, "-")).filter(Boolean), created: TODAY, chain: [], lastResurfaced: null, archived: false, origin: "typed" });
+    const rec = S.add("ideas", { title: t, body: b, tags: tags.value.split(",").map((x) => x.trim().toLowerCase().replace(/\s+/g, "-")).filter(Boolean), created: TODAY, chain: [], lastResurfaced: null, archived: false, origin: "typed", ...(why.value.trim() ? { why: why.value.trim() } : {}), status: status.value });
     emit("idea.captured", rec.id, rec.title); st.cluster = -1; stop(); setT(1); rebuild(); const k = live.findIndex((x) => x.id === rec.id); st.pushed = false; history.replaceState(null, "", location.pathname + location.search + "#idea/" + encodeURIComponent(rec.id)); routed = null; setMode("sky", true); showIdea(k); sky.ignite(k); blip(); toast("Kept. A new star."); } },
-    h("label", null, h("span", null, "Title"), title), h("label", null, h("span", null, "The idea"), body), h("label", null, h("span", null, "Tags"), tags),
+    h("label", null, h("span", null, "Title"), title), h("label", null, h("span", null, "The idea"), body), h("label", null, h("span", null, "Why it matters"), why), h("div.ath-two", null, h("label", null, h("span", null, "Tags"), tags), h("label", null, h("span", null, "Status"), status)),
     tally.size ? h("div.ath-tags", null, ...[...tally.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([t]) => h("button.ath-tag", { type: "button", onclick: () => { const cur = tags.value.split(",").map((x) => x.trim()).filter(Boolean); if (!cur.includes(t)) cur.push(t); tags.value = cur.join(", "); } }, "+ " + nice(t)))) : null,
     h("button.btn", { type: "submit" }, "Keep it"), h("small", null, "Kept with today's date, in this browser only. Marked as typed by you."));
   return h("article.ath-codex", null, h("p.ath-eyebrow", null, h("span", null, "A new spark")), h("h2", { tabindex: "-1" }, "Capture it before it goes."), form);
@@ -321,11 +322,12 @@ $("#ath-find").addEventListener("click", () => openFind("")); $("#ath-more").add
 function setMode(m, quiet) {
   if (!sky.ok && (m === "sky")) m = "index";
   const changed = st.mode !== m; st.mode = m; document.body.dataset.mode = m; modes.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mode === m)));
-  pageIndex.hidden = m !== "index"; pageShelf.hidden = m !== "shelf"; rail.hidden = m !== "chronicle"; timebar.hidden = m !== "sky"; hud.hidden = m !== "sky"; spark.hidden = m === "shelf" || m === "chronicle";
-  sky.pause(m === "index" || m === "shelf"); sky.setArm(m === "chronicle");
+  pageIndex.hidden = m !== "index"; pageShelf.hidden = m !== "shelf"; pageLib.hidden = m !== "library"; rail.hidden = m !== "chronicle"; timebar.hidden = m !== "sky"; hud.hidden = m !== "sky"; spark.hidden = m === "shelf" || m === "chronicle";
+  sky.pause(m === "index" || m === "shelf" || m === "library"); sky.setArm(m === "chronicle");
   if (changed || !quiet) { if (m === "sky") { sky.flyHome("sky"); } if (m === "chronicle") { stop(); setT(1); rideTo(Math.max(0, railAt)); } }
-  if (m === "index") paintIndex(); if (m === "shelf") paintShelf();
+  if (m === "index") paintIndex(); if (m === "shelf") paintShelf(); if (m === "library") paintLib();
 }
+function paintLib() { paintLibrary(pageLib, { h, fill, fmt, go: (x, r) => go(x, r === undefined ? !!st.sel : r), PILLARS, st, live, chron }); }
 function closeRecord() { if (st.pushed) { st.pushed = false; history.back(); return; } go(st.mode === "sky" ? "" : st.mode, true); }
 function go(hash, replace) { const url = location.pathname + location.search + (hash ? "#" + hash : ""); if (replace) history.replaceState(history.state, "", url); else { history.pushState({ ath: 1 }, "", url); st.pushed = true; } route(); }
 function route(force) {
@@ -334,7 +336,7 @@ function route(force) {
   if (a === "event" && b) { const k = chron.findIndex((e) => e.id === b); if (k >= 0) { setMode("chronicle", true); return showEvent(k, true); } if (!chron.length) return; }
   if (a === "new") { if (st.mode !== "index") setMode("sky", true); st.sel = { kind: "new" }; sky.focus(null); openSheet("new", capture(), "full"); setTimeout(() => { const t = sheetBody.querySelector("input"); if (t) t.focus(); }, CALM ? 0 : 350); return; }
   if (a === "menu") { st.sel = { kind: "menu" }; return openSheet("menu", menu(), "half"); }
-  const had = st.sel; st.sel = null; hideSheet(); const m = ["chronicle", "index", "shelf"].includes(a) ? a : "sky";
+  const had = st.sel; st.sel = null; hideSheet(); const m = ["chronicle", "index", "shelf", "library"].includes(a) ? a : "sky";
   if (m !== st.mode) setMode(m); else if (had) { if (m === "sky") sky.flyHome("sky"); else if (m === "chronicle") rideTo(Math.max(0, railAt)); }
 }
 window.addEventListener("popstate", () => { st.pushed = !!(history.state && history.state.ath); route(); }); window.addEventListener("hashchange", () => route());
