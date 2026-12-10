@@ -259,30 +259,29 @@
   /* A document handed over by another pillar (Garage: "File the receipt in Records"): the form opens filled in, and saving it links
      the new document to the record it belongs to (docs/architecture/RECORDS.md). Nothing is saved until the owner presses Register. */
   let pendingLink = null;
-  try {
-    const raw = sessionStorage.getItem("prometheus.handoff"), hand = raw ? JSON.parse(raw) : null;
-    if (hand && hand.pillar === "records" && hand.command === "add-doc") {
-      sessionStorage.removeItem("prometheus.handoff");
-      const f = $("#r-form");
-      for (const [k, v] of Object.entries(hand.fields || {})) if (f.elements[k] && v != null) f.elements[k].value = String(v);
-      const from = hand.link && window.PRec ? PRec.resolve(hand.link.from) : null;
-      if (from && from.found) {
-        pendingLink = hand.link;
-        const note = h("p.stat-s", { id: "r-for" }, `Registering this files it as the ${hand.link.kind || "document"} for ${from.title} (${from.pillar[0].toUpperCase() + from.pillar.slice(1)}).`);
-        f.prepend(note);
-      }
-      setTimeout(() => { if (PK.reveal) PK.reveal(f); try { f.elements.title.focus(); } catch (_) {} }, 150);
+  const hand = PK.takeHand ? PK.takeHand("records", "add-doc") : null;
+  if (hand) {
+    const f = $("#r-form");
+    for (const [k, v] of Object.entries(hand.fields || {})) if (f.elements[k] && v != null) f.elements[k].value = String(v);
+    const from = hand.link && window.PRec ? PRec.resolve(hand.link.from) : null;
+    if (from && from.found) {
+      pendingLink = { ...hand.link, back: hand.back || "", title: from.title, pillar: from.pillar };
+      const word = { receipt: "receipt", invoice: "invoice", warranty: "warranty" }[hand.link.kind] || "a document";
+      f.prepend(h("p.stat-s", { id: "r-for" }, `Registering this files it as ${word === "a document" ? word : "the " + word} for ${from.title} (${from.pillar[0].toUpperCase() + from.pillar.slice(1)}).`));
     }
-  } catch (_) { /* nothing handed over */ }
+    setTimeout(() => { if (PK.reveal) PK.reveal(f); try { f.elements.title.focus(); } catch (_) {} }, 150);
+  }
 
   $("#r-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
     const rec = S.add("docs", { title: f.title.value.trim(), category: f.category.value, issuer: f.issuer.value.trim(), serial: f.serial.value.trim(), date: f.date.value, due: f.due.value, where: f.where.value.trim(), notes: f.notes.value.trim() });
     let linked = "";
     if (pendingLink && window.PLinks && window.PRec) {
-      const q = PRec.parse(pendingLink.from);
-      if (q) { PLinks.link({ fromPillar: q.pillar, fromCollection: q.collection, fromId: q.id, toPillar: "records", toCollection: "doc", toId: rec.id, kind: pendingLink.kind || "related", label: pendingLink.label || rec.title, basis: "user" }); linked = ` and linked to ${q.pillar}`; }
-      pendingLink = null; const n = $("#r-for"); if (n) n.remove();
+      PLinks.linkRefs(pendingLink.from, PRec.ref("records", "doc", rec.id), { kind: pendingLink.kind || "related", label: pendingLink.label || rec.title, basis: "user" });
+      linked = ` and linked to ${pendingLink.title}`;
+      const n = $("#r-for");
+      if (n) { n.replaceChildren(`Filed for ${pendingLink.title}. `, pendingLink.back ? h("a", { href: pendingLink.back }, `Back to it in ${pendingLink.pillar[0].toUpperCase() + pendingLink.pillar.slice(1)}`) : ""); n.id = "r-filed"; }
+      pendingLink = null;
     }
     f.reset(); toast("Registered" + linked); paint();
   });
@@ -293,7 +292,9 @@
     const want = decodeURIComponent(m[1]); const node = [...document.querySelectorAll("[data-rec]")].find((n) => n.dataset.rec === want);
     if (node && PK.reveal) PK.reveal(node); else if (!node) toast("That document is not on this device");
   }
-  setTimeout(openRec, 160); window.addEventListener("hashchange", openRec);
+  // after the page has loaded, so late images cannot shift the record out of view or outlast its mark
+  if (document.readyState === "complete") setTimeout(openRec, 120); else window.addEventListener("load", () => setTimeout(openRec, 120), { once: true });
+  window.addEventListener("hashchange", openRec);
   $("#export").onclick = () => download(`records_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
   paint();

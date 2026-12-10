@@ -380,10 +380,9 @@
         : window.PLinks ? `<br><button class="btn quiet small" type="button" data-receipt="${esc(x.id)}">File the receipt in Records</button>` : ""}</span><b>${x.cost ? money(x.cost) : ""}</b></div>`; }).join("") || `<p class="empty">No services logged yet.</p>`;
     $("#g-history").querySelectorAll("[data-receipt]").forEach((b) => (b.onclick = () => {
       const x = S.list(K("history")).find((r) => r.id === b.dataset.receipt); if (!x) return;
-      try { sessionStorage.setItem("prometheus.handoff", JSON.stringify({ pillar: "records", command: "add-doc",
-        fields: { title: `${vehicleName()} · ${x.service} · ${x.date}`, category: "vehicle", date: x.date, notes: `${num(x.odometer)} mi${x.cost ? " · " + money(x.cost) : ""}` },
-        link: { from: recRef("service", x.id), kind: "receipt", label: `${vehicleName()}: ${x.service} (${x.date})` } })); } catch (_) { toast("This browser will not hand the receipt over"); return; }
-      location.href = "../records/";
+      const from = recRef("service", x.id);
+      if (!PK.handTo("records", "add-doc", { fields: { title: `${vehicleName()} · ${x.service} · ${x.date}`, category: "vehicle", date: x.date, notes: `${num(x.odometer)} mi${x.cost ? " · " + money(x.cost) : ""}` },
+        link: { from, kind: "receipt", label: `${vehicleName()}: ${x.service} (${x.date})` }, back: "../garage/#rec=" + encodeURIComponent(from) }, "../records/")) toast("This browser will not hand the receipt over");
     }));
 
     const fills = S.list(K("fuel")).sort((a, b) => b.odometer - a.odometer);
@@ -528,6 +527,7 @@
     if (node && PK.reveal) PK.reveal(node); else if (!node) toast("That record is not on this device");
     setTimeout(() => { hit.ref = null; const n = document.querySelector(".pk-hit[data-rec]"); if (n) n.classList.remove("pk-hit"); }, 2700);
   }
-  setTimeout(openRec, 120);
+  // after the page has loaded, so late images cannot shift the record out of view or outlast its mark
+  if (document.readyState === "complete") setTimeout(openRec, 120); else window.addEventListener("load", () => setTimeout(openRec, 120), { once: true });
   window.addEventListener("hashchange", openRec);
 })();

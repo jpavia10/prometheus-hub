@@ -274,3 +274,11 @@ tr.st-purchased .h-status { color: var(--good); border-color: rgba(125, 255, 192
 .h-lb img { display: block; max-width: 100%; max-height: calc(94vh - 90px); margin: 0 auto; border-radius: 8px; }
 .h-lb-cap { margin: 8px 2px 6px; font-size: 13px; color: var(--muted); }
 .h-lb-x { float: right; }
+
+/* Workflow B (2026-12-10): what is linked to a renovation, a material or an item, and the hand-offs that add to it. */
+.h-trail{margin-top:4px;line-height:1.5}
+.h-trail a{color:var(--acc,#8fd0ff);text-decoration:underline;text-underline-offset:2px}
+.kv.h-asset > span:first-child{min-width:0;flex:1 1 auto}
+#app .kv.h-asset .h-asset-acts{display:flex;flex-wrap:wrap;margin:6px 0 0;gap:6px;max-width:100%}
+.h-upkeep{margin-top:4px}
+#app .kv.h-asset .h-asset-acts > .btn{flex:0 0 auto;white-space:nowrap}

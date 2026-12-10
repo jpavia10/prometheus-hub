@@ -58,7 +58,7 @@ test("resolve reads the owner's store live: arrays, maps, the Argus saved copy, 
   mem.clear();
   set("prometheus.garage.history", [{ id: "s1", service: "Engine oil + filter", date: "2026-11-30", odometer: 41200 }]);
   set("prometheus.apollo.days", { "2026-12-01": { weight: 180 } });
-  set("prometheus.argus.idbSnapshot", [{ id: "ph-9", caption: "North window after install" }]);
+  set("prometheus.argus.idbMeta", [{ id: "ph-9", caption: "North window after install" }]);
   set("prometheus.hearth.phases", [{ id: 1, title: "Phase 1 · 2nd-Floor Deck Refurbish", status: "in-progress" }]);
   globalThis.ATHENAEUM_IDEAS = [{ id: "seed-1", title: "Seeded idea" }];
 

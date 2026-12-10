@@ -213,7 +213,8 @@
     const openReqs = reqs.filter((r) => r.status !== "resolved");
     const mats = S.list("materials").filter((m) => +m.phase === +phaseNum);
     const unpriced = mats.filter((m) => m.unitCost == null || m.qty == null);
-    const photos = argusPhotoCountForHearth() + (S.get("photosConfirmed." + phaseNum) ? 1 : 0);
+    const linked = window.PLinks && window.PRec ? PLinks.about(hRef("phase", phaseNum)).filter((x) => x.peer && x.peer.found && x.peer.pillar === "argus").length : 0;
+    const photos = argusPhotoCountForHearth() + linked + (S.get("photosConfirmed." + phaseNum) ? 1 : 0);
     const missing = [];
     if (openReqs.length) missing.push(`${openReqs.length} field req`);
     if (photos <= 0) missing.push("before photos");
@@ -226,90 +227,63 @@
   const MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  function readRecordsDocs() {
-    try {
-      const raw = localStorage.getItem("prometheus.records.docs");
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (_) { return []; }
+  /* Workflow B, renovation to documented asset (docs/architecture/RECORDS.md section 6). Hearth owns the renovation and what it
+     installs; documents live in Records, photos in Argus, cover in Aegis, reminders reach Kairos through the deadline bus. Hearth
+     hands over (PK.handTo) and the owning pillar links its new record back; Hearth only reads the links. Before 10 Dec 2026 this
+     button wrote a placeholder document straight into Records and matched existing ones by title; it now asks Records. */
+  const enc = encodeURIComponent;
+  const hRef = (c, id) => (window.PRec ? PRec.ref("hearth", c, id) : `hearth/${c}/${enc(id)}`);
+  const backTo = (ref) => "../hearth/#rec=" + enc(ref);
+  const handOver = (pillar, command, payload, page) => { if (!PK.handTo || !PK.handTo(pillar, command, payload, page)) toast("This browser will not hand it over"); };
+  const fileInRecords = (ref, title, category, notes) => handOver("records", "add-doc", { fields: { title, category: category || "home", date: day(), notes: notes || "" }, link: { from: ref, kind: "documented-by", label: title }, back: backTo(ref) }, "../records/");
+  const photosInArgus = (ref, caption, role, group) => handOver("argus", "add-photos", { fields: { pillar: "Hearth", role: role || "single", pairId: group || "", caption }, link: { to: ref, kind: "shows", label: caption }, back: backTo(ref) }, "../argus/");
+  const coverInAegis = (ref, title) => handOver("aegis", "link-coverage", { link: { to: ref, kind: "covers", label: title }, back: backTo(ref) }, "../aegis/");
+  /* What is linked to a record, by where it lives: documents (Records), photos (Argus), cover (Aegis), the valley run
+     (Quartermaster), and for an installed item the renovation it came from. Read live; nothing is copied. */
+  function trail(ref) {
+    const xs = window.PLinks && window.PRec ? PLinks.about(ref) : [];
+    const pick = (fn) => xs.filter((x) => x.peer && x.peer.found && fn(x));
+    return { docs: pick((x) => x.peer.pillar === "records"), photos: pick((x) => x.peer.pillar === "argus"), cover: pick((x) => x.peer.pillar === "aegis"),
+      runs: pick((x) => x.peer.pillar === "quartermaster"), from: pick((x) => x.kind === "built-in" && x.outbound), made: pick((x) => x.kind === "built-in" && !x.outbound) };
+  }
+  const peerLink = (x, text) => h("a", { href: x.peer.pillar === "hearth" ? `#rec=${enc(x.peer.ref)}` : `../${x.peer.pillar}/#rec=${enc(x.peer.ref)}` }, text || x.peer.title);
+  function trailLine(t) {
+    const bits = [];
+    if (t.from.length) bits.push(["From ", peerLink(t.from[0], t.from[0].peer.title.replace(/^Phase \d+ · /, ""))]);
+    if (t.made.length) bits.push(["Installed: ", ...t.made.flatMap((x, i) => [i ? ", " : "", peerLink(x)])]);
+    if (t.docs.length) bits.push([t.docs.length === 1 ? "Document: " : `${t.docs.length} documents: `, ...t.docs.slice(0, 2).flatMap((x, i) => [i ? ", " : "", peerLink(x, `${x.peer.title} (${x.peer.status})`)])]);
+    if (t.photos.length) bits.push([peerLink(t.photos[0], `${t.photos.length} photo${t.photos.length === 1 ? "" : "s"} in Argus`)]);
+    if (t.cover.length) bits.push(["Covered by ", peerLink(t.cover[0])]);
+    if (t.runs.length) bits.push([peerLink(t.runs[0], t.runs[0].peer.status === "done" ? "bought on a valley run" : "on the valley run")]);
+    return bits.length ? h("div.stat-s.h-trail", null, ...bits.flatMap((b, i) => [i ? " · " : "", ...b])) : null;
+  }
+  /* An item's own upkeep, as the owner sets it (what and how often); its next date goes to Kairos and the hub. */
+  function publishUpkeep(x, reopen) {
+    if (!window.PB || !x.upkeep || !x.upkeep.next) return;
+    PB.deadlines.publish({ title: `${x.name}: ${x.upkeep.task}`, date: x.upkeep.next, source: "hearth", kind: "maintenance", ref: hRef("asset", x.id), ...(reopen ? { done: false } : {}) });
+  }
+  function setUpkeep(x) {
+    const task = prompt(`What does ${x.name} need doing (reseal, clean, service, inspect)?`, (x.upkeep && x.upkeep.task) || ""); if (task === null || !task.trim()) return;
+    const ev = prompt("Every how many months?", String((x.upkeep && x.upkeep.every) || 12)); if (ev === null) return;
+    const every = Math.max(1, Math.round(+ev) || 12), base = (x.upkeep && x.upkeep.last) || x.purchased || day();
+    const upkeep = { task: task.trim(), every, next: addMonths(base, every), ...(x.upkeep && x.upkeep.last ? { last: x.upkeep.last } : {}) };
+    S.update("assets", x.id, { upkeep }); publishUpkeep({ ...x, upkeep }, true); toast(`${x.name}: ${upkeep.task}, next ${upkeep.next}`); paint();
+  }
+  function upkeepLine(x) {
+    const u = x.upkeep; if (!u || !u.every) return null;
+    return h("div.stat-s.h-upkeep", null, `Upkeep: ${u.task}, every ${u.every} mo · next ${u.next} `, h("button.btn.quiet.small", { type: "button", "data-action": "upkeep-done", onclick: () => {
+      const next = addMonths(day(), u.every), nu = { ...u, next, last: day() }; S.update("assets", x.id, { upkeep: nu }); publishUpkeep({ ...x, upkeep: nu }, true); toast(`Done. Next ${next}`); paint(); } }, "Done today"));
+  }
+  /* A finished renovation: record what it installed as an item, linked to the project (structural). */
+  function recordInstalled(p) {
+    const f = $("#h-asset"); if (!f) return;
+    f.reset(); f.dataset.phase = String(p.id);
+    if (f.elements.room) f.elements.room.value = p.room || ""; if (f.elements.kind) f.elements.kind.value = "fixture"; if (f.elements.purchased) f.elements.purchased.value = day();
+    let note = $("#h-asset-from"); if (!note) { note = h("p.stat-s", { id: "h-asset-from" }); f.prepend(note); }
+    note.textContent = `What did ${p.title.replace(/^Phase \d+ · /, "")} install? It stays linked to the project.`;
+    if (PK.reveal) PK.reveal(f); try { f.elements.name.focus(); } catch (_) {}
   }
 
-  function ensureRecordAndLink({ itemId, itemTitle, docTitle, category, where, notes }) {
-    const docs = readRecordsDocs();
-    const norm = (v) => String(v || "").trim().toLowerCase();
-    let doc = docs.find((d) => d && (
-      d.hearthRef === itemId ||
-      norm(d.title) === norm(docTitle) ||
-      (itemTitle && norm(d.title).includes(norm(itemTitle)))
-    ));
-    if (!doc) {
-      doc = {
-        id: "rec_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        at: new Date().toISOString(),
-        title: docTitle,
-        category: category || "warranty",
-        issuer: "Hephaestus Hearth",
-        serial: "",
-        date: day(),
-        due: "",
-        where: where || "Hearth",
-        notes: notes || "",
-        hearthRef: itemId,
-      };
-      docs.push(doc);
-      try {
-        localStorage.setItem("prometheus.records.docs", JSON.stringify(docs));
-        window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "records", k: "docs" } }));
-      } catch (_) { /* storage optional */ }
-    }
-    let linked = null;
-    if (typeof window !== "undefined" && window.PLinks) {
-      linked = window.PLinks.link({
-        fromPillar: "hearth",
-        fromId: itemId,
-        toPillar: "records",
-        toId: doc.id,
-        kind: "documented-by",
-        label: doc.title,
-      });
-    }
-    toast("Linked in Records: " + doc.title);
-    paint();
-    return { doc, link: linked };
-  }
-
-  function renderRecordBadges(itemId, altId) {
-    if (typeof window === "undefined" || !window.PLinks) return null;
-    const raw = [
-      ...window.PLinks.forRecord("hearth", itemId),
-      ...(altId != null ? window.PLinks.forRecord("hearth", altId) : []),
-    ];
-    const seen = new Set();
-    const links = raw.filter((lk) => {
-      if (!lk || seen.has(lk.id)) return false;
-      seen.add(lk.id);
-      return true;
-    });
-    if (!links.length) return null;
-    return h("div.row-actions", { "data-links-for": itemId, style: "margin-top:6px;gap:6px;flex-wrap:wrap" },
-      ...links.map((lk) => {
-        const res = window.PLinks.resolve(lk);
-        const outbound = lk.fromPillar === "hearth" && (String(lk.fromId) === String(itemId) || (altId != null && String(lk.fromId) === String(altId)));
-        const peer = outbound ? res.to : res.from;
-        const rawTitle = peer.title || lk.label || peer.id;
-        const shortTitle = rawTitle.length > 42 ? rawTitle.slice(0, 41).trim() + "…" : rawTitle;
-        const st = peer.status || "filed";
-        return h("a.chip.link-badge", {
-          href: `../${encodeURIComponent(peer.pillar)}/`,
-          "data-link-id": lk.id,
-          "data-kind": lk.kind,
-          "data-peer": peer.pillar,
-          style: "text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis",
-          title: `${lk.kind}: ${peer.pillar} · ${rawTitle} (${st})`,
-        }, `${peer.pillar}: ${shortTitle} (${st})`);
-      })
-    );
-  }
 
   let inspectedRoomId = null;
   /* The house's photographs (Gemini's walkthrough stills, the 2024 baseline and 2025-26 progress; merged 2 Dec 2026): listed in
@@ -537,11 +511,12 @@
   const stat = (k, v, tone) => h("div.h-stat" + (tone ? "." + tone : ""), null, h("small", null, k), h("b", null, v));
   /* one project card (Renovations and the room view): room, title, progress, tasks, status, the Records link */
   function projectCard(p, full) {
-    const D = window.HEARTH.data(), rm = D.rooms.find((r) => r.id === p.room), pct = progressOf(p), phaseItemId = "phase-" + p.id;
+    const D = window.HEARTH.data(), rm = D.rooms.find((r) => r.id === p.room), pct = progressOf(p);
     const gate = typeof p.id === "number" ? phaseGateStatus(p.id) : null, isDeck = +p.id === 1;
     const tasks = p.tasks || [];
     const save = (patch) => { S.set("phases", S.get("phases", SEED_PHASES).map((x) => (x.id === p.id ? { ...x, ...patch } : x))); paint(); };
-    return h("div.phase-card.h-proj", { "data-phase-id": p.id },
+    const pRef = hRef("phase", p.id);
+    return h("div.phase-card.h-proj", { "data-phase-id": p.id, ...(full ? { "data-rec": pRef } : {}) },
       h("div.kv", { style: "border-bottom:none;padding:0 0 4px" },
         h("span", null, h("span.h-room-tag", null, rm ? `${rm.name} · ${floorOf(rm).name}` : "Whole house"), h("br"), h("b", null, p.title.replace(/^Phase \d+ · /, ""))),
         h("b.h-pct", null, pct + "%")),
@@ -560,22 +535,32 @@
           save({ status: v });
         } },
           ...["not-started", "in-progress", "completed"].map((st) => h("option", { value: st, ...(p.status === st ? { selected: "" } : {}) }, st.replace("-", " ")))),
-        gate ? h("span.pill." + (gate.ready ? "gate-ok" : "gate-hold"), null, gate.ready ? "Ready to start" : "Before starting: " + gate.missing.join(" · ")) : null,
+        gate && p.status === "not-started" ? h("span.pill." + (gate.ready ? "gate-ok" : "gate-hold"), null, gate.ready ? "Ready to start" : "Before starting: " + gate.missing.join(" · ")) : null,   // the gate means something only before a job starts
         p.budget ? h("span.pill", null, `budget ${usd(p.budget)}`) : null, p.due ? h("span.pill", null, `target ${p.due}`) : null,
-        h("button.btn.quiet.small", { type: "button", "data-action": "link-records", "data-item-id": phaseItemId,
-          onclick: () => ensureRecordAndLink({ itemId: phaseItemId, itemTitle: p.title, docTitle: `Warranty / Permit · ${p.title}`, category: "home", where: `Hearth · ${rm ? rm.name : "house"}`, notes: p.summary || "" }) }, "Link warranty / permit in Records")) : null,
-      full ? renderRecordBadges(phaseItemId, String(p.id)) : null);
+        h("button.btn.quiet.small", { type: "button", "data-action": "file-records", onclick: () => fileInRecords(pRef, `${p.title.replace(/^Phase \d+ · /, "")} · permit, invoice or warranty`, "home", p.summary || "") }, "File a document"),
+        h("button.btn.quiet.small", { type: "button", "data-action": "add-photos", onclick: () => photosInArgus(pRef, p.title.replace(/^Phase \d+ · /, ""), p.status === "completed" ? "after" : "before", "phase-" + p.id) }, p.status === "completed" ? "Add after photos" : "Add before photos"),
+        p.status !== "not-started" ? h("button.btn.quiet.small", { type: "button", "data-action": "installed", onclick: () => recordInstalled(p) }, "Record what was installed") : null) : null,
+      full ? trailLine(trail(pRef)) : null);
   }
-  function assetRow(x) {
+  // The inventory list holds an item's one canonical row (it carries the record reference links and deadlines open); the room
+  // inspector shows a copy without it, so a reference never matches two places on the page.
+  function assetRow(x, copy) {
     const D = window.HEARTH.data(), rm = D.rooms.find((r) => r.id === x.room), left = x.warranty ? Math.round((new Date(x.warranty + "T12:00:00") - new Date(day() + "T12:00:00")) / 864e5) : null;
     const v = assetValue(x);
-    return h("div.kv.h-asset", { "data-asset": x.id },
-      h("span", null, h("b", null, x.name), h("div.stat-s", null, [x.kind || x.category, rm ? rm.name : "", x.model, x.serial ? "SN " + x.serial : "", x.purchased ? "bought " + x.purchased : "", x.receipt].filter(Boolean).join(" · "))),
+    const aRef = hRef("asset", x.id), t = trail(aRef);
+    return h("div.kv.h-asset", { "data-asset": x.id, ...(copy === true ? {} : { "data-rec": aRef }) },
+      h("span", null, h("b", null, x.name), h("div.stat-s", null, [x.kind || x.category, rm ? rm.name : "", x.model, x.serial ? "SN " + x.serial : "", x.purchased ? "bought " + x.purchased : "", x.receipt].filter(Boolean).join(" · ")),
+        trailLine(t), upkeepLine(x),
+        h("div.row-actions.h-asset-acts", null,
+          h("button.btn.quiet.small", { type: "button", "data-action": "file-records", onclick: () => fileInRecords(aRef, `${x.name} · ${x.warranty ? "warranty" : "receipt"}`, x.warranty ? "warranty" : "home", [x.model, x.serial ? "SN " + x.serial : ""].filter(Boolean).join(" · ")) }, t.docs.length ? "Another document" : "File a document"),
+          h("button.btn.quiet.small", { type: "button", "data-action": "add-photos", onclick: () => photosInArgus(aRef, x.name, "single", "item-" + x.id) }, "Add photos"),
+          h("button.btn.quiet.small", { type: "button", "data-action": "cover", onclick: () => coverInAegis(aRef, x.name) }, t.cover.length ? "Change cover" : "Covered by…"),
+          h("button.btn.quiet.small", { type: "button", "data-action": "upkeep", onclick: () => setUpkeep(x) }, x.upkeep ? "Upkeep…" : "Set upkeep"))),
       h("span.h-asset-side", null, h("b", null, known(x.value) ? usd(v) : "no value yet"), known(x.paid) ? h("small", null, `paid ${usd(x.paid)}`) : null,
         known(x.market) ? h("small", null, `sells ~${usd(x.market)}`) : null,
         left == null ? null : h("span.pill" + (left < 60 ? ".hot" : ""), null, left < 0 ? "warranty over" : `warranty ${left} d`),
         h("button.btn.quiet.small", { type: "button", "aria-label": "Edit the value of " + x.name, onclick: () => { const nv = prompt(`What would it cost to replace ${x.name} today ($)? Leave empty if you do not know.`, x.value ?? ""); if (nv === null) return; S.update("assets", x.id, { value: nv === "" || !Number.isFinite(+nv) ? null : +nv }); paint(); } }, "Value"),
-        h("button.btn.quiet.small", { type: "button", "aria-label": "Remove " + x.name, onclick: () => { if (confirm("Remove " + x.name + "?")) { S.remove("assets", x.id); paint(); } } }, "×")));
+        h("button.btn.quiet.small", { type: "button", "aria-label": "Remove " + x.name, onclick: () => { if (confirm("Remove " + x.name + "?")) { S.remove("assets", x.id); if (window.PB) { PB.deadlines.unpublish("hearth", aRef); PB.deadlines.unpublish("hearth-warranty", aRef); } paint(); } } }, "×")));
   }
   function paintInspector(still) {   // the room you tapped: in the drawing, or a room card (still: repaint in place, no scroll)
     const el = $("#h-room-view"); if (!el) return;
@@ -606,7 +591,7 @@
       h("div.h-stats", null, stat("Renovation", F.pct == null ? "none planned" : F.pct + "%", F.pct === 100 ? "good" : ""), stat("Open steps", String(F.open)), stat("Items", String(F.assets.length)), stat("Contents worth", usd(F.value))),
       h("h3", null, "Projects"), F.projects.length ? h("div", null, ...F.projects.map((p) => projectCard(p, false))) : h("p.h-none", null, "No project in this room yet."),
       h("button.btn.quiet.small", { type: "button", onclick: () => { $("#t-phases").click(); const f = $("#h-proj"); f.room.value = rm.id; f.title.focus(); } }, "+ Add a project here"),
-      h("h3", null, "What is in it"), F.assets.length ? h("div", null, ...F.assets.map(assetRow)) : h("p.h-none", null, "Nothing recorded yet: appliances, furniture, electronics, fixtures."),
+      h("h3", null, "What is in it"), F.assets.length ? h("div", null, ...F.assets.map((a) => assetRow(a, true))) : h("p.h-none", null, "Nothing recorded yet: appliances, furniture, electronics, fixtures."),
       h("button.btn.quiet.small", { type: "button", onclick: () => { $("#t-inv").click(); const f = $("#h-asset"); f.room.value = rm.id; f.name.focus(); } }, "+ Add an item here"),
       ...(() => {
         const mine = PHOTOS.filter((p) => p.roomId === rm.id), want = WANTED.filter((w) => w.roomId === rm.id);
@@ -826,11 +811,12 @@
     const mb = $("#h-mats-body");
     mb.replaceChildren(...visMats.map((m) => {
       const lineTotal = (m.qty != null && m.unitCost != null) ? usd(m.qty * m.unitCost) : "—";
-      return h("tr.st-" + (m.status || "planned"), { "data-material-id": m.id },
+      const mRef = hRef("material", m.id);
+      return h("tr.st-" + (m.status || "planned"), { "data-material-id": m.id, "data-rec": mRef },
         h("td", null, h("span.badge-phase", null, `P${m.phase}`)),
         h("td", null,
           h("b", null, m.name), " ", h("span.meta", null, `(${m.unit})`),
-          renderRecordBadges(String(m.id))
+          trailLine(trail(mRef))
         ),
         h("td", null, m.category),
         h("td.n", null, m.qty ?? "—"),
@@ -867,17 +853,10 @@
             }, "Price / Qty"),
             h("button.btn.quiet.small", {
               type: "button",
-              "data-action": "link-records",
+              "data-action": "file-records",
               "data-item-id": m.id,
-              onclick: () => ensureRecordAndLink({
-                itemId: String(m.id),
-                itemTitle: m.name,
-                docTitle: `Warranty / Permit · ${m.name}`,
-                category: "warranty",
-                where: `Hearth BOM (Phase ${m.phase})`,
-                notes: `${m.category} (${m.unit}) for Hearth Phase ${m.phase}`,
-              }),
-            }, "Link Warranty / Permit in Records")
+              onclick: () => fileInRecords(mRef, `${m.name} · receipt`, "home", `${m.category} (${m.unit}) for Hearth Phase ${m.phase}`),
+            }, "File a receipt")
           )
         )
       );
@@ -991,8 +970,17 @@
     e.preventDefault(); const f = e.target;
     const num = (v) => (v === "" ? null : +v);
     const a = S.add("assets", { name: f.name.value.trim(), kind: f.kind.value, category: f.category.value, room: f.room.value, model: f.model.value.trim(), serial: f.serial.value.trim(), purchased: f.purchased.value, paid: num(f.paid.value), value: num(f.value.value), market: num(f.market.value), warranty: f.warranty.value, receipt: f.receipt.value.trim() });
-    if (window.PB && a.warranty) PB.deadlines.publish({ title: "Warranty ends: " + a.name, date: a.warranty, source: "hearth", kind: "warranty", ref: a.id });
-    f.reset(); toast("Asset added"); paint();
+    const aRef = hRef("asset", a.id);
+    if (window.PB && a.warranty) PB.deadlines.publish({ title: "Warranty ends: " + a.name, date: a.warranty, source: "hearth-warranty", kind: "warranty", ref: aRef });
+    let from = "";
+    if (f.dataset.phase && window.PLinks && window.PRec) {
+      const ph = S.get("phases", SEED_PHASES).find((x) => String(x.id) === f.dataset.phase);
+      PLinks.linkRefs(aRef, hRef("phase", f.dataset.phase), { kind: "built-in", label: a.name, basis: "structural" });
+      from = ph ? `, linked to ${ph.title.replace(/^Phase \d+ · /, "")}` : "";
+    }
+    delete f.dataset.phase; const note = $("#h-asset-from"); if (note) note.remove();
+    f.reset(); toast("Item added" + from); paint();
+    const row = [...document.querySelectorAll("[data-rec]")].find((n) => n.dataset.rec === aRef); if (row && PK.reveal) PK.reveal(row);
   });
 
   $("#export").onclick = () => { const d = S.dump(); d.data["deck.stages.v1"] = deckState(); download(`hearth_${day()}.json`, d); };
@@ -1006,6 +994,25 @@
     } catch (e) { toast(e.message); }
   };
 
+  if (window.PB) for (const a of S.list("assets")) {
+    if (!a.warranty) continue;
+    const ref = hRef("asset", a.id), list = PB.deadlines.list();
+    if (list.some((r) => r.source === "hearth" && r.ref === a.id)) PB.deadlines.unpublish("hearth", a.id);
+    if (!list.some((r) => r.source === "hearth-warranty" && r.ref === ref)) PB.deadlines.publish({ title: "Warranty ends: " + a.name, date: a.warranty, source: "hearth-warranty", kind: "warranty", ref });
+  }
+
   tabs(app, () => requestAnimationFrame(paint));
   paint();
+
+  /* Opened at a record ("#rec=hearth/asset/<id>", a phase or a material, from a link or a deadline): show it. */
+  function openRec() {
+    const m = /[#&]rec=([^&]+)/.exec(location.hash); if (!m || !window.PRec) return;
+    const want = decodeURIComponent(m[1]), q = PRec.parse(want); if (!q || q.pillar !== "hearth") return;
+    const norm = q.collection === "phase" && /^phase-/.test(q.id) ? PRec.ref("hearth", "phase", q.id.slice(6)) : want;
+    const node = [...document.querySelectorAll("[data-rec]")].find((n) => n.dataset.rec === norm);
+    if (node && PK.reveal) PK.reveal(node); else if (!node) toast("That record is not on this device");
+  }
+  // after the page has loaded, so late images cannot shift the record out of view or outlast its mark
+  if (document.readyState === "complete") setTimeout(openRec, 120); else window.addEventListener("load", () => setTimeout(openRec, 120), { once: true });
+  window.addEventListener("hashchange", openRec);
 })();

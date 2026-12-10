@@ -211,7 +211,23 @@
       const out = []; for (let i = 1; i < pts.length; i++) out.push(...G.line(Math.max(2, Math.round(n * segs[i - 1] / L)), ...pts[i - 1], ...pts[i])); return out; },
   };
 
-  window.PK = { $, $$, h, money, num, day, toast, store, download, pickFile, devicePlace, tabs, spark, field, G, reduced };
+  /* Hand-offs between pillars (docs/architecture/RECORDS.md): one pillar opens another ready to act on a record of its own (file a
+     receipt, add photos, say which policy covers an item). Nothing is saved until the person saves it there; that pillar then links
+     its new record back with PLinks. `back` is where to return afterwards. */
+  function handTo(pillar, command, payload, href) {
+    try { sessionStorage.setItem("prometheus.handoff", JSON.stringify(Object.assign({}, payload, { pillar, command }))); } catch (_) { return false; }
+    if (href) location.href = href;
+    return true;
+  }
+  function takeHand(pillar, command) {
+    try {
+      const raw = sessionStorage.getItem("prometheus.handoff"), hand = raw ? JSON.parse(raw) : null;
+      if (!hand || hand.pillar !== pillar || (command && hand.command !== command)) return null;
+      sessionStorage.removeItem("prometheus.handoff"); return hand;
+    } catch (_) { return null; }
+  }
+
+  window.PK = { $, $$, h, money, num, day, toast, store, download, pickFile, devicePlace, tabs, spark, field, G, reduced, handTo, takeHand };
 
   if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("is-embed");
   const embedded = document.documentElement.classList.contains("is-embed");
@@ -406,7 +422,20 @@
       if (k >= 0 && k !== active) show(k, false);
     }
     try { node.scrollIntoView({ block: "center" }); } catch (e) { node.scrollIntoView(); }      // a jump: a smooth scroll is cancelled by the tab that just opened
-    node.classList.add("pk-hit"); setTimeout(function () { node.classList.remove("pk-hit"); }, 2600);
+    node.classList.add("pk-hit");
+    // A pillar may repaint just after (a tab switch, a store event) and rebuild the row: for 2.6 s, each change to the page puts the
+    // mark, and the view, back on the record. A mutation observer runs right after the repaint; a timer can be starved while a
+    // pillar's stage renders on load (Hearth, 10 Dec 2026), so the timer only ends the watch.
+    var until = Date.now() + 2600, seen = node;
+    var mo = new MutationObserver(function () {
+      if (Date.now() > until) return;
+      var n = (!node.isConnected && again) ? document.querySelector(again) : node;
+      if (!node.isConnected && n) node = n;
+      if (n && !n.classList.contains("pk-hit")) n.classList.add("pk-hit");
+      if (n && n !== seen) { seen = n; try { n.scrollIntoView({ block: "center" }); } catch (e) { /* fine */ } }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); var n = node.isConnected ? node : again ? document.querySelector(again) : null; if (n) n.classList.remove("pk-hit"); }, 2600);
     return true;
   };
   function show(i, byHand) {

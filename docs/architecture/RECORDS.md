@@ -90,6 +90,29 @@ key is not owned, and when a pillar adds rows to a list its manifest does not de
 
 Browser proof: `WORKFLOW-C` in `proofs/run.py` walks all of it in Chromium on a phone-sized screen.
 
+**Renovation to documented asset (Workflow B, deck d176).** Hearth owns the renovation and what it installs.
+1. Quartermaster lists the materials still to buy for renovations not yet finished (read from Hearth's list) and queues one onto the
+   valley run linked to the material (`basis: "structural"`); Hearth's material row shows it on the run, and bought once the stop is done.
+2. A renovation hands over to Argus for its before or after photos; the photos saved there are linked to it (`kind: "shows"`). The
+   start gate counts them.
+3. Once a renovation has started, "Record what was installed" opens Hearth's item form filled in (its room, today); the new item is
+   linked to the renovation (`kind: "built-in"`, `basis: "structural"`), and each shows the other.
+4. An item hands over to Records for its documents (`kind: "documented-by"`), to Aegis to say which policy covers it (Aegis asks,
+   the person picks, `kind: "covers"`), and sets its own upkeep (what, how often) whose next date reaches Kairos and the hub with
+   the item's reference. Its warranty date does too (source `hearth-warranty`).
+5. Every hand-off carries a way back (`back`), shown once the record is saved.
+
+Before d176 Hearth wrote a placeholder document straight into Records and matched existing documents by title; it now hands over
+like every other pillar. Still open: Hearth's "capital basis" button upserts a computed materials total into Records as a document;
+a derived total belongs in a view, not in another pillar's records.
+
+Browser proof: `WORKFLOW-B` in `proofs/run.py`.
+
+**How a pillar hands over.** `PK.handTo(pillar, command, { fields, link, back }, page)` leaves the request for one page load;
+`PK.takeHand(pillar, command)` collects it there. Nothing is saved until the person saves it in the receiving pillar, which then
+links its new record with `PLinks.linkRefs(fromRef, toRef, { kind, basis, label })`. `PLinks.about(ref)` lists every live link
+touching a record with the other end resolved; it is how a pillar shows what is linked to one of its records.
+
 ## 7. Not done yet
 
 - Most collections keep no revisions; a change overwrites the row. Revision history is per collection and comes when a pillar needs it.

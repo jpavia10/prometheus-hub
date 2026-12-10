@@ -296,17 +296,39 @@
   });
 
   $("#g-q").addEventListener("input", render);
+  /* Photos asked for by another pillar (Hearth: "Add photos in Argus" on a renovation or an item): the form opens filled in, and the
+     photos saved from it are linked to that record (docs/architecture/RECORDS.md). Nothing is stored until Add is pressed. */
+  let pendingShow = null;
+  const hand = PK.takeHand ? PK.takeHand("argus", "add-photos") : null;
+  if (hand) {
+    const f = $("#g-form");
+    const set = (k, v) => { if (v == null || !f.elements[k]) return; const el = f.elements[k]; if (el.tagName === "SELECT" && ![...el.options].some((o) => (o.value || o.textContent) === v)) return; el.value = v; };
+    set("pillar", (hand.fields || {}).pillar); set("role", (hand.fields || {}).role); set("pairId", (hand.fields || {}).pairId); set("caption", (hand.fields || {}).caption);
+    const to = hand.link && window.PRec ? PRec.resolve(hand.link.to) : null;
+    if (to && to.found) {
+      pendingShow = { ...hand.link, back: hand.back || "", title: to.title, pillar: to.pillar };
+      f.prepend(h("p.stat-s", { id: "g-for" }, `Photos added here are linked to ${to.title} (${to.pillar[0].toUpperCase() + to.pillar.slice(1)}).`));
+    }
+    setTimeout(() => { if (PK.reveal) PK.reveal(f); }, 150);
+  }
+
   $("#g-form").addEventListener("submit", async (e) => {
-    e.preventDefault(); const f = e.target, files = [...f.files.files]; let n = 0;
+    e.preventDefault(); const f = e.target, files = [...f.files.files]; let n = 0; const made = [];
     for (const file of files) {
       try {
         const res = await clean(file);
-        await tx("readwrite", (s) => s.put({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), pillar: f.pillar.value, pairRole: f.role.value, pairId: f.pairId.value.trim(), caption: f.caption.value.trim() || file.name, at: new Date().toISOString(), blob: res.blob, dhash: res.dhash, grade: res.grade, width: res.width, height: res.height }));
+        const pid = Date.now() + "-" + Math.random().toString(36).slice(2, 6); made.push(pid);
+        await tx("readwrite", (s) => s.put({ id: pid, pillar: f.pillar.value, pairRole: f.role.value, pairId: f.pairId.value.trim(), caption: f.caption.value.trim() || file.name, at: new Date().toISOString(), blob: res.blob, dhash: res.dhash, grade: res.grade, width: res.width, height: res.height }));
         n++;
       } catch (err) { toast(err.message); }
     }
-    f.files.value = ""; toast(`Added ${n} photo${n === 1 ? "" : "s"} (EXIF stripped)`);
+    f.files.value = "";
     local = await allLocal(); syncIdbMirror(local); render();
+    if (pendingShow && n && window.PLinks && window.PRec) {
+      for (const pid of made) if (local.some((x) => x.id === pid)) PLinks.linkRefs(PRec.ref("argus", "photo", pid), pendingShow.to, { kind: pendingShow.kind || "shows", label: pendingShow.label || pendingShow.title, basis: "user" });
+      const note = $("#g-for"); if (note) { note.replaceChildren(`Linked to ${pendingShow.title}. `, pendingShow.back ? h("a", { href: pendingShow.back }, `Back to it in ${pendingShow.pillar[0].toUpperCase() + pendingShow.pillar.slice(1)}`) : ""); note.id = "g-filed"; }
+      toast(`Added ${n} photo${n === 1 ? "" : "s"} (EXIF stripped) and linked to ${pendingShow.title}`); pendingShow = null;
+    } else toast(`Added ${n} photo${n === 1 ? "" : "s"} (EXIF stripped)`);
   });
 
   /* Auditor's-console renderers for the Corpus Binder: numbered rails, a directory tree,

@@ -323,6 +323,28 @@
     }
     syncBox.append(garageCard);
 
+    /* Hearth: materials still to buy for renovations not yet finished, read from Hearth's own list (Hearth stays the owner; this only
+       reads). Queuing one adds a valley-run stop linked to the material, and Hearth's row shows it as on the run (Workflow B). */
+    let hm = []; try { hm = JSON.parse(localStorage.getItem("prometheus.hearth.materials") || "[]"); } catch (_) { hm = []; }
+    let hp = []; try { hp = JSON.parse(localStorage.getItem("prometheus.hearth.phases") || "[]"); } catch (_) { hp = []; }
+    const finished = new Set((Array.isArray(hp) ? hp : []).filter((x) => x && x.status === "completed").map((x) => String(x.id)));
+    const toBuy = (Array.isArray(hm) ? hm : []).filter((m) => m && m.id && !["purchased", "installed", "on-site"].includes(m.status) && !finished.has(String(m.phase)));
+    const onRun = new Set(window.PLinks && window.PRec ? toBuy.filter((m) => PLinks.about(PRec.ref("hearth", "material", m.id), "supplies-for").length).map((m) => m.id) : []);
+    const hearthMats = h("div.qm-corridor", { id: "qm-hearth-mats" },
+      h("div.qm-cor-head", null, h("b", null, "Hearth · Materials Still to Buy"), h("span.pill", null, `${toBuy.length} open · ${onRun.size} on a run`)),
+      h("p.stat-s", null, toBuy.length ? "From Hearth's renovation list. Quantities and prices are Hearth's; set them there." : "Nothing left to buy for the open renovations on this device."));
+    for (const m of toBuy.slice(0, 8)) {
+      const label = `Hearth Phase ${m.phase}: ${m.name}${m.qty ? ` (${m.qty} ${m.unit || ""})` : ""}`.trim();
+      hearthMats.append(h("div.kv", { "data-mat": m.id },
+        h("span", null, h("b", null, m.name), h("br"), h("span.stat-s", null, `Phase ${m.phase} · ${m.category || "material"} · ${m.qty != null ? `${m.qty} ${m.unit || ""}` : "quantity not set in Hearth"}`)),
+        h("button.btn.quiet.small", { type: "button", disabled: onRun.has(m.id), onclick: () => {
+          const stop = S.add("stops", { item: label, corridor: "bakersfield", store: m.category === "lumber" ? "Lumber yard / Home Depot" : "Hardware store", qty: m.qty || 1, source: "hearth", done: false });
+          if (window.PLinks && window.PRec) PLinks.linkRefs(PRec.ref("quartermaster", "stop", stop.id), PRec.ref("hearth", "material", m.id), { kind: "supplies-for", label: m.name, basis: "structural" });
+          toast("Queued for the valley run"); paint(); notify();
+        } }, onRun.has(m.id) ? "On a run" : "Queue")));
+    }
+    syncBox.append(hearthMats);
+
     // Hearth 37-row Deck Cut List intake
     const hearthCard = h("div.qm-corridor", null,
       h("div.qm-cor-head", null, h("b", null, "Hearth · Engineered Deck Bill of Materials"), h("span.pill", null, `${xs.cutlist.length} BOM rows`)),

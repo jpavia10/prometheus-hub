@@ -39,7 +39,7 @@
         "id"
       ],
       "storage": "idb",
-      "mirror": "prometheus.argus.idbSnapshot"
+      "mirror": "prometheus.argus.idbMeta"
     },
     {
       "collection": "batch",

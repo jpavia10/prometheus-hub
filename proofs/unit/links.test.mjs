@@ -572,20 +572,20 @@ test("Foundry creates athenaeum -> foundry builds-from links, renders live badge
   assert.equal(handLinks[0].kind, "builds-from");
 });
 
-test("Hearth keeps existing structure intact, 1-tap links phases/materials to Records, and shows live badges", () => {
-  const existingDoc = {
-    id: "doc-existing-p1",
-    title: "Phase 1 · 2nd-Floor Deck Refurbish — Permit",
-    category: "home",
-    due: "2020-01-01",
-    where: "Kern Building Dept",
-  };
+test("Hearth hands documents to Records instead of writing them there, and shows every linked document live (old links and new)", () => {
+  const existingDoc = { id: "doc-existing-p1", title: "Phase 1 · 2nd-Floor Deck Refurbish — Permit", category: "home", due: "2020-01-01", where: "Kern Building Dept" };
+  const receipt = { id: "doc-r2", title: "Deck boards receipt", category: "home" };
   const env = runPillarEnv(
     ["kit/kit.js", "kit/bus.js", "kit/records.js", "kit/links.js", "pillars/hearth/app.js"],
     {
       pathname: "/pillars/hearth/",
       localSeed: {
-        "prometheus.records.docs": JSON.stringify([existingDoc]),
+        "prometheus.records.docs": JSON.stringify([existingDoc, receipt]),
+        // a link made before 10 Dec 2026 (pillar and id only) and one made through the hand-off (collections named)
+        "prometheus.bus.links": JSON.stringify([
+          { id: "lnk_old", fromPillar: "hearth", fromId: "phase-1", toPillar: "records", toId: existingDoc.id, kind: "documented-by", label: "permit", at: "2026-11-20T00:00:00Z" },
+          { id: "lnk_new", fromPillar: "hearth", fromCollection: "material", fromId: "decking-2x6x12", toPillar: "records", toCollection: "doc", toId: receipt.id, kind: "documented-by", label: "receipt", basis: "user", review: "accepted", at: "2026-12-10T00:00:00Z" },
+        ]),
       },
     }
   );
@@ -596,49 +596,25 @@ test("Hearth keeps existing structure intact, 1-tap links phases/materials to Re
   assert.ok(hData.phases.length >= 5);
   assert.ok(hData.materials.length >= 10);
 
-  // 1-tap Link on material creates doc in prometheus.records.docs + hearth -> records documented-by link
-  const matBtn = env.document.querySelector('#h-mats-body [data-action="link-records"][data-item-id="decking-2x6x12"]');
-  assert.ok(matBtn, "Material Link Warranty / Permit in Records button exists");
-  matBtn.click();
+  // both links show on their rows, read live from Records (the old one's status is overdue)
+  const phaseCard = env.document.querySelector('#h-phases-list [data-rec="hearth/phase/1"]');
+  assert.ok(phaseCard, "Phase 1 card carries its record reference");
+  const phaseTrail = phaseCard.querySelector(".h-trail");
+  assert.ok(phaseTrail && phaseTrail.textContent.includes("Permit") && phaseTrail.textContent.includes("overdue"), "the phase shows its permit and its live status");
+  const matRow = env.document.querySelector('#h-mats-body [data-rec="hearth/material/decking-2x6x12"]');
+  assert.ok(matRow && matRow.querySelector(".h-trail") && matRow.querySelector(".h-trail").textContent.includes("Deck boards receipt"));
 
-  let docs = JSON.parse(env.localStorage.getItem("prometheus.records.docs"));
-  assert.equal(docs.length, 2);
-  const createdDoc = docs.find((d) => d.id !== existingDoc.id);
-  assert.ok(createdDoc.title.includes("2x6x12 Deck Boards"));
-
-  const matLinks = env.context.PLinks.forRecord("hearth", "decking-2x6x12");
-  assert.equal(matLinks.length, 1);
-  assert.equal(matLinks[0].fromPillar, "hearth");
-  assert.equal(matLinks[0].fromId, "decking-2x6x12");
-  assert.equal(matLinks[0].toPillar, "records");
-  assert.equal(matLinks[0].toId, createdDoc.id);
-  assert.equal(matLinks[0].kind, "documented-by");
-
-  const matBadge = env.document.querySelector('#h-mats-body [data-links-for="decking-2x6x12"] .link-badge');
-  assert.ok(matBadge, "Material row shows linked Records badge");
-  assert.ok(matBadge.textContent.includes("2x6x12 Deck Boards"));
-
-  // Re-clicking does not duplicate doc or link
-  env.document.querySelector('#h-mats-body [data-action="link-records"][data-item-id="decking-2x6x12"]').click();
-  docs = JSON.parse(env.localStorage.getItem("prometheus.records.docs"));
-  assert.equal(docs.length, 2);
-  assert.equal(env.context.PLinks.forRecord("hearth", "decking-2x6x12").length, 1);
-
-  // 1-tap Link on Phase 1 reuses existing matching doc in prometheus.records.docs and shows live overdue status
-  const phaseBtn = env.document.querySelector('#h-phases-list [data-action="link-records"][data-item-id="phase-1"]');
-  assert.ok(phaseBtn, "Phase Link Warranty / Permit in Records button exists");
-  phaseBtn.click();
-
-  docs = JSON.parse(env.localStorage.getItem("prometheus.records.docs"));
-  assert.equal(docs.length, 2, "Existing matching doc is reused rather than duplicated");
-  const phaseLinks = env.context.PLinks.forRecord("hearth", "phase-1");
-  assert.equal(phaseLinks.length, 1);
-  assert.equal(phaseLinks[0].toId, existingDoc.id);
-  assert.equal(phaseLinks[0].kind, "documented-by");
-
-  const phaseBadge = env.document.querySelector('#h-phases-list [data-links-for="phase-1"] .link-badge');
-  assert.ok(phaseBadge, "Phase card shows linked Records badge");
-  assert.ok(phaseBadge.textContent.includes("overdue"), "Badge displays live resolved status from Records");
+  // "File a receipt" hands over to Records with the material named, and writes nothing into Records itself
+  const fileBtn = env.document.querySelector('#h-mats-body [data-action="file-records"][data-item-id="decking-2x6x12"]');
+  assert.ok(fileBtn, "Material row offers File a receipt");
+  fileBtn.click();
+  const hand = JSON.parse(env.sessionStorage.getItem("prometheus.handoff"));
+  assert.equal(hand.pillar, "records"); assert.equal(hand.command, "add-doc");
+  assert.equal(hand.link.from, "hearth/material/decking-2x6x12"); assert.equal(hand.link.kind, "documented-by");
+  assert.ok(hand.fields.title.includes("2x6x12 Deck Boards"));
+  assert.equal(hand.back, "../hearth/#rec=hearth%2Fmaterial%2Fdecking-2x6x12");
+  assert.equal(env.context.location.href, "../records/");
+  assert.equal(JSON.parse(env.localStorage.getItem("prometheus.records.docs")).length, 2, "Hearth wrote nothing into Records");
 
   // Price / Qty action on BOM row remains functional
   env.context.prompt = () => "10";

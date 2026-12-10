@@ -222,7 +222,27 @@
     return { ...items[i] };
   }
 
-  const PLinks = { link, unlink, list, forRecord, forPillar, resolve, review, _key: LKEY };
+  /* The same, named by record references ("hearth/asset/<id>"), which is how pillars should call it now. */
+  function linkRefs(fromRef, toRef, opts) {
+    const R = (typeof globalThis !== "undefined" && globalThis.PRec) || null;
+    const a = R && R.parse(String(fromRef || "")), b = R && R.parse(String(toRef || ""));
+    if (!a || !b) throw new Error("linkRefs needs two record references (load kit/records.js first)");
+    return link(Object.assign({}, opts || {}, { fromPillar: a.pillar, fromCollection: a.collection, fromId: a.id, toPillar: b.pillar, toCollection: b.collection, toId: b.id }));
+  }
+
+  /* Every live link touching one record, with the record at the other end resolved: { link, kind, outbound, peer, basis, review }.
+     Rejected links are left out. A link that names no collection (made before 10 Dec 2026) matches on pillar and id. */
+  function about(ref, kind) {
+    const R = (typeof globalThis !== "undefined" && globalThis.PRec) || null;
+    const q = R && R.parse(String(ref || "")); if (!q) return [];
+    const ids = new Set([q.id]); const decl = R.collection(q.pillar, q.collection);
+    if (decl && decl.idPrefix) { if (q.id.startsWith(decl.idPrefix)) ids.add(q.id.slice(decl.idPrefix.length)); else ids.add(decl.idPrefix + q.id); }
+    const end = (p, c, id) => p === q.pillar && ids.has(String(id)) && (!c || c === q.collection);
+    return readLinks().filter((l) => l && l.review !== "rejected" && (!kind || l.kind === kind) && (end(l.fromPillar, l.fromCollection, l.fromId) || end(l.toPillar, l.toCollection, l.toId)))
+      .map((l) => { const res = resolve(l), out = end(l.fromPillar, l.fromCollection, l.fromId); return { link: l, kind: l.kind, outbound: out, peer: out ? res.to : res.from, basis: res.basis, review: res.review }; });
+  }
+
+  const PLinks = { link, linkRefs, about, unlink, list, forRecord, forPillar, resolve, review, _key: LKEY };
   if (typeof window !== "undefined") window.PLinks = PLinks;
   if (typeof globalThis !== "undefined") globalThis.PLinks = PLinks;
 })();

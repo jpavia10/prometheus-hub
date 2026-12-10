@@ -71,8 +71,36 @@
   }
   const stat = (k, v, tone) => h("div.g-stat" + (tone ? "." + tone : ""), null, h("span.g-k", null, k), h("b.g-v", null, v));
 
+  /* Items in other pillars this policy is linked to (docs/architecture/RECORDS.md): each opens in its own pillar. */
+  function coversLine(p) {
+    if (!window.PLinks || !window.PRec) return null;
+    const xs = PLinks.about(PRec.ref("aegis", "policy", p.id), "covers").filter((x) => x.outbound && x.peer && x.peer.found);
+    return xs.length ? h("p.stat-s.g-covers", null, "Linked items: ", ...xs.flatMap((x, i) => [i ? ", " : "", h("a", { href: `../${x.peer.pillar}/#rec=${encodeURIComponent(x.peer.ref)}` }, x.peer.title)])) : null;
+  }
+  /* Asked from another pillar (Hearth: "Covered by…" on an item): which of these policies covers it? The person picks; Aegis links. */
+  let coverAsk = null;
+  const hand = PK.takeHand ? PK.takeHand("aegis", "link-coverage") : null;
+  if (hand && hand.link && window.PRec) { const to = PRec.resolve(hand.link.to); if (to.found) coverAsk = { ...hand.link, back: hand.back || "", title: to.title, pillar: to.pillar }; }
+  function paintAsk(D) {
+    let box = $("#g-ask");
+    if (!coverAsk && !box) return;
+    if (!box) { box = h("div.g-ask", { id: "g-ask" }); $("#g-pols").before(box); }
+    if (!coverAsk) return;
+    const Pn = coverAsk.pillar[0].toUpperCase() + coverAsk.pillar.slice(1);
+    put(box, h("p", null, h("b", null, `Which policy covers ${coverAsk.title}?`), ` (${Pn})`),
+      D.policies.length ? h("div.row-actions", null, ...D.policies.map((pol) => h("button.btn.quiet.small", { type: "button", "data-cover": pol.id, onclick: () => {
+        PLinks.linkRefs(PRec.ref("aegis", "policy", pol.id), coverAsk.to, { kind: "covers", label: coverAsk.title, basis: "user" });
+        const done = coverAsk; coverAsk = null;
+        put(box, h("p.stat-s", null, `Linked: ${kindName(pol)} covers ${done.title}. `, done.back ? h("a", { href: done.back }, `Back to it in ${Pn}`) : ""));
+        toast("Linked to " + kindName(pol)); paint();
+      } }, kindName(pol))), h("button.btn.quiet.small", { type: "button", onclick: () => { const done = coverAsk; coverAsk = null; put(box, h("p.stat-s", null, "Nothing linked. ", done.back ? h("a", { href: done.back }, `Back to it in ${Pn}`) : "")); } }, "None of these"))
+        : h("p.stat-s", null, "No policies on this device yet: add the policy below from its declarations page, then pick it here."));
+    setTimeout(() => { if (PK.reveal) PK.reveal(box); }, 150);
+  }
+
   function paint() {
     const D = window.AEGIS.data(), R = D.R;
+    paintAsk(D);
     /* the cover at a glance, with the checks against the other pillars */
     const checks = [];
     const ct = R.contents;
@@ -96,6 +124,7 @@
     put($("#g-pols"), ...R.list.slice().sort((a, b) => ((a.r && a.r.date) || "9").localeCompare((b.r && b.r.date) || "9")).map(({ p, c, r }) => h("article.g-pol", null,
       h("div.g-pol-head", null, h("b", null, kindName(p)), h("span.g-pill", null, c.month != null ? usd(c.month, 2) + "/mo" : "—")),
       p.covers ? h("p.stat-s", null, p.covers) : null,
+      coversLine(p),
       h("p.stat-s", null, [`${usd(p.premium, 2)} ${BILLED[p.every] || ""}`, p.deductible != null ? `deductible ${usd(p.deductible)}` : "", p.autopay ? "autopay" : ""].filter(Boolean).join(" · ")),
       [p.dwelling, p.contents, p.liability].some((x) => x != null) ? h("p.stat-s", null, [p.dwelling != null ? `dwelling ${usd(p.dwelling)}` : "", p.contents != null ? `personal property ${usd(p.contents)}` : "", p.liability != null ? `liability ${usd(p.liability)}` : ""].filter(Boolean).join(" · ")) : null,
       r ? h("p.stat-s" + (r.days <= 30 ? ".g-warnt" : ""), null, `Renews ${nice(r.date)} · in ${r.days} days · ${r.term}-month term`) : h("p.stat-s", null, "Add the renewal date"),

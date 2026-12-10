@@ -1139,6 +1139,103 @@ with sync_playwright() as p:
           f"opened at the row {wr['deep']}; quartermaster {wr['qm']['link'] and wr['qm']['link']['basis']} {wr['qm']['button']}; logged next {wr['logged']['next']} done {wr['logged']['done']}; "
           f"receipt link {wr['receipt']['link']}; garage shows {bool(wr['garage_receipt'])}; factory schedule reloaded {wr['reloaded']}; errors {wr['errors'] or 'none'}")
 
+    # WORKFLOW-B (2026-12-10; evolution commission Phase 2, docs/architecture/RECORDS.md section 6): a renovation from decision to
+    # documented asset. Quartermaster queues a Hearth material linked to it; after photos go to Argus linked to the finished project;
+    # what it installed becomes a Hearth item linked to it; the item's document is filed in Records, its cover picked in Aegis, its
+    # upkeep reaches the deadline bus, and the hub opens the item itself. Every hand-off returns by its back link.
+    import zlib as _zlib, struct as _struct
+    def png(w=24, h=16):
+        raw = b"".join(b"\x00" + bytes([(x * 9) % 256, (y * 13) % 256, 120] * 1) * 1 for y in range(h) for x in range(1)) if False else b"".join(b"\x00" + b"".join(bytes([(x * 9) % 256, (y * 13) % 256, 120]) for x in range(w)) for y in range(h))
+        ch = lambda t, d: _struct.pack(">I", len(d)) + t + d + _struct.pack(">I", _zlib.crc32(t + d) & 0xffffffff)
+        return b"\x89PNG\r\n\x1a\n" + ch(b"IHDR", _struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + ch(b"IDAT", _zlib.compress(raw)) + ch(b"IEND", b"")
+    wb = {}
+    cw8 = b.new_context(viewport={"width": 390, "height": 844}); pw8 = cw8.new_page(); errs8 = []; answers = []
+    pw8.on("pageerror", lambda e: errs8.append(str(e)[:160]))
+    pw8.on("dialog", lambda d: d.accept(answers.pop(0) if answers else ""))
+    pw8.goto(URL + "pillars/hearth/", wait_until="load"); pw8.wait_for_timeout(900)
+    # the garage-front renovation is finished; a home policy is on file in Aegis
+    pw8.evaluate("""() => { const ph = JSON.parse(localStorage.getItem('prometheus.hearth.phases')); ph.find((x) => x.id === 2).status = 'completed'; localStorage.setItem('prometheus.hearth.phases', JSON.stringify(ph));
+        localStorage.setItem('prometheus.aegis.policies', JSON.stringify([{ id: 'pol1', kind: 'home', carrier: 'Test Mutual', premium: 100, every: 'year', renews: '2027-05-01' }])); localStorage.removeItem('prometheus.bus.links'); }""")
+    pw8.goto("about:blank"); pw8.goto(URL + "pillars/hearth/", wait_until="load"); pw8.wait_for_timeout(900)
+    P2 = "hearth/phase/2"
+
+    # 1. materials: Quartermaster queues one for the deck (phase 1, in progress), and Hearth's row shows it
+    pw8.goto(URL + "pillars/quartermaster/", wait_until="load"); pw8.wait_for_timeout(900)
+    mat = pw8.evaluate("() => { const r = document.querySelector('#qm-hearth-mats [data-mat]'); if (!r) return null; const id = r.dataset.mat; r.querySelector('button').click(); return id; }")
+    pw8.wait_for_timeout(300)
+    wb["qm"] = pw8.evaluate("""(id) => { const l = JSON.parse(localStorage.getItem('prometheus.bus.links') || '[]').find((x) => x.kind === 'supplies-for' && x.toId === id);
+        const st = JSON.parse(localStorage.getItem('prometheus.quartermaster.stops') || '[]').find((x) => x.source === 'hearth');
+        const btn = document.querySelector('#qm-hearth-mats [data-mat="' + id + '"] button'); return { mat: id, link: l && (l.fromCollection + '->' + l.toCollection + ' ' + l.basis), stop: st && st.item, button: btn && btn.textContent }; }""", mat)
+
+    # 2. after photos: Argus opens filled in, the photo is linked to the renovation, and the way back works
+    pw8.goto(URL + "pillars/hearth/", wait_until="load"); pw8.wait_for_timeout(800)
+    wb["mat_trail"] = pw8.evaluate("(id) => { const r = [...document.querySelectorAll('[data-rec]')].find((n) => n.dataset.rec === 'hearth/material/' + id); const t = r && r.querySelector('.h-trail'); return t ? t.textContent : null; }", mat)
+    pw8.evaluate("(ref) => [...document.querySelectorAll('[data-rec]')].find((n) => n.dataset.rec === ref).querySelector('[data-action=\"add-photos\"]').click()", P2)
+    pw8.wait_for_url("**/pillars/argus/**"); pw8.wait_for_timeout(900)
+    wb["argus_form"] = pw8.evaluate("() => { const f = document.getElementById('g-form'); return { pillar: f.pillar.value, role: f.role.value, pairId: f.pairId.value, note: (document.getElementById('g-for') || {}).textContent || null }; }")
+    pw8.set_input_files("#g-form input[name=files]", files=[{"name": "after.png", "mimeType": "image/png", "buffer": png()}])
+    pw8.evaluate("document.getElementById('g-form').requestSubmit()")
+    pw8.wait_for_selector("#g-filed a", timeout=8000)
+    wb["argus_link"] = pw8.evaluate("() => { const l = JSON.parse(localStorage.getItem('prometheus.bus.links') || '[]').find((x) => x.kind === 'shows'); return l ? l.fromPillar + '/' + l.fromCollection + ' -> ' + l.toPillar + '/' + l.toCollection + '/' + l.toId : null; }")
+    pw8.click("#g-filed a"); pw8.wait_for_url("**/pillars/hearth/**"); pw8.wait_for_timeout(900)
+    wb["phase_photos"] = pw8.evaluate("(ref) => { const c = [...document.querySelectorAll('[data-rec]')].find((n) => n.dataset.rec === ref); const t = c && c.querySelector('.h-trail'); return t ? t.textContent : null; }", P2)
+
+    # 3. what the renovation installed becomes an item linked to it
+    pw8.evaluate("(ref) => [...document.querySelectorAll('[data-rec]')].find((n) => n.dataset.rec === ref).querySelector('[data-action=\"installed\"]').click()", P2)
+    pw8.wait_for_timeout(400)
+    wb["asset_form"] = pw8.evaluate("() => { const f = document.getElementById('h-asset'); return { room: f.room.value, kind: f.kind.value, note: (document.getElementById('h-asset-from') || {}).textContent || null }; }")
+    pw8.evaluate("""() => { const f = document.getElementById('h-asset'); f.name.value = 'Garage front trim (primed and painted 1x4)'; const d = new Date(); d.setFullYear(d.getFullYear() + 2); f.warranty.value = d.toISOString().slice(0, 10); f.requestSubmit(); }""")
+    pw8.wait_for_timeout(700)
+    asset = pw8.evaluate("() => { const a = JSON.parse(localStorage.getItem('prometheus.hearth.assets')).find((x) => /Garage front trim/.test(x.name)); return a && a.id; }")
+    AREF = "hearth/asset/" + asset
+    wb["installed"] = pw8.evaluate("""(a) => { const l = JSON.parse(localStorage.getItem('prometheus.bus.links')).find((x) => x.kind === 'built-in'); const rows = [...document.querySelectorAll('[data-rec]')];
+        const ar = rows.find((n) => n.dataset.rec === a.aref), pc = rows.find((n) => n.dataset.rec === a.p2);
+        return { link: l && (l.fromCollection + '/' + l.fromId + ' -> ' + l.toCollection + '/' + l.toId + ' ' + l.basis), assetTrail: ar && (ar.querySelector('.h-trail') || {}).textContent, phaseTrail: pc && (pc.querySelector('.h-trail') || {}).textContent,
+                 warranty: JSON.parse(localStorage.getItem('prometheus.bus.deadlines') || '[]').some((d) => d.source === 'hearth-warranty' && d.ref === a.aref) }; }""", {"aref": AREF, "p2": P2})
+
+    # 4. its document: Records opens filled in, Register links it, the way back works
+    pw8.evaluate("(ref) => [...document.querySelectorAll('[data-rec]')].find((n) => n.dataset.rec === ref).querySelector('[data-action=\"file-records\"]').click()", AREF)
+    pw8.wait_for_url("**/pillars/records/**"); pw8.wait_for_timeout(900)
+    wb["records_form"] = pw8.evaluate("() => ({ title: document.getElementById('r-form').title.value, note: (document.getElementById('r-for') || {}).textContent || null })")
+    pw8.evaluate("document.getElementById('r-form').requestSubmit()"); pw8.wait_for_selector("#r-filed a", timeout=6000)
+    pw8.click("#r-filed a"); pw8.wait_for_url("**/pillars/hearth/**"); pw8.wait_for_timeout(900)
+
+    # 5. its cover: Aegis asks which policy, links it, the way back works
+    pw8.evaluate("(ref) => [...document.querySelectorAll('[data-rec]')].find((n) => n.dataset.rec === ref).querySelector('[data-action=\"cover\"]').click()", AREF)
+    pw8.wait_for_url("**/pillars/aegis/**"); pw8.wait_for_timeout(900)
+    wb["aegis_ask"] = pw8.evaluate("() => { const b = document.getElementById('g-ask'); return b ? b.textContent.slice(0, 120) : null; }")
+    pw8.evaluate("document.querySelector('#g-ask [data-cover=\"pol1\"]').click()"); pw8.wait_for_timeout(400)
+    wb["aegis_policy"] = pw8.evaluate("() => { const c = document.querySelector('.g-covers'); return c ? c.textContent : null; }")
+    pw8.click("#g-ask a"); pw8.wait_for_url("**/pillars/hearth/**"); pw8.wait_for_timeout(900)
+
+    # 6. its upkeep, as the owner sets it: the reminder reaches the deadline bus with the item's reference
+    answers[:] = ["Repaint trim", "24"]
+    pw8.evaluate("(ref) => [...document.querySelectorAll('[data-rec]')].find((n) => n.dataset.rec === ref).querySelector('[data-action=\"upkeep\"]').click()", AREF)
+    pw8.wait_for_timeout(600)
+    wb["asset_final"] = pw8.evaluate("""(ref) => { const r = [...document.querySelectorAll('[data-rec]')].find((n) => n.dataset.rec === ref); const d = JSON.parse(localStorage.getItem('prometheus.bus.deadlines') || '[]').find((x) => x.source === 'hearth' && x.ref === ref);
+        return { trail: r && (r.querySelector('.h-trail') || {}).textContent, upkeep: r && (r.querySelector('.h-upkeep') || {}).textContent, deadline: d ? d.title + ' ' + d.date + ' ' + d.kind : null }; }""", AREF)
+    wb["hub_go"] = pw8.evaluate("""async () => { const f = await import(new URL('../../deck/core/feeds.js', location.href).href); const a = new Date(), z = new Date(); a.setDate(a.getDate() - 400); z.setDate(z.getDate() + 800);
+        const r = f.rows(a.toISOString().slice(0, 10), z.toISOString().slice(0, 10)).find((x) => /Repaint trim/.test(x.title)); return r ? r.go : null; }""")
+    pw8.goto("about:blank"); pw8.goto(URL + "pillars/hearth/#rec=" + AREF.replace("/", "%2F"), wait_until="load")
+    try: pw8.wait_for_function("(ref) => [...document.querySelectorAll('[data-rec]')].some((x) => x.dataset.rec === ref && x.classList.contains('pk-hit'))", arg=AREF, timeout=2400)
+    except Exception: pass
+    wb["deep"] = pw8.evaluate("(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return null; const r = n.getBoundingClientRect(); return { hit: n.classList.contains('pk-hit'), visible: r.top >= 0 && r.bottom <= innerHeight && r.height > 0 }; }", AREF)
+    wb["errors"] = errs8[:3]
+    cw8.close()
+    bok = (wb["qm"]["link"] == "stop->material structural" and wb["qm"]["button"] == "On a run" and wb["mat_trail"] and "valley run" in wb["mat_trail"]
+          and wb["argus_form"]["pillar"] == "Hearth" and wb["argus_form"]["role"] == "after" and wb["argus_form"]["pairId"] == "phase-2" and wb["argus_form"]["note"]
+          and wb["argus_link"] == "argus/photo -> hearth/phase/2" and wb["phase_photos"] and "1 photo in Argus" in wb["phase_photos"]
+          and wb["asset_form"]["room"] == "garage" and wb["asset_form"]["kind"] == "fixture" and wb["asset_form"]["note"]
+          and wb["installed"]["link"] and wb["installed"]["link"].endswith("phase/2 structural") and "From" in (wb["installed"]["assetTrail"] or "") and "Installed" in (wb["installed"]["phaseTrail"] or "") and wb["installed"]["warranty"]
+          and "Garage front trim" in wb["records_form"]["title"] and wb["records_form"]["note"]
+          and wb["aegis_ask"] and "Garage front trim" in wb["aegis_ask"] and wb["aegis_policy"] and "Garage front trim" in wb["aegis_policy"]
+          and "Document" in (wb["asset_final"]["trail"] or "") and "Covered by" in (wb["asset_final"]["trail"] or "") and "every 24 mo" in (wb["asset_final"]["upkeep"] or "")
+          and wb["asset_final"]["deadline"] and "maintenance" in wb["asset_final"]["deadline"]
+          and wb["hub_go"] and "pillars/hearth/#rec=hearth%2Fasset%2F" in wb["hub_go"] and wb["deep"] and wb["deep"]["hit"] and wb["deep"]["visible"] and not wb["errors"])
+    proof("WORKFLOW-B", "Renovation to documented asset: materials on the valley run, after photos in Argus, the installed item linked to its project, its document in Records, its cover in Aegis, its upkeep in Kairos and the hub, each hand-off back again",
+          bok, f"quartermaster {wb['qm']['link']} {wb['qm']['button']}; argus {wb['argus_link']}; phase shows {wb['phase_photos']}; installed {wb['installed']['link']}; records note {bool(wb['records_form']['note'])}; "
+          f"aegis {wb['aegis_policy']}; item {wb['asset_final']['trail']}; upkeep {wb['asset_final']['deadline']}; hub {wb['hub_go']}; opened {wb['deep']}; errors {wb['errors'] or 'none'}")
+
     skipped = [e for e in errs if "ViewTransition opt-in disabled" in e]; errs = [e for e in errs if e not in skipped]   # the browser dropping its own page-to-page morph is reported, not failed: no script of ours is involved and the page still lands
     proof("DECK-2", "No script errors during the run", not errs, ("; ".join(errs[:4]) or "none") + (f"; the browser skipped the page-to-page morph {len(skipped)} time(s) (open item: cause not found)" if skipped else ""))
     b.close()
