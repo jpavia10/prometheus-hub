@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
 - APO-GRK-03 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
 
 
 - APO-GEM-17 · Apollo Temple: fridge and freezer times for 30 common foods (USDA FoodKeeper) · due 2026-12-14
@@ -30,10 +30,10 @@ Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
-- APO-MUS-04 · Apollo Temple: Audit 'The five richest common foods for each nutrient' against today's pages · due 2026-12-14
+- APO-MUS-04 · Apollo Temple: Audit 'The five richest common foods for each nutrient' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: apollo_muse_r6-foods-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - APO-MUS-05 · Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17) · due 2026-12-18 · waits for its input file
     make: apollo_muse_foodkeeper-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

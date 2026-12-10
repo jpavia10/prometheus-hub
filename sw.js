@@ -3,7 +3,7 @@
    Pictures, fonts, sounds and models (2026-11-25, c9, the phone pass): from their own cache at once, refreshed behind for next time.
    That cache outlives builds (its name does not start "prometheus-hub-"), so a new build no longer re-downloads every painting, and on a
    phone a page no longer waits on the network for its font and its painting (the late font was reflowing the text). */
-var CACHE = "prometheus-hub-deck-d171";
+var CACHE = "prometheus-hub-deck-d172";
 var MEDIA = "prometheus-media-v1", MEDIA_RE = /\.(webp|png|jpe?g|gif|svg|woff2?|webm|m4a|mp3|glb)$/i;
 var PILLAR_IDS = [
   "kairos", "hearth", "garage", "apollo", "selling", "records", "icarus", "hermes",
@@ -28,7 +28,7 @@ var SHELL = [
   if (id !== "athenaeum") acc.push("./pillars/" + id + "/app.js", "./pillars/" + id + "/stage.js");
   return acc;
 }, [])).concat([
-  "./pillars/aegis/research-r9.js", "./pillars/aether/research-r9.js", "./pillars/atlas/research-r9.js", "./pillars/garage/research-r9.js", "./pillars/hearth/research-r9.js", "./pillars/icarus/research-r9.js", "./pillars/odyssey/research-r9.js", "./pillars/piano/research-r9.js", "./pillars/polis/research-r9.js", "./pillars/selling/research-r9.js", "./pillars/kin/research-r9.js",
+  "./pillars/hearth/research-r10.js", "./pillars/records/research-r10.js", "./pillars/selling/research-r10.js", "./pillars/garage/research-r10.js", "./pillars/bastion/research-r10.js", "./pillars/kairos/research-r10.js", "./pillars/aegis/research-r9.js", "./pillars/aether/research-r9.js", "./pillars/atlas/research-r9.js", "./pillars/garage/research-r9.js", "./pillars/hearth/research-r9.js", "./pillars/icarus/research-r9.js", "./pillars/odyssey/research-r9.js", "./pillars/piano/research-r9.js", "./pillars/polis/research-r9.js", "./pillars/selling/research-r9.js", "./pillars/kin/research-r9.js",
   "./pillars/kin/lineage/album-blog.js", "./pillars/atlas/pay.js", "./pillars/aegis/cover.js", "./pillars/quartermaster/calc.js", "./pillars/garage/lights-ref.js", "./pillars/hearth/deck-ref.js", "./pillars/bastion/evac-ref.js", "./pillars/bastion/routes.js", "./pillars/privacy/s24-ref.js", "./pillars/athenaeum/vault.js", "./pillars/athenaeum/ideas-seed.js", "./pillars/athenaeum/history-seed.js",
   "./pillars/odyssey/odyssey-data.js", "./pillars/odyssey/basemap.js", "./pillars/odyssey/photos.js", "./pillars/odyssey/us-photo-places.js", "./pillars/odyssey/odyssey-extra.js", "./pillars/odyssey/globe.js", "./pillars/polis/kern-rules.js", "./pillars/continuity/legacy-policies.js", "./pillars/hearth/permits.js", "./pillars/hearth/house3d.js", "./pillars/hearth/js/three-global.js", "./pillars/hearth/js/config.js", "./pillars/hearth/js/materials.js", "./pillars/hearth/js/geometry-exterior.js", "./pillars/hearth/js/geometry-interior.js", "./pillars/hearth/js/overlays.js", "./pillars/hearth/js/camera.js", "./pillars/hearth/js/viewer3d.js", "./pillars/hearth/data/house-config.json", "./pillars/argus/corpus-data.js", "./pillars/observatory/subjects-seed.js",
   "./pillars/athenaeum/js/app.js", "./pillars/athenaeum/js/sky.js", "./pillars/athenaeum/js/model.js", "./pillars/athenaeum/js/library.js", "./pillars/athenaeum/data/ideas-curated.js", "./pillars/athenaeum/data/ideas-realworld.js", "./pillars/athenaeum/data/cause-event-consequence.json",

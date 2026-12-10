@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
 - GAR-GRK-05 · Garage: NHTSA recalls, TSBs and investigations opened since 1 Nov 2026 for the 2025 Sorento Hybrid and the MT-07 · due 2026-12-18
@@ -18,26 +18,22 @@ Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-07 07:04 UTC · 5 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
 
 
 - GAR-GEM-20 · Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual · due 2026-12-13
     make: garage_gemini_mt07-winter_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 MT-07 rows from Yamaha's manual.
 - GAR-GEM-21 · Garage: the Sorento Hybrid's 12-volt battery and hybrid battery warranty and care, from Kia · due 2026-12-13
     make: garage_gemini_sorento-batteries_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows from Kia.
-- GAR-GEM-22 · Garage: California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions · due 2026-12-14
-    make: garage_gemini_car-seats_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
-- GAR-GEM-23 · Garage: California motorcycle rules for the MT-07: helmets, lane splitting, the M1 licence and passengers · due 2026-12-14
-    make: garage_gemini_moto-rules_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
-- GAR-GEM-24 · Garage: the Sorento Hybrid's own procedures: 12-volt jump, ready mode, towing it, and the hybrid warning signs · due 2026-12-14
-    make: garage_gemini_hybrid-howto_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
+- GAR-GEM-25 · Garage: tires and chains for the 2025 Sorento Hybrid: sizes, pressures, rotation, TPMS and chain class (Kia manual, Caltrans chain control) · due 2026-12-17
+    make: garage_gemini_tires-chains_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
 
 ## Muse
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
-- GAR-MUS-06 · Garage: Audit 'Cold weather and winter: the Sorento Hybrid' against today's pages · due 2026-12-14
+- GAR-MUS-06 · Garage: Audit 'Cold weather and winter: the Sorento Hybrid' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: garage_muse_r9-winter-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - GAR-MUS-07 · Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22) · due 2026-12-18 · waits for its input file
     make: garage_muse_car-seats-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

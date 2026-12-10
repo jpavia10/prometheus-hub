@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
 - HER-GRK-04 · Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
 
 
 - HER-GEM-16 · Hermes Post: reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection · due 2026-12-14
@@ -30,10 +30,10 @@ Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
-- HER-MUS-03 · Hermes Post: Audit 'Where to report each kind of lure' against today's pages · due 2026-12-14
+- HER-MUS-03 · Hermes Post: Audit 'Where to report each kind of lure' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: hermes_muse_r6-report-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16) · due 2026-12-18 · waits for its input file
     make: hermes_muse_carrier-spam-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

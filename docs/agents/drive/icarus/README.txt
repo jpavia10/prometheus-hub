@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
 - ICA-GRK-04 · Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-07 07:04 UTC · 4 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 4 open in this pillar.
 
 
 - ICA-GEM-17 · Icarus: the latest Treasury bill auction rates · due 2026-12-13
@@ -32,10 +32,10 @@ Updated 2026-12-07 07:04 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
-- ICA-MUS-03 · Icarus Stake: Audit '2027 release dates from the BLS' against today's pages · due 2026-12-14
+- ICA-MUS-03 · Icarus Stake: Audit '2027 release dates from the BLS' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: icarus_muse_r7-bls-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18) · due 2026-12-18 · waits for its input file
     make: icarus_muse_expirations-2027-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

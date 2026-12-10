@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
 - ATL-GRK-01 · Atlas: What changed in 'California pay rules (Labor Code)' against today's pages · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-07 07:04 UTC · 5 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 5 open in this pillar.
 
 
 - ATL-GEM-06 · Atlas: California's 2027 minimum wage, exempt salary floor and sick-leave rules · due 2026-12-13
@@ -34,12 +34,12 @@ Updated 2026-12-07 07:04 UTC · 5 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
 
 
-- ATL-MUS-02 · Atlas: Audit 'Payroll numbers for 2026 and 2027' against today's pages · due 2026-12-14
+- ATL-MUS-02 · Atlas: Audit 'Payroll numbers for 2026 and 2027' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: atlas_muse_r9-payroll-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- ATL-MUS-01 · Atlas: second reader on Gemini's California pay rules · due 2026-12-12 · waits for its input file
+- ATL-MUS-01 · Atlas: second reader on Gemini's California pay rules · due 2026-12-12 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: atlas_muse_ca-pay-rules-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 12 rows read against their pages.
 - ATL-MUS-03 · Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07) · due 2026-12-18 · waits for its input file
     make: atlas_muse_pfl-sdi-2027-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

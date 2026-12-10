@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
 - ATH-GRK-03 · Athenaeum: check 20 chronicle entries' dates against their sources today · due 2026-12-18
@@ -18,13 +18,9 @@ Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-07 07:04 UTC · 5 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
 
 
-- ATH-GEM-19 · History: the Mountain communities (Frazier Park, Lebec, Lake of the Woods, Pine Mountain Club, Fort Tejon), 1850-2025 · due 2026-12-13
-    make: athenaeum_gemini_history-mountain_{YYYYMMDD-HHMM}.json · how many: 25 · done when: 25 entries in the schema exactly.
-- ATH-GEM-20 · History: the Philippines under Spain, 1521-1898 · due 2026-12-13
-    make: athenaeum_gemini_history-spanish-philippines_{YYYYMMDD-HHMM}.json · how many: 20 · done when: 20 entries in the schema exactly.
 - ATH-GEM-21 · Athenaeum: History: California from the Mexican era to the railroad, 1821-1876 (25 entries) · due 2026-12-14
     make: athenaeum_gemini_history-goldrush_{YYYYMMDD-HHMM}.json · how many: 25 · done when: 25 rows, each from the page that publishes it.
 - ATH-GEM-22 · Athenaeum: History: Mexico, 1810-2000 (25 entries) · due 2026-12-14
@@ -34,10 +30,10 @@ Updated 2026-12-07 07:04 UTC · 5 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
 
 
-- ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15) · due 2026-12-10 · waits for its input file
+- ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15) · due 2026-12-10 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: athenaeum_muse_history-second-read_{YYYYMMDD-HHMM}.json · how many: 0 · done when: Every batch read.
 - ATH-MUS-03 · Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21) · due 2026-12-18 · waits for its input file
     make: athenaeum_muse_history-goldrush-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

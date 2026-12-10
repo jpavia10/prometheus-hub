@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
 - CON-GRK-05 · Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-07 07:04 UTC · 4 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 4 open in this pillar.
 
 
 - CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages · due 2026-12-13
@@ -32,10 +32,10 @@ Updated 2026-12-07 07:04 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
-- CON-MUS-04 · Continuity: Audit 'Beneficiary designations, account by account' against today's pages · due 2026-12-14
+- CON-MUS-04 · Continuity: Audit 'Beneficiary designations, account by account' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: continuity_muse_r7-benef-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14) · due 2026-12-18 · waits for its input file
     make: continuity_muse_rufadaa-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

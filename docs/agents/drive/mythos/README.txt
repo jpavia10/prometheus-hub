@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
 - MYT-GRK-03 · Mythos: What changed in 'Registering your work' against today's pages · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
 
 
 - MYT-GEM-07 · Mythos: 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions · due 2026-12-14
@@ -30,10 +30,10 @@ Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
-- MYT-MUS-01 · Mythos: Audit 'The public-domain texts behind the canon' against today's pages · due 2026-12-14
+- MYT-MUS-01 · Mythos: Audit 'The public-domain texts behind the canon' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: mythos_muse_r4-texts-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07) · due 2026-12-18 · waits for its input file
     make: mythos_muse_craft-texts-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
 - REC-GRK-04 · Records: What changed in 'California DMV renewal rules' against today's pages · due 2026-12-18
@@ -18,22 +18,22 @@ Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
 
 
-- REC-GEM-13 · Records: California REAL ID in 2027: the documents DMV accepts · due 2026-12-14
-    make: records_gemini_real-id_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from the page that publishes it.
-- REC-GEM-14 · Records: Social Security: replacement card, the my Social Security account and the earnings record · due 2026-12-14
-    make: records_gemini_ssa_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
-- REC-GEM-15 · Records: Kern County Recorder: copies of deeds and recorded documents, fees for 2026 · due 2026-12-14
-    make: records_gemini_kern-recorder_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
+- REC-GEM-16 · Records: renewing a US passport in 2027: by mail (DS-82), online, fees and processing times (travel.state.gov) · due 2026-12-17
+    make: records_gemini_passport_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
+- REC-GEM-17 · Records: smog check and registration for the 2025 Sorento Hybrid and the 2021 MT-07 (DMV and BAR) · due 2026-12-17
+    make: records_gemini_smog-registration_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
+- REC-GEM-18 · Records: Kern County property tax for a homeowner: the homeowners' exemption (BOE-266), supplemental bills, installments and the Prop 19 transfer rules · due 2026-12-17
+    make: records_gemini_property-tax_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
 
 ## Muse
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
-- REC-MUS-04 · Records: Audit 'Passport renewal rules' against today's pages · due 2026-12-14
+- REC-MUS-04 · Records: Audit 'Passport renewal rules' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: records_muse_r7-passport-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - REC-MUS-05 · Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13) · due 2026-12-18 · waits for its input file
     make: records_muse_real-id-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

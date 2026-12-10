@@ -986,3 +986,12 @@ KAIROS_FIXED.push(
  "as_of": "2026-11-20"
 }
 );
+
+/* KAI-GEM-20 (Claude, 2026-12-10): Gemini's kairos_gemini_etusd-board_20261208-0200.json. Its school calendar rows agree with the El Tejon
+   rows above; it adds the board meeting moved from 9 to 16 Dec 2026 (the 2027 board dates were not published as of 8 Dec). */
+KAIROS_FIXED.push({
+ "date": "2026-12-16",
+ "name": "El Tejon USD board of trustees, 6:30 pm (moved from Dec 9), Frazier Park School Room 1",
+ "kind": "school",
+ "url": "https://ecs-cluster-bucket-wsos-prod-c3.s3.us-west-2.amazonaws.com/uploads/sites/55/Board-Meeting-Schedule.pdf"
+});

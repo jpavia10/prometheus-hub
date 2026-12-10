@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
 - GAM-GRK-03 · Ludus Arcade: What changed in 'GTA VI updates since launch' against today's pages · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-07 07:04 UTC · 4 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 4 open in this pillar.
 
 
 - GAM-GEM-10 · Ludus Arcade: PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) · due 2026-12-14
@@ -32,10 +32,10 @@ Updated 2026-12-07 07:04 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
-- GAM-MUS-02 · Ludus Arcade: Audit 'Anno 117: the DLC and the season pass' against today's pages · due 2026-12-14
+- GAM-MUS-02 · Ludus Arcade: Audit 'Anno 117: the DLC and the season pass' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: games_muse_r6-anno-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10) · due 2026-12-18 · waits for its input file
     make: games_muse_q1-2027-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

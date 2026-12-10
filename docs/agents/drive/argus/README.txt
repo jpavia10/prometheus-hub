@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
 - ARG-GRK-04 · Argus Album: What changed in 'Which phone browsers can open a HEIC photo' against today's pages · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
 
 
 - ARG-GEM-15 · Argus Album: AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) · due 2026-12-14
@@ -30,10 +30,10 @@ Updated 2026-12-07 07:04 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
-- ARG-MUS-05 · Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages · due 2026-12-14
+- ARG-MUS-05 · Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: argus_muse_r7-takeout-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15) · due 2026-12-18 · waits for its input file
     make: argus_muse_avif-jxl-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

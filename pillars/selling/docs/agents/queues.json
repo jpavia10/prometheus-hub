@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "pillar": "selling",
  "agents": [
   {
@@ -802,7 +802,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "SEL-GEM-12",
      "title": "Agora: PCGS and NGC coin grading fees and service tiers for 2027",
@@ -871,10 +871,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Used (Claude, 10 Dec 2026): Agora panel \"Grading fees: PCGS and NGC\" (d172). Both sites refuse automated readers (NGC behind Cloudflare); Muse's second read settles the quotes.",
+     "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "SEL-GEM-13",
      "title": "Agora: mailing coins and bullion: USPS rules for Registered Mail, insurance limits and declared value",
@@ -942,10 +944,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Used (Claude, 10 Dec 2026): Agora panel \"Mailing coins: Registered and insured mail\" (d172). All 15 quotes found on pe.usps.com and faq.usps.com.",
+     "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "SEL-GEM-14",
      "title": "Agora: how the big online bullion dealers price their buybacks (APMEX, JM Bullion, SD Bullion)",
@@ -1002,6 +1006,79 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "15 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Used (Claude, 10 Dec 2026): Agora panel \"Selling bullion back\" (d172), marked reference only (Titan is on HOLD).",
+     "closed": "2026-12-10"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-10",
+     "id": "SEL-GEM-15",
+     "title": "Agora: when an occasional seller in California needs a seller's permit, and what marketplaces collect for you (CDTFA)",
+     "due": "2026-12-17",
+     "why": "Agora prices sales after fees; it should also say when sales tax is the seller's job and when eBay or Mercari collects it.",
+     "unlocks": "Agora shows it as a sourced panel once Claude and a second reader have checked it.",
+     "inputs": [
+      "https://www.cdtfa.ca.gov/"
+     ],
+     "steps": [
+      "From cdtfa.ca.gov: who needs a seller's permit, the occasional-sale rule, the marketplace facilitator rule (who collects and remits on eBay, Etsy, Mercari), what a private seller of used goods owes, and coins and bullion (the California exemption and its threshold)."
+     ],
+     "deliver": {
+      "file": "selling_gemini_sales-tax_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows, each from the page that publishes it.",
      "checks": [
       "Claude opens three rows' pages and finds each quote.",
       "Muse second-reads the file before anything is built on it."

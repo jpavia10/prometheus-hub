@@ -1,7 +1,7 @@
 {
  "schema": "prometheus.history/1",
  "about": "The one world-history dataset in Prometheus (owner, 2026-11-24: Athenaeum's world history, refined and expanded, used by every pillar; denser for recent centuries). Every entry: a date and its precision, a title and one-paragraph text, the regions and themes it touches, a place, its sources with the page's own words, who found it and whether it is checked. Edit this file, then run tools/history/build.py: it checks every entry and writes world-history.js (any page) and cause-event-consequence.json (Athenaeum's chronicle).",
- "asOf": "2026-12-06",
+ "asOf": "2026-12-10",
  "chronicle_pack": {
   "pack": "ATHENAEUM-GROK-cause-event-consequence",
   "asOf": "2026-11-10",
@@ -13621,6 +13621,965 @@
    ],
    "by": "Gemini (2 Dec 2026, KIN-GEM-60)",
    "check": "sourced by Gemini with its links (KIN-GEM-60); not second-read yet"
+  },
+  {
+   "id": "his-tejon-1851-indian-reservation",
+   "date": "1851",
+   "precision": "year",
+   "title": "Tejon Indian Reservation Established",
+   "text": "Federal authorities established an Indian reservation near the eastern base of Grapevine Canyon in 1851. Its designation as a military reserve soon prompted the United States Army to build Fort Tejon above the canyon three years later.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "politics",
+    "migration",
+    "law"
+   ],
+   "place": {
+    "place": "Grapevine Canyon, Tejon, California",
+    "lat": 34.9389,
+    "lon": -118.9287
+   },
+   "sources": [
+    {
+     "cite": "Ridge Route Communities Museum and Historical Society, Historic Overview",
+     "url": "https://ridgeroutemuseum.org/historic-overview-ridge-route-communities-history/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-cuddy-valley-1855-homestead",
+   "date": "1855-06",
+   "precision": "month",
+   "title": "John Cuddy Claims Cuddy Valley",
+   "text": "Arriving in June 1855 to tend military livestock for Fort Tejon, John Cuddy discovered a lush mountain meadow roughly twenty miles west of the post. He built a log cabin shelter there and laid claim to the high-elevation valley that still bears his name.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "migration",
+    "economy",
+    "society"
+   ],
+   "place": {
+    "place": "Cuddy Valley, California",
+    "lat": 34.8286,
+    "lon": -119.0434
+   },
+   "sources": [
+    {
+     "cite": "Ridge Route Communities Museum and Historical Society, John and Margaret Cuddy",
+     "url": "https://ridgeroutemuseum.org/john-margaret-cuddy/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-fort-tejon-1859-camel-corps",
+   "date": "1859-11-17",
+   "precision": "day",
+   "title": "Army Camel Corps Stationed at Fort Tejon",
+   "text": "On November 17, 1859, the United States Army at Fort Tejon assumed custody of twenty-eight camels as part of a federal desert transport experiment. High feed costs and poor animal condition led the Army to transfer the herd to Los Angeles in 1861.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "war",
+    "technology",
+    "economy"
+   ],
+   "place": {
+    "place": "Fort Tejon, California",
+    "lat": 34.8744,
+    "lon": -118.8943
+   },
+   "sources": [
+    {
+     "cite": "Fort Tejon Historical Association, The Camel Experiment",
+     "url": "https://forttejon.org/camel.html"
+    },
+    {
+     "cite": "California State Parks, Fort Tejon State Historic Park Brochure",
+     "url": "https://www.parks.ca.gov/pages/585/files/FortTejonSHPFinalWeb062916.pdf"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-fort-tejon-1863-paiute-internment",
+   "date": "1863",
+   "precision": "year",
+   "title": "Fort Tejon Reoccupied During Paiute Removal",
+   "text": "After being vacated at the start of the Civil War in 1861, Fort Tejon was reoccupied by California Volunteers in 1863 to oversee Owens Valley Paiutes forcibly marched from their homeland. Disease, deprivation, and desertion ravaged the displaced group before the post permanently closed in September 1864.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "war",
+    "migration",
+    "disease"
+   ],
+   "place": {
+    "place": "Fort Tejon, California",
+    "lat": 34.8744,
+    "lon": -118.8943
+   },
+   "sources": [
+    {
+     "cite": "California State Parks, Fort Tejon State Historic Park Brief History",
+     "url": "https://www.parks.ca.gov/?page_id=26795"
+    },
+    {
+     "cite": "California State Parks, Fort Tejon State Historic Park",
+     "url": "https://www.parks.ca.gov/?page_id=585"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-frazier-mountain-1870-gold-mine",
+   "date": "1870",
+   "precision": "year",
+   "title": "Frazier Brothers Open Gold Mine",
+   "text": "In 1870, brothers William, Warren, and Edgar Frazier established a profitable gold mine on the southern slope of the peak later named Frazier Mountain. Their mining operation drew prospectors into the mountain interior and anchored the regional identity of future Frazier Park.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "economy",
+    "industry",
+    "migration"
+   ],
+   "place": {
+    "place": "Frazier Mountain, California",
+    "lat": 34.7764,
+    "lon": -118.9673
+   },
+   "sources": [
+    {
+     "cite": "Ridge Route Communities Museum and Historical Society, Welcome to Frazier Park",
+     "url": "https://ridgeroutemuseum.org/welcome-to-frazier-park/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-lebec-1876-el-tejon-school",
+   "date": "1876",
+   "precision": "year",
+   "title": "El Tejon Elementary School Founded",
+   "text": "In 1876, local families established a small elementary school on Tejon Ranch property directly across from Fort Tejon. That pioneering campus laid the foundation for the El Tejon Unified School District serving the surrounding mountain communities.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "society",
+    "culture"
+   ],
+   "place": {
+    "place": "Lebec, California",
+    "lat": 34.8419,
+    "lon": -118.8654
+   },
+   "sources": [
+    {
+     "cite": "El Tejon Unified School District, Choose Us",
+     "url": "https://www.el-tejon.k12.ca.us/choose-us"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-lebec-1895-post-office-founding",
+   "date": "1895-09",
+   "precision": "month",
+   "title": "Lebec Post Office Establishes Community",
+   "text": "In September 1895, federal postal authorities consolidated the older Tejon facility into a newly approved post office at Lebec. Historians regard this postal opening as the official founding date of the mountain pass community.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "politics",
+    "society",
+    "economy"
+   ],
+   "place": {
+    "place": "Lebec, California",
+    "lat": 34.8419,
+    "lon": -118.8654
+   },
+   "sources": [
+    {
+     "cite": "Ridge Route Communities Museum and Historical Society, Welcome to Lebec",
+     "url": "https://ridgeroutemuseum.org/welcome-to-lebec/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-lebec-1921-hotel-opens",
+   "date": "1921-05",
+   "precision": "month",
+   "title": "Lebec Resort Hotel Opens",
+   "text": "In May 1921, developers opened the grand Hotel Lebec along the newly paved Ridge Route corridor. Its ballroom and mountain setting drew travelers from across Southern California, including prominent Hollywood visitors during the Big Band era.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "economy",
+    "culture",
+    "society"
+   ],
+   "place": {
+    "place": "Lebec, California",
+    "lat": 34.8419,
+    "lon": -118.8654
+   },
+   "sources": [
+    {
+     "cite": "Ridge Route Communities Museum and Historical Society, Welcome to Lebec",
+     "url": "https://ridgeroutemuseum.org/welcome-to-lebec/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-lake-of-the-woods-1925-founding",
+   "date": "1925",
+   "precision": "year",
+   "title": "Lake of the Woods Subdivided",
+   "text": "In 1925, ranchers Don and Florence Cuddy subdivided the eastern portion of their mountain ranch into residential lots. Naming the settlement Lake of the Woods for its abundant springs and Cuddy Valley stream flow, they created one of the region's earliest cabin communities.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "economy",
+    "society",
+    "migration"
+   ],
+   "place": {
+    "place": "Lake of the Woods, California",
+    "lat": 34.8186,
+    "lon": -119.0001
+   },
+   "sources": [
+    {
+     "cite": "Ridge Route Communities Museum and Historical Society, Welcome to Lake of the Woods",
+     "url": "https://ridgeroutemuseum.org/welcome-to-lake-of-the-woods/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-los-padres-1936-forest-renamed",
+   "date": "1936-12-03",
+   "precision": "day",
+   "title": "Los Padres National Forest Named",
+   "text": "On December 3, 1936, President Franklin D. Roosevelt renamed the Santa Barbara National Forest to Los Padres National Forest to resolve a multi-county naming dispute. Today, the forest encompasses Mount Pinos and surrounds the mountain communities of Frazier Park, Cuddy Valley, and Pine Mountain Club.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "politics",
+    "law",
+    "climate"
+   ],
+   "place": {
+    "place": "Mount Pinos, Los Padres National Forest, California",
+    "lat": 34.8128,
+    "lon": -119.1454
+   },
+   "sources": [
+    {
+     "cite": "United States Forest Service, Pacific Southwest Region Discover History",
+     "url": "https://www.fs.usda.gov/r05/recreation/discover-history"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-fort-tejon-1940-state-park",
+   "date": "1940",
+   "precision": "year",
+   "title": "Fort Tejon Becomes California State Park",
+   "text": "Following advocacy by Kern County residents, the Tejon Ranch Company deeded five acres containing Fort Tejon's parade ground and adobe ruins to the State of California in 1940. Formal adobe restoration began in 1947, preserving the landmark as Fort Tejon State Historic Park.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "culture",
+    "politics",
+    "society"
+   ],
+   "place": {
+    "place": "Fort Tejon State Historic Park, Lebec, California",
+    "lat": 34.8744,
+    "lon": -118.8943
+   },
+   "sources": [
+    {
+     "cite": "California State Parks, Fort Tejon State Historic Park Brochure",
+     "url": "https://www.parks.ca.gov/pages/585/files/FortTejonSHPFinalWeb062916.pdf"
+    },
+    {
+     "cite": "California State Parks, Fort Tejon State Historic Park",
+     "url": "https://www.parks.ca.gov/?page_id=585"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-lake-of-the-woods-1962-dam-flood",
+   "date": "1962",
+   "precision": "year",
+   "title": "Lake of the Woods Dam Fails in Flood",
+   "text": "Heavy rains during the winter of 1961–1962 filled the Lake of the Woods reservoir to capacity before its earthen dam gave way at 10:30 at night. Witnesses reported a twenty-foot wall of water surging downstream through Frazier Park.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate",
+    "society"
+   ],
+   "place": {
+    "place": "Lake of the Woods, California",
+    "lat": 34.8186,
+    "lon": -119.0001
+   },
+   "sources": [
+    {
+     "cite": "Ridge Route Communities Museum and Historical Society, Welcome to Lake of the Woods",
+     "url": "https://ridgeroutemuseum.org/welcome-to-lake-of-the-woods/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-pine-mountain-club-1971-founding",
+   "date": "1971",
+   "precision": "year",
+   "title": "Pine Mountain Club Developed",
+   "text": "In 1971, Bakersfield-based Tenneco West developed Pine Mountain Club across 3,200 acres inside the Los Padres National Forest at the base of Mount Pinos and Sawmill Mountain. The planned community grew into the westernmost residential enclave of the Mountain Communities.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "economy",
+    "society",
+    "industry"
+   ],
+   "place": {
+    "place": "Pine Mountain Club, California",
+    "lat": 34.8469,
+    "lon": -119.1562
+   },
+   "sources": [
+    {
+     "cite": "Pine Mountain Club, History",
+     "url": "https://pinemountainclub.com/history.html"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-lebec-1995-frazier-mountain-high-school",
+   "date": "1995",
+   "precision": "year",
+   "title": "Frazier Mountain High School Opens",
+   "text": "After decades of busing mountain teenagers to Bakersfield or Maricopa, El Tejon Unified School District opened Frazier Mountain High School in Lebec in 1995. The campus gave the Mountain Communities their first local public high school, expanding the district to serve TK through grade 12.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "society",
+    "culture"
+   ],
+   "place": {
+    "place": "Lebec, California",
+    "lat": 34.8419,
+    "lon": -118.8654
+   },
+   "sources": [
+    {
+     "cite": "El Tejon Unified School District, Choose Us",
+     "url": "https://www.el-tejon.k12.ca.us/choose-us"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-frazier-park-2006-mt-pinos-lightning-complex",
+   "date": "2006-07-23",
+   "precision": "day",
+   "title": "Mt. Pinos Lightning Complex Ignites Near Frazier Park",
+   "text": "On July 23, 2006, lightning sparked the Mt. Pinos Lightning Complex two miles northwest of Frazier Park inside Los Padres National Forest. Fire crews contained the wildfire seven days later on July 30, 2006.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate",
+    "society"
+   ],
+   "place": {
+    "place": "Frazier Park, California",
+    "lat": 34.84,
+    "lon": -118.97
+   },
+   "sources": [
+    {
+     "cite": "CAL FIRE, Mt. Pinos Lightning Complex Incident Archive",
+     "url": "https://www.fire.ca.gov/incidents/2006/7/23/mt-pinos-lightning-complex/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-mt-pinos-2006-day-fire",
+   "date": "2006-09",
+   "precision": "month",
+   "title": "Day Fire Burns 163,000 Acres in Los Padres",
+   "text": "During September and October 2006, the massive Day Fire burned more than 163,000 acres across the Mt. Pinos Ranger District south of Frazier Park. Federal land managers closed the scorched backcountry until spring 2007 due to mudslide, flash-flood, and hazard-tree risks.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate",
+    "society",
+    "law"
+   ],
+   "place": {
+    "place": "Mt. Pinos Ranger District, Frazier Park, California",
+    "lat": 34.72,
+    "lon": -118.96
+   },
+   "sources": [
+    {
+     "cite": "USDA Forest Service, Recreating in the Day Fire Area",
+     "url": "https://www.fs.usda.gov/media/126094"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-frazier-mountain-2013-grand-fire",
+   "date": "2013",
+   "precision": "year",
+   "title": "Grand Fire Burns Slopes Near Frazier Mountain",
+   "text": "In 2013, the Grand Fire scorched slopes near Frazier Mountain, triggering post-fire erosion and sediment deposition during subsequent storms. U.S. Geological Survey geologists later excavated 2014 alluvial deposits from the burn scar to study Southern California post-wildfire debris flows.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate",
+    "technology"
+   ],
+   "place": {
+    "place": "Frazier Mountain, California",
+    "lat": 34.7764,
+    "lon": -118.9673
+   },
+   "sources": [
+    {
+     "cite": "U.S. Geological Survey, Katherine Scharer Staff Profile",
+     "url": "https://www.usgs.gov/staff-profiles/katherine-kate-scharer"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-lebec-2025-frazier-fire",
+   "date": "2025-05-29",
+   "precision": "day",
+   "title": "Frazier Fire Burns 105 Acres in Cuddy Creek",
+   "text": "On May 29, 2025, the Frazier Fire ignited along Cuddy Creek at the end of Cuddy Canyon Road between Lebec and Frazier Park inside Los Padres National Forest. Fire crews reached full containment across 105 acres six days later on June 4, 2025.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "climate",
+    "society"
+   ],
+   "place": {
+    "place": "Cuddy Creek, Lebec, California",
+    "lat": 34.8229,
+    "lon": -118.9121
+   },
+   "sources": [
+    {
+     "cite": "CAL FIRE, Frazier Fire Incident Archive",
+     "url": "https://www.fire.ca.gov/incidents/2025/5/29/frazier-fire"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-19, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-19); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1521-magellan-lands-homonhon",
+   "date": "1521-03-17",
+   "precision": "day",
+   "title": "Magellan Expedition Reaches Homonhon Island",
+   "text": "Portuguese navigator Ferdinand Magellan, sailing for the Spanish Crown, reached Homonhon Island in the eastern Visayas after crossing the Pacific Ocean. His crew made first contact with local inhabitants and claimed the archipelago for Spain.",
+   "regions": [
+    "philippines",
+    "europe",
+    "world"
+   ],
+   "themes": [
+    "politics",
+    "migration",
+    "religion"
+   ],
+   "sources": [
+    {
+     "cite": "Library of Congress, 4 Corners of the World: Catholicism in the Philippines during the Spanish Colonial Period 1521-1898",
+     "url": "https://blogs.loc.gov/international-collections/2018/07/catholicism-in-the-philippines-during-the-spanish-colonial-period-1521-1898/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1521-battle-of-mactan",
+   "date": "1521-04-27",
+   "precision": "day",
+   "title": "Death of Magellan at the Battle of Mactan",
+   "text": "Warriors under Lapulapu, the chief of Mactan Island, defeated Ferdinand Magellan's landing force during a coastal clash near Cebu. Magellan was killed in the fighting, halting Spain's initial attempt to assert control over the islands.",
+   "regions": [
+    "philippines",
+    "europe"
+   ],
+   "themes": [
+    "war",
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "National Historical Commission of the Philippines, Ferdinand Magellan's Death Historical Marker",
+     "url": "https://memory.nhcp.gov.ph/historical-sites/ferdinand-magellans-death/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1565-legazpi-arrives-cebu",
+   "date": "1565",
+   "precision": "year",
+   "title": "Miguel López de Legazpi Establishes Spanish Foothold in Cebu",
+   "text": "Miguel López de Legazpi led a Spanish expedition from New Spain to Cebu, initiating permanent colonial settlement in the archipelago. Over the next six years, the Spaniards depended on local alliances to sustain their fledgling outpost.",
+   "regions": [
+    "philippines",
+    "europe",
+    "world"
+   ],
+   "themes": [
+    "politics",
+    "migration",
+    "economy"
+   ],
+   "sources": [
+    {
+     "cite": "Library of Congress, 4 Corners of the World: Negotiating Empire, Part I",
+     "url": "https://blogs.loc.gov/international-collections/2021/10/negotiating-empire-part-i-from-magellan-to-the-founding-of-manila-16th-18th-centuries/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1571-founding-of-manila",
+   "date": "1571-06-24",
+   "precision": "day",
+   "title": "Founding of Manila as the Spanish Colonial Capital",
+   "text": "Manila was formally established as a Spanish city, anchoring colonial administration and trans-Pacific trade on Luzon. Spanish authority there relied heavily on Chinese merchants, contractors, and indigenous leaders to support the economy and Catholic missions.",
+   "regions": [
+    "philippines",
+    "europe",
+    "world"
+   ],
+   "themes": [
+    "politics",
+    "economy",
+    "religion",
+    "society"
+   ],
+   "sources": [
+    {
+     "cite": "Library of Congress, 4 Corners of the World: Negotiating Empire, Part I",
+     "url": "https://blogs.loc.gov/international-collections/2021/10/negotiating-empire-part-i-from-magellan-to-the-founding-of-manila-16th-18th-centuries/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1593-doctrina-christiana",
+   "date": "1593",
+   "precision": "year",
+   "title": "Publication of Doctrina Christiana in Manila",
+   "text": "Monastic presses in Manila printed the Doctrina Christiana in both Tagalog and Spanish using woodblock xylography. As one of the earliest printed books in the Philippines, it accelerated Catholic catechism and literacy efforts across Luzon.",
+   "regions": [
+    "philippines",
+    "europe"
+   ],
+   "themes": [
+    "religion",
+    "culture",
+    "technology"
+   ],
+   "sources": [
+    {
+     "cite": "Library of Congress, 4 Corners of the World: Catholicism in the Philippines during the Spanish Colonial Period 1521-1898",
+     "url": "https://blogs.loc.gov/international-collections/2018/07/catholicism-in-the-philippines-during-the-spanish-colonial-period-1521-1898/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1595-diocese-nueva-segovia",
+   "date": "1595-08-14",
+   "precision": "day",
+   "title": "Founding of the Diocese of Nueva Segovia",
+   "text": "Pope Clement VIII established the Diocese of Nueva Segovia in Lal-lo, Cagayan, with Miguel de Benavides appointed as its first bishop. The new diocese extended formal Catholic ecclesiastical administration across northern Luzon.",
+   "regions": [
+    "philippines",
+    "europe"
+   ],
+   "themes": [
+    "religion",
+    "politics",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "National Historical Commission of the Philippines, Site of the Diocese of Nueva Segovia Historical Marker",
+     "url": "https://memory.nhcp.gov.ph/historical-sites/site-of-the-diocese-of-nueva-segovia/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1703-first-tagalog-pasyon",
+   "date": "1703",
+   "precision": "year",
+   "title": "Composition of the First Tagalog Pasyon",
+   "text": "Indigenous principal and printer Gaspar Aquino de Belen composed the first Tagalog pasyon, recounting the passion, death, and resurrection of Christ in verse. His work established a lasting literary and devotional tradition across Tagalog-speaking communities.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "religion",
+    "culture",
+    "society"
+   ],
+   "sources": [
+    {
+     "cite": "Library of Congress, 4 Corners of the World: Negotiating Empire, Part I",
+     "url": "https://blogs.loc.gov/international-collections/2021/10/negotiating-empire-part-i-from-magellan-to-the-founding-of-manila-16th-18th-centuries/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1744-dagohoy-rebellion",
+   "date": "1744",
+   "precision": "year",
+   "title": "Outbreak of the Dagohoy Rebellion in Bohol",
+   "text": "Francisco Dagohoy launched an armed uprising in Bohol and established an independent mountain government outside Spanish authority. The revolt endured until 1829, becoming the longest sustained rebellion against Spanish colonial rule in the Philippines.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "war",
+    "politics",
+    "society"
+   ],
+   "sources": [
+    {
+     "cite": "National Historical Commission of the Philippines, In Memory of Francisco Dagohoy Historical Marker",
+     "url": "https://memory.nhcp.gov.ph/historical-sites/in-memory-of-francisco-dagohoy/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1763-diego-silang-assassination",
+   "date": "1763",
+   "precision": "year",
+   "title": "Assassination of Ilocos Rebel Leader Diego Silang",
+   "text": "Diego Silang, who led an anti-colonial uprising in Ilocos and defeated forces loyal to the Bishop of Nueva Segovia, was assassinated by Miguel Vicos. His death prevented rebel forces from capturing the diocesan headquarters in Vigan.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "war",
+    "politics",
+    "religion"
+   ],
+   "sources": [
+    {
+     "cite": "National Historical Commission of the Philippines, Site of the Diocese of Nueva Segovia Historical Marker",
+     "url": "https://memory.nhcp.gov.ph/historical-sites/site-of-the-diocese-of-nueva-segovia/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1782-tobacco-monopoly",
+   "date": "1782-03",
+   "precision": "month",
+   "title": "Establishment of the Colonial Tobacco Monopoly",
+   "text": "Governor-General Jose Basco y Vargas formally established the government tobacco monopoly under a 1780 royal decree. The state-controlled cultivation and sale of tobacco became a major fiscal pillar of Spanish rule in the colony.",
+   "regions": [
+    "philippines",
+    "europe"
+   ],
+   "themes": [
+    "economy",
+    "law",
+    "labor",
+    "industry"
+   ],
+   "sources": [
+    {
+     "cite": "National Historical Commission of the Philippines, Abolition of Tobacco Monopoly Historical Marker",
+     "url": "https://memory.nhcp.gov.ph/historical-sites/abolition-of-tobacco-monopoly/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1830-opening-foreign-trade",
+   "date": "1830",
+   "precision": "decade",
+   "title": "Opening of the Philippines to Foreign Merchants",
+   "text": "During the 1830s, Spanish authorities opened the Philippines to foreign investors and commercial firms without prior residency restrictions. The influx of international trading houses accelerated export agriculture and integrated Manila into global markets.",
+   "regions": [
+    "philippines",
+    "europe",
+    "world"
+   ],
+   "themes": [
+    "economy",
+    "law",
+    "society"
+   ],
+   "sources": [
+    {
+     "cite": "National Historical Commission of the Philippines, A 19th Century British Company in Manila through an NHCP Rare Manuscript",
+     "url": "https://memory.nhcp.gov.ph/articles/a-19th-century-british-company-in-manila-through-an-nhcp-rare-manuscript/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1872-gomburza-execution",
+   "date": "1872-02-17",
+   "precision": "day",
+   "title": "Execution of Priests Burgos, Gomes, and Zamora",
+   "text": "Spanish colonial authorities executed Filipino secular priests Jose Burgos, Mariano Gomes, and Jacinto Zamora after implicating them in the Cavite Mutiny. Their martyrdom galvanized reformist sentiment and early Filipino nationalism.",
+   "regions": [
+    "philippines",
+    "europe"
+   ],
+   "themes": [
+    "politics",
+    "religion",
+    "law"
+   ],
+   "sources": [
+    {
+     "cite": "National Historical Commission of the Philippines, Memore (Gomburza) Historical Marker",
+     "url": "https://memory.nhcp.gov.ph/historical-sites/memore-gomburza/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1882-tobacco-monopoly-abolished",
+   "date": "1882",
+   "precision": "year",
+   "title": "Abolition of the Colonial Tobacco Monopoly",
+   "text": "Governor-General Fernando Primo de Rivera ended the century-old government tobacco monopoly pursuant to the Royal Decree of 25 June 1881. The reform freed tobacco cultivation and manufacturing from direct state control across the archipelago.",
+   "regions": [
+    "philippines",
+    "europe"
+   ],
+   "themes": [
+    "economy",
+    "law",
+    "industry",
+    "labor"
+   ],
+   "sources": [
+    {
+     "cite": "National Historical Commission of the Philippines, Abolition of Tobacco Monopoly Historical Marker",
+     "url": "https://memory.nhcp.gov.ph/historical-sites/abolition-of-tobacco-monopoly/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1887-noli-me-tangere",
+   "date": "1887",
+   "precision": "year",
+   "title": "Publication of Jose Rizal's Noli Me Tangere",
+   "text": "Filipino writer and reformist Jose Rizal published Noli Me Tangere, a novel exposing social abuses under Spanish colonial administration. Alongside its 1891 sequel El Filibusterismo, the book awakened political consciousness throughout the Philippines.",
+   "regions": [
+    "philippines",
+    "europe"
+   ],
+   "themes": [
+    "culture",
+    "politics",
+    "society"
+   ],
+   "sources": [
+    {
+     "cite": "National Historical Commission of the Philippines, Jose Protacio Rizal (1861-1896) Historical Marker",
+     "url": "https://memory.nhcp.gov.ph/historical-sites/jose-protacio-rizal-1861-1896/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1892-founding-of-katipunan",
+   "date": "1892-07-07",
+   "precision": "day",
+   "title": "Founding of the Katipunan in Tondo",
+   "text": "Andres Bonifacio and fellow patriots Ladislao Diwa, Teodoro Plata, Deodato Arellano, Valentin Diaz, and Jose Dizon founded the secret revolutionary society Katipunan on Azcarraga Street in Tondo, Manila. The organization recruited members to seek complete independence from Spain through armed revolution.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics",
+    "society",
+    "war"
+   ],
+   "sources": [
+    {
+     "cite": "National Historical Commission of the Philippines, Kataastaasan Kagalanggalang na Katipunan Historical Marker",
+     "url": "https://memory.nhcp.gov.ph/historical-sites/kataastaasan-kagalanggalang-na-katipunan-ng-mga-anak-ng-bayan-k-k-k-n-m-a-n-b/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1896-cry-of-pugad-lawin",
+   "date": "1896-08-23",
+   "precision": "day",
+   "title": "Cry of Pugad Lawin Launches the Philippine Revolution",
+   "text": "Andres Bonifacio and roughly one thousand Katipunan members gathered at Pugad Lawin and resolved to launch an armed uprising against Spanish rule. The assembly marked the open outbreak of the Philippine Revolution.",
+   "regions": [
+    "philippines",
+    "europe"
+   ],
+   "themes": [
+    "war",
+    "politics"
+   ],
+   "sources": [
+    {
+     "cite": "National Historical Commission of the Philippines, Ang Sigaw ng Pugadlawin (1896) Historical Marker",
+     "url": "https://memory.nhcp.gov.ph/historical-sites/ang-sigaw-ng-pugadlawin-1896/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1896-execution-of-rizal",
+   "date": "1896-12-30",
+   "precision": "day",
+   "title": "Execution of Jose Rizal in Bagumbayan",
+   "text": "Spanish colonial authorities executed Jose Rizal by firing squad at Bagumbayan, now Rizal Park, in Manila. His death intensified popular support for the revolution and cemented his legacy as a national martyr.",
+   "regions": [
+    "philippines",
+    "europe"
+   ],
+   "themes": [
+    "politics",
+    "law",
+    "society"
+   ],
+   "sources": [
+    {
+     "cite": "National Historical Commission of the Philippines, Jose Protacio Rizal (1861-1896) Historical Marker",
+     "url": "https://memory.nhcp.gov.ph/historical-sites/jose-protacio-rizal-1861-1896/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-philippines-1897-tejeros-convention",
+   "date": "1897-03-22",
+   "precision": "day",
+   "title": "Tejeros Revolutionary Convention in Cavite",
+   "text": "Filipino revolutionaries convened a general assembly at the Casa-Hacienda of Tejeros in Cavite to unify leadership of the independence struggle. The convention reshaped the revolutionary government while exposing deepening factional divisions within the movement.",
+   "regions": [
+    "philippines"
+   ],
+   "themes": [
+    "politics",
+    "war"
+   ],
+   "sources": [
+    {
+     "cite": "National Historical Commission of the Philippines, The Tejeros Convention Historical Marker",
+     "url": "https://memory.nhcp.gov.ph/historical-sites/the-tejeros-convention/"
+    }
+   ],
+   "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
   }
  ]
 }

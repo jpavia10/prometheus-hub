@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "pillar": "hearth",
  "agents": [
   {
@@ -2678,7 +2678,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "HEA-GEM-44",
      "title": "Hephaestus Hearth: freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS)",
@@ -2746,10 +2746,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Used (Claude, 10 Dec 2026): Hearth panel \"Freezing pipes at 4,600 ft\" (d172). All 20 quotes found on their pages.",
+     "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "HEA-GEM-45",
      "title": "Hephaestus Hearth: when Kern County needs a permit for a water heater, furnace, reroof, windows, solar or an EV charger, and the fee",
@@ -2817,10 +2819,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Used (Claude, 10 Dec 2026): Hearth panel \"Kern County permits for work on the house\" (d172). The six ordinance quotes found in the code PDF; kernpublicworks.com did not serve its text to the checker.",
+     "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "HEA-GEM-46",
      "title": "Hephaestus Hearth: wood stoves and fireplaces at Frazier Park: which air district, burn-day rules and EPA-certified stove rules",
@@ -2879,6 +2883,80 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "12 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Used (Claude, 10 Dec 2026): Hearth panel \"Wood stoves and burn days\" (d172). Rule 4901 and voucher quotes found, including in the guidelines PDF.",
+     "closed": "2026-12-10"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-10",
+     "id": "HEA-GEM-47",
+     "title": "Hephaestus Hearth: how often each part of the house needs care: furnace filter, water heater flush and anode, gutters, roof, chimney (NFPA 211), alarms, dryer vent",
+     "due": "2026-12-17",
+     "why": "Hearth should know each system's maintenance interval so the house can remind Joseph and keep the history; the makers and code bodies publish them.",
+     "unlocks": "Hephaestus Hearth's maintenance list gets a sourced interval for each system once Claude and a second reader have checked it.",
+     "inputs": [
+      "https://www.nfpa.org/",
+      "https://www.energy.gov/energysaver/"
+     ],
+     "steps": [
+      "One row per task: what to do, how often (as the source prints it), and who says so: the furnace or heat pump filter, the furnace's yearly service, flushing the water heater and checking its anode, cleaning gutters, a roof check, a chimney and wood stove inspection and sweep (NFPA 211), testing and replacing smoke and CO alarms (NFPA 72 or the maker), the dryer vent, the septic tank if the house has one (EPA), and the well if it has one. The maker's or the code body's own page; energy.gov or the EPA where no maker applies."
+     ],
+     "deliver": {
+      "file": "hearth_gemini_maintenance-intervals_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 20,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "20 rows, each from the page that publishes it.",
      "checks": [
       "Claude opens three rows' pages and finds each quote.",
       "Muse second-reads the file before anything is built on it."

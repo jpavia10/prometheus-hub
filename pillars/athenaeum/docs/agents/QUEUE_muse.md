@@ -4,13 +4,13 @@
 
 **Joseph, 7 Dec 2026: at least 2 open tasks in every pillar. Most are second reads and audits of sourced data the app already shows: open every page you cite, today.**
 
-Updated 2026-12-07 07:04 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
+Updated 2026-12-10 15:47 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
 ## 1. ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15)
 
-**Due:** 2026-12-10 · **State:** next (starts when the file it checks is in the folder)
+**Due:** 2026-12-10 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
 
 **Why:** Every history batch Gemini delivers gets an independent reader before it reaches Kin and Athenaeum.
 

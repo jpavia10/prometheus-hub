@@ -4,68 +4,11 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-07 15:10 UTC · 4 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-10 15:47 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. BAS-GEM-20 · Bastion: re-source every dated closure on the ten ways out (one row per closure, from the notice that announced it)
-
-**Due:** 2026-12-12 · **State:** now
-
-**Why:** Muse's second read (HUB-MUS-06, 7 Dec) rejected BAS-GEM-15: its closure dates cite a county contact page and a campground page that do not carry them. Claude kept only the four dates whose own pages say them (now live in Bastion, routes.js). The rest (the Feb 24-25 2023 blizzard on I-5, the June 2024 Post Fire, the Jan 22-23 2025 Hughes Fire, the Dec 23-26 2025 storm, the Lockwood Valley forest closure 2025-03-27 to 2027-03-26, county road snow closures) need the notice itself.
-
-**What it unlocks:** Each confirmed closure joins its road's card in Bastion's 'Every way out' panel.
-
-**Read first:**
-- https://dot.ca.gov/caltrans-near-me/district-7/district-7-news
-- https://www.fs.usda.gov/r05/lospadres
-- https://kerncountyfire.org/
-
-**Do this:**
-1. For each of the ten roads in BAS-GEM-15, find closures since 2020 in Caltrans district news releases, CHP incident releases, Kern County Fire or Kern County Public Works notices, and Los Padres National Forest closure orders.
-2. One row per closure: the road, the dates as the notice gives them, the stretch closed, why, and the notice's own address and words.
-3. Write 'not found' for a road with none; never cite a contact page, a campground page or a news aggregator.
-
-**Make:** `bastion_gemini_closures_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `road` (text): one of the ten roads, as named in Bastion (e.g. 'I-5 north: the Grapevine', 'Lockwood Valley Road')
-- `from` (date): first day closed, YYYY-MM-DD, as the notice gives it
-- `to` (text): last day closed, YYYY-MM-DD, or 'not stated'
-- `stretch` (text): where it was closed, in the notice's words
-- `why` (text): the cause the notice names
-- `source_url` (url): the notice itself (news release, incident page, closure order)
-- `quote` (text): under 300 characters, word for word, carrying the dates
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each a closure its own notice states, with the dates in the quote.
-
-**How Claude checks it:**
-- Claude opens every row's page and finds each quote and its dates.
-- Muse second-reads a sample before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-- a date that is not in the quote
-
-## 2. BAS-GEM-17 · Bastion: storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA)
+## 1. BAS-GEM-17 · Bastion: storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -114,7 +57,7 @@ Updated 2026-12-07 15:10 UTC · 4 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 3. BAS-GEM-18 · Bastion: generator safety: carbon monoxide, backfeed, transfer switches and SCE's rules
+## 2. BAS-GEM-18 · Bastion: generator safety: carbon monoxide, backfeed, transfer switches and SCE's rules
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -163,7 +106,7 @@ Updated 2026-12-07 15:10 UTC · 4 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 4. BAS-GEM-19 · Bastion: pets in an evacuation: Kern County Animal Services and the ASPCA's plan and kit
+## 3. BAS-GEM-19 · Bastion: pets in an evacuation: Kern County Animal Services and the ASPCA's plan and kit
 
 **Due:** 2026-12-14 · **State:** now
 

@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "pillar": "athenaeum",
  "agents": [
   {
@@ -1536,7 +1536,7 @@
      "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-06",
      "id": "ATH-GEM-19",
      "title": "History: the Mountain communities (Frazier Park, Lebec, Lake of the Woods, Pine Mountain Club, Fort Tejon), 1850-2025",
@@ -1639,10 +1639,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 10 Dec 2026): 18 entries added to Athenaeum's world history (d172). Seven were already there as his-kern-03, 04, 05, 15, 16, 17 and 23/26; Gemini dates Frazier Park's founding 1925, the existing entry 1924 (left as it is, to be settled).",
+     "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-06",
      "id": "ATH-GEM-20",
      "title": "History: the Philippines under Spain, 1521-1898",
@@ -1741,7 +1743,9 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Used (Claude, 10 Dec 2026): 18 entries added to Athenaeum's world history (d172), 14 from the National Historical Commission of the Philippines. The two 1898 entries were already there (his-ph-02).",
+     "closed": "2026-12-10"
     },
     {
      "state": "now",

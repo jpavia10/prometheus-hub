@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
 - ODY-GRK-03 · Odyssey: What changed in 'Entering Europe and the UK on a US passport from 2027' against today's pages · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-07 07:04 UTC · 4 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 4 open in this pillar.
 
 
 - ODY-GEM-32 · Odyssey: entering the Philippines on a US passport in 2027 · due 2026-12-13
@@ -32,10 +32,10 @@ Updated 2026-12-07 07:04 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
-- ODY-MUS-04 · Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages · due 2026-12-14
+- ODY-MUS-04 · Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: odyssey_muse_r7-parks27-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - ODY-MUS-05 · Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33) · due 2026-12-18 · waits for its input file
     make: odyssey_muse_mexico-entry-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

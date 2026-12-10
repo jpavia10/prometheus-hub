@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "pillar": "bastion",
  "agents": [
   {
@@ -1361,7 +1361,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "BAS-GEM-20",
      "title": "Bastion: re-source every dated closure on the ten ways out (one row per closure, from the notice that announced it)",
@@ -1449,7 +1449,9 @@
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name",
       "a date that is not in the quote"
-     ]
+     ],
+     "review": "Used (Claude, 10 Dec 2026): Bastion panel \"Closures on the ways out since 2020\" (d172), 8 closures; the four roads with none found are named in the intro.",
+     "closed": "2026-12-10"
     }
    ]
   },

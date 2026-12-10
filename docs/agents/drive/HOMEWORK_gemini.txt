@@ -1,6 +1,6 @@
 HOMEWORK — Gemini (every pillar)
 
-Updated 2026-12-07 15:35 UTC. 124 to do across 29 pillars.
+Updated 2026-12-10 15:47 UTC. 112 to do across 29 pillars.
 
 When Joseph asks 'do you have homework?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -19,119 +19,107 @@ EVERY TASK BELOW IS SENT BACK IF:
 
 IN THIS ORDER:
 1. [Midas Ledger] MID-GEM-15 · Midas: 30 minimum-payment and payment-due lines from issuers' sample statements · due 2026-12-06
-2. [Prometheus Hub] HUB-GEM-32 · Prometheus Hub: fix the 23 run-8 rows Muse's second read rejected (each row re-sourced to a page that says it, or trimmed to what its page says) · due 2026-12-12
-3. [Bastion · Mountain Prep] BAS-GEM-20 · Bastion: re-source every dated closure on the ten ways out (one row per closure, from the notice that announced it) · due 2026-12-12
-4. [Prometheus Hub] HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time) · due 2026-12-13
-5. [Hephaestus Hearth] HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other) · due 2026-12-13
-6. [Hephaestus Hearth] HEA-GEM-43 · Hearth: the 2027 electric and gas baseline for Frazier Park (SCE and SoCalGas) · due 2026-12-13
-7. [Garage] GAR-GEM-20 · Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual · due 2026-12-13
-8. [Garage] GAR-GEM-21 · Garage: the Sorento Hybrid's 12-volt battery and hybrid battery warranty and care, from Kia · due 2026-12-13
-9. [Agora] SEL-GEM-11 · Agora: the Form 1099-K thresholds for 2026 and 2027 · due 2026-12-13
-10. [Icarus Stake] ICA-GEM-17 · Icarus: the latest Treasury bill auction rates · due 2026-12-13
-11. [Bossa Piano Studio] PIA-GEM-10 · Piano: the 1931 songs' copyright records (are they really public domain on 1 January 2027?) · due 2026-12-13
-12. [Athenaeum · Idea Vault] ATH-GEM-19 · History: the Mountain communities (Frazier Park, Lebec, Lake of the Woods, Pine Mountain Club, Fort Tejon), 1850-2025 · due 2026-12-13
-13. [Athenaeum · Idea Vault] ATH-GEM-20 · History: the Philippines under Spain, 1521-1898 · due 2026-12-13
-14. [Odyssey · Trips & Away Mode] ODY-GEM-32 · Odyssey: entering the Philippines on a US passport in 2027 · due 2026-12-13
-15. [Privacy · CA DROP] PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24 · due 2026-12-13
-16. [Kin] KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname · due 2026-12-13
-17. [Kin] KIN-GEM-62 · Kin: the Matukaitis family in Hartshorne in the 1910 and 1920 censuses · due 2026-12-13
-18. [Aether · Atmospheric & Field Lab] AET-GEM-22 · Aether: snow at Frazier Park by month (NOAA normals and records) · due 2026-12-13
-19. [Polis · Civic & Legal Watch] POL-GEM-12 · Polis: the Kern County Board of Supervisors' 2027 meetings and how to speak at one · due 2026-12-13
-20. [Continuity · Sovereign Vault] CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages · due 2026-12-13
-21. [Atlas · Work & Pay] ATL-GEM-06 · Atlas: California's 2027 minimum wage, exempt salary floor and sick-leave rules · due 2026-12-13
-22. [Aegis · Insurance & Cover] AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them · due 2026-12-13
-23. [Aegis · Insurance & Cover] AEG-GEM-08 · Aegis: motorcycle insurance in California (the MT-07) · due 2026-12-13
-24. [Prometheus Hub] HUB-GEM-29 · Prometheus Hub: the Forge on a phone after the minimum matrix (build d160): 15 findings · due 2026-12-14
-25. [Prometheus Hub] HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each) · due 2026-12-14
-26. [Prometheus Hub] HUB-GEM-31 · Prometheus Hub: five key pages measured with PageSpeed Insights (mobile) on today's build · due 2026-12-14
-27. [Kairos Meridian] KAI-GEM-18 · Kairos Meridian: the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks · due 2026-12-14
-28. [Kairos Meridian] KAI-GEM-19 · Kairos Meridian: 2027 USPS, UPS and FedEx holiday closures and no-delivery days · due 2026-12-14
-29. [Kairos Meridian] KAI-GEM-20 · Kairos Meridian: El Tejon Unified's 2026-27 board meetings and minimum days · due 2026-12-14
-30. [Midas Ledger] MID-GEM-17 · Midas: 12 more rows for the library's rules tab: Regulation Z on promotional and deferred-interest balances, late fees and penalty rates, from the regulation text · due 2026-12-14
-31. [Hephaestus Hearth] HEA-GEM-44 · Hephaestus Hearth: freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) · due 2026-12-14
-32. [Hephaestus Hearth] HEA-GEM-45 · Hephaestus Hearth: when Kern County needs a permit for a water heater, furnace, reroof, windows, solar or an EV charger, and the fee · due 2026-12-14
-33. [Hephaestus Hearth] HEA-GEM-46 · Hephaestus Hearth: wood stoves and fireplaces at Frazier Park: which air district, burn-day rules and EPA-certified stove rules · due 2026-12-14
-34. [Garage] GAR-GEM-22 · Garage: California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions · due 2026-12-14
-35. [Garage] GAR-GEM-23 · Garage: California motorcycle rules for the MT-07: helmets, lane splitting, the M1 licence and passengers · due 2026-12-14
-36. [Garage] GAR-GEM-24 · Garage: the Sorento Hybrid's own procedures: 12-volt jump, ready mode, towing it, and the hybrid warning signs · due 2026-12-14
-37. [Apollo Temple] APO-GEM-17 · Apollo Temple: fridge and freezer times for 30 common foods (USDA FoodKeeper) · due 2026-12-14
-38. [Apollo Temple] APO-GEM-18 · Apollo Temple: caffeine, alcohol, added sugar and sodium: the official daily limits and the amount in 30 common drinks and foods · due 2026-12-14
-39. [Apollo Temple] APO-GEM-19 · Apollo Temple: sleep: the AASM and CDC hours by age and 15 sleep-hygiene rules · due 2026-12-14
-40. [Agora] SEL-GEM-12 · Agora: PCGS and NGC coin grading fees and service tiers for 2027 · due 2026-12-14
-41. [Agora] SEL-GEM-13 · Agora: mailing coins and bullion: USPS rules for Registered Mail, insurance limits and declared value · due 2026-12-14
-42. [Agora] SEL-GEM-14 · Agora: how the big online bullion dealers price their buybacks (APMEX, JM Bullion, SD Bullion) · due 2026-12-14
-43. [Records · Paper Killer] REC-GEM-13 · Records: California REAL ID in 2027: the documents DMV accepts · due 2026-12-14
-44. [Records · Paper Killer] REC-GEM-14 · Records: Social Security: replacement card, the my Social Security account and the earnings record · due 2026-12-14
-45. [Records · Paper Killer] REC-GEM-15 · Records: Kern County Recorder: copies of deeds and recorded documents, fees for 2026 · due 2026-12-14
-46. [Icarus Stake] ICA-GEM-18 · Icarus Stake: 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) · due 2026-12-14
-47. [Icarus Stake] ICA-GEM-19 · Icarus Stake: the announced Q4 2026 report dates for the 20 largest US companies (their own IR pages) · due 2026-12-14
-48. [Icarus Stake] ICA-GEM-20 · Icarus Stake: 2027 capital gains brackets, the NIIT threshold and the wash-sale rule (IRS) · due 2026-12-14
-49. [Hermes Post] HER-GEM-16 · Hermes Post: reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection · due 2026-12-14
-50. [Hermes Post] HER-GEM-17 · Hermes Post: 30 package and delivery scam texts and each company's own 'how we contact you' statement (USPS, UPS, FedEx, Amazon) · due 2026-12-14
-51. [Hermes Post] HER-GEM-18 · Hermes Post: California utilities' grace periods and late-fee rules (CPUC, SCE, SoCalGas) · due 2026-12-14
-52. [Bossa Piano Studio] PIA-GEM-11 · Bossa Piano Studio: the 24 tunes' composers and lyricists (born, died) and each tune's first recording · due 2026-12-14
-53. [Bossa Piano Studio] PIA-GEM-12 · Bossa Piano Studio: 15 findings on how adults learn piano best (peer-reviewed studies) · due 2026-12-14
-54. [Bossa Piano Studio] PIA-GEM-13 · Bossa Piano Studio: connecting a digital piano to an Android phone (USB-OTG and Bluetooth MIDI), from Android's and the makers' docs · due 2026-12-14
-55. [Bastion · Mountain Prep] BAS-GEM-17 · Bastion: storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) · due 2026-12-14
-56. [Bastion · Mountain Prep] BAS-GEM-18 · Bastion: generator safety: carbon monoxide, backfeed, transfer switches and SCE's rules · due 2026-12-14
-57. [Bastion · Mountain Prep] BAS-GEM-19 · Bastion: pets in an evacuation: Kern County Animal Services and the ASPCA's plan and kit · due 2026-12-14
-58. [Athenaeum · Idea Vault] ATH-GEM-21 · Athenaeum: History: California from the Mexican era to the railroad, 1821-1876 (25 entries) · due 2026-12-14
-59. [Athenaeum · Idea Vault] ATH-GEM-22 · Athenaeum: History: Mexico, 1810-2000 (25 entries) · due 2026-12-14
-60. [Athenaeum · Idea Vault] ATH-GEM-23 · Athenaeum: History: World War I and the US Army engineers, 1914-1919 (25 entries) · due 2026-12-14
-61. [Odyssey · Trips & Away Mode] ODY-GEM-33 · Odyssey: entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) · due 2026-12-14
-62. [Odyssey · Trips & Away Mode] ODY-GEM-34 · Odyssey: the 10 California State Parks nearest Frazier Park: fees, hours and reservations · due 2026-12-14
-63. [Odyssey · Trips & Away Mode] ODY-GEM-35 · Odyssey: away mode: USPS Hold Mail, package holds and Informed Delivery rules · due 2026-12-14
-64. [Privacy · CA DROP] PRI-GEM-18 · Privacy: a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) · due 2026-12-14
-65. [Privacy · CA DROP] PRI-GEM-19 · Privacy: credit freezes: Equifax, Experian, TransUnion, Innovis, ChexSystems and NCTUE (official pages) · due 2026-12-14
-66. [Privacy · CA DROP] PRI-GEM-20 · Privacy: Californians' privacy rights under the CCPA and the Delete Act, and how to use each (CPPA, AG) · due 2026-12-14
-67. [Argus Album] ARG-GEM-15 · Argus Album: AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) · due 2026-12-14
-68. [Argus Album] ARG-GEM-16 · Argus Album: Google Photos: storage, quality settings and export limits (Google's help pages) · due 2026-12-14
-69. [Argus Album] ARG-GEM-17 · Argus Album: archiving photos: the Library of Congress's recommended formats and sustainability factors · due 2026-12-14
-70. [Ludus Arcade] GAM-GEM-10 · Ludus Arcade: PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) · due 2026-12-14
-71. [Ludus Arcade] GAM-GEM-11 · Ludus Arcade: PlayStation Plus Essential, Extra and Premium additions for December 2026 and January 2027 · due 2026-12-14
-72. [Ludus Arcade] GAM-GEM-12 · Ludus Arcade: the winter sales: Steam and PlayStation Store dates, 2026-27 · due 2026-12-14
-73. [Forge] FOR-GEM-09 · Forge: the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar · due 2026-12-14
-74. [Forge] FOR-GEM-10 · Forge: every task sent back in the last three weeks: why, and what its text should have said · due 2026-12-14
-75. [Forge] FOR-GEM-11 · Forge: the Gemini API's free-tier models, rate limits and daily quotas as published today · due 2026-12-14
-76. [Foundry] FDY-GEM-09 · Foundry: price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) · due 2026-12-14
-77. [Foundry] FDY-GEM-10 · Foundry: a US provisional patent application: USPTO fees (micro entity) and the steps · due 2026-12-14
-78. [Foundry] FDY-GEM-11 · Foundry: for each of the 11 inventions, the closest product on sale today, its price and what it lacks · due 2026-12-14
-79. [Observatory] OBS-GEM-09 · Observatory: five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon · due 2026-12-14
-80. [Observatory] OBS-GEM-10 · Observatory: each subject's scheduled 2027 events (conferences, launches, data releases) · due 2026-12-14
-81. [Observatory] OBS-GEM-11 · Observatory: 40 terms across the 8 subjects with their official definitions · due 2026-12-14
-82. [Kin] KIN-GEM-63 · Kin: ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) · due 2026-12-14
-83. [Kin] KIN-GEM-64 · Kin: Joseph Pavia's naturalization in Detroit: his petition number from the index (Eastern District of Michigan) and the NARA series · due 2026-12-14
-84. [Kin] KIN-GEM-65 · Kin: Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) · due 2026-12-14
-85. [Aether · Atmospheric & Field Lab] AET-GEM-23 · Aether: wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record · due 2026-12-14
-86. [Aether · Atmospheric & Field Lab] AET-GEM-24 · Aether: the air-quality stations nearest Frazier Park and their 2025-26 days over AQI 100 (EPA AirData) · due 2026-12-14
-87. [Aether · Atmospheric & Field Lab] AET-GEM-25 · Aether: earthquakes near Frazier Park: the San Andreas and Garlock faults and USGS shaking hazard for the town · due 2026-12-14
-88. [Polis · Civic & Legal Watch] POL-GEM-13 · Polis: California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent · due 2026-12-14
-89. [Polis · Civic & Legal Watch] POL-GEM-14 · Polis: the certified November 2026 results for Kern County and the state measures · due 2026-12-14
-90. [Polis · Civic & Legal Watch] POL-GEM-15 · Polis: California's consumer laws on auto-renewals, junk fees and cancelling online (AG, statutes) · due 2026-12-14
-91. [Mythos · Creative & Lore Studio] MYT-GEM-07 · Mythos: 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions · due 2026-12-14
-92. [Mythos · Creative & Lore Studio] MYT-GEM-08 · Mythos: self-publishing terms in 2027: Kindle Direct Publishing and IngramSpark (royalties, ISBN, print cost) · due 2026-12-14
-93. [Mythos · Creative & Lore Studio] MYT-GEM-09 · Mythos: 15 sources of fonts and art safe for a book cover, with their exact licence terms · due 2026-12-14
-94. [Continuity · Sovereign Vault] CON-GEM-14 · Continuity: California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access · due 2026-12-14
-95. [Continuity · Sovereign Vault] CON-GEM-15 · Continuity: finding lost life insurance, pensions and unclaimed property (NAIC locator, the State Controller, PBGC) · due 2026-12-14
-96. [Continuity · Sovereign Vault] CON-GEM-16 · Continuity: emergency access in password managers: Bitwarden, 1Password, Google Password Manager and Samsung Pass · due 2026-12-14
-97. [Atlas · Work & Pay] ATL-GEM-07 · Atlas: California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) · due 2026-12-14
-98. [Atlas · Work & Pay] ATL-GEM-08 · Atlas: 2027 401(k), 403(b) and IRA limits and catch-ups (IRS) · due 2026-12-14
-99. [Atlas · Work & Pay] ATL-GEM-09 · Atlas: California unemployment insurance in 2027: weekly benefit, eligibility and filing (EDD) · due 2026-12-14
-100. [Aegis · Insurance & Cover] AEG-GEM-09 · Aegis: Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums · due 2026-12-14
-101. [Aegis · Insurance & Cover] AEG-GEM-10 · Aegis: umbrella insurance in California: what it covers and the usual underlying limits (CDI, III) · due 2026-12-14
-102. [Aegis · Insurance & Cover] AEG-GEM-11 · Aegis: life insurance in California: term vs whole, the free-look period and the CDI's consumer guide · due 2026-12-14
-103. [Quartermaster · Supply & Valley Runs] QMR-GEM-01 · Quartermaster: how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance · due 2026-12-14
-104. [Quartermaster · Supply & Valley Runs] QMR-GEM-02 · Quartermaster: the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs · due 2026-12-14
-105. [Quartermaster · Supply & Valley Runs] QMR-GEM-03 · Quartermaster: free USPS shipping supplies and the Priority Mail box sizes and weights · due 2026-12-14
-106. [Midas Ledger] MID-GEM-18 · Midas: the newest card agreement on file for each of the 25 issuers in the library, from the CFPB's agreement database · due 2026-12-16
-107. [Ludus Arcade] GAM-GEM-09 · Games: GTA VI updates and fixes from Dec 16 to Jan 15 · due 2026-12-22
-108. [Midas Ledger] MID-GEM-16 · Midas: the full 2026 and 2027 federal and California rate tables, not just the headline limits · due 2026-12-28
-109. [Kairos Meridian] KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published · due 2026-12-31
-110. [Aether · Atmospheric & Field Lab] AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued · due 2027-01-03
-111. [Atlas · Work & Pay] ATL-GEM-05 · Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T) · due 2027-01-10
-112. [Kairos Meridian] KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them · due 2027-01-15
-113. [Agora] SEL-GEM-07 · Selling: USPS retail prices after the holiday price ends (from 2027-01-18) · due 2027-01-20
-114. [Polis · Civic & Legal Watch] POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities · due 2027-01-20
+2. [Prometheus Hub] HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time) · due 2026-12-13
+3. [Hephaestus Hearth] HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other) · due 2026-12-13
+4. [Hephaestus Hearth] HEA-GEM-43 · Hearth: the 2027 electric and gas baseline for Frazier Park (SCE and SoCalGas) · due 2026-12-13
+5. [Garage] GAR-GEM-20 · Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual · due 2026-12-13
+6. [Garage] GAR-GEM-21 · Garage: the Sorento Hybrid's 12-volt battery and hybrid battery warranty and care, from Kia · due 2026-12-13
+7. [Agora] SEL-GEM-11 · Agora: the Form 1099-K thresholds for 2026 and 2027 · due 2026-12-13
+8. [Icarus Stake] ICA-GEM-17 · Icarus: the latest Treasury bill auction rates · due 2026-12-13
+9. [Bossa Piano Studio] PIA-GEM-10 · Piano: the 1931 songs' copyright records (are they really public domain on 1 January 2027?) · due 2026-12-13
+10. [Odyssey · Trips & Away Mode] ODY-GEM-32 · Odyssey: entering the Philippines on a US passport in 2027 · due 2026-12-13
+11. [Privacy · CA DROP] PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24 · due 2026-12-13
+12. [Kin] KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname · due 2026-12-13
+13. [Kin] KIN-GEM-62 · Kin: the Matukaitis family in Hartshorne in the 1910 and 1920 censuses · due 2026-12-13
+14. [Aether · Atmospheric & Field Lab] AET-GEM-22 · Aether: snow at Frazier Park by month (NOAA normals and records) · due 2026-12-13
+15. [Polis · Civic & Legal Watch] POL-GEM-12 · Polis: the Kern County Board of Supervisors' 2027 meetings and how to speak at one · due 2026-12-13
+16. [Continuity · Sovereign Vault] CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages · due 2026-12-13
+17. [Atlas · Work & Pay] ATL-GEM-06 · Atlas: California's 2027 minimum wage, exempt salary floor and sick-leave rules · due 2026-12-13
+18. [Aegis · Insurance & Cover] AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them · due 2026-12-13
+19. [Aegis · Insurance & Cover] AEG-GEM-08 · Aegis: motorcycle insurance in California (the MT-07) · due 2026-12-13
+20. [Prometheus Hub] HUB-GEM-29 · Prometheus Hub: the Forge on a phone after the minimum matrix (build d160): 15 findings · due 2026-12-14
+21. [Prometheus Hub] HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each) · due 2026-12-14
+22. [Prometheus Hub] HUB-GEM-31 · Prometheus Hub: five key pages measured with PageSpeed Insights (mobile) on today's build · due 2026-12-14
+23. [Midas Ledger] MID-GEM-17 · Midas: 12 more rows for the library's rules tab: Regulation Z on promotional and deferred-interest balances, late fees and penalty rates, from the regulation text · due 2026-12-14
+24. [Apollo Temple] APO-GEM-17 · Apollo Temple: fridge and freezer times for 30 common foods (USDA FoodKeeper) · due 2026-12-14
+25. [Apollo Temple] APO-GEM-18 · Apollo Temple: caffeine, alcohol, added sugar and sodium: the official daily limits and the amount in 30 common drinks and foods · due 2026-12-14
+26. [Apollo Temple] APO-GEM-19 · Apollo Temple: sleep: the AASM and CDC hours by age and 15 sleep-hygiene rules · due 2026-12-14
+27. [Icarus Stake] ICA-GEM-18 · Icarus Stake: 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) · due 2026-12-14
+28. [Icarus Stake] ICA-GEM-19 · Icarus Stake: the announced Q4 2026 report dates for the 20 largest US companies (their own IR pages) · due 2026-12-14
+29. [Icarus Stake] ICA-GEM-20 · Icarus Stake: 2027 capital gains brackets, the NIIT threshold and the wash-sale rule (IRS) · due 2026-12-14
+30. [Hermes Post] HER-GEM-16 · Hermes Post: reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection · due 2026-12-14
+31. [Hermes Post] HER-GEM-17 · Hermes Post: 30 package and delivery scam texts and each company's own 'how we contact you' statement (USPS, UPS, FedEx, Amazon) · due 2026-12-14
+32. [Hermes Post] HER-GEM-18 · Hermes Post: California utilities' grace periods and late-fee rules (CPUC, SCE, SoCalGas) · due 2026-12-14
+33. [Bossa Piano Studio] PIA-GEM-11 · Bossa Piano Studio: the 24 tunes' composers and lyricists (born, died) and each tune's first recording · due 2026-12-14
+34. [Bossa Piano Studio] PIA-GEM-12 · Bossa Piano Studio: 15 findings on how adults learn piano best (peer-reviewed studies) · due 2026-12-14
+35. [Bossa Piano Studio] PIA-GEM-13 · Bossa Piano Studio: connecting a digital piano to an Android phone (USB-OTG and Bluetooth MIDI), from Android's and the makers' docs · due 2026-12-14
+36. [Bastion · Mountain Prep] BAS-GEM-17 · Bastion: storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) · due 2026-12-14
+37. [Bastion · Mountain Prep] BAS-GEM-18 · Bastion: generator safety: carbon monoxide, backfeed, transfer switches and SCE's rules · due 2026-12-14
+38. [Bastion · Mountain Prep] BAS-GEM-19 · Bastion: pets in an evacuation: Kern County Animal Services and the ASPCA's plan and kit · due 2026-12-14
+39. [Athenaeum · Idea Vault] ATH-GEM-21 · Athenaeum: History: California from the Mexican era to the railroad, 1821-1876 (25 entries) · due 2026-12-14
+40. [Athenaeum · Idea Vault] ATH-GEM-22 · Athenaeum: History: Mexico, 1810-2000 (25 entries) · due 2026-12-14
+41. [Athenaeum · Idea Vault] ATH-GEM-23 · Athenaeum: History: World War I and the US Army engineers, 1914-1919 (25 entries) · due 2026-12-14
+42. [Odyssey · Trips & Away Mode] ODY-GEM-33 · Odyssey: entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) · due 2026-12-14
+43. [Odyssey · Trips & Away Mode] ODY-GEM-34 · Odyssey: the 10 California State Parks nearest Frazier Park: fees, hours and reservations · due 2026-12-14
+44. [Odyssey · Trips & Away Mode] ODY-GEM-35 · Odyssey: away mode: USPS Hold Mail, package holds and Informed Delivery rules · due 2026-12-14
+45. [Privacy · CA DROP] PRI-GEM-18 · Privacy: a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) · due 2026-12-14
+46. [Privacy · CA DROP] PRI-GEM-19 · Privacy: credit freezes: Equifax, Experian, TransUnion, Innovis, ChexSystems and NCTUE (official pages) · due 2026-12-14
+47. [Privacy · CA DROP] PRI-GEM-20 · Privacy: Californians' privacy rights under the CCPA and the Delete Act, and how to use each (CPPA, AG) · due 2026-12-14
+48. [Argus Album] ARG-GEM-15 · Argus Album: AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) · due 2026-12-14
+49. [Argus Album] ARG-GEM-16 · Argus Album: Google Photos: storage, quality settings and export limits (Google's help pages) · due 2026-12-14
+50. [Argus Album] ARG-GEM-17 · Argus Album: archiving photos: the Library of Congress's recommended formats and sustainability factors · due 2026-12-14
+51. [Ludus Arcade] GAM-GEM-10 · Ludus Arcade: PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) · due 2026-12-14
+52. [Ludus Arcade] GAM-GEM-11 · Ludus Arcade: PlayStation Plus Essential, Extra and Premium additions for December 2026 and January 2027 · due 2026-12-14
+53. [Ludus Arcade] GAM-GEM-12 · Ludus Arcade: the winter sales: Steam and PlayStation Store dates, 2026-27 · due 2026-12-14
+54. [Forge] FOR-GEM-09 · Forge: the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar · due 2026-12-14
+55. [Forge] FOR-GEM-10 · Forge: every task sent back in the last three weeks: why, and what its text should have said · due 2026-12-14
+56. [Forge] FOR-GEM-11 · Forge: the Gemini API's free-tier models, rate limits and daily quotas as published today · due 2026-12-14
+57. [Foundry] FDY-GEM-09 · Foundry: price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) · due 2026-12-14
+58. [Foundry] FDY-GEM-10 · Foundry: a US provisional patent application: USPTO fees (micro entity) and the steps · due 2026-12-14
+59. [Foundry] FDY-GEM-11 · Foundry: for each of the 11 inventions, the closest product on sale today, its price and what it lacks · due 2026-12-14
+60. [Observatory] OBS-GEM-09 · Observatory: five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon · due 2026-12-14
+61. [Observatory] OBS-GEM-10 · Observatory: each subject's scheduled 2027 events (conferences, launches, data releases) · due 2026-12-14
+62. [Observatory] OBS-GEM-11 · Observatory: 40 terms across the 8 subjects with their official definitions · due 2026-12-14
+63. [Kin] KIN-GEM-63 · Kin: ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) · due 2026-12-14
+64. [Kin] KIN-GEM-64 · Kin: Joseph Pavia's naturalization in Detroit: his petition number from the index (Eastern District of Michigan) and the NARA series · due 2026-12-14
+65. [Kin] KIN-GEM-65 · Kin: Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) · due 2026-12-14
+66. [Aether · Atmospheric & Field Lab] AET-GEM-23 · Aether: wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record · due 2026-12-14
+67. [Aether · Atmospheric & Field Lab] AET-GEM-24 · Aether: the air-quality stations nearest Frazier Park and their 2025-26 days over AQI 100 (EPA AirData) · due 2026-12-14
+68. [Aether · Atmospheric & Field Lab] AET-GEM-25 · Aether: earthquakes near Frazier Park: the San Andreas and Garlock faults and USGS shaking hazard for the town · due 2026-12-14
+69. [Polis · Civic & Legal Watch] POL-GEM-13 · Polis: California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent · due 2026-12-14
+70. [Polis · Civic & Legal Watch] POL-GEM-14 · Polis: the certified November 2026 results for Kern County and the state measures · due 2026-12-14
+71. [Polis · Civic & Legal Watch] POL-GEM-15 · Polis: California's consumer laws on auto-renewals, junk fees and cancelling online (AG, statutes) · due 2026-12-14
+72. [Mythos · Creative & Lore Studio] MYT-GEM-07 · Mythos: 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions · due 2026-12-14
+73. [Mythos · Creative & Lore Studio] MYT-GEM-08 · Mythos: self-publishing terms in 2027: Kindle Direct Publishing and IngramSpark (royalties, ISBN, print cost) · due 2026-12-14
+74. [Mythos · Creative & Lore Studio] MYT-GEM-09 · Mythos: 15 sources of fonts and art safe for a book cover, with their exact licence terms · due 2026-12-14
+75. [Continuity · Sovereign Vault] CON-GEM-14 · Continuity: California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access · due 2026-12-14
+76. [Continuity · Sovereign Vault] CON-GEM-15 · Continuity: finding lost life insurance, pensions and unclaimed property (NAIC locator, the State Controller, PBGC) · due 2026-12-14
+77. [Continuity · Sovereign Vault] CON-GEM-16 · Continuity: emergency access in password managers: Bitwarden, 1Password, Google Password Manager and Samsung Pass · due 2026-12-14
+78. [Atlas · Work & Pay] ATL-GEM-07 · Atlas: California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) · due 2026-12-14
+79. [Atlas · Work & Pay] ATL-GEM-08 · Atlas: 2027 401(k), 403(b) and IRA limits and catch-ups (IRS) · due 2026-12-14
+80. [Atlas · Work & Pay] ATL-GEM-09 · Atlas: California unemployment insurance in 2027: weekly benefit, eligibility and filing (EDD) · due 2026-12-14
+81. [Aegis · Insurance & Cover] AEG-GEM-09 · Aegis: Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums · due 2026-12-14
+82. [Aegis · Insurance & Cover] AEG-GEM-10 · Aegis: umbrella insurance in California: what it covers and the usual underlying limits (CDI, III) · due 2026-12-14
+83. [Aegis · Insurance & Cover] AEG-GEM-11 · Aegis: life insurance in California: term vs whole, the free-look period and the CDI's consumer guide · due 2026-12-14
+84. [Quartermaster · Supply & Valley Runs] QMR-GEM-01 · Quartermaster: how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance · due 2026-12-14
+85. [Quartermaster · Supply & Valley Runs] QMR-GEM-02 · Quartermaster: the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs · due 2026-12-14
+86. [Quartermaster · Supply & Valley Runs] QMR-GEM-03 · Quartermaster: free USPS shipping supplies and the Priority Mail box sizes and weights · due 2026-12-14
+87. [Midas Ledger] MID-GEM-18 · Midas: the newest card agreement on file for each of the 25 issuers in the library, from the CFPB's agreement database · due 2026-12-16
+88. [Kairos Meridian] KAI-GEM-21 · Kairos: sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO) · due 2026-12-17
+89. [Hephaestus Hearth] HEA-GEM-47 · Hephaestus Hearth: how often each part of the house needs care: furnace filter, water heater flush and anode, gutters, roof, chimney (NFPA 211), alarms, dryer vent · due 2026-12-17
+90. [Garage] GAR-GEM-25 · Garage: tires and chains for the 2025 Sorento Hybrid: sizes, pressures, rotation, TPMS and chain class (Kia manual, Caltrans chain control) · due 2026-12-17
+91. [Agora] SEL-GEM-15 · Agora: when an occasional seller in California needs a seller's permit, and what marketplaces collect for you (CDTFA) · due 2026-12-17
+92. [Records · Paper Killer] REC-GEM-16 · Records: renewing a US passport in 2027: by mail (DS-82), online, fees and processing times (travel.state.gov) · due 2026-12-17
+93. [Records · Paper Killer] REC-GEM-17 · Records: smog check and registration for the 2025 Sorento Hybrid and the 2021 MT-07 (DMV and BAR) · due 2026-12-17
+94. [Records · Paper Killer] REC-GEM-18 · Records: Kern County property tax for a homeowner: the homeowners' exemption (BOE-266), supplemental bills, installments and the Prop 19 transfer rules · due 2026-12-17
+95. [Ludus Arcade] GAM-GEM-09 · Games: GTA VI updates and fixes from Dec 16 to Jan 15 · due 2026-12-22
+96. [Midas Ledger] MID-GEM-16 · Midas: the full 2026 and 2027 federal and California rate tables, not just the headline limits · due 2026-12-28
+97. [Kairos Meridian] KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published · due 2026-12-31
+98. [Aether · Atmospheric & Field Lab] AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued · due 2027-01-03
+99. [Atlas · Work & Pay] ATL-GEM-05 · Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T) · due 2027-01-10
+100. [Kairos Meridian] KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them · due 2027-01-15
+101. [Agora] SEL-GEM-07 · Selling: USPS retail prices after the holiday price ends (from 2027-01-18) · due 2027-01-20
+102. [Polis · Civic & Legal Watch] POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities · due 2027-01-20
 
 ==================== 1. MIDAS LEDGER ====================
 ## 1. MID-GEM-15 · Midas: 30 minimum-payment and payment-due lines from issuers' sample statements
@@ -184,116 +172,7 @@ IN THIS ORDER:
 - a guess written as a fact (write 'not stated' and name the page you checked)
 
 ==================== 2. PROMETHEUS HUB ====================
-## 2. HUB-GEM-32 · Prometheus Hub: fix the 23 run-8 rows Muse's second read rejected (each row re-sourced to a page that says it, or trimmed to what its page says)
-
-**Due:** 2026-12-12 · **State:** now
-
-**What it unlocks:** Each fixed row replaces its live panel row; a row that cannot be sourced comes out of the pillar.
-
-**Read first:**
-- https://drive.google.com/file/d/1ft1o2AF_yH7m3LKE9oezvmBPloWBMXbi/view
-
-**Do this:**
-1. Open Muse's second read (the input) for each row's finding and its fix list.
-2. For each of the 23 rows: find the page that prints the value and quote it, or change the value to what the cited page says; say which you did.
-3. Where only a blocked page has it (403 or 404 to a reader), say so in note and give the closest page a reader can open.
-
-**Make:** `hub_gemini_run8-fixes_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `file` (text): the run-8 file, e.g. apollo_gemini_nutrients-120
-- `row` (number): the row number in that file
-- `field` (text): the field changed or re-sourced
-- `value` (text): the value now, as the page prints it
-- `action` (text): re-sourced | corrected | trimmed | dropped
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word, carrying the value
-- `note` (text): what was wrong and what changed, one line
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 23
-
-**Done when:** 23 rows, each value on the page it cites.
-
-**How Claude checks it:**
-- Claude opens every row's page and finds each quote.
-- Muse second-reads a sample before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a row whose quote does not carry its value
-
-==================== 3. BASTION · MOUNTAIN PREP ====================
-## 3. BAS-GEM-20 · Bastion: re-source every dated closure on the ten ways out (one row per closure, from the notice that announced it)
-
-**Due:** 2026-12-12 · **State:** now
-
-**What it unlocks:** Each confirmed closure joins its road's card in Bastion's 'Every way out' panel.
-
-**Read first:**
-- https://dot.ca.gov/caltrans-near-me/district-7/district-7-news
-- https://www.fs.usda.gov/r05/lospadres
-- https://kerncountyfire.org/
-
-**Do this:**
-1. For each of the ten roads in BAS-GEM-15, find closures since 2020 in Caltrans district news releases, CHP incident releases, Kern County Fire or Kern County Public Works notices, and Los Padres National Forest closure orders.
-2. One row per closure: the road, the dates as the notice gives them, the stretch closed, why, and the notice's own address and words.
-3. Write 'not found' for a road with none; never cite a contact page, a campground page or a news aggregator.
-
-**Make:** `bastion_gemini_closures_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `road` (text): one of the ten roads, as named in Bastion (e.g. 'I-5 north: the Grapevine', 'Lockwood Valley Road')
-- `from` (date): first day closed, YYYY-MM-DD, as the notice gives it
-- `to` (text): last day closed, YYYY-MM-DD, or 'not stated'
-- `stretch` (text): where it was closed, in the notice's words
-- `why` (text): the cause the notice names
-- `source_url` (url): the notice itself (news release, incident page, closure order)
-- `quote` (text): under 300 characters, word for word, carrying the dates
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each a closure its own notice states, with the dates in the quote.
-
-**How Claude checks it:**
-- Claude opens every row's page and finds each quote and its dates.
-- Muse second-reads a sample before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a date that is not in the quote
-
-==================== 4. PROMETHEUS HUB ====================
-## 4. HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time)
+## 2. HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time)
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -343,8 +222,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 5. HEPHAESTUS HEARTH ====================
-## 5. HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other)
+==================== 3. HEPHAESTUS HEARTH ====================
+## 3. HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other)
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -394,8 +273,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 6. HEPHAESTUS HEARTH ====================
-## 6. HEA-GEM-43 · Hearth: the 2027 electric and gas baseline for Frazier Park (SCE and SoCalGas)
+==================== 4. HEPHAESTUS HEARTH ====================
+## 4. HEA-GEM-43 · Hearth: the 2027 electric and gas baseline for Frazier Park (SCE and SoCalGas)
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -443,8 +322,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 7. GARAGE ====================
-## 7. GAR-GEM-20 · Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual
+==================== 5. GARAGE ====================
+## 5. GAR-GEM-20 · Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -493,8 +372,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 8. GARAGE ====================
-## 8. GAR-GEM-21 · Garage: the Sorento Hybrid's 12-volt battery and hybrid battery warranty and care, from Kia
+==================== 6. GARAGE ====================
+## 6. GAR-GEM-21 · Garage: the Sorento Hybrid's 12-volt battery and hybrid battery warranty and care, from Kia
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -541,8 +420,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 9. AGORA ====================
-## 9. SEL-GEM-11 · Agora: the Form 1099-K thresholds for 2026 and 2027
+==================== 7. AGORA ====================
+## 7. SEL-GEM-11 · Agora: the Form 1099-K thresholds for 2026 and 2027
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -589,8 +468,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 10. ICARUS STAKE ====================
-## 10. ICA-GEM-17 · Icarus: the latest Treasury bill auction rates
+==================== 8. ICARUS STAKE ====================
+## 8. ICA-GEM-17 · Icarus: the latest Treasury bill auction rates
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -638,8 +517,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 11. BOSSA PIANO STUDIO ====================
-## 11. PIA-GEM-10 · Piano: the 1931 songs' copyright records (are they really public domain on 1 January 2027?)
+==================== 9. BOSSA PIANO STUDIO ====================
+## 9. PIA-GEM-10 · Piano: the 1931 songs' copyright records (are they really public domain on 1 January 2027?)
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -686,118 +565,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 12. ATHENAEUM · IDEA VAULT ====================
-## 12. ATH-GEM-19 · History: the Mountain communities (Frazier Park, Lebec, Lake of the Woods, Pine Mountain Club, Fort Tejon), 1850-2025
-
-**Due:** 2026-12-13 · **State:** now
-
-**What it unlocks:** Joseph's own town in the world history.
-
-**Read first:**
-- https://www.parks.ca.gov/?page_id=585
-
-**Do this:**
-1. 25 entries: founding, roads, fires, floods, the ski area, schools, Fort Tejon, the towns' own milestones.
-2. Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision (day, month, year, decade, century), title, text, regions only from: california, united-states, philippines, world (and the others listed in tools/history/build.py REGIONS), themes only from: war, disease, economy, politics, climate, technology, migration, law, labor, religion, society, industry, culture; place as {place, lat, lon} numbers; sources as [{cite, url}] with https only; quotes as a list of strings.
-
-**Make:** `athenaeum_gemini_history-mountain_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `id` (text): his-<place>-<year>-<slug>
-- `date` (text): YYYY or YYYY-MM-DD
-- `precision` (text): day, month, year, decade
-- `title` (text): short
-- `text` (text): two sentences
-- `regions` (list): allowed values only
-- `themes` (list): allowed values only
-- `place` (object): {place, lat, lon}
-- `sources` (list): [{cite, url}]
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 25
-
-**Done when:** 25 entries in the schema exactly.
-
-**How Claude checks it:**
-- Claude checks three rows against their pages.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler)
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-==================== 13. ATHENAEUM · IDEA VAULT ====================
-## 13. ATH-GEM-20 · History: the Philippines under Spain, 1521-1898
-
-**Due:** 2026-12-13 · **State:** now
-
-**What it unlocks:** The Philippines' history runs unbroken in Athenaeum.
-
-**Read first:**
-- https://www.britannica.com/place/Philippines/History
-
-**Do this:**
-1. 20 entries from Magellan (1521) to the revolution (1896-98).
-2. Prefer the Philippine government's or the National Historical Commission's pages; Britannica only where nothing official exists.
-3. Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision (day, month, year, decade, century), title, text, regions only from: california, united-states, philippines, world (and the others listed in tools/history/build.py REGIONS), themes only from: war, disease, economy, politics, climate, technology, migration, law, labor, religion, society, industry, culture; place as {place, lat, lon} numbers; sources as [{cite, url}] with https only; quotes as a list of strings.
-
-**Make:** `athenaeum_gemini_history-spanish-philippines_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `id` (text): his-philippines-<year>-<slug>
-- `date` (text): YYYY or YYYY-MM-DD
-- `precision` (text): day, month, year, decade
-- `title` (text): short
-- `text` (text): two sentences
-- `regions` (list): philippines (and world)
-- `themes` (list): allowed values only
-- `sources` (list): [{cite, url}]
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 20
-
-**Done when:** 20 entries in the schema exactly.
-
-**How Claude checks it:**
-- Claude checks three rows against their pages.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler)
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-==================== 14. ODYSSEY · TRIPS & AWAY MODE ====================
-## 14. ODY-GEM-32 · Odyssey: entering the Philippines on a US passport in 2027
+==================== 10. ODYSSEY · TRIPS & AWAY MODE ====================
+## 10. ODY-GEM-32 · Odyssey: entering the Philippines on a US passport in 2027
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -843,8 +612,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 15. PRIVACY · CA DROP ====================
-## 15. PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24
+==================== 11. PRIVACY · CA DROP ====================
+## 11. PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -893,8 +662,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 16. KIN ====================
-## 16. KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname
+==================== 12. KIN ====================
+## 12. KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -943,8 +712,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 17. KIN ====================
-## 17. KIN-GEM-62 · Kin: the Matukaitis family in Hartshorne in the 1910 and 1920 censuses
+==================== 13. KIN ====================
+## 13. KIN-GEM-62 · Kin: the Matukaitis family in Hartshorne in the 1910 and 1920 censuses
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -992,8 +761,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 18. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 18. AET-GEM-22 · Aether: snow at Frazier Park by month (NOAA normals and records)
+==================== 14. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 14. AET-GEM-22 · Aether: snow at Frazier Park by month (NOAA normals and records)
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -1040,8 +809,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 19. POLIS · CIVIC & LEGAL WATCH ====================
-## 19. POL-GEM-12 · Polis: the Kern County Board of Supervisors' 2027 meetings and how to speak at one
+==================== 15. POLIS · CIVIC & LEGAL WATCH ====================
+## 15. POL-GEM-12 · Polis: the Kern County Board of Supervisors' 2027 meetings and how to speak at one
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -1087,8 +856,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 20. CONTINUITY · SOVEREIGN VAULT ====================
-## 20. CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages
+==================== 16. CONTINUITY · SOVEREIGN VAULT ====================
+## 16. CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -1134,8 +903,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 21. ATLAS · WORK & PAY ====================
-## 21. ATL-GEM-06 · Atlas: California's 2027 minimum wage, exempt salary floor and sick-leave rules
+==================== 17. ATLAS · WORK & PAY ====================
+## 17. ATL-GEM-06 · Atlas: California's 2027 minimum wage, exempt salary floor and sick-leave rules
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -1181,8 +950,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 22. AEGIS · INSURANCE & COVER ====================
-## 22. AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them
+==================== 18. AEGIS · INSURANCE & COVER ====================
+## 18. AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -1230,8 +999,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 23. AEGIS · INSURANCE & COVER ====================
-## 23. AEG-GEM-08 · Aegis: motorcycle insurance in California (the MT-07)
+==================== 19. AEGIS · INSURANCE & COVER ====================
+## 19. AEG-GEM-08 · Aegis: motorcycle insurance in California (the MT-07)
 
 **Due:** 2026-12-13 · **State:** now
 
@@ -1277,8 +1046,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 24. PROMETHEUS HUB ====================
-## 24. HUB-GEM-29 · Prometheus Hub: the Forge on a phone after the minimum matrix (build d160): 15 findings
+==================== 20. PROMETHEUS HUB ====================
+## 20. HUB-GEM-29 · Prometheus Hub: the Forge on a phone after the minimum matrix (build d160): 15 findings
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1325,8 +1094,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 25. PROMETHEUS HUB ====================
-## 25. HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)
+==================== 21. PROMETHEUS HUB ====================
+## 21. HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1372,8 +1141,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 26. PROMETHEUS HUB ====================
-## 26. HUB-GEM-31 · Prometheus Hub: five key pages measured with PageSpeed Insights (mobile) on today's build
+==================== 22. PROMETHEUS HUB ====================
+## 22. HUB-GEM-31 · Prometheus Hub: five key pages measured with PageSpeed Insights (mobile) on today's build
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1423,151 +1192,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 27. KAIROS MERIDIAN ====================
-## 27. KAI-GEM-18 · Kairos Meridian: the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Kairos Meridian shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://aa.usno.navy.mil/data/MoonPhases
-- https://eclipse.gsfc.nasa.gov/
-
-**Do this:**
-1. From USNO (aa.usno.navy.mil), NASA's eclipse pages and the American Meteor Society: every 2027 equinox and solstice, full and new moon, any eclipse visible from California, and the major shower peaks.
-2. Times in Pacific time, as the source gives them.
-
-**Make:** `kairos_gemini_sky-2027_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `event` (text): what happens
-- `date` (date): YYYY-MM-DD (a range as start/end)
-- `source_url` (url): the page that shows the date
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 40
-
-**Done when:** 40 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 28. KAIROS MERIDIAN ====================
-## 28. KAI-GEM-19 · Kairos Meridian: 2027 USPS, UPS and FedEx holiday closures and no-delivery days
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Kairos Meridian shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.ups.com/us/en/support/shipping-support/shipping-special-care-regulations/holiday-schedule.page
-
-**Do this:**
-1. From usps.com, ups.com and fedex.com: every 2027 day each carrier is closed or does not deliver, and any modified-service day.
-
-**Make:** `kairos_gemini_carriers-2027_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `event` (text): what happens
-- `date` (date): YYYY-MM-DD (a range as start/end)
-- `source_url` (url): the page that shows the date
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 24
-
-**Done when:** 24 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 29. KAIROS MERIDIAN ====================
-## 29. KAI-GEM-20 · Kairos Meridian: El Tejon Unified's 2026-27 board meetings and minimum days
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Kairos Meridian shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.etusd.org/
-
-**Do this:**
-1. From etusd.org: every 2026-27 regular board meeting (date, time, place) and every minimum or early-release day.
-
-**Make:** `kairos_gemini_etusd-board_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `event` (text): what happens
-- `date` (date): YYYY-MM-DD (a range as start/end)
-- `source_url` (url): the page that shows the date
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 20
-
-**Done when:** 20 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 30. MIDAS LEDGER ====================
-## 30. MID-GEM-17 · Midas: 12 more rows for the library's rules tab: Regulation Z on promotional and deferred-interest balances, late fees and penalty rates, from the regulation text
+==================== 23. MIDAS LEDGER ====================
+## 23. MID-GEM-17 · Midas: 12 more rows for the library's rules tab: Regulation Z on promotional and deferred-interest balances, late fees and penalty rates, from the regulation text
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1616,292 +1242,8 @@ IN THIS ORDER:
 - a guess written as a fact (write 'not stated' and name the page you checked)
 - a rule paraphrased from a bank's or a blog's page instead of the regulation
 
-==================== 31. HEPHAESTUS HEARTH ====================
-## 31. HEA-GEM-44 · Hephaestus Hearth: freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS)
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Hephaestus Hearth shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://disastersafety.org/
-
-**Do this:**
-1. From energy.gov, redcross.org, disastersafety.org (IBHS) and the water heater maker's pages: insulating pipes, hose bibs, crawl spaces, the water heater, letting taps drip, and thawing a frozen pipe safely.
-
-**Make:** `hearth_gemini_winterize_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 20
-
-**Done when:** 20 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 32. HEPHAESTUS HEARTH ====================
-## 32. HEA-GEM-45 · Hephaestus Hearth: when Kern County needs a permit for a water heater, furnace, reroof, windows, solar or an EV charger, and the fee
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Hephaestus Hearth shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://kernpublicworks.com/building-and-development/
-
-**Do this:**
-1. From Kern County Public Works / Building Inspection pages and the fee schedule: per job, permit needed or exempt (quote the rule), and the fee.
-
-**Make:** `hearth_gemini_kern-permits_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 33. HEPHAESTUS HEARTH ====================
-## 33. HEA-GEM-46 · Hephaestus Hearth: wood stoves and fireplaces at Frazier Park: which air district, burn-day rules and EPA-certified stove rules
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Hephaestus Hearth shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.valleyair.org/
-- https://kernair.org/
-
-**Do this:**
-1. Find which air district covers Frazier Park (San Joaquin Valley APCD or Eastern Kern APCD) from the district's own map or rule.
-2. Its burn-day or no-burn rules, the EPA certification rule for new stoves, and any rebate.
-
-**Make:** `hearth_gemini_woodstove_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 34. GARAGE ====================
-## 34. GAR-GEM-22 · Garage: California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Garage shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.chp.ca.gov/programs-services/programs/child-safety-seats/
-
-**Do this:**
-1. From the CHP and the California Vehicle Code (27360, 27363) and Kia's owner's manual: the age, height and seat rules, and every LATCH and tether position in the Sorento.
-
-**Make:** `garage_gemini_car-seats_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 35. GARAGE ====================
-## 35. GAR-GEM-23 · Garage: California motorcycle rules for the MT-07: helmets, lane splitting, the M1 licence and passengers
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Garage shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.dmv.ca.gov/portal/handbook/motorcycle-handbook/
-
-**Do this:**
-1. From the DMV's motorcycle handbook, the CHP's lane-splitting page and the Vehicle Code: helmet law, lane splitting (CVC 21658.1), M1 renewal and passenger rules.
-
-**Make:** `garage_gemini_moto-rules_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 36. GARAGE ====================
-## 36. GAR-GEM-24 · Garage: the Sorento Hybrid's own procedures: 12-volt jump, ready mode, towing it, and the hybrid warning signs
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Garage shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://ownersmanual.kia.com/
-
-**Do this:**
-1. From Kia's owner's manual (ownersmanual.kia.com) for the 2025 Sorento Hybrid: jump-starting the 12-volt battery, starting in ready mode, towing it (flatbed or not), and what each hybrid warning means.
-
-**Make:** `garage_gemini_hybrid-howto_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 37. APOLLO TEMPLE ====================
-## 37. APO-GEM-17 · Apollo Temple: fridge and freezer times for 30 common foods (USDA FoodKeeper)
+==================== 24. APOLLO TEMPLE ====================
+## 24. APO-GEM-17 · Apollo Temple: fridge and freezer times for 30 common foods (USDA FoodKeeper)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1947,8 +1289,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 38. APOLLO TEMPLE ====================
-## 38. APO-GEM-18 · Apollo Temple: caffeine, alcohol, added sugar and sodium: the official daily limits and the amount in 30 common drinks and foods
+==================== 25. APOLLO TEMPLE ====================
+## 25. APO-GEM-18 · Apollo Temple: caffeine, alcohol, added sugar and sodium: the official daily limits and the amount in 30 common drinks and foods
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -1994,8 +1336,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 39. APOLLO TEMPLE ====================
-## 39. APO-GEM-19 · Apollo Temple: sleep: the AASM and CDC hours by age and 15 sleep-hygiene rules
+==================== 26. APOLLO TEMPLE ====================
+## 26. APO-GEM-19 · Apollo Temple: sleep: the AASM and CDC hours by age and 15 sleep-hygiene rules
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2041,291 +1383,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 40. AGORA ====================
-## 40. SEL-GEM-12 · Agora: PCGS and NGC coin grading fees and service tiers for 2027
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Agora shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.pcgs.com/services
-- https://www.ngccoin.com/submit/services-fees/
-
-**Do this:**
-1. From pcgs.com and ngccoin.com: every submission tier, its fee, value limit, turnaround and the membership needed, plus shipping and handling fees.
-
-**Make:** `selling_gemini_grading-fees_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 20
-
-**Done when:** 20 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 41. AGORA ====================
-## 41. SEL-GEM-13 · Agora: mailing coins and bullion: USPS rules for Registered Mail, insurance limits and declared value
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Agora shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://pe.usps.com/text/dmm300/503.htm
-
-**Do this:**
-1. From pe.usps.com (DMM 503) and usps.com: Registered Mail rules and fees, insurance maximums, what counts as negotiable items, and the declared-value rule.
-
-**Make:** `selling_gemini_usps-coins_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 15
-
-**Done when:** 15 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 42. AGORA ====================
-## 42. SEL-GEM-14 · Agora: how the big online bullion dealers price their buybacks (APMEX, JM Bullion, SD Bullion)
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Agora shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.apmex.com/sell-to-us
-
-**Do this:**
-1. From each dealer's own 'sell to us' and terms pages: how the buy price is set, minimums, payment timing, shipping and insurance on the way to them.
-
-**Make:** `selling_gemini_buyback_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 15
-
-**Done when:** 15 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 43. RECORDS · PAPER KILLER ====================
-## 43. REC-GEM-13 · Records: California REAL ID in 2027: the documents DMV accepts
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Records shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/real-id/
-
-**Do this:**
-1. From dmv.ca.gov/realid: identity, residency and Social Security documents accepted, and the appointment and fee rules.
-
-**Make:** `records_gemini_real-id_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 15
-
-**Done when:** 15 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 44. RECORDS · PAPER KILLER ====================
-## 44. REC-GEM-14 · Records: Social Security: replacement card, the my Social Security account and the earnings record
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Records shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.ssa.gov/myaccount/
-
-**Do this:**
-1. From ssa.gov: replacing a card (online and in person), what my Social Security shows, correcting an earnings record, and the limits on replacements.
-
-**Make:** `records_gemini_ssa_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 45. RECORDS · PAPER KILLER ====================
-## 45. REC-GEM-15 · Records: Kern County Recorder: copies of deeds and recorded documents, fees for 2026
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Records shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://recorder.co.kern.ca.us/
-
-**Do this:**
-1. From the Kern County Recorder's site: how to search, order plain and certified copies, the fees and turnaround.
-
-**Make:** `records_gemini_kern-recorder_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 46. ICARUS STAKE ====================
-## 46. ICA-GEM-18 · Icarus Stake: 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P)
+==================== 27. ICARUS STAKE ====================
+## 27. ICA-GEM-18 · Icarus Stake: 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2371,8 +1430,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 47. ICARUS STAKE ====================
-## 47. ICA-GEM-19 · Icarus Stake: the announced Q4 2026 report dates for the 20 largest US companies (their own IR pages)
+==================== 28. ICARUS STAKE ====================
+## 28. ICA-GEM-19 · Icarus Stake: the announced Q4 2026 report dates for the 20 largest US companies (their own IR pages)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2418,8 +1477,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 48. ICARUS STAKE ====================
-## 48. ICA-GEM-20 · Icarus Stake: 2027 capital gains brackets, the NIIT threshold and the wash-sale rule (IRS)
+==================== 29. ICARUS STAKE ====================
+## 29. ICA-GEM-20 · Icarus Stake: 2027 capital gains brackets, the NIIT threshold and the wash-sale rule (IRS)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2465,8 +1524,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 49. HERMES POST ====================
-## 49. HER-GEM-16 · Hermes Post: reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection
+==================== 30. HERMES POST ====================
+## 30. HER-GEM-16 · Hermes Post: reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2512,8 +1571,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 50. HERMES POST ====================
-## 50. HER-GEM-17 · Hermes Post: 30 package and delivery scam texts and each company's own 'how we contact you' statement (USPS, UPS, FedEx, Amazon)
+==================== 31. HERMES POST ====================
+## 31. HER-GEM-17 · Hermes Post: 30 package and delivery scam texts and each company's own 'how we contact you' statement (USPS, UPS, FedEx, Amazon)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2559,8 +1618,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 51. HERMES POST ====================
-## 51. HER-GEM-18 · Hermes Post: California utilities' grace periods and late-fee rules (CPUC, SCE, SoCalGas)
+==================== 32. HERMES POST ====================
+## 32. HER-GEM-18 · Hermes Post: California utilities' grace periods and late-fee rules (CPUC, SCE, SoCalGas)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2606,8 +1665,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 52. BOSSA PIANO STUDIO ====================
-## 52. PIA-GEM-11 · Bossa Piano Studio: the 24 tunes' composers and lyricists (born, died) and each tune's first recording
+==================== 33. BOSSA PIANO STUDIO ====================
+## 33. PIA-GEM-11 · Bossa Piano Studio: the 24 tunes' composers and lyricists (born, died) and each tune's first recording
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2653,8 +1712,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 53. BOSSA PIANO STUDIO ====================
-## 53. PIA-GEM-12 · Bossa Piano Studio: 15 findings on how adults learn piano best (peer-reviewed studies)
+==================== 34. BOSSA PIANO STUDIO ====================
+## 34. PIA-GEM-12 · Bossa Piano Studio: 15 findings on how adults learn piano best (peer-reviewed studies)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2700,8 +1759,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 54. BOSSA PIANO STUDIO ====================
-## 54. PIA-GEM-13 · Bossa Piano Studio: connecting a digital piano to an Android phone (USB-OTG and Bluetooth MIDI), from Android's and the makers' docs
+==================== 35. BOSSA PIANO STUDIO ====================
+## 35. PIA-GEM-13 · Bossa Piano Studio: connecting a digital piano to an Android phone (USB-OTG and Bluetooth MIDI), from Android's and the makers' docs
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2747,8 +1806,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 55. BASTION · MOUNTAIN PREP ====================
-## 55. BAS-GEM-17 · Bastion: storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA)
+==================== 36. BASTION · MOUNTAIN PREP ====================
+## 36. BAS-GEM-17 · Bastion: storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2794,8 +1853,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 56. BASTION · MOUNTAIN PREP ====================
-## 56. BAS-GEM-18 · Bastion: generator safety: carbon monoxide, backfeed, transfer switches and SCE's rules
+==================== 37. BASTION · MOUNTAIN PREP ====================
+## 37. BAS-GEM-18 · Bastion: generator safety: carbon monoxide, backfeed, transfer switches and SCE's rules
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2841,8 +1900,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 57. BASTION · MOUNTAIN PREP ====================
-## 57. BAS-GEM-19 · Bastion: pets in an evacuation: Kern County Animal Services and the ASPCA's plan and kit
+==================== 38. BASTION · MOUNTAIN PREP ====================
+## 38. BAS-GEM-19 · Bastion: pets in an evacuation: Kern County Animal Services and the ASPCA's plan and kit
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2888,8 +1947,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 58. ATHENAEUM · IDEA VAULT ====================
-## 58. ATH-GEM-21 · Athenaeum: History: California from the Mexican era to the railroad, 1821-1876 (25 entries)
+==================== 39. ATHENAEUM · IDEA VAULT ====================
+## 39. ATH-GEM-21 · Athenaeum: History: California from the Mexican era to the railroad, 1821-1876 (25 entries)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2943,8 +2002,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 59. ATHENAEUM · IDEA VAULT ====================
-## 59. ATH-GEM-22 · Athenaeum: History: Mexico, 1810-2000 (25 entries)
+==================== 40. ATHENAEUM · IDEA VAULT ====================
+## 40. ATH-GEM-22 · Athenaeum: History: Mexico, 1810-2000 (25 entries)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -2998,8 +2057,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 60. ATHENAEUM · IDEA VAULT ====================
-## 60. ATH-GEM-23 · Athenaeum: History: World War I and the US Army engineers, 1914-1919 (25 entries)
+==================== 41. ATHENAEUM · IDEA VAULT ====================
+## 41. ATH-GEM-23 · Athenaeum: History: World War I and the US Army engineers, 1914-1919 (25 entries)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3053,8 +2112,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 61. ODYSSEY · TRIPS & AWAY MODE ====================
-## 61. ODY-GEM-33 · Odyssey: entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits)
+==================== 42. ODYSSEY · TRIPS & AWAY MODE ====================
+## 42. ODY-GEM-33 · Odyssey: entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3100,8 +2159,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 62. ODYSSEY · TRIPS & AWAY MODE ====================
-## 62. ODY-GEM-34 · Odyssey: the 10 California State Parks nearest Frazier Park: fees, hours and reservations
+==================== 43. ODYSSEY · TRIPS & AWAY MODE ====================
+## 43. ODY-GEM-34 · Odyssey: the 10 California State Parks nearest Frazier Park: fees, hours and reservations
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3147,8 +2206,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 63. ODYSSEY · TRIPS & AWAY MODE ====================
-## 63. ODY-GEM-35 · Odyssey: away mode: USPS Hold Mail, package holds and Informed Delivery rules
+==================== 44. ODYSSEY · TRIPS & AWAY MODE ====================
+## 44. ODY-GEM-35 · Odyssey: away mode: USPS Hold Mail, package holds and Informed Delivery rules
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3194,8 +2253,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 64. PRIVACY · CA DROP ====================
-## 64. PRI-GEM-18 · Privacy: a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition)
+==================== 45. PRIVACY · CA DROP ====================
+## 45. PRI-GEM-18 · Privacy: a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3241,8 +2300,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 65. PRIVACY · CA DROP ====================
-## 65. PRI-GEM-19 · Privacy: credit freezes: Equifax, Experian, TransUnion, Innovis, ChexSystems and NCTUE (official pages)
+==================== 46. PRIVACY · CA DROP ====================
+## 46. PRI-GEM-19 · Privacy: credit freezes: Equifax, Experian, TransUnion, Innovis, ChexSystems and NCTUE (official pages)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3288,8 +2347,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 66. PRIVACY · CA DROP ====================
-## 66. PRI-GEM-20 · Privacy: Californians' privacy rights under the CCPA and the Delete Act, and how to use each (CPPA, AG)
+==================== 47. PRIVACY · CA DROP ====================
+## 47. PRI-GEM-20 · Privacy: Californians' privacy rights under the CCPA and the Delete Act, and how to use each (CPPA, AG)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3335,8 +2394,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 67. ARGUS ALBUM ====================
-## 67. ARG-GEM-15 · Argus Album: AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes)
+==================== 48. ARGUS ALBUM ====================
+## 48. ARG-GEM-15 · Argus Album: AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3382,8 +2441,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 68. ARGUS ALBUM ====================
-## 68. ARG-GEM-16 · Argus Album: Google Photos: storage, quality settings and export limits (Google's help pages)
+==================== 49. ARGUS ALBUM ====================
+## 49. ARG-GEM-16 · Argus Album: Google Photos: storage, quality settings and export limits (Google's help pages)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3429,8 +2488,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 69. ARGUS ALBUM ====================
-## 69. ARG-GEM-17 · Argus Album: archiving photos: the Library of Congress's recommended formats and sustainability factors
+==================== 50. ARGUS ALBUM ====================
+## 50. ARG-GEM-17 · Argus Album: archiving photos: the Library of Congress's recommended formats and sustainability factors
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3476,8 +2535,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 70. LUDUS ARCADE ====================
-## 70. GAM-GEM-10 · Ludus Arcade: PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages)
+==================== 51. LUDUS ARCADE ====================
+## 51. GAM-GEM-10 · Ludus Arcade: PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3523,8 +2582,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 71. LUDUS ARCADE ====================
-## 71. GAM-GEM-11 · Ludus Arcade: PlayStation Plus Essential, Extra and Premium additions for December 2026 and January 2027
+==================== 52. LUDUS ARCADE ====================
+## 52. GAM-GEM-11 · Ludus Arcade: PlayStation Plus Essential, Extra and Premium additions for December 2026 and January 2027
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3570,8 +2629,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 72. LUDUS ARCADE ====================
-## 72. GAM-GEM-12 · Ludus Arcade: the winter sales: Steam and PlayStation Store dates, 2026-27
+==================== 53. LUDUS ARCADE ====================
+## 53. GAM-GEM-12 · Ludus Arcade: the winter sales: Steam and PlayStation Store dates, 2026-27
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3617,8 +2676,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 73. FORGE ====================
-## 73. FOR-GEM-09 · Forge: the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar
+==================== 54. FORGE ====================
+## 54. FOR-GEM-09 · Forge: the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3661,8 +2720,8 @@ IN THIS ORDER:
 - numbers that do not match the score sheets
 - a push to main
 
-==================== 74. FORGE ====================
-## 74. FOR-GEM-10 · Forge: every task sent back in the last three weeks: why, and what its text should have said
+==================== 55. FORGE ====================
+## 55. FOR-GEM-10 · Forge: every task sent back in the last three weeks: why, and what its text should have said
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3708,8 +2767,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 75. FORGE ====================
-## 75. FOR-GEM-11 · Forge: the Gemini API's free-tier models, rate limits and daily quotas as published today
+==================== 56. FORGE ====================
+## 56. FOR-GEM-11 · Forge: the Gemini API's free-tier models, rate limits and daily quotas as published today
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3755,8 +2814,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 76. FOUNDRY ====================
-## 76. FDY-GEM-09 · Foundry: price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun)
+==================== 57. FOUNDRY ====================
+## 57. FDY-GEM-09 · Foundry: price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3802,8 +2861,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 77. FOUNDRY ====================
-## 77. FDY-GEM-10 · Foundry: a US provisional patent application: USPTO fees (micro entity) and the steps
+==================== 58. FOUNDRY ====================
+## 58. FDY-GEM-10 · Foundry: a US provisional patent application: USPTO fees (micro entity) and the steps
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3849,8 +2908,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 78. FOUNDRY ====================
-## 78. FDY-GEM-11 · Foundry: for each of the 11 inventions, the closest product on sale today, its price and what it lacks
+==================== 59. FOUNDRY ====================
+## 59. FDY-GEM-11 · Foundry: for each of the 11 inventions, the closest product on sale today, its price and what it lacks
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3896,8 +2955,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 79. OBSERVATORY ====================
-## 79. OBS-GEM-09 · Observatory: five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon
+==================== 60. OBSERVATORY ====================
+## 60. OBS-GEM-09 · Observatory: five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3943,8 +3002,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 80. OBSERVATORY ====================
-## 80. OBS-GEM-10 · Observatory: each subject's scheduled 2027 events (conferences, launches, data releases)
+==================== 61. OBSERVATORY ====================
+## 61. OBS-GEM-10 · Observatory: each subject's scheduled 2027 events (conferences, launches, data releases)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -3990,8 +3049,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 81. OBSERVATORY ====================
-## 81. OBS-GEM-11 · Observatory: 40 terms across the 8 subjects with their official definitions
+==================== 62. OBSERVATORY ====================
+## 62. OBS-GEM-11 · Observatory: 40 terms across the 8 subjects with their official definitions
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4037,8 +3096,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 82. KIN ====================
-## 82. KIN-GEM-63 · Kin: ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107)
+==================== 63. KIN ====================
+## 63. KIN-GEM-63 · Kin: ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4084,8 +3143,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 83. KIN ====================
-## 83. KIN-GEM-64 · Kin: Joseph Pavia's naturalization in Detroit: his petition number from the index (Eastern District of Michigan) and the NARA series
+==================== 64. KIN ====================
+## 64. KIN-GEM-64 · Kin: Joseph Pavia's naturalization in Detroit: his petition number from the index (Eastern District of Michigan) and the NARA series
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4132,8 +3191,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 84. KIN ====================
-## 84. KIN-GEM-65 · Kin: Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights)
+==================== 65. KIN ====================
+## 65. KIN-GEM-65 · Kin: Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4180,8 +3239,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 85. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 85. AET-GEM-23 · Aether: wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record
+==================== 66. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 66. AET-GEM-23 · Aether: wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4227,8 +3286,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 86. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 86. AET-GEM-24 · Aether: the air-quality stations nearest Frazier Park and their 2025-26 days over AQI 100 (EPA AirData)
+==================== 67. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 67. AET-GEM-24 · Aether: the air-quality stations nearest Frazier Park and their 2025-26 days over AQI 100 (EPA AirData)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4274,8 +3333,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 87. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 87. AET-GEM-25 · Aether: earthquakes near Frazier Park: the San Andreas and Garlock faults and USGS shaking hazard for the town
+==================== 68. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 68. AET-GEM-25 · Aether: earthquakes near Frazier Park: the San Andreas and Garlock faults and USGS shaking hazard for the town
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4321,8 +3380,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 88. POLIS · CIVIC & LEGAL WATCH ====================
-## 88. POL-GEM-13 · Polis: California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent
+==================== 69. POLIS · CIVIC & LEGAL WATCH ====================
+## 69. POL-GEM-13 · Polis: California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4368,8 +3427,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 89. POLIS · CIVIC & LEGAL WATCH ====================
-## 89. POL-GEM-14 · Polis: the certified November 2026 results for Kern County and the state measures
+==================== 70. POLIS · CIVIC & LEGAL WATCH ====================
+## 70. POL-GEM-14 · Polis: the certified November 2026 results for Kern County and the state measures
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4415,8 +3474,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 90. POLIS · CIVIC & LEGAL WATCH ====================
-## 90. POL-GEM-15 · Polis: California's consumer laws on auto-renewals, junk fees and cancelling online (AG, statutes)
+==================== 71. POLIS · CIVIC & LEGAL WATCH ====================
+## 71. POL-GEM-15 · Polis: California's consumer laws on auto-renewals, junk fees and cancelling online (AG, statutes)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4462,8 +3521,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 91. MYTHOS · CREATIVE & LORE STUDIO ====================
-## 91. MYT-GEM-07 · Mythos: 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions
+==================== 72. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 72. MYT-GEM-07 · Mythos: 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4509,8 +3568,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 92. MYTHOS · CREATIVE & LORE STUDIO ====================
-## 92. MYT-GEM-08 · Mythos: self-publishing terms in 2027: Kindle Direct Publishing and IngramSpark (royalties, ISBN, print cost)
+==================== 73. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 73. MYT-GEM-08 · Mythos: self-publishing terms in 2027: Kindle Direct Publishing and IngramSpark (royalties, ISBN, print cost)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4556,8 +3615,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 93. MYTHOS · CREATIVE & LORE STUDIO ====================
-## 93. MYT-GEM-09 · Mythos: 15 sources of fonts and art safe for a book cover, with their exact licence terms
+==================== 74. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 74. MYT-GEM-09 · Mythos: 15 sources of fonts and art safe for a book cover, with their exact licence terms
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4603,8 +3662,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 94. CONTINUITY · SOVEREIGN VAULT ====================
-## 94. CON-GEM-14 · Continuity: California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access
+==================== 75. CONTINUITY · SOVEREIGN VAULT ====================
+## 75. CON-GEM-14 · Continuity: California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4650,8 +3709,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 95. CONTINUITY · SOVEREIGN VAULT ====================
-## 95. CON-GEM-15 · Continuity: finding lost life insurance, pensions and unclaimed property (NAIC locator, the State Controller, PBGC)
+==================== 76. CONTINUITY · SOVEREIGN VAULT ====================
+## 76. CON-GEM-15 · Continuity: finding lost life insurance, pensions and unclaimed property (NAIC locator, the State Controller, PBGC)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4697,8 +3756,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 96. CONTINUITY · SOVEREIGN VAULT ====================
-## 96. CON-GEM-16 · Continuity: emergency access in password managers: Bitwarden, 1Password, Google Password Manager and Samsung Pass
+==================== 77. CONTINUITY · SOVEREIGN VAULT ====================
+## 77. CON-GEM-16 · Continuity: emergency access in password managers: Bitwarden, 1Password, Google Password Manager and Samsung Pass
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4744,8 +3803,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 97. ATLAS · WORK & PAY ====================
-## 97. ATL-GEM-07 · Atlas: California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD)
+==================== 78. ATLAS · WORK & PAY ====================
+## 78. ATL-GEM-07 · Atlas: California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4791,8 +3850,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 98. ATLAS · WORK & PAY ====================
-## 98. ATL-GEM-08 · Atlas: 2027 401(k), 403(b) and IRA limits and catch-ups (IRS)
+==================== 79. ATLAS · WORK & PAY ====================
+## 79. ATL-GEM-08 · Atlas: 2027 401(k), 403(b) and IRA limits and catch-ups (IRS)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4838,8 +3897,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 99. ATLAS · WORK & PAY ====================
-## 99. ATL-GEM-09 · Atlas: California unemployment insurance in 2027: weekly benefit, eligibility and filing (EDD)
+==================== 80. ATLAS · WORK & PAY ====================
+## 80. ATL-GEM-09 · Atlas: California unemployment insurance in 2027: weekly benefit, eligibility and filing (EDD)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4885,8 +3944,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 100. AEGIS · INSURANCE & COVER ====================
-## 100. AEG-GEM-09 · Aegis: Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums
+==================== 81. AEGIS · INSURANCE & COVER ====================
+## 81. AEG-GEM-09 · Aegis: Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4932,8 +3991,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 101. AEGIS · INSURANCE & COVER ====================
-## 101. AEG-GEM-10 · Aegis: umbrella insurance in California: what it covers and the usual underlying limits (CDI, III)
+==================== 82. AEGIS · INSURANCE & COVER ====================
+## 82. AEG-GEM-10 · Aegis: umbrella insurance in California: what it covers and the usual underlying limits (CDI, III)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -4979,8 +4038,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 102. AEGIS · INSURANCE & COVER ====================
-## 102. AEG-GEM-11 · Aegis: life insurance in California: term vs whole, the free-look period and the CDI's consumer guide
+==================== 83. AEGIS · INSURANCE & COVER ====================
+## 83. AEG-GEM-11 · Aegis: life insurance in California: term vs whole, the free-look period and the CDI's consumer guide
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -5026,8 +4085,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 103. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 103. QMR-GEM-01 · Quartermaster: how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance
+==================== 84. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 84. QMR-GEM-01 · Quartermaster: how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -5073,8 +4132,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 104. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 104. QMR-GEM-02 · Quartermaster: the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs
+==================== 85. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 85. QMR-GEM-02 · Quartermaster: the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -5120,8 +4179,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 105. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 105. QMR-GEM-03 · Quartermaster: free USPS shipping supplies and the Priority Mail box sizes and weights
+==================== 86. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 86. QMR-GEM-03 · Quartermaster: free USPS shipping supplies and the Priority Mail box sizes and weights
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -5167,8 +4226,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 106. MIDAS LEDGER ====================
-## 106. MID-GEM-18 · Midas: the newest card agreement on file for each of the 25 issuers in the library, from the CFPB's agreement database
+==================== 87. MIDAS LEDGER ====================
+## 87. MID-GEM-18 · Midas: the newest card agreement on file for each of the 25 issuers in the library, from the CFPB's agreement database
 
 **Due:** 2026-12-16 · **State:** now
 
@@ -5217,8 +4276,341 @@ IN THIS ORDER:
 - arithmetic that does not add up when Claude redoes it
 - a guess written as a fact (write 'not stated' and name the page you checked)
 
-==================== 107. LUDUS ARCADE ====================
-## 107. GAM-GEM-09 · Games: GTA VI updates and fixes from Dec 16 to Jan 15
+==================== 88. KAIROS MERIDIAN ====================
+## 88. KAI-GEM-21 · Kairos: sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)
+
+**Due:** 2026-12-17 · **State:** now
+
+**What it unlocks:** Kairos Meridian shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://aa.usno.navy.mil/data/RS_OneYear
+
+**Do this:**
+1. From the USNO one-year table for Frazier Park (34.82 N, 118.94 W, Pacific time, with DST): sunrise and sunset on the 1st and 15th of each month of 2027, 24 rows. Give the times exactly as the table prints them.
+
+**Make:** `kairos_gemini_sun-2027_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `event` (text): what happens
+- `date` (date): YYYY-MM-DD (a range as start/end)
+- `source_url` (url): the page that shows the date
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 24
+
+**Done when:** 24 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 89. HEPHAESTUS HEARTH ====================
+## 89. HEA-GEM-47 · Hephaestus Hearth: how often each part of the house needs care: furnace filter, water heater flush and anode, gutters, roof, chimney (NFPA 211), alarms, dryer vent
+
+**Due:** 2026-12-17 · **State:** now
+
+**What it unlocks:** Hephaestus Hearth's maintenance list gets a sourced interval for each system once Claude and a second reader have checked it.
+
+**Read first:**
+- https://www.nfpa.org/
+- https://www.energy.gov/energysaver/
+
+**Do this:**
+1. One row per task: what to do, how often (as the source prints it), and who says so: the furnace or heat pump filter, the furnace's yearly service, flushing the water heater and checking its anode, cleaning gutters, a roof check, a chimney and wood stove inspection and sweep (NFPA 211), testing and replacing smoke and CO alarms (NFPA 72 or the maker), the dryer vent, the septic tank if the house has one (EPA), and the well if it has one. The maker's or the code body's own page; energy.gov or the EPA where no maker applies.
+
+**Make:** `hearth_gemini_maintenance-intervals_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 20
+
+**Done when:** 20 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 90. GARAGE ====================
+## 90. GAR-GEM-25 · Garage: tires and chains for the 2025 Sorento Hybrid: sizes, pressures, rotation, TPMS and chain class (Kia manual, Caltrans chain control)
+
+**Due:** 2026-12-17 · **State:** now
+
+**What it unlocks:** Garage shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://ownersmanual.kia.com/
+- https://dot.ca.gov/travel/winter-driving-tips
+
+**Do this:**
+1. From Kia's 2025 Sorento Hybrid owner's manual: the tire sizes, cold pressures (front and rear), rotation interval, the TPMS warning and reset, and what it says about tire chains (class, which wheels). From Caltrans: chain control levels R1, R2 and R3 and what each asks of an AWD vehicle with snow tires.
+
+**Make:** `garage_gemini_tires-chains_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 91. AGORA ====================
+## 91. SEL-GEM-15 · Agora: when an occasional seller in California needs a seller's permit, and what marketplaces collect for you (CDTFA)
+
+**Due:** 2026-12-17 · **State:** now
+
+**What it unlocks:** Agora shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://www.cdtfa.ca.gov/
+
+**Do this:**
+1. From cdtfa.ca.gov: who needs a seller's permit, the occasional-sale rule, the marketplace facilitator rule (who collects and remits on eBay, Etsy, Mercari), what a private seller of used goods owes, and coins and bullion (the California exemption and its threshold).
+
+**Make:** `selling_gemini_sales-tax_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 92. RECORDS · PAPER KILLER ====================
+## 92. REC-GEM-16 · Records: renewing a US passport in 2027: by mail (DS-82), online, fees and processing times (travel.state.gov)
+
+**Due:** 2026-12-17 · **State:** now
+
+**What it unlocks:** Records shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://travel.state.gov/content/travel/en/passports.html
+
+**Do this:**
+1. From travel.state.gov only: who may renew by mail and who may renew online, the DS-82 rules (photo, the old passport, payment), the fees (book and card, routine and expedited, 1-2 day delivery), the processing times published today, and what to do when a passport is lost.
+
+**Make:** `records_gemini_passport_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 93. RECORDS · PAPER KILLER ====================
+## 93. REC-GEM-17 · Records: smog check and registration for the 2025 Sorento Hybrid and the 2021 MT-07 (DMV and BAR)
+
+**Due:** 2026-12-17 · **State:** now
+
+**What it unlocks:** Records shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://www.dmv.ca.gov/
+- https://www.bar.ca.gov/
+
+**Do this:**
+1. From dmv.ca.gov and bar.ca.gov: the smog check rule for a new vehicle (how many model years exempt and the smog abatement fee), whether a hybrid is checked, whether a motorcycle is checked, the registration renewal notice and what it asks for, the late fees, and renewing online or by kiosk.
+
+**Make:** `records_gemini_smog-registration_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 94. RECORDS · PAPER KILLER ====================
+## 94. REC-GEM-18 · Records: Kern County property tax for a homeowner: the homeowners' exemption (BOE-266), supplemental bills, installments and the Prop 19 transfer rules
+
+**Due:** 2026-12-17 · **State:** now
+
+**What it unlocks:** Records shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://www.kerncounty.com/government/assessor-recorder
+- https://www.boe.ca.gov/
+
+**Do this:**
+1. From the Kern County Assessor and Treasurer-Tax Collector and the Board of Equalization: the homeowners' exemption (form BOE-266, the $7,000 and the deadline), what a supplemental bill is and when it comes, the two installments and delinquency dates, and Prop 19's base-year transfer rule for a primary residence. Where kerncounty.com refuses you, use the BOE's page or the county's PDF and say so.
+
+**Make:** `records_gemini_property-tax_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 95. LUDUS ARCADE ====================
+## 95. GAM-GEM-09 · Games: GTA VI updates and fixes from Dec 16 to Jan 15
 
 **Due:** 2026-12-22 · **State:** now
 
@@ -5253,8 +4645,8 @@ IN THIS ORDER:
 - rows missing to reach the count
 - a source that is a blog, forum or AI summary where an official page exists
 
-==================== 108. MIDAS LEDGER ====================
-## 108. MID-GEM-16 · Midas: the full 2026 and 2027 federal and California rate tables, not just the headline limits
+==================== 96. MIDAS LEDGER ====================
+## 96. MID-GEM-16 · Midas: the full 2026 and 2027 federal and California rate tables, not just the headline limits
 
 **Due:** 2026-12-28 · **State:** now
 
@@ -5308,8 +4700,8 @@ IN THIS ORDER:
 - arithmetic that does not add up when Claude redoes it
 - a guess written as a fact (write 'not stated' and name the page you checked)
 
-==================== 109. KAIROS MERIDIAN ====================
-## 109. KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published
+==================== 97. KAIROS MERIDIAN ====================
+## 97. KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published
 
 **Due:** 2026-12-31 · **State:** now
 
@@ -5354,8 +4746,8 @@ IN THIS ORDER:
 - a quote that is not on the page it cites (Claude opens rows at random)
 - a guess written as a fact (write 'not stated' and name the page you checked)
 
-==================== 110. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 110. AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued
+==================== 98. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 98. AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued
 
 **Due:** 2027-01-03 · **State:** now
 
@@ -5404,8 +4796,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 111. ATLAS · WORK & PAY ====================
-## 111. ATL-GEM-05 · Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T)
+==================== 99. ATLAS · WORK & PAY ====================
+## 99. ATL-GEM-05 · Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T)
 
 **Due:** 2027-01-10 · **State:** now
 
@@ -5454,8 +4846,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 112. KAIROS MERIDIAN ====================
-## 112. KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them
+==================== 100. KAIROS MERIDIAN ====================
+## 100. KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them
 
 **Due:** 2027-01-15 · **State:** now
 
@@ -5501,8 +4893,8 @@ IN THIS ORDER:
 - arithmetic that does not add up when Claude redoes it
 - a guess written as a fact (write 'not stated' and name the page you checked)
 
-==================== 113. AGORA ====================
-## 113. SEL-GEM-07 · Selling: USPS retail prices after the holiday price ends (from 2027-01-18)
+==================== 101. AGORA ====================
+## 101. SEL-GEM-07 · Selling: USPS retail prices after the holiday price ends (from 2027-01-18)
 
 **Due:** 2027-01-20 · **State:** now
 
@@ -5553,8 +4945,8 @@ IN THIS ORDER:
 - arithmetic that does not add up when Claude redoes it
 - a guess written as a fact (write 'not stated' and name the page you checked)
 
-==================== 114. POLIS · CIVIC & LEGAL WATCH ====================
-## 114. POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities
+==================== 102. POLIS · CIVIC & LEGAL WATCH ====================
+## 102. POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities
 
 **Due:** 2027-01-20 · **State:** now
 

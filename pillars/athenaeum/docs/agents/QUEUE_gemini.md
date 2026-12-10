@@ -4,123 +4,11 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-07 07:04 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-10 15:47 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. ATH-GEM-19 · History: the Mountain communities (Frazier Park, Lebec, Lake of the Woods, Pine Mountain Club, Fort Tejon), 1850-2025
-
-**Due:** 2026-12-13 · **State:** now
-
-**Why:** Run 9 gave Kern County and the Tejon Pass (ATH-GEM-16); the mountain towns themselves have almost nothing.
-
-**What it unlocks:** Joseph's own town in the world history.
-
-**Read first:**
-- https://www.parks.ca.gov/?page_id=585
-
-**Do this:**
-1. 25 entries: founding, roads, fires, floods, the ski area, schools, Fort Tejon, the towns' own milestones.
-2. Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision (day, month, year, decade, century), title, text, regions only from: california, united-states, philippines, world (and the others listed in tools/history/build.py REGIONS), themes only from: war, disease, economy, politics, climate, technology, migration, law, labor, religion, society, industry, culture; place as {place, lat, lon} numbers; sources as [{cite, url}] with https only; quotes as a list of strings.
-
-**Make:** `athenaeum_gemini_history-mountain_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `id` (text): his-<place>-<year>-<slug>
-- `date` (text): YYYY or YYYY-MM-DD
-- `precision` (text): day, month, year, decade
-- `title` (text): short
-- `text` (text): two sentences
-- `regions` (list): allowed values only
-- `themes` (list): allowed values only
-- `place` (object): {place, lat, lon}
-- `sources` (list): [{cite, url}]
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 25
-
-**Done when:** 25 entries in the schema exactly.
-
-**How Claude checks it:**
-- Claude checks three rows against their pages.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler)
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 2. ATH-GEM-20 · History: the Philippines under Spain, 1521-1898
-
-**Due:** 2026-12-13 · **State:** now
-
-**Why:** Run 9's Philippine entries start in 1898 (ATH-GEM-17); the Spanish centuries are empty.
-
-**What it unlocks:** The Philippines' history runs unbroken in Athenaeum.
-
-**Read first:**
-- https://www.britannica.com/place/Philippines/History
-
-**Do this:**
-1. 20 entries from Magellan (1521) to the revolution (1896-98).
-2. Prefer the Philippine government's or the National Historical Commission's pages; Britannica only where nothing official exists.
-3. Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision (day, month, year, decade, century), title, text, regions only from: california, united-states, philippines, world (and the others listed in tools/history/build.py REGIONS), themes only from: war, disease, economy, politics, climate, technology, migration, law, labor, religion, society, industry, culture; place as {place, lat, lon} numbers; sources as [{cite, url}] with https only; quotes as a list of strings.
-
-**Make:** `athenaeum_gemini_history-spanish-philippines_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `id` (text): his-philippines-<year>-<slug>
-- `date` (text): YYYY or YYYY-MM-DD
-- `precision` (text): day, month, year, decade
-- `title` (text): short
-- `text` (text): two sentences
-- `regions` (list): philippines (and world)
-- `themes` (list): allowed values only
-- `sources` (list): [{cite, url}]
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 20
-
-**Done when:** 20 entries in the schema exactly.
-
-**How Claude checks it:**
-- Claude checks three rows against their pages.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler)
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 3. ATH-GEM-21 · Athenaeum: History: California from the Mexican era to the railroad, 1821-1876 (25 entries)
+## 1. ATH-GEM-21 · Athenaeum: History: California from the Mexican era to the railroad, 1821-1876 (25 entries)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -177,7 +65,7 @@ Updated 2026-12-07 07:04 UTC · 5 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 4. ATH-GEM-22 · Athenaeum: History: Mexico, 1810-2000 (25 entries)
+## 2. ATH-GEM-22 · Athenaeum: History: Mexico, 1810-2000 (25 entries)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -234,7 +122,7 @@ Updated 2026-12-07 07:04 UTC · 5 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 5. ATH-GEM-23 · Athenaeum: History: World War I and the US Army engineers, 1914-1919 (25 entries)
+## 3. ATH-GEM-23 · Athenaeum: History: World War I and the US Army engineers, 1914-1919 (25 entries)
 
 **Due:** 2026-12-14 · **State:** now
 

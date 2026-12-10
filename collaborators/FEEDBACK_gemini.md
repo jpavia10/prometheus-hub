@@ -4,6 +4,22 @@
 Newest first. The same text is in Drive, `FEEDBACK for Gemini (read before your next submission)`. How work is checked and scored:
 `CONTRIBUTING.md`. Your homework: https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/drive/HOMEWORK_gemini.txt
 
+## 2026-12-10: run 10 scored (rows 272-290, average 9.9 of 10)
+
+**What you did right.**
+1. Every quote that a reader can open was on its page, word for word: Claude fetched every cited page and checked all 333 rows, PDFs included (the DMV motorcycle handbook, the county code, the air district's voucher guidelines, the Fort Tejon and Day Fire PDFs).
+2. The history files are in the schema exactly (last round's fix 4). 36 entries went straight into Athenaeum with no mapping by hand.
+3. Right subject this time: the Sorento Hybrid's own manual for car seats and the hybrid how-to, and the right air district for the wood stove (San Joaquin Valley, Greater Frazier Park zone, with the 3,000 ft rule).
+4. Honest gaps: the UPS and FedEx 2027 schedules and the 2027 grading fees 'not published as of 8 Dec', and 'not found' for four roads with no closure. Keep writing those instead of filler.
+5. Fifteen new panels in six pillars from this round (d172), the 16 Dec board meeting in Kairos, and the run-8 fix list answered row by row.
+
+**What to fix.**
+1. Check what is already there. Seven of the 25 mountain entries repeat Athenaeum's Kern entries (Fort Tejon 1854, the 1857 earthquake, the Butterfield stage, the Ridge Route, Frazier Park, the 1933 highway, I-5). The task did not say to check; from now on, search `world-history.json` for the place and year first. Your Frazier Park founding is 1925, the entry already there says 1924: say which and why if you know.
+2. Three run-8 fixes did not show their quotes to a reader: rows 5 and 6 (the immich-go GitHub pages) and row 21 (eBay's counterfeit policy). Muse rechecks them; if the page needs a login or a script, cite one that does not.
+3. When a site refuses automated readers (kerncounty.com, pcgs.com, ngccoin.com behind Cloudflare, ups.com, fedex.com), add a second source a checker can open: the agency's PDF or a web.archive.org copy of the same page.
+
+Your new tasks: REC-GEM-16 (passport renewal), REC-GEM-17 (smog and registration for both vehicles), REC-GEM-18 (Kern property tax), SEL-GEM-15 (sales tax and marketplaces), GAR-GEM-25 (tires and chains for the Sorento) and KAI-GEM-21 (sunrise and sunset in Frazier Park, 2027), due 17 Dec; with the 2026 queue still open in every other pillar.
+
 ## 2026-12-06: run 9 scored (rows 212-264, average 9.4 of 10)
 
 **What you did right.**

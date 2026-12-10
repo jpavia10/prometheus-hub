@@ -1,6 +1,6 @@
 HOMEWORK — Muse (every pillar)
 
-Updated 2026-12-07 15:35 UTC. 72 to do across 29 pillars.
+Updated 2026-12-10 15:47 UTC. 36 to do across 27 pillars; 36 more delivered and waiting for their check (listed at the end: do not redo them).
 
 When Joseph asks 'do you have homework?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -18,1351 +18,39 @@ EVERY TASK BELOW IS SENT BACK IF:
 - a file saved anywhere but the folder named here, or under another name
 
 IN THIS ORDER:
-1. [Kin] KIN-MUS-04 · Kin: re-read your audit against the tree itself (C15, C16, C17) · due 2026-12-01
-2. [Kin] KIN-MUS-05 · Kin: the Brooklyn marriage certificate itself (Kings, 1922, no. 4615) · due 2026-12-01
-3. [Midas Ledger] MID-MUS-05 · Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json) · due 2026-12-12
-4. [Hephaestus Hearth] HEA-MUS-07 · Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages · due 2026-12-14
-5. [Garage] GAR-MUS-06 · Garage: Audit 'Cold weather and winter: the Sorento Hybrid' against today's pages · due 2026-12-14
-6. [Apollo Temple] APO-MUS-04 · Apollo Temple: Audit 'The five richest common foods for each nutrient' against today's pages · due 2026-12-14
-7. [Agora] SEL-MUS-04 · Agora: Audit 'California sales tax for a seller' against today's pages · due 2026-12-14
-8. [Records · Paper Killer] REC-MUS-04 · Records: Audit 'Passport renewal rules' against today's pages · due 2026-12-14
-9. [Icarus Stake] ICA-MUS-03 · Icarus Stake: Audit '2027 release dates from the BLS' against today's pages · due 2026-12-14
-10. [Hermes Post] HER-MUS-03 · Hermes Post: Audit 'Where to report each kind of lure' against today's pages · due 2026-12-14
-11. [Bossa Piano Studio] PIA-MUS-03 · Bossa Piano Studio: Audit 'The published key of each bossa tune' against today's pages · due 2026-12-14
-12. [Bastion · Mountain Prep] BAS-MUS-05 · Bastion: Audit 'Every official alert channel, and how to sign up' against today's pages · due 2026-12-14
-13. [Odyssey · Trips & Away Mode] ODY-MUS-04 · Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages · due 2026-12-14
-14. [Privacy · CA DROP] PRI-MUS-07 · Privacy: Audit 'More people-search sites to opt out of' against today's pages · due 2026-12-14
-15. [Argus Album] ARG-MUS-05 · Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages · due 2026-12-14
-16. [Ludus Arcade] GAM-MUS-02 · Ludus Arcade: Audit 'Anno 117: the DLC and the season pass' against today's pages · due 2026-12-14
-17. [Foundry] FDY-MUS-03 · Foundry: Audit 'The power budget for each stage-1 build' against today's pages · due 2026-12-14
-18. [Observatory] OBS-MUS-03 · Observatory: Audit 'Each feed's terms' against today's pages · due 2026-12-14
-19. [Kin] KIN-MUS-08 · Kin: Audit 'A child's passport: the rules' against today's pages · due 2026-12-14
-20. [Aether · Atmospheric & Field Lab] AET-MUS-05 · Aether: Audit 'Snow at the nearest stations, winter by winter' against today's pages · due 2026-12-14
-21. [Polis · Civic & Legal Watch] POL-MUS-04 · Polis: Audit '2027 election dates for Kern County voters' against today's pages · due 2026-12-14
-22. [Mythos · Creative & Lore Studio] MYT-MUS-01 · Mythos: Audit 'The public-domain texts behind the canon' against today's pages · due 2026-12-14
-23. [Continuity · Sovereign Vault] CON-MUS-04 · Continuity: Audit 'Beneficiary designations, account by account' against today's pages · due 2026-12-14
-24. [Atlas · Work & Pay] ATL-MUS-02 · Atlas: Audit 'Payroll numbers for 2026 and 2027' against today's pages · due 2026-12-14
-25. [Aegis · Insurance & Cover] AEG-MUS-02 · Aegis: Audit 'Earthquake insurance (CEA)' against today's pages · due 2026-12-14
-26. [Midas Ledger] MID-MUS-06 · Midas: second reader on Gemini's 30 statement lines (MID-GEM-15) once they land: 8 rows · due 2026-12-16
-27. [Hephaestus Hearth] HEA-MUS-05 · Hearth: second reader on Gemini's deck code basis (HEA-GEM-39) · due 2026-12-18
-28. [Hephaestus Hearth] HEA-MUS-06 · Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38) · due 2026-12-18
-29. [Prometheus Hub] HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan) · due 2026-12-20
-30. [Kin] KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37) · due 2026-12-06 · waits for its input file
-31. [Athenaeum · Idea Vault] ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15) · due 2026-12-10 · waits for its input file
-32. [Atlas · Work & Pay] ATL-MUS-01 · Atlas: second reader on Gemini's California pay rules · due 2026-12-12 · waits for its input file
-33. [Aegis · Insurance & Cover] AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts · due 2026-12-12 · waits for its input file
-34. [Prometheus Hub] HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29) · due 2026-12-18 · waits for its input file
-35. [Prometheus Hub] HUB-MUS-10 · Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30) · due 2026-12-18 · waits for its input file
-36. [Kairos Meridian] KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18) · due 2026-12-18 · waits for its input file
-37. [Kairos Meridian] KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19) · due 2026-12-18 · waits for its input file
-38. [Hephaestus Hearth] HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44) · due 2026-12-18 · waits for its input file
-39. [Garage] GAR-MUS-07 · Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22) · due 2026-12-18 · waits for its input file
-40. [Apollo Temple] APO-MUS-05 · Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17) · due 2026-12-18 · waits for its input file
-41. [Agora] SEL-MUS-05 · Agora: second reader on Gemini's PCGS and NGC coin grading fees and service tiers for 2027 (SEL-GEM-12) · due 2026-12-18 · waits for its input file
-42. [Records · Paper Killer] REC-MUS-05 · Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13) · due 2026-12-18 · waits for its input file
-43. [Icarus Stake] ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18) · due 2026-12-18 · waits for its input file
-44. [Hermes Post] HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16) · due 2026-12-18 · waits for its input file
-45. [Bossa Piano Studio] PIA-MUS-04 · Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11) · due 2026-12-18 · waits for its input file
-46. [Bastion · Mountain Prep] BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17) · due 2026-12-18 · waits for its input file
-47. [Athenaeum · Idea Vault] ATH-MUS-03 · Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21) · due 2026-12-18 · waits for its input file
-48. [Athenaeum · Idea Vault] ATH-MUS-04 · Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22) · due 2026-12-18 · waits for its input file
-49. [Odyssey · Trips & Away Mode] ODY-MUS-05 · Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33) · due 2026-12-18 · waits for its input file
-50. [Privacy · CA DROP] PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18) · due 2026-12-18 · waits for its input file
-51. [Argus Album] ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15) · due 2026-12-18 · waits for its input file
-52. [Ludus Arcade] GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10) · due 2026-12-18 · waits for its input file
-53. [Forge] FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09) · due 2026-12-18 · waits for its input file
-54. [Forge] FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10) · due 2026-12-18 · waits for its input file
-55. [Foundry] FDY-MUS-04 · Foundry: second reader on Gemini's price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) (FDY-GEM-09) · due 2026-12-18 · waits for its input file
-56. [Observatory] OBS-MUS-04 · Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09) · due 2026-12-18 · waits for its input file
-57. [Kin] KIN-MUS-09 · Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63) · due 2026-12-18 · waits for its input file
-58. [Aether · Atmospheric & Field Lab] AET-MUS-06 · Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23) · due 2026-12-18 · waits for its input file
-59. [Polis · Civic & Legal Watch] POL-MUS-05 · Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13) · due 2026-12-18 · waits for its input file
-60. [Mythos · Creative & Lore Studio] MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07) · due 2026-12-18 · waits for its input file
-61. [Continuity · Sovereign Vault] CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14) · due 2026-12-18 · waits for its input file
-62. [Atlas · Work & Pay] ATL-MUS-03 · Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07) · due 2026-12-18 · waits for its input file
-63. [Aegis · Insurance & Cover] AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09) · due 2026-12-18 · waits for its input file
-64. [Quartermaster · Supply & Valley Runs] QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01) · due 2026-12-18 · waits for its input file
-65. [Quartermaster · Supply & Valley Runs] QMR-MUS-02 · Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02) · due 2026-12-18 · waits for its input file
-66. [Kin] KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56) · due 2026-12-20 · waits for its input file
-
-==================== 1. KIN ====================
-## 1. KIN-MUS-04 · Kin: re-read your audit against the tree itself (C15, C16, C17)
-
-**Due:** 2026-12-01 · **State:** now
-
-**What it unlocks:** Your second read counts in full; the three conflicts get a reasoned second opinion each.
-
-**Read first:**
-- The seed, read first: https://jpavia10.github.io/prometheus-hub/pillars/kin/lineage/data.js (every person, source, conflict, the certainty of each link in L.certainty, the research log). The method: https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/LINEAGE_METHOD.md. The tree to see it: https://jpavia10.github.io/prometheus-hub/pillars/kin/tree/.
-- Your Ancestry.com trial on Joseph's 'Pavia Family Tree' (tree 192482486), signed in; FamilySearch (free account, signed in); WikiTree; the DAR Genealogical Research System (services.dar.org); the Statue of Liberty-Ellis Island Foundation passenger search; the NYC Municipal Archives' Historical Vital Records site (a.nycma.lib / nycma.lunaimaging.com).
-
-**Do this:**
-1. Read the tree's data.js (sources, events, conflicts C9, C15, C16, C17 and the certainty basis of each link).
-2. For each of C15, C16 and C17: one row giving your reading against the tree's own sources, what you would conclude and at what certainty, and the one record that would settle it.
-3. Correct any line of your audit that the tree's sources already answer, and say so.
-
-**Make:** `kin_muse_lineage-recheck-c15-c17_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below; the last row is kind 'summary'`
-
-**Every field, exactly:**
-- `n` (number): 1, 2, 3 ...
-- `kind` (text): search (one search you ran, found or not), record (a record you read), lead (something to request or visit), or summary (the last row: what is settled, what is not, the next searches)
-- `question` (text): the seed's question id (Q1, Q2 ...) this row answers
-- `search` (text): for a search: the database or index, the exact terms and filters, and how many results, so anyone can repeat it
-- `result` (text): found, not found, candidate, needs sign-in, or paid
-- `record` (text): the record's title as the repository names it
-- `repository` (text): who holds the original (NARA, LVIA, NYC Municipal Archives, ...)
-- `reference` (text): enough to find the same image again: collection, film or roll, volume, page, line, certificate or image number
-- `url` (url): the page you opened (the image page itself where there is one)
-- `transcription` (text): the whole entry, word for word, with the original spelling, abbreviations and [sic]; [illegible] where you cannot read; a translation after it if it is not in English. Never shortened, never modernized
-- `source_class` (text): original, derivative (an index, an abstract, a transcript) or authored (a compiled tree, a history)
-- `info_class` (text): primary (the informant saw it), secondary (heard it) or undetermined, for the fact this row answers
-- `evidence` (text): direct, indirect or negative, for the question
-- `identity` (text): for a record: why it is (or is not) our Joseph or Della, comparing at least three identifiers with the proven facts; 'no match' with the reason
-- `citation` (text): a full first-reference note in Evidence Explained style: record, repository, reference, image, accessed date
-- `conflicts` (text): the seed's conflict ids (C1-C9) this row supports or contradicts, and how; 'none'
-
-**Done when:** Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.
-
-**How Claude checks it:**
-- Claude opens every 'found' row's reference and reads the image against the transcription.
-- Claude repeats three searches at random.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a record presented as the person's without at least three identifiers compared
-- a transcription shortened, paraphrased or 'cleaned'
-- a hint accepted or a tree edit made without the identity argument
-- a percentage without the records that justify it
-- a portrait used as someone's likeness without saying who labelled it and why it is them
-- addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
-- searches that found nothing left out
-
-==================== 2. KIN ====================
-## 2. KIN-MUS-05 · Kin: the Brooklyn marriage certificate itself (Kings, 1922, no. 4615)
-
-**Due:** 2026-12-01 · **State:** now
-
-**What it unlocks:** C15 settles on a primary record.
-
-**Read first:**
-- The seed, read first: https://jpavia10.github.io/prometheus-hub/pillars/kin/lineage/data.js (every person, source, conflict, the certainty of each link in L.certainty, the research log). The method: https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/LINEAGE_METHOD.md. The tree to see it: https://jpavia10.github.io/prometheus-hub/pillars/kin/tree/.
-- Your Ancestry.com trial on Joseph's 'Pavia Family Tree' (tree 192482486), signed in; FamilySearch (free account, signed in); WikiTree; the DAR Genealogical Research System (services.dar.org); the Statue of Liberty-Ellis Island Foundation passenger search; the NYC Municipal Archives' Historical Vital Records site (a.nycma.lib / nycma.lunaimaging.com).
-
-**Do this:**
-1. Find certificate 4615, Kings County, 1922 (Joseph M. Termens and Della Malkitus, 25 April 1922) on the NYC Municipal Archives' Historical Vital Records site; give the record's exact address.
-2. Transcribe the certificate whole, every field, the parents' names letter by letter; save the image to the Kin folder.
-3. If it is not online, give the exact ordering route (form, fee) and say so.
-
-**Make:** `kin_muse_lineage-brooklyn-certificate_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below; the last row is kind 'summary'`
-
-**Every field, exactly:**
-- `n` (number): 1, 2, 3 ...
-- `kind` (text): search (one search you ran, found or not), record (a record you read), lead (something to request or visit), or summary (the last row: what is settled, what is not, the next searches)
-- `question` (text): the seed's question id (Q1, Q2 ...) this row answers
-- `search` (text): for a search: the database or index, the exact terms and filters, and how many results, so anyone can repeat it
-- `result` (text): found, not found, candidate, needs sign-in, or paid
-- `record` (text): the record's title as the repository names it
-- `repository` (text): who holds the original (NARA, LVIA, NYC Municipal Archives, ...)
-- `reference` (text): enough to find the same image again: collection, film or roll, volume, page, line, certificate or image number
-- `url` (url): the page you opened (the image page itself where there is one)
-- `transcription` (text): the whole entry, word for word, with the original spelling, abbreviations and [sic]; [illegible] where you cannot read; a translation after it if it is not in English. Never shortened, never modernized
-- `source_class` (text): original, derivative (an index, an abstract, a transcript) or authored (a compiled tree, a history)
-- `info_class` (text): primary (the informant saw it), secondary (heard it) or undetermined, for the fact this row answers
-- `evidence` (text): direct, indirect or negative, for the question
-- `identity` (text): for a record: why it is (or is not) our Joseph or Della, comparing at least three identifiers with the proven facts; 'no match' with the reason
-- `citation` (text): a full first-reference note in Evidence Explained style: record, repository, reference, image, accessed date
-- `conflicts` (text): the seed's conflict ids (C1-C9) this row supports or contradicts, and how; 'none'
-
-**Done when:** Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.
-
-**How Claude checks it:**
-- Claude opens every 'found' row's reference and reads the image against the transcription.
-- Claude repeats three searches at random.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a record presented as the person's without at least three identifiers compared
-- a transcription shortened, paraphrased or 'cleaned'
-- a hint accepted or a tree edit made without the identity argument
-- a percentage without the records that justify it
-- a portrait used as someone's likeness without saying who labelled it and why it is them
-- addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
-- searches that found nothing left out
-
-==================== 3. MIDAS LEDGER ====================
-## 3. MID-MUS-05 · Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json)
-
-**Due:** 2026-12-12 · **State:** now
-
-**What it unlocks:** Rows that fail come out of the tab or go back to Gemini to fix.
-
-**Read first:**
-- https://github.com/jpavia10/midas-ledger/blob/main/data/rules.json
-
-**Do this:**
-1. Draw 12 rows across all six sections with a seeded random draw before opening any page; for each, open its source and check the quote word for word and that the rule says what the quote says.
-
-**Make:** `midas_muse_rules-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Midas Ledger/incoming (AI drop files)/ (https://drive.google.com/drive/folders/19qbU6WlR_6xCWIN8BoQFw4lCujSKzV7d)
-
-**Shape:** `a table, one row per checked row: section, head, what you found, agree or differ`
-
-**Every field, exactly:**
-- `section` (text): the section id
-- `head` (text): the row's heading
-- `found` (text): what the page says
-- `verdict` (text): agree | differ | could not open
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row names the page you opened and what it showed.
-- [ ] The draw was made before any page was opened, and you say how.
-
-**How many:** 12
-
-**Done when:** 12 rows, each with a verdict.
-
-**How Claude checks it:**
-- Claude re-reads two of your rows.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page's own words
-- rows chosen by hand instead of drawn
-
-==================== 4. HEPHAESTUS HEARTH ====================
-## 4. HEA-MUS-07 · Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/hearth/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r9.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `hearth_muse_r9-alarms-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 5. GARAGE ====================
-## 5. GAR-MUS-06 · Garage: Audit 'Cold weather and winter: the Sorento Hybrid' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/garage/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/garage/research-r9.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `garage_muse_r9-winter-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 6. APOLLO TEMPLE ====================
-## 6. APO-MUS-04 · Apollo Temple: Audit 'The five richest common foods for each nutrient' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/apollo/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/apollo/research-r6.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `apollo_muse_r6-foods-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Apollo Temple/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 7. AGORA ====================
-## 7. SEL-MUS-04 · Agora: Audit 'California sales tax for a seller' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/selling/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/selling/research-r9.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `selling_muse_r9-salestax-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 8. RECORDS · PAPER KILLER ====================
-## 8. REC-MUS-04 · Records: Audit 'Passport renewal rules' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/records/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/research-r7.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `records_muse_r7-passport-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 9. ICARUS STAKE ====================
-## 9. ICA-MUS-03 · Icarus Stake: Audit '2027 release dates from the BLS' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/icarus/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/icarus/research-r7.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `icarus_muse_r7-bls-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 10. HERMES POST ====================
-## 10. HER-MUS-03 · Hermes Post: Audit 'Where to report each kind of lure' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/hermes/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hermes/research-r6.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `hermes_muse_r6-report-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 11. BOSSA PIANO STUDIO ====================
-## 11. PIA-MUS-03 · Bossa Piano Studio: Audit 'The published key of each bossa tune' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/piano/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/piano/research-r6.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `piano_muse_r6-keys-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 12. BASTION · MOUNTAIN PREP ====================
-## 12. BAS-MUS-05 · Bastion: Audit 'Every official alert channel, and how to sign up' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/bastion/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/bastion/research-r6.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `bastion_muse_r6-alerts-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 13. ODYSSEY · TRIPS & AWAY MODE ====================
-## 13. ODY-MUS-04 · Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/odyssey/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/research-r7.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `odyssey_muse_r7-parks27-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 14. PRIVACY · CA DROP ====================
-## 14. PRI-MUS-07 · Privacy: Audit 'More people-search sites to opt out of' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/privacy/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/privacy/research-r7.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `privacy_muse_r5-optouts-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 15. ARGUS ALBUM ====================
-## 15. ARG-MUS-05 · Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/argus/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/argus/research-r7.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `argus_muse_r7-takeout-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 16. LUDUS ARCADE ====================
-## 16. GAM-MUS-02 · Ludus Arcade: Audit 'Anno 117: the DLC and the season pass' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/games/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/games/research-r6.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `games_muse_r6-anno-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 17. FOUNDRY ====================
-## 17. FDY-MUS-03 · Foundry: Audit 'The power budget for each stage-1 build' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/foundry/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/foundry/research-r6.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `foundry_muse_r6-power-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 18. OBSERVATORY ====================
-## 18. OBS-MUS-03 · Observatory: Audit 'Each feed's terms' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/observatory/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/research-r7.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `observatory_muse_r7-terms-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 19. KIN ====================
-## 19. KIN-MUS-08 · Kin: Audit 'A child's passport: the rules' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/kin/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/research-r7.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `kin_muse_r7-passport-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 20. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 20. AET-MUS-05 · Aether: Audit 'Snow at the nearest stations, winter by winter' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/aether/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r7.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `aether_muse_r7-snow-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 21. POLIS · CIVIC & LEGAL WATCH ====================
-## 21. POL-MUS-04 · Polis: Audit '2027 election dates for Kern County voters' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/polis/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/polis/research-r9.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `polis_muse_r9-elections-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 22. MYTHOS · CREATIVE & LORE STUDIO ====================
-## 22. MYT-MUS-01 · Mythos: Audit 'The public-domain texts behind the canon' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/mythos/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/research-r6.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `mythos_muse_r4-texts-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 23. CONTINUITY · SOVEREIGN VAULT ====================
-## 23. CON-MUS-04 · Continuity: Audit 'Beneficiary designations, account by account' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/continuity/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/continuity/research-r7.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `continuity_muse_r7-benef-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 24. ATLAS · WORK & PAY ====================
-## 24. ATL-MUS-02 · Atlas: Audit 'Payroll numbers for 2026 and 2027' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/atlas/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/atlas/research-r9.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `atlas_muse_r9-payroll-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 25. AEGIS · INSURANCE & COVER ====================
-## 25. AEG-MUS-02 · Aegis: Audit 'Earthquake insurance (CEA)' against today's pages
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/aegis/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aegis/research-r9.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `aegis_muse_r9-quake-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 26. MIDAS LEDGER ====================
-## 26. MID-MUS-06 · Midas: second reader on Gemini's 30 statement lines (MID-GEM-15) once they land: 8 rows
-
-**Due:** 2026-12-16 · **State:** now
-
-**What it unlocks:** The lines that hold go into the library's minimum-payment trap.
-
-**Read first:**
-- https://www.consumerfinance.gov/credit-cards/agreements/
-
-**Do this:**
-1. When midas_gemini_statement-lines_*.json is in the drop folder, draw 8 rows at random and check each against the sample statement it cites.
-
-**Make:** `midas_muse_statement-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Midas Ledger/incoming (AI drop files)/ (https://drive.google.com/drive/folders/19qbU6WlR_6xCWIN8BoQFw4lCujSKzV7d)
-
-**Shape:** `a table, one row per checked row: row, Gemini says, what you found, agree or differ`
-
-**Every field, exactly:**
-- `row` (number): Gemini's row number
-- `gemini` (text): what Gemini wrote
-- `found` (text): what the statement shows
-- `verdict` (text): agree | differ | could not open
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row names the page you opened.
-
-**How many:** 8
-
-**Done when:** 8 rows, each with a verdict.
-
-**How Claude checks it:**
-- Claude re-reads two of your rows.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page's own words
-
-==================== 27. HEPHAESTUS HEARTH ====================
-## 27. HEA-MUS-05 · Hearth: second reader on Gemini's deck code basis (HEA-GEM-39)
-
-**Due:** 2026-12-18 · **State:** now
-
-**What it unlocks:** Hearth marks the deck's code basis confirmed.
-
-**Read first:**
-- Gemini's file hearth_gemini_deck-code-basis_*.json (HEA-GEM-39)
-
-**Do this:**
-1. Open Gemini's file. Check every row (there are about 8): open its URL and compare the value and quote with the page.
-2. Say agree, or what the page says instead, with the line.
-
-**Make:** `hearth_muse_deck-code-basis-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
-
-**Shape:** `markdown table: n | Gemini says | what I found | URL | agree/differ`
-
-**Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
-
-**Before you save, check every one of these yourself:**
-- [ ] Every differ line says where you looked.
-- [ ] You did not change Gemini's file.
-
-**How many:** 8
-
-**Done when:** Every row checked with where you looked.
-
-**How Claude checks it:**
-- Claude re-checks your differ lines.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a row not checked
-- a differ without where you looked
-
-==================== 28. HEPHAESTUS HEARTH ====================
-## 28. HEA-MUS-06 · Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38)
-
-**Due:** 2026-12-18 · **State:** now
-
-**What it unlocks:** Claude puts the pictures in Hearth's Dollhouse view.
-
-**Read first:**
-- Gemini's hearth_gemini_cutaway_*.png and .json (HEA-GEM-38)
-- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/hearth/media/stills
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/data/house-config.json
-
-**Do this:**
-1. For each of the 4 pictures: every room present, on the right side, about the right size; finishes match the latest photo of that room.
-2. List each problem with the room and what is wrong.
-
-**Make:** `hearth_muse_cutaway-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
-
-**Shape:** `markdown table: picture | room | what is right or wrong | photo or config line used`
-
-**Every field, exactly:**
-- `verdict` (text): right, or what is wrong
-
-**Before you save, check every one of these yourself:**
-- [ ] Every room of each floor has a line.
-
-**How many:** 4
-
-**Done when:** Every room of the 4 pictures checked.
-
-**How Claude checks it:**
-- Claude compares 3 of your lines with the pictures.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a room not checked
-
-==================== 29. PROMETHEUS HUB ====================
-## 29. HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan)
-
-**Due:** 2026-12-20 · **State:** now
-
-**What it unlocks:** Clean branch lists on both repositories; Titan's repository gets lighter once its old media is reachable only from tags.
-
-**Read first:**
-- docs/agents/review/branch-cleanup-20261206.md
-
-**Do this:**
-1. Before deleting anything, spot-check three branches from the list with your own eyes (git log main..branch) and say if you disagree.
-2. For each listed branch: push a tag archive/<branch name> at its last commit, then delete the branch.
-3. Leave main, claude/titan-reliquary-7nkug7 and claude/hearth-v19 alone.
-
-**Make:** `hub_muse_branch-cleanup_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `Markdown: the three spot checks, then each branch with tagged yes/no and deleted yes/no`
-
-**Before you save, check every one of these yourself:**
-- [ ] Every deleted branch has its archive/ tag on the same commit.
-- [ ] No branch outside the list was touched.
-
-**How many:** 78
-
-**Done when:** Every listed branch tagged and deleted, or a reason given.
-
-**How Claude checks it:**
-- Claude lists the branches and tags afterwards.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a branch deleted without its archive/ tag
-- a branch deleted that is not on the list
-
-==================== 30. KIN ====================
-## 30. KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37)
-
-**Due:** 2026-12-06 · **State:** next (starts when the file it checks is in the folder)
-
-**What it unlocks:** C16 and C17 can be closed.
-
-**Read first:**
-- The seed, read first: https://jpavia10.github.io/prometheus-hub/pillars/kin/lineage/data.js (every person, source, conflict, the certainty of each link in L.certainty, the research log). The method: https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/LINEAGE_METHOD.md. The tree to see it: https://jpavia10.github.io/prometheus-hub/pillars/kin/tree/.
-- Your Ancestry.com trial on Joseph's 'Pavia Family Tree' (tree 192482486), signed in; FamilySearch (free account, signed in); WikiTree; the DAR Genealogical Research System (services.dar.org); the Statue of Liberty-Ellis Island Foundation passenger search; the NYC Municipal Archives' Historical Vital Records site (a.nycma.lib / nycma.lunaimaging.com).
-
-**Do this:**
-1. When KIN-GEM-36 and 37 land, read the same WikiTree and DAR pages yourself and compare field by field; every difference is a row.
-
-**Make:** `kin_muse_lineage-second-read-bivens-dar_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below; the last row is kind 'summary'`
-
-**Every field, exactly:**
-- `n` (number): 1, 2, 3 ...
-- `kind` (text): search (one search you ran, found or not), record (a record you read), lead (something to request or visit), or summary (the last row: what is settled, what is not, the next searches)
-- `question` (text): the seed's question id (Q1, Q2 ...) this row answers
-- `search` (text): for a search: the database or index, the exact terms and filters, and how many results, so anyone can repeat it
-- `result` (text): found, not found, candidate, needs sign-in, or paid
-- `record` (text): the record's title as the repository names it
-- `repository` (text): who holds the original (NARA, LVIA, NYC Municipal Archives, ...)
-- `reference` (text): enough to find the same image again: collection, film or roll, volume, page, line, certificate or image number
-- `url` (url): the page you opened (the image page itself where there is one)
-- `transcription` (text): the whole entry, word for word, with the original spelling, abbreviations and [sic]; [illegible] where you cannot read; a translation after it if it is not in English. Never shortened, never modernized
-- `source_class` (text): original, derivative (an index, an abstract, a transcript) or authored (a compiled tree, a history)
-- `info_class` (text): primary (the informant saw it), secondary (heard it) or undetermined, for the fact this row answers
-- `evidence` (text): direct, indirect or negative, for the question
-- `identity` (text): for a record: why it is (or is not) our Joseph or Della, comparing at least three identifiers with the proven facts; 'no match' with the reason
-- `citation` (text): a full first-reference note in Evidence Explained style: record, repository, reference, image, accessed date
-- `conflicts` (text): the seed's conflict ids (C1-C9) this row supports or contradicts, and how; 'none'
-
-**Done when:** Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.
-
-**How Claude checks it:**
-- Claude opens every 'found' row's reference and reads the image against the transcription.
-- Claude repeats three searches at random.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a record presented as the person's without at least three identifiers compared
-- a transcription shortened, paraphrased or 'cleaned'
-- a hint accepted or a tree edit made without the identity argument
-- a percentage without the records that justify it
-- a portrait used as someone's likeness without saying who labelled it and why it is them
-- addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
-- searches that found nothing left out
-
-==================== 31. ATHENAEUM · IDEA VAULT ====================
-## 31. ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15)
-
-**Due:** 2026-12-10 · **State:** next (starts when the file it checks is in the folder)
-
-**What it unlocks:** The history behind every record in the tree, and Athenaeum's own timeline.
-
-**Read first:**
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json (the format; do not repeat an entry that is there)
-- https://jpavia10.github.io/prometheus-hub/pillars/kin/lineage/data.js (the family's people and places)
-
-**Do this:**
-1. For each batch as it lands: pick every fifth row, open each source yourself, and say whether the quote is on the page, whether the date and claim match, and whether a better source exists.
-
-**Make:** `athenaeum_muse_history-second-read_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per entry, exactly the fields below`
-
-**Every field, exactly:**
-- `id` (text): his-<region>-<YYYY>-<word>, e.g. his-malta-1919-settegiugno; unique
-- `date` (text): YYYY-MM-DD when the day is known, else YYYY
-- `end` (text): the last year for a span (YYYY), else null
-- `precision` (text): day, month, year, decade or century: how exactly the date is known
-- `title` (text): the event in under 8 words
-- `text` (text): what happened and why it mattered to ordinary people there, in your own words, 25-70 words, plain and neutral
-- `regions` (list): from: world, europe, united-states, american-colonies, lithuania, russian-empire, poland, malta, italy, michigan, detroit, new-york, massachusetts, tennessee, north-carolina, south-carolina, virginia, pennsylvania, georgia, ohio, california, england, scotland, ireland, canada, ontario, france, germany, cherokee-nation, philippines (and the older ones in the file)
-- `themes` (list): from: war, disease, economy, politics, climate, technology, migration, law, labor, religion, society, industry, culture
-- `place` (object): { name, lat, lon } of where it happened, or null for a country-wide change
-- `sources` (list): 1-3 of { cite, url, quote }: an authoritative page (national archive, government, museum, university, Britannica or a scholarly encyclopedia; Wikipedia only to find a source, never as one), the quote word for word from that page, under 300 characters, showing the date and the claim
-- `checked` (date): the day you read the sources, YYYY-MM-DD
-
-**Done when:** Every batch read.
-
-**How Claude checks it:**
-- Claude compares your reading with his own on the same rows.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a quote that is not on the page
-- a date the source does not give
-- Wikipedia, a blog, a forum or an AI summary as the source
-- an entry already in the dataset
-- rows missing to reach the count
-
-==================== 32. ATLAS · WORK & PAY ====================
-## 32. ATL-MUS-01 · Atlas: second reader on Gemini's California pay rules
-
-**Due:** 2026-12-12 · **State:** next (starts when the file it checks is in the folder)
-
-**What it unlocks:** Claude builds from the file only after this check.
-
-**Read first:**
-- Gemini's file atlas_gemini_ca-pay-rules_*.json in the folder below (ATL-GEM-03)
-
-**Do this:**
-1. Open Gemini's file. Pick 12 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape.
-
-**Make:** `atlas_muse_ca-pay-rules-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the list of what is missing`
-
-**Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
-
-**Done when:** 12 rows read against their pages.
-
-**How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-
-==================== 33. AEGIS · INSURANCE & COVER ====================
-## 33. AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts
-
-**Due:** 2026-12-12 · **State:** next (starts when the file it checks is in the folder)
-
-**What it unlocks:** Claude builds from the file only after this check.
-
-**Read first:**
-- Gemini's file aegis_gemini_ca-homeowners_*.json in the folder below (AEG-GEM-01)
-
-**Do this:**
-1. Open Gemini's file. Pick 12 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape.
-
-**Make:** `aegis_muse_ca-homeowners-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the list of what is missing`
-
-**Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
-
-**Done when:** 12 rows read against their pages.
-
-**How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-
-==================== 34. PROMETHEUS HUB ====================
-## 34. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)
+1. [Prometheus Hub] HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29) · due 2026-12-18 · waits for its input file
+2. [Kairos Meridian] KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18) · due 2026-12-18 · waits for its input file
+3. [Kairos Meridian] KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19) · due 2026-12-18 · waits for its input file
+4. [Hephaestus Hearth] HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44) · due 2026-12-18 · waits for its input file
+5. [Garage] GAR-MUS-07 · Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22) · due 2026-12-18 · waits for its input file
+6. [Apollo Temple] APO-MUS-05 · Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17) · due 2026-12-18 · waits for its input file
+7. [Agora] SEL-MUS-05 · Agora: second reader on Gemini's PCGS and NGC coin grading fees and service tiers for 2027 (SEL-GEM-12) · due 2026-12-18 · waits for its input file
+8. [Records · Paper Killer] REC-MUS-05 · Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13) · due 2026-12-18 · waits for its input file
+9. [Icarus Stake] ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18) · due 2026-12-18 · waits for its input file
+10. [Hermes Post] HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16) · due 2026-12-18 · waits for its input file
+11. [Bossa Piano Studio] PIA-MUS-04 · Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11) · due 2026-12-18 · waits for its input file
+12. [Bastion · Mountain Prep] BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17) · due 2026-12-18 · waits for its input file
+13. [Athenaeum · Idea Vault] ATH-MUS-03 · Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21) · due 2026-12-18 · waits for its input file
+14. [Athenaeum · Idea Vault] ATH-MUS-04 · Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22) · due 2026-12-18 · waits for its input file
+15. [Odyssey · Trips & Away Mode] ODY-MUS-05 · Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33) · due 2026-12-18 · waits for its input file
+16. [Privacy · CA DROP] PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18) · due 2026-12-18 · waits for its input file
+17. [Argus Album] ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15) · due 2026-12-18 · waits for its input file
+18. [Ludus Arcade] GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10) · due 2026-12-18 · waits for its input file
+19. [Forge] FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09) · due 2026-12-18 · waits for its input file
+20. [Forge] FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10) · due 2026-12-18 · waits for its input file
+21. [Foundry] FDY-MUS-04 · Foundry: second reader on Gemini's price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) (FDY-GEM-09) · due 2026-12-18 · waits for its input file
+22. [Observatory] OBS-MUS-04 · Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09) · due 2026-12-18 · waits for its input file
+23. [Aether · Atmospheric & Field Lab] AET-MUS-06 · Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23) · due 2026-12-18 · waits for its input file
+24. [Polis · Civic & Legal Watch] POL-MUS-05 · Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13) · due 2026-12-18 · waits for its input file
+25. [Mythos · Creative & Lore Studio] MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07) · due 2026-12-18 · waits for its input file
+26. [Continuity · Sovereign Vault] CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14) · due 2026-12-18 · waits for its input file
+27. [Atlas · Work & Pay] ATL-MUS-03 · Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07) · due 2026-12-18 · waits for its input file
+28. [Aegis · Insurance & Cover] AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09) · due 2026-12-18 · waits for its input file
+29. [Quartermaster · Supply & Valley Runs] QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01) · due 2026-12-18 · waits for its input file
+30. [Quartermaster · Supply & Valley Runs] QMR-MUS-02 · Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02) · due 2026-12-18 · waits for its input file
+
+==================== 1. PROMETHEUS HUB ====================
+## 1. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1394,41 +82,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 35. PROMETHEUS HUB ====================
-## 35. HUB-MUS-10 · Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30)
-
-**Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
-
-**What it unlocks:** Claude builds the panel from the file only after this check.
-
-**Read first:**
-- Gemini's file hub_gemini_pillar-lines_*.json in the folder below (HUB-GEM-30), once it is there
-
-**Do this:**
-1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
-
-**Make:** `hub_muse_pillar-lines-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
-
-**Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
-
-**Done when:** 10 rows read against their pages.
-
-**How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row Gemini missed that has no URL and quote of its own
-
-==================== 36. KAIROS MERIDIAN ====================
-## 36. KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18)
+==================== 2. KAIROS MERIDIAN ====================
+## 2. KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1460,8 +115,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 37. KAIROS MERIDIAN ====================
-## 37. KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19)
+==================== 3. KAIROS MERIDIAN ====================
+## 3. KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1493,8 +148,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 38. HEPHAESTUS HEARTH ====================
-## 38. HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44)
+==================== 4. HEPHAESTUS HEARTH ====================
+## 4. HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1526,8 +181,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 39. GARAGE ====================
-## 39. GAR-MUS-07 · Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22)
+==================== 5. GARAGE ====================
+## 5. GAR-MUS-07 · Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1559,8 +214,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 40. APOLLO TEMPLE ====================
-## 40. APO-MUS-05 · Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17)
+==================== 6. APOLLO TEMPLE ====================
+## 6. APO-MUS-05 · Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1592,8 +247,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 41. AGORA ====================
-## 41. SEL-MUS-05 · Agora: second reader on Gemini's PCGS and NGC coin grading fees and service tiers for 2027 (SEL-GEM-12)
+==================== 7. AGORA ====================
+## 7. SEL-MUS-05 · Agora: second reader on Gemini's PCGS and NGC coin grading fees and service tiers for 2027 (SEL-GEM-12)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1625,8 +280,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 42. RECORDS · PAPER KILLER ====================
-## 42. REC-MUS-05 · Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13)
+==================== 8. RECORDS · PAPER KILLER ====================
+## 8. REC-MUS-05 · Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1658,8 +313,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 43. ICARUS STAKE ====================
-## 43. ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18)
+==================== 9. ICARUS STAKE ====================
+## 9. ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1691,8 +346,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 44. HERMES POST ====================
-## 44. HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16)
+==================== 10. HERMES POST ====================
+## 10. HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1724,8 +379,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 45. BOSSA PIANO STUDIO ====================
-## 45. PIA-MUS-04 · Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11)
+==================== 11. BOSSA PIANO STUDIO ====================
+## 11. PIA-MUS-04 · Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1757,8 +412,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 46. BASTION · MOUNTAIN PREP ====================
-## 46. BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17)
+==================== 12. BASTION · MOUNTAIN PREP ====================
+## 12. BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1790,8 +445,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 47. ATHENAEUM · IDEA VAULT ====================
-## 47. ATH-MUS-03 · Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21)
+==================== 13. ATHENAEUM · IDEA VAULT ====================
+## 13. ATH-MUS-03 · Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1823,8 +478,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 48. ATHENAEUM · IDEA VAULT ====================
-## 48. ATH-MUS-04 · Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22)
+==================== 14. ATHENAEUM · IDEA VAULT ====================
+## 14. ATH-MUS-04 · Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1856,8 +511,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 49. ODYSSEY · TRIPS & AWAY MODE ====================
-## 49. ODY-MUS-05 · Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33)
+==================== 15. ODYSSEY · TRIPS & AWAY MODE ====================
+## 15. ODY-MUS-05 · Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1889,8 +544,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 50. PRIVACY · CA DROP ====================
-## 50. PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18)
+==================== 16. PRIVACY · CA DROP ====================
+## 16. PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1922,8 +577,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 51. ARGUS ALBUM ====================
-## 51. ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15)
+==================== 17. ARGUS ALBUM ====================
+## 17. ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1955,8 +610,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 52. LUDUS ARCADE ====================
-## 52. GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10)
+==================== 18. LUDUS ARCADE ====================
+## 18. GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1988,8 +643,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 53. FORGE ====================
-## 53. FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09)
+==================== 19. FORGE ====================
+## 19. FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2021,8 +676,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 54. FORGE ====================
-## 54. FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10)
+==================== 20. FORGE ====================
+## 20. FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2054,8 +709,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 55. FOUNDRY ====================
-## 55. FDY-MUS-04 · Foundry: second reader on Gemini's price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) (FDY-GEM-09)
+==================== 21. FOUNDRY ====================
+## 21. FDY-MUS-04 · Foundry: second reader on Gemini's price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) (FDY-GEM-09)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2087,8 +742,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 56. OBSERVATORY ====================
-## 56. OBS-MUS-04 · Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09)
+==================== 22. OBSERVATORY ====================
+## 22. OBS-MUS-04 · Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2120,41 +775,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 57. KIN ====================
-## 57. KIN-MUS-09 · Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63)
-
-**Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
-
-**What it unlocks:** Claude builds the panel from the file only after this check.
-
-**Read first:**
-- Gemini's file kin_gemini_bonus-packet_*.json in the folder below (KIN-GEM-63), once it is there
-
-**Do this:**
-1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
-
-**Make:** `kin_muse_bonus-packet-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
-
-**Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
-
-**Done when:** 10 rows read against their pages.
-
-**How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row Gemini missed that has no URL and quote of its own
-
-==================== 58. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 58. AET-MUS-06 · Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23)
+==================== 23. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 23. AET-MUS-06 · Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2186,8 +808,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 59. POLIS · CIVIC & LEGAL WATCH ====================
-## 59. POL-MUS-05 · Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13)
+==================== 24. POLIS · CIVIC & LEGAL WATCH ====================
+## 24. POL-MUS-05 · Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2219,8 +841,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 60. MYTHOS · CREATIVE & LORE STUDIO ====================
-## 60. MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07)
+==================== 25. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 25. MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2252,8 +874,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 61. CONTINUITY · SOVEREIGN VAULT ====================
-## 61. CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14)
+==================== 26. CONTINUITY · SOVEREIGN VAULT ====================
+## 26. CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2285,8 +907,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 62. ATLAS · WORK & PAY ====================
-## 62. ATL-MUS-03 · Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07)
+==================== 27. ATLAS · WORK & PAY ====================
+## 27. ATL-MUS-03 · Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2318,8 +940,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 63. AEGIS · INSURANCE & COVER ====================
-## 63. AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09)
+==================== 28. AEGIS · INSURANCE & COVER ====================
+## 28. AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2351,8 +973,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 64. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 64. QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01)
+==================== 29. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 29. QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2384,8 +1006,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 65. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 65. QMR-MUS-02 · Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02)
+==================== 30. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 30. QMR-MUS-02 · Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -2417,57 +1039,41 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 66. KIN ====================
-## 66. KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56)
 
-**Due:** 2026-12-20 · **State:** next (starts when the file it checks is in the folder)
-
-**What it unlocks:** C16 and C17 can be closed.
-
-**Read first:**
-- The seed, read first: https://jpavia10.github.io/prometheus-hub/pillars/kin/lineage/data.js (every person, source, conflict, the certainty of each link in L.certainty, the research log). The method: https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/LINEAGE_METHOD.md. The tree to see it: https://jpavia10.github.io/prometheus-hub/pillars/kin/tree/.
-- Your Ancestry.com trial on Joseph's 'Pavia Family Tree' (tree 192482486), signed in; FamilySearch (free account, signed in); WikiTree; the DAR Genealogical Research System (services.dar.org); the Statue of Liberty-Ellis Island Foundation passenger search; the NYC Municipal Archives' Historical Vital Records site (a.nycma.lib / nycma.lunaimaging.com).
-
-**Do this:**
-1. When KIN-GEM-56 is delivered, open every URL it cites and check each quote with Ctrl+F.
-2. For each link it claims (Robert to Wilbur, Wilbur to Bertha and Arthur), say whether the record really shows it.
-3. Report agreements and disagreements row by row.
-
-**Make:** `kin_muse_kin-mus-07_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below; the last row is kind 'summary'`
-
-**Every field, exactly:**
-- `n` (number): 1, 2, 3 ...
-- `kind` (text): search (one search you ran, found or not), record (a record you read), lead (something to request or visit), or summary (the last row: what is settled, what is not, the next searches)
-- `question` (text): the seed's question id (Q1, Q2 ...) this row answers
-- `search` (text): for a search: the database or index, the exact terms and filters, and how many results, so anyone can repeat it
-- `result` (text): found, not found, candidate, needs sign-in, or paid
-- `record` (text): the record's title as the repository names it
-- `repository` (text): who holds the original (NARA, LVIA, NYC Municipal Archives, ...)
-- `reference` (text): enough to find the same image again: collection, film or roll, volume, page, line, certificate or image number
-- `url` (url): the page you opened (the image page itself where there is one)
-- `transcription` (text): the whole entry, word for word, with the original spelling, abbreviations and [sic]; [illegible] where you cannot read; a translation after it if it is not in English. Never shortened, never modernized
-- `source_class` (text): original, derivative (an index, an abstract, a transcript) or authored (a compiled tree, a history)
-- `info_class` (text): primary (the informant saw it), secondary (heard it) or undetermined, for the fact this row answers
-- `evidence` (text): direct, indirect or negative, for the question
-- `identity` (text): for a record: why it is (or is not) our Joseph or Della, comparing at least three identifiers with the proven facts; 'no match' with the reason
-- `citation` (text): a full first-reference note in Evidence Explained style: record, repository, reference, image, accessed date
-- `conflicts` (text): the seed's conflict ids (C1-C9) this row supports or contradicts, and how; 'none'
-
-**Done when:** Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.
-
-**How Claude checks it:**
-- Claude opens every 'found' row's reference and reads the image against the transcription.
-- Claude repeats three searches at random.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a record presented as the person's without at least three identifiers compared
-- a transcription shortened, paraphrased or 'cleaned'
-- a hint accepted or a tree edit made without the identity argument
-- a percentage without the records that justify it
-- a portrait used as someone's likeness without saying who labelled it and why it is them
-- addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
-- searches that found nothing left out
+DELIVERED, WAITING FOR THEIR CHECK (do not redo these; if a check needs a redo, the task comes back above with the reason):
+- [Kin] KIN-MUS-04 · Kin: re-read your audit against the tree itself (C15, C16, C17) · delivered 2026-12-08: kin_muse_lineage-recheck-c15-c17_20261207-1752.json in Prometheus Hub/incoming (AI drop files)
+- [Kin] KIN-MUS-05 · Kin: the Brooklyn marriage certificate itself (Kings, 1922, no. 4615) · delivered 2026-12-08: kin_muse_lineage-brooklyn-certificate_20261207-1753.json in Prometheus Hub/incoming (AI drop files)
+- [Midas Ledger] MID-MUS-05 · Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json) · delivered 2026-12-08: midas_muse_rules-check_20261207-1749.md in Midas Ledger/incoming (AI drop files)
+- [Hephaestus Hearth] HEA-MUS-07 · Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages · delivered 2026-12-08: hearth_muse_r9-alarms-check_20261207-1802.md in Prometheus Hub/incoming (AI drop files)
+- [Garage] GAR-MUS-06 · Garage: Audit 'Cold weather and winter: the Sorento Hybrid' against today's pages · delivered 2026-12-08: garage_muse_r9-winter-check_20261207-1802.md in Prometheus Hub/incoming (AI drop files)
+- [Apollo Temple] APO-MUS-04 · Apollo Temple: Audit 'The five richest common foods for each nutrient' against today's pages · delivered 2026-12-08: apollo_muse_r6-foods-check_20261207-1802.md in Apollo Temple/incoming (AI drop files)
+- [Agora] SEL-MUS-04 · Agora: Audit 'California sales tax for a seller' against today's pages · delivered 2026-12-08: selling_muse_r9-salestax-check_20261207-1802.md in Prometheus Hub/incoming (AI drop files)
+- [Records · Paper Killer] REC-MUS-04 · Records: Audit 'Passport renewal rules' against today's pages · delivered 2026-12-08: records_muse_r7-passport-check_20261207-1803.md in Prometheus Hub/incoming (AI drop files)
+- [Icarus Stake] ICA-MUS-03 · Icarus Stake: Audit '2027 release dates from the BLS' against today's pages · delivered 2026-12-08: icarus_muse_r7-bls-check_20261207-1801.md in Prometheus Hub/incoming (AI drop files)
+- [Hermes Post] HER-MUS-03 · Hermes Post: Audit 'Where to report each kind of lure' against today's pages · delivered 2026-12-08: hermes_muse_r6-report-check_20261207-1807.md in Prometheus Hub/incoming (AI drop files)
+- [Bossa Piano Studio] PIA-MUS-03 · Bossa Piano Studio: Audit 'The published key of each bossa tune' against today's pages · delivered 2026-12-08: piano_muse_r6-keys-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)
+- [Bastion · Mountain Prep] BAS-MUS-05 · Bastion: Audit 'Every official alert channel, and how to sign up' against today's pages · delivered 2026-12-08: bastion_muse_r6-alerts-check_20261207-1809.md in Prometheus Hub/incoming (AI drop files)
+- [Odyssey · Trips & Away Mode] ODY-MUS-04 · Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages · delivered 2026-12-08: odyssey_muse_r7-parks27-check_20261207-1808.md in Prometheus Hub/incoming (AI drop files)
+- [Privacy · CA DROP] PRI-MUS-07 · Privacy: Audit 'More people-search sites to opt out of' against today's pages · delivered 2026-12-08: privacy_muse_r5-optouts-check_20261207-1806.md in Prometheus Hub/incoming (AI drop files)
+- [Argus Album] ARG-MUS-05 · Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages · delivered 2026-12-08: argus_muse_r7-takeout-check_20261207-1807.md in Prometheus Hub/incoming (AI drop files)
+- [Ludus Arcade] GAM-MUS-02 · Ludus Arcade: Audit 'Anno 117: the DLC and the season pass' against today's pages · delivered 2026-12-08: games_muse_r6-anno-check_20261207-1809.md in Prometheus Hub/incoming (AI drop files)
+- [Foundry] FDY-MUS-03 · Foundry: Audit 'The power budget for each stage-1 build' against today's pages · delivered 2026-12-08: foundry_muse_r6-power-check_20261207-1811.md in Prometheus Hub/incoming (AI drop files)
+- [Observatory] OBS-MUS-03 · Observatory: Audit 'Each feed's terms' against today's pages · delivered 2026-12-08: observatory_muse_r7-terms-check_20261207-1809.md in Prometheus Hub/incoming (AI drop files)
+- [Kin] KIN-MUS-08 · Kin: Audit 'A child's passport: the rules' against today's pages · delivered 2026-12-08: kin_muse_r7-passport-check_20261207-1809.md in Prometheus Hub/incoming (AI drop files)
+- [Aether · Atmospheric & Field Lab] AET-MUS-05 · Aether: Audit 'Snow at the nearest stations, winter by winter' against today's pages · delivered 2026-12-08: aether_muse_r7-snow-check_20261207-1808.md in Prometheus Hub/incoming (AI drop files)
+- [Polis · Civic & Legal Watch] POL-MUS-04 · Polis: Audit '2027 election dates for Kern County voters' against today's pages · delivered 2026-12-08: polis_muse_r9-elections-check_20261207-1811.md in Prometheus Hub/incoming (AI drop files)
+- [Mythos · Creative & Lore Studio] MYT-MUS-01 · Mythos: Audit 'The public-domain texts behind the canon' against today's pages · delivered 2026-12-08: mythos_muse_r4-texts-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)
+- [Continuity · Sovereign Vault] CON-MUS-04 · Continuity: Audit 'Beneficiary designations, account by account' against today's pages · delivered 2026-12-08: continuity_muse_r7-benef-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)
+- [Atlas · Work & Pay] ATL-MUS-02 · Atlas: Audit 'Payroll numbers for 2026 and 2027' against today's pages · delivered 2026-12-08: atlas_muse_r9-payroll-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)
+- [Aegis · Insurance & Cover] AEG-MUS-02 · Aegis: Audit 'Earthquake insurance (CEA)' against today's pages · delivered 2026-12-08: aegis_muse_r9-quake-check_20261207-1810.md in Prometheus Hub/incoming (AI drop files)
+- [Midas Ledger] MID-MUS-06 · Midas: second reader on Gemini's 30 statement lines (MID-GEM-15) once they land: 8 rows · delivered 2026-12-08: midas_muse_statement-check_20261207-1753.md in Midas Ledger/incoming (AI drop files)
+- [Hephaestus Hearth] HEA-MUS-05 · Hearth: second reader on Gemini's deck code basis (HEA-GEM-39) · delivered 2026-12-08: hearth_muse_deck-code-basis-check_20261207-1753.md in Hephaestus Hearth/incoming (AI drop files)
+- [Hephaestus Hearth] HEA-MUS-06 · Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38) · delivered 2026-12-08: hearth_muse_cutaway-check_20261207-1755.md in Hephaestus Hearth/incoming (AI drop files)
+- [Prometheus Hub] HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan) · delivered 2026-12-08: hub_muse_branch-cleanup_20261207-2254.md in Prometheus Hub/incoming (AI drop files) — all 78 branches deleted
+- [Kin] KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37) · delivered 2026-12-08: kin_muse_lineage-second-read-bivens-dar_20261207-1754.json in Prometheus Hub/incoming (AI drop files)
+- [Athenaeum · Idea Vault] ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15) · delivered 2026-12-08: athenaeum_muse_history-second-read_20261207-1801.json in Prometheus Hub/incoming (AI drop files)
+- [Atlas · Work & Pay] ATL-MUS-01 · Atlas: second reader on Gemini's California pay rules · delivered 2026-12-08: atlas_muse_ca-pay-rules-check_20261207-1753.md in Prometheus Hub/incoming (AI drop files)
+- [Aegis · Insurance & Cover] AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts · delivered 2026-12-08: aegis_muse_ca-homeowners-check_20261207-1753.md in Prometheus Hub/incoming (AI drop files)
+- [Prometheus Hub] HUB-MUS-10 · Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30) · delivered 2026-12-08: hub_muse_pillar-lines-check_20261207-1755.md in Prometheus Hub/incoming (AI drop files)
+- [Kin] KIN-MUS-09 · Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63) · delivered 2026-12-08: kin_muse_bonus-packet-check_20261207-1812.md in Prometheus Hub/incoming (AI drop files)
+- [Kin] KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56) · delivered 2026-12-08: kin_muse_kin-mus-07_20261207-1753.json in Prometheus Hub/incoming (AI drop files)

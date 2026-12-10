@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
 - PRI-GRK-05 · Privacy: What changed in 'Sign-in security for the 25 accounts' against today's pages · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-07 07:04 UTC · 4 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 4 open in this pillar.
 
 
 - PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24 · due 2026-12-13
@@ -32,10 +32,10 @@ Updated 2026-12-07 07:04 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-07 07:04 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 
-- PRI-MUS-07 · Privacy: Audit 'More people-search sites to opt out of' against today's pages · due 2026-12-14
+- PRI-MUS-07 · Privacy: Audit 'More people-search sites to opt out of' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: privacy_muse_r5-optouts-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18) · due 2026-12-18 · waits for its input file
     make: privacy_muse_meta-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.

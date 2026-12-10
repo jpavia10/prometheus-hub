@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "pillar": "hub",
  "agents": [
   {
@@ -2358,7 +2358,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "HUB-GEM-32",
      "title": "Prometheus Hub: fix the 23 run-8 rows Muse's second read rejected (each row re-sourced to a page that says it, or trimmed to what its page says)",
@@ -2449,7 +2449,9 @@
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name",
       "a row whose quote does not carry its value"
-     ]
+     ],
+     "review": "Scored (Claude, 10 Dec 2026): 23 rows re-sourced or trimmed. None of the 23 is in a live hub file yet (those run-8 files are kept as deliveries), so the corrected rows wait in this file for when each is used. Rows 5, 6 (immich-go GitHub pages) and 21 (eBay help) did not show their quotes to the checker: Muse rechecks them (HUB-MUS round).",
+     "closed": "2026-12-10"
     }
    ]
   },
