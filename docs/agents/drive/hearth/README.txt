@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- HEA-GRK-05 · Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages · due 2026-12-18
+- HEA-GRK-07 · Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
     make: hearth_grok_r7-fee-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- HEA-GRK-06 · Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators · due 2026-12-18
+- HEA-GRK-08 · Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators (round 2: 8 to 18 Dec) · due 2026-12-18
     make: hearth_grok_recalls_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 
 - HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other) · due 2026-12-13
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
 
 
 - HEA-MUS-07 · Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

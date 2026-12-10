@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- FOR-GRK-03 · Forge: check 25 Forge rows against their queue files (state, due, owner) · due 2026-12-18
-    make: forge_grok_forge-audit_{YYYYMMDD-HHMM}.json · how many: 25 · done when: 25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- FOR-GRK-04 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) · due 2026-12-18
+- FOR-GRK-05 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (round 2: 8 to 18 Dec) · due 2026-12-18
     make: forge_grok_ai-plans_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- FOR-GRK-06 · Forge: check 25 Forge rows against their queue files (state, due, owner) (round 2: 8 to 18 Dec) · due 2026-12-18
+    make: forge_grok_forge-audit_{YYYYMMDD-HHMM}.json · how many: 25 · done when: 25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 
 - FOR-GEM-09 · Forge: the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar · due 2026-12-14
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09) · due 2026-12-18 · waits for its input file

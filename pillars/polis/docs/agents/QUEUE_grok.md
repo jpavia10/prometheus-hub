@@ -4,11 +4,11 @@
 
 **UNTIL 20 DEC 2026 (Joseph, 7 Dec 2026: 'Grok is still used til Dec 20'): at least 2 open tasks in every pillar, every one due by 19 Dec. Your strength here is what is true today: live pages, recalls, news and posts from official accounts.**
 
-Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
+Updated 2026-12-10 15:59 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. POL-GRK-04 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities
+## 1. POL-GRK-06 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities (round 2: 8 to 18 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -21,6 +21,7 @@ Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github
 
 **Do this:**
 1. From Kern County's agenda pages: every item in the last 30 days naming Frazier Park, Lebec, Pine Mountain Club, Lake of the Woods or the Tejon area.
+2. Round 2: only what is new since your POL-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer.
 
 **Make:** `polis_grok_agendas-30d_{YYYYMMDD-HHMM}.json`
 
@@ -56,7 +57,7 @@ Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 2. POL-GRK-05 · Polis: re-check 12 of the Kern rules Polis shows against the county code today
+## 2. POL-GRK-07 · Polis: re-check 12 of the Kern rules Polis shows against the county code today (round 2: the rows you did not read on 7 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -70,6 +71,7 @@ Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github
 
 **Do this:**
 1. Take 12 rules from pillars/polis/kern-rules.js at random; open each in the county code today: same or changed (with the new words).
+2. Round 2: read the rows of the same panel that your POL-GRK-05 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check.
 
 **Make:** `polis_grok_rules-check_{YYYYMMDD-HHMM}.json`
 

@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- OBS-GRK-04 · Observatory: What changed in 'The official feeds for every subject' against today's pages · due 2026-12-18
-    make: observatory_grok_r4-feeds-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- OBS-GRK-05 · Observatory: the 22 feeds still answer today: status, last item date and any move · due 2026-12-18
+- OBS-GRK-06 · Observatory: the 22 feeds still answer today: status, last item date and any move (round 2: 8 to 18 Dec) · due 2026-12-18
     make: observatory_grok_feeds-alive_{YYYYMMDD-HHMM}.json · how many: 22 · done when: 22 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- OBS-GRK-07 · Observatory: What changed in 'The official feeds for every subject' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
+    make: observatory_grok_r4-feeds-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 
 - OBS-GEM-09 · Observatory: five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon · due 2026-12-14
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - OBS-MUS-03 · Observatory: Audit 'Each feed's terms' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

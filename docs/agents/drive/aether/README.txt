@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- AET-GRK-04 · Aether: the 12 sensors Aether reads: live or offline today, and their last reading time · due 2026-12-18
-    make: aether_grok_sensors_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- AET-GRK-05 · Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record · due 2026-12-18
+- AET-GRK-06 · Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record (round 2: 8 to 18 Dec) · due 2026-12-18
     make: aether_grok_closures-30d_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- AET-GRK-07 · Aether: the 12 sensors Aether reads: live or offline today, and their last reading time (round 2: 8 to 18 Dec) · due 2026-12-18
+    make: aether_grok_sensors_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 5 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 5 open in this pillar.
 
 
 - AET-GEM-22 · Aether: snow at Frazier Park by month (NOAA normals and records) · due 2026-12-13
@@ -34,7 +34,7 @@ Updated 2026-12-10 15:48 UTC · 5 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - AET-MUS-05 · Aether: Audit 'Snow at the nearest stations, winter by winter' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

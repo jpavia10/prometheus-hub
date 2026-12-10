@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- FDY-GRK-04 · Foundry: What changed in 'What it takes to sell each invention' against today's pages · due 2026-12-18
-    make: foundry_grok_r7-cert-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- FDY-GRK-05 · Foundry: patents and products from the last 12 months that overlap each of the 11 inventions · due 2026-12-18
+- FDY-GRK-06 · Foundry: patents and products from the last 12 months that overlap each of the 11 inventions (round 2: 8 to 18 Dec) · due 2026-12-18
     make: foundry_grok_new-patents_{YYYYMMDD-HHMM}.json · how many: 11 · done when: 11 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- FDY-GRK-07 · Foundry: What changed in 'What it takes to sell each invention' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
+    make: foundry_grok_r7-cert-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 
 - FDY-GEM-09 · Foundry: price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) · due 2026-12-14
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - FDY-MUS-03 · Foundry: Audit 'The power budget for each stage-1 build' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

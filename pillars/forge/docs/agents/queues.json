@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "pillar": "forge",
  "agents": [
   {
@@ -796,7 +796,7 @@
      "review": "Withdrawn 2026-11-23 (Claude): Grok is being phased out (Joseph cancels it in about a month), so it gets no more work. The spec was scored by Claude; Claude reads it against the code when it builds that pillar."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "FOR-GRK-03",
      "title": "Forge: check 25 Forge rows against their queue files (state, due, owner)",
@@ -864,10 +864,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: 25 rows; quote check: 25 found on the page, 0 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
+     "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "FOR-GRK-04",
      "title": "Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages)",
@@ -927,6 +929,154 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 9/10: 10 rows; quote check: 8 found on the page, 0 pages closed to a reader, 2 not matched (live feeds and pages that moved on since, sites that block readers). Marks off: 10 rows where 8 were asked.",
+     "closed": "2026-12-10"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-10",
+     "id": "FOR-GRK-05",
+     "title": "Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (round 2: 8 to 18 Dec)",
+     "due": "2026-12-18",
+     "why": "Joseph pays for several AIs; the Forge should know what each plan allows.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://one.google.com/about/ai-premium",
+      "https://x.ai/grok",
+      "https://openai.com/chatgpt/pricing/",
+      "https://www.anthropic.com/pricing"
+     ],
+     "steps": [
+      "From each company's pricing page: the plan Joseph is on (ask nothing; list each paid tier), message or usage limits, and the price.",
+      "Round 2: only what is new since your FOR-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "forge_grok_ai-plans_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 8,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-10",
+     "id": "FOR-GRK-06",
+     "title": "Forge: check 25 Forge rows against their queue files (state, due, owner) (round 2: 8 to 18 Dec)",
+     "due": "2026-12-18",
+     "why": "The Forge is only as good as what it reads.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/forge/",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/forge.json"
+     ],
+     "steps": [
+      "Open the Forge and pick 25 tasks across pillars. For each, open the pillar's queues.json on GitHub: do state, due and AI match?",
+      "Round 2: only what is new since your FOR-GRK-03 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "forge_grok_forge-audit_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 25,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
      "checks": [
       "Claude opens three rows' pages and finds each quote."
      ],

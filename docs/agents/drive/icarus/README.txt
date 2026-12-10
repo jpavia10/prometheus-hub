@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- ICA-GRK-04 · Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages · due 2026-12-18
+- ICA-GRK-06 · Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
     make: icarus_grok_r9-ibonds-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- ICA-GRK-05 · Icarus Stake: the last 10 official releases (BLS, BEA, Fed, Treasury): did each come out on the date Icarus lists? · due 2026-12-18
+- ICA-GRK-07 · Icarus Stake: the last 10 official releases (BLS, BEA, Fed, Treasury): did each come out on the date Icarus lists? (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
     make: icarus_grok_release-check_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
 
 
 - ICA-GEM-17 · Icarus: the latest Treasury bill auction rates · due 2026-12-13
@@ -32,7 +32,7 @@ Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - ICA-MUS-03 · Icarus Stake: Audit '2027 release dates from the BLS' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- ODY-GRK-03 · Odyssey: What changed in 'Entering Europe and the UK on a US passport from 2027' against today's pages · due 2026-12-18
-    make: odyssey_grok_r9-europe-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- ODY-GRK-04 · Odyssey: travel advisories and entry changes in the last 30 days for the Philippines, Mexico, the EU and the UK · due 2026-12-18
+- ODY-GRK-05 · Odyssey: travel advisories and entry changes in the last 30 days for the Philippines, Mexico, the EU and the UK (round 2: 8 to 18 Dec) · due 2026-12-18
     make: odyssey_grok_advisories_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- ODY-GRK-06 · Odyssey: What changed in 'Entering Europe and the UK on a US passport from 2027' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
+    make: odyssey_grok_r9-europe-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
 
 
 - ODY-GEM-32 · Odyssey: entering the Philippines on a US passport in 2027 · due 2026-12-13
@@ -32,7 +32,7 @@ Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - ODY-MUS-04 · Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

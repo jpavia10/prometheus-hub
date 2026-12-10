@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "pillar": "privacy",
  "agents": [
   {
@@ -1575,7 +1575,7 @@
      "review": "Withdrawn 2026-11-23 (Claude): Grok is being phased out (Joseph cancels it in about a month), so it gets no more work. The spec was scored by Claude; Claude reads it against the code when it builds that pillar."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "PRI-GRK-05",
      "title": "Privacy: What changed in 'Sign-in security for the 25 accounts' against today's pages",
@@ -1612,10 +1612,12 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 11, gone 1. Facebook's 2FA help page is gone (row 5).",
+     "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "PRI-GRK-06",
      "title": "Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers",
@@ -1683,6 +1685,121 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: 10 rows; quote check: 10 found on the page, 0 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
+     "closed": "2026-12-10"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-10",
+     "id": "PRI-GRK-07",
+     "title": "Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers (round 2: 8 to 18 Dec)",
+     "due": "2026-12-18",
+     "why": "Privacy's broker list grows; the registry and enforcement news show where.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://cppa.ca.gov/announcements/",
+      "https://cppa.ca.gov/data_broker_registry/"
+     ],
+     "steps": [
+      "From cppa.ca.gov announcements and the Data Broker Registry: actions, DROP status and brokers registered in the last 30 days.",
+      "Round 2: only what is new since your PRI-GRK-06 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "privacy_grok_cppa-news_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 10,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-10",
+     "id": "PRI-GRK-08",
+     "title": "Privacy: What changed in 'Sign-in security for the 25 accounts' against today's pages (round 2: the rows you did not read on 7 Dec)",
+     "due": "2026-12-18",
+     "why": "'Sign-in security for the 25 accounts' is live in Privacy. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/privacy/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/privacy/research-r6.js"
+     ],
+     "steps": [
+      "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+      "Round 2: read the rows of the same panel that your PRI-GRK-05 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+     ],
+     "deliver": {
+      "file": "privacy_grok_r4-signin-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "12 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ]
     }
    ]

@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- ATH-GRK-03 · Athenaeum: check 20 chronicle entries' dates against their sources today · due 2026-12-18
-    make: athenaeum_grok_verify-20_{YYYYMMDD-HHMM}.json · how many: 20 · done when: 20 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- ATH-GRK-04 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations · due 2026-12-18
+- ATH-GRK-05 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 2: 8 to 18 Dec) · due 2026-12-18
     make: athenaeum_grok_anniversaries-2027_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- ATH-GRK-06 · Athenaeum: check 20 chronicle entries' dates against their sources today (round 2: 8 to 18 Dec) · due 2026-12-18
+    make: athenaeum_grok_verify-20_{YYYYMMDD-HHMM}.json · how many: 20 · done when: 20 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 
 - ATH-GEM-21 · Athenaeum: History: California from the Mexican era to the railroad, 1821-1876 (25 entries) · due 2026-12-14
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 
 - ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15) · due 2026-12-10 · DELIVERED 2026-12-08, waiting for its check (do not redo)

@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- GAM-GRK-03 · Ludus Arcade: What changed in 'GTA VI updates since launch' against today's pages · due 2026-12-18
-    make: games_grok_r7-gta6-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- GAM-GRK-04 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 · due 2026-12-18
+- GAM-GRK-05 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 (round 2: 8 to 18 Dec) · due 2026-12-18
     make: games_grok_patches-30d_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- GAM-GRK-06 · Ludus Arcade: What changed in 'GTA VI updates since launch' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
+    make: games_grok_r7-gta6-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
 
 
 - GAM-GEM-10 · Ludus Arcade: PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) · due 2026-12-14
@@ -32,7 +32,7 @@ Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - GAM-MUS-02 · Ludus Arcade: Audit 'Anno 117: the DLC and the season pass' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

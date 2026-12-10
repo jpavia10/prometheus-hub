@@ -4,26 +4,27 @@
 
 **UNTIL 20 DEC 2026 (Joseph, 7 Dec 2026: 'Grok is still used til Dec 20'): at least 2 open tasks in every pillar, every one due by 19 Dec. Your strength here is what is true today: live pages, recalls, news and posts from official accounts.**
 
-Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
+Updated 2026-12-10 15:59 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. GAR-GRK-05 · Garage: NHTSA recalls, TSBs and investigations opened since 1 Nov 2026 for the 2025 Sorento Hybrid and the MT-07
+## 1. GAR-GRK-07 · Garage: I-5 Grapevine closures and chain controls in the last 30 days (Caltrans and CHP) (round 2: 8 to 18 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
-**Why:** A recall is the one thing Garage must never miss.
+**Why:** Joseph drives the Grapevine; Garage and Aether keep its record.
 
 **What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
 
 **Read first:**
-- https://www.nhtsa.gov/recalls
+- https://quickmap.dot.ca.gov/
+- https://dot.ca.gov/caltrans-near-me/district-7
 
 **Do this:**
-1. From nhtsa.gov (search by VIN-free make/model/year): every recall, technical service bulletin and investigation opened since 1 Nov 2026 for both vehicles.
-2. Per row: campaign or TSB number, date, component, summary, remedy.
+1. From Caltrans District 7/6 posts, QuickMap notices and CHP incident pages: every closure or chain control on I-5 over Tejon Pass in the last 30 days, with start and end times.
+2. Round 2: only what is new since your GAR-GRK-06 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer.
 
-**Make:** `garage_grok_nhtsa_{YYYYMMDD-HHMM}.json`
+**Make:** `garage_grok_grapevine_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -57,22 +58,23 @@ Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 2. GAR-GRK-06 · Garage: I-5 Grapevine closures and chain controls in the last 30 days (Caltrans and CHP)
+## 2. GAR-GRK-08 · Garage: NHTSA recalls, TSBs and investigations opened since 1 Nov 2026 for the 2025 Sorento Hybrid and the MT-07 (round 2: 8 to 18 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
-**Why:** Joseph drives the Grapevine; Garage and Aether keep its record.
+**Why:** A recall is the one thing Garage must never miss.
 
 **What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
 
 **Read first:**
-- https://quickmap.dot.ca.gov/
-- https://dot.ca.gov/caltrans-near-me/district-7
+- https://www.nhtsa.gov/recalls
 
 **Do this:**
-1. From Caltrans District 7/6 posts, QuickMap notices and CHP incident pages: every closure or chain control on I-5 over Tejon Pass in the last 30 days, with start and end times.
+1. From nhtsa.gov (search by VIN-free make/model/year): every recall, technical service bulletin and investigation opened since 1 Nov 2026 for both vehicles.
+2. Per row: campaign or TSB number, date, component, summary, remedy.
+3. Round 2: only what is new since your GAR-GRK-05 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer.
 
-**Make:** `garage_grok_grapevine_{YYYYMMDD-HHMM}.json`
+**Make:** `garage_grok_nhtsa_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 

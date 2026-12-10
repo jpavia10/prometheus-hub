@@ -1519,7 +1519,7 @@
      "review": "Withdrawn 2026-11-23 (Claude): Grok is being phased out (Joseph cancels it in about a month), so it gets no more work. The spec was scored by Claude; Claude reads it against the code when it builds that pillar."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "KAI-GRK-04",
      "title": "Kairos Meridian: official 2027 dates that moved in the last 30 days (IRS, FTB, DMV, Kern County, El Tejon Unified)",
@@ -1589,10 +1589,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 9/10: 5 rows; quote check: 3 found on the page, 1 pages closed to a reader, 1 not matched (live feeds and pages that moved on since, sites that block readers). Five official newsrooms read: no 2027 date moved. Marks off: a row cites a home page or a search page instead of the page that says it.",
+     "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "KAI-GRK-05",
      "title": "Kairos Meridian: the 2027 clock changes for the places Joseph travels (US, Mexico, EU, UK, the Philippines)",
@@ -1650,6 +1652,154 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "6 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: 6 rows; quote check: 5 found on the page, 1 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
+     "closed": "2026-12-10"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-10",
+     "id": "KAI-GRK-06",
+     "title": "Kairos Meridian: the 2027 clock changes for the places Joseph travels (US, Mexico, EU, UK, the Philippines) (round 2: 8 to 18 Dec)",
+     "due": "2026-12-18",
+     "why": "Trips cross zones; Mexico dropped DST in 2022 and the EU keeps debating it.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://www.iana.org/time-zones"
+     ],
+     "steps": [
+      "From timeanddate.com is not enough: use each government's or the IANA tz database's own page.",
+      "Per place: the 2027 change dates, or 'no DST', with the page.",
+      "Round 2: only what is new since your KAI-GRK-05 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "kairos_grok_dst-2027_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 6,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "6 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-10",
+     "id": "KAI-GRK-07",
+     "title": "Kairos Meridian: official 2027 dates that moved in the last 30 days (IRS, FTB, DMV, Kern County, El Tejon Unified) (round 2: 8 to 18 Dec)",
+     "due": "2026-12-18",
+     "why": "Kairos lists 2027 deadlines; an agency can move one with a notice.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://www.irs.gov/newsroom",
+      "https://www.ftb.ca.gov/about-ftb/newsroom/",
+      "https://www.etusd.org/"
+     ],
+     "steps": [
+      "Search each agency's news page for notices from the last 30 days that move a 2027 date Kairos shows (filing deadlines, holidays, school days).",
+      "One row per moved date, or one row saying none found per agency.",
+      "Round 2: only what is new since your KAI-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "kairos_grok_moved-dates_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 10,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
      "checks": [
       "Claude opens three rows' pages and finds each quote."
      ],

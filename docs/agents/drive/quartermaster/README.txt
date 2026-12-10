@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- QMR-GRK-01 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums · due 2026-12-18
+- QMR-GRK-03 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums (round 2: 8 to 18 Dec) · due 2026-12-18
     make: quartermaster_grok_delivery-93225_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- QMR-GRK-02 · Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi · due 2026-12-18
+- QMR-GRK-04 · Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi (round 2: 8 to 18 Dec) · due 2026-12-18
     make: quartermaster_grok_gas-prices_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 
 - QMR-GEM-01 · Quartermaster: how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance · due 2026-12-14
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01) · due 2026-12-18 · waits for its input file

@@ -4,27 +4,26 @@
 
 **UNTIL 20 DEC 2026 (Joseph, 7 Dec 2026: 'Grok is still used til Dec 20'): at least 2 open tasks in every pillar, every one due by 19 Dec. Your strength here is what is true today: live pages, recalls, news and posts from official accounts.**
 
-Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
+Updated 2026-12-10 15:59 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HER-GRK-04 · Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff
+## 1. HER-GRK-06 · Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows (round 2: 8 to 18 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
-**Why:** Hermes's lure list must include this month's scams.
+**Why:** A wrong phone number on a fraud page is the worst error Hermes can make.
 
 **What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
 
 **Read first:**
-- https://consumer.ftc.gov/consumer-alerts
-- https://www.ic3.gov/PSA
-- https://oag.ca.gov/consumers
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hermes/billers.js
 
 **Do this:**
-1. From each agency's alerts page: every scam warning in the last 30 days, with the lure's own words where published.
+1. Take 15 numbers from pillars/hermes/billers.js at random. Open each company's own contact page today: same, changed (with the new number) or gone.
+2. Round 2: only what is new since your HER-GRK-05 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer.
 
-**Make:** `hermes_grok_scams-30d_{YYYYMMDD-HHMM}.json`
+**Make:** `hermes_grok_biller-numbers_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
 
@@ -58,21 +57,24 @@ Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 2. HER-GRK-05 · Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows
+## 2. HER-GRK-07 · Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff (round 2: 8 to 18 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
-**Why:** A wrong phone number on a fraud page is the worst error Hermes can make.
+**Why:** Hermes's lure list must include this month's scams.
 
 **What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
 
 **Read first:**
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hermes/billers.js
+- https://consumer.ftc.gov/consumer-alerts
+- https://www.ic3.gov/PSA
+- https://oag.ca.gov/consumers
 
 **Do this:**
-1. Take 15 numbers from pillars/hermes/billers.js at random. Open each company's own contact page today: same, changed (with the new number) or gone.
+1. From each agency's alerts page: every scam warning in the last 30 days, with the lure's own words where published.
+2. Round 2: only what is new since your HER-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer.
 
-**Make:** `hermes_grok_biller-numbers_{YYYYMMDD-HHMM}.json`
+**Make:** `hermes_grok_scams-30d_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
 

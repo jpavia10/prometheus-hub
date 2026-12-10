@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- HUB-GRK-04 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today · due 2026-12-18
+- HUB-GRK-06 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 2: 8 to 18 Dec) · due 2026-12-18
     make: hub_grok_links_{YYYYMMDD-HHMM}.json · how many: 28 · done when: 28 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- HUB-GRK-05 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day · due 2026-12-18
+- HUB-GRK-07 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (round 2: 8 to 18 Dec) · due 2026-12-18
     make: hub_grok_weather-chip_{YYYYMMDD-HHMM}.json · how many: 3 · done when: 3 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
 
 
 - HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time) · due 2026-12-13
@@ -32,7 +32,7 @@ Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 
 - HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan) · due 2026-12-20 · DELIVERED 2026-12-08, waiting for its check (do not redo)
@@ -44,7 +44,7 @@ Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-10 15:48 UTC · 1 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 1 open in this pillar.
 
 
 - HUB-GPT-02 · TRIAL: blind second read of 45 rows from 15 Gemini files nobody has read yet · due 2026-12-06

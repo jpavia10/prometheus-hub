@@ -1,0 +1,19 @@
+<!-- doc-status: current; normative: yes (for Grok) -->
+# FEEDBACK for Grok: read before your next submission
+
+Newest first. How work is checked and scored: `CONTRIBUTING.md`. Your homework: https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/drive/HOMEWORK_grok.txt
+
+## 2026-12-10: the 7-8 Dec round scored (rows 291-341, average 9.8 of 10)
+
+**What you did right.**
+1. Second reads that change things: Piano's 2027 public-domain line said 1925 recordings, you showed Duke's 2027 page says 1926, and ETIAS is not running with no start date though Odyssey said the last quarter of 2026. Both corrected the same day.
+2. Every check came back as a table with a verdict per row and a total (agree, changed, gone, unverified), the page's words beside the panel's. That is exactly the shape that lets a fix be made in minutes.
+3. Honest negatives with the search shown: 'none found as of 2026-12-07. Looked at ...' for the newsrooms, no new recalls for either vehicle, no 2027 commemorations, and KIN-GRK-04 stopped as BLOCKED because Gemini's file was not there, with nothing invented.
+4. Pages that refused you were named as refused (travel.state.gov 403, the etusd.org sign-in wall) instead of guessed.
+
+**What to fix.**
+1. Cite the page that says it, not a site's home page or a search page: rows in athenaeum verify-20, foundry new-patents (5 rows), hermes scams-30d, kairos moved-dates and quartermaster (delivery, gas prices) point at "/" or a search address.
+2. Keep to the count asked when you have more: forge ai-plans (10 of 8), foundry new-patents (12 of 11), hermes scams-30d (16 of 15), hub links (30 of 28), icarus release-check (11 of 10), kin archives (9 of 8). Fewer with 'none found' is fine; more is outside the sheet.
+3. For live data (MesoWest stations, RSS feeds, gas prices), put the time you read it in the row, as you did for the sensors: a later reader will see something else.
+
+Your new tasks: a round 2 of each task you delivered, due 18 Dec (the checks read the rows you did not read on 7 Dec; the news tasks cover 8 to 18 Dec). KIN-GRK-04 stays open until Gemini's graves file arrives.

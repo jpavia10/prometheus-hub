@@ -4,11 +4,11 @@
 
 **UNTIL 20 DEC 2026 (Joseph, 7 Dec 2026: 'Grok is still used til Dec 20'): at least 2 open tasks in every pillar, every one due by 19 Dec. Your strength here is what is true today: live pages, recalls, news and posts from official accounts.**
 
-Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
+Updated 2026-12-10 15:59 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HEA-GRK-05 · Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages
+## 1. HEA-GRK-07 · Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages (round 2: the rows you did not read on 7 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -24,6 +24,7 @@ Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: read the rows of the same panel that your HEA-GRK-05 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check.
 
 **Make:** `hearth_grok_r7-fee-check_{YYYYMMDD-HHMM}.md`
 
@@ -46,7 +47,7 @@ Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 2. HEA-GRK-06 · Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators
+## 2. HEA-GRK-08 · Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators (round 2: 8 to 18 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -60,6 +61,7 @@ Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github
 **Do this:**
 1. From cpsc.gov/Recalls, every recall in the last 60 days for those product types.
 2. Per recall: product, brands and models, hazard, remedy, date.
+3. Round 2: only what is new since your HEA-GRK-06 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer.
 
 **Make:** `hearth_grok_recalls_{YYYYMMDD-HHMM}.json`
 

@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- HER-GRK-04 · Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff · due 2026-12-18
-    make: hermes_grok_scams-30d_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- HER-GRK-05 · Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows · due 2026-12-18
+- HER-GRK-06 · Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows (round 2: 8 to 18 Dec) · due 2026-12-18
     make: hermes_grok_biller-numbers_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- HER-GRK-07 · Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff (round 2: 8 to 18 Dec) · due 2026-12-18
+    make: hermes_grok_scams-30d_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 
 - HER-GEM-16 · Hermes Post: reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection · due 2026-12-14
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - HER-MUS-03 · Hermes Post: Audit 'Where to report each kind of lure' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

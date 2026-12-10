@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- CON-GRK-05 · Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages · due 2026-12-18
-    make: continuity_grok_r6-probate-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- CON-GRK-06 · Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies · due 2026-12-18
+- CON-GRK-07 · Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies (round 2: 8 to 18 Dec) · due 2026-12-18
     make: continuity_grok_legacy-changes_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- CON-GRK-08 · Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
+    make: continuity_grok_r6-probate-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
 
 
 - CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages · due 2026-12-13
@@ -32,7 +32,7 @@ Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - CON-MUS-04 · Continuity: Audit 'Beneficiary designations, account by account' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

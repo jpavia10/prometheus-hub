@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- ARG-GRK-04 · Argus Album: What changed in 'Which phone browsers can open a HEIC photo' against today's pages · due 2026-12-18
-    make: argus_grok_r6-heif-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- ARG-GRK-05 · Argus Album: do Argus's album pictures open, at the right size, on a phone today: 25 checked · due 2026-12-18
+- ARG-GRK-06 · Argus Album: do Argus's album pictures open, at the right size, on a phone today: 25 checked (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
     make: argus_grok_pixel-check_{YYYYMMDD-HHMM}.json · how many: 25 · done when: 25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- ARG-GRK-07 · Argus Album: What changed in 'Which phone browsers can open a HEIC photo' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
+    make: argus_grok_r6-heif-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 
 - ARG-GEM-15 · Argus Album: AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) · due 2026-12-14
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - ARG-MUS-05 · Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

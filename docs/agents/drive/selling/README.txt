@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- SEL-GRK-04 · Agora: What changed in '2026 shipping and seller fees' against today's pages · due 2026-12-18
-    make: selling_grok_r4-fees-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- SEL-GRK-05 · Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027 · due 2026-12-18
+- SEL-GRK-06 · Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027 (round 2: 8 to 18 Dec) · due 2026-12-18
     make: selling_grok_fee-changes_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- SEL-GRK-07 · Agora: What changed in '2026 shipping and seller fees' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
+    make: selling_grok_r4-fees-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 
 - SEL-GEM-11 · Agora: the Form 1099-K thresholds for 2026 and 2027 · due 2026-12-13
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - SEL-MUS-04 · Agora: Audit 'California sales tax for a seller' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

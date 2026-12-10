@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- BAS-GRK-05 · Bastion: What changed in 'Evacuation zones for the towns around you' against today's pages · due 2026-12-18
-    make: bastion_grok_r7-zones-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- BAS-GRK-06 · Bastion: official posts in the last 30 days about the mountain communities (Kern Fire, Kern OES, NWS, Caltrans, SCE) · due 2026-12-18
+- BAS-GRK-07 · Bastion: official posts in the last 30 days about the mountain communities (Kern Fire, Kern OES, NWS, Caltrans, SCE) (round 2: 8 to 18 Dec) · due 2026-12-18
     make: bastion_grok_official-posts_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- BAS-GRK-08 · Bastion: What changed in 'Evacuation zones for the towns around you' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
+    make: bastion_grok_r7-zones-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 
 - BAS-GEM-17 · Bastion: storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) · due 2026-12-14
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - BAS-MUS-05 · Bastion: Audit 'Every official alert channel, and how to sign up' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

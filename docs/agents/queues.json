@@ -126,7 +126,7 @@
      "review": "Withdrawn 2026-11-23 (Claude): Grok is being phased out (Joseph cancels it in about a month), so it gets no more work. The spec was scored by Claude; Claude reads it against the code when it builds that pillar."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "HUB-GRK-04",
      "title": "Prometheus Hub: every door on the live desk opens (28 pillars), checked today",
@@ -194,10 +194,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 9/10: 30 rows; quote check: 29 found on the page, 0 pages closed to a reader, 1 not matched (live feeds and pages that moved on since, sites that block readers). Marks off: 30 rows where 28 were asked.",
+     "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "HUB-GRK-05",
      "title": "Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day",
@@ -211,6 +213,153 @@
      "steps": [
       "At three times on one day, note the desk's weather chip and NWS's forecast for Frazier Park (forecast.weather.gov, lat 34.82, lon -118.94).",
       "Per check: time, the chip's words, NWS's words, match or not."
+     ],
+     "deliver": {
+      "file": "hub_grok_weather-chip_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 3,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "3 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: 3 rows; quote check: 0 found on the page, 0 pages closed to a reader, 3 not matched (live feeds and pages that moved on since, sites that block readers).",
+     "closed": "2026-12-10"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-10",
+     "id": "HUB-GRK-06",
+     "title": "Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 2: 8 to 18 Dec)",
+     "due": "2026-12-18",
+     "why": "A pillar link that 404s or shows an error is invisible until Joseph taps it.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/"
+     ],
+     "steps": [
+      "Open https://jpavia10.github.io/prometheus-hub/ and open every pillar door.",
+      "Per pillar: opens (yes/no), the page title, and any error or blank area you see, with a screenshot description.",
+      "Round 2: only what is new since your HUB-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "hub_grok_links_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 28,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "28 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-10",
+     "id": "HUB-GRK-07",
+     "title": "Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (round 2: 8 to 18 Dec)",
+     "due": "2026-12-18",
+     "why": "The town changes its painting with the weather; it must match what NWS says.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://forecast.weather.gov/MapClick.php?lat=34.82&lon=-118.94",
+      "https://jpavia10.github.io/prometheus-hub/"
+     ],
+     "steps": [
+      "At three times on one day, note the desk's weather chip and NWS's forecast for Frazier Park (forecast.weather.gov, lat 34.82, lon -118.94).",
+      "Per check: time, the chip's words, NWS's words, match or not.",
+      "Round 2: only what is new since your HUB-GRK-05 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
      ],
      "deliver": {
       "file": "hub_grok_weather-chip_{YYYYMMDD-HHMM}.json",

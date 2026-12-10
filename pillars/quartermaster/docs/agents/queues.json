@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py turns it into docs/agents/QUEUE_{ai}.md and the Drive docs).",
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "pillar": "quartermaster",
  "agents": [
   {
@@ -307,7 +307,7 @@
    "name": "Grok",
    "tasks": [
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "QMR-GRK-01",
      "title": "Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums",
@@ -375,10 +375,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 9/10: 8 rows; quote check: 4 found on the page, 0 pages closed to a reader, 4 not matched (live feeds and pages that moved on since, sites that block readers). Marks off: a row cites a home page or a search page instead of the page that says it.",
+     "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "QMR-GRK-02",
      "title": "Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi",
@@ -390,6 +392,151 @@
      ],
      "steps": [
       "From AAA or GasBuddy's station pages: the lowest and typical regular price today in each town, with the station."
+     ],
+     "deliver": {
+      "file": "quartermaster_grok_gas-prices_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Quartermaster · Supply & Valley Runs/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 10,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 9/10: 10 rows; quote check: 3 found on the page, 5 pages closed to a reader, 2 not matched (live feeds and pages that moved on since, sites that block readers). Marks off: a row cites a home page or a search page instead of the page that says it.",
+     "closed": "2026-12-10"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-10",
+     "id": "QMR-GRK-03",
+     "title": "Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums (round 2: 8 to 18 Dec)",
+     "due": "2026-12-18",
+     "why": "Delivery against a valley run is Quartermaster's whole question.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://www.instacart.com/",
+      "https://www.walmart.com/plus"
+     ],
+     "steps": [
+      "Check Amazon Fresh, Walmart+, Instacart (Costco, Smart & Final, Vons), Target and Costco's own delivery for ZIP 93225: delivers or not, fee, minimum, days.",
+      "Round 2: only what is new since your QMR-GRK-01 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "quartermaster_grok_delivery-93225_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Quartermaster · Supply & Valley Runs/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 8,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-10",
+     "id": "QMR-GRK-04",
+     "title": "Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi (round 2: 8 to 18 Dec)",
+     "due": "2026-12-18",
+     "why": "Fuel is the biggest part of a valley run.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://gasprices.aaa.com/?state=CA"
+     ],
+     "steps": [
+      "From AAA or GasBuddy's station pages: the lowest and typical regular price today in each town, with the station.",
+      "Round 2: only what is new since your QMR-GRK-02 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
      ],
      "deliver": {
       "file": "quartermaster_grok_gas-prices_{YYYYMMDD-HHMM}.json",

@@ -4,59 +4,11 @@
 
 **UNTIL 20 DEC 2026 (Joseph, 7 Dec 2026: 'Grok is still used til Dec 20'): at least 2 open tasks in every pillar, every one due by 19 Dec. Your strength here is what is true today: live pages, recalls, news and posts from official accounts.**
 
-Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
+Updated 2026-12-10 15:59 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. AET-GRK-04 · Aether: the 12 sensors Aether reads: live or offline today, and their last reading time
-
-**Due:** 2026-12-18 · **State:** now
-
-**Why:** A dead sensor shows yesterday's air as today's.
-
-**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
-
-**Read first:**
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/stations-data.js
-
-**Do this:**
-1. Open each sensor's own page (the list in pillars/aether/stations-data.js): online or not, last reading time.
-
-**Make:** `aether_grok_sensors_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 2. AET-GRK-05 · Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record
+## 1. AET-GRK-06 · Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record (round 2: 8 to 18 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -70,6 +22,7 @@ Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github
 
 **Do this:**
 1. From Caltrans, CHP and SCE's PSPS pages: closures and shut-offs in the last 30 days for the RIDGE and TEJON circuits and Tejon Pass.
+2. Round 2: only what is new since your AET-GRK-05 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer.
 
 **Make:** `aether_grok_closures-30d_{YYYYMMDD-HHMM}.json`
 
@@ -93,6 +46,55 @@ Updated 2026-12-10 15:48 UTC · 2 open · Rules for every pillar: https://github
 **How many:** 10
 
 **Done when:** 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 2. AET-GRK-07 · Aether: the 12 sensors Aether reads: live or offline today, and their last reading time (round 2: 8 to 18 Dec)
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** A dead sensor shows yesterday's air as today's.
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/stations-data.js
+
+**Do this:**
+1. Open each sensor's own page (the list in pillars/aether/stations-data.js): online or not, last reading time.
+2. Round 2: only what is new since your AET-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer.
+
+**Make:** `aether_grok_sensors_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 12
+
+**Done when:** 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.

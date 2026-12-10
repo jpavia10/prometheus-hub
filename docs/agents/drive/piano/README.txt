@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- PIA-GRK-03 · Bossa Piano Studio: What changed in 'Songs entering the US public domain on 1 Jan 2027' against today's pages · due 2026-12-18
+- PIA-GRK-05 · Bossa Piano Studio: What changed in 'Songs entering the US public domain on 1 Jan 2027' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
     make: piano_grok_r9-pd2027-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- PIA-GRK-04 · Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages) · due 2026-12-18
+- PIA-GRK-06 · Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages) (round 2: 8 to 18 Dec) · due 2026-12-18
     make: piano_grok_songbooks_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
 
 
 - PIA-GEM-10 · Piano: the 1931 songs' copyright records (are they really public domain on 1 January 2027?) · due 2026-12-13
@@ -32,7 +32,7 @@ Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - PIA-MUS-03 · Bossa Piano Studio: Audit 'The published key of each bossa tune' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

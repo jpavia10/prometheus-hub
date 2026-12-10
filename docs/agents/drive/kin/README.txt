@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- KIN-GRK-03 · Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses · due 2026-12-18
+- KIN-GRK-05 · Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses (round 2: 8 to 18 Dec) · due 2026-12-18
     make: kin_grok_archives_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 - KIN-GRK-04 · Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65) · due 2026-12-18 · waits for its input file
     make: kin_grok_graves-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 5 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 5 open in this pillar.
 
 
 - KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname · due 2026-12-13
@@ -34,7 +34,7 @@ Updated 2026-12-10 15:48 UTC · 5 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 6 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 6 open in this pillar.
 
 
 - KIN-MUS-04 · Kin: re-read your audit against the tree itself (C15, C16, C17) · due 2026-12-01 · DELIVERED 2026-12-08, waiting for its check (do not redo)

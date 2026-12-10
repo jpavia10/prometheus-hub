@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
-- MYT-GRK-03 · Mythos: What changed in 'Registering your work' against today's pages · due 2026-12-18
-    make: mythos_grok_r7-copyright-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- MYT-GRK-04 · Mythos: books and films from 1931 entering the US public domain on 1 Jan 2027 that fit the canon · due 2026-12-18
+- MYT-GRK-05 · Mythos: books and films from 1931 entering the US public domain on 1 Jan 2027 that fit the canon (round 2: 8 to 18 Dec) · due 2026-12-18
     make: mythos_grok_pd-2027_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- MYT-GRK-06 · Mythos: What changed in 'Registering your work' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
+    make: mythos_grok_r7-copyright-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 
 - MYT-GEM-07 · Mythos: 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions · due 2026-12-14
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 
 - MYT-MUS-01 · Mythos: Audit 'The public-domain texts behind the canon' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

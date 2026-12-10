@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 15:48 UTC",
+ "updated": "2026-12-10 15:59 UTC",
  "tasks": [
   {
    "due": "2026-11-09",
@@ -1404,10 +1404,10 @@
    "pillar_name": "Aegis · Insurance & Cover",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "AEG-GRK-01",
-   "title": "Aegis: What changed in 'The California FAIR Plan' against today's pages",
+   "id": "AEG-GRK-03",
+   "title": "Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 12
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -1415,10 +1415,10 @@
    "pillar_name": "Aegis · Insurance & Cover",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "AEG-GRK-02",
-   "title": "Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy",
+   "id": "AEG-GRK-04",
+   "title": "Aegis: What changed in 'The California FAIR Plan' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
-   "count": 10
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -1437,10 +1437,10 @@
    "pillar_name": "Aether · Atmospheric & Field Lab",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "AET-GRK-04",
-   "title": "Aether: the 12 sensors Aether reads: live or offline today, and their last reading time",
+   "id": "AET-GRK-06",
+   "title": "Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 12
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -1448,10 +1448,10 @@
    "pillar_name": "Aether · Atmospheric & Field Lab",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "AET-GRK-05",
-   "title": "Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record",
+   "id": "AET-GRK-07",
+   "title": "Aether: the 12 sensors Aether reads: live or offline today, and their last reading time (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 10
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -1503,10 +1503,10 @@
    "pillar_name": "Argus Album",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "ARG-GRK-04",
-   "title": "Argus Album: What changed in 'Which phone browsers can open a HEIC photo' against today's pages",
+   "id": "ARG-GRK-06",
+   "title": "Argus Album: do Argus's album pictures open, at the right size, on a phone today: 25 checked (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
-   "count": 12
+   "count": 25
   },
   {
    "due": "2026-12-18",
@@ -1514,10 +1514,10 @@
    "pillar_name": "Argus Album",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "ARG-GRK-05",
-   "title": "Argus Album: do Argus's album pictures open, at the right size, on a phone today: 25 checked",
+   "id": "ARG-GRK-07",
+   "title": "Argus Album: What changed in 'Which phone browsers can open a HEIC photo' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
-   "count": 25
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -1536,10 +1536,10 @@
    "pillar_name": "Athenaeum · Idea Vault",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "ATH-GRK-03",
-   "title": "Athenaeum: check 20 chronicle entries' dates against their sources today",
+   "id": "ATH-GRK-05",
+   "title": "Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 20
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -1547,10 +1547,10 @@
    "pillar_name": "Athenaeum · Idea Vault",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "ATH-GRK-04",
-   "title": "Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations",
+   "id": "ATH-GRK-06",
+   "title": "Athenaeum: check 20 chronicle entries' dates against their sources today (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 12
+   "count": 20
   },
   {
    "due": "2026-12-18",
@@ -1580,10 +1580,10 @@
    "pillar_name": "Atlas · Work & Pay",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "ATL-GRK-01",
-   "title": "Atlas: What changed in 'California pay rules (Labor Code)' against today's pages",
+   "id": "ATL-GRK-03",
+   "title": "Atlas: EDD and IRS announcements in the last 30 days that change 2027 payroll numbers (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 12
+   "count": 8
   },
   {
    "due": "2026-12-18",
@@ -1591,10 +1591,10 @@
    "pillar_name": "Atlas · Work & Pay",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "ATL-GRK-02",
-   "title": "Atlas: EDD and IRS announcements in the last 30 days that change 2027 payroll numbers",
+   "id": "ATL-GRK-04",
+   "title": "Atlas: What changed in 'California pay rules (Labor Code)' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
-   "count": 8
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -1613,10 +1613,10 @@
    "pillar_name": "Bastion · Mountain Prep",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "BAS-GRK-05",
-   "title": "Bastion: What changed in 'Evacuation zones for the towns around you' against today's pages",
+   "id": "BAS-GRK-07",
+   "title": "Bastion: official posts in the last 30 days about the mountain communities (Kern Fire, Kern OES, NWS, Caltrans, SCE) (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 12
+   "count": 15
   },
   {
    "due": "2026-12-18",
@@ -1624,10 +1624,10 @@
    "pillar_name": "Bastion · Mountain Prep",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "BAS-GRK-06",
-   "title": "Bastion: official posts in the last 30 days about the mountain communities (Kern Fire, Kern OES, NWS, Caltrans, SCE)",
+   "id": "BAS-GRK-08",
+   "title": "Bastion: What changed in 'Evacuation zones for the towns around you' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
-   "count": 15
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -1646,10 +1646,10 @@
    "pillar_name": "Continuity · Sovereign Vault",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "CON-GRK-05",
-   "title": "Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages",
+   "id": "CON-GRK-07",
+   "title": "Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 12
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -1657,10 +1657,10 @@
    "pillar_name": "Continuity · Sovereign Vault",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "CON-GRK-06",
-   "title": "Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies",
+   "id": "CON-GRK-08",
+   "title": "Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
-   "count": 10
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -1679,10 +1679,10 @@
    "pillar_name": "Forge",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "FOR-GRK-03",
-   "title": "Forge: check 25 Forge rows against their queue files (state, due, owner)",
+   "id": "FOR-GRK-05",
+   "title": "Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 25
+   "count": 8
   },
   {
    "due": "2026-12-18",
@@ -1690,10 +1690,10 @@
    "pillar_name": "Forge",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "FOR-GRK-04",
-   "title": "Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages)",
+   "id": "FOR-GRK-06",
+   "title": "Forge: check 25 Forge rows against their queue files (state, due, owner) (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 8
+   "count": 25
   },
   {
    "due": "2026-12-18",
@@ -1723,10 +1723,10 @@
    "pillar_name": "Foundry",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "FDY-GRK-04",
-   "title": "Foundry: What changed in 'What it takes to sell each invention' against today's pages",
+   "id": "FDY-GRK-06",
+   "title": "Foundry: patents and products from the last 12 months that overlap each of the 11 inventions (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 12
+   "count": 11
   },
   {
    "due": "2026-12-18",
@@ -1734,10 +1734,10 @@
    "pillar_name": "Foundry",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "FDY-GRK-05",
-   "title": "Foundry: patents and products from the last 12 months that overlap each of the 11 inventions",
+   "id": "FDY-GRK-07",
+   "title": "Foundry: What changed in 'What it takes to sell each invention' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
-   "count": 11
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -1756,10 +1756,10 @@
    "pillar_name": "Ludus Arcade",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "GAM-GRK-03",
-   "title": "Ludus Arcade: What changed in 'GTA VI updates since launch' against today's pages",
+   "id": "GAM-GRK-05",
+   "title": "Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 12
+   "count": 15
   },
   {
    "due": "2026-12-18",
@@ -1767,10 +1767,10 @@
    "pillar_name": "Ludus Arcade",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "GAM-GRK-04",
-   "title": "Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10",
+   "id": "GAM-GRK-06",
+   "title": "Ludus Arcade: What changed in 'GTA VI updates since launch' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
-   "count": 15
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -1789,8 +1789,8 @@
    "pillar_name": "Garage",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "GAR-GRK-05",
-   "title": "Garage: NHTSA recalls, TSBs and investigations opened since 1 Nov 2026 for the 2025 Sorento Hybrid and the MT-07",
+   "id": "GAR-GRK-07",
+   "title": "Garage: I-5 Grapevine closures and chain controls in the last 30 days (Caltrans and CHP) (round 2: 8 to 18 Dec)",
    "state": "now",
    "count": 10
   },
@@ -1800,8 +1800,8 @@
    "pillar_name": "Garage",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "GAR-GRK-06",
-   "title": "Garage: I-5 Grapevine closures and chain controls in the last 30 days (Caltrans and CHP)",
+   "id": "GAR-GRK-08",
+   "title": "Garage: NHTSA recalls, TSBs and investigations opened since 1 Nov 2026 for the 2025 Sorento Hybrid and the MT-07 (round 2: 8 to 18 Dec)",
    "state": "now",
    "count": 10
   },
@@ -1822,8 +1822,8 @@
    "pillar_name": "Hephaestus Hearth",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "HEA-GRK-05",
-   "title": "Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages",
+   "id": "HEA-GRK-07",
+   "title": "Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
    "count": 12
   },
@@ -1833,8 +1833,8 @@
    "pillar_name": "Hephaestus Hearth",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "HEA-GRK-06",
-   "title": "Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators",
+   "id": "HEA-GRK-08",
+   "title": "Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators (round 2: 8 to 18 Dec)",
    "state": "now",
    "count": 15
   },
@@ -1877,8 +1877,8 @@
    "pillar_name": "Hermes Post",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "HER-GRK-04",
-   "title": "Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff",
+   "id": "HER-GRK-06",
+   "title": "Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows (round 2: 8 to 18 Dec)",
    "state": "now",
    "count": 15
   },
@@ -1888,8 +1888,8 @@
    "pillar_name": "Hermes Post",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "HER-GRK-05",
-   "title": "Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows",
+   "id": "HER-GRK-07",
+   "title": "Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff (round 2: 8 to 18 Dec)",
    "state": "now",
    "count": 15
   },
@@ -1910,8 +1910,8 @@
    "pillar_name": "Prometheus Hub",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "HUB-GRK-04",
-   "title": "Prometheus Hub: every door on the live desk opens (28 pillars), checked today",
+   "id": "HUB-GRK-06",
+   "title": "Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 2: 8 to 18 Dec)",
    "state": "now",
    "count": 28
   },
@@ -1921,8 +1921,8 @@
    "pillar_name": "Prometheus Hub",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "HUB-GRK-05",
-   "title": "Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day",
+   "id": "HUB-GRK-07",
+   "title": "Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (round 2: 8 to 18 Dec)",
    "state": "now",
    "count": 3
   },
@@ -1954,8 +1954,8 @@
    "pillar_name": "Icarus Stake",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "ICA-GRK-04",
-   "title": "Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages",
+   "id": "ICA-GRK-06",
+   "title": "Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
    "count": 12
   },
@@ -1965,8 +1965,8 @@
    "pillar_name": "Icarus Stake",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "ICA-GRK-05",
-   "title": "Icarus Stake: the last 10 official releases (BLS, BEA, Fed, Treasury): did each come out on the date Icarus lists?",
+   "id": "ICA-GRK-07",
+   "title": "Icarus Stake: the last 10 official releases (BLS, BEA, Fed, Treasury): did each come out on the date Icarus lists? (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
    "count": 10
   },
@@ -1987,10 +1987,10 @@
    "pillar_name": "Kairos Meridian",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "KAI-GRK-04",
-   "title": "Kairos Meridian: official 2027 dates that moved in the last 30 days (IRS, FTB, DMV, Kern County, El Tejon Unified)",
+   "id": "KAI-GRK-06",
+   "title": "Kairos Meridian: the 2027 clock changes for the places Joseph travels (US, Mexico, EU, UK, the Philippines) (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 10
+   "count": 6
   },
   {
    "due": "2026-12-18",
@@ -1998,10 +1998,10 @@
    "pillar_name": "Kairos Meridian",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "KAI-GRK-05",
-   "title": "Kairos Meridian: the 2027 clock changes for the places Joseph travels (US, Mexico, EU, UK, the Philippines)",
+   "id": "KAI-GRK-07",
+   "title": "Kairos Meridian: official 2027 dates that moved in the last 30 days (IRS, FTB, DMV, Kern County, El Tejon Unified) (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 6
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -2031,10 +2031,10 @@
    "pillar_name": "Kin",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "KIN-GRK-03",
-   "title": "Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses",
-   "state": "now",
-   "count": 8
+   "id": "KIN-GRK-04",
+   "title": "Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65)",
+   "state": "next",
+   "count": null
   },
   {
    "due": "2026-12-18",
@@ -2042,10 +2042,10 @@
    "pillar_name": "Kin",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "KIN-GRK-04",
-   "title": "Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65)",
-   "state": "next",
-   "count": null
+   "id": "KIN-GRK-05",
+   "title": "Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses (round 2: 8 to 18 Dec)",
+   "state": "now",
+   "count": 8
   },
   {
    "due": "2026-12-18",
@@ -2064,8 +2064,8 @@
    "pillar_name": "Mythos · Creative & Lore Studio",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "MYT-GRK-03",
-   "title": "Mythos: What changed in 'Registering your work' against today's pages",
+   "id": "MYT-GRK-05",
+   "title": "Mythos: books and films from 1931 entering the US public domain on 1 Jan 2027 that fit the canon (round 2: 8 to 18 Dec)",
    "state": "now",
    "count": 12
   },
@@ -2075,8 +2075,8 @@
    "pillar_name": "Mythos · Creative & Lore Studio",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "MYT-GRK-04",
-   "title": "Mythos: books and films from 1931 entering the US public domain on 1 Jan 2027 that fit the canon",
+   "id": "MYT-GRK-06",
+   "title": "Mythos: What changed in 'Registering your work' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
    "count": 12
   },
@@ -2097,10 +2097,10 @@
    "pillar_name": "Observatory",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "OBS-GRK-04",
-   "title": "Observatory: What changed in 'The official feeds for every subject' against today's pages",
+   "id": "OBS-GRK-06",
+   "title": "Observatory: the 22 feeds still answer today: status, last item date and any move (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 12
+   "count": 22
   },
   {
    "due": "2026-12-18",
@@ -2108,10 +2108,10 @@
    "pillar_name": "Observatory",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "OBS-GRK-05",
-   "title": "Observatory: the 22 feeds still answer today: status, last item date and any move",
+   "id": "OBS-GRK-07",
+   "title": "Observatory: What changed in 'The official feeds for every subject' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
-   "count": 22
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -2130,10 +2130,10 @@
    "pillar_name": "Odyssey · Trips & Away Mode",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "ODY-GRK-03",
-   "title": "Odyssey: What changed in 'Entering Europe and the UK on a US passport from 2027' against today's pages",
+   "id": "ODY-GRK-05",
+   "title": "Odyssey: travel advisories and entry changes in the last 30 days for the Philippines, Mexico, the EU and the UK (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 12
+   "count": 8
   },
   {
    "due": "2026-12-18",
@@ -2141,10 +2141,10 @@
    "pillar_name": "Odyssey · Trips & Away Mode",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "ODY-GRK-04",
-   "title": "Odyssey: travel advisories and entry changes in the last 30 days for the Philippines, Mexico, the EU and the UK",
+   "id": "ODY-GRK-06",
+   "title": "Odyssey: What changed in 'Entering Europe and the UK on a US passport from 2027' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
-   "count": 8
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -2163,8 +2163,8 @@
    "pillar_name": "Bossa Piano Studio",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "PIA-GRK-03",
-   "title": "Bossa Piano Studio: What changed in 'Songs entering the US public domain on 1 Jan 2027' against today's pages",
+   "id": "PIA-GRK-05",
+   "title": "Bossa Piano Studio: What changed in 'Songs entering the US public domain on 1 Jan 2027' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
    "count": 12
   },
@@ -2174,8 +2174,8 @@
    "pillar_name": "Bossa Piano Studio",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "PIA-GRK-04",
-   "title": "Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages)",
+   "id": "PIA-GRK-06",
+   "title": "Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages) (round 2: 8 to 18 Dec)",
    "state": "now",
    "count": 12
   },
@@ -2196,8 +2196,8 @@
    "pillar_name": "Polis · Civic & Legal Watch",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "POL-GRK-04",
-   "title": "Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities",
+   "id": "POL-GRK-06",
+   "title": "Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities (round 2: 8 to 18 Dec)",
    "state": "now",
    "count": 10
   },
@@ -2207,8 +2207,8 @@
    "pillar_name": "Polis · Civic & Legal Watch",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "POL-GRK-05",
-   "title": "Polis: re-check 12 of the Kern rules Polis shows against the county code today",
+   "id": "POL-GRK-07",
+   "title": "Polis: re-check 12 of the Kern rules Polis shows against the county code today (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
    "count": 12
   },
@@ -2229,10 +2229,10 @@
    "pillar_name": "Privacy · CA DROP",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "PRI-GRK-05",
-   "title": "Privacy: What changed in 'Sign-in security for the 25 accounts' against today's pages",
+   "id": "PRI-GRK-07",
+   "title": "Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 12
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -2240,10 +2240,10 @@
    "pillar_name": "Privacy · CA DROP",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "PRI-GRK-06",
-   "title": "Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers",
+   "id": "PRI-GRK-08",
+   "title": "Privacy: What changed in 'Sign-in security for the 25 accounts' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
-   "count": 10
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -2262,8 +2262,8 @@
    "pillar_name": "Quartermaster · Supply & Valley Runs",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "QMR-GRK-01",
-   "title": "Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums",
+   "id": "QMR-GRK-03",
+   "title": "Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums (round 2: 8 to 18 Dec)",
    "state": "now",
    "count": 8
   },
@@ -2273,8 +2273,8 @@
    "pillar_name": "Quartermaster · Supply & Valley Runs",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "QMR-GRK-02",
-   "title": "Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi",
+   "id": "QMR-GRK-04",
+   "title": "Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi (round 2: 8 to 18 Dec)",
    "state": "now",
    "count": 10
   },
@@ -2306,10 +2306,10 @@
    "pillar_name": "Records · Paper Killer",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "REC-GRK-04",
-   "title": "Records: What changed in 'California DMV renewal rules' against today's pages",
+   "id": "REC-GRK-06",
+   "title": "Records: DMV, IRS and State Department notices in the last 30 days that change a renewal or filing step Records shows (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 12
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -2317,10 +2317,10 @@
    "pillar_name": "Records · Paper Killer",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "REC-GRK-05",
-   "title": "Records: DMV, IRS and State Department notices in the last 30 days that change a renewal or filing step Records shows",
+   "id": "REC-GRK-07",
+   "title": "Records: What changed in 'California DMV renewal rules' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
-   "count": 10
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -2339,10 +2339,10 @@
    "pillar_name": "Agora",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "SEL-GRK-04",
-   "title": "Agora: What changed in '2026 shipping and seller fees' against today's pages",
+   "id": "SEL-GRK-06",
+   "title": "Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027 (round 2: 8 to 18 Dec)",
    "state": "now",
-   "count": 12
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -2350,10 +2350,10 @@
    "pillar_name": "Agora",
    "ai": "grok",
    "ai_name": "Grok",
-   "id": "SEL-GRK-05",
-   "title": "Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027",
+   "id": "SEL-GRK-07",
+   "title": "Agora: What changed in '2026 shipping and seller fees' against today's pages (round 2: the rows you did not read on 7 Dec)",
    "state": "now",
-   "count": 10
+   "count": 12
   },
   {
    "due": "2026-12-18",
