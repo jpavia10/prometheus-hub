@@ -1,6 +1,6 @@
 {
- "built": "2026-12-10T10:21:12Z",
- "checked": "2026-12-10T13:33:42Z",
+ "built": "2026-12-10T15:50:07Z",
+ "checked": "2026-12-10T15:50:07Z",
  "version": 2,
  "today": "2026-12-10",
  "sources": {
@@ -19,45 +19,45 @@
    "synced": "2026-12-08T07:10:47Z"
   },
   "titan_scores": 186,
-  "hub_scores": 283,
+  "hub_scores": 302,
   "pending_scores": 3
  },
  "totals": {
-  "todo": 196,
+  "todo": 184,
   "late": 7,
-  "due7": 121,
+  "due7": 109,
   "delivered": 36,
   "queued": 36,
   "withdrawn": 176
  },
  "per": {
   "Gemini": {
-   "todo": 123,
+   "todo": 111,
    "late": 2,
-   "due7": 111,
+   "due7": 99,
    "delivered": 0,
    "queued": 2,
-   "done7": 53,
+   "done7": 72,
    "withdrawn": 67,
-   "items": 1727,
+   "items": 1498,
    "floor": 81,
    "by": {
-    "hub": 115,
+    "hub": 103,
     "titan": 7,
     "tproj": 1,
     "board": 0
    },
    "probation": false,
    "scores": {
-    "n": 347,
-    "avg": 8.41,
-    "last10": 9.7,
+    "n": 366,
+    "avg": 8.49,
+    "last10": 9.9,
     "last": {
      "ai": "Gemini",
-     "n": 264,
-     "date": "2026-12-06",
-     "what": "selling_gemini_ca-sales-tax_20261202-2125.json",
-     "task": "SEL-GEM-10",
+     "n": 290,
+     "date": "2026-12-10",
+     "what": "athenaeum_gemini_history-spanish-philippines_20261207-0744.json",
+     "task": "ATH-GEM-20",
      "where": "Prometheus Hub",
      "score": 10.0
     }
@@ -263,35 +263,35 @@
  },
  "places": {
   "Prometheus Hub": {
-   "todo": 8,
+   "todo": 7,
    "delivered": 2,
    "by": {
     "Grok": 2,
-    "Gemini": 5,
+    "Gemini": 4,
     "ChatGPT": 1
    }
   },
   "Kairos Meridian": {
-   "todo": 7,
+   "todo": 5,
    "delivered": 0,
    "by": {
-    "Gemini": 5,
+    "Gemini": 3,
     "Grok": 2
    }
   },
   "Hephaestus Hearth": {
-   "todo": 8,
+   "todo": 6,
    "delivered": 3,
    "by": {
-    "Gemini": 6,
+    "Gemini": 4,
     "Grok": 2
    }
   },
   "Garage": {
-   "todo": 7,
+   "todo": 5,
    "delivered": 1,
    "by": {
-    "Gemini": 5,
+    "Gemini": 3,
     "Grok": 2
    }
   },
@@ -304,10 +304,10 @@
    }
   },
   "Agora": {
-   "todo": 7,
+   "todo": 5,
    "delivered": 1,
    "by": {
-    "Gemini": 5,
+    "Gemini": 3,
     "Grok": 2
    }
   },
@@ -344,18 +344,18 @@
    }
   },
   "Bastion": {
-   "todo": 6,
+   "todo": 5,
    "delivered": 1,
    "by": {
-    "Gemini": 4,
+    "Gemini": 3,
     "Grok": 2
    }
   },
   "Athenaeum": {
-   "todo": 7,
+   "todo": 5,
    "delivered": 1,
    "by": {
-    "Gemini": 5,
+    "Gemini": 3,
     "Grok": 2
    }
   },
@@ -1742,11 +1742,11 @@
    "pid": "hub",
    "id": "HUB-GEM-32",
    "title": "Prometheus Hub: fix the 23 run-8 rows Muse's second read rejected (each row re-sourced to a page that says it, or trimmed to what its page says)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-12",
    "items": 23,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026): 23 rows re-sourced or trimmed. None of the 23 is in a live hub file yet (those run-8 files are kept as deliveries), so the corrected rows wait in this file for when each is used. Rows 5, 6 (immich-go GitHub pages) and 21 (eBay help) did not show their quotes to the checker: Muse rechecks them (HUB-MUS round).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -2734,11 +2734,11 @@
    "pid": "kairos",
    "id": "KAI-GEM-18",
    "title": "Kairos Meridian: the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 40,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Kairos panel \"The sky in 2027\" (d172). USNO and NASA rows found; the meteor rows match the AMS calendar but for punctuation.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -2766,11 +2766,11 @@
    "pid": "kairos",
    "id": "KAI-GEM-19",
    "title": "Kairos Meridian: 2027 USPS, UPS and FedEx holiday closures and no-delivery days",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 24,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Kairos panel \"Mail and parcel holidays, 2027\" (d172). The USPS rows found; UPS and FedEx pages are built by script and did not serve their text to the checker.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -2797,11 +2797,11 @@
    "pid": "kairos",
    "id": "KAI-GEM-20",
    "title": "Kairos Meridian: El Tejon Unified's 2026-27 board meetings and minimum days",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 20,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): the 16 Dec board meeting (moved from 9 Dec) added to Kairos's fixed dates (d172); every school-day row agrees with the El Tejon dates already there.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -2813,6 +2813,37 @@
     "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
     "shape": "JSON array, one object per row, exactly the fields below",
     "done": "20 rows, each from the page that publishes it.",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote.",
+     "Muse second-reads the file before anything is built on it."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kairos/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Kairos Meridian",
+   "pid": "kairos",
+   "id": "KAI-GEM-21",
+   "title": "Kairos: sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)",
+   "status": "todo",
+   "due": "2026-12-17",
+   "items": 24,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Kairos and Aether show the day's light; the USNO tables give it for the house's own coordinates.",
+    "steps": [
+     "From the USNO one-year table for Frazier Park (34.82 N, 118.94 W, Pacific time, with DST): sunrise and sunset on the 1st and 15th of each month of 2027, 24 rows. Give the times exactly as the table prints them."
+    ],
+    "make": "kairos_gemini_sun-2027_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "24 rows, each from the page that publishes it.",
     "checks": [
      "Claude opens three rows' pages and finds each quote.",
      "Muse second-reads the file before anything is built on it."
@@ -4389,11 +4420,11 @@
    "pid": "hearth",
    "id": "HEA-GEM-44",
    "title": "Hephaestus Hearth: freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 20,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Hearth panel \"Freezing pipes at 4,600 ft\" (d172). All 20 quotes found on their pages.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -4420,11 +4451,11 @@
    "pid": "hearth",
    "id": "HEA-GEM-45",
    "title": "Hephaestus Hearth: when Kern County needs a permit for a water heater, furnace, reroof, windows, solar or an EV charger, and the fee",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Hearth panel \"Kern County permits for work on the house\" (d172). The six ordinance quotes found in the code PDF; kernpublicworks.com did not serve its text to the checker.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -4451,11 +4482,11 @@
    "pid": "hearth",
    "id": "HEA-GEM-46",
    "title": "Hephaestus Hearth: wood stoves and fireplaces at Frazier Park: which air district, burn-day rules and EPA-certified stove rules",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Hearth panel \"Wood stoves and burn days\" (d172). Rule 4901 and voucher quotes found, including in the guidelines PDF.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -4468,6 +4499,37 @@
     "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
     "shape": "JSON array, one object per row, exactly the fields below",
     "done": "12 rows, each from the page that publishes it.",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote.",
+     "Muse second-reads the file before anything is built on it."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Hephaestus Hearth",
+   "pid": "hearth",
+   "id": "HEA-GEM-47",
+   "title": "Hephaestus Hearth: how often each part of the house needs care: furnace filter, water heater flush and anode, gutters, roof, chimney (NFPA 211), alarms, dryer vent",
+   "status": "todo",
+   "due": "2026-12-17",
+   "items": 20,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Hearth should know each system's maintenance interval so the house can remind Joseph and keep the history; the makers and code bodies publish them.",
+    "steps": [
+     "One row per task: what to do, how often (as the source prints it), and who says so: the furnace or heat pump filter, the furnace's yearly service, flushing the water heater and checking its anode, cleaning gutters, a roof check, a chimney and wood stove inspection and sweep (NFPA 211), testing and replacing smoke and CO alarms (NFPA 72 or the maker), the dryer vent, the septic tank if the house has one (EPA), and the well if it has one. The maker's or the code body's own page; energy.gov or the EPA where no maker applies."
+    ],
+    "make": "hearth_gemini_maintenance-intervals_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "20 rows, each from the page that publishes it.",
     "checks": [
      "Claude opens three rows' pages and finds each quote.",
      "Muse second-reads the file before anything is built on it."
@@ -5625,11 +5687,11 @@
    "pid": "garage",
    "id": "GAR-GEM-22",
    "title": "Garage: California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Garage panel \"Car seats: California law and the Sorento's anchors\" (d172). All 12 quotes found.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -5656,11 +5718,11 @@
    "pid": "garage",
    "id": "GAR-GEM-23",
    "title": "Garage: California motorcycle rules for the MT-07: helmets, lane splitting, the M1 licence and passengers",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Garage panel \"Riding in California\" (d172). The DMV handbook quotes found in the handbook PDF.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -5687,11 +5749,11 @@
    "pid": "garage",
    "id": "GAR-GEM-24",
    "title": "Garage: the Sorento Hybrid's own procedures: 12-volt jump, ready mode, towing it, and the hybrid warning signs",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Garage panel \"Sorento Hybrid: jump-starting, READY, towing, warnings\" (d172). All 12 quotes found in Kia's manual.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -5700,6 +5762,37 @@
      "From Kia's owner's manual (ownersmanual.kia.com) for the 2025 Sorento Hybrid: jump-starting the 12-volt battery, starting in ready mode, towing it (flatbed or not), and what each hybrid warning means."
     ],
     "make": "garage_gemini_hybrid-howto_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "12 rows, each from the page that publishes it.",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote.",
+     "Muse second-reads the file before anything is built on it."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/garage/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Garage",
+   "pid": "garage",
+   "id": "GAR-GEM-25",
+   "title": "Garage: tires and chains for the 2025 Sorento Hybrid: sizes, pressures, rotation, TPMS and chain class (Kia manual, Caltrans chain control)",
+   "status": "todo",
+   "due": "2026-12-17",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The Grapevine and Frazier Park have chain control in winter; Garage needs the Sorento's own tire and chain rules.",
+    "steps": [
+     "From Kia's 2025 Sorento Hybrid owner's manual: the tire sizes, cold pressures (front and rear), rotation interval, the TPMS warning and reset, and what it says about tire chains (class, which wheels). From Caltrans: chain control levels R1, R2 and R3 and what each asks of an AWD vehicle with snow tires."
+    ],
+    "make": "garage_gemini_tires-chains_{YYYYMMDD-HHMM}.json",
     "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
     "shape": "JSON array, one object per row, exactly the fields below",
     "done": "12 rows, each from the page that publishes it.",
@@ -7332,11 +7425,11 @@
    "pid": "selling",
    "id": "SEL-GEM-12",
    "title": "Agora: PCGS and NGC coin grading fees and service tiers for 2027",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 20,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Agora panel \"Grading fees: PCGS and NGC\" (d172). Both sites refuse automated readers (NGC behind Cloudflare); Muse's second read settles the quotes.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -7363,11 +7456,11 @@
    "pid": "selling",
    "id": "SEL-GEM-13",
    "title": "Agora: mailing coins and bullion: USPS rules for Registered Mail, insurance limits and declared value",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 15,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Agora panel \"Mailing coins: Registered and insured mail\" (d172). All 15 quotes found on pe.usps.com and faq.usps.com.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -7394,11 +7487,11 @@
    "pid": "selling",
    "id": "SEL-GEM-14",
    "title": "Agora: how the big online bullion dealers price their buybacks (APMEX, JM Bullion, SD Bullion)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 15,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Agora panel \"Selling bullion back\" (d172), marked reference only (Titan is on HOLD).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -7410,6 +7503,37 @@
     "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
     "shape": "JSON array, one object per row, exactly the fields below",
     "done": "15 rows, each from the page that publishes it.",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote.",
+     "Muse second-reads the file before anything is built on it."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/selling/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Agora",
+   "pid": "selling",
+   "id": "SEL-GEM-15",
+   "title": "Agora: when an occasional seller in California needs a seller's permit, and what marketplaces collect for you (CDTFA)",
+   "status": "todo",
+   "due": "2026-12-17",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Agora prices sales after fees; it should also say when sales tax is the seller's job and when eBay or Mercari collects it.",
+    "steps": [
+     "From cdtfa.ca.gov: who needs a seller's permit, the occasional-sale rule, the marketplace facilitator rule (who collects and remits on eBay, Etsy, Mercari), what a private seller of used goods owes, and coins and bullion (the California exemption and its threshold)."
+    ],
+    "make": "selling_gemini_sales-tax_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "12 rows, each from the page that publishes it.",
     "checks": [
      "Claude opens three rows' pages and finds each quote.",
      "Muse second-reads the file before anything is built on it."
@@ -8087,11 +8211,11 @@
    "pid": "records",
    "id": "REC-GEM-13",
    "title": "Records: California REAL ID in 2027: the documents DMV accepts",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 15,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Records panel \"REAL ID and California license fees\" (d172). All 15 quotes found.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -8118,11 +8242,11 @@
    "pid": "records",
    "id": "REC-GEM-14",
    "title": "Records: Social Security: replacement card, the my Social Security account and the earnings record",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Records panel \"Social Security card and your earnings record\" (d172).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -8149,11 +8273,11 @@
    "pid": "records",
    "id": "REC-GEM-15",
    "title": "Records: Kern County Recorder: copies of deeds and recorded documents, fees for 2026",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-14",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Records panel \"Kern County Recorder: deeds and copies\" (d172). kerncounty.com refuses automated readers, so Muse's second read settles the quotes.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -8162,6 +8286,99 @@
      "From the Kern County Recorder's site: how to search, order plain and certified copies, the fees and turnaround."
     ],
     "make": "records_gemini_kern-recorder_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "12 rows, each from the page that publishes it.",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote.",
+     "Muse second-reads the file before anything is built on it."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Records",
+   "pid": "records",
+   "id": "REC-GEM-16",
+   "title": "Records: renewing a US passport in 2027: by mail (DS-82), online, fees and processing times (travel.state.gov)",
+   "status": "todo",
+   "due": "2026-12-17",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Records keeps the household's documents and their renewals; a passport is the one with the longest lead time.",
+    "steps": [
+     "From travel.state.gov only: who may renew by mail and who may renew online, the DS-82 rules (photo, the old passport, payment), the fees (book and card, routine and expedited, 1-2 day delivery), the processing times published today, and what to do when a passport is lost."
+    ],
+    "make": "records_gemini_passport_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "12 rows, each from the page that publishes it.",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote.",
+     "Muse second-reads the file before anything is built on it."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Records",
+   "pid": "records",
+   "id": "REC-GEM-17",
+   "title": "Records: smog check and registration for the 2025 Sorento Hybrid and the 2021 MT-07 (DMV and BAR)",
+   "status": "todo",
+   "due": "2026-12-17",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Records and Garage need to know when each vehicle needs a smog check (new-car exemption years, hybrids, motorcycles) and what registration renewal asks.",
+    "steps": [
+     "From dmv.ca.gov and bar.ca.gov: the smog check rule for a new vehicle (how many model years exempt and the smog abatement fee), whether a hybrid is checked, whether a motorcycle is checked, the registration renewal notice and what it asks for, the late fees, and renewing online or by kiosk."
+    ],
+    "make": "records_gemini_smog-registration_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "12 rows, each from the page that publishes it.",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote.",
+     "Muse second-reads the file before anything is built on it."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Records",
+   "pid": "records",
+   "id": "REC-GEM-18",
+   "title": "Records: Kern County property tax for a homeowner: the homeowners' exemption (BOE-266), supplemental bills, installments and the Prop 19 transfer rules",
+   "status": "todo",
+   "due": "2026-12-17",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Records holds the house's papers; the county's own rules say which tax forms and dates matter.",
+    "steps": [
+     "From the Kern County Assessor and Treasurer-Tax Collector and the Board of Equalization: the homeowners' exemption (form BOE-266, its amount and the deadline), what a supplemental bill is and when it comes, the two installments and delinquency dates, and Prop 19's base-year transfer rule for a primary residence. Where kerncounty.com refuses you, use the BOE's page or the county's PDF and say so."
+    ],
+    "make": "records_gemini_property-tax_{YYYYMMDD-HHMM}.json",
     "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
     "shape": "JSON array, one object per row, exactly the fields below",
     "done": "12 rows, each from the page that publishes it.",
@@ -11494,11 +11711,11 @@
    "pid": "bastion",
    "id": "BAS-GEM-20",
    "title": "Bastion: re-source every dated closure on the ten ways out (one row per closure, from the notice that announced it)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-12",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): Bastion panel \"Closures on the ways out since 2020\" (d172), 8 closures; the four roads with none found are named in the intro.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -12422,11 +12639,11 @@
    "pid": "athenaeum",
    "id": "ATH-GEM-19",
    "title": "History: the Mountain communities (Frazier Park, Lebec, Lake of the Woods, Pine Mountain Club, Fort Tejon), 1850-2025",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-13",
    "items": 25,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): 18 entries added to Athenaeum's world history (d172). Seven were already there as his-kern-03, 04, 05, 15, 16, 17 and 23/26; Gemini dates Frazier Park's founding 1925, the existing entry 1924 (left as it is, to be settled).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -12453,11 +12670,11 @@
    "pid": "athenaeum",
    "id": "ATH-GEM-20",
    "title": "History: the Philippines under Spain, 1521-1898",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-13",
    "items": 20,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Used (Claude, 10 Dec 2026): 18 entries added to Athenaeum's world history (d172), 14 from the National Historical Commission of the Philippines. The two 1898 entries were already there (his-ph-02).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -32717,6 +32934,177 @@
    "date": "2026-12-07",
    "what": "midas_muse_terms-check_20261207-0730.md",
    "task": "MID-MUS-04",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 272,
+   "date": "2026-12-10",
+   "what": "hearth_gemini_winterize_20261208-0155.json",
+   "task": "HEA-GEM-44",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 273,
+   "date": "2026-12-10",
+   "what": "hearth_gemini_kern-permits_20261208-0155.json",
+   "task": "HEA-GEM-45",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 274,
+   "date": "2026-12-10",
+   "what": "hearth_gemini_woodstove_20261208-0155.json",
+   "task": "HEA-GEM-46",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 275,
+   "date": "2026-12-10",
+   "what": "records_gemini_real-id_20261208-0155.json",
+   "task": "REC-GEM-13",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 276,
+   "date": "2026-12-10",
+   "what": "records_gemini_ssa_20261208-0155.json",
+   "task": "REC-GEM-14",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 277,
+   "date": "2026-12-10",
+   "what": "records_gemini_kern-recorder_20261208-0155.json",
+   "task": "REC-GEM-15",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 278,
+   "date": "2026-12-10",
+   "what": "selling_gemini_grading-fees_20261208-0158.json",
+   "task": "SEL-GEM-12",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 279,
+   "date": "2026-12-10",
+   "what": "selling_gemini_usps-coins_20261208-0158.json",
+   "task": "SEL-GEM-13",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 280,
+   "date": "2026-12-10",
+   "what": "selling_gemini_buyback_20261208-0158.json",
+   "task": "SEL-GEM-14",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 281,
+   "date": "2026-12-10",
+   "what": "garage_gemini_car-seats_20261208-0202.json",
+   "task": "GAR-GEM-22",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 282,
+   "date": "2026-12-10",
+   "what": "garage_gemini_moto-rules_20261208-0202.json",
+   "task": "GAR-GEM-23",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 283,
+   "date": "2026-12-10",
+   "what": "garage_gemini_hybrid-howto_20261208-0202.json",
+   "task": "GAR-GEM-24",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 284,
+   "date": "2026-12-10",
+   "what": "bastion_gemini_closures_20261208-0200.json",
+   "task": "BAS-GEM-20",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 285,
+   "date": "2026-12-10",
+   "what": "kairos_gemini_sky-2027_20261208-0200.json",
+   "task": "KAI-GEM-18",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 286,
+   "date": "2026-12-10",
+   "what": "kairos_gemini_carriers-2027_20261208-0200.json",
+   "task": "KAI-GEM-19",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 287,
+   "date": "2026-12-10",
+   "what": "kairos_gemini_etusd-board_20261208-0200.json",
+   "task": "KAI-GEM-20",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 288,
+   "date": "2026-12-10",
+   "what": "hub_gemini_run8-fixes_20261208-0158.json",
+   "task": "HUB-GEM-32",
+   "where": "Prometheus Hub",
+   "score": 9.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 289,
+   "date": "2026-12-10",
+   "what": "athenaeum_gemini_history-mountain_20261207-0740.json",
+   "task": "ATH-GEM-19",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Gemini",
+   "n": 290,
+   "date": "2026-12-10",
+   "what": "athenaeum_gemini_history-spanish-philippines_20261207-0744.json",
+   "task": "ATH-GEM-20",
    "where": "Prometheus Hub",
    "score": 10.0
   },
