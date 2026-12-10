@@ -8,7 +8,8 @@
   "signature": "Pipeline funnel showing staged, listed, sold and shipped net proceeds.",
   "owns": [
     "prometheus.selling.items",
-    "prometheus.selling.pipelineSeedV1"
+    "prometheus.selling.pipelineSeedV1",
+    "prometheus.selling.supplies"
   ],
   "reads": [
     "prometheus.argus.photos"
@@ -45,9 +46,17 @@
   ],
   "records": [
     {
+      "collection": "listing",
       "key": "prometheus.selling.items",
       "kind": "listing",
-      "title": "title"
+      "title": "title",
+      "status": "stage"
+    },
+    {
+      "collection": "supply",
+      "key": "prometheus.selling.supplies",
+      "kind": "shipping supply",
+      "title": "name"
     }
   ],
   "events": [

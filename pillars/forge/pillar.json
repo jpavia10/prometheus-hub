@@ -41,9 +41,12 @@
   ],
   "records": [
     {
+      "collection": "assignment",
       "key": "prometheus.forge.assignments",
       "kind": "assignment",
-      "title": "title"
+      "title": "title",
+      "status": "state",
+      "statusDefault": "out"
     }
   ],
   "events": [

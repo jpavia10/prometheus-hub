@@ -1,1 +1,85 @@
-{"manifest": 1, "id": "privacy", "name": "Privacy · CA DROP", "state": "live", "private": true, "route": "pillars/privacy/", "mission": "Shrinking public footprint: California DROP broker removal tracker, credential rotation & S24 Ultra hardening.", "signature": "Exposure reduction radar across 45-day CA DROP cycles and credential age.", "owns": ["prometheus.privacy.brokers", "prometheus.privacy.brokersV4", "prometheus.privacy.brokersV3", "prometheus.privacy.brokersV2", "prometheus.privacy.drop", "prometheus.privacy.accounts", "prometheus.privacy.s24", "prometheus.privacy.intake"], "reads": ["prometheus.privacy.intake"], "publishes": ["deadline:privacy"], "search": [{"key": "prometheus.privacy.brokers", "kind": "broker", "title": "name", "text": ["state", "category"], "open": ""}, {"key": "prometheus.privacy.accounts", "kind": "account", "title": "site", "text": ["user", "note"], "open": ""}], "commands": [{"id": "queue-opt-out", "label": "Queue an opt-out", "open": "", "takesText": true, "words": ["opt-out", "broker", "unsubscribe"]}], "records": [{"key": "prometheus.privacy.brokers", "kind": "broker", "title": "name"}, {"key": "prometheus.privacy.drop", "kind": "drop", "title": "id"}, {"key": "prometheus.privacy.accounts", "kind": "account", "title": "site"}], "events": [{"type": "deadline:privacy", "pillar": "privacy"}]}
+{
+  "manifest": 1,
+  "id": "privacy",
+  "name": "Privacy · CA DROP",
+  "state": "live",
+  "private": true,
+  "route": "pillars/privacy/",
+  "mission": "Shrinking public footprint: California DROP broker removal tracker, credential rotation & S24 Ultra hardening.",
+  "signature": "Exposure reduction radar across 45-day CA DROP cycles and credential age.",
+  "owns": [
+    "prometheus.privacy.brokers",
+    "prometheus.privacy.brokersV4",
+    "prometheus.privacy.brokersV3",
+    "prometheus.privacy.brokersV2",
+    "prometheus.privacy.drop",
+    "prometheus.privacy.accounts",
+    "prometheus.privacy.s24",
+    "prometheus.privacy.intake"
+  ],
+  "reads": [
+    "prometheus.privacy.intake"
+  ],
+  "publishes": [
+    "deadline:privacy"
+  ],
+  "search": [
+    {
+      "key": "prometheus.privacy.brokers",
+      "kind": "broker",
+      "title": "name",
+      "text": [
+        "state",
+        "category"
+      ],
+      "open": ""
+    },
+    {
+      "key": "prometheus.privacy.accounts",
+      "kind": "account",
+      "title": "service",
+      "text": [
+        "user",
+        "note"
+      ],
+      "open": ""
+    }
+  ],
+  "commands": [
+    {
+      "id": "queue-opt-out",
+      "label": "Queue an opt-out",
+      "open": "",
+      "takesText": true,
+      "words": [
+        "opt-out",
+        "broker",
+        "unsubscribe"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "collection": "broker",
+      "key": "prometheus.privacy.brokers",
+      "kind": "broker",
+      "title": "name",
+      "status": "state"
+    },
+    {
+      "collection": "account",
+      "key": "prometheus.privacy.accounts",
+      "kind": "account",
+      "title": "service",
+      "titleAlt": [
+        "site"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "deadline:privacy",
+      "pillar": "privacy"
+    }
+  ]
+}

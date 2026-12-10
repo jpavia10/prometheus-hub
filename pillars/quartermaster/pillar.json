@@ -30,14 +30,21 @@
       "key": "prometheus.quartermaster.stops",
       "kind": "valley-stop",
       "title": "item",
-      "text": ["corridor", "store", "note"],
+      "text": [
+        "corridor",
+        "store",
+        "note"
+      ],
       "open": ""
     },
     {
       "key": "prometheus.quartermaster.stock",
       "kind": "consumable",
       "title": "name",
-      "text": ["category", "location"],
+      "text": [
+        "category",
+        "location"
+      ],
       "open": ""
     }
   ],
@@ -47,16 +54,45 @@
       "label": "Queue a valley-run pickup",
       "open": "",
       "takesText": true,
-      "words": ["pickup", "errand", "supply", "restock", "valley", "hardware"]
+      "words": [
+        "pickup",
+        "errand",
+        "supply",
+        "restock",
+        "valley",
+        "hardware"
+      ]
     }
   ],
   "records": [
-    { "key": "prometheus.quartermaster.stops", "kind": "valley-stop", "title": "item" },
-    { "key": "prometheus.quartermaster.stock", "kind": "consumable", "title": "name" },
-    { "key": "prometheus.quartermaster.runs", "kind": "valley-run", "title": "corridor" }
+    {
+      "collection": "stop",
+      "key": "prometheus.quartermaster.stops",
+      "kind": "valley stop",
+      "title": "item",
+      "status": "done-flag"
+    },
+    {
+      "collection": "stock",
+      "key": "prometheus.quartermaster.stock",
+      "kind": "consumable",
+      "title": "name"
+    },
+    {
+      "collection": "run",
+      "key": "prometheus.quartermaster.runs",
+      "kind": "valley run",
+      "title": "corridor"
+    }
   ],
   "events": [
-    { "type": "deadline:quartermaster", "pillar": "quartermaster" },
-    { "type": "quartermaster.run.planned", "pillar": "quartermaster" }
+    {
+      "type": "deadline:quartermaster",
+      "pillar": "quartermaster"
+    },
+    {
+      "type": "quartermaster.run.planned",
+      "pillar": "quartermaster"
+    }
   ]
 }

@@ -59,29 +59,50 @@
   ],
   "records": [
     {
+      "collection": "material",
+      "key": "prometheus.hearth.materials",
+      "kind": "material",
+      "title": "title",
+      "titleAlt": [
+        "name"
+      ],
+      "status": "status",
+      "statusDefault": "planned"
+    },
+    {
+      "collection": "phase",
+      "key": "prometheus.hearth.phases",
+      "kind": "renovation phase",
+      "title": "title",
+      "status": "status",
+      "idPrefix": "phase-",
+      "statusDefault": "not-started"
+    },
+    {
+      "collection": "asset",
       "key": "prometheus.hearth.assets",
       "kind": "item",
       "title": "name"
     },
     {
+      "collection": "project",
       "key": "prometheus.hearth.projects",
       "kind": "renovation",
-      "title": "title"
+      "title": "title",
+      "status": "done-date"
     },
     {
+      "collection": "room",
       "key": "prometheus.hearth.rooms",
-      "kind": "rooms",
-      "title": "id"
+      "kind": "room",
+      "title": "name"
     },
     {
-      "key": "prometheus.hearth.checked",
-      "kind": "checked",
-      "title": "id"
-    },
-    {
-      "key": "hearth.deck.stages.v1",
-      "kind": "v1",
-      "title": "id"
+      "collection": "request",
+      "key": "prometheus.hearth.requests",
+      "kind": "contractor question",
+      "title": "title",
+      "status": "status"
     }
   ],
   "events": [

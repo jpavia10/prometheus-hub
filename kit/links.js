@@ -1,14 +1,13 @@
 /* Prometheus Cross-Pillar Typed Entity Links (kit/links.js):
    Zero-dependency shared link registry stored in localStorage["prometheus.bus.links"].
-   Stores only typed relationship metadata ({ id, fromPillar, fromId, toPillar, toId, kind, label, at });
-   live record fields (title, status) are always resolved on demand from each pillar's authoritative
-   localStorage store without duplicating record data into the link bus.
+   Stores only typed relationship metadata ({ id, fromPillar, fromId, toPillar, toId, kind, label, basis, review, at }, plus
+   fromCollection / toCollection / source when known); live record fields (title, status) are resolved on demand through
+   kit/records.js from each pillar's authoritative store, never copied into the link bus. Load kit/records.js before this file.
    Exposes window.PLinks and globalThis.PLinks. */
 (function () {
   "use strict";
 
   const LKEY = "prometheus.bus.links";
-  const FOUNDRY_STAGES = ["Drawing board", "Research", "Design", "Prototype", "Test", "Built"];
   const mem = new Map();
 
   function getStorage() {
@@ -54,17 +53,6 @@
     rawSet(LKEY, JSON.stringify(items));
   }
 
-  function readArray(key) {
-    const raw = rawGet(key);
-    if (raw == null) return null;
-    try {
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (_) {
-      return [];
-    }
-  }
-
   function stableId(fromPillar, fromId, toPillar, toId, kind) {
     const input = [fromPillar, fromId, toPillar, toId, kind].join("\x1f");
     let h1 = 0x811c9dc5;
@@ -77,93 +65,21 @@
     return "lnk_" + h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
   }
 
-  function localDay() {
-    const d = new Date();
-    const pad = (n) => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  }
 
-  function classifyDocStatus(doc) {
-    if (doc.status) return String(doc.status);
-    if (!doc.due) return "filed";
-    const today = localDay();
-    const days = Math.round((new Date(doc.due + "T12:00:00") - new Date(today + "T12:00:00")) / 864e5);
-    if (Number.isNaN(days)) return "filed";
-    if (days < 0) return "overdue";
-    if (doc.category === "school" && days <= 7) return "urgent";
-    if (days <= 30) return "soon";
-    return "active";
-  }
 
-  function resolveEndpoint(pillar, id) {
+
+
+  /* Every endpoint resolves through kit/records.js (PRec), which reads the owning pillar's declared collection: this file no
+     longer carries its own copy of any pillar's storage layout (docs/architecture/RECORDS.md). A link that names its collection
+     resolves exactly; an older link names only the pillar and resolves to the first collection holding that id. */
+  function resolveEndpoint(pillar, id, collection) {
     const p = String(pillar || "").trim().toLowerCase();
     const rid = String(id ?? "").trim();
-    const missing = (sourceKey) => ({ pillar: p, id: rid, title: null, status: "missing", found: false, sourceKey });
-
-    if (p === "athenaeum") {
-      const key = "prometheus.athenaeum.ideas";
-      let list = readArray(key);
-      if (list == null && typeof window !== "undefined" && Array.isArray(window.ATHENAEUM_IDEAS)) {
-        list = window.ATHENAEUM_IDEAS;
-      }
-      const rec = (list || []).find((r) => r && String(r.id) === rid);
-      if (!rec) return missing(key);
-      return { pillar: p, id: rid, title: String(rec.title || ""), status: rec.archived ? "archived" : "active", found: true, sourceKey: key };
-    }
-
-    if (p === "foundry") {
-      const key = "prometheus.foundry.projects";
-      const rec = (readArray(key) || []).find((r) => r && String(r.id) === rid);
-      if (!rec) return missing(key);
-      const st = (typeof rec.stage === "number" && FOUNDRY_STAGES[rec.stage]) ? FOUNDRY_STAGES[rec.stage] : String(rec.status || "active");
-      return { pillar: p, id: rid, title: String(rec.title || ""), status: st, found: true, sourceKey: key };
-    }
-
-    if (p === "forge") {
-      const key = "prometheus.forge.assignments";
-      const rec = (readArray(key) || []).find((r) => r && String(r.id) === rid);
-      if (!rec) return missing(key);
-      return { pillar: p, id: rid, title: String(rec.title || ""), status: String(rec.state || rec.status || "out"), found: true, sourceKey: key };
-    }
-
-    if (p === "records") {
-      const key = "prometheus.records.docs";
-      const rec = (readArray(key) || []).find((r) => r && String(r.id) === rid);
-      if (!rec) return missing(key);
-      return { pillar: p, id: rid, title: String(rec.title || ""), status: classifyDocStatus(rec), found: true, sourceKey: key };
-    }
-
-    if (p === "hearth") {
-      const matsKey = "prometheus.hearth.materials";
-      const mat = (readArray(matsKey) || []).find((r) => r && String(r.id) === rid);
-      if (mat) {
-        return { pillar: p, id: rid, title: String(mat.title || mat.name || ""), status: String(mat.status || "planned"), found: true, sourceKey: matsKey };
-      }
-      const phasesKey = "prometheus.hearth.phases";
-      const phase = (readArray(phasesKey) || []).find((r) => r && (String(r.id) === rid || "phase-" + String(r.id) === rid));
-      if (phase) {
-        return { pillar: p, id: rid, title: String(phase.title || ""), status: String(phase.status || "not-started"), found: true, sourceKey: phasesKey };
-      }
-      for (const extraKey of ["prometheus.hearth.assets", "prometheus.hearth.projects", "prometheus.hearth.rooms"]) {
-        const rec = (readArray(extraKey) || []).find((r) => r && String(r.id) === rid);
-        if (rec) {
-          return { pillar: p, id: rid, title: String(rec.title || rec.name || ""), status: String(rec.status || (rec.done ? "done" : "active")), found: true, sourceKey: extraKey };
-        }
-      }
-      return missing(matsKey);
-    }
-
-    if (p === "garage") {
-      const key = "prometheus.garage.services";
-      const rec = (readArray(key) || []).find((r) => r && String(r.id) === rid);
-      if (!rec) return missing(key);
-      const fallbackStatus = (rec.miles || rec.months)
-        ? [rec.miles ? `${rec.miles} mi` : "", rec.months ? `${rec.months} mo` : ""].filter(Boolean).join(" / ")
-        : "scheduled";
-      return { pillar: p, id: rid, title: String(rec.title || rec.name || rec.item || ""), status: String(rec.status || fallbackStatus), found: true, sourceKey: key };
-    }
-
-    return missing("");
+    const R = (typeof globalThis !== "undefined" && globalThis.PRec) || (typeof window !== "undefined" && window.PRec) || null;
+    if (!R) return { pillar: p, id: rid, title: null, status: "unresolved: kit/records.js is not loaded on this page", found: false, sourceKey: "" };
+    const res = collection ? R.resolve({ pillar: p, collection: String(collection), id: rid }) : R.find(p, rid);
+    return { pillar: p, id: rid, collection: res.collection || null, ref: res.ref || null, title: res.found ? res.title : null,
+      status: res.found ? res.status : "missing", found: !!res.found, sourceKey: res.sourceKey || "", visibility: res.visibility || "standard" };
   }
 
   function getBus() {
@@ -184,6 +100,15 @@
     const toId = String(rec.toId ?? "").trim();
     const kind = String(rec.kind || "related").trim();
     const label = rec.label != null ? String(rec.label).trim() : "";
+    // What the link claims and who stands behind it (docs/architecture/RECORDS.md section 3). A link a person makes is "user" and
+    // accepted; one an AI proposes stays "proposed" until reviewed, so an association is never mistaken for evidence.
+    const basis = String(rec.basis || "user").trim();
+    const R = (typeof globalThis !== "undefined" && globalThis.PRec) || null;
+    if (R && !R.basisOk(basis)) throw new Error(`link basis '${basis}' is not one of ${R.BASES.join(", ")}`);
+    const review = String(rec.review || (basis === "ai-proposed" ? "proposed" : basis === "disputed" ? "disputed" : "accepted")).trim();
+    const fromCollection = rec.fromCollection != null ? String(rec.fromCollection).trim() : "";
+    const toCollection = rec.toCollection != null ? String(rec.toCollection).trim() : "";
+    const source = rec.source != null ? String(rec.source).trim() : "";
 
     if (!fromPillar || !fromId || !toPillar || !toId || !kind) {
       throw new Error("link requires fromPillar, fromId, toPillar, toId, and kind");
@@ -218,8 +143,13 @@
       toId,
       kind,
       label,
+      basis,
+      review,
       at: new Date().toISOString(),
     };
+    if (fromCollection) entry.fromCollection = fromCollection;
+    if (toCollection) entry.toCollection = toCollection;
+    if (source) entry.source = source;
     items.push(entry);
     writeLinks(items);
 
@@ -266,8 +196,8 @@
       : linkOrId;
     if (!linkObj || typeof linkObj !== "object") return null;
 
-    const from = resolveEndpoint(linkObj.fromPillar, linkObj.fromId);
-    const to = resolveEndpoint(linkObj.toPillar, linkObj.toId);
+    const from = resolveEndpoint(linkObj.fromPillar, linkObj.fromId, linkObj.fromCollection);
+    const to = resolveEndpoint(linkObj.toPillar, linkObj.toId, linkObj.toCollection);
     return {
       ...linkObj,
       link: { ...linkObj },
@@ -275,11 +205,24 @@
       to,
       title: to.title || from.title || linkObj.label || "",
       status: to.found ? to.status : "missing",
+      basis: linkObj.basis || "user",
+      review: linkObj.review || "accepted",
       resolved: Boolean(from.found || to.found),
     };
   }
 
-  const PLinks = { link, unlink, list, forRecord, forPillar, resolve, _key: LKEY };
+  /* Accept or reject a proposed link (an AI's suggestion, or one marked disputed). The link keeps its basis; only the review moves. */
+  function review(id, state, note) {
+    const sid = String(id ?? "").trim(); const st = String(state || "").trim();
+    if (!["accepted", "rejected", "proposed", "disputed"].includes(st)) throw new Error("review state must be accepted, rejected, proposed or disputed");
+    const items = readLinks(); const i = items.findIndex((r) => r && String(r.id) === sid);
+    if (i < 0) return null;
+    items[i] = { ...items[i], review: st, reviewedAt: new Date().toISOString(), ...(note ? { reviewNote: String(note) } : {}) };
+    writeLinks(items);
+    return { ...items[i] };
+  }
+
+  const PLinks = { link, unlink, list, forRecord, forPillar, resolve, review, _key: LKEY };
   if (typeof window !== "undefined") window.PLinks = PLinks;
   if (typeof globalThis !== "undefined") globalThis.PLinks = PLinks;
 })();

@@ -48,19 +48,22 @@
   ],
   "records": [
     {
+      "collection": "entry",
       "key": "prometheus.mythos.entries",
       "kind": "lore",
       "title": "title"
     },
     {
+      "collection": "beat",
       "key": "prometheus.mythos.beats",
-      "kind": "beats",
-      "title": "id"
+      "kind": "story beat",
+      "title": "title"
     },
     {
+      "collection": "motif",
       "key": "prometheus.mythos.motifs",
-      "kind": "motifs",
-      "title": "id"
+      "kind": "motif",
+      "title": "key"
     }
   ],
   "events": [

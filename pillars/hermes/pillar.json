@@ -21,7 +21,7 @@
     {
       "key": "prometheus.hermes.mail",
       "kind": "mail",
-      "title": "from",
+      "title": "about",
       "text": [
         "about",
         "box",
@@ -45,9 +45,13 @@
   ],
   "records": [
     {
+      "collection": "mail",
       "key": "prometheus.hermes.mail",
       "kind": "mail",
-      "title": "from"
+      "title": "about",
+      "titleAlt": [
+        "from"
+      ]
     }
   ],
   "events": [

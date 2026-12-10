@@ -347,6 +347,7 @@ function runPillarEnv(scripts, { localSeed = {}, sessionSeed = {}, pathname = "/
 test("PLinks.link() stores in prometheus.bus.links, assigns stable id & timestamp, deduplicates, and emits PB.events", async () => {
   installGlobalStorage();
   await import("../../kit/bus.js");
+  await import("../../kit/records.js");
   await import("../../kit/links.js");
 
   const first = globalThis.PLinks.link({
@@ -400,6 +401,7 @@ test("PLinks.link() stores in prometheus.bus.links, assigns stable id & timestam
 test("PLinks unlink(), forRecord() (outbound + inbound), and forPillar()", async () => {
   installGlobalStorage();
   await import("../../kit/bus.js");
+  await import("../../kit/records.js");
   await import("../../kit/links.js");
 
   const l1 = globalThis.PLinks.link({ fromPillar: "athenaeum", fromId: "i1", toPillar: "foundry", toId: "p1", kind: "builds-from" });
@@ -431,6 +433,7 @@ test("PLinks.resolve() reads live title/status from all 6 authoritative stores w
     "prometheus.garage.services": JSON.stringify([{ id: "svc-oil", name: "Engine oil + filter", miles: 5000, months: 6 }]),
   });
   await import("../../kit/bus.js");
+  await import("../../kit/records.js");
   await import("../../kit/links.js");
 
   const lAthFoundry = globalThis.PLinks.link({ fromPillar: "athenaeum", fromId: "idea-42", toPillar: "foundry", toId: "proj-7", kind: "builds-from" });
@@ -441,7 +444,7 @@ test("PLinks.resolve() reads live title/status from all 6 authoritative stores w
   // Verify no authoritative fields were duplicated into prometheus.bus.links
   const rawStored = JSON.parse(globalThis.localStorage.getItem("prometheus.bus.links"));
   for (const row of rawStored) {
-    assert.deepEqual(Object.keys(row).sort(), ["at", "fromId", "fromPillar", "id", "kind", "label", "toId", "toPillar"]);
+    assert.deepEqual(Object.keys(row).sort(), ["at", "basis", "fromId", "fromPillar", "id", "kind", "label", "review", "toId", "toPillar"]);
     assert.equal(row.title, undefined);
     assert.equal(row.status, undefined);
   }
@@ -492,7 +495,7 @@ test("PLinks.resolve() reads live title/status from all 6 authoritative stores w
 test("Foundry creates athenaeum -> foundry builds-from links, renders live badges, and Send to Forge hands off cleanly", () => {
   const idea = { id: "inv-1", title: "Modular Conveyor Trailer", tags: ["invention"], created: "2026-11-10", strength: 91, archived: false };
   const env = runPillarEnv(
-    ["kit/kit.js", "kit/bus.js", "kit/links.js", "pillars/foundry/app.js"],
+    ["kit/kit.js", "kit/bus.js", "kit/records.js", "kit/links.js", "pillars/foundry/app.js"],
     {
       pathname: "/pillars/foundry/",
       localSeed: {
@@ -545,7 +548,7 @@ test("Foundry creates athenaeum -> foundry builds-from links, renders live badge
 
   // Start build from #y-form with Athenaeum handoff ideaId
   const handEnv = runPillarEnv(
-    ["kit/kit.js", "kit/bus.js", "kit/links.js", "pillars/foundry/app.js"],
+    ["kit/kit.js", "kit/bus.js", "kit/records.js", "kit/links.js", "pillars/foundry/app.js"],
     {
       pathname: "/pillars/foundry/",
       localSeed: {
@@ -578,7 +581,7 @@ test("Hearth keeps existing structure intact, 1-tap links phases/materials to Re
     where: "Kern Building Dept",
   };
   const env = runPillarEnv(
-    ["kit/kit.js", "kit/bus.js", "kit/links.js", "pillars/hearth/app.js"],
+    ["kit/kit.js", "kit/bus.js", "kit/records.js", "kit/links.js", "pillars/hearth/app.js"],
     {
       pathname: "/pillars/hearth/",
       localSeed: {
@@ -647,14 +650,14 @@ test("Hearth keeps existing structure intact, 1-tap links phases/materials to Re
   assert.equal(updatedMat.unitCost, 10);
 });
 
-test("foundry/index.html and hearth/index.html load kit/links.js right after kit/bus.js", () => {
+test("foundry/index.html and hearth/index.html load kit/bus.js, then kit/records.js, then kit/links.js", () => {
   for (const rel of ["pillars/foundry/index.html", "pillars/hearth/index.html"]) {
     const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
     const busIdx = html.indexOf('<script src="../../kit/bus.js"></script>');
     const linksIdx = html.indexOf('<script src="../../kit/links.js"></script>');
     assert.ok(busIdx >= 0, `${rel} includes kit/bus.js`);
-    assert.ok(linksIdx > busIdx, `${rel} includes kit/links.js right after kit/bus.js`);
-    assert.match(html, /<script src="\.\.\/\.\.\/kit\/bus\.js"><\/script>\s*<script src="\.\.\/\.\.\/kit\/links\.js"><\/script>/);
+    assert.ok(linksIdx > busIdx, `${rel} includes kit/links.js after kit/bus.js`);
+    assert.match(html, /<script src="\.\.\/\.\.\/kit\/bus\.js"><\/script>\s*<script src="\.\.\/\.\.\/kit\/records\.js"><\/script>\s*<script src="\.\.\/\.\.\/kit\/links\.js"><\/script>/);
   }
 });
 
@@ -664,6 +667,7 @@ test("PB.dumpAll(), PB.loadAll(), and backupAll() preserve prometheus.bus.links 
     "prometheus.foundry.projects": JSON.stringify([{ id: "p-bk", title: "Backup Build", stage: 2 }]),
   });
   await import("../../kit/bus.js");
+  await import("../../kit/records.js");
   await import("../../kit/links.js");
   const { backupAll } = await import("../../deck/core/reach.js");
 

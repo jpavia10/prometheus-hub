@@ -47,24 +47,10 @@
   ],
   "records": [
     {
+      "collection": "trip",
       "key": "prometheus.odyssey.trips",
       "kind": "trip",
       "title": "name"
-    },
-    {
-      "key": "prometheus.odyssey.away",
-      "kind": "away",
-      "title": "id"
-    },
-    {
-      "key": "prometheus.odyssey.tripsSeedV1",
-      "kind": "tripsSeedV1",
-      "title": "id"
-    },
-    {
-      "key": "prometheus.odyssey.tripsSeeded",
-      "kind": "tripsSeeded",
-      "title": "id"
     }
   ],
   "events": [

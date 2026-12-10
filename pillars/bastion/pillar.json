@@ -43,14 +43,10 @@
   ],
   "records": [
     {
+      "collection": "item",
       "key": "prometheus.bastion.items",
       "kind": "gear",
       "title": "name"
-    },
-    {
-      "key": "prometheus.bastion.checks",
-      "kind": "checks",
-      "title": "id"
     }
   ],
   "events": [

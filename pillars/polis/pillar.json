@@ -43,14 +43,17 @@
   ],
   "records": [
     {
+      "collection": "watch",
       "key": "prometheus.polis.watches",
       "kind": "watch",
-      "title": "title"
+      "title": "title",
+      "status": "status"
     },
     {
+      "collection": "note",
       "key": "prometheus.polis.notes",
-      "kind": "notes",
-      "title": "id"
+      "kind": "civic note",
+      "title": "topic"
     }
   ],
   "events": [

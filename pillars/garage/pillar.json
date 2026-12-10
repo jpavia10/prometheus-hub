@@ -13,7 +13,13 @@
     "prometheus.garage.activeVehicle",
     "prometheus.garage.mt07.services",
     "prometheus.garage.mt07.odometer",
-    "prometheus.garage.mt07.vehicle"
+    "prometheus.garage.mt07.vehicle",
+    "prometheus.garage.history",
+    "prometheus.garage.fuel",
+    "prometheus.garage.paperwork",
+    "prometheus.garage.mt07.history",
+    "prometheus.garage.mt07.fuel",
+    "prometheus.garage.mt07.paperwork"
   ],
   "reads": [
     "prometheus.odyssey.trips"
@@ -26,7 +32,17 @@
     {
       "key": "prometheus.garage.services",
       "kind": "service",
-      "title": "item",
+      "title": "name",
+      "text": [
+        "notes",
+        "date"
+      ],
+      "open": ""
+    },
+    {
+      "key": "prometheus.garage.history",
+      "kind": "service done",
+      "title": "service",
       "text": [
         "notes",
         "date"
@@ -49,19 +65,60 @@
   ],
   "records": [
     {
+      "collection": "schedule",
       "key": "prometheus.garage.services",
-      "kind": "service",
-      "title": "item"
+      "kind": "service interval",
+      "title": "name",
+      "titleAlt": [
+        "item"
+      ],
+      "status": "interval"
     },
     {
-      "key": "prometheus.garage.odometer",
-      "kind": "odometer",
-      "title": "id"
+      "collection": "service",
+      "key": "prometheus.garage.history",
+      "kind": "service done",
+      "title": "service"
     },
     {
-      "key": "prometheus.garage.factoryV2",
-      "kind": "factoryV2",
-      "title": "id"
+      "collection": "fill",
+      "key": "prometheus.garage.fuel",
+      "kind": "fuel fill",
+      "title": "date"
+    },
+    {
+      "collection": "paperwork",
+      "key": "prometheus.garage.paperwork",
+      "kind": "paperwork",
+      "title": "title"
+    },
+    {
+      "collection": "mt07-schedule",
+      "key": "prometheus.garage.mt07.services",
+      "kind": "MT-07 service interval",
+      "title": "name",
+      "titleAlt": [
+        "item"
+      ],
+      "status": "interval"
+    },
+    {
+      "collection": "mt07-service",
+      "key": "prometheus.garage.mt07.history",
+      "kind": "MT-07 service done",
+      "title": "service"
+    },
+    {
+      "collection": "mt07-fill",
+      "key": "prometheus.garage.mt07.fuel",
+      "kind": "MT-07 fuel fill",
+      "title": "date"
+    },
+    {
+      "collection": "mt07-paperwork",
+      "key": "prometheus.garage.mt07.paperwork",
+      "kind": "MT-07 paperwork",
+      "title": "title"
     }
   ],
   "events": [

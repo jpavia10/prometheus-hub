@@ -10,7 +10,8 @@
     "prometheus.kairos.events",
     "prometheus.kairos.focus_len",
     "prometheus.kairos.focus_end",
-    "prom.deck.time"
+    "prom.deck.time",
+    "prometheus.kairos.focus"
   ],
   "reads": [
     "prometheus.bus.deadlines",
@@ -50,24 +51,16 @@
   ],
   "records": [
     {
+      "collection": "event",
       "key": "prometheus.kairos.events",
       "kind": "event",
       "title": "title"
     },
     {
-      "key": "prometheus.kairos.focus_len",
-      "kind": "focus_len",
-      "title": "id"
-    },
-    {
-      "key": "prometheus.kairos.focus_end",
-      "kind": "focus_end",
-      "title": "id"
-    },
-    {
-      "key": "prom.deck.time",
-      "kind": "time",
-      "title": "id"
+      "collection": "focus",
+      "key": "prometheus.kairos.focus",
+      "kind": "focus session",
+      "title": "date"
     }
   ],
   "events": [

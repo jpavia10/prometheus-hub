@@ -49,29 +49,19 @@
   ],
   "records": [
     {
+      "collection": "idea",
       "key": "prometheus.athenaeum.ideas",
       "kind": "idea",
-      "title": "title"
+      "title": "title",
+      "status": "archived-flag",
+      "seed": "ATHENAEUM_IDEAS"
     },
     {
+      "collection": "shelf",
       "key": "prometheus.athenaeum.shelf",
-      "kind": "shelf",
-      "title": "id"
-    },
-    {
-      "key": "prometheus.athenaeum.ideasSeedV1",
-      "kind": "ideasSeedV1",
-      "title": "id"
-    },
-    {
-      "key": "prometheus.athenaeum.ideasSeedV3",
-      "kind": "ideasSeedV3",
-      "title": "id"
-    },
-    {
-      "key": "prometheus.athenaeum.histSeedV1",
-      "kind": "histSeedV1",
-      "title": "id"
+      "kind": "shelf entry",
+      "title": "title",
+      "status": "status"
     }
   ],
   "events": [

@@ -8,7 +8,8 @@
   "signature": "Biometric vitals constellation tracking daily calories, protein, sleep and weight delta.",
   "owns": [
     "prometheus.apollo.days",
-    "prometheus.apollo.goals"
+    "prometheus.apollo.goals",
+    "prometheus.apollo.meals"
   ],
   "reads": [],
   "publishes": [
@@ -41,14 +42,19 @@
   ],
   "records": [
     {
+      "collection": "day",
       "key": "prometheus.apollo.days",
       "kind": "day-log",
-      "title": "date"
+      "title": "date",
+      "storage": "map",
+      "visibility": "private"
     },
     {
-      "key": "prometheus.apollo.goals",
-      "kind": "goals",
-      "title": "id"
+      "collection": "meal",
+      "key": "prometheus.apollo.meals",
+      "kind": "meal",
+      "title": "date",
+      "visibility": "private"
     }
   ],
   "events": [

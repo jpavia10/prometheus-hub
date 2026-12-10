@@ -158,6 +158,15 @@ export function validateRegistry({ rootDir = DEFAULT_ROOT } = {}) {
               note(`${r.manifestPath}: record needs key, kind, and title`);
             }
           }
+          // docs/architecture/RECORDS.md: each record list has a collection name that is unique in its pillar and stored under a key the pillar owns
+          const seenCollections = new Set();
+          for (const rec of man.records) {
+            if (!rec) continue;
+            if (typeof rec.collection !== "string" || !/^[a-z0-9-]+$/.test(rec.collection)) note(`${r.manifestPath}: record '${rec.key}' needs a collection name (lower case, digits, hyphens)`);
+            else if (seenCollections.has(rec.collection)) note(`${r.manifestPath}: collection '${rec.collection}' is declared twice`);
+            else seenCollections.add(rec.collection);
+            if (typeof rec.key === "string" && !(man.owns || []).includes(rec.key)) note(`${r.manifestPath}: record key '${rec.key}' is not in owns`);
+          }
           const recordKeys = new Set(man.records.map((rec) => rec && rec.key));
           for (const s of man.search || []) {
             if (s && s.key && !recordKeys.has(s.key)) note(`${r.manifestPath}: search key '${s.key}' is not declared in records`);
