@@ -1,6 +1,6 @@
 {
- "built": "2026-12-10T15:50:07Z",
- "checked": "2026-12-10T15:50:07Z",
+ "built": "2026-12-10T16:00:33Z",
+ "checked": "2026-12-10T16:00:33Z",
  "version": 2,
  "today": "2026-12-10",
  "sources": {
@@ -19,7 +19,7 @@
    "synced": "2026-12-08T07:10:47Z"
   },
   "titan_scores": 186,
-  "hub_scores": 302,
+  "hub_scores": 353,
   "pending_scores": 3
  },
  "totals": {
@@ -69,7 +69,7 @@
    "due7": 6,
    "delivered": 0,
    "queued": 1,
-   "done7": 1,
+   "done7": 52,
    "withdrawn": 61,
    "items": 694,
    "floor": 54,
@@ -81,16 +81,17 @@
    },
    "probation": true,
    "scores": {
-    "n": 45,
-    "avg": 8.64,
-    "last10": 9.1,
+    "n": 96,
+    "avg": 9.24,
+    "last10": 9.8,
     "last": {
      "ai": "Grok",
-     "n": 44,
-     "date": "2026-12-05",
-     "what": "Titan homework back in rotation: changes_grok_20261205-1033/-1034/-1046 (arbitrate 1 and 2), -1035/-1044/-1051/-1055/-1057/-1101 (verify 1), -1040/-1041/-1042 (",
-     "score": 9.0,
-     "where": "Titan"
+     "n": 341,
+     "date": "2026-12-10",
+     "what": "selling_grok_r4-fees-check_20261207-1753.md",
+     "task": "SEL-GRK-04",
+     "where": "Prometheus Hub",
+     "score": 10.0
     }
    }
   },
@@ -647,11 +648,11 @@
    "pid": "hub",
    "id": "HUB-GRK-04",
    "title": "Prometheus Hub: every door on the live desk opens (28 pillars), checked today",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 28,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 9/10: 30 rows; quote check: 29 found on the page, 0 pages closed to a reader, 1 not matched (live feeds and pages that moved on since, sites that block readers). Marks off: 30 rows where 28 were asked.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -678,6 +679,69 @@
    "pid": "hub",
    "id": "HUB-GRK-05",
    "title": "Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day",
+   "status": "done",
+   "due": "2026-12-18",
+   "items": 3,
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 3 rows; quote check: 0 found on the page, 0 pages closed to a reader, 3 not matched (live feeds and pages that moved on since, sites that block readers).",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The town changes its painting with the weather; it must match what NWS says.",
+    "steps": [
+     "At three times on one day, note the desk's weather chip and NWS's forecast for Frazier Park (forecast.weather.gov, lat 34.82, lon -118.94).",
+     "Per check: time, the chip's words, NWS's words, match or not."
+    ],
+    "make": "hub_grok_weather-chip_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "3 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-GRK-06",
+   "title": "Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 28,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "A pillar link that 404s or shows an error is invisible until Joseph taps it.",
+    "steps": [
+     "Open https://jpavia10.github.io/prometheus-hub/ and open every pillar door.",
+     "Per pillar: opens (yes/no), the page title, and any error or blank area you see, with a screenshot description.",
+     "Round 2: only what is new since your HUB-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "hub_grok_links_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "28 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-GRK-07",
+   "title": "Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (round 2: 8 to 18 Dec)",
    "status": "todo",
    "due": "2026-12-18",
    "items": 3,
@@ -689,7 +753,8 @@
     "why": "The town changes its painting with the weather; it must match what NWS says.",
     "steps": [
      "At three times on one day, note the desk's weather chip and NWS's forecast for Frazier Park (forecast.weather.gov, lat 34.82, lon -118.94).",
-     "Per check: time, the chip's words, NWS's words, match or not."
+     "Per check: time, the chip's words, NWS's words, match or not.",
+     "Round 2: only what is new since your HUB-GRK-05 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
     ],
     "make": "hub_grok_weather-chip_{YYYYMMDD-HHMM}.json",
     "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
@@ -3083,11 +3148,11 @@
    "pid": "kairos",
    "id": "KAI-GRK-04",
    "title": "Kairos Meridian: official 2027 dates that moved in the last 30 days (IRS, FTB, DMV, Kern County, El Tejon Unified)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 10,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 9/10: 5 rows; quote check: 3 found on the page, 1 pages closed to a reader, 1 not matched (live feeds and pages that moved on since, sites that block readers). Five official newsrooms read: no 2027 date moved. Marks off: a row cites a home page or a search page instead of the page that says it.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -3114,11 +3179,11 @@
    "pid": "kairos",
    "id": "KAI-GRK-05",
    "title": "Kairos Meridian: the 2027 clock changes for the places Joseph travels (US, Mexico, EU, UK, the Philippines)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 6,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 6 rows; quote check: 5 found on the page, 1 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -3131,6 +3196,70 @@
     "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
     "shape": "JSON array, one object per row, exactly the fields below",
     "done": "6 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kairos/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Kairos Meridian",
+   "pid": "kairos",
+   "id": "KAI-GRK-06",
+   "title": "Kairos Meridian: the 2027 clock changes for the places Joseph travels (US, Mexico, EU, UK, the Philippines) (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Trips cross zones; Mexico dropped DST in 2022 and the EU keeps debating it.",
+    "steps": [
+     "From timeanddate.com is not enough: use each government's or the IANA tz database's own page.",
+     "Per place: the 2027 change dates, or 'no DST', with the page.",
+     "Round 2: only what is new since your KAI-GRK-05 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "kairos_grok_dst-2027_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "6 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kairos/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Kairos Meridian",
+   "pid": "kairos",
+   "id": "KAI-GRK-07",
+   "title": "Kairos Meridian: official 2027 dates that moved in the last 30 days (IRS, FTB, DMV, Kern County, El Tejon Unified) (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Kairos lists 2027 deadlines; an agency can move one with a notice.",
+    "steps": [
+     "Search each agency's news page for notices from the last 30 days that move a 2027 date Kairos shows (filing deadlines, holidays, school days).",
+     "One row per moved date, or one row saying none found per agency.",
+     "Round 2: only what is new since your KAI-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "kairos_grok_moved-dates_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
     ],
@@ -4641,11 +4770,11 @@
    "pid": "hearth",
    "id": "HEA-GRK-05",
    "title": "Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 8.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -4673,6 +4802,70 @@
    "pid": "hearth",
    "id": "HEA-GRK-06",
    "title": "Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators",
+   "status": "done",
+   "due": "2026-12-18",
+   "items": 15,
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 4 rows; quote check: 0 found on the page, 3 pages closed to a reader, 1 not matched (live feeds and pages that moved on since, sites that block readers). Three recalls (a CO detector, a generator, a space heater) and 'none found' for smoke alarms and water heaters.",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Hearth lists the house's alarms and appliances; a recall should reach it fast.",
+    "steps": [
+     "From cpsc.gov/Recalls, every recall in the last 60 days for those product types.",
+     "Per recall: product, brands and models, hazard, remedy, date."
+    ],
+    "make": "hearth_grok_recalls_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Hephaestus Hearth",
+   "pid": "hearth",
+   "id": "HEA-GRK-07",
+   "title": "Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'The deck permit fee, line by line' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your HEA-GRK-05 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "hearth_grok_r7-fee-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Hephaestus Hearth",
+   "pid": "hearth",
+   "id": "HEA-GRK-08",
+   "title": "Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators (round 2: 8 to 18 Dec)",
    "status": "todo",
    "due": "2026-12-18",
    "items": 15,
@@ -4684,7 +4877,8 @@
     "why": "Hearth lists the house's alarms and appliances; a recall should reach it fast.",
     "steps": [
      "From cpsc.gov/Recalls, every recall in the last 60 days for those product types.",
-     "Per recall: product, brands and models, hazard, remedy, date."
+     "Per recall: product, brands and models, hazard, remedy, date.",
+     "Round 2: only what is new since your HEA-GRK-06 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
     ],
     "make": "hearth_grok_recalls_{YYYYMMDD-HHMM}.json",
     "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
@@ -5876,11 +6070,11 @@
    "pid": "garage",
    "id": "GAR-GRK-05",
    "title": "Garage: NHTSA recalls, TSBs and investigations opened since 1 Nov 2026 for the 2025 Sorento Hybrid and the MT-07",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 10,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 3 rows; quote check: 0 found on the page, 3 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers). No new recalls, TSBs or investigations for either vehicle since 1 Nov; NHTSA has no record for the 2021 MT-07.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -5907,6 +6101,36 @@
    "pid": "garage",
    "id": "GAR-GRK-06",
    "title": "Garage: I-5 Grapevine closures and chain controls in the last 30 days (Caltrans and CHP)",
+   "status": "done",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 9 rows; quote check: 9 found on the page, 0 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph drives the Grapevine; Garage and Aether keep its record.",
+    "steps": [
+     "From Caltrans District 7/6 posts, QuickMap notices and CHP incident pages: every closure or chain control on I-5 over Tejon Pass in the last 30 days, with start and end times."
+    ],
+    "make": "garage_grok_grapevine_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/garage/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Garage",
+   "pid": "garage",
+   "id": "GAR-GRK-07",
+   "title": "Garage: I-5 Grapevine closures and chain controls in the last 30 days (Caltrans and CHP) (round 2: 8 to 18 Dec)",
    "status": "todo",
    "due": "2026-12-18",
    "items": 10,
@@ -5917,9 +6141,42 @@
    "detail": {
     "why": "Joseph drives the Grapevine; Garage and Aether keep its record.",
     "steps": [
-     "From Caltrans District 7/6 posts, QuickMap notices and CHP incident pages: every closure or chain control on I-5 over Tejon Pass in the last 30 days, with start and end times."
+     "From Caltrans District 7/6 posts, QuickMap notices and CHP incident pages: every closure or chain control on I-5 over Tejon Pass in the last 30 days, with start and end times.",
+     "Round 2: only what is new since your GAR-GRK-06 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
     ],
     "make": "garage_grok_grapevine_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/garage/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Garage",
+   "pid": "garage",
+   "id": "GAR-GRK-08",
+   "title": "Garage: NHTSA recalls, TSBs and investigations opened since 1 Nov 2026 for the 2025 Sorento Hybrid and the MT-07 (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "A recall is the one thing Garage must never miss.",
+    "steps": [
+     "From nhtsa.gov (search by VIN-free make/model/year): every recall, technical service bulletin and investigation opened since 1 Nov 2026 for both vehicles.",
+     "Per row: campaign or TSB number, date, component, summary, remedy.",
+     "Round 2: only what is new since your GAR-GRK-05 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "garage_grok_nhtsa_{YYYYMMDD-HHMM}.json",
     "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
     "shape": "JSON array, one object per row, exactly the fields below",
     "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
@@ -7614,11 +7871,11 @@
    "pid": "selling",
    "id": "SEL-GRK-04",
    "title": "Agora: What changed in '2026 shipping and seller fees' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -7646,11 +7903,11 @@
    "pid": "selling",
    "id": "SEL-GRK-05",
    "title": "Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 10,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 10 rows; quote check: 1 found on the page, 2 pages closed to a reader, 7 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -7664,6 +7921,70 @@
     "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/selling/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Agora",
+   "pid": "selling",
+   "id": "SEL-GRK-06",
+   "title": "Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027 (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Fee tables change in January; Agora's should change the same day.",
+    "steps": [
+     "From eBay's seller announcements, USPS postal news and PayPal's policy updates: every change announced in the last 30 days, with its effective date.",
+     "Round 2: only what is new since your SEL-GRK-05 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "selling_grok_fee-changes_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/selling/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Agora",
+   "pid": "selling",
+   "id": "SEL-GRK-07",
+   "title": "Agora: What changed in '2026 shipping and seller fees' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'2026 shipping and seller fees' is live in Agora. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your SEL-GRK-04 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "selling_grok_r4-fees-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/selling/docs/agents/QUEUE_grok.md"
    },
@@ -8462,11 +8783,11 @@
    "pid": "records",
    "id": "REC-GRK-04",
    "title": "Records: What changed in 'California DMV renewal rules' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -8494,11 +8815,11 @@
    "pid": "records",
    "id": "REC-GRK-05",
    "title": "Records: DMV, IRS and State Department notices in the last 30 days that change a renewal or filing step Records shows",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 10,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 6 rows; quote check: 6 found on the page, 0 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -8512,6 +8833,70 @@
     "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Records",
+   "pid": "records",
+   "id": "REC-GRK-06",
+   "title": "Records: DMV, IRS and State Department notices in the last 30 days that change a renewal or filing step Records shows (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Records shows renewal and filing steps; agencies change them with a notice.",
+    "steps": [
+     "From each agency's newsroom: notices from the last 30 days that change a step, fee or form Records lists.",
+     "Round 2: only what is new since your REC-GRK-05 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "records_grok_changes_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Records",
+   "pid": "records",
+   "id": "REC-GRK-07",
+   "title": "Records: What changed in 'California DMV renewal rules' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'California DMV renewal rules' is live in Records. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your REC-GRK-04 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "records_grok_r6-dmv-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/docs/agents/QUEUE_grok.md"
    },
@@ -9410,11 +9795,11 @@
    "pid": "icarus",
    "id": "ICA-GRK-04",
    "title": "Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 10.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -9442,6 +9827,69 @@
    "pid": "icarus",
    "id": "ICA-GRK-05",
    "title": "Icarus Stake: the last 10 official releases (BLS, BEA, Fed, Treasury): did each come out on the date Icarus lists?",
+   "status": "done",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 9/10: 11 rows; quote check: 9 found on the page, 0 pages closed to a reader, 2 not matched (live feeds and pages that moved on since, sites that block readers). Marks off: 11 rows where 10 were asked.",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Icarus's release calendar must hold up against what actually happened.",
+    "steps": [
+     "Take the 10 most recent releases on Icarus's calendar. For each, the agency's page showing when it was actually released."
+    ],
+    "make": "icarus_grok_release-check_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/icarus/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Icarus Stake",
+   "pid": "icarus",
+   "id": "ICA-GRK-06",
+   "title": "Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'Series I savings bonds from 1 Nov 2026' is live in Icarus Stake. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your ICA-GRK-04 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "icarus_grok_r9-ibonds-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/icarus/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Icarus Stake",
+   "pid": "icarus",
+   "id": "ICA-GRK-07",
+   "title": "Icarus Stake: the last 10 official releases (BLS, BEA, Fed, Treasury): did each come out on the date Icarus lists? (round 2: the rows you did not read on 7 Dec)",
    "status": "todo",
    "due": "2026-12-18",
    "items": 10,
@@ -9452,7 +9900,8 @@
    "detail": {
     "why": "Icarus's release calendar must hold up against what actually happened.",
     "steps": [
-     "Take the 10 most recent releases on Icarus's calendar. For each, the agency's page showing when it was actually released."
+     "Take the 10 most recent releases on Icarus's calendar. For each, the agency's page showing when it was actually released.",
+     "Round 2: read the rows of the same panel that your ICA-GRK-05 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
     ],
     "make": "icarus_grok_release-check_{YYYYMMDD-HHMM}.json",
     "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
@@ -10265,11 +10714,11 @@
    "pid": "hermes",
    "id": "HER-GRK-04",
    "title": "Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 15,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 8/10: 16 rows; quote check: 6 found on the page, 10 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers). Marks off: 16 rows where 15 were asked; a row cites a home page or a search page instead of the page that says it.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -10295,6 +10744,36 @@
    "pid": "hermes",
    "id": "HER-GRK-05",
    "title": "Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows",
+   "status": "done",
+   "due": "2026-12-18",
+   "items": 15,
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 15 rows; quote check: 13 found on the page, 2 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "A wrong phone number on a fraud page is the worst error Hermes can make.",
+    "steps": [
+     "Take 15 numbers from pillars/hermes/billers.js at random. Open each company's own contact page today: same, changed (with the new number) or gone."
+    ],
+    "make": "hermes_grok_biller-numbers_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hermes/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Hermes Post",
+   "pid": "hermes",
+   "id": "HER-GRK-06",
+   "title": "Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows (round 2: 8 to 18 Dec)",
    "status": "todo",
    "due": "2026-12-18",
    "items": 15,
@@ -10305,9 +10784,41 @@
    "detail": {
     "why": "A wrong phone number on a fraud page is the worst error Hermes can make.",
     "steps": [
-     "Take 15 numbers from pillars/hermes/billers.js at random. Open each company's own contact page today: same, changed (with the new number) or gone."
+     "Take 15 numbers from pillars/hermes/billers.js at random. Open each company's own contact page today: same, changed (with the new number) or gone.",
+     "Round 2: only what is new since your HER-GRK-05 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
     ],
     "make": "hermes_grok_biller-numbers_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hermes/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Hermes Post",
+   "pid": "hermes",
+   "id": "HER-GRK-07",
+   "title": "Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 15,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Hermes's lure list must include this month's scams.",
+    "steps": [
+     "From each agency's alerts page: every scam warning in the last 30 days, with the lure's own words where published.",
+     "Round 2: only what is new since your HER-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "hermes_grok_scams-30d_{YYYYMMDD-HHMM}.json",
     "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
     "shape": "JSON array, one object per row, exactly the fields below",
     "done": "15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
@@ -10930,11 +11441,11 @@
    "pid": "piano",
    "id": "PIA-GRK-03",
    "title": "Bossa Piano Studio: What changed in 'Songs entering the US public domain on 1 Jan 2027' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 8, changed 2, unverified 2. Caught Piano's 2027 line naming 1925 recordings (it is 1926): corrected.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -10962,6 +11473,69 @@
    "pid": "piano",
    "id": "PIA-GRK-04",
    "title": "Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages)",
+   "status": "done",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 12 rows; quote check: 0 found on the page, 0 pages closed to a reader, 12 not matched (live feeds and pages that moved on since, sites that block readers).",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The ladder sends Joseph to books; a book out of print is a dead end.",
+    "steps": [
+     "For each book in pillars/piano/sources.js: the publisher's page today, in print or not, list price, ISBN."
+    ],
+    "make": "piano_grok_songbooks_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/piano/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Bossa Piano Studio",
+   "pid": "piano",
+   "id": "PIA-GRK-05",
+   "title": "Bossa Piano Studio: What changed in 'Songs entering the US public domain on 1 Jan 2027' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'Songs entering the US public domain on 1 Jan 2027' is live in Bossa Piano Studio. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your PIA-GRK-03 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "piano_grok_r9-pd2027-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/piano/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Bossa Piano Studio",
+   "pid": "piano",
+   "id": "PIA-GRK-06",
+   "title": "Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages) (round 2: 8 to 18 Dec)",
    "status": "todo",
    "due": "2026-12-18",
    "items": 12,
@@ -10972,7 +11546,8 @@
    "detail": {
     "why": "The ladder sends Joseph to books; a book out of print is a dead end.",
     "steps": [
-     "For each book in pillars/piano/sources.js: the publisher's page today, in print or not, list price, ISBN."
+     "For each book in pillars/piano/sources.js: the publisher's page today, in print or not, list price, ISBN.",
+     "Round 2: only what is new since your PIA-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
     ],
     "make": "piano_grok_songbooks_{YYYYMMDD-HHMM}.json",
     "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
@@ -11809,11 +12384,11 @@
    "pid": "bastion",
    "id": "BAS-GRK-05",
    "title": "Bastion: What changed in 'Evacuation zones for the towns around you' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 3, changed 1.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -11841,11 +12416,11 @@
    "pid": "bastion",
    "id": "BAS-GRK-06",
    "title": "Bastion: official posts in the last 30 days about the mountain communities (Kern Fire, Kern OES, NWS, Caltrans, SCE)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 15,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 12 rows; quote check: 8 found on the page, 3 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -11859,6 +12434,70 @@
     "done": "15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/bastion/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Bastion",
+   "pid": "bastion",
+   "id": "BAS-GRK-07",
+   "title": "Bastion: official posts in the last 30 days about the mountain communities (Kern Fire, Kern OES, NWS, Caltrans, SCE) (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 15,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Bastion should know what the agencies said this month.",
+    "steps": [
+     "From each agency's site and official X account: every post in the last 30 days naming Frazier Park, Lebec, Pine Mountain Club, Lake of the Woods or the Grapevine.",
+     "Round 2: only what is new since your BAS-GRK-06 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "bastion_grok_official-posts_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/bastion/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Bastion",
+   "pid": "bastion",
+   "id": "BAS-GRK-08",
+   "title": "Bastion: What changed in 'Evacuation zones for the towns around you' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'Evacuation zones for the towns around you' is live in Bastion. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your BAS-GRK-05 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "bastion_grok_r7-zones-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/bastion/docs/agents/QUEUE_grok.md"
    },
@@ -12866,11 +13505,11 @@
    "pid": "athenaeum",
    "id": "ATH-GRK-03",
    "title": "Athenaeum: check 20 chronicle entries' dates against their sources today",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 20,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 9/10: 20 rows; quote check: 5 found on the page, 14 pages closed to a reader, 1 not matched (live feeds and pages that moved on since, sites that block readers). Marks off: a row cites a home page or a search page instead of the page that says it.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -12896,11 +13535,11 @@
    "pid": "athenaeum",
    "id": "ATH-GRK-04",
    "title": "Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 4 rows; quote check: 3 found on the page, 0 pages closed to a reader, 1 not matched (live feeds and pages that moved on since, sites that block readers). Four rows with where it looked: the chronicle has nothing in 1777/1827/1877/1927/1977.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -12912,6 +13551,68 @@
     "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
     "shape": "JSON array, one object per row, exactly the fields below",
     "done": "12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Athenaeum",
+   "pid": "athenaeum",
+   "id": "ATH-GRK-05",
+   "title": "Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Athenaeum could mark the year's anniversaries.",
+    "steps": [
+     "From the chronicle's entries dated 1777, 1827, 1877, 1902, 1927, 1952 and 1977: any official 2027 commemoration (agency, museum, government page).",
+     "Round 2: only what is new since your ATH-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "athenaeum_grok_anniversaries-2027_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Athenaeum",
+   "pid": "athenaeum",
+   "id": "ATH-GRK-06",
+   "title": "Athenaeum: check 20 chronicle entries' dates against their sources today (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 20,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Every entry carries a date and a source; a wrong date breaks the timeline.",
+    "steps": [
+     "Take 20 entries at random from pillars/athenaeum/data/world-history.json. Open each entry's source: does the date and the quote hold?",
+     "Round 2: only what is new since your ATH-GRK-03 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "athenaeum_grok_verify-20_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "20 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
     ],
@@ -14182,11 +14883,11 @@
    "pid": "odyssey",
    "id": "ODY-GRK-03",
    "title": "Odyssey: What changed in 'Entering Europe and the UK on a US passport from 2027' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 11, changed 1. Caught ETIAS: not running and no start date; Odyssey's row corrected.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -14214,11 +14915,11 @@
    "pid": "odyssey",
    "id": "ODY-GRK-04",
    "title": "Odyssey: travel advisories and entry changes in the last 30 days for the Philippines, Mexico, the EU and the UK",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 8,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 8 rows; quote check: 6 found on the page, 2 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -14232,6 +14933,70 @@
     "done": "8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Odyssey",
+   "pid": "odyssey",
+   "id": "ODY-GRK-05",
+   "title": "Odyssey: travel advisories and entry changes in the last 30 days for the Philippines, Mexico, the EU and the UK (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 8,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Entry rules change with a notice; Odyssey's panels must follow.",
+    "steps": [
+     "From travel.state.gov advisories and each government's immigration page: changes in the last 30 days.",
+     "Round 2: only what is new since your ODY-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "odyssey_grok_advisories_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Odyssey",
+   "pid": "odyssey",
+   "id": "ODY-GRK-06",
+   "title": "Odyssey: What changed in 'Entering Europe and the UK on a US passport from 2027' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'Entering Europe and the UK on a US passport from 2027' is live in Odyssey. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your ODY-GRK-03 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "odyssey_grok_r9-europe-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/docs/agents/QUEUE_grok.md"
    },
@@ -15095,11 +15860,11 @@
    "pid": "privacy",
    "id": "PRI-GRK-05",
    "title": "Privacy: What changed in 'Sign-in security for the 25 accounts' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 11, gone 1. Facebook's 2FA help page is gone (row 5).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -15127,11 +15892,11 @@
    "pid": "privacy",
    "id": "PRI-GRK-06",
    "title": "Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 10,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 10 rows; quote check: 10 found on the page, 0 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -15145,6 +15910,70 @@
     "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/privacy/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Privacy",
+   "pid": "privacy",
+   "id": "PRI-GRK-07",
+   "title": "Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Privacy's broker list grows; the registry and enforcement news show where.",
+    "steps": [
+     "From cppa.ca.gov announcements and the Data Broker Registry: actions, DROP status and brokers registered in the last 30 days.",
+     "Round 2: only what is new since your PRI-GRK-06 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "privacy_grok_cppa-news_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/privacy/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Privacy",
+   "pid": "privacy",
+   "id": "PRI-GRK-08",
+   "title": "Privacy: What changed in 'Sign-in security for the 25 accounts' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'Sign-in security for the 25 accounts' is live in Privacy. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your PRI-GRK-05 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "privacy_grok_r4-signin-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/privacy/docs/agents/QUEUE_grok.md"
    },
@@ -16209,11 +17038,11 @@
    "pid": "argus",
    "id": "ARG-GRK-04",
    "title": "Argus Album: What changed in 'Which phone browsers can open a HEIC photo' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 8, changed 3. The three changes are caniuse version numbers only (still unsupported).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -16241,11 +17070,11 @@
    "pid": "argus",
    "id": "ARG-GRK-05",
    "title": "Argus Album: do Argus's album pictures open, at the right size, on a phone today: 25 checked",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 25,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 25 rows; quote check: 25 found on the page, 0 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -16259,6 +17088,70 @@
     "done": "25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/argus/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Argus Album",
+   "pid": "argus",
+   "id": "ARG-GRK-06",
+   "title": "Argus Album: do Argus's album pictures open, at the right size, on a phone today: 25 checked (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 25,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Broken or oversized album pictures waste Joseph's data on the mountain.",
+    "steps": [
+     "Open 25 pictures from Argus's album on a phone. Per picture: opens, size shown, any blur or error.",
+     "Round 2: read the rows of the same panel that your ARG-GRK-05 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "argus_grok_pixel-check_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/argus/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Argus Album",
+   "pid": "argus",
+   "id": "ARG-GRK-07",
+   "title": "Argus Album: What changed in 'Which phone browsers can open a HEIC photo' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'Which phone browsers can open a HEIC photo' is live in Argus Album. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your ARG-GRK-04 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "argus_grok_r6-heif-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/argus/docs/agents/QUEUE_grok.md"
    },
@@ -16708,11 +17601,11 @@
    "pid": "games",
    "id": "GAM-GRK-03",
    "title": "Ludus Arcade: What changed in 'GTA VI updates since launch' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 1.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -16740,11 +17633,11 @@
    "pid": "games",
    "id": "GAM-GRK-04",
    "title": "Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 15,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 15 rows; quote check: 13 found on the page, 0 pages closed to a reader, 2 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -16758,6 +17651,70 @@
     "done": "15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/games/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Ludus Arcade",
+   "pid": "games",
+   "id": "GAM-GRK-05",
+   "title": "Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 15,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Ludus shows each game's state; patches change it.",
+    "steps": [
+     "From each game's official news page: patches in the last 30 days, version, date and the headline changes.",
+     "Round 2: only what is new since your GAM-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "games_grok_patches-30d_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/games/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Ludus Arcade",
+   "pid": "games",
+   "id": "GAM-GRK-06",
+   "title": "Ludus Arcade: What changed in 'GTA VI updates since launch' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'GTA VI updates since launch' is live in Ludus Arcade. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your GAM-GRK-03 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "games_grok_r7-gta6-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/games/docs/agents/QUEUE_grok.md"
    },
@@ -17282,11 +18239,11 @@
    "pid": "forge",
    "id": "FOR-GRK-03",
    "title": "Forge: check 25 Forge rows against their queue files (state, due, owner)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 25,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 25 rows; quote check: 25 found on the page, 0 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -17312,11 +18269,11 @@
    "pid": "forge",
    "id": "FOR-GRK-04",
    "title": "Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 8,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 9/10: 10 rows; quote check: 8 found on the page, 0 pages closed to a reader, 2 not matched (live feeds and pages that moved on since, sites that block readers). Marks off: 10 rows where 8 were asked.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -17328,6 +18285,68 @@
     "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
     "shape": "JSON array, one object per row, exactly the fields below",
     "done": "8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/forge/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Forge",
+   "pid": "forge",
+   "id": "FOR-GRK-05",
+   "title": "Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 8,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph pays for several AIs; the Forge should know what each plan allows.",
+    "steps": [
+     "From each company's pricing page: the plan Joseph is on (ask nothing; list each paid tier), message or usage limits, and the price.",
+     "Round 2: only what is new since your FOR-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "forge_grok_ai-plans_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/forge/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Forge",
+   "pid": "forge",
+   "id": "FOR-GRK-06",
+   "title": "Forge: check 25 Forge rows against their queue files (state, due, owner) (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 25,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The Forge is only as good as what it reads.",
+    "steps": [
+     "Open the Forge and pick 25 tasks across pillars. For each, open the pillar's queues.json on GitHub: do state, due and AI match?",
+     "Round 2: only what is new since your FOR-GRK-03 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "forge_grok_forge-audit_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
     ],
@@ -17812,11 +18831,11 @@
    "pid": "foundry",
    "id": "FDY-GRK-04",
    "title": "Foundry: What changed in 'What it takes to sell each invention' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 11.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -17844,11 +18863,11 @@
    "pid": "foundry",
    "id": "FDY-GRK-05",
    "title": "Foundry: patents and products from the last 12 months that overlap each of the 11 inventions",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 11,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 8/10: 12 rows; quote check: 1 found on the page, 6 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers). Marks off: 12 rows where 11 were asked; a row cites a home page or a search page instead of the page that says it.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -17862,6 +18881,70 @@
     "done": "11 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/foundry/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Foundry",
+   "pid": "foundry",
+   "id": "FDY-GRK-06",
+   "title": "Foundry: patents and products from the last 12 months that overlap each of the 11 inventions (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 11,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Overlap appears every month; Foundry should see it.",
+    "steps": [
+     "From Google Patents and makers' pages: anything published in the last 12 months overlapping an invention, with its number or page.",
+     "Round 2: only what is new since your FDY-GRK-05 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "foundry_grok_new-patents_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "11 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/foundry/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Foundry",
+   "pid": "foundry",
+   "id": "FDY-GRK-07",
+   "title": "Foundry: What changed in 'What it takes to sell each invention' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'What it takes to sell each invention' is live in Foundry. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your FDY-GRK-04 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "foundry_grok_r7-cert-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/foundry/docs/agents/QUEUE_grok.md"
    },
@@ -18413,11 +19496,11 @@
    "pid": "observatory",
    "id": "OBS-GRK-04",
    "title": "Observatory: What changed in 'The official feeds for every subject' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 11, changed 1.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -18445,11 +19528,11 @@
    "pid": "observatory",
    "id": "OBS-GRK-05",
    "title": "Observatory: the 22 feeds still answer today: status, last item date and any move",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 22,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 22 rows; quote check: 14 found on the page, 1 pages closed to a reader, 7 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -18463,6 +19546,70 @@
     "done": "22 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Observatory",
+   "pid": "observatory",
+   "id": "OBS-GRK-06",
+   "title": "Observatory: the 22 feeds still answer today: status, last item date and any move (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 22,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "A dead feed makes a subject look quiet.",
+    "steps": [
+     "Open each feed in pillars/observatory (the r4-feeds panel): HTTP status, the newest item's date, and any redirect to a new address.",
+     "Round 2: only what is new since your OBS-GRK-05 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "observatory_grok_feeds-alive_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "22 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Observatory",
+   "pid": "observatory",
+   "id": "OBS-GRK-07",
+   "title": "Observatory: What changed in 'The official feeds for every subject' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'The official feeds for every subject' is live in Observatory. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your OBS-GRK-04 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "observatory_grok_r4-feeds-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/docs/agents/QUEUE_grok.md"
    },
@@ -20757,11 +21904,11 @@
    "pid": "kin",
    "id": "KIN-GRK-03",
    "title": "Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 8,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 9/10: 9 rows; quote check: 8 found on the page, 1 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers). Marks off: 9 rows where 8 were asked.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -20807,6 +21954,37 @@
     "done": "10 rows read against their pages.",
     "checks": [
      "Claude re-reads three of your 'differ' rows against the page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Kin",
+   "pid": "kin",
+   "id": "KIN-GRK-05",
+   "title": "Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 8,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph is about to send six requests; each must match today's rules.",
+    "steps": [
+     "For Barnardo's Making Connections, the Mt. Elliott Cemetery Association, MDHHS Vital Records, the Malta Public Registry, the USCIS Genealogy Program, the VA FOIA office, NARA Chicago and the Archives of Michigan: the form, fee and address today, against pillars/kin/docs/REQUESTS.md.",
+     "Round 2: only what is new since your KIN-GRK-03 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "kin_grok_archives_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_grok.md"
    },
@@ -21946,11 +23124,11 @@
    "pid": "aether",
    "id": "AET-GRK-04",
    "title": "Aether: the 12 sensors Aether reads: live or offline today, and their last reading time",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 12 rows; quote check: 1 found on the page, 0 pages closed to a reader, 11 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -21976,11 +23154,11 @@
    "pid": "aether",
    "id": "AET-GRK-05",
    "title": "Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 10,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 10 rows; quote check: 9 found on the page, 0 pages closed to a reader, 1 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -21992,6 +23170,68 @@
     "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
     "shape": "JSON array, one object per row, exactly the fields below",
     "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Aether",
+   "pid": "aether",
+   "id": "AET-GRK-06",
+   "title": "Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Aether keeps the record winter by winter.",
+    "steps": [
+     "From Caltrans, CHP and SCE's PSPS pages: closures and shut-offs in the last 30 days for the RIDGE and TEJON circuits and Tejon Pass.",
+     "Round 2: only what is new since your AET-GRK-05 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "aether_grok_closures-30d_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Aether",
+   "pid": "aether",
+   "id": "AET-GRK-07",
+   "title": "Aether: the 12 sensors Aether reads: live or offline today, and their last reading time (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "A dead sensor shows yesterday's air as today's.",
+    "steps": [
+     "Open each sensor's own page (the list in pillars/aether/stations-data.js): online or not, last reading time.",
+     "Round 2: only what is new since your AET-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "aether_grok_sensors_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
     ],
@@ -22734,11 +23974,11 @@
    "pid": "polis",
    "id": "POL-GRK-04",
    "title": "Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 10,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 10 rows; quote check: 10 found on the page, 0 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -22764,6 +24004,67 @@
    "pid": "polis",
    "id": "POL-GRK-05",
    "title": "Polis: re-check 12 of the Kern rules Polis shows against the county code today",
+   "status": "done",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 12 rows; quote check: 5 found on the page, 7 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "An ordinance can be amended without notice to Polis.",
+    "steps": [
+     "Take 12 rules from pillars/polis/kern-rules.js at random; open each in the county code today: same or changed (with the new words)."
+    ],
+    "make": "polis_grok_rules-check_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/polis/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Polis",
+   "pid": "polis",
+   "id": "POL-GRK-06",
+   "title": "Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Polis should see a mountain item the week it is posted.",
+    "steps": [
+     "From Kern County's agenda pages: every item in the last 30 days naming Frazier Park, Lebec, Pine Mountain Club, Lake of the Woods or the Tejon area.",
+     "Round 2: only what is new since your POL-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "polis_grok_agendas-30d_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/polis/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Polis",
+   "pid": "polis",
+   "id": "POL-GRK-07",
+   "title": "Polis: re-check 12 of the Kern rules Polis shows against the county code today (round 2: the rows you did not read on 7 Dec)",
    "status": "todo",
    "due": "2026-12-18",
    "items": 12,
@@ -22774,7 +24075,8 @@
    "detail": {
     "why": "An ordinance can be amended without notice to Polis.",
     "steps": [
-     "Take 12 rules from pillars/polis/kern-rules.js at random; open each in the county code today: same or changed (with the new words)."
+     "Take 12 rules from pillars/polis/kern-rules.js at random; open each in the county code today: same or changed (with the new words).",
+     "Round 2: read the rows of the same panel that your POL-GRK-05 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
     ],
     "make": "polis_grok_rules-check_{YYYYMMDD-HHMM}.json",
     "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
@@ -23303,11 +24605,11 @@
    "pid": "mythos",
    "id": "MYT-GRK-03",
    "title": "Mythos: What changed in 'Registering your work' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -23335,11 +24637,11 @@
    "pid": "mythos",
    "id": "MYT-GRK-04",
    "title": "Mythos: books and films from 1931 entering the US public domain on 1 Jan 2027 that fit the canon",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 12 rows; quote check: 12 found on the page, 0 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -23353,6 +24655,70 @@
     "done": "12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Mythos",
+   "pid": "mythos",
+   "id": "MYT-GRK-05",
+   "title": "Mythos: books and films from 1931 entering the US public domain on 1 Jan 2027 that fit the canon (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Each January frees new source material.",
+    "steps": [
+     "From Duke's Center for the Study of the Public Domain and the Copyright Office: 1931 works that relate to myth, horror, adventure or folklore.",
+     "Round 2: only what is new since your MYT-GRK-04 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "mythos_grok_pd-2027_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Mythos",
+   "pid": "mythos",
+   "id": "MYT-GRK-06",
+   "title": "Mythos: What changed in 'Registering your work' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'Registering your work' is live in Mythos. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your MYT-GRK-03 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "mythos_grok_r7-copyright-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/docs/agents/QUEUE_grok.md"
    },
@@ -24022,11 +25388,11 @@
    "pid": "continuity",
    "id": "CON-GRK-05",
    "title": "Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -24054,11 +25420,11 @@
    "pid": "continuity",
    "id": "CON-GRK-06",
    "title": "Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 10,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 10 rows; quote check: 6 found on the page, 0 pages closed to a reader, 4 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -24072,6 +25438,70 @@
     "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/continuity/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Continuity",
+   "pid": "continuity",
+   "id": "CON-GRK-07",
+   "title": "Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Continuity quotes these policies; they change quietly.",
+    "steps": [
+     "Open each company's legacy or inactive-account help page today; compare with Continuity's quote (pillars/continuity/legacy-policies.js): same or changed.",
+     "Round 2: only what is new since your CON-GRK-06 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "continuity_grok_legacy-changes_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/continuity/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Continuity",
+   "pid": "continuity",
+   "id": "CON-GRK-08",
+   "title": "Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'Kern County probate forms for a small estate' is live in Continuity. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your CON-GRK-05 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "continuity_grok_r6-probate-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/continuity/docs/agents/QUEUE_grok.md"
    },
@@ -24527,11 +25957,11 @@
    "pid": "atlas",
    "id": "ATL-GRK-01",
    "title": "Atlas: What changed in 'California pay rules (Labor Code)' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -24559,11 +25989,11 @@
    "pid": "atlas",
    "id": "ATL-GRK-02",
    "title": "Atlas: EDD and IRS announcements in the last 30 days that change 2027 payroll numbers",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 8,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 8 rows; quote check: 8 found on the page, 0 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -24577,6 +26007,70 @@
     "done": "8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/atlas/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Atlas",
+   "pid": "atlas",
+   "id": "ATL-GRK-03",
+   "title": "Atlas: EDD and IRS announcements in the last 30 days that change 2027 payroll numbers (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 8,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Atlas's 2027 numbers came from November releases; late changes happen.",
+    "steps": [
+     "From EDD's and the IRS's newsrooms: announcements in the last 30 days changing a payroll number Atlas shows.",
+     "Round 2: only what is new since your ATL-GRK-02 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "atlas_grok_payroll-news_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/atlas/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Atlas",
+   "pid": "atlas",
+   "id": "ATL-GRK-04",
+   "title": "Atlas: What changed in 'California pay rules (Labor Code)' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'California pay rules (Labor Code)' is live in Atlas. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your ATL-GRK-01 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "atlas_grok_r9-payrules-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/atlas/docs/agents/QUEUE_grok.md"
    },
@@ -25030,11 +26524,11 @@
    "pid": "aegis",
    "id": "AEG-GRK-01",
    "title": "Aegis: What changed in 'The California FAIR Plan' against today's pages",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -25062,11 +26556,11 @@
    "pid": "aegis",
    "id": "AEG-GRK-02",
    "title": "Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 10,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 10/10: 10 rows; quote check: 7 found on the page, 3 pages closed to a reader, 0 not matched (live feeds and pages that moved on since, sites that block readers).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -25080,6 +26574,70 @@
     "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
     "checks": [
      "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aegis/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Aegis",
+   "pid": "aegis",
+   "id": "AEG-GRK-03",
+   "title": "Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Homeowners insurance on the mountain changes month by month.",
+    "steps": [
+     "From insurance.ca.gov's press releases: every item in the last 30 days on homeowners rates, the FAIR Plan or the strategy.",
+     "Round 2: only what is new since your AEG-GRK-02 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "aegis_grok_cdi-news_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aegis/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Aegis",
+   "pid": "aegis",
+   "id": "AEG-GRK-04",
+   "title": "Aegis: What changed in 'The California FAIR Plan' against today's pages (round 2: the rows you did not read on 7 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "'The California FAIR Plan' is live in Aegis. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+    "steps": [
+     "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+     "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+     "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+     "Round 2: read the rows of the same panel that your AEG-GRK-01 file did not read on 7 Dec; if you read them all, re-read the rows you marked changed or unverified and say what the page says on the day you check."
+    ],
+    "make": "aegis_grok_r9-fair-check_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes",
+    "done": "12 rows read against their pages today.",
+    "checks": [
+     "Claude re-opens three of your rows, every 'changed' first."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aegis/docs/agents/QUEUE_grok.md"
    },
@@ -25353,11 +26911,11 @@
    "pid": "quartermaster",
    "id": "QMR-GRK-01",
    "title": "Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 8,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 9/10: 8 rows; quote check: 4 found on the page, 0 pages closed to a reader, 4 not matched (live feeds and pages that moved on since, sites that block readers). Marks off: a row cites a home page or a search page instead of the page that says it.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -25383,6 +26941,67 @@
    "pid": "quartermaster",
    "id": "QMR-GRK-02",
    "title": "Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi",
+   "status": "done",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "2026-12-10",
+   "review": "Scored (Claude, 10 Dec 2026), 9/10: 10 rows; quote check: 3 found on the page, 5 pages closed to a reader, 2 not matched (live feeds and pages that moved on since, sites that block readers). Marks off: a row cites a home page or a search page instead of the page that says it.",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Fuel is the biggest part of a valley run.",
+    "steps": [
+     "From AAA or GasBuddy's station pages: the lowest and typical regular price today in each town, with the station."
+    ],
+    "make": "quartermaster_grok_gas-prices_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Quartermaster · Supply & Valley Runs/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/quartermaster/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Quartermaster",
+   "pid": "quartermaster",
+   "id": "QMR-GRK-03",
+   "title": "Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums (round 2: 8 to 18 Dec)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 8,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Delivery against a valley run is Quartermaster's whole question.",
+    "steps": [
+     "Check Amazon Fresh, Walmart+, Instacart (Costco, Smart & Final, Vons), Target and Costco's own delivery for ZIP 93225: delivers or not, fee, minimum, days.",
+     "Round 2: only what is new since your QMR-GRK-01 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
+    ],
+    "make": "quartermaster_grok_delivery-93225_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Quartermaster · Supply & Valley Runs/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row, exactly the fields below",
+    "done": "8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+    "checks": [
+     "Claude opens three rows' pages and finds each quote."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/quartermaster/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Quartermaster",
+   "pid": "quartermaster",
+   "id": "QMR-GRK-04",
+   "title": "Quartermaster: today's regular gas price in Frazier Park, Lebec, Bakersfield, Valencia and Tehachapi (round 2: 8 to 18 Dec)",
    "status": "todo",
    "due": "2026-12-18",
    "items": 10,
@@ -25393,7 +27012,8 @@
    "detail": {
     "why": "Fuel is the biggest part of a valley run.",
     "steps": [
-     "From AAA or GasBuddy's station pages: the lowest and typical regular price today in each town, with the station."
+     "From AAA or GasBuddy's station pages: the lowest and typical regular price today in each town, with the station.",
+     "Round 2: only what is new since your QMR-GRK-02 file of 7 Dec (8 to 18 Dec 2026); 'none found' with where you looked is a full answer."
     ],
     "make": "quartermaster_grok_gas-prices_{YYYYMMDD-HHMM}.json",
     "folder": "Prometheus Hub/Pillars/Quartermaster · Supply & Valley Runs/incoming (AI drop files)/",
@@ -33105,6 +34725,465 @@
    "date": "2026-12-10",
    "what": "athenaeum_gemini_history-spanish-philippines_20261207-0744.json",
    "task": "ATH-GEM-20",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 291,
+   "date": "2026-12-10",
+   "what": "aegis_grok_cdi-news_20261207-1843.json",
+   "task": "AEG-GRK-02",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 292,
+   "date": "2026-12-10",
+   "what": "aegis_grok_r9-fair-check_20261207-1753.md",
+   "task": "AEG-GRK-01",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 293,
+   "date": "2026-12-10",
+   "what": "aether_grok_closures-30d_20261207-1833.json",
+   "task": "AET-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 294,
+   "date": "2026-12-10",
+   "what": "aether_grok_sensors_20261207-1831.json",
+   "task": "AET-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 295,
+   "date": "2026-12-10",
+   "what": "argus_grok_pixel-check_20261207-1820.json",
+   "task": "ARG-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 296,
+   "date": "2026-12-10",
+   "what": "argus_grok_r6-heif-check_20261207-1753.md",
+   "task": "ARG-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 297,
+   "date": "2026-12-10",
+   "what": "athenaeum_grok_anniversaries-2027_20261207-1807.json",
+   "task": "ATH-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 298,
+   "date": "2026-12-10",
+   "what": "athenaeum_grok_verify-20_20261207-2252.json",
+   "task": "ATH-GRK-03",
+   "where": "Prometheus Hub",
+   "score": 9.0
+  },
+  {
+   "ai": "Grok",
+   "n": 299,
+   "date": "2026-12-10",
+   "what": "atlas_grok_payroll-news_20261207-1842.json",
+   "task": "ATL-GRK-02",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 300,
+   "date": "2026-12-10",
+   "what": "atlas_grok_r9-payrules-check_20261207-1753.md",
+   "task": "ATL-GRK-01",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 301,
+   "date": "2026-12-10",
+   "what": "bastion_grok_official-posts_20261207-2253.json",
+   "task": "BAS-GRK-06",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 302,
+   "date": "2026-12-10",
+   "what": "bastion_grok_r7-zones-check_20261207-1753.md",
+   "task": "BAS-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 303,
+   "date": "2026-12-10",
+   "what": "continuity_grok_legacy-changes_20261207-2259.json",
+   "task": "CON-GRK-06",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 304,
+   "date": "2026-12-10",
+   "what": "continuity_grok_r6-probate-check_20261207-1753.md",
+   "task": "CON-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 305,
+   "date": "2026-12-10",
+   "what": "forge_grok_ai-plans_20261207-2252.json",
+   "task": "FOR-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 9.0
+  },
+  {
+   "ai": "Grok",
+   "n": 306,
+   "date": "2026-12-10",
+   "what": "forge_grok_forge-audit_20261207-1823.json",
+   "task": "FOR-GRK-03",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 307,
+   "date": "2026-12-10",
+   "what": "foundry_grok_new-patents_20261207-2259.json",
+   "task": "FDY-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 8.0
+  },
+  {
+   "ai": "Grok",
+   "n": 308,
+   "date": "2026-12-10",
+   "what": "foundry_grok_r7-cert-check_20261207-2253.md",
+   "task": "FDY-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 309,
+   "date": "2026-12-10",
+   "what": "games_grok_patches-30d_20261207-1821.json",
+   "task": "GAM-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 310,
+   "date": "2026-12-10",
+   "what": "games_grok_r7-gta6-check_20261207-1753.md",
+   "task": "GAM-GRK-03",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 311,
+   "date": "2026-12-10",
+   "what": "garage_grok_grapevine_20261207-1759.json",
+   "task": "GAR-GRK-06",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 312,
+   "date": "2026-12-10",
+   "what": "garage_grok_nhtsa_20261207-1756.json",
+   "task": "GAR-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 313,
+   "date": "2026-12-10",
+   "what": "hearth_grok_r7-fee-check_20261207-1753.md",
+   "task": "HEA-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 314,
+   "date": "2026-12-10",
+   "what": "hearth_grok_recalls_20261207-1755.json",
+   "task": "HEA-GRK-06",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 315,
+   "date": "2026-12-10",
+   "what": "hermes_grok_biller-numbers_20261207-2252.json",
+   "task": "HER-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 316,
+   "date": "2026-12-10",
+   "what": "hermes_grok_scams-30d_20261207-2252.json",
+   "task": "HER-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 8.0
+  },
+  {
+   "ai": "Grok",
+   "n": 317,
+   "date": "2026-12-10",
+   "what": "hub_grok_links_20261206-2328.json",
+   "task": "HUB-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 9.0
+  },
+  {
+   "ai": "Grok",
+   "n": 318,
+   "date": "2026-12-10",
+   "what": "hub_grok_weather-chip_20261206-2358.json",
+   "task": "HUB-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 319,
+   "date": "2026-12-10",
+   "what": "icarus_grok_r9-ibonds-check_20261207-1753.md",
+   "task": "ICA-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 320,
+   "date": "2026-12-10",
+   "what": "icarus_grok_release-check_20261207-1802.json",
+   "task": "ICA-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 9.0
+  },
+  {
+   "ai": "Grok",
+   "n": 321,
+   "date": "2026-12-10",
+   "what": "kairos_grok_dst-2027_20261207-0006.json",
+   "task": "KAI-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 322,
+   "date": "2026-12-10",
+   "what": "kairos_grok_moved-dates_20261207-0005.json",
+   "task": "KAI-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 9.0
+  },
+  {
+   "ai": "Grok",
+   "n": 323,
+   "date": "2026-12-10",
+   "what": "kin_grok_archives_20261207-2259.json",
+   "task": "KIN-GRK-03",
+   "where": "Prometheus Hub",
+   "score": 9.0
+  },
+  {
+   "ai": "Grok",
+   "n": 324,
+   "date": "2026-12-10",
+   "what": "mythos_grok_pd-2027_20261207-1839.json",
+   "task": "MYT-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 325,
+   "date": "2026-12-10",
+   "what": "mythos_grok_r7-copyright-check_20261207-1753.md",
+   "task": "MYT-GRK-03",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 326,
+   "date": "2026-12-10",
+   "what": "observatory_grok_feeds-alive_20261207-1805.json",
+   "task": "OBS-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 327,
+   "date": "2026-12-10",
+   "what": "observatory_grok_r4-feeds-check_20261207-1753.md",
+   "task": "OBS-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 328,
+   "date": "2026-12-10",
+   "what": "odyssey_grok_advisories_20261207-2259.json",
+   "task": "ODY-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 329,
+   "date": "2026-12-10",
+   "what": "odyssey_grok_r9-europe-check_20261207-1753.md",
+   "task": "ODY-GRK-03",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 330,
+   "date": "2026-12-10",
+   "what": "piano_grok_r9-pd2027-check_20261207-2253.md",
+   "task": "PIA-GRK-03",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 331,
+   "date": "2026-12-10",
+   "what": "piano_grok_songbooks_20261207-1814.json",
+   "task": "PIA-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 332,
+   "date": "2026-12-10",
+   "what": "polis_grok_agendas-30d_20261207-2252.json",
+   "task": "POL-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 333,
+   "date": "2026-12-10",
+   "what": "polis_grok_rules-check_20261207-2253.json",
+   "task": "POL-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 334,
+   "date": "2026-12-10",
+   "what": "privacy_grok_cppa-news_20261207-1819.json",
+   "task": "PRI-GRK-06",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 335,
+   "date": "2026-12-10",
+   "what": "privacy_grok_r4-signin-check_20261207-1753.md",
+   "task": "PRI-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 336,
+   "date": "2026-12-10",
+   "what": "quartermaster_grok_delivery-93225_20261207-2253.json",
+   "task": "QMR-GRK-01",
+   "where": "Prometheus Hub",
+   "score": 9.0
+  },
+  {
+   "ai": "Grok",
+   "n": 337,
+   "date": "2026-12-10",
+   "what": "quartermaster_grok_gas-prices_20261207-2253.json",
+   "task": "QMR-GRK-02",
+   "where": "Prometheus Hub",
+   "score": 9.0
+  },
+  {
+   "ai": "Grok",
+   "n": 338,
+   "date": "2026-12-10",
+   "what": "records_grok_changes_20261207-1810.json",
+   "task": "REC-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 339,
+   "date": "2026-12-10",
+   "what": "records_grok_r6-dmv-check_20261207-1753.md",
+   "task": "REC-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 340,
+   "date": "2026-12-10",
+   "what": "selling_grok_fee-changes_20261207-1809.json",
+   "task": "SEL-GRK-05",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Grok",
+   "n": 341,
+   "date": "2026-12-10",
+   "what": "selling_grok_r4-fees-check_20261207-1753.md",
+   "task": "SEL-GRK-04",
    "where": "Prometheus Hub",
    "score": 10.0
   },
