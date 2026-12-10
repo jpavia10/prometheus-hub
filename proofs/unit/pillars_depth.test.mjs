@@ -661,7 +661,9 @@ test("garage: preserves DOM IDs & calc math, estimates trips (EPA + logged MPG),
   assert.equal(tireSyncBtn.textContent, "Sync to Kairos");
   tireSyncBtn.click();
 
-  const dl = env.PB.deadlines.list().find((d) => d.source === "garage" && d.ref === "svc-tire");
+  // the deadline names its record (docs/architecture/RECORDS.md), so Kairos and the hub can open the exact schedule item
+  const dl = env.PB.deadlines.list().find((d) => d.source === "garage" && d.ref === "garage/schedule/svc-tire");
+  assert.equal(env.PB.deadlines.list().filter((d) => d.source === "garage" && !String(d.ref).startsWith("garage/")).length, 0, "no deadline keeps a bare id");
   assert.ok(dl, "deadline published to PB.deadlines");
   assert.equal(dl.date, "2027-09-01");
   assert.equal(dl.kind, "service");

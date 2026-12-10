@@ -1044,6 +1044,99 @@ with sync_playwright() as p:
           f"unreadable archive asked: {'could not be read' in sheet}, cancel saved nothing: {not got_dl}; empty device: {empty.get('photoStatus')}")
     cb.close(); cb2.close(); cb3.close()
 
+    # WORKFLOW-C (2026-12-10; evolution commission Phase 2, docs/architecture/RECORDS.md): vehicle maintenance end to end. Garage's
+    # oil change falls due with what the owner's manual says it takes; the hub and Kairos open that exact item; renaming the interval
+    # keeps its history; Quartermaster queues the documented supplies linked to it; logging the service moves the obligation on and
+    # reopens it; the receipt is filed in Records from the logged service and the two link each other.
+    wr = {}
+    cw7 = b.new_context(viewport={"width": 390, "height": 844}); pw7 = cw7.new_page(); errs7 = []
+    pw7.on("pageerror", lambda e: errs7.append(str(e)[:120]))
+    pw7.goto(URL + "pillars/garage/", wait_until="load"); pw7.wait_for_timeout(800)
+    # an oil change logged before 10 Dec (name only), six months ago, 4,000 mi back: due soon
+    oil = pw7.evaluate("""() => { const s = JSON.parse(localStorage.getItem('prometheus.garage.services')); const o = s.find((x) => /^Engine oil/.test(x.name));
+        localStorage.setItem('prometheus.garage.odometer', '41000');
+        const d = new Date(); d.setDate(d.getDate() - 170); localStorage.setItem('prometheus.garage.history', JSON.stringify([{ id: 'old1', service: o.name, date: d.toISOString().slice(0, 10), odometer: 37000, cost: 0 }]));
+        localStorage.removeItem('prometheus.bus.deadlines'); return o; }""")
+    pw7.reload(wait_until="load"); pw7.wait_for_timeout(900)
+    ref = "garage/schedule/" + oil["id"]
+    st = pw7.evaluate("""(ref) => { const d = JSON.parse(localStorage.getItem('prometheus.bus.deadlines') || '[]'); const h = JSON.parse(localStorage.getItem('prometheus.garage.history'));
+        const row = [...document.querySelectorAll('[data-rec]')].find((n) => n.dataset.rec === ref);
+        return { dl: d.find((x) => x.ref === ref) || null, bare: d.filter((x) => x.source === 'garage' && !String(x.ref).startsWith('garage/')).length,
+                 backfilled: h[0].scheduleId, needsShown: row ? (row.querySelector('.svc-needs') || {}).textContent || '' : '' }; }""", ref)
+    wr["due"] = st
+    # rename the interval: the old service still counts (it was given the item's id)
+    renamed = pw7.evaluate("""(id) => { const s = JSON.parse(localStorage.getItem('prometheus.garage.services')); s.find((x) => x.id === id).name = 'Engine oil + filter (synthetic)';
+        localStorage.setItem('prometheus.garage.services', JSON.stringify(s)); return GARAGE.nextDueServices().find((x) => x.id === id); }""", oil["id"])
+    wr["renamed_keeps_last"] = bool(renamed and renamed["last"] and renamed["last"]["id"] == "old1")
+    pw7.evaluate("""(id) => { const s = JSON.parse(localStorage.getItem('prometheus.garage.services')); s.find((x) => x.id === id).name = 'Engine oil + filter'; localStorage.setItem('prometheus.garage.services', JSON.stringify(s)); }""", oil["id"])
+
+    # the hub opens the record itself; Kairos links to it
+    wr["hub_go"] = pw7.evaluate("""async () => { const f = await import(new URL('../../deck/core/feeds.js', location.href).href);
+        const a = new Date(), z = new Date(); a.setDate(a.getDate() - 30); z.setDate(z.getDate() + 90);
+        const r = f.rows(a.toISOString().slice(0, 10), z.toISOString().slice(0, 10)).find((x) => /Engine oil/.test(x.title)); return r ? r.go : null; }""")
+    pw7.goto(URL + "pillars/kairos/", wait_until="load"); pw7.wait_for_timeout(900)
+    wr["kairos_link"] = pw7.evaluate("""() => { const a = [...document.querySelectorAll('a.trail-src')].find((x) => /garage/.test(x.getAttribute('href'))); return a ? a.getAttribute('href') : null; }""")
+    wr["kairos_needs"] = pw7.evaluate("""() => [...document.querySelectorAll('.trail-src')].some((x) => /0W-20/.test(x.textContent))""")
+
+    # opened from a link while the other vehicle is showing: Garage switches to the Sorento and shows the row
+    pw7.evaluate("localStorage.setItem('prometheus.garage.activeVehicle', JSON.stringify('mt07'))")
+    pw7.goto(URL + "pillars/garage/#rec=" + ref.replace("/", "%2F"), wait_until="load"); pw7.wait_for_timeout(700)
+    wr["deep"] = pw7.evaluate("""(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return null;
+        const r = n.getBoundingClientRect(); const panel = n.closest('.glass');
+        return { hit: n.classList.contains('pk-hit'), visible: r.top >= 0 && r.bottom <= innerHeight && r.height > 0, vehicle: JSON.parse(localStorage.getItem('prometheus.garage.activeVehicle')),
+                 panelOff: !!(panel && panel.classList.contains('pk-off')) }; }""", ref)
+
+    # Quartermaster: the documented supplies go onto the valley run, linked to the Garage item
+    pw7.goto(URL + "pillars/quartermaster/", wait_until="load"); pw7.wait_for_timeout(900)
+    card = pw7.evaluate("""(ref) => { const row = document.querySelector('#qm-garage-due [data-due="' + ref + '"]'); return row ? row.textContent : null; }""", ref)
+    wr["qm_row"] = card
+    pw7.evaluate("""(ref) => { const row = document.querySelector('#qm-garage-due [data-due="' + ref + '"]'); row.querySelector('button').click(); }""", ref)
+    pw7.wait_for_timeout(300)
+    wr["qm"] = pw7.evaluate("""(ref) => { const st = JSON.parse(localStorage.getItem('prometheus.quartermaster.stops') || '[]').filter((x) => x.source === 'garage');
+        const l = JSON.parse(localStorage.getItem('prometheus.bus.links') || '[]').find((x) => x.kind === 'supplies-for');
+        const btn = document.querySelector('#qm-garage-due [data-due="' + ref + '"] button');
+        return { stops: st.map((x) => x.item), link: l ? { to: l.toPillar + '/' + l.toCollection + '/' + l.toId, basis: l.basis, review: l.review, source: l.source } : null, button: btn ? btn.textContent + (btn.disabled ? ' (disabled)' : '') : null }; }""", ref)
+
+    # the service is done: logged by the form (by id), the obligation moves on and reopens
+    pw7.goto(URL + "pillars/garage/", wait_until="load"); pw7.wait_for_timeout(700)
+    pw7.evaluate("""(id) => { const f = document.getElementById('g-log'); f.service.value = id; f.date.value = new Date().toISOString().slice(0, 10); f.odometer.value = '41050'; f.cost.value = '89'; f.notes.value = 'proof';
+        f.requestSubmit(); }""", oil["id"]); pw7.wait_for_timeout(500)
+    wr["logged"] = pw7.evaluate("""(ref) => { const h = JSON.parse(localStorage.getItem('prometheus.garage.history')); const n = h.find((x) => x.notes === 'proof');
+        const d = JSON.parse(localStorage.getItem('prometheus.bus.deadlines')).find((x) => x.ref === ref); const e = new Date(n.date + 'T12:00:00'); e.setMonth(e.getMonth() + 6); return { scheduleId: n && n.scheduleId, id: n && n.id, next: d && d.date, want: e.toISOString().slice(0, 10), done: d && d.done }; }""", ref)
+    sid = wr["logged"]["id"]
+    # file its receipt: Records opens filled in, Register links it back
+    pw7.evaluate("(id) => document.querySelector('[data-receipt=\"' + id + '\"]').click()", sid); pw7.wait_for_url("**/pillars/records/**"); pw7.wait_for_timeout(900)
+    wr["records_form"] = pw7.evaluate("""() => { const f = document.getElementById('r-form'); return { title: f.title.value, category: f.category.value, note: (document.getElementById('r-for') || {}).textContent || null }; }""")
+    pw7.evaluate("document.getElementById('r-form').requestSubmit()"); pw7.wait_for_timeout(500)
+    wr["receipt"] = pw7.evaluate("""(sid) => { const docs = JSON.parse(localStorage.getItem('prometheus.records.docs')); const d = docs[docs.length - 1];
+        const l = JSON.parse(localStorage.getItem('prometheus.bus.links')).find((x) => x.kind === 'receipt');
+        const row = [...document.querySelectorAll('[data-rec]')].find((n) => n.dataset.rec === 'records/doc/' + d.id);
+        return { doc: d.title, link: l && { from: l.fromPillar + '/' + l.fromCollection + '/' + l.fromId, to: l.toPillar + '/' + l.toCollection + '/' + l.toId, basis: l.basis, review: l.review },
+                 rowFor: row ? [...row.querySelectorAll('a')].map((a) => a.textContent + ' -> ' + a.getAttribute('href')) : null, expectFrom: 'garage/service/' + sid }; }""", sid)
+    pw7.goto(URL + "pillars/garage/", wait_until="load"); pw7.wait_for_timeout(700)
+    wr["garage_receipt"] = pw7.evaluate("() => { const a = document.querySelector('.svc-receipt'); return a ? a.textContent + ' -> ' + a.getAttribute('href') : null; }")
+    # a factory schedule loaded again: every item gets a new id; the logged service is tied again by name, and the old item's obligation goes
+    pw7.evaluate("""() => { const s = JSON.parse(localStorage.getItem('prometheus.garage.services')).map((x) => ({ ...x, id: 'k' + x.id })); localStorage.setItem('prometheus.garage.services', JSON.stringify(s)); }""")
+    pw7.reload(wait_until="load"); pw7.wait_for_timeout(700)
+    wr["reloaded"] = pw7.evaluate("""(a) => { const it = GARAGE.nextDueServices().find((x) => /^Engine oil/.test(x.name)); const h = JSON.parse(localStorage.getItem('prometheus.garage.history')).find((x) => x.id === a.sid);
+        const d = JSON.parse(localStorage.getItem('prometheus.bus.deadlines') || '[]'); return { last: it && it.last && it.last.id, tied: !!(h && it && h.scheduleId === it.id), oldGone: !d.some((x) => x.ref === a.ref), newOne: d.some((x) => x.ref === 'garage/schedule/' + (it && it.id)) }; }""", {"sid": sid, "ref": ref})
+    wr["errors"] = errs7[:3]
+    cw7.close()
+    wok = (wr["due"]["dl"] and wr["due"]["bare"] == 0 and "0W-20" in wr["due"]["dl"].get("needs", "") and "5.07 US qt" in wr["due"]["dl"]["needs"] and "10-9" in wr["due"]["dl"].get("needsSrc", "")
+          and "0W-20" in wr["due"]["needsShown"] and wr["due"]["backfilled"] == oil["id"] and wr["renamed_keeps_last"]
+          and wr["hub_go"] and "#rec=garage%2Fschedule%2F" in wr["hub_go"] and wr["kairos_link"] and wr["kairos_link"].startswith("../garage/#rec=") and wr["kairos_needs"]
+          and wr["deep"] and wr["deep"]["hit"] and wr["deep"]["visible"] and wr["deep"]["vehicle"] == "sorento" and not wr["deep"]["panelOff"]
+          and wr["qm_row"] and "0W-20" in wr["qm_row"] and wr["qm"]["stops"] and wr["qm"]["link"]["to"] == ref and wr["qm"]["link"]["basis"] == "source" and "disabled" in (wr["qm"]["button"] or "")
+          and wr["logged"]["scheduleId"] == oil["id"] and wr["logged"]["next"] == wr["logged"]["want"] and wr["logged"]["done"] is False
+          and "Engine oil" in wr["records_form"]["title"] and wr["records_form"]["category"] == "vehicle" and wr["records_form"]["note"]
+          and wr["receipt"]["link"] and wr["receipt"]["link"]["from"] == wr["receipt"]["expectFrom"] and wr["receipt"]["link"]["basis"] == "user" and wr["receipt"]["rowFor"]
+          and wr["garage_receipt"] and "#rec=records%2Fdoc%2F" in wr["garage_receipt"] and wr["reloaded"]["last"] == sid and wr["reloaded"]["tied"] and wr["reloaded"]["oldGone"] and wr["reloaded"]["newOne"]
+      and not wr["errors"])
+    proof("WORKFLOW-C", "Vehicle maintenance end to end: due date with the manual's supplies, opened from the hub and Kairos at the exact item, kept through a rename, supplies queued in Quartermaster, logged, receipt filed in Records and linked both ways",
+          wok, f"due {wr['due']['dl'] and wr['due']['dl']['date']} needs {bool(wr['due']['dl'] and wr['due']['dl'].get('needs'))}; bare refs {wr['due']['bare']}; rename keeps last {wr['renamed_keeps_last']}; hub {wr['hub_go']}; kairos {wr['kairos_link']}; "
+          f"opened at the row {wr['deep']}; quartermaster {wr['qm']['link'] and wr['qm']['link']['basis']} {wr['qm']['button']}; logged next {wr['logged']['next']} done {wr['logged']['done']}; "
+          f"receipt link {wr['receipt']['link']}; garage shows {bool(wr['garage_receipt'])}; factory schedule reloaded {wr['reloaded']}; errors {wr['errors'] or 'none'}")
+
     skipped = [e for e in errs if "ViewTransition opt-in disabled" in e]; errs = [e for e in errs if e not in skipped]   # the browser dropping its own page-to-page morph is reported, not failed: no script of ours is involved and the page still lands
     proof("DECK-2", "No script errors during the run", not errs, ("; ".join(errs[:4]) or "none") + (f"; the browser skipped the page-to-page morph {len(skipped)} time(s) (open item: cause not found)" if skipped else ""))
     b.close()

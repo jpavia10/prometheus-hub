@@ -102,3 +102,8 @@
 
 /* 1.4.10 at phone width (Gemini fix queue #12): long plate values wrap inside their cell instead of pushing the strip wider */
 @media (max-width: 520px) { .stat-strip > * { min-width: 0; } .plate-v { white-space: normal; overflow-wrap: anywhere; } }
+
+/* What a service takes, from the owner's manual (2026-12-10): a full-width line under the row on every screen. */
+#g-services .kv.svc .svc-needs{grid-column:1/-1;font-size:13px;line-height:1.45;color:var(--muted);padding-top:6px;border-top:1px dashed var(--line)}
+#g-services .kv.svc .svc-needs b{color:var(--ink);font-weight:600;letter-spacing:.04em;margin-right:4px}
+#g-services .kv.svc .svc-needs i{display:block;font-size:12px;opacity:.85}

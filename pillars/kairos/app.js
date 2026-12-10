@@ -212,7 +212,10 @@
         h("div.trail-main", null,
           h("span.trail-date", null, r.date + (r.time ? " " + r.time : "")),
           h("b.trail-title", null, r.title),
-          h("small.trail-src", null, r.fixed ? r.kind : r.source),
+          /* a deadline that names its record opens it in the owning pillar (docs/architecture/RECORDS.md) */
+          !r.fixed && r.ref && window.PRec && PRec.parse(String(r.ref)) ? h("a.trail-src", { href: `../${PRec.parse(String(r.ref)).pillar}/#rec=${encodeURIComponent(r.ref)}` }, `${r.source} · open it there`)
+            : h("small.trail-src", null, r.fixed ? r.kind : r.source),
+          r.needs ? h("small.trail-src", null, `Needs: ${r.needs}`) : null,
           r.penalty ? h("small.trail-pen", null, `Penalty: ${r.penalty} · `, h("a", { href: r.url, target: "_blank", rel: "noopener" }, r.agency || "agency source")) : null),
         r.fixed && r.repeats ? h("button.btn.quiet.small", { type: "button", onclick: () => completeCycle(r.ref) }, "Complete cycle")
           : r.fixed ? h("span.stat-s", null, "ref") : h("button.btn.quiet.small", { type: "button", onclick: () => { if (window.PB && r.id) PB.deadlines.setDone(r.id, true); toast("Marked done"); paint(); } }, "Done")

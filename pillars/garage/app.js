@@ -58,7 +58,64 @@
 
   const odo = () => S.get(K("odometer"), 0);
   const vehicleName = () => { const v = S.get(K("vehicle"), null); const n = v && String(v.name || "").trim(); return n || "Vehicle"; };
-  const lastFor = (name) => S.list(K("history")).filter((x) => x.service === name).sort((a, b) => b.date.localeCompare(a.date))[0] || null;
+  /* Record references (docs/architecture/RECORDS.md): each vehicle has its own schedule, service, fill and paperwork collections. A
+     logged service points at its schedule item by id, so renaming an interval keeps its history; rows logged before 10 Dec 2026
+     carry only the name and still match by it. */
+  const coll = (base) => (veh().key === "mt07" ? "mt07-" : "") + base;
+  const recRef = (base, id) => (window.PRec ? PRec.ref("garage", coll(base), id) : `garage/${coll(base)}/${encodeURIComponent(id)}`);
+  // An id counts only while that item is still on the schedule: loading a factory schedule gives every item a new id, and then
+  // the name is what ties a service to its item again (as it did before ids).
+  const sameItem = (x, it, ids) => (x.scheduleId && ids.has(x.scheduleId) ? x.scheduleId === it.id : x.service === it.name);
+  const lastFor = (it) => { const ids = new Set((S.get(K("services"), []) || []).map((s) => s.id));
+    return S.list(K("history")).filter((x) => sameItem(x, it, ids)).sort((a, b) => b.date.localeCompare(a.date))[0] || null; };
+  /* On load, per vehicle: a row with no schedule id, or with the id of an item no longer on the schedule, gets the id of the one
+     item with its name, so a later rename keeps it. A name that matches no item or two items is left alone (never guessed). */
+  function tieHistory() {
+    for (const pre of ["", "mt07."]) {
+      const hist = S.list(pre + "history"), sched = S.get(pre + "services", []) || [], ids = new Set(sched.map((it) => it.id));
+      let moved = 0;
+      const next = hist.map((x) => { if (x.scheduleId && ids.has(x.scheduleId)) return x; const m = sched.filter((it) => it.name === x.service);
+        if (m.length !== 1 || m[0].id === x.scheduleId) return x; moved++; return { ...x, scheduleId: m[0].id }; });
+      if (moved) S.set(pre + "history", next);
+    }
+  }
+  tieHistory();
+
+  /* What a service takes, from the owner's manual rows in reference-data.js (window.GARAGE_REF, each with its page and the manual's
+     own words). Only what the manual states; what it does not state says so instead of guessing (no part numbers are on file). */
+  function needsFor(it) {
+    const REF = window.GARAGE_REF || { specs: [] }, bike = veh().key === "mt07", V = bike ? /yamaha/i : /sorento/i, n = String((it && it.name) || "");
+    const s = (re) => REF.specs.find((x) => V.test(x.vehicle) && re.test(x.item)) || null;
+    let parts = [];
+    if (!bike) {
+      if (/^engine oil/i.test(n)) parts = [s(/^engine oil spec/), s(/^oil capacity with filter/), "oil filter (part number not on file)"];
+      else if (/^engine coolant/i.test(n)) parts = [s(/^coolant type/), s(/^engine coolant capacity/)];
+      else if (/^inverter coolant/i.test(n)) parts = [s(/^inverter/)];
+      else if (/^brake fluid/i.test(n)) parts = [s(/^brake fluid/), "amount not stated in the manual"];
+      else if (/transmission fluid/i.test(n)) parts = [s(/transmission fluid/)];
+    } else {
+      if (/^engine oil - change/i.test(n)) parts = [s(/^engine oil spec/), s(/^oil capacity without/)];
+      else if (/^engine oil filter/i.test(n)) parts = [s(/^oil capacity with filter/), "filter cartridge (part number not on file)"];
+      else if (/^coolant - change/i.test(n)) parts = [s(/^coolant capacity/), "coolant type not on file"];
+      else if (/^brake fluid/i.test(n)) parts = [s(/^brake fluid/), "amount not stated in the manual"];
+      else if (/^spark plugs - replace/i.test(n)) parts = [s(/^spark plug/)];
+      else if (/^drive chain/i.test(n)) parts = [s(/chain lubricant/)];
+    }
+    const rows = parts.filter((x) => x && typeof x === "object");
+    if (!rows.length) return null;
+    const text = parts.filter(Boolean).map((x) => (typeof x === "string" ? x : x.value)).join(" · ");
+    const pages = [...new Set(rows.map((x) => x.page))].join(", ");
+    return { text, src: (bike ? "2021 MT-07" : "2025 Sorento Hybrid") + " owner's manual p. " + pages };
+  }
+  /* One obligation per schedule item on the shared deadline bus, named by its record reference so Kairos and the hub can open the
+     exact item. A new due date reopens it; the same date leaves a "done" mark alone. */
+  function publishDue(pb, it, date) {
+    if (!pb || !pb.deadlines || !date) return;
+    const ref = recRef("schedule", it.id), prev = pb.deadlines.list().find((r) => r.source === "garage" && r.ref === ref);
+    if (pb.deadlines.list().some((r) => r.source === "garage" && r.ref === it.id)) pb.deadlines.unpublish("garage", it.id);   // published before 10 Dec 2026 with the bare id
+    const nd = needsFor(it);
+    pb.deadlines.publish({ title: vehicleName() + ": " + it.name, date, source: "garage", kind: "service", ref, ...(nd ? { needs: nd.text, needsSrc: nd.src } : {}), ...(prev && prev.date !== date ? { done: false } : {}) });
+  }
   const fallbackAddMonths = (ds, m) => { const d = new Date(ds + "T12:00:00"); d.setMonth(d.getMonth() + m); return d.toISOString().slice(0, 10); };
   const getGarageMath = () => (typeof window !== "undefined" && window.GARAGE) || (typeof globalThis !== "undefined" && globalThis.GARAGE) || {};
   const getPB = () => (typeof window !== "undefined" && window.PB) || (typeof globalThis !== "undefined" && globalThis.PB) || null;
@@ -102,7 +159,7 @@
     const svcs = S.get(K("services"), []);
     const rank = { overdue: 0, "due soon": 1, ok: 2, unknown: 3 };
     return svcs.map((it) => {
-      const last = lastFor(it.name);
+      const last = lastFor(it);
       const st = g.dueStatus ? g.dueStatus(it, last, now) : { state: "unknown", dueDate: null, dueMiles: null };
       const nextDueDate = computeNextDueDate(it, st, now.date);
       return { id: it.id, name: it.name, miles: it.miles, months: it.months, last, ...st, nextDueDate };
@@ -272,22 +329,27 @@
     $("#g-odo").odometer.value = odo() || ""; $("#g-odo").date.value = day(); $("#g-odo").vehicle.value = S.get(K("vehicle"), null)?.name || "";
     const svcs = S.get(K("services"), []);
     $("#g-services").innerHTML = svcs.map((it) => {
-      const st = g.dueStatus(it, lastFor(it.name), now);
-      if (pb && pb.deadlines && st.dueDate && st.state !== "unknown") pb.deadlines.publish({ title: vehicleName() + ": " + it.name, date: st.dueDate, source: "garage", kind: "service", ref: it.id });
+      const st = g.dueStatus(it, lastFor(it), now);
+      if (st.dueDate && st.state !== "unknown") publishDue(pb, it, st.dueDate);
+      const nd = needsFor(it);
       const nextDueDate = computeNextDueDate(it, st, now.date);
       const cls = st.state === "overdue" ? "over" : st.state === "due soon" ? "soon" : "";
       const detail = st.state === "unknown"
         ? (nextDueDate ? `no service logged yet · est. next ${nextDueDate}` : "no service logged yet")
         : `due ${st.dueDate || ""}${st.dueMiles ? ` / ${num(st.dueMiles)} mi` : ""} · ${st.milesLeft != null ? num(st.milesLeft) + " mi left" : ""}${st.daysLeft != null ? ` · ${st.daysLeft} days` : ""}`;
       const interval = (it.miles || it.months) ? `every ${it.miles ? num(it.miles) + " mi" : ""}${it.miles && it.months ? " / " : ""}${it.months ? it.months + " mo" : ""}` : "—";
-      return `<div class="kv svc ${cls}"><span class="svc-main"><span class="svc-name">${esc(it.name)}</span> <span class="pill ${cls}">${st.state}</span><br><span class="stat-s">${detail}</span></span>
+      return `<div class="kv svc ${cls}" data-rec="${esc(recRef("schedule", it.id))}"><span class="svc-main"><span class="svc-name">${esc(it.name)}</span> <span class="pill ${cls}">${st.state}</span><br><span class="stat-s">${detail}</span></span>
         <span class="svc-int">${interval}</span>
-        <span class="row-actions"><button class="btn quiet small" data-sync="${esc(it.id)}" type="button">Sync to Kairos</button><button class="btn quiet small" data-edit="${esc(it.id)}" type="button">Edit interval</button></span></div>`;
+        <span class="row-actions"><button class="btn quiet small" data-sync="${esc(it.id)}" type="button">Sync to Kairos</button><button class="btn quiet small" data-edit="${esc(it.id)}" type="button">Edit interval</button></span>${nd ? `
+        <span class="svc-needs"><b>Needs</b> ${esc(nd.text)} <i>${esc(nd.src)}</i></span>` : ""}</div>`;
     }).join("") || `<p class="empty">No services defined.</p>`;
+    // an item that left the schedule (a factory schedule was loaded, or it was removed) no longer has an obligation
+    if (pb && pb.deadlines) { const live = new Set(svcs.map((it) => recRef("schedule", it.id))), pre = "garage/" + coll("schedule") + "/";
+      for (const r of pb.deadlines.list()) if (r.source === "garage" && typeof r.ref === "string" && r.ref.startsWith(pre) && !live.has(r.ref)) pb.deadlines.unpublish("garage", r.ref); }
 
     $("#g-services").querySelectorAll("[data-sync]").forEach((b) => (b.onclick = () => {
       const it = svcs.find((x) => x.id === b.dataset.sync); if (!it) return;
-      const st = g.dueStatus(it, lastFor(it.name), now);
+      const st = g.dueStatus(it, lastFor(it), now);
       const nextDueDate = computeNextDueDate(it, st, now.date);
       if (!nextDueDate) {
         toast("No due date yet — log this service or set a month interval first");
@@ -295,7 +357,7 @@
       }
       const title = vehicleName() + ": " + it.name;
       const bus = getPB();
-      if (bus && bus.deadlines) bus.deadlines.publish({ title, date: nextDueDate, source: "garage", kind: "service", ref: it.id });
+      publishDue(bus, it, nextDueDate);
       if (bus && bus.events) bus.events.publish({ type: "deadline:garage", pillar: "garage", title });
       toast(`Synced "${it.name}" (${nextDueDate}) to Kairos`);
     }));
@@ -307,9 +369,21 @@
       it.miles = mi ? +mi : null; it.months = mo ? +mo : null; S.set(K("services"), svcs); paint();
     }));
 
-    $("#g-log-sel").innerHTML = svcs.map((it) => `<option>${esc(it.name)}</option>`).join("");
+    $("#g-log-sel").innerHTML = svcs.map((it) => `<option value="${esc(it.id)}">${esc(it.name)}</option>`).join("");
     const hist = S.list(K("history")).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
-    $("#g-history").innerHTML = hist.map((x) => `<div class="kv"><span>${x.date} · ${esc(x.service)} @ ${num(x.odometer)} mi</span><b>${x.cost ? money(x.cost) : ""}</b></div>`).join("") || `<p class="empty">No services logged yet.</p>`;
+    /* Each logged service shows the receipt filed for it in Records (a link, read live), or offers to file one there. */
+    const receiptOf = (x) => (window.PLinks ? PLinks.forRecord("garage", x.id).filter((l) => l.kind === "receipt" && l.fromId === x.id && l.review !== "rejected").map((l) => PLinks.resolve(l)).filter((r) => r && r.to && r.to.found) : []);
+    $("#g-history").innerHTML = hist.map((x) => { const rc = receiptOf(x);
+      return `<div class="kv svc-done" data-rec="${esc(recRef("service", x.id))}"><span>${x.date} · ${esc(x.service)} @ ${num(x.odometer)} mi${rc.length
+        ? `<br><a class="stat-s svc-receipt" href="../records/#rec=${encodeURIComponent(rc[0].to.ref)}">Receipt: ${esc(rc[0].to.title)} · Records</a>`
+        : window.PLinks ? `<br><button class="btn quiet small" type="button" data-receipt="${esc(x.id)}">File the receipt in Records</button>` : ""}</span><b>${x.cost ? money(x.cost) : ""}</b></div>`; }).join("") || `<p class="empty">No services logged yet.</p>`;
+    $("#g-history").querySelectorAll("[data-receipt]").forEach((b) => (b.onclick = () => {
+      const x = S.list(K("history")).find((r) => r.id === b.dataset.receipt); if (!x) return;
+      try { sessionStorage.setItem("prometheus.handoff", JSON.stringify({ pillar: "records", command: "add-doc",
+        fields: { title: `${vehicleName()} · ${x.service} · ${x.date}`, category: "vehicle", date: x.date, notes: `${num(x.odometer)} mi${x.cost ? " · " + money(x.cost) : ""}` },
+        link: { from: recRef("service", x.id), kind: "receipt", label: `${vehicleName()}: ${x.service} (${x.date})` } })); } catch (_) { toast("This browser will not hand the receipt over"); return; }
+      location.href = "../records/";
+    }));
 
     const fills = S.list(K("fuel")).sort((a, b) => b.odometer - a.odometer);
     const fs = GARAGE.fuelStats(S.list(K("fuel")));
@@ -324,9 +398,9 @@
   $("#g-trip-mi").addEventListener("input", () => { $("#g-route").value = "custom"; paintTrip(); });
   $("#g-gas-price").addEventListener("input", paintTrip);
 
-  const loadKia = (which) => { if (!KIA || !confirm(`Replace the service list with Kia's ${which} schedule? Logged history stays.`)) return; S.set(K("services"), kiaSet(which)); toast(`Kia ${which} schedule loaded`); paint(); };
+  const loadKia = (which) => { if (!KIA || !confirm(`Replace the service list with Kia's ${which} schedule? Logged history stays.`)) return; S.set(K("services"), kiaSet(which)); tieHistory(); toast(`Kia ${which} schedule loaded`); paint(); };
   if (KIA) { $("#g-kia-severe").onclick = () => loadKia("severe"); $("#g-kia-normal").onclick = () => loadKia("normal"); }
-  const loadMt07 = () => { const s = mt07Set(); if (!s || !confirm("Replace the MT-07 service list with Yamaha's factory schedule? Logged history stays.")) return; S.set("mt07.services", s); toast("Yamaha factory schedule loaded"); paint(); };
+  const loadMt07 = () => { const s = mt07Set(); if (!s || !confirm("Replace the MT-07 service list with Yamaha's factory schedule? Logged history stays.")) return; S.set("mt07.services", s); tieHistory(); toast("Yamaha factory schedule loaded"); paint(); };
   const lm = $("#g-mt07-load"); if (lm) lm.onclick = loadMt07;
 
   $("#g-odo").addEventListener("submit", (e) => { e.preventDefault(); S.set(K("odometer"), +e.target.odometer.value || 0); S.set(K("vehicle"), { name: e.target.vehicle.value.trim() }); toast("Odometer updated"); paint(); });
@@ -334,9 +408,10 @@
     svcs.push({ id: Math.random().toString(36).slice(2, 8), name: f.name.value.trim(), miles: f.miles.value ? +f.miles.value : null, months: f.months.value ? +f.months.value : null });
     S.set(K("services"), svcs); f.reset(); paint(); });
   $("#g-log").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target;
-    S.add(K("history"), { service: f.service.value, date: f.date.value, odometer: +f.odometer.value || 0, cost: +f.cost.value || 0, notes: f.notes.value.trim() });
+    const it = S.get(K("services"), []).find((x) => x.id === f.service.value) || { id: null, name: f.service.value };
+    S.add(K("history"), { service: it.name, ...(it.id ? { scheduleId: it.id } : {}), date: f.date.value, odometer: +f.odometer.value || 0, cost: +f.cost.value || 0, notes: f.notes.value.trim() });
     if (+f.odometer.value > odo()) S.set(K("odometer"), +f.odometer.value);
-    if (window.PB && +f.cost.value > 0) PB.money.add({ kind: "service", amount: -Math.abs(+f.cost.value), date: f.date.value, source: "garage", label: vehicleName() + ": " + f.service.value });
+    if (window.PB && +f.cost.value > 0) PB.money.add({ kind: "service", amount: -Math.abs(+f.cost.value), date: f.date.value, source: "garage", label: vehicleName() + ": " + it.name });
     toast("Service logged"); paint(); });
   $("#g-fuel").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target;
     const cost = +f.cost.value || 0;
@@ -438,4 +513,16 @@
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); paintPaperworkAndDossier(); } catch (e) { toast(e.message); } };
   g3d((G) => G.attach($("#g-3d"), $("#g-3d-cap")));
   paint();
+
+  /* Opened at a record ("#rec=garage/schedule/<id>", from a Kairos or hub deadline or a link): switch to that vehicle and show it. */
+  function openRec() {
+    const m = /[#&]rec=([^&]+)/.exec(location.hash); if (!m || !window.PRec) return;
+    const q = PRec.parse(decodeURIComponent(m[1])); if (!q || q.pillar !== "garage") return;
+    const want = q.collection.startsWith("mt07-") ? "mt07" : "sorento";
+    if (S.get("activeVehicle", "sorento") !== want) { S.set("activeVehicle", want); paint(); paintPaperworkAndDossier(); }
+    const node = [...document.querySelectorAll("[data-rec]")].find((n) => n.dataset.rec === PRec.ref(q.pillar, q.collection, q.id));
+    if (node && PK.reveal) PK.reveal(node); else if (!node) toast("That record is not on this device");
+  }
+  setTimeout(openRec, 120);
+  window.addEventListener("hashchange", openRec);
 })();

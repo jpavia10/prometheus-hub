@@ -301,6 +301,28 @@
       h("p.stat-s", null, nextTrip ? `${nextTrip.name || nextTrip.dest} (${nextTrip.start}) — enable Piggyback in Drive vs. Ship Math to cut valley detour fuel to ~6 miles.` : "Add a valley or road trip in Odyssey to automatically piggyback hardware & bulk pickups.")
     ));
 
+    /* Garage: services falling due in the next 60 days, read from the deadline bus Garage publishes to (Garage stays the owner of
+       the schedule and the service; this only reads its published obligations). Each shows what the owner's manual says the
+       service takes; queuing it adds a valley-run stop linked to the Garage schedule item (docs/architecture/RECORDS.md). */
+    const horizon = (() => { const d = new Date(day() + "T12:00:00"); d.setDate(d.getDate() + 60); return d.toISOString().slice(0, 10); })();
+    const dueG = window.PB && PB.deadlines ? PB.deadlines.list().filter((r) => r && r.source === "garage" && r.kind === "service" && !r.done && r.date <= horizon).sort((a, b) => a.date.localeCompare(b.date)) : [];
+    const garageCard = h("div.qm-corridor", { id: "qm-garage-due" },
+      h("div.qm-cor-head", null, h("b", null, "Garage · Services Coming Due"), h("span.pill", null, `${dueG.length} in 60 days`)),
+      h("p.stat-s", null, dueG.length ? "What each service takes, as the owner's manual states it. Part numbers are not on file, so match the filter at the counter." : "No Garage service falls due in the next 60 days on this device."));
+    for (const r of dueG.slice(0, 6)) {
+      const label = `${r.title}: ${r.needs || ""}`;
+      const queued = S.list("stops").some((x) => x.item === label);
+      garageCard.append(h("div.kv", { "data-due": r.ref || "" },
+        h("span", null, h("b", null, r.title), h("br"), h("span.stat-s", null, `${r.date} · ${r.needs ? `${r.needs} (${r.needsSrc || "owner's manual"})` : "supplies not on file in Garage for this service"}`)),
+        r.needs ? h("button.btn.quiet.small", { type: "button", disabled: queued, onclick: () => {
+          const stop = S.add("stops", { item: label, corridor: "bakersfield", store: "Auto parts", qty: 1, source: "garage", done: false });
+          const q = window.PRec && r.ref ? PRec.parse(r.ref) : null;
+          if (q && window.PLinks) PLinks.link({ fromPillar: "quartermaster", fromCollection: "stop", fromId: stop.id, toPillar: q.pillar, toCollection: q.collection, toId: q.id, kind: "supplies-for", label: r.title, basis: "source", source: r.needsSrc || "owner's manual" });
+          toast("Queued for the valley run"); paint(); notify();
+        } }, queued ? "Queued" : "Queue supplies") : ""));
+    }
+    syncBox.append(garageCard);
+
     // Hearth 37-row Deck Cut List intake
     const hearthCard = h("div.qm-corridor", null,
       h("div.qm-cor-head", null, h("b", null, "Hearth · Engineered Deck Bill of Materials"), h("span.pill", null, `${xs.cutlist.length} BOM rows`)),

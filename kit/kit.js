@@ -390,6 +390,25 @@
     panels.forEach(function (p, i) { if (!p.id) p.id = "pk-panel-" + i; setA(p, "role", "tabpanel"); if (tabEls[i]) { setA(p, "aria-labelledby", tabEls[i].id); setA(tabEls[i], "aria-controls", p.id); } });
     made = { grid: grid, panels: panels, tabs: old }; grid.classList.add("pk-sections"); show(Math.min(active, panels.length - 1), false);
   }
+  /* Open the tab that holds a node (the record a link or a deadline points at), bring it into view and mark it for a moment
+     (Claude, 10 Dec 2026; docs/architecture/RECORDS.md: a reference opens the record itself, not just its pillar). */
+  if (window.PK) window.PK.reveal = function (node) {
+    if (!node) return false;
+    var esc = function (v) { return window.CSS && CSS.escape ? CSS.escape(v) : String(v).replace(/["\\]/g, "\\$&"); };
+    var again = node.id ? "#" + esc(node.id) : node.dataset && node.dataset.rec ? '[data-rec="' + esc(node.dataset.rec) + '"]' : null;
+    for (var a = node; a && a !== document.body; a = a.parentElement) {          // a pillar's own tabs (PK.tabs): open the hidden panel's tab
+      if (a.hidden && a.id) { var t = document.querySelector('[role="tab"][aria-controls="' + a.id + '"]'); if (t) t.click(); }
+    }
+    if (!node.isConnected && again) node = document.querySelector(again) || node;   // opening a tab can repaint it and replace the node
+    if (made) {
+      var top = node; while (top && top.parentElement !== made.grid) top = top.parentElement;
+      var k = -1, c = top; while (c && k < 0) { k = made.panels.indexOf(c); c = c.previousElementSibling; }
+      if (k >= 0 && k !== active) show(k, false);
+    }
+    try { node.scrollIntoView({ block: "center" }); } catch (e) { node.scrollIntoView(); }      // a jump: a smooth scroll is cancelled by the tab that just opened
+    node.classList.add("pk-hit"); setTimeout(function () { node.classList.remove("pk-hit"); }, 2600);
+    return true;
+  };
   function show(i, byHand) {
     if (!made) return; var prev = active; active = i; try { sessionStorage.setItem(key, String(i)); } catch (e) { /* fine */ }
     var owner = null; Array.prototype.forEach.call(made.grid.children, function (c) { var k = made.panels.indexOf(c); if (k >= 0) owner = k; c.classList.toggle("pk-off", owner !== i); });   // loose blocks follow the panel above them

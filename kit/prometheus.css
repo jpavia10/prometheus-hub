@@ -552,3 +552,7 @@ body.pk-world-peek .bar { background: rgba(5, 7, 14, 0.52); border-bottom-color:
   body.pk-v2 .bar a.back { min-height: 40px; }
   .foot a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 4px; }
 }
+
+/* A record opened from a link or a deadline (PK.reveal): a brief ring, no motion when motion is reduced. */
+.pk-hit { outline: 2px solid var(--acc, #8fd0ff); outline-offset: 3px; border-radius: 10px; transition: outline-color .6s ease; }
+@media (prefers-reduced-motion: reduce) { .pk-hit { transition: none; } }

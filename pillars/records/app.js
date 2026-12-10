@@ -208,7 +208,8 @@
           : c.days < 0 ? `${Math.abs(c.days)}d overdue`
           : c.days === 0 ? "due today" : `in ${c.days}d`;
         const sub = [d.issuer || "", d.serial ? "#" + d.serial : ""].filter(Boolean).join(" · ");
-        el.append(h("div.led-row.f-" + c.flag, null,
+        const forWhat = window.PLinks ? PLinks.forRecord("records", d.id).filter((l) => l.toPillar === "records" && l.toId === d.id && l.review !== "rejected").map((l) => PLinks.resolve(l)).filter((r) => r && r.from && r.from.found) : [];
+        el.append(h("div.led-row.f-" + c.flag, { "data-rec": window.PRec ? PRec.ref("records", "doc", d.id) : "" },
           h("div.led-folio", null,
             h("span.led-no", null, "№ " + pad3(folio.get(d.id) || 0)),
             d.date ? h("span.led-date", null, d.date) : ""
@@ -216,6 +217,7 @@
           h("div.led-main", null,
             h("div.led-title", null, h("b", null, d.title), stamp),
             sub ? h("div.led-sub", null, sub) : "",
+            ...forWhat.slice(0, 2).map((r) => h("div.led-sub", null, h("a", { href: `../${r.from.pillar}/#rec=${encodeURIComponent(r.from.ref)}` }, `For: ${r.from.title} · ${r.from.pillar[0].toUpperCase() + r.from.pillar.slice(1)}`))),
             /* REC-GEM-04 (2026-11-17): retention verdict per doc — keep-until label,
                shred eligibility, and the rule's source link. */
             (() => { const ss = recMath.shredStatus ? recMath.shredStatus(d, t) : null; if (!ss) return "";
@@ -254,12 +256,44 @@
     });
   }
 
+  /* A document handed over by another pillar (Garage: "File the receipt in Records"): the form opens filled in, and saving it links
+     the new document to the record it belongs to (docs/architecture/RECORDS.md). Nothing is saved until the owner presses Register. */
+  let pendingLink = null;
+  try {
+    const raw = sessionStorage.getItem("prometheus.handoff"), hand = raw ? JSON.parse(raw) : null;
+    if (hand && hand.pillar === "records" && hand.command === "add-doc") {
+      sessionStorage.removeItem("prometheus.handoff");
+      const f = $("#r-form");
+      for (const [k, v] of Object.entries(hand.fields || {})) if (f.elements[k] && v != null) f.elements[k].value = String(v);
+      const from = hand.link && window.PRec ? PRec.resolve(hand.link.from) : null;
+      if (from && from.found) {
+        pendingLink = hand.link;
+        const note = h("p.stat-s", { id: "r-for" }, `Registering this files it as the ${hand.link.kind || "document"} for ${from.title} (${from.pillar[0].toUpperCase() + from.pillar.slice(1)}).`);
+        f.prepend(note);
+      }
+      setTimeout(() => { if (PK.reveal) PK.reveal(f); try { f.elements.title.focus(); } catch (_) {} }, 150);
+    }
+  } catch (_) { /* nothing handed over */ }
+
   $("#r-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
-    S.add("docs", { title: f.title.value.trim(), category: f.category.value, issuer: f.issuer.value.trim(), serial: f.serial.value.trim(), date: f.date.value, due: f.due.value, where: f.where.value.trim(), notes: f.notes.value.trim() });
-    f.reset(); toast("Registered"); paint();
+    const rec = S.add("docs", { title: f.title.value.trim(), category: f.category.value, issuer: f.issuer.value.trim(), serial: f.serial.value.trim(), date: f.date.value, due: f.due.value, where: f.where.value.trim(), notes: f.notes.value.trim() });
+    let linked = "";
+    if (pendingLink && window.PLinks && window.PRec) {
+      const q = PRec.parse(pendingLink.from);
+      if (q) { PLinks.link({ fromPillar: q.pillar, fromCollection: q.collection, fromId: q.id, toPillar: "records", toCollection: "doc", toId: rec.id, kind: pendingLink.kind || "related", label: pendingLink.label || rec.title, basis: "user" }); linked = ` and linked to ${q.pillar}`; }
+      pendingLink = null; const n = $("#r-for"); if (n) n.remove();
+    }
+    f.reset(); toast("Registered" + linked); paint();
   });
   $("#r-q").addEventListener("input", paint);
+  /* Opened at a document ("#rec=records/doc/<id>", from a link in another pillar). */
+  function openRec() {
+    const m = /[#&]rec=([^&]+)/.exec(location.hash); if (!m || !window.PRec) return;
+    const want = decodeURIComponent(m[1]); const node = [...document.querySelectorAll("[data-rec]")].find((n) => n.dataset.rec === want);
+    if (node && PK.reveal) PK.reveal(node); else if (!node) toast("That document is not on this device");
+  }
+  setTimeout(openRec, 160); window.addEventListener("hashchange", openRec);
   $("#export").onclick = () => download(`records_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
   paint();

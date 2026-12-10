@@ -4,13 +4,18 @@ const read = (k, d) => { try { const v = localStorage.getItem(k); return v == nu
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* quota */ } };
 const pid = (source) => String(source || "").split(/[-:./ ]/)[0].toLowerCase();
 
+/** A deadline that names its record ("garage/schedule/<id>", docs/architecture/RECORDS.md) opens that record in its pillar; any other
+    deadline opens the pillar's front page. */
+const isRecRef = (ref) => typeof ref === "string" && /^[a-z0-9-]+\/[A-Za-z0-9%._-]+\/[^@\/]+(@[^@\/]+)?$/.test(ref);
+export const goTo = (route, ref) => (route ? (isRecRef(ref) && !String(route).includes("#") ? `${route}#rec=${encodeURIComponent(ref)}` : route) : null);
+
 /** Open deadlines on the bus between two days, as feed rows. Kairos fixed & already-synced kairos rows are deduplicated. */
 export function busRows(from, to, routes = {}) {
   const deckTime = read("prom.deck.time", {});
   const syncedKairos = new Set((deckTime.events || []).filter((e) => e && e.kairosId).map((e) => String(e.kairosId)));
   return read("prometheus.bus.deadlines", []).filter((r) => r && r.date >= from && r.date <= to && r.source !== "kairos-fixed" && r.title && !(r.source === "kairos" && syncedKairos.has(String(r.ref))))
     .map((r) => ({ key: "bus:" + (r.id || r.source + r.ref), date: r.date, time: /^\d\d:\d\d$/.test(r.time || "") ? r.time : null, title: r.title, cap: pid(r.source) || "bus", tone: r.amount != null ? "bill" : "deadline",
-      weight: 2, done: !!r.done, amount: typeof r.amount === "number" ? r.amount : null, go: routes[pid(r.source)] || null, bus: true }));
+      weight: 2, done: !!r.done, amount: typeof r.amount === "number" ? r.amount : null, go: goTo(routes[pid(r.source)], r.ref), bus: true }));
 }
 
 export function busMoneySales() {

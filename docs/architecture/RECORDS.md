@@ -25,6 +25,9 @@ A record is named by where it lives: `<pillar>/<collection>/<id>`, each part URI
 - The collection names come from the owning pillar's manifest, so a reference stays valid when the pillar redraws its screens.
 - `PRec.resolve(ref)` returns the record's live title and status, whether it was found, the key it came from and its visibility. A missing record says `missing`; it is never guessed.
 - Old links that name only a pillar still resolve (`PRec.find`), to the first collection holding the id; new links name the collection.
+- A pillar opened at `#rec=<reference>` shows that record: it switches to the right view (Garage to the right vehicle), opens the
+  tab that holds it and marks it (`PK.reveal` in `kit/kit.js`). A deadline whose `ref` is a reference opens this way from the hub
+  and from Kairos, so an obligation always leads back to the record that owns it.
 
 ## 3. Relationships
 
@@ -70,7 +73,24 @@ Only `collection`, `key`, `kind` and `title` are required. `status` is a field n
 `python3 tools/registry/records_map.py`; CI fails when the map is stale, when a collection is unnamed or declared twice, when its
 key is not owned, and when a pillar adds rows to a list its manifest does not declare (`proofs/unit/records.test.mjs`).
 
-## 6. Not done yet
+## 6. Workflows built on it
+
+**Vehicle maintenance (Workflow C, deck d175).** Garage owns the schedule and every service done; the rest only read or link.
+1. Garage works out when each service falls due from its interval and the last service of that item (matched by the item's id,
+   so renaming an interval keeps its history), and publishes one obligation per item to the deadline bus with
+   `ref: "garage/schedule/<id>"` plus what the owner's manual says the service takes (`needs`, `needsSrc`: the page). A new due
+   date reopens the obligation; the same date leaves a "done" mark alone.
+2. The hub's Today and Kairos list the obligation and open the exact schedule item in Garage.
+3. Quartermaster reads the published obligations due in the next 60 days and queues the documented supplies onto the valley run,
+   linked to the schedule item (`basis: "source"`, the manual's page). Nothing the manual does not state is filled in: part
+   numbers are "not on file".
+4. Logging the service in Garage moves the obligation to the next date. The logged service offers "File the receipt in Records":
+   Records opens with the form filled in, and Register links the new document to the service (`kind: "receipt"`, `basis: "user"`).
+   Garage shows the receipt on the service and Records shows what the document is for; each opens the other.
+
+Browser proof: `WORKFLOW-C` in `proofs/run.py` walks all of it in Chromium on a phone-sized screen.
+
+## 7. Not done yet
 
 - Most collections keep no revisions; a change overwrites the row. Revision history is per collection and comes when a pillar needs it.
 - Argus photos live in IndexedDB; outside Argus a photo resolves only through the backup's saved copy.
