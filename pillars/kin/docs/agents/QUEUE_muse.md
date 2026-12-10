@@ -4,13 +4,13 @@
 
 **Joseph, 7 Dec 2026: at least 2 open tasks in every pillar. Most are second reads and audits of sourced data the app already shows: open every page you cite, today.**
 
-Updated 2026-12-07 15:27 UTC · 6 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
+Updated 2026-12-10 06:47 UTC · 6 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
 ## 1. KIN-MUS-04 · Kin: re-read your audit against the tree itself (C15, C16, C17)
 
-**Due:** 2026-12-01 · **State:** now
+**Due:** 2026-12-01 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
 
 **Why:** Your audit (score 9) read Gemini's Drive files but not the tree, so it missed that the 1922 marriage is in the New York City index (Brooklyn, certificate 4615; FamilySearch 1:1:Q2C2-FQ1P is a record ark) and that his own 1919 petition gives the 1912 arrival. Your findings are now conflicts C15-C17 in the tree.
 
@@ -66,7 +66,7 @@ Updated 2026-12-07 15:27 UTC · 6 open · Rules for every pillar: https://github
 
 ## 2. KIN-MUS-05 · Kin: the Brooklyn marriage certificate itself (Kings, 1922, no. 4615)
 
-**Due:** 2026-12-01 · **State:** now
+**Due:** 2026-12-01 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
 
 **Why:** The NYC Municipal Archives has put its historical marriage certificates online free; certificate 4615 of 1922 (Kings) names both of Joseph Termena's parents and both of Della's in their own hand, which settles C15 without the index.
 
@@ -122,7 +122,7 @@ Updated 2026-12-07 15:27 UTC · 6 open · Rules for every pillar: https://github
 
 ## 3. KIN-MUS-08 · Kin: Audit 'A child's passport: the rules' against today's pages
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-14 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
 
 **Why:** 'A child's passport: the rules' is live in Kin. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
@@ -160,7 +160,7 @@ Updated 2026-12-07 15:27 UTC · 6 open · Rules for every pillar: https://github
 
 ## 4. KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37)
 
-**Due:** 2026-12-06 · **State:** next (starts when the file it checks is in the folder)
+**Due:** 2026-12-06 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
 
 **Why:** An independent reading of the same records, so C16 and C17 rest on two readers, not one.
 
@@ -214,7 +214,7 @@ Updated 2026-12-07 15:27 UTC · 6 open · Rules for every pillar: https://github
 
 ## 5. KIN-MUS-09 · Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63)
 
-**Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
+**Due:** 2026-12-18 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
 
 **Why:** Nothing Gemini delivers is built on until a second reader has checked it.
 
@@ -248,7 +248,7 @@ Updated 2026-12-07 15:27 UTC · 6 open · Rules for every pillar: https://github
 
 ## 6. KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56)
 
-**Due:** 2026-12-20 · **State:** next (starts when the file it checks is in the folder)
+**Due:** 2026-12-20 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
 
 **Why:** Gemini's KIN-GEM-56 will settle H9 (Robert H. Seconder, Wilbur, Bertha, Arthur) from records. A second reader opens each cited page and checks the quotes and the links before the tree changes.
 

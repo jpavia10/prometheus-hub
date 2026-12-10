@@ -22,6 +22,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-10] Claude: deck d169: Kin, every place and period picture opened (the other 366)
+- Joseph: "I don't see why we're stopping at 35 out of 400 something." The other 366 blank places pictures in the Kin media folder were opened one by one, and every one now has a state in album/catalog.js (0 blank). 30 join the album's places chapter (now 49), each tied to a person by facts already in the tree: the troopships, Brest, Camp Devens, Langres and the 29th Engineers' report for Joseph Termenas; the Rouge plant for Joseph Paul Pavia; Halton, the Home Children and Sault Ste. Marie for the Seconders; Holly, the St. Clair Flats and Monroe; the East Tennessee Unionists and Cahaba for Peter Culberson; Waynesville, Cary's 1806 map and the Tellico valley for the Bivens and Kirkland lines; and the colonial Virginia and North Carolina maps.
+- 335 set aside, each with its reason (mislabelled atlas plates such as Newfoundland and Quebec filed under Bruce and Grey, a Malaysian court filed as Virginia, repeats, other families, places no one in the tree lived); 1 was already in Kin (Joseph's Veterans Bureau card). The chapter intro is rewritten to match.
+
 ### [2026-12-08] Claude: deck d168: Kin, the 22 Michiganology records read (Arthur Seconder in his own records)
 - Kin media folder files 164-187, each read at full size. Arthur Seconder's 1915 declaration of intention (Lime Island, Chippewa County; came over from Richards Landing, Ontario, in 1913) and his son Clayton F. Seconder's 1948 death certificate, which names Arthur Seconder (England) and Bertha Lawson (Canada): H9's couple in an original record. Arthur raised to probable, Clayton added, Arthur's birth year is conflict C19 (1885 by his oath, about 1880 by the Barnardo index).
 - Leads kept with their images: Vincent Pavia (Malta 1889 to Detroit 1927, Q33) and two infants of Mrs. Bessie (Clark) Seconder in Pontiac, 1936 and 1938 (new Q49). The 1919 Detroit map goes to the album's places chapter; 16 records of other families with the same surnames set aside with reasons. Log L54.
