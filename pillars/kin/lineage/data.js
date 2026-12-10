@@ -2225,3 +2225,108 @@ window.KIN_LINEAGE.questions.push(
   L.log.push({ id: "L54", date: "2026-12-07", by: "Claude", q: "H9", where: "Kin media folder, Michiganology files 164-187 (Archives of Michigan death certificates and a declaration of intention)", terms: "Pavia, Seconder, Flemming, Kirkland, Sanders", result: "found",
     note: "22 files read at full size. Seconder: Arthur's own 1915 declaration of intention and his son Clayton F. Seconder's 1948 death certificate, which names Clayton's parents Arthur Seconder (England) and Bertha Lawson (Canada): H9's couple in an original record. Arthur raised to probable; Clayton added; Arthur's birth year is conflict C19. Leads: Vincent Pavia (Malta 1889 to Detroit 1927, Q33) and two infants of Mrs. Bessie (Clark) Seconder in Pontiac, 1936 and 1938 (Q49). Set aside: five Italian Pavia families (Termini, Mazara, Marsala), Flemmings of Saginaw, Jackson and Allegan counties (1908 to 1911), Kirklands born in England, Scotland, Connecticut and New York (1906 to 1913), and Sanders of Ingham and Ottawa counties (1910 to 1911). File 184 is a 1919 map of Detroit (its publisher was Topping-Sanders), now in the album's places chapter." });
 })(window.KIN_LINEAGE);
+
+/* 10 Dec 2026: Kathy's text (Grandpa Charles's wife; Joseph's screenshot) and Joseph's own message. Betty's family by name:
+   her parents Audey Coggins and Leslie of Buford, Georgia; her brothers Harold, Donald and Randy, all Coggins; Leslie's second
+   husband Clyde Venable and their children Linda and one unnamed; Betty's three husbands, a Leek or Leak (Rick's father),
+   Charles Sanders and a Fleming (Juny's and Sharon's father). Papa, Charles A. Sanders, was born in Buford. Settles H11 and
+   most of Q42 by the family's word; no record yet. Kathy's contact photo goes on her card (album chapter "sanders"). */
+(function (L) {
+  const P = (id) => L.people.find((p) => p.id === id), Q = (id) => L.questions.find((q) => q.id === id), Fm = (id) => L.families.find((f) => f.id === id);
+  const has = (arr, id) => arr.some((x) => x.id === id);
+  if (!has(L.sources, "S-kathy-1210")) L.sources.push(
+    { id: "S-kathy-1210", short: "Kathy's text about Grandpa's mother's family (10 Dec 2026)", kind: "authored", year: 2026,
+      cite: "Kathy, Grandpa Charles Sanders's wife, text message to Joseph Pavia, 10 December 2026, 5:51 PM (Joseph's screenshot, sent to Claude). Joseph presumes she had it from Grandpa.",
+      read: "\"Papa's grandma was Leslie from Buford GA. She was married to Audey Coggins (that's papa's grandma Leslie); they had Harold, Donald, Randy and Betty. So they were all Coggins. Leslie got divorced and married Clyde Venable, so she became Leslie Venable. They had 2 children, Linda, and don't know name of other child. Betty had a boy, Rick Leek or Leak, [and] Charles Sanders, by different husbands. Betty then married a Fleming and had Juney and Sharon. Hope that helps with your family tree.\" A second message begins \"Papa was born in Buf\" (the rest is hidden in the screenshot; Joseph: \"Buford\")." },
+    { id: "S-owner-1210", short: "Your message about Kathy and Papa (10 Dec 2026)", kind: "authored", year: 2026,
+      cite: "Joseph Pavia, messages to Claude, 10 December 2026.",
+      read: "The contact photo is Papa's wife Kathy; she texted the family information today, from the contact saved as Papa, most likely from what Grandpa told her. Papa was born in Buford." });
+  const K = ["S-kathy-1210"], O = ["S-owner-1210"];
+
+  /* Betty's parents */
+  const bm = P("P-bettymom");
+  if (bm) {
+    bm.status = "family"; delete bm.placeholder; delete bm.hint;
+    bm.names = [{ given: "Leslie", surname: "", type: "as-given", src: K, note: "her maiden name is not known; Leslie in Kathy's text (a record may spell it Lessie, a common Georgia name of her time)" },
+      { given: "Leslie", surname: "Coggins", type: "married", src: K, note: "her name in her first marriage" },
+      { given: "Leslie", surname: "Venable", type: "married", src: K, note: "her name after her second marriage (Kathy: \"so she became Leslie Venable\")" }];
+    bm.summary = "Grandpa Charles's grandmother, his mother Betty's mother: Leslie, from Buford, Georgia (Kathy, 10 Dec 2026). With her first husband, Audey Coggins, she had Harold, Donald, Randy and Betty, all Coggins; they divorced, and she married Clyde Venable and became Leslie Venable, with two more children, Linda and one whose name Kathy does not know. Grandma Laurie met Betty's parents in Buford in the 1970s. Her maiden name, her dates and her grave are still to find (Q42).";
+  }
+  if (!has(L.people, "P-audey")) L.people.push(
+    { id: "P-audey", sex: "M", status: "family", names: [{ given: "Audey", surname: "Coggins", type: "as-given", src: K, note: "spelled Audey in Kathy's text; a record may have Audie, Audy or a formal name" }],
+      summary: "Betty's father, Grandpa Charles's grandfather (Kathy, 10 Dec 2026): Leslie's first husband. Their children Harold, Donald, Randy and Betty were all Coggins. He and Leslie divorced. Where and when he lived and died is still to find (Q42)." },
+    { id: "P-haroldcog", sex: "M", status: "family", names: [{ given: "Harold", surname: "Coggins", type: "birth", src: K }],
+      summary: "Betty's brother, Audey and Leslie Coggins's son (Kathy, 10 Dec 2026): Grandpa Charles's uncle." },
+    { id: "P-donaldcog", sex: "M", status: "family", names: [{ given: "Donald", surname: "Coggins", type: "birth", src: K }],
+      summary: "Betty's brother, Audey and Leslie Coggins's son (Kathy, 10 Dec 2026): Grandpa Charles's uncle. (Not Donald, Caroline Pavia's husband, nor Donald Seconder.)" },
+    { id: "P-lindav", sex: "F", status: "family", names: [{ given: "Linda", surname: "Venable", type: "birth", src: K, note: "her surname at birth, from her father; a married name is not known" }],
+      summary: "Leslie and Clyde Venable's daughter (Kathy, 10 Dec 2026): Betty's half-sister and Grandpa Charles's half-aunt." },
+    { id: "P-venchild", sex: "U", status: "placeholder", placeholder: "Linda's brother or sister", hint: "Kathy does not know the name", names: [],
+      summary: "Leslie and Clyde Venable's other child (Kathy: \"they had 2 children, Linda, and don't know name of other child\")." });
+  const cl = P("P-clyde");
+  if (cl) { cl.names = [{ given: "Clyde", surname: "Venable", type: "as-given", src: K.concat(["S-owner-1127"]) }];
+    cl.summary = "Leslie's second husband (Kathy, 10 Dec 2026; you remembered Clyde): Betty's stepfather and Grandpa Charles's step-grandfather. With Leslie he had Linda and one more child."; }
+  const ra = P("P-randy");
+  if (ra) { ra.names = [{ given: "Randy", surname: "Coggins", type: "birth", src: K.concat(["S-owner-1127"]) }];
+    ra.summary = "Betty's brother, Audey and Leslie Coggins's son (Kathy, 10 Dec 2026, confirming what you remembered): Grandpa Charles's uncle."; }
+  const fc = Fm("F-coggins");
+  if (fc) { fc.partners = ["P-bettymom", "P-audey"]; fc.children = ["P-haroldcog", "P-donaldcog", "P-randy", "P-bettyf"]; fc.uncertain = {}; fc.ended = true; }
+  const fv = Fm("F-bettymom-clyde"); if (fv) fv.children = ["P-lindav", "P-venchild"];
+
+  /* Betty, her husbands and her children */
+  if (!has(L.people, "P-mrleek")) L.people.push(
+    { id: "P-mrleek", sex: "M", status: "placeholder", placeholder: "Mr. Leek or Leak", hint: "Rick's father, Betty's husband", names: [],
+      summary: "Betty's husband before Charles Sanders and Rick's father: his surname was Leek or Leak (Kathy, 10 Dec 2026); his first name is not known yet." },
+    { id: "P-mrfleming", sex: "M", status: "placeholder", placeholder: "Mr. Fleming", hint: "Juny and Sharon's father, Betty's last husband", names: [],
+      summary: "Betty's last husband, the father of Juny and Sharon (Kathy, 10 Dec 2026). Fleming in Kathy's text, Flemming in your baby book; his first name is not known yet." },
+    { id: "P-kathysan", sex: "F", status: "family", living: true, names: [{ given: "Kathy", surname: "", type: "as-given", src: O, note: "her surname is not known yet" }],
+      summary: "Grandpa Charles's wife (your account, 10 Dec 2026). Her text of 10 December named Betty's whole Coggins family. Not Kathy Seconder or Kathy Holgate (Drobot)." });
+  const fr = Fm("F-betty-rick"); if (fr) { fr.partners = ["P-bettyf", "P-mrleek"]; fr.ended = true; }
+  const fj = Fm("F-betty-juny"); if (fj) { fj.partners = ["P-bettyf", "P-mrfleming"]; fj.uncertain = {}; }
+  if (!Fm("F-charles-kathy")) L.families.push({ id: "F-charles-kathy", partners: ["P-charles", "P-kathysan"], children: [] });
+  const bf = P("P-bettyf");
+  if (bf) {
+    bf.names = [{ given: "Betty", surname: "Coggins", type: "birth", src: K.concat(["S-owner-1127"]), note: "her maiden name: the daughter of Audey Coggins and Leslie (Kathy, 10 Dec 2026), as you remembered" },
+      { given: "Betty", surname: "Flemming", type: "married", src: ["S-babybook", "S-owner-1127"], note: "the name in your baby book: her last married name" },
+      { given: "Betty", surname: "Fleming", type: "variant", src: K, note: "Kathy's spelling of her last husband's name" }];
+    bf.summary = "Grandpa Charles's mother: born Betty Coggins, the daughter of Audey Coggins and Leslie of Buford, Georgia, with three brothers, Harold, Donald and Randy (Kathy, 10 Dec 2026). Her mother remarried, to Clyde Venable, and had Linda and one more child. Betty had a son by each of her first two husbands: Rick by a Mr. Leek or Leak, and Charles by Charles Sanders; then she married a Fleming (Flemming in your baby book) and had Juny and Sharon. Grandma Laurie doubted Coggins (28 Nov); Kathy's account, most likely from Grandpa himself, names the whole Coggins family. Records of her birth, marriages and death are Q42.";
+  }
+  const rk = P("P-rick");
+  if (rk) { rk.names = [{ given: "Rick", surname: "Leek", type: "as-given", src: K.concat(["S-owner-1127"]), note: "\"Leek or Leak\" (Kathy); the spelling is not settled" }, { given: "Rick", surname: "Leak", type: "variant", src: K }];
+    rk.summary = "Grandpa Charles's older brother (your account): Rick Leek or Leak, Betty's son by her husband before Charles Sanders (Kathy, 10 Dec 2026). His full given name is still to ask (Q39)."; }
+  const ju = P("P-juny");
+  if (ju) { ju.names = [{ given: "Juny", surname: "Fleming", type: "as-given", src: K.concat(["S-owner-1127"]), note: "Juney in Kathy's text: a family name for him (Junior?); Fleming (Kathy) or Flemming (your baby book)" }];
+    ju.summary = "Grandpa Charles's younger brother: Betty's son by her last husband, Mr. Fleming (Kathy, 10 Dec 2026), and Sharon's full brother. His real given name is still to ask; Juny may be short for Junior (Q39)."; }
+  const sh = P("P-sharon");
+  if (sh) { sh.names = [{ given: "Sharon", surname: "Fleming", type: "birth", src: K.concat(["S-owner-1127"]), note: "her surname at birth, from her father (Kathy); a married name is not known" }];
+    sh.summary = "Grandpa Charles's only sister: Betty and Mr. Fleming's daughter, Juny's full sister (Kathy, 10 Dec 2026). Her daughter is Angie. She has died (your mother, 28 Nov 2026). Because Grandpa had one sister, Joann (Tania's mother) is not his sister."; }
+  const ch = P("P-charles");
+  if (ch) {
+    if (!ch.names.some((n) => n.given === "Papa")) ch.names.push({ given: "Papa", surname: "", type: "as-used", src: O, note: "what the family calls him" });
+    ch.summary = "Your mother's father, Papa. Born in Buford, Georgia (Kathy, and you, 10 Dec 2026), and raised there and, for the most part, in Detroit, on West Grand Boulevard by Henry Ford Hospital (your account, 27 Nov 2026). His mother Betty was born a Coggins in Buford. He has an older brother, Rick Leek or Leak, a younger brother, Juny, and one sister, Sharon (her daughter is Angie): Rick, Charles, and Juny and Sharon had three different fathers. His wife is Kathy. He remembers Cumming, Georgia, the next county seat over, having no Black residents at all when he was there: the family story \"Grandpa Charles: Buford to West Grand Boulevard\" tells why.";
+  }
+
+  /* H11 settled, questions, ask table */
+  const h11 = L.hypotheses.find((h) => h.id === "H11");
+  if (h11 && !/^Settled/.test(h11.text)) h11.text = "Settled by the family's word (Kathy, 10 Dec 2026): Betty's last husband was a Fleming, the father of both Juny and Sharon, so both were born Flemings. (Fleming in Kathy's text, Flemming in your baby book: a record will give the spelling.) It was: Flemming was the surname of her last husband, most likely Juny's father.";
+  const q42 = Q("Q42");
+  if (q42) { q42.q = "Betty (Coggins) Fleming, Grandpa Charles's mother. The family's word is now full (Kathy, 10 Dec 2026): her parents Audey Coggins and Leslie of Buford, Georgia; her brothers Harold, Donald and Randy; her mother's second husband Clyde Venable and their daughter Linda; Betty's three husbands, a Leek or Leak, Charles Sanders and a Fleming. Still to find in records: Betty's birth, marriages and death; Audey and Leslie Coggins with their children in the 1940 census; Leslie's maiden name; Clyde and Leslie Venable's graves. Grandma Laurie doubted Coggins (28 Nov); Kathy's account names the whole family.";
+    q42.sources = "1940 and 1950 censuses, Gwinnett and Hall counties, Georgia (Audey or Audie Coggins; Clyde and Leslie or Lessie Venable); Find a Grave (Coggins and Venable, Buford area); Georgia marriages and deaths; Michigan marriages and deaths (Betty Fleming or Flemming); Grandpa and Kathy"; }
+  const q39 = Q("Q39");
+  if (q39) q39.q = "Grandpa Charles's brothers and sister, with their surnames now from Kathy (10 Dec 2026): Rick Leek or Leak (which spelling, and his given name), Juny Fleming (his real given name: is Juny short for Junior?) and Sharon Fleming (Angie's mother; when and where she died). Also the fathers of your uncles Tim and Michael, with their surnames.";
+  L.askTable = L.askTable || [];
+  if (!L.askTable.some((g) => g.who === "Papa and Kathy")) L.askTable.splice(2, 0, { who: "Papa and Kathy", why: "Grandpa's own family, from Buford to Detroit.", ask: [
+    { q: "Audey Coggins and Leslie: when were they born and when did they die, and where are they buried? What was Leslie's maiden name?", ref: "Q42" },
+    { q: "Rick's father, Mr. Leek or Leak, and Juny and Sharon's father, Mr. Fleming: their first names, and which spelling is right?", ref: "Q42" },
+    { q: "Juny's real first name: is Juny short for Junior?", ref: "Q39" },
+    { q: "Linda Venable: her married name, and the name of her brother or sister?", ref: "Q42" },
+    { q: "When did Betty die, and where is she buried?", ref: "Q42" },
+    { q: "When did the family move from Buford to Detroit, and why?", ref: "Q42" }] });
+  const mom = L.askTable.find((g) => g.who === "Mom");
+  if (mom) {
+    mom.ask = mom.ask.filter((a) => !/maiden name \(Laurie doubts Coggins\)/.test(a.q));
+    const a = mom.ask.find((x) => /Rick and Juny: their last names/.test(x.q)); if (a) a.q = "Grandpa's brother Juny: his real first name (Junior?), and Angie's last name?";
+  }
+  L.log.push({ id: "L55", date: "2026-12-10", by: "Claude", q: "Q42", where: "Kathy's text to you (screenshot) and your message", terms: "Betty's parents and brothers; her husbands; Papa's birthplace", result: "found",
+    note: "Betty's family by name: parents Audey Coggins and Leslie of Buford, Georgia; brothers Harold, Donald and Randy (Randy confirmed); Leslie's second husband Clyde Venable (his surname) and their children Linda and one unnamed; Rick's surname Leek or Leak; Juny and Sharon Flemings, one father (H11 settled). Papa was born in Buford. Kathy, Papa's wife, added with her photo. All of it the family's word. A first check of the 1950 census name index (NARA) for Venable and Coggins households in Gwinnett, Hall, Forsyth, Jackson, Barrow, DeKalb and Fulton counties and Wayne County, Michigan, found no Clyde and Leslie Venable or Audey Coggins; the machine-read index misreads many names, so this is not a negative." });
+})(window.KIN_LINEAGE);
