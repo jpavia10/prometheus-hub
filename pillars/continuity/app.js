@@ -75,13 +75,26 @@
     };
   }
 
+  /* A version 1 vault exactly as encryptText writes it (2026-12-10, SEC-01: a load used to take any file with a salt, an IV and a
+     ciphertext, and decrypt trusted the file's iteration count). Returns what is wrong, or null. */
+  const b64len = (x) => typeof x === "string" && x.length % 4 === 0 && /^[A-Za-z0-9+/]*={0,2}$/.test(x) ? x.length / 4 * 3 - (x.endsWith("==") ? 2 : x.endsWith("=") ? 1 : 0) : -1;
+  function envelopeProblem(v) {
+    if (!v || typeof v !== "object" || Array.isArray(v)) return "Not a Continuity vault file";
+    if (v.v !== 1 || v.kdf !== "PBKDF2-SHA256" || v.cipher !== "AES-256-GCM") return "Not a version 1 Continuity vault (AES-256-GCM, PBKDF2-SHA256)";
+    if (!Number.isInteger(v.iter) || v.iter < 100000 || v.iter > 2000000) return "The vault's key-stretching count is out of range";
+    if (b64len(v.salt) !== 16 || b64len(v.iv) !== 12 || b64len(v.ct) < 16) return "The vault's salt, IV or ciphertext is malformed";
+    return null;
+  }
+
   async function decryptVault(envelope, passphrase) {
-    if (!envelope || !envelope.salt || !envelope.iv || !envelope.ct) throw new Error("No encrypted vault present");
+    if (!envelope) throw new Error("No encrypted vault present");
+    const bad = envelopeProblem(envelope);
+    if (bad) throw new Error(bad);
     const subtle = (globalThis.crypto || window.crypto).subtle;
     const salt = fromB64(envelope.salt);
     const iv = fromB64(envelope.iv);
     const ct = fromB64(envelope.ct);
-    const key = await deriveKey(passphrase, salt, +envelope.iter || KDF_ITERATIONS, ["decrypt"]);
+    const key = await deriveKey(passphrase, salt, envelope.iter, ["decrypt"]);
     try {
       const plain = await subtle.decrypt({ name: "AES-GCM", iv }, key, ct);
       return td.decode(plain);
@@ -91,6 +104,9 @@
   }
 
   let unlockedText = null;
+  /* Bumped by every lock, seal, load and import (2026-12-10, SEC-01): an unlock still deriving its key when one of them happens is
+     dropped, so locking can no longer be undone by a slow unlock finishing afterwards. */
+  let vaultOp = 0;
 
   window.CONTINUITY = {
     encryptText,
@@ -131,6 +147,7 @@
             <button class="btn" id="co-btn-seal" type="button">Encrypt &amp; Seal Vault</button>
             <button class="btn quiet" id="co-btn-dl" type="button">Download .vault.json</button>
             <button class="btn quiet" id="co-btn-load" type="button">Load .vault.json</button>
+            <button class="btn quiet" id="co-btn-prev" type="button" hidden>Put back the previous vault</button>
           </div>
         </div>
         <div id="co-envelope" style="margin-top:12px"></div>
@@ -251,6 +268,9 @@
     }
 
     banner.dataset.state = unlockedText !== null ? "open" : vault ? "sealed" : "empty";
+    const prev = S.get("vaultPrev", null);
+    $("#co-btn-prev").hidden = !(prev && prev.vault);
+    if (prev && prev.vault) $("#co-btn-prev").title = `Kept ${String(prev.savedAt || "").slice(0, 10)} when the vault was last replaced (still encrypted)`;
 
     $("#co-envelope").replaceChildren(vault
       ? h("div.mono-box", null, `Authenticated Envelope v${vault.v} · Salt(${vault.salt.slice(0, 12)}…) · IV(${vault.iv.slice(0, 10)}…) · Ciphertext(${vault.ct.length} b64 chars)`)
@@ -346,18 +366,36 @@
     };
   }
 
+  /* Locking clears the decrypted text from memory and the page; also used by the idle and hidden-page auto-lock below. */
+  function lockVault(message) {
+    vaultOp++;
+    unlockedText = null;
+    $("#co-plain").value = "";
+    $("#co-unlock-form").pass.value = "";
+    if (message) toast(message);
+    paint();
+    emitStore();
+  }
+  /* Before the sealed vault is replaced (a new seal, a loaded file, an import), the one it replaces is kept, still encrypted, as
+     vaultPrev, so a mistyped passphrase or a wrong file can be undone with "Put back the previous vault". */
+  const keepPrevious = (cur) => !cur || S.set("vaultPrev", { savedAt: new Date().toISOString(), vault: cur });
+  const sameVault = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
   $("#co-unlock-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const pass = e.target.pass.value, vault = S.get("vault", null);
     if (!vault) { toast("No sealed vault yet — compose below and press Encrypt & Seal Vault"); return; }
+    const my = ++vaultOp;
     try {
-      unlockedText = await decryptVault(vault, pass);
+      const text = await decryptVault(vault, pass);
+      if (my !== vaultOp) return;
+      unlockedText = text;
       e.target.pass.value = "";
       toast("Vault decrypted into memory");
       paint();
       emitStore();
     } catch (err) {
-      toast(err.message);
+      if (my === vaultOp) toast(err.message);
     }
   });
 
@@ -365,29 +403,26 @@
     const pass = $("#co-unlock-form").pass.value;
     const text = $("#co-plain").value;
     if (!text.trim()) { toast("Write runbook notes to encrypt first"); return; }
+    vaultOp++;
     try {
       const env = await encryptText(text, pass);
-      S.set("vault", env);
-      unlockedText = null;
-      $("#co-plain").value = "";
-      $("#co-unlock-form").pass.value = "";
+      const cur = S.get("vault", null);
+      if (!keepPrevious(cur)) { toast("Could not keep a copy of the current vault, so nothing was sealed. Download it first."); return; }
+      /* The text is cleared only once the sealed vault is saved, reads back the same, and that saved copy decrypts with this passphrase to
+         exactly this text (2026-12-10: a failed save used to clear it anyway). If any check fails, the vault before this seal is put back. */
+      const putBack = () => { if (cur) S.set("vault", cur); else S.set("vault", null); };
+      if (!S.set("vault", env) || !sameVault(S.get("vault", null), env)) { putBack(); toast("This device would not save the vault: your text is still here, not sealed."); return; }
+      let back = null;
+      try { back = await decryptVault(S.get("vault", null), pass); } catch (_) { back = null; }
+      if (back !== text) { putBack(); toast("The saved vault did not read back correctly: your text is still here, not sealed."); return; }
       if (window.PB && PB.events) PB.events.publish({ type: "continuity.sealed", pillar: "continuity", title: "Sovereign vault sealed" });
-      toast("Encrypted with AES-256-GCM & locked");
-      paint();
-      emitStore();
+      lockVault("Encrypted with AES-256-GCM & locked");
     } catch (err) {
       toast(err.message);
     }
   });
 
-  $("#co-btn-lock").addEventListener("click", () => {
-    unlockedText = null;
-    $("#co-plain").value = "";
-    $("#co-unlock-form").pass.value = "";
-    toast("Vault locked — plaintext wiped from DOM & memory");
-    paint();
-    emitStore();
-  });
+  $("#co-btn-lock").addEventListener("click", () => lockVault("Vault locked — plaintext wiped from DOM & memory"));
 
   $("#co-btn-dl").addEventListener("click", () => {
     const vault = S.get("vault", null);
@@ -400,16 +435,26 @@
     if (!f) return;
     try {
       const v = JSON.parse(await f.text());
-      if (!v || !v.salt || !v.iv || !v.ct) throw new Error("Not a valid .vault.json envelope");
-      S.set("vault", v);
-      unlockedText = null;
-      $("#co-plain").value = "";
-      toast("Encrypted .vault.json loaded — enter passphrase to unlock");
-      paint();
-      emitStore();
+      const bad = envelopeProblem(v);
+      if (bad) throw new Error(bad + ": nothing was changed");
+      const cur = S.get("vault", null);
+      if (cur && sameVault(cur, v)) { toast("That file is the vault already on this device"); return; }
+      if (cur && !window.confirm("Replace the sealed vault on this device with this file? The current one is kept, still encrypted, and \"Put back the previous vault\" restores it.")) return;
+      if (!keepPrevious(cur)) throw new Error("Could not keep a copy of the current vault, so it was not replaced");
+      if (!S.set("vault", v)) throw new Error("This device would not save the vault file");
+      lockVault("Encrypted .vault.json loaded — enter passphrase to unlock");
     } catch (err) {
       toast(err.message);
     }
+  });
+
+  $("#co-btn-prev").addEventListener("click", () => {
+    const prev = S.get("vaultPrev", null), cur = S.get("vault", null);
+    if (!prev || !prev.vault) return;
+    if (!window.confirm(`Put back the vault kept ${String(prev.savedAt || "").slice(0, 10)}? The one sealed now becomes the previous vault, so this can be undone.`)) return;
+    if (!S.set("vault", prev.vault)) { toast("This device would not save"); return; }
+    S.set("vaultPrev", cur ? { savedAt: new Date().toISOString(), vault: cur } : null);
+    lockVault("Previous vault put back — enter its passphrase to unlock");
   });
 
   $("#co-sform").addEventListener("submit", (e) => {
@@ -433,7 +478,22 @@
   });
 
   $("#export").onclick = () => download(`continuity_meta_${day()}.json`, S.dump());
-  $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); emitStore(); } catch (e) { toast(e.message); } };
+  $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try {
+    const obj = JSON.parse(await f.text());
+    /* an export carries the vault: a malformed one is refused, and the vault it replaces is kept as the previous vault (2026-12-10) */
+    if (obj && obj.data && typeof obj.data === "object") {
+      delete obj.data.vaultPrev;
+      if (obj.data.vault != null) {
+        const bad = envelopeProblem(obj.data.vault);
+        if (bad) throw new Error(`The file's vault is not usable (${bad}): nothing was imported`);
+        const cur = S.get("vault", null);
+        if (cur && !sameVault(cur, obj.data.vault)) {
+          if (!window.confirm("This file holds a different sealed vault. Import it and replace the one on this device? The current one is kept, still encrypted, and \"Put back the previous vault\" restores it.")) { toast("Nothing was imported"); return; }
+          if (!keepPrevious(cur)) throw new Error("Could not keep a copy of the current vault: nothing was imported");
+        }
+      }
+    }
+    S.load(obj); toast("Imported"); lockVault(); } catch (e) { toast(e.message); } };
 
   paint();
 
@@ -442,6 +502,8 @@
     const host = $("#app");
     let idleTimer = 0;
     function scrubPlaintextRam() {
+      /* 2026-12-10: the auto-lock used to clear the fields but keep the decrypted text in memory, and the next repaint put it back */
+      if (unlockedText !== null) { lockVault("Continuity auto-locked: cleared the decrypted vault from memory."); return; }
       document.querySelectorAll("textarea, input[type='password']").forEach((el) => {
         if (el.id && /plain|secret|pass/i.test(el.id) && el.value) {
           el.value = "";

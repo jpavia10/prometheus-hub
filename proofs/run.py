@@ -460,7 +460,9 @@ with sync_playwright() as p:
         pk.keyboard.press("Escape"); pk.wait_for_timeout(200)
         k5 = pk.evaluate("() => { const g = KIN_LINEAGE_UI.gedcom(), L = g.split(/\\r?\\n/); return { head: L[0], vers: L.includes('2 VERS 7.0'), challenged: L.filter((l) => l === '2 STAT CHALLENGED').length, indi: L.filter((l) => / INDI$/.test(l)).length, fam: L.filter((l) => / FAM$/.test(l)).length, sour: L.filter((l) => / SOUR$/.test(l)).length, end: L.filter(Boolean).pop(), open: !!document.querySelector('.ln-view') }; }")
         wide = pk.evaluate("document.documentElement.scrollWidth")
-        ok = (k1["people"] >= 10 and k1["events"] >= 19 and k1["sources"] >= 16 and k1["conflicts"] >= 9 and 7 <= k1["nodes"] < k1["modelPeople"] and k1["ghosts"] >= 3 and k1["ups"] >= 3 and k1["pills"] >= 3 and fan_first in ("tree", "fan") and climb["buster"] and climb["back"] and k1["lit"] >= 5
+        # ghosts: unknown parents drawn as placeholders. The count falls as the family names people (2026-12-10: Kathy's text named Betty's
+        # father, 3 -> 2), so the proof asks that they are drawn at all, not for a number of them.
+        ok = (k1["people"] >= 10 and k1["events"] >= 19 and k1["sources"] >= 16 and k1["conflicts"] >= 9 and 7 <= k1["nodes"] < k1["modelPeople"] and k1["ghosts"] >= 1 and k1["ups"] >= 3 and k1["pills"] >= 3 and fan_first in ("tree", "fan") and climb["buster"] and climb["back"] and k1["lit"] >= 5
               and not k1["orphan"] and not k1["unclassed"] and not k1["badkind"] and not k1["noarg"] and not k1["noconc"] and k1["first"] == "The family tree" and climb["unsure"] >= 1 and k1["logged"] >= 2 and k1["logShown"] == k1["logged"]
               and k2["who"].startswith("Toni") and k2["sel"] == "P-mother" and k3["who"].startswith("Joseph") and k3["ev"] == k1["jev"] and k3["docs"] >= 20 and k3["maps"] == 2 and k3["cons"] >= 6
               and k4 and k4["img"] and k4["cap"] > 40 and k5["head"] == "0 HEAD" and k5["vers"] and k5["challenged"] == k1["unc"] and k5["indi"] == k1["people"] and k5["fam"] >= 6 and k5["sour"] == k1["sources"] and k5["end"] == "0 TRLR" and not k5["open"]
@@ -950,6 +952,92 @@ with sync_playwright() as p:
     r3 = pg.evaluate("""() => { const s = window.__deck.store; const file = JSON.parse(JSON.stringify(s.exportDeck())); const before = JSON.stringify(s.get('time')) + JSON.stringify(s.get('money'));
       s.update('time', (t) => { t.events = []; }); s.importFile(file); const after = JSON.stringify(s.get('time')) + JSON.stringify(s.get('money')); return { same: before === after, format: file.format, kind: file.kind, slices: Object.keys(file.slices) }; }""")
     proof("DATA-1", "Versioned export and import: the deck file restores Time and Money exactly", r3["same"], json.dumps({k: r3[k] for k in ("format", "kind", "slices")}))
+
+    # VAULT-1..3 (2026-12-10; SEC-01 found by ChatGPT, fixed by Claude): Continuity's sealed vault survives a wrong or different file,
+    # a lock beats an unlock still deriving its key (the idle and hidden-page auto-lock too), and sealing keeps the text until the saved
+    # vault reads back and decrypts. BACKUP-2: the System backup says when photos are missing instead of saving without them, and a
+    # backup's photo comes back byte for byte through tools/recovery/photos.mjs and through a restore.
+    import tempfile, subprocess, hashlib, base64, os as _os
+    tmpv = tempfile.mkdtemp(prefix="proofs-vault-"); VK = "prometheus.continuity.vault"
+    cv = b.new_context(viewport={"width": 384, "height": 832}); pv = cv.new_page(); badv = []; dlg = {"accept": False, "seen": []}
+    pv.on("pageerror", lambda e: badv.append(str(e)[:120]))
+    pv.on("dialog", lambda d: (dlg["seen"].append(d.message[:40]), d.accept() if dlg["accept"] else d.dismiss()))
+    pv.goto(f"{URL}pillars/continuity/", wait_until="load"); pv.wait_for_selector("#co-vstate", timeout=20000)
+    vstate = lambda: pv.evaluate("({ state: document.querySelector('#co-vstate').dataset.state, plain: document.querySelector('#co-plain').value })")
+    def vseal(text, pw):
+        pv.fill("#co-pass", pw); pv.fill("#co-plain", text); pv.click("#co-btn-seal")
+    def vfile(obj, sel, accept):
+        dlg["accept"] = accept; path = _os.path.join(tmpv, f"f{len(_os.listdir(tmpv))}.json"); open(path, "w").write(json.dumps(obj))
+        with pv.expect_file_chooser() as fc: pv.click(sel)
+        fc.value.set_files(path); pv.wait_for_timeout(900)
+    getv = lambda: pv.evaluate(f"localStorage.getItem('{VK}')")
+    vseal("first vault text", "proof-pass-1"); pv.wait_for_function("document.querySelector('#co-vstate').dataset.state === 'sealed' && !document.querySelector('#co-plain').value", timeout=15000)
+    v1 = getv(); env2 = pv.evaluate("CONTINUITY.encryptText('second vault text', 'proof-pass-2')")
+    vfile({"v": 999, "salt": "x", "iv": "y", "ct": "z"}, "#co-btn-load", True); after_bad = getv()
+    vfile(env2, "#co-btn-load", False); after_cancel = getv()
+    vfile(env2, "#co-btn-load", True); after_ok = getv(); prev = pv.evaluate("JSON.parse(localStorage.getItem('prometheus.continuity.vaultPrev') || 'null')")
+    prev_btn = pv.evaluate("!document.querySelector('#co-btn-prev').hidden")
+    dlg["accept"] = True; pv.click("#co-btn-prev"); pv.wait_for_timeout(500); after_putback = getv()
+    vfile({"pillar": "continuity", "data": {"vault": env2}}, "#import", False); after_import_cancel = getv()
+    proof("VAULT-1", "Continuity: a malformed vault file is refused, a different vault replaces the sealed one only after you say yes, the old one is kept and goes back with one button, and Import asks too",
+          after_bad == v1 and after_cancel == v1 and json.loads(after_ok) == env2 and prev and json.dumps(prev["vault"], sort_keys=True) == json.dumps(json.loads(v1), sort_keys=True) and prev_btn and after_putback == v1 and after_import_cancel == v1 and not badv,
+          f"malformed refused: {after_bad == v1}; cancel kept it: {after_cancel == v1}; yes replaced it: {json.loads(after_ok) == env2}; previous kept: {bool(prev)}, button shown: {prev_btn}; put back: {after_putback == v1}; import cancel kept it: {after_import_cancel == v1}; dialogs {dlg['seen']}; errors {badv or 'none'}")
+
+    pv.fill("#co-pass", "proof-pass-1")
+    pv.evaluate("() => { document.querySelector('#co-unlock-form').requestSubmit(); document.querySelector('#co-btn-lock').click(); }"); pv.wait_for_timeout(2500); raced = vstate()
+    pv.fill("#co-pass", "proof-pass-1"); pv.evaluate("document.querySelector('#co-unlock-form').requestSubmit()")
+    pv.wait_for_function("document.querySelector('#co-vstate').dataset.state === 'open'", timeout=15000); opened = vstate()
+    pv.evaluate("() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); delete document.hidden; }")
+    pv.wait_for_timeout(300); pv.click("[data-tab='checklist']"); pv.click("[data-tab='vault']"); pv.evaluate("document.querySelector('#co-unlock-form').dispatchEvent(new Event('input'))"); pv.wait_for_timeout(300)
+    hidden_locked = vstate()
+    proof("VAULT-2", "Continuity: Lock pressed while an unlock is still deriving its key wins (the text never appears); hiding the page locks for real, not just the fields",
+          raced["state"] != "open" and not raced["plain"] and opened["state"] == "open" and opened["plain"] == "first vault text" and hidden_locked["state"] != "open" and not hidden_locked["plain"],
+          f"lock during unlock: {raced}; plain unlock: {opened['state']}; after hiding the page: {hidden_locked}")
+
+    pv.evaluate("""(k) => { const o = Storage.prototype.setItem; window.__realSet = o; Storage.prototype.setItem = function (key, v) { if (key === k) throw new Error('proof: quota'); return o.call(this, key, v); }; }""", VK)
+    vseal("text the device would not keep", "proof-pass-1"); pv.wait_for_timeout(2500); s_fail = vstate(); v_after_fail = getv()
+    pv.evaluate("""(k) => { const o = window.__realSet; let once = true; Storage.prototype.setItem = function (key, v) { if (key === k && once) { once = false; const e = JSON.parse(v); e.ct = (e.ct[0] === 'A' ? 'B' : 'A') + e.ct.slice(1); v = JSON.stringify(e); } return o.call(this, key, v); }; }""", VK)
+    vseal("text that came back changed", "proof-pass-1"); pv.wait_for_timeout(3500); s_bent = vstate(); v_after_bent = getv()
+    pv.evaluate("() => { Storage.prototype.setItem = window.__realSet; }")
+    vseal("third vault text", "proof-pass-1"); pv.wait_for_function("document.querySelector('#co-vstate').dataset.state === 'sealed' && !document.querySelector('#co-plain').value", timeout=15000)
+    back = pv.evaluate("CONTINUITY.decryptVault(JSON.parse(localStorage.getItem('prometheus.continuity.vault')), 'proof-pass-1')")
+    proof("VAULT-3", "Continuity: sealing keeps your text until the saved vault reads back and decrypts to it; a failed or bent save leaves the text and the old vault as they were",
+          s_fail["plain"] == "text the device would not keep" and v_after_fail == v1 and s_bent["plain"] == "text that came back changed" and v_after_bent == v1 and back == "third vault text" and not badv,
+          f"write refused: text kept {s_fail['plain'] == 'text the device would not keep'}, vault unchanged {v_after_fail == v1}; read-back changed: text kept {s_bent['plain'] == 'text that came back changed'}, vault unchanged {v_after_bent == v1}; normal seal decrypts: {back == 'third vault text'}; errors {badv or 'none'}")
+    cv.close()
+
+    PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")
+    def deck_ctx():
+        c = b.new_context(viewport={"width": 384, "height": 832}, accept_downloads=True); pg_ = c.new_page()
+        if MOCK:
+            pg_.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); pg_.route("https://api.weather.gov/**", lambda route, request: route.abort()); pg_.route("**/titan-reliquary/**", lambda route, request: route.abort())
+        pg_.goto(f"{URL}?now={NOW}#/system", wait_until="load"); pg_.wait_for_selector("#backup-all", timeout=20000); return c, pg_
+    SEED = """async (b64) => { const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)); const db = await new Promise((res, rej) => { const r = indexedDB.open('prometheus-argus', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('photos', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+      await new Promise((res, rej) => { const t = db.transaction('photos', 'readwrite'); t.objectStore('photos').put({ id: 'proof-1', caption: 'proof photo', pairId: 'porch', pairRole: 'before', blob: new Blob([bytes], { type: 'image/png' }) }); t.oncomplete = res; t.onerror = () => rej(t.error); }); db.close(); }"""
+    cb, pb = deck_ctx(); pb.evaluate(SEED, base64.b64encode(PNG).decode())
+    with pb.expect_download() as dl: pb.click("#backup-all")
+    fpath = _os.path.join(tmpv, "backup.json"); dl.value.save_as(fpath); bfile = json.load(open(fpath))
+    out = _os.path.join(tmpv, "recovered"); rc = subprocess.run(["node", str(pathlib.Path(__file__).resolve().parents[1] / "tools" / "recovery" / "photos.mjs"), fpath, out], capture_output=True, text=True)
+    rec = (open(_os.path.join(out, "000001.png"), "rb").read() if _os.path.exists(_os.path.join(out, "000001.png")) else b"")
+    cb2, pb2 = deck_ctx()
+    restored = pb2.evaluate("""async (file) => { const m = await import(new URL('deck/core/reach.js', document.baseURI).href); m.previewRestore(file); m.restoreAll(file); await m.restoreIndexedDB(file);
+      const db = await new Promise((res, rej) => { const r = indexedDB.open('prometheus-argus', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+      const row = await new Promise((res) => { const q = db.transaction('photos').objectStore('photos').get('proof-1'); q.onsuccess = () => res(q.result); }); db.close();
+      if (!row || !row.blob) return null; return { b64: btoa(String.fromCharCode(...new Uint8Array(await row.blob.arrayBuffer()))), pairRole: row.pairRole }; }""", bfile)
+    pb2.evaluate("() => { indexedDB.open = () => { const r = {}; setTimeout(() => { r.error = new DOMException('proof: refused'); r.onerror && r.onerror(); }); return r; }; }")
+    pb2.click("#backup-all"); pb2.wait_for_timeout(800); sheet = pb2.evaluate("(document.querySelector('.sheet, [role=dialog]') || {}).textContent || ''")
+    got_dl = []; pb2.on("download", lambda d: got_dl.append(d))
+    pb2.locator(".sheet button", has_text="Cancel").click(); pb2.wait_for_timeout(800)
+    cb3, pb3 = deck_ctx()
+    with pb3.expect_download() as dl3: pb3.click("#backup-all")
+    p3 = _os.path.join(tmpv, "empty.json"); dl3.value.save_as(p3); empty = json.load(open(p3))
+    proof("BACKUP-2", "Back up everything: a photo comes back byte for byte (recovery tool and restore); an unreadable photo archive asks before saving instead of failing or saving quietly; no photos at all saves without asking",
+          bfile.get("photoStatus") == "complete" and bfile.get("idbBytes") == 1 and rc.returncode == 0 and rec == PNG and restored and base64.b64decode(restored["b64"]) == PNG and restored["pairRole"] == "before"
+          and "could not be read" in sheet and not got_dl and empty.get("photoStatus") == "none",
+          f"backup: {bfile.get('photoStatus')}, {bfile.get('idbBytes')} photo with bytes; recovery tool exit {rc.returncode} {rc.stdout.strip()[:120]}{rc.stderr.strip()[:80]}, bytes identical {rec == PNG}; restore identical {bool(restored) and base64.b64decode(restored['b64']) == PNG}; "
+          f"unreadable archive asked: {'could not be read' in sheet}, cancel saved nothing: {not got_dl}; empty device: {empty.get('photoStatus')}")
+    cb.close(); cb2.close(); cb3.close()
 
     skipped = [e for e in errs if "ViewTransition opt-in disabled" in e]; errs = [e for e in errs if e not in skipped]   # the browser dropping its own page-to-page morph is reported, not failed: no script of ours is involved and the page still lands
     proof("DECK-2", "No script errors during the run", not errs, ("; ".join(errs[:4]) or "none") + (f"; the browser skipped the page-to-page morph {len(skipped)} time(s) (open item: cause not found)" if skipped else ""))

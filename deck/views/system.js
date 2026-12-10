@@ -1,7 +1,7 @@
 /* System: where the data lives and how it leaves. One deck file in and out, one file per capability, the home point, the sky,
    and the honest list of what is on the deck. Nothing here talks to a server. */
 import { put, h, icon, toast, ask, download, pickFile, chip, bars, plural } from "../core/ui.js";
-import { backupAll, previewRestore, restoreAll, snapshotIndexedDB, restoreIndexedDB, rollbackRestore } from "../core/reach.js";
+import { backupAll, previewRestore, restoreAll, readPhotoArchive, restoreIndexedDB, rollbackRestore } from "../core/reach.js";
 import { today, addDays, fmtDay } from "../core/dates.js";
 import { pillarStats, busMoneySales } from "../core/legacy.js";
 import { PILLARS } from "../pillars.js";
@@ -49,7 +49,15 @@ export function render(root, route, ctx) {
         return h("p.quiet", { id: "keep-state" }, k === true ? "This browser has agreed to keep Prometheus's data (it is not cleared when the phone runs low on space). Clearing browsing data still wipes it: keep a backup."
           : k === false ? "This browser has not agreed to keep Prometheus's data yet: it may clear it when space runs low. Installing Prometheus to the home screen usually fixes that. Keep a backup."
           : "Storage protection: not reported by this browser. Keep a backup.", sw && sw.ran ? ` Pillars checked in the background today: ${sw.ran}, deadlines known: ${sw.after}.` : ""); })(),
-      h("div.row", h("button.btn", { type: "button", id: "backup-all", onclick: async () => { await snapshotIndexedDB(); const b = backupAll(); try { localStorage.setItem("prom.deck.lastBackupAt", new Date().toISOString()); } catch (_) {} download(`prometheus-everything-${t}.json`, b); toast(`Saved ${b.count} stores and ${b.idbCount || 0} Argus photo blobs.`); } }, icon("download", 18), "Back up everything"),
+      h("div.row", h("button.btn", { type: "button", id: "backup-all", onclick: async () => { const ph = await readPhotoArchive(); const name = (m) => m.caption || m.id || "untitled";
+          if (ph.status === "unavailable" || ph.status === "partial") {
+            const why = ph.status === "unavailable" ? `The Argus photo archive could not be read (${ph.error}). This backup would hold ${ph.rows.length ? `only the last saved copy of ${ph.rows.length} photo${ph.rows.length > 1 ? "s" : ""}` : "no photos"}.`
+              : `${ph.missing.length} of ${ph.rows.length} Argus photos have no readable image (${ph.missing.slice(0, 3).map(name).join(", ")}${ph.missing.length > 3 ? ", …" : ""}); they would be saved as text only.`;
+            if (!(await ask("Back up without every photo?", `${why} Everything else is complete. Cancel to keep looking (open Argus, or close other Prometheus tabs and try again).`, "Back up anyway"))) return toast("No backup saved.");
+          }
+          const b = backupAll({ "prometheus-argus/photos": ph.rows }, ph.status); try { localStorage.setItem("prom.deck.lastBackupAt", new Date().toISOString()); } catch (_) {} download(`prometheus-everything-${t}.json`, b);
+          const miss = (b.idbCount || 0) - (b.idbBytes || 0);
+          toast(`Saved ${b.count} stores and ${b.idbBytes || 0} Argus photo${b.idbBytes === 1 ? "" : "s"}${ph.status === "none" ? " (Argus holds none)" : ""}.${miss ? ` ${miss} saved as text only.` : ""}${ph.status === "unavailable" ? " The live photo archive was not readable." : ""}`); } }, icon("download", 18), "Back up everything"),
         h("button.btn.ghost", { type: "button", id: "restore-all", onclick: async () => { const f = await pickFile(); if (!f) return; let file, pr; try { file = JSON.parse(await f.text()); pr = previewRestore(file); } catch (e) { return toast(e.message || "That file could not be read."); }
           if (!pr.add.length && !pr.change.length && !pr.idbCount) return toast("Nothing to restore: this device already holds the same.");
           const ok = await ask("Restore from this backup?", `${pr.add.length} new, ${pr.change.length} changed stores (${pr.pillars.join(", ") || "deck"}), and ${pr.idbCount || 0} Argus photo blobs. ${pr.same.length} stores unchanged. External (${(pr.excludedExternal || []).join(", ")}) untouched.`, "Restore");

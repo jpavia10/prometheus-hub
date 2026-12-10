@@ -189,39 +189,68 @@ function dataUrlToBlob(dataUrl) {
   return new Blob([bytes], { type: mime });
 }
 
-export async function snapshotIndexedDB() {
-  if (typeof globalThis.indexedDB === "undefined") return idbCache || {};
-  const out = {};
+/* A photo's bytes as a base64 data URL that decodes (DUR-01, 2026-12-10). */
+const readablePhoto = (u) => typeof u === "string" && /^data:[^,;]*;base64,[A-Za-z0-9+/]+={0,2}$/.test(u) && (u.length - u.indexOf(",") - 1) % 4 === 0;
+
+/* The Argus photo archive as the whole-device backup sees it (DUR-01, 2026-12-10; found by ChatGPT, first patch by Codex, ported and
+   reworked by Claude at Joseph's word: "distinguish between a collection that genuinely contains no photos and one whose photo storage
+   cannot be accessed ... I don't want incomplete backups silently succeeding, but I also don't want unnecessary backup failures").
+   Before, a failed read was swallowed and the backup fell back to the metadata-only list while still counting those rows as photos.
+   status  "none"         the archive opened and holds no photos (or this browser has no photo storage and no saved copy): nothing is missing
+           "complete"     every photo with its image bytes
+           "partial"      the archive opened, but some photos have no readable image: `missing` lists them (id, caption)
+           "unavailable"  the archive could not be opened or read (`error` says why); `rows` is the last saved copy on this device, if any
+   Only "none" and "complete" back up without asking (deck/views/system.js). A browser without IndexedDB cannot run Argus, so there the
+   saved copy (written by a restore) is the archive. */
+const photoRow = ({ id, pillar, caption, at, dhash, grade, pairId, pairRole, width, height }, blobDataUrl) => ({ id, pillar, caption, at, dhash, grade, pairId, pairRole, width, height, blobDataUrl });
+function photoState(rows, source, error) {
+  const missing = rows.filter((r) => !r || !readablePhoto(r.blobDataUrl)).map((r) => ({ id: r && r.id, caption: (r && r.caption) || "" }));
+  if (error) return { status: "unavailable", rows, missing, source, error };
+  return { status: !rows.length ? "none" : missing.length ? "partial" : "complete", rows, missing, source };
+}
+const savedPhotoCopy = () => { const r = readIdbSnapshotSync({})["prometheus-argus/photos"]; return Array.isArray(r) ? r : []; };
+
+export async function readPhotoArchive() {
+  if (typeof globalThis.indexedDB === "undefined") return photoState(savedPhotoCopy(), "saved copy");
+  let rows;
   try {
     const db = await new Promise((res, rej) => {
       const r = globalThis.indexedDB.open("prometheus-argus", 1);
       r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains("photos")) r.result.createObjectStore("photos", { keyPath: "id" }); };
       r.onsuccess = () => res(r.result);
       r.onerror = () => rej(r.error);
+      r.onblocked = () => rej(new Error("another Prometheus tab is upgrading the archive"));
     });
-    const rows = await new Promise((res, rej) => {
-      const t = db.transaction("photos", "readonly");
-      const rq = t.objectStore("photos").getAll();
-      rq.onsuccess = () => res(rq.result || []);
-      rq.onerror = () => rej(rq.error);
-    });
-    db.close();
-    const fullRows = [];
-    for (const row of rows) {
-      const dataUrl = row.blobDataUrl || await blobToDataUrl(row.blob);
-      const { id, pillar, caption, at, dhash, grade, pairId, pairRole, width, height } = row;
-      fullRows.push({ id, pillar, caption, at, dhash, grade, pairId, pairRole, width, height, blobDataUrl: dataUrl });
-    }
-    out["prometheus-argus/photos"] = fullRows;
-    idbCache = out;
-    const s = ls();
-    if (s) {
-      const meta = fullRows.map(({ id, pillar, caption, at, dhash, grade, pairId, pairRole, width, height }) => ({ id, pillar, caption, at, dhash, grade, pairId, pairRole, width, height }));
-      try { s.setItem("prometheus.argus.idbMeta", JSON.stringify(meta)); } catch {}
-      try { s.setItem("prometheus.argus.idbSnapshot", JSON.stringify(fullRows)); } catch {}
-    }
-  } catch {}
-  return out;
+    try {
+      rows = await new Promise((res, rej) => {
+        const t = db.transaction("photos", "readonly");
+        const rq = t.objectStore("photos").getAll();
+        rq.onsuccess = () => res(rq.result || []);
+        rq.onerror = () => rej(rq.error);
+      });
+    } finally { db.close(); }
+  } catch (e) {
+    return photoState(savedPhotoCopy(), "saved copy", (e && e.message) || String(e) || "the browser refused");
+  }
+  const fullRows = [];
+  for (const row of rows) {
+    let dataUrl = null;
+    try { dataUrl = row.blob ? await blobToDataUrl(row.blob) : row.blobDataUrl; } catch { dataUrl = null; }
+    fullRows.push(photoRow(row, readablePhoto(dataUrl) ? dataUrl : null));
+  }
+  idbCache = { "prometheus-argus/photos": fullRows };
+  const s = ls();
+  if (s) {
+    try { s.setItem("prometheus.argus.idbMeta", JSON.stringify(fullRows.map((r) => photoRow(r)).map(({ blobDataUrl, ...m }) => m))); } catch {}
+    try { s.setItem("prometheus.argus.idbSnapshot", JSON.stringify(fullRows)); } catch {}
+  }
+  return photoState(fullRows, "live");
+}
+
+/* Kept for the background warm-up below and older callers: the archive's rows, or null when it could not be read. */
+export async function snapshotIndexedDB() {
+  const a = await readPhotoArchive();
+  return a.status === "unavailable" ? null : { "prometheus-argus/photos": a.rows };
 }
 
 if (typeof window !== "undefined" && typeof globalThis.indexedDB !== "undefined") {
@@ -248,7 +277,9 @@ function readIdbSnapshotSync(keysMap) {
   return out;
 }
 
-export function backupAll() {
+/* photoSnapshot: the photo rows from readPhotoArchive() (the System page passes them, with its status); without them, the last read or the
+   saved copy, and the file says "unchecked". */
+export function backupAll(photoSnapshot, photoStatus) {
   const s = ls();
   const keys = {};
   if (s) {
@@ -257,13 +288,16 @@ export function backupAll() {
       if (k && OURS(k)) keys[k] = s.getItem(k);
     }
   }
-  const idb = readIdbSnapshotSync(keys);
+  const idb = photoSnapshot ?? readIdbSnapshotSync(keys);
+  /* the live read carries every photo: drop the local mirror of the same rows so the file does not hold them twice */
+  if (photoSnapshot && keys["prometheus.argus.idbSnapshot"] === JSON.stringify(photoSnapshot["prometheus-argus/photos"])) delete keys["prometheus.argus.idbSnapshot"];
   const inventory = {};
   for (const k of Object.keys(keys)) {
     const owner = k.startsWith("prom.deck.") ? "hub-deck" : k.startsWith("hearth.") ? "hearth" : (k.split(".")[1] || "other");
     inventory[owner] = (inventory[owner] || 0) + 1;
   }
-  const photoCount = Array.isArray(idb["prometheus-argus/photos"]) ? idb["prometheus-argus/photos"].length : 0;
+  const photoRows = Array.isArray(idb["prometheus-argus/photos"]) ? idb["prometheus-argus/photos"] : [];
+  const photoCount = photoRows.length, photoBytes = photoRows.filter((r) => r && readablePhoto(r.blobDataUrl)).length;
   return {
     format: "prometheus-device",
     schema: "prometheus-backup",
@@ -272,6 +306,8 @@ export function backupAll() {
     exported: new Date().toISOString(),
     count: Object.keys(keys).length,
     idbCount: photoCount,
+    idbBytes: photoBytes,
+    photoStatus: photoStatus || "unchecked",
     excludedExternal: [...EXCLUDED_EXTERNAL],
     inventory,
     keys,
