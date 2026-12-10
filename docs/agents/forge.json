@@ -1,6 +1,6 @@
 {
- "built": "2026-12-10T16:00:33Z",
- "checked": "2026-12-10T16:00:33Z",
+ "built": "2026-12-10T20:30:49Z",
+ "checked": "2026-12-10T20:30:49Z",
  "version": 2,
  "today": "2026-12-10",
  "sources": {
@@ -18,7 +18,7 @@
    "entries": 212,
    "synced": "2026-12-08T07:10:47Z"
   },
-  "titan_scores": 186,
+  "titan_scores": 187,
   "hub_scores": 353,
   "pending_scores": 3
  },
@@ -176,15 +176,15 @@
    },
    "probation": true,
    "scores": {
-    "n": 5,
-    "avg": 6.6,
-    "last10": 6.6,
+    "n": 6,
+    "avg": 7.0,
+    "last10": 7.0,
     "last": {
      "ai": "Gemini API",
-     "n": 5,
-     "date": "2026-12-07",
-     "what": "-20261207-1505 and -1514 (3.6 Flash; HW-gemini-api-verify-20261206-1, 2 lines each; 4 Hydrogen and 3.6 Flash both answered HTTP 503 'high demand' after two call",
-     "score": 6.0,
+     "n": 6,
+     "date": "2026-12-08/10",
+     "what": "-20261208-0945 (38 lines; HW-gemini-api-verify-20261207-1), -20261210-0613 (38 lines) and -0618 (25 lines; HW-gemini-api-verify-20261210-1), -20261210-1333 (3 l",
+     "score": 9.0,
      "where": "Titan"
     }
    }
@@ -32125,6 +32125,14 @@
    "date": "2026-12-07",
    "what": "-20261207-1505 and -1514 (3.6 Flash; HW-gemini-api-verify-20261206-1, 2 lines each; 4 Hydrogen and 3.6 Flash both answered HTTP 503 'high demand' after two call",
    "score": 6.0,
+   "where": "Titan"
+  },
+  {
+   "ai": "Gemini API",
+   "n": 6,
+   "date": "2026-12-08/10",
+   "what": "-20261208-0945 (38 lines; HW-gemini-api-verify-20261207-1), -20261210-0613 (38 lines) and -0618 (25 lines; HW-gemini-api-verify-20261210-1), -20261210-1333 (3 l",
+   "score": 9.0,
    "where": "Titan"
   },
   {
