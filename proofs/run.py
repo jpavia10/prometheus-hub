@@ -962,7 +962,12 @@ with sync_playwright() as p:
     cv = b.new_context(viewport={"width": 384, "height": 832}); pv = cv.new_page(); badv = []; dlg = {"accept": False, "seen": []}
     pv.on("pageerror", lambda e: badv.append(str(e)[:120]))
     pv.on("dialog", lambda d: (dlg["seen"].append(d.message[:40]), d.accept() if dlg["accept"] else d.dismiss()))
-    pv.goto(f"{URL}pillars/continuity/", wait_until="load"); pv.wait_for_selector("#co-vstate", timeout=20000)
+    # WebCrypto (crypto.subtle) needs a secure origin: https, localhost or 127.0.0.1. CI serves http://prometheus.test, which is not one,
+    # so the vault proofs use the same server by its 127.0.0.1 address there (the live run is https and stays as it is).
+    import re as _re
+    VURL = _re.sub(r"^http://[^/:]+", "http://127.0.0.1", URL) if URL.startswith("http://") else URL
+    pv.goto(f"{VURL}pillars/continuity/", wait_until="load"); pv.wait_for_selector("#co-vstate", timeout=20000)
+    if not pv.evaluate("!!(window.isSecureContext && crypto && crypto.subtle)"): proof("VAULT-0", "Continuity runs on a secure origin (WebCrypto available)", False, f"{VURL} is not a secure context")
     vstate = lambda: pv.evaluate("({ state: document.querySelector('#co-vstate').dataset.state, plain: document.querySelector('#co-plain').value })")
     def vseal(text, pw):
         pv.fill("#co-pass", pw); pv.fill("#co-plain", text); pv.click("#co-btn-seal")
