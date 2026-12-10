@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
 
 
 - MYT-GRK-03 · Mythos: What changed in 'Registering your work' against today's pages · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 
 - MYT-GEM-07 · Mythos: 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions · due 2026-12-14
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
 
 
 - MYT-MUS-01 · Mythos: Audit 'The public-domain texts behind the canon' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

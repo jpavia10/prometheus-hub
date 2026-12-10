@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
 
 
 - FOR-GRK-03 · Forge: check 25 Forge rows against their queue files (state, due, owner) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 
 - FOR-GEM-09 · Forge: the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar · due 2026-12-14
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
 
 
 - FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09) · due 2026-12-18 · waits for its input file

@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
 
 
 - HEA-GRK-05 · Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 
 - HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other) · due 2026-12-13
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:47 UTC · 4 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
 
 
 - HEA-MUS-07 · Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

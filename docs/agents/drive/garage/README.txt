@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
 
 
 - GAR-GRK-05 · Garage: NHTSA recalls, TSBs and investigations opened since 1 Nov 2026 for the 2025 Sorento Hybrid and the MT-07 · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 
 - GAR-GEM-20 · Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual · due 2026-12-13
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
 
 
 - GAR-MUS-06 · Garage: Audit 'Cold weather and winter: the Sorento Hybrid' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

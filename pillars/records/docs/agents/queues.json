@@ -1235,7 +1235,7 @@
       "https://www.boe.ca.gov/"
      ],
      "steps": [
-      "From the Kern County Assessor and Treasurer-Tax Collector and the Board of Equalization: the homeowners' exemption (form BOE-266, the $7,000 and the deadline), what a supplemental bill is and when it comes, the two installments and delinquency dates, and Prop 19's base-year transfer rule for a primary residence. Where kerncounty.com refuses you, use the BOE's page or the county's PDF and say so."
+      "From the Kern County Assessor and Treasurer-Tax Collector and the Board of Equalization: the homeowners' exemption (form BOE-266, its amount and the deadline), what a supplemental bill is and when it comes, the two installments and delinquency dates, and Prop 19's base-year transfer rule for a primary residence. Where kerncounty.com refuses you, use the BOE's page or the county's PDF and say so."
      ],
      "deliver": {
       "file": "records_gemini_property-tax_{YYYYMMDD-HHMM}.json",

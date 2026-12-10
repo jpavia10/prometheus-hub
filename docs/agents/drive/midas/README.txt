@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
 
 
 - MID-GRK-01 · Give every debt in the book its APR, minimum, due day, limit and promo end · due 2026-11-09
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:47 UTC · 4 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 4 open in this pillar.
 
 
 - MID-GEM-15 · Midas: 30 minimum-payment and payment-due lines from issuers' sample statements · due 2026-12-06
@@ -32,7 +32,7 @@ Updated 2026-12-10 15:47 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
 
 
 - MID-MUS-05 · Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json) · due 2026-12-12 · DELIVERED 2026-12-08, waiting for its check (do not redo)

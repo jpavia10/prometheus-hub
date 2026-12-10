@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
 
 
 - BAS-GRK-05 · Bastion: What changed in 'Evacuation zones for the towns around you' against today's pages · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 3 open in this pillar.
 
 
 - BAS-GEM-17 · Bastion: storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) · due 2026-12-14
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:47 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:47 UTC · 2 open in this pillar.
+Updated 2026-12-10 15:48 UTC · 2 open in this pillar.
 
 
 - BAS-MUS-05 · Bastion: Audit 'Every official alert channel, and how to sign up' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)

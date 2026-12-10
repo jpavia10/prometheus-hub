@@ -1,6 +1,6 @@
 HOMEWORK — Gemini (every pillar)
 
-Updated 2026-12-10 15:47 UTC. 112 to do across 29 pillars.
+Updated 2026-12-10 15:48 UTC. 112 to do across 29 pillars.
 
 When Joseph asks 'do you have homework?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -4573,7 +4573,7 @@ IN THIS ORDER:
 - https://www.boe.ca.gov/
 
 **Do this:**
-1. From the Kern County Assessor and Treasurer-Tax Collector and the Board of Equalization: the homeowners' exemption (form BOE-266, the $7,000 and the deadline), what a supplemental bill is and when it comes, the two installments and delinquency dates, and Prop 19's base-year transfer rule for a primary residence. Where kerncounty.com refuses you, use the BOE's page or the county's PDF and say so.
+1. From the Kern County Assessor and Treasurer-Tax Collector and the Board of Equalization: the homeowners' exemption (form BOE-266, its amount and the deadline), what a supplemental bill is and when it comes, the two installments and delinquency dates, and Prop 19's base-year transfer rule for a primary residence. Where kerncounty.com refuses you, use the BOE's page or the county's PDF and say so.
 
 **Make:** `records_gemini_property-tax_{YYYYMMDD-HHMM}.json`
 

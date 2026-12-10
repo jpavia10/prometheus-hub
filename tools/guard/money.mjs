@@ -67,6 +67,8 @@ export const ALLOW = [
   ["pillars/continuity/legacy-policies.js", "provider legacy-policy reference (CON-GEM-03): a help-centre URL's article id matches the card pattern; no account numbers"],
   ["pillars/aegis/research-r9.js", "public reference (run 9, 6 Dec 2026): California minimum insurance limits, FAIR Plan and CEA terms and statutory thresholds as the DMV, CDI and the plans publish them"],
   ["pillars/atlas/research-r9.js", "public reference (run 9, 6 Dec 2026): IRS, SSA and EDD wage bases, rates and caps; Labor Code rules"],
+  ["pillars/hearth/research-r10.js", "public reference (run 10, 10 Dec 2026): Kern permit fees, the air district's change-out voucher amounts and published appliance figures"],
+  ["pillars/records/research-r10.js", "public reference (run 10, 10 Dec 2026): DMV license and ID fees and the Kern Recorder's copy fees as the agencies publish them"],
   ["pillars/hearth/research-r9.js", "public reference (run 9, 6 Dec 2026): code thresholds and published rebate amounts from the agencies and utilities"],
   ["pillars/kin/research-r9.js", "public reference (run 9, 6 Dec 2026): public records: obituary and record transcriptions that quote historical dollar figures, no account data"],
   ["pillars/kin/research-r8.js", "public records (run 8): obituary and record transcriptions that quote historical dollar figures, no account data"],
