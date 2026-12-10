@@ -62,6 +62,7 @@
      logged service points at its schedule item by id, so renaming an interval keeps its history; rows logged before 10 Dec 2026
      carry only the name and still match by it. */
   const coll = (base) => (veh().key === "mt07" ? "mt07-" : "") + base;
+  const hit = { ref: null, until: 0 };                                       // the record a link opened, marked for a moment
   const recRef = (base, id) => (window.PRec ? PRec.ref("garage", coll(base), id) : `garage/${coll(base)}/${encodeURIComponent(id)}`);
   // An id counts only while that item is still on the schedule: loading a factory schedule gives every item a new id, and then
   // the name is what ties a service to its item again (as it did before ids).
@@ -392,6 +393,8 @@
       : `<div class="stat-s">Log two fills to unlock measured MPG and $/mi.</div>`;
     $("#g-fills").innerHTML = fills.slice(0, 10).map((x) => `<div class="kv"><span>${x.date} · ${num(x.odometer)} mi · ${num(x.gallons, 2)} gal${x.busLogged ? " · on bus" : ""}</span><b>${money(x.cost)}</b></div>`).join("") || `<p class="empty">No fills logged yet.</p>`;
     paintTrip();
+    // a record opened from a link stays marked through a repaint (the row is rebuilt each paint)
+    if (hit.ref && Date.now() < hit.until) { const n = [...document.querySelectorAll("[data-rec]")].find((x) => x.dataset.rec === hit.ref); if (n) n.classList.add("pk-hit"); }
   }
 
   $("#g-route").addEventListener("change", (e) => { if (e.target.value !== "custom") { $("#g-trip-mi").value = e.target.value; paintTrip(); } });
@@ -519,9 +522,11 @@
     const m = /[#&]rec=([^&]+)/.exec(location.hash); if (!m || !window.PRec) return;
     const q = PRec.parse(decodeURIComponent(m[1])); if (!q || q.pillar !== "garage") return;
     const want = q.collection.startsWith("mt07-") ? "mt07" : "sorento";
+    hit.ref = PRec.ref(q.pillar, q.collection, q.id); hit.until = Date.now() + 2600;
     if (S.get("activeVehicle", "sorento") !== want) { S.set("activeVehicle", want); paint(); paintPaperworkAndDossier(); }
-    const node = [...document.querySelectorAll("[data-rec]")].find((n) => n.dataset.rec === PRec.ref(q.pillar, q.collection, q.id));
+    const node = [...document.querySelectorAll("[data-rec]")].find((n) => n.dataset.rec === hit.ref);
     if (node && PK.reveal) PK.reveal(node); else if (!node) toast("That record is not on this device");
+    setTimeout(() => { hit.ref = null; const n = document.querySelector(".pk-hit[data-rec]"); if (n) n.classList.remove("pk-hit"); }, 2700);
   }
   setTimeout(openRec, 120);
   window.addEventListener("hashchange", openRec);

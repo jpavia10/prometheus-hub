@@ -1080,7 +1080,9 @@ with sync_playwright() as p:
 
     # opened from a link while the other vehicle is showing: Garage switches to the Sorento and shows the row
     pw7.evaluate("localStorage.setItem('prometheus.garage.activeVehicle', JSON.stringify('mt07'))")
-    pw7.goto(URL + "pillars/garage/#rec=" + ref.replace("/", "%2F"), wait_until="load"); pw7.wait_for_timeout(700)
+    pw7.goto(URL + "pillars/garage/#rec=" + ref.replace("/", "%2F"), wait_until="load")
+    try: pw7.wait_for_function("(ref) => [...document.querySelectorAll('[data-rec]')].some((x) => x.dataset.rec === ref && x.classList.contains('pk-hit'))", arg=ref, timeout=2400)
+    except Exception: pass                                                    # reported below as hit False
     wr["deep"] = pw7.evaluate("""(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return null;
         const r = n.getBoundingClientRect(); const panel = n.closest('.glass');
         return { hit: n.classList.contains('pk-hit'), visible: r.top >= 0 && r.bottom <= innerHeight && r.height > 0, vehicle: JSON.parse(localStorage.getItem('prometheus.garage.activeVehicle')),
