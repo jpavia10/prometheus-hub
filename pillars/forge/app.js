@@ -11,8 +11,8 @@
   "use strict";
   const { $, h, day, toast, store, download, pickFile } = PK;
   const S = store("forge"), app = $("#app"), Q = new URLSearchParams(location.search);
-  const AIS = ["Gemini", "Grok", "Muse", "ChatGPT", "Gemini API", "Argon", "Hydrogen", "Claude"];
-  const ROLE_TAG = { Argon: "Gemini agent · orchestrator", Hydrogen: "Gemini agent · executor", "Gemini API": "the API, one sub-source per model" };
+  const AIS = ["Gemini", "Grok", "Muse", "ChatGPT", "Carbon", "Astra", "Gemini API", "Argon", "Hydrogen", "Claude"];
+  const ROLE_TAG = { Carbon: "Gemini 4 Carbon in Antigravity · builds on branches", Astra: "Athenaeum's creative builder", Argon: "Gemini agent · orchestrator", Hydrogen: "Gemini agent · executor", "Gemini API": "the API, one sub-source per model" };
   const SRC = { hub: "Prometheus pillars", titan: "Titan · research loop", tproj: "Titan · projects", board: "Gemini agents' workboard", mine: "Your hand-outs" };
   const SRC_SHORT = { hub: "Pillars", titan: "Titan loop", tproj: "Titan projects", board: "Workboard", mine: "Yours" };
   const STATES = { todo: "To do", late: "Late", week: "Due this week", queued: "Later", delivered: "Delivered, not checked", done: "Done", withdrawn: "Withdrawn" };

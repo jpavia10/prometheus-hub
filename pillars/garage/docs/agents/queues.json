@@ -2521,6 +2521,50 @@
       "a verdict without the page it came from",
       "a row Gemini missed that has no URL and quote of its own"
      ]
+    },
+    {
+     "id": "GAR-MUS-08",
+     "title": "Garage: the signature-experience brief Carbon will build from",
+     "state": "now",
+     "added": "2026-12-11",
+     "due": "2026-12-18",
+     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+     "unlocks": "The best briefs become Carbon's build tasks; Garage's becomes its signature view if Joseph approves.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)",
+      "https://jpavia10.github.io/prometheus-hub/pillars/garage/",
+      "https://github.com/jpavia10/prometheus-hub/tree/main/pillars/garage",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/garage/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, ../../kit/records.js, ../../kit/links.js, calc.js, schedule.js, mt07.js, recalls.js, reference-data.js, app.js, ../../kit/homestead-cockpit.js, ../../kit/ref.js, reference.js, fees.js",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/garage/pillar.json",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "Use Garage on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: schedule, service, fill, paperwork, mt07-schedule, mt07-service, mt07-fill, mt07-paperwork).",
+      "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+      "Cut anything you could say of any pillar."
+     ],
+     "deliver": {
+      "file": "garage_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order"
+     },
+     "count": 1,
+     "self_check": [
+      "Every field you name exists in the pillar's records today.",
+      "Each of the eight sections is there and specific to this pillar.",
+      "The two common tasks are counted in taps, now and after."
+     ],
+     "done_when": "A brief Claude can hand to Carbon without a question.",
+     "checks": [
+      "Claude checks every named field against the pillar's records and the live page."
+     ],
+     "rejected_if": [
+      "generic advice or a feature list",
+      "data the pillar does not have",
+      "a desktop-first layout",
+      "another pillar's brief with the names changed",
+      "files saved anywhere but the folder named here"
+     ]
     }
    ]
   },
@@ -2530,37 +2574,224 @@
    "tasks": [
     {
      "id": "GAR-GPT-01",
-     "title": "Garage: phone audit: 15 findings",
-     "state": "parked",
-     "due": "2026-11-24",
-     "why": "Owner, 2026-11-16: every pillar loaded with homework so it stops opening empty; this is public data Garage uses.",
+     "title": "Garage: phone walk-through, 10 findings with exact steps",
+     "state": "now",
+     "added": "2026-12-11",
+     "due": "2026-12-18",
+     "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+     "unlocks": "Every finding that reproduces is fixed in Garage.",
      "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md (the script, the file, how it is checked)",
       "https://jpavia10.github.io/prometheus-hub/pillars/garage/",
       "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
      ],
      "steps": [
-      "Open the pillar on a phone; use every section; only what you saw."
+      "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+      "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+      "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
      ],
      "deliver": {
-      "file": "garage_chatgpt_phone-audit_{YYYYMMDD-HHMM}.json",
-      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
-      "shape": "JSON array of objects, one per row: {\"n\",\"where\",\"what is wrong\",\"why it matters\",\"fix in one sentence\"}"
+      "file": "garage_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)"
      },
-     "count": 15,
-     "done_when": "15 rows (or the whole document) in the shape, every source opening and saying what the row says.",
+     "count": 10,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "1, 2, 3 ..."
+      },
+      {
+       "name": "where",
+       "type": "text",
+       "rule": "Section > control"
+      },
+      {
+       "name": "device",
+       "type": "text",
+       "rule": "browser and size"
+      },
+      {
+       "name": "steps",
+       "type": "text",
+       "rule": "numbered, from the starting state"
+      },
+      {
+       "name": "what_happens",
+       "type": "text",
+       "rule": "what you saw"
+      },
+      {
+       "name": "should_happen",
+       "type": "text",
+       "rule": "what should happen"
+      },
+      {
+       "name": "severity",
+       "type": "text",
+       "rule": "high, medium or low"
+      },
+      {
+       "name": "screenshot",
+       "type": "text",
+       "rule": "file name beside it, or empty"
+      }
+     ],
+     "self_check": [
+      "You followed every finding's steps a second time and saw it again.",
+      "Nothing about desktop only, taste or wording."
+     ],
+     "done_when": "10 findings, 6 of them reproduced by Claude at 390 px.",
      "checks": [
-      "Claude opens 10 rows at random."
+      "Claude repeats 6 findings at random at 390 px."
      ],
      "rejected_if": [
-      "fewer rows than the count, or a row missing a field of the shape",
-      "a row copied from another row with the names changed",
-      "a URL that does not open, is a front page or a search page, or does not say what the row claims",
-      "a quote that is not on the page it cites (Claude opens 10 rows at random)",
-      "a file saved anywhere but the folder named here, or under another name",
-      "a real private person's name, address or phone number",
-      "anything about Joseph's own accounts, balances, mail, messages or records (public facts only)"
+      "fewer than 4 of the 6 reproduce",
+      "taste, wording or desktop-only findings",
+      "real personal data",
+      "files saved anywhere but the folder named here"
      ],
-     "review": "Parked 2026-11-23 (Claude): Joseph relies on Gemini from now on; HUB-GEM-16 covers the audit by reading each pillar's code."
+     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; rewritten to PHONE-WALK.md)"
+    },
+    {
+     "id": "GAR-GPT-02",
+     "title": "Garage: find real defects in its code, each one proven (6 confirmed)",
+     "state": "now",
+     "added": "2026-12-11",
+     "due": "2026-12-18",
+     "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+     "unlocks": "A fix in Garage for every defect you prove, each with a regression test credited to you in the shared log.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/DEFECT-HUNT.md (the standard: what counts, how to prove it, the file)",
+      "https://github.com/jpavia10/prometheus-hub/tree/main/pillars/garage",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/garage/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, ../../kit/records.js, ../../kit/links.js, calc.js, schedule.js, mt07.js, recalls.js, reference-data.js, app.js, ../../kit/homestead-cockpit.js, ../../kit/ref.js, reference.js, fees.js",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/garage/pillar.json",
+      "https://jpavia10.github.io/prometheus-hub/pillars/garage/",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+      "Hunt in Garage's own code (record collections: schedule (service interval), service (service done), fill (fuel fill), paperwork (paperwork), mt07-schedule (MT-07 service interval), mt07-service (MT-07 service done), mt07-fill (MT-07 fuel fill), mt07-paperwork (MT-07 paperwork)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+      "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+      "Rank by harm. Leave out anything you did not reproduce."
+     ],
+     "deliver": {
+      "file": "garage_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ garage_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)"
+     },
+     "count": 6,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "1, 2, 3 ... in order of harm"
+      },
+      {
+       "name": "file_line",
+       "type": "text",
+       "rule": "where it is, e.g. pillars/x/app.js:123"
+      },
+      {
+       "name": "category",
+       "type": "text",
+       "rule": "data-loss, wrong-value, broken-link, privacy, crash, offline, phone, access or perf"
+      },
+      {
+       "name": "severity",
+       "type": "text",
+       "rule": "high, medium or low (DEFECT-HUNT.md)"
+      },
+      {
+       "name": "what_happens",
+       "type": "text",
+       "rule": "what the page or code does"
+      },
+      {
+       "name": "should_happen",
+       "type": "text",
+       "rule": "what it should do"
+      },
+      {
+       "name": "proof",
+       "type": "text",
+       "rule": "test or steps"
+      },
+      {
+       "name": "proof_detail",
+       "type": "text",
+       "rule": "the test file and title, or the numbered steps from a stated start"
+      },
+      {
+       "name": "fix",
+       "type": "text",
+       "rule": "one or two sentences"
+      }
+     ],
+     "self_check": [
+      "Every test fails on the baseline for the reason its row states, and you ran it.",
+      "Every step list starts from a stated state and you followed it yourself.",
+      "No real personal data anywhere."
+     ],
+     "done_when": "6 findings that Claude reproduces on the baseline you name.",
+     "checks": [
+      "Claude runs every test and follows every step list on that baseline."
+     ],
+     "rejected_if": [
+      "fewer than 4 findings reproduce",
+      "a finding that is style, naming, an opinion or a missing feature",
+      "a test that fails for another reason than the one stated",
+      "a change to any file other than the test files",
+      "real personal data",
+      "files saved anywhere but the folder named here"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "carbon",
+   "name": "Carbon",
+   "tasks": [
+    {
+     "id": "GAR-CAR-01",
+     "title": "Garage as precision instruments: a signature view behind ?view=instruments (branch carbon/GAR-CAR-01)",
+     "state": "now",
+     "added": "2026-12-11",
+     "due": "2026-12-22",
+     "why": "Joseph, 11 Dec 2026: he runs Gemini 4 Carbon in Antigravity; peak season, full effort. The evolution commission, sections XVIII and XIX.",
+     "unlocks": "Garage's signature experience from the records it already keeps; Joseph decides if it becomes the default.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/GARAGE-INSTRUMENTS-carbon.md (the whole assignment: baseline, interface, acceptance)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "Read GARAGE-INSTRUMENTS-carbon.md whole, and everything it lists under Baseline or Read first, before writing anything.",
+      "Meet every acceptance point and say in a short note how you checked each."
+     ],
+     "deliver": {
+      "file": "branch carbon/GAR-CAR-01",
+      "folder": "a branch in jpavia10/prometheus-hub (never main), or the folder named here as a ZIP when you cannot push: Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "as GARAGE-INSTRUMENTS-carbon.md says"
+     },
+     "count": 1,
+     "self_check": [
+      "Every acceptance point in GARAGE-INSTRUMENTS-carbon.md holds on the baseline you name.",
+      "Nothing outside the files it allows is changed.",
+      "No real personal data."
+     ],
+     "done_when": "Claude checks every acceptance point in GARAGE-INSTRUMENTS-carbon.md and they hold.",
+     "checks": [
+      "Claude runs it against GARAGE-INSTRUMENTS-carbon.md's acceptance list on the baseline."
+     ],
+     "rejected_if": [
+      "an acceptance point in GARAGE-INSTRUMENTS-carbon.md fails",
+      "a change outside the files the assignment allows",
+      "real personal data",
+      "delivered anywhere but the place named here"
+     ]
     }
    ]
   }

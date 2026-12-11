@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 
 - KAI-GRK-06 · Kairos Meridian: the 2027 clock changes for the places Joseph travels (US, Mexico, EU, UK, the Philippines) (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 
 - KAI-GEM-21 · Kairos: sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO) · due 2026-12-17
@@ -30,10 +30,36 @@ Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 
+- KAI-MUS-06 · Kairos Meridian: the signature-experience brief Carbon will build from · due 2026-12-18
+    make: kairos_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
 - KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18) · due 2026-12-18 · waits for its input file
     make: kairos_muse_sky-2027-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
 - KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19) · due 2026-12-18 · waits for its input file
     make: kairos_muse_carriers-2027-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+
+## ChatGPT
+
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+
+
+- KAI-GPT-01 · Kairos Meridian: phone walk-through, 10 findings with exact steps · due 2026-12-18
+    make: kairos_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 findings, 6 of them reproduced by Claude at 390 px.
+- KAI-GPT-02 · Kairos Meridian: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+    make: kairos_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ kairos_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
+
+## Carbon
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Carbon in Kairos Meridian right now.
+
+## Astra
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Astra in Kairos Meridian right now.

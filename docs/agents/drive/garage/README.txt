@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 
 - GAR-GRK-07 · Garage: I-5 Grapevine closures and chain controls in the last 30 days (Caltrans and CHP) (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 
 - GAR-GEM-20 · Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual · due 2026-12-13
@@ -30,10 +30,37 @@ Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 
 - GAR-MUS-06 · Garage: Audit 'Cold weather and winter: the Sorento Hybrid' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: garage_muse_r9-winter-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- GAR-MUS-08 · Garage: the signature-experience brief Carbon will build from · due 2026-12-18
+    make: garage_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
 - GAR-MUS-07 · Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22) · due 2026-12-18 · waits for its input file
     make: garage_muse_car-seats-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+
+## ChatGPT
+
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+
+
+- GAR-GPT-01 · Garage: phone walk-through, 10 findings with exact steps · due 2026-12-18
+    make: garage_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 findings, 6 of them reproduced by Claude at 390 px.
+- GAR-GPT-02 · Garage: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+    make: garage_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ garage_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
+
+## Carbon
+
+Updated 2026-12-11 15:26 UTC · 1 open in this pillar.
+
+
+- GAR-CAR-01 · Garage as precision instruments: a signature view behind ?view=instruments (branch carbon/GAR-CAR-01) · due 2026-12-22
+    make: branch carbon/GAR-CAR-01 · how many: 1 · done when: Claude checks every acceptance point in GARAGE-INSTRUMENTS-carbon.md and they hold.
+
+## Astra
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Astra in Garage right now.

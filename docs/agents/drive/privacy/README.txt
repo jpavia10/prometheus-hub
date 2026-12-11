@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 
 - PRI-GRK-07 · Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 4 open in this pillar.
 
 
 - PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24 · due 2026-12-13
@@ -32,10 +32,36 @@ Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 
 - PRI-MUS-07 · Privacy: Audit 'More people-search sites to opt out of' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: privacy_muse_r5-optouts-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- PRI-MUS-09 · Privacy · CA DROP: the signature-experience brief Carbon will build from · due 2026-12-18
+    make: privacy_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
 - PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18) · due 2026-12-18 · waits for its input file
     make: privacy_muse_meta-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+
+## ChatGPT
+
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+
+
+- PRI-GPT-01 · Privacy · CA DROP: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+    make: privacy_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ privacy_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
+- PRI-GPT-02 · Privacy · CA DROP: phone walk-through, 10 findings with exact steps · due 2026-12-18
+    make: privacy_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 findings, 6 of them reproduced by Claude at 390 px.
+
+## Carbon
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Carbon in Privacy · CA DROP right now.
+
+## Astra
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Astra in Privacy · CA DROP right now.

@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 
 - BAS-GRK-07 · Bastion: official posts in the last 30 days about the mountain communities (Kern Fire, Kern OES, NWS, Caltrans, SCE) (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 
 - BAS-GEM-17 · Bastion: storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) · due 2026-12-14
@@ -30,10 +30,36 @@ Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 
 - BAS-MUS-05 · Bastion: Audit 'Every official alert channel, and how to sign up' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: bastion_muse_r6-alerts-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- BAS-MUS-07 · Bastion · Mountain Prep: the signature-experience brief Carbon will build from · due 2026-12-18
+    make: bastion_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
 - BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17) · due 2026-12-18 · waits for its input file
     make: bastion_muse_water-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+
+## ChatGPT
+
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+
+
+- BAS-GPT-01 · Bastion · Mountain Prep: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+    make: bastion_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ bastion_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
+- BAS-GPT-02 · Bastion · Mountain Prep: phone walk-through, 10 findings with exact steps · due 2026-12-18
+    make: bastion_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 findings, 6 of them reproduced by Claude at 390 px.
+
+## Carbon
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Carbon in Bastion · Mountain Prep right now.
+
+## Astra
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Astra in Bastion · Mountain Prep right now.

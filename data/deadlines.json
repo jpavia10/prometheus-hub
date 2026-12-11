@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 15:59 UTC",
+ "updated": "2026-12-11 15:26 UTC",
  "tasks": [
   {
    "due": "2026-11-09",
@@ -44,17 +44,6 @@
    "title": "Kin: the Brooklyn marriage certificate itself (Kings, 1922, no. 4615)",
    "state": "now",
    "count": 0
-  },
-  {
-   "due": "2026-12-06",
-   "pillar": "hub",
-   "pillar_name": "Prometheus Hub",
-   "ai": "chatgpt",
-   "ai_name": "ChatGPT",
-   "id": "HUB-GPT-02",
-   "title": "TRIAL: blind second read of 45 rows from 15 Gemini files nobody has read yet",
-   "state": "now",
-   "count": 45
   },
   {
    "due": "2026-12-06",
@@ -1300,6 +1289,28 @@
    "count": 15
   },
   {
+   "due": "2026-12-15",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HUB-GPT-02",
+   "title": "TRIAL: blind second read of 45 rows from 15 Gemini files nobody has read yet",
+   "state": "now",
+   "count": 45
+  },
+  {
+   "due": "2026-12-16",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HUB-GPT-12",
+   "title": "Red team: break the record contract, hand-off and reveal (failing tests only)",
+   "state": "now",
+   "count": 3
+  },
+  {
    "due": "2026-12-16",
    "pillar": "midas",
    "pillar_name": "Midas Ledger",
@@ -1345,6 +1356,17 @@
   },
   {
    "due": "2026-12-17",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "HUB-MUS-11",
+   "title": "Workflows B, C and D on a phone: walk each end to end, 12 findings",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-17",
    "pillar": "kairos",
    "pillar_name": "Kairos Meridian",
    "ai": "gemini",
@@ -1353,6 +1375,28 @@
    "title": "Kairos: sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)",
    "state": "now",
    "count": 24
+  },
+  {
+   "due": "2026-12-17",
+   "pillar": "kin",
+   "pillar_name": "Kin",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "KIN-GEM-66",
+   "title": "Kin: the 8 research questions nobody is on, every search logged (Workflow D)",
+   "state": "now",
+   "count": 24
+  },
+  {
+   "due": "2026-12-17",
+   "pillar": "observatory",
+   "pillar_name": "Observatory",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "OBS-GEM-12",
+   "title": "Observatory: 15 developments of the last 60 days that bear on Athenaeum's questions (Workflow F)",
+   "state": "now",
+   "count": 15
   },
   {
    "due": "2026-12-17",
@@ -1402,6 +1446,28 @@
    "due": "2026-12-18",
    "pillar": "aegis",
    "pillar_name": "Aegis · Insurance & Cover",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "AEG-GPT-01",
+   "title": "Aegis · Insurance & Cover: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "aegis",
+   "pillar_name": "Aegis · Insurance & Cover",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "AEG-GPT-02",
+   "title": "Aegis · Insurance & Cover: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "aegis",
+   "pillar_name": "Aegis · Insurance & Cover",
    "ai": "grok",
    "ai_name": "Grok",
    "id": "AEG-GRK-03",
@@ -1430,6 +1496,28 @@
    "title": "Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "aether",
+   "pillar_name": "Aether · Atmospheric & Field Lab",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "AET-GPT-01",
+   "title": "Aether · Atmospheric & Field Lab: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "aether",
+   "pillar_name": "Aether · Atmospheric & Field Lab",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "AET-GPT-02",
+   "title": "Aether · Atmospheric & Field Lab: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -1466,6 +1554,39 @@
   },
   {
    "due": "2026-12-18",
+   "pillar": "aether",
+   "pillar_name": "Aether · Atmospheric & Field Lab",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "AET-MUS-07",
+   "title": "Aether · Atmospheric & Field Lab: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "apollo",
+   "pillar_name": "Apollo Temple",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "APO-GPT-01",
+   "title": "Apollo Temple: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "apollo",
+   "pillar_name": "Apollo Temple",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "APO-GPT-02",
+   "title": "Apollo Temple: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
    "pillar": "apollo",
    "pillar_name": "Apollo Temple",
    "ai": "grok",
@@ -1499,6 +1620,39 @@
   },
   {
    "due": "2026-12-18",
+   "pillar": "apollo",
+   "pillar_name": "Apollo Temple",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "APO-MUS-06",
+   "title": "Apollo Temple: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "argus",
+   "pillar_name": "Argus Album",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "ARG-GPT-01",
+   "title": "Argus Album: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "argus",
+   "pillar_name": "Argus Album",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "ARG-GPT-02",
+   "title": "Argus Album: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
    "pillar": "argus",
    "pillar_name": "Argus Album",
    "ai": "grok",
@@ -1529,6 +1683,39 @@
    "title": "Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "argus",
+   "pillar_name": "Argus Album",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "ARG-MUS-07",
+   "title": "Argus Album: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "athenaeum",
+   "pillar_name": "Athenaeum · Idea Vault",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "ATH-GPT-01",
+   "title": "Athenaeum · Idea Vault: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "athenaeum",
+   "pillar_name": "Athenaeum · Idea Vault",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "ATH-GPT-02",
+   "title": "Athenaeum · Idea Vault: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -1578,6 +1765,28 @@
    "due": "2026-12-18",
    "pillar": "atlas",
    "pillar_name": "Atlas · Work & Pay",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "ATL-GPT-01",
+   "title": "Atlas · Work & Pay: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "atlas",
+   "pillar_name": "Atlas · Work & Pay",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "ATL-GPT-02",
+   "title": "Atlas · Work & Pay: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "atlas",
+   "pillar_name": "Atlas · Work & Pay",
    "ai": "grok",
    "ai_name": "Grok",
    "id": "ATL-GRK-03",
@@ -1606,6 +1815,28 @@
    "title": "Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "bastion",
+   "pillar_name": "Bastion · Mountain Prep",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "BAS-GPT-01",
+   "title": "Bastion · Mountain Prep: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "bastion",
+   "pillar_name": "Bastion · Mountain Prep",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "BAS-GPT-02",
+   "title": "Bastion · Mountain Prep: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -1642,6 +1873,39 @@
   },
   {
    "due": "2026-12-18",
+   "pillar": "bastion",
+   "pillar_name": "Bastion · Mountain Prep",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "BAS-MUS-07",
+   "title": "Bastion · Mountain Prep: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "continuity",
+   "pillar_name": "Continuity · Sovereign Vault",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "CON-GPT-01",
+   "title": "Continuity · Sovereign Vault: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "continuity",
+   "pillar_name": "Continuity · Sovereign Vault",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "CON-GPT-02",
+   "title": "Continuity · Sovereign Vault: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
    "pillar": "continuity",
    "pillar_name": "Continuity · Sovereign Vault",
    "ai": "grok",
@@ -1672,6 +1936,39 @@
    "title": "Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "continuity",
+   "pillar_name": "Continuity · Sovereign Vault",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "CON-MUS-06",
+   "title": "Continuity · Sovereign Vault: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "forge",
+   "pillar_name": "Forge",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "FOR-GPT-01",
+   "title": "Forge: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "forge",
+   "pillar_name": "Forge",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "FOR-GPT-02",
+   "title": "Forge: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -1719,6 +2016,39 @@
   },
   {
    "due": "2026-12-18",
+   "pillar": "forge",
+   "pillar_name": "Forge",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "FOR-MUS-03",
+   "title": "Forge: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "foundry",
+   "pillar_name": "Foundry",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "FDY-GPT-01",
+   "title": "Foundry: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "foundry",
+   "pillar_name": "Foundry",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "FDY-GPT-02",
+   "title": "Foundry: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
    "pillar": "foundry",
    "pillar_name": "Foundry",
    "ai": "grok",
@@ -1749,6 +2079,39 @@
    "title": "Foundry: second reader on Gemini's price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) (FDY-GEM-09)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "foundry",
+   "pillar_name": "Foundry",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "FDY-MUS-05",
+   "title": "Foundry: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "games",
+   "pillar_name": "Ludus Arcade",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "GAM-GPT-01",
+   "title": "Ludus Arcade: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "games",
+   "pillar_name": "Ludus Arcade",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "GAM-GPT-02",
+   "title": "Ludus Arcade: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -1785,6 +2148,39 @@
   },
   {
    "due": "2026-12-18",
+   "pillar": "games",
+   "pillar_name": "Ludus Arcade",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "GAM-MUS-04",
+   "title": "Ludus Arcade: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "garage",
+   "pillar_name": "Garage",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "GAR-GPT-01",
+   "title": "Garage: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "garage",
+   "pillar_name": "Garage",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "GAR-GPT-02",
+   "title": "Garage: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
    "pillar": "garage",
    "pillar_name": "Garage",
    "ai": "grok",
@@ -1815,6 +2211,39 @@
    "title": "Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "garage",
+   "pillar_name": "Garage",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "GAR-MUS-08",
+   "title": "Garage: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hearth",
+   "pillar_name": "Hephaestus Hearth",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HEA-GPT-01",
+   "title": "Hephaestus Hearth: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hearth",
+   "pillar_name": "Hephaestus Hearth",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HEA-GPT-02",
+   "title": "Hephaestus Hearth: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
   },
   {
    "due": "2026-12-18",
@@ -1875,6 +2304,28 @@
    "due": "2026-12-18",
    "pillar": "hermes",
    "pillar_name": "Hermes Post",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HER-GPT-01",
+   "title": "Hermes Post: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hermes",
+   "pillar_name": "Hermes Post",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HER-GPT-02",
+   "title": "Hermes Post: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hermes",
+   "pillar_name": "Hermes Post",
    "ai": "grok",
    "ai_name": "Grok",
    "id": "HER-GRK-06",
@@ -1903,6 +2354,50 @@
    "title": "Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hermes",
+   "pillar_name": "Hermes Post",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "HER-MUS-05",
+   "title": "Hermes Post: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HUB-GPT-03",
+   "title": "Prometheus Hub: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HUB-GPT-10",
+   "title": "Workflow E: travel preparation joined by reference (a pure module + 12 tests)",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HUB-GPT-11",
+   "title": "Workflow A: an idea traced to everything built from it, rejected results included (a pure module + 12 tests)",
+   "state": "now",
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -1952,6 +2447,28 @@
    "due": "2026-12-18",
    "pillar": "icarus",
    "pillar_name": "Icarus Stake",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "ICA-GPT-01",
+   "title": "Icarus Stake: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "icarus",
+   "pillar_name": "Icarus Stake",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "ICA-GPT-02",
+   "title": "Icarus Stake: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "icarus",
+   "pillar_name": "Icarus Stake",
    "ai": "grok",
    "ai_name": "Grok",
    "id": "ICA-GRK-06",
@@ -1980,6 +2497,39 @@
    "title": "Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "icarus",
+   "pillar_name": "Icarus Stake",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "ICA-MUS-05",
+   "title": "Icarus Stake: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "kairos",
+   "pillar_name": "Kairos Meridian",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "KAI-GPT-01",
+   "title": "Kairos Meridian: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "kairos",
+   "pillar_name": "Kairos Meridian",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "KAI-GPT-02",
+   "title": "Kairos Meridian: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
   },
   {
    "due": "2026-12-18",
@@ -2027,6 +2577,39 @@
   },
   {
    "due": "2026-12-18",
+   "pillar": "kairos",
+   "pillar_name": "Kairos Meridian",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "KAI-MUS-06",
+   "title": "Kairos Meridian: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "kin",
+   "pillar_name": "Kin",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "KIN-GPT-01",
+   "title": "Kin: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "kin",
+   "pillar_name": "Kin",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "KIN-GPT-02",
+   "title": "Kin: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
    "pillar": "kin",
    "pillar_name": "Kin",
    "ai": "grok",
@@ -2057,6 +2640,61 @@
    "title": "Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "midas",
+   "pillar_name": "Midas Ledger",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "MID-GPT-02",
+   "title": "Midas Ledger: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "midas",
+   "pillar_name": "Midas Ledger",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "MID-GPT-03",
+   "title": "Midas Ledger: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "midas",
+   "pillar_name": "Midas Ledger",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "MID-MUS-07",
+   "title": "Midas Ledger: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "mythos",
+   "pillar_name": "Mythos · Creative & Lore Studio",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "MYT-GPT-01",
+   "title": "Mythos · Creative & Lore Studio: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "mythos",
+   "pillar_name": "Mythos · Creative & Lore Studio",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "MYT-GPT-02",
+   "title": "Mythos · Creative & Lore Studio: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -2093,6 +2731,39 @@
   },
   {
    "due": "2026-12-18",
+   "pillar": "mythos",
+   "pillar_name": "Mythos · Creative & Lore Studio",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "MYT-MUS-03",
+   "title": "Mythos · Creative & Lore Studio: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "observatory",
+   "pillar_name": "Observatory",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "OBS-GPT-01",
+   "title": "Observatory: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "observatory",
+   "pillar_name": "Observatory",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "OBS-GPT-02",
+   "title": "Observatory: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
    "pillar": "observatory",
    "pillar_name": "Observatory",
    "ai": "grok",
@@ -2123,6 +2794,39 @@
    "title": "Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "observatory",
+   "pillar_name": "Observatory",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "OBS-MUS-05",
+   "title": "Observatory: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "odyssey",
+   "pillar_name": "Odyssey · Trips & Away Mode",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "ODY-GPT-01",
+   "title": "Odyssey · Trips & Away Mode: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "odyssey",
+   "pillar_name": "Odyssey · Trips & Away Mode",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "ODY-GPT-02",
+   "title": "Odyssey · Trips & Away Mode: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -2159,6 +2863,39 @@
   },
   {
    "due": "2026-12-18",
+   "pillar": "odyssey",
+   "pillar_name": "Odyssey · Trips & Away Mode",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "ODY-MUS-06",
+   "title": "Odyssey · Trips & Away Mode: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "piano",
+   "pillar_name": "Bossa Piano Studio",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "PIA-GPT-01",
+   "title": "Bossa Piano Studio: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "piano",
+   "pillar_name": "Bossa Piano Studio",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "PIA-GPT-02",
+   "title": "Bossa Piano Studio: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
    "pillar": "piano",
    "pillar_name": "Bossa Piano Studio",
    "ai": "grok",
@@ -2189,6 +2926,39 @@
    "title": "Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "piano",
+   "pillar_name": "Bossa Piano Studio",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "PIA-MUS-05",
+   "title": "Bossa Piano Studio: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "polis",
+   "pillar_name": "Polis · Civic & Legal Watch",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "POL-GPT-01",
+   "title": "Polis · Civic & Legal Watch: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "polis",
+   "pillar_name": "Polis · Civic & Legal Watch",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "POL-GPT-02",
+   "title": "Polis · Civic & Legal Watch: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -2225,6 +2995,39 @@
   },
   {
    "due": "2026-12-18",
+   "pillar": "polis",
+   "pillar_name": "Polis · Civic & Legal Watch",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "POL-MUS-06",
+   "title": "Polis · Civic & Legal Watch: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "privacy",
+   "pillar_name": "Privacy · CA DROP",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "PRI-GPT-01",
+   "title": "Privacy · CA DROP: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "privacy",
+   "pillar_name": "Privacy · CA DROP",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "PRI-GPT-02",
+   "title": "Privacy · CA DROP: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
    "pillar": "privacy",
    "pillar_name": "Privacy · CA DROP",
    "ai": "grok",
@@ -2255,6 +3058,39 @@
    "title": "Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "privacy",
+   "pillar_name": "Privacy · CA DROP",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "PRI-MUS-09",
+   "title": "Privacy · CA DROP: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "quartermaster",
+   "pillar_name": "Quartermaster · Supply & Valley Runs",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "QMR-GPT-01",
+   "title": "Quartermaster · Supply & Valley Runs: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "quartermaster",
+   "pillar_name": "Quartermaster · Supply & Valley Runs",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "QMR-GPT-02",
+   "title": "Quartermaster · Supply & Valley Runs: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -2302,6 +3138,39 @@
   },
   {
    "due": "2026-12-18",
+   "pillar": "quartermaster",
+   "pillar_name": "Quartermaster · Supply & Valley Runs",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "QMR-MUS-03",
+   "title": "Quartermaster · Supply & Valley Runs: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "records",
+   "pillar_name": "Records · Paper Killer",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "REC-GPT-01",
+   "title": "Records · Paper Killer: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "records",
+   "pillar_name": "Records · Paper Killer",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "REC-GPT-02",
+   "title": "Records · Paper Killer: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
    "pillar": "records",
    "pillar_name": "Records · Paper Killer",
    "ai": "grok",
@@ -2332,6 +3201,39 @@
    "title": "Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "records",
+   "pillar_name": "Records · Paper Killer",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "REC-MUS-06",
+   "title": "Records · Paper Killer: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "selling",
+   "pillar_name": "Agora",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "SEL-GPT-01",
+   "title": "Agora: find real defects in its code, each one proven (6 confirmed)",
+   "state": "now",
+   "count": 6
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "selling",
+   "pillar_name": "Agora",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "SEL-GPT-02",
+   "title": "Agora: phone walk-through, 10 findings with exact steps",
+   "state": "now",
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -2367,6 +3269,50 @@
    "count": null
   },
   {
+   "due": "2026-12-18",
+   "pillar": "selling",
+   "pillar_name": "Agora",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "SEL-MUS-06",
+   "title": "Agora: the signature-experience brief Carbon will build from",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-20",
+   "pillar": "athenaeum",
+   "pillar_name": "Athenaeum · Idea Vault",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "ATH-GPT-03",
+   "title": "Athenaeum: before any transcript import, the threat model and the import gate (15 tests)",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-20",
+   "pillar": "foundry",
+   "pillar_name": "Foundry",
+   "ai": "carbon",
+   "ai_name": "Carbon",
+   "id": "FDY-CAR-01",
+   "title": "Foundry: the experimental lab and its first original experiment (branch carbon/FDY-CAR-01)",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-20",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HUB-GPT-13",
+   "title": "The live proof suite in parallel shards, under 10 minutes, no proof changed",
+   "state": "now",
+   "count": 1
+  },
+  {
    "due": "2026-12-20",
    "pillar": "hub",
    "pillar_name": "Prometheus Hub",
@@ -2389,6 +3335,17 @@
    "count": 0
   },
   {
+   "due": "2026-12-20",
+   "pillar": "observatory",
+   "pillar_name": "Observatory",
+   "ai": "grok",
+   "ai_name": "Grok",
+   "id": "OBS-GRK-08",
+   "title": "Observatory: 10 developments of the last 30 days from official accounts and live pages, each on an Athenaeum question (Workflow F)",
+   "state": "now",
+   "count": 10
+  },
+  {
    "due": "2026-12-22",
    "pillar": "games",
    "pillar_name": "Ludus Arcade",
@@ -2398,6 +3355,50 @@
    "title": "Games: GTA VI updates and fixes from Dec 16 to Jan 15",
    "state": "now",
    "count": 0
+  },
+  {
+   "due": "2026-12-22",
+   "pillar": "garage",
+   "pillar_name": "Garage",
+   "ai": "carbon",
+   "ai_name": "Carbon",
+   "id": "GAR-CAR-01",
+   "title": "Garage as precision instruments: a signature view behind ?view=instruments (branch carbon/GAR-CAR-01)",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-22",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "carbon",
+   "ai_name": "Carbon",
+   "id": "HUB-CAR-01",
+   "title": "An optional shared atmosphere engine: the study, a prototype on two pillars, the numbers (branch carbon/HUB-CAR-01)",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-23",
+   "pillar": "athenaeum",
+   "pillar_name": "Athenaeum · Idea Vault",
+   "ai": "astra",
+   "ai_name": "Astra",
+   "id": "ATH-AST-01",
+   "title": "Athenaeum: the creative experience, a lab prototype on the knowledge API (branch astra/ATH-AST-01 or a ZIP)",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-23",
+   "pillar": "athenaeum",
+   "pillar_name": "Athenaeum · Idea Vault",
+   "ai": "astra",
+   "ai_name": "Astra",
+   "id": "ATH-AST-02",
+   "title": "Athenaeum: what the knowledge API lacks, from the builder's side (notes with the calls you wanted)",
+   "state": "now",
+   "count": 1
   },
   {
    "due": "2026-12-28",

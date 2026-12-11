@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 
 - MID-GRK-01 · Give every debt in the book its APR, minimum, due day, limit and promo end · due 2026-11-09
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 4 open in this pillar.
 
 
 - MID-GEM-15 · Midas: 30 minimum-payment and payment-due lines from issuers' sample statements · due 2026-12-06
@@ -32,10 +32,36 @@ Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 
 - MID-MUS-05 · Midas: second reader on the library's new rules tab (12 rows drawn at random from data/rules.json) · due 2026-12-12 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: midas_muse_rules-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows, each with a verdict.
 - MID-MUS-06 · Midas: second reader on Gemini's 30 statement lines (MID-GEM-15) once they land: 8 rows · due 2026-12-16 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: midas_muse_statement-check_{YYYYMMDD-HHMM}.md · how many: 8 · done when: 8 rows, each with a verdict.
+- MID-MUS-07 · Midas Ledger: the signature-experience brief Carbon will build from · due 2026-12-18
+    make: midas_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
+
+## ChatGPT
+
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+
+
+- MID-GPT-02 · Midas Ledger: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+    make: midas_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ midas_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
+- MID-GPT-03 · Midas Ledger: phone walk-through, 10 findings with exact steps · due 2026-12-18
+    make: midas_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 findings, 6 of them reproduced by Claude at 390 px.
+
+## Carbon
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Carbon in Midas Ledger right now.
+
+## Astra
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Astra in Midas Ledger right now.

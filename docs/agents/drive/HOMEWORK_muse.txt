@@ -1,12 +1,12 @@
 HOMEWORK — Muse (every pillar)
 
-Updated 2026-12-10 15:59 UTC. 36 to do across 27 pillars; 36 more delivered and waiting for their check (listed at the end: do not redo them).
+Updated 2026-12-11 15:26 UTC. 59 to do across 28 pillars; 36 more delivered and waiting for their check (listed at the end: do not redo them).
 
-When Joseph asks 'do you have homework?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
+When Joseph asks 'do you have any homework for the Prometheus Hub project?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next, and keep going until every task you can do in this session is done. Then give Joseph a summary: for each task you worked, its id, done or not, the file (or branch) you saved and where, and what stopped you if it is not done; then how many are left. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
 WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).
 
-Joseph, 7 Dec 2026: at least 2 open tasks in every pillar. Most are second reads and audits of sourced data the app already shows: open every page you cite, today.
+Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).
 
 TITAN RELIQUARY (its own loop, the exception): 3 homework sheets + 3 projects. Open the Drive doc 'Titan Reliquary/WORK QUEUE for Muse' (newest: https://raw.githubusercontent.com/jpavia10/titan-reliquary/main/docs/agents/QUEUE_muse.md) and follow its own order. Do Titan's sheets that are due first, then the list below by due date.
 
@@ -18,39 +18,1091 @@ EVERY TASK BELOW IS SENT BACK IF:
 - a file saved anywhere but the folder named here, or under another name
 
 IN THIS ORDER:
-1. [Prometheus Hub] HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29) · due 2026-12-18 · waits for its input file
-2. [Kairos Meridian] KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18) · due 2026-12-18 · waits for its input file
-3. [Kairos Meridian] KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19) · due 2026-12-18 · waits for its input file
-4. [Hephaestus Hearth] HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44) · due 2026-12-18 · waits for its input file
-5. [Garage] GAR-MUS-07 · Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22) · due 2026-12-18 · waits for its input file
-6. [Apollo Temple] APO-MUS-05 · Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17) · due 2026-12-18 · waits for its input file
-7. [Agora] SEL-MUS-05 · Agora: second reader on Gemini's PCGS and NGC coin grading fees and service tiers for 2027 (SEL-GEM-12) · due 2026-12-18 · waits for its input file
-8. [Records · Paper Killer] REC-MUS-05 · Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13) · due 2026-12-18 · waits for its input file
-9. [Icarus Stake] ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18) · due 2026-12-18 · waits for its input file
-10. [Hermes Post] HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16) · due 2026-12-18 · waits for its input file
-11. [Bossa Piano Studio] PIA-MUS-04 · Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11) · due 2026-12-18 · waits for its input file
-12. [Bastion · Mountain Prep] BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17) · due 2026-12-18 · waits for its input file
-13. [Athenaeum · Idea Vault] ATH-MUS-03 · Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21) · due 2026-12-18 · waits for its input file
-14. [Athenaeum · Idea Vault] ATH-MUS-04 · Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22) · due 2026-12-18 · waits for its input file
-15. [Odyssey · Trips & Away Mode] ODY-MUS-05 · Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33) · due 2026-12-18 · waits for its input file
-16. [Privacy · CA DROP] PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18) · due 2026-12-18 · waits for its input file
-17. [Argus Album] ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15) · due 2026-12-18 · waits for its input file
-18. [Ludus Arcade] GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10) · due 2026-12-18 · waits for its input file
-19. [Forge] FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09) · due 2026-12-18 · waits for its input file
-20. [Forge] FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10) · due 2026-12-18 · waits for its input file
-21. [Foundry] FDY-MUS-04 · Foundry: second reader on Gemini's price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) (FDY-GEM-09) · due 2026-12-18 · waits for its input file
-22. [Observatory] OBS-MUS-04 · Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09) · due 2026-12-18 · waits for its input file
-23. [Aether · Atmospheric & Field Lab] AET-MUS-06 · Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23) · due 2026-12-18 · waits for its input file
-24. [Polis · Civic & Legal Watch] POL-MUS-05 · Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13) · due 2026-12-18 · waits for its input file
-25. [Mythos · Creative & Lore Studio] MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07) · due 2026-12-18 · waits for its input file
-26. [Continuity · Sovereign Vault] CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14) · due 2026-12-18 · waits for its input file
-27. [Atlas · Work & Pay] ATL-MUS-03 · Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07) · due 2026-12-18 · waits for its input file
-28. [Aegis · Insurance & Cover] AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09) · due 2026-12-18 · waits for its input file
-29. [Quartermaster · Supply & Valley Runs] QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01) · due 2026-12-18 · waits for its input file
-30. [Quartermaster · Supply & Valley Runs] QMR-MUS-02 · Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02) · due 2026-12-18 · waits for its input file
+1. [Prometheus Hub] HUB-MUS-11 · Workflows B, C and D on a phone: walk each end to end, 12 findings · due 2026-12-17
+2. [Kairos Meridian] KAI-MUS-06 · Kairos Meridian: the signature-experience brief Carbon will build from · due 2026-12-18
+3. [Midas Ledger] MID-MUS-07 · Midas Ledger: the signature-experience brief Carbon will build from · due 2026-12-18
+4. [Garage] GAR-MUS-08 · Garage: the signature-experience brief Carbon will build from · due 2026-12-18
+5. [Apollo Temple] APO-MUS-06 · Apollo Temple: the signature-experience brief Carbon will build from · due 2026-12-18
+6. [Agora] SEL-MUS-06 · Agora: the signature-experience brief Carbon will build from · due 2026-12-18
+7. [Records · Paper Killer] REC-MUS-06 · Records · Paper Killer: the signature-experience brief Carbon will build from · due 2026-12-18
+8. [Icarus Stake] ICA-MUS-05 · Icarus Stake: the signature-experience brief Carbon will build from · due 2026-12-18
+9. [Hermes Post] HER-MUS-05 · Hermes Post: the signature-experience brief Carbon will build from · due 2026-12-18
+10. [Bossa Piano Studio] PIA-MUS-05 · Bossa Piano Studio: the signature-experience brief Carbon will build from · due 2026-12-18
+11. [Bastion · Mountain Prep] BAS-MUS-07 · Bastion · Mountain Prep: the signature-experience brief Carbon will build from · due 2026-12-18
+12. [Odyssey · Trips & Away Mode] ODY-MUS-06 · Odyssey · Trips & Away Mode: the signature-experience brief Carbon will build from · due 2026-12-18
+13. [Privacy · CA DROP] PRI-MUS-09 · Privacy · CA DROP: the signature-experience brief Carbon will build from · due 2026-12-18
+14. [Argus Album] ARG-MUS-07 · Argus Album: the signature-experience brief Carbon will build from · due 2026-12-18
+15. [Ludus Arcade] GAM-MUS-04 · Ludus Arcade: the signature-experience brief Carbon will build from · due 2026-12-18
+16. [Forge] FOR-MUS-03 · Forge: the signature-experience brief Carbon will build from · due 2026-12-18
+17. [Foundry] FDY-MUS-05 · Foundry: the signature-experience brief Carbon will build from · due 2026-12-18
+18. [Observatory] OBS-MUS-05 · Observatory: the signature-experience brief Carbon will build from · due 2026-12-18
+19. [Aether · Atmospheric & Field Lab] AET-MUS-07 · Aether · Atmospheric & Field Lab: the signature-experience brief Carbon will build from · due 2026-12-18
+20. [Polis · Civic & Legal Watch] POL-MUS-06 · Polis · Civic & Legal Watch: the signature-experience brief Carbon will build from · due 2026-12-18
+21. [Mythos · Creative & Lore Studio] MYT-MUS-03 · Mythos · Creative & Lore Studio: the signature-experience brief Carbon will build from · due 2026-12-18
+22. [Continuity · Sovereign Vault] CON-MUS-06 · Continuity · Sovereign Vault: the signature-experience brief Carbon will build from · due 2026-12-18
+23. [Quartermaster · Supply & Valley Runs] QMR-MUS-03 · Quartermaster · Supply & Valley Runs: the signature-experience brief Carbon will build from · due 2026-12-18
+24. [Prometheus Hub] HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29) · due 2026-12-18 · waits for its input file
+25. [Kairos Meridian] KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18) · due 2026-12-18 · waits for its input file
+26. [Kairos Meridian] KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19) · due 2026-12-18 · waits for its input file
+27. [Hephaestus Hearth] HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44) · due 2026-12-18 · waits for its input file
+28. [Garage] GAR-MUS-07 · Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22) · due 2026-12-18 · waits for its input file
+29. [Apollo Temple] APO-MUS-05 · Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17) · due 2026-12-18 · waits for its input file
+30. [Agora] SEL-MUS-05 · Agora: second reader on Gemini's PCGS and NGC coin grading fees and service tiers for 2027 (SEL-GEM-12) · due 2026-12-18 · waits for its input file
+31. [Records · Paper Killer] REC-MUS-05 · Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13) · due 2026-12-18 · waits for its input file
+32. [Icarus Stake] ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18) · due 2026-12-18 · waits for its input file
+33. [Hermes Post] HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16) · due 2026-12-18 · waits for its input file
+34. [Bossa Piano Studio] PIA-MUS-04 · Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11) · due 2026-12-18 · waits for its input file
+35. [Bastion · Mountain Prep] BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17) · due 2026-12-18 · waits for its input file
+36. [Athenaeum · Idea Vault] ATH-MUS-03 · Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21) · due 2026-12-18 · waits for its input file
+37. [Athenaeum · Idea Vault] ATH-MUS-04 · Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22) · due 2026-12-18 · waits for its input file
+38. [Odyssey · Trips & Away Mode] ODY-MUS-05 · Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33) · due 2026-12-18 · waits for its input file
+39. [Privacy · CA DROP] PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18) · due 2026-12-18 · waits for its input file
+40. [Argus Album] ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15) · due 2026-12-18 · waits for its input file
+41. [Ludus Arcade] GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10) · due 2026-12-18 · waits for its input file
+42. [Forge] FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09) · due 2026-12-18 · waits for its input file
+43. [Forge] FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10) · due 2026-12-18 · waits for its input file
+44. [Foundry] FDY-MUS-04 · Foundry: second reader on Gemini's price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) (FDY-GEM-09) · due 2026-12-18 · waits for its input file
+45. [Observatory] OBS-MUS-04 · Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09) · due 2026-12-18 · waits for its input file
+46. [Aether · Atmospheric & Field Lab] AET-MUS-06 · Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23) · due 2026-12-18 · waits for its input file
+47. [Polis · Civic & Legal Watch] POL-MUS-05 · Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13) · due 2026-12-18 · waits for its input file
+48. [Mythos · Creative & Lore Studio] MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07) · due 2026-12-18 · waits for its input file
+49. [Continuity · Sovereign Vault] CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14) · due 2026-12-18 · waits for its input file
+50. [Atlas · Work & Pay] ATL-MUS-03 · Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07) · due 2026-12-18 · waits for its input file
+51. [Aegis · Insurance & Cover] AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09) · due 2026-12-18 · waits for its input file
+52. [Quartermaster · Supply & Valley Runs] QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01) · due 2026-12-18 · waits for its input file
+53. [Quartermaster · Supply & Valley Runs] QMR-MUS-02 · Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02) · due 2026-12-18 · waits for its input file
 
 ==================== 1. PROMETHEUS HUB ====================
-## 1. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)
+## 1. HUB-MUS-11 · Workflows B, C and D on a phone: walk each end to end, 12 findings
+
+**Due:** 2026-12-17 · **State:** now
+
+**What it unlocks:** Fixes for every finding, before the next workflows are built on the same hand-offs.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md (section 6: each workflow step by step)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md
+- https://jpavia10.github.io/prometheus-hub/
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. At 390 px, do each workflow exactly as RECORDS.md section 6 describes it, with made-up data: B (a renovation from materials to a documented, covered asset), C (a vehicle service from due date to filed receipt), D (a relative's answer and a logged search in Kin).
+2. At every hand-off between pillars, check you land on the right record, the way back works, and nothing you typed is lost.
+3. Report as PHONE-WALK.md says, adding the workflow letter to 'where'.
+
+**Make:** `hub_muse_workflows-phone_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array as in PHONE-WALK.md, 'where' starting with B, C or D`
+
+**Before you save, check every one of these yourself:**
+- [ ] Each finding seen twice.
+- [ ] Made-up data only.
+
+**How many:** 12
+
+**Done when:** 12 findings, 6 of them reproduced by Claude.
+
+**How Claude checks it:**
+- Claude repeats 6 at random at 390 px.
+
+**Not done (sent back) if:** (and the rules at the top)
+- fewer than 4 of the 6 reproduce
+- taste or wording
+- real personal data
+- files saved anywhere but the folder named here
+
+==================== 2. KAIROS MERIDIAN ====================
+## 2. KAI-MUS-06 · Kairos Meridian: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Kairos Meridian's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/kairos/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/kairos
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/kairos/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, ../../kit/records.js, fixed-dates.js, methods.js, app.js, ../../kit/studio-cockpit.js, ics.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r10.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/kairos/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Kairos Meridian on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: event, focus).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `kairos_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 3. MIDAS LEDGER ====================
+## 3. MID-MUS-07 · Midas Ledger: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Midas Ledger's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/midas-ledger/
+- https://github.com/jpavia10/midas-ledger
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Midas Ledger on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: see pillar.json).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar. Midas is protected: no real figure, describe shapes not amounts.
+
+**Make:** `midas_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 4. GARAGE ====================
+## 4. GAR-MUS-08 · Garage: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Garage's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/garage/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/garage
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/garage/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, ../../kit/records.js, ../../kit/links.js, calc.js, schedule.js, mt07.js, recalls.js, reference-data.js, app.js, ../../kit/homestead-cockpit.js, ../../kit/ref.js, reference.js, fees.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/garage/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Garage on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: schedule, service, fill, paperwork, mt07-schedule, mt07-service, mt07-fill, mt07-paperwork).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `garage_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 5. APOLLO TEMPLE ====================
+## 5. APO-MUS-06 · Apollo Temple: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Apollo Temple's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/apollo/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/apollo
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/apollo/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, app.js, ../../kit/studio-cockpit.js, foods.js, exercises.js, lookup.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r7.js, research-r6.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/apollo/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Apollo Temple on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: day, meal).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `apollo_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 6. AGORA ====================
+## 6. SEL-MUS-06 · Agora: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Agora's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/selling/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/selling
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/selling/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, calc.js, pipeline-data.js, app.js, ../../kit/sovereign-cockpit.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r10.js, research-r9.js, research-r6.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/selling/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Agora on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: listing, supply).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `selling_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 7. RECORDS · PAPER KILLER ====================
+## 7. REC-MUS-06 · Records · Paper Killer: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Records · Paper Killer's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/records/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/records
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/records/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, ../../kit/records.js, ../../kit/links.js, calc.js, retention.js, app.js, ../../kit/sovereign-cockpit.js, ../../kit/ref.js, tax-forms-2026.js, tax-forms-view.js, ../../kit/stage.js, stage.js, ../../kit/refs.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/records/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Records · Paper Killer on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: doc).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `records_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 8. ICARUS STAKE ====================
+## 8. ICA-MUS-05 · Icarus Stake: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Icarus Stake's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/icarus/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/icarus
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/icarus/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, market-days.js, rules.js, metrics.js, eval.js, app.js, ../../kit/sovereign-cockpit.js, market.js, analytics.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r9.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/icarus/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Icarus Stake on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: trade, rule).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `icarus_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 9. HERMES POST ====================
+## 9. HER-MUS-05 · Hermes Post: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Hermes Post's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/hermes/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/hermes
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/hermes/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, operators.js, billers.js, phishing-lures.js, app.js, ../../kit/sovereign-cockpit.js, builder.js, lanes.js, lures-panel.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r6.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/hermes/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Hermes Post on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: mail).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `hermes_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 10. BOSSA PIANO STUDIO ====================
+## 10. PIA-MUS-05 · Bossa Piano Studio: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Bossa Piano Studio's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/piano/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/piano
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/piano/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, music.js, standards.js, progressions.js, app.js, ../../kit/ref.js, bossa-ladder.js, bossa-view.js, follow.js, ../../kit/studio-cockpit.js, sources.js, ../../kit/stage.js, stage.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/piano/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Bossa Piano Studio on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: session).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `piano_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 11. BASTION · MOUNTAIN PREP ====================
+## 11. BAS-MUS-07 · Bastion · Mountain Prep: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Bastion · Mountain Prep's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/bastion/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/bastion
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/bastion/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, calc.js, alerts.js, app.js, ../../kit/homestead-cockpit.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r10.js, research-r7.js, research-r6.js, evac-ref.js, routes.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/bastion/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Bastion · Mountain Prep on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: item).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `bastion_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 12. ODYSSEY · TRIPS & AWAY MODE ====================
+## 12. ODY-MUS-06 · Odyssey · Trips & Away Mode: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Odyssey · Trips & Away Mode's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/odyssey/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/odyssey
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/odyssey/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, odyssey-data.js, basemap.js, photos.js, odyssey-extra.js, trip.js, us-photo-places.js, app.js, ../../kit/journey-craft-cockpit.js, ../../kit/ref.js, cities.js, globe.js, ../../kit/stage.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/odyssey/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Odyssey · Trips & Away Mode on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: trip).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `odyssey_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 13. PRIVACY · CA DROP ====================
+## 13. PRI-MUS-09 · Privacy · CA DROP: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Privacy · CA DROP's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/privacy/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/privacy
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/privacy/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, brokers-data.js, app.js, ../../kit/sovereign-cockpit.js, ../../kit/ref.js, google-settings.js, google-view.js, registry.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r7.js, research-r6.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/privacy/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Privacy · CA DROP on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: broker, account).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `privacy_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 14. ARGUS ALBUM ====================
+## 14. ARG-MUS-07 · Argus Album: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Argus Album's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/argus/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/argus
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/argus/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, ../../kit/records.js, ../../kit/links.js, corpus-data.js, app.js, ../../kit/sovereign-cockpit.js, tags.js, exif.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r7.js, research-r6.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/argus/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Argus Album on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: photo, batch).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `argus_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 15. LUDUS ARCADE ====================
+## 15. GAM-MUS-04 · Ludus Arcade: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Ludus Arcade's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/games/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/games
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/games/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, games-data.js, app.js, ../../kit/studio-cockpit.js, ../../kit/ref.js, gta6-facts.js, gta6.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r7.js, research-r6.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/games/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Ludus Arcade on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: note).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `games_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 16. FORGE ====================
+## 16. FOR-MUS-03 · Forge: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Forge's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/forge/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/forge
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/forge/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, app.js, ../../kit/journey-craft-cockpit.js, ../../kit/stage.js, stage.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/forge/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Forge on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: assignment).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `forge_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 17. FOUNDRY ====================
+## 17. FDY-MUS-05 · Foundry: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Foundry's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/foundry/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/foundry
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/foundry/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, ../../kit/records.js, ../../kit/links.js, ../athenaeum/ideas-seed.js, build-states.js, blueprints.js, app.js, ../../kit/journey-craft-cockpit.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r7.js, research-r6.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/foundry/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Foundry on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: project).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `foundry_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 18. OBSERVATORY ====================
+## 18. OBS-MUS-05 · Observatory: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Observatory's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/observatory/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/observatory
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/observatory/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, ../athenaeum/ideas-seed.js, subjects-seed.js, app.js, ../../kit/studio-cockpit.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r7.js, research-r6.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/observatory/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Observatory on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: note, subject).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `observatory_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 19. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 19. AET-MUS-07 · Aether · Atmospheric & Field Lab: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Aether · Atmospheric & Field Lab's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/aether/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/aether
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/aether/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, sun.js, stations-data.js, app.js, ../../kit/homestead-cockpit.js, ../../kit/ref.js, light.js, climate-data.js, climate.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r9.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/aether/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Aether · Atmospheric & Field Lab on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: outage, alert).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `aether_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 20. POLIS · CIVIC & LEGAL WATCH ====================
+## 20. POL-MUS-06 · Polis · Civic & Legal Watch: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Polis · Civic & Legal Watch's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/polis/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/polis
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/polis/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, kern-rules.js, app.js, ../../kit/sovereign-cockpit.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r9.js, research-r6.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/polis/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Polis · Civic & Legal Watch on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: watch, note).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `polis_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 21. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 21. MYT-MUS-03 · Mythos · Creative & Lore Studio: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Mythos · Creative & Lore Studio's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/mythos/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/mythos
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/mythos/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, canon-data.js, app.js, ../../kit/studio-cockpit.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r7.js, research-r6.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/mythos/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Mythos · Creative & Lore Studio on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: entry, beat, motif).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `mythos_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 22. CONTINUITY · SOVEREIGN VAULT ====================
+## 22. CON-MUS-06 · Continuity · Sovereign Vault: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Continuity · Sovereign Vault's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/continuity/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/continuity
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/continuity/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, binder-seed.js, legacy-policies.js, app.js, ../../kit/sovereign-cockpit.js, ../../kit/ref.js, small-estate.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r7.js, research-r6.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/continuity/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Continuity · Sovereign Vault on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: section).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `continuity_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 23. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 23. QMR-MUS-03 · Quartermaster · Supply & Valley Runs: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Quartermaster · Supply & Valley Runs's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/quartermaster/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/quartermaster
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/quartermaster/index.html and every script it loads, in order: ../../kit/world.js, ../../kit/kit.js, ../../kit/bus.js, ../../kit/records.js, ../../kit/links.js, ../hearth/deck-ref.js, calc.js, app.js, ../../kit/homestead-cockpit.js, ../../kit/stage.js, stage.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/quartermaster/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Quartermaster · Supply & Valley Runs on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: stop, stock, run).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `quartermaster_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:** (and the rules at the top)
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+==================== 24. PROMETHEUS HUB ====================
+## 24. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -82,8 +1134,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 2. KAIROS MERIDIAN ====================
-## 2. KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18)
+==================== 25. KAIROS MERIDIAN ====================
+## 25. KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -115,8 +1167,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 3. KAIROS MERIDIAN ====================
-## 3. KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19)
+==================== 26. KAIROS MERIDIAN ====================
+## 26. KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -148,8 +1200,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 4. HEPHAESTUS HEARTH ====================
-## 4. HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44)
+==================== 27. HEPHAESTUS HEARTH ====================
+## 27. HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -181,8 +1233,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 5. GARAGE ====================
-## 5. GAR-MUS-07 · Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22)
+==================== 28. GARAGE ====================
+## 28. GAR-MUS-07 · Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -214,8 +1266,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 6. APOLLO TEMPLE ====================
-## 6. APO-MUS-05 · Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17)
+==================== 29. APOLLO TEMPLE ====================
+## 29. APO-MUS-05 · Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -247,8 +1299,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 7. AGORA ====================
-## 7. SEL-MUS-05 · Agora: second reader on Gemini's PCGS and NGC coin grading fees and service tiers for 2027 (SEL-GEM-12)
+==================== 30. AGORA ====================
+## 30. SEL-MUS-05 · Agora: second reader on Gemini's PCGS and NGC coin grading fees and service tiers for 2027 (SEL-GEM-12)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -280,8 +1332,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 8. RECORDS · PAPER KILLER ====================
-## 8. REC-MUS-05 · Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13)
+==================== 31. RECORDS · PAPER KILLER ====================
+## 31. REC-MUS-05 · Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -313,8 +1365,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 9. ICARUS STAKE ====================
-## 9. ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18)
+==================== 32. ICARUS STAKE ====================
+## 32. ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -346,8 +1398,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 10. HERMES POST ====================
-## 10. HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16)
+==================== 33. HERMES POST ====================
+## 33. HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -379,8 +1431,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 11. BOSSA PIANO STUDIO ====================
-## 11. PIA-MUS-04 · Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11)
+==================== 34. BOSSA PIANO STUDIO ====================
+## 34. PIA-MUS-04 · Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -412,8 +1464,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 12. BASTION · MOUNTAIN PREP ====================
-## 12. BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17)
+==================== 35. BASTION · MOUNTAIN PREP ====================
+## 35. BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -445,8 +1497,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 13. ATHENAEUM · IDEA VAULT ====================
-## 13. ATH-MUS-03 · Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21)
+==================== 36. ATHENAEUM · IDEA VAULT ====================
+## 36. ATH-MUS-03 · Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -478,8 +1530,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 14. ATHENAEUM · IDEA VAULT ====================
-## 14. ATH-MUS-04 · Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22)
+==================== 37. ATHENAEUM · IDEA VAULT ====================
+## 37. ATH-MUS-04 · Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -511,8 +1563,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 15. ODYSSEY · TRIPS & AWAY MODE ====================
-## 15. ODY-MUS-05 · Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33)
+==================== 38. ODYSSEY · TRIPS & AWAY MODE ====================
+## 38. ODY-MUS-05 · Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -544,8 +1596,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 16. PRIVACY · CA DROP ====================
-## 16. PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18)
+==================== 39. PRIVACY · CA DROP ====================
+## 39. PRI-MUS-08 · Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -577,8 +1629,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 17. ARGUS ALBUM ====================
-## 17. ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15)
+==================== 40. ARGUS ALBUM ====================
+## 40. ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -610,8 +1662,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 18. LUDUS ARCADE ====================
-## 18. GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10)
+==================== 41. LUDUS ARCADE ====================
+## 41. GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -643,8 +1695,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 19. FORGE ====================
-## 19. FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09)
+==================== 42. FORGE ====================
+## 42. FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -676,8 +1728,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 20. FORGE ====================
-## 20. FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10)
+==================== 43. FORGE ====================
+## 43. FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -709,8 +1761,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 21. FOUNDRY ====================
-## 21. FDY-MUS-04 · Foundry: second reader on Gemini's price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) (FDY-GEM-09)
+==================== 44. FOUNDRY ====================
+## 44. FDY-MUS-04 · Foundry: second reader on Gemini's price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) (FDY-GEM-09)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -742,8 +1794,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 22. OBSERVATORY ====================
-## 22. OBS-MUS-04 · Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09)
+==================== 45. OBSERVATORY ====================
+## 45. OBS-MUS-04 · Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -775,8 +1827,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 23. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 23. AET-MUS-06 · Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23)
+==================== 46. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 46. AET-MUS-06 · Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -808,8 +1860,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 24. POLIS · CIVIC & LEGAL WATCH ====================
-## 24. POL-MUS-05 · Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13)
+==================== 47. POLIS · CIVIC & LEGAL WATCH ====================
+## 47. POL-MUS-05 · Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -841,8 +1893,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 25. MYTHOS · CREATIVE & LORE STUDIO ====================
-## 25. MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07)
+==================== 48. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 48. MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -874,8 +1926,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 26. CONTINUITY · SOVEREIGN VAULT ====================
-## 26. CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14)
+==================== 49. CONTINUITY · SOVEREIGN VAULT ====================
+## 49. CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -907,8 +1959,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 27. ATLAS · WORK & PAY ====================
-## 27. ATL-MUS-03 · Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07)
+==================== 50. ATLAS · WORK & PAY ====================
+## 50. ATL-MUS-03 · Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -940,8 +1992,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 28. AEGIS · INSURANCE & COVER ====================
-## 28. AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09)
+==================== 51. AEGIS · INSURANCE & COVER ====================
+## 51. AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -973,8 +2025,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 29. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 29. QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01)
+==================== 52. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 52. QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -1006,8 +2058,8 @@ IN THIS ORDER:
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-==================== 30. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 30. QMR-MUS-02 · Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02)
+==================== 53. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 53. QMR-MUS-02 · Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 

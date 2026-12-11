@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 
 - GAM-GRK-05 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 4 open in this pillar.
 
 
 - GAM-GEM-10 · Ludus Arcade: PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) · due 2026-12-14
@@ -32,10 +32,36 @@ Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 
 - GAM-MUS-02 · Ludus Arcade: Audit 'Anno 117: the DLC and the season pass' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: games_muse_r6-anno-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- GAM-MUS-04 · Ludus Arcade: the signature-experience brief Carbon will build from · due 2026-12-18
+    make: games_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
 - GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10) · due 2026-12-18 · waits for its input file
     make: games_muse_q1-2027-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+
+## ChatGPT
+
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+
+
+- GAM-GPT-01 · Ludus Arcade: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+    make: games_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ games_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
+- GAM-GPT-02 · Ludus Arcade: phone walk-through, 10 findings with exact steps · due 2026-12-18
+    make: games_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 findings, 6 of them reproduced by Claude at 390 px.
+
+## Carbon
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Carbon in Ludus Arcade right now.
+
+## Astra
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Astra in Ludus Arcade right now.

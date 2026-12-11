@@ -1,6 +1,6 @@
 {
  "about": "Canonical Prometheus Hub registry (schema v4, validated by tools/registry/validate.mjs): hub desk + 27 active local pillars + 2 external protected pillars (titan, midas) + paused fleet.",
- "updated": "2026-11-13",
+ "updated": "2026-12-11",
  "ais": [
   {
    "id": "grok",
@@ -8,9 +8,9 @@
    "also": "Grok Bot",
    "drive_folder": "Grok",
    "status": "active",
-   "until": "2026-12-20",
+   "until": "2026-12-22",
    "min": 2,
-   "note": "Joseph, 7 Dec 2026: in use until 20 Dec; every task due by 19 Dec"
+   "note": "Joseph, 11 Dec 2026: active through 21 Dec; every task due by 20 Dec (was until 20 Dec)"
   },
   {
    "id": "gemini",
@@ -19,7 +19,7 @@
    "drive_folder": "Gemini",
    "status": "active",
    "min": 3,
-   "note": "Joseph, 7 Dec 2026: the main worker, pushed hardest; at least 3 open tasks in every pillar, more wherever there is real work"
+   "note": "Joseph, 7 Dec 2026: the main worker, pushed hardest; at least 3 open tasks in every pillar, more wherever there is real work. 11 Dec: Gemini 4 Neon (the Gemini app) has been doing good work"
   },
   {
    "id": "muse",
@@ -27,16 +27,35 @@
    "also": "Sebastian",
    "drive_folder": "Sebastian",
    "status": "active",
-   "min": 2,
-   "note": "Joseph, 7 Dec 2026: always available, good analysis; at least 2 open tasks in every pillar"
+   "min": 3,
+   "note": "Joseph, 11 Dec 2026: idle with plenty of tokens, full effort in peak season: at least 3 open tasks in every pillar (was 2)"
   },
   {
    "id": "chatgpt",
    "name": "ChatGPT",
    "also": "",
    "drive_folder": "ChatGPT",
-   "status": "parked",
-   "note": "Joseph, 7 Dec 2026: gets the Codex upgrade on 20 Dec; homework resumes then"
+   "status": "active",
+   "note": "Joseph, 11 Dec 2026: live now, nothing parked, to be challenged with hard engineering and audits: at least 2 open tasks in every pillar",
+   "min": 2
+  },
+  {
+   "id": "carbon",
+   "name": "Carbon",
+   "also": "Gemini 4 Carbon in Antigravity",
+   "drive_folder": "Carbon",
+   "status": "active",
+   "role": "builder",
+   "note": "Joseph, 11 Dec 2026: he runs Carbon in Antigravity; large builds on a branch carbon/<task id>, never main; Claude reviews and merges. No per-pillar minimum: fewer, bigger tasks"
+  },
+  {
+   "id": "astra",
+   "name": "Astra",
+   "also": "",
+   "drive_folder": "Astra",
+   "status": "active",
+   "role": "creative builder",
+   "note": "Joseph, 11 Dec 2026: he runs Astra at work; Athenaeum's creative experience on the knowledge API (docs/architecture/ATHENAEUM-KNOWLEDGE.md), delivered as a package or a branch astra/<task id>. No per-pillar minimum"
   },
   {
    "id": "argon",
@@ -1050,7 +1069,9 @@
    "grok": "1W3_CBJq78e0zzpJfDbUYL_B55iiXD7unIRsiFRvEcQU",
    "gemini": "1yDswFw4WtzWf0DiU2RMBU1gqWb6rO40PI0HGHBL0vA8",
    "muse": "1oFNg9UvYf9clwtXswT_wV5tsHNyckcD3Zhe3FQf91zQ",
-   "chatgpt": "1d9a6aIn985KW4dLO00-s2Vn_4u0DYwXoEinmXCzX5q4"
+   "chatgpt": "1d9a6aIn985KW4dLO00-s2Vn_4u0DYwXoEinmXCzX5q4",
+   "carbon": "1CICbElXK69_mY162SqrnxTn8sTqWilieIuiG-eSEaZs",
+   "astra": "1hMzGbvtLV6WG-4iUEgk1zRBLpP9GuXyiMBlj8-8xRDY"
   }
  },
  "schemaVersion": 4,

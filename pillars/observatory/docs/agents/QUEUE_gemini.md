@@ -4,7 +4,7 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-10 15:59 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-11 15:26 UTC · 4 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -154,3 +154,54 @@ Updated 2026-12-10 15:59 UTC · 3 open · Rules for every pillar: https://github
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
+
+## 4. OBS-GEM-12 · Observatory: 15 developments of the last 60 days that bear on Athenaeum's questions (Workflow F)
+
+**Due:** 2026-12-17 · **State:** now
+
+**Why:** The evolution commission, Workflow F: 'Observatory discovers a significant external development. Athenaeum connects it to an existing intellectual question. Foundry proposes a test.' Joseph, 11 Dec 2026: full effort from everyone.
+
+**What it unlocks:** The first Workflow F links: each development shown in Observatory and on the Athenaeum question it bears on, ready for Foundry to propose a test.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/athenaeum/data/inquiries-v1.mjs, inquiries-v2.mjs and inquiries-v3.mjs (the 32 questions: each has an id and a title)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/observatory/pillar.json and https://jpavia10.github.io/prometheus-hub/pillars/observatory/ (the subjects it follows)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Read the 32 questions. Find developments that change what is known or possible for one of them: a result, a release, a ruling, a price or a measurement.
+2. Use primary sources: the agency, journal, company or court itself; one development per row, each with its date.
+3. Say in one line why it bears on that question; never claim it answers it.
+
+**Make:** `observatory_gemini_workflow-f_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per development, the fields below`
+
+**Every field, exactly:**
+- `title` (text): what happened, in one line
+- `date` (text): YYYY-MM-DD
+- `url` (text): the primary page
+- `quote` (text): the sentence on the page that says it, word for word
+- `question` (text): the Athenaeum question id it bears on
+- `why` (text): 200 characters at most
+
+**Before you save, check every one of these yourself:**
+- [ ] Every date inside the window.
+- [ ] Every quote on its page.
+- [ ] Every question id is one of the 32.
+
+**How many:** 15
+
+**Done when:** The count of rows, each opening and saying what the row says, each on a real question.
+
+**How Claude checks it:**
+- Claude opens 8 rows at random.
+
+**Not done (sent back) if:**
+- a page that does not say what the row claims
+- a date outside the window
+- a question id that does not exist
+- a claim that a development answers a question
+- files saved anywhere but the folder named here

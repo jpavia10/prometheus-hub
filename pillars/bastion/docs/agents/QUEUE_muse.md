@@ -2,9 +2,9 @@
 
 # Bastion · Mountain Prep · homework for Muse
 
-**Joseph, 7 Dec 2026: at least 2 open tasks in every pillar. Most are second reads and audits of sourced data the app already shows: open every page you cite, today.**
+**Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-10 15:59 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
+Updated 2026-12-11 15:26 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -46,7 +46,53 @@ Updated 2026-12-10 15:59 UTC · 2 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 2. BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17)
+## 2. BAS-MUS-07 · Bastion · Mountain Prep: the signature-experience brief Carbon will build from
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.
+
+**What it unlocks:** The best briefs become Carbon's build tasks; Bastion · Mountain Prep's becomes its signature view if Joseph approves.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
+- https://jpavia10.github.io/prometheus-hub/pillars/bastion/
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/bastion
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/bastion/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, calc.js, alerts.js, app.js, ../../kit/homestead-cockpit.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r10.js, research-r7.js, research-r6.js, evac-ref.js, routes.js
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/bastion/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Use Bastion · Mountain Prep on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: item).
+2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
+3. Cut anything you could say of any pillar.
+
+**Make:** `bastion_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every field you name exists in the pillar's records today.
+- [ ] Each of the eight sections is there and specific to this pillar.
+- [ ] The two common tasks are counted in taps, now and after.
+
+**How many:** 1
+
+**Done when:** A brief Claude can hand to Carbon without a question.
+
+**How Claude checks it:**
+- Claude checks every named field against the pillar's records and the live page.
+
+**Not done (sent back) if:**
+- generic advice or a feature list
+- data the pillar does not have
+- a desktop-first layout
+- another pillar's brief with the names changed
+- files saved anywhere but the folder named here
+
+## 3. BAS-MUS-06 · Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 

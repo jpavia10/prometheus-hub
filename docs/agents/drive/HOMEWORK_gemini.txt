@@ -1,8 +1,8 @@
 HOMEWORK — Gemini (every pillar)
 
-Updated 2026-12-10 15:59 UTC. 112 to do across 29 pillars.
+Updated 2026-12-11 15:26 UTC. 114 to do across 29 pillars.
 
-When Joseph asks 'do you have homework?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
+When Joseph asks 'do you have any homework for the Prometheus Hub project?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next, and keep going until every task you can do in this session is done. Then give Joseph a summary: for each task you worked, its id, done or not, the file (or branch) you saved and where, and what stopped you if it is not done; then how many are left. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
 WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).
 
@@ -112,14 +112,16 @@ IN THIS ORDER:
 92. [Records · Paper Killer] REC-GEM-16 · Records: renewing a US passport in 2027: by mail (DS-82), online, fees and processing times (travel.state.gov) · due 2026-12-17
 93. [Records · Paper Killer] REC-GEM-17 · Records: smog check and registration for the 2025 Sorento Hybrid and the 2021 MT-07 (DMV and BAR) · due 2026-12-17
 94. [Records · Paper Killer] REC-GEM-18 · Records: Kern County property tax for a homeowner: the homeowners' exemption (BOE-266), supplemental bills, installments and the Prop 19 transfer rules · due 2026-12-17
-95. [Ludus Arcade] GAM-GEM-09 · Games: GTA VI updates and fixes from Dec 16 to Jan 15 · due 2026-12-22
-96. [Midas Ledger] MID-GEM-16 · Midas: the full 2026 and 2027 federal and California rate tables, not just the headline limits · due 2026-12-28
-97. [Kairos Meridian] KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published · due 2026-12-31
-98. [Aether · Atmospheric & Field Lab] AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued · due 2027-01-03
-99. [Atlas · Work & Pay] ATL-GEM-05 · Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T) · due 2027-01-10
-100. [Kairos Meridian] KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them · due 2027-01-15
-101. [Agora] SEL-GEM-07 · Selling: USPS retail prices after the holiday price ends (from 2027-01-18) · due 2027-01-20
-102. [Polis · Civic & Legal Watch] POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities · due 2027-01-20
+95. [Observatory] OBS-GEM-12 · Observatory: 15 developments of the last 60 days that bear on Athenaeum's questions (Workflow F) · due 2026-12-17
+96. [Kin] KIN-GEM-66 · Kin: the 8 research questions nobody is on, every search logged (Workflow D) · due 2026-12-17
+97. [Ludus Arcade] GAM-GEM-09 · Games: GTA VI updates and fixes from Dec 16 to Jan 15 · due 2026-12-22
+98. [Midas Ledger] MID-GEM-16 · Midas: the full 2026 and 2027 federal and California rate tables, not just the headline limits · due 2026-12-28
+99. [Kairos Meridian] KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published · due 2026-12-31
+100. [Aether · Atmospheric & Field Lab] AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued · due 2027-01-03
+101. [Atlas · Work & Pay] ATL-GEM-05 · Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T) · due 2027-01-10
+102. [Kairos Meridian] KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them · due 2027-01-15
+103. [Agora] SEL-GEM-07 · Selling: USPS retail prices after the holiday price ends (from 2027-01-18) · due 2027-01-20
+104. [Polis · Civic & Legal Watch] POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities · due 2027-01-20
 
 ==================== 1. MIDAS LEDGER ====================
 ## 1. MID-GEM-15 · Midas: 30 minimum-payment and payment-due lines from issuers' sample statements
@@ -4609,8 +4611,109 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 95. LUDUS ARCADE ====================
-## 95. GAM-GEM-09 · Games: GTA VI updates and fixes from Dec 16 to Jan 15
+==================== 95. OBSERVATORY ====================
+## 95. OBS-GEM-12 · Observatory: 15 developments of the last 60 days that bear on Athenaeum's questions (Workflow F)
+
+**Due:** 2026-12-17 · **State:** now
+
+**What it unlocks:** The first Workflow F links: each development shown in Observatory and on the Athenaeum question it bears on, ready for Foundry to propose a test.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/athenaeum/data/inquiries-v1.mjs, inquiries-v2.mjs and inquiries-v3.mjs (the 32 questions: each has an id and a title)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/observatory/pillar.json and https://jpavia10.github.io/prometheus-hub/pillars/observatory/ (the subjects it follows)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Read the 32 questions. Find developments that change what is known or possible for one of them: a result, a release, a ruling, a price or a measurement.
+2. Use primary sources: the agency, journal, company or court itself; one development per row, each with its date.
+3. Say in one line why it bears on that question; never claim it answers it.
+
+**Make:** `observatory_gemini_workflow-f_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per development, the fields below`
+
+**Every field, exactly:**
+- `title` (text): what happened, in one line
+- `date` (text): YYYY-MM-DD
+- `url` (text): the primary page
+- `quote` (text): the sentence on the page that says it, word for word
+- `question` (text): the Athenaeum question id it bears on
+- `why` (text): 200 characters at most
+
+**Before you save, check every one of these yourself:**
+- [ ] Every date inside the window.
+- [ ] Every quote on its page.
+- [ ] Every question id is one of the 32.
+
+**How many:** 15
+
+**Done when:** The count of rows, each opening and saying what the row says, each on a real question.
+
+**How Claude checks it:**
+- Claude opens 8 rows at random.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a page that does not say what the row claims
+- a date outside the window
+- a question id that does not exist
+- a claim that a development answers a question
+- files saved anywhere but the folder named here
+
+==================== 96. KIN ====================
+## 96. KIN-GEM-66 · Kin: the 8 research questions nobody is on, every search logged (Workflow D)
+
+**Due:** 2026-12-17 · **State:** now
+
+**What it unlocks:** Answers or ruled-out records for Q37, Q43-Q49, each search shown in Kin's research log against its question.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/kin/lineage/data.js (questions Q37, Q43, Q44, Q45, Q46, Q47, Q48, Q49: each names the records that answer it)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md (section 6, Workflow D)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. For each of the 8 questions, search the records its 'sources' line names, the free ones online (state and county indexes, FamilySearch catalog pages that open without login, Find a Grave, newspaper and obituary sites, Michiganology).
+2. Log every search, found or not: where, the exact terms, what came back. A 'not found' in a named index is a result.
+3. When a record answers or narrows a question, give its URL, what it says word for word (300 characters at most) and which question it bears on. Never a conclusion beyond what the record says.
+
+**Make:** `kin_gemini_research-log_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `{"searches": [one per search: the fields below], "found": [{q, url, says, bears_on}]}`
+
+**Every field, exactly:**
+- `q` (text): the question id, e.g. Q45
+- `where` (text): the index or site and collection
+- `terms` (text): the exact names, years and places searched
+- `result` (text): found, not found or candidate
+- `url` (text): the search or record page
+- `note` (text): what came back, in one line
+- `date` (text): the day you searched, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] At least 3 searches per question, 24 or more in all.
+- [ ] Every 'found' row's quote is on its page.
+- [ ] No address or phone number of a living person.
+
+**How many:** 24
+
+**Done when:** 24 or more logged searches across the 8 questions, every found record opening and saying what the row says.
+
+**How Claude checks it:**
+- Claude opens 8 searches and every found record.
+
+**Not done (sent back) if:** (and the rules at the top)
+- fewer than 24 searches
+- a found record whose page does not say it
+- a conclusion beyond the record
+- a living person's address or phone number
+- files saved anywhere but the folder named here
+
+==================== 97. LUDUS ARCADE ====================
+## 97. GAM-GEM-09 · Games: GTA VI updates and fixes from Dec 16 to Jan 15
 
 **Due:** 2026-12-22 · **State:** now
 
@@ -4645,8 +4748,8 @@ IN THIS ORDER:
 - rows missing to reach the count
 - a source that is a blog, forum or AI summary where an official page exists
 
-==================== 96. MIDAS LEDGER ====================
-## 96. MID-GEM-16 · Midas: the full 2026 and 2027 federal and California rate tables, not just the headline limits
+==================== 98. MIDAS LEDGER ====================
+## 98. MID-GEM-16 · Midas: the full 2026 and 2027 federal and California rate tables, not just the headline limits
 
 **Due:** 2026-12-28 · **State:** now
 
@@ -4700,8 +4803,8 @@ IN THIS ORDER:
 - arithmetic that does not add up when Claude redoes it
 - a guess written as a fact (write 'not stated' and name the page you checked)
 
-==================== 97. KAIROS MERIDIAN ====================
-## 97. KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published
+==================== 99. KAIROS MERIDIAN ====================
+## 99. KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published
 
 **Due:** 2026-12-31 · **State:** now
 
@@ -4746,8 +4849,8 @@ IN THIS ORDER:
 - a quote that is not on the page it cites (Claude opens rows at random)
 - a guess written as a fact (write 'not stated' and name the page you checked)
 
-==================== 98. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 98. AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued
+==================== 100. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 100. AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued
 
 **Due:** 2027-01-03 · **State:** now
 
@@ -4796,8 +4899,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 99. ATLAS · WORK & PAY ====================
-## 99. ATL-GEM-05 · Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T)
+==================== 101. ATLAS · WORK & PAY ====================
+## 101. ATL-GEM-05 · Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T)
 
 **Due:** 2027-01-10 · **State:** now
 
@@ -4846,8 +4949,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 100. KAIROS MERIDIAN ====================
-## 100. KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them
+==================== 102. KAIROS MERIDIAN ====================
+## 102. KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them
 
 **Due:** 2027-01-15 · **State:** now
 
@@ -4893,8 +4996,8 @@ IN THIS ORDER:
 - arithmetic that does not add up when Claude redoes it
 - a guess written as a fact (write 'not stated' and name the page you checked)
 
-==================== 101. AGORA ====================
-## 101. SEL-GEM-07 · Selling: USPS retail prices after the holiday price ends (from 2027-01-18)
+==================== 103. AGORA ====================
+## 103. SEL-GEM-07 · Selling: USPS retail prices after the holiday price ends (from 2027-01-18)
 
 **Due:** 2027-01-20 · **State:** now
 
@@ -4945,8 +5048,8 @@ IN THIS ORDER:
 - arithmetic that does not add up when Claude redoes it
 - a guess written as a fact (write 'not stated' and name the page you checked)
 
-==================== 102. POLIS · CIVIC & LEGAL WATCH ====================
-## 102. POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities
+==================== 104. POLIS · CIVIC & LEGAL WATCH ====================
+## 104. POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities
 
 **Due:** 2027-01-20 · **State:** now
 

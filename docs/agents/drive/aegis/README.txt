@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 
 - AEG-GRK-03 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:59 UTC · 5 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 5 open in this pillar.
 
 
 - AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them · due 2026-12-13
@@ -34,7 +34,7 @@ Updated 2026-12-10 15:59 UTC · 5 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 
 - AEG-MUS-02 · Aegis: Audit 'Earthquake insurance (CEA)' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
@@ -43,3 +43,27 @@ Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
     make: aegis_muse_ca-homeowners-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 12 rows read against their pages.
 - AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09) · due 2026-12-18 · waits for its input file
     make: aegis_muse_covered-ca-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+
+## ChatGPT
+
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+
+
+- AEG-GPT-01 · Aegis · Insurance & Cover: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+    make: aegis_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ aegis_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
+- AEG-GPT-02 · Aegis · Insurance & Cover: phone walk-through, 10 findings with exact steps · due 2026-12-18
+    make: aegis_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 findings, 6 of them reproduced by Claude at 390 px.
+
+## Carbon
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Carbon in Aegis · Insurance & Cover right now.
+
+## Astra
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Astra in Aegis · Insurance & Cover right now.

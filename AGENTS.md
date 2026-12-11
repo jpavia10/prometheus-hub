@@ -1,5 +1,11 @@
 # Prometheus Hub — Antigravity Operating Rules (Argon + Hydrogen)
 
+> **Homework (Carbon in Antigravity, since 11 Dec 2026).** When Joseph asks "do you have any homework for the Prometheus Hub project?",
+> open `docs/agents/drive/HOMEWORK_carbon.txt` in this repo and do every task in it, top to bottom, each on its own branch
+> `carbon/<task id>` (never `main`; Claude reviews and merges), each to its brief in `docs/architecture/assignments/`. Then give him a
+> summary: per task, done or not, the branch, and what stopped you. The rules below about Argon and Hydrogen are history (both retired).
+
+
 > **Normative charter:** Read `docs/CHARTER.md` before making architecture or pillar design changes. `pillars.json` is the single canonical pillar registry (validated by `node tools/registry/validate.mjs`).
 
 ## 1. System Baseline & Scope

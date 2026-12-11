@@ -1,6 +1,6 @@
 {
- "built": "2026-12-11T13:49:20Z",
- "checked": "2026-12-11T13:49:20Z",
+ "built": "2026-12-11T15:26:55Z",
+ "checked": "2026-12-11T15:26:55Z",
  "version": 2,
  "today": "2026-12-11",
  "sources": {
@@ -23,26 +23,26 @@
   "pending_scores": 3
  },
  "totals": {
-  "todo": 184,
-  "late": 7,
-  "due7": 163,
+  "todo": 277,
+  "late": 6,
+  "due7": 248,
   "delivered": 36,
   "queued": 36,
-  "withdrawn": 176
+  "withdrawn": 172
  },
  "per": {
   "Gemini": {
-   "todo": 111,
+   "todo": 113,
    "late": 2,
-   "due7": 100,
+   "due7": 102,
    "delivered": 0,
    "queued": 2,
    "done7": 72,
    "withdrawn": 67,
-   "items": 1498,
+   "items": 1537,
    "floor": 81,
    "by": {
-    "hub": 103,
+    "hub": 105,
     "titan": 7,
     "tproj": 1,
     "board": 0
@@ -64,17 +64,17 @@
    }
   },
   "Grok": {
-   "todo": 61,
+   "todo": 62,
    "late": 2,
    "due7": 59,
    "delivered": 0,
    "queued": 1,
    "done7": 52,
    "withdrawn": 61,
-   "items": 694,
+   "items": 704,
    "floor": 54,
    "by": {
-    "hub": 55,
+    "hub": 56,
     "titan": 6,
     "tproj": 0,
     "board": 0
@@ -96,17 +96,17 @@
    }
   },
   "Muse": {
-   "todo": 5,
+   "todo": 28,
    "late": 2,
-   "due7": 3,
+   "due7": 26,
    "delivered": 36,
    "queued": 31,
    "done7": 4,
    "withdrawn": 42,
-   "items": 85,
-   "floor": 54,
+   "items": 119,
+   "floor": 81,
    "by": {
-    "hub": 0,
+    "hub": 23,
     "titan": 3,
     "tproj": 2,
     "board": 0
@@ -128,18 +128,18 @@
    }
   },
   "ChatGPT": {
-   "todo": 1,
-   "late": 1,
-   "due7": 0,
+   "todo": 63,
+   "late": 0,
+   "due7": 60,
    "delivered": 0,
    "queued": 0,
    "done7": 0,
-   "withdrawn": 6,
-   "items": 45,
-   "floor": 0,
+   "withdrawn": 2,
+   "items": 533,
+   "floor": 54,
    "by": {
-    "hub": 1,
-    "titan": 0,
+    "hub": 61,
+    "titan": 2,
     "tproj": 0,
     "board": 0
    },
@@ -156,6 +156,54 @@
      "score": 8.0,
      "where": "Titan"
     }
+   }
+  },
+  "Carbon": {
+   "todo": 3,
+   "late": 0,
+   "due7": 0,
+   "delivered": 0,
+   "queued": 0,
+   "done7": 0,
+   "withdrawn": 0,
+   "items": 3,
+   "floor": 0,
+   "by": {
+    "hub": 3,
+    "titan": 0,
+    "tproj": 0,
+    "board": 0
+   },
+   "probation": false,
+   "scores": {
+    "n": 0,
+    "avg": null,
+    "last10": null,
+    "last": null
+   }
+  },
+  "Astra": {
+   "todo": 2,
+   "late": 0,
+   "due7": 0,
+   "delivered": 0,
+   "queued": 0,
+   "done7": 0,
+   "withdrawn": 0,
+   "items": 2,
+   "floor": 0,
+   "by": {
+    "hub": 2,
+    "titan": 0,
+    "tproj": 0,
+    "board": 0
+   },
+   "probation": false,
+   "scores": {
+    "n": 0,
+    "avg": null,
+    "last10": null,
+    "last": null
    }
   },
   "Gemini API": {
@@ -264,237 +312,292 @@
  },
  "places": {
   "Prometheus Hub": {
-   "todo": 7,
+   "todo": 14,
    "delivered": 2,
    "by": {
     "Grok": 2,
     "Gemini": 4,
-    "ChatGPT": 1
+    "Muse": 1,
+    "ChatGPT": 6,
+    "Carbon": 1
    }
   },
   "Kairos Meridian": {
-   "todo": 5,
+   "todo": 8,
    "delivered": 0,
    "by": {
     "Gemini": 3,
-    "Grok": 2
+    "Muse": 1,
+    "Grok": 2,
+    "ChatGPT": 2
    }
   },
   "Hephaestus Hearth": {
-   "todo": 6,
+   "todo": 8,
    "delivered": 3,
    "by": {
     "Gemini": 4,
-    "Grok": 2
+    "Grok": 2,
+    "ChatGPT": 2
    }
   },
   "Garage": {
-   "todo": 5,
+   "todo": 9,
    "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2,
+    "Carbon": 1
    }
   },
   "Apollo Temple": {
-   "todo": 5,
+   "todo": 8,
    "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2
+    "Muse": 1,
+    "Grok": 2,
+    "ChatGPT": 2
    }
   },
   "Agora": {
-   "todo": 5,
+   "todo": 8,
    "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Records": {
-   "todo": 5,
+   "todo": 8,
    "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Icarus Stake": {
-   "todo": 6,
+   "todo": 9,
    "delivered": 1,
    "by": {
     "Gemini": 4,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Hermes Post": {
-   "todo": 5,
+   "todo": 8,
    "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Bossa Piano Studio": {
-   "todo": 6,
+   "todo": 9,
    "delivered": 1,
    "by": {
     "Gemini": 4,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Bastion": {
-   "todo": 5,
+   "todo": 8,
    "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Athenaeum": {
-   "todo": 5,
+   "todo": 10,
    "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2
+    "Grok": 2,
+    "ChatGPT": 3,
+    "Astra": 2
    }
   },
   "Odyssey": {
-   "todo": 6,
+   "todo": 9,
    "delivered": 1,
    "by": {
     "Gemini": 4,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Privacy": {
-   "todo": 6,
+   "todo": 9,
    "delivered": 1,
    "by": {
     "Gemini": 4,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Argus Album": {
-   "todo": 5,
+   "todo": 8,
    "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2
+    "Muse": 1,
+    "Grok": 2,
+    "ChatGPT": 2
    }
   },
   "Ludus Arcade": {
-   "todo": 6,
+   "todo": 9,
    "delivered": 1,
    "by": {
     "Gemini": 4,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Forge": {
-   "todo": 5,
+   "todo": 8,
    "delivered": 0,
    "by": {
     "Gemini": 3,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Foundry": {
-   "todo": 5,
+   "todo": 9,
    "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2,
+    "Carbon": 1
    }
   },
   "Observatory": {
-   "todo": 5,
+   "todo": 10,
    "delivered": 1,
    "by": {
-    "Gemini": 3,
-    "Grok": 2
+    "Gemini": 4,
+    "Grok": 3,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Kin": {
-   "todo": 6,
+   "todo": 9,
    "delivered": 6,
    "by": {
-    "Gemini": 5,
-    "Grok": 1
+    "Gemini": 6,
+    "Grok": 1,
+    "ChatGPT": 2
    }
   },
   "Aether": {
-   "todo": 7,
+   "todo": 10,
    "delivered": 1,
    "by": {
     "Gemini": 5,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Polis": {
-   "todo": 7,
+   "todo": 10,
    "delivered": 1,
    "by": {
     "Gemini": 5,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Mythos": {
-   "todo": 5,
+   "todo": 8,
    "delivered": 1,
    "by": {
     "Gemini": 3,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Continuity": {
-   "todo": 6,
+   "todo": 9,
    "delivered": 1,
    "by": {
     "Gemini": 4,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Atlas": {
-   "todo": 7,
+   "todo": 9,
    "delivered": 2,
    "by": {
     "Gemini": 5,
-    "Grok": 2
+    "Grok": 2,
+    "ChatGPT": 2
    }
   },
   "Aegis": {
-   "todo": 7,
+   "todo": 9,
    "delivered": 2,
    "by": {
     "Gemini": 5,
-    "Grok": 2
+    "Grok": 2,
+    "ChatGPT": 2
    }
   },
   "Quartermaster": {
-   "todo": 5,
+   "todo": 8,
    "delivered": 0,
    "by": {
     "Gemini": 3,
-    "Grok": 2
+    "Muse": 1,
+    "Grok": 2,
+    "ChatGPT": 2
    }
   },
   "Midas Ledger": {
-   "todo": 6,
+   "todo": 9,
    "delivered": 2,
    "by": {
     "Gemini": 4,
-    "Grok": 2
+    "Grok": 2,
+    "Muse": 1,
+    "ChatGPT": 2
    }
   },
   "Titan": {
-   "todo": 21,
+   "todo": 23,
    "delivered": 0,
    "by": {
     "Gemini": 8,
     "Grok": 6,
     "Muse": 5,
+    "ChatGPT": 2,
     "Gemini API": 2
    }
   },
@@ -510,7 +613,8 @@
  "minimum": {
   "Grok": 2,
   "Gemini": 3,
-  "Muse": 2
+  "Muse": 3,
+  "ChatGPT": 2
  },
  "homework_places": [
   "Prometheus Hub",
@@ -2162,6 +2266,38 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-MUS-11",
+   "title": "Workflows B, C and D on a phone: walk each end to end, 12 findings",
+   "status": "todo",
+   "due": "2026-12-17",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: Muse full effort. Three cross-pillar workflows shipped this week (d175-d178); none has been used by anyone but Claude's proofs.",
+    "steps": [
+     "At 390 px, do each workflow exactly as RECORDS.md section 6 describes it, with made-up data: B (a renovation from materials to a documented, covered asset), C (a vehicle service from due date to filed receipt), D (a relative's answer and a logged search in Kin).",
+     "At every hand-off between pillars, check you land on the right record, the way back works, and nothing you typed is lost.",
+     "Report as PHONE-WALK.md says, adding the workflow letter to 'where'."
+    ],
+    "make": "hub_muse_workflows-phone_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array as in PHONE-WALK.md, 'where' starting with B, C or D",
+    "done": "12 findings, 6 of them reproduced by Claude.",
+    "checks": [
+     "Claude repeats 6 at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
    "ai": "ChatGPT",
    "src": "hub",
    "where": "Prometheus Hub",
@@ -2201,11 +2337,11 @@
    "id": "HUB-GPT-02",
    "title": "TRIAL: blind second read of 45 rows from 15 Gemini files nobody has read yet",
    "status": "todo",
-   "due": "2026-12-06",
+   "due": "2026-12-15",
    "items": 45,
    "closed": "",
    "review": "",
-   "reopened": "",
+   "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; due moved from 6 Dec)",
    "delivered": null,
    "detail": {
     "why": "15 of Gemini's run-4 and run-6 files (Nov 18-21) passed Claude's checks, but their sources are government, maker and archive pages Claude's container cannot open, and Muse's second-read slots are full. Until someone opens the pages, none of them is shown in the pillars.",
@@ -2223,7 +2359,164 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_chatgpt.md"
    },
-   "late": true
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-GPT-03",
+   "title": "Prometheus Hub: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Prometheus Hub's own code (record collections: none declared). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "hub_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ hub_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-GPT-10",
+   "title": "Workflow E: travel preparation joined by reference (a pure module + 12 tests)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.",
+    "steps": [
+     "Read WORKFLOW-E-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.",
+     "Meet every acceptance point and say in a short note how you checked each."
+    ],
+    "make": "hub_chatgpt_travel-prep_{YYYYMMDD-HHMM}.zip + .sha256.txt",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as WORKFLOW-E-chatgpt.md says",
+    "done": "Claude checks every acceptance point in WORKFLOW-E-chatgpt.md and they hold.",
+    "checks": [
+     "Claude runs it against WORKFLOW-E-chatgpt.md's acceptance list on the baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-GPT-11",
+   "title": "Workflow A: an idea traced to everything built from it, rejected results included (a pure module + 12 tests)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.",
+    "steps": [
+     "Read WORKFLOW-A-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.",
+     "Meet every acceptance point and say in a short note how you checked each."
+    ],
+    "make": "hub_chatgpt_work-trace_{YYYYMMDD-HHMM}.zip + .sha256.txt",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as WORKFLOW-A-chatgpt.md says",
+    "done": "Claude checks every acceptance point in WORKFLOW-A-chatgpt.md and they hold.",
+    "checks": [
+     "Claude runs it against WORKFLOW-A-chatgpt.md's acceptance list on the baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-GPT-12",
+   "title": "Red team: break the record contract, hand-off and reveal (failing tests only)",
+   "status": "todo",
+   "due": "2026-12-16",
+   "items": 3,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.",
+    "steps": [
+     "Read RED-TEAM-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.",
+     "Meet every acceptance point and say in a short note how you checked each."
+    ],
+    "make": "hub_chatgpt_redteam_{YYYYMMDD-HHMM}.zip + .sha256.txt",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as RED-TEAM-chatgpt.md says",
+    "done": "Claude checks every acceptance point in RED-TEAM-chatgpt.md and they hold.",
+    "checks": [
+     "Claude runs it against RED-TEAM-chatgpt.md's acceptance list on the baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-GPT-13",
+   "title": "The live proof suite in parallel shards, under 10 minutes, no proof changed",
+   "status": "todo",
+   "due": "2026-12-20",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.",
+    "steps": [
+     "Read PROOF-SHARDS-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.",
+     "Meet every acceptance point and say in a short note how you checked each."
+    ],
+    "make": "hub_chatgpt_proof-shards_{YYYYMMDD-HHMM}.patch + .sha256.txt",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as PROOF-SHARDS-chatgpt.md says",
+    "done": "Claude checks every acceptance point in PROOF-SHARDS-chatgpt.md and they hold.",
+    "checks": [
+     "Claude runs it against PROOF-SHARDS-chatgpt.md's acceptance list on the baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
   },
   {
    "ai": "Claude",
@@ -2254,6 +2547,37 @@
      "smoke test on phone + desktop"
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_claude.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Carbon",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-CAR-01",
+   "title": "An optional shared atmosphere engine: the study, a prototype on two pillars, the numbers (branch carbon/HUB-CAR-01)",
+   "status": "todo",
+   "due": "2026-12-22",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: he runs Gemini 4 Carbon in Antigravity; peak season, full effort. The evolution commission, sections XVIII and XIX.",
+    "steps": [
+     "Read ATMOSPHERE-carbon.md whole, and everything it lists under Baseline or Read first, before writing anything.",
+     "Meet every acceptance point and say in a short note how you checked each."
+    ],
+    "make": "branch carbon/HUB-CAR-01",
+    "folder": "a branch in jpavia10/prometheus-hub (never main), or the folder named here as a ZIP when you cannot push: Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as ATMOSPHERE-carbon.md says",
+    "done": "Claude checks every acceptance point in ATMOSPHERE-carbon.md and they hold.",
+    "checks": [
+     "Claude runs it against ATMOSPHERE-carbon.md's acceptance list on the baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_carbon.md"
    },
    "late": false
   },
@@ -3077,6 +3401,38 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Kairos Meridian",
+   "pid": "kairos",
+   "id": "KAI-MUS-06",
+   "title": "Kairos Meridian: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Kairos Meridian on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: event, focus).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "kairos_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kairos/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Grok",
    "src": "hub",
    "where": "Kairos Meridian",
@@ -3273,25 +3629,60 @@
    "where": "Kairos Meridian",
    "pid": "kairos",
    "id": "KAI-GPT-01",
-   "title": "Kairos Meridian: phone audit: 15 findings",
-   "status": "withdrawn",
-   "due": "2026-11-24",
-   "items": 15,
+   "title": "Kairos Meridian: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
    "closed": "",
-   "review": "Parked 2026-11-23 (Claude): Joseph relies on Gemini from now on; HUB-GEM-16 covers the audit by reading each pillar's code.",
+   "review": "",
+   "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; rewritten to PHONE-WALK.md)",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "kairos_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kairos/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Kairos Meridian",
+   "pid": "kairos",
+   "id": "KAI-GPT-02",
+   "title": "Kairos Meridian: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "Owner, 2026-11-16: every pillar loaded with homework so it stops opening empty; this is public data Kairos Meridian uses.",
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
     "steps": [
-     "Open the pillar on a phone; use every section; only what you saw."
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Kairos Meridian's own code (record collections: event (event), focus (focus session)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
     ],
-    "make": "kairos_chatgpt_phone-audit_{YYYYMMDD-HHMM}.json",
-    "folder": "Prometheus Hub/Pillars/Kairos Meridian/incoming (AI drop files)/",
-    "shape": "JSON array of objects, one per row: {\"n\",\"where\",\"what is wrong\",\"why it matters\",\"fix in one sentence\"}",
-    "done": "15 rows (or the whole document) in the shape, every source opening and saying what the row says.",
+    "make": "kairos_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ kairos_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
     "checks": [
-     "Claude opens 10 rows at random."
+     "Claude runs every test and follows every step list on that baseline."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kairos/docs/agents/QUEUE_chatgpt.md"
    },
@@ -5195,25 +5586,60 @@
    "where": "Hephaestus Hearth",
    "pid": "hearth",
    "id": "HEA-GPT-01",
-   "title": "Hephaestus Hearth: phone audit: 15 findings",
-   "status": "withdrawn",
-   "due": "2026-11-24",
-   "items": 15,
+   "title": "Hephaestus Hearth: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
    "closed": "",
-   "review": "Parked 2026-11-23 (Claude): Joseph relies on Gemini from now on; HUB-GEM-16 covers the audit by reading each pillar's code.",
+   "review": "",
+   "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; rewritten to PHONE-WALK.md)",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "hearth_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Hephaestus Hearth",
+   "pid": "hearth",
+   "id": "HEA-GPT-02",
+   "title": "Hephaestus Hearth: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "Owner, 2026-11-16: every pillar loaded with homework so it stops opening empty; this is public data Hephaestus Hearth uses.",
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
     "steps": [
-     "Open the pillar on a phone; use every section; only what you saw."
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Hephaestus Hearth's own code (record collections: material (material), phase (renovation phase), asset (item), project (renovation), room (room), request (contractor question)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
     ],
-    "make": "hearth_chatgpt_phone-audit_{YYYYMMDD-HHMM}.json",
-    "folder": "Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/",
-    "shape": "JSON array of objects, one per row: {\"n\",\"where\",\"what is wrong\",\"why it matters\",\"fix in one sentence\"}",
-    "done": "15 rows (or the whole document) in the shape, every source opening and saying what the row says.",
+    "make": "hearth_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ hearth_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
     "checks": [
-     "Claude opens 10 rows at random."
+     "Claude runs every test and follows every step list on that baseline."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_chatgpt.md"
    },
@@ -6416,32 +6842,130 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Garage",
+   "pid": "garage",
+   "id": "GAR-MUS-08",
+   "title": "Garage: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Garage on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: schedule, service, fill, paperwork, mt07-schedule, mt07-service, mt07-fill, mt07-paperwork).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "garage_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/garage/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
    "ai": "ChatGPT",
    "src": "hub",
    "where": "Garage",
    "pid": "garage",
    "id": "GAR-GPT-01",
-   "title": "Garage: phone audit: 15 findings",
-   "status": "withdrawn",
-   "due": "2026-11-24",
-   "items": 15,
+   "title": "Garage: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
    "closed": "",
-   "review": "Parked 2026-11-23 (Claude): Joseph relies on Gemini from now on; HUB-GEM-16 covers the audit by reading each pillar's code.",
+   "review": "",
+   "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; rewritten to PHONE-WALK.md)",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "garage_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/garage/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Garage",
+   "pid": "garage",
+   "id": "GAR-GPT-02",
+   "title": "Garage: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "Owner, 2026-11-16: every pillar loaded with homework so it stops opening empty; this is public data Garage uses.",
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
     "steps": [
-     "Open the pillar on a phone; use every section; only what you saw."
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Garage's own code (record collections: schedule (service interval), service (service done), fill (fuel fill), paperwork (paperwork), mt07-schedule (MT-07 service interval), mt07-service (MT-07 service done), mt07-fill (MT-07 fuel fill), mt07-paperwork (MT-07 paperwork)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
     ],
-    "make": "garage_chatgpt_phone-audit_{YYYYMMDD-HHMM}.json",
-    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
-    "shape": "JSON array of objects, one per row: {\"n\",\"where\",\"what is wrong\",\"why it matters\",\"fix in one sentence\"}",
-    "done": "15 rows (or the whole document) in the shape, every source opening and saying what the row says.",
+    "make": "garage_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ garage_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
     "checks": [
-     "Claude opens 10 rows at random."
+     "Claude runs every test and follows every step list on that baseline."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/garage/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Carbon",
+   "src": "hub",
+   "where": "Garage",
+   "pid": "garage",
+   "id": "GAR-CAR-01",
+   "title": "Garage as precision instruments: a signature view behind ?view=instruments (branch carbon/GAR-CAR-01)",
+   "status": "todo",
+   "due": "2026-12-22",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: he runs Gemini 4 Carbon in Antigravity; peak season, full effort. The evolution commission, sections XVIII and XIX.",
+    "steps": [
+     "Read GARAGE-INSTRUMENTS-carbon.md whole, and everything it lists under Baseline or Read first, before writing anything.",
+     "Meet every acceptance point and say in a short note how you checked each."
+    ],
+    "make": "branch carbon/GAR-CAR-01",
+    "folder": "a branch in jpavia10/prometheus-hub (never main), or the folder named here as a ZIP when you cannot push: Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as GARAGE-INSTRUMENTS-carbon.md says",
+    "done": "Claude checks every acceptance point in GARAGE-INSTRUMENTS-carbon.md and they hold.",
+    "checks": [
+     "Claude runs it against GARAGE-INSTRUMENTS-carbon.md's acceptance list on the baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/garage/docs/agents/QUEUE_carbon.md"
    },
    "late": false
   },
@@ -7208,6 +7732,38 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Apollo Temple",
+   "pid": "apollo",
+   "id": "APO-MUS-06",
+   "title": "Apollo Temple: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Apollo Temple on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: day, meal).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "apollo_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/apollo/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Grok",
    "src": "hub",
    "where": "Apollo Temple",
@@ -7331,6 +7887,71 @@
      "Claude opens three rows' pages and finds each quote."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/apollo/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Apollo Temple",
+   "pid": "apollo",
+   "id": "APO-GPT-01",
+   "title": "Apollo Temple: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Apollo Temple's own code (record collections: day (day-log), meal (meal)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "apollo_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ apollo_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/apollo/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Apollo Temple",
+   "pid": "apollo",
+   "id": "APO-GPT-02",
+   "title": "Apollo Temple: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "apollo_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/apollo/docs/agents/QUEUE_chatgpt.md"
    },
    "late": false
   },
@@ -8152,6 +8773,103 @@
      "Claude re-reads three of your 'differ' rows against the page."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/selling/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Agora",
+   "pid": "selling",
+   "id": "SEL-MUS-06",
+   "title": "Agora: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Agora on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: listing, supply).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "selling_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/selling/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Agora",
+   "pid": "selling",
+   "id": "SEL-GPT-01",
+   "title": "Agora: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Agora's own code (record collections: listing (listing), supply (shipping supply)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "selling_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ selling_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/selling/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Agora",
+   "pid": "selling",
+   "id": "SEL-GPT-02",
+   "title": "Agora: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "selling_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/selling/docs/agents/QUEUE_chatgpt.md"
    },
    "late": false
   },
@@ -9063,6 +9781,103 @@
      "Claude re-reads three of your 'differ' rows against the page."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Records",
+   "pid": "records",
+   "id": "REC-MUS-06",
+   "title": "Records · Paper Killer: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Records · Paper Killer on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: doc).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "records_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Records",
+   "pid": "records",
+   "id": "REC-GPT-01",
+   "title": "Records · Paper Killer: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Records · Paper Killer's own code (record collections: doc (record)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "records_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ records_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Records",
+   "pid": "records",
+   "id": "REC-GPT-02",
+   "title": "Records · Paper Killer: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "records_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/docs/agents/QUEUE_chatgpt.md"
    },
    "late": false
   },
@@ -10047,6 +10862,104 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Icarus Stake",
+   "pid": "icarus",
+   "id": "ICA-MUS-05",
+   "title": "Icarus Stake: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Icarus Stake on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: trade, rule).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "icarus_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/icarus/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Icarus Stake",
+   "pid": "icarus",
+   "id": "ICA-GPT-01",
+   "title": "Icarus Stake: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Icarus Stake's own code (record collections: trade (trade), rule (rule)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Icarus Stake keeps private data on the device (journal_only): use made-up data only. A privacy finding (private data reaching shared search, the hub, a URL, a log or an export) is the most valuable kind here.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "icarus_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ icarus_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/icarus/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Icarus Stake",
+   "pid": "icarus",
+   "id": "ICA-GPT-02",
+   "title": "Icarus Stake: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "icarus_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/icarus/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Gemini",
    "src": "hub",
    "where": "Hermes Post",
@@ -10963,6 +11876,104 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Hermes Post",
+   "pid": "hermes",
+   "id": "HER-MUS-05",
+   "title": "Hermes Post: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Hermes Post on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: mail).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "hermes_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hermes/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Hermes Post",
+   "pid": "hermes",
+   "id": "HER-GPT-01",
+   "title": "Hermes Post: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Hermes Post's own code (record collections: mail (mail)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Hermes Post keeps private data on the device (private_local): use made-up data only. A privacy finding (private data reaching shared search, the hub, a URL, a log or an export) is the most valuable kind here.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "hermes_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ hermes_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hermes/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Hermes Post",
+   "pid": "hermes",
+   "id": "HER-GPT-02",
+   "title": "Hermes Post: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "hermes_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hermes/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Gemini",
    "src": "hub",
    "where": "Bossa Piano Studio",
@@ -11689,6 +12700,103 @@
      "Claude re-reads three of your 'differ' rows against the page."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/piano/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Bossa Piano Studio",
+   "pid": "piano",
+   "id": "PIA-MUS-05",
+   "title": "Bossa Piano Studio: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Bossa Piano Studio on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: session).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "piano_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/piano/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Bossa Piano Studio",
+   "pid": "piano",
+   "id": "PIA-GPT-01",
+   "title": "Bossa Piano Studio: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Bossa Piano Studio's own code (record collections: session (practice session)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "piano_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ piano_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/piano/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Bossa Piano Studio",
+   "pid": "piano",
+   "id": "PIA-GPT-02",
+   "title": "Bossa Piano Studio: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "piano_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/piano/docs/agents/QUEUE_chatgpt.md"
    },
    "late": false
   },
@@ -12696,6 +13804,103 @@
      "Claude re-reads three of your 'differ' rows against the page."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/bastion/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Bastion",
+   "pid": "bastion",
+   "id": "BAS-MUS-07",
+   "title": "Bastion · Mountain Prep: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Bastion · Mountain Prep on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: item).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "bastion_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/bastion/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Bastion",
+   "pid": "bastion",
+   "id": "BAS-GPT-01",
+   "title": "Bastion · Mountain Prep: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Bastion · Mountain Prep's own code (record collections: item (gear)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "bastion_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ bastion_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/bastion/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Bastion",
+   "pid": "bastion",
+   "id": "BAS-GPT-02",
+   "title": "Bastion · Mountain Prep: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "bastion_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/bastion/docs/agents/QUEUE_chatgpt.md"
    },
    "late": false
   },
@@ -13748,6 +14953,164 @@
      "Claude re-reads three of your 'differ' rows against the page."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Athenaeum",
+   "pid": "athenaeum",
+   "id": "ATH-GPT-01",
+   "title": "Athenaeum · Idea Vault: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Athenaeum · Idea Vault's own code (record collections: idea (idea), shelf (shelf entry), curated (curated idea), history (history entry), review (route decision)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "athenaeum_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ athenaeum_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Athenaeum",
+   "pid": "athenaeum",
+   "id": "ATH-GPT-02",
+   "title": "Athenaeum · Idea Vault: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "athenaeum_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Athenaeum",
+   "pid": "athenaeum",
+   "id": "ATH-GPT-03",
+   "title": "Athenaeum: before any transcript import, the threat model and the import gate (15 tests)",
+   "status": "todo",
+   "due": "2026-12-20",
+   "items": 15,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.",
+    "steps": [
+     "Read ATH-IMPORT-SAFETY-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.",
+     "Meet every acceptance point and say in a short note how you checked each."
+    ],
+    "make": "athenaeum_chatgpt_import-gate_{YYYYMMDD-HHMM}.zip + .sha256.txt",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as ATH-IMPORT-SAFETY-chatgpt.md says",
+    "done": "Claude checks every acceptance point in ATH-IMPORT-SAFETY-chatgpt.md and they hold.",
+    "checks": [
+     "Claude runs it against ATH-IMPORT-SAFETY-chatgpt.md's acceptance list on the baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Astra",
+   "src": "hub",
+   "where": "Athenaeum",
+   "pid": "athenaeum",
+   "id": "ATH-AST-01",
+   "title": "Athenaeum: the creative experience, a lab prototype on the knowledge API (branch astra/ATH-AST-01 or a ZIP)",
+   "status": "todo",
+   "due": "2026-12-23",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: he runs Astra at work; Athenaeum's creative experience, now that its prerequisites are in place (deck d180).",
+    "steps": [
+     "Read ATH-ASTRA-1.md whole, and everything it lists under Baseline or Read first, before writing anything.",
+     "Meet every acceptance point and say in a short note how you checked each."
+    ],
+    "make": "branch astra/ATH-AST-01, or athenaeum_astra_lab_{YYYYMMDD-HHMM}.zip + .sha256.txt",
+    "folder": "a branch in jpavia10/prometheus-hub (never main), or the folder named here as a ZIP when you cannot push: Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as ATH-ASTRA-1.md says",
+    "done": "Claude checks every acceptance point in ATH-ASTRA-1.md and they hold.",
+    "checks": [
+     "Claude runs it against ATH-ASTRA-1.md's acceptance list on the baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/docs/agents/QUEUE_astra.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Astra",
+   "src": "hub",
+   "where": "Athenaeum",
+   "pid": "athenaeum",
+   "id": "ATH-AST-02",
+   "title": "Athenaeum: what the knowledge API lacks, from the builder's side (notes with the calls you wanted)",
+   "status": "todo",
+   "due": "2026-12-23",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: he runs Astra at work; Athenaeum's creative experience, now that its prerequisites are in place (deck d180).",
+    "steps": [
+     "Read ATH-ASTRA-1.md whole, and everything it lists under Baseline or Read first, before writing anything.",
+     "Meet every acceptance point and say in a short note how you checked each."
+    ],
+    "make": "athenaeum_astra_api-notes_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as ATH-ASTRA-1.md says",
+    "done": "Claude checks every acceptance point in ATH-ASTRA-1.md and they hold.",
+    "checks": [
+     "Claude runs it against ATH-ASTRA-1.md's acceptance list on the baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/docs/agents/QUEUE_astra.md"
    },
    "late": false
   },
@@ -15167,6 +16530,103 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Odyssey",
+   "pid": "odyssey",
+   "id": "ODY-MUS-06",
+   "title": "Odyssey · Trips & Away Mode: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Odyssey · Trips & Away Mode on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: trip).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "odyssey_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Odyssey",
+   "pid": "odyssey",
+   "id": "ODY-GPT-01",
+   "title": "Odyssey · Trips & Away Mode: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Odyssey · Trips & Away Mode's own code (record collections: trip (trip)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "odyssey_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ odyssey_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Odyssey",
+   "pid": "odyssey",
+   "id": "ODY-GPT-02",
+   "title": "Odyssey · Trips & Away Mode: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "odyssey_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Gemini",
    "src": "hub",
    "where": "Privacy",
@@ -16241,6 +17701,104 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Privacy",
+   "pid": "privacy",
+   "id": "PRI-MUS-09",
+   "title": "Privacy · CA DROP: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Privacy · CA DROP on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: broker, account).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "privacy_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/privacy/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Privacy",
+   "pid": "privacy",
+   "id": "PRI-GPT-01",
+   "title": "Privacy · CA DROP: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Privacy · CA DROP's own code (record collections: broker (broker), account (account)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Privacy · CA DROP keeps private data on the device (private_local): use made-up data only. A privacy finding (private data reaching shared search, the hub, a URL, a log or an export) is the most valuable kind here.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "privacy_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ privacy_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/privacy/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Privacy",
+   "pid": "privacy",
+   "id": "PRI-GPT-02",
+   "title": "Privacy · CA DROP: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "privacy_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/privacy/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Gemini",
    "src": "hub",
    "where": "Argus Album",
@@ -16967,6 +18525,38 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Argus Album",
+   "pid": "argus",
+   "id": "ARG-MUS-07",
+   "title": "Argus Album: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Argus Album on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: photo, batch).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "argus_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/argus/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Grok",
    "src": "hub",
    "where": "Argus Album",
@@ -17154,6 +18744,71 @@
      "Claude re-opens three of your rows, every 'changed' first."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/argus/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Argus Album",
+   "pid": "argus",
+   "id": "ARG-GPT-01",
+   "title": "Argus Album: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Argus Album's own code (record collections: photo (photo), batch (review-batch)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "argus_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ argus_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/argus/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Argus Album",
+   "pid": "argus",
+   "id": "ARG-GPT-02",
+   "title": "Argus Album: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "argus_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/argus/docs/agents/QUEUE_chatgpt.md"
    },
    "late": false
   },
@@ -17821,6 +19476,103 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Ludus Arcade",
+   "pid": "games",
+   "id": "GAM-MUS-04",
+   "title": "Ludus Arcade: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Ludus Arcade on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: note).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "games_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/games/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Ludus Arcade",
+   "pid": "games",
+   "id": "GAM-GPT-01",
+   "title": "Ludus Arcade: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Ludus Arcade's own code (record collections: note (game-note)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "games_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ games_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/games/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Ludus Arcade",
+   "pid": "games",
+   "id": "GAM-GPT-02",
+   "title": "Ludus Arcade: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "games_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/games/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Gemini",
    "src": "hub",
    "where": "Forge",
@@ -18415,6 +20167,103 @@
      "Claude re-reads three of your 'differ' rows against the page."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/forge/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Forge",
+   "pid": "forge",
+   "id": "FOR-MUS-03",
+   "title": "Forge: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Forge on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: assignment).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "forge_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/forge/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Forge",
+   "pid": "forge",
+   "id": "FOR-GPT-01",
+   "title": "Forge: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Forge's own code (record collections: assignment (assignment)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "forge_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ forge_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/forge/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Forge",
+   "pid": "forge",
+   "id": "FOR-GPT-02",
+   "title": "Forge: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "forge_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/forge/docs/agents/QUEUE_chatgpt.md"
    },
    "late": false
   },
@@ -19084,6 +20933,134 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Foundry",
+   "pid": "foundry",
+   "id": "FDY-MUS-05",
+   "title": "Foundry: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Foundry on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: project).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "foundry_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/foundry/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Foundry",
+   "pid": "foundry",
+   "id": "FDY-GPT-01",
+   "title": "Foundry: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Foundry's own code (record collections: project (build)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "foundry_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ foundry_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/foundry/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Foundry",
+   "pid": "foundry",
+   "id": "FDY-GPT-02",
+   "title": "Foundry: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "foundry_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/foundry/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Carbon",
+   "src": "hub",
+   "where": "Foundry",
+   "pid": "foundry",
+   "id": "FDY-CAR-01",
+   "title": "Foundry: the experimental lab and its first original experiment (branch carbon/FDY-CAR-01)",
+   "status": "todo",
+   "due": "2026-12-20",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: he runs Gemini 4 Carbon in Antigravity; peak season, full effort. The evolution commission, sections XVIII and XIX.",
+    "steps": [
+     "Read FOUNDRY-LAB-carbon.md whole, and everything it lists under Baseline or Read first, before writing anything.",
+     "Meet every acceptance point and say in a short note how you checked each."
+    ],
+    "make": "branch carbon/FDY-CAR-01",
+    "folder": "a branch in jpavia10/prometheus-hub (never main), or the folder named here as a ZIP when you cannot push: Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as FOUNDRY-LAB-carbon.md says",
+    "done": "Claude checks every acceptance point in FOUNDRY-LAB-carbon.md and they hold.",
+    "checks": [
+     "Claude runs it against FOUNDRY-LAB-carbon.md's acceptance list on the baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/foundry/docs/agents/QUEUE_carbon.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Gemini",
    "src": "hub",
    "where": "Observatory",
@@ -19425,6 +21402,38 @@
    "late": false
   },
   {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Observatory",
+   "pid": "observatory",
+   "id": "OBS-GEM-12",
+   "title": "Observatory: 15 developments of the last 60 days that bear on Athenaeum's questions (Workflow F)",
+   "status": "todo",
+   "due": "2026-12-17",
+   "items": 15,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission, Workflow F: 'Observatory discovers a significant external development. Athenaeum connects it to an existing intellectual question. Foundry proposes a test.' Joseph, 11 Dec 2026: full effort from everyone.",
+    "steps": [
+     "Read the 32 questions. Find developments that change what is known or possible for one of them: a result, a release, a ruling, a price or a measurement.",
+     "Use primary sources: the agency, journal, company or court itself; one development per row, each with its date.",
+     "Say in one line why it bears on that question; never claim it answers it."
+    ],
+    "make": "observatory_gemini_workflow-f_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per development, the fields below",
+    "done": "The count of rows, each opening and saying what the row says, each on a real question.",
+    "checks": [
+     "Claude opens 8 rows at random."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Grok",
    "src": "hub",
    "where": "Observatory",
@@ -19616,6 +21625,38 @@
    "late": false
   },
   {
+   "ai": "Grok",
+   "src": "hub",
+   "where": "Observatory",
+   "pid": "observatory",
+   "id": "OBS-GRK-08",
+   "title": "Observatory: 10 developments of the last 30 days from official accounts and live pages, each on an Athenaeum question (Workflow F)",
+   "status": "todo",
+   "due": "2026-12-20",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission, Workflow F: 'Observatory discovers a significant external development. Athenaeum connects it to an existing intellectual question. Foundry proposes a test.' Joseph, 11 Dec 2026: full effort from everyone.",
+    "steps": [
+     "Read the 32 questions. Find developments that change what is known or possible for one of them: a result, a release, a ruling, a price or a measurement.",
+     "Use official accounts and live pages, posted in the last 30 days; one development per row, each with its date.",
+     "Say in one line why it bears on that question; never claim it answers it."
+    ],
+    "make": "observatory_grok_workflow-f_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per development, the fields below",
+    "done": "The count of rows, each opening and saying what the row says, each on a real question.",
+    "checks": [
+     "Claude opens 8 rows at random."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Muse",
    "src": "hub",
    "where": "Observatory",
@@ -19745,6 +21786,103 @@
      "Claude re-reads three of your 'differ' rows against the page."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Observatory",
+   "pid": "observatory",
+   "id": "OBS-MUS-05",
+   "title": "Observatory: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Observatory on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: note, subject).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "observatory_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Observatory",
+   "pid": "observatory",
+   "id": "OBS-GPT-01",
+   "title": "Observatory: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Observatory's own code (record collections: note (observation), subject (subject)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "observatory_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ observatory_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Observatory",
+   "pid": "observatory",
+   "id": "OBS-GPT-02",
+   "title": "Observatory: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "observatory_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/docs/agents/QUEUE_chatgpt.md"
    },
    "late": false
   },
@@ -21833,6 +23971,38 @@
    "late": false
   },
   {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Kin",
+   "pid": "kin",
+   "id": "KIN-GEM-66",
+   "title": "Kin: the 8 research questions nobody is on, every search logged (Workflow D)",
+   "status": "todo",
+   "due": "2026-12-17",
+   "items": 24,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: Gemini 4 Neon has been doing good work; full effort. Kin now keeps every search as a record linked to its question (Workflow D, deck d178), so a search is never repeated.",
+    "steps": [
+     "For each of the 8 questions, search the records its 'sources' line names, the free ones online (state and county indexes, FamilySearch catalog pages that open without login, Find a Grave, newspaper and obituary sites, Michiganology).",
+     "Log every search, found or not: where, the exact terms, what came back. A 'not found' in a named index is a result.",
+     "When a record answers or narrows a question, give its URL, what it says word for word (300 characters at most) and which question it bears on. Never a conclusion beyond what the record says."
+    ],
+    "make": "kin_gemini_research-log_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"searches\": [one per search: the fields below], \"found\": [{q, url, says, bears_on}]}",
+    "done": "24 or more logged searches across the 8 questions, every found record opening and saying what the row says.",
+    "checks": [
+     "Claude opens 8 searches and every found record."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Grok",
    "src": "hub",
    "where": "Kin",
@@ -22309,25 +24479,61 @@
    "where": "Kin",
    "pid": "kin",
    "id": "KIN-GPT-01",
-   "title": "Kin: phone audit: 15 findings",
-   "status": "withdrawn",
-   "due": "2026-11-24",
-   "items": 15,
+   "title": "Kin: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
    "closed": "",
-   "review": "Parked 2026-11-23 (Claude): Joseph relies on Gemini from now on; HUB-GEM-16 covers the audit by reading each pillar's code.",
+   "review": "",
+   "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; rewritten to PHONE-WALK.md)",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "kin_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Kin",
+   "pid": "kin",
+   "id": "KIN-GPT-02",
+   "title": "Kin: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "Owner, 2026-11-16: every pillar loaded with homework so it stops opening empty; this is public data Kin uses.",
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
     "steps": [
-     "Open the pillar on a phone; use every section; only what you saw."
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Kin's own code (record collections: item (family date), person (household member), testimony (what a relative said), search (research search), question (research question), hypothesis (hypothesis), source (source), conflict (weighed conflict)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Kin keeps private data on the device (private_local): use made-up data only. A privacy finding (private data reaching shared search, the hub, a URL, a log or an export) is the most valuable kind here.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
     ],
-    "make": "kin_chatgpt_phone-audit_{YYYYMMDD-HHMM}.json",
-    "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
-    "shape": "JSON array of objects, one per row: {\"n\",\"where\",\"what is wrong\",\"why it matters\",\"fix in one sentence\"}",
-    "done": "15 rows (or the whole document) in the shape, every source opening and saying what the row says.",
+    "make": "kin_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ kin_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
     "checks": [
-     "Claude opens 10 rows at random."
+     "Claude runs every test and follows every step list on that baseline."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_chatgpt.md"
    },
@@ -23437,6 +25643,103 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Aether",
+   "pid": "aether",
+   "id": "AET-MUS-07",
+   "title": "Aether · Atmospheric & Field Lab: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Aether · Atmospheric & Field Lab on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: outage, alert).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "aether_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Aether",
+   "pid": "aether",
+   "id": "AET-GPT-01",
+   "title": "Aether · Atmospheric & Field Lab: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Aether · Atmospheric & Field Lab's own code (record collections: outage (outage), alert (pass alert)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "aether_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ aether_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Aether",
+   "pid": "aether",
+   "id": "AET-GPT-02",
+   "title": "Aether · Atmospheric & Field Lab: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "aether_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Gemini",
    "src": "hub",
    "where": "Polis",
@@ -24254,6 +26557,103 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Polis",
+   "pid": "polis",
+   "id": "POL-MUS-06",
+   "title": "Polis · Civic & Legal Watch: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Polis · Civic & Legal Watch on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: watch, note).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "polis_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/polis/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Polis",
+   "pid": "polis",
+   "id": "POL-GPT-01",
+   "title": "Polis · Civic & Legal Watch: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Polis · Civic & Legal Watch's own code (record collections: watch (watch), note (civic note)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "polis_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ polis_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/polis/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Polis",
+   "pid": "polis",
+   "id": "POL-GPT-02",
+   "title": "Polis · Civic & Legal Watch: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "polis_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/polis/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Gemini",
    "src": "hub",
    "where": "Mythos",
@@ -24789,6 +27189,103 @@
      "Claude re-reads three of your 'differ' rows against the page."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Mythos",
+   "pid": "mythos",
+   "id": "MYT-MUS-03",
+   "title": "Mythos · Creative & Lore Studio: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Mythos · Creative & Lore Studio on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: entry, beat, motif).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "mythos_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Mythos",
+   "pid": "mythos",
+   "id": "MYT-GPT-01",
+   "title": "Mythos · Creative & Lore Studio: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Mythos · Creative & Lore Studio's own code (record collections: entry (lore), beat (story beat), motif (motif)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "mythos_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ mythos_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Mythos",
+   "pid": "mythos",
+   "id": "MYT-GPT-02",
+   "title": "Mythos · Creative & Lore Studio: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "mythos_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/docs/agents/QUEUE_chatgpt.md"
    },
    "late": false
   },
@@ -25673,6 +28170,104 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Continuity",
+   "pid": "continuity",
+   "id": "CON-MUS-06",
+   "title": "Continuity · Sovereign Vault: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Continuity · Sovereign Vault on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: section).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "continuity_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/continuity/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Continuity",
+   "pid": "continuity",
+   "id": "CON-GPT-01",
+   "title": "Continuity · Sovereign Vault: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Continuity · Sovereign Vault's own code (record collections: section (binder)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Continuity · Sovereign Vault keeps private data on the device (ram_crypto_only): use made-up data only. A privacy finding (private data reaching shared search, the hub, a URL, a log or an export) is the most valuable kind here.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "continuity_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ continuity_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/continuity/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Continuity",
+   "pid": "continuity",
+   "id": "CON-GPT-02",
+   "title": "Continuity · Sovereign Vault: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "continuity_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/continuity/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Gemini",
    "src": "hub",
    "where": "Atlas",
@@ -26177,6 +28772,72 @@
      "Claude re-reads three of your 'differ' rows against the page."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/atlas/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Atlas",
+   "pid": "atlas",
+   "id": "ATL-GPT-01",
+   "title": "Atlas · Work & Pay: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Atlas · Work & Pay's own code (record collections: stub (pay stub), date (work date)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Atlas · Work & Pay keeps private data on the device (private_local): use made-up data only. A privacy finding (private data reaching shared search, the hub, a URL, a log or an export) is the most valuable kind here.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "atlas_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ atlas_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/atlas/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Atlas",
+   "pid": "atlas",
+   "id": "ATL-GPT-02",
+   "title": "Atlas · Work & Pay: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "atlas_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/atlas/docs/agents/QUEUE_chatgpt.md"
    },
    "late": false
   },
@@ -26748,6 +29409,72 @@
    "late": false
   },
   {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Aegis",
+   "pid": "aegis",
+   "id": "AEG-GPT-01",
+   "title": "Aegis · Insurance & Cover: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Aegis · Insurance & Cover's own code (record collections: policy (policy), claim (claim)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Aegis · Insurance & Cover keeps private data on the device (private_local): use made-up data only. A privacy finding (private data reaching shared search, the hub, a URL, a log or an export) is the most valuable kind here.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "aegis_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ aegis_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aegis/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Aegis",
+   "pid": "aegis",
+   "id": "AEG-GPT-02",
+   "title": "Aegis · Insurance & Cover: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "aegis_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aegis/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Gemini",
    "src": "hub",
    "where": "Quartermaster",
@@ -26905,6 +29632,38 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Quartermaster",
+   "pid": "quartermaster",
+   "id": "QMR-MUS-03",
+   "title": "Quartermaster · Supply & Valley Runs: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Quartermaster · Supply & Valley Runs on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: stop, stock, run).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar."
+    ],
+    "make": "quartermaster_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/quartermaster/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Grok",
    "src": "hub",
    "where": "Quartermaster",
@@ -27023,6 +29782,72 @@
      "Claude opens three rows' pages and finds each quote."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/quartermaster/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Quartermaster",
+   "pid": "quartermaster",
+   "id": "QMR-GPT-01",
+   "title": "Quartermaster · Supply & Valley Runs: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Quartermaster · Supply & Valley Runs's own code (record collections: stop (valley stop), stock (consumable), run (valley run)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Quartermaster · Supply & Valley Runs keeps private data on the device (private_local): use made-up data only. A privacy finding (private data reaching shared search, the hub, a URL, a log or an export) is the most valuable kind here.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "quartermaster_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ quartermaster_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/quartermaster/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Quartermaster",
+   "pid": "quartermaster",
+   "id": "QMR-GPT-02",
+   "title": "Quartermaster · Supply & Valley Runs: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "quartermaster_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/quartermaster/docs/agents/QUEUE_chatgpt.md"
    },
    "late": false
   },
@@ -27896,6 +30721,38 @@
    "late": false
   },
   {
+   "ai": "Muse",
+   "src": "hub",
+   "where": "Midas Ledger",
+   "pid": "midas",
+   "id": "MID-MUS-07",
+   "title": "Midas Ledger: the signature-experience brief Carbon will build from",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
+    "steps": [
+     "Use Midas Ledger on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: see pillar.json).",
+     "Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.",
+     "Cut anything you could say of any pillar. Midas is protected: no real figure, describe shapes not amounts."
+    ],
+    "make": "midas_muse_signature-brief_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "Markdown, the eight sections of SIGNATURE-BRIEFS.md in order",
+    "done": "A brief Claude can hand to Carbon without a question.",
+    "checks": [
+     "Claude checks every named field against the pillar's records and the live page."
+    ],
+    "link": "https://github.com/jpavia10/midas-ledger/blob/main/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
    "ai": "ChatGPT",
    "src": "hub",
    "where": "Midas Ledger",
@@ -27921,6 +30778,72 @@
     "done": "20 findings Claude can reproduce.",
     "checks": [
      "Claude reproduces 5 at random."
+    ],
+    "link": "https://github.com/jpavia10/midas-ledger/blob/main/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Midas Ledger",
+   "pid": "midas",
+   "id": "MID-GPT-02",
+   "title": "Midas Ledger: find real defects in its code, each one proven (6 confirmed)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 6,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+    "steps": [
+     "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+     "Hunt in Midas Ledger's own code (record collections: none declared). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+     "Midas is protected: report only. Never write, quote or invent a real figure; its parser changes only with Joseph's OK, so a parser defect is reported, never patched.",
+     "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+     "Rank by harm. Leave out anything you did not reproduce."
+    ],
+    "make": "midas_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ midas_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)",
+    "done": "6 findings that Claude reproduces on the baseline you name.",
+    "checks": [
+     "Claude runs every test and follows every step list on that baseline."
+    ],
+    "link": "https://github.com/jpavia10/midas-ledger/blob/main/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Midas Ledger",
+   "pid": "midas",
+   "id": "MID-GPT-03",
+   "title": "Midas Ledger: phone walk-through, 10 findings with exact steps",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 10,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+    "steps": [
+     "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+     "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+     "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
+    ],
+    "make": "midas_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)",
+    "done": "10 findings, 6 of them reproduced by Claude at 390 px.",
+    "checks": [
+     "Claude repeats 6 findings at random at 390 px."
     ],
     "link": "https://github.com/jpavia10/midas-ledger/blob/main/docs/agents/QUEUE_chatgpt.md"
    },
@@ -28308,6 +31231,50 @@
     "folder": "Titan Reliquary/collection-incoming (AI change files)/",
     "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-muse-arbitrate-20261210-2.jsonl",
     "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_muse.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "titan",
+   "where": "Titan",
+   "pid": "titan",
+   "id": "HW-chatgpt-arbitrate-20261211-1",
+   "title": "Third reader on disagreements · 2 items",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 2,
+   "closed": "",
+   "review": "",
+   "delivered": null,
+   "detail": {
+    "why": "Generated by Titan's research loop from a gap in the collection data.",
+    "make": "changes_chatgpt_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
+    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
+    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-chatgpt-arbitrate-20261211-1.jsonl",
+    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "titan",
+   "where": "Titan",
+   "pid": "titan",
+   "id": "HW-chatgpt-fill-20261211-1",
+   "title": "Fill Phase 2 facts · 5 items",
+   "status": "todo",
+   "due": "2026-12-21",
+   "items": 5,
+   "closed": "",
+   "review": "",
+   "delivered": null,
+   "detail": {
+    "why": "Generated by Titan's research loop from a gap in the collection data.",
+    "make": "changes_chatgpt_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
+    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
+    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-chatgpt-fill-20261211-1.jsonl",
+    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_chatgpt.md"
    },
    "late": false
   },

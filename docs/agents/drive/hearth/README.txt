@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 
 - HEA-GRK-07 · Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 
 - HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other) · due 2026-12-13
@@ -30,7 +30,7 @@ Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 4 open in this pillar.
 
 
 - HEA-MUS-07 · Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
@@ -41,3 +41,27 @@ Updated 2026-12-10 15:59 UTC · 4 open in this pillar.
     make: hearth_muse_cutaway-check_{YYYYMMDD-HHMM}.md · how many: 4 · done when: Every room of the 4 pictures checked.
 - HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44) · due 2026-12-18 · waits for its input file
     make: hearth_muse_winterize-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+
+## ChatGPT
+
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+
+
+- HEA-GPT-01 · Hephaestus Hearth: phone walk-through, 10 findings with exact steps · due 2026-12-18
+    make: hearth_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 findings, 6 of them reproduced by Claude at 390 px.
+- HEA-GPT-02 · Hephaestus Hearth: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+    make: hearth_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ hearth_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
+
+## Carbon
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Carbon in Hephaestus Hearth right now.
+
+## Astra
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Astra in Hephaestus Hearth right now.

@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 
 - KIN-GRK-05 · Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:59 UTC · 5 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 6 open in this pillar.
 
 
 - KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname · due 2026-12-13
@@ -31,10 +31,12 @@ Updated 2026-12-10 15:59 UTC · 5 open in this pillar.
     make: kin_gemini_pavia-petition_{YYYYMMDD-HHMM}.json · how many: 6 · done when: 6 rows, each from the page that publishes it.
 - KIN-GEM-65 · Kin: Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) · due 2026-12-14
     make: kin_gemini_graves_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it.
+- KIN-GEM-66 · Kin: the 8 research questions nobody is on, every search logged (Workflow D) · due 2026-12-17
+    make: kin_gemini_research-log_{YYYYMMDD-HHMM}.json · how many: 24 · done when: 24 or more logged searches across the 8 questions, every found record opening and saying what the row says.
 
 ## Muse
 
-Updated 2026-12-10 15:59 UTC · 6 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 6 open in this pillar.
 
 
 - KIN-MUS-04 · Kin: re-read your audit against the tree itself (C15, C16, C17) · due 2026-12-01 · DELIVERED 2026-12-08, waiting for its check (do not redo)
@@ -49,3 +51,27 @@ Updated 2026-12-10 15:59 UTC · 6 open in this pillar.
     make: kin_muse_bonus-packet-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
 - KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56) · due 2026-12-20 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: kin_muse_kin-mus-07_{YYYYMMDD-HHMM}.json · how many: 0 · done when: Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.
+
+## ChatGPT
+
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+
+
+- KIN-GPT-01 · Kin: phone walk-through, 10 findings with exact steps · due 2026-12-18
+    make: kin_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 findings, 6 of them reproduced by Claude at 390 px.
+- KIN-GPT-02 · Kin: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+    make: kin_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ kin_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
+
+## Carbon
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Carbon in Kin right now.
+
+## Astra
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Astra in Kin right now.

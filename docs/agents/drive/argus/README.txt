@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 
 - ARG-GRK-06 · Argus Album: do Argus's album pictures open, at the right size, on a phone today: 25 checked (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 
 - ARG-GEM-15 · Argus Album: AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) · due 2026-12-14
@@ -30,10 +30,36 @@ Updated 2026-12-10 15:59 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-10 15:59 UTC · 2 open in this pillar.
+Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 
 - ARG-MUS-05 · Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: argus_muse_r7-takeout-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- ARG-MUS-07 · Argus Album: the signature-experience brief Carbon will build from · due 2026-12-18
+    make: argus_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
 - ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15) · due 2026-12-18 · waits for its input file
     make: argus_muse_avif-jxl-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+
+## ChatGPT
+
+Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+
+
+- ARG-GPT-01 · Argus Album: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+    make: argus_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ argus_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
+- ARG-GPT-02 · Argus Album: phone walk-through, 10 findings with exact steps · due 2026-12-18
+    make: argus_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 findings, 6 of them reproduced by Claude at 390 px.
+
+## Carbon
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Carbon in Argus Album right now.
+
+## Astra
+
+Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+
+
+No homework for Astra in Argus Album right now.

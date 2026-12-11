@@ -6109,6 +6109,84 @@
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
      ]
+    },
+    {
+     "id": "KIN-GEM-66",
+     "title": "Kin: the 8 research questions nobody is on, every search logged (Workflow D)",
+     "state": "now",
+     "added": "2026-12-11",
+     "due": "2026-12-17",
+     "why": "Joseph, 11 Dec 2026: Gemini 4 Neon has been doing good work; full effort. Kin now keeps every search as a record linked to its question (Workflow D, deck d178), so a search is never repeated.",
+     "unlocks": "Answers or ruled-out records for Q37, Q43-Q49, each search shown in Kin's research log against its question.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/kin/lineage/data.js (questions Q37, Q43, Q44, Q45, Q46, Q47, Q48, Q49: each names the records that answer it)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md (section 6, Workflow D)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "For each of the 8 questions, search the records its 'sources' line names, the free ones online (state and county indexes, FamilySearch catalog pages that open without login, Find a Grave, newspaper and obituary sites, Michiganology).",
+      "Log every search, found or not: where, the exact terms, what came back. A 'not found' in a named index is a result.",
+      "When a record answers or narrows a question, give its URL, what it says word for word (300 characters at most) and which question it bears on. Never a conclusion beyond what the record says."
+     ],
+     "deliver": {
+      "file": "kin_gemini_research-log_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "{\"searches\": [one per search: the fields below], \"found\": [{q, url, says, bears_on}]}"
+     },
+     "count": 24,
+     "fields": [
+      {
+       "name": "q",
+       "type": "text",
+       "rule": "the question id, e.g. Q45"
+      },
+      {
+       "name": "where",
+       "type": "text",
+       "rule": "the index or site and collection"
+      },
+      {
+       "name": "terms",
+       "type": "text",
+       "rule": "the exact names, years and places searched"
+      },
+      {
+       "name": "result",
+       "type": "text",
+       "rule": "found, not found or candidate"
+      },
+      {
+       "name": "url",
+       "type": "text",
+       "rule": "the search or record page"
+      },
+      {
+       "name": "note",
+       "type": "text",
+       "rule": "what came back, in one line"
+      },
+      {
+       "name": "date",
+       "type": "text",
+       "rule": "the day you searched, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "At least 3 searches per question, 24 or more in all.",
+      "Every 'found' row's quote is on its page.",
+      "No address or phone number of a living person."
+     ],
+     "done_when": "24 or more logged searches across the 8 questions, every found record opening and saying what the row says.",
+     "checks": [
+      "Claude opens 8 searches and every found record."
+     ],
+     "rejected_if": [
+      "fewer than 24 searches",
+      "a found record whose page does not say it",
+      "a conclusion beyond the record",
+      "a living person's address or phone number",
+      "files saved anywhere but the folder named here"
+     ]
     }
    ]
   },
@@ -7232,37 +7310,180 @@
    "tasks": [
     {
      "id": "KIN-GPT-01",
-     "title": "Kin: phone audit: 15 findings",
-     "state": "parked",
-     "due": "2026-11-24",
-     "why": "Owner, 2026-11-16: every pillar loaded with homework so it stops opening empty; this is public data Kin uses.",
+     "title": "Kin: phone walk-through, 10 findings with exact steps",
+     "state": "now",
+     "added": "2026-12-11",
+     "due": "2026-12-18",
+     "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
+     "unlocks": "Every finding that reproduces is fixed in Kin.",
      "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md (the script, the file, how it is checked)",
       "https://jpavia10.github.io/prometheus-hub/pillars/kin/",
       "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
      ],
      "steps": [
-      "Open the pillar on a phone; use every section; only what you saw."
+      "Follow PHONE-WALK.md at 390 x 844: a fresh visit first, then again after filling every form with realistic made-up data.",
+      "Use every tab, section, button and form (normal, empty, very long and odd values), the back gesture after each step, one rotation, and a reload with the network off.",
+      "Write down only what you saw break, lose input, mislead, overflow, hide off screen, need hover, jump while loading or leave you stuck, with the steps to see it again."
      ],
      "deliver": {
-      "file": "kin_chatgpt_phone-audit_{YYYYMMDD-HHMM}.json",
-      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
-      "shape": "JSON array of objects, one per row: {\"n\",\"where\",\"what is wrong\",\"why it matters\",\"fix in one sentence\"}"
+      "file": "kin_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per finding, the fields below (PHONE-WALK.md)"
      },
-     "count": 15,
-     "done_when": "15 rows (or the whole document) in the shape, every source opening and saying what the row says.",
+     "count": 10,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "1, 2, 3 ..."
+      },
+      {
+       "name": "where",
+       "type": "text",
+       "rule": "Section > control"
+      },
+      {
+       "name": "device",
+       "type": "text",
+       "rule": "browser and size"
+      },
+      {
+       "name": "steps",
+       "type": "text",
+       "rule": "numbered, from the starting state"
+      },
+      {
+       "name": "what_happens",
+       "type": "text",
+       "rule": "what you saw"
+      },
+      {
+       "name": "should_happen",
+       "type": "text",
+       "rule": "what should happen"
+      },
+      {
+       "name": "severity",
+       "type": "text",
+       "rule": "high, medium or low"
+      },
+      {
+       "name": "screenshot",
+       "type": "text",
+       "rule": "file name beside it, or empty"
+      }
+     ],
+     "self_check": [
+      "You followed every finding's steps a second time and saw it again.",
+      "Nothing about desktop only, taste or wording."
+     ],
+     "done_when": "10 findings, 6 of them reproduced by Claude at 390 px.",
      "checks": [
-      "Claude opens 10 rows at random."
+      "Claude repeats 6 findings at random at 390 px."
      ],
      "rejected_if": [
-      "fewer rows than the count, or a row missing a field of the shape",
-      "a row copied from another row with the names changed",
-      "a URL that does not open, is a front page or a search page, or does not say what the row claims",
-      "a quote that is not on the page it cites (Claude opens 10 rows at random)",
-      "a file saved anywhere but the folder named here, or under another name",
-      "a real private person's name, address or phone number",
-      "anything about Joseph's own accounts, balances, mail, messages or records (public facts only)"
+      "fewer than 4 of the 6 reproduce",
+      "taste, wording or desktop-only findings",
+      "real personal data",
+      "files saved anywhere but the folder named here"
      ],
-     "review": "Parked 2026-11-23 (Claude): Joseph relies on Gemini from now on; HUB-GEM-16 covers the audit by reading each pillar's code."
+     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; rewritten to PHONE-WALK.md)"
+    },
+    {
+     "id": "KIN-GPT-02",
+     "title": "Kin: find real defects in its code, each one proven (6 confirmed)",
+     "state": "now",
+     "added": "2026-12-11",
+     "due": "2026-12-18",
+     "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
+     "unlocks": "A fix in Kin for every defect you prove, each with a regression test credited to you in the shared log.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/DEFECT-HUNT.md (the standard: what counts, how to prove it, the file)",
+      "https://github.com/jpavia10/prometheus-hub/tree/main/pillars/kin",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/kin/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, ../../kit/records.js, ../../kit/links.js, people-seed.js, school-calendars.js, app.js, ../odyssey/globe.js, ../athenaeum/data/world-history.js, ../../kit/history.js, lineage/data.js, lineage/album.js, lineage/stories.js, lineage/kinship.js",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/kin/pillar.json",
+      "https://jpavia10.github.io/prometheus-hub/pillars/kin/",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.",
+      "Hunt in Kin's own code (record collections: item (family date), person (household member), testimony (what a relative said), search (research search), question (research question), hypothesis (hypothesis), source (source), conflict (weighed conflict)). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.",
+      "Kin keeps private data on the device (private_local): use made-up data only. A privacy finding (private data reaching shared search, the hub, a URL, a log or an export) is the most valuable kind here.",
+      "Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.",
+      "Rank by harm. Leave out anything you did not reproduce."
+     ],
+     "deliver": {
+      "file": "kin_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ kin_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "{\"baseline\": sha, \"findings\": [one object per defect, the fields below]} (DEFECT-HUNT.md)"
+     },
+     "count": 6,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "1, 2, 3 ... in order of harm"
+      },
+      {
+       "name": "file_line",
+       "type": "text",
+       "rule": "where it is, e.g. pillars/x/app.js:123"
+      },
+      {
+       "name": "category",
+       "type": "text",
+       "rule": "data-loss, wrong-value, broken-link, privacy, crash, offline, phone, access or perf"
+      },
+      {
+       "name": "severity",
+       "type": "text",
+       "rule": "high, medium or low (DEFECT-HUNT.md)"
+      },
+      {
+       "name": "what_happens",
+       "type": "text",
+       "rule": "what the page or code does"
+      },
+      {
+       "name": "should_happen",
+       "type": "text",
+       "rule": "what it should do"
+      },
+      {
+       "name": "proof",
+       "type": "text",
+       "rule": "test or steps"
+      },
+      {
+       "name": "proof_detail",
+       "type": "text",
+       "rule": "the test file and title, or the numbered steps from a stated start"
+      },
+      {
+       "name": "fix",
+       "type": "text",
+       "rule": "one or two sentences"
+      }
+     ],
+     "self_check": [
+      "Every test fails on the baseline for the reason its row states, and you ran it.",
+      "Every step list starts from a stated state and you followed it yourself.",
+      "No real personal data anywhere."
+     ],
+     "done_when": "6 findings that Claude reproduces on the baseline you name.",
+     "checks": [
+      "Claude runs every test and follows every step list on that baseline."
+     ],
+     "rejected_if": [
+      "fewer than 4 findings reproduce",
+      "a finding that is style, naming, an opinion or a missing feature",
+      "a test that fails for another reason than the one stated",
+      "a change to any file other than the test files",
+      "real personal data",
+      "files saved anywhere but the folder named here"
+     ]
     }
    ]
   }

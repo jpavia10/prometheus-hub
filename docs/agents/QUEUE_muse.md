@@ -2,13 +2,55 @@
 
 # Prometheus Hub · homework for Muse
 
-**Joseph, 7 Dec 2026: at least 2 open tasks in every pillar. Most are second reads and audits of sourced data the app already shows: open every page you cite, today.**
+**Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-10 15:59 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)'.
+Updated 2026-12-11 15:26 UTC · 4 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan)
+## 1. HUB-MUS-11 · Workflows B, C and D on a phone: walk each end to end, 12 findings
+
+**Due:** 2026-12-17 · **State:** now
+
+**Why:** Joseph, 11 Dec 2026: Muse full effort. Three cross-pillar workflows shipped this week (d175-d178); none has been used by anyone but Claude's proofs.
+
+**What it unlocks:** Fixes for every finding, before the next workflows are built on the same hand-offs.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md (section 6: each workflow step by step)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md
+- https://jpavia10.github.io/prometheus-hub/
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. At 390 px, do each workflow exactly as RECORDS.md section 6 describes it, with made-up data: B (a renovation from materials to a documented, covered asset), C (a vehicle service from due date to filed receipt), D (a relative's answer and a logged search in Kin).
+2. At every hand-off between pillars, check you land on the right record, the way back works, and nothing you typed is lost.
+3. Report as PHONE-WALK.md says, adding the workflow letter to 'where'.
+
+**Make:** `hub_muse_workflows-phone_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array as in PHONE-WALK.md, 'where' starting with B, C or D`
+
+**Before you save, check every one of these yourself:**
+- [ ] Each finding seen twice.
+- [ ] Made-up data only.
+
+**How many:** 12
+
+**Done when:** 12 findings, 6 of them reproduced by Claude.
+
+**How Claude checks it:**
+- Claude repeats 6 at random at 390 px.
+
+**Not done (sent back) if:**
+- fewer than 4 of the 6 reproduce
+- taste or wording
+- real personal data
+- files saved anywhere but the folder named here
+
+## 2. HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan)
 
 **Due:** 2026-12-20 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
 
@@ -45,7 +87,7 @@ Updated 2026-12-10 15:59 UTC · 3 open · Rules for every pillar: https://github
 - a branch deleted without its archive/ tag
 - a branch deleted that is not on the list
 
-## 2. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)
+## 3. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -79,7 +121,7 @@ Updated 2026-12-10 15:59 UTC · 3 open · Rules for every pillar: https://github
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-## 3. HUB-MUS-10 · Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30)
+## 4. HUB-MUS-10 · Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30)
 
 **Due:** 2026-12-18 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
 

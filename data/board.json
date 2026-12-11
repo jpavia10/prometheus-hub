@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 15:59 UTC",
+ "updated": "2026-12-11 15:26 UTC",
  "pillars": [
   {
    "id": "hub",
@@ -9,8 +9,10 @@
    "open": {
     "grok": 2,
     "gemini": 4,
-    "muse": 3,
-    "chatgpt": 1,
+    "muse": 4,
+    "chatgpt": 6,
+    "carbon": 1,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -24,8 +26,10 @@
    "open": {
     "grok": 2,
     "gemini": 3,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -39,8 +43,10 @@
    "open": {
     "grok": 2,
     "gemini": 4,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -55,7 +61,9 @@
     "grok": 6,
     "gemini": 10,
     "muse": 6,
-    "chatgpt": 0,
+    "chatgpt": 2,
+    "carbon": null,
+    "astra": null,
     "argon": null,
     "hydrogen": null
    }
@@ -69,7 +77,9 @@
     "grok": 2,
     "gemini": 3,
     "muse": 4,
-    "chatgpt": 0,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -83,8 +93,10 @@
    "open": {
     "grok": 2,
     "gemini": 3,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 1,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -98,8 +110,10 @@
    "open": {
     "grok": 2,
     "gemini": 3,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -120,8 +134,10 @@
    "open": {
     "grok": 2,
     "gemini": 3,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -135,8 +151,10 @@
    "open": {
     "grok": 2,
     "gemini": 3,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -150,8 +168,10 @@
    "open": {
     "grok": 2,
     "gemini": 4,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -165,8 +185,10 @@
    "open": {
     "grok": 2,
     "gemini": 3,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -180,8 +202,10 @@
    "open": {
     "grok": 2,
     "gemini": 4,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -195,8 +219,10 @@
    "open": {
     "grok": 2,
     "gemini": 3,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -211,7 +237,9 @@
     "grok": 2,
     "gemini": 3,
     "muse": 3,
-    "chatgpt": 0,
+    "chatgpt": 3,
+    "carbon": 0,
+    "astra": 2,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -225,8 +253,10 @@
    "open": {
     "grok": 2,
     "gemini": 4,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -240,8 +270,10 @@
    "open": {
     "grok": 2,
     "gemini": 4,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -255,8 +287,10 @@
    "open": {
     "grok": 2,
     "gemini": 3,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -270,8 +304,10 @@
    "open": {
     "grok": 2,
     "gemini": 4,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -285,8 +321,10 @@
    "open": {
     "grok": 2,
     "gemini": 3,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -300,8 +338,10 @@
    "open": {
     "grok": 2,
     "gemini": 3,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 1,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -313,10 +353,12 @@
    "state": "live",
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/observatory/",
    "open": {
-    "grok": 2,
-    "gemini": 3,
-    "muse": 2,
-    "chatgpt": 0,
+    "grok": 3,
+    "gemini": 4,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -329,9 +371,11 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/kin/",
    "open": {
     "grok": 2,
-    "gemini": 5,
+    "gemini": 6,
     "muse": 6,
-    "chatgpt": 0,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -352,8 +396,10 @@
    "open": {
     "grok": 2,
     "gemini": 5,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -367,8 +413,10 @@
    "open": {
     "grok": 2,
     "gemini": 5,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -382,8 +430,10 @@
    "open": {
     "grok": 2,
     "gemini": 3,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -397,8 +447,10 @@
    "open": {
     "grok": 2,
     "gemini": 4,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -413,7 +465,9 @@
     "grok": 2,
     "gemini": 5,
     "muse": 3,
-    "chatgpt": 0,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -428,7 +482,9 @@
     "grok": 2,
     "gemini": 5,
     "muse": 3,
-    "chatgpt": 0,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -442,8 +498,10 @@
    "open": {
     "grok": 2,
     "gemini": 3,
-    "muse": 2,
-    "chatgpt": 0,
+    "muse": 3,
+    "chatgpt": 2,
+    "carbon": 0,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0

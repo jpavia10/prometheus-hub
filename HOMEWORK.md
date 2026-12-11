@@ -2,41 +2,41 @@
 
 # Homework board: every pillar, every AI
 
-Updated 2026-12-10 15:59 UTC. Open tasks (now + next). Titan counts its homework sheets + projects.
+Updated 2026-12-11 15:26 UTC. Open tasks (now + next). Titan counts its homework sheets + projects.
 
-| Pillar | State | Grok | Gemini | Muse | Claude |
-|---|---|---|---|---|---|
-| Prometheus Hub | live | 2 | 4 | 3 | — |
-| Kairos Meridian | live | 2 | 3 | 2 | — |
-| Midas Ledger | live | 2 | 4 | 2 | — |
-| Titan Reliquary | live | 6 | 10 | 6 | — |
-| Hephaestus Hearth | live | 2 | 3 | 4 | — |
-| Garage | live | 2 | 3 | 2 | — |
-| Apollo Temple | live | 2 | 3 | 2 | — |
-| Money · payoff simulator | paused | — | — | — | — |
-| Agora | live | 2 | 3 | 2 | — |
-| Records · Paper Killer | live | 2 | 3 | 2 | — |
-| Icarus Stake | live | 2 | 4 | 2 | — |
-| Hermes Post | live | 2 | 3 | 2 | — |
-| Bossa Piano Studio | live | 2 | 4 | 2 | — |
-| Bastion · Mountain Prep | live | 2 | 3 | 2 | — |
-| Athenaeum · Idea Vault | live | 2 | 3 | 3 | — |
-| Odyssey · Trips & Away Mode | live | 2 | 4 | 2 | — |
-| Privacy · CA DROP | live | 2 | 4 | 2 | — |
-| Argus Album | live | 2 | 3 | 2 | — |
-| Ludus Arcade | live | 2 | 4 | 2 | — |
-| Forge | live | 2 | 3 | 2 | — |
-| Foundry | live | 2 | 3 | 2 | — |
-| Observatory | live | 2 | 3 | 2 | — |
-| Kin | live | 2 | 5 | 6 | — |
-| Sylade · Presence | live | — | — | — | — |
-| Aether · Atmospheric & Field Lab | live | 2 | 5 | 2 | — |
-| Polis · Civic & Legal Watch | live | 2 | 5 | 2 | — |
-| Mythos · Creative & Lore Studio | live | 2 | 3 | 2 | — |
-| Continuity · Sovereign Vault | live | 2 | 4 | 2 | — |
-| Atlas · Work & Pay | live | 2 | 5 | 3 | — |
-| Aegis · Insurance & Cover | live | 2 | 5 | 3 | — |
-| Quartermaster · Supply & Valley Runs | live | 2 | 3 | 2 | — |
-| Fleet Command | paused | — | — | — | — |
+| Pillar | State | Grok | Gemini | Muse | ChatGPT | Carbon | Astra | Claude |
+|---|---|---|---|---|---|---|---|---|
+| Prometheus Hub | live | 2 | 4 | 4 | 6 | 1 | — | — |
+| Kairos Meridian | live | 2 | 3 | 3 | 2 | — | — | — |
+| Midas Ledger | live | 2 | 4 | 3 | 2 | — | — | — |
+| Titan Reliquary | live | 6 | 10 | 6 | 2 | — | — | — |
+| Hephaestus Hearth | live | 2 | 3 | 4 | 2 | — | — | — |
+| Garage | live | 2 | 3 | 3 | 2 | 1 | — | — |
+| Apollo Temple | live | 2 | 3 | 3 | 2 | — | — | — |
+| Money · payoff simulator | paused | — | — | — | — | — | — | — |
+| Agora | live | 2 | 3 | 3 | 2 | — | — | — |
+| Records · Paper Killer | live | 2 | 3 | 3 | 2 | — | — | — |
+| Icarus Stake | live | 2 | 4 | 3 | 2 | — | — | — |
+| Hermes Post | live | 2 | 3 | 3 | 2 | — | — | — |
+| Bossa Piano Studio | live | 2 | 4 | 3 | 2 | — | — | — |
+| Bastion · Mountain Prep | live | 2 | 3 | 3 | 2 | — | — | — |
+| Athenaeum · Idea Vault | live | 2 | 3 | 3 | 3 | — | 2 | — |
+| Odyssey · Trips & Away Mode | live | 2 | 4 | 3 | 2 | — | — | — |
+| Privacy · CA DROP | live | 2 | 4 | 3 | 2 | — | — | — |
+| Argus Album | live | 2 | 3 | 3 | 2 | — | — | — |
+| Ludus Arcade | live | 2 | 4 | 3 | 2 | — | — | — |
+| Forge | live | 2 | 3 | 3 | 2 | — | — | — |
+| Foundry | live | 2 | 3 | 3 | 2 | 1 | — | — |
+| Observatory | live | 3 | 4 | 3 | 2 | — | — | — |
+| Kin | live | 2 | 6 | 6 | 2 | — | — | — |
+| Sylade · Presence | live | — | — | — | — | — | — | — |
+| Aether · Atmospheric & Field Lab | live | 2 | 5 | 3 | 2 | — | — | — |
+| Polis · Civic & Legal Watch | live | 2 | 5 | 3 | 2 | — | — | — |
+| Mythos · Creative & Lore Studio | live | 2 | 3 | 3 | 2 | — | — | — |
+| Continuity · Sovereign Vault | live | 2 | 4 | 3 | 2 | — | — | — |
+| Atlas · Work & Pay | live | 2 | 5 | 3 | 2 | — | — | — |
+| Aegis · Insurance & Cover | live | 2 | 5 | 3 | 2 | — | — | — |
+| Quartermaster · Supply & Valley Runs | live | 2 | 3 | 3 | 2 | — | — | — |
+| Fleet Command | paused | — | — | — | — | — | — | — |
 
 Each AI's full list, every pillar on one page: Drive 'Prometheus Hub/{AI folder}/HOMEWORK — {Name} (every pillar)' (text in docs/agents/drive/HOMEWORK_{ai}.txt).

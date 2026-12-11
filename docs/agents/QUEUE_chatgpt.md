@@ -2,13 +2,15 @@
 
 # Prometheus Hub · homework for ChatGPT
 
-Updated 2026-12-10 15:59 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)'.
+**LIVE (Joseph, 11 Dec 2026: 'ChatGPT is live now ... It can do a lot more than we are utilizing'): at least 2 open tasks in every pillar, and the hardest engineering in the hub: proven defect hunts, phone walk-throughs, and packages with interfaces and acceptance tests (docs/architecture/assignments/). Each brief names its baseline; meet every acceptance point.**
+
+Updated 2026-12-11 15:26 UTC · 6 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_chatgpt.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
 ## 1. HUB-GPT-02 · TRIAL: blind second read of 45 rows from 15 Gemini files nobody has read yet
 
-**Due:** 2026-12-06 · **State:** now
+**Due:** 2026-12-15 · **State:** now
 
 **Why:** 15 of Gemini's run-4 and run-6 files (Nov 18-21) passed Claude's checks, but their sources are government, maker and archive pages Claude's container cannot open, and Muse's second-read slots are full. Until someone opens the pages, none of them is shown in the pillars.
 
@@ -56,3 +58,225 @@ Updated 2026-12-10 15:59 UTC · 1 open · Rules for every pillar: https://github
 - Gemini's own words copied back instead of the page's
 - fewer than 45 rows, or rows padded to reach the count
 - a file saved anywhere but the folder named here, or under another name
+
+## 2. HUB-GPT-12 · Red team: break the record contract, hand-off and reveal (failing tests only)
+
+**Due:** 2026-12-16 · **State:** now
+
+**Why:** Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.
+
+**What it unlocks:** Every defect you prove in the contract five workflows rest on is fixed, with your test kept.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/RED-TEAM-chatgpt.md (the whole assignment: baseline, interface, acceptance)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Read RED-TEAM-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.
+2. Meet every acceptance point and say in a short note how you checked each.
+
+**Make:** `hub_chatgpt_redteam_{YYYYMMDD-HHMM}.zip + .sha256.txt`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `as RED-TEAM-chatgpt.md says`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every acceptance point in RED-TEAM-chatgpt.md holds on the baseline you name.
+- [ ] Nothing outside the files it allows is changed.
+- [ ] No real personal data.
+
+**How many:** 3
+
+**Done when:** Claude checks every acceptance point in RED-TEAM-chatgpt.md and they hold.
+
+**How Claude checks it:**
+- Claude runs it against RED-TEAM-chatgpt.md's acceptance list on the baseline.
+
+**Not done (sent back) if:**
+- an acceptance point in RED-TEAM-chatgpt.md fails
+- a change outside the files the assignment allows
+- real personal data
+- delivered anywhere but the place named here
+
+## 3. HUB-GPT-03 · Prometheus Hub: find real defects in its code, each one proven (6 confirmed)
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.
+
+**What it unlocks:** A fix in Prometheus Hub for every defect you prove, each with a regression test credited to you in the shared log.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/DEFECT-HUNT.md (the standard: what counts, how to prove it, the file)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/index.html and every script it loads (deck/app.js, deck/core/*.js, kit/*.js)
+- https://jpavia10.github.io/prometheus-hub/ (the live desk)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.
+2. Hunt in Prometheus Hub's own code (record collections: none declared). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.
+3. Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.
+4. Rank by harm. Leave out anything you did not reproduce.
+
+**Make:** `hub_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ hub_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `{"baseline": sha, "findings": [one object per defect, the fields below]} (DEFECT-HUNT.md)`
+
+**Every field, exactly:**
+- `n` (number): 1, 2, 3 ... in order of harm
+- `file_line` (text): where it is, e.g. pillars/x/app.js:123
+- `category` (text): data-loss, wrong-value, broken-link, privacy, crash, offline, phone, access or perf
+- `severity` (text): high, medium or low (DEFECT-HUNT.md)
+- `what_happens` (text): what the page or code does
+- `should_happen` (text): what it should do
+- `proof` (text): test or steps
+- `proof_detail` (text): the test file and title, or the numbered steps from a stated start
+- `fix` (text): one or two sentences
+
+**Before you save, check every one of these yourself:**
+- [ ] Every test fails on the baseline for the reason its row states, and you ran it.
+- [ ] Every step list starts from a stated state and you followed it yourself.
+- [ ] No real personal data anywhere.
+
+**How many:** 6
+
+**Done when:** 6 findings that Claude reproduces on the baseline you name.
+
+**How Claude checks it:**
+- Claude runs every test and follows every step list on that baseline.
+
+**Not done (sent back) if:**
+- fewer than 4 findings reproduce
+- a finding that is style, naming, an opinion or a missing feature
+- a test that fails for another reason than the one stated
+- a change to any file other than the test files
+- real personal data
+- files saved anywhere but the folder named here
+
+## 4. HUB-GPT-10 · Workflow E: travel preparation joined by reference (a pure module + 12 tests)
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.
+
+**What it unlocks:** Odyssey's trip page shows what the trip needs from Kairos, Garage, Bastion, Quartermaster and Hearth, each a link to the real record.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/WORKFLOW-E-chatgpt.md (the whole assignment: baseline, interface, acceptance)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Read WORKFLOW-E-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.
+2. Meet every acceptance point and say in a short note how you checked each.
+
+**Make:** `hub_chatgpt_travel-prep_{YYYYMMDD-HHMM}.zip + .sha256.txt`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `as WORKFLOW-E-chatgpt.md says`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every acceptance point in WORKFLOW-E-chatgpt.md holds on the baseline you name.
+- [ ] Nothing outside the files it allows is changed.
+- [ ] No real personal data.
+
+**How many:** 12
+
+**Done when:** Claude checks every acceptance point in WORKFLOW-E-chatgpt.md and they hold.
+
+**How Claude checks it:**
+- Claude runs it against WORKFLOW-E-chatgpt.md's acceptance list on the baseline.
+
+**Not done (sent back) if:**
+- an acceptance point in WORKFLOW-E-chatgpt.md fails
+- a change outside the files the assignment allows
+- real personal data
+- delivered anywhere but the place named here
+
+## 5. HUB-GPT-11 · Workflow A: an idea traced to everything built from it, rejected results included (a pure module + 12 tests)
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.
+
+**What it unlocks:** Every idea shows its projects, assignments and results; a rejected result stays findable as negative evidence.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/WORKFLOW-A-chatgpt.md (the whole assignment: baseline, interface, acceptance)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Read WORKFLOW-A-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.
+2. Meet every acceptance point and say in a short note how you checked each.
+
+**Make:** `hub_chatgpt_work-trace_{YYYYMMDD-HHMM}.zip + .sha256.txt`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `as WORKFLOW-A-chatgpt.md says`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every acceptance point in WORKFLOW-A-chatgpt.md holds on the baseline you name.
+- [ ] Nothing outside the files it allows is changed.
+- [ ] No real personal data.
+
+**How many:** 12
+
+**Done when:** Claude checks every acceptance point in WORKFLOW-A-chatgpt.md and they hold.
+
+**How Claude checks it:**
+- Claude runs it against WORKFLOW-A-chatgpt.md's acceptance list on the baseline.
+
+**Not done (sent back) if:**
+- an acceptance point in WORKFLOW-A-chatgpt.md fails
+- a change outside the files the assignment allows
+- real personal data
+- delivered anywhere but the place named here
+
+## 6. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
+
+**Due:** 2026-12-20 · **State:** now
+
+**Why:** Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.
+
+**What it unlocks:** The live check after every deploy finishes in minutes instead of nearly timing out.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PROOF-SHARDS-chatgpt.md (the whole assignment: baseline, interface, acceptance)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Read PROOF-SHARDS-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.
+2. Meet every acceptance point and say in a short note how you checked each.
+
+**Make:** `hub_chatgpt_proof-shards_{YYYYMMDD-HHMM}.patch + .sha256.txt`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `as PROOF-SHARDS-chatgpt.md says`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every acceptance point in PROOF-SHARDS-chatgpt.md holds on the baseline you name.
+- [ ] Nothing outside the files it allows is changed.
+- [ ] No real personal data.
+
+**How many:** 1
+
+**Done when:** Claude checks every acceptance point in PROOF-SHARDS-chatgpt.md and they hold.
+
+**How Claude checks it:**
+- Claude runs it against PROOF-SHARDS-chatgpt.md's acceptance list on the baseline.
+
+**Not done (sent back) if:**
+- an acceptance point in PROOF-SHARDS-chatgpt.md fails
+- a change outside the files the assignment allows
+- real personal data
+- delivered anywhere but the place named here

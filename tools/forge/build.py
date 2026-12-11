@@ -32,8 +32,8 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 RAW_TITAN = "https://raw.githubusercontent.com/jpavia10/titan-reliquary/main/"
 RAW_MIDAS = "https://raw.githubusercontent.com/jpavia10/midas-ledger/main/"
-AIS = ["Gemini", "Grok", "Muse", "ChatGPT", "Gemini API", "Argon", "Hydrogen", "Claude"]
-FLOOR = {"Gemini": 0, "Grok": 0, "Muse": 0, "ChatGPT": 0, "Gemini API": 1, "Argon": 0, "Hydrogen": 1}   # since 2026-12-07 the active AIs' floors are pillars.json ais[].min x the pillars that take homework (main() fills them); owner, 2026-11-16; Gemini 50 from 2026-11-21 to 2026-12-07; 2026-11-23 "Rely on gemini mostly ... Muse can do a modest amount ... Im planning to cancel grok in 1 month": Grok 0 (no new work, only the Midas book until it goes), Muse 3, ChatGPT 0 (parked)
+AIS = ["Gemini", "Grok", "Muse", "ChatGPT", "Carbon", "Astra", "Gemini API", "Argon", "Hydrogen", "Claude"]   # Carbon and Astra: Joseph, 11 Dec 2026
+FLOOR = {"Gemini": 0, "Grok": 0, "Muse": 0, "ChatGPT": 0, "Carbon": 0, "Astra": 0, "Gemini API": 1, "Argon": 0, "Hydrogen": 1}   # since 2026-12-07 the active AIs' floors are pillars.json ais[].min x the pillars that take homework (main() fills them); owner, 2026-11-16; Gemini 50 from 2026-11-21 to 2026-12-07; 2026-11-23 "Rely on gemini mostly ... Muse can do a modest amount ... Im planning to cancel grok in 1 month": Grok 0 (no new work, only the Midas book until it goes), Muse 3, ChatGPT 0 (parked)
 OPEN = {"now"}; LATER = {"next", "later", "always"}; CLOSED = {"done"}; GONE = {"withdrawn", "parked", "dropped", "cancelled"}
 KIND = {"cite": "Cite catalogue facts", "catno": "Settle catalogue numbers", "verify": "Verify facts others wrote", "read-mint": "Read mint marks from photos",
         "story-check": "Fact-check stories", "plain-story": "Rewrite stories in plain English", "research": "Research open questions", "value": "Price coins with a dated source",

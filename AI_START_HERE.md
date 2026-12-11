@@ -7,16 +7,26 @@ Joseph's projects are **pillars** that open from one desk, Prometheus Hub. Each 
 
 ## 1. "Do you have homework?"
 
-When Joseph asks, the answer is one page. Open it and work it top to bottom:
+When Joseph asks "do you have any homework for the Prometheus Hub project?", the answer is one page. Find it, do all of it, then
+give him a summary:
 
-| You | Your page (Drive) | Same text on GitHub |
+| You | Your page (Drive) | The same text, public (no login) |
 |---|---|---|
-| Grok | `Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)` | `docs/agents/drive/HOMEWORK_grok.txt` |
-| Gemini | `Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)` | `docs/agents/drive/HOMEWORK_gemini.txt` |
-| Muse (Sebastian) | `Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)` | `docs/agents/drive/HOMEWORK_muse.txt` |
-| ChatGPT | `Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)` | `docs/agents/drive/HOMEWORK_chatgpt.txt` |
+| Grok | `Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)` | https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_grok.txt |
+| Gemini (4 Neon) | `Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)` | https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt |
+| Muse (Sebastian) | `Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)` | https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt |
+| ChatGPT | `Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)` | https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_chatgpt.txt |
+| Carbon (Gemini 4 Carbon in Antigravity) | `Prometheus Hub/Carbon/HOMEWORK — Carbon (every pillar)` | https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_carbon.txt (in the repo: `docs/agents/drive/HOMEWORK_carbon.txt`) |
+| Astra | `Prometheus Hub/Astra/HOMEWORK — Astra (every pillar)` | https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_astra.txt |
 
-Start on number 1 without asking. When it is done, start the next. Never answer "ready when you are" or ask what to do: the page says it. The board for every pillar and every AI: `HOMEWORK.md` in this repo.
+1. Open your page. Start on number 1 without asking; never answer "ready when you are" or ask what to do: the page says it.
+2. Work every task you can in this session, top to bottom, each to its own instructions (what to read, what to make, where to save it).
+3. Mark each one done the way the page says (the one `forge-completions.json`), so the Forge shows it.
+4. Finish with a summary for Joseph: for each task you worked, its id, done or not, the file or branch you saved and where, and what
+   stopped you if it is not done; then how many are left.
+
+The board for every pillar and every AI: `HOMEWORK.md` in this repo. (Since 11 Dec 2026 every AI is active and nothing is parked:
+Joseph, "full effort from everyone, this is peak season".)
 
 ## 2. Where everything is (the same in every pillar)
 

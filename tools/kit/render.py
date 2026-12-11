@@ -116,13 +116,18 @@ def task_md(i, t, p, folder, common=False):
 
 
 # Owner, 2026-11-18: finished work shows on the Forge by itself, from one Drive file every AI edits in place (docs/agents/COMPLETIONS.md).
-PROBATION_ONE = {"grok"}   # owner 2026-11-19: one task per session, only when Joseph asks (Titan roles.json pace "one")
+PROBATION_ONE = set()   # was {"grok"} (owner 2026-11-19: one task per session); Joseph, 11 Dec 2026: "nothing parked on any AI. Full effort from everyone"
 NOTE = {"gemini": "LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, "
                   "and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.",
-        "muse": "Joseph, 7 Dec 2026: at least 2 open tasks in every pillar. Most are second reads and audits of sourced data the app already shows: "
-                "open every page you cite, today.",
-        "grok": "UNTIL 20 DEC 2026 (Joseph, 7 Dec 2026: 'Grok is still used til Dec 20'): at least 2 open tasks in every pillar, every one due by 19 Dec. "
-                "Your strength here is what is true today: live pages, recalls, news and posts from official accounts."}   # shown at the top of the AI's pages
+        "muse": "Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows "
+                "(open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).",
+        "grok": "UNTIL 21 DEC 2026 (Joseph, 11 Dec 2026: 'Grok is active til 21st'): at least 2 open tasks in every pillar, every one due by 20 Dec. Full effort: do every task you can each time he asks. "
+                "Your strength here is what is true today: live pages, recalls, news and posts from official accounts.",
+        "chatgpt": "LIVE (Joseph, 11 Dec 2026: 'ChatGPT is live now ... It can do a lot more than we are utilizing'): at least 2 open tasks in every pillar, and the hardest engineering in the hub: "
+                   "proven defect hunts, phone walk-throughs, and packages with interfaces and acceptance tests (docs/architecture/assignments/). Each brief names its baseline; meet every acceptance point.",
+        "carbon": "BUILDER (Joseph, 11 Dec 2026: he runs you, Gemini 4 Carbon, in Antigravity): big builds, each on a branch carbon/<task id> in jpavia10/prometheus-hub, never main. "
+                  "Claude reviews and merges. Read AGENTS.md and the task's brief in docs/architecture/assignments/ first.",
+        "astra": "CREATIVE BUILDER (Joseph, 11 Dec 2026: he runs you at work): Athenaeum's creative experience on its knowledge API. Read docs/architecture/assignments/ATH-ASTRA-1.md first."}   # shown at the top of the AI's pages
 LEDGER_RULE = ("WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json "
                "(Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "
                "\"done\" list, {\"key\": \"<task id>\", \"by\": \"<your name>\", \"what\": \"<file name> in <folder>\", \"ts\": \"<now, UTC, ISO 8601>\"}, set \"updated\", save. "
@@ -133,7 +138,7 @@ def queue_page(p, ai, tasks, stamp):
     folder = DRIVE_ROOT.format(name=p["name"]) + "incoming (AI drop files)/"
     start = GH.format(repo="jpavia10/prometheus-hub", path="AI_START_HERE.md")
     L = [GEN, "", f"# {p['name']} · homework for {ai['name']}", ""] + ([f"**{NOTE[ai['id']]}**", ""] if ai.get("id") in NOTE else []) + [
-         f"Updated {stamp} · {len(tasks)} open · Rules for every pillar: {start}. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/{ai['drive_folder']}/HOMEWORK — {ai['name']} (every pillar)'.", "", "**" + LEDGER_RULE + "**", ""]
+         f"Updated {stamp} · {len(tasks)} open · Rules for every pillar: {start}. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/{ai['drive_folder']}/HOMEWORK — {ai['name']} (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_{ai['id']}.txt.", "", "**" + LEDGER_RULE + "**", ""]
     if not tasks:
         L += [f"No homework for {ai['name']} in {p['name']} right now. Check your HOMEWORK doc for the other pillars.", ""]
     for i, t in enumerate(sorted(tasks, key=lambda t: (t.get("state") != "now", t.get("due", "9"))), 1):
@@ -246,8 +251,9 @@ def main(argv):
              (("Work only when Joseph opens a session and asks (Joseph, 2026-11-19: you used 84.6 % of his quota without being prompted). "
                "When he asks, work this list top to bottom, one file per task, and say what you saved. Never start work on your own. Rules for every pillar:")
               if a.get("id") in PROBATION_ONE else
-              "When Joseph asks 'do you have homework?', this page is the answer. Read it top to bottom and start on number 1 without asking. "
-              "When one is done, start the next. Rules for every pillar:") + " https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md "
+              "When Joseph asks 'do you have any homework for the Prometheus Hub project?', this page is the answer. Read it top to bottom and start on number 1 without asking. "
+              "When one is done, start the next, and keep going until every task you can do in this session is done. Then give Joseph a summary: for each task you worked, "
+              "its id, done or not, the file (or branch) you saved and where, and what stopped you if it is not done; then how many are left. Rules for every pillar:") + " https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md "
              "(read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.", "", LEDGER_RULE, ""] + ([NOTE[a.get("id")], ""] if a.get("id") in NOTE else [])
         if titan:
             for p, _, c in titan:

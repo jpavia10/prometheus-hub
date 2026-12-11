@@ -22,6 +22,11 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-11] Claude: deck d182: peak season: every AI active, nothing parked, the redevelopment handed out
+- Joseph: "Chatgpt is live now I need nothing parked on any ai. Full effort from everyone this is peak season." Roster (`pillars.json`): ChatGPT active with a floor of 2 per pillar, Muse's floor 3, Grok through 21 Dec without its one-per-session pace, and two builders he runs himself: Carbon (Gemini 4 Carbon in Antigravity, branches `carbon/<task>`) and Astra (Athenaeum's creative experience). The four parked ChatGPT audits are live again. Titan: ChatGPT active in its loop too (sheets issued).
+- 91 new tasks (ChatGPT 60, Muse 23, Carbon 3, Astra 2, Gemini 2, Grok 1), each against a standard or brief in `docs/architecture/assignments/`: a proven defect hunt and a phone walk-through in every pillar, Workflows A and E as tested modules, a red team of the record contract, live-proof shards, Athenaeum's archival policy and import gate, signature briefs for every pillar, a Foundry lab, an atmosphere study, Garage's instrument view, Astra's lab, Kin's 8 unassigned questions and Workflow F. Floors pass.
+- "Do you have any homework for the Prometheus Hub project?" now works for any AI: each page (Drive and public `docs/agents/drive/HOMEWORK_{ai}.txt`) says to do every task it can and end with a summary in a fixed shape; `AI_START_HERE.md` section 1 lists all six; `AGENTS.md` points Antigravity at Carbon's page.
+
 ### [2026-12-11] Claude: deck d181: a pillar's picture no longer pushes the page down on a cold visit
 - Live PERF-2 failed on d180 with Odyssey's layout shift 0.40 (once before, 10 Dec). Traced on the live site with a throttled phone: in 5 of 10 cold visits the content painted first and the stage (`PK.stage`, 412 px) was inserted above it later, after the data scripts, 0.20 each time. Every page with a stage could do it; PERF-2 only saw Odyssey because it is visited first, uncached.
 - Each of the 26 stage pages now reserves its slot in the HTML (frame sized by its own CSS, readouts by their measured height); `PK.stage` fills the slot instead of inserting. Stage heights unchanged on all 26 at phone and desktop width. Guard `proofs/unit/stage-slot.test.mjs`.

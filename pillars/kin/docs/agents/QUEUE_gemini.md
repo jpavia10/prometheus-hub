@@ -4,7 +4,7 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-10 15:59 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)'.
+Updated 2026-12-11 15:26 UTC · 6 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -257,3 +257,55 @@ Updated 2026-12-10 15:59 UTC · 5 open · Rules for every pillar: https://github
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
+
+## 6. KIN-GEM-66 · Kin: the 8 research questions nobody is on, every search logged (Workflow D)
+
+**Due:** 2026-12-17 · **State:** now
+
+**Why:** Joseph, 11 Dec 2026: Gemini 4 Neon has been doing good work; full effort. Kin now keeps every search as a record linked to its question (Workflow D, deck d178), so a search is never repeated.
+
+**What it unlocks:** Answers or ruled-out records for Q37, Q43-Q49, each search shown in Kin's research log against its question.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/kin/lineage/data.js (questions Q37, Q43, Q44, Q45, Q46, Q47, Q48, Q49: each names the records that answer it)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md (section 6, Workflow D)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. For each of the 8 questions, search the records its 'sources' line names, the free ones online (state and county indexes, FamilySearch catalog pages that open without login, Find a Grave, newspaper and obituary sites, Michiganology).
+2. Log every search, found or not: where, the exact terms, what came back. A 'not found' in a named index is a result.
+3. When a record answers or narrows a question, give its URL, what it says word for word (300 characters at most) and which question it bears on. Never a conclusion beyond what the record says.
+
+**Make:** `kin_gemini_research-log_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `{"searches": [one per search: the fields below], "found": [{q, url, says, bears_on}]}`
+
+**Every field, exactly:**
+- `q` (text): the question id, e.g. Q45
+- `where` (text): the index or site and collection
+- `terms` (text): the exact names, years and places searched
+- `result` (text): found, not found or candidate
+- `url` (text): the search or record page
+- `note` (text): what came back, in one line
+- `date` (text): the day you searched, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] At least 3 searches per question, 24 or more in all.
+- [ ] Every 'found' row's quote is on its page.
+- [ ] No address or phone number of a living person.
+
+**How many:** 24
+
+**Done when:** 24 or more logged searches across the 8 questions, every found record opening and saying what the row says.
+
+**How Claude checks it:**
+- Claude opens 8 searches and every found record.
+
+**Not done (sent back) if:**
+- fewer than 24 searches
+- a found record whose page does not say it
+- a conclusion beyond the record
+- a living person's address or phone number
+- files saved anywhere but the folder named here
