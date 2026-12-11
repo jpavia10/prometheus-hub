@@ -4,35 +4,36 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. KAI-GEM-21 · Kairos: sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)
+## 1. KAI-GEM-22 · Kairos: Social Security and SSI payment dates in 2027 (SSA's own schedule)
 
-**Due:** 2026-12-17 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Kairos and Aether show the day's light; the USNO tables give it for the house's own coordinates.
+**Why:** Kairos has holidays and the sky; the monthly benefit dates are missing.
 
-**What it unlocks:** Kairos Meridian shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://aa.usno.navy.mil/data/RS_OneYear
+- https://www.ssa.gov/pubs/EN-05-10031-2027.pdf
+- https://www.ssa.gov/
 
 **Do this:**
-1. From the USNO one-year table for Frazier Park (34.82 N, 118.94 W, Pacific time, with DST): sunrise and sunset on the 1st and 15th of each month of 2027, 24 rows. Give the times exactly as the table prints them.
+1. From SSA's 2027 schedule: each month's SSI date and the three Wednesday dates; 'not published as of {YYYY-MM-DD}' if SSA has not posted 2027.
 
-**Make:** `kairos_gemini_sun-2027_{YYYYMMDD-HHMM}.json`
+**Make:** `kairos_gemini_ssa-dates-2027_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
 **Every field, exactly:**
 - `n` (number): row
-- `event` (text): what happens
-- `date` (date): YYYY-MM-DD (a range as start/end)
-- `source_url` (url): the page that shows the date
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
 - `quote` (text): under 300 characters, word for word
 - `checked` (date): the day you read it, YYYY-MM-DD
 
@@ -43,7 +44,7 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 
 **How many:** 24
 
-**Done when:** 24 rows, each from the page that publishes it.
+**Done when:** 24 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.

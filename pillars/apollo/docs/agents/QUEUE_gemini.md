@@ -4,125 +4,27 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. APO-GEM-17 · Apollo Temple: fridge and freezer times for 30 common foods (USDA FoodKeeper)
+## 1. APO-GEM-20 · Apollo Temple: safe minimum cooking temperatures for 20 foods (USDA FSIS)
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Apollo knows what a food holds, not how long it keeps.
+**Why:** Apollo keeps meals; the cooking temperatures are missing.
 
-**What it unlocks:** Apollo Temple shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.foodsafety.gov/keep-food-safe/foodkeeper-app
-
-**Do this:**
-1. From USDA's FoodKeeper (foodsafety.gov/keep-food-safe/foodkeeper-app) and FSIS: 30 foods Apollo lists, with pantry, fridge and freezer times.
-
-**Make:** `apollo_gemini_foodkeeper_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Apollo Temple/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 30
-
-**Done when:** 30 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 2. APO-GEM-18 · Apollo Temple: caffeine, alcohol, added sugar and sodium: the official daily limits and the amount in 30 common drinks and foods
-
-**Due:** 2026-12-14 · **State:** now
-
-**Why:** Apollo shows targets; the limits on what to cut back are missing.
-
-**What it unlocks:** Apollo Temple shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much
+- https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart
 
 **Do this:**
-1. From FDA, NIH, the Dietary Guidelines and USDA FoodData Central: the limits, then 30 common items with their amount per serving.
+1. One row per food with its temperature and rest time, word for word from FSIS.
 
-**Make:** `apollo_gemini_limits_{YYYYMMDD-HHMM}.json`
+**Make:** `apollo_gemini_safe-temps_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Apollo Temple/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 30
-
-**Done when:** 30 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 3. APO-GEM-19 · Apollo Temple: sleep: the AASM and CDC hours by age and 15 sleep-hygiene rules
-
-**Due:** 2026-12-14 · **State:** now
-
-**Why:** Apollo covers food and exercise; sleep is missing.
-
-**What it unlocks:** Apollo Temple shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.cdc.gov/sleep/
-
-**Do this:**
-1. From aasm.org and cdc.gov/sleep: hours by age group, and 15 sleep-hygiene rules as they word them.
-
-**Make:** `apollo_gemini_sleep_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Apollo Temple/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
@@ -141,7 +43,106 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 
 **How many:** 20
 
-**Done when:** 20 rows, each from the page that publishes it.
+**Done when:** 20 rows, each from the page that publishes it (fewer true rows beat filler).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 2. APO-GEM-21 · Apollo Temple: the HHS Physical Activity Guidelines by age (minutes, strength days, balance)
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** Apollo logs activity without the official targets.
+
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
+
+**Read first:**
+- https://health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines
+- https://www.cdc.gov/physical-activity-basics/
+
+**Do this:**
+1. The aerobic minutes, strength days and balance advice for adults and older adults, from health.gov or CDC.
+
+**Make:** `apollo_gemini_activity_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 15
+
+**Done when:** 15 rows, each from the page that publishes it (fewer true rows beat filler).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 3. APO-GEM-22 · Apollo Temple: the CDC adult immunization schedule for 2027 (or 2026 until it is posted)
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** Apollo has no record of which shots an adult is due for.
+
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
+
+**Read first:**
+- https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-age.html
+
+**Do this:**
+1. One row per vaccine: who, how many doses, how often; say which year's schedule the page shows.
+
+**Make:** `apollo_gemini_adult-vaccines_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 15
+
+**Done when:** 15 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.

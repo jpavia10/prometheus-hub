@@ -1272,7 +1272,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "PRI-GEM-18",
      "title": "Privacy: a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition)",
@@ -1340,10 +1340,11 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 411): 25 rows; quote check: 4 found on the page, 21 pages closed to a reader, 0 not matched. 4 rows shown in the pillar (research-r11.js); 21 wait for a second reader."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "PRI-GEM-19",
      "title": "Privacy: credit freezes: Equifax, Experian, TransUnion, Innovis, ChexSystems and NCTUE (official pages)",
@@ -1411,10 +1412,11 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 410): 12 rows; quote check: 7 found on the page, 5 pages closed to a reader, 0 not matched. 7 rows shown in the pillar (research-r11.js); 5 wait for a second reader."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "PRI-GEM-20",
      "title": "Privacy: Californians' privacy rights under the CCPA and the Delete Act, and how to use each (CPPA, AG)",
@@ -1471,6 +1473,151 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "12 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 409): 12 rows; quote check: 11 found on the page, 1 pages closed to a reader, 0 not matched. 11 rows shown in the pillar (research-r11.js); 1 wait for a second reader."
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "PRI-GEM-21",
+     "title": "Privacy: a Google account, setting by setting (Web & App Activity, Timeline, ad personalization, auto-delete)",
+     "due": "2026-12-18",
+     "why": "Privacy covers Meta and Microsoft; Google is missing.",
+     "unlocks": "Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.",
+     "inputs": [
+      "https://myaccount.google.com/",
+      "https://support.google.com/accounts/"
+     ],
+     "steps": [
+      "Each setting: what it does, the default, where to change it, from Google's help pages."
+     ],
+     "deliver": {
+      "file": "privacy_gemini_google_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 20,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "20 rows, each from the page that publishes it (fewer true rows beat filler).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "PRI-GEM-22",
+     "title": "Privacy: California's DROP (the Delete Act's one-stop deletion): how to use it and the broker deadlines",
+     "due": "2026-12-18",
+     "why": "The pillar is named for it.",
+     "unlocks": "Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.",
+     "inputs": [
+      "https://cppa.ca.gov/",
+      "https://privacy.ca.gov/"
+     ],
+     "steps": [
+      "From CPPA pages: launch, how to file, when brokers must start processing, and the fees for brokers."
+     ],
+     "deliver": {
+      "file": "privacy_gemini_drop_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows, each from the page that publishes it (fewer true rows beat filler).",
      "checks": [
       "Claude opens three rows' pages and finds each quote.",
       "Muse second-reads the file before anything is built on it."

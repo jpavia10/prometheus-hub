@@ -23,7 +23,7 @@
   const when = (iso) => (iso ? new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "");
 
   let snap = null, snapState = "loading";
-  const D = { tasks: [], scores: [], hubScores: [], scoreState: "loading", queueState: "loading", sources: {}, pillars: [] };
+  const D = { tasks: [], scores: [], hubScores: [], scoreState: "loading", queueState: "loading", sources: {}, pillars: [], quality: null };
 
   async function load() {
     try {
@@ -34,11 +34,62 @@
     D.tasks = (s.tasks || []).map((t) => ({ ...t, state: t.status }));
     D.scores = s.scores || [];
     D.hubScores = [...(s.hub_scores || []), ...(s.pending_scores || []).map((p) => ({ ...p, score: null, pending: true }))];
+    D.quality = s.quality || (snap ? fallbackQuality(D.tasks, [...D.scores, ...D.hubScores.filter((x) => x.score != null)]) : null);
     D.queueState = snap ? "ok" : "unreachable"; D.scoreState = snap ? (D.scores.length ? "ok" : "empty") : "unreachable";
     D.sources = snap ? { hub: `${src.queues.read} of ${src.queues.of} queues read`, titan: `${src.titan_loop.read} of ${src.titan_loop.of} AI files read`, tproj: src.titan_projects ? "read" : "not reached",
       board: src.workboard ? "read" : "not reached", done: `${src.ledger.entries} entries` } : {};
     D.pillars = snap ? Object.keys(s.places || {}).filter((w) => w !== "Titan" && w !== "Workboard").map((w) => ({ name: w, ext: w === "Midas Ledger" })) : [];
     paintAll(); window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "forge", k: "remote" } }));
+  }
+
+  /* Fallback quality summary when reading an older forge.json snapshot built before tools/forge/build.py added `quality`. */
+  function fallbackQuality(tasks, scores) {
+    const byId = {}; for (const t of tasks) if (t.id) byId[t.id] = t;
+    const iso = (v) => { const m = String(v || "").match(/\d{4}-\d{2}-\d{2}/); return m ? m[0] : ""; };
+    const fdate = (w) => { const m = String(w || "").match(/(20\d{2})(\d{2})(\d{2})-\d{4}/); return m ? `${m[1]}-${m[2]}-${m[3]}` : ""; };
+    const fileDates = {};
+    const enriched = scores.map((s) => {
+      const pl = s.pillar || (s.where === "Titan" || s.where === "Midas Ledger" ? s.where : (byId[s.task] ? byId[s.task].where : s.where || "Prometheus Hub"));
+      const fd = fdate(s.what); if (s.task && fd && (!fileDates[s.task] || fd < fileDates[s.task])) fileDates[s.task] = fd;
+      return { ...s, pillar: pl, sent_back: !!s.sent_back };
+    });
+    const otAI = {}, otPl = {}, otPair = {}; let totOt = 0, totOf = 0;
+    const bump = (m, k, hit) => { if (!m[k]) m[k] = [0, 0]; m[k][0] += hit; m[k][1] += 1; };
+    for (const t of tasks) {
+      if (t.status !== "done" && t.status !== "delivered") continue;
+      const due = iso(t.due); if (!due) continue;
+      const deliv = iso(t.delivered && t.delivered.ts) || fileDates[t.id] || iso(t.closed);
+      if (!deliv) continue;
+      const hit = deliv <= due ? 1 : 0;
+      totOt += hit; totOf += 1; bump(otAI, t.ai, hit); bump(otPl, t.where, hit); bump(otPair, t.ai + "\0" + t.where, hit);
+    }
+    const bucket = (rows, ot) => {
+      const ord = rows.slice().sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")) || (a.n || 0) - (b.n || 0));
+      const n = ord.length, l10 = ord.slice(-10), sb = ord.filter((x) => x.sent_back).length;
+      const [h0, t0] = ot || [0, 0];
+      return {
+        scores_n: n, avg: n ? +(ord.reduce((s, x) => s + x.score, 0) / n).toFixed(2) : null,
+        last10: l10.map((x) => ({ date: x.date, score: x.score, pillar: x.pillar, sent_back: x.sent_back, task: x.task || "", what: String(x.what || "").slice(0, 80) })),
+        last10_avg: l10.length ? +(l10.reduce((s, x) => s + x.score, 0) / l10.length).toFixed(2) : null,
+        sent_back: sb, sent_back_rate: n ? +(sb / n).toFixed(4) : null,
+        on_time: h0, on_time_of: t0, on_time_rate: t0 ? +(h0 / t0).toFixed(4) : null
+      };
+    };
+    const scAI = {}, scPl = {}, scPair = {};
+    for (const s of enriched) {
+      (scAI[s.ai] = scAI[s.ai] || []).push(s); (scPl[s.pillar] = scPl[s.pillar] || []).push(s);
+      const pk = s.ai + "\0" + s.pillar; (scPair[pk] = scPair[pk] || []).push(s);
+    }
+    const by_ai = {}, by_pillar = {}, by_ai_pillar = {};
+    for (const a of AIS) if (scAI[a] || otAI[a]) by_ai[a] = bucket(scAI[a] || [], otAI[a]);
+    for (const pl of [...new Set([...Object.keys(scPl), ...Object.keys(otPl)])].sort()) by_pillar[pl] = bucket(scPl[pl] || [], otPl[pl]);
+    for (const a of AIS) {
+      const pls = [...new Set([...Object.keys(scPair), ...Object.keys(otPair)].filter((k) => k.startsWith(a + "\0")).map((k) => k.split("\0")[1]))].sort();
+      if (!pls.length) continue;
+      by_ai_pillar[a] = {};
+      for (const pl of pls) by_ai_pillar[a][pl] = bucket(scPair[a + "\0" + pl] || [], otPair[a + "\0" + pl]);
+    }
+    return { totals: bucket(enriched, [totOt, totOf]), by_ai, by_pillar, by_ai_pillar };
   }
 
   /* your own hand-outs (this device) join the list as to-do / delivered / done (2026-11-20, Gemini trial 4 #1: one marked
@@ -61,12 +112,14 @@
   window.FORGE = { load, STATES, data: () => ({ ...D, snapshot: snap, snapState, per: AIS.map(per), assignments: S.list("assignments") }) };
 
   const F = { ai: Q.get("ai") || "all", src: "all", where: "all", state: "todo", q: "" };
+  const QF = { view: "ai", ai: "all", pillar: "all" };
   app.innerHTML = `
     <section class="grid">
       <div class="glass span-12"><h2>Workload</h2><p class="sub f-fresh" id="f-src"></p><div id="f-warn"></div><div id="f-load"></div></div>
       <div class="glass span-12"><h2>Tasks</h2><div id="f-filters"></div><div id="f-tasks"></div></div>
       <div class="glass span-12"><h2>Pillars</h2><p class="sub">To-do per place and AI, and what is delivered but not checked. A red cell is an AI below its minimum in that pillar (Gemini 3, Muse 2, Grok 2).</p><div id="f-matrix"></div></div>
       <div class="glass span-12"><h2>Scores</h2><p class="sub" id="f-sstate"></p><div id="f-scores"></div></div>
+      <div class="glass span-12"><h2>Quality</h2><p class="sub" id="f-qstate"></p><div id="f-qfilters"></div><div id="f-quality"></div></div>
       <div class="glass span-12"><h2>Hand out work</h2>
         <form class="form" id="f-form"><label class="f">To<select name="ai">${AIS.filter((a) => a !== "Gemini API").map((a) => `<option value="${a}">${a}${ROLE_TAG[a] ? " (" + ROLE_TAG[a] + ")" : ""}</option>`).join("")}</select></label>
           <label class="f wide">The task<input name="title" required maxlength="160" placeholder="What exactly, what file back, how you will check it"></label>
@@ -81,7 +134,7 @@
 
   const rel = (d) => { if (!d) return ""; const n = days(today, d); return n < 0 ? `${-n} d late` : n === 0 ? "due today" : n === 1 ? "due tomorrow" : `due in ${n} d`; };
   const chip = (txt, cls = "") => h("span.pill" + (cls ? "." + cls : ""), null, txt);
-  function seg(label, opts, cur, set) { return h("div.seg", { role: "group", "aria-label": label }, ...opts.map(([v, t]) => h("button.segb" + (v === cur ? ".on" : ""), { type: "button", "aria-pressed": String(v === cur), onclick: () => { set(v); paintTasks(); paintFilters(); } }, t))); }
+  function seg(label, opts, cur, set, onChange) { return h("div.seg", { role: "group", "aria-label": label }, ...opts.map(([v, t]) => h("button.segb" + (v === cur ? ".on" : ""), { type: "button", "aria-pressed": String(v === cur), onclick: () => { set(v); if (onChange) onChange(); else { paintTasks(); paintFilters(); } } }, t))); }
 
   function paintFresh() {
     const el = $("#f-src"), warn = $("#f-warn");
@@ -198,6 +251,140 @@
   /* an AI's scores over time: each point the average of its last five, so one bad file does not read as a collapse */
   function trend(cv, p) { if (!cv.clientWidth) { const ro = new ResizeObserver(() => { if (cv.clientWidth) { ro.disconnect(); trend(cv, p); } }); ro.observe(cv); return; } /* a hidden tab has no width yet: draw when it shows */ const roll = p.sc.map((x, i) => { const w = p.sc.slice(Math.max(0, i - 4), i + 1); return { x: i, y: w.reduce((s, q) => s + q.score, 0) / w.length }; }); PK.spark(cv, roll, { min: 0, max: 10, zero: 8 }); }
 
+  /* Quality section: per AI, per pillar, and AI x pillar — last 10 score trend, sent-back share, on-time delivery share. */
+  const pct = (r) => (r == null ? "—" : `${(r * 100).toFixed(r > 0 && r < 0.01 ? 1 : 0)}%`);
+  const pct1 = (r) => (r == null ? "—" : `${(r * 100).toFixed(1)}%`);
+  const sbTone = (r) => (r == null ? "" : r === 0 ? "ok" : r >= 0.2 ? "bad" : "warn");
+  const otTone = (r) => (r == null ? "" : r >= 0.95 ? "ok" : r >= 0.85 ? "warn" : "bad");
+  function drawQTrend(cv, last10) {
+    if (!last10 || !last10.length) return;
+    if (!cv.clientWidth) {
+      const ro = new ResizeObserver(() => { if (cv.clientWidth) { ro.disconnect(); drawQTrend(cv, last10); } });
+      ro.observe(cv);
+      return;
+    }
+    const pts = last10.map((x, i) => ({ x: i, y: x.score }));
+    const marks = last10.reduce((acc, x, i) => (x.sent_back ? [...acc, i] : acc), []);
+    PK.spark(cv, pts, { min: 0, max: 10, zero: 8, marks, markColor: "#ff6b6b" });
+  }
+  function qualityCard(title, sub, b, breakdownRows, breakdownLabel, draws) {
+    const l10 = b.last10 || [];
+    const delta = b.avg != null && b.last10_avg != null ? b.last10_avg - b.avg : null;
+    const dEl = delta != null && Math.abs(delta) >= 0.05
+      ? h("span.fdelta" + (delta > 0 ? ".up" : ".down"), { title: `Last 10 vs all-time (${b.avg.toFixed(2)})` }, (delta > 0 ? "▲ " : "▼ ") + Math.abs(delta).toFixed(1))
+      : null;
+    const cv = l10.length ? h("canvas.f-qtrend", { height: "46", "aria-label": `${title}: last ${l10.length} scores trend` }) : null;
+    if (cv) draws.push([cv, l10]);
+    const strip = l10.length ? h("div.q-scores-strip", { "aria-label": `Last ${l10.length} scores` },
+      ...l10.map((x) => h("span.q-sc-chip" + (x.sent_back ? ".sb" : x.score >= 9 ? ".hi" : x.score < 7 ? ".lo" : ""),
+        { title: `${x.date} · ${x.pillar}${x.task ? " · " + x.task : ""} · ${x.score}/10${x.sent_back ? " (sent back)" : ""}` },
+        Number.isInteger(x.score) ? String(x.score) : x.score.toFixed(1)))) : h("p.stat-s", null, "No scored submissions yet.");
+    const metrics = h("div.q-metrics", null,
+      h("div.q-metric", null, h("span.q-mk", null, `Last ${l10.length || 10} avg`), h("b.q-mv", null, b.last10_avg != null ? b.last10_avg.toFixed(1) : "—"),
+        h("small", null, b.avg != null ? `all-time ${b.avg.toFixed(1)} · ${b.scores_n} scored` : "no scores")),
+      h("div.q-metric." + (sbTone(b.sent_back_rate) || "nil"), null, h("span.q-mk", null, "Sent back"), h("b.q-mv", null, pct1(b.sent_back_rate)),
+        h("small", null, b.scores_n ? `${b.sent_back} of ${b.scores_n} scored` : "no scores")),
+      h("div.q-metric." + (otTone(b.on_time_rate) || "nil"), null, h("span.q-mk", null, "On time"), h("b.q-mv", null, pct1(b.on_time_rate)),
+        h("small", null, b.on_time_of ? `${b.on_time} of ${b.on_time_of} due` : "no dated tasks")));
+    const bd = breakdownRows && breakdownRows.length
+      ? h("details.q-breakdown", null,
+          h("summary", null, `${breakdownLabel} (${breakdownRows.length})`),
+          h("div.mwrap", null, h("table.matrix.q-mini-table", null,
+            h("thead", null, h("tr", null, h("th", null, breakdownLabel.startsWith("By pillar") ? "Pillar" : "AI"), h("th", null, "Last 10"), h("th", null, "Sent back"), h("th", null, "On time"))),
+            h("tbody", null, ...breakdownRows.map(([lbl, r]) => h("tr", null,
+              h("td", null, lbl),
+              h("td" + (r.last10_avg == null ? ".nil" : ""), null, r.last10_avg != null ? `${r.last10_avg.toFixed(1)} (${r.scores_n})` : "·"),
+              h("td." + (sbTone(r.sent_back_rate) || "nil"), null, r.scores_n ? `${pct(r.sent_back_rate)} (${r.sent_back}/${r.scores_n})` : "·"),
+              h("td." + (otTone(r.on_time_rate) || "nil"), null, r.on_time_of ? `${pct(r.on_time_rate)} (${r.on_time}/${r.on_time_of})` : "·")))))))
+      : null;
+    return h("article.q-card", null,
+      h("div.q-head", null, h("div", null, h("b", null, title), sub ? h("small", null, sub) : null), h("div.q-head-r", null, dEl, b.last10_avg != null ? h("span.q-big", null, b.last10_avg.toFixed(1)) : null)),
+      metrics, cv, strip, bd);
+  }
+  function paintQuality() {
+    const q = D.quality, stateEl = $("#f-qstate"), filEl = $("#f-qfilters"), host = $("#f-quality");
+    if (!q) { stateEl.textContent = snapState === "loading" ? "Loading quality metrics…" : "No quality snapshot available."; filEl.replaceChildren(); host.replaceChildren(); return; }
+    const ais = ["all", ...AIS.filter((a) => q.by_ai && q.by_ai[a])];
+    const pls = ["all", ...Object.keys(q.by_pillar || {}).sort()];
+    if (QF.ai !== "all" && !ais.includes(QF.ai)) QF.ai = "all";
+    if (QF.pillar !== "all" && !pls.includes(QF.pillar)) QF.pillar = "all";
+    stateEl.textContent = `Last 10 score trend, sent-back share (Accepted = 0 on the score sheets), and on-time delivery share across ${q.totals.scores_n} scored submissions and ${q.totals.on_time_of} due-dated deliveries. Red dots mark sent-back scores.`;
+    const psel = h("select.fsel", { "aria-label": "Filter quality by pillar", onchange: (e) => { QF.pillar = e.target.value; paintQuality(); } },
+      ...pls.map((p) => h("option", { value: p, selected: p === QF.pillar }, p === "all" ? "Every pillar" : p)));
+    filEl.replaceChildren(
+      seg("Quality view", [["ai", "By AI"], ["pillar", "By pillar"], ["pair", "AI × pillar"]], QF.view, (v) => (QF.view = v), paintQuality),
+      seg("Quality AI", ais.map((a) => [a, a === "all" ? "All AIs" : a]), QF.ai, (v) => (QF.ai = v), paintQuality),
+      h("div.q-frow", null, psel));
+
+    const scope = QF.ai !== "all" && QF.pillar !== "all"
+      ? ((q.by_ai_pillar[QF.ai] && q.by_ai_pillar[QF.ai][QF.pillar]) || { scores_n: 0, avg: null, last10: [], last10_avg: null, sent_back: 0, sent_back_rate: null, on_time: 0, on_time_of: 0, on_time_rate: null })
+      : QF.ai !== "all" ? (q.by_ai[QF.ai] || q.totals)
+      : QF.pillar !== "all" ? (q.by_pillar[QF.pillar] || q.totals)
+      : q.totals;
+    const plate = h("div.wall-plate", null,
+      h("div.wp-cell", null, h("span.wp-v", null, String(scope.scores_n)), h("span.wp-k", null, "Scored submissions")),
+      h("div.wp-cell", null, h("span.wp-v", null, scope.last10_avg != null ? scope.last10_avg.toFixed(1) : "—"), h("span.wp-k", null, scope.avg != null ? `Last 10 · all ${scope.avg.toFixed(1)}` : "Last 10 avg")),
+      h("div.wp-cell" + (sbTone(scope.sent_back_rate) === "bad" ? ".bad" : sbTone(scope.sent_back_rate) === "warn" ? ".warn" : ""), null,
+        h("span.wp-v", null, pct1(scope.sent_back_rate)), h("span.wp-k", null, scope.scores_n ? `Sent back (${scope.sent_back}/${scope.scores_n})` : "Sent back")),
+      h("div.wp-cell" + (otTone(scope.on_time_rate) === "bad" ? ".bad" : otTone(scope.on_time_rate) === "warn" ? ".warn" : ""), null,
+        h("span.wp-v", null, pct1(scope.on_time_rate)), h("span.wp-k", null, scope.on_time_of ? `On time (${scope.on_time}/${scope.on_time_of})` : "On time")));
+
+    const draws = [];
+    let bodyNode = null;
+    if (QF.view === "ai") {
+      const list = AIS.filter((a) => q.by_ai[a] && (QF.ai === "all" || QF.ai === a))
+        .map((a) => {
+          const b = QF.pillar === "all" ? q.by_ai[a] : (q.by_ai_pillar[a] && q.by_ai_pillar[a][QF.pillar]);
+          if (!b) return null;
+          const pRows = Object.entries((q.by_ai_pillar[a] || {})).filter(([pl]) => QF.pillar === "all" || pl === QF.pillar).sort((x, y) => y[1].scores_n - x[1].scores_n || x[0].localeCompare(y[0]));
+          const pInfo = per(a);
+          const sub = [QF.pillar !== "all" ? QF.pillar : `${pRows.length} ${pRows.length === 1 ? "pillar" : "pillars"}`, pInfo && pInfo.probation ? "on probation" : ""].filter(Boolean).join(" · ");
+          return qualityCard(a, sub, b, QF.pillar === "all" ? pRows : [], "By pillar", draws);
+        }).filter(Boolean);
+      bodyNode = list.length ? h("div.q-cards", null, ...list) : h("p.sub", null, "No quality records for this filter.");
+    } else if (QF.view === "pillar") {
+      const list = Object.keys(q.by_pillar || {}).filter((pl) => QF.pillar === "all" || QF.pillar === pl)
+        .map((pl) => {
+          const b = QF.ai === "all" ? q.by_pillar[pl] : (q.by_ai_pillar[QF.ai] && q.by_ai_pillar[QF.ai][pl]);
+          if (!b) return null;
+          const aRows = AIS.filter((a) => (QF.ai === "all" || QF.ai === a) && q.by_ai_pillar[a] && q.by_ai_pillar[a][pl]).map((a) => [a, q.by_ai_pillar[a][pl]]);
+          return { pl, b, aRows };
+        }).filter(Boolean).sort((x, y) => y.b.scores_n - x.b.scores_n || x.pl.localeCompare(y.pl))
+        .map(({ pl, b, aRows }) => qualityCard(pl, QF.ai !== "all" ? QF.ai : `${aRows.length} ${aRows.length === 1 ? "AI" : "AIs"}`, b, QF.ai === "all" ? aRows : [], "By AI", draws));
+      bodyNode = list.length ? h("div.q-cards", null, ...list) : h("p.sub", null, "No quality records for this filter.");
+    } else {
+      const pairs = [];
+      for (const a of AIS) {
+        if (QF.ai !== "all" && QF.ai !== a) continue;
+        const map = q.by_ai_pillar[a] || {};
+        for (const pl of Object.keys(map)) {
+          if (QF.pillar !== "all" && QF.pillar !== pl) continue;
+          pairs.push({ ai: a, pl, b: map[pl] });
+        }
+      }
+      pairs.sort((x, y) => y.b.scores_n - x.b.scores_n || x.ai.localeCompare(y.ai) || x.pl.localeCompare(y.pl));
+      if (!pairs.length) {
+        bodyNode = h("p.sub", null, "No AI × pillar quality records for this filter.");
+      } else {
+        const rows = pairs.map(({ ai, pl, b }) => {
+          const cv = b.last10 && b.last10.length ? h("canvas.f-qtrend.mini", { height: "28", "aria-label": `${ai} on ${pl} last ${b.last10.length} scores` }) : null;
+          if (cv) draws.push([cv, b.last10]);
+          return h("tr", null,
+            h("td", null, h("b", null, ai)),
+            h("td", null, pl),
+            h("td.q-tcell", null, cv, h("span.q-tval", null, b.last10_avg != null ? `${b.last10_avg.toFixed(1)} (${b.scores_n})` : "·")),
+            h("td." + (sbTone(b.sent_back_rate) || "nil"), null, b.scores_n ? `${pct1(b.sent_back_rate)} (${b.sent_back}/${b.scores_n})` : "·"),
+            h("td." + (otTone(b.on_time_rate) || "nil"), null, b.on_time_of ? `${pct1(b.on_time_rate)} (${b.on_time}/${b.on_time_of})` : "·"));
+        });
+        bodyNode = h("div.mwrap", null, h("table.matrix.q-table", null,
+          h("thead", null, h("tr", null, h("th", null, "AI"), h("th", null, "Pillar"), h("th", null, "Last 10 trend"), h("th", null, "Sent back"), h("th", null, "On time"))),
+          h("tbody", null, ...rows)));
+      }
+    }
+    host.replaceChildren(plate, bodyNode);
+    requestAnimationFrame(() => { for (const [cv, l10] of draws) drawQTrend(cv, l10); });
+  }
+
   /* tap a crucible (or an AI's row): that AI on one card, what it has, what it has done, how good it is and what is next */
   function openAI(ai) {
     const p = per(ai); if (!p) return; document.querySelector(".f-sheet")?.remove();
@@ -235,7 +422,7 @@
       ...mine.map((a) => h("div.kv.arow.s-" + a.state, null, h("span", null, h("b", null, a.title), h("br"), h("span.stat-s", null, `${a.ai}${a.pillar ? " · " + a.pillar : ""}${a.due ? " · " + rel(a.due) : ""}${a.score != null ? " · " + a.score + "/10" : ""}`)),
         h("button.btn.quiet.small", { type: "button", onclick: () => advance(a) }, a.state === "out" ? "It's back" : a.state === "back" ? "Score it" : "Clear"))));
   }
-  function paintAll() { paintFresh(); paintLoad(); paintFilters(); paintTasks(); paintMatrix(); paintScores(); paintMine(); }
+  function paintAll() { paintFresh(); paintLoad(); paintFilters(); paintTasks(); paintMatrix(); paintScores(); paintQuality(); paintMine(); }
 
   $("#f-form").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target;
     const a = S.add("assignments", { ai: f.ai.value, title: f.title.value.trim(), due: f.due.value, pillar: f.pillar.value.trim(), branch: f.branch.value.trim(), commitSha: f.commitSha.value.trim(), deliverable: f.deliverable.value.trim(), state: "out", given: day() });

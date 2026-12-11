@@ -4,27 +4,28 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. MYT-GEM-07 · Mythos: 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions
+## 1. MYT-GEM-10 · Mythos: registering a book's copyright: US Copyright Office fees, forms and deposit (2027)
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Mythos has the myths; the craft texts behind storytelling are missing.
+**Why:** Mythos plans a book.
 
-**What it unlocks:** Mythos shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://www.gutenberg.org/
+- https://www.copyright.gov/registration/
+- https://www.copyright.gov/about/fees.html
 
 **Do this:**
-1. From Project Gutenberg, the Internet Archive or HathiTrust: each text, the edition, the free URL and what it covers.
+1. Fees, which application, the deposit rule.
 
-**Make:** `mythos_gemini_craft-texts_{YYYYMMDD-HHMM}.json`
+**Make:** `mythos_gemini_copyright-reg_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
@@ -41,9 +42,9 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 15
+**How many:** 12
 
-**Done when:** 15 rows, each from the page that publishes it.
+**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.
@@ -57,23 +58,24 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 2. MYT-GEM-08 · Mythos: self-publishing terms in 2027: Kindle Direct Publishing and IngramSpark (royalties, ISBN, print cost)
+## 2. MYT-GEM-11 · Mythos: ISBNs: when a self-published book needs one, Bowker's prices, and KDP's free ISBN
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** A finished story needs a road to readers.
+**Why:** Mythos plans a book.
 
-**What it unlocks:** Mythos shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://kdp.amazon.com/en_US/help
+- https://www.myidentifiers.com/
+- https://kdp.amazon.com/en_US/help/topic/G201834170
 
 **Do this:**
-1. From kdp.amazon.com and ingramspark.com help pages: royalty rates, ISBN rules, print cost formula, and the rights you keep.
+1. Prices and rules from Bowker and KDP.
 
-**Make:** `mythos_gemini_publishing_{YYYYMMDD-HHMM}.json`
+**Make:** `mythos_gemini_isbn_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
@@ -90,9 +92,9 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 15
+**How many:** 10
 
-**Done when:** 15 rows, each from the page that publishes it.
+**Done when:** 10 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.
@@ -106,23 +108,23 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 3. MYT-GEM-09 · Mythos: 15 sources of fonts and art safe for a book cover, with their exact licence terms
+## 3. MYT-GEM-12 · Mythos: books and films entering the US public domain on 1 Jan 2027 (Duke's Center for the Study of the Public Domain)
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** A cover with an unlicensed font or image is a takedown waiting to happen.
+**Why:** Free source material for the studio.
 
-**What it unlocks:** Mythos shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://fonts.google.com/
+- https://web.law.duke.edu/cspd/publicdomainday/
 
 **Do this:**
-1. From each source's licence page (Google Fonts, the Met's open access, NASA, Unsplash...): the licence's own words on commercial use and attribution.
+1. One row per work with its year; 'not posted as of {YYYY-MM-DD}' if Duke has not published 2027.
 
-**Make:** `mythos_gemini_cover-licences_{YYYYMMDD-HHMM}.json`
+**Make:** `mythos_gemini_pd-2027-books_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
@@ -139,9 +141,9 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 15
+**How many:** 20
 
-**Done when:** 15 rows, each from the page that publishes it.
+**Done when:** 20 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.

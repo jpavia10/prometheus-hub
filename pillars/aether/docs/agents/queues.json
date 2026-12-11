@@ -1428,7 +1428,7 @@
      "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-06",
      "id": "AET-GEM-21",
      "title": "Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued",
@@ -1506,7 +1506,8 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 350): 4 rows; quote check: 3 found on the page, 1 pages closed to a reader, 0 not matched. 3 rows shown in the pillar (research-r11.js); 1 wait for a second reader."
     },
     {
      "state": "now",
@@ -1584,7 +1585,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "AET-GEM-23",
      "title": "Aether: wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record",
@@ -1652,10 +1653,11 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 352): 12 rows; quote check: 8 found on the page, 4 pages closed to a reader, 0 not matched. 8 rows shown in the pillar (research-r11.js); 4 wait for a second reader."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "AET-GEM-24",
      "title": "Aether: the air-quality stations nearest Frazier Park and their 2025-26 days over AQI 100 (EPA AirData)",
@@ -1723,10 +1725,11 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 349): 12 rows; quote check: 4 found on the page, 8 pages closed to a reader, 0 not matched. 4 rows shown in the pillar (research-r11.js); 8 wait for a second reader."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "AET-GEM-25",
      "title": "Aether: earthquakes near Frazier Park: the San Andreas and Garlock faults and USGS shaking hazard for the town",
@@ -1783,6 +1786,150 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "12 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 351): 12 rows; quote check: 12 found on the page, 0 pages closed to a reader, 0 not matched. 12 rows shown in the pillar (research-r11.js)."
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "AET-GEM-26",
+     "title": "Aether: NOAA climate normals (1991-2020) for the station nearest Frazier Park: temperature, snow, freeze dates",
+     "due": "2026-12-18",
+     "why": "Aether has forecasts, not the normal year.",
+     "unlocks": "Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.",
+     "inputs": [
+      "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals"
+     ],
+     "steps": [
+      "Monthly normals and first/last freeze from NCEI."
+     ],
+     "deliver": {
+      "file": "aether_gemini_normals_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows, each from the page that publishes it (fewer true rows beat filler).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "AET-GEM-27",
+     "title": "Aether: lightning and summer thunderstorms in the Kern mountains: NWS safety guidance and the monsoon season",
+     "due": "2026-12-18",
+     "why": "Summer storms start fires on the ridge.",
+     "unlocks": "Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.",
+     "inputs": [
+      "https://www.weather.gov/safety/lightning",
+      "https://www.weather.gov/hnx/"
+     ],
+     "steps": [
+      "NWS's own words."
+     ],
+     "deliver": {
+      "file": "aether_gemini_lightning_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 10,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "10 rows, each from the page that publishes it (fewer true rows beat filler).",
      "checks": [
       "Claude opens three rows' pages and finds each quote.",
       "Muse second-reads the file before anything is built on it."

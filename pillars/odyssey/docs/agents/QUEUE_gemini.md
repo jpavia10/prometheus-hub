@@ -4,7 +4,7 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 4 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -56,21 +56,22 @@ Updated 2026-12-11 19:06 UTC · 4 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-## 2. ODY-GEM-33 · Odyssey: entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits)
+## 2. ODY-GEM-36 · Odyssey: flying with ID: what TSA accepts at the checkpoint, and TSA PreCheck fees and renewal in 2027
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Odyssey has Europe and the Philippines; Mexico, a past trip, is missing.
+**Why:** Trips by air need the ID rules.
 
-**What it unlocks:** Odyssey shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://travel.state.gov/
+- https://www.tsa.gov/travel/security-screening/identification
+- https://www.tsa.gov/precheck
 
 **Do this:**
-1. From travel.state.gov, the Mexican government (inm.gob.mx) and the US CBP: passport, FMM, customs and duty-free limits both ways.
+1. TSA's own pages only.
 
-**Make:** `odyssey_gemini_mexico-entry_{YYYYMMDD-HHMM}.json`
+**Make:** `odyssey_gemini_tsa-id_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -91,7 +92,7 @@ Updated 2026-12-11 19:06 UTC · 4 open · Rules for every pillar: https://github
 
 **How many:** 12
 
-**Done when:** 12 rows, each from the page that publishes it.
+**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.
@@ -105,21 +106,22 @@ Updated 2026-12-11 19:06 UTC · 4 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 3. ODY-GEM-34 · Odyssey: the 10 California State Parks nearest Frazier Park: fees, hours and reservations
+## 3. ODY-GEM-37 · Odyssey: the America the Beautiful pass: types, prices, and the 2027 fee-free days
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Weekend trips from the mountain start close to home.
+**Why:** Trips to national parks.
 
-**What it unlocks:** Odyssey shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://www.parks.ca.gov/
+- https://www.nps.gov/planyourvisit/passes.htm
+- https://www.nps.gov/planyourvisit/fee-free-parks.htm
 
 **Do this:**
-1. From parks.ca.gov: the 10 nearest state parks, day-use fee, hours, camping reservations, dogs allowed.
+1. Each pass and its price; each 2027 fee-free day once posted.
 
-**Make:** `odyssey_gemini_state-parks_{YYYYMMDD-HHMM}.json`
+**Make:** `odyssey_gemini_parks-pass_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -138,58 +140,9 @@ Updated 2026-12-11 19:06 UTC · 4 open · Rules for every pillar: https://github
 - [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 10
+**How many:** 12
 
-**Done when:** 10 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 4. ODY-GEM-35 · Odyssey: away mode: USPS Hold Mail, package holds and Informed Delivery rules
-
-**Due:** 2026-12-14 · **State:** now
-
-**Why:** The house's away mode should stop the mail too.
-
-**What it unlocks:** Odyssey shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.usps.com/manage/hold-mail.htm
-
-**Do this:**
-1. From usps.com and the carriers' pages: Hold Mail limits (days), package hold rules at UPS, FedEx and Amazon, and Informed Delivery.
-
-**Make:** `odyssey_gemini_away-mail_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 10
-
-**Done when:** 10 rows, each from the page that publishes it.
+**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.

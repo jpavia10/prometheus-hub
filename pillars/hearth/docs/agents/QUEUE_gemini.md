@@ -4,7 +4,7 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -110,22 +110,23 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-## 3. HEA-GEM-47 · Hephaestus Hearth: how often each part of the house needs care: furnace filter, water heater flush and anode, gutters, roof, chimney (NFPA 211), alarms, dryer vent
+## 3. HEA-GEM-48 · Hephaestus Hearth: safe heating in a mountain house: CO alarm rules, chimney sweep intervals, propane tank clearances
 
-**Due:** 2026-12-17 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Hearth should know each system's maintenance interval so the house can remind Joseph and keep the history; the makers and code bodies publish them.
+**Why:** The house heats with propane and wood; the safety rules are not in Hearth.
 
-**What it unlocks:** Hephaestus Hearth's maintenance list gets a sourced interval for each system once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
+- https://osfm.fire.ca.gov/
 - https://www.nfpa.org/
-- https://www.energy.gov/energysaver/
+- https://www.cpsc.gov/
 
 **Do this:**
-1. One row per task: what to do, how often (as the source prints it), and who says so: the furnace or heat pump filter, the furnace's yearly service, flushing the water heater and checking its anode, cleaning gutters, a roof check, a chimney and wood stove inspection and sweep (NFPA 211), testing and replacing smoke and CO alarms (NFPA 72 or the maker), the dryer vent, the septic tank if the house has one (EPA), and the well if it has one. The maker's or the code body's own page; energy.gov or the EPA where no maker applies.
+1. California's CO-alarm law (SB 183), NFPA 211 chimney inspection, propane tank clearances from the state fire marshal or NFPA 58 summaries on official pages.
 
-**Make:** `hearth_gemini_maintenance-intervals_{YYYYMMDD-HHMM}.json`
+**Make:** `hearth_gemini_heat-safety_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -144,9 +145,9 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 20
+**How many:** 15
 
-**Done when:** 20 rows, each from the page that publishes it.
+**Done when:** 15 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.

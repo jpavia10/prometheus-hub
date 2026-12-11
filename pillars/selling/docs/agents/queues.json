@@ -1022,7 +1022,7 @@
      "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "SEL-GEM-15",
      "title": "Agora: when an occasional seller in California needs a seller's permit, and what marketplaces collect for you (CDTFA)",
@@ -1079,6 +1079,78 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "12 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 418): 12 rows; quote check: 12 found on the page, 0 pages closed to a reader, 0 not matched. 12 rows shown in the pillar (research-r11.js)."
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "SEL-GEM-16",
+     "title": "Agora: eBay's fees for coins and paper money in 2027 (final value fee, per-order fee, caps)",
+     "due": "2026-12-18",
+     "why": "Agora compares where to sell; eBay's coin category fees are not in it.",
+     "unlocks": "Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.",
+     "inputs": [
+      "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822"
+     ],
+     "steps": [
+      "The final value fee for Coins & Paper Money and Bullion, the per-order fee, the caps; from eBay's own fee page."
+     ],
+     "deliver": {
+      "file": "selling_gemini_ebay-fees_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows, each from the page that publishes it (fewer true rows beat filler).",
      "checks": [
       "Claude opens three rows' pages and finds each quote.",
       "Muse second-reads the file before anything is built on it."

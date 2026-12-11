@@ -4,7 +4,7 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -57,21 +57,21 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-## 2. SEL-GEM-15 · Agora: when an occasional seller in California needs a seller's permit, and what marketplaces collect for you (CDTFA)
+## 2. SEL-GEM-16 · Agora: eBay's fees for coins and paper money in 2027 (final value fee, per-order fee, caps)
 
-**Due:** 2026-12-17 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Agora prices sales after fees; it should also say when sales tax is the seller's job and when eBay or Mercari collects it.
+**Why:** Agora compares where to sell; eBay's coin category fees are not in it.
 
-**What it unlocks:** Agora shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://www.cdtfa.ca.gov/
+- https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822
 
 **Do this:**
-1. From cdtfa.ca.gov: who needs a seller's permit, the occasional-sale rule, the marketplace facilitator rule (who collects and remits on eBay, Etsy, Mercari), what a private seller of used goods owes, and coins and bullion (the California exemption and its threshold).
+1. The final value fee for Coins & Paper Money and Bullion, the per-order fee, the caps; from eBay's own fee page.
 
-**Make:** `selling_gemini_sales-tax_{YYYYMMDD-HHMM}.json`
+**Make:** `selling_gemini_ebay-fees_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -92,7 +92,7 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 
 **How many:** 12
 
-**Done when:** 12 rows, each from the page that publishes it.
+**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.

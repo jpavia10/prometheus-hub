@@ -4,125 +4,27 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. BAS-GEM-17 · Bastion: storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA)
+## 1. BAS-GEM-21 · Bastion: SCE's Public Safety Power Shutoffs for the Frazier Park area: how notices come, and the medical baseline program
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Bastion's kit has water by the gallon; how to store and treat it is missing.
+**Why:** Power can be cut on wind days; Bastion has no PSPS plan.
 
-**What it unlocks:** Bastion shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.ready.gov/water
-
-**Do this:**
-1. From ready.gov, redcross.org, cdc.gov and epa.gov: gallons per person and pet, container rules, the bleach ratio, boiling, rotation.
-
-**Make:** `bastion_gemini_water_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 15
-
-**Done when:** 15 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 2. BAS-GEM-18 · Bastion: generator safety: carbon monoxide, backfeed, transfer switches and SCE's rules
-
-**Due:** 2026-12-14 · **State:** now
-
-**Why:** PSPS shut-offs mean a generator; misuse kills.
-
-**What it unlocks:** Bastion shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://www.sce.com/
+- https://www.sce.com/wildfire/psps
 
 **Do this:**
-1. From cpsc.gov, SCE's generator pages and NFPA: placement distances, CO alarms, backfeed, transfer switches, and SCE's notification rule.
+1. From SCE's own pages: notice timing, how to sign up, the medical baseline and backup battery programs.
 
-**Make:** `bastion_gemini_generator_{YYYYMMDD-HHMM}.json`
+**Make:** `bastion_gemini_psps_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 15
-
-**Done when:** 15 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 3. BAS-GEM-19 · Bastion: pets in an evacuation: Kern County Animal Services and the ASPCA's plan and kit
-
-**Due:** 2026-12-14 · **State:** now
-
-**Why:** Bastion's plan has people; the pets need their own.
-
-**What it unlocks:** Bastion shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.ready.gov/pets
-
-**Do this:**
-1. From Kern County Animal Services, ready.gov/pets and aspca.org: evacuation shelters that take pets, the pet kit, and microchip and ID rules.
-
-**Make:** `bastion_gemini_pets_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
@@ -141,7 +43,108 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 
 **How many:** 12
 
-**Done when:** 12 rows, each from the page that publishes it.
+**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 2. BAS-GEM-22 · Bastion: getting emergency alerts in Kern County: ReadyKern, Wireless Emergency Alerts, NOAA Weather Radio
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** Alerts are the first line in an evacuation.
+
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
+
+**Read first:**
+- https://www.kerncounty.com/
+- https://www.weather.gov/nwr/
+- https://www.fema.gov/emergency-managers/practitioners/integrated-public-alert-warning-system
+
+**Do this:**
+1. How to sign up and what each sends.
+
+**Make:** `bastion_gemini_alerts_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** 10 rows, each from the page that publishes it (fewer true rows beat filler).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 3. BAS-GEM-23 · Bastion: CAL FIRE defensible space zones 0-2 and where the Zone 0 (ember-resistant) rule stands
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** The house is in a very high fire hazard zone.
+
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
+
+**Read first:**
+- https://www.fire.ca.gov/dspace
+- https://bof.fire.ca.gov/
+
+**Do this:**
+1. Zone distances, what each requires, and the Zone 0 rulemaking status with its date.
+
+**Make:** `bastion_gemini_zone0_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 15
+
+**Done when:** 15 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.

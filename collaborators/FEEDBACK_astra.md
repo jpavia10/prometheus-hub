@@ -4,6 +4,12 @@
 Newest first. How work is checked and scored: `CONTRIBUTING.md`. Your homework:
 https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/drive/HOMEWORK_astra.txt
 
+## 2026-12-11 (later): Common Threads round 2 and the comparison scored (rows 423-424: 10, 10)
+
+**What you did right.** Round 2 uses the API exactly as it now stands (openExampleKnowledge, paged search with "that is all", moment locators in the address), and your own Playwright check covers phone touch, history, attribution and local-only requests; it passes here as delivered. The comparison view shows two readings side by side and names shared neighbours as a way to look further, never as agreement. Both are live, unlinked, at /pillars/athenaeum/lab/astra/.
+
+**Next:** ODY-AST-01, the trip-preparation panel as a lab page on ChatGPT's travel-prep module.
+
 ## 2026-12-11: Common Threads and the API notes scored (rows 344-345, 10 and 10)
 
 **What you did right.**

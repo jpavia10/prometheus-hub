@@ -310,7 +310,7 @@
      "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-06",
      "id": "ATL-GEM-05",
      "title": "Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T)",
@@ -384,7 +384,8 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 365): 10 rows; quote check: 10 found on the page, 0 pages closed to a reader, 0 not matched. 10 rows shown in the pillar (research-r11.js)."
     },
     {
      "state": "now",
@@ -457,7 +458,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "ATL-GEM-07",
      "title": "Atlas: California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD)",
@@ -525,10 +526,11 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 362): 12 rows; quote check: 12 found on the page, 0 pages closed to a reader, 0 not matched. 12 rows shown in the pillar (research-r11.js)."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "ATL-GEM-08",
      "title": "Atlas: 2027 401(k), 403(b) and IRA limits and catch-ups (IRS)",
@@ -596,10 +598,11 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 363): 12 rows; quote check: 12 found on the page, 0 pages closed to a reader, 0 not matched. 12 rows shown in the pillar (research-r11.js)."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "ATL-GEM-09",
      "title": "Atlas: California unemployment insurance in 2027: weekly benefit, eligibility and filing (EDD)",
@@ -656,6 +659,149 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "12 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 364): 12 rows; quote check: 12 found on the page, 0 pages closed to a reader, 0 not matched. 12 rows shown in the pillar (research-r11.js)."
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "ATL-GEM-10",
+     "title": "Atlas: California minimum wage and the exempt salary threshold for 2027 (DIR)",
+     "due": "2026-12-18",
+     "why": "Atlas tracks work and pay.",
+     "unlocks": "Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.",
+     "inputs": [
+      "https://www.dir.ca.gov/dlse/faq_minimumwage.htm"
+     ],
+     "steps": [
+      "The 2027 figures and their effective date."
+     ],
+     "deliver": {
+      "file": "atlas_gemini_min-wage-2027_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 10,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "10 rows, each from the page that publishes it (fewer true rows beat filler).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "ATL-GEM-11",
+     "title": "Atlas: California paid sick leave in 2027: accrual, the yearly cap, carryover (DIR)",
+     "due": "2026-12-18",
+     "why": "Atlas tracks leave.",
+     "unlocks": "Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.",
+     "inputs": [
+      "https://www.dir.ca.gov/dlse/paid_sick_leave.htm"
+     ],
+     "steps": [
+      "DIR's own words."
+     ],
+     "deliver": {
+      "file": "atlas_gemini_sick-leave_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 10,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "10 rows, each from the page that publishes it (fewer true rows beat filler).",
      "checks": [
       "Claude opens three rows' pages and finds each quote.",
       "Muse second-reads the file before anything is built on it."

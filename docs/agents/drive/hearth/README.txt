@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - HEA-GRK-07 · Hephaestus Hearth: What changed in 'The deck permit fee, line by line' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
@@ -18,19 +18,19 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 
 - HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other) · due 2026-12-13
     make: hearth_gemini_cutaway2_{floor}_{YYYYMMDD-HHMM}.png (+ a .json per image) · how many: 3 · done when: Three pictures that match the exterior and each other.
 - HEA-GEM-43 · Hearth: the 2027 electric and gas baseline for Frazier Park (SCE and SoCalGas) · due 2026-12-13
     make: hearth_gemini_energy-baseline_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows from the utilities' own tariffs.
-- HEA-GEM-47 · Hephaestus Hearth: how often each part of the house needs care: furnace filter, water heater flush and anode, gutters, roof, chimney (NFPA 211), alarms, dryer vent · due 2026-12-17
-    make: hearth_gemini_maintenance-intervals_{YYYYMMDD-HHMM}.json · how many: 20 · done when: 20 rows, each from the page that publishes it.
+- HEA-GEM-48 · Hephaestus Hearth: safe heating in a mountain house: CO alarm rules, chimney sweep intervals, propane tank clearances · due 2026-12-18
+    make: hearth_gemini_heat-safety_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from the page that publishes it (fewer true rows beat filler).
 
 ## Muse
 
-Updated 2026-12-11 19:06 UTC · 4 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 4 open in this pillar.
 
 
 - HEA-MUS-07 · Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
@@ -39,12 +39,12 @@ Updated 2026-12-11 19:06 UTC · 4 open in this pillar.
     make: hearth_muse_deck-code-basis-check_{YYYYMMDD-HHMM}.md · how many: 8 · done when: Every row checked with where you looked.
 - HEA-MUS-06 · Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38) · due 2026-12-18 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: hearth_muse_cutaway-check_{YYYYMMDD-HHMM}.md · how many: 4 · done when: Every room of the 4 pictures checked.
-- HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44) · due 2026-12-18 · waits for its input file
+- HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: hearth_muse_winterize-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
 
 ## ChatGPT
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - HEA-GPT-01 · Hephaestus Hearth: phone walk-through, 10 findings with exact steps · due 2026-12-18
@@ -54,14 +54,14 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Hephaestus Hearth right now.
 
 ## Astra
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Hephaestus Hearth right now.

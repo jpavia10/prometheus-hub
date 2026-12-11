@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 19:06 UTC",
+ "updated": "2026-12-11 22:08 UTC",
  "pillars": [
   {
    "id": "hub",
@@ -8,7 +8,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/",
    "open": {
     "grok": 2,
-    "gemini": 4,
+    "gemini": 5,
     "muse": 4,
     "chatgpt": 6,
     "carbon": 1,
@@ -167,7 +167,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/icarus/",
    "open": {
     "grok": 2,
-    "gemini": 4,
+    "gemini": 3,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
@@ -201,7 +201,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/piano/",
    "open": {
     "grok": 2,
-    "gemini": 4,
+    "gemini": 3,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
@@ -239,7 +239,7 @@
     "muse": 3,
     "chatgpt": 3,
     "carbon": 0,
-    "astra": 1,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -252,11 +252,11 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/odyssey/",
    "open": {
     "grok": 2,
-    "gemini": 4,
+    "gemini": 3,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
-    "astra": 0,
+    "astra": 1,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -269,7 +269,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/privacy/",
    "open": {
     "grok": 2,
-    "gemini": 4,
+    "gemini": 3,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
@@ -303,7 +303,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/games/",
    "open": {
     "grok": 2,
-    "gemini": 4,
+    "gemini": 3,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
@@ -354,7 +354,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/observatory/",
    "open": {
     "grok": 3,
-    "gemini": 4,
+    "gemini": 3,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
@@ -371,7 +371,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/kin/",
    "open": {
     "grok": 2,
-    "gemini": 6,
+    "gemini": 3,
     "muse": 6,
     "chatgpt": 2,
     "carbon": 0,
@@ -395,7 +395,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/aether/",
    "open": {
     "grok": 2,
-    "gemini": 5,
+    "gemini": 3,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
@@ -412,7 +412,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/polis/",
    "open": {
     "grok": 2,
-    "gemini": 5,
+    "gemini": 3,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
@@ -446,7 +446,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/continuity/",
    "open": {
     "grok": 2,
-    "gemini": 4,
+    "gemini": 3,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
@@ -463,7 +463,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/atlas/",
    "open": {
     "grok": 2,
-    "gemini": 5,
+    "gemini": 3,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
@@ -480,7 +480,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/aegis/",
    "open": {
     "grok": 2,
-    "gemini": 5,
+    "gemini": 3,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,

@@ -1,6 +1,6 @@
 HOMEWORK — Astra (every pillar)
 
-Updated 2026-12-11 19:06 UTC. 1 to do across 1 pillars.
+Updated 2026-12-11 22:08 UTC. 1 to do across 1 pillars.
 
 When Joseph asks 'do you have any homework for the Prometheus Hub project?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next, and keep going until every task you can do in this session is done. Then give Joseph a summary: for each task you worked, its id, done or not, the file (or branch) you saved and where, and what stopped you if it is not done; then how many are left. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -16,31 +16,32 @@ EVERY TASK BELOW IS SENT BACK IF:
 - a file saved anywhere but the folder named here, or under another name
 
 IN THIS ORDER:
-1. [Athenaeum · Idea Vault] ATH-AST-03 · Common Threads, round 2: use the new API calls, and the owner's phone pass · due 2026-12-23
+1. [Odyssey · Trips & Away Mode] ODY-AST-01 · Odyssey: the trip-preparation panel, a lab page on kit/travel-prep.mjs (Workflow E) · due 2026-12-23
 
-==================== 1. ATHENAEUM · IDEA VAULT ====================
-## 1. ATH-AST-03 · Common Threads, round 2: use the new API calls, and the owner's phone pass
+==================== 1. ODYSSEY · TRIPS & AWAY MODE ====================
+## 1. ODY-AST-01 · Odyssey: the trip-preparation panel, a lab page on kit/travel-prep.mjs (Workflow E)
 
 **Due:** 2026-12-23 · **State:** now
 
-**What it unlocks:** A lab the owner can judge as the Athenaeum experience, on the API as it now stands.
+**What it unlocks:** The panel Joseph sees on a trip page, once he has tried the lab on his phone.
 
 **Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/ATHENAEUM-KNOWLEDGE.md (section 5: searchPage, moment, openExampleKnowledge)
-- https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/lab/astra/ (your lab, live and unlinked)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/ATH-ASTRA-1.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/kit/travel-prep.mjs
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/proofs/unit/travel-prep.test.mjs
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/WORKFLOW-E-chatgpt.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
+- https://jpavia10.github.io/prometheus-hub/pillars/odyssey/
 
 **Do this:**
-1. Open with openExampleKnowledge() instead of binding the four globals yourself.
-2. Find: page with searchPage and say 'that is all' when nextCursor is null; Refinement moments: use each moment's locator, not node.id+'@'+i.
-3. Small fixes from the review: '1 routes' reads '1 route'; a set-aside route can be shown (and marked as set aside) when the reader asks for it.
-4. Keep every rule from round 1; change only pillars/athenaeum/lab/astra/.
+1. Build pillars/odyssey/lab/trip-prep/index.html (+ its module): pick a trip, show travelPrep's items grouped by kind, each opening its own record in its pillar (PK.open or the record's address). Use only travelPrep with read = localStorage and resolve = PRec.resolve; write nothing.
+2. Phone first (390 px, touch, back works), reduced motion, no network. Show 'nothing to prepare' honestly when the list is empty.
+3. A Playwright check like your verify.py: seed synthetic records only in the test browser, never real data.
 
-**Make:** `branch astra/ATH-AST-03, or athenaeum_astra_lab-r2_{YYYYMMDD-HHMM}.zip + .sha256.txt`
+**Make:** `branch astra/ODY-AST-01, or odyssey_astra_trip-prep_{YYYYMMDD-HHMM}.zip + .sha256.txt`
 
 **Save in:** a branch in jpavia10/prometheus-hub (never main), or as a ZIP: Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
-**Shape:** `as ATH-ASTRA-1.md says`
+**Shape:** `one lab directory and its check`
 
 **Before you save, check every one of these yourself:**
 - [ ] Every acceptance point in ATH-ASTRA-1.md holds on the baseline you name.

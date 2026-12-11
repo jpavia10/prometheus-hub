@@ -384,22 +384,33 @@ export function restoreAll(file) {
   const p = previewRestore(file);
   const s = ls();
   const ses = ss();
+  let rollbackSaved = false;
   if (s && ses) {
     const rollbackKeys = {};
     for (let i = 0; i < s.length; i++) {
       const k = s.key(i);
       if (k && OURS(k)) rollbackKeys[k] = s.getItem(k);
     }
-    try { ses.setItem("prometheus.backup.rollback", JSON.stringify({ savedAt: new Date().toISOString(), keys: rollbackKeys })); } catch {}
+    // The snapshot names the keys this restore adds, so a rollback removes them; it counts as saved only once it reads back
+    // (ChatGPT's red team, HUB-GPT-03, 11 Dec 2026: a refused snapshot was reported as saved, and a rollback left added keys behind).
+    const snap = JSON.stringify({ savedAt: new Date().toISOString(), keys: rollbackKeys, added: [...p.add] });
+    try { ses.setItem("prometheus.backup.rollback", snap); rollbackSaved = ses.getItem("prometheus.backup.rollback") === snap; } catch {}
   }
   if (s) {
-    for (const k of [...p.add, ...p.change]) s.setItem(k, file.keys[k]);
+    // All or nothing: if a write fails part-way (storage full), every key written so far goes back to what it was before the error is raised.
+    const before = {}, written = [];
+    try {
+      for (const k of [...p.add, ...p.change]) { before[k] = s.getItem(k); s.setItem(k, file.keys[k]); written.push(k); }
+    } catch (e) {
+      for (const k of written.reverse()) { try { if (before[k] == null) s.removeItem(k); else s.setItem(k, before[k]); } catch {} }
+      throw e;
+    }
   }
   if (file.idb && Array.isArray(file.idb["prometheus-argus/photos"])) {
     idbCache = { "prometheus-argus/photos": file.idb["prometheus-argus/photos"] };
     void restoreIndexedDB(file);
   }
-  return { ...p, rollbackSaved: !!ses };
+  return { ...p, rollbackSaved };
 }
 
 export function rollbackRestore() {
@@ -413,5 +424,6 @@ export function rollbackRestore() {
   for (const [k, v] of Object.entries(snap.keys)) {
     if (OURS(k)) s.setItem(k, v);
   }
+  for (const k of Array.isArray(snap.added) ? snap.added : []) if (OURS(k) && !(k in snap.keys)) s.removeItem(k);
   return Object.keys(snap.keys).length;
 }

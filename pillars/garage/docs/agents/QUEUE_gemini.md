@@ -4,7 +4,7 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -108,22 +108,23 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-## 3. GAR-GEM-25 · Garage: tires and chains for the 2025 Sorento Hybrid: sizes, pressures, rotation, TPMS and chain class (Kia manual, Caltrans chain control)
+## 3. GAR-GEM-26 · Garage: winter on I-5 over Tejon Pass: Caltrans closures, chain controls and where to check before driving
 
-**Due:** 2026-12-17 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** The Grapevine and Frazier Park have chain control in winter; Garage needs the Sorento's own tire and chain rules.
+**Why:** The Grapevine closes in snow several times a winter; the trip-check routine is missing.
 
-**What it unlocks:** Garage shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://ownersmanual.kia.com/
-- https://dot.ca.gov/travel/winter-driving-tips
+- https://quickmap.dot.ca.gov/
+- https://dot.ca.gov/
+- https://www.chp.ca.gov/
 
 **Do this:**
-1. From Kia's 2025 Sorento Hybrid owner's manual: the tire sizes, cold pressures (front and rear), rotation interval, the TPMS warning and reset, and what it says about tire chains (class, which wheels). From Caltrans: chain control levels R1, R2 and R3 and what each asks of an AWD vehicle with snow tires.
+1. Caltrans and CHP pages only: what triggers a closure or escort, the chain control levels, the road-conditions phone line and QuickMap.
 
-**Make:** `garage_gemini_tires-chains_{YYYYMMDD-HHMM}.json`
+**Make:** `garage_gemini_grapevine-winter_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -144,7 +145,7 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 
 **How many:** 12
 
-**Done when:** 12 rows, each from the page that publishes it.
+**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.

@@ -2832,7 +2832,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "ODY-GEM-33",
      "title": "Odyssey: entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits)",
@@ -2900,10 +2900,11 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 401): 12 rows; quote check: 6 found on the page, 6 pages closed to a reader, 0 not matched. 6 rows shown in the pillar (research-r11.js); 6 wait for a second reader."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "ODY-GEM-34",
      "title": "Odyssey: the 10 California State Parks nearest Frazier Park: fees, hours and reservations",
@@ -2971,10 +2972,11 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 402): 10 rows; quote check: 10 found on the page, 0 pages closed to a reader, 0 not matched. 10 rows shown in the pillar (research-r11.js)."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "ODY-GEM-35",
      "title": "Odyssey: away mode: USPS Hold Mail, package holds and Informed Delivery rules",
@@ -3031,6 +3033,151 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "10 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 400): 10 rows; quote check: 2 found on the page, 8 pages closed to a reader, 0 not matched. 2 rows shown in the pillar (research-r11.js); 8 wait for a second reader."
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "ODY-GEM-36",
+     "title": "Odyssey: flying with ID: what TSA accepts at the checkpoint, and TSA PreCheck fees and renewal in 2027",
+     "due": "2026-12-18",
+     "why": "Trips by air need the ID rules.",
+     "unlocks": "Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.",
+     "inputs": [
+      "https://www.tsa.gov/travel/security-screening/identification",
+      "https://www.tsa.gov/precheck"
+     ],
+     "steps": [
+      "TSA's own pages only."
+     ],
+     "deliver": {
+      "file": "odyssey_gemini_tsa-id_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows, each from the page that publishes it (fewer true rows beat filler).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "ODY-GEM-37",
+     "title": "Odyssey: the America the Beautiful pass: types, prices, and the 2027 fee-free days",
+     "due": "2026-12-18",
+     "why": "Trips to national parks.",
+     "unlocks": "Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.",
+     "inputs": [
+      "https://www.nps.gov/planyourvisit/passes.htm",
+      "https://www.nps.gov/planyourvisit/fee-free-parks.htm"
+     ],
+     "steps": [
+      "Each pass and its price; each 2027 fee-free day once posted."
+     ],
+     "deliver": {
+      "file": "odyssey_gemini_parks-pass_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows, each from the page that publishes it (fewer true rows beat filler).",
      "checks": [
       "Claude opens three rows' pages and finds each quote.",
       "Muse second-reads the file before anything is built on it."
@@ -3744,6 +3891,54 @@
       "taste, wording or desktop-only findings",
       "real personal data",
       "files saved anywhere but the folder named here"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra",
+   "name": "Astra",
+   "tasks": [
+    {
+     "id": "ODY-AST-01",
+     "title": "Odyssey: the trip-preparation panel, a lab page on kit/travel-prep.mjs (Workflow E)",
+     "state": "now",
+     "added": "2026-12-11",
+     "due": "2026-12-23",
+     "why": "ChatGPT built Workflow E's pure module (travelPrep, 17 tests, in deck d184): one call joins a trip to its Kairos obligations, the car's due service, Bastion gear, Quartermaster stock and away mode, by reference. Nothing shows it yet.",
+     "unlocks": "The panel Joseph sees on a trip page, once he has tried the lab on his phone.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/kit/travel-prep.mjs",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/proofs/unit/travel-prep.test.mjs",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/WORKFLOW-E-chatgpt.md",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md",
+      "https://jpavia10.github.io/prometheus-hub/pillars/odyssey/"
+     ],
+     "steps": [
+      "Build pillars/odyssey/lab/trip-prep/index.html (+ its module): pick a trip, show travelPrep's items grouped by kind, each opening its own record in its pillar (PK.open or the record's address). Use only travelPrep with read = localStorage and resolve = PRec.resolve; write nothing.",
+      "Phone first (390 px, touch, back works), reduced motion, no network. Show 'nothing to prepare' honestly when the list is empty.",
+      "A Playwright check like your verify.py: seed synthetic records only in the test browser, never real data."
+     ],
+     "deliver": {
+      "file": "branch astra/ODY-AST-01, or odyssey_astra_trip-prep_{YYYYMMDD-HHMM}.zip + .sha256.txt",
+      "folder": "a branch in jpavia10/prometheus-hub (never main), or as a ZIP: Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "one lab directory and its check"
+     },
+     "count": 1,
+     "self_check": [
+      "Every acceptance point in ATH-ASTRA-1.md holds on the baseline you name.",
+      "Nothing outside the files it allows is changed.",
+      "No real personal data."
+     ],
+     "done_when": "Claude checks every acceptance point in ATH-ASTRA-1.md and they hold.",
+     "checks": [
+      "Claude runs it against ATH-ASTRA-1.md's acceptance list on the baseline."
+     ],
+     "rejected_if": [
+      "an acceptance point in ATH-ASTRA-1.md fails",
+      "a change outside the files the assignment allows",
+      "real personal data",
+      "delivered anywhere but the place named here"
      ]
     }
    ]

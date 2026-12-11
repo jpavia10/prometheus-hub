@@ -4,7 +4,7 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -56,21 +56,21 @@ Updated 2026-12-11 19:06 UTC · 5 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-## 2. ATL-GEM-07 · Atlas: California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD)
+## 2. ATL-GEM-10 · Atlas: California minimum wage and the exempt salary threshold for 2027 (DIR)
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Atlas tracks time off; the state's leave pay is missing.
+**Why:** Atlas tracks work and pay.
 
-**What it unlocks:** Atlas shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://edd.ca.gov/en/disability/
+- https://www.dir.ca.gov/dlse/faq_minimumwage.htm
 
 **Do this:**
-1. From edd.ca.gov: the 2027 SDI rate, wage base, benefit percentages, maximum weekly benefit, and how to file.
+1. The 2027 figures and their effective date.
 
-**Make:** `atlas_gemini_pfl-sdi-2027_{YYYYMMDD-HHMM}.json`
+**Make:** `atlas_gemini_min-wage-2027_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -80,156 +80,6 @@ Updated 2026-12-11 19:06 UTC · 5 open · Rules for every pillar: https://github
 - `n` (number): row
 - `item` (text): what the row is about
 - `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 3. ATL-GEM-08 · Atlas: 2027 401(k), 403(b) and IRA limits and catch-ups (IRS)
-
-**Due:** 2026-12-14 · **State:** now
-
-**Why:** Payday math needs the year's limits.
-
-**What it unlocks:** Atlas shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.irs.gov/
-
-**Do this:**
-1. From irs.gov's 2027 limits announcement: each limit, catch-up and the income phase-outs.
-
-**Make:** `atlas_gemini_retire-limits_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 4. ATL-GEM-09 · Atlas: California unemployment insurance in 2027: weekly benefit, eligibility and filing (EDD)
-
-**Due:** 2026-12-14 · **State:** now
-
-**Why:** A job change on the mountain means knowing the safety net.
-
-**What it unlocks:** Atlas shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://edd.ca.gov/en/unemployment/
-
-**Do this:**
-1. From edd.ca.gov: benefit range, base period, eligibility rules, how to file and certify.
-
-**Make:** `atlas_gemini_ui-2027_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 5. ATL-GEM-05 · Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T)
-
-**Due:** 2027-01-10 · **State:** now
-
-**Why:** Atlas checks each stub's withholding; 2027's tables come out in December and January.
-
-**What it unlocks:** Atlas checks January's first stubs against 2027's numbers.
-
-**Read first:**
-- https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/
-- https://www.irs.gov/publications/p15t
-
-**Do this:**
-1. California: the 2027 low-income exemption, standard deduction and exemption allowance from the DE 44. Federal: the 2027 percentage-method standard withholding amounts.
-2. Where a figure is not published yet, say so with the date.
-
-**Make:** `atlas_gemini_withholding-2027_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): the figure's name
-- `value` (text): as printed
-- `form` (text): DE 44 or Pub 15-T
 - `source_url` (url): the page that shows the value
 - `quote` (text): under 300 characters, word for word
 - `checked` (date): the day you read it, YYYY-MM-DD
@@ -241,15 +91,65 @@ Updated 2026-12-11 19:06 UTC · 5 open · Rules for every pillar: https://github
 
 **How many:** 10
 
-**Done when:** 10 rows, published or 'not published as of'.
+**Done when:** 10 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
-- Claude checks three rows against their pages.
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
 
 **Not done (sent back) if:**
 - a value without a source URL that shows it
 - a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
+- a row whose subject differs from the task's subject
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler)
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name
+
+## 3. ATL-GEM-11 · Atlas: California paid sick leave in 2027: accrual, the yearly cap, carryover (DIR)
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** Atlas tracks leave.
+
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
+
+**Read first:**
+- https://www.dir.ca.gov/dlse/paid_sick_leave.htm
+
+**Do this:**
+1. DIR's own words.
+
+**Make:** `atlas_gemini_sick-leave_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 10
+
+**Done when:** 10 rows, each from the page that publishes it (fewer true rows beat filler).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:**
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+- a file saved anywhere but the folder named here, or under another name

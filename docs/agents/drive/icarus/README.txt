@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - ICA-GRK-06 · Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
@@ -18,33 +18,31 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-11 19:06 UTC · 4 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 
 - ICA-GEM-17 · Icarus: the latest Treasury bill auction rates · due 2026-12-13
     make: icarus_gemini_tbills_{YYYYMMDD-HHMM}.json · how many: 6 · done when: 6 rows from TreasuryDirect.
-- ICA-GEM-18 · Icarus Stake: 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) · due 2026-12-14
-    make: icarus_gemini_expirations-2027_{YYYYMMDD-HHMM}.json · how many: 30 · done when: 30 rows, each from the page that publishes it.
-- ICA-GEM-19 · Icarus Stake: the announced Q4 2026 report dates for the 20 largest US companies (their own IR pages) · due 2026-12-14
-    make: icarus_gemini_earnings-q4_{YYYYMMDD-HHMM}.json · how many: 20 · done when: 20 rows, each from the page that publishes it.
-- ICA-GEM-20 · Icarus Stake: 2027 capital gains brackets, the NIIT threshold and the wash-sale rule (IRS) · due 2026-12-14
-    make: icarus_gemini_cap-gains-2027_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
+- ICA-GEM-21 · Icarus Stake: the I bond rate from 1 Nov 2026 and TreasuryDirect's purchase limits · due 2026-12-18
+    make: icarus_gemini_ibonds_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
+- ICA-GEM-22 · Icarus Stake: 2027 US market holidays and early closes (NYSE and Nasdaq) · due 2026-12-18
+    make: icarus_gemini_market-holidays-2027_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 ## Muse
 
-Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 
 - ICA-MUS-03 · Icarus Stake: Audit '2027 release dates from the BLS' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: icarus_muse_r7-bls-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- ICA-MUS-05 · Icarus Stake: the signature-experience brief Carbon will build from · due 2026-12-18
+- ICA-MUS-05 · Icarus Stake: the signature-experience brief Carbon will build from · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: icarus_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
-- ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18) · due 2026-12-18 · waits for its input file
+- ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: icarus_muse_expirations-2027-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
 
 ## ChatGPT
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - ICA-GPT-01 · Icarus Stake: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -54,14 +52,14 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Icarus Stake right now.
 
 ## Astra
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Icarus Stake right now.

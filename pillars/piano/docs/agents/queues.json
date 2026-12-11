@@ -743,7 +743,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "PIA-GEM-11",
      "title": "Bossa Piano Studio: the 24 tunes' composers and lyricists (born, died) and each tune's first recording",
@@ -811,10 +811,11 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 403): 24 rows; quote check: 2 found on the page, 22 pages closed to a reader, 0 not matched. 2 rows shown in the pillar (research-r11.js); 22 wait for a second reader."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "PIA-GEM-12",
      "title": "Bossa Piano Studio: 15 findings on how adults learn piano best (peer-reviewed studies)",
@@ -882,10 +883,11 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 405): 15 rows; quote check: 0 found on the page, 15 pages closed to a reader, 0 not matched. Nothing shown until a second reader opens the pages."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "PIA-GEM-13",
      "title": "Bossa Piano Studio: connecting a digital piano to an Android phone (USB-OTG and Bluetooth MIDI), from Android's and the makers' docs",
@@ -942,6 +944,153 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "10 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 404): 10 rows; quote check: 9 found on the page, 1 pages closed to a reader, 0 not matched. 9 rows shown in the pillar (research-r11.js); 1 wait for a second reader."
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "PIA-GEM-14",
+     "title": "Bossa Piano Studio: where to get public-domain sheet music legally (IMSLP, Library of Congress, Mutopia) and each one's licence terms",
+     "due": "2026-12-18",
+     "why": "The studio needs scores it may use.",
+     "unlocks": "Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.",
+     "inputs": [
+      "https://imslp.org/wiki/IMSLP:Copyright",
+      "https://www.loc.gov/collections/",
+      "https://www.mutopiaproject.org/legal.html"
+     ],
+     "steps": [
+      "For each library: what it holds, its licence words, and any per-country caveat."
+     ],
+     "deliver": {
+      "file": "piano_gemini_pd-scores_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows, each from the page that publishes it (fewer true rows beat filler).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "PIA-GEM-15",
+     "title": "Bossa Piano Studio: digital piano care from the makers (Yamaha, Roland, Kawai): cleaning, placement, humidity",
+     "due": "2026-12-18",
+     "why": "The piano sits in a dry mountain house.",
+     "unlocks": "Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.",
+     "inputs": [
+      "https://usa.yamaha.com/",
+      "https://www.roland.com/",
+      "https://kawaius.com/"
+     ],
+     "steps": [
+      "Each maker's own care page or manual words."
+     ],
+     "deliver": {
+      "file": "piano_gemini_piano-care_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows, each from the page that publishes it (fewer true rows beat filler).",
      "checks": [
       "Claude opens three rows' pages and finds each quote.",
       "Muse second-reads the file before anything is built on it."

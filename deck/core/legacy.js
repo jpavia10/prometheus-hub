@@ -46,6 +46,8 @@ export function syncBridges(store) {
             t.events.push({ id: "k_" + sid, kairosId: sid, src: "kairos", title: k.title, date: k.date, time: k.time || null, allDay: !k.time, kind: "event", notes: k.pillar || "", place: "" });
           }
         }
+        // The Kairos events the deck now holds: only these can later be deleted from Kairos by deleting them here.
+        write("prometheus.deck.kairosSeen", t.events.filter((e) => e && e.kairosId).map((e) => String(e.kairosId)));
       }, { silent: true });
     }
     const { rows: sales } = busMoneySales();
@@ -91,8 +93,13 @@ export function mirrorDeckToPillars(store) {
     }
     const t = store.get("time");
     if (t && Array.isArray(t.events)) {
+      // A Kairos event goes only when its own mirror was deleted here: a deck-only event no longer keeps every Kairos event alive
+      // (ChatGPT, HUB-GPT-03, 11 Dec 2026), and an event the deck never took in (added in Kairos since the last sync, or with no date
+      // or title) is never deleted. Devices synced before this change have no list yet and keep the old rule until their next sync.
       const existingK = read("prometheus.kairos.events", []);
-      const synced = existingK.filter((k) => t.events.some((e) => !e.kairosId || String(e.kairosId) === String(k.id)));
+      const inDeck = new Set(t.events.filter((e) => e && e.kairosId).map((e) => String(e.kairosId)));
+      const seen = read("prometheus.deck.kairosSeen", null), seenSet = Array.isArray(seen) ? new Set(seen.map(String)) : null;
+      const synced = existingK.filter((k) => inDeck.has(String(k && k.id)) || (seenSet && !seenSet.has(String(k && k.id))));
       if (synced.length !== existingK.length) write("prometheus.kairos.events", synced);
     }
   } finally { bridgeLock = false; }

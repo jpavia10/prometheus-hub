@@ -4,27 +4,28 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. ARG-GEM-15 · Argus Album: AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes)
+## 1. ARG-GEM-18 · Argus Album: RAW on a Samsung phone: Expert RAW and Pro mode, what each saves and the file sizes
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Argus decides the album's formats; support changes with every release.
+**Why:** Argus stores the photos; the capture side is missing.
 
-**What it unlocks:** Argus Album shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://chromestatus.com/
+- https://www.samsung.com/us/support/
+- https://www.samsung.com/
 
 **Do this:**
-1. From each browser's release notes or platform status page: AVIF and JPEG XL decode support, version and date.
+1. Samsung's own pages only.
 
-**Make:** `argus_gemini_avif-jxl_{YYYYMMDD-HHMM}.json`
+**Make:** `argus_gemini_raw_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
@@ -43,7 +44,7 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 
 **How many:** 12
 
-**Done when:** 12 rows, each from the page that publishes it.
+**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.
@@ -57,23 +58,24 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 2. ARG-GEM-16 · Argus Album: Google Photos: storage, quality settings and export limits (Google's help pages)
+## 2. ARG-GEM-19 · Argus Album: what location data a Samsung photo carries and how to remove it before sharing (Samsung and Google)
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Argus pulls from Google Photos; its quality and export limits shape the album.
+**Why:** Shared photos can leak the house's location.
 
-**What it unlocks:** Argus Album shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
+- https://www.samsung.com/us/support/
 - https://support.google.com/photos/
 
 **Do this:**
-1. From support.google.com/photos: storage saver vs original, what counts against storage, Takeout export limits, and download sizes.
+1. The setting names and steps from the makers' help pages.
 
-**Make:** `argus_gemini_gphotos_{YYYYMMDD-HHMM}.json`
+**Make:** `argus_gemini_location-strip_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
@@ -92,7 +94,7 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 
 **How many:** 12
 
-**Done when:** 12 rows, each from the page that publishes it.
+**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.
@@ -106,23 +108,24 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 3. ARG-GEM-17 · Argus Album: archiving photos: the Library of Congress's recommended formats and sustainability factors
+## 3. ARG-GEM-20 · Argus Album: scanning old prints and negatives: resolution and formats the Library of Congress and the National Archives recommend
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Titan's pro photos and Kin's scans must last decades.
+**Why:** Family prints are being digitized.
 
-**What it unlocks:** Argus Album shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://www.loc.gov/preservation/resources/rfs/
+- https://www.loc.gov/preservation/
+- https://www.archives.gov/preservation/
 
 **Do this:**
-1. From loc.gov's Recommended Formats Statement and the Sustainability of Digital Formats site: preferred and acceptable still-image formats and why.
+1. Recommended dpi, bit depth and file format, with the agency's words.
 
-**Make:** `argus_gemini_archival_{YYYYMMDD-HHMM}.json`
+**Make:** `argus_gemini_scan-prints_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
@@ -141,7 +144,7 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 
 **How many:** 12
 
-**Done when:** 12 rows, each from the page that publishes it.
+**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.

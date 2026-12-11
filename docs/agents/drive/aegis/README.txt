@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - AEG-GRK-03 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,35 +18,31 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-11 19:06 UTC · 5 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 
 - AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them · due 2026-12-13
     make: aegis_gemini_wildfire-discounts_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows from the Department of Insurance.
 - AEG-GEM-08 · Aegis: motorcycle insurance in California (the MT-07) · due 2026-12-13
     make: aegis_gemini_motorcycle_{YYYYMMDD-HHMM}.json · how many: 6 · done when: 6 rows from the DMV and CDI.
-- AEG-GEM-09 · Aegis: Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums · due 2026-12-14
-    make: aegis_gemini_covered-ca_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from the page that publishes it.
-- AEG-GEM-10 · Aegis: umbrella insurance in California: what it covers and the usual underlying limits (CDI, III) · due 2026-12-14
-    make: aegis_gemini_umbrella_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it.
-- AEG-GEM-11 · Aegis: life insurance in California: term vs whole, the free-look period and the CDI's consumer guide · due 2026-12-14
-    make: aegis_gemini_life_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it.
+- AEG-GEM-12 · Aegis: the California FAIR Plan in 2027: coverage limits and the insurance commissioner's Sustainable Insurance Strategy changes · due 2026-12-18
+    make: aegis_gemini_fair-plan_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 ## Muse
 
-Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 
 - AEG-MUS-02 · Aegis: Audit 'Earthquake insurance (CEA)' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: aegis_muse_r9-quake-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts · due 2026-12-12 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: aegis_muse_ca-homeowners-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 12 rows read against their pages.
-- AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09) · due 2026-12-18 · waits for its input file
+- AEG-MUS-03 · Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: aegis_muse_covered-ca-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
 
 ## ChatGPT
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - AEG-GPT-01 · Aegis · Insurance & Cover: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -56,14 +52,14 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Aegis · Insurance & Cover right now.
 
 ## Astra
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Aegis · Insurance & Cover right now.

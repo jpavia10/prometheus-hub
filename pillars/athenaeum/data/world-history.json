@@ -14580,6 +14580,934 @@
    ],
    "by": "Gemini (ATH-GEM-20, 7 Dec 2026)",
    "check": "sourced by Gemini with its links (ATH-GEM-20); quotes found on the pages by Claude's check (10 Dec); not second-read yet"
+  },
+  {
+   "id": "his-california-1841-bidwell-bartleson",
+   "date": "1841",
+   "precision": "year",
+   "title": "Bidwell-Bartleson Party Completes First Overland Emigrant Trek",
+   "text": "In 1841, the Bidwell-Bartleson party became the first organized group of American settlers to cross the Plains and the Sierra Nevada into Mexican California. John Bidwell subsequently went to work for Johann Sutter, helping open the interior to later emigrant wagon trains.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "migration"
+   ],
+   "place": {
+    "place": "Contra Costa, California",
+    "lat": 37.9021,
+    "lon": -121.7347
+   },
+   "sources": [
+    {
+     "cite": "Library of Congress, Early California History: Mexican California",
+     "url": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/mexican-california/"
+    }
+   ],
+   "quotes": [
+    "The first organized group of settlers from the United States who crossed the Plains to California was the party led by John Bidwell and John Bartleson in 1841."
+   ],
+   "by": "Gemini (ATH-GEM-21, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-21); agreed by Muse's second read (ATH-MUS-03, 11 Dec)"
+  },
+  {
+   "id": "his-los-angeles-1845-pio-pico",
+   "date": "1845",
+   "precision": "year",
+   "title": "Pío Pico Becomes Governor After Micheltorena's Withdrawal",
+   "text": "After a local revolt forced Mexico City-appointed governor Manuel Micheltorena to leave California in 1845, Californio ranchero Pío Pico assumed the governorship. His administration represented unofficial home rule on the eve of the Mexican-American War.",
+   "regions": [
+    "california",
+    "mesoamerica"
+   ],
+   "themes": [
+    "politics"
+   ],
+   "place": {
+    "place": "Los Angeles, California",
+    "lat": 34.0522,
+    "lon": -118.2437
+   },
+   "sources": [
+    {
+     "cite": "Library of Congress, Early California History: Mexican California",
+     "url": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/mexican-california/"
+    }
+   ],
+   "quotes": [
+    "His appearance triggered a local revolt, and he withdrew in 1845. Pío Pico, a local ranchero of part African heritage, became governor. Unofficially, California had achieved home rule."
+   ],
+   "by": "Gemini (ATH-GEM-21, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-21); agreed by Muse's second read (ATH-MUS-03, 11 Dec)"
+  },
+  {
+   "id": "his-los-angeles-1847-cahuenga-capitulation",
+   "date": "1847-01",
+   "precision": "month",
+   "title": "Cahuenga Capitulation Ends Fighting in California",
+   "text": "In January 1847, the Cahuenga Capitulation concluded active Mexican-American War combat in Alta California in favor of the United States. Soon after, the Mormon Battalion and a New York volunteer regiment arrived to garrison the newly held territory.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "war",
+    "politics"
+   ],
+   "place": {
+    "place": "Los Angeles, California",
+    "lat": 34.1394,
+    "lon": -118.3614
+   },
+   "sources": [
+    {
+     "cite": "Library of Congress, Early California History: The United States and California",
+     "url": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/united-states-and-california/"
+    }
+   ],
+   "quotes": [
+    "There were many hard-fought battles with Mexican troops and Californian ranchers on one side and American soldiers and settlers on the other before the Mexican War in California ended in the Americans' favor with the Cahuenga Capitulation in January 1847."
+   ],
+   "by": "Gemini (ATH-GEM-21, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-21); agreed by Muse's second read (ATH-MUS-03, 11 Dec)"
+  },
+  {
+   "id": "his-coloma-1848-gold-discovery",
+   "date": "1848-01-24",
+   "precision": "day",
+   "title": "James Marshall Discovers Gold at Coloma",
+   "text": "On January 24, 1848, carpenter James Marshall spotted shining flakes of gold in the sawmill tailrace he was building for Johann Sutter at Coloma on the South Fork of the American River. The strike set off the California Gold Rush and reshaped the Pacific West.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "economy",
+    "migration"
+   ],
+   "place": {
+    "place": "Coloma, California",
+    "lat": 38.8005,
+    "lon": -120.8902
+   },
+   "sources": [
+    {
+     "cite": "California State Parks, Marshall Gold Discovery State Historic Park",
+     "url": "https://www.parks.ca.gov/?page_id=484"
+    }
+   ],
+   "quotes": [
+    "Memorializes the site in Coloma where James Marshall first found gold in 1848 on the South Fork of the American River, setting off the Gold Rush."
+   ],
+   "by": "Gemini (ATH-GEM-21, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-21); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-san-diego-1848-california-border",
+   "date": "1848-02-02",
+   "precision": "day",
+   "title": "Treaty of Guadalupe Hidalgo Fixes the California-Mexico Border",
+   "text": "The Treaty of Guadalupe Hidalgo ended the Mexican-American War on February 2, 1848, transferring Alta California to the United States. The treaty drew the new international boundary south of San Diego, separating Alta California from Baja California.",
+   "regions": [
+    "california",
+    "mesoamerica",
+    "united-states"
+   ],
+   "themes": [
+    "law",
+    "politics",
+    "war"
+   ],
+   "place": {
+    "place": "Border Field, California",
+    "lat": 32.5343,
+    "lon": -117.1225
+   },
+   "sources": [
+    {
+     "cite": "California State Parks, Spanish and Mexican Heritage Sites",
+     "url": "https://www.parks.ca.gov/?page_id=22678"
+    }
+   ],
+   "quotes": [
+    "The border was defined by the Treaty of Guadalupe Hidalgo, which ended the Mexican War in 1848. Prior to the war, the border divided the Mexican provinces of Alta and Baja California."
+   ],
+   "by": "Gemini (ATH-GEM-21, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-21); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-san-francisco-1848-gold-stampede",
+   "date": "1848-05",
+   "precision": "month",
+   "title": "Gold Dust Sample Empties San Francisco for the Mines",
+   "text": "In May 1848, a display of gold dust from the American River sparked an immediate stampede out of San Francisco. Merchants, sailors, soldiers, and laborers abandoned the port almost overnight to head inland for the diggings.",
+   "regions": [
+    "california"
+   ],
+   "themes": [
+    "economy",
+    "migration"
+   ],
+   "place": {
+    "place": "San Francisco, California",
+    "lat": 37.7749,
+    "lon": -122.4194
+   },
+   "sources": [
+    {
+     "cite": "Library of Congress, Early California History: The Discovery of Gold",
+     "url": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/discovery-of-gold/"
+    }
+   ],
+   "quotes": [
+    "Still, large numbers of prospectors did not arrive until May, when word of the strike--and a sample of gold dust--were shown in San Francisco. Almost overnight, the port turned into a near ghost town as merchants, sailors, soldiers, and laborers rushed inland to the gold fields."
+   ],
+   "by": "Gemini (ATH-GEM-21, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-21); agreed by Muse's second read (ATH-MUS-03, 11 Dec)"
+  },
+  {
+   "id": "his-washington-1848-polk-gold-announcement",
+   "date": "1848-12-05",
+   "precision": "day",
+   "title": "President Polk Confirms the California Gold Strike to Congress",
+   "text": "Following Military Governor Richard Barnes Mason's inspection of the mines, President James K. Polk officially confirmed California's gold wealth in his December 5, 1848 message to Congress. That federal announcement triggered the global mass migration of the Forty-Niners.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "politics",
+    "economy",
+    "migration"
+   ],
+   "place": {
+    "place": "Washington, D.C.",
+    "lat": 38.8899,
+    "lon": -77.0091
+   },
+   "sources": [
+    {
+     "cite": "Library of Congress, Early California History: The Discovery of Gold",
+     "url": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/discovery-of-gold/"
+    }
+   ],
+   "quotes": [
+    "Governor Mason's report of that trip prompted President Polk to make an official announcement of the gold strike in his State of the Union message to Congress on December 5, 1848."
+   ],
+   "by": "Gemini (ATH-GEM-21, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-21); agreed by Muse's second read (ATH-MUS-03, 11 Dec)"
+  },
+  {
+   "id": "his-monterey-1849-california-constitution",
+   "date": "1849",
+   "precision": "year",
+   "title": "California's First Constitution Protects Married Women's Property",
+   "text": "Drafted in 1849 ahead of statehood, California's first constitution recognized women's economic role on the Pacific frontier. It broke with eastern common law by guaranteeing married women the right to control their own separate property.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "law",
+    "society"
+   ],
+   "place": {
+    "place": "Monterey, California",
+    "lat": 36.6002,
+    "lon": -121.8947
+   },
+   "sources": [
+    {
+     "cite": "Library of Congress, Early California History: Other Californians",
+     "url": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/other-californians/"
+    }
+   ],
+   "quotes": [
+    "California's first constitution of 1849 recognized this special appreciation of women by guaranteeing the right of married women to the control of their own property."
+   ],
+   "by": "Gemini (ATH-GEM-21, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-21); agreed by Muse's second read (ATH-MUS-03, 11 Dec)"
+  },
+  {
+   "id": "his-washington-1862-pacific-railway-act",
+   "date": "1862-07-01",
+   "precision": "day",
+   "title": "Pacific Railway Act Authorizes a Transcontinental Railroad",
+   "text": "On July 1, 1862, President Abraham Lincoln signed the Pacific Railway Act, providing federal land grants and loans to link California to the Missouri River. The legislation chartered the Central Pacific and Union Pacific companies to build the transcontinental rail and telegraph line.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "law",
+    "industry",
+    "technology"
+   ],
+   "place": {
+    "place": "Washington, D.C.",
+    "lat": 38.8899,
+    "lon": -77.0091
+   },
+   "sources": [
+    {
+     "cite": "National Archives, Milestone Documents: Pacific Railway Act (1862)",
+     "url": "https://www.archives.gov/milestone-documents/pacific-railway-act"
+    }
+   ],
+   "quotes": [
+    "This act, passed on July 1, 1862, provided Federal subsidies in land and loans for the construction of a transcontinental railroad across the United States."
+   ],
+   "by": "Gemini (ATH-GEM-21, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-21); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-yosemite-1864-yosemite-grant",
+   "date": "1864-06-30",
+   "precision": "day",
+   "title": "Yosemite Grant Sets Aside Yosemite Valley for Public Preservation",
+   "text": "Conceived by Captain Israel Ward Raymond and California Senator John Conness, the Yosemite Grant Act of June 30, 1864 transferred Yosemite Valley and the Mariposa Big Tree Grove to California for public preservation. The landmark legislation laid the foundation for both California's state park system and the national park idea.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "law",
+    "climate",
+    "society"
+   ],
+   "place": {
+    "place": "Yosemite Valley, California",
+    "lat": 37.7456,
+    "lon": -119.5936
+   },
+   "sources": [
+    {
+     "cite": "California State Parks, A State Park System is Born",
+     "url": "https://www.parks.ca.gov/?page_id=940"
+    }
+   ],
+   "quotes": [
+    "The first state park was conceived in California in 1862. Captain Israel Ward Raymond and California’s U. S. Senator John Conness wanted to have natural land areas at Yosemite set aside purely for the purpose of preservation and public enjoyment."
+   ],
+   "by": "Gemini (ATH-GEM-21, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-21); quote found on the page by Claude's check (11 Dec); agreed by Muse's second read (ATH-MUS-03, 11 Dec)"
+  },
+  {
+   "id": "his-fort-tejon-1864-garrison-closed",
+   "date": "1864",
+   "precision": "year",
+   "title": "U.S. Army Ends Ten-Year Garrison at Fort Tejon",
+   "text": "In 1864, the U.S. Army ended its decade-long occupation of Fort Tejon in Grapevine Canyon along the main corridor between the Central Valley and Southern California. Originally established in 1854 to police the Sebastian Indian Reservation and regional trails, the post stood abandoned after the Civil War troop drawdowns.",
+   "regions": [
+    "california",
+    "united-states"
+   ],
+   "themes": [
+    "war",
+    "politics"
+   ],
+   "place": {
+    "place": "Fort Tejon, California",
+    "lat": 34.8755,
+    "lon": -118.8943
+   },
+   "sources": [
+    {
+     "cite": "California State Parks, Fort Tejon State Historic Park",
+     "url": "https://www.parks.ca.gov/?page_id=585"
+    }
+   ],
+   "quotes": [
+    "This former U.S. Army frontier fort on the main route between the Central Valley and Southern California was garrisoned from 1854 to 1864."
+   ],
+   "by": "Gemini (ATH-GEM-21, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-21); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-mexico-city-1821-consumacion-independencia",
+   "date": "1821-09-27",
+   "precision": "day",
+   "title": "Army of the Three Guarantees Enters Mexico City",
+   "text": "On September 27, 1821, the Ejército Trigarante marched triumphantly into Mexico City, consummating Mexico's eleven-year war for independence. The Act of Independence of the Mexican Empire was signed the very next day.",
+   "regions": [
+    "mesoamerica"
+   ],
+   "themes": [
+    "politics",
+    "war"
+   ],
+   "place": {
+    "place": "Mexico City, Mexico",
+    "lat": 19.4326,
+    "lon": -99.1332
+   },
+   "sources": [
+    {
+     "cite": "Secretaría de la Defensa Nacional (gob.mx), Consumación de la Independencia",
+     "url": "https://www.gob.mx/defensa/documentos/27-de-septiembre-de-1821-consumacion-de-la-independencia"
+    }
+   ],
+   "quotes": [
+    "el Ejército Trigarante entró triunfante a la Ciudad de México el 27 de septiembre de 1821, dando así por consumada la lucha de independencia, firmando al día siguiente el Acta de Independencia."
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); agreed by Muse's second read (ATH-MUS-04, 11 Dec)"
+  },
+  {
+   "id": "his-mexico-city-1823-iturbide-abdicates",
+   "date": "1823-03-19",
+   "precision": "day",
+   "title": "Agustín de Iturbide Abdicates the Mexican Throne",
+   "text": "After Emperor Agustín de Iturbide suspended the Constituent Congress, Antonio López de Santa Anna launched the Plan de Casa Mata demanding a republic. Forced to step down on March 19, 1823, Iturbide gave way to a provisional triumvirate and a restored congress.",
+   "regions": [
+    "mesoamerica"
+   ],
+   "themes": [
+    "politics"
+   ],
+   "place": {
+    "place": "Mexico City, Mexico",
+    "lat": 19.4326,
+    "lon": -99.1332
+   },
+   "sources": [
+    {
+     "cite": "Secretaría de la Defensa Nacional (gob.mx), Constitución Federal de 1824",
+     "url": "https://www.gob.mx/defensa/documentos/4-de-octubre-de-1824-fue-promulgada-la-constitucion-federal-de-los-estados-unidos-mexicanos?state=published"
+    }
+   ],
+   "quotes": [
+    "El movimiento finalmente provocó que Iturbide abdicara al cargo, el 19 de marzo de 1823"
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-washington-1846-us-mexico-war",
+   "date": "1846-05-13",
+   "precision": "day",
+   "title": "United States Declares War on Mexico",
+   "text": "Following the U.S. annexation of Texas and border clashes between Mexican troops and Zachary Taylor's army along the Rio Grande, the United States declared war on Mexico on May 13, 1846. The two-year conflict reshaped the map of North America.",
+   "regions": [
+    "mesoamerica",
+    "united-states"
+   ],
+   "themes": [
+    "war",
+    "politics"
+   ],
+   "place": {
+    "place": "Washington, D.C.",
+    "lat": 38.8899,
+    "lon": -77.0091
+   },
+   "sources": [
+    {
+     "cite": "U.S. Department of State, Office of the Historian: The Annexation of Texas and the Mexican-American War",
+     "url": "https://history.state.gov/milestones/1830-1860/texas-annexation"
+    }
+   ],
+   "quotes": [
+    "On May 13, 1846, the United States declared war on Mexico."
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-guadalupe-hidalgo-1848-treaty",
+   "date": "1848-02-02",
+   "precision": "day",
+   "title": "Treaty of Guadalupe Hidalgo Ends the Mexican-American War",
+   "text": "Signed on February 2, 1848, at Guadalupe Hidalgo outside Mexico City, the treaty formally ended the war between Mexico and the United States. Under its terms, Mexico ceded 55 percent of its national territory, including Alta California and New Mexico.",
+   "regions": [
+    "mesoamerica",
+    "united-states"
+   ],
+   "themes": [
+    "war",
+    "law",
+    "politics"
+   ],
+   "place": {
+    "place": "Guadalupe Hidalgo, Mexico",
+    "lat": 19.4847,
+    "lon": -99.1178
+   },
+   "sources": [
+    {
+     "cite": "National Archives, Milestone Documents: Treaty of Guadalupe Hidalgo (1848)",
+     "url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo"
+    }
+   ],
+   "quotes": [
+    "This treaty, signed on February 2, 1848, ended the war between the United States and Mexico. By its terms, Mexico ceded 55 percent of its territory"
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); agreed by Muse's second read (ATH-MUS-04, 11 Dec)"
+  },
+  {
+   "id": "his-ayutla-1854-plan-de-ayutla",
+   "date": "1854-03-01",
+   "precision": "day",
+   "title": "Plan de Ayutla Launches the Liberal Reform Era",
+   "text": "Proclaimed on March 1, 1854, the Plan de Ayutla sparked a liberal uprising that ended Antonio López de Santa Anna's dictatorship in 1855. The movement cleared the way for a constituent congress and the sweeping secular reforms of La Reforma.",
+   "regions": [
+    "mesoamerica"
+   ],
+   "themes": [
+    "politics",
+    "war"
+   ],
+   "place": {
+    "place": "Ayutla de los Libres, Mexico",
+    "lat": 16.9636,
+    "lon": -99.0947
+   },
+   "sources": [
+    {
+     "cite": "Archivo General de la Nación (gob.mx), Las Leyes de Reforma",
+     "url": "https://www.gob.mx/agn/articulos/agn-recuerda-las-leyes-de-reforma-via-el-diario-oficial-y-la-voz-de-mexico?idiom=es"
+    }
+   ],
+   "quotes": [
+    "se inició con el Plan de Ayutla, proclamado el 1 marzo de 1854 y reformado en Acapulco el 11 de marzo de aquel año"
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-mesilla-1854-gadsden-purchase",
+   "date": "1854-04-25",
+   "precision": "day",
+   "title": "Gadsden Purchase Finalizes the Southern U.S.-Mexico Border",
+   "text": "Ratified in revised form on April 25, 1854, the Gadsden Purchase transferred 29,670 square miles of northern Mexican land to the United States for $10 million. Known in Mexico as the Venta de La Mesilla, the accord fixed the modern continental border.",
+   "regions": [
+    "mesoamerica",
+    "united-states"
+   ],
+   "themes": [
+    "politics",
+    "economy",
+    "law"
+   ],
+   "place": {
+    "place": "La Mesilla, Mexico",
+    "lat": 32.2737,
+    "lon": -106.7964
+   },
+   "sources": [
+    {
+     "cite": "U.S. Department of State, Office of the Historian: Gadsden Purchase, 1853-1854",
+     "url": "https://history.state.gov/milestones/1830-1860/gadsden-purchase"
+    }
+   ],
+   "quotes": [
+    "The Gadsden Purchase, or Treaty, was an agreement between the United States and Mexico, finalized in 1854, in which the United States agreed to pay Mexico $10 million for a 29,670 square mile portion of Mexico"
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-mexico-city-1857-liberal-constitution",
+   "date": "1857-02-05",
+   "precision": "day",
+   "title": "Constitution of 1857 Triggers the Reform War",
+   "text": "Sworn on February 5, 1857, Mexico's liberal Constitution guaranteed individual rights, abolished ecclesiastical privileges, and reaffirmed a federal republic. Conservative and clerical opposition under the Plan de Tacubaya ignited the three-year Reform War.",
+   "regions": [
+    "mesoamerica"
+   ],
+   "themes": [
+    "law",
+    "politics",
+    "religion"
+   ],
+   "place": {
+    "place": "Mexico City, Mexico",
+    "lat": 19.4326,
+    "lon": -99.1332
+   },
+   "sources": [
+    {
+     "cite": "Archivo General de la Nación (gob.mx), Las Leyes de Reforma",
+     "url": "https://www.gob.mx/agn/articulos/agn-recuerda-las-leyes-de-reforma-via-el-diario-oficial-y-la-voz-de-mexico?idiom=es"
+    }
+   ],
+   "quotes": [
+    "El 5 de febrero de 1857 fue jurada la Constitución. La nueva Carta Magna, con su disposición a abolir los fueros eclesiásticos, motivó el levantamiento de la Iglesia y los conservadores"
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); agreed by Muse's second read (ATH-MUS-04, 11 Dec)"
+  },
+  {
+   "id": "his-veracruz-1859-leyes-de-reforma",
+   "date": "1859-07-12",
+   "precision": "day",
+   "title": "Juárez Government Issues the Reform Laws",
+   "text": "Amid the Reform War in July 1859, Benito Juárez's liberal government issued the Reform Laws from Veracruz, nationalizing church property and establishing civil marriage and civil registration. Together with the 1860 freedom-of-worship decree, the laws separated church and state in Mexico.",
+   "regions": [
+    "mesoamerica"
+   ],
+   "themes": [
+    "law",
+    "religion",
+    "politics"
+   ],
+   "place": {
+    "place": "Veracruz, Mexico",
+    "lat": 19.1738,
+    "lon": -96.1342
+   },
+   "sources": [
+    {
+     "cite": "Archivo General de la Nación (gob.mx), Las Leyes de Reforma",
+     "url": "https://www.gob.mx/agn/articulos/agn-recuerda-las-leyes-de-reforma-via-el-diario-oficial-y-la-voz-de-mexico?idiom=es"
+    }
+   ],
+   "quotes": [
+    "Ley de nacionalización de los bienes eclesiásticos (12 de julio de 1859) Ley de matrimonio civil (23 de julio de 1859) Ley orgánica del registro civil (28 de julio de 1859) Ley sobre libertad de cultos (4 de diciembre de 1860)"
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); agreed by Muse's second read (ATH-MUS-04, 11 Dec)"
+  },
+  {
+   "id": "his-puebla-1862-battle-of-puebla",
+   "date": "1862-05-05",
+   "precision": "day",
+   "title": "Mexican Army Defeats French Invaders at the Battle of Puebla",
+   "text": "On May 5, 1862, General Ignacio Zaragoza's Army of the East repelled invading French troops sent by Napoleon III at Puebla. Though France later occupied Mexico City, the Cinco de Mayo victory became an enduring symbol of Mexican sovereignty.",
+   "regions": [
+    "mesoamerica",
+    "france"
+   ],
+   "themes": [
+    "war",
+    "politics"
+   ],
+   "place": {
+    "place": "Puebla, Mexico",
+    "lat": 19.0414,
+    "lon": -98.2063
+   },
+   "sources": [
+    {
+     "cite": "Secretaría de Educación Pública (gob.mx), Batalla de Puebla",
+     "url": "https://www.gob.mx/sep/articulos/batalla-de-puebla-episodio-glorioso-de-nuestra-historia"
+    }
+   ],
+   "quotes": [
+    "El 5 de mayo de 1862, el Ejército de Oriente, comandado por el joven General Ignacio Zaragoza, derrotó a las tropas invasoras de Napoleón III."
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-queretaro-1867-fall-second-empire",
+   "date": "1867-06",
+   "precision": "month",
+   "title": "Execution of Maximilian Ends the Second Mexican Empire",
+   "text": "After French troops withdrew from Mexico, republican forces captured Habsburg Emperor Maximilian and executed him at the Cerro de las Campanas in Querétaro in June 1867. His downfall restored the liberal republic under Benito Juárez.",
+   "regions": [
+    "mesoamerica",
+    "europe"
+   ],
+   "themes": [
+    "war",
+    "politics"
+   ],
+   "place": {
+    "place": "Querétaro, Mexico",
+    "lat": 20.5931,
+    "lon": -100.409
+   },
+   "sources": [
+    {
+     "cite": "Archivo General de la Nación (gob.mx), Las Leyes de Reforma",
+     "url": "https://www.gob.mx/agn/articulos/agn-recuerda-las-leyes-de-reforma-via-el-diario-oficial-y-la-voz-de-mexico?idiom=es"
+    }
+   ],
+   "quotes": [
+    "El reinado fue efímero, de mayo de 1864 hasta junio de 1867 (mes en que Maximiliano fue ejecutado en el Cerro de las Campanas por el ejército republicano)."
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); agreed by Muse's second read (ATH-MUS-04, 11 Dec)"
+  },
+  {
+   "id": "his-queretaro-1917-constitution",
+   "date": "1917-02-05",
+   "precision": "day",
+   "title": "Promulgation of the Mexican Constitution of 1917",
+   "text": "Promulgated in Querétaro on February 5, 1917, Mexico's revolutionary Constitution became the world's first modern charter to enshrine social rights to education, labor protections, and land reform. It also established presidential non-reelection and national ownership of lands and waters.",
+   "regions": [
+    "mesoamerica"
+   ],
+   "themes": [
+    "law",
+    "politics",
+    "labor"
+   ],
+   "place": {
+    "place": "Querétaro, Mexico",
+    "lat": 20.5937,
+    "lon": -100.3922
+   },
+   "sources": [
+    {
+     "cite": "Suprema Corte de Justicia de la Nación, Constitución Federal de 1917",
+     "url": "https://bicentenario.scjn.gob.mx/constituciones/constitucion-1917"
+    }
+   ],
+   "quotes": [
+    "La Constitución de 1917, promulgada el 5 de febrero, fue resultado de la Revolución Mexicana y es la Carta Magna vigente en México."
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); agreed by Muse's second read (ATH-MUS-04, 11 Dec)"
+  },
+  {
+   "id": "his-mexico-city-1938-oil-expropriation",
+   "date": "1938-03-18",
+   "precision": "day",
+   "title": "Lázaro Cárdenas Nationalizes Mexico's Oil Industry",
+   "text": "On March 18, 1938, President Lázaro Cárdenas issued the Oil Expropriation decree after 17 foreign oil companies refused to improve workers' wages and labor conditions. Nearly three months later, Mexico founded the state oil company Petróleos Mexicanos (Pemex).",
+   "regions": [
+    "mesoamerica"
+   ],
+   "themes": [
+    "economy",
+    "industry",
+    "labor"
+   ],
+   "place": {
+    "place": "Mexico City, Mexico",
+    "lat": 19.4326,
+    "lon": -99.1332
+   },
+   "sources": [
+    {
+     "cite": "Instituto Nacional para el Federalismo y el Desarrollo Municipal (gob.mx), Expropiación Petrolera",
+     "url": "https://www.gob.mx/inafed/es/articulos/81-aniversario-de-la-expropiacion-petrolera?idiom=es"
+    }
+   ],
+   "quotes": [
+    "El 18 de marzo de 1938 el Presidente de México, General Lázaro Cárdenas del Río, expidió el decreto de la Expropiación Petrolera"
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-mexico-city-1953-womens-suffrage",
+   "date": "1953-10-17",
+   "precision": "day",
+   "title": "Constitutional Reform Grants Mexican Women Federal Suffrage",
+   "text": "On October 17, 1953, President Adolfo Ruiz Cortines promulgated constitutional reforms recognizing women's right to vote in federal elections. Following decades of feminist organizing, Mexican women cast their first federal ballots on July 3, 1955.",
+   "regions": [
+    "mesoamerica"
+   ],
+   "themes": [
+    "law",
+    "politics",
+    "society"
+   ],
+   "place": {
+    "place": "Mexico City, Mexico",
+    "lat": 19.4326,
+    "lon": -99.1332
+   },
+   "sources": [
+    {
+     "cite": "Instituto Nacional para el Federalismo y el Desarrollo Municipal (gob.mx), Voto de las Mujeres",
+     "url": "https://www.gob.mx/inafed/articulos/conmemoramos-que-hace-62-anos-las-mujeres-mexicanas-emiten-su-voto-por-primera-vez-en-elecciones-federales"
+    }
+   ],
+   "quotes": [
+    "el 17 de octubre de 1953, Ruiz Cortines promulgó las reformas constitucionales que reconocieron el derecho al voto de las mujeres en elecciones federales."
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-chiapas-1994-zapatista-uprising",
+   "date": "1994-01-01",
+   "precision": "day",
+   "title": "Zapatista Army Launches Indigenous Uprising in Chiapas",
+   "text": "At dawn on January 1, 1994—the exact day the North American Free Trade Agreement took effect—the Zapatista Army of National Liberation (EZLN) rose in Chiapas to demand indigenous rights and social justice. The movement drew global attention via early internet networks and forced national debate over indigenous autonomy.",
+   "regions": [
+    "mesoamerica"
+   ],
+   "themes": [
+    "politics",
+    "society",
+    "economy"
+   ],
+   "place": {
+    "place": "San Cristóbal de las Casas, Mexico",
+    "lat": 16.737,
+    "lon": -92.6376
+   },
+   "sources": [
+    {
+     "cite": "Memórica México (gob.mx), EZLN: la historia continúa, 1994-2024",
+     "url": "https://memoricamexico.gob.mx/es/memorica/EZLN_1994_2024"
+    }
+   ],
+   "quotes": [
+    "La irrupción del ezln aquella madrugada del 1° de enero de 1994 en Chiapas cuestionó el proyecto neoliberal y el falso ingreso de México al llamado Primer Mundo"
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); agreed by Muse's second read (ATH-MUS-04, 11 Dec)"
+  },
+  {
+   "id": "his-mexico-city-2000-pri-defeat",
+   "date": "2000-07",
+   "precision": "month",
+   "title": "July 2000 Presidential Election Ends 71 Years of PRI Rule",
+   "text": "In Mexico's July 2000 presidential election, voters defeated the long-ruling Institutional Revolutionary Party (PRI), electing opposition candidate Vicente Fox of the National Action Party (PAN). The peaceful transfer of power ended seven decades of single-party dominance and opened a new democratic era.",
+   "regions": [
+    "mesoamerica"
+   ],
+   "themes": [
+    "politics"
+   ],
+   "place": {
+    "place": "Mexico City, Mexico",
+    "lat": 19.4326,
+    "lon": -99.1332
+   },
+   "sources": [
+    {
+     "cite": "Memórica México (gob.mx), EZLN: la historia continúa, 1994-2024",
+     "url": "https://memoricamexico.gob.mx/es/memorica/EZLN_1994_2024"
+    }
+   ],
+   "quotes": [
+    "Cuando en las elecciones de julio de 2000, el Partido Revolucionario Institucional (pri) es derrotado, la alternancia abrió una posibilidad de diálogo"
+   ],
+   "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-mexico-1917-zimmermann-telegram",
+   "date": "1917-01",
+   "precision": "month",
+   "title": "British Cryptographers Decipher the Zimmermann Telegram",
+   "text": "In January 1917, British codebreakers intercepted and decoded German Foreign Secretary Arthur Zimmermann's secret message proposing a Mexican-German alliance against the United States. Its revelation inflamed American public opinion and helped propel the United States into World War I.",
+   "regions": [
+    "united-states",
+    "germany",
+    "mesoamerica"
+   ],
+   "themes": [
+    "war",
+    "politics"
+   ],
+   "place": {
+    "place": "Mexico City, Mexico",
+    "lat": 19.4326,
+    "lon": -99.1332
+   },
+   "sources": [
+    {
+     "cite": "National Archives, Milestone Documents: Zimmermann Telegram (1917)",
+     "url": "https://www.archives.gov/milestone-documents/zimmermann-telegram"
+    }
+   ],
+   "quotes": [
+    "This telegram, written by German Foreign Secretary Arthur Zimmermann, is a coded message sent to Mexico, proposing a military alliance against the United States."
+   ],
+   "by": "Gemini (ATH-GEM-23, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-23); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-washington-1917-selective-service-act",
+   "date": "1917-05-18",
+   "precision": "day",
+   "title": "Selective Service Act Establishes the World War I Draft",
+   "text": "Enacted on May 18, 1917, the Selective Service Act created local civilian draft boards overseen by the Provost Marshal General to raise a national army. The system mobilized millions of men, including roughly 240,000 Army engineers who served in Europe.",
+   "regions": [
+    "united-states"
+   ],
+   "themes": [
+    "war",
+    "law"
+   ],
+   "place": {
+    "place": "Washington, D.C.",
+    "lat": 38.8899,
+    "lon": -77.0091
+   },
+   "sources": [
+    {
+     "cite": "National Archives, Guide to Federal Records, RG 163",
+     "url": "https://archives.gov/research/guide-fed-records/groups/163.html"
+    }
+   ],
+   "quotes": [
+    "Established: By the Selective Service Act (40 Stat. 76), May 18, 1917."
+   ],
+   "by": "Gemini (ATH-GEM-23, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-23); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-washington-1918-fourteen-points",
+   "date": "1918-01-08",
+   "precision": "day",
+   "title": "President Wilson Outlines the Fourteen Points to Congress",
+   "text": "On January 8, 1918, President Woodrow Wilson addressed Congress to present his Fourteen Points program for a postwar settlement. Although Allied leaders later sidelined most points at Versailles, his call for a League of Nations entered the peace treaty.",
+   "regions": [
+    "united-states",
+    "europe"
+   ],
+   "themes": [
+    "politics",
+    "war"
+   ],
+   "place": {
+    "place": "Washington, D.C.",
+    "lat": 38.8899,
+    "lon": -77.0091
+   },
+   "sources": [
+    {
+     "cite": "National Archives, Milestone Documents: President Woodrow Wilson's 14 Points (1918)",
+     "url": "https://www.archives.gov/milestone-documents/president-woodrow-wilsons-14-points"
+    }
+   ],
+   "quotes": [
+    "In this January 8, 1918, address to Congress, President Woodrow Wilson proposed a 14-point program for world peace."
+   ],
+   "by": "Gemini (ATH-GEM-23, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-23); quote found on the page by Claude's check (11 Dec); not second-read yet"
+  },
+  {
+   "id": "his-meuse-argonne-1918-offensive-begins",
+   "date": "1918-09-26",
+   "precision": "day",
+   "title": "AEF Launches the 47-Day Meuse-Argonne Offensive",
+   "text": "On September 26, 1918, over one million American soldiers began the Meuse-Argonne Offensive, the largest and deadliest campaign in U.S. military history. Supported by the 23rd Engineers building shell-torn roads and a First Army map plant at Neufchâteau, the drive broke German defenses before the Armistice.",
+   "regions": [
+    "france",
+    "united-states",
+    "germany"
+   ],
+   "themes": [
+    "war"
+   ],
+   "place": {
+    "place": "Argonne Forest, France",
+    "lat": 49.25,
+    "lon": 4.95
+   },
+   "sources": [
+    {
+     "cite": "National Archives, The Meuse-Argonne Offensive",
+     "url": "https://www.archives.gov/research/military/ww1/meuse-argonne"
+    }
+   ],
+   "quotes": [
+    "The Meuse-Argonne Offensive was the largest operation of the American Expeditionary Forces (AEF) in World War I, with over a million American soldiers participating."
+   ],
+   "by": "Gemini (ATH-GEM-23, 11 Dec 2026)",
+   "check": "sourced by Gemini with its links (ATH-GEM-23); quote found on the page by Claude's check (11 Dec); not second-read yet"
   }
  ]
 }

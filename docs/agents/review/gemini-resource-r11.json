@@ -1,0 +1,119 @@
+{
+ "about": "Gemini rows from the 11 Dec run that did not hold: re-source each from a page that says it (or trim the claim to what the page says), in the same file shape, one fix file per original file.",
+ "rows": [
+  {
+   "file": "aegis_gemini_covered-ca_20261211-1830.json",
+   "task": "AEG-GEM-09",
+   "row": 7,
+   "why": "the quote is not on the cited page as served on 11 Dec (Claude's check)"
+  },
+  {
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "task": "ATH-GEM-21",
+   "row": 4,
+   "why": "Muse: the 48,000-acre grant is not on the cited page"
+  },
+  {
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "task": "ATH-GEM-21",
+   "row": 19,
+   "why": "Muse: 56,000 San Franciscans is not on the cited page"
+  },
+  {
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "task": "ATH-GEM-21",
+   "row": 24,
+   "why": "Muse: the quote's tail is edited; the page reads 'one continuous railroad to connecting the east to the west'"
+  },
+  {
+   "file": "athenaeum_gemini_history-mexico_20261211-1815.json",
+   "task": "ATH-GEM-22",
+   "row": 4,
+   "why": "Muse: the cited SCJN timeline is blocked (403); re-cite to INAH https://lugares.inah.gob.mx/es/node/4840"
+  },
+  {
+   "file": "athenaeum_gemini_history-mexico_20261211-1815.json",
+   "task": "ATH-GEM-22",
+   "row": 7,
+   "why": "Muse: the Supreme Court claim is not on the cited page"
+  },
+  {
+   "file": "athenaeum_gemini_history-mexico_20261211-1815.json",
+   "task": "ATH-GEM-22",
+   "row": 22,
+   "why": "Claude: the cited Britannica page is an AI-generated answer page, not an article; cite a primary or official page"
+  },
+  {
+   "file": "bastion_gemini_pets_20261211-1800.json",
+   "task": "BAS-GEM-19",
+   "row": 12,
+   "why": "the quote is not on the cited page as served on 11 Dec (Claude's check)"
+  },
+  {
+   "file": "foundry_gemini_parts-stock_20261211-1815.json",
+   "task": "FDY-GEM-09",
+   "row": 17,
+   "why": "the quote is not on the cited page as served on 11 Dec (Claude's check)"
+  },
+  {
+   "file": "games_gemini_q1-2027_20261211-1815.json",
+   "task": "GAM-GEM-10",
+   "row": 11,
+   "why": "the quote is not on the cited page as served on 11 Dec (Claude's check)"
+  },
+  {
+   "file": "games_gemini_q1-2027_20261211-1815.json",
+   "task": "GAM-GEM-10",
+   "row": 17,
+   "why": "the quote is not on the cited page as served on 11 Dec (Claude's check)"
+  },
+  {
+   "file": "games_gemini_q1-2027_20261211-1815.json",
+   "task": "GAM-GEM-10",
+   "row": 19,
+   "why": "the quote is not on the cited page as served on 11 Dec (Claude's check)"
+  },
+  {
+   "file": "games_gemini_q1-2027_20261211-1815.json",
+   "task": "GAM-GEM-10",
+   "row": 20,
+   "why": "the quote is not on the cited page as served on 11 Dec (Claude's check)"
+  },
+  {
+   "file": "observatory_gemini_events-2027_20261211-1815.json",
+   "task": "OBS-GEM-10",
+   "row": 15,
+   "why": "the quote is not on the cited page as served on 11 Dec (Claude's check)"
+  },
+  {
+   "file": "observatory_gemini_glossary_20261211-1815.json",
+   "task": "OBS-GEM-11",
+   "row": 21,
+   "why": "the quote is not on the cited page as served on 11 Dec (Claude's check)"
+  },
+  {
+   "file": "observatory_gemini_glossary_20261211-1815.json",
+   "task": "OBS-GEM-11",
+   "row": 22,
+   "why": "the quote is not on the cited page as served on 11 Dec (Claude's check)"
+  },
+  {
+   "file": "observatory_gemini_glossary_20261211-1815.json",
+   "task": "OBS-GEM-11",
+   "row": 23,
+   "why": "the quote is not on the cited page as served on 11 Dec (Claude's check)"
+  },
+  {
+   "file": "polis_gemini_nov-results_20261211-1830.json",
+   "task": "POL-GEM-14",
+   "row": 1,
+   "why": "the quote is not on the cited page as served on 11 Dec (Claude's check)"
+  },
+  {
+   "file": "quartermaster_gemini_run-cost_20261211-1830.json",
+   "task": "QMR-GEM-02",
+   "row": 6,
+   "why": "the quote is not on the cited page as served on 11 Dec (Claude's check)"
+  }
+ ]
+}

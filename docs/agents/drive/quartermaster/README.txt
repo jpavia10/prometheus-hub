@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - QMR-GRK-03 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,31 +18,31 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 
-- QMR-GEM-01 · Quartermaster: how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance · due 2026-12-14
-    make: quartermaster_gemini_staples_{YYYYMMDD-HHMM}.json · how many: 30 · done when: 30 rows, each from the page that publishes it.
-- QMR-GEM-02 · Quartermaster: the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs · due 2026-12-14
-    make: quartermaster_gemini_run-cost_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
-- QMR-GEM-03 · Quartermaster: free USPS shipping supplies and the Priority Mail box sizes and weights · due 2026-12-14
-    make: quartermaster_gemini_ship-supplies_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from the page that publishes it.
+- QMR-GEM-04 · Quartermaster: valley-run store hours and 2027 holiday closures (Costco, Walmart, Home Depot, Lowe's in Bakersfield and Santa Clarita) · due 2026-12-18
+    make: quartermaster_gemini_store-hours_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
+- QMR-GEM-05 · Quartermaster: rotating a long-term food supply: USDA and FEMA guidance on first-in-first-out, containers and storage temperature · due 2026-12-18
+    make: quartermaster_gemini_rotation_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
+- QMR-GEM-06 · Quartermaster: Costco and Sam's Club membership tiers and fees (2026-2027) · due 2026-12-18
+    make: quartermaster_gemini_membership_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it (fewer true rows beat filler).
 
 ## Muse
 
-Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 
-- QMR-MUS-03 · Quartermaster · Supply & Valley Runs: the signature-experience brief Carbon will build from · due 2026-12-18
+- QMR-MUS-03 · Quartermaster · Supply & Valley Runs: the signature-experience brief Carbon will build from · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: quartermaster_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
-- QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01) · due 2026-12-18 · waits for its input file
+- QMR-MUS-01 · Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: quartermaster_muse_staples-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
-- QMR-MUS-02 · Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02) · due 2026-12-18 · waits for its input file
+- QMR-MUS-02 · Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: quartermaster_muse_run-cost-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
 
 ## ChatGPT
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - QMR-GPT-01 · Quartermaster · Supply & Valley Runs: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Quartermaster · Supply & Valley Runs right now.
 
 ## Astra
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Quartermaster · Supply & Valley Runs right now.

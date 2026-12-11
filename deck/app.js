@@ -18,7 +18,7 @@ import { soundOn, setSound, tick, blip } from "./core/fx.js";
 import { CONTEXT_MODES, getSavedContextMode, setSavedContextMode, resolveContextMode } from "./core/intel.js";
 const MIDAS = "../midas-ledger/";   /* Midas Ledger: the money pillar, same origin (jpavia10.github.io), its book encrypted */
 
-export const BUILD = "d183";
+export const BUILD = "d184";
 const params = new URLSearchParams(location.search);
 if (params.get("now")) clock.set(params.get("now"));
 for (const sl of SLICES) store.define(sl.id, sl.model.slice);
@@ -373,6 +373,7 @@ export async function loadSeedFile() {
   const yes = await ask("Load this file?", `${f.name} holds ${what}: ${known.join(", ") || "nothing this deck knows"}. It replaces those parts on this device; everything else stays.${unknown.length ? ` Parts this deck does not have yet are kept in the file: ${unknown.join(", ")}.` : ""}`, "Load it");
   if (!yes) return false;
   try { const done = store.importFile(obj);
+    if (!done.length) { toast(store.lastError || "Nothing in that file could be loaded on this device.", { tone: "warn" }); return false; }
     if (info.kind !== "capability") store.update("profile", (p) => { p.demo = false; p.seed = { label: info.label || f.name, loaded: new Date().toISOString(), kind: info.kind }; });
     toast(`Loaded ${done.length} ${done.length === 1 ? "part" : "parts"} from ${f.name}.`, { undo: () => { store.undoImport(); toast("Put back the way it was."); } });
     reloadWeather(true); go("#/"); return true;

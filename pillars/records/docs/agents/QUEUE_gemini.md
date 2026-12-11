@@ -4,27 +4,28 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. REC-GEM-16 · Records: renewing a US passport in 2027: by mail (DS-82), online, fees and processing times (travel.state.gov)
+## 1. REC-GEM-19 · Records: ordering California birth, marriage and death certificates: CDPH and the Kern County Recorder (fees, forms, sworn statement)
 
-**Due:** 2026-12-17 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Records keeps the household's documents and their renewals; a passport is the one with the longest lead time.
+**Why:** Records has the passport and REAL ID; vital records are missing.
 
-**What it unlocks:** Records shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://travel.state.gov/content/travel/en/passports.html
+- https://www.cdph.ca.gov/Programs/CHSI/Pages/Vital-Records.aspx
+- https://www.kerncounty.com/government/departments/assessor-recorder
 
 **Do this:**
-1. From travel.state.gov only: who may renew by mail and who may renew online, the DS-82 rules (photo, the old passport, payment), the fees (book and card, routine and expedited, 1-2 day delivery), the processing times published today, and what to do when a passport is lost.
+1. Fees, who may order a certified copy, the sworn statement, turnaround; CDPH and Kern pages only.
 
-**Make:** `records_gemini_passport_{YYYYMMDD-HHMM}.json`
+**Make:** `records_gemini_vital-records_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
@@ -43,7 +44,7 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 
 **How many:** 12
 
-**Done when:** 12 rows, each from the page that publishes it.
+**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.
@@ -57,24 +58,23 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 2. REC-GEM-17 · Records: smog check and registration for the 2025 Sorento Hybrid and the 2021 MT-07 (DMV and BAR)
+## 2. REC-GEM-20 · Records: transferring a vehicle title in California (REG 227, REG 262, fees, the 10-day notice)
 
-**Due:** 2026-12-17 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Records and Garage need to know when each vehicle needs a smog check (new-car exemption years, hybrids, motorcycles) and what registration renewal asks.
+**Why:** The garage has two vehicles; the paperwork for selling or gifting one is missing.
 
-**What it unlocks:** Records shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://www.dmv.ca.gov/
-- https://www.bar.ca.gov/
+- https://www.dmv.ca.gov/portal/vehicle-registration/titles/title-transfers-and-changes/
 
 **Do this:**
-1. From dmv.ca.gov and bar.ca.gov: the smog check rule for a new vehicle (how many model years exempt and the smog abatement fee), whether a hybrid is checked, whether a motorcycle is checked, the registration renewal notice and what it asks for, the late fees, and renewing online or by kiosk.
+1. Forms, fees, deadlines and the Notice of Transfer, from the DMV's own pages.
 
-**Make:** `records_gemini_smog-registration_{YYYYMMDD-HHMM}.json`
+**Make:** `records_gemini_title-transfer_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
@@ -93,7 +93,7 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 
 **How many:** 12
 
-**Done when:** 12 rows, each from the page that publishes it.
+**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.
@@ -107,24 +107,24 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 3. REC-GEM-18 · Records: Kern County property tax for a homeowner: the homeowners' exemption (BOE-266), supplemental bills, installments and the Prop 19 transfer rules
+## 3. REC-GEM-21 · Records: how long to keep tax and house records (IRS and California FTB)
 
-**Due:** 2026-12-17 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Records holds the house's papers; the county's own rules say which tax forms and dates matter.
+**Why:** Records holds documents without a keep-until date.
 
-**What it unlocks:** Records shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://www.kerncounty.com/government/assessor-recorder
-- https://www.boe.ca.gov/
+- https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records
+- https://www.ftb.ca.gov/
 
 **Do this:**
-1. From the Kern County Assessor and Treasurer-Tax Collector and the Board of Equalization: the homeowners' exemption (form BOE-266, its amount and the deadline), what a supplemental bill is and when it comes, the two installments and delinquency dates, and Prop 19's base-year transfer rule for a primary residence. Where kerncounty.com refuses you, use the BOE's page or the county's PDF and say so.
+1. The IRS periods by situation and California's (FTB) where it differs.
 
-**Make:** `records_gemini_property-tax_{YYYYMMDD-HHMM}.json`
+**Make:** `records_gemini_keep-records_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
@@ -143,7 +143,7 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 
 **How many:** 12
 
-**Done when:** 12 rows, each from the page that publishes it.
+**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.

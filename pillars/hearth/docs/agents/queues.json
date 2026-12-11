@@ -2899,7 +2899,7 @@
      "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "HEA-GEM-47",
      "title": "Hephaestus Hearth: how often each part of the house needs care: furnace filter, water heater flush and anode, gutters, roof, chimney (NFPA 211), alarms, dryer vent",
@@ -2957,6 +2957,80 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "20 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 380): 20 rows; quote check: 13 found on the page, 7 pages closed to a reader, 0 not matched. 13 rows shown in the pillar (research-r11.js); 7 wait for a second reader."
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "HEA-GEM-48",
+     "title": "Hephaestus Hearth: safe heating in a mountain house: CO alarm rules, chimney sweep intervals, propane tank clearances",
+     "due": "2026-12-18",
+     "why": "The house heats with propane and wood; the safety rules are not in Hearth.",
+     "unlocks": "Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.",
+     "inputs": [
+      "https://osfm.fire.ca.gov/",
+      "https://www.nfpa.org/",
+      "https://www.cpsc.gov/"
+     ],
+     "steps": [
+      "California's CO-alarm law (SB 183), NFPA 211 chimney inspection, propane tank clearances from the state fire marshal or NFPA 58 summaries on official pages."
+     ],
+     "deliver": {
+      "file": "hearth_gemini_heat-safety_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "15 rows, each from the page that publishes it (fewer true rows beat filler).",
      "checks": [
       "Claude opens three rows' pages and finds each quote.",
       "Muse second-reads the file before anything is built on it."

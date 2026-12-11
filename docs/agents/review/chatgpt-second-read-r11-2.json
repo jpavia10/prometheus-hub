@@ -1,0 +1,2153 @@
+{
+ "about": "ChatGPT second read, round 11 part 2 (Prometheus Hub, 11 Dec 2026). Rows from Gemini's 11 Dec files whose pages Claude's script reader could not open (bot walls, pages built by script, blocked sites). For each row: open 'page' in a real browser, check what 'about' says against the page, and Ctrl+F 'quote_to_find'. Write what YOU read.",
+ "rows": [
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 16,
+   "page": "https://www.fedex.com/en-us/report-fraud.html",
+   "about": {
+    "item": "FedEx published SMS/email phishing alert: .shop domain links",
+    "value": "Emails or SMS messages urging recipients to visit a URL ending in the .shop domain; forward suspicious messages to abuse@fedex.com"
+   },
+   "quote_to_find": "Please keep an eye out for any emails or SMS messages urging you to visit a URL with the .shop domain. This is an attempt by fraudsters to gather your personal, account, and financial information.",
+   "k": 180
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 17,
+   "page": "https://www.fedex.com/en-us/report-fraud.html",
+   "about": {
+    "item": "FedEx published delivery-failure scam example: 'Fed Ex Delivery Notification' wrong address",
+    "value": "\"Unfortunately we were not able to deliver postal package you sent on December the 14 in time because the recipient's address is not correct. Please print out the invoice copy attached and collect the package at our office.\""
+   },
+   "quote_to_find": "Unfortunately we were not able to deliver postal package you sent on December the 14 in time because the recipient's address is not correct. Please print out the invoice copy attached and collect the package at our office.",
+   "k": 181
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 18,
+   "page": "https://www.fedex.com/en-us/report-fraud.html",
+   "about": {
+    "item": "FedEx published parcel-contact scam example: 'We need to talk to you'",
+    "value": "\"We need to talk to you about your parcel write us at fedex.expressbn@yahoo.com.hk or call +2347038680000\""
+   },
+   "quote_to_find": "We need to talk to you about your parcel write us at fedex.expressbn@yahoo.com.hk or call +2347038680000",
+   "k": 182
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 25,
+   "page": "https://consumer.ftc.gov/consumer-alerts/2022/08/dont-click-random-text-its-scam",
+   "about": {
+    "item": "FTC: how real USPS contacts customers about deliveries",
+    "value": "The real USPS will not contact you out of the blue unless you submitted a request with a tracking number, and will never demand payment to redeliver a package"
+   },
+   "quote_to_find": "The real USPS won’t contact you out of the blue about a delivery (unless you submitted a request first and give a tracking number) — and they’ll never demand payment to redeliver a package.",
+   "k": 183
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 26,
+   "page": "https://consumer.ftc.gov/consumer-alerts/2025/04/think-text-message-usps-it-could-be-scam",
+   "about": {
+    "item": "FTC published USPS scam text examples: unpaid postage, missed delivery, or shipping preferences",
+    "value": "Fake USPS texts claiming order confirmation, out-for-delivery status, unpaid postage, missed delivery, or needing to update shipping preferences via a link"
+   },
+   "quote_to_find": "Maybe it confirmed your order, said a package is out for delivery, or said there’s a problem like unpaid postage, a missed delivery, or you need to update your shipping preferences.",
+   "k": 184
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 27,
+   "page": "https://consumer.ftc.gov/consumer-alerts/2023/12/fake-shipping-notification-emails-text-messages-what-you-need-know-holiday-season",
+   "about": {
+    "item": "FTC published holiday shipping scam text examples: missed delivery attempt or return-to-sender urgency",
+    "value": "Bogus texts claiming a missed delivery attempt or threatening to return a package to sender if you do not click immediately"
+   },
+   "quote_to_find": "The message might say that you missed a delivery attempt and ask you to click on a link to re-schedule the delivery. Or it could say that your item is ready to ship but you need to update your shipping preferences.",
+   "k": 185
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 28,
+   "page": "https://consumer.ftc.gov/consumer-alerts/2020/02/text-message-about-your-fedex-package-really-scam",
+   "about": {
+    "item": "FTC published FedEx scam text example: fake tracking code linking to fake Amazon survey",
+    "value": "Text claiming to be from FedEx with a fake shipment tracking code and delivery-preferences link that leads to a fake Amazon survey charging a card for shipping"
+   },
+   "quote_to_find": "Scammers send a text message with a fake shipment tracking code and a link to update your delivery preferences. In this case, the message says it’s from FedEx.",
+   "k": 186
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 29,
+   "page": "https://consumer.ftc.gov/consumer-alerts/2022/08/dont-click-random-text-its-scam",
+   "about": {
+    "item": "FTC published USPS debit-card scam text example: confirm debit card for undelivered package",
+    "value": "Fake USPS text asking you to confirm your debit card details to receive an undelivered package"
+   },
+   "quote_to_find": "You may get a text from scammers pretending to be USPS and asking you to confirm your debit card details so you can get an undelivered package.",
+   "k": 187
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 30,
+   "page": "https://consumer.ftc.gov/consumer-alerts/2025/04/think-text-message-usps-it-could-be-scam",
+   "about": {
+    "item": "FTC: how to verify delivery texts independently and report smishing scams",
+    "value": "Check shipping status directly on the retailer's site/account, report junk in your messaging app or forward to 7726, and report scams at ReportFraud.ftc.gov"
+   },
+   "quote_to_find": "If you think a text is about a real delivery, don’t give information or click on any links in the message. Instead, go to the online retail site or account you ordered your item from to look up the shipping and tracking information for your package.",
+   "k": 188
+  },
+  {
+   "task": "HER-GEM-18",
+   "file": "hermes_gemini_late-fees_20261211-1800.json",
+   "row": 9,
+   "page": "https://liob.cpuc.ca.gov/wp-content/uploads/sites/14/2021/04/SoCalGas_AL57941.pdf",
+   "about": {
+    "item": "SoCalGas: residential late payment charge policy",
+    "value": "SoCalGas does not apply late payment charges to residential customers"
+   },
+   "quote_to_find": "SoCalGas does not apply late payment charges for residential customers.",
+   "k": 189
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 1,
+   "page": "https://investor.apple.com/investor-relations/default.aspx",
+   "about": {
+    "event": "Apple Inc. (AAPL) Q1 FY2027 / calendar Q4 2026 earnings release",
+    "date": "not announced as of 2026-12-11"
+   },
+   "quote_to_find": "Apple announced results and business updates for the quarter ended September 26, 2026.",
+   "k": 190
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 3,
+   "page": "https://investor.nvidia.com/events-and-presentations/events-and-presentations/default.aspx",
+   "about": {
+    "event": "NVIDIA Corporation (NVDA) Q4 FY2027 earnings release",
+    "date": "not announced as of 2026-12-11"
+   },
+   "quote_to_find": "NVIDIA 3rd Quarter FY27 Financial Results",
+   "k": 191
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 4,
+   "page": "https://ir.aboutamazon.com/events/default.aspx",
+   "about": {
+    "event": "Amazon.com, Inc. (AMZN) Q4 2026 earnings release",
+    "date": "not announced as of 2026-12-11"
+   },
+   "quote_to_find": "Q3 2026 Amazon.com, Inc. Earnings Conference Call",
+   "k": 192
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 5,
+   "page": "https://investor.atmeta.com/investor-events/",
+   "about": {
+    "event": "Meta Platforms, Inc. (META) Q4 2026 earnings release",
+    "date": "not announced as of 2026-12-11"
+   },
+   "quote_to_find": "Stay tuned for upcoming events.",
+   "k": 193
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 6,
+   "page": "https://abc.xyz/investor/",
+   "about": {
+    "event": "Alphabet Inc. (GOOGL) Q4 2026 earnings release",
+    "date": "not announced as of 2026-12-11"
+   },
+   "quote_to_find": "Alphabet Announces Third Quarter 2026 Results",
+   "k": 194
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 7,
+   "page": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+   "about": {
+    "event": "Broadcom Inc. (AVGO) Q4 FY2026 earnings release and conference call (2:00 p.m. PT)",
+    "date": "2026-12-09"
+   },
+   "quote_to_find": "Broadcom Inc. will host a conference call to review its financial results for the fourth quarter and fiscal year 2026 and to discuss the business outlook today at 2:00 p.m. Pacific Time",
+   "k": 195
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 8,
+   "page": "https://ir.tesla.com/",
+   "about": {
+    "event": "Tesla, Inc. (TSLA) Q4 2026 earnings release",
+    "date": "not announced as of 2026-12-11"
+   },
+   "quote_to_find": "Oct 21, 2026",
+   "k": 196
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 9,
+   "page": "https://investor.lilly.com/webcasts-and-presentations",
+   "about": {
+    "event": "Eli Lilly and Company (LLY) Q4 2026 earnings release",
+    "date": "not announced as of 2026-12-11"
+   },
+   "quote_to_find": "More events are coming soon.",
+   "k": 197
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 10,
+   "page": "https://www.berkshirehathaway.com/news/2026news.html",
+   "about": {
+    "event": "Berkshire Hathaway Inc. (BRK.B) Q4 2026 earnings release",
+    "date": "not announced as of 2026-12-11"
+   },
+   "quote_to_find": "Third Quarter Earnings 2026",
+   "k": 198
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 12,
+   "page": "https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx",
+   "about": {
+    "event": "Micron Technology, Inc. (MU) Q1 FY2027 / calendar Q4 2026 earnings conference call (2:30 p.m. MT)",
+    "date": "2026-12-17"
+   },
+   "quote_to_find": "Micron Technology, Inc. (Nasdaq: MU) announced today that it will hold its fiscal first quarter earnings conference call on Thursday, Dec. 17, 2026, at 2:30 p.m. Mountain time.",
+   "k": 199
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 14,
+   "page": "https://investor.visa.com/events-calendar/",
+   "about": {
+    "event": "Visa Inc. (V) Q4 FY2026 earnings conference call (5:00 p.m. EST; Q1 FY2027 not yet announced)",
+    "date": "2026-10-27"
+   },
+   "quote_to_find": "Q4 and Full-Year 2026 Visa Earnings Conference Call",
+   "k": 200
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 16,
+   "page": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-to-Host-Investor-Conference-Call-on-Third-Quarter-Results/default.aspx",
+   "about": {
+    "event": "Johnson & Johnson (JNJ) Q4 2026 earnings release and conference call",
+    "date": "2027-01-26"
+   },
+   "quote_to_find": "Please note the fourth-quarter date of Tuesday, January 26th, 2027.",
+   "k": 201
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 18,
+   "page": "https://investor.mastercard.com/events-and-presentations/default.aspx",
+   "about": {
+    "event": "Mastercard Incorporated (MA) Q4 2026 earnings release",
+    "date": "not announced as of 2026-12-11"
+   },
+   "quote_to_find": "Q3 2026 Mastercard Inc. Earnings Conference Call",
+   "k": 202
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 19,
+   "page": "https://investors.abbvie.com/upcoming-events",
+   "about": {
+    "event": "AbbVie Inc. (ABBV) Q4 2026 earnings release",
+    "date": "not announced as of 2026-12-11"
+   },
+   "quote_to_find": "There are currently no events to display.",
+   "k": 203
+  },
+  {
+   "task": "ICA-GEM-19",
+   "file": "icarus_gemini_earnings-q4_20261211-1800.json",
+   "row": 20,
+   "page": "https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Reports-First-Quarter-Fiscal-Year-2027-Operating-Results/default.aspx",
+   "about": {
+    "event": "Costco Wholesale Corporation (COST) Q1 FY2027 / calendar Q4 2026 operating results and conference call (2:00 p.m. PT)",
+    "date": "2026-12-10"
+   },
+   "quote_to_find": "A conference call to discuss these results is scheduled for 2:00 p.m. (PT) today, December 10, 2026, and is available via a webcast on investor.costco.com",
+   "k": 204
+  },
+  {
+   "task": "ICA-GEM-18",
+   "file": "icarus_gemini_expirations-2027_20261211-1800.json",
+   "row": 29,
+   "page": "https://www.spglobal.com/spdji/en/web-data-downloads/regulatory/spdji-equity-rebalance-upcoming.xlsx",
+   "about": {
+    "event": "S&P 500 Q1 2027 quarterly rebalance (effective after close 2027-03-19; rebalance date 2027-03-22)",
+    "date": "2027-03-19/2027-03-22"
+   },
+   "quote_to_find": "S&P 500\t500\tSPUSA-500-USDUF--P-US-L--\t2027-03-19\t1\tN/A\t2027-03-22\t2027-03-22\tyyyyMMdd_SP500_PRO.SDC",
+   "k": 205
+  },
+  {
+   "task": "ICA-GEM-18",
+   "file": "icarus_gemini_expirations-2027_20261211-1800.json",
+   "row": 30,
+   "page": "https://www.spglobal.com/spdji/en/web-data-downloads/regulatory/spdji-equity-rebalance-upcoming.xlsx",
+   "about": {
+    "event": "S&P 500 Q2 2027 quarterly rebalance (effective after close 2027-06-17; rebalance date 2027-06-21)",
+    "date": "2027-06-17/2027-06-21"
+   },
+   "quote_to_find": "S&P 500\t500\tSPUSA-500-USDUF--P-US-L--\t2027-06-17\t1\tN/A\t2027-06-21\t2027-06-21\tyyyyMMdd_SP500_PRO.SDC",
+   "k": 206
+  },
+  {
+   "task": "ICA-GEM-18",
+   "file": "icarus_gemini_expirations-2027_20261211-1800.json",
+   "row": 31,
+   "page": "https://www.spglobal.com/spdji/en/web-data-downloads/regulatory/spdji-equity-rebalance-upcoming.xlsx",
+   "about": {
+    "event": "S&P 500 Q3 2027 quarterly rebalance (effective after close 2027-09-17; rebalance date 2027-09-20)",
+    "date": "2027-09-17/2027-09-20"
+   },
+   "quote_to_find": "S&P 500\t500\tSPUSA-500-USDUF--P-US-L--\t2027-09-17\t1\tN/A\t2027-09-20\t2027-09-20\tyyyyMMdd_SP500_PRO.SDC",
+   "k": 207
+  },
+  {
+   "task": "ICA-GEM-18",
+   "file": "icarus_gemini_expirations-2027_20261211-1800.json",
+   "row": 32,
+   "page": "https://www.spglobal.com/spdji/en/web-data-downloads/regulatory/spdji-equity-rebalance-upcoming.xlsx",
+   "about": {
+    "event": "S&P 500 Q4 2027 quarterly rebalance (effective after close 2027-12-17; rebalance date 2027-12-20)",
+    "date": "2027-12-17/2027-12-20"
+   },
+   "quote_to_find": "S&P 500\t500\tSPUSA-500-USDUF--P-US-L--\t2027-12-17\t1\tN/A\t2027-12-20\t2027-12-20\tyyyyMMdd_SP500_PRO.SDC",
+   "k": 208
+  },
+  {
+   "task": "KIN-GEM-63",
+   "file": "kin_gemini_bonus-packet_20261211-1830.json",
+   "row": 3,
+   "page": "https://web.archive.org/web/20250428144242/https://shop.michiganology.org/products/military-research",
+   "about": {
+    "item": "Online ordering form / product (archived Michiganology Shop product page while store requests are closed)",
+    "value": "Michiganology Shop 'Military Research' product covering Archives of Michigan World War I military records"
+   },
+   "quote_to_find": "The Archives of Michigan has military records pertaining to the Civil War, Spanish American War, World War I, The Michigan National Guard from 1941-1952, and the Korean War, as well as records from the Grand Rapids Home for Veterans.",
+   "k": 209
+  },
+  {
+   "task": "KIN-GEM-63",
+   "file": "kin_gemini_bonus-packet_20261211-1830.json",
+   "row": 4,
+   "page": "https://web.archive.org/web/20250428144242/https://shop.michiganology.org/products/military-research",
+   "about": {
+    "item": "Military Research fee and non-refundable policy",
+    "value": "$20.00 USD per record type for one person; fee is non-refundable"
+   },
+   "quote_to_find": "The research fee for this product takes into account the time and costs associated with Archives staff searching, pulling, copying, and delivering the records. The research fee is non-refundable.",
+   "k": 210
+  },
+  {
+   "task": "KIN-GEM-63",
+   "file": "kin_gemini_bonus-packet_20261211-1830.json",
+   "row": 5,
+   "page": "https://web.archive.org/web/20250428144242/https://shop.michiganology.org/products/military-research",
+   "about": {
+    "item": "What to provide when ordering (veteran name, record type, and claim number 13535-9)",
+    "value": "Provide the person's name (Joseph M. Termenas) and the type of record sought (RG 84-107 WWI bonus application packet, claim number 13535-9); covers one record type for one person and fee is non-refundable"
+   },
+   "quote_to_find": "Please provide the name of the person and the type of record you're seeking above. This product covers one type of record for one person.",
+   "k": 211
+  },
+  {
+   "task": "KIN-GEM-63",
+   "file": "kin_gemini_bonus-packet_20261211-1830.json",
+   "row": 8,
+   "page": "https://michigan.access.preservica.com/uncategorized/IO_d303819c-929f-4c1c-8388-3f7a2485d266/",
+   "about": {
+    "item": "Joseph M. Termenas digitized RG 84-107 WWI Veterans Personnel Card (already online)",
+    "value": "WWI Veterans Personnel Card, Termenas, Joseph M (Collection Number RG 84-107, Archives of Michigan Digital Collections — digitized online)"
+   },
+   "quote_to_find": "WWI Veterans Personnel Card, Termenas, Joseph M",
+   "k": 212
+  },
+  {
+   "task": "KIN-GEM-65",
+   "file": "kin_gemini_graves_20261211-1830.json",
+   "row": 1,
+   "page": "https://web.archive.org/web/20171208095551/https://www.findagrave.com/cemetery/1155",
+   "about": {
+    "item": "Find a Grave memorials for surname Termens at Mount Olivet Cemetery (Detroit, MI)",
+    "value": "not published as of 2026-12-11 in open non-WAF HTML (findagrave.com returns HTTP 403 Forbidden to automated requests; no Termens memorial at Mount Olivet Cemetery indexed in open search)"
+   },
+   "quote_to_find": "Mount Olivet Cemetery in Detroit, Michigan - Find A Grave Cemetery",
+   "k": 213
+  },
+  {
+   "task": "KIN-GEM-65",
+   "file": "kin_gemini_graves_20261211-1830.json",
+   "row": 2,
+   "page": "https://web.archive.org/web/20171208095551/https://www.findagrave.com/cemetery/1155",
+   "about": {
+    "item": "Find a Grave memorials for surname Termenas at Mount Olivet Cemetery (Detroit, MI)",
+    "value": "not published as of 2026-12-11 in open non-WAF HTML (findagrave.com returns HTTP 403 Forbidden to automated requests; no Termenas memorial at Mount Olivet Cemetery indexed in open search)"
+   },
+   "quote_to_find": "17100 Van Dyke, Detroit, Wayne County, Michigan, 48234 USA 313-365-5650",
+   "k": 214
+  },
+  {
+   "task": "MYT-GEM-09",
+   "file": "mythos_gemini_cover-licences_20261211-1830.json",
+   "row": 3,
+   "page": "https://www.fontshare.com/licenses/itf-ffl",
+   "about": {
+    "item": "Fontshare — ITF Free Font License (FFL) Version 2.0 (Fonts)",
+    "value": "100% free for personal and commercial use in any media (including print, ePublishing, and digital images) at any scale worldwide; crediting Indian Type Foundry or Fontshare is optional and not required."
+   },
+   "quote_to_find": "You may, but are not required to, identify or credit Indian Type Foundry or Fontshare in works created using the Font Software.",
+   "k": 215
+  },
+  {
+   "task": "MYT-GEM-09",
+   "file": "mythos_gemini_cover-licences_20261211-1830.json",
+   "row": 5,
+   "page": "https://www.metmuseum.org/policies/frequently-asked-questions-image-and-data-resources",
+   "about": {
+    "item": "The Metropolitan Museum of Art — Open Access (Art)",
+    "value": "Over 406,000 public-domain artwork images marked with the OA icon are dedicated under CC0 for any commercial or noncommercial use—including book covers—free of charge without permission or required attribution (citation appreciated; no implied endorsement)."
+   },
+   "quote_to_find": "Yes, you are welcome to use images identified by an OA icon for any purpose, including commercial and noncommercial use, free of charge and without requiring permission from the Museum.",
+   "k": 216
+  },
+  {
+   "task": "MYT-GEM-09",
+   "file": "mythos_gemini_cover-licences_20261211-1830.json",
+   "row": 7,
+   "page": "https://unsplash.com/license",
+   "about": {
+    "item": "Unsplash — Unsplash License (Photography & Textures)",
+    "value": "Irrevocable, nonexclusive, worldwide license to download, copy, modify, and use images for free, including commercial purposes, without permission or required attribution (cannot sell unaltered copies as standalone products or compile a competing service)."
+   },
+   "quote_to_find": "Unsplash grants you an irrevocable, nonexclusive, worldwide copyright license to download, copy, modify, distribute, perform, and use images from Unsplash for free, including for commercial purposes, without permission from or attributing the photographer or Unsplash.",
+   "k": 217
+  },
+  {
+   "task": "MYT-GEM-09",
+   "file": "mythos_gemini_cover-licences_20261211-1830.json",
+   "row": 8,
+   "page": "https://www.nga.gov/terms-and-notices",
+   "about": {
+    "item": "National Gallery of Art — Open Access Policy (Art)",
+    "value": "Digital images of works presumed in the public domain are released under CC0 free of charge for any commercial or non-commercial use without authorization; courtesy credit ('Courtesy National Gallery of Art, Washington') is encouraged but not required."
+   },
+   "quote_to_find": "Images of these works are available free of charge for any use, commercial or non-commercial, under Creative Commons Zero (CC0). Users do not need to contact the National Gallery for authorization to use these images.",
+   "k": 218
+  },
+  {
+   "task": "MYT-GEM-09",
+   "file": "mythos_gemini_cover-licences_20261211-1830.json",
+   "row": 9,
+   "page": "https://www.si.edu/openaccess/faq",
+   "about": {
+    "item": "Smithsonian Institution — Open Access (Art, Illustrations & Historical Media)",
+    "value": "Millions of CC0-designated 2D/3D digital assets may be used for commercial purposes (including publications and merchandising) without attribution, permission, or fee paid to the Smithsonian (user responsible for third-party rights; no Smithsonian trademarks)."
+   },
+   "quote_to_find": "Yes, you may use Smithsonian Open Access assets designated as CC0 for commercial purposes without any attribution, permission, or fee paid to the Smithsonian.",
+   "k": 219
+  },
+  {
+   "task": "MYT-GEM-09",
+   "file": "mythos_gemini_cover-licences_20261211-1830.json",
+   "row": 14,
+   "page": "https://digitalcollections.nypl.org/about",
+   "about": {
+    "item": "New York Public Library — Digital Collections Public Domain (Illustrations, Maps & Prints)",
+    "value": "Nearly 500,000 public-domain items labeled 'no known U.S. copyright restrictions' require no NYPL permission and carry no known use restrictions; attribution ('From The New York Public Library') is requested but not required."
+   },
+   "quote_to_find": "You do not need NYPL's permission to use these items and there are no known restrictions on their use.",
+   "k": 220
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 3,
+   "page": "https://www.ftc.gov/news-events/social-media",
+   "about": {
+    "item": "[AI] Federal Trade Commission Office of Technology — @TechFTC",
+    "value": "Platform: X | Handle: @TechFTC | Posts: FTC technology and AI-related news, enforcement updates, tips, and resources for consumers and businesses."
+   },
+   "quote_to_find": "@TechFTC features the latest FTC tech-related news, tips and resources for consumers and businesses, and posts of FTC partners.",
+   "k": 221
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 4,
+   "page": "https://bsky.app/profile/skai-institute.bsky.social",
+   "about": {
+    "item": "[AI] NSF-Simons AI Institute for the Sky (SkAI) — @skai-institute.bsky.social",
+    "value": "Platform: Bluesky | Handle: @skai-institute.bsky.social | Posts: Research updates on foundational AI and astrophysics funded by NSF and the Simons Foundation."
+   },
+   "quote_to_find": "NSF-Simons AI Institute for the Sky (SkAI), funded by the U.S. National Science Foundation and the Simons Foundation. Solving fundamental and emerging multiscale problems at the forefront of astrophysics and foundational AI.",
+   "k": 222
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 5,
+   "page": "https://bsky.app/profile/ainowinstitute.bsky.social",
+   "about": {
+    "item": "[AI] AI Now Institute — @ainowinstitute.bsky.social",
+    "value": "Platform: Bluesky | Handle: @ainowinstitute.bsky.social | Posts: Actionable policy research, diagnostics, and reports on artificial intelligence governance and societal impacts."
+   },
+   "quote_to_find": "The AI Now Institute produces diagnosis and actionable policy research on artificial intelligence. Find us at ainowinstitute.org",
+   "k": 223
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 14,
+   "page": "https://www.transportation.gov/social",
+   "about": {
+    "item": "[automation] FAA DroneZone — @FAADroneZone",
+    "value": "Platform: X | Handle: @FAADroneZone | Posts: Unmanned aircraft system (UAS) regulations, autonomous drone airspace authorizations, and pilot compliance alerts."
+   },
+   "quote_to_find": "Drone Pilots Follow @FAADroneZone",
+   "k": 224
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 15,
+   "page": "https://www.transportation.gov/social",
+   "about": {
+    "item": "[automation] USDOT Intelligent Transportation Systems JPO — @ITS_USDOT",
+    "value": "Platform: X | Handle: @ITS_USDOT | Posts: Connected and automated vehicle research, smart traffic automation, and federal intelligent transportation deployments."
+   },
+   "quote_to_find": "Office of Research and Technology Page @Research_USDOT @ITS_USDOT",
+   "k": 225
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 16,
+   "page": "https://ec.social-network.europa.eu/@EUCommission",
+   "about": {
+    "item": "[policy] European Commission — @EUCommission@ec.social-network.europa.eu",
+    "value": "Platform: Mastodon | Handle: @EUCommission@ec.social-network.europa.eu | Posts: Official EU policy news, digital regulation updates, and open-source European fediverse communications."
+   },
+   "quote_to_find": "News and information from the European Commission. A project to foster our presence in the fediverse and support our commitment to European social media platforms based on open source technology.",
+   "k": 226
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 17,
+   "page": "https://www.ftc.gov/news-events/social-media",
+   "about": {
+    "item": "[policy] Federal Trade Commission (FTC) — @FTC",
+    "value": "Platform: X | Handle: @FTC | Posts: Competition and consumer-protection rulemaking, enforcement actions, speeches, and regulatory guidance."
+   },
+   "quote_to_find": "@FTC features the latest FTC news, events, speeches, blogs, videos, articles, job opportunities, tips/resources for consumers and businesses, and posts of FTC partners.",
+   "k": 227
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 18,
+   "page": "https://www.ftc.gov/news-events/social-media",
+   "about": {
+    "item": "[policy] FTC Chairman Andrew N. Ferguson — @AFergusonFTC",
+    "value": "Platform: X | Handle: @AFergusonFTC | Posts: Official policy statements, regulatory priorities, and speeches on behalf of the FTC Chairman."
+   },
+   "quote_to_find": "@AFergusonFTC features posts on behalf of Chairman Andrew N. Ferguson.",
+   "k": 228
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 22,
+   "page": "https://www.dol.gov/newsroom/digital",
+   "about": {
+    "item": "[society] U.S. Bureau of Labor Statistics (BLS) — @BLS_gov",
+    "value": "Platform: X | Handle: @BLS_gov | Posts: Employment situation reports, Consumer Price Index releases, wage data, and labor-market indicators."
+   },
+   "quote_to_find": "@BLS_gov",
+   "k": 229
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 23,
+   "page": "https://www.cdc.gov/digital-social-media-tools/Social-Media-Channels.html",
+   "about": {
+    "item": "[society] Centers for Disease Control and Prevention (CDC) — @CDCgov",
+    "value": "Platform: X | Handle: @CDCgov | Posts: Public health advisories, epidemiology data, disease prevention guidance, and community health updates."
+   },
+   "quote_to_find": "CDCgov CDCEmergency NIOSH WTCHealthPrgm",
+   "k": 230
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 24,
+   "page": "https://www.ftc.gov/news-events/social-media",
+   "about": {
+    "item": "[society] FTC Military Consumer — @MilConsumer",
+    "value": "Platform: X | Handle: @MilConsumer | Posts: Financial literacy tips, scam alerts, and consumer protection resources tailored for military families."
+   },
+   "quote_to_find": "@MilConsumer features the latest FTC news, videos, tips and resources for military consumers.",
+   "k": 231
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 27,
+   "page": "https://www.cdc.gov/digital-social-media-tools/Social-Media-Channels.html",
+   "about": {
+    "item": "[safety] CDC Emergency Preparedness & Response — @CDCEmergency",
+    "value": "Platform: X | Handle: @CDCEmergency | Posts: Real-time public health emergency alerts, disaster preparedness checklists, and crisis response updates."
+   },
+   "quote_to_find": "CDCgov CDCEmergency NIOSH WTCHealthPrgm",
+   "k": 232
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 28,
+   "page": "https://www.cdc.gov/digital-social-media-tools/Social-Media-Channels.html",
+   "about": {
+    "item": "[safety] National Institute for Occupational Safety and Health — @NIOSH",
+    "value": "Platform: X | Handle: @NIOSH | Posts: Workplace safety research, occupational hazard guidance, protective equipment standards, and worker health findings."
+   },
+   "quote_to_find": "CDCgov CDCEmergency NIOSH WTCHealthPrgm",
+   "k": 233
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 30,
+   "page": "https://www.transportation.gov/social",
+   "about": {
+    "item": "[safety] National Highway Traffic Safety Administration Recalls — @NHTSArecalls",
+    "value": "Platform: X | Handle: @NHTSArecalls | Posts: Official motor vehicle, tire, and child-seat safety recall alerts and defect investigation notices."
+   },
+   "quote_to_find": "Stay current with @NHTSArecalls on X",
+   "k": 234
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 31,
+   "page": "https://www.transportation.gov/social",
+   "about": {
+    "item": "[infrastructure] U.S. Department of Transportation (USDOT) — @USDOT",
+    "value": "Platform: X | Handle: @USDOT | Posts: National transportation infrastructure grants, modernization projects, transit funding, and federal mobility updates."
+   },
+   "quote_to_find": "US Department of Transportation Page @USDOT @USDOTRapid US Department of Transportation Channel",
+   "k": 235
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 32,
+   "page": "https://www.transportation.gov/social",
+   "about": {
+    "item": "[infrastructure] Federal Highway Administration (FHWA) — @USDOTFHWA",
+    "value": "Platform: X | Handle: @USDOTFHWA | Posts: Highway and bridge infrastructure funding, roadway engineering standards, and national surface-transport updates."
+   },
+   "quote_to_find": "FHWA Facebook Page @USDOTFHWA FHWA YouTube Channel",
+   "k": 236
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 33,
+   "page": "https://www.transportation.gov/social",
+   "about": {
+    "item": "[infrastructure] Federal Railroad Administration (FRA) — @USDOTFRA",
+    "value": "Platform: X | Handle: @USDOTFRA | Posts: Passenger and freight rail infrastructure grants, corridor modernization, and rail network oversight."
+   },
+   "quote_to_find": "@USDOTFRA FRA Facebook Page FRA Channel FRA on LinkedIn FRA on Instagram",
+   "k": 237
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 34,
+   "page": "https://www.transportation.gov/social",
+   "about": {
+    "item": "[infrastructure] Pipeline and Hazardous Materials Safety Administration — @PHMSA_DOT",
+    "value": "Platform: X | Handle: @PHMSA_DOT | Posts: Energy pipeline infrastructure oversight, hazardous materials transport rules, and pipeline modernization grants."
+   },
+   "quote_to_find": "@PHMSA_DOT PHMSA Channel Connect with PHMSA on LinkedIn",
+   "k": 238
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 37,
+   "page": "https://bsky.app/profile/sfn.org",
+   "about": {
+    "item": "[consciousness] Society for Neuroscience (SfN) — @sfn.org",
+    "value": "Platform: Bluesky | Handle: @sfn.org | Posts: Neuroscience discoveries, brain and nervous system publications, policy advocacy, and annual meeting news."
+   },
+   "quote_to_find": "The largest nonprofit of scientists & physicians devoted to understanding the brain & nervous system. SfN.org",
+   "k": 239
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 38,
+   "page": "https://bsky.app/profile/alleninstitute.org",
+   "about": {
+    "item": "[consciousness] Allen Institute — @alleninstitute.org",
+    "value": "Platform: Bluesky | Handle: @alleninstitute.org | Posts: Open brain-mapping datasets, neural circuit and consciousness research, and cell-atlas releases."
+   },
+   "quote_to_find": "The cortex, thalamus, and basal ganglia shape how we move, think, and feel. Using 800+ mouse experiments, researchers mapped this network: five parallel streams linked by integration hubs, a blueprint that could guide future therapies.",
+   "k": 240
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 39,
+   "page": "https://bsky.app/profile/cogneuronews.bsky.social",
+   "about": {
+    "item": "[consciousness] Cognitive Neuroscience Society (CNS) — @cogneuronews.bsky.social",
+    "value": "Platform: Bluesky | Handle: @cogneuronews.bsky.social | Posts: Mind and brain research highlights, cognitive neuroscience studies, and conference announcements."
+   },
+   "quote_to_find": "CNS is committed to the development of mind and brain research aimed at investigating the psychological, computational, and neuroscientific bases of cognition.",
+   "k": 241
+  },
+  {
+   "task": "OBS-GEM-09",
+   "file": "observatory_gemini_accounts_20261211-1815.json",
+   "row": 40,
+   "page": "https://bsky.app/profile/cmu-neuroscience.bsky.social",
+   "about": {
+    "item": "[consciousness] Carnegie Mellon Neuroscience Institute — @cmu-neuroscience.bsky.social",
+    "value": "Platform: Bluesky | Handle: @cmu-neuroscience.bsky.social | Posts: Multidisciplinary brain science, computational neuroscience, and cognitive research from CMU faculty and labs."
+   },
+   "quote_to_find": "The Neuroscience Institute was launched to bring together faculty and students from across the University to conduct multi-disciplinary work to advance the state of brain science.",
+   "k": 242
+  },
+  {
+   "task": "OBS-GEM-10",
+   "file": "observatory_gemini_events-2027_20261211-1815.json",
+   "row": 3,
+   "page": "https://2027.aclweb.org/",
+   "about": {
+    "event": "[AI] ACL 2027 (65th Annual Meeting of the Association for Computational Linguistics)",
+    "date": "2027-08-17/2027-08-22"
+   },
+   "quote_to_find": "The 65th Annual Meeting of the Association for Computational Linguistics (ACL 2027) will take place in Kyoto, Japan from August 17–22, 2027.",
+   "k": 243
+  },
+  {
+   "task": "OBS-GEM-10",
+   "file": "observatory_gemini_events-2027_20261211-1815.json",
+   "row": 8,
+   "page": "https://www.automateshow.com/",
+   "about": {
+    "event": "[automation] Automate 2027 (Association for Advancing Automation)",
+    "date": "2027-05-10/2027-05-13"
+   },
+   "quote_to_find": "The next wave of automation is happening in Las Vegas, May 10-13, 2027.",
+   "k": 244
+  },
+  {
+   "task": "OBS-GEM-10",
+   "file": "observatory_gemini_events-2027_20261211-1815.json",
+   "row": 10,
+   "page": "https://www.weforum.org/stories/economic-growth/davos-2027-five-questions-shaping-annual-meeting",
+   "about": {
+    "event": "[policy] World Economic Forum 57th Annual Meeting (Davos 2027)",
+    "date": "2027-01-18/2027-01-22"
+   },
+   "quote_to_find": "The World Economic Forum's 57th Annual Meeting will take place in Davos from 18 to 22 January 2027, under the theme Deliberate Conversations on the Future.",
+   "k": 245
+  },
+  {
+   "task": "OBS-GEM-10",
+   "file": "observatory_gemini_events-2027_20261211-1815.json",
+   "row": 12,
+   "page": "https://www.itu.int/wrc-27/about/key-dates-and-deadlines/",
+   "about": {
+    "event": "[policy] ITU World Radiocommunication Conference 2027 (WRC-27)",
+    "date": "2027-10-18/2027-11-12"
+   },
+   "quote_to_find": "WRC-27 – World Radiocommunication Conference 2027 – Shanghai, China",
+   "k": 246
+  },
+  {
+   "task": "OBS-GEM-10",
+   "file": "observatory_gemini_events-2027_20261211-1815.json",
+   "row": 13,
+   "page": "https://meetings.aaas.org/",
+   "about": {
+    "event": "[society] 2027 AAAS Annual Meeting (American Association for the Advancement of Science)",
+    "date": "2027-02-18/2027-02-20"
+   },
+   "quote_to_find": "Chicago, IL, February 18-20",
+   "k": 247
+  },
+  {
+   "task": "OBS-GEM-10",
+   "file": "observatory_gemini_events-2027_20261211-1815.json",
+   "row": 19,
+   "page": "https://www.nationalacademies.org/events/887",
+   "about": {
+    "event": "[infrastructure] 2027 TRB Annual Meeting (Transportation Research Board)",
+    "date": "2027-01-10/2027-01-14"
+   },
+   "quote_to_find": "Convened by the Transportation Research Board (TRB), the 2027 TRB Annual Meeting will be held January 10–14, 2027, at the Walter E. Washington Convention Center and Marriott Marquis in Washington, D.C.",
+   "k": 248
+  },
+  {
+   "task": "OBS-GEM-10",
+   "file": "observatory_gemini_events-2027_20261211-1815.json",
+   "row": 20,
+   "page": "https://www.apwa.org/event/pwx-2027/",
+   "about": {
+    "event": "[infrastructure] APWA PWX 2027 (American Public Works Association)",
+    "date": "2027-08-22/2027-08-25"
+   },
+   "quote_to_find": "August 22, 2027 8:00 am",
+   "k": 249
+  },
+  {
+   "task": "OBS-GEM-10",
+   "file": "observatory_gemini_events-2027_20261211-1815.json",
+   "row": 23,
+   "page": "https://theassc.org/assc-30/",
+   "about": {
+    "event": "[consciousness] ASSC 30 (Association for the Scientific Study of Consciousness)",
+    "date": "2027-06-16/2027-06-19"
+   },
+   "quote_to_find": "The 30th annual meeting of the Association for the Scientific Study of Consciousness will be held at the Beijing International Convention Center, on June 16 – 19, 2027",
+   "k": 250
+  },
+  {
+   "task": "OBS-GEM-11",
+   "file": "observatory_gemini_glossary_20261211-1815.json",
+   "row": 24,
+   "page": "https://www.bls.gov/bls/glossary.htm",
+   "about": {
+    "item": "[society] Labor force participation rate (U.S. Bureau of Labor Statistics)",
+    "value": "The proportion of the age-eligible population that is currently in the labor force."
+   },
+   "quote_to_find": "Proportion of the age-eligible population that is in the labor force.",
+   "k": 251
+  },
+  {
+   "task": "OBS-GEM-11",
+   "file": "observatory_gemini_glossary_20261211-1815.json",
+   "row": 25,
+   "page": "https://www.bls.gov/bls/glossary.htm",
+   "about": {
+    "item": "[society] Consumer Price Index (U.S. Bureau of Labor Statistics)",
+    "value": "A measure of the average change over time in prices paid by urban consumers for a market basket of consumer goods and services."
+   },
+   "quote_to_find": "A measure of the average change over time in the prices paid by urban consumers for a market basket of consumer goods and services.",
+   "k": 252
+  },
+  {
+   "task": "OBS-GEM-12",
+   "file": "observatory_gemini_workflow-f_20261211-1800.json",
+   "row": 6,
+   "page": "https://www.iea.org/news/iea-convenes-government-and-industry-leaders-to-address-key-issues-in-fast-moving-field-of-energy-and-ai",
+   "about": {
+    "date": "2026-12-10",
+    "title": "IEA launches Government-Industry Platform on Energy and AI and updates its Energy and AI Observatory"
+   },
+   "quote_to_find": "The IEA today hosted the inaugural meeting of its new Government-Industry Platform on Energy and AI, bringing together senior figures from government and industry to strengthen collaboration on the secure, affordable and sustainable development of AI infrastructure across the globe.",
+   "k": 253
+  },
+  {
+   "task": "OBS-GEM-12",
+   "file": "observatory_gemini_workflow-f_20261211-1800.json",
+   "row": 7,
+   "page": "https://www.iea.org/news/as-an-unprecedented-shock-reshapes-the-energy-world-its-duration-will-determine-the-scale-of-the-change",
+   "about": {
+    "date": "2026-11-19",
+    "title": "IEA World Energy Outlook 2026 projects pivot to domestic renewables and nuclear after Strait of Hormuz shock"
+   },
+   "quote_to_find": "Meanwhile, the biggest beneficiaries from a pivot towards domestic energy resources are set to be renewables – led by solar PV – and nuclear power, all of which see strong growth across the report’s scenarios.",
+   "k": 254
+  },
+  {
+   "task": "OBS-GEM-12",
+   "file": "observatory_gemini_workflow-f_20261211-1800.json",
+   "row": 9,
+   "page": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "about": {
+    "date": "2026-12-01",
+    "title": "OECD 14-country survey finds AI-linked layoffs rare overall but disproportionately affecting early-career workers"
+   },
+   "quote_to_find": "While rare, when AI-related headcount reductions occur, they disproportionately impact early-career and low-skilled workers.",
+   "k": 255
+  },
+  {
+   "task": "ODY-GEM-35",
+   "file": "odyssey_gemini_away-mail_20261211-1815.json",
+   "row": 2,
+   "page": "https://faq.usps.com/s/article/USPS-Hold-Mail-The-Basics",
+   "about": {
+    "item": "USPS Hold Mail scope, cooldown between holds, and post-hold pickup window",
+    "value": "Holds ALL mail (letters and packages) for ALL individuals at the address; at least 3 days must elapse between consecutive holds; Post Office pickup must occur within 10 days or mail is returned to senders"
+   },
+   "quote_to_find": "USPS Hold Mail® requests must be for a minimum of 3 days and a maximum of 30 days. If you need mail held longer than 30 days, please sign up for a USPS Forward Mail service. Also, at least 3 days must elapse between the end of one USPS Hold Mail period and the start of the next one.",
+   "k": 256
+  },
+  {
+   "task": "ODY-GEM-35",
+   "file": "odyssey_gemini_away-mail_20261211-1815.json",
+   "row": 3,
+   "page": "https://faq.usps.com/s/article/USPS-Hold-Mail-The-Basics",
+   "about": {
+    "item": "USPS Hold Mail single-package restriction and early pickup cancellation",
+    "value": "Cannot hold a single package or specific mail items (use USPS Delivery Instructions for eligible single packages); picking up held mail early automatically cancels the hold and resumes delivery the next Postal business day"
+   },
+   "quote_to_find": "USPS Hold Mail service cannot be used to hold a single package or specific mail items, but you may be eligible to have a package held for pickup at your local Post Office - see USPS Delivery Instructions™ - The Basics for more information.",
+   "k": 257
+  },
+  {
+   "task": "ODY-GEM-35",
+   "file": "odyssey_gemini_away-mail_20261211-1815.json",
+   "row": 4,
+   "page": "https://informeddelivery.usps.com/",
+   "about": {
+    "item": "USPS Informed Delivery service overview and cost",
+    "value": "Free service providing grayscale exterior address-side preview images of incoming letter-sized mail and package tracking updates via Daily Digest email, online dashboard, or Informed Delivery Mobile app"
+   },
+   "quote_to_find": "Informed Delivery is a free service from USPS that shows you preview images of incoming mail, as well as status updates about your incoming and outbound packages.",
+   "k": 258
+  },
+  {
+   "task": "ODY-GEM-35",
+   "file": "odyssey_gemini_away-mail_20261211-1815.json",
+   "row": 5,
+   "page": "https://informeddelivery.usps.com/",
+   "about": {
+    "item": "USPS Informed Delivery activation time and notification schedule",
+    "value": "Typically activates within 3 business days after identity verification; notifications are sent only on days with incoming mail (not Sundays or federal holidays); supports USPS Delivery Instructions, redelivery, and Electronic Signature Online"
+   },
+   "quote_to_find": "Activation time may vary, but you will typically start getting notifications within 3 business days.",
+   "k": 259
+  },
+  {
+   "task": "ODY-GEM-35",
+   "file": "odyssey_gemini_away-mail_20261211-1815.json",
+   "row": 6,
+   "page": "https://www.ups.com/us/en/track/ups-my-choice",
+   "about": {
+    "item": "UPS My Choice vacation hold duration at UPS Access Point vs. Customer Centers",
+    "value": "The UPS Store and UPS Access Point locations hold packages for up to 7 calendar days at no additional charge; UPS Customer Centers hold packages for up to 5 business days"
+   },
+   "quote_to_find": "Yes, if you're a UPS My Choice member, The UPS Store and other UPS Access Point locations can hold your package for up to seven calendar days at no additional charge. Customer centers can hold your package for up to five business days.",
+   "k": 260
+  },
+  {
+   "task": "ODY-GEM-35",
+   "file": "odyssey_gemini_away-mail_20261211-1815.json",
+   "row": 7,
+   "page": "https://www.ups.com/us/en/track/ups-my-choice",
+   "about": {
+    "item": "UPS My Choice membership pricing and delivery change fees",
+    "value": "Basic is free (individual changes fee-based: $9.99 reschedule day, $14.99 another address, $5.99 Access Point); Premium is $19.99/year with unlimited eligible delivery changes and 2 free 2-hour confirmed delivery windows"
+   },
+   "quote_to_find": "UPS My Choice Premium costs $19.99 per year and provides all the free My Choice functionality plus it includes unlimited eligible delivery changes at no additional charge, plus two free confirmed two-hour delivery window requests each year.",
+   "k": 261
+  },
+  {
+   "task": "ODY-GEM-35",
+   "file": "odyssey_gemini_away-mail_20261211-1815.json",
+   "row": 8,
+   "page": "https://www.fedex.com/en-us/delivery-manager/vacation-hold.html",
+   "about": {
+    "item": "FedEx Delivery Manager Vacation Hold duration, eligibility, and cost",
+    "value": "Free via FedEx Delivery Manager; suspends eligible FedEx Express and FedEx Ground residential deliveries for up to 14 days and resumes normal delivery on the first business day after the end date"
+   },
+   "quote_to_find": "Sign up for FedEx Delivery Manager® to place a temporary hold on your packages. We’ll hang on to your FedEx Express and FedEx Ground packages for up to 14 days. Plus, it’s free.",
+   "k": 262
+  },
+  {
+   "task": "ODY-GEM-35",
+   "file": "odyssey_gemini_away-mail_20261211-1815.json",
+   "row": 9,
+   "page": "https://www.fedex.com/en-us/shipping/hold-at-location.html",
+   "about": {
+    "item": "FedEx Hold at Location pickup hold period and request deadline",
+    "value": "FedEx holds packages at a secure pickup location for up to 7 days before returning to the shipper; requests made prior to midnight the day before scheduled delivery should be available next day"
+   },
+   "quote_to_find": "FedEx will hold your package for up to 7 days. After that, we’ll return it to the shipper.",
+   "k": 263
+  },
+  {
+   "task": "ODY-GEM-33",
+   "file": "odyssey_gemini_mexico-entry_20261211-1815.json",
+   "row": 1,
+   "page": "https://travel.state.gov/en/international-travel/travel-advisories/mexico.html",
+   "about": {
+    "item": "U.S. passport requirement for air travel to Mexico",
+    "value": "Valid U.S. passport book required to fly to Mexico; U.S. passport card is not accepted for international air travel"
+   },
+   "quote_to_find": "You need a passport book to fly to Mexico. You cannot use a U.S. passport card to board a plane.",
+   "k": 264
+  },
+  {
+   "task": "ODY-GEM-33",
+   "file": "odyssey_gemini_mexico-entry_20261211-1815.json",
+   "row": 2,
+   "page": "https://travel.state.gov/en/international-travel/travel-advisories/mexico.html",
+   "about": {
+    "item": "Digital FMM (FMMD) issuance at Mexican international airports",
+    "value": "Digital Forma Migratoria Múltiple Digital (FMMD) issued at all international airports in Mexico; passport stamped or E-Gate prints QR code receipt"
+   },
+   "quote_to_find": "Mexican authorities issue a digital Forma Migratoria Múltiple Digital (FMMD) at all international airports in Mexico.",
+   "k": 265
+  },
+  {
+   "task": "ODY-GEM-33",
+   "file": "odyssey_gemini_mexico-entry_20261211-1815.json",
+   "row": 9,
+   "page": "https://travel.state.gov/en/international-travel/travel-advisories/mexico.html",
+   "about": {
+    "item": "Prohibited items entering Mexico (drugs, vaping devices, weapons)",
+    "value": "Importing drugs (including medical marijuana) and e-cigarettes (vaping devices) is illegal; bringing weapons without Mexican government permits is a serious crime"
+   },
+   "quote_to_find": "Importing drugs, including medical marijuana, is illegal. It is also illegal to import e-cigarettes (vaping devices).",
+   "k": 266
+  },
+  {
+   "task": "ODY-GEM-33",
+   "file": "odyssey_gemini_mexico-entry_20261211-1815.json",
+   "row": 10,
+   "page": "https://www.cbp.gov/travel/international-visitors/kbyg/types-exemptions",
+   "about": {
+    "item": "Returning to the U.S.: CBP $800 personal duty-free exemption",
+    "value": "$800 USD duty-free personal exemption for accompanied baggage when returning from Mexico after 48+ hours abroad (once every 31 days); $200 exemption if under 48 hours or more than once in 30 days"
+   },
+   "quote_to_find": "If you are arriving from anywhere other than a U.S. insular possession (U.S. Virgin Islands, American Samoa, or Guam) you may bring back $800 worth of items duty free, as long as you bring them with you.",
+   "k": 267
+  },
+  {
+   "task": "ODY-GEM-33",
+   "file": "odyssey_gemini_mexico-entry_20261211-1815.json",
+   "row": 11,
+   "page": "https://www.cbp.gov/travel/international-visitors/know-before-you-visit/customs-duty-information",
+   "about": {
+    "item": "Returning to the U.S.: CBP duty-free alcohol and tobacco limits (age 21+)",
+    "value": "Adults 21+: 1 American liter (33.8 fl. oz.) of alcoholic beverages and not more than 200 cigarettes and 100 cigars included within the returning resident personal exemption"
+   },
+   "quote_to_find": "Returning resident travelers may import tobacco products only in quantities not exceeding the amounts specified in the personal exemptions for which the traveler qualifies (not more than 200 cigarettes and 100 cigars",
+   "k": 268
+  },
+  {
+   "task": "ODY-GEM-33",
+   "file": "odyssey_gemini_mexico-entry_20261211-1815.json",
+   "row": 12,
+   "page": "https://www.cbp.gov/travel/clearing-customs/ready-lanes",
+   "about": {
+    "item": "Returning to the U.S.: CBP currency, agricultural, and medication declaration rules",
+    "value": "Declare currency/monetary instruments over $10,000 USD, all foods/plants/agricultural items, and medications (up to a 90-day supply in original package with prescription)"
+   },
+   "quote_to_find": "Currency or monetary instruments in excess of $10,000 USD must be declared.",
+   "k": 269
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 1,
+   "page": "https://www.discogs.com/release/2762301-Pery-Ribeiro-Pery-%C3%89-Todo-Bossa",
+   "about": {
+    "item": "Girl From Ipanema (Garota de Ipanema)",
+    "value": "Composer: Antônio Carlos Jobim (1927–1994); Lyricist: Vinícius de Moraes (1913–1980), English lyrics: Norman Gimbel (1927–2018); First recording: Pery Ribeiro, 1963, Odeon (Pery É Todo Bossa, MOFB 3314)."
+   },
+   "quote_to_find": "Written-By – Antonio Carlos Jobim, Vinicius De Moraes",
+   "k": 270
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 2,
+   "page": "https://www.discogs.com/es/master/309325-Jo%C3%A3o-Gilberto-O-Amor-O-Sorriso-E-A-Flor",
+   "about": {
+    "item": "Corcovado (Quiet Nights of Quiet Stars)",
+    "value": "Composer & Lyricist: Antônio Carlos Jobim (1927–1994), English lyrics: Gene Lees (1928–2010); First recording: João Gilberto, 1960, Odeon (O Amor, O Sorriso E A Flor, MOFB 3151)."
+   },
+   "quote_to_find": "Originally released as \"O Amor, O Sorriso E A Flor\" (1960), the second João Gilberto album was subsequently released with a variety of titles around the world:",
+   "k": 271
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 3,
+   "page": "https://www.discogs.com/master/167273-Jo%C3%A3o-Gilberto-Chega-De-Saudade",
+   "about": {
+    "item": "Desafinado (Slightly Out of Tune)",
+    "value": "Composer: Antônio Carlos Jobim (1927–1994); Lyricist: Newton Mendonça (1927–1960), English lyrics: Jon Hendricks (1921–2017) & Jessie Cavanaugh; First recording: João Gilberto, 1958, Odeon (78 RPM single 14.426; LP Chega de Saudade, 1959)."
+   },
+   "quote_to_find": "Groundbreaking 12 track bossa-nova album, including 6 tracks previously released in three Shellac, 10\", 78 RPM singles:",
+   "k": 272
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 4,
+   "page": "https://www.discogs.com/release/3849489-Antonio-Carlos-Jobim-Wave",
+   "about": {
+    "item": "Wave (Vou te Contar)",
+    "value": "Composer & Lyricist: Antônio Carlos Jobim (1927–1994); First recording: Antônio Carlos Jobim, 1967, A&M Records (Wave, SP-3002; recorded May–June 1967)."
+   },
+   "quote_to_find": "Recorded at Van Gelder Studios, May 22-24 and June 15, 1967.",
+   "k": 273
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 5,
+   "page": "https://www.discogs.com/release/2862144-Jo%C3%A3o-Gilberto-Jo%C3%A3o-Gilberto",
+   "about": {
+    "item": "How Insensitive (Insensatez)",
+    "value": "Composer: Antônio Carlos Jobim (1927–1994); Lyricist: Vinícius de Moraes (1913–1980), English lyrics: Norman Gimbel (1927–2018); First recording: João Gilberto, 1961, Odeon (João Gilberto, MOFB 3202)."
+   },
+   "quote_to_find": "Written-By – Antonio Carlos Jobim, Vinicius De Moraes",
+   "k": 274
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 6,
+   "page": "https://www.discogs.com/es/master/309325-Jo%C3%A3o-Gilberto-O-Amor-O-Sorriso-E-A-Flor",
+   "about": {
+    "item": "One Note Samba (Samba de Uma Nota Só)",
+    "value": "Composer: Antônio Carlos Jobim (1927–1994); Lyricist: Newton Mendonça (1927–1960), English lyrics: Jon Hendricks (1921–2017) & Antônio Carlos Jobim; First recording: João Gilberto, 1960, Odeon (O Amor, O Sorriso E A Flor, MOFB 3151)."
+   },
+   "quote_to_find": "Samba De Uma Nota Só",
+   "k": 275
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 7,
+   "page": "https://www.discogs.com/es/master/309325-Jo%C3%A3o-Gilberto-O-Amor-O-Sorriso-E-A-Flor",
+   "about": {
+    "item": "Meditation (Meditação)",
+    "value": "Composer: Antônio Carlos Jobim (1927–1994); Lyricist: Newton Mendonça (1927–1960), English lyrics: Norman Gimbel (1927–2018); First recording: João Gilberto, 1960, Odeon (O Amor, O Sorriso E A Flor, MOFB 3151)."
+   },
+   "quote_to_find": "Meditação",
+   "k": 276
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 8,
+   "page": "https://www.discogs.com/release/16370622-Silvia-Telles-Amor-De-Gente-Mo%C3%A7a-Musicas-De-Antonio-Carlos-Jobim",
+   "about": {
+    "item": "Dindi",
+    "value": "Composer: Antônio Carlos Jobim (1927–1994); Lyricist: Aloysio de Oliveira (1914–1995), English lyrics: Ray Gilbert (1912–1976); First recording: Sylvia Telles, 1959, Odeon (Amor De Gente Moça, MOFB-3084)."
+   },
+   "quote_to_find": "Cover with a plastic transparent wraparound closed on all sides (\"sandwich cover\"). \"Alta Fidelidade\" on cover and label.",
+   "k": 277
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 10,
+   "page": "https://www.discogs.com/release/5940409-Elizete-Cardoso-Can%C3%A7%C3%A3o-Do-Amor-Demais",
+   "about": {
+    "item": "Chega De Saudade (No More Blues)",
+    "value": "Composer: Antônio Carlos Jobim (1927–1994); Lyricist: Vinícius de Moraes (1913–1980), English lyrics: Jon Hendricks (1921–2017) & Jessie Cavanaugh; First recording: Elizeth Cardoso, 1958, Festa (Canção Do Amor Demais, LDV 6.002; first hit single: João Gilberto, 1958, Odeon 14.360)."
+   },
+   "quote_to_find": "Chega De Saudade",
+   "k": 278
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 11,
+   "page": "https://www.discogs.com/release/3849489-Antonio-Carlos-Jobim-Wave",
+   "about": {
+    "item": "Triste",
+    "value": "Composer & Lyricist: Antônio Carlos Jobim (1927–1994); First recording: Antônio Carlos Jobim, 1967, A&M Records (Wave, SP-3002; recorded May–June 1967)."
+   },
+   "quote_to_find": "Recorded at Van Gelder Studios, May 22-24 and June 15, 1967.",
+   "k": 279
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 12,
+   "page": "https://www.discogs.com/master/333411-Jo%C3%A3o-Gilberto-Jo%C3%A3o-Gilberto",
+   "about": {
+    "item": "Once I Loved (O Amor em Paz)",
+    "value": "Composer: Antônio Carlos Jobim (1927–1994); Lyricist: Vinícius de Moraes (1913–1980), English lyrics: Ray Gilbert (1912–1976); First recording: João Gilberto, 1961, Odeon (João Gilberto, MOFB 3202)."
+   },
+   "quote_to_find": "Originally released as \"João Gilberto\" (1961), the third João Gilberto album was subsequently released with a variety of titles around the world:",
+   "k": 280
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 13,
+   "page": "https://www.discogs.com/release/16370622-Silvia-Telles-Amor-De-Gente-Mo%C3%A7a-Musicas-De-Antonio-Carlos-Jobim",
+   "about": {
+    "item": "Fotografia (Photograph)",
+    "value": "Composer & Lyricist: Antônio Carlos Jobim (1927–1994), English lyrics: Ray Gilbert (1912–1976); First recording: Sylvia Telles, 1959, Odeon (Amor De Gente Moça, MOFB-3084)."
+   },
+   "quote_to_find": "Cover with a plastic transparent wraparound closed on all sides (\"sandwich cover\"). \"Alta Fidelidade\" on cover and label.",
+   "k": 281
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 14,
+   "page": "https://www.discogs.com/release/8445086-Jo%C3%A3o-Gilberto-E-Os-Cariocas-Miguel-So-Dan%C3%A7o-Samba-Samba-Do-Aviao",
+   "about": {
+    "item": "So Danco Samba (Só Danço Samba / Jazz 'n' Samba)",
+    "value": "Composer: Antônio Carlos Jobim (1927–1994); Lyricist: Vinícius de Moraes (1913–1980), English lyrics: Norman Gimbel (1927–2018); First recording: João Gilberto e Os Cariocas, 1962, Derby / Disques Festival (7\" single from the film Copacabana Palace)."
+   },
+   "quote_to_find": "From the movie \"Copacabana Palace\"",
+   "k": 282
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 15,
+   "page": "https://www.discogs.com/release/7245009-Luiz-Bonf%C3%A1-Ant%C3%B4nio-Maria-Bande-Originale-Du-Film-Orfeu-Negro-Samba-De-Orfeu-Manha-De-Carnaval",
+   "about": {
+    "item": "Samba De Orfeu",
+    "value": "Composer: Luiz Bonfá (1922–2001); Lyricist: Antônio Maria (1921–1964); First recording: Orfeu Negro soundtrack (Luiz Bonfá / Antônio Maria), 1959, Philips (B 372 664F, Bande Originale Du Film Orfeu Negro)."
+   },
+   "quote_to_find": "Bande Originale Du Film Orfeu Negro / Samba De Orfeu / Manha De Carnaval",
+   "k": 283
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 16,
+   "page": "https://www.discogs.com/release/7245009-Luiz-Bonf%C3%A1-Ant%C3%B4nio-Maria-Bande-Originale-Du-Film-Orfeu-Negro-Samba-De-Orfeu-Manha-De-Carnaval",
+   "about": {
+    "item": "Manha De Carnaval (Black Orpheus / Manhã de Carnaval)",
+    "value": "Composer: Luiz Bonfá (1922–2001); Lyricist: Antônio Maria (1921–1964); First recording: Orfeu Negro soundtrack (Luiz Bonfá / Antônio Maria; sung by Agostinho dos Santos), 1959, Philips (B 372 664F, Bande Originale Du Film Orfeu Negro)."
+   },
+   "quote_to_find": "Bande Originale Du Film Orfeu Negro / Samba De Orfeu / Manha De Carnaval",
+   "k": 284
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 17,
+   "page": "https://www.discogs.com/release/4630697-Luiz-Bonfa-Eumir-Deodato-The-Gentle-Rain-Original-Motion-Picture-Soundtrack-Recording",
+   "about": {
+    "item": "Gentle Rain (The Gentle Rain)",
+    "value": "Composer: Luiz Bonfá (1922–2001); Lyricist: Matt Dubey (1928–2013); First recording: Luiz Bonfá & Eumir Deodato, 1965, Mercury (The Gentle Rain: Original Motion Picture Soundtrack Recording, SR-61016)."
+   },
+   "quote_to_find": "The Gentle Rain: Original Motion Picture Soundtrack Recording",
+   "k": 285
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 18,
+   "page": "https://www.discogs.com/release/6417769-Maysa-Barquinho",
+   "about": {
+    "item": "Little Boat (O Barquinho)",
+    "value": "Composer: Roberto Menescal (b. 1937); Lyricist: Ronaldo Bôscoli (1928–1994), English lyrics: Buddy Kaye (1918–2002); First recording: Maysa (with Tamba Trio), 1961, Columbia (Barquinho, 37161)."
+   },
+   "quote_to_find": "Written-By – Roberto Menescal, Ronaldo Boscoli",
+   "k": 286
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 19,
+   "page": "https://www.discogs.com/release/22406593-Marcos-Valle-O-Compositor-E-O-Cantor",
+   "about": {
+    "item": "So Nice (Summer Samba / Samba de Verão)",
+    "value": "Composer: Marcos Valle (b. 1943); Lyricist: Paulo Sérgio Valle (b. 1940), English lyrics: Norman Gimbel (1927–2018); First recording: Marcos Valle, 1965, Odeon (O Compositor E O Cantor, MOFB/SMOFB 3413; composed 1964)."
+   },
+   "quote_to_find": "Cover as mono but with yellow stereo sticker",
+   "k": 287
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 20,
+   "page": "https://www.discogs.com/release/8402218-Sylvia-Telles-Sylvia-Telles-Sings-The-Wonderful-Songs-of-Antonio-Carlos-Jobim",
+   "about": {
+    "item": "Inutil Paisagem (If You Never Come To Me / Useless Landscape)",
+    "value": "Composer: Antônio Carlos Jobim (1927–1994); Lyricist: Aloysio de Oliveira (1914–1995), English lyrics: Ray Gilbert (1912–1976); First recording: Sylvia Telles, 1965, Elenco / Kapp Records (The Music Of Mr. Jobim / Sylvia Telles Sings The Wonderful Songs of Antonio Carlos Jobim, MEV-5 / KL-1451)."
+   },
+   "quote_to_find": "Useless Landscape (Inútil Paisagem)",
+   "k": 288
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 21,
+   "page": "https://www.discogs.com/release/5940409-Elizete-Cardoso-Can%C3%A7%C3%A3o-Do-Amor-Demais",
+   "about": {
+    "item": "Estrada Branca (This Happy Madness)",
+    "value": "Composer: Antônio Carlos Jobim (1927–1994); Lyricist: Vinícius de Moraes (1913–1980), English lyrics: Gene Lees (1928–2010); First recording: Elizeth Cardoso, 1958, Festa (Canção Do Amor Demais, LDV 6.002)."
+   },
+   "quote_to_find": "Estrada Branca",
+   "k": 289
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 22,
+   "page": "https://www.discogs.com/release/1256979-Tamba-4-We-And-The-Sea",
+   "about": {
+    "item": "Dolphin (The Dolphin)",
+    "value": "Composer: Luiz Eça (1936–1992); Lyricist: instrumental (no lyrics); First recording: Tamba 4 (led by Luiz Eça), 1967, A&M / CTI Records (We And The Sea, SP-3004; recorded September 1967)."
+   },
+   "quote_to_find": "Recorded September 5, 6, 7, 11, 12 and 14; 1967",
+   "k": 290
+  },
+  {
+   "task": "PIA-GEM-11",
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "row": 23,
+   "page": "https://www.discogs.com/release/3849489-Antonio-Carlos-Jobim-Wave",
+   "about": {
+    "item": "Look To The Sky",
+    "value": "Composer: Antônio Carlos Jobim (1927–1994); Lyricist: instrumental (no lyrics); First recording: Antônio Carlos Jobim, 1967, A&M Records (Wave, SP-3002; recorded May–June 1967)."
+   },
+   "quote_to_find": "Recorded at Van Gelder Studios, May 22-24 and June 15, 1967.",
+   "k": 291
+  },
+  {
+   "task": "PIA-GEM-13",
+   "file": "piano_gemini_midi-phone_20261211-1800.json",
+   "row": 10,
+   "page": "https://www.casio.com/intl/support/electronic-musical-instruments/faq/category.electronic-musical-instruments@apps@chordana-play-for-piano/",
+   "about": {
+    "item": "Casio Android OTG OS minimum and WU-BT10 Bluetooth MIDI adaptor requirement",
+    "value": "Casio digital pianos require an OTG-compatible Android 6.0+ device for USB connection, and an OTG-compatible Android 8.0+ device when using the WU-BT10 wireless MIDI and Audio adaptor."
+   },
+   "quote_to_find": "When you connect and use it with Casio digital piano, an OTG compatible device (terminal) with Android 6.0 or later is required.",
+   "k": 292
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 1,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/7500130/",
+   "about": {
+    "item": "Specific structured skill practice vs. unstructured playing (Pascual-Leone et al., 1995, J Neurophysiol)",
+    "value": "Pascual-Leone et al. (1995) found that five days of structured daily five-finger piano practice enlarged motor cortex representations and lowered activation thresholds far more than equal hours of unstructured playing."
+   },
+   "quote_to_find": "In these control subjects, the changes in cortical motor outputs were similar but significantly less prominent than in those occurring in the test subjects, who learned the new skill.",
+   "k": 293
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 2,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/24175946/",
+   "about": {
+    "item": "Submaximal-speed practice increases max finger speed and transfers intra-manually (Furuya et al., 2013, BMC Neurosci)",
+    "value": "Furuya et al. (2013) showed that practicing sequential finger movements at submaximal speed over days progressively raised maximum finger speed, lasted two months, and transferred within the same hand but not across hands."
+   },
+   "quote_to_find": "Piano practice of sequential finger movements at a submaximal speed over days progressively increased the maximum speed of trained movements. This increased maximum speed of finger movements was maintained two months after the practice.",
+   "k": 294
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 3,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/28800631/",
+   "about": {
+    "item": "Short-lag spacing (0-15 min) shows no spacing advantage in novice piano learning (Wiseheart et al., 2017, PLoS One)",
+    "value": "Wiseheart et al. (2017) found that spacing novice adult piano practice episodes by 0, 1, 5, 10, or 15 minutes produced no spacing advantage for note accuracy, key-pressure consistency, or timing after a 5-minute retention interval."
+   },
+   "quote_to_find": "No spacing effect was found, suggesting that the effect may not always be demonstrable for complex motor skills or non-verbal abilities (timing and motor skills).",
+   "k": 295
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 4,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/29494670/",
+   "about": {
+    "item": "Lower tempo variability and non-randomized schedules aid novice motor transfer (Caramiaux et al., 2018, PLoS One)",
+    "value": "Caramiaux et al. (2018) found that for adult piano novices, lower temporal variability and a non-randomized tempo schedule during practice reduced movement variability and improved transfer to new tempi and new sequences."
+   },
+   "quote_to_find": "lower temporal variability during practice facilitated transfer to new tempi and new sequences; non-randomized learning schedule improved transfer to new tempi and new sequences.",
+   "k": 296
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 5,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/38625576/",
+   "about": {
+    "item": "Auditory-motor practice outperforms listening alone for melody memory (Hua, 2024, Psychol Res)",
+    "value": "Hua (2024) found that pianists recognize melodies far more accurately after simultaneous auditory-motor practice than auditory listening alone, and that slower, temporally regular melodies are easier to recognize."
+   },
+   "quote_to_find": "The study outcomes unveiled that pianists are much better at recognizing tunes they generate themselves in auditory-motor practice than auditory practice alone.",
+   "k": 297
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 6,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/27333186/",
+   "about": {
+    "item": "Extended offline consolidation (24 hours / sleep) and age protection in piano motor memory (Müller et al., 2016, PLoS One)",
+    "value": "Müller et al. (2016) showed that prior piano motor experience boosts online learning and 24-hour offline procedural memory consolidation in older adults, requiring an extended consolidation window potentially involving sleep rather than 30 minutes."
+   },
+   "quote_to_find": "In a follow up independent control experiment, this compensatory effect of piano experience was not visible after a brief offline period of 30 minutes, hence requiring an extended consolidation window potentially involving sleep.",
+   "k": 298
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 7,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/22570723/",
+   "about": {
+    "item": "Multisensory (visual-auditory-motor) piano training reshapes multisensory cortex (Paraskevopoulos et al., 2012, PLoS One)",
+    "value": "Paraskevopoulos et al. (2012) demonstrated via MEG that short-term multisensory piano training (reading notation while playing and listening) alters multisensory cortical structures differently than audio-visual training without motor execution."
+   },
+   "quote_to_find": "The results suggest that multisensory training alters the function of multisensory structures, and not the uni-sensory ones along with their interconnections, and thus provide an answer to an important question presented by cognitive models of multisensory training.",
+   "k": 299
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 8,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/26139842/",
+   "about": {
+    "item": "Six-week adult piano training strengthens fronto-parietal and cerebellar auditory-motor networks (Herholz et al., 2016, Cereb Cortex)",
+    "value": "Herholz et al. (2016) found that six weeks of adult piano training increased fronto-parietal and cerebellar responses for newly learned auditory-motor associations, while pre-training auditory, hippocampal, and caudate activity predicted learning rate."
+   },
+   "quote_to_find": "Fronto-parietal and cerebellar areas related to storage of newly learned auditory-motor associations increased their response following training;",
+   "k": 300
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 9,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/23300946/",
+   "about": {
+    "item": "Finger-joint keystroke efficiency drives timing and force precision across tempi (Goebl & Palmer, 2013, PLoS One)",
+    "value": "Goebl and Palmer (2013) found via 3D motion capture that pianists with higher finger-joint keystroke efficiency achieved greater timing and force precision, and that keystroke efficiency stayed stable across fast tempi."
+   },
+   "quote_to_find": "Pianists with more efficient keystroke movements showed higher precision in timing and force measures. Keystroke efficiency and individual joint contributions remained stable across tempo conditions.",
+   "k": 301
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 10,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/17612811/",
+   "about": {
+    "item": "Individualized piano instruction improves executive function and working memory in older adults (Bugos et al., 2007, Aging Ment Health)",
+    "value": "Bugos et al. (2007) found in an RCT of musically naïve adults aged 60-85 that six months of Individualized Piano Instruction significantly improved Trail Making Test and Digit Symbol executive-function and working-memory scores."
+   },
+   "quote_to_find": "The experimental group significantly improved performance on the Trail Making Test and Digit Symbol measures as compared to healthy controls. Results of this study suggest that IPI may serve as an effective cognitive intervention for age-related cognitive decline.",
+   "k": 302
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 11,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/24198804/",
+   "about": {
+    "item": "Four months of daily piano practice boosts attention, mood, and quality of life (Seinfeld et al., 2013, Front Psychol)",
+    "value": "Seinfeld et al. (2013) showed that four months of piano lessons and daily practice in older adults improved Stroop inhibitory control and divided attention, reduced depression, and raised quality of life compared with other leisure activities."
+   },
+   "quote_to_find": "We found a significant improvement on the piano training group on the Stroop test that measures executive function, inhibitory control and divided attention.",
+   "k": 303
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 12,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/35292982/",
+   "about": {
+    "item": "Six months of adult piano training increases cortical thickness in bilateral auditory regions (Worschech et al., 2022, Ann N Y Acad Sci)",
+    "value": "Worschech et al. (2022) found in an RCT of 134 musically naïve adults aged 64-76 that six months of piano training increased cortical thickness in five bilateral auditory brain regions compared with music listening."
+   },
+   "quote_to_find": "In five regions-left Heschl's gyrus, left planum polare, bilateral superior temporal sulcus, and right Heschl's sulcus-we found an increase in CT in the piano training group compared with the musical culture group.",
+   "k": 304
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 13,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/37143214/",
+   "about": {
+    "item": "One year of piano lessons improves fine motor control and M1 grey matter in older adults (Worschech et al., 2023, Eur J Neurosci)",
+    "value": "Worschech et al. (2023) found in an RCT of 156 musically naïve older adults that 12 months of piano practice produced greater gains in unimanual fine motor control coupled with contralateral M1 grey matter volume changes, transferring to untrained motor tasks."
+   },
+   "quote_to_find": "During the learning process, the consolidation of piano skills appears to take place in sensorimotor networks, enabling musicians to perform untrained motor tasks with higher acuity.",
+   "k": 305
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 14,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/39702118/",
+   "about": {
+    "item": "Musically naïve older adults acquire piano skills independently of age or baseline aptitude (Losch et al., 2024, BMC Geriatr)",
+    "value": "Losch et al. (2024) found over 12 months of weekly piano practice in 156 older novices that participants improved articulation, dynamics, and MIDI scale accuracy independently of age, baseline cognitive reserve, or initial aptitude."
+   },
+   "quote_to_find": "Musically naïve older adults can acquire diverse musical abilities, which progress independently, suggesting a broad spectrum of musical abilities rather than a single general musical aptitude.",
+   "k": 306
+  },
+  {
+   "task": "PIA-GEM-12",
+   "file": "piano_gemini_practice-research_20261211-1800.json",
+   "row": 15,
+   "page": "https://pubmed.ncbi.nlm.nih.gov/39679985/",
+   "about": {
+    "item": "Sustained (>6 months) piano practice enhances cognitive flexibility more than listening (Mack et al., 2025, Psychol Aging)",
+    "value": "Mack et al. (2025) found in a 1-year RCT of 153 older adults that weekly 60-minute piano lessons plus daily homework improved cognitive flexibility (mixing costs) more than active music listening, with transfer emerging mainly after six months."
+   },
+   "quote_to_find": "Both interventions potentially require longer than 6 months to induce behavioral transfer effects and are especially beneficial for individuals with lower cognitive flexibility levels.",
+   "k": 307
+  },
+  {
+   "task": "PRI-GEM-20",
+   "file": "privacy_gemini_ccpa-rights_20261211-1815.json",
+   "row": 12,
+   "page": "https://privacy.ca.gov/drop/",
+   "about": {
+    "item": "Delete Act / DROP — How to use DROP & Data Broker 45-day / 90-day deadlines",
+    "value": "Free at privacy.ca.gov/drop in 3 steps: (1) verify California residency via California Identity Gateway, (2) create profile with basic identifiers, (3) submit one request to 600+ registered data brokers. Starting August 1, 2026, data brokers must access DROP at least every 45 days to process requests and report status within 45 days of retrieval (up to 90 days for status updates)."
+   },
+   "quote_to_find": "data brokers must access DROP at least once every 45 days to begin processing deletion requests. It could take up to 90 days to see your status updated in DROP. Timing of status updates may vary by data broker.",
+   "k": 308
+  },
+  {
+   "task": "PRI-GEM-19",
+   "file": "privacy_gemini_freezes_20261211-1815.json",
+   "row": 1,
+   "page": "https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts",
+   "about": {
+    "item": "FTC — Credit freeze cost, duration, and credit score impact",
+    "value": "Free by federal law to place or lift; lasts until you lift it; does not affect your credit score; anyone can place one even without identity theft."
+   },
+   "quote_to_find": "When a credit freeze is in place, nobody can open a new credit account in your name. There’s no cost to place or lift a credit freeze",
+   "k": 309
+  },
+  {
+   "task": "PRI-GEM-19",
+   "file": "privacy_gemini_freezes_20261211-1815.json",
+   "row": 2,
+   "page": "https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts",
+   "about": {
+    "item": "FTC — How to place and temporarily lift a credit freeze",
+    "value": "Contact all three nationwide bureaus (Equifax, Experian, TransUnion) individually to freeze; temporarily lift at the specific bureau a lender checks when applying for credit, a job, an apartment, or insurance, then re-freeze."
+   },
+   "quote_to_find": "It is a good idea to identify which bureau a lender will use to check your credit and just lift the freeze at that one bureau, and then put the freeze back in place once the need for a credit check passes.",
+   "k": 310
+  },
+  {
+   "task": "PRI-GEM-19",
+   "file": "privacy_gemini_freezes_20261211-1815.json",
+   "row": 3,
+   "page": "https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts",
+   "about": {
+    "item": "FTC — Child credit freeze rules (minors under age 16)",
+    "value": "Free credit freeze available for children under 16; stays in place until the parent/guardian tells the bureaus to remove it; uses a separate bureau-specific process from adult freezes."
+   },
+   "quote_to_find": "If your child is under 16, request a free credit freeze to make it harder for someone to open new accounts in your child's name. The freeze stays in place until you tell the credit bureaus to remove it.",
+   "k": 311
+  },
+  {
+   "task": "PRI-GEM-19",
+   "file": "privacy_gemini_freezes_20261211-1815.json",
+   "row": 8,
+   "page": "https://www.transunion.com/credit-freeze",
+   "about": {
+    "item": "TransUnion — How to freeze, lift, or remove & cost",
+    "value": "Free to add, temporarily lift, or remove online through the TransUnion Service Center, by phone at 800-916-8800, or by mail; remains in place until you request removal."
+   },
+   "quote_to_find": "It’s absolutely free to freeze, unfreeze and temporarily lift a freeze on your credit, and it won’t affect your credit score.",
+   "k": 312
+  },
+  {
+   "task": "PRI-GEM-19",
+   "file": "privacy_gemini_freezes_20261211-1815.json",
+   "row": 9,
+   "page": "https://www.transunion.com/credit-freeze/credit-freeze-faq",
+   "about": {
+    "item": "TransUnion — Freeze/thaw timing (online/phone vs. mail) & protected consumer freeze",
+    "value": "Online or phone freeze/thaw takes effect almost immediately (advisable to wait a few minutes before a lender pulls); mail requests take up to 3 business days from receipt. Protected Consumer Freeze for minors (15 and under) or incapacitated adults is requested by mail with proof of authority and identity."
+   },
+   "quote_to_find": "If you request to add, lift or remove a freeze by mail, it may take up to three business days from the date TransUnion receives the request to go into effect.",
+   "k": 313
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 1,
+   "page": "https://www.meta.com/help/accounts-center/1894490827562393/",
+   "about": {
+    "item": "Accounts Center — unified cross-account settings (Facebook & Instagram)",
+    "value": "Where: Settings > Accounts Center (Facebook, Instagram, Messenger, Threads, WhatsApp). What it does: Manages settings across linked accounts; some ad preferences sync across all accounts. Private choice: Move accounts out of Accounts Center to manage individually (note prior synced changes remain)."
+   },
+   "quote_to_find": "You can move accounts out of an Accounts Center at any time if you’d like to manage these settings differently for each account in their own Accounts Center.",
+   "k": 314
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 2,
+   "page": "https://www.meta.com/help/accounts-center/",
+   "about": {
+    "item": "Accounts Center — cross-account ad personalization & follow suggestions",
+    "value": "Where: Accounts Center > Accounts. What it does: Linking Facebook, Instagram, WhatsApp, or Meta accounts lets Meta combine information across accounts for personalized ads and follow suggestions. Private choice: Keep Facebook and Instagram in separate Accounts Centers or remove accounts."
+   },
+   "quote_to_find": "After you add accounts to the same Accounts Center, we’ll use information across those accounts to provide a more personalized experience like personalized ads and suggesting accounts to follow across Meta technologies like Facebook, Instagram and Meta Horizon",
+   "k": 315
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 3,
+   "page": "https://www.messenger.com/help/247395082112892",
+   "about": {
+    "item": "Ad Preferences — location, tabs, and total ad volume limit",
+    "value": "Where: Profile picture > Settings & privacy > Settings > Meta Account (or Accounts Center) > Ad preferences (Customize ads & Manage info tabs). What it does: Controls targeting info used for ads, but cannot hide all ads or reduce total ad count. Private choice: Restrict all targeting options under Manage info."
+   },
+   "quote_to_find": "Note: Changing your ad preferences influences which ads you see, but it won’t change the total number of ads you see.",
+   "k": 316
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 4,
+   "page": "https://www.meta.com/help/accounts-center/1894490827562393/",
+   "about": {
+    "item": "Ad Preferences — Ad topics (See less) across Facebook & Instagram",
+    "value": "Where: Accounts Center > Account settings > Ad preferences > Customize ads > Ad topics. What it does: Lets you reduce ads on topics such as alcohol, gambling, parenting, or pets; syncs across linked Facebook and Instagram accounts. Private choice: Select 'See less' on sensitive or unwanted topics."
+   },
+   "quote_to_find": "To help influence your ad experience on Facebook or Instagram, you can choose to see fewer ads about certain topics like alcohol, gambling, parenting or pets.",
+   "k": 317
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 5,
+   "page": "https://www.messenger.com/help/247395082112892",
+   "about": {
+    "item": "Ad Preferences — Hide ads from specific advertisers",
+    "value": "Where: Ad preferences > Customize ads > Advertisers you saw ads from. What it does: Lists recent advertisers targeting you based on on- and off-Facebook activity. Private choice: Tap or click any unwanted advertiser and select Hide ads."
+   },
+   "quote_to_find": "These are advertisers we think will be most interesting and relevant to you based on your activity on and off Facebook. You can choose to hide ads from these advertisers and view which advertisers you’ve already hidden.",
+   "k": 318
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 6,
+   "page": "https://www.meta.com/help/accounts-center/1894490827562393/",
+   "about": {
+    "item": "Ad Preferences — Categories used to reach you (profile info & interest categories)",
+    "value": "Where: Accounts Center > Ad preferences > Manage info > Categories used to reach you. What it does: Controls what profile information and Meta-associated categories advertisers can use to personalize ads. Private choice: Review assigned categories and remove yourself from each."
+   },
+   "quote_to_find": "You can choose what profile information is used to help personalize your ads. You can also choose whether advertisers can reach you based on other categories that we associate with you. You can review these categories and remove yourself at any time.",
+   "k": 319
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 7,
+   "page": "https://www.meta.com/help/accounts-center/1894490827562393/",
+   "about": {
+    "item": "Ad Preferences — Audience-based advertising (off-Meta custom audiences)",
+    "value": "Where: Accounts Center > Ad preferences > Manage info > Audience-based advertising. What it does: Shows advertisers whose audiences include you based on off-Meta information or activity. Private choice: Disallow Meta from showing you ads based on these advertiser-uploaded audiences."
+   },
+   "quote_to_find": "You can view the advertisers whose audiences you have been included in based on your information or activity off-Meta technologies, and decide whether we can show you ads based on this information.",
+   "k": 320
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 8,
+   "page": "https://www.messenger.com/help/247395082112892",
+   "about": {
+    "item": "Ad Preferences — Ads shown by Meta in other apps",
+    "value": "Where: Settings & privacy > Settings > Meta Account (or Accounts Center) > Ad preferences > Manage info. What it does: Controls whether Meta uses your preferences to show you ads in third-party apps outside Meta products. Private choice: Opt out of ads shown by Meta in other apps."
+   },
+   "quote_to_find": "In the Manage info tab you can: Manage information from your profile used to show you ads Personalize ads based on your activity from other businesses Choose if you get ads shown by Meta in other apps Choose who can see your social interactions alongside ads",
+   "k": 321
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 9,
+   "page": "https://www.facebook.com/help/messenger-app/443357099140264",
+   "about": {
+    "item": "Ad Preferences — Social interactions alongside ads",
+    "value": "Where: Privacy Checkup > Your ad preferences (or Accounts Center > Ad preferences > Manage info > Social interactions). What it does: Controls who can see your likes or follows displayed next to a Facebook ad. Private choice: Restrict visibility to Only me."
+   },
+   "quote_to_find": "Choose who can see your social interactions (example: things you have liked or followed on Facebook) next to a Facebook ad.",
+   "k": 322
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 10,
+   "page": "https://www.facebook.com/help/messenger-app/207216349317757/",
+   "about": {
+    "item": "Why am I seeing this ad? (Ad targeting transparency)",
+    "value": "Where: Top-right Options menu on any ad > Why am I seeing this ad?. What it does: Surfaces on-Meta and off-Meta activity factors (likes, clicks, advertiser-shared activity) that influenced why an ad was shown. Private choice: Audit targeting sources and hide or adjust ad preferences."
+   },
+   "quote_to_find": "These models help surface how certain activity both on and off Meta technologies may have contributed to Facebook showing you a particular ad.",
+   "k": 323
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 13,
+   "page": "https://www.meta.com/help/accounts-center/1894490827562393/",
+   "about": {
+    "item": "Off-Meta Activity — cross-account enforcement in Accounts Center",
+    "value": "Where: Accounts Center > Account settings > Activity from other businesses. What it does: Turning off Activity from other businesses on any account in an Accounts Center applies that opt-out across all linked accounts (e.g., Facebook and Instagram). Private choice: Turn off on any linked account to cover both platforms."
+   },
+   "quote_to_find": "If you’ve turned off the Activity from other businesses setting on any of the accounts in an Accounts Center, we’ll apply that choice for all accounts in that Accounts Center.",
+   "k": 324
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 14,
+   "page": "https://www.facebook.com/help/messenger-app/275925085769221/",
+   "about": {
+    "item": "Location — Facebook Location Services (iOS and Android device setting)",
+    "value": "Where: Mobile device Settings (iOS: Location Services > Facebook; Android: Settings > Apps > Facebook > Permissions > Location). What it does: Controls whether the Facebook app can access device location data. Private choice: Set to Never / Deny (turn Location Services off for Facebook)."
+   },
+   "quote_to_find": "You can turn Location Services for Facebook on or off in your device settings.",
+   "k": 325
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 15,
+   "page": "https://www.messenger.com/help/278928889350358",
+   "about": {
+    "item": "Location — Location estimation even when Location Services is off",
+    "value": "Where: Device Location Services + in-app check-ins/events. What it does: Even when Location Services is off, Meta may still estimate location using check-ins, events, Wi-Fi connection, and IP address for personalization, account security, and ads. Private choice: Keep Location Services off and avoid location check-ins/tags."
+   },
+   "quote_to_find": "When Location Services is turned off, we may still estimate your location using things like check-ins, events and information about your internet connection.",
+   "k": 326
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 16,
+   "page": "https://about.instagram.com/blog/announcements/instagram-new-features-connect-friends",
+   "about": {
+    "item": "Location — Instagram Map location sharing",
+    "value": "Where: Instagram DM inbox (top) > Instagram Map. What it does: Opt-in feature that shares your last active location with selected friends whenever you open or return to the app. Private choice: Leave location sharing off (off by default unless you opt in) or set audience to No one."
+   },
+   "quote_to_find": "Stay up-to-date with friends with the Instagram map. You can opt into sharing your last active location with friends you pick, and you can turn it off anytime.",
+   "k": 327
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 19,
+   "page": "https://www.facebook.com/help/messenger-app/443357099140264",
+   "about": {
+    "item": "Facebook Privacy Checkup — 5-part privacy and security walkthrough",
+    "value": "Where: Main Facebook profile > Profile picture > Settings & privacy > Privacy Checkup. What it does: Reviews who sees what you share (profile info, posts, blocked list), account security (password, login alerts), how people find you (friend requests, phone/email lookup), data settings, and ad preferences. Private choice: Restrict all 5 sections to Friends or Only me."
+   },
+   "quote_to_find": "Privacy Checkup walks you through who sees what you share, account security, how people find you, data settings and ad preferences, so you share with the people you want.",
+   "k": 328
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 20,
+   "page": "https://www.messenger.com/help/120939471321735",
+   "about": {
+    "item": "Facebook Post Audience Selector — per-post vs. default audience",
+    "value": "Where: Post composer (below your name) and Privacy Settings for default audience. What it does: Sets who can view each post (Public, Friends, Custom, Only me); changing one post's audience does not change your default for future posts. Private choice: Set default post audience to Friends (or Only me) and limit past posts."
+   },
+   "quote_to_find": "If you choose a new audience for your post, you’ll only change the audience for that specific post.",
+   "k": 329
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 21,
+   "page": "https://www.messenger.com/help/246629975377810",
+   "about": {
+    "item": "Facebook Profile and Tagging — who can see others' posts on your profile",
+    "value": "Where: Settings & privacy > Settings > Audience and visibility > Profile and tagging > Who can see what others post on your profile?. What it does: Limits who can view third-party posts on your timeline (note posts may still appear in Feed/Search for that audience). Private choice: Set to Friends or Only me."
+   },
+   "quote_to_find": "If you want to limit who sees what others post on your Facebook profile, you can select an audience in your settings.",
+   "k": 330
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 22,
+   "page": "https://www.messenger.com/help/170585223002660",
+   "about": {
+    "item": "Facebook Apps and Websites — remove third-party app logins",
+    "value": "Where: Settings & privacy > Settings > Your activity > Apps and websites. What it does: Removes connected third-party apps/games so they stop posting to your timeline (note apps may retain previously collected data until you ask the developer to delete it). Private choice: Remove all unused apps and request developer deletion."
+   },
+   "quote_to_find": "Once you’ve removed the app or game, it should no longer post to your timeline.",
+   "k": 331
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 23,
+   "page": "https://www.messenger.com/help/355489824655936",
+   "about": {
+    "item": "Facebook Contact Uploading — continuous mobile contact sync",
+    "value": "Where: Facebook mobile app > Settings & privacy > Settings > Accounts Center > Your information and permissions > Upload contacts. What it does: Continuously uploads selected mobile contacts to Facebook; can only be managed in the mobile app. Private choice: Toggle Upload contacts Off and remove previously uploaded contacts."
+   },
+   "quote_to_find": "You can only manage continuous contact uploading in the Facebook app.",
+   "k": 332
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 24,
+   "page": "https://about.instagram.com/blog/tips-and-tricks/privacy-and-safety-tips-for-instagram",
+   "about": {
+    "item": "Instagram Private Account & Teen Account defaults",
+    "value": "Where: Instagram Profile > Settings > Private Account. What it does: Standard accounts are public by default; Private Account requires approving every follow request and allows removing followers without blocking (teens under 16 are automatically defaulted into private Teen Accounts). Private choice: Toggle Private Account On."
+   },
+   "quote_to_find": "By default, each Instagram account is visible to the entire community. Switching to a private account allows you to control who sees your content.",
+   "k": 333
+  },
+  {
+   "task": "PRI-GEM-18",
+   "file": "privacy_gemini_meta_20261211-1815.json",
+   "row": 25,
+   "page": "https://www.messenger.com/help/messenger-app/900555049971532",
+   "about": {
+    "item": "Active Status — online visibility across Facebook & Messenger",
+    "value": "Where: App settings in Messenger and Facebook separately (Active Status). What it does: Shows an Active dot when you are online or recently active; turning it off in one app does not turn it off in the other. Private choice: Turn Active Status off in every Meta app you use."
+   },
+   "quote_to_find": "When your active status is turned off for one app (example: Messenger), you may still appear active on a different app (example: Facebook) that doesn’t have it turned off.",
+   "k": 334
+  },
+  {
+   "task": "QMR-GEM-03",
+   "file": "quartermaster_gemini_ship-supplies_20261211-1830.json",
+   "row": 8,
+   "page": "https://store.usps.com/store/results/free-shipping-supplies/_/N-alnx4j",
+   "about": {
+    "item": "USPS Priority Mail Medium Cube-Shaped Box (free non-Flat Rate supply)",
+    "value": "7-1/4\"(L) x 7-1/4\"(W) x 6-1/2\"(H); Pack of 10 or 25; $0.00 (priced by weight and zone, up to 70 lbs)"
+   },
+   "quote_to_find": "Priority Mail® Medium Cube-Shaped Box Pack of 10 or 25 7-1/4\"(L) x 7-1/4\"(W) x 6-1/2\"(H) $0.00",
+   "k": 335
+  },
+  {
+   "task": "QMR-GEM-03",
+   "file": "quartermaster_gemini_ship-supplies_20261211-1830.json",
+   "row": 9,
+   "page": "https://store.usps.com/store/results/free-shipping-supplies/_/N-alnx4j",
+   "about": {
+    "item": "USPS Priority Mail Side-Loading Large Box (free non-Flat Rate supply)",
+    "value": "15\"(L) x 12\"(W) x 3-1/8\"(H); Pack of 10 or 25; $0.00 (priced by weight and zone, up to 70 lbs)"
+   },
+   "quote_to_find": "Priority Mail® Side-Loading Large Box Pack of 10 or 25 15\"(L) x 12\"(W) x 3-1/8\"(H) $0.00",
+   "k": 336
+  },
+  {
+   "task": "QMR-GEM-01",
+   "file": "quartermaster_gemini_staples_20261211-1830.json",
+   "row": 1,
+   "page": "https://web.archive.org/web/20261211155854/https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/shelf-stable-food",
+   "about": {
+    "item": "Low-acid canned goods (canned meat, poultry, stews, soups, beans, vegetables)",
+    "value": "Sealed: 2 to 5 years on shelf; Opened: 3 to 4 days in the refrigerator"
+   },
+   "quote_to_find": "Low-acid canned goods. Examples: canned meat and poultry, stews, soups (except tomato), spaghetti (noodle and pasta) products, potatoes, corn, carrots, spinach, beans, beets, peas, and pumpkin. 2 to 5 years 3 to 4 days in the refrigerator",
+   "k": 337
+  },
+  {
+   "task": "QMR-GEM-01",
+   "file": "quartermaster_gemini_staples_20261211-1830.json",
+   "row": 2,
+   "page": "https://web.archive.org/web/20261211155854/https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/shelf-stable-food",
+   "about": {
+    "item": "High-acid canned goods (tomatoes, fruit, juices, pickles, sauerkraut)",
+    "value": "Sealed: 12 to 18 months on shelf; Opened: 5 to 7 days in the refrigerator"
+   },
+   "quote_to_find": "all berries, pickles, sauerkraut, and foods treated with vinegar-based sauces or dressings like German potato salad and sauerbraten. 12 to 18 months 5 to 7 days in the refrigerator",
+   "k": 338
+  },
+  {
+   "task": "QMR-GEM-01",
+   "file": "quartermaster_gemini_staples_20261211-1830.json",
+   "row": 3,
+   "page": "https://web.archive.org/web/20261211155854/https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/shelf-stable-food",
+   "about": {
+    "item": "Canned ham (shelf-stable)",
+    "value": "Sealed: 2 to 5 years on shelf; Opened: 3 to 4 days in the refrigerator"
+   },
+   "quote_to_find": "Canned ham (shelf-stable) 2 to 5 years 3 to 4 days in the refrigerator",
+   "k": 339
+  },
+  {
+   "task": "QMR-GEM-01",
+   "file": "quartermaster_gemini_staples_20261211-1830.json",
+   "row": 4,
+   "page": "https://web.archive.org/web/20261211155854/https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/shelf-stable-food",
+   "about": {
+    "item": "Home canned foods",
+    "value": "Sealed: 12 months (before using, boil 10 min high-acid / 20 min low-acid); Opened: 3 to 4 days in the refrigerator"
+   },
+   "quote_to_find": "Home canned foods 12 months. Before using, boil 10 minutes for high-acid foods; 20 minutes for low-acid foods. 3 to 4 days in the refrigerator",
+   "k": 340
+  },
+  {
+   "task": "QMR-GEM-01",
+   "file": "quartermaster_gemini_staples_20261211-1830.json",
+   "row": 5,
+   "page": "https://web.archive.org/web/20261211155854/https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/shelf-stable-food",
+   "about": {
+    "item": "Tuna and other seafood in retort pouches",
+    "value": "Sealed: 18 months on shelf; Opened: 3 to 4 days in the refrigerator"
+   },
+   "quote_to_find": "Tuna and other seafood in retort pouches 18 months 3 to 4 days in the refrigerator",
+   "k": 341
+  },
+  {
+   "task": "QMR-GEM-01",
+   "file": "quartermaster_gemini_staples_20261211-1830.json",
+   "row": 6,
+   "page": "https://web.archive.org/web/20261211155854/https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/shelf-stable-food",
+   "about": {
+    "item": "MREs (Meal, Ready to Eat)",
+    "value": "Sealed: 1 mo at 120°F, 1.5 yr at 100°F, 2.5 yr at 90°F, 4 yr at 80°F, 4.5 yr at 70°F, 7 yr at 60°F; refrigeration increases shelf-stable time"
+   },
+   "quote_to_find": "MREs (Meal, Ready to Eat) 120 °F, 1 month 100 °F, 1 1/2 years 90 °F, 2 1/2 years 80 °F, 4 years 70 °F, 4 1/2 years 60 °F, 7 years Refrigeration will increase the shelf-stable storage times.",
+   "k": 342
+  },
+  {
+   "task": "QMR-GEM-01",
+   "file": "quartermaster_gemini_staples_20261211-1830.json",
+   "row": 7,
+   "page": "https://web.archive.org/web/20261211155854/https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/shelf-stable-food",
+   "about": {
+    "item": "Jerky, commercially packaged",
+    "value": "Sealed: 12 months on shelf; Opened: N/A"
+   },
+   "quote_to_find": "Jerky, commercially packaged 12 months N/A",
+   "k": 343
+  },
+  {
+   "task": "QMR-GEM-01",
+   "file": "quartermaster_gemini_staples_20261211-1830.json",
+   "row": 8,
+   "page": "https://web.archive.org/web/20261211155854/https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/shelf-stable-food",
+   "about": {
+    "item": "Hard/dry sausage",
+    "value": "Sealed: 6 weeks in pantry; Opened: 3 weeks refrigerated, or until it no longer smells or tastes good"
+   },
+   "quote_to_find": "Hard/dry sausage 6 weeks in pantry 3 weeks refrigerated, or until it no longer smells or tastes good.",
+   "k": 344
+  },
+  {
+   "task": "QMR-GEM-01",
+   "file": "quartermaster_gemini_staples_20261211-1830.json",
+   "row": 29,
+   "page": "https://web.archive.org/web/20261210234133/https://www.ready.gov/food",
+   "about": {
+    "item": "FEMA Ready.gov household emergency food safety & damaged-can rule",
+    "value": "Discard food at room temperature 2+ hours; never eat from swollen, dented, or corroded cans"
+   },
+   "quote_to_find": "Don’t: Eat foods from cans that are swollen, dented or corroded, even though the product may look safe to eat.",
+   "k": 345
+  },
+  {
+   "task": "QMR-GEM-01",
+   "file": "quartermaster_gemini_staples_20261211-1830.json",
+   "row": 30,
+   "page": "https://web.archive.org/web/20261210234133/https://www.ready.gov/food",
+   "about": {
+    "item": "FEMA Ready.gov temperature danger zone & power-outage storage rule",
+    "value": "Bacteria grow rapidly between 40°F and 140°F; unopened refrigerator keeps food cold about 4 hours at 40°F or below"
+   },
+   "quote_to_find": "Bacteria in food grow rapidly at temperatures between 40 and 140 degrees Fahrenheit and if these foods are consumed you can become very sick.",
+   "k": 346
+  },
+  {
+   "task": "REC-GEM-16",
+   "file": "records_gemini_passport_20261211-1800.json",
+   "row": 1,
+   "page": "https://travel.state.gov/en/passports/renew-replace/mail.html",
+   "about": {
+    "item": "Mail renewal (DS-82) eligibility requirements",
+    "value": "Most recent passport can be submitted, never reported lost or stolen, issued within the last 15 years, issued at age 16 or older (valid 10 years), in current name (or with legal name-change document), and undamaged."
+   },
+   "quote_to_find": "Your passport was issued when you were age 16 or older and was valid for 10 years.",
+   "k": 347
+  },
+  {
+   "task": "REC-GEM-16",
+   "file": "records_gemini_passport_20261211-1800.json",
+   "row": 2,
+   "page": "https://travel.state.gov/en/passports/renew-replace/online.html",
+   "about": {
+    "item": "Online renewal eligibility requirements",
+    "value": "10-year passport expiring within 1 year or expired less than 5 years ago, applicant age 25+, no personal info changes, routine service only (not traveling for at least 6 weeks), located in a U.S. state or territory, passport undamaged and not lost/stolen."
+   },
+   "quote_to_find": "The passport you are renewing is (or was) valid for 10 years. It must be expiring within 1 year or have expired less than 5 years ago. Check your passport's date of issue and expiration.",
+   "k": 348
+  },
+  {
+   "task": "REC-GEM-16",
+   "file": "records_gemini_passport_20261211-1800.json",
+   "row": 3,
+   "page": "https://travel.state.gov/en/passports/renew-replace/online.html",
+   "about": {
+    "item": "Online renewal routine-only rule & official portal",
+    "value": "Official portal is opr.travel.state.gov; applicant must not be traveling for at least 6 weeks because online renewals cannot be expedited."
+   },
+   "quote_to_find": "You are not traveling for at least 6 weeks from the date you will submit your application. Online renewals cannot be expedited.",
+   "k": 349
+  },
+  {
+   "task": "REC-GEM-16",
+   "file": "records_gemini_passport_20261211-1800.json",
+   "row": 4,
+   "page": "https://travel.state.gov/en/passports/renew-replace/mail.html",
+   "about": {
+    "item": "DS-82 form printing & no $35 facility fee",
+    "value": "Print Form DS-82 on single-sided paper (double-sided not accepted), sign and date, and mail it directly; postal employees should not charge a $35 facility fee."
+   },
+   "quote_to_find": "Note: If you are renewing your passport with Form DS-82, you must mail your application. Postal employees should not charge you a $35 facility fee or review your form and documents before you mail them.",
+   "k": 350
+  },
+  {
+   "task": "REC-GEM-16",
+   "file": "records_gemini_passport_20261211-1800.json",
+   "row": 5,
+   "page": "https://travel.state.gov/en/passports/renew-replace/mail.html",
+   "about": {
+    "item": "DS-82 old passport submission & return rule",
+    "value": "Must submit most recent U.S. passport with DS-82 application; returned in a separate mailing up to 2 weeks (up to 4 weeks for supporting documents) after new passport arrives."
+   },
+   "quote_to_find": "When you renew by mail, you must submit your most recent passport with your application. We will return your most recent passport book or card in a separate mailing. This may take up to 2 weeks after you get your new passport.",
+   "k": 351
+  },
+  {
+   "task": "REC-GEM-16",
+   "file": "records_gemini_passport_20261211-1800.json",
+   "row": 6,
+   "page": "https://travel.state.gov/en/passports/renew-replace/mail.html",
+   "about": {
+    "item": "DS-82 photo requirement & stapling rule",
+    "value": "Provide 1 passport photo stapled vertically in the 4 corners as close to outer edges as possible; do not bend the photo."
+   },
+   "quote_to_find": "You must staple your photo to the application. Follow the instructions on the application. Use four staples vertically in the corners as close to the outer edges of the photo as possible.",
+   "k": 352
+  },
+  {
+   "task": "REC-GEM-16",
+   "file": "records_gemini_passport_20261211-1800.json",
+   "row": 7,
+   "page": "https://travel.state.gov/en/passports/renew-replace/mail.html",
+   "about": {
+    "item": "DS-82 payment method & check memo rule",
+    "value": "Personal check or money order payable to U.S. Department of State (no cash); write applicant's full name and date of birth on the front."
+   },
+   "quote_to_find": "Pay using a personal check or money order. Make it payable to the U.S. Department of State. Do not send cash.",
+   "k": 353
+  },
+  {
+   "task": "REC-GEM-16",
+   "file": "records_gemini_passport_20261211-1800.json",
+   "row": 8,
+   "page": "https://travel.state.gov/en/passports/renew-replace/online.html",
+   "about": {
+    "item": "Adult renewal fees (book, card, and both)",
+    "value": "Passport Book: $130; Passport Card: $30; Passport Book and Card: $160 (online or DS-82 by mail)."
+   },
+   "quote_to_find": "Passport book and card: $160",
+   "k": 354
+  },
+  {
+   "task": "REC-GEM-16",
+   "file": "records_gemini_passport_20261211-1800.json",
+   "row": 9,
+   "page": "https://travel.state.gov/en/passports/renew-replace/mail.html",
+   "about": {
+    "item": "Expedited service fee & 1-3 day return delivery fee",
+    "value": "Expedited service: +$60; 1-3 day return delivery (passport book only, not card-only): +$26.87."
+   },
+   "quote_to_find": "For faster (2-3 weeks) expedited service, add $60 to your application fee. If you want us to ship your completed passport in 1-3 days after we issue it, add $26.87 to your application fee.",
+   "k": 355
+  },
+  {
+   "task": "REC-GEM-16",
+   "file": "records_gemini_passport_20261211-1800.json",
+   "row": 10,
+   "page": "https://travel.state.gov/en/passports/apply/help/processing-time.html",
+   "about": {
+    "item": "Current passport processing times (published today)",
+    "value": "Routine processing: 4-6 weeks; Expedited processing: 2-3 weeks; Urgent travel: appointment at passport agency with proof of international travel within 14 calendar days."
+   },
+   "quote_to_find": "Routine processing takes 4-6 weeks.",
+   "k": 356
+  },
+  {
+   "task": "REC-GEM-16",
+   "file": "records_gemini_passport_20261211-1800.json",
+   "row": 11,
+   "page": "https://travel.state.gov/en/passports/apply/help/processing-time.html",
+   "about": {
+    "item": "Mailing times excluded from processing times",
+    "value": "Mailing times are not included: add up to 2 weeks for application delivery and another 2 weeks to receive the new passport after mailing."
+   },
+   "quote_to_find": "Mailing times are not part of the processing time. Consider the total time it will take to receiveyour passport when you are booking travel.",
+   "k": 357
+  },
+  {
+   "task": "REC-GEM-16",
+   "file": "records_gemini_passport_20261211-1800.json",
+   "row": 12,
+   "page": "https://travel.state.gov/en/passports/renew-replace/report-passport-lost-stolen.html",
+   "about": {
+    "item": "Reporting a lost or stolen passport & replacement rule",
+    "value": "Report immediately online (Online Form Filler cancels within 1 business day), by mail (Form DS-64), or in person (Form DS-11); reporting cancels the passport permanently and replacement requires applying in person."
+   },
+   "quote_to_find": "Reporting your passport lost or stolen does not replace it. You must apply in person again if you want a replacement passport.",
+   "k": 358
+  }
+ ]
+}

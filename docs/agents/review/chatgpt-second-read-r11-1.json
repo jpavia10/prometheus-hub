@@ -1,0 +1,2200 @@
+{
+ "about": "ChatGPT second read, round 11 part 1 (Prometheus Hub, 11 Dec 2026). Rows from Gemini's 11 Dec files whose pages Claude's script reader could not open (bot walls, pages built by script, blocked sites). For each row: open 'page' in a real browser, check what 'about' says against the page, and Ctrl+F 'quote_to_find'. Write what YOU read.",
+ "rows": [
+  {
+   "task": "AET-GEM-24",
+   "file": "aether_gemini_aqi_20261211-1815.json",
+   "row": 5,
+   "page": "https://aqs.epa.gov/aqsweb/airdata/aqs_sites.zip",
+   "about": {
+    "item": "Nearest active EPA AQS monitoring station to Frazier Park: Lebec (06-029-2009)",
+    "value": "Lebec, 1277 Beartrap Road, Lebec, CA 93243 (34.841567, -118.860588; ~4.9 mi ENE of Frazier Park)"
+   },
+   "quote_to_find": "\"06\",\"029\",\"2009\",34.841567,-118.860588,\"WGS84\",1063.14,\"AGRICULTURAL\",\"RURAL\",\"2009-01-01\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",-8,\"San Joaquin Valley Unified Air Pollution Control District\",\"Lebec\",\"1277 Beartrap Road Lebec, CA 93243\",\"93243\",\"California\",\"Kern\",\"Not in a City\",\"Bakersfield, CA\",\"\",\"2026-06-26\"",
+   "k": 1
+  },
+  {
+   "task": "AET-GEM-24",
+   "file": "aether_gemini_aqi_20261211-1815.json",
+   "row": 6,
+   "page": "https://aqs.epa.gov/aqsweb/airdata/annual_conc_by_monitor_2025.zip",
+   "about": {
+    "item": "Lebec station (06-029-2009, 4.9 mi) 2025 & 2026 PM2.5 (88502) days over AQI 100",
+    "value": "2025: 0 days > AQI 100 (348 24-hr obs, max 32.8 ug/m3, max AQI 95); 2026: not published as of 2026-12-11"
+   },
+   "quote_to_find": "\"06\",\"029\",\"2009\",\"88502\",3,34.841567,-118.860588,\"WGS84\",\"Acceptable PM2.5 AQI & Speciation Mass\",\"24-HR BLK AVG\",\"\",\"Observed Values\",\"\",2025,\"Micrograms/cubic meter (LC)\",\"No Events\",348,95,\"Y\",348,365,0,0,\"\",\"\",\"Certification not required\"",
+   "k": 2
+  },
+  {
+   "task": "AET-GEM-24",
+   "file": "aether_gemini_aqi_20261211-1815.json",
+   "row": 7,
+   "page": "https://aqs.epa.gov/aqsweb/airdata/annual_conc_by_monitor_2025.zip",
+   "about": {
+    "item": "Piru - Pacific station (06-111-0009, 29.9 mi, Ventura County) 2025 & 2026 days over AQI 100",
+    "value": "2025: 1 Ozone 8-hr exceedance (3 total days > AQI 100 incl. 2 PM2.5); 2026 (through Jan 31): 0 days"
+   },
+   "quote_to_find": "\"06\",\"111\",\"0009\",\"44201\",1,34.404281,-118.80998,\"NAD83\",\"Ozone\",\"8-HR RUN AVG BEGIN HOUR\",\"Ozone 8-hour 2015\",\"Daily maximum of 8-hour running average\",\"\",2025,\"Parts per million\",\"No Events\",6027,96,\"Y\",352,365,0,0,1,1,\"Certified\"",
+   "k": 3
+  },
+  {
+   "task": "AET-GEM-24",
+   "file": "aether_gemini_aqi_20261211-1815.json",
+   "row": 8,
+   "page": "https://aqs.epa.gov/aqsweb/airdata/annual_conc_by_monitor_2025.zip",
+   "about": {
+    "item": "Arvin-Di Giorgio station (06-029-5002, 30.1 mi, Kern County) 2025 & 2026 Ozone days over AQI 100",
+    "value": "2025: 5 days > AQI 100 (Ozone 8-hr 2015 standard); 2026: not published as of 2026-12-11"
+   },
+   "quote_to_find": "\"06\",\"029\",\"5002\",\"44201\",1,35.23918,-118.78863,\"NAD83\",\"Ozone\",\"8-HR RUN AVG BEGIN HOUR\",\"Ozone 8-hour 2015\",\"Daily maximum of 8-hour running average\",\"\",2025,\"Parts per million\",\"No Events\",6156,98,\"Y\",357,365,0,0,5,5,\"Certified\"",
+   "k": 4
+  },
+  {
+   "task": "AET-GEM-24",
+   "file": "aether_gemini_aqi_20261211-1815.json",
+   "row": 9,
+   "page": "https://aqs.epa.gov/aqsweb/airdata/annual_conc_by_monitor_2025.zip",
+   "about": {
+    "item": "Maricopa station (06-029-0008, 30.4 mi, Kern County) 2025 & 2026 Ozone days over AQI 100",
+    "value": "2025: 16 days > AQI 100 (Ozone 8-hr 2015 standard); 2026: not published as of 2026-12-11"
+   },
+   "quote_to_find": "\"06\",\"029\",\"0008\",\"44201\",1,35.051454,-119.40262,\"NAD83\",\"Ozone\",\"8-HR RUN AVG BEGIN HOUR\",\"Ozone 8-hour 2015\",\"Daily maximum of 8-hour running average\",\"\",2025,\"Parts per million\",\"No Events\",5846,93,\"Y\",340,365,0,0,16,16,\"Certified\"",
+   "k": 5
+  },
+  {
+   "task": "AET-GEM-24",
+   "file": "aether_gemini_aqi_20261211-1815.json",
+   "row": 10,
+   "page": "https://aqs.epa.gov/aqsweb/airdata/annual_conc_by_monitor_2025.zip",
+   "about": {
+    "item": "Santa Clarita station (06-037-6012, 38.5 mi, Los Angeles County) 2025 Ozone days over AQI 100",
+    "value": "2025: 66 days > AQI 100 (Ozone 8-hr 2015 standard); 2026 (through Mar 31): 6 days > AQI 100"
+   },
+   "quote_to_find": "\"06\",\"037\",\"6012\",\"44201\",1,34.38344,-118.5284,\"WGS84\",\"Ozone\",\"8-HR RUN AVG BEGIN HOUR\",\"Ozone 8-hour 2015\",\"Daily maximum of 8-hour running average\",\"\",2025,\"Parts per million\",\"No Events\",6078,97,\"Y\",353,365,0,0,66,66,\"Certified\"",
+   "k": 6
+  },
+  {
+   "task": "AET-GEM-24",
+   "file": "aether_gemini_aqi_20261211-1815.json",
+   "row": 11,
+   "page": "https://aqs.epa.gov/aqsweb/airdata/annual_aqi_by_county_2025.zip",
+   "about": {
+    "item": "Kern County 2025 countywide days over AQI 100 (EPA AirData Annual AQI by County)",
+    "value": "65 days > AQI 100 (61 Unhealthy for Sensitive Groups + 4 Unhealthy; Max AQI 200; 365 days with AQI)"
+   },
+   "quote_to_find": "\"California\",\"Kern\",2025,365,64,236,61,4,0,0,200,112,70,0,0,196,153,16",
+   "k": 7
+  },
+  {
+   "task": "AET-GEM-24",
+   "file": "aether_gemini_aqi_20261211-1815.json",
+   "row": 12,
+   "page": "https://aqs.epa.gov/aqsweb/airdata/annual_aqi_by_county_2026.zip",
+   "about": {
+    "item": "Kern County 2026 partial-year days over AQI 100 (EPA AirData Annual AQI by County, as of 2026-06-25)",
+    "value": "13 days > AQI 100 (13 Unhealthy for Sensitive Groups, 0 Unhealthy; Max AQI 135; 119 days with AQI; full-year 2026 not published as of 2026-12-11)"
+   },
+   "quote_to_find": "\"California\",\"Kern\",2026,119,36,70,13,0,0,0,135,105,59,0,0,0,119,0",
+   "k": 8
+  },
+  {
+   "task": "AET-GEM-21",
+   "file": "aether_gemini_outlook-jan-feb_20261211-1845.json",
+   "row": 1,
+   "page": "https://www.cpc.ncep.noaa.gov/products/predictions/30day/",
+   "about": {
+    "period": "Jan 2027",
+    "temperature": "not published as of 2026-12-11 (latest 30-day outlook issued November 30, 2026 covers December 2026; Jan 2027 scheduled for 17 Dec 2026)",
+    "precipitation": "not published as of 2026-12-11 (latest 30-day outlook issued November 30, 2026 covers December 2026; Jan 2027 scheduled for 17 Dec 2026)"
+   },
+   "quote_to_find": "Updated OFFICIAL 30-Day Forecasts Issued: November 30, 2026",
+   "k": 9
+  },
+  {
+   "task": "AET-GEM-23",
+   "file": "aether_gemini_wind_20261211-1815.json",
+   "row": 9,
+   "page": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-summary-of-the-month&stations=USW00023187&startDate=1975-03-01&endDate=1975-03-31&dataTypes=AWND,WSFG&units=standard&format=csv",
+   "about": {
+    "item": "NOAA NCEI GSOM all-time peak wind gust (WSFG) at Sandberg (USW00023187)",
+    "value": "101.1 mph in March 1975 (1975-03)"
+   },
+   "quote_to_find": "\"USW00023187\",\"1975-03\",,\"101.1\"",
+   "k": 10
+  },
+  {
+   "task": "AET-GEM-23",
+   "file": "aether_gemini_wind_20261211-1815.json",
+   "row": 10,
+   "page": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-summary-of-the-month&stations=USW00023187&startDate=2008-03-01&endDate=2008-03-31&dataTypes=AWND,WSF2,WSF5&units=standard&format=csv",
+   "about": {
+    "item": "NOAA NCEI GSOM windiest month on record (tied #1 average wind speed AWND) at Sandberg (USW00023187): March 2008",
+    "value": "17.2 mph monthly average wind speed (55.9 mph fastest 2-min wind, 66 mph fastest 5-sec gust)"
+   },
+   "quote_to_find": "\"USW00023187\",\"2008-03\",\"17.2\",\"55.9\",\"66\"",
+   "k": 11
+  },
+  {
+   "task": "AET-GEM-23",
+   "file": "aether_gemini_wind_20261211-1815.json",
+   "row": 11,
+   "page": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-summary-of-the-month&stations=USW00023187&startDate=2006-01-01&endDate=2006-01-31&dataTypes=AWND,WSF2,WSF5&units=standard&format=csv",
+   "about": {
+    "item": "NOAA NCEI GSOM windiest month on record (tied #1 average wind speed AWND) at Sandberg (USW00023187): January 2006",
+    "value": "17.2 mph monthly average wind speed (51.0 mph fastest 2-min wind, 63 mph fastest 5-sec gust)"
+   },
+   "quote_to_find": "\"USW00023187\",\"2006-01\",\"17.2\",\"51.0\",\"63\"",
+   "k": 12
+  },
+  {
+   "task": "AET-GEM-23",
+   "file": "aether_gemini_wind_20261211-1815.json",
+   "row": 12,
+   "page": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-summary-of-the-month&stations=USW00023187&startDate=2010-11-01&endDate=2010-11-30&dataTypes=AWND,WSF2,WSF5&units=standard&format=csv",
+   "about": {
+    "item": "NOAA NCEI GSOM highest modern ASOS 5-second wind gust (WSF5) at Sandberg (USW00023187): November 2010",
+    "value": "101 mph fastest 5-sec gust (74.0 mph fastest 2-min wind, 14.8 mph monthly average)"
+   },
+   "quote_to_find": "\"USW00023187\",\"2010-11\",\"14.8\",\"74.0\",\"101\"",
+   "k": 13
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 1,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Salads (egg, chicken, ham, tuna, and macaroni salads)",
+    "value": "Refrigerator: 3 to 4 days; Freezer: Does not freeze well"
+   },
+   "quote_to_find": "Egg, chicken, ham, tuna, and macaroni salads",
+   "k": 14
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 2,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Hot dogs, opened package",
+    "value": "Refrigerator: 1 week; Freezer: 1 to 2 months"
+   },
+   "quote_to_find": "Opened package",
+   "k": 15
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 3,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Hot dogs, unopened package",
+    "value": "Refrigerator: 2 weeks; Freezer: 1 to 2 months"
+   },
+   "quote_to_find": "Unopened package",
+   "k": 16
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 4,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Luncheon meat, opened package or deli sliced",
+    "value": "Refrigerator: 3 to 5 days; Freezer: 1 to 2 months"
+   },
+   "quote_to_find": "Opened package or deli sliced",
+   "k": 17
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 5,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Bacon",
+    "value": "Refrigerator: 1 week; Freezer: 1 month"
+   },
+   "quote_to_find": "Bacon and sausage",
+   "k": 18
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 6,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Sausage, raw (chicken, turkey, pork, or beef)",
+    "value": "Refrigerator: 1 to 2 days; Freezer: 1 to 2 months"
+   },
+   "quote_to_find": "Sausage, raw, from chicken, turkey, pork, or beef",
+   "k": 19
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 7,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Sausage, fully cooked (chicken, turkey, pork, or beef)",
+    "value": "Refrigerator: 1 week; Freezer: 1 to 2 months"
+   },
+   "quote_to_find": "Sausage, fully cooked, from chicken, turkey, pork, or beef",
+   "k": 20
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 8,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Sausage, purchased frozen",
+    "value": "Refrigerator: After cooking, 3-4 days; Freezer: 1-2 months from date of purchase"
+   },
+   "quote_to_find": "1-2 months from date of purchase",
+   "k": 21
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 9,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Hamburger, ground meats, and ground poultry",
+    "value": "Refrigerator: 1 to 2 days; Freezer: 3 to 4 months"
+   },
+   "quote_to_find": "Hamburger, ground beef, turkey, chicken, other poultry, veal, pork, lamb, and mixtures of them",
+   "k": 22
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 10,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Fresh beef, veal, lamb, and pork steaks",
+    "value": "Refrigerator: 3 to 5 days; Freezer: 4 to 12 months"
+   },
+   "quote_to_find": "Fresh beef, veal, lamb, and pork",
+   "k": 23
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 11,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Fresh beef, veal, lamb, and pork chops",
+    "value": "Refrigerator: 3 to 5 days; Freezer: 4 to 12 months"
+   },
+   "quote_to_find": "Chops",
+   "k": 24
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 12,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Fresh beef, veal, lamb, and pork roasts",
+    "value": "Refrigerator: 3 to 5 days; Freezer: 4 to 12 months"
+   },
+   "quote_to_find": "Roasts",
+   "k": 25
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 13,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Ham, fresh, uncured, uncooked",
+    "value": "Refrigerator: 3 to 5 days; Freezer: 6 months"
+   },
+   "quote_to_find": "Fresh, uncured, uncooked",
+   "k": 26
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 14,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Ham, fully-cooked, vacuum-sealed at plant, unopened",
+    "value": "Refrigerator: 2 weeks or “use by” date; Freezer: 1 to 2 months"
+   },
+   "quote_to_find": "Fully-cooked, vacuum-sealed at plant, unopened",
+   "k": 27
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 15,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Ham, cooked, store-wrapped, slices, half, or spiral cut",
+    "value": "Refrigerator: 3 to 5 days; Freezer: 1 to 2 months"
+   },
+   "quote_to_find": "Cooked, store-wrapped, slices, half, or spiral cut",
+   "k": 28
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 16,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Ham, canned, shelf-stable (pantry unopened / fridge opened)",
+    "value": "Pantry (unopened): 2 years; Refrigerator (opened): 3 to 4 days; Freezer (opened): 1 to 2 months"
+   },
+   "quote_to_find": "An unopened, shelf-stable, canned ham can be stored at room temperature for 2 years.",
+   "k": 29
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 17,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Prosciutto, Parma or Serrano ham, dry Italian or Spanish type, cut",
+    "value": "Refrigerator: 2 to 3 months; Freezer: 1 month"
+   },
+   "quote_to_find": "Prosciutto, Parma or Serrano ham, dry Italian or Spanish type, cut",
+   "k": 30
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 18,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Fresh poultry: chicken or turkey, whole",
+    "value": "Refrigerator: 1 to 2 days; Freezer: 1 year"
+   },
+   "quote_to_find": "Chicken or turkey, whole",
+   "k": 31
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 19,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Fresh poultry: chicken or turkey, pieces",
+    "value": "Refrigerator: 1 to 2 days; Freezer: 9 months"
+   },
+   "quote_to_find": "Chicken or turkey, pieces",
+   "k": 32
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 20,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Fatty fin fish (salmon, tuna, mackerel, catfish, etc.)",
+    "value": "Refrigerator: 1 - 3 Days; Freezer: 2 - 3 Months"
+   },
+   "quote_to_find": "Fatty Fish (bluefish, catfish, mackerel, mullet, salmon, tuna, etc.)",
+   "k": 33
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 21,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Lean fin fish (cod, flounder, haddock, halibut, sole, etc.)",
+    "value": "Refrigerator: 1 - 3 Days; Freezer: 6 - 8 Months"
+   },
+   "quote_to_find": "Lean Fish (cod, flounder, haddock, halibut, sole, etc.)",
+   "k": 34
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 22,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Fresh crab meat",
+    "value": "Refrigerator: 2 - 4 Days; Freezer: 2 - 4 Months"
+   },
+   "quote_to_find": "Fresh Crab Meat",
+   "k": 35
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 23,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Shrimp and crayfish",
+    "value": "Refrigerator: 3 - 5 Days; Freezer: 6 - 18 Months"
+   },
+   "quote_to_find": "Shrimp, Crayfish",
+   "k": 36
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 24,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Raw eggs in shell",
+    "value": "Refrigerator: 3 to 5 weeks; Freezer: Do not freeze in shell. Beat yolks and whites together, then freeze."
+   },
+   "quote_to_find": "Do not freeze in shell. Beat yolks and whites together, then freeze.",
+   "k": 37
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 25,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Hard-cooked eggs",
+    "value": "Refrigerator: 1 week; Freezer: Do not freeze"
+   },
+   "quote_to_find": "Hard-cooked eggs",
+   "k": 38
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 26,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Casseroles with eggs",
+    "value": "Refrigerator: After baking, 3 to 4 days; Freezer: After baking, 2 to 3 months"
+   },
+   "quote_to_find": "Casseroles with eggs",
+   "k": 39
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 27,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Pies: pumpkin or pecan",
+    "value": "Refrigerator: After baking, 3 to 4 days; Freezer: After baking, 1 to 2 months"
+   },
+   "quote_to_find": "Pies: Pumpkin or pecan",
+   "k": 40
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 28,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Soups and stews (vegetable or meat added)",
+    "value": "Refrigerator: 3 to 4 days; Freezer: 2 to 3 months"
+   },
+   "quote_to_find": "Vegetable or meat added",
+   "k": 41
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 29,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Leftovers: cooked meat or poultry",
+    "value": "Refrigerator: 3 to 4 days; Freezer: 2 to 6 months"
+   },
+   "quote_to_find": "Cooked meat or poultry",
+   "k": 42
+  },
+  {
+   "task": "APO-GEM-17",
+   "file": "apollo_gemini_foodkeeper_20261211-1800.json",
+   "row": 30,
+   "page": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "about": {
+    "item": "Leftovers: pizza",
+    "value": "Refrigerator: 3 to 4 days; Freezer: 1 to 2 months"
+   },
+   "quote_to_find": "Pizza",
+   "k": 43
+  },
+  {
+   "task": "APO-GEM-18",
+   "file": "apollo_gemini_limits_20261211-1800.json",
+   "row": 2,
+   "page": "https://www.cdc.gov/alcohol/about-alcohol-use/index.html",
+   "about": {
+    "item": "Official daily limit: alcohol (moderate drinking, adults)",
+    "value": "For men—two drinks or less in a day. For women—one drink or less in a day."
+   },
+   "quote_to_find": "Moderate drinking is: For men—two drinks or less in a day. For women—one drink or less in a day.",
+   "k": 44
+  },
+  {
+   "task": "APO-GEM-18",
+   "file": "apollo_gemini_limits_20261211-1800.json",
+   "row": 23,
+   "page": "https://www.cdc.gov/healthy-weight-growth/be-sugar-smart/index.html",
+   "about": {
+    "item": "Added sugar in regular soda (12-ounce can)",
+    "value": "more than 10 teaspoons (about 42 grams) of added sugar"
+   },
+   "quote_to_find": "One 12-ounce can of soda has more than 10 teaspoons (about 42 grams) of added sugar.",
+   "k": 45
+  },
+  {
+   "task": "APO-GEM-18",
+   "file": "apollo_gemini_limits_20261211-1800.json",
+   "row": 24,
+   "page": "https://www.cdc.gov/healthy-weight-growth/rethink-your-drink/index.html",
+   "about": {
+    "item": "Sugar in regular orange soda (12-ounce serving)",
+    "value": "13 teaspoons of sugar (195 calories)"
+   },
+   "quote_to_find": "Regular Orange Soda",
+   "k": 46
+  },
+  {
+   "task": "APO-GEM-18",
+   "file": "apollo_gemini_limits_20261211-1800.json",
+   "row": 25,
+   "page": "https://www.cdc.gov/healthy-weight-growth/rethink-your-drink/index.html",
+   "about": {
+    "item": "Sugar in fruit juice drink (12-ounce serving)",
+    "value": "10 teaspoons of sugar (186 calories)"
+   },
+   "quote_to_find": "Fruit Juice Drink",
+   "k": 47
+  },
+  {
+   "task": "APO-GEM-18",
+   "file": "apollo_gemini_limits_20261211-1800.json",
+   "row": 26,
+   "page": "https://www.cdc.gov/healthy-weight-growth/rethink-your-drink/index.html",
+   "about": {
+    "item": "Sugar in brewed sweet tea (12-ounce serving)",
+    "value": "7 teaspoons of sugar (115 calories)"
+   },
+   "quote_to_find": "Brewed Sweet Tea",
+   "k": 48
+  },
+  {
+   "task": "APO-GEM-18",
+   "file": "apollo_gemini_limits_20261211-1800.json",
+   "row": 27,
+   "page": "https://www.cdc.gov/healthy-weight-growth/rethink-your-drink/index.html",
+   "about": {
+    "item": "Sugar in sports drinks (12-ounce serving)",
+    "value": "5 teaspoons of sugar (97 calories)"
+   },
+   "quote_to_find": "Sports Drinks",
+   "k": 49
+  },
+  {
+   "task": "APO-GEM-18",
+   "file": "apollo_gemini_limits_20261211-1800.json",
+   "row": 28,
+   "page": "https://medlineplus.gov/ency/article/002415.htm",
+   "about": {
+    "item": "Sodium in table salt (1 teaspoon / 5 milliliters)",
+    "value": "2,300 mg of sodium"
+   },
+   "quote_to_find": "One teaspoon (5 milliliters) of table salt contains 2,300 mg of sodium.",
+   "k": 50
+  },
+  {
+   "task": "APO-GEM-18",
+   "file": "apollo_gemini_limits_20261211-1800.json",
+   "row": 29,
+   "page": "https://www.cdc.gov/pcd/issues/2021/21_0033.htm",
+   "about": {
+    "item": "Sodium in scalloped potatoes (1 serving, original recipe)",
+    "value": "490 mg sodium"
+   },
+   "quote_to_find": "Scalloped potatoes",
+   "k": 51
+  },
+  {
+   "task": "APO-GEM-18",
+   "file": "apollo_gemini_limits_20261211-1800.json",
+   "row": 30,
+   "page": "https://www.cdc.gov/pcd/issues/2021/21_0033.htm",
+   "about": {
+    "item": "Sodium in mashed potatoes (1 serving, original recipe)",
+    "value": "330 mg sodium"
+   },
+   "quote_to_find": "Mashed potatoes",
+   "k": 52
+  },
+  {
+   "task": "APO-GEM-19",
+   "file": "apollo_gemini_sleep_20261211-1800.json",
+   "row": 12,
+   "page": "https://www.cdc.gov/sleep/about/index.html",
+   "about": {
+    "item": "Sleep hygiene rule 7: Quiet, relaxing, cool bedroom",
+    "value": "Keeping your bedroom quiet, relaxing, and at a cool temperature."
+   },
+   "quote_to_find": "Keeping your bedroom quiet, relaxing, and at a cool temperature.",
+   "k": 53
+  },
+  {
+   "task": "APO-GEM-19",
+   "file": "apollo_gemini_sleep_20261211-1800.json",
+   "row": 14,
+   "page": "https://www.cdc.gov/sleep/about/index.html",
+   "about": {
+    "item": "Sleep hygiene rule 9: Turn off electronics before bed",
+    "value": "Turning off electronic devices at least 30 minutes before bedtime."
+   },
+   "quote_to_find": "Turning off electronic devices at least 30 minutes before bedtime.",
+   "k": 54
+  },
+  {
+   "task": "APO-GEM-19",
+   "file": "apollo_gemini_sleep_20261211-1800.json",
+   "row": 16,
+   "page": "https://www.cdc.gov/sleep/about/index.html",
+   "about": {
+    "item": "Sleep hygiene rule 11: Exercise and healthy diet",
+    "value": "Exercising regularly and maintaining a healthy diet."
+   },
+   "quote_to_find": "Exercising regularly and maintaining a healthy diet.",
+   "k": 55
+  },
+  {
+   "task": "APO-GEM-19",
+   "file": "apollo_gemini_sleep_20261211-1800.json",
+   "row": 17,
+   "page": "https://www.cdc.gov/sleep/about/index.html",
+   "about": {
+    "item": "Sleep hygiene rule 12: Avoid afternoon/evening caffeine",
+    "value": "Avoiding caffeine in the afternoon or evening."
+   },
+   "quote_to_find": "Avoiding caffeine in the afternoon or evening.",
+   "k": 56
+  },
+  {
+   "task": "ARG-GEM-15",
+   "file": "argus_gemini_avif-jxl_20261211-1815.json",
+   "row": 10,
+   "page": "https://developer.apple.com/documentation/safari-release-notes/safari-16-release-notes",
+   "about": {
+    "item": "Safari non-animated AVIF decode support (version and date)",
+    "value": "Safari 16 (2022-09-12) — non-animated AVIF support added"
+   },
+   "quote_to_find": "Added support for non-animated AVIF.",
+   "k": 57
+  },
+  {
+   "task": "ARG-GEM-15",
+   "file": "argus_gemini_avif-jxl_20261211-1815.json",
+   "row": 11,
+   "page": "https://developer.apple.com/documentation/safari-release-notes/safari-16_4-release-notes",
+   "about": {
+    "item": "Safari AVIF support on macOS Monterey and Big Sur (version and date)",
+    "value": "Safari 16.4 (2023-03-27) — AVIF support added on macOS Monterey and macOS Big Sur"
+   },
+   "quote_to_find": "Added support for AVIF on macOS Monterey and macOS Big Sur.",
+   "k": 58
+  },
+  {
+   "task": "ARG-GEM-15",
+   "file": "argus_gemini_avif-jxl_20261211-1815.json",
+   "row": 12,
+   "page": "https://developer.apple.com/documentation/safari-release-notes/safari-17-release-notes",
+   "about": {
+    "item": "Safari JPEG XL decode support (version and date)",
+    "value": "Safari 17 (2023-09-18) — JPEG XL support added"
+   },
+   "quote_to_find": "Added support for JPEG XL. (100641584)",
+   "k": 59
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 1,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/mexican-california/",
+   "about": {
+    "date": "1822",
+    "title": "Mexican Independence Reaches Alta California",
+    "text": "Word of Mexico's 1821 independence reached Alta California in 1822, replacing Spanish imperial rule with the Mexican republic. The change opened California ports to foreign trade and allowed naturalized newcomers to acquire private land grants."
+   },
+   "quote_to_find": "In 1821, Mexico achieved her independence, and word of this event reached Alta California the following year.",
+   "k": 60
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 2,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/mexican-california/",
+   "about": {
+    "date": "1826",
+    "title": "Jedediah Smith Leads First U.S. Overland Party to California",
+    "text": "In 1826, American fur trappers led by Jedediah Smith became the first U.S. citizens to reach Mexican California overland. Their arrival marked the start of sustained overland American contact across the Southwest and Sierra frontier."
+   },
+   "quote_to_find": "The first United States citizens to come overland to California were trappers led by Jedediah Smith in 1826.",
+   "k": 61
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 3,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/mexican-california/",
+   "about": {
+    "date": "1834",
+    "title": "Secularization of the California Missions Begins",
+    "text": "Beginning in 1834, the Mexican government dismantled Franciscan control over California's missions and redistributed mission estates. Over the next twelve years, governors issued 600 large rancho grants, transforming Alta California into a cattle-and-hide economy."
+   },
+   "quote_to_find": "In the dozen years after the missions were secularized, 600 new grants were made.",
+   "k": 62
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 5,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/mexican-california/",
+   "about": {
+    "date": "1841",
+    "title": "Bidwell-Bartleson Party Completes First Overland Emigrant Trek",
+    "text": "In 1841, the Bidwell-Bartleson party became the first organized group of American settlers to cross the Plains and the Sierra Nevada into Mexican California. John Bidwell subsequently went to work for Johann Sutter, helping open the interior to later emigrant wagon trains."
+   },
+   "quote_to_find": "The first organized group of settlers from the United States who crossed the Plains to California was the party led by John Bidwell and John Bartleson in 1841.",
+   "k": 63
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 6,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/united-states-and-california/",
+   "about": {
+    "date": "1844",
+    "title": "John C. Frémont Surveys the Sierra Nevada and San Joaquin Valley",
+    "text": "In 1844, U.S. Army topographical engineer John Charles Frémont led an expedition across the Sierra Nevada into Alta California and down the San Joaquin Valley. His military reconnaissance heightened Mexican suspicions about United States ambitions on the Pacific Coast."
+   },
+   "quote_to_find": "In 1844, John Charles Frémont led a party of Army topographical engineers that \"accidentally\" crossed the Sierras into California and traveled the length of the San Joaquin Valley before making their way home.",
+   "k": 64
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 7,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/mexican-california/",
+   "about": {
+    "date": "1845",
+    "title": "Pío Pico Becomes Governor After Micheltorena's Withdrawal",
+    "text": "After a local revolt forced Mexico City-appointed governor Manuel Micheltorena to leave California in 1845, Californio ranchero Pío Pico assumed the governorship. His administration represented unofficial home rule on the eve of the Mexican-American War."
+   },
+   "quote_to_find": "His appearance triggered a local revolt, and he withdrew in 1845. Pío Pico, a local ranchero of part African heritage, became governor. Unofficially, California had achieved home rule.",
+   "k": 65
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 8,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/united-states-and-california/",
+   "about": {
+    "date": "1846-06-10",
+    "title": "Bear Flag Revolt Proclaims the California Republic",
+    "text": "On June 10, 1846, armed American settlers near Sonoma rose against Mexican authority and proclaimed an independent California Republic under a homemade grizzly bear flag. The short-lived uprising drew support from John C. Frémont's scouts as war with Mexico erupted."
+   },
+   "quote_to_find": "On June 10, Americans near Sonoma took up arms and declared an independent California Republic with a homemade flag bearing a single star and the painted image of a grizzly, thus earning their uprising the name of the Bear Flag Revolt.",
+   "k": 66
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 9,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/united-states-and-california/",
+   "about": {
+    "date": "1846-07-09",
+    "title": "California Republic Dissolves as U.S. Forces Occupy Monterey",
+    "text": "On July 9, 1846, the Bear Flag rebels ended the California Republic upon learning that the United States and Mexico were officially at war and that a U.S. warship held Monterey Harbor. Frémont and his men folded into official U.S. military operations to conquer Alta California."
+   },
+   "quote_to_find": "Frémont joined the rebels in their short-lived republic, which ended on July 9, when the Americans learned that their nation and Mexico were officially at war and that an American battleship lay in Monterey Harbor.",
+   "k": 67
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 10,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/united-states-and-california/",
+   "about": {
+    "date": "1847-01",
+    "title": "Cahuenga Capitulation Ends Fighting in California",
+    "text": "In January 1847, the Cahuenga Capitulation concluded active Mexican-American War combat in Alta California in favor of the United States. Soon after, the Mormon Battalion and a New York volunteer regiment arrived to garrison the newly held territory."
+   },
+   "quote_to_find": "There were many hard-fought battles with Mexican troops and Californian ranchers on one side and American soldiers and settlers on the other before the Mexican War in California ended in the Americans' favor with the Cahuenga Capitulation in January 1847.",
+   "k": 68
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 13,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/discovery-of-gold/",
+   "about": {
+    "date": "1848-05",
+    "title": "Gold Dust Sample Empties San Francisco for the Mines",
+    "text": "In May 1848, a display of gold dust from the American River sparked an immediate stampede out of San Francisco. Merchants, sailors, soldiers, and laborers abandoned the port almost overnight to head inland for the diggings."
+   },
+   "quote_to_find": "Still, large numbers of prospectors did not arrive until May, when word of the strike--and a sample of gold dust--were shown in San Francisco. Almost overnight, the port turned into a near ghost town as merchants, sailors, soldiers, and laborers rushed inland to the gold fields.",
+   "k": 69
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 14,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/discovery-of-gold/",
+   "about": {
+    "date": "1848-12-05",
+    "title": "President Polk Confirms the California Gold Strike to Congress",
+    "text": "Following Military Governor Richard Barnes Mason's inspection of the mines, President James K. Polk officially confirmed California's gold wealth in his December 5, 1848 message to Congress. That federal announcement triggered the global mass migration of the Forty-Niners."
+   },
+   "quote_to_find": "Governor Mason's report of that trip prompted President Polk to make an official announcement of the gold strike in his State of the Union message to Congress on December 5, 1848.",
+   "k": 70
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 15,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/forty-niners/",
+   "about": {
+    "date": "1849",
+    "title": "Nearly 100,000 Forty-Niners Pour into California",
+    "text": "In 1849, close to 100,000 gold-seekers and merchants arrived in California by sea around Cape Horn, across Panama, and overland across the Plains. Roughly 40,000 landed by ship, mostly at San Francisco, turning the former village of Yerba Buena into a booming seaport."
+   },
+   "quote_to_find": "In 1849, approximately 40,000 people poured in from one sea route or another. Most of these came to the port of San Francisco, once known as Yerba Buena, and the tiny town boomed.",
+   "k": 71
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 16,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/other-californians/",
+   "about": {
+    "date": "1849",
+    "title": "California's First Constitution Protects Married Women's Property",
+    "text": "Drafted in 1849 ahead of statehood, California's first constitution recognized women's economic role on the Pacific frontier. It broke with eastern common law by guaranteeing married women the right to control their own separate property."
+   },
+   "quote_to_find": "California's first constitution of 1849 recognized this special appreciation of women by guaranteeing the right of married women to the control of their own property.",
+   "k": 72
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 17,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/from-gold-rush-to-golden-state/",
+   "about": {
+    "date": "1850",
+    "title": "Foreign Miners License Law Sparks San Francisco's Chinatown",
+    "text": "In 1850, the new California legislature enacted a Foreign Miners License Law charging non-U.S. citizens $20 per month to prospect. Although repealed the next year, the discriminatory tax pushed many Chinese miners into San Francisco, where they built America's first Chinatown."
+   },
+   "quote_to_find": "In 1850, the new California legislature adopted a Foreign Miners License Law, charging all non-U.S. citizens $20 per month.",
+   "k": 73
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 18,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/from-gold-rush-to-golden-state/",
+   "about": {
+    "date": "1852",
+    "title": "Gold Rush Immigration Peaks with 20,000 Arrivals from China",
+    "text": "Gold Rush immigration hit its single-year peak in 1852, when 67,000 newcomers entered California, including 20,000 migrants from China. Amid rising hostility in the mining camps, the state legislature imposed a new $4-per-month foreign miners' tax."
+   },
+   "quote_to_find": "The height of Gold Rush immigration came in 1852: of the 67,000 people who came to California that year, 20,000 were from China.",
+   "k": 74
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 21,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/from-gold-rush-to-golden-state/",
+   "about": {
+    "date": "1863-01",
+    "title": "Central Pacific Railroad Breaks Ground in Sacramento",
+    "text": "In January 1863, construction began in Sacramento on the Central Pacific Railroad heading east over the Sierra Nevada. To blast and grade the mountain route, the company ultimately relied on more than 10,000 Chinese laborers."
+   },
+   "quote_to_find": "In January 1863 work began on the Central Pacific line that was to run east from Sacramento and link California with the East.",
+   "k": 75
+  },
+  {
+   "task": "ATH-GEM-21",
+   "file": "athenaeum_gemini_history-goldrush_20261211-1815.json",
+   "row": 25,
+   "page": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/other-californians/",
+   "about": {
+    "date": "1870",
+    "title": "1870 Census Reflects California's Rapid Demographic Transformation",
+    "text": "By the 1870 census, 63,000 Chinese residents lived in the United States, almost all in California, with many transitioning from railroad work into irrigated agriculture. Over the same decades, Spanish-speaking Californios declined from an overwhelming majority in 1846 to just 4 percent of California's non-indigenous population."
+   },
+   "quote_to_find": "In 1846, some 11,500 of California's 14,000 non-indigenous residents were of Spanish or Mexican descent. By 1850, Spanish-speaking Californians were only 15 percent of the non-Indian population; by 1870, only 4 percent.",
+   "k": 76
+  },
+  {
+   "task": "ATH-GEM-22",
+   "file": "athenaeum_gemini_history-mexico_20261211-1815.json",
+   "row": 1,
+   "page": "https://www.internet2.scjn.gob.mx/conoceconstitucion/linea-tiempo",
+   "about": {
+    "date": "1813-09-14",
+    "title": "Morelos Presents the Sentimientos de la Nación",
+    "text": "On September 14, 1813, insurgent leader José María Morelos read the Sentimientos de la Nación before the Congress of Chilpancingo. The manifesto called for full Mexican independence from Spain alongside popular sovereignty, legal equality, and human rights."
+   },
+   "quote_to_find": "Sentimientos de la Nación. Documento redactado por Morelos, en el que declara la Independencia de México.",
+   "k": 77
+  },
+  {
+   "task": "ATH-GEM-22",
+   "file": "athenaeum_gemini_history-mexico_20261211-1815.json",
+   "row": 2,
+   "page": "https://www.internet2.scjn.gob.mx/conoceconstitucion/linea-tiempo",
+   "about": {
+    "date": "1814-10-22",
+    "title": "Promulgation of the Constitution of Apatzingán",
+    "text": "On October 22, 1814, the insurgent congress promulgated the 242-article Constitutional Decree for the Liberty of Mexican America at Apatzingán. Although wartime turmoil prevented its enforcement, its principles of sovereignty and citizenship inspired Mexico's 1824 charter."
+   },
+   "quote_to_find": "Es el antecedente de la primera Carta Magna de México, a pesar de que nunca entró en vigor por los tiempos difíciles que se vivían, se promulgó el 22 de octubre de 1814.",
+   "k": 78
+  },
+  {
+   "task": "ATH-GEM-22",
+   "file": "athenaeum_gemini_history-mexico_20261211-1815.json",
+   "row": 3,
+   "page": "https://www.internet2.scjn.gob.mx/conoceconstitucion/linea-tiempo",
+   "about": {
+    "date": "1821-02-24",
+    "title": "Plan de Iguala Forms the Army of the Three Guarantees",
+    "text": "Proclaimed on February 24, 1821, the 23-article Plan de Iguala united royalist commander Agustín de Iturbide and insurgent leader Vicente Guerrero behind religion, union, and independence. Their coalition formed the Ejército Trigarante and rapidly broke remaining viceregal resistance."
+   },
+   "quote_to_find": "El 24 de febrero de 1821 se proclamó el Plan de Iguala que estableció las bases para la consumación de la Independencia de México, unió a las fuerzas realistas e insurgentes, formando el Ejército Trigarante o de las Tres Garantías: la religión, la unión y la independencia.",
+   "k": 79
+  },
+  {
+   "task": "ATH-GEM-22",
+   "file": "athenaeum_gemini_history-mexico_20261211-1815.json",
+   "row": 8,
+   "page": "https://www.internet2.scjn.gob.mx/conoceconstitucion/linea-tiempo",
+   "about": {
+    "date": "1836-12-28",
+    "title": "Spain Formally Recognizes Mexican Independence",
+    "text": "On December 28, 1836, Spain formally recognized Mexico's independence and renounced claims over Mexican territory through the Santa María-Calatrava Treaty. One day later, Mexico replaced its 1824 federal charter with the centralist Seven Laws constitution."
+   },
+   "quote_to_find": "El 28 de diciembre de 1836, un día previo a su promulgación, España reconoce oficialmente la independencia de México y renuncia a cualquier tipo de interés e injerencia sobre el territorio nacional.",
+   "k": 80
+  },
+  {
+   "task": "ATH-GEM-22",
+   "file": "athenaeum_gemini_history-mexico_20261211-1815.json",
+   "row": 17,
+   "page": "https://www.internet2.scjn.gob.mx/conoceconstitucion/linea-tiempo",
+   "about": {
+    "date": "1910-11-06",
+    "title": "Madero's Plan de San Luis Launches the Mexican Revolution",
+    "text": "Issued by Francisco I. Madero in late 1910, the Plan de San Luis rejected Porfirio Díaz's fraudulent reelection and called Mexicans to arms for free elections and no reelection. The manifesto ignited the Mexican Revolution and forced Díaz from power in 1911."
+   },
+   "quote_to_find": "El Plan de San Luis desconocía la reelección de Porfirio Díaz en el cargo, anulando las elecciones y convocando a nuevas; además, proclamaba el principio de la no reelección.",
+   "k": 81
+  },
+  {
+   "task": "ATH-GEM-22",
+   "file": "athenaeum_gemini_history-mexico_20261211-1815.json",
+   "row": 18,
+   "page": "https://www.internet2.scjn.gob.mx/conoceconstitucion/linea-tiempo",
+   "about": {
+    "date": "1911-11-28",
+    "title": "Emiliano Zapata Proclaims the Agrarian Plan de Ayala",
+    "text": "On November 28, 1911, southern revolutionary leader Emiliano Zapata proclaimed the Plan de Ayala, drafted with Otilio Montaño after Madero failed to return seized communal lands. The document anchored the Zapatista movement around land redistribution for rural peasants."
+   },
+   "quote_to_find": "El 28 de noviembre de 1911, Emiliano Zapata promulgó el Plan de Ayala.",
+   "k": 82
+  },
+  {
+   "task": "ATH-GEM-22",
+   "file": "athenaeum_gemini_history-mexico_20261211-1815.json",
+   "row": 19,
+   "page": "https://bicentenario.scjn.gob.mx/constituciones/constitucion-1917",
+   "about": {
+    "date": "1917-02-05",
+    "title": "Promulgation of the Mexican Constitution of 1917",
+    "text": "Promulgated in Querétaro on February 5, 1917, Mexico's revolutionary Constitution became the world's first modern charter to enshrine social rights to education, labor protections, and land reform. It also established presidential non-reelection and national ownership of lands and waters."
+   },
+   "quote_to_find": "La Constitución de 1917, promulgada el 5 de febrero, fue resultado de la Revolución Mexicana y es la Carta Magna vigente en México.",
+   "k": 83
+  },
+  {
+   "task": "ATH-GEM-22",
+   "file": "athenaeum_gemini_history-mexico_20261211-1815.json",
+   "row": 23,
+   "page": "https://www.britannica.com/event/Mexico-City-earthquake-of-1985",
+   "about": {
+    "date": "1985-09-19",
+    "title": "Magnitude-8.0 Earthquake Devastates Mexico City",
+    "text": "On the morning of September 19, 1985, a magnitude-8.0 earthquake off Michoacán shook Mexico City's lakebed sediments, collapsing more than 400 buildings and leaving roughly 250,000 people homeless. Grassroots citizen rescues and housing coalitions reshaped Mexican civil society and opposition politics."
+   },
+   "quote_to_find": "Mexico City earthquake of 1985, severe earthquake that occurred on September 19, 1985, off the coast of the Mexican state of Michoacán",
+   "k": 84
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 1,
+   "page": "https://www.loc.gov/collections/stars-and-stripes/articles-and-essays/a-world-at-war/timeline-1914-1921/",
+   "about": {
+    "date": "1914-09-09",
+    "title": "Allied Forces Halt German Advance at the First Battle of the Marne",
+    "text": "On September 9, 1914, Allied armies stopped the German drive toward Paris along the Marne River. The reversal ended hopes of a quick German victory and locked the Western Front into years of trench warfare."
+   },
+   "quote_to_find": "Allied forces halt German advance into France during First Battle of the Marne.",
+   "k": 85
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 2,
+   "page": "https://www.loc.gov/collections/stars-and-stripes/articles-and-essays/a-world-at-war/timeline-1914-1921/",
+   "about": {
+    "date": "1915-05-07",
+    "title": "German Submarine Sinks the Passenger Liner Lusitania",
+    "text": "On May 7, 1915, a German U-boat torpedoed the British passenger liner Lusitania en route from New York to Liverpool, killing 128 Americans. The sinking outraged U.S. public opinion and sharpened diplomatic tensions with Germany."
+   },
+   "quote_to_find": "German submarine sinks the passenger liner Lusitania during crossing from New York to Liverpool, England, killing 128 Americans.",
+   "k": 86
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 3,
+   "page": "https://www.loc.gov/collections/stars-and-stripes/articles-and-essays/a-world-at-war/timeline-1914-1921/",
+   "about": {
+    "date": "1916-02-21",
+    "title": "Germany Launches the Ten-Month Battle of Verdun",
+    "text": "On February 21, 1916, German forces opened a massive offensive against the French fortress complex at Verdun. By the time fighting ended in December, the battle had cost roughly 550,000 French and 450,000 German casualties."
+   },
+   "quote_to_find": "Battle of Verdun ends with 550,000 French and 450,000 German casualties.",
+   "k": 87
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 4,
+   "page": "https://www.loc.gov/collections/stars-and-stripes/articles-and-essays/a-world-at-war/timeline-1914-1921/",
+   "about": {
+    "date": "1916-07-01",
+    "title": "Allied Offensive Opens the Battle of the Somme",
+    "text": "On July 1, 1916, British and French forces launched the Battle of the Somme in northern France to relieve pressure on Verdun. The months-long campaign became one of the bloodiest battles in military history."
+   },
+   "quote_to_find": "Allied offensive begins the Battle of the Somme.",
+   "k": 88
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 7,
+   "page": "https://www.usace.army.mil/About/History/Brief-History-of-the-Corps/",
+   "about": {
+    "date": "1917-08",
+    "title": "First U.S. Army Engineer Railway Regiments Arrive in France",
+    "text": "Responding to urgent British and French appeals, nine newly raised U.S. Army engineer railway regiments and the 1st Division's combat engineers crossed the Atlantic by August 1917. Several railway regiments immediately deployed alongside Allied armies ahead of the main American combat force."
+   },
+   "quote_to_find": "By the end of August 1917, nine newly organized engineer railway regiments, recruited largely from workers on the nation's private railroads, together with the engineer regiment of the 1st Division, had crossed the Atlantic and arrived in France.",
+   "k": 89
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 8,
+   "page": "https://www.usace.army.mil/About/History/Brief-History-of-the-Corps/",
+   "about": {
+    "date": "1917-09-05",
+    "title": "11th Engineers Suffer First Front-Line U.S. Army Casualties",
+    "text": "On September 5, 1917, German artillery wounded Sergeant Matthew Calderwood and Private William Branigan of the 11th Engineers while working near Gouzeaucourt, southwest of Cambrai. They became the first front-line U.S. Army casualties in Europe."
+   },
+   "quote_to_find": "It was while serving with the British southwest of Cambrai, France, on September 5, 1917, that Sergeant Matthew Calderwood and Private William Branigan of the 11th Engineers were wounded by artillery fire, thus becoming the first casualties in any U.S. Army unit serving at the front in Europe.",
+   "k": 90
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 9,
+   "page": "https://www.publications.usace.army.mil/portals/76/publications/engineerpamphlets/ep_870-1-47.pdf",
+   "about": {
+    "date": "1917-09",
+    "title": "AEF Engineers Open Camouflage Workshop in Paris",
+    "text": "In September 1917, the U.S. Army Engineers' Camouflage Section opened a workshop in a former Paris dance hall under American artists including Captain Homer Saint-Gaudens. Employing 900 women garment workers, the section produced over three million square yards of painted burlap, netting, and sniper suits."
+   },
+   "quote_to_find": "The engineers' Camouflage Section opened a workshop in an old dance hall in Paris in September 1917 and commissioned several American artists resident in that city.",
+   "k": 91
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 10,
+   "page": "https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/World-War-I/",
+   "about": {
+    "date": "1917-11-20",
+    "title": "11th, 12th, and 14th Engineers Meet the Enemy at Cambrai",
+    "text": "During the Battle of Cambrai in late November 1917, the 11th, 12th, and 14th Engineer Regiments dropped their railway tools behind British lines to defend against a German counterattack. They became the first American Expeditionary Forces units to engage the enemy."
+   },
+   "quote_to_find": "Three American engineer regiments-the 11th, 12th, and 14th-were engaged in construction activity behind the British lines at Cambrai in November, when they were unexpectedly called upon to go into the front lines during an emergency. They thus became the first A.E.F. units to meet the enemy.",
+   "k": 92
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 11,
+   "page": "https://www.archives.gov/files/research/cartographic/pi-165-american-expeditionary-forces.pdf",
+   "about": {
+    "date": "1917-12-03",
+    "title": "29th Engineers Establish the AEF Base Printing Plant at Langres",
+    "text": "On December 3, 1917, a company of the 29th Engineers arrived in Langres, France, to install the American Expeditionary Forces' Base Printing Plant in the Turenne Barracks. Under G-2-C, the Langres plant became the hub of American wartime cartography and lithographic map production."
+   },
+   "quote_to_find": "On December 3, 1917, a company of the 29th Engineers arrived at Langres and began installing the Base Printing Plant in part of the Turenne Barracks.",
+   "k": 93
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 13,
+   "page": "https://www.nad.usace.army.mil/Media/News-Releases/Article/4494657/the-road-builders-and-americas-living-memorial/",
+   "about": {
+    "date": "1917-08-15",
+    "title": "Army Constitutes the 23rd Engineers as the AEF's Road Builders",
+    "text": "On August 15, 1917, the U.S. Army constituted the 23rd Engineer Regiment, activating it at Camp Meade, Maryland, before deploying it to France that November. Known as the Road Builders of the AEF, the regiment repaired shell-shattered roads and bridges across Lorraine, Saint-Mihiel, and the Meuse-Argonne."
+   },
+   "quote_to_find": "During World War I, the Army constituted the 23rd Engineer Regiment on August 15, 1917. Within three weeks, the regiment was activated at Camp Meade, Maryland. By November, its soldiers were deploying to France, where they earned the title “The Road Builders of the AEF.”",
+   "k": 94
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 14,
+   "page": "https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/World-War-I/",
+   "about": {
+    "date": "1918-03-21",
+    "title": "U.S. Army Engineers Hold the Line in the Somme Defensive",
+    "text": "When Germany launched its March 21, 1918 offensive toward Amiens, the 6th, 12th, and 14th Engineer Regiments joined Allied units to halt the breakthrough. Two companies of the 6th Engineers left bridge-building to fight in front-line trenches beside British and Canadian troops, taking 77 casualties."
+   },
+   "quote_to_find": "But only a few American units were engaged. They included the 6th, 12th, and 14th Engineers and the 17th, 22d, and 148th Aero Squadrons, a total of about 2200 men.",
+   "k": 95
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 15,
+   "page": "https://www.loc.gov/collections/stars-and-stripes/articles-and-essays/a-world-at-war/timeline-1914-1921/",
+   "about": {
+    "date": "1918-05-28",
+    "title": "American Forces Win the Battle of Cantigny",
+    "text": "On May 28, 1918, U.S. Army troops of the 1st Division captured the German-held village of Cantigny in northern France. As the first independent American offensive operation of the war, the victory demonstrated AEF combat readiness to skeptical Allied commanders."
+   },
+   "quote_to_find": "United States forces are victorious in the Battle of Cantigny, the first independent American operation.",
+   "k": 96
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 16,
+   "page": "https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/World-War-I/",
+   "about": {
+    "date": "1918-06-06",
+    "title": "2nd Division and 2nd Engineers Counterattack at Belleau Wood",
+    "text": "After stopping the German push toward Paris along the Marne, the American 2nd Division counterattacked at Belleau Wood on June 6, 1918. The divisional 2nd Engineers fought as infantry in the bitter capture of Belleau Wood and Vaux, suffering nearly 13 percent casualties."
+   },
+   "quote_to_find": "West of the town the 2d Division, which included a Marine brigade, defended the road to Paris, and on 6 June successfully counterattacked in Belleau Wood.",
+   "k": 97
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 17,
+   "page": "https://www.publications.usace.army.mil/portals/76/publications/engineerpamphlets/ep_870-1-47.pdf",
+   "about": {
+    "date": "1918",
+    "title": "Langres Base Printing Plant Produces 22 Million Maps for the AEF",
+    "text": "After lithographic and photographic presses were consolidated from Chaumont to Langres in 1918, the 29th Engineers' Base Printing Plant turned out 22 million maps under Colonel Roger Alexander. Combined with aerial photo restitution and sound-and-flash ranging, the plant supplied vital battle maps across the Western Front."
+   },
+   "quote_to_find": "The U.S. Army base printing plant at Langres produced 22 million maps in 1918.",
+   "k": 98
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 18,
+   "page": "https://www.usace.army.mil/Media/Fact-Sheets/Fact-Sheets-View/Article/4466346/116-engineers-in-russia/",
+   "about": {
+    "date": "1918-08-02",
+    "title": "310th Engineer Battalion Lands at Archangel in North Russia",
+    "text": "On August 2, 1918, U.S. Army engineers of the 310th Engineer Battalion landed at Archangel as part of the Allied North Russian Expedition. Operating in subarctic winter conditions, the battalion repaired railways and built 316 log blockhouses and 273 machine-gun emplacements."
+   },
+   "quote_to_find": "In northern Russia, for example, engineers of the 310th constructed 316 log blockhouses and 273 machine gun emplacements.",
+   "k": 99
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 19,
+   "page": "https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/World-War-I/",
+   "about": {
+    "date": "1918-09-12",
+    "title": "American First Army Reduces the St. Mihiel Salient",
+    "text": "On September 12, 1918, General John J. Pershing's newly formed American First Army launched the St. Mihiel offensive with 550,000 U.S. and 100,000 Allied troops. Within days, the operation captured 16,000 prisoners, cleared threats to Nancy and Verdun, and opened lateral rail lines."
+   },
+   "quote_to_find": "The St. Mihiel offensive began on 12 September with a threefold assault on the salient.",
+   "k": 100
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 21,
+   "page": "https://www.publications.usace.army.mil/portals/76/publications/engineerpamphlets/ep_870-1-47.pdf",
+   "about": {
+    "date": "1918-10",
+    "title": "20th Engineers Operate 107 Sawmills to Supply AEF Timber",
+    "text": "By October 1918, the 20th Engineers—the largest regiment in the U.S. Army—and allied forestry units operated 107 sawmills across central and southern France. They harvested roughly 200 million board feet of lumber and 4 million railroad ties for docks, depots, barracks, and hospitals."
+   },
+   "quote_to_find": "By October 1918 American forestry engineers were operating 107 sawmills, primarily in southern and central France.",
+   "k": 101
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 22,
+   "page": "https://www.publications.usace.army.mil/portals/76/publications/engineerpamphlets/ep_870-1-47.pdf",
+   "about": {
+    "date": "1918-11-04",
+    "title": "7th Engineers Bridge the Meuse River Under Artillery Fire",
+    "text": "On November 4, 1918, Major William Hoge Jr. reconnoitered a crossing north of Brieulles under German fire and directed the 7th Engineers in laying a ponton bridge across the Meuse River that night. When enemy shells destroyed three boats, five enlisted engineers jumped into the icy river to hold the deck until replacements arrived."
+   },
+   "quote_to_find": "This bridge was one of 38 constructed by U.S. Army engineers during the critical Meuse-Argonne offensive, which ended with Germany's surrender.",
+   "k": 102
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 23,
+   "page": "https://www.usace.army.mil/Media/Fact-Sheets/Fact-Sheets-View/Article/4466384/129-america-enters-the-great-war/",
+   "about": {
+    "date": "1918",
+    "title": "U.S. Army Engineers Build 937 Miles of Rail and Massive Depots",
+    "text": "To supply two million American troops across France, roughly 240,000 U.S. Army engineers—including about 40,000 African American soldiers—built 937 miles of standard-gauge track, 15 million square feet of covered depots, and the 2,190-foot Nevers bridge over the Loire. The Corps even procured about 1,000 Hamilton railroad pocket watches to keep French rail movements synchronized."
+   },
+   "quote_to_find": "All in all, around 240,000 American army engineers served in Europe during the war, of which approximately 40,000 were African American.",
+   "k": 103
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 24,
+   "page": "https://www.archives.gov/files/research/cartographic/pi-165-american-expeditionary-forces.pdf",
+   "about": {
+    "date": "1919-06",
+    "title": "AEF Dismantles Langres Map Plant After Mobile Press Field Test",
+    "text": "After reproducing German and French maps for the Rhineland occupation alongside the Third Army plant at Coblenz, the 29th Engineers dismantled the Langres Base Printing Plant in June 1919 for shipment home. Just before closing, engineers completed a month-long field test of an experimental mobile army printing train."
+   },
+   "quote_to_find": "For the occupation of Germany the Third Army plant at Coblenz and the Base Printing Plant reproduced German and French maps.",
+   "k": 104
+  },
+  {
+   "task": "ATH-GEM-23",
+   "file": "athenaeum_gemini_history-ww1_20261211-1815.json",
+   "row": 25,
+   "page": "https://www.loc.gov/collections/stars-and-stripes/articles-and-essays/a-world-at-war/timeline-1914-1921/",
+   "about": {
+    "date": "1919-11-19",
+    "title": "U.S. Senate Fails to Ratify the Treaty of Versailles",
+    "text": "On November 19, 1919, the United States Senate failed to ratify the Treaty of Versailles signed at Paris in June. The vote kept the United States out of the League of Nations and left America to sign separate peace treaties with Germany and Austria in 1921."
+   },
+   "quote_to_find": "United States Senate fails to ratify Treaty of Versailles.",
+   "k": 105
+  },
+  {
+   "task": "BAS-GEM-18",
+   "file": "bastion_gemini_generator_20261211-1800.json",
+   "row": 1,
+   "page": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center",
+   "about": {
+    "item": "Minimum outdoor placement distance and exhaust direction (CPSC)",
+    "value": "Outside only, at least 20 feet away from homes with exhaust facing away"
+   },
+   "quote_to_find": "Never use portable generators inside homes or garages, even if doors and windows are open. Use generators outside only, at least 20 feet away from homes with exhaust facing away.",
+   "k": 106
+  },
+  {
+   "task": "BAS-GEM-18",
+   "file": "bastion_gemini_generator_20261211-1800.json",
+   "row": 2,
+   "page": "https://www.cpsc.gov/Newsroom/News-Releases/2026/Winter-Storm-May-Knock-Out-Power-CPSC-Warns-of-Deadly-Carbon-Monoxide-and-Fire-Risks",
+   "about": {
+    "item": "Prohibition on enclosed spaces, porches, and carports (CPSC)",
+    "value": "Never inside a home, garage, basement, crawlspace, shed, or enclosed space; never on a porch or in a carport"
+   },
+   "quote_to_find": "Operate portable generators outside only, at least 20 feet away from the house. Don’t operate a generator on a porch or in a carport. It’s too close to the home and puts your family at risk of CO poisoning.",
+   "k": 107
+  },
+  {
+   "task": "BAS-GEM-18",
+   "file": "bastion_gemini_generator_20261211-1800.json",
+   "row": 3,
+   "page": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center",
+   "about": {
+    "item": "Portable generator carbon monoxide output and U.S. fatalities (CPSC)",
+    "value": "Same CO output as hundreds of cars; more than 100 U.S. deaths per year linked to portable generators"
+   },
+   "quote_to_find": "More than 100 of those deaths are linked to portable generators. Many Americans own portable generators to keep the power on after a storm. However, many people don't realize that one portable generator can produce the same amount of carbon monoxide as hundreds of cars.",
+   "k": 108
+  },
+  {
+   "task": "BAS-GEM-18",
+   "file": "bastion_gemini_generator_20261211-1800.json",
+   "row": 4,
+   "page": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center",
+   "about": {
+    "item": "Carbon monoxide alarm placement and power backup (CPSC)",
+    "value": "Battery-operated or battery-backup CO alarms on every level of the home and outside sleeping areas; interconnected alarms are best"
+   },
+   "quote_to_find": "Install battery-operated CO alarms or CO alarms with battery backup on every level of the home and outside sleeping areas. Interconnected CO alarms are best; when one sounds, they all sound.",
+   "k": 109
+  },
+  {
+   "task": "BAS-GEM-18",
+   "file": "bastion_gemini_generator_20261211-1800.json",
+   "row": 5,
+   "page": "https://www.cpsc.gov/Newsroom/News-Releases/2026/Winter-Storm-May-Knock-Out-Power-CPSC-Warns-of-Deadly-Carbon-Monoxide-and-Fire-Risks",
+   "about": {
+    "item": "CO alarm testing frequency and emergency response (CPSC)",
+    "value": "Test CO and smoke alarms monthly; if an alarm sounds, get outside immediately and call 911"
+   },
+   "quote_to_find": "Test CO and smoke alarms monthly to make sure they are working properly and replace batteries if needed. Never ignore an alarm when it sounds. Get outside immediately and call 911.",
+   "k": 110
+  },
+  {
+   "task": "BAS-GEM-18",
+   "file": "bastion_gemini_generator_20261211-1800.json",
+   "row": 6,
+   "page": "https://www.cpsc.gov/Newsroom/News-Releases/2026/Winter-Storm-May-Knock-Out-Power-CPSC-Warns-of-Deadly-Carbon-Monoxide-and-Fire-Risks",
+   "about": {
+    "item": "Portable generator CO shut-off safety feature (CPSC)",
+    "value": "Look for portable generators that have a CO shut-off safety feature"
+   },
+   "quote_to_find": "Look for portable generators that have a CO shut-off safety feature.",
+   "k": 111
+  },
+  {
+   "task": "BAS-GEM-19",
+   "file": "bastion_gemini_pets_20261211-1800.json",
+   "row": 1,
+   "page": "https://web.archive.org/web/20261204003417/https://www.ready.gov/pets",
+   "about": {
+    "item": "Public shelter and hotel pet restrictions (Ready.gov)",
+    "value": "Many public shelters and hotels do not allow pets inside; know a safe place before disasters happen"
+   },
+   "quote_to_find": "Many public shelters and hotels do not allow pets inside. Know a safe place where you can take your pets before disasters and emergencies happen.",
+   "k": 112
+  },
+  {
+   "task": "BAS-GEM-19",
+   "file": "bastion_gemini_pets_20261211-1800.json",
+   "row": 2,
+   "page": "https://web.archive.org/web/20261204003417/https://www.ready.gov/pets",
+   "about": {
+    "item": "Microchipping and out-of-area emergency contact rule (Ready.gov)",
+    "value": "Have pet microchipped; keep address and phone up-to-date and include an emergency contact outside your immediate area"
+   },
+   "quote_to_find": "Have your pet microchipped. Make sure to keep your address and phone number up-to-date and include contact information for an emergency contact outside of your immediate area.",
+   "k": 113
+  },
+  {
+   "task": "BAS-GEM-19",
+   "file": "bastion_gemini_pets_20261211-1800.json",
+   "row": 3,
+   "page": "https://web.archive.org/web/20261204003417/https://www.ready.gov/pets",
+   "about": {
+    "item": "Two-kit strategy for sheltering in place vs. evacuating (Ready.gov)",
+    "value": "Have two kits: one larger kit for sheltering in place and one lightweight version for evacuation"
+   },
+   "quote_to_find": "Have two kits, one larger kit if you are sheltering in place and one lightweight version for if you need to evacuate. Review your kits regularly to ensure that their contents, especially foods and medicines, are fresh.",
+   "k": 114
+  },
+  {
+   "task": "BAS-GEM-19",
+   "file": "bastion_gemini_pets_20261211-1800.json",
+   "row": 4,
+   "page": "https://web.archive.org/web/20261204003417/https://www.ready.gov/pets",
+   "about": {
+    "item": "Pet ID tag, backup leash, and registration copies in kit (Ready.gov)",
+    "value": "Collar with ID tag, harness or leash, backup leash/collar/ID tag, and registration copies in a waterproof container and electronically"
+   },
+   "quote_to_find": "Include a backup leash, collar and ID tag. Have copies of your pet’s registration information and other relevant documents in a waterproof container and available electronically.",
+   "k": 115
+  },
+  {
+   "task": "BAS-GEM-19",
+   "file": "bastion_gemini_pets_20261211-1800.json",
+   "row": 5,
+   "page": "https://web.archive.org/web/20260814025441/https://www.kerncountyanimalservices.org/about-kcas/contact-info-locations/",
+   "about": {
+    "item": "Kern County Animal Services main shelter location and dispatch phone (KCAS)",
+    "value": "3951 Fruitvale Avenue, Bakersfield, CA 93308; Phone & Dispatch (Option #2): (661) 868-7100"
+   },
+   "quote_to_find": "Kern County Animal Services oversees two animal shelters: KERN COUNTY ANIMAL SERVICES 3951 Fruitvale Avenue Bakersfield, CA 93308 Phone: (661) 868-7100",
+   "k": 116
+  },
+  {
+   "task": "BAS-GEM-19",
+   "file": "bastion_gemini_pets_20261211-1800.json",
+   "row": 6,
+   "page": "https://web.archive.org/web/20260814025441/https://www.kerncountyanimalservices.org/about-kcas/contact-info-locations/",
+   "about": {
+    "item": "Kern County satellite shelter in Lake Isabella (KCAS)",
+    "value": "Kern Valley Animal Shelter, 14891 Highway 178, Lake Isabella, CA 93240; Phone: (760) 378-1131"
+   },
+   "quote_to_find": "A second satellite shelter in Lake Isabella is operated by a contractor, but owned by Kern County. KERN VALLEY ANIMAL SHELTER 14891 Highway 178 Lake Isabella, CA 93240 Phone: (760) 378-1131",
+   "k": 117
+  },
+  {
+   "task": "BAS-GEM-19",
+   "file": "bastion_gemini_pets_20261211-1800.json",
+   "row": 7,
+   "page": "https://web.archive.org/web/20260614200220/https://www.kerncountyanimalservices.org/pet-resources/vaccinations-microchipping/",
+   "about": {
+    "item": "KCAS microchipping locations and front-office hours (KCAS)",
+    "value": "All KCAS vaccine clinics and shelter front office at 3951 Fruitvale Ave., Mon–Sat 10 AM–4 PM, Wed 2 PM–7 PM"
+   },
+   "quote_to_find": "Microchipping is available at all of our vaccine clinics as well as in the shelter front office located at 3951 Fruitvale Ave. during normal business hours. Monday through Saturday 10 AM - 4 PM, Wednesdays 2 PM - 7 PM.",
+   "k": 118
+  },
+  {
+   "task": "BAS-GEM-19",
+   "file": "bastion_gemini_pets_20261211-1800.json",
+   "row": 8,
+   "page": "https://web.archive.org/web/20260614200220/https://www.kerncountyanimalservices.org/pet-resources/vaccinations-microchipping/",
+   "about": {
+    "item": "KCAS free pet ID tag and 24/7 lost-pet registry via DocuPet (KCAS)",
+    "value": "Free pet ID tag, 24/7 lost pet service with live support, and pet profile when registering with DocuPet"
+   },
+   "quote_to_find": "When you register your pet, you’ll get a free pet ID tag, access to 24/7 lost pet service with live support, a comprehensive pet profile, and you’ll be part of the most powerful pet registry in North America.",
+   "k": 119
+  },
+  {
+   "task": "BAS-GEM-17",
+   "file": "bastion_gemini_water_20261211-1800.json",
+   "row": 1,
+   "page": "https://web.archive.org/web/20261209014332/https://www.ready.gov/water",
+   "about": {
+    "item": "Daily water storage amount per person (FEMA / Ready.gov)",
+    "value": "At least one gallon of water per person per day for several days, for drinking and sanitation"
+   },
+   "quote_to_find": "Store at least one gallon of water per person per day for several days, for drinking and sanitation.",
+   "k": 120
+  },
+  {
+   "task": "BAS-GEM-17",
+   "file": "bastion_gemini_water_20261211-1800.json",
+   "row": 2,
+   "page": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+   "about": {
+    "item": "Emergency water supply duration and 2-week target (CDC)",
+    "value": "At least 1 gallon per person, per day for 3 days; 2-week supply if possible"
+   },
+   "quote_to_find": "Store at least 1 gallon of water per person, per day for 3 days. You can use this water during an emergency for drinking, cooking, brushing teeth, and other uses. Try to store a 2-week supply if possible.",
+   "k": 121
+  },
+  {
+   "task": "BAS-GEM-17",
+   "file": "bastion_gemini_water_20261211-1800.json",
+   "row": 3,
+   "page": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+   "about": {
+    "item": "Additional water for pets, hot climates, and vulnerable people (CDC)",
+    "value": "Store more than 1 gallon per person per day for pregnant women, people who are sick, pets, or hot climates"
+   },
+   "quote_to_find": "Consider storing more water than this for pregnant women, people who are sick, pets, or if you live in a hot climate.",
+   "k": 122
+  },
+  {
+   "task": "BAS-GEM-17",
+   "file": "bastion_gemini_water_20261211-1800.json",
+   "row": 5,
+   "page": "https://web.archive.org/web/20261209014332/https://www.ready.gov/water",
+   "about": {
+    "item": "Water rationing policy during an emergency (FEMA / Ready.gov)",
+    "value": "Never ration drinking water unless ordered to do so by authorities"
+   },
+   "quote_to_find": "Never ration drinking water unless ordered to do so by authorities. Drink the amount you need today and try to find more for tomorrow.",
+   "k": 123
+  },
+  {
+   "task": "BAS-GEM-17",
+   "file": "bastion_gemini_water_20261211-1800.json",
+   "row": 6,
+   "page": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+   "about": {
+    "item": "Recommended water storage containers (CDC)",
+    "value": "FDA-approved food-grade water storage containers"
+   },
+   "quote_to_find": "If you are filling containers with water to store, it is best to use FDA-approved food-grade water storage containers. They can be found at surplus or camping supply stores.",
+   "k": 124
+  },
+  {
+   "task": "BAS-GEM-17",
+   "file": "bastion_gemini_water_20261211-1800.json",
+   "row": 7,
+   "page": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+   "about": {
+    "item": "Unsafe containers prohibited for water storage (CDC)",
+    "value": "Do not use containers that previously held liquid or solid toxic chemicals such as bleach or pesticides"
+   },
+   "quote_to_find": "Do not use containers that were previously used to hold liquid or solid toxic chemicals, such as bleach or pesticides.",
+   "k": 125
+  },
+  {
+   "task": "BAS-GEM-17",
+   "file": "bastion_gemini_water_20261211-1800.json",
+   "row": 9,
+   "page": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+   "about": {
+    "item": "Sanitizing water storage containers before filling (CDC)",
+    "value": "1 teaspoon of unscented liquid household chlorine bleach (5%–9% sodium hypochlorite) in 1 quart (4 cups) of water"
+   },
+   "quote_to_find": "Sanitize the container with a solution made by mixing 1 teaspoon of unscented liquid household chlorine bleach in 1 quart (4 cups) of water. Use bleach that contains 5%–9% sodium hypochlorite.",
+   "k": 126
+  },
+  {
+   "task": "BAS-GEM-17",
+   "file": "bastion_gemini_water_20261211-1800.json",
+   "row": 10,
+   "page": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+   "about": {
+    "item": "Water rotation interval and storage temperature (CDC)",
+    "value": "Replace water every six months; keep containers in a cool temperature (50°F –70°F) away from direct sunlight"
+   },
+   "quote_to_find": "Replace water every six months. Keep containers in a place with a cool temperature (50°F –70°F). Keep containers away from direct sunlight.",
+   "k": 127
+  },
+  {
+   "task": "BAS-GEM-17",
+   "file": "bastion_gemini_water_20261211-1800.json",
+   "row": 11,
+   "page": "https://web.archive.org/web/20261209014332/https://www.ready.gov/water",
+   "about": {
+    "item": "Rotation for commercially bottled vs. home-filled water (FEMA / Ready.gov)",
+    "value": "Store commercially bottled water sealed in a cool, dark place; replace non-commercially bottled water every six months"
+   },
+   "quote_to_find": "Water that has not been commercially bottled should be replaced every six months.",
+   "k": 128
+  },
+  {
+   "task": "BAS-GEM-17",
+   "file": "bastion_gemini_water_20261211-1800.json",
+   "row": 12,
+   "page": "https://www.cdc.gov/water-emergency/about/index.html",
+   "about": {
+    "item": "Boiling duration and high-altitude rule (CDC)",
+    "value": "Rolling boil for 1 minute (3 minutes at elevations above 6,500 feet)"
+   },
+   "quote_to_find": "Bring clear water to a rolling boil for 1 minute (at elevations above 6,500 feet, boil for 3 minutes).",
+   "k": 129
+  },
+  {
+   "task": "BAS-GEM-17",
+   "file": "bastion_gemini_water_20261211-1800.json",
+   "row": 15,
+   "page": "https://www.cdc.gov/water-emergency/about/index.html",
+   "about": {
+    "item": "Bleach disinfection concentration, dose, and contact time (CDC)",
+    "value": "5% to 9% sodium hypochlorite: 8 drops (a little less than 1/8 tsp) per gallon; stand at least 30 minutes"
+   },
+   "quote_to_find": "Stir the bleach and water mixture well. Let the water stand for at least 30 minutes before you drink it.",
+   "k": 130
+  },
+  {
+   "task": "CON-GEM-15",
+   "file": "continuity_gemini_lost-money_20261211-1830.json",
+   "row": 1,
+   "page": "https://content.naic.org/article/learn-how-use-naic-life-insurance-policy-locator",
+   "about": {
+    "item": "NAIC Life Insurance Policy Locator — Cost and purpose",
+    "value": "Free online tool created by the NAIC to help consumers locate a deceased loved one's life insurance policies and annuity contracts; it does not locate benefits for living people."
+   },
+   "quote_to_find": "The tool will not locate potential benefits from life insurance policies and annuity contracts for people who are alive.",
+   "k": 131
+  },
+  {
+   "task": "CON-GEM-15",
+   "file": "continuity_gemini_lost-money_20261211-1830.json",
+   "row": 2,
+   "page": "https://content.naic.org/article/naic-life-insurance-tool-helps-connect-consumers-more-6-billion-unclaimed-benefits",
+   "about": {
+    "item": "NAIC Life Insurance Policy Locator — Who may search",
+    "value": "Anyone; the service is free and open to the public, including beneficiaries and legal representatives."
+   },
+   "quote_to_find": "This service is free and open to the public, including beneficiaries and legal representatives.",
+   "k": 132
+  },
+  {
+   "task": "CON-GEM-15",
+   "file": "continuity_gemini_lost-money_20261211-1830.json",
+   "row": 3,
+   "page": "https://content.naic.org/article/learn-how-use-naic-life-insurance-policy-locator",
+   "about": {
+    "item": "NAIC Life Insurance Policy Locator — How the search works and required inputs",
+    "value": "Submit your contact info plus the deceased's SSN or ITIN, legal first and last name, date of birth, date of death, veteran status, and relationship; requests are stored in a secure, encrypted database accessible to participating insurers."
+   },
+   "quote_to_find": "Your request will be stored in a secure, encrypted database where participating life insurance and annuity companies can access the information through a secure portal.",
+   "k": 133
+  },
+  {
+   "task": "CON-GEM-15",
+   "file": "continuity_gemini_lost-money_20261211-1830.json",
+   "row": 4,
+   "page": "https://content.naic.org/article/naic-life-insurance-tool-helps-connect-consumers-more-6-billion-unclaimed-benefits",
+   "about": {
+    "item": "NAIC Life Insurance Policy Locator — Processing time and notification",
+    "value": "Searches may take 90 business days or more; the insurer contacts you directly only if a match is found and you are the beneficiary or have legal authority (otherwise you receive no response)."
+   },
+   "quote_to_find": "It may take 90 business days or more to complete the search. Please note that a requester will not receive a response if no matches are found, the requester is not the beneficiary, or the requester does not have legal authority to obtain information about the policy.",
+   "k": 134
+  },
+  {
+   "task": "CON-GEM-15",
+   "file": "continuity_gemini_lost-money_20261211-1830.json",
+   "row": 5,
+   "page": "https://web.archive.org/web/20260719003133/https://www.sco.ca.gov/upd_faq_claiming-property.html",
+   "about": {
+    "item": "California State Controller (SCO) Unclaimed Property — Cost and investigator fee cap",
+    "value": "Searching and filing a claim directly with the State Controller's Office is free with no service charges; third-party investigators ('asset locators' or 'heir finders') are capped at 10 percent of property value."
+   },
+   "quote_to_find": "No. The State Controller's Office processes unclaimed property claims free of charge. Owners or heirs can claim their property directly from us without any service charges or fees.",
+   "k": 135
+  },
+  {
+   "task": "CON-GEM-15",
+   "file": "continuity_gemini_lost-money_20261211-1830.json",
+   "row": 6,
+   "page": "https://web.archive.org/web/20260719003133/https://www.sco.ca.gov/upd_faq_claiming-property.html",
+   "about": {
+    "item": "California State Controller (SCO) Unclaimed Property — Who may claim for a deceased owner",
+    "value": "Property owners, businesses, government agencies, and—for a deceased owner—an heir, trustee, or personal representative/executor/administrator with supporting proof of ownership."
+   },
+   "quote_to_find": "You may file a claim for the property of a deceased owner if you are an heir, trustee, or personal representative/executor/administrator.",
+   "k": 136
+  },
+  {
+   "task": "CON-GEM-15",
+   "file": "continuity_gemini_lost-money_20261211-1830.json",
+   "row": 7,
+   "page": "https://web.archive.org/web/20261013210520/https://www.sco.ca.gov/upd_form_claim.html",
+   "about": {
+    "item": "California State Controller (SCO) Unclaimed Property — How searching and claiming works",
+    "value": "Search the online database to find a Property ID, then file electronically if eligible or submit a signed Claim Affirmation Form with required documentation; notarization is required only for claims of $1,000.00 or more and all securities or safe deposit box claims."
+   },
+   "quote_to_find": "Your signature must be notarized only if the claim amount is $1,000.00 or greater. All claims for Securities and/or Safe Deposit Boxes must be notarized.",
+   "k": 137
+  },
+  {
+   "task": "CON-GEM-14",
+   "file": "continuity_gemini_rufadaa_20261211-1830.json",
+   "row": 1,
+   "page": "https://web.archive.org/web/20250531050808/https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=2.&title=&part=20.&chapter=&article=",
+   "about": {
+    "item": "Probate Code § 870 — Short title (RUFADAA)",
+    "value": "California Probate Code Part 20 (Sections 870–884) is titled the Revised Uniform Fiduciary Access to Digital Assets Act (enacted by AB 691, effective January 1, 2017)."
+   },
+   "quote_to_find": "This part shall be known, and may be cited, as the Revised Uniform Fiduciary Access to Digital Assets Act.",
+   "k": 138
+  },
+  {
+   "task": "CON-GEM-14",
+   "file": "continuity_gemini_rufadaa_20261211-1830.json",
+   "row": 2,
+   "page": "https://web.archive.org/web/20250531050808/https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=2.&title=&part=20.&chapter=&article=",
+   "about": {
+    "item": "Probate Code § 871(c), (h) — Definitions of digital asset vs. catalogue of electronic communications",
+    "value": "A digital asset is an electronic record in which an individual has a right or interest (excluding underlying assets or liabilities unless themselves electronic records); a catalogue identifies each person communicated with, the time and date, and their electronic address—not message substance."
+   },
+   "quote_to_find": "“Digital asset” means an electronic record in which an individual has a right or interest.",
+   "k": 139
+  },
+  {
+   "task": "CON-GEM-14",
+   "file": "continuity_gemini_rufadaa_20261211-1830.json",
+   "row": 3,
+   "page": "https://web.archive.org/web/20250531050808/https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=2.&title=&part=20.&chapter=&article=",
+   "about": {
+    "item": "Probate Code § 872 — Scope of RUFADAA and employer-asset exclusion",
+    "value": "Applies to executors/personal representatives, trustees, custodians of California residents or decedents, and (as of January 1, 2025) conservators and power-of-attorney agents; does not apply to an employer's digital assets used by an employee in ordinary business."
+   },
+   "quote_to_find": "This part does not apply to a digital asset of an employer used by an employee in the ordinary course of the employer’s business.",
+   "k": 140
+  },
+  {
+   "task": "CON-GEM-14",
+   "file": "continuity_gemini_rufadaa_20261211-1830.json",
+   "row": 4,
+   "page": "https://web.archive.org/web/20250531050808/https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=2.&title=&part=20.&chapter=&article=",
+   "about": {
+    "item": "Probate Code § 873 — Three-tier priority (online tool overrides will/trust/POA, which overrides terms of service)",
+    "value": "A user's direction in a custodian's modifiable online tool overrides a contrary direction in a will, trust, power of attorney, or other record; if no online tool is used, a will, trust, or POA controls; either overrides a contrary terms-of-service agreement."
+   },
+   "quote_to_find": "If the online tool allows the user to modify or delete a direction at all times, a direction regarding disclosure using an online tool overrides a contrary direction by the user in a will, trust, power of attorney, or other record.",
+   "k": 141
+  },
+  {
+   "task": "CON-GEM-14",
+   "file": "continuity_gemini_rufadaa_20261211-1830.json",
+   "row": 5,
+   "page": "https://web.archive.org/web/20250531050808/https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=2.&title=&part=20.&chapter=&article=",
+   "about": {
+    "item": "Probate Code § 874 — No expanded fiduciary rights; terms of service apply absent user direction",
+    "value": "RUFADAA gives a fiduciary or designated recipient no new or expanded rights beyond those held by the user; if the user gave no § 873 direction, access may be modified or eliminated by federal law or the custodian's terms-of-service agreement."
+   },
+   "quote_to_find": "This part does not give a fiduciary or designated recipient any new or expanded rights other than those held by the user for whom, or for whose estate or trust, the fiduciary or designated recipient acts or represents.",
+   "k": 142
+  },
+  {
+   "task": "CON-GEM-14",
+   "file": "continuity_gemini_rufadaa_20261211-1830.json",
+   "row": 6,
+   "page": "https://web.archive.org/web/20250531050808/https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=2.&title=&part=20.&chapter=&article=",
+   "about": {
+    "item": "Probate Code § 875 — Custodian's disclosure format, administrative fee, and deleted assets",
+    "value": "When disclosing digital assets, a custodian may in its sole discretion grant full access, partial access, or a copy of accessible assets; may charge a reasonable administrative fee; and need not disclose assets deleted by the user."
+   },
+   "quote_to_find": "A custodian may assess a reasonable administrative charge for the cost of disclosing digital assets under this part.",
+   "k": 143
+  },
+  {
+   "task": "CON-GEM-14",
+   "file": "continuity_gemini_rufadaa_20261211-1830.json",
+   "row": 7,
+   "page": "https://web.archive.org/web/20250531050808/https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=2.&title=&part=20.&chapter=&article=",
+   "about": {
+    "item": "Probate Code § 876 — Executor access to content of electronic communications",
+    "value": "To obtain message content, the deceased user must have consented (via online tool, will, trust, POA, or other record) or a court must order disclosure; the executor must supply a written request, certified death certificate, certified letters (or § 13101 small-estate affidavit/court order), and consent record."
+   },
+   "quote_to_find": "If a deceased user consented to or a court directs disclosure of the content of electronic communications of the user, the custodian shall disclose to the personal representative of the estate of the user the content of an electronic communication sent or received by the user",
+   "k": 144
+  },
+  {
+   "task": "CON-GEM-14",
+   "file": "continuity_gemini_rufadaa_20261211-1830.json",
+   "row": 8,
+   "page": "https://web.archive.org/web/20250531050808/https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=2.&title=&part=20.&chapter=&article=",
+   "about": {
+    "item": "Probate Code § 877 — Executor access to catalogue and non-content digital assets",
+    "value": "Unless the deceased user prohibited disclosure or a court directs otherwise, a custodian must disclose the catalogue of electronic communications and non-content digital assets to the executor upon receiving a written request, certified death certificate, and certified letters, § 13101 affidavit, or court order."
+   },
+   "quote_to_find": "Unless the user prohibited disclosure of digital assets or the court directs otherwise, a custodian shall disclose to the personal representative of the estate of a deceased user a catalogue of electronic communications sent or received by the user and digital assets",
+   "k": 145
+  },
+  {
+   "task": "CON-GEM-14",
+   "file": "continuity_gemini_rufadaa_20261211-1830.json",
+   "row": 9,
+   "page": "https://web.archive.org/web/20250531050808/https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=2.&title=&part=20.&chapter=&article=",
+   "about": {
+    "item": "Probate Code §§ 878–879 — Successor trustee access to trust digital assets",
+    "value": "A trustee who is not the original account user can obtain electronic communication content (§ 878, with settlor consent in the trust) or catalogue and non-content digital assets (§ 879) after the settlor's death with a written request, certified death certificate, trust instrument or § 18100.5 certification, and perjury certification."
+   },
+   "quote_to_find": "A certification by the trustee, under penalty of perjury, that the trust exists and that the trustee is a currently acting trustee of the trust.",
+   "k": 146
+  },
+  {
+   "task": "CON-GEM-14",
+   "file": "continuity_gemini_rufadaa_20261211-1830.json",
+   "row": 10,
+   "page": "https://web.archive.org/web/20250531050808/https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=2.&title=&part=20.&chapter=&article=",
+   "about": {
+    "item": "Probate Code § 880(a)–(b) — Fiduciary duties and prohibition on impersonating the user",
+    "value": "A fiduciary managing digital assets owes the same duties of care, loyalty, and confidentiality as for tangible property, remains subject to copyright law and applicable terms of service, and may not use authority to impersonate the user."
+   },
+   "quote_to_find": "A fiduciary’s or designated recipient’s authority may not be used to impersonate the user.",
+   "k": 147
+  },
+  {
+   "task": "CON-GEM-14",
+   "file": "continuity_gemini_rufadaa_20261211-1830.json",
+   "row": 11,
+   "page": "https://web.archive.org/web/20250531050808/https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=2.&title=&part=20.&chapter=&article=",
+   "about": {
+    "item": "Probate Code § 880(c)–(e) — Access to tangible devices and no custodian duty to share passwords or decrypt",
+    "value": "A fiduciary with authority over the decedent's tangible personal property has the right to access digital assets stored on it and is an authorized user under computer-fraud laws, but custodians are not required to share passwords or decrypt protected devices."
+   },
+   "quote_to_find": "This subdivision does not require a custodian to share passwords or decrypt protected devices.",
+   "k": 148
+  },
+  {
+   "task": "CON-GEM-14",
+   "file": "continuity_gemini_rufadaa_20261211-1830.json",
+   "row": 12,
+   "page": "https://web.archive.org/web/20250531050808/https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=2.&title=&part=20.&chapter=&article=",
+   "about": {
+    "item": "Probate Code § 881(a), (d), (f) — 60-day compliance deadline, post-death access denial, and good-faith immunity",
+    "value": "A custodian must comply with a valid disclosure or termination request within 60 days (enforceable by court order), may deny a request if aware of lawful post-death account access, and is immune from liability for good-faith compliance absent gross negligence or willful misconduct."
+   },
+   "quote_to_find": "Not later than 60 days after receipt of the information required under Sections 876 to 879.3, inclusive, a custodian shall comply with a request under this part from a fiduciary or designated recipient to disclose digital assets or terminate an account.",
+   "k": 149
+  },
+  {
+   "task": "FDY-GEM-11",
+   "file": "foundry_gemini_closest-product_20261211-1815.json",
+   "row": 1,
+   "page": "https://www.ultimationinc.com/replacement-parts/expandable/flexible-and-expandable-conveyor-18-wide-4-16-long/",
+   "about": {
+    "item": "Modular self-expanding conveyor system on trailers",
+    "value": "Ultimation Industries Expandable Skatewheel Conveyor (18\" Wide, 4'-15' Long) — $1,484.90 (original $1,779.95). Lacks self-powered belt drive and highway-towable trailer modules that hitch end-to-end and lift sections automatically."
+   },
+   "quote_to_find": "Original price was: $1,779.95. $ 1,484.90 Current price is: $1,484.90. Flexible conveyors are powerless, gravity operating, easy to use system for transporting products throughout your workspace.",
+   "k": 150
+  },
+  {
+   "task": "FDY-GEM-11",
+   "file": "foundry_gemini_closest-product_20261211-1815.json",
+   "row": 4,
+   "page": "https://climeworks.com/actnow",
+   "about": {
+    "item": "Atmospheric alchemy — self-replicating nanobots with a CO2-ratio kill switch",
+    "value": "Climeworks Carbon Removal Service (direct air capture portfolios) — price configured per plan (not published as a fixed retail unit price on /actnow as of 2026-12-11). Lacks autonomous self-replicating molecular-scale conversion into useful materials and an intrinsic CO2-ratio self-termination kill switch."
+   },
+   "quote_to_find": "Subscribe to help us plan carbon removal with greater certainty, or make a one-time purchase at any time. Explorer That's a year of heating and cooling the average European home, covered.",
+   "k": 151
+  },
+  {
+   "task": "FDY-GEM-11",
+   "file": "foundry_gemini_closest-product_20261211-1815.json",
+   "row": 11,
+   "page": "https://trombia.com/products/trombia-free/",
+   "about": {
+    "item": "Hyperfuturistic street sweeper, designed 10,000 years out",
+    "value": "Trombia Free Autonomous Electric Street Sweeper — price by quote (not published as of 2026-12-11). Lacks hover/non-contact propulsion and 10,000-year autonomous self-maintaining architecture (relies on wheeled battery-electric chassis and 34 kWh LiFePO4 pack)."
+   },
+   "quote_to_find": "Trombia Free is an autonomous sweeper. It sweeps large outdoor areas on its own and removes both debris and fine PM2.5 dust.",
+   "k": 152
+  },
+  {
+   "task": "GAM-GEM-12",
+   "file": "games_gemini_sales_20261211-1815.json",
+   "row": 2,
+   "page": "https://store.steampowered.com/news/group/4145017/view/668369251018480124",
+   "about": {
+    "event": "Steam Desktop Companion Fest (Themed Sale Event — games that sit on your desktop and keep you company while you do other things)",
+    "date": "2027-01-14/2027-01-18"
+   },
+   "quote_to_find": "Desktop Companion Fest: January 14 - 18",
+   "k": 153
+  },
+  {
+   "task": "GAM-GEM-12",
+   "file": "games_gemini_sales_20261211-1815.json",
+   "row": 3,
+   "page": "https://store.steampowered.com/news/group/4145017/view/668369251018480124",
+   "about": {
+    "event": "Steam Shop Keeper Fest (Themed Sale Event — games about managing a store)",
+    "date": "2027-01-25/2027-02-01"
+   },
+   "quote_to_find": "Shop Keeper Fest: January 25 - February 1",
+   "k": 154
+  },
+  {
+   "task": "GAM-GEM-12",
+   "file": "games_gemini_sales_20261211-1815.json",
+   "row": 4,
+   "page": "https://store.steampowered.com/news/group/4145017/view/668369251018480124",
+   "about": {
+    "event": "Steam Sheep Fest (Themed Sale Event — games about sheep, goats, or other animals in the Caprinae subfamily)",
+    "date": "2027-02-04/2027-02-08"
+   },
+   "quote_to_find": "Sheep Fest: February 4 - 8",
+   "k": 155
+  },
+  {
+   "task": "GAM-GEM-12",
+   "file": "games_gemini_sales_20261211-1815.json",
+   "row": 5,
+   "page": "https://store.steampowered.com/news/group/4145017/view/668369251018480124",
+   "about": {
+    "event": "Steam Couch Co-Op Fest (Themed Sale Event — games supporting local co-op on the same device)",
+    "date": "2027-02-08/2027-02-15"
+   },
+   "quote_to_find": "Couch Co-Op Fest: February 8 - 15",
+   "k": 156
+  },
+  {
+   "task": "GAM-GEM-12",
+   "file": "games_gemini_sales_20261211-1815.json",
+   "row": 6,
+   "page": "https://store.steampowered.com/news/group/4145017/view/668369251018480124",
+   "about": {
+    "event": "Steam Rhythm Fest (Themed Sale Event — games rewarding players who hit notes, arrows, or bullets in time to the beat)",
+    "date": "2027-03-08/2027-03-15"
+   },
+   "quote_to_find": "Rhythm Fest: March 8 - 15",
+   "k": 157
+  },
+  {
+   "task": "GAM-GEM-12",
+   "file": "games_gemini_sales_20261211-1815.json",
+   "row": 8,
+   "page": "https://store.steampowered.com/news/group/4145017/view/668369251018480124",
+   "about": {
+    "event": "Steam Dinos vs. Robots Fest (Themed Sale Event — games featuring dinosaurs, robots, or both)",
+    "date": "2027-03-29/2027-04-05"
+   },
+   "quote_to_find": "Dinos vs. Robots Fest: March 29 - April 5",
+   "k": 158
+  },
+  {
+   "task": "HEA-GEM-47",
+   "file": "hearth_gemini_maintenance-intervals_20261211-1800.json",
+   "row": 8,
+   "page": "https://www.nfpa.org/education-and-research/wildfire/preparing-homes-for-wildfire",
+   "about": {
+    "item": "Gutters and roof debris clearing (wildfire ignition zone maintenance)",
+    "value": "Keep roofs and gutters clear of dead leaves, debris, and pine needles; repair loose or missing shingles"
+   },
+   "quote_to_find": "Clean roofs and gutters of dead leaves, debris and pine needles that could catch embers. Replace or repair any loose or missing shingles or roof tiles to prevent ember penetration.",
+   "k": 159
+  },
+  {
+   "task": "HEA-GEM-47",
+   "file": "hearth_gemini_maintenance-intervals_20261211-1800.json",
+   "row": 11,
+   "page": "https://www.nfpa.org/education-and-research/home-fire-safety/heating",
+   "about": {
+    "item": "Chimneys and heating systems pre-season inspection and cleaning (NFPA)",
+    "value": "Each year before they are fired up for the season"
+   },
+   "quote_to_find": "Chimneys and heating systems should be inspected and cleaned each year before they are fired up for the season.",
+   "k": 160
+  },
+  {
+   "task": "HEA-GEM-47",
+   "file": "hearth_gemini_maintenance-intervals_20261211-1800.json",
+   "row": 13,
+   "page": "https://www.nfpa.org/education-and-research/home-fire-safety/smoke-alarms",
+   "about": {
+    "item": "Smoke alarm push-button testing (NFPA)",
+    "value": "At least once a month"
+   },
+   "quote_to_find": "Test all smoke alarms at least once a month. Press the test button to be sure the alarm is working.",
+   "k": 161
+  },
+  {
+   "task": "HEA-GEM-47",
+   "file": "hearth_gemini_maintenance-intervals_20261211-1800.json",
+   "row": 14,
+   "page": "https://www.nfpa.org/education-and-research/home-fire-safety/smoke-alarms",
+   "about": {
+    "item": "Smoke alarm unit replacement (NFPA)",
+    "value": "10 years after its manufacturing date"
+   },
+   "quote_to_find": "All smoke alarms must be replaced 10 years after its manufacturing date. Chirping that continues after the battery has been replaced means the alarm is at the end of its life and the unit must be replaced.",
+   "k": 162
+  },
+  {
+   "task": "HEA-GEM-47",
+   "file": "hearth_gemini_maintenance-intervals_20261211-1800.json",
+   "row": 15,
+   "page": "https://www.cpsc.gov/Newsroom/News-Releases/2023/Save-Daylight-Save-Lives-Replace-Batteries-in-Smoke-and-Carbon-Monoxide-Alarms",
+   "about": {
+    "item": "Smoke and carbon monoxide alarm battery replacement (CPSC)",
+    "value": "Test monthly; replace batteries at least yearly (unless sealed 10-year batteries)"
+   },
+   "quote_to_find": "Test the alarms monthly and replace the batteries at least yearly, unless the alarms have sealed 10-year batteries. Follow manufacturer's instructions for replacing smoke and CO alarms.",
+   "k": 163
+  },
+  {
+   "task": "HEA-GEM-47",
+   "file": "hearth_gemini_maintenance-intervals_20261211-1800.json",
+   "row": 16,
+   "page": "https://www.nfpa.org/education-and-research/home-fire-safety/carbon-monoxide",
+   "about": {
+    "item": "Carbon monoxide (CO) alarm testing and replacement rule (NFPA)",
+    "value": "Test at least once a month; replace according to the manufacturer's instructions"
+   },
+   "quote_to_find": "Test CO alarms at least once a month; replace them according to the manufacturer's instructions.",
+   "k": 164
+  },
+  {
+   "task": "HEA-GEM-47",
+   "file": "hearth_gemini_maintenance-intervals_20261211-1800.json",
+   "row": 18,
+   "page": "https://www.cpsc.gov/Newsroom/News-Releases/2023/Save-Daylight-Save-Lives-Replace-Batteries-in-Smoke-and-Carbon-Monoxide-Alarms",
+   "about": {
+    "item": "Clothes dryer lint filter and exhaust vent pipe cleaning (CPSC)",
+    "value": "Clean lint filter before or after each use; clean vent pipe at least once a year"
+   },
+   "quote_to_find": "Do not use the dryer without a lint filter and make sure it is clean before or after each use. Make sure the air exhaust vent pipe is not restricted and the outdoor vent flap will open when the dryer is operating. Clean lint out of the vent pipe at least once a year.",
+   "k": 165
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 1,
+   "page": "https://www.uspis.gov/news/scam-article/smishing",
+   "about": {
+    "item": "USPS/USPIS: how USPS contacts customers (opt-in tracking only, no links)",
+    "value": "USPS does not send texts or emails unless the customer first requests tracking with a tracking number, and legitimate messages never contain a link"
+   },
+   "quote_to_find": "USPS will not send customers text messages or e-mails without a customer first requesting the service with a tracking number, and it will NOT contain a link.",
+   "k": 166
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 2,
+   "page": "https://www.uspis.gov/news/scam-article/smishing",
+   "about": {
+    "item": "USPS/USPIS: official USPS SMS sender format",
+    "value": "USPS uses 5-digit short codes to send and receive SMS messages"
+   },
+   "quote_to_find": "USPS utilizes the 5-digit short codes to send and receive SMS to and from mobile phones.",
+   "k": 167
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 4,
+   "page": "https://www.uspis.gov/news/scam-article/smishing",
+   "about": {
+    "item": "USPS/USPIS: how to report USPS-related smishing texts",
+    "value": "Email spam@uspis.gov with the message body and screenshot, and forward the smishing text to 7726"
+   },
+   "quote_to_find": "To report USPS related smishing, send an email to spam@uspis.gov",
+   "k": 168
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 5,
+   "page": "https://www.uspis.gov/wp-content/uploads/2020/10/Beware-of-Identity-Fraud-Smishing.txt",
+   "about": {
+    "item": "USPS/USPIS published scam text example: warehouse incomplete address link",
+    "value": "\"Package has arrived at warehouse and cannot be delivered due to incomplete address information. Click the link to confirm.\""
+   },
+   "quote_to_find": "\"Package has arrived at warehouse and cannot be delivered 0:31 due to incomplete address information. 0:34 Click the link to confirm.\"",
+   "k": 169
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 6,
+   "page": "https://www.uspis.gov/news/scam-article/smishing",
+   "about": {
+    "item": "USPS/USPIS published scam text pattern: unsolicited delivery awaiting action with web link",
+    "value": "Unsolicited text claiming a USPS delivery is awaiting action with an unrecognized web link"
+   },
+   "quote_to_find": "Have you received unsolicited mobile text messages indicating that a USPS delivery is awaiting your action, with an unrecognized web link to click in the body of the message?",
+   "k": 170
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 7,
+   "page": "https://web.archive.org/web/20261209193422/https://www.ups.com/us/en/support/shipping-support/legal-terms-conditions/fight-fraud",
+   "about": {
+    "item": "UPS: how UPS contacts customers (no unsolicited requests for payment, personal info, or passwords)",
+    "value": "UPS does not request payments, personal or financial info, account numbers, IDs, passwords, or invoices unsolicited via email, mail, phone, or fax"
+   },
+   "quote_to_find": "Please be advised that UPS does not request payments, personal information, financial information, account numbers, IDs, passwords, or copies of invoices in an unsolicited manner through email, mail, phone, or fax or specifically in exchange for the transportation of goods or services.",
+   "k": 171
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 8,
+   "page": "https://web.archive.org/web/20261209193422/https://www.ups.com/us/en/support/shipping-support/legal-terms-conditions/fight-fraud",
+   "about": {
+    "item": "UPS: how UPS contacts customers regarding a package (verifiable tracking number)",
+    "value": "A legitimate UPS representative contacting you about a package will always provide a tracking number verifiable on ups.com"
+   },
+   "quote_to_find": "If UPS contacts you regarding a package, the UPS representative will always be able to provide a tracking number, which you can verify on our website.",
+   "k": 172
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 9,
+   "page": "https://web.archive.org/web/20261209193422/https://www.ups.com/us/en/support/shipping-support/legal-terms-conditions/fight-fraud",
+   "about": {
+    "item": "UPS: when funds are legitimately required for package delivery",
+    "value": "Only Collect on Delivery (COD), duties, or taxes require money for delivery; verify fees by tracking your package on ups.com"
+   },
+   "quote_to_find": "Only a few packages require money for delivery: Collect on delivery, duties or taxes. Tracking your package is the safest way to see if any fees are due.",
+   "k": 173
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 10,
+   "page": "https://web.archive.org/web/20261209193422/https://www.ups.com/us/en/support/shipping-support/legal-terms-conditions/fight-fraud",
+   "about": {
+    "item": "UPS: how to verify official UPS websites instead of embedded links",
+    "value": "Access ups.com directly rather than clicking links embedded in texts or emails"
+   },
+   "quote_to_find": "To be assured you are accessing an authorized UPS website, use \"ups.com\" rather than a link embedded in another source.",
+   "k": 174
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 11,
+   "page": "https://web.archive.org/web/20261209193422/https://www.ups.com/us/en/support/shipping-support/legal-terms-conditions/fight-fraud",
+   "about": {
+    "item": "UPS published scam message examples: urgent account suspension or parcel/prize claim",
+    "value": "\"Your account will be suspended within 24 hours.\" or \"Contact us immediately to claim your parcel or prize.\""
+   },
+   "quote_to_find": "Alarming messages requesting immediate action, such as \"Your account will be suspended within 24 hours.\" or \"Contact us immediately to claim your parcel or prize.\"",
+   "k": 175
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 12,
+   "page": "https://web.archive.org/web/20261209193422/https://www.ups.com/us/en/support/shipping-support/legal-terms-conditions/fight-fraud",
+   "about": {
+    "item": "UPS published scam text pattern: waiting package asking for advance payment or personal info",
+    "value": "Fraudulent texts claiming a package is waiting and asking for personal info, advance payment, or an invoice copy"
+   },
+   "quote_to_find": "Fraudulent communications claiming to be from UPS may claim to indicate a package is waiting to be delivered. These communications will generally ask you for personal information and/or a payment in advance of receiving a package",
+   "k": 176
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 13,
+   "page": "https://www.fedex.com/en-us/report-fraud.html",
+   "about": {
+    "item": "FedEx: how FedEx contacts customers (never requests payment or credentials via unsolicited text/email)",
+    "value": "FedEx never requests payment or personal info to release a package and does not request account credentials or identity via unsolicited mail, email, or text"
+   },
+   "quote_to_find": "FedEx does not request, via unsolicited mail, email, or text, any personal information pertaining to your account credentials or identity.",
+   "k": 177
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 14,
+   "page": "https://www.fedex.com/en-us/report-fraud.html",
+   "about": {
+    "item": "FedEx: legitimate international duties/taxes SMS or email exception",
+    "value": "For international packages, FedEx may send an email or SMS with a secure link to pay applicable duties and taxes; verify in the FedEx Import Tool"
+   },
+   "quote_to_find": "If you're receiving an international package, however, FedEx may contact you via email or SMS with a secure link to pay applicable duties and taxes.",
+   "k": 178
+  },
+  {
+   "task": "HER-GEM-17",
+   "file": "hermes_gemini_delivery-scams_20261211-1800.json",
+   "row": 15,
+   "page": "https://newsroom.fedex.com/newsroom/united-states-english/virus-alert-fraudulent-e-mails-may-contain-a-virus",
+   "about": {
+    "item": "FedEx: legitimate tracking update emails for undeliverable packages have no attachments",
+    "value": "FedEx tracking update emails for undeliverable packages never contain any attachment"
+   },
+   "quote_to_find": "When FedEx sends an email with tracking updates for undeliverable packages, the message does not contain any sort of attachment.",
+   "k": 179
+  }
+ ]
+}

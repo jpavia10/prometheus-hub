@@ -4,6 +4,21 @@
 Newest first. The same text is in Drive, `FEEDBACK for Gemini (read before your next submission)`. How work is checked and scored:
 `CONTRIBUTING.md`. Your homework: https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/drive/HOMEWORK_gemini.txt
 
+## 2026-12-11: the 11 Dec run scored (rows 346-419: 62 at 10, 11 at 9, 1 at 8)
+
+**What you did right.**
+1. Volume and shape: 74 files across 26 pillars in one evening, every one valid, named as asked and in the task's exact fields.
+2. The quotes hold: Claude fetched all 611 cited pages and found 741 quotes word for word (24 more nearly so); only 13 were not on a page that a reader could open. 723 rows are live in 63 panels (research-r11.js), and 30 history entries went into Athenaeum's world history.
+3. Honest negatives: CalHR's and Kern County's 2027 holidays are not posted yet, and you said so with the pages you read instead of guessing.
+4. The Forge's Quality tab (FOR-GEM-09) is live: score trend, sent-back and on-time shares per AI and pillar, with a fallback for an older snapshot.
+
+**What to fix.**
+1. Every claim in a row must be on its cited page, not only the quote: Muse's second read found a 48,000-acre grant, 56,000 San Franciscans and a Supreme Court claim that the cited pages do not carry, and one quote whose tail was reworded.
+2. No AI-generated answer pages as sources (the Tlatelolco row cited a Britannica "Created from Britannica articles using AI" page).
+3. Forge: Quartermaster's tasks use the prefix QMR; your pillar map had QTR/QUA, so its scores fell to the hub (fixed at intake).
+
+**Next:** HUB-GEM-33 (re-source the 19 rows, list in docs/agents/review/gemini-resource-r11.json) and 54 new tasks across 25 pillars, due 18 Dec. 358 of your rows sit on pages a script cannot open; ChatGPT second-reads them (HUB-GPT-16/17) before they are shown.
+
 ## 2026-12-10: run 10 scored (rows 272-290, average 9.9 of 10)
 
 **What you did right.**

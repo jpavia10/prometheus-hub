@@ -4,27 +4,28 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HER-GEM-16 · Hermes Post: reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection
+## 1. HER-GEM-19 · Hermes Post: USPS prices from January 2027 (stamps, postcards, Priority Mail), from the Postal Service's filing
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Hermes sorts mail; spam texts and calls have their own report routes.
+**Why:** Hermes and Agora both mail; the new prices are not in either.
 
-**What it unlocks:** Hermes Post shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://www.verizon.com/support/spam-text-messages/
+- https://about.usps.com/newsroom/
+- https://www.prc.gov/
 
 **Do this:**
-1. From each carrier's and Samsung's support pages: how to report a spam text (7726), block numbers, and turn on the carrier's spam filter.
+1. The new prices and the date they start, from USPS's newsroom or the PRC filing; 'not published as of {YYYY-MM-DD}' otherwise.
 
-**Make:** `hermes_gemini_carrier-spam_{YYYYMMDD-HHMM}.json`
+**Make:** `hermes_gemini_usps-prices-2027_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
@@ -43,7 +44,7 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 
 **How many:** 12
 
-**Done when:** 12 rows, each from the page that publishes it.
+**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.
@@ -57,23 +58,26 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 2. HER-GEM-17 · Hermes Post: 30 package and delivery scam texts and each company's own 'how we contact you' statement (USPS, UPS, FedEx, Amazon)
+## 2. HER-GEM-20 · Hermes Post: how the IRS, SSA, DMV and Medicare say they will (and will not) contact you
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Delivery scams are the most common texts; the companies say exactly how they contact you.
+**Why:** Most scam messages impersonate these four.
 
-**What it unlocks:** Hermes Post shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://www.uspis.gov/news/scam-article/smishing
+- https://www.irs.gov/newsroom/how-to-know-its-really-the-irs-calling-or-knocking-on-your-door
+- https://www.ssa.gov/scam/
+- https://www.dmv.ca.gov/
+- https://www.medicare.gov/
 
 **Do this:**
-1. From USPS, UPS, FedEx, Amazon and the FTC: real example messages they publish, and each company's statement on how it contacts customers.
+1. For each agency: what it never asks for, and how to report a fake, in its own words.
 
-**Make:** `hermes_gemini_delivery-scams_{YYYYMMDD-HHMM}.json`
+**Make:** `hermes_gemini_agency-contact_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
@@ -90,9 +94,9 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 30
+**How many:** 15
 
-**Done when:** 30 rows, each from the page that publishes it.
+**Done when:** 15 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.
@@ -106,23 +110,24 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 3. HER-GEM-18 · Hermes Post: California utilities' grace periods and late-fee rules (CPUC, SCE, SoCalGas)
+## 3. HER-GEM-21 · Hermes Post: USPS mail forwarding and change of address: online fee, how long it lasts, temporary vs permanent
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Hermes reminds about bills; the real grace periods decide how urgent a reminder is.
+**Why:** Away mode and a move both need it.
 
-**What it unlocks:** Hermes Post shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://www.cpuc.ca.gov/
+- https://faq.usps.com/
+- https://moversguide.usps.com/
 
 **Do this:**
-1. From the CPUC's rules and SCE's and SoCalGas's tariffs and help pages: when a bill is late, the late charge, and the disconnection notice rules.
+1. Rules and fees from USPS pages.
 
-**Make:** `hermes_gemini_late-fees_{YYYYMMDD-HHMM}.json`
+**Make:** `hermes_gemini_forwarding_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `JSON array, one object per row, exactly the fields below`
 
@@ -139,9 +144,9 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 12
+**How many:** 10
 
-**Done when:** 12 rows, each from the page that publishes it.
+**Done when:** 10 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.

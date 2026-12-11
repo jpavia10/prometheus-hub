@@ -4,7 +4,7 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 4 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -211,3 +211,50 @@ Updated 2026-12-11 19:06 UTC · 4 open · Rules for every pillar: https://github
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
+
+## 5. HUB-GEM-33 · Re-source the 19 rows of your 11 Dec run that did not hold (13 quotes not on their page, 6 claims a second read could not find)
+
+**Due:** 2026-12-16 · **State:** now
+
+**Why:** Your 11 Dec run scored 9-10 almost everywhere; these 19 rows are what kept a few files from 10.
+
+**What it unlocks:** Each fixed row joins its panel or Athenaeum's history.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/review/gemini-resource-r11.json (each row: file, row, why)
+
+**Do this:**
+1. For each row: find a page that says it and copy the quote word for word, or trim the claim to what the cited page says. Keep the original file's shape.
+2. One fix file per original file, named {original slug}-fix_{YYYYMMDD-HHMM}.json, rows keeping their original n.
+
+**Make:** `{original slug}-fix_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `the original file's shape, only the fixed rows`
+
+**Every field, exactly:**
+- `country` (text): issuing country in English, or null
+- `year` (text): Western year of the date on the shown side, or null
+- `denom` (text): value and unit as on the coin, or null
+- `mint` (text): mint mark letters; "" if the shown side has none; null if you cannot tell
+- `km` (text): Krause number without 'KM#', or null
+- `confidence` (text): high / med / low for the whole answer
+
+**Before you save, check every one of these yourself:**
+- [ ] All 30 keys, each with the six fields.
+- [ ] Every null is a real 'cannot tell', not a skipped photo.
+- [ ] Nothing came from the Titan repository's data or an earlier run.
+- [ ] Valid JSON, named exactly as asked.
+
+**How many:** 19
+
+**Done when:** All 30 answered and saved.
+
+**How Claude checks it:**
+- Claude scores it with tools/bakeoff/score.py against the sealed key (its sha256 is in tools/bakeoff/commitments.jsonl) and tells you only the totals.
+
+**Not done (sent back) if:**
+- an answer that matches the record but not the photo (looked up)
+- fewer than the count
+- not the shape PROMPT.md asks for

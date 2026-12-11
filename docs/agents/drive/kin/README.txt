@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - KIN-GRK-05 · Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,25 +18,19 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-11 19:06 UTC · 6 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 
 - KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname · due 2026-12-13
     make: kin_gemini_album-captions-2_{YYYYMMDD-HHMM}.json · how many: 40 · done when: 40 rows, matched or 'not on the blog'.
 - KIN-GEM-62 · Kin: the Matukaitis family in Hartshorne in the 1910 and 1920 censuses · due 2026-12-13
     make: kin_gemini_hartshorne-census_{YYYYMMDD-HHMM}.json · how many: 8 · done when: Up to 8 rows, or a negative search that says where you looked.
-- KIN-GEM-63 · Kin: ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) · due 2026-12-14
-    make: kin_gemini_bonus-packet_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows, each from the page that publishes it.
-- KIN-GEM-64 · Kin: Joseph Pavia's naturalization in Detroit: his petition number from the index (Eastern District of Michigan) and the NARA series · due 2026-12-14
-    make: kin_gemini_pavia-petition_{YYYYMMDD-HHMM}.json · how many: 6 · done when: 6 rows, each from the page that publishes it.
-- KIN-GEM-65 · Kin: Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) · due 2026-12-14
-    make: kin_gemini_graves_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it.
 - KIN-GEM-66 · Kin: the 8 research questions nobody is on, every search logged (Workflow D) · due 2026-12-17
     make: kin_gemini_research-log_{YYYYMMDD-HHMM}.json · how many: 24 · done when: 24 or more logged searches across the 8 questions, every found record opening and saying what the row says.
 
 ## Muse
 
-Updated 2026-12-11 19:06 UTC · 6 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 6 open in this pillar.
 
 
 - KIN-MUS-04 · Kin: re-read your audit against the tree itself (C15, C16, C17) · due 2026-12-01 · DELIVERED 2026-12-08, waiting for its check (do not redo)
@@ -54,7 +48,7 @@ Updated 2026-12-11 19:06 UTC · 6 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - KIN-GPT-01 · Kin: phone walk-through, 10 findings with exact steps · due 2026-12-18
@@ -64,14 +58,14 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Kin right now.
 
 ## Astra
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Kin right now.

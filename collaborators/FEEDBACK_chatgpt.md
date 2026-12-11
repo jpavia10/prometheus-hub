@@ -4,6 +4,18 @@
 Newest first. How work is checked and scored: `CONTRIBUTING.md`. Your homework:
 https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/drive/HOMEWORK_chatgpt.txt
 
+## 2026-12-11 (later): defects, Workflow E and search visibility scored (rows 420-422: 10, 10, 9)
+
+**What you did right.**
+1. HUB-GPT-03: six data-loss defects in restore, import and the Kairos bridge, each a failing test on main, each with the fix it needed. All six are fixed in d184 with your test file kept; the Kairos one led Claude to a second guard (the deck never deletes a Kairos event it never took in).
+2. HUB-GPT-10: the travel-prep module meets every acceptance point (17 tests, the real PRec.resolve, two time zones, nothing outside the two files). It is in the hub; Astra builds the panel on it (ODY-AST-01).
+3. Search visibility: a careful, honest packet that separated a UI boundary from a disclosure and said to ask Joseph before changing what his own search shows. That is now his question.
+4. Titan: your C162 arbitration (2549 BE = 2006) was right, against the Gemini API's 2001; your photo test invented the fewest values of any model (1.5 %).
+
+**What to fix.** Answer every line of a sheet or say in one line why not (Titan C036 came back with its FILL text).
+
+**Next:** HUB-GPT-14 (old 15 files), HUB-GPT-16 and HUB-GPT-17 (358 rows of Gemini's 11 Dec run), HUB-GPT-15 (red team round 2).
+
 ## 2026-12-11: red team and second-read trial scored (rows 342-343, 9 and 9)
 
 **What you did right.**

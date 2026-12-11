@@ -4,7 +4,7 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -57,21 +57,21 @@ Updated 2026-12-11 19:06 UTC · 5 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-## 2. AET-GEM-23 · Aether: wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record
+## 2. AET-GEM-26 · Aether: NOAA climate normals (1991-2020) for the station nearest Frazier Park: temperature, snow, freeze dates
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Wind closes the Grapevine to high-profile vehicles and drives fire.
+**Why:** Aether has forecasts, not the normal year.
 
-**What it unlocks:** Aether shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://www.weather.gov/lox/
+- https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals
 
 **Do this:**
-1. From NWS Los Angeles and Hanford pages and NOAA climate data: advisory and warning criteria, and the station records for the pass.
+1. Monthly normals and first/last freeze from NCEI.
 
-**Make:** `aether_gemini_wind_{YYYYMMDD-HHMM}.json`
+**Make:** `aether_gemini_normals_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -92,7 +92,7 @@ Updated 2026-12-11 19:06 UTC · 5 open · Rules for every pillar: https://github
 
 **How many:** 12
 
-**Done when:** 12 rows, each from the page that publishes it.
+**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.
@@ -106,21 +106,22 @@ Updated 2026-12-11 19:06 UTC · 5 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 3. AET-GEM-24 · Aether: the air-quality stations nearest Frazier Park and their 2025-26 days over AQI 100 (EPA AirData)
+## 3. AET-GEM-27 · Aether: lightning and summer thunderstorms in the Kern mountains: NWS safety guidance and the monsoon season
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Aether shows today's air; the year's record is missing.
+**Why:** Summer storms start fires on the ridge.
 
-**What it unlocks:** Aether shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
 
 **Read first:**
-- https://www.epa.gov/outdoor-air-quality-data
+- https://www.weather.gov/safety/lightning
+- https://www.weather.gov/hnx/
 
 **Do this:**
-1. From EPA AirData and AirNow: the nearest stations, and per station the days over 100 in 2025 and 2026 so far.
+1. NWS's own words.
 
-**Make:** `aether_gemini_aqi_{YYYYMMDD-HHMM}.json`
+**Make:** `aether_gemini_lightning_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -139,58 +140,9 @@ Updated 2026-12-11 19:06 UTC · 5 open · Rules for every pillar: https://github
 - [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
 - [ ] The file is valid JSON and is named exactly as asked.
 
-**How many:** 12
+**How many:** 10
 
-**Done when:** 12 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 4. AET-GEM-25 · Aether: earthquakes near Frazier Park: the San Andreas and Garlock faults and USGS shaking hazard for the town
-
-**Due:** 2026-12-14 · **State:** now
-
-**Why:** The house sits near two major faults; Aether's field lab should say what that means.
-
-**What it unlocks:** Aether shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://www.usgs.gov/programs/earthquake-hazards
-
-**Do this:**
-1. From USGS pages (the hazard maps, fault pages, ShakeOut): distance to each fault, the hazard for the town, and the largest historic quakes (1857 Fort Tejon).
-
-**Make:** `aether_gemini_quakes_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each from the page that publishes it.
+**Done when:** 10 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.
@@ -203,54 +155,3 @@ Updated 2026-12-11 19:06 UTC · 5 open · Rules for every pillar: https://github
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
-
-## 5. AET-GEM-21 · Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued
-
-**Due:** 2027-01-03 · **State:** now
-
-**Why:** Run 9 (AET-GEM-20) honestly found the January and February outlooks not issued yet. The CPC issues the January 30-day outlook at the end of December.
-
-**What it unlocks:** Aether's winter outlook is complete.
-
-**Read first:**
-- https://www.cpc.ncep.noaa.gov/products/predictions/30day/
-
-**Do this:**
-1. The January 2027 30-day outlook (temperature and precipitation) and the JFM 2027 three-month outlook for the Frazier Park area, each with its issue date.
-2. If one is still not issued on the day you read, write that with the date.
-
-**Make:** `aether_gemini_outlook-jan-feb_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `period` (text): Jan 2027, Feb 2027, JFM 2027
-- `temperature` (text): as the map shows for the area
-- `precipitation` (text): as the map shows
-- `issued` (date): the outlook's issue date
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 4
-
-**Done when:** Four rows, issued or 'not issued as of'.
-
-**How Claude checks it:**
-- Claude checks three rows against their pages.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler)
-- a value for a period not published yet presented as if it were (write "not published as of {date}")

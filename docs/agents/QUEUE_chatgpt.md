@@ -4,110 +4,11 @@
 
 **LIVE (Joseph, 11 Dec 2026: 'ChatGPT is live now ... It can do a lot more than we are utilizing'): at least 2 open tasks in every pillar, and the hardest engineering in the hub: proven defect hunts, phone walk-throughs, and packages with interfaces and acceptance tests (docs/architecture/assignments/). Each brief names its baseline; meet every acceptance point.**
 
-Updated 2026-12-11 19:06 UTC · 6 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_chatgpt.txt.
+Updated 2026-12-11 22:08 UTC · 6 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_chatgpt.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HUB-GPT-03 · Prometheus Hub: find real defects in its code, each one proven (6 confirmed)
-
-**Due:** 2026-12-18 · **State:** now
-
-**Why:** Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.
-
-**What it unlocks:** A fix in Prometheus Hub for every defect you prove, each with a regression test credited to you in the shared log.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/DEFECT-HUNT.md (the standard: what counts, how to prove it, the file)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/index.html and every script it loads (deck/app.js, deck/core/*.js, kit/*.js)
-- https://jpavia10.github.io/prometheus-hub/ (the live desk)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. Read DEFECT-HUNT.md, then the page and every script it loads, in order, and its pillar.json. Note the commit sha you read.
-2. Hunt in Prometheus Hub's own code (record collections: none declared). Start where the owner's data is written: saves, imports, merges, undo, migrations of an old saved shape, then dates and sums, then links and hand-offs to other pillars.
-3. Prove each defect with a node test that fails on the baseline for exactly that reason, or numbered steps on the live page from a stated start; follow your own steps once more before writing them down.
-4. Rank by harm. Leave out anything you did not reproduce.
-
-**Make:** `hub_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ hub_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests)`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `{"baseline": sha, "findings": [one object per defect, the fields below]} (DEFECT-HUNT.md)`
-
-**Every field, exactly:**
-- `n` (number): 1, 2, 3 ... in order of harm
-- `file_line` (text): where it is, e.g. pillars/x/app.js:123
-- `category` (text): data-loss, wrong-value, broken-link, privacy, crash, offline, phone, access or perf
-- `severity` (text): high, medium or low (DEFECT-HUNT.md)
-- `what_happens` (text): what the page or code does
-- `should_happen` (text): what it should do
-- `proof` (text): test or steps
-- `proof_detail` (text): the test file and title, or the numbered steps from a stated start
-- `fix` (text): one or two sentences
-
-**Before you save, check every one of these yourself:**
-- [ ] Every test fails on the baseline for the reason its row states, and you ran it.
-- [ ] Every step list starts from a stated state and you followed it yourself.
-- [ ] No real personal data anywhere.
-
-**How many:** 6
-
-**Done when:** 6 findings that Claude reproduces on the baseline you name.
-
-**How Claude checks it:**
-- Claude runs every test and follows every step list on that baseline.
-
-**Not done (sent back) if:**
-- fewer than 4 findings reproduce
-- a finding that is style, naming, an opinion or a missing feature
-- a test that fails for another reason than the one stated
-- a change to any file other than the test files
-- real personal data
-- files saved anywhere but the folder named here
-
-## 2. HUB-GPT-10 · Workflow E: travel preparation joined by reference (a pure module + 12 tests)
-
-**Due:** 2026-12-18 · **State:** now
-
-**Why:** Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.
-
-**What it unlocks:** Odyssey's trip page shows what the trip needs from Kairos, Garage, Bastion, Quartermaster and Hearth, each a link to the real record.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/WORKFLOW-E-chatgpt.md (the whole assignment: baseline, interface, acceptance)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. Read WORKFLOW-E-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.
-2. Meet every acceptance point and say in a short note how you checked each.
-
-**Make:** `hub_chatgpt_travel-prep_{YYYYMMDD-HHMM}.zip + .sha256.txt`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `as WORKFLOW-E-chatgpt.md says`
-
-**Before you save, check every one of these yourself:**
-- [ ] Every acceptance point in WORKFLOW-E-chatgpt.md holds on the baseline you name.
-- [ ] Nothing outside the files it allows is changed.
-- [ ] No real personal data.
-
-**How many:** 12
-
-**Done when:** Claude checks every acceptance point in WORKFLOW-E-chatgpt.md and they hold.
-
-**How Claude checks it:**
-- Claude runs it against WORKFLOW-E-chatgpt.md's acceptance list on the baseline.
-
-**Not done (sent back) if:**
-- an acceptance point in WORKFLOW-E-chatgpt.md fails
-- a change outside the files the assignment allows
-- real personal data
-- delivered anywhere but the place named here
-
-## 3. HUB-GPT-11 · Workflow A: an idea traced to everything built from it, rejected results included (a pure module + 12 tests)
+## 1. HUB-GPT-11 · Workflow A: an idea traced to everything built from it, rejected results included (a pure module + 12 tests)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -148,7 +49,7 @@ Updated 2026-12-11 19:06 UTC · 6 open · Rules for every pillar: https://github
 - real personal data
 - delivered anywhere but the place named here
 
-## 4. HUB-GPT-14 · Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial)
+## 2. HUB-GPT-14 · Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -201,7 +102,7 @@ Updated 2026-12-11 19:06 UTC · 6 open · Rules for every pillar: https://github
 - fewer than 45 rows, or rows padded to reach the count
 - a file saved anywhere but the folder named here, or under another name
 
-## 5. HUB-GPT-15 · Red team, round 2: hand-off, reveal and quick capture (failing tests only)
+## 3. HUB-GPT-15 · Red team, round 2: hand-off, reveal and quick capture (failing tests only)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -242,6 +143,108 @@ Updated 2026-12-11 19:06 UTC · 6 open · Rules for every pillar: https://github
 - a change outside the files the assignment allows
 - real personal data
 - delivered anywhere but the place named here
+
+## 4. HUB-GPT-16 · Second reader, round 11 part 1: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** Gemini delivered 70 files on 11 Dec. Claude found 741 quotes on their pages; these rows sit on pages a script cannot open (bot walls, pages built by script, blocked sites), so nothing shows them until a person-like reader opens them. You passed the trial (row 343).
+
+**What it unlocks:** Every row you confirm goes into its pillar (or Athenaeum's world history) with your name as its second reader; a row you cannot confirm goes back to Gemini.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/review/chatgpt-second-read-r11-1.json (the sheet: 179 rows, each with its page, what it claims and the quote to find)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Open each row's page in your browser. Check every field under 'about' against the page, and Ctrl+F the quote.
+2. If the page will not open, say what happened (403, sign-in, PDF too large) and move on: never fill from memory.
+3. Same fields as your trial (k, task, file, row, opened, page_says, quote_on_page, quote).
+
+**Make:** `hub_chatgpt_second-read-r11-1_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row`
+
+**Every field, exactly:**
+- `file` (text): the Gemini file name
+- `task` (text): the row's task from the sheet
+- `row` (number): the row's row from the sheet
+- `opened` (text): 'yes', or what happened (404, login wall, redirected to ..., PDF too large ...)
+- `page_says` (text): one 'field: value' per field under 'read', separated by ' | ', in the page's words; 'not stated' when the page does not say
+- `quote_on_page` (text): yes, partly, no, or n/a when the row has no quote_to_find
+- `quote` (text): the sentence on the page that shows your values, copied word for word, 300 characters at most
+
+**Before you save, check every one of these yourself:**
+- [ ] Every value is what the page you opened today says, not what you expect it to say.
+- [ ] Every quote is copied word for word and Ctrl+F finds it on the page.
+- [ ] 45 rows, k 1 to 45, valid JSON, named exactly as asked.
+
+**How many:** 179
+
+**Done when:** 45 rows, each with what its page says or exactly why it could not be read.
+
+**How Claude checks it:**
+- Claude compares every row with Gemini's file (the copies in the desk's _kept folder in Drive) and opens 6 of your quotes.
+
+**Not done (sent back) if:**
+- a value that is not on the page (Claude opens rows at random)
+- a quote that Ctrl+F does not find on the page it cites
+- Gemini's own words copied back instead of the page's
+- fewer than 45 rows, or rows padded to reach the count
+- a file saved anywhere but the folder named here, or under another name
+
+## 5. HUB-GPT-17 · Second reader, round 11 part 2: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open
+
+**Due:** 2026-12-18 · **State:** now
+
+**Why:** Gemini delivered 70 files on 11 Dec. Claude found 741 quotes on their pages; these rows sit on pages a script cannot open (bot walls, pages built by script, blocked sites), so nothing shows them until a person-like reader opens them. You passed the trial (row 343).
+
+**What it unlocks:** Every row you confirm goes into its pillar (or Athenaeum's world history) with your name as its second reader; a row you cannot confirm goes back to Gemini.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/review/chatgpt-second-read-r11-2.json (the sheet: 179 rows, each with its page, what it claims and the quote to find)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Open each row's page in your browser. Check every field under 'about' against the page, and Ctrl+F the quote.
+2. If the page will not open, say what happened (403, sign-in, PDF too large) and move on: never fill from memory.
+3. Same fields as your trial (k, task, file, row, opened, page_says, quote_on_page, quote).
+
+**Make:** `hub_chatgpt_second-read-r11-2_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row`
+
+**Every field, exactly:**
+- `file` (text): the Gemini file name
+- `task` (text): the row's task from the sheet
+- `row` (number): the row's row from the sheet
+- `opened` (text): 'yes', or what happened (404, login wall, redirected to ..., PDF too large ...)
+- `page_says` (text): one 'field: value' per field under 'read', separated by ' | ', in the page's words; 'not stated' when the page does not say
+- `quote_on_page` (text): yes, partly, no, or n/a when the row has no quote_to_find
+- `quote` (text): the sentence on the page that shows your values, copied word for word, 300 characters at most
+
+**Before you save, check every one of these yourself:**
+- [ ] Every value is what the page you opened today says, not what you expect it to say.
+- [ ] Every quote is copied word for word and Ctrl+F finds it on the page.
+- [ ] 45 rows, k 1 to 45, valid JSON, named exactly as asked.
+
+**How many:** 179
+
+**Done when:** 45 rows, each with what its page says or exactly why it could not be read.
+
+**How Claude checks it:**
+- Claude compares every row with Gemini's file (the copies in the desk's _kept folder in Drive) and opens 6 of your quotes.
+
+**Not done (sent back) if:**
+- a value that is not on the page (Claude opens rows at random)
+- a quote that Ctrl+F does not find on the page it cites
+- Gemini's own words copied back instead of the page's
+- fewer than 45 rows, or rows padded to reach the count
+- a file saved anywhere but the folder named here, or under another name
 
 ## 6. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
 

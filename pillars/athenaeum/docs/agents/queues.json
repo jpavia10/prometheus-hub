@@ -1748,7 +1748,7 @@
      "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "ATH-GEM-21",
      "title": "Athenaeum: History: California from the Mexican era to the railroad, 1821-1876 (25 entries)",
@@ -1848,10 +1848,11 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 9, row 359): 25 rows; quote check: 7 found on the page, 18 pages closed to a reader, 0 not matched. Muse's sample (ATH-MUS-03): 7 agree, 3 differ (a 48,000-acre grant and 56,000 San Franciscans not on the cited pages, one quote's tail edited). Entries that hold went into Athenaeum's world history; the rest wait for a second reader."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "ATH-GEM-22",
      "title": "Athenaeum: History: Mexico, 1810-2000 (25 entries)",
@@ -1951,10 +1952,11 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 9, row 360): 25 rows; quote check: 15 found on the page, 10 pages closed to a reader, 0 not matched. Muse's sample (ATH-MUS-04): 8 agree, 2 differ (the cited SCJN timeline blocked; the 1824 Supreme Court claim not on its page); Tlatelolco cites a Britannica AI-answer page, left out. Entries that hold went into Athenaeum's world history; the rest wait for a second reader."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "ATH-GEM-23",
      "title": "Athenaeum: History: World War I and the US Army engineers, 1914-1919 (25 entries)",
@@ -1971,6 +1973,325 @@
      ],
      "deliver": {
       "file": "athenaeum_gemini_history-ww1_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 25,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "id",
+       "type": "text",
+       "rule": "his-<place>-<year>-<slug>"
+      },
+      {
+       "name": "date",
+       "type": "text",
+       "rule": "YYYY or YYYY-MM-DD"
+      },
+      {
+       "name": "precision",
+       "type": "text",
+       "rule": "day, month, year, decade"
+      },
+      {
+       "name": "title",
+       "type": "text",
+       "rule": "short"
+      },
+      {
+       "name": "text",
+       "type": "text",
+       "rule": "two sentences"
+      },
+      {
+       "name": "regions",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "themes",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "sources",
+       "type": "list",
+       "rule": "[{cite, url}]"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "25 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 361): 25 rows; quote check: 4 found on the page, 21 pages closed to a reader, 0 not matched. Entries that hold went into Athenaeum's world history; the rest wait for a second reader."
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "ATH-GEM-24",
+     "title": "Athenaeum: History: Italy, 1848-1948, from the Risorgimento to the Republic (25 entries)",
+     "due": "2026-12-18",
+     "why": "Athenaeum's world history has 4 entries for Italy.",
+     "unlocks": "Entries that hold go into Athenaeum's world history, used by every pillar.",
+     "inputs": [
+      "https://www.treccani.it/",
+      "https://www.quirinale.it/",
+      "https://www.britannica.com/"
+     ],
+     "steps": [
+      "25 entries: 1848, unification, Rome as capital, emigration, World War I, Fascism, World War II, the 1946 referendum and the 1948 constitution.",
+      "Prefer the Italian state (quirinale.it, senato.it), Treccani, national archives; Britannica articles (not its AI answer pages) where no official page exists.",
+      "Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision, title, text, regions and themes only from the allowed lists in tools/history/build.py, place as {place, lat, lon}, sources as [{cite, url}] with https only, quotes as a list of strings, and source_url + quote for the row's main claim.",
+      "Every claim in the text must be on the cited page (the 11 Dec second read sent back a 48,000-acre grant, a city population and a Supreme Court claim that were not on their pages). No AI-generated answer pages (Britannica 'Created from Britannica articles using AI' pages included). Regions to use: italy, europe."
+     ],
+     "deliver": {
+      "file": "athenaeum_gemini_history-italy_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 25,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "id",
+       "type": "text",
+       "rule": "his-<place>-<year>-<slug>"
+      },
+      {
+       "name": "date",
+       "type": "text",
+       "rule": "YYYY or YYYY-MM-DD"
+      },
+      {
+       "name": "precision",
+       "type": "text",
+       "rule": "day, month, year, decade"
+      },
+      {
+       "name": "title",
+       "type": "text",
+       "rule": "short"
+      },
+      {
+       "name": "text",
+       "type": "text",
+       "rule": "two sentences"
+      },
+      {
+       "name": "regions",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "themes",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "sources",
+       "type": "list",
+       "rule": "[{cite, url}]"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "25 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "ATH-GEM-25",
+     "title": "Athenaeum: History: Poland, 1772-1945, from the partitions to the end of the war (25 entries)",
+     "due": "2026-12-18",
+     "why": "Poland has 10 entries; the family lines touch it.",
+     "unlocks": "Entries that hold go into Athenaeum's world history, used by every pillar.",
+     "inputs": [
+      "https://www.gov.pl/",
+      "https://ipn.gov.pl/",
+      "https://www.britannica.com/"
+     ],
+     "steps": [
+      "25 entries: the three partitions, the uprisings of 1830 and 1863, emigration, 1918 independence, 1920, 1939, the occupation and 1944-45.",
+      "Prefer the Polish state (gov.pl, IPN), national archives and museums; Britannica articles where no official page exists.",
+      "Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision, title, text, regions and themes only from the allowed lists in tools/history/build.py, place as {place, lat, lon}, sources as [{cite, url}] with https only, quotes as a list of strings, and source_url + quote for the row's main claim.",
+      "Every claim in the text must be on the cited page (the 11 Dec second read sent back a 48,000-acre grant, a city population and a Supreme Court claim that were not on their pages). No AI-generated answer pages (Britannica 'Created from Britannica articles using AI' pages included). Regions to use: poland, europe, russian-empire, germany."
+     ],
+     "deliver": {
+      "file": "athenaeum_gemini_history-poland_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 25,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "id",
+       "type": "text",
+       "rule": "his-<place>-<year>-<slug>"
+      },
+      {
+       "name": "date",
+       "type": "text",
+       "rule": "YYYY or YYYY-MM-DD"
+      },
+      {
+       "name": "precision",
+       "type": "text",
+       "rule": "day, month, year, decade"
+      },
+      {
+       "name": "title",
+       "type": "text",
+       "rule": "short"
+      },
+      {
+       "name": "text",
+       "type": "text",
+       "rule": "two sentences"
+      },
+      {
+       "name": "regions",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "themes",
+       "type": "list",
+       "rule": "allowed values only"
+      },
+      {
+       "name": "sources",
+       "type": "list",
+       "rule": "[{cite, url}]"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "25 rows, each from the page that publishes it.",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "ATH-GEM-26",
+     "title": "Athenaeum: History: the ancient Mediterranean to 500 CE: Greece, Rome and Byzantium (25 entries)",
+     "due": "2026-12-18",
+     "why": "Greece, Rome and Byzantium have one entry each.",
+     "unlocks": "Entries that hold go into Athenaeum's world history, used by every pillar.",
+     "inputs": [
+      "https://www.metmuseum.org/toah/",
+      "https://www.britishmuseum.org/",
+      "https://www.britannica.com/"
+     ],
+     "steps": [
+      "25 entries from Archaic Greece to 500 CE: Athens, Alexander, the Roman Republic and Empire, Constantine, the fall of the West, Justinian's early reign.",
+      "Prefer museum essays (the Met's Heilbrunn Timeline, the British Museum) and university or national pages; Britannica articles where none exists.",
+      "Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision, title, text, regions and themes only from the allowed lists in tools/history/build.py, place as {place, lat, lon}, sources as [{cite, url}] with https only, quotes as a list of strings, and source_url + quote for the row's main claim.",
+      "Every claim in the text must be on the cited page (the 11 Dec second read sent back a 48,000-acre grant, a city population and a Supreme Court claim that were not on their pages). No AI-generated answer pages (Britannica 'Created from Britannica articles using AI' pages included). Regions to use: greece, rome, byzantium, mediterranean."
+     ],
+     "deliver": {
+      "file": "athenaeum_gemini_history-ancient_{YYYYMMDD-HHMM}.json",
       "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
       "shape": "JSON array, one object per row, exactly the fields below"
      },
@@ -2960,7 +3281,7 @@
     {
      "id": "ATH-AST-03",
      "title": "Common Threads, round 2: use the new API calls, and the owner's phone pass",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-11",
      "due": "2026-12-23",
      "why": "Your lab passed every acceptance point and three of your four API asks are in the API (deck d183). Joseph has not tried it on his phone yet.",
@@ -2996,7 +3317,8 @@
       "a change outside the files the assignment allows",
       "real personal data",
       "delivered anywhere but the place named here"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, 10, row 423, 424): Round 2 on the API as it now stands: openExampleKnowledge, searchPage with pages and \"that is all\", moment locators in the address so a refinement can be linked, set-aside routes shown on request, \"1 route\". Its own Playwright check passes (696 ordered hits, phone touch, history, attribution, local requests only); live unlinked at /pillars/athenaeum/lab/astra/. Hold one reading and compare it with another: both sets of sources side by side, shared neighbours named as a way to look further, never as agreement. Its compare test and the round-2 check both pass; applied over round 2."
     }
    ]
   }

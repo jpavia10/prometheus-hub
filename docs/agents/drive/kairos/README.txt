@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - KAI-GRK-06 · Kairos Meridian: the 2027 clock changes for the places Joseph travels (US, Mexico, EU, UK, the Philippines) (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,11 +18,11 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 
-- KAI-GEM-21 · Kairos: sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO) · due 2026-12-17
-    make: kairos_gemini_sun-2027_{YYYYMMDD-HHMM}.json · how many: 24 · done when: 24 rows, each from the page that publishes it.
+- KAI-GEM-22 · Kairos: Social Security and SSI payment dates in 2027 (SSA's own schedule) · due 2026-12-18
+    make: kairos_gemini_ssa-dates-2027_{YYYYMMDD-HHMM}.json · how many: 24 · done when: 24 rows, each from the page that publishes it (fewer true rows beat filler).
 - KAI-GEM-14 · Kairos: California's final 2027 state holidays (CalHR), when published · due 2026-12-31
     make: kairos_gemini_calhr-2027_{YYYYMMDD-HHMM}.json · how many: 0 · done when: CalHR's 2027 list, or a dated 'not posted yet'.
 - KAI-GEM-17 · Kairos: Kern County offices' 2027 holiday closures, once Kern posts them · due 2027-01-15
@@ -30,19 +30,19 @@ Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 
-- KAI-MUS-06 · Kairos Meridian: the signature-experience brief Carbon will build from · due 2026-12-18
+- KAI-MUS-06 · Kairos Meridian: the signature-experience brief Carbon will build from · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: kairos_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
-- KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18) · due 2026-12-18 · waits for its input file
+- KAI-MUS-04 · Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: kairos_muse_sky-2027-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
-- KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19) · due 2026-12-18 · waits for its input file
+- KAI-MUS-05 · Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: kairos_muse_carriers-2027-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
 
 ## ChatGPT
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - KAI-GPT-01 · Kairos Meridian: phone walk-through, 10 findings with exact steps · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Kairos Meridian right now.
 
 ## Astra
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Kairos Meridian right now.

@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - FOR-GRK-05 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,31 +18,31 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 
-- FOR-GEM-09 · Forge: the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar · due 2026-12-14
-    make: forge_gemini_forge-quality_{YYYYMMDD-HHMM}.zip · how many: 1 · done when: The Forge shows a Quality section for every AI and pillar, every existing section still works, and proof FORGE-1 passes.
 - FOR-GEM-10 · Forge: every task sent back in the last three weeks: why, and what its text should have said · due 2026-12-14
     make: forge_gemini_sent-back_{YYYYMMDD-HHMM}.json · how many: 20 · done when: 20 rows, each from the page that publishes it.
-- FOR-GEM-11 · Forge: the Gemini API's free-tier models, rate limits and daily quotas as published today · due 2026-12-14
-    make: forge_gemini_gemini-api-limits_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from the page that publishes it.
+- FOR-GEM-12 · Forge: ChatGPT plan limits in December 2026 (messages, files, deep research), from OpenAI's help center · due 2026-12-18
+    make: forge_gemini_chatgpt-limits_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
+- FOR-GEM-13 · Forge: Google Drive limits that bite an AI drop folder (upload size, daily upload cap, API quotas) · due 2026-12-18
+    make: forge_gemini_drive-limits_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 ## Muse
 
-Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 
-- FOR-MUS-03 · Forge: the signature-experience brief Carbon will build from · due 2026-12-18
+- FOR-MUS-03 · Forge: the signature-experience brief Carbon will build from · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: forge_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
-- FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09) · due 2026-12-18 · waits for its input file
+- FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: forge_muse_forge-quality-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
-- FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10) · due 2026-12-18 · waits for its input file
+- FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: forge_muse_sent-back-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
 
 ## ChatGPT
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - FOR-GPT-01 · Forge: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Forge right now.
 
 ## Astra
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Forge right now.

@@ -64,15 +64,19 @@ export const store = {
   importFile(obj) {
     const info = store.inspect(obj); if (!info.ok) throw new Error(info.error);
     const incoming = obj.kind === "capability" ? { [obj.capability]: { schema: obj.schema, data: obj.data } } : obj.slices;
+    // A slice counts as loaded only once it is saved, and the undo is replaced only when something loaded (ChatGPT, HUB-GPT-03,
+    // 11 Dec 2026: a refused write was reported as "Loaded", and a file that changed nothing wiped the undo of the last real import).
     const before = {}; const done = [];
     for (const [slice, part] of Object.entries(incoming)) {
       const def = defs.get(slice); if (!def || !part || part.data == null) continue;
-      before[slice] = rawGet(NS + slice);
       const data = part.schema === def.schema ? part.data : def.migrate ? def.migrate(part.data, part.schema) : null;
       if (data == null) continue;
-      cache.set(slice, JSON.parse(JSON.stringify(data))); save(slice); done.push(slice);
+      const raw = rawGet(NS + slice), had = cache.has(slice), prev = cache.get(slice);
+      cache.set(slice, JSON.parse(JSON.stringify(data)));
+      if (!save(slice)) { if (had) cache.set(slice, prev); else cache.delete(slice); continue; }
+      before[slice] = raw; done.push(slice);
     }
-    undo = { before, at: Date.now() };
+    if (done.length) undo = { before, at: Date.now() };
     for (const s of done) emit(s);
     return done;
   },

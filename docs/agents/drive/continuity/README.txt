@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - CON-GRK-07 · Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,33 +18,31 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-11 19:06 UTC · 4 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 
 - CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages · due 2026-12-13
     make: continuity_gemini_brokers-banks_{YYYYMMDD-HHMM}.json · how many: 4 · done when: 4 rows on the companies' own pages.
-- CON-GEM-14 · Continuity: California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access · due 2026-12-14
-    make: continuity_gemini_rufadaa_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it.
-- CON-GEM-15 · Continuity: finding lost life insurance, pensions and unclaimed property (NAIC locator, the State Controller, PBGC) · due 2026-12-14
-    make: continuity_gemini_lost-money_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it.
-- CON-GEM-16 · Continuity: emergency access in password managers: Bitwarden, 1Password, Google Password Manager and Samsung Pass · due 2026-12-14
-    make: continuity_gemini_password-emergency_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows, each from the page that publishes it.
+- CON-GEM-17 · Continuity: California's advance health care directive: the state form, witnesses, and the Secretary of State registry · due 2026-12-18
+    make: continuity_gemini_ahcd_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
+- CON-GEM-18 · Continuity: California small-estate collection (Probate Code 13100): the limit now, the affidavit, the waiting period · due 2026-12-18
+    make: continuity_gemini_small-estate_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 ## Muse
 
-Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 
 - CON-MUS-04 · Continuity: Audit 'Beneficiary designations, account by account' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: continuity_muse_r7-benef-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- CON-MUS-06 · Continuity · Sovereign Vault: the signature-experience brief Carbon will build from · due 2026-12-18
+- CON-MUS-06 · Continuity · Sovereign Vault: the signature-experience brief Carbon will build from · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: continuity_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
-- CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14) · due 2026-12-18 · waits for its input file
+- CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
     make: continuity_muse_rufadaa-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
 
 ## ChatGPT
 
-Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 
 - CON-GPT-01 · Continuity · Sovereign Vault: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -54,14 +52,14 @@ Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Continuity · Sovereign Vault right now.
 
 ## Astra
 
-Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
+Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Continuity · Sovereign Vault right now.

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 19:06 UTC",
+ "updated": "2026-12-11 22:08 UTC",
  "tasks": [
   {
    "due": "2026-11-09",
@@ -313,78 +313,12 @@
    "due": "2026-12-14",
    "pillar": "aegis",
    "pillar_name": "Aegis · Insurance & Cover",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "AEG-GEM-09",
-   "title": "Aegis: Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "aegis",
-   "pillar_name": "Aegis · Insurance & Cover",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "AEG-GEM-10",
-   "title": "Aegis: umbrella insurance in California: what it covers and the usual underlying limits (CDI, III)",
-   "state": "now",
-   "count": 10
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "aegis",
-   "pillar_name": "Aegis · Insurance & Cover",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "AEG-GEM-11",
-   "title": "Aegis: life insurance in California: term vs whole, the free-look period and the CDI's consumer guide",
-   "state": "now",
-   "count": 10
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "aegis",
-   "pillar_name": "Aegis · Insurance & Cover",
    "ai": "muse",
    "ai_name": "Muse",
    "id": "AEG-MUS-02",
    "title": "Aegis: Audit 'Earthquake insurance (CEA)' against today's pages",
    "state": "now",
    "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "aether",
-   "pillar_name": "Aether · Atmospheric & Field Lab",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "AET-GEM-23",
-   "title": "Aether: wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "aether",
-   "pillar_name": "Aether · Atmospheric & Field Lab",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "AET-GEM-24",
-   "title": "Aether: the air-quality stations nearest Frazier Park and their 2025-26 days over AQI 100 (EPA AirData)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "aether",
-   "pillar_name": "Aether · Atmospheric & Field Lab",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "AET-GEM-25",
-   "title": "Aether: earthquakes near Frazier Park: the San Andreas and Garlock faults and USGS shaking hazard for the town",
-   "state": "now",
-   "count": 12
   },
   {
    "due": "2026-12-14",
@@ -401,39 +335,6 @@
    "due": "2026-12-14",
    "pillar": "apollo",
    "pillar_name": "Apollo Temple",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "APO-GEM-17",
-   "title": "Apollo Temple: fridge and freezer times for 30 common foods (USDA FoodKeeper)",
-   "state": "now",
-   "count": 30
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "apollo",
-   "pillar_name": "Apollo Temple",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "APO-GEM-18",
-   "title": "Apollo Temple: caffeine, alcohol, added sugar and sodium: the official daily limits and the amount in 30 common drinks and foods",
-   "state": "now",
-   "count": 30
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "apollo",
-   "pillar_name": "Apollo Temple",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "APO-GEM-19",
-   "title": "Apollo Temple: sleep: the AASM and CDC hours by age and 15 sleep-hygiene rules",
-   "state": "now",
-   "count": 20
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "apollo",
-   "pillar_name": "Apollo Temple",
    "ai": "muse",
    "ai_name": "Muse",
    "id": "APO-MUS-04",
@@ -445,111 +346,12 @@
    "due": "2026-12-14",
    "pillar": "argus",
    "pillar_name": "Argus Album",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ARG-GEM-15",
-   "title": "Argus Album: AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "argus",
-   "pillar_name": "Argus Album",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ARG-GEM-16",
-   "title": "Argus Album: Google Photos: storage, quality settings and export limits (Google's help pages)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "argus",
-   "pillar_name": "Argus Album",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ARG-GEM-17",
-   "title": "Argus Album: archiving photos: the Library of Congress's recommended formats and sustainability factors",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "argus",
-   "pillar_name": "Argus Album",
    "ai": "muse",
    "ai_name": "Muse",
    "id": "ARG-MUS-05",
    "title": "Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages",
    "state": "now",
    "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "athenaeum",
-   "pillar_name": "Athenaeum · Idea Vault",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ATH-GEM-21",
-   "title": "Athenaeum: History: California from the Mexican era to the railroad, 1821-1876 (25 entries)",
-   "state": "now",
-   "count": 25
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "athenaeum",
-   "pillar_name": "Athenaeum · Idea Vault",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ATH-GEM-22",
-   "title": "Athenaeum: History: Mexico, 1810-2000 (25 entries)",
-   "state": "now",
-   "count": 25
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "athenaeum",
-   "pillar_name": "Athenaeum · Idea Vault",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ATH-GEM-23",
-   "title": "Athenaeum: History: World War I and the US Army engineers, 1914-1919 (25 entries)",
-   "state": "now",
-   "count": 25
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "atlas",
-   "pillar_name": "Atlas · Work & Pay",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ATL-GEM-07",
-   "title": "Atlas: California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "atlas",
-   "pillar_name": "Atlas · Work & Pay",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ATL-GEM-08",
-   "title": "Atlas: 2027 401(k), 403(b) and IRA limits and catch-ups (IRS)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "atlas",
-   "pillar_name": "Atlas · Work & Pay",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ATL-GEM-09",
-   "title": "Atlas: California unemployment insurance in 2027: weekly benefit, eligibility and filing (EDD)",
-   "state": "now",
-   "count": 12
   },
   {
    "due": "2026-12-14",
@@ -566,78 +368,12 @@
    "due": "2026-12-14",
    "pillar": "bastion",
    "pillar_name": "Bastion · Mountain Prep",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "BAS-GEM-17",
-   "title": "Bastion: storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA)",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "bastion",
-   "pillar_name": "Bastion · Mountain Prep",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "BAS-GEM-18",
-   "title": "Bastion: generator safety: carbon monoxide, backfeed, transfer switches and SCE's rules",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "bastion",
-   "pillar_name": "Bastion · Mountain Prep",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "BAS-GEM-19",
-   "title": "Bastion: pets in an evacuation: Kern County Animal Services and the ASPCA's plan and kit",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "bastion",
-   "pillar_name": "Bastion · Mountain Prep",
    "ai": "muse",
    "ai_name": "Muse",
    "id": "BAS-MUS-05",
    "title": "Bastion: Audit 'Every official alert channel, and how to sign up' against today's pages",
    "state": "now",
    "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "continuity",
-   "pillar_name": "Continuity · Sovereign Vault",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "CON-GEM-14",
-   "title": "Continuity: California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "continuity",
-   "pillar_name": "Continuity · Sovereign Vault",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "CON-GEM-15",
-   "title": "Continuity: finding lost life insurance, pensions and unclaimed property (NAIC locator, the State Controller, PBGC)",
-   "state": "now",
-   "count": 10
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "continuity",
-   "pillar_name": "Continuity · Sovereign Vault",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "CON-GEM-16",
-   "title": "Continuity: emergency access in password managers: Bitwarden, 1Password, Google Password Manager and Samsung Pass",
-   "state": "now",
-   "count": 8
   },
   {
    "due": "2026-12-14",
@@ -656,65 +392,10 @@
    "pillar_name": "Forge",
    "ai": "gemini",
    "ai_name": "Gemini",
-   "id": "FOR-GEM-09",
-   "title": "Forge: the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar",
-   "state": "now",
-   "count": 1
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "forge",
-   "pillar_name": "Forge",
-   "ai": "gemini",
-   "ai_name": "Gemini",
    "id": "FOR-GEM-10",
    "title": "Forge: every task sent back in the last three weeks: why, and what its text should have said",
    "state": "now",
    "count": 20
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "forge",
-   "pillar_name": "Forge",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "FOR-GEM-11",
-   "title": "Forge: the Gemini API's free-tier models, rate limits and daily quotas as published today",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "foundry",
-   "pillar_name": "Foundry",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "FDY-GEM-09",
-   "title": "Foundry: price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun)",
-   "state": "now",
-   "count": 30
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "foundry",
-   "pillar_name": "Foundry",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "FDY-GEM-10",
-   "title": "Foundry: a US provisional patent application: USPTO fees (micro entity) and the steps",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "foundry",
-   "pillar_name": "Foundry",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "FDY-GEM-11",
-   "title": "Foundry: for each of the 11 inventions, the closest product on sale today, its price and what it lacks",
-   "state": "now",
-   "count": 11
   },
   {
    "due": "2026-12-14",
@@ -726,39 +407,6 @@
    "title": "Foundry: Audit 'The power budget for each stage-1 build' against today's pages",
    "state": "now",
    "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "games",
-   "pillar_name": "Ludus Arcade",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "GAM-GEM-10",
-   "title": "Ludus Arcade: PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages)",
-   "state": "now",
-   "count": 20
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "games",
-   "pillar_name": "Ludus Arcade",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "GAM-GEM-11",
-   "title": "Ludus Arcade: PlayStation Plus Essential, Extra and Premium additions for December 2026 and January 2027",
-   "state": "now",
-   "count": 20
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "games",
-   "pillar_name": "Ludus Arcade",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "GAM-GEM-12",
-   "title": "Ludus Arcade: the winter sales: Steam and PlayStation Store dates, 2026-27",
-   "state": "now",
-   "count": 8
   },
   {
    "due": "2026-12-14",
@@ -792,39 +440,6 @@
    "title": "Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages",
    "state": "now",
    "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "hermes",
-   "pillar_name": "Hermes Post",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "HER-GEM-16",
-   "title": "Hermes Post: reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "hermes",
-   "pillar_name": "Hermes Post",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "HER-GEM-17",
-   "title": "Hermes Post: 30 package and delivery scam texts and each company's own 'how we contact you' statement (USPS, UPS, FedEx, Amazon)",
-   "state": "now",
-   "count": 30
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "hermes",
-   "pillar_name": "Hermes Post",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "HER-GEM-18",
-   "title": "Hermes Post: California utilities' grace periods and late-fee rules (CPUC, SCE, SoCalGas)",
-   "state": "now",
-   "count": 12
   },
   {
    "due": "2026-12-14",
@@ -874,78 +489,12 @@
    "due": "2026-12-14",
    "pillar": "icarus",
    "pillar_name": "Icarus Stake",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ICA-GEM-18",
-   "title": "Icarus Stake: 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P)",
-   "state": "now",
-   "count": 30
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "icarus",
-   "pillar_name": "Icarus Stake",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ICA-GEM-19",
-   "title": "Icarus Stake: the announced Q4 2026 report dates for the 20 largest US companies (their own IR pages)",
-   "state": "now",
-   "count": 20
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "icarus",
-   "pillar_name": "Icarus Stake",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ICA-GEM-20",
-   "title": "Icarus Stake: 2027 capital gains brackets, the NIIT threshold and the wash-sale rule (IRS)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "icarus",
-   "pillar_name": "Icarus Stake",
    "ai": "muse",
    "ai_name": "Muse",
    "id": "ICA-MUS-03",
    "title": "Icarus Stake: Audit '2027 release dates from the BLS' against today's pages",
    "state": "now",
    "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "kin",
-   "pillar_name": "Kin",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "KIN-GEM-63",
-   "title": "Kin: ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107)",
-   "state": "now",
-   "count": 8
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "kin",
-   "pillar_name": "Kin",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "KIN-GEM-64",
-   "title": "Kin: Joseph Pavia's naturalization in Detroit: his petition number from the index (Eastern District of Michigan) and the NARA series",
-   "state": "now",
-   "count": 6
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "kin",
-   "pillar_name": "Kin",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "KIN-GEM-65",
-   "title": "Kin: Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights)",
-   "state": "now",
-   "count": 10
   },
   {
    "due": "2026-12-14",
@@ -973,78 +522,12 @@
    "due": "2026-12-14",
    "pillar": "mythos",
    "pillar_name": "Mythos · Creative & Lore Studio",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "MYT-GEM-07",
-   "title": "Mythos: 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "mythos",
-   "pillar_name": "Mythos · Creative & Lore Studio",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "MYT-GEM-08",
-   "title": "Mythos: self-publishing terms in 2027: Kindle Direct Publishing and IngramSpark (royalties, ISBN, print cost)",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "mythos",
-   "pillar_name": "Mythos · Creative & Lore Studio",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "MYT-GEM-09",
-   "title": "Mythos: 15 sources of fonts and art safe for a book cover, with their exact licence terms",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "mythos",
-   "pillar_name": "Mythos · Creative & Lore Studio",
    "ai": "muse",
    "ai_name": "Muse",
    "id": "MYT-MUS-01",
    "title": "Mythos: Audit 'The public-domain texts behind the canon' against today's pages",
    "state": "now",
    "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "observatory",
-   "pillar_name": "Observatory",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "OBS-GEM-09",
-   "title": "Observatory: five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon",
-   "state": "now",
-   "count": 40
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "observatory",
-   "pillar_name": "Observatory",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "OBS-GEM-10",
-   "title": "Observatory: each subject's scheduled 2027 events (conferences, launches, data releases)",
-   "state": "now",
-   "count": 24
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "observatory",
-   "pillar_name": "Observatory",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "OBS-GEM-11",
-   "title": "Observatory: 40 terms across the 8 subjects with their official definitions",
-   "state": "now",
-   "count": 40
   },
   {
    "due": "2026-12-14",
@@ -1061,78 +544,12 @@
    "due": "2026-12-14",
    "pillar": "odyssey",
    "pillar_name": "Odyssey · Trips & Away Mode",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ODY-GEM-33",
-   "title": "Odyssey: entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "odyssey",
-   "pillar_name": "Odyssey · Trips & Away Mode",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ODY-GEM-34",
-   "title": "Odyssey: the 10 California State Parks nearest Frazier Park: fees, hours and reservations",
-   "state": "now",
-   "count": 10
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "odyssey",
-   "pillar_name": "Odyssey · Trips & Away Mode",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ODY-GEM-35",
-   "title": "Odyssey: away mode: USPS Hold Mail, package holds and Informed Delivery rules",
-   "state": "now",
-   "count": 10
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "odyssey",
-   "pillar_name": "Odyssey · Trips & Away Mode",
    "ai": "muse",
    "ai_name": "Muse",
    "id": "ODY-MUS-04",
    "title": "Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages",
    "state": "now",
    "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "piano",
-   "pillar_name": "Bossa Piano Studio",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "PIA-GEM-11",
-   "title": "Bossa Piano Studio: the 24 tunes' composers and lyricists (born, died) and each tune's first recording",
-   "state": "now",
-   "count": 24
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "piano",
-   "pillar_name": "Bossa Piano Studio",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "PIA-GEM-12",
-   "title": "Bossa Piano Studio: 15 findings on how adults learn piano best (peer-reviewed studies)",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "piano",
-   "pillar_name": "Bossa Piano Studio",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "PIA-GEM-13",
-   "title": "Bossa Piano Studio: connecting a digital piano to an Android phone (USB-OTG and Bluetooth MIDI), from Android's and the makers' docs",
-   "state": "now",
-   "count": 10
   },
   {
    "due": "2026-12-14",
@@ -1149,39 +566,6 @@
    "due": "2026-12-14",
    "pillar": "polis",
    "pillar_name": "Polis · Civic & Legal Watch",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "POL-GEM-13",
-   "title": "Polis: California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent",
-   "state": "now",
-   "count": 25
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "polis",
-   "pillar_name": "Polis · Civic & Legal Watch",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "POL-GEM-14",
-   "title": "Polis: the certified November 2026 results for Kern County and the state measures",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "polis",
-   "pillar_name": "Polis · Civic & Legal Watch",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "POL-GEM-15",
-   "title": "Polis: California's consumer laws on auto-renewals, junk fees and cancelling online (AG, statutes)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "polis",
-   "pillar_name": "Polis · Civic & Legal Watch",
    "ai": "muse",
    "ai_name": "Muse",
    "id": "POL-MUS-04",
@@ -1193,76 +577,10 @@
    "due": "2026-12-14",
    "pillar": "privacy",
    "pillar_name": "Privacy · CA DROP",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "PRI-GEM-18",
-   "title": "Privacy: a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition)",
-   "state": "now",
-   "count": 25
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "privacy",
-   "pillar_name": "Privacy · CA DROP",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "PRI-GEM-19",
-   "title": "Privacy: credit freezes: Equifax, Experian, TransUnion, Innovis, ChexSystems and NCTUE (official pages)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "privacy",
-   "pillar_name": "Privacy · CA DROP",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "PRI-GEM-20",
-   "title": "Privacy: Californians' privacy rights under the CCPA and the Delete Act, and how to use each (CPPA, AG)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "privacy",
-   "pillar_name": "Privacy · CA DROP",
    "ai": "muse",
    "ai_name": "Muse",
    "id": "PRI-MUS-07",
    "title": "Privacy: Audit 'More people-search sites to opt out of' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "quartermaster",
-   "pillar_name": "Quartermaster · Supply & Valley Runs",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "QMR-GEM-01",
-   "title": "Quartermaster: how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance",
-   "state": "now",
-   "count": 30
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "quartermaster",
-   "pillar_name": "Quartermaster · Supply & Valley Runs",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "QMR-GEM-02",
-   "title": "Quartermaster: the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "quartermaster",
-   "pillar_name": "Quartermaster · Supply & Valley Runs",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "QMR-GEM-03",
-   "title": "Quartermaster: free USPS shipping supplies and the Priority Mail box sizes and weights",
    "state": "now",
    "count": 15
   },
@@ -1290,6 +608,17 @@
   },
   {
    "due": "2026-12-16",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "HUB-GEM-33",
+   "title": "Re-source the 19 rows of your 11 Dec run that did not hold (13 quotes not on their page, 6 claims a second read could not find)",
+   "state": "now",
+   "count": 19
+  },
+  {
+   "due": "2026-12-16",
    "pillar": "midas",
    "pillar_name": "Midas Ledger",
    "ai": "gemini",
@@ -1312,28 +641,6 @@
   },
   {
    "due": "2026-12-17",
-   "pillar": "garage",
-   "pillar_name": "Garage",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "GAR-GEM-25",
-   "title": "Garage: tires and chains for the 2025 Sorento Hybrid: sizes, pressures, rotation, TPMS and chain class (Kia manual, Caltrans chain control)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-17",
-   "pillar": "hearth",
-   "pillar_name": "Hephaestus Hearth",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "HEA-GEM-47",
-   "title": "Hephaestus Hearth: how often each part of the house needs care: furnace filter, water heater flush and anode, gutters, roof, chimney (NFPA 211), alarms, dryer vent",
-   "state": "now",
-   "count": 20
-  },
-  {
-   "due": "2026-12-17",
    "pillar": "hub",
    "pillar_name": "Prometheus Hub",
    "ai": "muse",
@@ -1342,17 +649,6 @@
    "title": "Workflows B, C and D on a phone: walk each end to end, 12 findings",
    "state": "now",
    "count": 12
-  },
-  {
-   "due": "2026-12-17",
-   "pillar": "kairos",
-   "pillar_name": "Kairos Meridian",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "KAI-GEM-21",
-   "title": "Kairos: sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)",
-   "state": "now",
-   "count": 24
   },
   {
    "due": "2026-12-17",
@@ -1366,57 +662,13 @@
    "count": 24
   },
   {
-   "due": "2026-12-17",
-   "pillar": "observatory",
-   "pillar_name": "Observatory",
+   "due": "2026-12-18",
+   "pillar": "aegis",
+   "pillar_name": "Aegis · Insurance & Cover",
    "ai": "gemini",
    "ai_name": "Gemini",
-   "id": "OBS-GEM-12",
-   "title": "Observatory: 15 developments of the last 60 days that bear on Athenaeum's questions (Workflow F)",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-17",
-   "pillar": "records",
-   "pillar_name": "Records · Paper Killer",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "REC-GEM-16",
-   "title": "Records: renewing a US passport in 2027: by mail (DS-82), online, fees and processing times (travel.state.gov)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-17",
-   "pillar": "records",
-   "pillar_name": "Records · Paper Killer",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "REC-GEM-17",
-   "title": "Records: smog check and registration for the 2025 Sorento Hybrid and the 2021 MT-07 (DMV and BAR)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-17",
-   "pillar": "records",
-   "pillar_name": "Records · Paper Killer",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "REC-GEM-18",
-   "title": "Records: Kern County property tax for a homeowner: the homeowners' exemption (BOE-266), supplemental bills, installments and the Prop 19 transfer rules",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-17",
-   "pillar": "selling",
-   "pillar_name": "Agora",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "SEL-GEM-15",
-   "title": "Agora: when an occasional seller in California needs a seller's permit, and what marketplaces collect for you (CDTFA)",
+   "id": "AEG-GEM-12",
+   "title": "Aegis: the California FAIR Plan in 2027: coverage limits and the insurance commissioner's Sustainable Insurance Strategy changes",
    "state": "now",
    "count": 12
   },
@@ -1474,6 +726,28 @@
    "title": "Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "aether",
+   "pillar_name": "Aether · Atmospheric & Field Lab",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "AET-GEM-26",
+   "title": "Aether: NOAA climate normals (1991-2020) for the station nearest Frazier Park: temperature, snow, freeze dates",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "aether",
+   "pillar_name": "Aether · Atmospheric & Field Lab",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "AET-GEM-27",
+   "title": "Aether: lightning and summer thunderstorms in the Kern mountains: NWS safety guidance and the monsoon season",
+   "state": "now",
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -1545,6 +819,39 @@
    "due": "2026-12-18",
    "pillar": "apollo",
    "pillar_name": "Apollo Temple",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "APO-GEM-20",
+   "title": "Apollo Temple: safe minimum cooking temperatures for 20 foods (USDA FSIS)",
+   "state": "now",
+   "count": 20
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "apollo",
+   "pillar_name": "Apollo Temple",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "APO-GEM-21",
+   "title": "Apollo Temple: the HHS Physical Activity Guidelines by age (minutes, strength days, balance)",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "apollo",
+   "pillar_name": "Apollo Temple",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "APO-GEM-22",
+   "title": "Apollo Temple: the CDC adult immunization schedule for 2027 (or 2026 until it is posted)",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "apollo",
+   "pillar_name": "Apollo Temple",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
    "id": "APO-GPT-01",
@@ -1606,6 +913,39 @@
    "title": "Apollo Temple: the signature-experience brief Carbon will build from",
    "state": "now",
    "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "argus",
+   "pillar_name": "Argus Album",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "ARG-GEM-18",
+   "title": "Argus Album: RAW on a Samsung phone: Expert RAW and Pro mode, what each saves and the file sizes",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "argus",
+   "pillar_name": "Argus Album",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "ARG-GEM-19",
+   "title": "Argus Album: what location data a Samsung photo carries and how to remove it before sharing (Samsung and Google)",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "argus",
+   "pillar_name": "Argus Album",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "ARG-GEM-20",
+   "title": "Argus Album: scanning old prints and negatives: resolution and formats the Library of Congress and the National Archives recommend",
+   "state": "now",
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -1677,6 +1017,39 @@
    "due": "2026-12-18",
    "pillar": "athenaeum",
    "pillar_name": "Athenaeum · Idea Vault",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "ATH-GEM-24",
+   "title": "Athenaeum: History: Italy, 1848-1948, from the Risorgimento to the Republic (25 entries)",
+   "state": "now",
+   "count": 25
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "athenaeum",
+   "pillar_name": "Athenaeum · Idea Vault",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "ATH-GEM-25",
+   "title": "Athenaeum: History: Poland, 1772-1945, from the partitions to the end of the war (25 entries)",
+   "state": "now",
+   "count": 25
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "athenaeum",
+   "pillar_name": "Athenaeum · Idea Vault",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "ATH-GEM-26",
+   "title": "Athenaeum: History: the ancient Mediterranean to 500 CE: Greece, Rome and Byzantium (25 entries)",
+   "state": "now",
+   "count": 25
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "athenaeum",
+   "pillar_name": "Athenaeum · Idea Vault",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
    "id": "ATH-GPT-01",
@@ -1743,6 +1116,28 @@
    "due": "2026-12-18",
    "pillar": "atlas",
    "pillar_name": "Atlas · Work & Pay",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "ATL-GEM-10",
+   "title": "Atlas: California minimum wage and the exempt salary threshold for 2027 (DIR)",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "atlas",
+   "pillar_name": "Atlas · Work & Pay",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "ATL-GEM-11",
+   "title": "Atlas: California paid sick leave in 2027: accrual, the yearly cap, carryover (DIR)",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "atlas",
+   "pillar_name": "Atlas · Work & Pay",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
    "id": "ATL-GPT-01",
@@ -1793,6 +1188,39 @@
    "title": "Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "bastion",
+   "pillar_name": "Bastion · Mountain Prep",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "BAS-GEM-21",
+   "title": "Bastion: SCE's Public Safety Power Shutoffs for the Frazier Park area: how notices come, and the medical baseline program",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "bastion",
+   "pillar_name": "Bastion · Mountain Prep",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "BAS-GEM-22",
+   "title": "Bastion: getting emergency alerts in Kern County: ReadyKern, Wireless Emergency Alerts, NOAA Weather Radio",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "bastion",
+   "pillar_name": "Bastion · Mountain Prep",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "BAS-GEM-23",
+   "title": "Bastion: CAL FIRE defensible space zones 0-2 and where the Zone 0 (ember-resistant) rule stands",
+   "state": "now",
+   "count": 15
   },
   {
    "due": "2026-12-18",
@@ -1864,6 +1292,28 @@
    "due": "2026-12-18",
    "pillar": "continuity",
    "pillar_name": "Continuity · Sovereign Vault",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "CON-GEM-17",
+   "title": "Continuity: California's advance health care directive: the state form, witnesses, and the Secretary of State registry",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "continuity",
+   "pillar_name": "Continuity · Sovereign Vault",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "CON-GEM-18",
+   "title": "Continuity: California small-estate collection (Probate Code 13100): the limit now, the affidavit, the waiting period",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "continuity",
+   "pillar_name": "Continuity · Sovereign Vault",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
    "id": "CON-GPT-01",
@@ -1925,6 +1375,28 @@
    "title": "Continuity · Sovereign Vault: the signature-experience brief Carbon will build from",
    "state": "now",
    "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "forge",
+   "pillar_name": "Forge",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "FOR-GEM-12",
+   "title": "Forge: ChatGPT plan limits in December 2026 (messages, files, deep research), from OpenAI's help center",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "forge",
+   "pillar_name": "Forge",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "FOR-GEM-13",
+   "title": "Forge: Google Drive limits that bite an AI drop folder (upload size, daily upload cap, API quotas)",
+   "state": "now",
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -2007,6 +1479,39 @@
    "due": "2026-12-18",
    "pillar": "foundry",
    "pillar_name": "Foundry",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "FDY-GEM-12",
+   "title": "Foundry: USPTO patent fees for 2027 (Federal Register final rule), for a micro entity",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "foundry",
+   "pillar_name": "Foundry",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "FDY-GEM-13",
+   "title": "Foundry: a 2-layer PCB from JLCPCB and PCBWay: minimum specs, price for 5 boards, lead time",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "foundry",
+   "pillar_name": "Foundry",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "FDY-GEM-14",
+   "title": "Foundry: searching prior art: USPTO Patent Public Search and Google Patents, how each searches (official help)",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "foundry",
+   "pillar_name": "Foundry",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
    "id": "FDY-GPT-01",
@@ -2068,6 +1573,28 @@
    "title": "Foundry: the signature-experience brief Carbon will build from",
    "state": "now",
    "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "games",
+   "pillar_name": "Ludus Arcade",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "GAM-GEM-13",
+   "title": "Ludus Arcade: ESRB rating categories and content descriptors (ESRB's own definitions)",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "games",
+   "pillar_name": "Ludus Arcade",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "GAM-GEM-14",
+   "title": "Ludus Arcade: PlayStation price changes announced in 2026 (consoles, PS Plus), from PlayStation's own posts",
+   "state": "now",
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -2139,6 +1666,17 @@
    "due": "2026-12-18",
    "pillar": "garage",
    "pillar_name": "Garage",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "GAR-GEM-26",
+   "title": "Garage: winter on I-5 over Tejon Pass: Caltrans closures, chain controls and where to check before driving",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "garage",
+   "pillar_name": "Garage",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
    "id": "GAR-GPT-01",
@@ -2200,6 +1738,17 @@
    "title": "Garage: the signature-experience brief Carbon will build from",
    "state": "now",
    "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hearth",
+   "pillar_name": "Hephaestus Hearth",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "HEA-GEM-48",
+   "title": "Hephaestus Hearth: safe heating in a mountain house: CO alarm rules, chimney sweep intervals, propane tank clearances",
+   "state": "now",
+   "count": 15
   },
   {
    "due": "2026-12-18",
@@ -2282,6 +1831,39 @@
    "due": "2026-12-18",
    "pillar": "hermes",
    "pillar_name": "Hermes Post",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "HER-GEM-19",
+   "title": "Hermes Post: USPS prices from January 2027 (stamps, postcards, Priority Mail), from the Postal Service's filing",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hermes",
+   "pillar_name": "Hermes Post",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "HER-GEM-20",
+   "title": "Hermes Post: how the IRS, SSA, DMV and Medicare say they will (and will not) contact you",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hermes",
+   "pillar_name": "Hermes Post",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "HER-GEM-21",
+   "title": "Hermes Post: USPS mail forwarding and change of address: online fee, how long it lasts, temporary vs permanent",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hermes",
+   "pillar_name": "Hermes Post",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
    "id": "HER-GPT-01",
@@ -2350,28 +1932,6 @@
    "pillar_name": "Prometheus Hub",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
-   "id": "HUB-GPT-03",
-   "title": "Prometheus Hub: find real defects in its code, each one proven (6 confirmed)",
-   "state": "now",
-   "count": 6
-  },
-  {
-   "due": "2026-12-18",
-   "pillar": "hub",
-   "pillar_name": "Prometheus Hub",
-   "ai": "chatgpt",
-   "ai_name": "ChatGPT",
-   "id": "HUB-GPT-10",
-   "title": "Workflow E: travel preparation joined by reference (a pure module + 12 tests)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-18",
-   "pillar": "hub",
-   "pillar_name": "Prometheus Hub",
-   "ai": "chatgpt",
-   "ai_name": "ChatGPT",
    "id": "HUB-GPT-11",
    "title": "Workflow A: an idea traced to everything built from it, rejected results included (a pure module + 12 tests)",
    "state": "now",
@@ -2398,6 +1958,28 @@
    "title": "Red team, round 2: hand-off, reveal and quick capture (failing tests only)",
    "state": "now",
    "count": 3
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HUB-GPT-16",
+   "title": "Second reader, round 11 part 1: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open",
+   "state": "now",
+   "count": 179
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HUB-GPT-17",
+   "title": "Second reader, round 11 part 2: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open",
+   "state": "now",
+   "count": 179
   },
   {
    "due": "2026-12-18",
@@ -2442,6 +2024,28 @@
    "title": "Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30)",
    "state": "next",
    "count": null
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "icarus",
+   "pillar_name": "Icarus Stake",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "ICA-GEM-21",
+   "title": "Icarus Stake: the I bond rate from 1 Nov 2026 and TreasuryDirect's purchase limits",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "icarus",
+   "pillar_name": "Icarus Stake",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "ICA-GEM-22",
+   "title": "Icarus Stake: 2027 US market holidays and early closes (NYSE and Nasdaq)",
+   "state": "now",
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -2508,6 +2112,17 @@
    "title": "Icarus Stake: the signature-experience brief Carbon will build from",
    "state": "now",
    "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "kairos",
+   "pillar_name": "Kairos Meridian",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "KAI-GEM-22",
+   "title": "Kairos: Social Security and SSI payment dates in 2027 (SSA's own schedule)",
+   "state": "now",
+   "count": 24
   },
   {
    "due": "2026-12-18",
@@ -2678,6 +2293,39 @@
    "due": "2026-12-18",
    "pillar": "mythos",
    "pillar_name": "Mythos · Creative & Lore Studio",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "MYT-GEM-10",
+   "title": "Mythos: registering a book's copyright: US Copyright Office fees, forms and deposit (2027)",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "mythos",
+   "pillar_name": "Mythos · Creative & Lore Studio",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "MYT-GEM-11",
+   "title": "Mythos: ISBNs: when a self-published book needs one, Bowker's prices, and KDP's free ISBN",
+   "state": "now",
+   "count": 10
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "mythos",
+   "pillar_name": "Mythos · Creative & Lore Studio",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "MYT-GEM-12",
+   "title": "Mythos: books and films entering the US public domain on 1 Jan 2027 (Duke's Center for the Study of the Public Domain)",
+   "state": "now",
+   "count": 20
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "mythos",
+   "pillar_name": "Mythos · Creative & Lore Studio",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
    "id": "MYT-GPT-01",
@@ -2739,6 +2387,39 @@
    "title": "Mythos · Creative & Lore Studio: the signature-experience brief Carbon will build from",
    "state": "now",
    "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "observatory",
+   "pillar_name": "Observatory",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "OBS-GEM-13",
+   "title": "Observatory: NASA and ESA mission milestones scheduled for 2027 (launches, flybys, landings)",
+   "state": "now",
+   "count": 20
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "observatory",
+   "pillar_name": "Observatory",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "OBS-GEM-14",
+   "title": "Observatory: AI model releases of the last 30 days from the labs' own posts (OpenAI, Google, Anthropic, Meta, Mistral)",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "observatory",
+   "pillar_name": "Observatory",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "OBS-GEM-15",
+   "title": "Observatory: official RSS or Atom feeds for the eight subjects' agencies and labs (feed URLs that answer today)",
+   "state": "now",
+   "count": 24
   },
   {
    "due": "2026-12-18",
@@ -2810,6 +2491,28 @@
    "due": "2026-12-18",
    "pillar": "odyssey",
    "pillar_name": "Odyssey · Trips & Away Mode",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "ODY-GEM-36",
+   "title": "Odyssey: flying with ID: what TSA accepts at the checkpoint, and TSA PreCheck fees and renewal in 2027",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "odyssey",
+   "pillar_name": "Odyssey · Trips & Away Mode",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "ODY-GEM-37",
+   "title": "Odyssey: the America the Beautiful pass: types, prices, and the 2027 fee-free days",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "odyssey",
+   "pillar_name": "Odyssey · Trips & Away Mode",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
    "id": "ODY-GPT-01",
@@ -2871,6 +2574,28 @@
    "title": "Odyssey · Trips & Away Mode: the signature-experience brief Carbon will build from",
    "state": "now",
    "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "piano",
+   "pillar_name": "Bossa Piano Studio",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "PIA-GEM-14",
+   "title": "Bossa Piano Studio: where to get public-domain sheet music legally (IMSLP, Library of Congress, Mutopia) and each one's licence terms",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "piano",
+   "pillar_name": "Bossa Piano Studio",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "PIA-GEM-15",
+   "title": "Bossa Piano Studio: digital piano care from the makers (Yamaha, Roland, Kawai): cleaning, placement, humidity",
+   "state": "now",
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -2942,6 +2667,17 @@
    "due": "2026-12-18",
    "pillar": "polis",
    "pillar_name": "Polis · Civic & Legal Watch",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "POL-GEM-16",
+   "title": "Polis: the Kern County Board of Supervisors' 2027 meeting calendar and how to comment",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "polis",
+   "pillar_name": "Polis · Civic & Legal Watch",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
    "id": "POL-GPT-01",
@@ -3008,6 +2744,28 @@
    "due": "2026-12-18",
    "pillar": "privacy",
    "pillar_name": "Privacy · CA DROP",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "PRI-GEM-21",
+   "title": "Privacy: a Google account, setting by setting (Web & App Activity, Timeline, ad personalization, auto-delete)",
+   "state": "now",
+   "count": 20
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "privacy",
+   "pillar_name": "Privacy · CA DROP",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "PRI-GEM-22",
+   "title": "Privacy: California's DROP (the Delete Act's one-stop deletion): how to use it and the broker deadlines",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "privacy",
+   "pillar_name": "Privacy · CA DROP",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
    "id": "PRI-GPT-01",
@@ -3069,6 +2827,39 @@
    "title": "Privacy · CA DROP: the signature-experience brief Carbon will build from",
    "state": "now",
    "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "quartermaster",
+   "pillar_name": "Quartermaster · Supply & Valley Runs",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "QMR-GEM-04",
+   "title": "Quartermaster: valley-run store hours and 2027 holiday closures (Costco, Walmart, Home Depot, Lowe's in Bakersfield and Santa Clarita)",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "quartermaster",
+   "pillar_name": "Quartermaster · Supply & Valley Runs",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "QMR-GEM-05",
+   "title": "Quartermaster: rotating a long-term food supply: USDA and FEMA guidance on first-in-first-out, containers and storage temperature",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "quartermaster",
+   "pillar_name": "Quartermaster · Supply & Valley Runs",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "QMR-GEM-06",
+   "title": "Quartermaster: Costco and Sam's Club membership tiers and fees (2026-2027)",
+   "state": "now",
+   "count": 10
   },
   {
    "due": "2026-12-18",
@@ -3151,6 +2942,39 @@
    "due": "2026-12-18",
    "pillar": "records",
    "pillar_name": "Records · Paper Killer",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "REC-GEM-19",
+   "title": "Records: ordering California birth, marriage and death certificates: CDPH and the Kern County Recorder (fees, forms, sworn statement)",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "records",
+   "pillar_name": "Records · Paper Killer",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "REC-GEM-20",
+   "title": "Records: transferring a vehicle title in California (REG 227, REG 262, fees, the 10-day notice)",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "records",
+   "pillar_name": "Records · Paper Killer",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "REC-GEM-21",
+   "title": "Records: how long to keep tax and house records (IRS and California FTB)",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "records",
+   "pillar_name": "Records · Paper Killer",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
    "id": "REC-GPT-01",
@@ -3212,6 +3036,17 @@
    "title": "Records · Paper Killer: the signature-experience brief Carbon will build from",
    "state": "now",
    "count": 1
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "selling",
+   "pillar_name": "Agora",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "SEL-GEM-16",
+   "title": "Agora: eBay's fees for coins and paper money in 2027 (final value fee, per-order fee, caps)",
+   "state": "now",
+   "count": 12
   },
   {
    "due": "2026-12-18",
@@ -3380,12 +3215,12 @@
   },
   {
    "due": "2026-12-23",
-   "pillar": "athenaeum",
-   "pillar_name": "Athenaeum · Idea Vault",
+   "pillar": "odyssey",
+   "pillar_name": "Odyssey · Trips & Away Mode",
    "ai": "astra",
    "ai_name": "Astra",
-   "id": "ATH-AST-03",
-   "title": "Common Threads, round 2: use the new API calls, and the owner's phone pass",
+   "id": "ODY-AST-01",
+   "title": "Odyssey: the trip-preparation panel, a lab page on kit/travel-prep.mjs (Workflow E)",
    "state": "now",
    "count": 1
   },
@@ -3410,28 +3245,6 @@
    "title": "Kairos: California's final 2027 state holidays (CalHR), when published",
    "state": "now",
    "count": 0
-  },
-  {
-   "due": "2027-01-03",
-   "pillar": "aether",
-   "pillar_name": "Aether · Atmospheric & Field Lab",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "AET-GEM-21",
-   "title": "Aether: NOAA's January and February 2027 outlooks for the Kern mountains, once issued",
-   "state": "now",
-   "count": 4
-  },
-  {
-   "due": "2027-01-10",
-   "pillar": "atlas",
-   "pillar_name": "Atlas · Work & Pay",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ATL-GEM-05",
-   "title": "Atlas: the 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T)",
-   "state": "now",
-   "count": 10
   },
   {
    "due": "2027-01-15",

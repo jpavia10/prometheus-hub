@@ -4,27 +4,30 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. ATH-GEM-21 · Athenaeum: History: California from the Mexican era to the railroad, 1821-1876 (25 entries)
+## 1. ATH-GEM-24 · Athenaeum: History: Italy, 1848-1948, from the Risorgimento to the Republic (25 entries)
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** The chronicle has Kern from 1850; the state's founding years are thin.
+**Why:** Athenaeum's world history has 4 entries for Italy.
 
-**What it unlocks:** Athenaeum shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Entries that hold go into Athenaeum's world history, used by every pillar.
 
 **Read first:**
-- https://www.parks.ca.gov/
+- https://www.treccani.it/
+- https://www.quirinale.it/
+- https://www.britannica.com/
 
 **Do this:**
-1. 25 entries: Mexican California, the war, the Gold Rush, statehood, Fort Tejon, the railroad.
-2. Prefer California State Library, Parks and archives pages.
-3. Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision, title, text, regions and themes only from the allowed lists in tools/history/build.py, place as {place, lat, lon}, sources as [{cite, url}] with https only, quotes as a list of strings.
+1. 25 entries: 1848, unification, Rome as capital, emigration, World War I, Fascism, World War II, the 1946 referendum and the 1948 constitution.
+2. Prefer the Italian state (quirinale.it, senato.it), Treccani, national archives; Britannica articles (not its AI answer pages) where no official page exists.
+3. Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision, title, text, regions and themes only from the allowed lists in tools/history/build.py, place as {place, lat, lon}, sources as [{cite, url}] with https only, quotes as a list of strings, and source_url + quote for the row's main claim.
+4. Every claim in the text must be on the cited page (the 11 Dec second read sent back a 48,000-acre grant, a city population and a Supreme Court claim that were not on their pages). No AI-generated answer pages (Britannica 'Created from Britannica articles using AI' pages included). Regions to use: italy, europe.
 
-**Make:** `athenaeum_gemini_history-goldrush_{YYYYMMDD-HHMM}.json`
+**Make:** `athenaeum_gemini_history-italy_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -65,23 +68,26 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 2. ATH-GEM-22 · Athenaeum: History: Mexico, 1810-2000 (25 entries)
+## 2. ATH-GEM-25 · Athenaeum: History: Poland, 1772-1945, from the partitions to the end of the war (25 entries)
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Joseph's Mexico trips have no history behind them in the chronicle.
+**Why:** Poland has 10 entries; the family lines touch it.
 
-**What it unlocks:** Athenaeum shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Entries that hold go into Athenaeum's world history, used by every pillar.
 
 **Read first:**
-- https://www.gob.mx/
+- https://www.gov.pl/
+- https://ipn.gov.pl/
+- https://www.britannica.com/
 
 **Do this:**
-1. 25 entries from independence to 2000.
-2. Prefer Mexican government pages (gob.mx, INAH); Britannica only where nothing official exists.
-3. Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision, title, text, regions and themes only from the allowed lists in tools/history/build.py, place as {place, lat, lon}, sources as [{cite, url}] with https only, quotes as a list of strings.
+1. 25 entries: the three partitions, the uprisings of 1830 and 1863, emigration, 1918 independence, 1920, 1939, the occupation and 1944-45.
+2. Prefer the Polish state (gov.pl, IPN), national archives and museums; Britannica articles where no official page exists.
+3. Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision, title, text, regions and themes only from the allowed lists in tools/history/build.py, place as {place, lat, lon}, sources as [{cite, url}] with https only, quotes as a list of strings, and source_url + quote for the row's main claim.
+4. Every claim in the text must be on the cited page (the 11 Dec second read sent back a 48,000-acre grant, a city population and a Supreme Court claim that were not on their pages). No AI-generated answer pages (Britannica 'Created from Britannica articles using AI' pages included). Regions to use: poland, europe, russian-empire, germany.
 
-**Make:** `athenaeum_gemini_history-mexico_{YYYYMMDD-HHMM}.json`
+**Make:** `athenaeum_gemini_history-poland_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -122,23 +128,26 @@ Updated 2026-12-11 19:06 UTC · 3 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 3. ATH-GEM-23 · Athenaeum: History: World War I and the US Army engineers, 1914-1919 (25 entries)
+## 3. ATH-GEM-26 · Athenaeum: History: the ancient Mediterranean to 500 CE: Greece, Rome and Byzantium (25 entries)
 
-**Due:** 2026-12-14 · **State:** now
+**Due:** 2026-12-18 · **State:** now
 
-**Why:** Joseph Termenas served with the 29th Engineers in France; the chronicle has no war around him.
+**Why:** Greece, Rome and Byzantium have one entry each.
 
-**What it unlocks:** Athenaeum shows it as a sourced panel once Claude and a second reader have checked it.
+**What it unlocks:** Entries that hold go into Athenaeum's world history, used by every pillar.
 
 **Read first:**
-- https://history.army.mil/
+- https://www.metmuseum.org/toah/
+- https://www.britishmuseum.org/
+- https://www.britannica.com/
 
 **Do this:**
-1. 25 entries, at least 8 on the AEF's engineers and the Langres map plant.
-2. Prefer the US Army Center of Military History and the National Archives.
-3. Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision, title, text, regions and themes only from the allowed lists in tools/history/build.py, place as {place, lat, lon}, sources as [{cite, url}] with https only, quotes as a list of strings.
+1. 25 entries from Archaic Greece to 500 CE: Athens, Alexander, the Roman Republic and Empire, Constantine, the fall of the West, Justinian's early reign.
+2. Prefer museum essays (the Met's Heilbrunn Timeline, the British Museum) and university or national pages; Britannica articles where none exists.
+3. Use the world-history schema exactly (pillars/athenaeum/data/world-history.json): id 'his-<place>-<year>-<slug>', date YYYY or YYYY-MM-DD, precision, title, text, regions and themes only from the allowed lists in tools/history/build.py, place as {place, lat, lon}, sources as [{cite, url}] with https only, quotes as a list of strings, and source_url + quote for the row's main claim.
+4. Every claim in the text must be on the cited page (the 11 Dec second read sent back a 48,000-acre grant, a city population and a Supreme Court claim that were not on their pages). No AI-generated answer pages (Britannica 'Created from Britannica articles using AI' pages included). Regions to use: greece, rome, byzantium, mediterranean.
 
-**Make:** `athenaeum_gemini_history-ww1_{YYYYMMDD-HHMM}.json`
+**Make:** `athenaeum_gemini_history-ancient_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 

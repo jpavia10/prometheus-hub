@@ -5896,7 +5896,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "KIN-GEM-63",
      "title": "Kin: ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107)",
@@ -5964,10 +5964,11 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 390): 8 rows; quote check: 4 found on the page, 4 pages closed to a reader, 0 not matched. 4 rows shown in the pillar (research-r11.js); 4 wait for a second reader."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "KIN-GEM-64",
      "title": "Kin: Joseph Pavia's naturalization in Detroit: his petition number from the index (Eastern District of Michigan) and the NARA series",
@@ -6036,10 +6037,11 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 392): 6 rows; quote check: 6 found on the page, 0 pages closed to a reader, 0 not matched. 6 rows shown in the pillar (research-r11.js)."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "KIN-GEM-65",
      "title": "Kin: Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights)",
@@ -6108,7 +6110,8 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 9, row 391): 6 rows of 10; quote check: 4 found on the page, 2 pages closed to a reader, 0 not matched. 4 rows shown in the pillar (research-r11.js); 2 wait for a second reader."
     },
     {
      "id": "KIN-GEM-66",

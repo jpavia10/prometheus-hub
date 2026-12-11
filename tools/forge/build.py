@@ -38,6 +38,19 @@ OPEN = {"now"}; LATER = {"next", "later", "always"}; CLOSED = {"done"}; GONE = {
 KIND = {"cite": "Cite catalogue facts", "catno": "Settle catalogue numbers", "verify": "Verify facts others wrote", "read-mint": "Read mint marks from photos",
         "story-check": "Fact-check stories", "plain-story": "Rewrite stories in plain English", "research": "Research open questions", "value": "Price coins with a dated source",
         "arbitrate": "Third reader on disagreements", "contradiction": "Settle contradictions", "fill": "Fill Phase 2 facts"}
+TASK_PREFIX = {"HUB": "Prometheus Hub", "KAI": "Kairos Meridian", "MID": "Midas Ledger", "MON": "Midas Ledger", "TIT": "Titan",
+               "HEA": "Hephaestus Hearth", "GAR": "Garage", "APO": "Apollo Temple", "SEL": "Agora", "REC": "Records",
+               "ICA": "Icarus Stake", "HER": "Hermes Post", "PIA": "Bossa Piano Studio", "BAS": "Bastion", "ATH": "Athenaeum",
+               "ODY": "Odyssey", "PRI": "Privacy", "ARG": "Argus Album", "GAM": "Ludus Arcade", "FOR": "Forge",
+               "FDY": "Foundry", "OBS": "Observatory", "KIN": "Kin", "AET": "Aether", "POL": "Polis", "MYT": "Mythos",
+               "CON": "Continuity", "ATL": "Atlas", "AEG": "Aegis", "QTR": "Quartermaster", "QUA": "Quartermaster", "QMR": "Quartermaster"}
+SLUG_PILLAR = {"hub": "Prometheus Hub", "kairos": "Kairos Meridian", "midas": "Midas Ledger", "money": "Midas Ledger",
+               "titan": "Titan", "hearth": "Hephaestus Hearth", "garage": "Garage", "apollo": "Apollo Temple",
+               "selling": "Agora", "agora": "Agora", "records": "Records", "icarus": "Icarus Stake", "hermes": "Hermes Post",
+               "piano": "Bossa Piano Studio", "bastion": "Bastion", "athenaeum": "Athenaeum", "odyssey": "Odyssey",
+               "privacy": "Privacy", "argus": "Argus Album", "games": "Ludus Arcade", "forge": "Forge", "foundry": "Foundry",
+               "observatory": "Observatory", "kin": "Kin", "aether": "Aether", "polis": "Polis", "mythos": "Mythos",
+               "continuity": "Continuity", "atlas": "Atlas", "aegis": "Aegis", "quartermaster": "Quartermaster"}
 WARN = []
 
 
@@ -187,7 +200,12 @@ def titan_scores(titan):
         m = re.search(r"\*\*(\d+(?:\.\d+)?)\s*/\s*10\*\*", line)
         if not m: continue
         c = [x.strip() for x in line.split("|")]
-        out.append({"ai": who, "n": int(c[1]), "date": c[2], "what": c[3].replace("`", "")[:160], "score": float(m.group(1)), "where": "Titan"})
+        notes = c[5] if len(c) > 5 else ""
+        ma = re.search(r"\baccepted\s+(\d)\b", notes, re.I)
+        acc = int(ma.group(1)) if ma else None
+        sb = (acc == 0) if acc is not None else bool(re.match(r"^\s*\*{0,2}(?:sent back|rejected|not used)\b", notes, re.I))
+        out.append({"ai": who, "n": int(c[1]), "date": c[2], "what": c[3].replace("`", "")[:160], "score": float(m.group(1)),
+                    "where": "Titan", "pillar": "Titan", "accepted": acc, "sent_back": sb})
     return out
 
 
@@ -202,10 +220,148 @@ def hub_scores(names_rel, base=None):
             if len(c) < 13: continue
             who = ai_name(c[3])
             if not who: WARN.append(f"{name} scores row {c[1]}: unknown AI '{c[3]}'"); continue
-            row = {"ai": who, "n": int(c[1]), "date": c[2], "what": c[4].replace("`", "")[:160], "task": c[5], "where": name}
+            acc = int(c[7]) if re.match(r"^\d+$", c[7]) else None
+            notes = c[12]
+            sb = (acc == 0) or bool(re.match(r"^\s*(?:sent back|rejected|not used)\b", notes, re.I))
+            row = {"ai": who, "n": int(c[1]), "date": c[2], "what": c[4].replace("`", "")[:160], "task": c[5], "where": name,
+                   "accepted": acc, "sent_back": sb}
             if re.match(r"^\d+(\.\d+)?$", c[11]): out.append({**row, "score": float(c[11])})
             else: pending.append({**row, "note": c[11]})
     return out, pending
+
+
+def score_pillar(row, tasks_by_id):
+    """Map a score-sheet row to its pillar name (keeping multi-pillar batch rows on 'Prometheus Hub')."""
+    where = row.get("where") or "Prometheus Hub"
+    if where in ("Titan", "Midas Ledger"):
+        return where
+    task = str(row.get("task") or "").strip()
+    if task in tasks_by_id:
+        return tasks_by_id[task]["where"]
+    prefixes = set(re.findall(r"\b([A-Z]{3})-(?:GEM|MUS|GRK|GPT|CAR|AST|API|ARG|HYD|CLD)-\d+", task))
+    if len(prefixes) == 1:
+        p = next(iter(prefixes))
+        if p in TASK_PREFIX:
+            return TASK_PREFIX[p]
+    elif not prefixes:
+        m_bare = re.match(r"^([A-Z]{3})\b", task)
+        if m_bare and m_bare.group(1) in TASK_PREFIX:
+            return TASK_PREFIX[m_bare.group(1)]
+    what = str(row.get("what") or "").strip()
+    if not prefixes:
+        slugs = set(m.lower() for m in re.findall(r"\b([a-z]+)_(?:gemini|grok|muse|chatgpt|carbon|astra|3d)_", what, re.I))
+        if len(slugs) == 1:
+            s = next(iter(slugs))
+            if s in SLUG_PILLAR:
+                return SLUG_PILLAR[s]
+        if re.match(r"^Kin\b", what):
+            return "Kin"
+    return where
+
+
+def _iso_date(val):
+    m = re.search(r"\d{4}-\d{2}-\d{2}", str(val or ""))
+    return m.group(0) if m else ""
+
+
+def _file_date(what):
+    m = re.search(r"(20\d{2})(\d{2})(\d{2})-\d{4}", str(what or ""))
+    return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
+
+
+def _quality_bucket(sc_rows, ot_hits, ot_total):
+    ordered = sorted(sc_rows, key=lambda s: (str(s.get("date") or ""), s.get("n") or 0))
+    n = len(ordered)
+    avg = round(sum(s["score"] for s in ordered) / n, 2) if n else None
+    last10_rows = ordered[-10:]
+    last10 = [{"date": s["date"], "score": s["score"], "pillar": s.get("pillar") or s.get("where") or "",
+               "sent_back": bool(s.get("sent_back")), "task": s.get("task", ""), "what": str(s.get("what") or "")[:80]}
+              for s in last10_rows]
+    last10_avg = round(sum(s["score"] for s in last10_rows) / len(last10_rows), 2) if last10_rows else None
+    sb = sum(1 for s in ordered if s.get("sent_back"))
+    sb_rate = round(sb / n, 4) if n else None
+    ot_rate = round(ot_hits / ot_total, 4) if ot_total else None
+    return {"scores_n": n, "avg": avg, "last10": last10, "last10_avg": last10_avg,
+            "sent_back": sb, "sent_back_rate": sb_rate,
+            "on_time": ot_hits, "on_time_of": ot_total, "on_time_rate": ot_rate}
+
+
+def quality_summary(tasks, scores, led):
+    """Per-AI, per-pillar, and per-(AI, pillar) quality metrics: last 10 score trend, sent-back share, on-time delivery share."""
+    tasks_by_id = {t["id"]: t for t in tasks if t.get("id")}
+    score_file_dates = {}
+    for s in scores:
+        s["pillar"] = score_pillar(s, tasks_by_id)
+        tid = s.get("task")
+        fd = _file_date(s.get("what"))
+        if tid and fd:
+            prev = score_file_dates.get(tid)
+            if not prev or fd < prev:
+                score_file_dates[tid] = fd
+
+    # On-time delivery tally across completed / delivered tasks with a due date and delivery/close date.
+    ot_ai = {}
+    ot_pillar = {}
+    ot_pair = {}
+    tot_ot, tot_of = 0, 0
+    for t in tasks:
+        if t.get("status") not in ("done", "delivered"):
+            continue
+        due = _iso_date(t.get("due"))
+        if not due:
+            continue
+        e = led.get(t.get("id")) or (led.get(t.get("alias")) if t.get("alias") else None)
+        deliv = (_iso_date((t.get("delivered") or {}).get("ts"))
+                 or _iso_date(e.get("ts") if e else "")
+                 or score_file_dates.get(t.get("id"), "")
+                 or _iso_date(t.get("closed")))
+        if not deliv:
+            continue
+        hit = 1 if deliv <= due else 0
+        ai = t["ai"]
+        pl = t["where"]
+        tot_ot += hit; tot_of += 1
+        a = ot_ai.setdefault(ai, [0, 0]); a[0] += hit; a[1] += 1
+        p = ot_pillar.setdefault(pl, [0, 0]); p[0] += hit; p[1] += 1
+        k = ot_pair.setdefault((ai, pl), [0, 0]); k[0] += hit; k[1] += 1
+
+    sc_ai = {}
+    sc_pillar = {}
+    sc_pair = {}
+    for s in scores:
+        ai = s["ai"]; pl = s["pillar"]
+        sc_ai.setdefault(ai, []).append(s)
+        sc_pillar.setdefault(pl, []).append(s)
+        sc_pair.setdefault((ai, pl), []).append(s)
+
+    by_ai = {}
+    for ai in AIS:
+        rows = sc_ai.get(ai, [])
+        ot_h, ot_n = ot_ai.get(ai, [0, 0])
+        if rows or ot_n:
+            by_ai[ai] = _quality_bucket(rows, ot_h, ot_n)
+
+    all_pillars = sorted(set(sc_pillar) | set(ot_pillar))
+    by_pillar = {}
+    for pl in all_pillars:
+        rows = sc_pillar.get(pl, [])
+        ot_h, ot_n = ot_pillar.get(pl, [0, 0])
+        if rows or ot_n:
+            by_pillar[pl] = _quality_bucket(rows, ot_h, ot_n)
+
+    by_ai_pillar = {}
+    for ai in AIS:
+        pls = sorted({pl for (a, pl) in set(sc_pair) | set(ot_pair) if a == ai})
+        if not pls:
+            continue
+        by_ai_pillar[ai] = {}
+        for pl in pls:
+            rows = sc_pair.get((ai, pl), [])
+            ot_h, ot_n = ot_pair.get((ai, pl), [0, 0])
+            by_ai_pillar[ai][pl] = _quality_bucket(rows, ot_h, ot_n)
+
+    return {"totals": _quality_bucket(scores, tot_ot, tot_of),
+            "by_ai": by_ai, "by_pillar": by_pillar, "by_ai_pillar": by_ai_pillar}
 
 
 def main(argv):
@@ -238,6 +394,7 @@ def main(argv):
     ms, mpend = hub_scores([("Midas Ledger", "collaborators/CONTRIBUTOR_SCORES.md")], midas)
     if ms or mpend: hs += ms; pending += mpend
     else: WARN.append("Midas Ledger: score sheet unreadable")
+    qual = quality_summary(tasks, ts + hs, led)
     roles = read(titan, "docs/agents/roles.json") or {}
     prob = {ai_name(k): bool(v.get("probation")) for k, v in (roles.get("agents") or {}).items() if ai_name(k)}
     week = (dt.date.fromisoformat(today) + dt.timedelta(days=7)).isoformat(); ago7 = (dt.date.fromisoformat(today) - dt.timedelta(days=7)).isoformat()
@@ -270,7 +427,8 @@ def main(argv):
                         "ledger": {"entries": len(led), "synced": synced}, "titan_scores": len(ts), "hub_scores": len(hs), "pending_scores": len(pending)},
             "totals": {"todo": sum(t["status"] == "todo" for t in tasks), "late": sum(t["late"] for t in tasks), "due7": sum(p["due7"] for p in per.values()),
                        "delivered": sum(t["status"] == "delivered" for t in tasks), "queued": sum(t["status"] == "queued" for t in tasks), "withdrawn": sum(t["status"] == "withdrawn" for t in tasks)},
-            "per": per, "places": places, "minimum": mins, "homework_places": hw, "tasks": tasks, "scores": ts, "hub_scores": hs, "pending_scores": pending, "warnings": sorted(set(WARN))}
+            "per": per, "places": places, "minimum": mins, "homework_places": hw, "tasks": tasks, "scores": ts, "hub_scores": hs, "pending_scores": pending,
+            "quality": qual, "warnings": sorted(set(WARN))}
     old = None
     try: old = json.load(open(out_path))
     except Exception: pass
