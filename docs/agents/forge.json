@@ -1,6 +1,6 @@
 {
- "built": "2026-12-11T19:06:55Z",
- "checked": "2026-12-11T19:06:55Z",
+ "built": "2026-12-11T19:16:44Z",
+ "checked": "2026-12-11T19:16:44Z",
  "version": 2,
  "today": "2026-12-11",
  "sources": {
@@ -15,19 +15,19 @@
   "titan_projects": true,
   "workboard": true,
   "ledger": {
-   "entries": 212,
-   "synced": "2026-12-08T07:10:47Z"
+   "entries": 266,
+   "synced": "2026-12-11T19:16:44Z"
   },
   "titan_scores": 191,
   "hub_scores": 357,
   "pending_scores": 3
  },
  "totals": {
-  "todo": 276,
+  "todo": 253,
   "late": 6,
-  "due7": 248,
-  "delivered": 36,
-  "queued": 36,
+  "due7": 225,
+  "delivered": 88,
+  "queued": 7,
   "withdrawn": 172
  },
  "per": {
@@ -95,17 +95,17 @@
    }
   },
   "Muse": {
-   "todo": 27,
+   "todo": 4,
    "late": 2,
-   "due7": 25,
-   "delivered": 36,
-   "queued": 31,
+   "due7": 2,
+   "delivered": 88,
+   "queued": 2,
    "done7": 4,
    "withdrawn": 42,
-   "items": 36,
+   "items": 2,
    "floor": 81,
    "by": {
-    "hub": 23,
+    "hub": 0,
     "titan": 2,
     "tproj": 2,
     "board": 0
@@ -319,27 +319,71 @@
  },
  "places": {
   "Prometheus Hub": {
-   "todo": 14,
-   "delivered": 2,
+   "todo": 13,
+   "delivered": 3,
    "by": {
     "Grok": 2,
     "Gemini": 4,
-    "Muse": 1,
     "ChatGPT": 6,
     "Carbon": 1
    }
   },
   "Kairos Meridian": {
-   "todo": 8,
-   "delivered": 0,
+   "todo": 7,
+   "delivered": 3,
    "by": {
     "Gemini": 3,
-    "Muse": 1,
     "Grok": 2,
     "ChatGPT": 2
    }
   },
   "Hephaestus Hearth": {
+   "todo": 8,
+   "delivered": 4,
+   "by": {
+    "Gemini": 4,
+    "Grok": 2,
+    "ChatGPT": 2
+   }
+  },
+  "Garage": {
+   "todo": 8,
+   "delivered": 3,
+   "by": {
+    "Gemini": 3,
+    "Grok": 2,
+    "ChatGPT": 2,
+    "Carbon": 1
+   }
+  },
+  "Apollo Temple": {
+   "todo": 7,
+   "delivered": 3,
+   "by": {
+    "Gemini": 3,
+    "Grok": 2,
+    "ChatGPT": 2
+   }
+  },
+  "Agora": {
+   "todo": 7,
+   "delivered": 3,
+   "by": {
+    "Gemini": 3,
+    "Grok": 2,
+    "ChatGPT": 2
+   }
+  },
+  "Records": {
+   "todo": 7,
+   "delivered": 3,
+   "by": {
+    "Gemini": 3,
+    "Grok": 2,
+    "ChatGPT": 2
+   }
+  },
+  "Icarus Stake": {
    "todo": 8,
    "delivered": 3,
    "by": {
@@ -348,90 +392,36 @@
     "ChatGPT": 2
    }
   },
-  "Garage": {
-   "todo": 9,
-   "delivered": 1,
-   "by": {
-    "Gemini": 3,
-    "Grok": 2,
-    "Muse": 1,
-    "ChatGPT": 2,
-    "Carbon": 1
-   }
-  },
-  "Apollo Temple": {
-   "todo": 8,
-   "delivered": 1,
-   "by": {
-    "Gemini": 3,
-    "Muse": 1,
-    "Grok": 2,
-    "ChatGPT": 2
-   }
-  },
-  "Agora": {
-   "todo": 8,
-   "delivered": 1,
-   "by": {
-    "Gemini": 3,
-    "Grok": 2,
-    "Muse": 1,
-    "ChatGPT": 2
-   }
-  },
-  "Records": {
-   "todo": 8,
-   "delivered": 1,
-   "by": {
-    "Gemini": 3,
-    "Grok": 2,
-    "Muse": 1,
-    "ChatGPT": 2
-   }
-  },
-  "Icarus Stake": {
-   "todo": 9,
-   "delivered": 1,
-   "by": {
-    "Gemini": 4,
-    "Grok": 2,
-    "Muse": 1,
-    "ChatGPT": 2
-   }
-  },
   "Hermes Post": {
-   "todo": 8,
-   "delivered": 1,
+   "todo": 7,
+   "delivered": 3,
    "by": {
     "Gemini": 3,
     "Grok": 2,
-    "Muse": 1,
     "ChatGPT": 2
    }
   },
   "Bossa Piano Studio": {
-   "todo": 9,
-   "delivered": 1,
+   "todo": 8,
+   "delivered": 3,
    "by": {
     "Gemini": 4,
     "Grok": 2,
-    "Muse": 1,
     "ChatGPT": 2
    }
   },
   "Bastion": {
-   "todo": 8,
-   "delivered": 1,
+   "todo": 7,
+   "delivered": 3,
    "by": {
     "Gemini": 3,
     "Grok": 2,
-    "Muse": 1,
     "ChatGPT": 2
    }
   },
   "Athenaeum": {
    "todo": 9,
-   "delivered": 1,
+   "delivered": 3,
    "by": {
     "Gemini": 3,
     "Grok": 2,
@@ -440,73 +430,66 @@
    }
   },
   "Odyssey": {
-   "todo": 9,
-   "delivered": 1,
+   "todo": 8,
+   "delivered": 3,
    "by": {
     "Gemini": 4,
     "Grok": 2,
-    "Muse": 1,
     "ChatGPT": 2
    }
   },
   "Privacy": {
-   "todo": 9,
-   "delivered": 1,
+   "todo": 8,
+   "delivered": 3,
    "by": {
     "Gemini": 4,
     "Grok": 2,
-    "Muse": 1,
     "ChatGPT": 2
    }
   },
   "Argus Album": {
-   "todo": 8,
-   "delivered": 1,
+   "todo": 7,
+   "delivered": 3,
    "by": {
     "Gemini": 3,
-    "Muse": 1,
     "Grok": 2,
     "ChatGPT": 2
    }
   },
   "Ludus Arcade": {
-   "todo": 9,
-   "delivered": 1,
+   "todo": 8,
+   "delivered": 3,
    "by": {
     "Gemini": 4,
     "Grok": 2,
-    "Muse": 1,
     "ChatGPT": 2
    }
   },
   "Forge": {
-   "todo": 8,
-   "delivered": 0,
+   "todo": 7,
+   "delivered": 3,
    "by": {
     "Gemini": 3,
     "Grok": 2,
-    "Muse": 1,
     "ChatGPT": 2
    }
   },
   "Foundry": {
-   "todo": 9,
-   "delivered": 1,
+   "todo": 8,
+   "delivered": 3,
    "by": {
     "Gemini": 3,
     "Grok": 2,
-    "Muse": 1,
     "ChatGPT": 2,
     "Carbon": 1
    }
   },
   "Observatory": {
-   "todo": 10,
-   "delivered": 1,
+   "todo": 9,
+   "delivered": 3,
    "by": {
     "Gemini": 4,
     "Grok": 3,
-    "Muse": 1,
     "ChatGPT": 2
    }
   },
@@ -520,48 +503,44 @@
    }
   },
   "Aether": {
-   "todo": 10,
-   "delivered": 1,
+   "todo": 9,
+   "delivered": 3,
    "by": {
     "Gemini": 5,
     "Grok": 2,
-    "Muse": 1,
     "ChatGPT": 2
    }
   },
   "Polis": {
-   "todo": 10,
-   "delivered": 1,
+   "todo": 9,
+   "delivered": 3,
    "by": {
     "Gemini": 5,
     "Grok": 2,
-    "Muse": 1,
     "ChatGPT": 2
    }
   },
   "Mythos": {
-   "todo": 8,
-   "delivered": 1,
+   "todo": 7,
+   "delivered": 3,
    "by": {
     "Gemini": 3,
     "Grok": 2,
-    "Muse": 1,
     "ChatGPT": 2
    }
   },
   "Continuity": {
-   "todo": 9,
-   "delivered": 1,
+   "todo": 8,
+   "delivered": 3,
    "by": {
     "Gemini": 4,
     "Grok": 2,
-    "Muse": 1,
     "ChatGPT": 2
    }
   },
   "Atlas": {
    "todo": 9,
-   "delivered": 2,
+   "delivered": 3,
    "by": {
     "Gemini": 5,
     "Grok": 2,
@@ -570,7 +549,7 @@
   },
   "Aegis": {
    "todo": 9,
-   "delivered": 2,
+   "delivered": 3,
    "by": {
     "Gemini": 5,
     "Grok": 2,
@@ -578,22 +557,20 @@
    }
   },
   "Quartermaster": {
-   "todo": 8,
-   "delivered": 0,
+   "todo": 7,
+   "delivered": 3,
    "by": {
     "Gemini": 3,
-    "Muse": 1,
     "Grok": 2,
     "ChatGPT": 2
    }
   },
   "Midas Ledger": {
-   "todo": 9,
-   "delivered": 2,
+   "todo": 8,
+   "delivered": 3,
    "by": {
     "Gemini": 4,
     "Grok": 2,
-    "Muse": 1,
     "ChatGPT": 2
    }
   },
@@ -2279,13 +2256,17 @@
    "pid": "hub",
    "id": "HUB-MUS-11",
    "title": "Workflows B, C and D on a phone: walk each end to end, 12 findings",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-17",
    "items": 12,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "hub_muse_workflows-phone_20261211-1901.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Joseph, 11 Dec 2026: Muse full effort. Three cross-pillar workflows shipped this week (d175-d178); none has been used by anyone but Claude's proofs.",
     "steps": [
@@ -3415,13 +3396,17 @@
    "pid": "kairos",
    "id": "KAI-MUS-04",
    "title": "Kairos Meridian: second reader on Gemini's the 2027 sky calendar for Frazier Park: equinoxes, solstices, full and new moons, eclipses and meteor-shower peaks (KAI-GEM-18)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "kairos_muse_sky-2027-check_20261211-1812.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -3447,13 +3432,17 @@
    "pid": "kairos",
    "id": "KAI-MUS-05",
    "title": "Kairos Meridian: second reader on Gemini's 2027 USPS, UPS and FedEx holiday closures and no-delivery days (KAI-GEM-19)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "kairos_muse_carriers-2027-check_20261211-1812.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -3479,13 +3468,17 @@
    "pid": "kairos",
    "id": "KAI-MUS-06",
    "title": "Kairos Meridian: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "kairos_muse_signature-brief_20261211-1812.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -5627,13 +5620,17 @@
    "pid": "hearth",
    "id": "HEA-MUS-08",
    "title": "Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "hearth_muse_winterize-check_20261211-1812.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -6888,13 +6885,17 @@
    "pid": "garage",
    "id": "GAR-MUS-07",
    "title": "Garage: second reader on Gemini's California's child car-seat rules and the 2025 Sorento Hybrid's LATCH and tether positions (GAR-GEM-22)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "garage_muse_car-seats-check_20261211-1812.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -6920,13 +6921,17 @@
    "pid": "garage",
    "id": "GAR-MUS-08",
    "title": "Garage: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "garage_muse_signature-brief_20261211-1812.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -7778,13 +7783,17 @@
    "pid": "apollo",
    "id": "APO-MUS-05",
    "title": "Apollo Temple: second reader on Gemini's fridge and freezer times for 30 common foods (USDA FoodKeeper) (APO-GEM-17)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "apollo_muse_foodkeeper-check_20261211-1812.md in Apollo Temple/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -7810,13 +7819,17 @@
    "pid": "apollo",
    "id": "APO-MUS-06",
    "title": "Apollo Temple: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "apollo_muse_signature-brief_20261211-1812.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -8823,13 +8836,17 @@
    "pid": "selling",
    "id": "SEL-MUS-05",
    "title": "Agora: second reader on Gemini's PCGS and NGC coin grading fees and service tiers for 2027 (SEL-GEM-12)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "selling_muse_grading-fees-check_20261211-1812.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -8855,13 +8872,17 @@
    "pid": "selling",
    "id": "SEL-MUS-06",
    "title": "Agora: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "selling_muse_signature-brief_20261211-1812.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -9831,13 +9852,17 @@
    "pid": "records",
    "id": "REC-MUS-05",
    "title": "Records: second reader on Gemini's California REAL ID in 2027: the documents DMV accepts (REC-GEM-13)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "records_muse_real-id-check_20261211-1812.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -9863,13 +9888,17 @@
    "pid": "records",
    "id": "REC-MUS-06",
    "title": "Records · Paper Killer: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "records_muse_signature-brief_20261211-1812.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -10908,13 +10937,17 @@
    "pid": "icarus",
    "id": "ICA-MUS-04",
    "title": "Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "icarus_muse_expirations-2027-check_20261211-1812.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -10940,13 +10973,17 @@
    "pid": "icarus",
    "id": "ICA-MUS-05",
    "title": "Icarus Stake: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "icarus_muse_signature-brief_20261211-1816.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -11922,13 +11959,17 @@
    "pid": "hermes",
    "id": "HER-MUS-04",
    "title": "Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "hermes_muse_carrier-spam-check_20261211-1814.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -11954,13 +11995,17 @@
    "pid": "hermes",
    "id": "HER-MUS-05",
    "title": "Hermes Post: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "hermes_muse_signature-brief_20261211-1816.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -12750,13 +12795,17 @@
    "pid": "piano",
    "id": "PIA-MUS-04",
    "title": "Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "piano_muse_composers-check_20261211-1814.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -12782,13 +12831,17 @@
    "pid": "piano",
    "id": "PIA-MUS-05",
    "title": "Bossa Piano Studio: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "piano_muse_signature-brief_20261211-1816.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -13854,13 +13907,17 @@
    "pid": "bastion",
    "id": "BAS-MUS-06",
    "title": "Bastion: second reader on Gemini's storing and treating water: amounts, containers, bleach ratios and rotation (FEMA, Red Cross, CDC, EPA) (BAS-GEM-17)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "bastion_muse_water-check_20261211-1814.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -13886,13 +13943,17 @@
    "pid": "bastion",
    "id": "BAS-MUS-07",
    "title": "Bastion · Mountain Prep: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "bastion_muse_signature-brief_20261211-1816.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -14971,13 +15032,17 @@
    "pid": "athenaeum",
    "id": "ATH-MUS-03",
    "title": "Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "athenaeum_muse_history-goldrush-check_20261211-1906.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -15003,13 +15068,17 @@
    "pid": "athenaeum",
    "id": "ATH-MUS-04",
    "title": "Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "athenaeum_muse_history-mexico-check_20261211-1906.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -16609,13 +16678,17 @@
    "pid": "odyssey",
    "id": "ODY-MUS-05",
    "title": "Odyssey: second reader on Gemini's entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits) (ODY-GEM-33)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "odyssey_muse_mexico-entry-check_20261211-1818.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -16641,13 +16714,17 @@
    "pid": "odyssey",
    "id": "ODY-MUS-06",
    "title": "Odyssey · Trips & Away Mode: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "odyssey_muse_signature-brief_20261211-1816.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -17780,13 +17857,17 @@
    "pid": "privacy",
    "id": "PRI-MUS-08",
    "title": "Privacy: second reader on Gemini's a Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition) (PRI-GEM-18)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "privacy_muse_meta-check_20261211-1819.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -17812,13 +17893,17 @@
    "pid": "privacy",
    "id": "PRI-MUS-09",
    "title": "Privacy · CA DROP: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "privacy_muse_signature-brief_20261211-1816.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -18604,13 +18689,17 @@
    "pid": "argus",
    "id": "ARG-MUS-06",
    "title": "Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "argus_muse_avif-jxl-check_20261211-1819.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -18636,13 +18725,17 @@
    "pid": "argus",
    "id": "ARG-MUS-07",
    "title": "Argus Album: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "argus_muse_signature-brief_20261211-1814.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -19555,13 +19648,17 @@
    "pid": "games",
    "id": "GAM-MUS-03",
    "title": "Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "games_muse_q1-2027-check_20261211-1829.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -19587,13 +19684,17 @@
    "pid": "games",
    "id": "GAM-MUS-04",
    "title": "Ludus Arcade: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "games_muse_signature-brief_20261211-1814.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -20218,13 +20319,17 @@
    "pid": "forge",
    "id": "FOR-MUS-01",
    "title": "Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "forge_muse_forge-quality-check_20261211-1903.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -20250,13 +20355,17 @@
    "pid": "forge",
    "id": "FOR-MUS-02",
    "title": "Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "forge_muse_sent-back-check_20261211-1820.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -20282,13 +20391,17 @@
    "pid": "forge",
    "id": "FOR-MUS-03",
    "title": "Forge: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "forge_muse_signature-brief_20261211-1814.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -21012,13 +21125,17 @@
    "pid": "foundry",
    "id": "FDY-MUS-04",
    "title": "Foundry: second reader on Gemini's price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun) (FDY-GEM-09)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "foundry_muse_parts-stock-check_20261211-1820.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -21044,13 +21161,17 @@
    "pid": "foundry",
    "id": "FDY-MUS-05",
    "title": "Foundry: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "foundry_muse_signature-brief_20261211-1814.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -21869,13 +21990,17 @@
    "pid": "observatory",
    "id": "OBS-MUS-04",
    "title": "Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "observatory_muse_accounts-check_20261211-1820.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -21901,13 +22026,17 @@
    "pid": "observatory",
    "id": "OBS-MUS-05",
    "title": "Observatory: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "observatory_muse_signature-brief_20261211-1814.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -25722,13 +25851,17 @@
    "pid": "aether",
    "id": "AET-MUS-06",
    "title": "Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "aether_muse_wind-check_20261211-1820.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -25754,13 +25887,17 @@
    "pid": "aether",
    "id": "AET-MUS-07",
    "title": "Aether · Atmospheric & Field Lab: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "aether_muse_signature-brief_20261211-1816.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -26636,13 +26773,17 @@
    "pid": "polis",
    "id": "POL-MUS-05",
    "title": "Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "polis_muse_ca-laws-2027-check_20261211-1906.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -26668,13 +26809,17 @@
    "pid": "polis",
    "id": "POL-MUS-06",
    "title": "Polis · Civic & Legal Watch: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "polis_muse_signature-brief_20261211-1816.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -27272,13 +27417,17 @@
    "pid": "mythos",
    "id": "MYT-MUS-02",
    "title": "Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "mythos_muse_craft-texts-check_20261211-1906.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -27304,13 +27453,17 @@
    "pid": "mythos",
    "id": "MYT-MUS-03",
    "title": "Mythos · Creative & Lore Studio: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "mythos_muse_signature-brief_20261211-1816.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -28249,13 +28402,17 @@
    "pid": "continuity",
    "id": "CON-MUS-05",
    "title": "Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "continuity_muse_rufadaa-check_20261211-1904.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -28281,13 +28438,17 @@
    "pid": "continuity",
    "id": "CON-MUS-06",
    "title": "Continuity · Sovereign Vault: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "continuity_muse_signature-brief_20261211-1816.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -28855,13 +29016,17 @@
    "pid": "atlas",
    "id": "ATL-MUS-03",
    "title": "Atlas: second reader on Gemini's California SDI and Paid Family Leave in 2027: rates, maximum weekly benefit and how to file (EDD) (ATL-GEM-07)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "atlas_muse_pfl-sdi-2027-check_20261211-1904.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -29488,13 +29653,17 @@
    "pid": "aegis",
    "id": "AEG-MUS-03",
    "title": "Aegis: second reader on Gemini's Covered California 2027: open enrollment dates, the metal tiers and out-of-pocket maximums (AEG-GEM-09)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "aegis_muse_covered-ca-check_20261211-1904.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -29679,13 +29848,17 @@
    "pid": "quartermaster",
    "id": "QMR-MUS-01",
    "title": "Quartermaster: second reader on Gemini's how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance (QMR-GEM-01)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "quartermaster_muse_staples-check_20261211-1903.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -29711,13 +29884,17 @@
    "pid": "quartermaster",
    "id": "QMR-MUS-02",
    "title": "Quartermaster: second reader on Gemini's the cost of a valley run: the IRS 2027 mileage rate and AAA's 2026 per-mile driving costs (QMR-GEM-02)",
-   "status": "queued",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 0,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "quartermaster_muse_run-cost-check_20261211-1903.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "Nothing Gemini delivers is built on until a second reader has checked it.",
     "steps": [
@@ -29743,13 +29920,17 @@
    "pid": "quartermaster",
    "id": "QMR-MUS-03",
    "title": "Quartermaster · Supply & Valley Runs: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "quartermaster_muse_signature-brief_20261211-1816.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
@@ -30832,13 +31013,17 @@
    "pid": "midas",
    "id": "MID-MUS-07",
    "title": "Midas Ledger: the signature-experience brief Carbon will build from",
-   "status": "todo",
+   "status": "delivered",
    "due": "2026-12-18",
    "items": 1,
    "closed": "",
    "review": "",
    "reopened": "",
-   "delivered": null,
+   "delivered": {
+    "what": "midas_muse_signature-brief_20261211-1812.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "by": "muse",
+    "ts": "2026-12-11T19:06:35Z"
+   },
    "detail": {
     "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
     "steps": [
