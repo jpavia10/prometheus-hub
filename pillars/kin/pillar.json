@@ -10,7 +10,10 @@
     "prometheus.kin.people",
     "prometheus.kin.schedule",
     "prometheus.kin.items",
-    "prometheus.kin.peopleSeedV1"
+    "prometheus.kin.peopleSeedV1",
+    "prometheus.kin.testimony",
+    "prometheus.kin.searches",
+    "prometheus.kin.asked"
   ],
   "reads": [
     "prometheus.records.docs",
@@ -52,6 +55,55 @@
       "key": "prometheus.kin.people",
       "kind": "household member",
       "title": "name"
+    },
+    {
+      "collection": "testimony",
+      "key": "prometheus.kin.testimony",
+      "kind": "what a relative said",
+      "title": "words",
+      "titleAlt": [
+        "who"
+      ]
+    },
+    {
+      "collection": "search",
+      "key": "prometheus.kin.searches",
+      "kind": "research search",
+      "title": "terms",
+      "status": "result"
+    },
+    {
+      "collection": "question",
+      "key": "static:pillars/kin/lineage/data.js",
+      "kind": "research question",
+      "title": "q",
+      "storage": "static",
+      "seed": "KIN_LINEAGE.questions"
+    },
+    {
+      "collection": "hypothesis",
+      "key": "static:pillars/kin/lineage/data.js",
+      "kind": "hypothesis",
+      "title": "text",
+      "storage": "static",
+      "seed": "KIN_LINEAGE.hypotheses"
+    },
+    {
+      "collection": "source",
+      "key": "static:pillars/kin/lineage/data.js",
+      "kind": "source",
+      "title": "short",
+      "storage": "static",
+      "seed": "KIN_LINEAGE.sources"
+    },
+    {
+      "collection": "conflict",
+      "key": "static:pillars/kin/lineage/data.js",
+      "kind": "weighed conflict",
+      "title": "q",
+      "status": "status",
+      "storage": "static",
+      "seed": "KIN_LINEAGE.conflicts"
     }
   ],
   "events": [

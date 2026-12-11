@@ -1262,6 +1262,42 @@ with sync_playwright() as p:
           and kr["after_reload"] == "confirmed" and kr["after_undo"] == "proposed" and kr["reviews"] == 2 and kr["card_line"] and not kr["errors"],
           f"questions {kr['section'] and kr['section'][0]}; route {kr['rel']}; kept {kr['after_keep']}; stored {kr['stored']}; reload {kr['after_reload']}; undo {kr['after_undo']} ({kr['reviews']} decisions); card {kr['card_line']}; errors {kr['errors'] or 'none'}")
 
+    # KIN-WORK-D (2026-12-10; evolution commission Workflow D, docs/architecture/RECORDS.md section 6): a family investigation. What a
+    # relative says is kept in their words with who, how and when, beside the question it bears on (never as a finding), linked to it as
+    # a source; a search is logged with where and what was found so it is not repeated; both survive a reload, and the old ask ticks
+    # move into the backed-up store.
+    cd = b.new_context(viewport={"width": 390, "height": 844}); pd = cd.new_page(); errsd = []
+    pd.on("pageerror", lambda e: errsd.append(str(e)[:200]))
+    cd.add_init_script("if (!sessionStorage.getItem('kd')) { localStorage.setItem('kin.asked', JSON.stringify({ 'Old|0': 1 })); sessionStorage.setItem('kd', '1'); }")
+    pd.goto(URL+"pillars/kin/?still=1", wait_until="load"); pd.wait_for_selector("#ln-tree .ln-node", state="attached", timeout=15000); pd.wait_for_timeout(600)
+    kd = {}
+    pick = pd.evaluate("""() => { const T = KIN_LINEAGE.askTable || []; for (const g of T) for (let i = 0; i < g.ask.length; i++) if (/^Q\\d/.test(g.ask[i].ref || '')) return { g: g.who, i, ref: g.ask[i].ref }; return null; }""")
+    kd["pick"] = pick
+    if pick:
+        pd.evaluate("""(p) => { const tb = document.querySelector('.pk-tabs [aria-controls="ln-askp"]'); if (tb) tb.click();
+          const li = [...document.querySelectorAll('#ln-askp li[data-g]')].find((x) => x.dataset.g === p.g && +x.dataset.i === p.i); li.querySelector('[data-answer]').click();
+          const f = li.querySelector('form.ln-answer'); f.who.value = 'Proof relative'; f.how.value = 'phone call'; f.date.value = '2026-12-10'; f.words.value = 'Proof: she always said it was Detroit.'; f.requestSubmit(); }""", pick)
+        pd.wait_for_timeout(400)
+        kd["said"] = pd.evaluate("(p) => { const li = [...document.querySelectorAll('#ln-askp li[data-g]')].find((x) => x.dataset.g === p.g && +x.dataset.i === p.i); const q = li && li.querySelector('.ln-said'); return q ? [q.querySelector('p').textContent, /weigh against the records/.test(q.textContent), li.querySelector('input[type=checkbox]').checked] : null; }", pick)
+        kd["stored"] = pd.evaluate("() => JSON.parse(localStorage.getItem('prometheus.kin.testimony') || '[]').map((t) => [t.who, t.how, t.date, t.ref, !!t.id])")
+        kd["link"] = pd.evaluate("(ref) => JSON.parse(localStorage.getItem('prometheus.bus.links') || '[]').filter((l) => l.fromCollection === 'testimony').map((l) => [l.kind, l.basis, l.toCollection, l.toId === ref])", pick["ref"])
+        kd["plan_said"] = pd.evaluate("() => document.querySelectorAll('#ln-planx .ln-qs .ln-said').length")
+        kd["asked"] = pd.evaluate("() => [localStorage.getItem('kin.asked'), Object.keys(JSON.parse(localStorage.getItem('prometheus.kin.asked') || '{}')).length]")
+        pd.evaluate("""(p) => { const tb = document.querySelector('.pk-tabs [aria-controls="ln-plan"]'); if (tb) tb.click(); const f = document.querySelector('#ln-planx form.ln-search');
+          f.q.value = p.ref; f.where.value = 'Proof archive'; f.terms.value = 'proof terms 1933'; f.result.value = 'not found'; f.note.value = 'proof'; f.requestSubmit(); }""", pick)
+        pd.wait_for_timeout(400)
+        kd["mine"] = pd.evaluate("() => [...document.querySelectorAll('#ln-planx .ln-log li.ln-mine')].map((x) => x.textContent.slice(0, 80))")
+        kd["slink"] = pd.evaluate("() => JSON.parse(localStorage.getItem('prometheus.bus.links') || '[]').filter((l) => l.fromCollection === 'search').map((l) => [l.kind, l.toCollection])")
+        pd.reload(wait_until="load"); pd.wait_for_selector("#ln-tree .ln-node", state="attached", timeout=15000); pd.wait_for_timeout(600)
+        kd["after_reload"] = pd.evaluate("() => [document.querySelectorAll('#ln-askp .ln-said').length, document.querySelectorAll('#ln-planx .ln-log li.ln-mine').length]")
+    kd["errors"] = errsd[:4]
+    cd.close()
+    proof("KIN-WORK-D", "A family investigation: a relative's answer kept in their words with who, how and when beside the question it bears on (to weigh, never a finding) and linked to it as a source; a search logged so it is not repeated; both survive a reload; the ask ticks move into the backed-up store",
+          bool(pick) and kd.get("said") and kd["said"][1] and kd["said"][2] and kd.get("stored") == [["Proof relative", "phone call", "2026-12-10", pick["ref"], True]]
+          and kd.get("link") == [["answers", "source", "question", True]] and kd.get("plan_said", 0) >= 1 and kd.get("asked") == [None, 2]
+          and len(kd.get("mine") or []) == 1 and kd.get("slink") == [["searched-for", "question"]] and kd.get("after_reload") == [1, 1] and not kd["errors"],
+          f"question {pick and pick['ref']}; said {kd.get('said')}; stored {kd.get('stored')}; link {kd.get('link')}; plan {kd.get('plan_said')}; asked {kd.get('asked')}; search {kd.get('mine')} {kd.get('slink')}; reload {kd.get('after_reload')}; errors {kd['errors'] or 'none'}")
+
     skipped = [e for e in errs if "ViewTransition opt-in disabled" in e]; errs = [e for e in errs if e not in skipped]   # the browser dropping its own page-to-page morph is reported, not failed: no script of ours is involved and the page still lands
     proof("DECK-2", "No script errors during the run", not errs, ("; ".join(errs[:4]) or "none") + (f"; the browser skipped the page-to-page morph {len(skipped)} time(s) (open item: cause not found)" if skipped else ""))
     b.close()

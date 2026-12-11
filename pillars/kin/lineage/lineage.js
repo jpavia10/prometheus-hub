@@ -29,6 +29,31 @@
   /* a face for everyone the album has one for (album.js, data.js): shown on the tree cards, the person's page and the photo wall */
   const FACE = {}; for (const m of L.media || []) if (m.face && m.person && !FACE[m.person]) FACE[m.person] = m.face;
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  /* Workflow D (Claude, 10 Dec 2026; docs/architecture/RECORDS.md section 6): what the family tells you and every search you make are
+     kept on this device as records of their own (store "kin": "testimony", "searches"), linked to the question, hypothesis or source
+     they bear on. Testimony is what a relative reported, in their words, with who, how and when: evidence to weigh, never a verified
+     fact. A search keeps where you looked and what you found, "not found" included, so it is not repeated. Claude correlates both
+     into the tree (lineage/data.js) under the proof standard; nothing here changes a conclusion by itself. */
+  const kinRef = (id) => { const t = /^H\d/.test(id) ? "hypothesis" : /^S-/.test(id) ? "source" : /^Q\d/.test(id) ? "question" : null; return t && window.PRec ? PRec.ref("kin", t, id) : null; };
+  const testimony = () => S.list("testimony"), searches = () => S.list("searches");
+  function keepTestimony(t) {
+    const rec = S.add("testimony", t), to = kinRef(t.ref);
+    if (to && window.PLinks) PLinks.linkRefs(PRec.ref("kin", "testimony", rec.id), to, { kind: "answers", basis: "source", source: `${t.who}, ${t.how}, ${t.date}`, label: t.ask });
+    return rec;
+  }
+  function keepSearch(x) {
+    const rec = S.add("searches", x), to = kinRef(x.q);
+    if (to && window.PLinks) PLinks.linkRefs(PRec.ref("kin", "search", rec.id), to, { kind: "searched-for", basis: "source", source: x.where, label: x.terms });
+    return rec;
+  }
+  const localDay = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };   // the day where you are, not in UTC
+  const saidOne = (t) => `<blockquote class="ln-said"><p>“${esc(t.words)}”</p><cite>${esc(t.who)}, ${esc(t.how)}, ${esc(t.date)}: what ${esc(t.who)} reported, to weigh against the records</cite></blockquote>`;
+  const saidHtml = (id) => testimony().filter((t) => t.ref === id).map(saidOne).join("");
+  // The "asked" ticks lived under a key the whole-device backup does not carry (kin.asked); they move once under prometheus.kin.
+  function readAsked() {
+    try { const old = localStorage.getItem("kin.asked"); if (old != null && S.get("asked", null) == null) { S.set("asked", JSON.parse(old) || {}); localStorage.removeItem("kin.asked"); } } catch (_) { /* fine */ }
+    return S.get("asked", {}) || {};
+  }
   const by = (arr) => Object.fromEntries(arr.map((x) => [x.id, x]));
   const TYPE = { birth: "Born", emigration: "Left Europe", immigration: "Arrived", declaration: "Declared intention", draft: "Draft registration", enlistment: "Enlisted", service: "Service", naturalization: "Naturalized", discharge: "Discharged", residence: "Lived", marriage: "Married", occupation: "Worked", death: "Died", burial: "Buried", will: "Made a will", bonus: "State bonus" };
   const CONF = { proven: "Proven", probable: "Probable", possible: "Possible", family: "From the family", inferred: "Not yet known", placeholder: "To name", named: "Named by you", self: "You" };
@@ -457,7 +482,7 @@
       ${ev.length ? journey(M, p) : ""}
       ${imgs.length ? `<h4>Documents</h4><div class="ln-docs">${imgs.map((d) => `<button type="button" class="ln-doc" data-img="${d.i}" data-src="${d.s}" aria-label="${esc((M.SRC[d.s] || {}).short || d.i)}"><img loading="lazy" src="${DOCS}t/${d.i}.webp" alt=""><span>${esc((M.SRC[d.s] || {}).short || "")}</span></button>`).join("")}</div>` : ""}
       ${cons.length ? `<h4>Conflicts and proofs</h4>${cons.map(conflictHtml).join("")}` : ""}
-      ${qs.length ? `<h4>Open questions</h4><ul class="ln-qs">${qs.map((q) => `<li><b>${q.id}</b><span class="ln-pri p${q.p}">P${q.p}</span> ${esc(q.q)}<small>${esc(q.sources)} · ${esc(q.task === "owner" ? "for you" : q.task)}${(() => { const n = (L.log || []).filter((x) => x.q === q.id); return n.length ? ` · ${n.length} search${n.length > 1 ? "es" : ""} logged (${n.filter((x) => x.result === "found").length} found)` : ""; })()}</small></li>`).join("")}</ul>` : ""}
+      ${qs.length ? `<h4>Open questions</h4><ul class="ln-qs">${qs.map((q) => `<li><b>${q.id}</b><span class="ln-pri p${q.p}">P${q.p}</span> ${esc(q.q)}<small>${esc(q.sources)} · ${esc(q.task === "owner" ? "for you" : q.task)}${(() => { const n = (L.log || []).concat(searches()).filter((x) => x.q === q.id); return n.length ? ` · ${n.length} search${n.length > 1 ? "es" : ""} logged (${n.filter((x) => x.result === "found").length} found)` : ""; })()}</small>${saidHtml(q.id)}</li>`).join("")}</ul>` : ""}
       <details class="ln-addd"><summary>Add a relative of ${esc(firstName(p))}</summary>${addForm(p)}</details>`;
   }
   /* a family: who is in it, what is known about its children and what is not */
@@ -559,9 +584,10 @@
     const qs = L.questions.slice().sort((a, b) => a.p - b.p || a.id.localeCompare(b.id));
     const gps = Object.entries(L.gps).map(([pid, g]) => `<div class="ln-gps"><b>${esc(nm(ui.M.P[pid]))}</b><dl>${[["Reasonably exhaustive search", g.search], ["Citations", g.cite], ["Analysis and correlation", g.analysis], ["Conflicts", g.conflicts], ["Written conclusion", g.written]].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>`).join("");
     return `<p class="sub">What to find next, in order. Each question names the records that answer it and who is on it (Gemini's homework in Kin, or you).</p>
-      <ul class="ln-qs">${qs.map((q) => `<li><b>${q.id}</b><span class="ln-pri p${q.p}">P${q.p}</span> ${esc(q.q)}<small>${esc(q.sources)} · ${esc(q.task === "owner" ? "for you" : q.task)}</small></li>`).join("")}</ul>
+      <ul class="ln-qs">${qs.map((q) => `<li><b>${q.id}</b><span class="ln-pri p${q.p}">P${q.p}</span> ${esc(q.q)}<small>${esc(q.sources)} · ${esc(q.task === "owner" ? "for you" : q.task)}</small>${saidHtml(q.id)}</li>`).join("")}</ul>
       <h4>Research log</h4><p class="sub">Every search, found or not, so none is repeated and the search can be shown to be reasonably exhaustive.</p>
-      <ul class="ln-log">${(L.log || []).slice().reverse().map((x) => `<li class="r-${esc(x.result.replace(/\s+/g, "-"))}"><b>${esc(x.id)}</b> <span>${esc(x.date)} · ${esc(x.by)} · ${esc(x.q)}</span> ${esc(x.terms)} <em>in ${esc(x.where)}</em>: <strong>${esc(x.result)}</strong>${x.note ? `<small>${esc(x.note)}</small>` : ""}</li>`).join("")}</ul>
+      <form class="ln-search"><label>Question<select name="q">${qs.map((q) => `<option value="${esc(q.id)}">${esc(q.id)}: ${esc(q.q.slice(0, 70))}</option>`).join("")}</select></label><label>Where you looked<input name="where" maxlength="160" required placeholder="FamilySearch 1940 census, the county clerk, a cemetery"></label><label>What you searched for<input name="terms" maxlength="160" required placeholder="names, years, places"></label><label>What you found<select name="result"><option>not found</option><option>found</option><option>candidate</option></select></label><label class="wide">Note<input name="note" maxlength="400"></label><button class="btn small" type="submit">Log the search</button></form>
+      <ul class="ln-log">${searches().slice().reverse().map((x) => `<li class="r-${esc(String(x.result).replace(/\s+/g, "-"))} ln-mine"><b>this device</b> <span>${esc(x.date)} · you · ${esc(x.q)}</span> ${esc(x.terms)} <em>in ${esc(x.where)}</em>: <strong>${esc(x.result)}</strong>${x.note ? `<small>${esc(x.note)}</small>` : ""}</li>`).join("")}${(L.log || []).slice().reverse().map((x) => `<li class="r-${esc(x.result.replace(/\s+/g, "-"))}"><b>${esc(x.id)}</b> <span>${esc(x.date)} · ${esc(x.by)} · ${esc(x.q)}</span> ${esc(x.terms)} <em>in ${esc(x.where)}</em>: <strong>${esc(x.result)}</strong>${x.note ? `<small>${esc(x.note)}</small>` : ""}</li>`).join("")}</ul>
       <h4>Hypotheses, not facts</h4><ul class="ln-hyp">${L.hypotheses.map((x) => `<li><b>${x.id}</b> ${esc(x.text)} <small>test: ${esc(x.test)}</small></li>`).join("")}</ul>
       <h4>Every conflict</h4>${L.conflicts.map(conflictHtml).join("")}
       <h4>The proof standard, person by person</h4>${gps}
@@ -839,10 +865,27 @@
   /* the questions only the family can answer, grouped by whom to ask (data: L.askTable); ticks stay on this device */
   function askPanel(el) {
     const T = L.askTable || []; if (!T.length) { el.hidden = true; return; }
-    let done = {}; try { done = JSON.parse(localStorage.getItem("kin.asked") || "{}") || {}; } catch (_) {}
-    const key = (g, i) => `${g.who}|${i}`;
-    el.querySelector(".ln-ask").innerHTML = T.map((g) => `<section class="ln-askg"><h4>${esc(g.who)}</h4><p class="sub">${esc(g.why || "")}</p><ul>${g.ask.map((x, i) => `<li><label><input type="checkbox" data-k="${esc(key(g, i))}"${done[key(g, i)] ? " checked" : ""}><span>${esc(x.q)}</span></label></li>`).join("")}</ul></section>`).join("");
-    el.addEventListener("change", (e) => { const c = e.target.closest("input[data-k]"); if (!c) return; if (c.checked) done[c.dataset.k] = 1; else delete done[c.dataset.k]; try { localStorage.setItem("kin.asked", JSON.stringify(done)); } catch (_) {} });
+    let done = readAsked();
+    const key = (g, i) => `${g.who}|${i}`, today = localDay();
+    const answers = (g, x) => testimony().filter((t) => t.group === g.who && t.ask === x.q);
+    const paint = () => {
+      el.querySelector(".ln-ask").innerHTML = T.map((g) => `<section class="ln-askg"><h4>${esc(g.who)}</h4><p class="sub">${esc(g.why || "")}</p><ul>${g.ask.map((x, i) => { const said = answers(g, x);
+        return `<li data-g="${esc(g.who)}" data-i="${i}"><label><input type="checkbox" data-k="${esc(key(g, i))}"${done[key(g, i)] || said.length ? " checked" : ""}><span>${esc(x.q)}</span></label>${said.map(saidOne).join("")}<button type="button" class="btn quiet small" data-answer>${said.length ? "Add more of what they said" : "Record the answer"}</button></li>`; }).join("")}</ul></section>`).join("");
+    };
+    paint();
+    el.addEventListener("change", (e) => { const c = e.target.closest("input[data-k]"); if (!c) return; if (c.checked) done[c.dataset.k] = 1; else delete done[c.dataset.k]; S.set("asked", done); });
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-answer]"); if (!b) return;
+      const li = b.closest("li[data-g]"), g = T.find((x) => x.who === li.dataset.g), i = +li.dataset.i, x = g && g.ask[i]; if (!x || li.querySelector("form")) return;
+      const f = h("form", { class: "ln-answer" });
+      f.innerHTML = `<label>Who answered<input name="who" maxlength="80" required value="${esc(g.who)}"></label><label>How<select name="how"><option>in person</option><option>phone call</option><option>text message</option><option>letter</option><option>email</option></select></label><label>When<input name="date" type="date" required value="${today}"></label><label class="wide">What they said, in their words<textarea name="words" rows="3" maxlength="2000" required></textarea></label><button class="btn small" type="submit">Keep their answer</button>`;
+      f.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        const rec = keepTestimony({ who: f.who.value.trim(), how: f.how.value, date: f.date.value, words: f.words.value.trim(), ask: x.q, ref: x.ref, group: g.who });
+        done[key(g, i)] = 1; S.set("asked", done); paint(); document.dispatchEvent(new CustomEvent("kin:said")); toast(`Kept as what ${rec.who} reported.`);
+      });
+      b.replaceWith(f); f.words.focus();
+    });
   }
   /* ------------------------------------------------------------------ mount */
   function start() {
@@ -862,7 +905,7 @@
       <div class="ln-foot"><button type="button" class="btn quiet small" id="ln-ged">Export GEDCOM 7</button><button type="button" class="btn quiet small" id="ln-share">Send my additions</button><button type="button" class="btn quiet small" id="ln-load">Add someone's additions</button><span>${L.people.length} people · ${L.events.length} events · ${L.sources.length} sources · ${L.conflicts.length} conflicts weighed</span></div>`);
     const src = panel("ln-sources", "Sources of the family history", "Every record behind the tree, with its full citation, where it is kept, a transcription and the image.", `<div id="ln-srcs"></div>`);
     const plan = panel("ln-plan", "Family research plan", "", `<div id="ln-planx"></div>`);
-    const askp = panel("ln-askp", "Ask at the table", "What only the family can answer, by who to ask. Tick them off as you go (the ticks stay on this phone); tell Joseph what they say and it goes into the tree.", `<div class="ln-ask"></div>`);
+    const askp = panel("ln-askp", "Ask at the table", "What only the family can answer, by who to ask. Record what they say in their own words: it stays on this phone, shows beside the question it answers, and goes to Joseph in Send my additions. It is what they remember, weighed against the records, never a fact by itself.", `<div class="ln-ask"></div>`);
     const storp = panel("ln-stories", "Family stories", "Each line of the family told in chapters: the people in it and what they are to you, the records and pictures behind every chapter, and the history around it, with links out to read more.", `<div class="st-box"></div>`);
     grid.insertBefore(plan, grid.firstChild); grid.insertBefore(src, plan); grid.insertBefore(askp, src); grid.insertBefore(storp, askp); grid.insertBefore(tree, storp);
     /* how are we related? sits right under the tree, in the same section, so nobody has to find a tab for it */
@@ -933,6 +976,12 @@
     /* a link to a story from anywhere (the tree in three dimensions, a person's page): ?story=termenas[&ch=3] */
     const showPanel = (id) => { const tb = document.querySelector(`.pk-tabs [aria-controls="${id}"]`); if (tb) tb.click(); };
     try { const u = new URLSearchParams(location.search), sid = u.get("story"); if (sid && ui.openStory) setTimeout(() => { showPanel("ln-stories"); ui.openStory(sid, u.get("ch") != null ? +u.get("ch") : null); }, 60); } catch (_) {} src.querySelector("#ln-srcs").innerHTML = sourcesHtml(); plan.querySelector("#ln-planx").innerHTML = planHtml();
+    document.addEventListener("kin:said", () => { plan.querySelector("#ln-planx").innerHTML = planHtml(); if (ui.sel) dossier(dos, ui.sel); });
+    plan.addEventListener("submit", (e) => {   // a search you made, kept so it is not repeated (Workflow D)
+      const f = e.target.closest(".ln-search"); if (!f) return; e.preventDefault();
+      keepSearch({ q: f.q.value, where: f.where.value.trim(), terms: f.terms.value.trim(), result: f.result.value, note: f.note.value.trim(), date: localDay() });
+      plan.querySelector("#ln-planx").innerHTML = planHtml(); toast("Search logged, so it is not repeated.");
+    });
     requestAnimationFrame(() => first(root));
     wire(root, onTree);
     const mmCv = tree.querySelector("canvas.ln-minimap");
@@ -1014,13 +1063,19 @@
     };
     document.querySelector("#app").addEventListener("submit", appSubmit); sheet.addEventListener("submit", (e) => { appSubmit(e); if (e.defaultPrevented && ui.sheetPid) openSheet(ui.sheetPid); });
     /* your additions travel as a file: send it to family, and add theirs to yours (names, people and links merge; nothing is lost) */
-    tree.querySelector("#ln-share").addEventListener("click", () => { const x = local(); PK.download(`family-tree-additions-${new Date().toISOString().slice(0, 10)}.json`, { kind: "kin-lineage-additions", version: 1, made: new Date().toISOString(), ...x }); });
+    tree.querySelector("#ln-share").addEventListener("click", () => { const x = local(); PK.download(`family-tree-additions-${new Date().toISOString().slice(0, 10)}.json`, { kind: "kin-lineage-additions", version: 1, made: new Date().toISOString(), ...x, testimony: testimony(), searches: searches() }); });
     tree.querySelector("#ln-load").addEventListener("click", async () => {
       try { const f = await PK.pickFile(); if (!f) return; const x = JSON.parse(await f.text()); if (x.kind !== "kin-lineage-additions") throw new Error("not a family-tree additions file");
         const loc = local(), ids = (a) => new Set(a.map((y) => y.id)); let n = 0;
         for (const [k, v] of Object.entries(x.names || {})) if (!loc.names[k]) { loc.names[k] = v; n++; }
         for (const key of ["people", "families"]) { const have = ids(loc[key]); for (const y of x[key] || []) if (!have.has(y.id)) { loc[key].push(y); n++; } }
         const lk = new Set(loc.links.map((y) => JSON.stringify(y))); for (const y of x.links || []) if (!lk.has(JSON.stringify(y))) { loc.links.push(y); n++; }
+        // what a relative's device recorded (answers, searches) joins this one's by id, linked like a local record; nothing is replaced
+        for (const [k, kind, ref] of [["testimony", "answers", "ref"], ["searches", "searched-for", "q"]]) {
+          const have = new Set(S.list(k).map((y) => y.id)), add = (x[k] || []).filter((y) => y && y.id && !have.has(y.id));
+          if (!add.length) continue; S.set(k, [...S.list(k), ...add]); n += add.length;
+          for (const y of add) { const to = kinRef(y[ref]); if (to && window.PLinks) PLinks.linkRefs(PRec.ref("kin", k === "testimony" ? "testimony" : "search", y.id), to, { kind, basis: "source", source: k === "testimony" ? `${y.who}, ${y.how}, ${y.date}` : y.where, label: y.ask || y.terms }); }
+        }
         saveLocal(loc); drawTree(root); legend(tree); dossier(dos, ui.sel); toast(n ? `${n} additions merged into your tree.` : "Nothing new in that file.");
       } catch (err) { toast("That file could not be added: " + err.message); } });
     tree.querySelector("#ln-ged").addEventListener("click", () => { const a = h("a", { href: URL.createObjectURL(new Blob([gedcom()], { type: "text/plain" })), download: "family-tree.ged" }); document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); });

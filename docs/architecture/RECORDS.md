@@ -108,6 +108,28 @@ a derived total belongs in a view, not in another pillar's records.
 
 Browser proof: `WORKFLOW-B` in `proofs/run.py`.
 
+**A family investigation (Workflow D, deck d178).** Kin owns the family history; its shipped research (people, events, sources,
+questions, hypotheses, weighed conflicts, the research log) is a read-only dataset (`pillars/kin/lineage/data.js`) that Claude keeps
+under the genealogical proof standard. What this device adds is kept beside it, never inside it:
+1. **Testimony.** "Ask at the table" keeps a relative's answer in their own words with who answered, how (in person, a call, a text,
+   a letter) and when (`kin/testimony/<id>`), linked to the question or hypothesis it bears on (`kind: "answers"`, `basis: "source"`,
+   the source naming the person, the means and the date). It shows beside that question on the person's page and in the research
+   plan as what they reported, to weigh against the records: never a fact, and it changes no conclusion by itself.
+2. **Searches.** The research plan logs a search (question, where, terms, found or not, a note) as `kin/search/<id>`, linked to its
+   question (`kind: "searched-for"`), so a search is not repeated and the search can be shown to be reasonably exhaustive. It lists
+   with the shipped log and counts on the person's page.
+3. **Unresolved claims and documentary evidence** stay where they were: the weighed conflicts and the sources in `data.js`, now
+   named records (`kin/conflict/C11`, `kin/source/S-anc-tree`, `kin/question/Q22`, `kin/hypothesis/H8`) any pillar can link to.
+4. **Historical context** comes from Athenaeum's one world-history dataset (`kit/history.js`), filtered to the family's own places
+   and years; Kin keeps no history of its own.
+5. Testimony and searches travel in "Send my additions" and merge by id ("Add someone's additions"); nothing is replaced. The ask
+   ticks moved from `kin.asked` (outside the backup) into `prometheus.kin.asked`. Kin is private: none of it enters shared search or
+   an AI context packet.
+
+Claude correlates new testimony into the tree in a release, with its source, as it does for any record.
+
+Browser proof: `KIN-WORK-D` in `proofs/run.py`.
+
 **How a pillar hands over.** `PK.handTo(pillar, command, { fields, link, back }, page)` leaves the request for one page load;
 `PK.takeHand(pillar, command)` collects it there. Nothing is saved until the person saves it in the receiving pillar, which then
 links its new record with `PLinks.linkRefs(fromRef, toRef, { kind, basis, label })`. `PLinks.about(ref)` lists every live link
@@ -117,5 +139,6 @@ touching a record with the other end resolved; it is how a pillar shows what is 
 
 - Most collections keep no revisions; a change overwrites the row. Revision history is per collection and comes when a pillar needs it.
 - Argus photos live in IndexedDB; outside Argus a photo resolves only through the backup's saved copy.
-- The read-only datasets (Kin's lineage, Athenaeum's curated library and world history) are not collections yet; they get names
-  of the same form when a workflow needs to point into them.
+- Read-only datasets are collections with `storage: "static"` and a dotted `seed` (Athenaeum's curated library and world history
+  since d177, Kin's questions, hypotheses, sources and conflicts since d178); they resolve only on a page that loads the dataset.
+  Kin's people are not named records yet (the household `person` collection holds that name; lineage people need their own).

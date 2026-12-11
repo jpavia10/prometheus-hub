@@ -385,3 +385,12 @@ body.ln-sheet-on { overflow: hidden; }
 .ln-addd > .ln-add { padding: 0 14px 14px; margin: 0; }
 .ln-addd .ln-add > .ln-kick, .ln-addd .ln-add > h4:first-child { display: none; }
 @media (prefers-reduced-motion: reduce) { .kw-face img { transition: none; } }
+
+/* Workflow D (2026-12-10): a relative's answer, in their words, and the forms that keep answers and searches. */
+.ln-said { margin: 6px 0 4px 28px; padding: 8px 12px; border-left: 3px solid var(--maybe, #d8b86a); border-radius: 8px; background: rgba(255,255,255,.03); }
+.ln-said p { margin: 0 0 4px; }
+.ln-said cite { display: block; font-size: 12.5px; font-style: normal; color: var(--muted); }
+.ln-answer, .ln-search { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 8px 0 12px; }
+.ln-answer label, .ln-search label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.ln-answer .wide, .ln-search .wide { grid-column: 1 / -1; }
+.ln-log li.ln-mine b { color: var(--ok); }

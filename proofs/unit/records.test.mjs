@@ -110,3 +110,24 @@ test("a link says what it claims: basis checked, AI proposals stay proposed unti
   const stored = JSON.parse(localStorage.getItem("prometheus.bus.links"));
   for (const row of stored) { assert.equal(row.title, undefined); assert.equal(row.status, undefined); }  // nothing of the record is copied
 });
+
+test("Workflow D: family testimony and searches are private Kin records, linked to the research questions they bear on (data.js read as shipped)", async () => {
+  const vm = await import("node:vm");
+  const box = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(ROOT, "pillars/kin/lineage/data.js"), "utf8"), box);
+  globalThis.KIN_LINEAGE = JSON.parse(JSON.stringify(box.window.KIN_LINEAGE));
+  try {
+    const q = globalThis.KIN_LINEAGE.questions[0], hyp = globalThis.KIN_LINEAGE.hypotheses[0];
+    const rq = R.resolve(R.ref("kin", "question", q.id));
+    assert.ok(rq.found, "a shipped research question resolves"); assert.equal(rq.title, q.q); assert.equal(rq.visibility, "private");
+    assert.ok(R.resolve(R.ref("kin", "hypothesis", hyp.id)).found);
+    set("prometheus.kin.testimony", [{ id: "t1", who: "Aunt", how: "phone call", date: "2026-12-10", words: "She was born in Detroit.", ask: q.q, ref: q.id }]);
+    const rt = R.resolve(R.ref("kin", "testimony", "t1"));
+    assert.ok(rt.found); assert.equal(rt.title, "She was born in Detroit."); assert.equal(rt.visibility, "private", "what relatives say stays out of shared search and AI context");
+    L.linkRefs(R.ref("kin", "testimony", "t1"), R.ref("kin", "question", q.id), { kind: "answers", basis: "source", source: "Aunt, phone call, 2026-12-10" });
+    const a = L.about(R.ref("kin", "question", q.id), "answers");
+    assert.equal(a.length, 1); assert.equal(a[0].basis, "source"); assert.equal(a[0].peer.title, "She was born in Detroit.");
+    const lineage = fs.readFileSync(path.join(ROOT, "pillars/kin/lineage/lineage.js"), "utf8");
+    assert.match(lineage, /to weigh against the records/, "testimony is shown as reported, never as a finding");
+    assert.doesNotMatch(lineage, /localStorage\.setItem\("kin\.asked"/, "the ask ticks live inside the backed-up store");
+  } finally { delete globalThis.KIN_LINEAGE; localStorage.removeItem("prometheus.kin.testimony"); localStorage.removeItem("prometheus.bus.links"); }
+});
