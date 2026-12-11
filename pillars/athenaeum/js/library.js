@@ -58,6 +58,17 @@ const MON = (k) => { const d = new Date(k + "-15T12:00:00"); return d.toLocaleDa
 export function paintLibrary(page, ctx) {
   const { h, fill, fmt, go, PILLARS, st } = ctx, f = st.lib || (st.lib = { q: "", theme: "", status: "", kind: "", month: "" });
   const items = libraryItems(window.ATHENAEUM_CURATED, ctx.live), pmap = new Map(PILLARS.map((p) => [p.id, p]));
+  /* Questions as ways in (knowledge-api.mjs): ChatGPT's proposed routes from a question to the ideas it reaches, kept or set aside by
+     the owner. Read from the knowledge layer; without it the library is exactly as before. */
+  const K = ctx.knowledge ? ctx.knowledge() : null;
+  const kref = (i) => "athenaeum/" + (i.vaultId ? "idea" : "curated") + "/" + encodeURIComponent(i.vaultId || i.id);
+  const goItem = (id) => { const sid = decodeURIComponent(id.split("/").pop()); go("library/" + encodeURIComponent(sid), true); };
+  const openQuestion = (qid) => { f.openQ = qid; paintLibrary(page, ctx); const el = page.querySelector("#lib-q-" + CSS.escape(qid.split("/").pop())); if (el) el.scrollIntoView({ block: "start", behavior: ctx.calm ? "auto" : "smooth" }); };
+  const qLine = (i) => {
+    if (!K) return null;
+    const qs = K.connections(kref(i)).filter((c) => c.relation.from.startsWith("athenaeum/inquiry/"));
+    return qs.length ? h("p.lib-qs", null, h("b", null, "Questions it answers: "), ...qs.flatMap((c, k) => [k ? " · " : "", h("button.lib-rlink", { type: "button", onclick: () => openQuestion(c.other) }, K.get(c.other).title + (c.relation.status === "confirmed" ? " (kept)" : ""))])) : null;
+  };
   const pillLink = (id) => { const p = pmap.get(id) || (id === "hub" ? { name: "Prometheus Hub", route: "" } : null); if (!p) return null; const href = /^https?:/.test(p.route) ? p.route : "../../" + p.route; return h("a.lib-pill", { href }, p.short || p.name); };
   const dots = (n) => h("span.lib-dev", { title: `How developed: ${n} of 5`, "aria-label": `How developed: ${n} of 5` }, ...[1, 2, 3, 4, 5].map((k) => h("i" + (k <= n ? ".on" : ""))));
   const realWorld = (i) => !i.realWorld ? null : h("details.lib-rw", null,
@@ -74,6 +85,7 @@ export function paintLibrary(page, ctx) {
     opt.feat && i.featured && i.featured !== i.why ? h("p.lib-blurb", null, i.featured) : null,
     i.next ? h("p.lib-next", null, h("b", null, "Next: "), i.next) : null,
     realWorld(i),
+    qLine(i),
     h("p.lib-src", null, `${i.source} · ${i.date ? fmt(i.date) : "undated"}`, ...(i.pillars || []).map(pillLink), h("button.lib-perma", { type: "button", "aria-label": `Copy a link to ${i.title}`, title: "Copy a link to this idea", onclick: () => ctx.permalink && ctx.permalink(i.id) }, "Link")),
     (() => { const r = related(items, i); return r.length ? h("p.lib-rel", null, h("b", null, "Related: "), ...r.map((o) => h("button.lib-rlink", { type: "button", onclick: () => ctx.go("library/" + encodeURIComponent(o.id), true) }, o.title))) : null; })());
   const list = h("div.lib-list"), count = h("p.lib-count", { "aria-live": "polite" });
@@ -88,6 +100,19 @@ export function paintLibrary(page, ctx) {
   const q = h("input.lib-q", { type: "search", value: f.q, placeholder: "Search every idea", "aria-label": "Search the library", oninput: (e) => { f.q = e.target.value; paintList(); } });
   const months = byMonth(items), maxM = Math.max(1, ...months.map((m) => m[1]));
   const timeline = h("div.lib-time", { role: "group", "aria-label": "When ideas came up, by month" }, ...months.map(([k, n]) => h("button.lib-bar" + (f.month === k ? ".on" : ""), { type: "button", title: `${MON(k)}: ${n}`, "aria-label": `${MON(k)}: ${n} ideas`, onclick: () => { f.month = f.month === k ? "" : k; paintLibrary(page, ctx); } }, h("i", { style: `height:${Math.max(6, Math.round((n / maxM) * 100))}%` }), h("span", null, MON(k)))));
+  const qs = K ? K.questions().sort((a, b) => b.routes.length - a.routes.length || a.title.localeCompare(b.title)) : [];
+  const qSec = !qs.length ? null : h("section.lib-questions", { "aria-label": "Questions" }, h("h2", null, "Questions"),
+    h("p.lib-lede", null, `${qs.length} questions that run through the ideas, each a way in. They are proposals by ChatGPT: keep a route that fits, set aside one that does not. Nothing here changes an idea, and a route set aside stays on record.`),
+    ...qs.map((q) => h("details.lib-q", { id: "lib-q-" + q.id.split("/").pop(), ...(f.openQ === q.id ? { open: "" } : {}) },
+      h("summary", null, h("span", null, q.title), h("b", null, q.routes.filter((r) => r.status !== "rejected").length)),
+      h("ul.lib-q-routes", null, ...q.routes.map((r) => h("li.lib-q-route", { "data-status": r.status, "data-relation": r.relation },
+        h("button.lib-rlink", { type: "button", onclick: () => goItem(r.id) }, r.title),
+        r.reason ? h("span.lib-q-why", null, r.reason) : null,
+        h("span.lib-q-meta", null, r.status === "confirmed" ? "Kept by you" : r.status === "rejected" ? "Set aside by you" : `Proposed by ${(r.provenance && r.provenance.actor) || "an AI"}`),
+        h("span.lib-q-acts", null,
+          r.status === "proposed" ? h("button.ath-chip", { type: "button", "data-act": "keep", onclick: () => { f.openQ = q.id; ctx.reviewRoute(r.relation, "confirmed"); } }, "Keep") : null,
+          r.status === "proposed" ? h("button.ath-chip", { type: "button", "data-act": "aside", onclick: () => { f.openQ = q.id; ctx.reviewRoute(r.relation, "rejected"); } }, "Set aside") : null,
+          r.status !== "proposed" ? h("button.ath-chip", { type: "button", "data-act": "undo", onclick: () => { f.openQ = q.id; ctx.reviewRoute(r.relation, "proposed", "reconsidered"); } }, "Undo") : null)))))));
   const feat = items.filter((i) => i.featured);
   const groups = eras(ctx.chron || []);
   const knowledge = h("section.lib-know", { "aria-label": "Knowledge: the chronicle by era" }, h("h2", null, "Knowledge"), h("p.lib-lede", null, `${(ctx.chron || []).length} history entries as cause, event and consequence, by era. Each opens on the chronicle arm.`),
@@ -113,7 +138,7 @@ export function paintLibrary(page, ctx) {
     feat.length ? h("section.lib-feat", { "aria-label": "Best ideas" }, h("h2", null, `Best of: the top ${feat.length}`), h("p.lib-lede", null, "Editor's picks, each with a line on why it earns its place."), h("div.lib-feat-row", null, ...feat.map((i, k) => { const c = card(i, { feat: true }); c.prepend(h("span.lib-rank", null, String(k + 1).padStart(2, "0"))); return c; }))) : null,
     h("section.lib-filters", { "aria-label": "Filters" }, chips("Theme", THEMES.map((t) => [t, t]), "theme"), chips("Status", STATUS.map((s) => [s, s]), "status"), chips("Source", KINDS, "kind"), rwChips()),
     h("div.lib-tools", null, h("button.btn.lib-sparkbtn", { type: "button", onclick: sparkMe }, "Spark me"), h("button.btn.quiet", { type: "button", onclick: () => page.querySelector(".lib-otd").scrollIntoView({ behavior: "smooth" }) }, "On this day"), h("button.btn.quiet", { type: "button", onclick: () => { const r = filterItems(items, f); const a = h("a", { href: URL.createObjectURL(new Blob([toMarkdown(r, "Athenaeum Library" + (r.length < items.length ? " (filtered)" : ""))], { type: "text/markdown" })), download: `athenaeum-library_${tday}.md` }); document.body.append(a); a.click(); a.remove(); ctx.toast && ctx.toast(`Exported ${r.length} ideas as Markdown.`); } }, "Export Markdown")), sparkBox,
-    otdSec, mapSec, h("section.lib-when", null, h("h2", null, "When they came up"), timeline), count, list, quoteSec, knowledge);
+    qSec, otdSec, mapSec, h("section.lib-when", null, h("h2", null, "When they came up"), timeline), count, list, quoteSec, knowledge);
   paintList();
   if (st.libScroll) { st.libScroll = false; setTimeout(() => page.scrollTo({ top: Math.max(0, page.querySelector(".lib-count").offsetTop - 70), behavior: ctx.calm ? "auto" : "smooth" }), 60); }
   if (st.libFocus) { const id = st.libFocus; st.libFocus = null; const el = page.querySelector("#lib-" + CSS.escape(id)) || page.querySelector("#lib-" + CSS.escape("v-" + id)); if (el) { el.classList.add("lib-hit"); setTimeout(() => el.scrollIntoView({ block: "center", behavior: ctx.calm ? "auto" : "smooth" }), 60); } }

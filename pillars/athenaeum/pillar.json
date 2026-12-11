@@ -11,7 +11,8 @@
     "prometheus.athenaeum.shelf",
     "prometheus.athenaeum.ideasSeedV1",
     "prometheus.athenaeum.ideasSeedV3",
-    "prometheus.athenaeum.histSeedV1"
+    "prometheus.athenaeum.histSeedV1",
+    "prometheus.athenaeum.reviews"
   ],
   "publishes": [
     "idea.captured",
@@ -54,7 +55,8 @@
       "kind": "idea",
       "title": "title",
       "status": "archived-flag",
-      "seed": "ATHENAEUM_IDEAS"
+      "seed": "ATHENAEUM_IDEAS",
+      "visibility": "private"
     },
     {
       "collection": "shelf",
@@ -62,6 +64,30 @@
       "kind": "shelf entry",
       "title": "title",
       "status": "status"
+    },
+    {
+      "collection": "curated",
+      "key": "static:pillars/athenaeum/data/ideas-curated.js",
+      "kind": "curated idea",
+      "title": "title",
+      "storage": "static",
+      "seed": "ATHENAEUM_CURATED"
+    },
+    {
+      "collection": "history",
+      "key": "static:pillars/athenaeum/data/world-history.js",
+      "kind": "history entry",
+      "title": "title",
+      "storage": "static",
+      "seed": "PK_HISTORY.entries"
+    },
+    {
+      "collection": "review",
+      "key": "prometheus.athenaeum.reviews",
+      "kind": "route decision",
+      "title": "relation",
+      "status": "status",
+      "visibility": "private"
     }
   ],
   "events": [

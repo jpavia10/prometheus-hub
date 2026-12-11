@@ -318,3 +318,15 @@ body[data-mode="library"] #ath-layer { display: none; }
 .lib-rw-list span { color: var(--dim); font-size: 12.5px; }
 .lib-rw-lever { color: #dfe6f5; }
 @media (max-width: 480px) { .lib-rw-list a { display: inline-block; min-height: 36px; padding: 6px 0; } }
+
+/* Questions as ways in (knowledge layer, 10 Dec 2026): plain, readable lists inside the existing library, not a new design. */
+.lib-questions .lib-q { border-top: 1px solid var(--line, rgba(255,255,255,.12)); padding: 8px 0; }
+.lib-questions .lib-q summary { display: flex; justify-content: space-between; gap: 12px; cursor: pointer; font-weight: 600; }
+.lib-questions .lib-q summary b { opacity: .7; font-weight: 500; }
+.lib-q-routes { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.lib-q-route { display: grid; gap: 3px; }
+.lib-q-route[data-status="rejected"] { opacity: .55; }
+.lib-q-why { font-size: 14px; opacity: .85; }
+.lib-q-meta { font-size: 12px; letter-spacing: .04em; opacity: .7; }
+.lib-q-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.lib-qs { font-size: 14px; }

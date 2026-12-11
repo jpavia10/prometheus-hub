@@ -6,6 +6,7 @@ import { createSky } from "./sky.js";
 import { relate, skeleton, clusters, layout, span, tOf, dateAt, provenance, refinementBy, mentions, arm, stats } from "./model.js";
 import { PILLARS } from "../../../deck/pillars.js";
 import { paintLibrary } from "./library.js";
+import { openKnowledge } from "./knowledge-api.mjs";
 import { tick, blip, soundOn, setSound } from "../../../deck/core/fx.js";
 
 const { $, h, day, toast, store, download, pickFile } = window.PK, VAULT = window.VAULT, MERGE = window.ATH_MERGE;
@@ -329,7 +330,28 @@ function setMode(m, quiet) {
   if (changed || !quiet) { if (m === "sky") { sky.flyHome("sky"); } if (m === "chronicle") { stop(); setT(1); rideTo(Math.max(0, railAt)); } }
   if (m === "index") paintIndex(); if (m === "shelf") paintShelf(); if (m === "library") paintLib();
 }
-function paintLib() { paintLibrary(pageLib, { h, fill, fmt, toast, calm: CALM, permalink: (id) => { const u = location.origin + location.pathname + "#library/" + encodeURIComponent(id); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Link copied."), () => toast(u, 6000)); }, go: (x, r) => go(x, r === undefined ? !!st.sel : r), PILLARS, st, live, chron, shelf, today: TODAY, addQuote: (t, who) => { const rec = S.add("shelf", { title: t, author: who, kind: "quote", status: "done", chain: "" }); emit("shelf.added", rec.id, rec.title); shelf = S.list("shelf"); toast("Quote kept."); paintLib(); } }); }
+/* The knowledge layer (js/knowledge-api.mjs, docs/architecture/ATHENAEUM-KNOWLEDGE.md): the vault, the curated library, world history,
+   the research packs, the question catalog and the owner's route decisions, opened on demand and rebuilt when any of them changes.
+   A model that cannot be built leaves the library exactly as it was (it is never half-shown). */
+let KN = null, KNkey = "", KNbad = false;
+function knowledge() {
+  const reviews = S.list("reviews"), key = all.length + ":" + all.reduce((n, i) => n + ((i.chain || []).length), 0) + ":" + reviews.length;
+  if (KNbad && KNkey === key) return null;
+  if (!KN || KNkey !== key) {
+    KNkey = key;
+    try { KN = openKnowledge({ vault: all, curated: window.ATHENAEUM_CURATED || [], history: (window.PK_HISTORY && window.PK_HISTORY.entries) || [], research: window.ATHENAEUM_REALWORLD || {}, reviews }); KNbad = false; }
+    catch (e) { KN = null; KNbad = true; console.warn("[athenaeum] knowledge layer unavailable:", e && e.message); }
+  }
+  return KN;
+}
+/* A decision on a question route: appended to Athenaeum's own reviews, never edited (an undo is a new decision). */
+function reviewRoute(relation, status, reason) {
+  const K = knowledge(); if (!K) return;
+  try { const row = K.review(relation, status, reason); S.add("reviews", row); toast(status === "confirmed" ? "Kept." : status === "rejected" ? "Set aside. It stays on record." : "Back to proposed."); }
+  catch (e) { toast(e.message); }
+  paintLib();
+}
+function paintLib() { paintLibrary(pageLib, { knowledge, reviewRoute, h, fill, fmt, toast, calm: CALM, permalink: (id) => { const u = location.origin + location.pathname + "#library/" + encodeURIComponent(id); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Link copied."), () => toast(u, 6000)); }, go: (x, r) => go(x, r === undefined ? !!st.sel : r), PILLARS, st, live, chron, shelf, today: TODAY, addQuote: (t, who) => { const rec = S.add("shelf", { title: t, author: who, kind: "quote", status: "done", chain: "" }); emit("shelf.added", rec.id, rec.title); shelf = S.list("shelf"); toast("Quote kept."); paintLib(); } }); }
 function closeRecord() { if (st.pushed) { st.pushed = false; history.back(); return; } go(st.mode === "sky" ? "" : st.mode, true); }
 function go(hash, replace) { const url = location.pathname + location.search + (hash ? "#" + hash : ""); if (replace) history.replaceState(history.state, "", url); else { history.pushState({ ath: 1 }, "", url); st.pushed = true; } route(); }
 function route(force) {

@@ -165,7 +165,7 @@ export function validateRegistry({ rootDir = DEFAULT_ROOT } = {}) {
             if (typeof rec.collection !== "string" || !/^[a-z0-9-]+$/.test(rec.collection)) note(`${r.manifestPath}: record '${rec.key}' needs a collection name (lower case, digits, hyphens)`);
             else if (seenCollections.has(rec.collection)) note(`${r.manifestPath}: collection '${rec.collection}' is declared twice`);
             else seenCollections.add(rec.collection);
-            if (typeof rec.key === "string" && !(man.owns || []).includes(rec.key)) note(`${r.manifestPath}: record key '${rec.key}' is not in owns`);
+            if (typeof rec.key === "string" && rec.storage !== "static" && !(man.owns || []).includes(rec.key)) note(`${r.manifestPath}: record key '${rec.key}' is not in owns`);
           }
           const recordKeys = new Set(man.records.map((rec) => rec && rec.key));
           for (const s of man.search || []) {

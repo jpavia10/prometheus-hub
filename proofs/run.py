@@ -1236,6 +1236,32 @@ with sync_playwright() as p:
           bok, f"quartermaster {wb['qm']['link']} {wb['qm']['button']}; argus {wb['argus_link']}; phase shows {wb['phase_photos']}; installed {wb['installed']['link']}; records note {bool(wb['records_form']['note'])}; "
           f"aegis {wb['aegis_policy']}; item {wb['asset_final']['trail']}; upkeep {wb['asset_final']['deadline']}; hub {wb['hub_go']}; opened {wb['deep']}; errors {wb['errors'] or 'none'}")
 
+    # ATH-KNOW-1 (2026-12-10; Knowledge Foundation v6 reviewed and integrated, docs/architecture/ATHENAEUM-KNOWLEDGE.md): the library's
+    # Questions are ways in (32, ChatGPT's proposals); keeping a route stores an append-only decision with the idea's title at the time,
+    # it survives a reload, an undo is a second decision, and each idea's card names the questions that reach it.
+    ck = b.new_context(viewport={"width": 390, "height": 844}); pk9 = ck.new_page(); errs9 = []
+    pk9.on("pageerror", lambda e: errs9.append(str(e)[:200])); pk9.on("console", lambda m: errs9.append("console: "+m.text[:200]) if m.type in ("error","warning") and "athenaeum" in m.text else None)
+    pk9.goto(URL+"pillars/athenaeum/#library"); pk9.wait_for_timeout(2500)
+    kr = {}
+    kr["section"] = pk9.evaluate("() => { const s = document.querySelector('.lib-questions'); return s ? [s.querySelectorAll('.lib-q').length, s.querySelector('.lib-lede').textContent.slice(0, 80)] : null; }")
+    rel = pk9.evaluate("""() => { const d = [...document.querySelectorAll('.lib-q')].find((x) => /existing infrastructure do/i.test(x.textContent)); d.open = true; const li = [...d.querySelectorAll('.lib-q-route')].find((x) => /corners/i.test(x.textContent)); return li ? li.dataset.relation : null; }""")
+    kr["rel"] = rel
+    pk9.evaluate("(rel) => document.querySelector('.lib-q-route[data-relation=\"' + rel + '\"] [data-act=\"keep\"]').click()", rel); pk9.wait_for_timeout(500)
+    kr["after_keep"] = pk9.evaluate("(rel) => { const li = document.querySelector('.lib-q-route[data-relation=\"' + rel + '\"]'); return li ? [li.dataset.status, li.querySelector('.lib-q-meta').textContent] : null; }", rel)
+    kr["stored"] = pk9.evaluate("() => JSON.parse(localStorage.getItem('prometheus.athenaeum.reviews') || '[]').map((x) => [x.status, x.relation.slice(0, 40), !!x.titleThen, x.expected])")
+    pk9.reload(); pk9.wait_for_timeout(2500)
+    kr["after_reload"] = pk9.evaluate("(rel) => { const li = document.querySelector('.lib-q-route[data-relation=\"' + rel + '\"]'); return li ? li.dataset.status : null; }", rel)
+    pk9.evaluate("(rel) => document.querySelector('.lib-q-route[data-relation=\"' + rel + '\"] [data-act=\"undo\"]').click()", rel); pk9.wait_for_timeout(500)
+    kr["after_undo"] = pk9.evaluate("(rel) => document.querySelector('.lib-q-route[data-relation=\"' + rel + '\"]').dataset.status", rel)
+    kr["reviews"] = pk9.evaluate("() => JSON.parse(localStorage.getItem('prometheus.athenaeum.reviews') || '[]').length")
+    kr["card_line"] = pk9.evaluate("() => { const p = document.querySelector('.lib-qs'); return p ? p.textContent.slice(0, 120) : null; }")
+    kr["errors"] = errs9[:4]
+    ck.close()
+    proof("ATH-KNOW-1", "Athenaeum's questions are ways in: keep or set aside a proposed route, the decision is kept (append-only, with the title it was made against), survives a reload, undo is a new decision, cards name their questions",
+          kr["section"] and kr["section"][0] >= 30 and kr["rel"] and kr["after_keep"] == ["confirmed", "Kept by you"] and kr["stored"] and kr["stored"][0][0] == "confirmed" and kr["stored"][0][2]
+          and kr["after_reload"] == "confirmed" and kr["after_undo"] == "proposed" and kr["reviews"] == 2 and kr["card_line"] and not kr["errors"],
+          f"questions {kr['section'] and kr['section'][0]}; route {kr['rel']}; kept {kr['after_keep']}; stored {kr['stored']}; reload {kr['after_reload']}; undo {kr['after_undo']} ({kr['reviews']} decisions); card {kr['card_line']}; errors {kr['errors'] or 'none'}")
+
     skipped = [e for e in errs if "ViewTransition opt-in disabled" in e]; errs = [e for e in errs if e not in skipped]   # the browser dropping its own page-to-page morph is reported, not failed: no script of ours is involved and the page still lands
     proof("DECK-2", "No script errors during the run", not errs, ("; ".join(errs[:4]) or "none") + (f"; the browser skipped the page-to-page morph {len(skipped)} time(s) (open item: cause not found)" if skipped else ""))
     b.close()

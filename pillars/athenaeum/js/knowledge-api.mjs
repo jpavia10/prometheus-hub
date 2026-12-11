@@ -1,0 +1,98 @@
+/* Athenaeum's knowledge API (Claude, 10 Dec 2026; contract docs/architecture/ATHENAEUM-KNOWLEDGE.md). The one interface a reader,
+   an editor or a new experience builds on. It composes the knowledge model of ChatGPT's Knowledge Foundation v6 (knowledge.mjs: a
+   lossless projection of the idea vault, the curated library, world history and the research packs, with typed relations that
+   carry their provenance), its editorial question catalog (data/inquiries-v1..v3.mjs) and the owner's own review decisions.
+
+   Nothing here stores anything. Review decisions are rows in Athenaeum's own `reviews` collection (prometheus.athenaeum.reviews,
+   athenaeum/review/<id>), appended by the app and never edited: `review()` only returns the row to append. A decision applies while
+   the record it was made about still reads as it did; if the record's title has changed since, the decision stays visible as
+   history and the route returns to "proposed" until reviewed again. A later refinement of an idea is a refinement, not a change of
+   mind: nothing in this API infers one.
+
+   openKnowledge({ vault, curated, history, research, reviews }) -> {
+     stats(), get(ref), search(q, opts), connections(ref, opts), related(ref, opts), versions(ref), questions(), facets(),
+     historyFor({ regions, from, to, includeWorld, limit }), reviews(), review(relationId, status, reason) } */
+import { createKnowledge, ref } from "./knowledge.mjs";
+import { expandInquiries, inquiryDirectory } from "./knowledge-inquiries.mjs";
+import v1 from "../data/inquiries-v1.mjs";
+import v3 from "../data/inquiries-v3.mjs";
+import { historyContext } from "../../../kit/knowledge-context.mjs";
+
+export const knowledgeApi = "athenaeum.knowledge-api/1";
+const STATUSES = ["confirmed", "rejected", "proposed"];
+const ok = (b, m) => { if (!b) throw new TypeError(m); };
+
+/** The editorial question routes that still point at real records: v1's hand-built routes, then the v2 and v3 catalogs. A route
+    whose anchor no longer appears in its record's title is dropped and reported, never guessed. */
+export function catalogOverlay({ vault = [], curated = [], editions = ["v1", "v2", "v3"] } = {}) {
+  const known = new Set([...vault.map((r) => ref("vault", r.id)), ...curated.map((r) => ref("curated", r.id)), ...v1.entities.map((r) => ref(r.namespace, r.id))]);
+  const base = { ...v1, relations: v1.relations.filter((e) => known.has(e.from) && known.has(e.to)) };
+  const dropped = v1.relations.length - base.relations.length;
+  const issues = dropped ? [{ edition: "v1", dropped }] : [];
+  let overlay = base;
+  if (editions.includes("v2")) { const two = expandInquiries({ vault, curated, base: overlay }); overlay = two.overlay; issues.push(...two.issues); }
+  if (editions.includes("v3")) { const three = expandInquiries({ vault, curated, base: overlay, catalog: v3, edition: "v3" }); overlay = three.overlay; issues.push(...three.issues); }
+  return { overlay, issues };
+}
+
+/** Owner review rows -> the model's decisions, in the order they were made. */
+function decide(relations, reviews, titles) {
+  const ledger = [], decisions = [], current = new Map();
+  const rows = (Array.isArray(reviews) ? reviews : []).filter((r) => r && typeof r === "object").slice().sort((a, b) => String(a.at || "").localeCompare(String(b.at || "")));
+  for (const r of rows) {
+    const rel = relations.get(r.relation);
+    if (!rel || !STATUSES.includes(r.status) || !r.id) { ledger.push({ ...r, applied: false, why: rel ? "not a valid decision" : "that route is no longer in the catalog" }); continue; }
+    const now = titles.get(rel.to);
+    if (r.titleThen != null && now != null && r.titleThen !== now) { ledger.push({ ...r, applied: false, why: "the record has changed since this decision" }); continue; }
+    const prior = current.get(rel.id) ?? rel.status;
+    if (prior === r.status) { ledger.push({ ...r, applied: false, why: "no change" }); continue; }
+    decisions.push({ id: "review:" + r.id, relationId: rel.id, status: r.status, expectedStatus: prior,
+      provenance: { source: ref("annotation", "review-" + r.id), actor: "Owner", ownerApproved: true, basis: r.reason ? String(r.reason) : "Reviewed in Athenaeum on this device" } });
+    current.set(rel.id, r.status); ledger.push({ ...r, applied: true });
+  }
+  return { decisions, ledger, current };
+}
+
+export function openKnowledge({ vault = [], curated = [], history = [], research = {}, reviews = [] } = {}) {
+  const { overlay, issues } = catalogOverlay({ vault, curated });
+  const relations = new Map(overlay.relations.map((r) => [r.id, r]));
+  const titles = new Map([...vault.map((r) => [ref("vault", r.id), r.title]), ...curated.map((r) => [ref("curated", r.id), r.title])]);
+  const { decisions, ledger, current } = decide(relations, reviews, titles);
+  const model = createKnowledge({ vault, curated, history, research, overlay: { ...overlay, decisions } });
+  return Object.freeze({
+    schema: knowledgeApi,
+    stats: () => ({ ...model.stats(), questions: model.all("inquiry").length, routes: overlay.relations.length, routeIssues: issues.length, reviews: ledger.length, applied: decisions.length }),
+    /** One record by reference: its collection, id in that collection, title and the record itself (read-only). */
+    get(id) { const n = model.get(id); return n ? { id: n.id, collection: n.id.split("/")[1], sourceId: n.sourceId, title: n.title, record: n.record } : null; },
+    /** Ranked records for a query, by recorded fields and question routes; dates and categories never decide identity. */
+    search(q, { limit = 20, include = ["vault", "curated"] } = {}) { return model.discover(String(q || ""), { namespaces: include, limit }); },
+    /** Every relation touching a record, with its type, status and provenance. Rejected routes are left out unless asked for. */
+    connections(id, opts) { return model.connections(id, opts); },
+    /** Ideas that share tags or terms and are not yet linked: a suggestion, never a relationship. */
+    related(id, opts) { return model.suggest(id, opts); },
+    /** An idea's origin and every refinement after it, each with its date and who made it where that is recorded. */
+    versions(id) { return model.moments(id); },
+    /** The questions and the routes from each to the ideas it reaches: each route's relation id (for review), the idea, the reason,
+        who proposed it and its effective status. Set-aside routes are included so a reader can show them and undo the decision. */
+    questions() {
+      return model.all("inquiry").map((n) => ({ id: n.id, title: n.title, kind: n.record.kind || "question", aliases: n.record.aliases || [], provenance: n.record.provenance || null,
+        routes: model.connections(n.id, { includeRejected: true }).filter((c) => { const o = model.get(c.other); return o && (o.namespace === "vault" || o.namespace === "curated"); })
+          .map((c) => ({ relation: c.relation.id, id: c.other, title: model.get(c.other).title, type: c.relation.type, status: c.relation.status, reason: c.relation.reason || "", provenance: c.relation.provenance })) }))
+        .filter((q) => q.routes.length);
+    },
+    /** Recorded tags and themes as ways in (recorded metadata, separate from the editorial questions). */
+    facets() { return inquiryDirectory(model).facets; },
+    /** World history around a place and a span of years (Athenaeum's canonical entries; nearness in time or place is not participation). */
+    historyFor(opts) { return historyContext(history, opts); },
+    /** Every owner decision on this device, applied or kept as history, with the reason it was not applied. */
+    reviews() { return ledger.map((x) => ({ ...x })); },
+    /** The row to append for a decision on a route; the caller stores it (Athenaeum: S.add("reviews", row)). */
+    review(relationId, status, reason) {
+      const rel = relations.get(relationId);
+      ok(rel, "unknown route"); ok(STATUSES.includes(status), "status must be confirmed, rejected or proposed");
+      const prior = current.get(rel.id) ?? rel.status;
+      ok(prior !== status, `the route is already ${status}`);
+      return { relation: rel.id, status, reason: reason ? String(reason).slice(0, 400) : "", target: rel.to, titleThen: titles.get(rel.to) ?? null, expected: prior };
+    },
+  });
+}
