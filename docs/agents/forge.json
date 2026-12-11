@@ -1,8 +1,8 @@
 {
- "built": "2026-12-10T20:30:49Z",
- "checked": "2026-12-11T02:47:30Z",
+ "built": "2026-12-11T13:49:20Z",
+ "checked": "2026-12-11T13:49:20Z",
  "version": 2,
- "today": "2026-12-10",
+ "today": "2026-12-11",
  "sources": {
   "queues": {
    "read": 28,
@@ -18,14 +18,14 @@
    "entries": 212,
    "synced": "2026-12-08T07:10:47Z"
   },
-  "titan_scores": 187,
+  "titan_scores": 188,
   "hub_scores": 353,
   "pending_scores": 3
  },
  "totals": {
   "todo": 184,
   "late": 7,
-  "due7": 109,
+  "due7": 163,
   "delivered": 36,
   "queued": 36,
   "withdrawn": 176
@@ -34,7 +34,7 @@
   "Gemini": {
    "todo": 111,
    "late": 2,
-   "due7": 99,
+   "due7": 100,
    "delivered": 0,
    "queued": 2,
    "done7": 72,
@@ -66,7 +66,7 @@
   "Grok": {
    "todo": 61,
    "late": 2,
-   "due7": 6,
+   "due7": 59,
    "delivered": 0,
    "queued": 1,
    "done7": 52,
@@ -176,15 +176,15 @@
    },
    "probation": true,
    "scores": {
-    "n": 6,
-    "avg": 7.0,
-    "last10": 7.0,
+    "n": 7,
+    "avg": 6.71,
+    "last10": 6.71,
     "last": {
      "ai": "Gemini API",
-     "n": 6,
-     "date": "2026-12-08/10",
-     "what": "-20261208-0945 (38 lines; HW-gemini-api-verify-20261207-1), -20261210-0613 (38 lines) and -0618 (25 lines; HW-gemini-api-verify-20261210-1), -20261210-1333 (3 l",
-     "score": 9.0,
+     "n": 7,
+     "date": "2026-12-11",
+     "what": "-20261211-0953 (3 lines; HW-gemini-api-verify-20261210-2; 4 Hydrogen answered HTTP 503 'high demand', 3.6 Flash then ran out of its free quota)",
+     "score": 5.0,
      "where": "Titan"
     }
    }
@@ -32133,6 +32133,14 @@
    "date": "2026-12-08/10",
    "what": "-20261208-0945 (38 lines; HW-gemini-api-verify-20261207-1), -20261210-0613 (38 lines) and -0618 (25 lines; HW-gemini-api-verify-20261210-1), -20261210-1333 (3 l",
    "score": 9.0,
+   "where": "Titan"
+  },
+  {
+   "ai": "Gemini API",
+   "n": 7,
+   "date": "2026-12-11",
+   "what": "-20261211-0953 (3 lines; HW-gemini-api-verify-20261210-2; 4 Hydrogen answered HTTP 503 'high demand', 3.6 Flash then ran out of its free quota)",
+   "score": 5.0,
    "where": "Titan"
   },
   {
