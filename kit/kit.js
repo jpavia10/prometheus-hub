@@ -423,19 +423,25 @@
     }
     try { node.scrollIntoView({ block: "center" }); } catch (e) { node.scrollIntoView(); }      // a jump: a smooth scroll is cancelled by the tab that just opened
     node.classList.add("pk-hit");
-    // A pillar may repaint just after (a tab switch, a store event) and rebuild the row: for 2.6 s, each change to the page puts the
-    // mark, and the view, back on the record. A mutation observer runs right after the repaint; a timer can be starved while a
-    // pillar's stage renders on load (Hearth, 10 Dec 2026), so the timer only ends the watch.
-    var until = Date.now() + 2600, seen = node;
+    // A pillar may repaint just after (a tab switch, a store event) and rebuild the row: until the person does something, each change
+    // to the page puts the mark, and the view, back on the record. A mutation observer runs right after the repaint; a timer can be
+    // starved while a pillar's stage renders on load (Hearth, 10 Dec 2026). The mark stays until the first touch, scroll or key (at
+    // most 8 s): a fixed 2.6 s could pass on a slow phone before the page was even usable (and failed WORKFLOW-B on a slow runner).
+    var seen = node, done = false, acts = ["pointerdown", "keydown", "wheel", "touchstart"];
     var mo = new MutationObserver(function () {
-      if (Date.now() > until) return;
+      if (done) return;
       var n = (!node.isConnected && again) ? document.querySelector(again) : node;
       if (!node.isConnected && n) node = n;
       if (n && !n.classList.contains("pk-hit")) n.classList.add("pk-hit");
       if (n && n !== seen) { seen = n; try { n.scrollIntoView({ block: "center" }); } catch (e) { /* fine */ } }
     });
+    var end = function () {
+      if (done) return; done = true; mo.disconnect(); acts.forEach(function (t) { window.removeEventListener(t, end, true); });
+      var n = node.isConnected ? node : again ? document.querySelector(again) : null; if (n) n.classList.remove("pk-hit");
+    };
     mo.observe(document.body, { childList: true, subtree: true });
-    setTimeout(function () { mo.disconnect(); var n = node.isConnected ? node : again ? document.querySelector(again) : null; if (n) n.classList.remove("pk-hit"); }, 2600);
+    acts.forEach(function (t) { window.addEventListener(t, end, { capture: true, passive: true }); });
+    setTimeout(end, 8000);
     return true;
   };
   function show(i, byHand) {
@@ -877,14 +883,16 @@
   } catch (_) {}
 
   /* Universal Quick-Capture Handoff: when Hub hands text via sessionStorage["prometheus.handoff"],
-     wait briefly so custom handlers (Athenaeum, Forge) run first, then pre-fill the pillar's primary form input. */
+     wait briefly so custom handlers (Forge, Kin ...) run first, then pre-fill the pillar's primary form input. A pillar whose own reader
+     is a module (Athenaeum) can start after the wait on a slow first load, so it says so on its <body data-own-handoff> and is left alone;
+     until 11 Dec 2026 the wait raced it and the words were lost (live proof CORE-5). */
   setTimeout(function () {
     try {
+      if (body.hasAttribute("data-own-handoff")) return;
       var rawH = sessionStorage.getItem("prometheus.handoff");
       if (!rawH) return;
       var hand = JSON.parse(rawH);
       if (!hand || hand.pillar !== pillar || !hand.text) return;
-      sessionStorage.removeItem("prometheus.handoff");
       var target = main.querySelector("#k-nl") ||
         Array.prototype.find.call(main.querySelectorAll('input[type="text"], input:not([type]), textarea'), function (inp) {
           if (inp.type === "search" || inp.readOnly || inp.disabled) return false;
@@ -892,6 +900,7 @@
           return !/filter|search|find/.test(nm);
         });
       if (target) {
+        sessionStorage.removeItem("prometheus.handoff");   // taken only once it has somewhere to go
         var hostSec = target.closest(".pk-sec");
         if (hostSec && hostSec.hidden && tabBtns && tabBtns.length) {
           var idx = secs.indexOf(hostSec);

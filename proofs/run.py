@@ -1044,13 +1044,23 @@ with sync_playwright() as p:
           f"unreadable archive asked: {'could not be read' in sheet}, cancel saved nothing: {not got_dl}; empty device: {empty.get('photoStatus')}")
     cb.close(); cb2.close(); cb3.close()
 
+    # The browser's own page-to-page morph can be dropped when a proof navigates fast ("Transition was aborted because of invalid
+    # state. ViewTransition opt-in disabled"): no script of ours is involved and the page still lands. DECK-2 reports it without
+    # failing; the workflow proofs, which navigate between pillars, do the same (WORKFLOW-B failed on it once in CI, 2026-12-11).
+    vt_dropped = lambda e: "ViewTransition opt-in disabled" in str(e)
+    # The mark on an opened record (PK.reveal) is meant to fade: it stays until the first touch, scroll or key, at most 8 s. A loaded
+    # runner can reach its check after that (traced 2026-12-11: marked 1-6 ms after the reveal, checked 8-15 s later), so the proofs
+    # record each record the page marks, from before it opens, instead of hoping to sample the mark while it is still on.
+    MARKS_JS = """(() => { const M = window.__marks = []; new MutationObserver((ms) => { for (const m of ms) { const n = m.target;
+      if (n.classList && n.classList.contains('pk-hit') && n.dataset && n.dataset.rec && !M.includes(n.dataset.rec)) M.push(n.dataset.rec); } })
+      .observe(document, { attributes: true, attributeFilter: ['class'], subtree: true }); })()"""
     # WORKFLOW-C (2026-12-10; evolution commission Phase 2, docs/architecture/RECORDS.md): vehicle maintenance end to end. Garage's
     # oil change falls due with what the owner's manual says it takes; the hub and Kairos open that exact item; renaming the interval
     # keeps its history; Quartermaster queues the documented supplies linked to it; logging the service moves the obligation on and
     # reopens it; the receipt is filed in Records from the logged service and the two link each other.
     wr = {}
     cw7 = b.new_context(viewport={"width": 390, "height": 844}); pw7 = cw7.new_page(); errs7 = []
-    pw7.on("pageerror", lambda e: errs7.append(str(e)[:120]))
+    pw7.on("pageerror", lambda e: errs7.append(str(e)[:120]) if not vt_dropped(e) else None)
     pw7.goto(URL + "pillars/garage/", wait_until="load"); pw7.wait_for_timeout(800)
     # an oil change logged before 10 Dec (name only), six months ago, 4,000 mi back: due soon
     oil = pw7.evaluate("""() => { const s = JSON.parse(localStorage.getItem('prometheus.garage.services')); const o = s.find((x) => /^Engine oil/.test(x.name));
@@ -1080,12 +1090,12 @@ with sync_playwright() as p:
 
     # opened from a link while the other vehicle is showing: Garage switches to the Sorento and shows the row
     pw7.evaluate("localStorage.setItem('prometheus.garage.activeVehicle', JSON.stringify('mt07'))")
-    pw7.goto(URL + "pillars/garage/#rec=" + ref.replace("/", "%2F"), wait_until="load")
-    try: pw7.wait_for_function("(ref) => [...document.querySelectorAll('[data-rec]')].some((x) => x.dataset.rec === ref && x.classList.contains('pk-hit'))", arg=ref, timeout=2400)
+    pw7.add_init_script(MARKS_JS); pw7.goto(URL + "pillars/garage/#rec=" + ref.replace("/", "%2F"), wait_until="load")
+    try: pw7.wait_for_function("(ref) => (window.__marks || []).includes(ref)", arg=ref, timeout=8000)
     except Exception: pass                                                    # reported below as hit False
     wr["deep"] = pw7.evaluate("""(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return null;
         const r = n.getBoundingClientRect(); const panel = n.closest('.glass');
-        return { hit: n.classList.contains('pk-hit'), visible: r.top >= 0 && r.bottom <= innerHeight && r.height > 0, vehicle: JSON.parse(localStorage.getItem('prometheus.garage.activeVehicle')),
+        return { hit: (window.__marks || []).includes(ref), visible: r.top >= 0 && r.bottom <= innerHeight && r.height > 0, vehicle: JSON.parse(localStorage.getItem('prometheus.garage.activeVehicle')),
                  panelOff: !!(panel && panel.classList.contains('pk-off')) }; }""", ref)
 
     # Quartermaster: the documented supplies go onto the valley run, linked to the Garage item
@@ -1150,7 +1160,7 @@ with sync_playwright() as p:
         return b"\x89PNG\r\n\x1a\n" + ch(b"IHDR", _struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + ch(b"IDAT", _zlib.compress(raw)) + ch(b"IEND", b"")
     wb = {}
     cw8 = b.new_context(viewport={"width": 390, "height": 844}); pw8 = cw8.new_page(); errs8 = []; answers = []
-    pw8.on("pageerror", lambda e: errs8.append(str(e)[:160]))
+    pw8.on("pageerror", lambda e: errs8.append(str(e)[:160]) if not vt_dropped(e) else None)
     pw8.on("dialog", lambda d: d.accept(answers.pop(0) if answers else ""))
     pw8.goto(URL + "pillars/hearth/", wait_until="load"); pw8.wait_for_timeout(900)
     # the garage-front renovation is finished; a home policy is on file in Aegis
@@ -1216,10 +1226,10 @@ with sync_playwright() as p:
         return { trail: r && (r.querySelector('.h-trail') || {}).textContent, upkeep: r && (r.querySelector('.h-upkeep') || {}).textContent, deadline: d ? d.title + ' ' + d.date + ' ' + d.kind : null }; }""", AREF)
     wb["hub_go"] = pw8.evaluate("""async () => { const f = await import(new URL('../../deck/core/feeds.js', location.href).href); const a = new Date(), z = new Date(); a.setDate(a.getDate() - 400); z.setDate(z.getDate() + 800);
         const r = f.rows(a.toISOString().slice(0, 10), z.toISOString().slice(0, 10)).find((x) => /Repaint trim/.test(x.title)); return r ? r.go : null; }""")
-    pw8.goto("about:blank"); pw8.goto(URL + "pillars/hearth/#rec=" + AREF.replace("/", "%2F"), wait_until="load")
-    try: pw8.wait_for_function("(ref) => [...document.querySelectorAll('[data-rec]')].some((x) => x.dataset.rec === ref && x.classList.contains('pk-hit'))", arg=AREF, timeout=2400)
+    pw8.goto("about:blank"); pw8.add_init_script(MARKS_JS); pw8.goto(URL + "pillars/hearth/#rec=" + AREF.replace("/", "%2F"), wait_until="load")
+    try: pw8.wait_for_function("(ref) => (window.__marks || []).includes(ref)", arg=AREF, timeout=8000)
     except Exception: pass
-    wb["deep"] = pw8.evaluate("(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return null; const r = n.getBoundingClientRect(); return { hit: n.classList.contains('pk-hit'), visible: r.top >= 0 && r.bottom <= innerHeight && r.height > 0 }; }", AREF)
+    wb["deep"] = pw8.evaluate("(ref) => { const n = [...document.querySelectorAll('[data-rec]')].find((x) => x.dataset.rec === ref); if (!n) return null; const r = n.getBoundingClientRect(); return { hit: (window.__marks || []).includes(ref), visible: r.top >= 0 && r.bottom <= innerHeight && r.height > 0 }; }", AREF)
     wb["errors"] = errs8[:3]
     cw8.close()
     bok = (wb["qm"]["link"] == "stop->material structural" and wb["qm"]["button"] == "On a run" and wb["mat_trail"] and "valley run" in wb["mat_trail"]
@@ -1240,7 +1250,7 @@ with sync_playwright() as p:
     # Questions are ways in (32, ChatGPT's proposals); keeping a route stores an append-only decision with the idea's title at the time,
     # it survives a reload, an undo is a second decision, and each idea's card names the questions that reach it.
     ck = b.new_context(viewport={"width": 390, "height": 844}); pk9 = ck.new_page(); errs9 = []
-    pk9.on("pageerror", lambda e: errs9.append(str(e)[:200])); pk9.on("console", lambda m: errs9.append("console: "+m.text[:200]) if m.type in ("error","warning") and "athenaeum" in m.text else None)
+    pk9.on("pageerror", lambda e: errs9.append(str(e)[:200]) if not vt_dropped(e) else None); pk9.on("console", lambda m: errs9.append("console: "+m.text[:200]) if m.type in ("error","warning") and "athenaeum" in m.text else None)
     pk9.goto(URL+"pillars/athenaeum/#library"); pk9.wait_for_timeout(2500)
     kr = {}
     kr["section"] = pk9.evaluate("() => { const s = document.querySelector('.lib-questions'); return s ? [s.querySelectorAll('.lib-q').length, s.querySelector('.lib-lede').textContent.slice(0, 80)] : null; }")
@@ -1267,7 +1277,7 @@ with sync_playwright() as p:
     # a source; a search is logged with where and what was found so it is not repeated; both survive a reload, and the old ask ticks
     # move into the backed-up store.
     cd = b.new_context(viewport={"width": 390, "height": 844}); pd = cd.new_page(); errsd = []
-    pd.on("pageerror", lambda e: errsd.append(str(e)[:200]))
+    pd.on("pageerror", lambda e: errsd.append(str(e)[:200]) if not vt_dropped(e) else None)
     cd.add_init_script("if (!sessionStorage.getItem('kd')) { localStorage.setItem('kin.asked', JSON.stringify({ 'Old|0': 1 })); sessionStorage.setItem('kd', '1'); }")
     pd.goto(URL+"pillars/kin/?still=1", wait_until="load"); pd.wait_for_selector("#ln-tree .ln-node", state="attached", timeout=15000); pd.wait_for_timeout(600)
     kd = {}
