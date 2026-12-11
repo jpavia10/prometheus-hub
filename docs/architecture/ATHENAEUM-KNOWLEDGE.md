@@ -44,12 +44,21 @@ Every relation has a type, a status and provenance `{ source, actor, basis }`.
 ## 4. Versions of an idea
 
 `versions(ref)` is the idea's origin and every refinement after it, in order, each with its date and who made it where recorded.
-A later refinement is a refinement: nothing infers that the owner changed his mind, and the original is never overwritten. An explicit
-"I now think otherwise" is not yet a recorded kind (see 7).
+A later refinement is a refinement: nothing infers that the owner changed his mind, and the original is never overwritten.
+
+**Who wrote it** (since 11 Dec 2026). Every idea and refinement written from now on says who wrote it in `by`: `owner` (refinements
+made before said `you`, read the same), or a named AI, `ai:<agent>[:<model>]` (for example `ai:astra` or `ai:gemini-api:<model>`).
+An AI's idea keeps `origin: "ai"` and Athenaeum shows it as "Proposed by <AI>", and on its page "not by you"; an AI's refinement is
+labelled with its name. Nothing written by an AI is ever shown as the owner's. Before this, an idea with no source read as "Typed by
+you" whoever wrote it.
+
+**A change of mind** is its own kind: a chain entry with `kind: "position-change"` (optionally `supersedes: "origin"` or
+`"chain[N]"`), which `versions()` reports as `type: "position-change"`. Only the owner records one (the refine form's "This changes my
+mind"); the same mark from anyone else reads as a refinement. What was thought before stays exactly as it was kept.
 
 ## 5. The API
 
-`openKnowledge({ vault, curated, history, research, reviews })` returns, read-only:
+`openKnowledge({ vault, curated, history, research, reviews })` returns (nothing in it stores; the three write calls only shape a row):
 
 | Call | Returns |
 |---|---|
@@ -64,6 +73,8 @@ A later refinement is a refinement: nothing infers that the owner changed his mi
 | `historyFor({ regions, from, to, includeWorld, limit })` | canonical history entries around a place and span (nearness is not participation) |
 | `reviews()` | every decision, applied or kept as history, with why |
 | `review(relationId, status, reason)` | the row to append; the app stores it (`S.add("reviews", row)`) |
+| `capture(fields, { by })` | a new idea, checked and shaped (title, body, tags, why, status); the app stores it (`S.add("ideas", row)`) |
+| `refine(ref, text, { by, kind, supersedes })` | `{ idea, entry }`: a refinement, or the owner's change of position, for the app to append to that idea's chain |
 
 ## 6. Storage, recovery, privacy
 
@@ -77,10 +88,9 @@ never go into a repository file, a fixture, a log, a screenshot or an AI context
 Ready for a creative implementation: stable identities that resolve across the hub; one relationship model with provenance and the
 owner's decisions; one discovery interface (search, questions, facets, connections, related, history); version history; a safe
 decision operation (append-only, stale-checked, drift-aware); a working development setup (the app runs from `python -m http.server`,
-the example vault holds no private text, unit tests run with `node --test`); the privacy boundary above.
-
-Needed before a creative build starts, small: creating and refining ideas through the API with provenance (`by`: owner, or which AI
-and model) rather than only through the present forms; recording an explicit change of position as its own kind.
+the example vault holds no private text, unit tests run with `node --test`); the privacy boundary above; since 11 Dec 2026, writing
+through the API with who wrote it (`capture`, `refine`) and an explicit change of position (section 4). Nothing small remains before
+a creative build starts.
 
 Needed before a production release, separately: an archival policy for when the device's storage fills (the vault is small today);
 an independent security review before private transcripts are ever imported; real-phone testing of the finished experience.

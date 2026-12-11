@@ -836,7 +836,7 @@ with sync_playwright() as p:
       return { added: now.length - was.length, untouched: JSON.stringify(now.slice(0, was.length)) === JSON.stringify(was), mine: { origin: mine.origin, tags: mine.tags, created: mine.created, chain: mine.chain }, stars: window.__ath.sky.debug().ideas.length,
         rel: [...document.querySelectorAll('.ath-rel b')].map((x) => x.textContent.slice(0, 48)), marks: [...document.querySelectorAll('.ath-spine li.you time em')].map((x) => x.textContent), events: PB.events.list().map((e) => e.type + ':' + e.pillar) }; }""", before)
     proof("ATH-3", "Capture and refinement: a new idea becomes a star marked as typed by you, finds its relatives by itself, a refinement only appends, and no other record changes",
-          a3["added"] == 1 and a3["untouched"] and a3["mine"]["origin"] == "typed" and a3["mine"]["created"] == "2026-11-13" and len(a3["mine"]["chain"]) == 1 and a3["mine"]["chain"][0].get("by") == "you" and a3["stars"] == a1["n"] + 1 and any("Example: Independent blind audits" in x for x in a3["rel"]) and a3["marks"] == ["you"] and a3["events"] == ["idea.captured:athenaeum", "idea.refined:athenaeum"],
+          a3["added"] == 1 and a3["untouched"] and a3["mine"]["origin"] == "typed" and a3["mine"]["created"] == "2026-11-13" and len(a3["mine"]["chain"]) == 1 and a3["mine"]["chain"][0].get("by") == "owner" and a3["stars"] == a1["n"] + 1 and any("Example: Independent blind audits" in x for x in a3["rel"]) and a3["marks"] == ["you"] and a3["events"] == ["idea.captured:athenaeum", "idea.refined:athenaeum"],
           f"{a3['stars']} stars; the {a1['n']} earlier records byte-identical: {a3['untouched']}; found by itself: {a3['rel'][:2]}; refinement marked {a3['marks']}; events {a3['events']}")
     p5.evaluate("window.__ath.go('', true); window.__ath.setT(0.4)"); p5.wait_for_timeout(300)
     a4 = p5.evaluate("""() => { const d = window.__ath.sky.debug(), txt = document.querySelector('.ath-when').textContent, day = new Date(txt.split(' · ')[0] + ' 12:00').toLocaleDateString('en-CA'); return { txt, lit: d.ideas.filter((n) => n && n.on).length, due: window.__ath.live.filter((i) => i.created <= day).length, day }; }""")
@@ -1271,6 +1271,34 @@ with sync_playwright() as p:
           kr["section"] and kr["section"][0] >= 30 and kr["rel"] and kr["after_keep"] == ["confirmed", "Kept by you"] and kr["stored"] and kr["stored"][0][0] == "confirmed" and kr["stored"][0][2]
           and kr["after_reload"] == "confirmed" and kr["after_undo"] == "proposed" and kr["reviews"] == 2 and kr["card_line"] and not kr["errors"],
           f"questions {kr['section'] and kr['section'][0]}; route {kr['rel']}; kept {kr['after_keep']}; stored {kr['stored']}; reload {kr['after_reload']}; undo {kr['after_undo']} ({kr['reviews']} decisions); card {kr['card_line']}; errors {kr['errors'] or 'none'}")
+
+    # ATH-KNOW-2 (2026-12-11; ATHENAEUM-KNOWLEDGE.md section 4): who wrote what. An idea an AI proposed shows that AI's name, never
+    # "Typed by you"; the owner can mark a refinement as a change of mind, which is kept as its own kind and shown as one, after a reload.
+    ca2 = b.new_context(viewport={"width": 390, "height": 844}); pa2 = ca2.new_page(); errsa2 = []
+    pa2.on("pageerror", lambda e: errsa2.append(str(e)[:200]) if not vt_dropped(e) else None)
+    pa2.goto(URL+"pillars/athenaeum/", wait_until="load"); pa2.wait_for_function("window.__ath && window.__ath.ready", timeout=30000)
+    pa2.evaluate("""() => { const k = 'prometheus.athenaeum.ideas', l = JSON.parse(localStorage.getItem(k) || '[]');
+      l.push({ id: 'proof-ai-1', title: 'Proof: proposed by an AI', body: 'Words an AI wrote.', tags: [], created: '2026-12-11', chain: [], lastResurfaced: null, archived: false, origin: 'ai', by: 'ai:astra:example-model', status: 'live' });
+      localStorage.setItem(k, JSON.stringify(l)); }""")
+    pa2.reload(wait_until="load"); pa2.wait_for_function("window.__ath && window.__ath.ready", timeout=30000)
+    a2 = {}
+    pa2.evaluate("window.__ath.go('idea/proof-ai-1')"); pa2.wait_for_selector(".ath-codex .ath-pv", timeout=10000)
+    a2["ai"] = pa2.evaluate("() => [document.querySelector('.ath-codex .ath-pv').className, document.querySelector('.ath-codex .ath-pv').textContent, (document.querySelector('.ath-prov') || {}).textContent || '']")
+    tid = pa2.evaluate("(window.__ath.live.find((x) => x.id !== 'proof-ai-1') || {}).id")
+    pa2.evaluate("(id) => window.__ath.go('idea/' + encodeURIComponent(id))", tid); pa2.wait_for_selector(".ath-spine li.next textarea", timeout=10000)
+    pa2.evaluate("""() => { const li = document.querySelector('.ath-spine li.next'); li.querySelector('textarea').value = 'Proof: I now think otherwise.';
+      li.querySelector('.ath-turnbox input').checked = true; [...li.querySelectorAll('button')].find((x) => x.textContent === 'Append').click(); }""")
+    pa2.wait_for_timeout(500)
+    a2["stored"] = pa2.evaluate("(id) => { const i = JSON.parse(localStorage.getItem('prometheus.athenaeum.ideas')).find((x) => x.id === id); const c = i.chain[i.chain.length - 1]; return [c.text, c.by, c.kind]; }", tid)
+    pa2.reload(wait_until="load"); pa2.wait_for_function("window.__ath && window.__ath.ready", timeout=30000)
+    pa2.evaluate("(id) => window.__ath.go('idea/' + encodeURIComponent(id))", tid); pa2.wait_for_selector(".ath-spine li", timeout=10000)
+    a2["shown"] = pa2.evaluate("() => { const li = document.querySelector('.ath-spine li.turn'); return li ? [li.querySelector('em').textContent, li.querySelector('p').textContent] : null; }")
+    a2["errors"] = errsa2[:4]
+    ca2.close()
+    proof("ATH-KNOW-2", "Who wrote what in Athenaeum: an AI's idea is shown as proposed by that AI, never as yours; a change of mind is kept as its own kind and shown as one after a reload",
+          a2["ai"][0].split()[-1] == "ai" and a2["ai"][1] == "Proposed by Astra (example-model)" and "not by you" in a2["ai"][2]
+          and a2["stored"] == ["Proof: I now think otherwise.", "owner", "position-change"] and a2["shown"] == ["you changed your mind", "Proof: I now think otherwise."] and not a2["errors"],
+          f"AI idea {a2['ai'][:2]} ({'not by you' in a2['ai'][2]}); stored {a2['stored']}; after reload {a2['shown']}; errors {a2['errors'] or 'none'}")
 
     # KIN-WORK-D (2026-12-10; evolution commission Workflow D, docs/architecture/RECORDS.md section 6): a family investigation. What a
     # relative says is kept in their words with who, how and when, beside the question it bears on (never as a finding), linked to it as

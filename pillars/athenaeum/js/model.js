@@ -126,12 +126,25 @@ export function span(ideas, today) {
 export const tOf = (sp, date) => Math.max(0, Math.min(1, (at(date) - sp.lo) / (sp.hi - sp.lo)));
 export const dateAt = (sp, t) => new Date(sp.lo + t * (sp.hi - sp.lo)).toISOString().slice(0, 10);
 
-/** Where a record came from. Typed here, or imported with its stated source; a refinement is the owner's when it says so or when the idea was typed. */
+/** Who wrote something (an idea, a refinement): the owner ("owner", or "you" as refinements said before 11 Dec 2026), or an AI
+    named as "ai:<agent>[:<model>]" (docs/architecture/ATHENAEUM-KNOWLEDGE.md section 4). Anything else is unknown, never the owner. */
+export function author(by) {
+  const s = String(by == null ? "" : by);
+  if (s === "owner" || s === "you") return { kind: "owner", label: "you" };
+  const m = /^ai:([a-z0-9-]{1,40})(?::([\w.\-]{1,60}))?$/.exec(s);
+  if (m) { const name = m[1].split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ").replace(/\bApi\b/, "API"); return { kind: "ai", agent: m[1], model: m[2] || null, label: name + (m[2] ? ` (${m[2]})` : "") }; }
+  return null;
+}
+/** Where a record came from. Proposed by a named AI, typed here, or imported with its stated source. An AI's idea is never shown as
+    the owner's: the check for it comes first. */
 export function provenance(idea) {
+  const a = author(idea.by);
+  if (idea.origin === "ai" || (a && a.kind === "ai")) return { kind: "ai", label: "Proposed by " + (a && a.kind === "ai" ? a.label : "an AI") + ", not by you" };
   if (idea.origin === "typed" || (!idea.source && !/^imp/.test(String(idea.id || "")))) return { kind: "typed", label: "Typed by you on this device" };
   return { kind: "imported", label: "Imported" + (idea.source ? " · " + idea.source : "") };
 }
-export const refinementBy = (idea, c) => (c.by === "you" || provenance(idea).kind === "typed" ? "you" : "import");
+/** Who made a refinement: "you", "ai" (a named AI, see author()) or "import". What it says about itself comes first. */
+export const refinementBy = (idea, c) => { const a = author(c.by); return a ? (a.kind === "owner" ? "you" : "ai") : provenance(idea).kind === "typed" ? "you" : "import"; };
 
 /** Pillars an idea names in its own words (a mention, not a claim about the pillar). */
 export function mentions(idea, pillars) {

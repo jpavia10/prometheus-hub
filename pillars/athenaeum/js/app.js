@@ -3,7 +3,7 @@
    they were: ideas are never edited, refinements only append, imports merge and never replace, nothing leaves this browser.
    Storage (unchanged keys): prometheus.athenaeum.ideas / shelf / ideasSeedV3 / histSeedV1. */
 import { createSky } from "./sky.js";
-import { relate, skeleton, clusters, layout, span, tOf, dateAt, provenance, refinementBy, mentions, arm, stats } from "./model.js";
+import { relate, skeleton, clusters, layout, span, tOf, dateAt, provenance, refinementBy, author, mentions, arm, stats } from "./model.js";
 import { PILLARS } from "../../../deck/pillars.js";
 import { paintLibrary } from "./library.js";
 import { openKnowledge } from "./knowledge-api.mjs";
@@ -135,7 +135,10 @@ function codex(k) {
   const i = live[k], g = groups.list[groups.of[k]] || { name: "", index: 0 }, pv = provenance(i), res = VAULT.pickResurface(all, TODAY, 99).some((x) => x.id === i.id);
   const rel = edges.filter((e) => e.a === k || e.b === k).slice(0, 5), men = mentions(i, PILLARS), others = live.filter((o) => o.id !== i.id && !(i.links || []).includes(o.id));
   const ta = h("textarea", { rows: "2", maxlength: "2000", placeholder: "What did it become?", "aria-label": "A refinement" }), pick = h("select", { "aria-label": "Another idea" }, ...others.map((o) => h("option", { value: o.id }, short(o.title))));
-  const add = () => { const t = ta.value.trim(); if (!t) return ta.focus(); i.chain.push({ date: TODAY, text: t, by: "you" }); i.lastResurfaced = TODAY; save(); emit("idea.refined", i.id, i.title); rebuild(); const k2 = live.findIndex((x) => x.id === i.id); sky.ignite(k2); blip(); showIdea(k2, true); toast("Appended. Nothing above it changed."); };
+  // "This changes my mind" (11 Dec 2026): a change of position is the owner's own record, never inferred from a later refinement
+  const turn = h("input", { type: "checkbox", "aria-label": "This changes my mind" });
+  const add = () => { const t = ta.value.trim(); if (!t) return ta.focus(); const changed = turn.checked; i.chain.push({ date: TODAY, text: t, by: "owner", ...(changed ? { kind: "position-change" } : {}) }); i.lastResurfaced = TODAY; save(); emit("idea.refined", i.id, i.title); rebuild(); const k2 = live.findIndex((x) => x.id === i.id); sky.ignite(k2); blip(); showIdea(k2, true); toast(changed ? "Kept as a change of mind. What you thought before stays as it was." : "Appended. Nothing above it changed."); };
+  const whoSaid = (c) => { const r = refinementBy(i, c); return r === "you" ? (c.kind === "position-change" ? "you changed your mind" : "you") : r === "ai" ? "proposed by " + author(c.by).label : "from the import"; };
   const chainDates = (i.chain || []).map((c) => c.date).filter(Boolean).sort(), lastD = chainDates.length ? chainDates[chainDates.length - 1] : i.created,
     threadDays = Math.max(0, Math.round((new Date(String(lastD).slice(0, 10) + "T12:00:00") - new Date(String(i.created).slice(0, 10) + "T12:00:00")) / 864e5));
   const thread = h("p.ath-thread", null, i.chain.length ? `Thread · ${fmt(i.created)} → ${fmt(lastD)} · ${plural(i.chain.length, "refinement")} · ${threadDays <= 1 ? "a single day" : plural(threadDays, "day")}` : `Kept ${fmt(i.created)} · the thread starts here`);
@@ -143,13 +146,13 @@ function codex(k) {
     h("p.ath-eyebrow", null, h("span.ath-chip.c", null, h("i"), g.name), h("span", null, "Sparked " + fmt(i.created))),
     h("h2", { tabindex: "-1" }, i.title),
     h("div.ath-meta", null, i.strength ? h("span.ath-meter", { title: "Scored when it was imported" }, h("i", { style: `width:${Math.max(4, Math.min(100, i.strength))}%` }), h("b", null, `Strength ${i.strength}`)) : null,
-      h("span.ath-pv." + pv.kind, null, pv.kind === "typed" ? "Typed by you" : "Imported"), h("span.ath-pv", null, plural(i.chain.length, "refinement"))),
+      h("span.ath-pv." + pv.kind, null, pv.kind === "typed" ? "Typed by you" : pv.kind === "ai" ? "Proposed by " + ((author(i.by) || {}).label || "an AI") : "Imported"), h("span.ath-pv", null, plural(i.chain.length, "refinement"))),
     h("p.ath-text", null, i.body),
     (i.tags || []).length ? h("div.ath-tags", null, ...i.tags.map((t) => h("button.ath-tag", { type: "button", onclick: () => { closeRecord(); openFind("\"" + t + "\""); } }, nice(t)))) : null,
     h("section", null, h("h3", null, "Lineage"), thread,
       h("ol.ath-spine", null, h("li.spark", null, h("time", null, fmt(i.created)), h("p", null, "The spark, as it was first kept.")),
-        ...i.chain.map((c) => h("li" + (refinementBy(i, c) === "you" ? ".you" : ""), null, h("time", null, fmt(c.date), h("em", null, refinementBy(i, c) === "you" ? "you" : "from the import")), h("p", null, c.text))),
-        h("li.next", null, h("div.ath-add", null, ta, h("button.btn.small", { type: "button", onclick: add }, "Append")), h("small", null, "Added with today's date. Nothing above is ever rewritten.")))),
+        ...i.chain.map((c) => { const r = refinementBy(i, c); return h("li" + (r === "you" ? ".you" : r === "ai" ? ".ai" : "") + (r === "you" && c.kind === "position-change" ? ".turn" : ""), null, h("time", null, fmt(c.date), h("em", null, whoSaid(c))), h("p", null, c.text)); }),
+        h("li.next", null, h("div.ath-add", null, ta, h("button.btn.small", { type: "button", onclick: add }, "Append")), h("label.ath-turnbox", null, turn, h("span", null, "This changes my mind")), h("small", null, "Added with today's date. Nothing above is ever rewritten, a change of mind included.")))),
     rel.length ? h("section", null, h("h3", null, "Connected"), h("div.ath-rel", null, ...rel.map((e) => { const o = e.a === k ? e.b : e.a; return h("button", { type: "button", style: `--c:${css(nodes[o].color)};--w:${Math.round(Math.min(1, e.w * 1.8) * 100)}%`, onclick: () => go("idea/" + encodeURIComponent(live[o].id), true) }, h("i"), h("span", null, h("b", null, live[o].title), h("small", null, reason(e))), h("u")); }))) : null,
     others.length ? h("section", null, h("h3", null, "Link it yourself"), h("div.ath-add", null, pick, h("button.btn.quiet.small", { type: "button", onclick: () => { if (!pick.value) return; (i.links = i.links || []).push(pick.value); save(); rebuild(); showIdea(live.findIndex((x) => x.id === i.id), true); toast("Linked. The sky moved to match."); } }, "Link"))) : null,
     men.length ? h("section", null, h("h3", null, "Names these pillars"), h("div.ath-tags", null, ...men.map((p) => h("a.ath-tag.go", { href: p.ext ? p.route : "../../" + p.route }, p.name + " →")))) : null,

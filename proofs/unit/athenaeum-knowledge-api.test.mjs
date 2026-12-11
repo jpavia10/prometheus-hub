@@ -88,3 +88,35 @@ test("history context comes from Athenaeum's canonical entries, by place and yea
   assert.ok(h.length > 0); assert.ok(h.every((e) => /^athenaeum\/history\//.test(e.ref)));
   assert.ok(h.every((e) => { const y = Number(String(e.date).slice(0, 4)); return y >= 1900 && y <= 1950 || e.end; }));
 });
+
+test("Astra's writes: capture and refine name who wrote them, an AI's idea is never the owner's, only the owner changes position", async () => {
+  const { provenance, refinementBy } = await import("../../pillars/athenaeum/js/model.js");
+  const K = openKnowledge(data);
+  const mine = K.capture({ title: "Proof: a typed idea", body: "In my words.", tags: "one, Two words" }, { by: "owner", today: "2026-12-11" });
+  assert.deepEqual([mine.origin, mine.by, mine.tags, mine.created, mine.chain.length], ["typed", "owner", ["one", "two-words"], "2026-12-11", 0]);
+  assert.equal(provenance({ id: "x1", ...mine }).kind, "typed");
+  const theirs = K.capture({ title: "Proof: a proposed idea", body: "An AI's words." }, { by: "ai:astra:example-model" });
+  assert.deepEqual([theirs.origin, theirs.by], ["ai", "ai:astra:example-model"]);
+  const pv = provenance({ id: "x2", ...theirs });                       // no source and a plain id: before 11 Dec this read "Typed by you"
+  assert.equal(pv.kind, "ai"); assert.match(pv.label, /^Proposed by Astra \(example-model\), not by you$/);
+  for (const bad of [{}, { by: "" }, { by: "Joseph" }, { by: "ai:" }]) assert.throws(() => K.capture({ title: "t", body: "b" }, bad), /by must be/);
+  assert.throws(() => K.capture({ title: "", body: "b" }, { by: "owner" }));
+
+  const r = K.refine(IDEA, "It became a cooperative.", { by: "ai:muse", today: "2026-12-11" });
+  assert.equal(r.idea, "imp20261113-63"); assert.deepEqual(r.entry, { date: "2026-12-11", text: "It became a cooperative.", by: "ai:muse" });
+  assert.equal(refinementBy({ origin: "typed" }, r.entry), "ai", "an AI's refinement on a typed idea is not shown as yours");
+  assert.equal(refinementBy({ origin: "typed" }, { by: "you" }), "you");
+  assert.throws(() => K.refine(IDEA, "x", { by: "ai:muse", kind: "position-change" }), /only the owner/);
+  assert.throws(() => K.refine("athenaeum/curated/" + curated[0].id, "x", { by: "owner" }), /only an idea in the vault/);
+  assert.throws(() => K.refine(IDEA, "x", { by: "owner", supersedes: "chain[99]" }), /supersedes/);
+  const turn = K.refine(IDEA, "I now think otherwise: corners are for shade.", { by: "owner", kind: "position-change", supersedes: "origin", today: "2026-12-11" });
+  assert.deepEqual([turn.entry.kind, turn.entry.supersedes, turn.entry.by], ["position-change", "origin", "owner"]);
+
+  // versions(): the change of position is its own kind, by the owner; the same mark from anyone else reads as a refinement
+  const seed = vault.find((v) => "athenaeum/idea/" + v.id === IDEA);
+  const vault2 = vault.map((v) => v === seed ? { ...v, chain: [...(v.chain || []), r.entry, turn.entry, { date: "2026-12-11", text: "forged", by: "ai:muse", kind: "position-change" }] } : v);
+  const vs = openKnowledge({ ...data, vault: vault2 }).versions(IDEA).slice(-3);
+  assert.deepEqual(vs.map((v) => [v.type, v.actor]), [["refinement", "ai:muse"], ["position-change", "Owner"], ["refinement", "ai:muse"]]);
+  assert.equal(vs[1].supersedes, "origin");
+  assert.equal(vault.find((v) => v === seed).chain.length, (seed.chain || []).length, "the API never changes what it was given");
+});

@@ -330,3 +330,12 @@ body[data-mode="library"] #ath-layer { display: none; }
 .lib-q-meta { font-size: 12px; letter-spacing: .04em; opacity: .7; }
 .lib-q-acts { display: flex; gap: 6px; flex-wrap: wrap; }
 .lib-qs { font-size: 14px; }
+
+/* Who wrote it (11 Dec 2026): an AI's idea or refinement is labelled with its name, never as yours; a change of mind is marked as one. */
+.ath-pv.ai { border-color: rgba(255, 196, 120, .5); color: #ffd9a8; }
+.ath-spine li.ai::before { border-color: #ffc478; }
+.ath-spine li.ai em { color: #ffd9a8; }
+.ath-spine li.turn::before { background: var(--gold, #e9c46a); border-color: var(--gold, #e9c46a); }
+.ath-spine li.turn time em { color: var(--gold, #e9c46a); font-weight: 600; }
+.ath-turnbox { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; font: 500 13px/1.3 var(--sans); color: var(--dim); }
+.ath-turnbox input { width: 18px; height: 18px; margin: 0; accent-color: var(--gold, #e9c46a); }

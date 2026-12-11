@@ -11,15 +11,24 @@
 
    openKnowledge({ vault, curated, history, research, reviews }) -> {
      stats(), get(ref), search(q, opts), connections(ref, opts), related(ref, opts), versions(ref), questions(), facets(),
-     historyFor({ regions, from, to, includeWorld, limit }), reviews(), review(relationId, status, reason) } */
+     historyFor({ regions, from, to, includeWorld, limit }), reviews(), review(relationId, status, reason),
+     capture(fields, { by }), refine(ref, text, { by, kind, supersedes }) }
+
+   capture and refine are how anything other than the present forms (Astra, an AI's proposal) adds to the vault. Like review(), they
+   only shape and check the row; the app stores it. Each needs `by`: the owner, or a named AI ("ai:<agent>[:<model>]"). An AI's idea is
+   kept as proposed by that AI and shown so, never as the owner's; only the owner records a change of position (11 Dec 2026). */
 import { createKnowledge, ref } from "./knowledge.mjs";
 import { expandInquiries, inquiryDirectory } from "./knowledge-inquiries.mjs";
 import v1 from "../data/inquiries-v1.mjs";
 import v3 from "../data/inquiries-v3.mjs";
 import { historyContext } from "../../../kit/knowledge-context.mjs";
+import { author } from "./model.js";
 
 export const knowledgeApi = "athenaeum.knowledge-api/1";
 const STATUSES = ["confirmed", "rejected", "proposed"];
+const IDEA_STATUS = ["live", "parked", "merged", "done"], KINDS = ["refinement", "position-change"];
+const localDay = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const who = (by) => { const a = author(by); ok(a, 'by must be "owner" or "ai:<agent>[:<model>]"'); return a; };
 const ok = (b, m) => { if (!b) throw new TypeError(m); };
 
 /** The editorial question routes that still point at real records: v1's hand-built routes, then the v2 and v3 catalogs. A route
@@ -86,6 +95,25 @@ export function openKnowledge({ vault = [], curated = [], history = [], research
     historyFor(opts) { return historyContext(history, opts); },
     /** Every owner decision on this device, applied or kept as history, with the reason it was not applied. */
     reviews() { return ledger.map((x) => ({ ...x })); },
+    /** A new idea, checked and shaped; the caller stores it (Athenaeum: S.add("ideas", row)). The owner's is "typed"; an AI's keeps
+        origin "ai" and its name, and Athenaeum shows it as proposed by that AI. */
+    capture({ title, body, tags = [], why = "", status = "live" } = {}, { by, today } = {}) {
+      const a = who(by), t = String(title || "").trim(), b = String(body || "").trim();
+      ok(t && t.length <= 120, "a title of 1 to 120 characters"); ok(b && b.length <= 2000, "a body of 1 to 2000 characters"); ok(IDEA_STATUS.includes(status), "status must be live, parked, merged or done");
+      const tg = (Array.isArray(tags) ? tags : String(tags).split(",")).map((x) => String(x).trim().toLowerCase().replace(/\s+/g, "-")).filter(Boolean).slice(0, 20);
+      return { title: t, body: b, tags: tg, created: today || localDay(), chain: [], lastResurfaced: null, archived: false, origin: a.kind === "owner" ? "typed" : "ai", by: a.kind === "owner" ? "owner" : String(by), status, ...(String(why).trim() ? { why: String(why).trim().slice(0, 400) } : {}) };
+    },
+    /** A refinement of one of the owner's ideas, or (the owner only) a change of position: what was thought before stays as it was and
+        this says what is thought now, optionally naming the moment it replaces ("origin" or "chain[N]"). Returns the idea's id and the
+        entry; the caller appends it to that idea's chain. */
+    refine(id, text, { by, kind = "refinement", supersedes, today } = {}) {
+      const a = who(by), n = model.get(id), x = String(text || "").trim();
+      ok(n && n.namespace === "vault", "only an idea in the vault can be refined"); ok(x && x.length <= 2000, "text of 1 to 2000 characters"); ok(KINDS.includes(kind), "kind must be refinement or position-change");
+      ok(kind !== "position-change" || a.kind === "owner", "only the owner records a change of position");
+      const len = Array.isArray(n.record.chain) ? n.record.chain.length : 0;
+      ok(supersedes == null || supersedes === "origin" || (new RegExp("^chain\\[(\\d+)\\]$").test(supersedes) && +supersedes.slice(6, -1) < len), "supersedes is origin or chain[N] of this idea");
+      return { idea: n.sourceId, entry: { date: today || localDay(), text: x, by: a.kind === "owner" ? "owner" : String(by), ...(kind === "position-change" ? { kind } : {}), ...(supersedes != null ? { supersedes } : {}) } };
+    },
     /** The row to append for a decision on a route; the caller stores it (Athenaeum: S.add("reviews", row)). */
     review(relationId, status, reason) {
       const rel = relations.get(relationId);
