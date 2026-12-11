@@ -11,7 +11,9 @@ jobs:
   proofs:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.deployment_status.state == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # 30 (was 20): the suite grew to 63 proofs with the workflow proofs of 10-11 Dec and its live step took 18 minutes, so two runs
+    # on unchanged code were cut off after 53 proofs (11 Dec 2026); the local job in checks.yml has 25 for a faster, local server.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
