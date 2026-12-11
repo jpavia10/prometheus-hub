@@ -22,6 +22,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-11] Claude: deck d181: a pillar's picture no longer pushes the page down on a cold visit
+- Live PERF-2 failed on d180 with Odyssey's layout shift 0.40 (once before, 10 Dec). Traced on the live site with a throttled phone: in 5 of 10 cold visits the content painted first and the stage (`PK.stage`, 412 px) was inserted above it later, after the data scripts, 0.20 each time. Every page with a stage could do it; PERF-2 only saw Odyssey because it is visited first, uncached.
+- Each of the 26 stage pages now reserves its slot in the HTML (frame sized by its own CSS, readouts by their measured height); `PK.stage` fills the slot instead of inserting. Stage heights unchanged on all 26 at phone and desktop width. Guard `proofs/unit/stage-slot.test.mjs`.
+
 ### [2026-12-11] Claude: deck d180: Athenaeum knows who wrote what (Astra's last small prerequisites)
 - The knowledge API writes: `capture(fields, { by })` and `refine(ref, text, { by, kind, supersedes })` shape a new idea or refinement for the app to store, and every one names who wrote it (`owner`, or `ai:<agent>[:<model>]`). An AI's idea shows as "Proposed by <AI>" ("not by you" on its page); before this, any idea with no source read "Typed by you", and an AI's refinement on a typed idea read "you".
 - A change of mind is its own kind: the refine form's "This changes my mind" keeps `kind: "position-change"`, shown as "you changed your mind" and reported by `versions()`; only the owner records one. Contract `docs/architecture/ATHENAEUM-KNOWLEDGE.md` sections 4, 5, 7 (nothing small remains before a creative build); unit tests; browser proof ATH-KNOW-2.

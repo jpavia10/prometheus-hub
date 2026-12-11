@@ -49,9 +49,21 @@
   function stage(o) {
     const shell = document.querySelector(".shell"), hero = shell && shell.querySelector(".hero"), main = document.getElementById("app");
     if (!shell || !main || document.documentElement.classList.contains("is-embed")) return null;
-    const canvas = PK.h("canvas", { "aria-hidden": "true" }), layer = PK.h("div.pk-stage-layer"), reads = PK.h("div.pk-stage-reads", { role: "group", "aria-label": o.label || "At a glance" });
-    const sec = PK.h("section.pk-stage", { "aria-label": o.label || "At a glance" }, PK.h("div.pk-stage-frame", null, canvas, layer), reads);
-    (hero && hero.nextSibling ? shell.insertBefore(sec, hero.nextSibling) : shell.insertBefore(sec, main));
+    const canvas = PK.h("canvas", { "aria-hidden": "true" }), layer = PK.h("div.pk-stage-layer");
+    // The page holds the picture's place from the start (<section class="pk-stage" data-stage-slot>, sized by the frame's own CSS and the
+    // readouts' measured height): inserted only now, after the data scripts, it pushed the page down once already painted (Odyssey's
+    // live PERF-2 layout shift of 0.40 on a cold visit, 11 Dec 2026). A page without a slot still gets the section inserted here.
+    const slot = shell.querySelector("section.pk-stage[data-stage-slot]");
+    let sec, reads;
+    if (slot) {
+      sec = slot; sec.removeAttribute("data-stage-slot"); sec.removeAttribute("aria-hidden"); sec.setAttribute("aria-label", o.label || "At a glance");
+      (sec.querySelector(".pk-stage-frame") || sec.insertBefore(PK.h("div.pk-stage-frame"), sec.firstChild)).append(canvas, layer);
+      reads = sec.querySelector(".pk-stage-reads") || sec.appendChild(PK.h("div.pk-stage-reads")); reads.setAttribute("role", "group"); reads.setAttribute("aria-label", o.label || "At a glance");
+    } else {
+      reads = PK.h("div.pk-stage-reads", { role: "group", "aria-label": o.label || "At a glance" });
+      sec = PK.h("section.pk-stage", { "aria-label": o.label || "At a glance" }, PK.h("div.pk-stage-frame", null, canvas, layer), reads);
+      (hero && hero.nextSibling ? shell.insertBefore(sec, hero.nextSibling) : shell.insertBefore(sec, main));
+    }
     const g = canvas.getContext("2d"), S = { w: 1, h: 1, dpr: 1, t: 0, dt: 0, still: STILL, ptr: { x: -1, y: -1, on: false, down: false }, layer, canvas, data: null, accent: css("--accent", "#7fd1ff"), accent2: css("--accent-2", "#b9a2ff"), tick: 0 };
     const ripples = [];
     const pillarSlug = ((document.body && document.body.dataset.pillar) || "stage").toUpperCase();

@@ -1,0 +1,33 @@
+// A pillar's picture (kit/stage.js) holds its place from the first paint: every page that loads the stage has one reserved slot right
+// after its hero and before its content, so the picture arriving after the data scripts does not push the page down (Odyssey's live
+// PERF-2 layout shift of 0.40 on a cold visit, 11 Dec 2026).
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..", "..");
+
+test("every page with a stage reserves its slot after the hero, before the content", () => {
+  const bad = [];
+  let n = 0;
+  for (const dir of fs.readdirSync(path.join(ROOT, "pillars"))) {
+    const f = path.join(ROOT, "pillars", dir, "index.html"); if (!fs.existsSync(f)) continue;
+    const s = fs.readFileSync(f, "utf8"); if (!/kit\/stage\.js/.test(s)) continue; n++;
+    const slots = s.match(/<section class="pk-stage" data-stage-slot[^>]*>/g) || [];
+    const at = s.indexOf("data-stage-slot"), hero = s.search(/<section class="[^"]*\bhero\b/), main = s.indexOf('<main id="app"');
+    if (slots.length !== 1) bad.push(`${dir}: ${slots.length} slots`);
+    else if (!(hero >= 0 && hero < at && at < main)) bad.push(`${dir}: slot not between hero and content`);
+    else if (!/<div class="pk-stage-frame"><\/div><div class="pk-stage-reads"><\/div><\/section>/.test(s.slice(at))) bad.push(`${dir}: slot lacks its frame and readouts`);
+  }
+  assert.ok(n >= 20, `${n} pages with a stage`);
+  assert.deepEqual(bad, []);
+});
+
+test("the stage adopts the slot instead of inserting a section, and the CSS holds the readouts' height while empty", () => {
+  const js = fs.readFileSync(path.join(ROOT, "kit/stage.js"), "utf8"), css = fs.readFileSync(path.join(ROOT, "kit/prometheus.css"), "utf8");
+  assert.match(js, /querySelector\("section\.pk-stage\[data-stage-slot\]"\)/);
+  assert.match(js, /removeAttribute\("data-stage-slot"\)/);
+  assert.match(css, /\.pk-stage-reads:empty \{ min-height: var\(--stage-reads, 82px\)/);
+  assert.match(css, /html\.is-embed \.pk-stage\[data-stage-slot\] \{ display: none; \}/);
+});
