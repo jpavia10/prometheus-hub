@@ -103,7 +103,7 @@ test("Astra's writes: capture and refine name who wrote them, an AI's idea is ne
   assert.throws(() => K.capture({ title: "", body: "b" }, { by: "owner" }));
 
   const r = K.refine(IDEA, "It became a cooperative.", { by: "ai:muse", today: "2026-12-11" });
-  assert.equal(r.idea, "imp20261113-63"); assert.deepEqual(r.entry, { date: "2026-12-11", text: "It became a cooperative.", by: "ai:muse" });
+  assert.equal(r.idea, "imp20261113-63"); const { id: mid, ...rest } = r.entry; assert.match(mid, /^m-/); assert.deepEqual(rest, { date: "2026-12-11", text: "It became a cooperative.", by: "ai:muse" });
   assert.equal(refinementBy({ origin: "typed" }, r.entry), "ai", "an AI's refinement on a typed idea is not shown as yours");
   assert.equal(refinementBy({ origin: "typed" }, { by: "you" }), "you");
   assert.throws(() => K.refine(IDEA, "x", { by: "ai:muse", kind: "position-change" }), /only the owner/);
@@ -119,4 +119,38 @@ test("Astra's writes: capture and refine name who wrote them, an AI's idea is ne
   assert.deepEqual(vs.map((v) => [v.type, v.actor]), [["refinement", "ai:muse"], ["position-change", "Owner"], ["refinement", "ai:muse"]]);
   assert.equal(vs[1].supersedes, "origin");
   assert.equal(vault.find((v) => v === seed).chain.length, (seed.chain || []).length, "the API never changes what it was given");
+});
+
+test("Astra's asks (ATH-AST-02): search a page at a time, tell 'that is all' from 'there is more', and keep the order", () => {
+  const K = openKnowledge(data), whole = K.search("energy", { limit: 5000, include: ["vault", "curated", "research", "history"] });
+  let page = K.searchPage("energy", { limit: 7, include: ["vault", "curated", "research", "history"] }), seen = [];
+  assert.equal(page.total, whole.length);
+  while (true) { seen.push(...page.hits.map((h) => h.id)); if (!page.nextCursor) break; page = K.searchPage("energy", { limit: 7, include: ["vault", "curated", "research", "history"], cursor: page.nextCursor }); }
+  assert.deepEqual(seen, whole.map((h) => h.id), "the pages join into the whole ranking");
+  const none = K.searchPage("zzqqxx");
+  assert.deepEqual([none.total, none.hits.length, none.nextCursor], [0, 0, null]);
+  assert.throws(() => K.searchPage("energy", { cursor: "o:99999" }), /cursor/);
+  assert.throws(() => K.searchPage("energy", { cursor: "next" }), /cursor/);
+});
+
+test("every moment has a locator that finds it again, and a refinement written through the API carries its own id", () => {
+  const K = openKnowledge(data), v = K.versions(IDEA);
+  assert.equal(v[0].locator, IDEA + "#origin");
+  for (const m of v) assert.deepEqual(K.moment(m.locator), m);
+  assert.equal(K.moment(IDEA + "#chain[999]"), null); assert.equal(K.moment("nothing"), null);
+  const { idea, entry } = K.refine(IDEA, "A later thought.", { by: "ai:astra", today: "2026-12-11" });
+  assert.match(entry.id, /^m-[0-9a-z]+$/);
+  const vault2 = vault.map((r) => (r.id === idea ? { ...r, chain: [...(r.chain || []), entry] } : r));
+  const K2 = openKnowledge({ ...data, vault: vault2 }), last = K2.versions(IDEA).at(-1);
+  assert.equal(last.id, entry.id); assert.match(String(last.actor), /astra/i);
+  assert.deepEqual(K2.moment(IDEA + "#" + entry.id), last);
+  assert.equal(last.type, "refinement", "an AI's refinement is never a change of position");
+});
+
+test("openExampleKnowledge opens only the shipped example data, and says what is missing", async () => {
+  const { openExampleKnowledge } = await import("../../pillars/athenaeum/js/knowledge-api.mjs");
+  const g = {}; for (const rel of ["ideas-seed.js", "data/ideas-curated.js", "data/world-history.js", "data/ideas-realworld.js"]) vm.runInNewContext(fs.readFileSync(new URL(rel, base), "utf8"), { window: g });
+  const same = JSON.parse(JSON.stringify(g)), K = openExampleKnowledge(same);
+  assert.equal(K.stats().canonicalIdeas, vault.length + curated.length);
+  assert.throws(() => openExampleKnowledge({ ...same, ATHENAEUM_IDEAS: undefined }), /example vault is not loaded/);
 });

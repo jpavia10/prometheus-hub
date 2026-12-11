@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
 
 
 - OBS-GRK-06 · Observatory: the 22 feeds still answer today: status, last item date and any move (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -20,7 +20,7 @@ Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-11 15:26 UTC · 4 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 4 open in this pillar.
 
 
 - OBS-GEM-09 · Observatory: five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon · due 2026-12-14
@@ -34,7 +34,7 @@ Updated 2026-12-11 15:26 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
 
 
 - OBS-MUS-03 · Observatory: Audit 'Each feed's terms' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
@@ -46,7 +46,7 @@ Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 
 - OBS-GPT-01 · Observatory: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -56,14 +56,14 @@ Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Observatory right now.
 
 ## Astra
 
-Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Observatory right now.

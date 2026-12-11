@@ -2880,7 +2880,7 @@
     {
      "id": "ATH-AST-01",
      "title": "Athenaeum: the creative experience, a lab prototype on the knowledge API (branch astra/ATH-AST-01 or a ZIP)",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-11",
      "due": "2026-12-23",
      "why": "Joseph, 11 Dec 2026: he runs Astra at work; Athenaeum's creative experience, now that its prerequisites are in place (deck d180).",
@@ -2914,12 +2914,13 @@
       "a change outside the files the assignment allows",
       "real personal data",
       "delivered anywhere but the place named here"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 344): SHA-256 matches; run at 390x844 with touch: no console errors, no request outside the page's own folder and data (its CSP has connect-src 'none'), every route through openKnowledge() only. Every rule holds: question routes read 'asks · proposed · ChatGPT', imported refinements read 'Author unrecorded', a change of position appears only for an explicit position-change moment, history is labelled 'Context only'. Follow, Retrace (browser back), Find, an empty search and All questions all work; no WebGL; reduced-motion CSS. Placed unlinked at pillars/athenaeum/lab/astra/ (deck d183) for Joseph to try on his phone; whether it ships is his call."
     },
     {
      "id": "ATH-AST-02",
      "title": "Athenaeum: what the knowledge API lacks, from the builder's side (notes with the calls you wanted)",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-11",
      "due": "2026-12-23",
      "why": "Joseph, 11 Dec 2026: he runs Astra at work; Athenaeum's creative experience, now that its prerequisites are in place (deck d180).",
@@ -2936,6 +2937,48 @@
      "deliver": {
       "file": "athenaeum_astra_api-notes_{YYYYMMDD-HHMM}.md",
       "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "as ATH-ASTRA-1.md says"
+     },
+     "count": 1,
+     "self_check": [
+      "Every acceptance point in ATH-ASTRA-1.md holds on the baseline you name.",
+      "Nothing outside the files it allows is changed.",
+      "No real personal data."
+     ],
+     "done_when": "Claude checks every acceptance point in ATH-ASTRA-1.md and they hold.",
+     "checks": [
+      "Claude runs it against ATH-ASTRA-1.md's acceptance list on the baseline."
+     ],
+     "rejected_if": [
+      "an acceptance point in ATH-ASTRA-1.md fails",
+      "a change outside the files the assignment allows",
+      "real personal data",
+      "delivered anywhere but the place named here"
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 345): four asks, each with the call, its arguments, what it returns and the screen that needed it. Added to the knowledge API (deck d183, tested): searchPage(q, {limit, include, cursor}) -> {hits, total, nextCursor}; a locator on every moment and moment(locator), with an id of its own on every moment written through refine(); openExampleKnowledge(). Held: contextWindows(ideaRef): no idea records a place and span yet, and an idea's own date is not evidence, so the API offers nothing it would guess."
+    },
+    {
+     "id": "ATH-AST-03",
+     "title": "Common Threads, round 2: use the new API calls, and the owner's phone pass",
+     "state": "now",
+     "added": "2026-12-11",
+     "due": "2026-12-23",
+     "why": "Your lab passed every acceptance point and three of your four API asks are in the API (deck d183). Joseph has not tried it on his phone yet.",
+     "unlocks": "A lab the owner can judge as the Athenaeum experience, on the API as it now stands.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/ATHENAEUM-KNOWLEDGE.md (section 5: searchPage, moment, openExampleKnowledge)",
+      "https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/lab/astra/ (your lab, live and unlinked)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/ATH-ASTRA-1.md"
+     ],
+     "steps": [
+      "Open with openExampleKnowledge() instead of binding the four globals yourself.",
+      "Find: page with searchPage and say 'that is all' when nextCursor is null; Refinement moments: use each moment's locator, not node.id+'@'+i.",
+      "Small fixes from the review: '1 routes' reads '1 route'; a set-aside route can be shown (and marked as set aside) when the reader asks for it.",
+      "Keep every rule from round 1; change only pillars/athenaeum/lab/astra/."
+     ],
+     "deliver": {
+      "file": "branch astra/ATH-AST-03, or athenaeum_astra_lab-r2_{YYYYMMDD-HHMM}.zip + .sha256.txt",
+      "folder": "a branch in jpavia10/prometheus-hub (never main), or as a ZIP: Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
       "shape": "as ATH-ASTRA-1.md says"
      },
      "count": 1,

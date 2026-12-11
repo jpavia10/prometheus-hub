@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 
 - ATH-GRK-05 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
 
 
 - ATH-GEM-21 · Athenaeum: History: California from the Mexican era to the railroad, 1821-1876 (25 entries) · due 2026-12-14
@@ -30,7 +30,7 @@ Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
 
 
 - ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15) · due 2026-12-10 · DELIVERED 2026-12-08, waiting for its check (do not redo)
@@ -42,7 +42,7 @@ Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
 
 
 - ATH-GPT-01 · Athenaeum · Idea Vault: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -54,17 +54,15 @@ Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Athenaeum · Idea Vault right now.
 
 ## Astra
 
-Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 1 open in this pillar.
 
 
-- ATH-AST-01 · Athenaeum: the creative experience, a lab prototype on the knowledge API (branch astra/ATH-AST-01 or a ZIP) · due 2026-12-23
-    make: branch astra/ATH-AST-01, or athenaeum_astra_lab_{YYYYMMDD-HHMM}.zip + .sha256.txt · how many: 1 · done when: Claude checks every acceptance point in ATH-ASTRA-1.md and they hold.
-- ATH-AST-02 · Athenaeum: what the knowledge API lacks, from the builder's side (notes with the calls you wanted) · due 2026-12-23
-    make: athenaeum_astra_api-notes_{YYYYMMDD-HHMM}.md · how many: 1 · done when: Claude checks every acceptance point in ATH-ASTRA-1.md and they hold.
+- ATH-AST-03 · Common Threads, round 2: use the new API calls, and the owner's phone pass · due 2026-12-23
+    make: branch astra/ATH-AST-03, or athenaeum_astra_lab-r2_{YYYYMMDD-HHMM}.zip + .sha256.txt · how many: 1 · done when: Claude checks every acceptance point in ATH-ASTRA-1.md and they hold.

@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 
 - QMR-GRK-03 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
 
 
 - QMR-GEM-01 · Quartermaster: how long 30 pantry staples keep, and FEMA's and USDA's household storage guidance · due 2026-12-14
@@ -30,7 +30,7 @@ Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 3 open in this pillar.
 
 
 - QMR-MUS-03 · Quartermaster · Supply & Valley Runs: the signature-experience brief Carbon will build from · due 2026-12-18
@@ -42,7 +42,7 @@ Updated 2026-12-11 15:26 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 
 - QMR-GPT-01 · Quartermaster · Supply & Valley Runs: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Quartermaster · Supply & Valley Runs right now.
 
 ## Astra
 
-Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Quartermaster · Supply & Valley Runs right now.

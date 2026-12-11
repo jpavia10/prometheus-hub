@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 15:26 UTC",
+ "updated": "2026-12-11 19:06 UTC",
  "tasks": [
   {
    "due": "2026-11-09",
@@ -1289,28 +1289,6 @@
    "count": 15
   },
   {
-   "due": "2026-12-15",
-   "pillar": "hub",
-   "pillar_name": "Prometheus Hub",
-   "ai": "chatgpt",
-   "ai_name": "ChatGPT",
-   "id": "HUB-GPT-02",
-   "title": "TRIAL: blind second read of 45 rows from 15 Gemini files nobody has read yet",
-   "state": "now",
-   "count": 45
-  },
-  {
-   "due": "2026-12-16",
-   "pillar": "hub",
-   "pillar_name": "Prometheus Hub",
-   "ai": "chatgpt",
-   "ai_name": "ChatGPT",
-   "id": "HUB-GPT-12",
-   "title": "Red team: break the record contract, hand-off and reveal (failing tests only)",
-   "state": "now",
-   "count": 3
-  },
-  {
    "due": "2026-12-16",
    "pillar": "midas",
    "pillar_name": "Midas Ledger",
@@ -2403,6 +2381,28 @@
    "due": "2026-12-18",
    "pillar": "hub",
    "pillar_name": "Prometheus Hub",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HUB-GPT-14",
+   "title": "Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial)",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HUB-GPT-15",
+   "title": "Red team, round 2: hand-off, reveal and quick capture (failing tests only)",
+   "state": "now",
+   "count": 3
+  },
+  {
+   "due": "2026-12-18",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
    "ai": "grok",
    "ai_name": "Grok",
    "id": "HUB-GRK-06",
@@ -3384,19 +3384,8 @@
    "pillar_name": "Athenaeum · Idea Vault",
    "ai": "astra",
    "ai_name": "Astra",
-   "id": "ATH-AST-01",
-   "title": "Athenaeum: the creative experience, a lab prototype on the knowledge API (branch astra/ATH-AST-01 or a ZIP)",
-   "state": "now",
-   "count": 1
-  },
-  {
-   "due": "2026-12-23",
-   "pillar": "athenaeum",
-   "pillar_name": "Athenaeum · Idea Vault",
-   "ai": "astra",
-   "ai_name": "Astra",
-   "id": "ATH-AST-02",
-   "title": "Athenaeum: what the knowledge API lacks, from the builder's side (notes with the calls you wanted)",
+   "id": "ATH-AST-03",
+   "title": "Common Threads, round 2: use the new API calls, and the owner's phone pass",
    "state": "now",
    "count": 1
   },

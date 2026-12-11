@@ -4,71 +4,32 @@
 
 **CREATIVE BUILDER (Joseph, 11 Dec 2026: he runs you at work): Athenaeum's creative experience on its knowledge API. Read docs/architecture/assignments/ATH-ASTRA-1.md first.**
 
-Updated 2026-12-11 15:26 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Astra/HOMEWORK — Astra (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_astra.txt.
+Updated 2026-12-11 19:06 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Astra/HOMEWORK — Astra (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_astra.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. ATH-AST-01 · Athenaeum: the creative experience, a lab prototype on the knowledge API (branch astra/ATH-AST-01 or a ZIP)
+## 1. ATH-AST-03 · Common Threads, round 2: use the new API calls, and the owner's phone pass
 
 **Due:** 2026-12-23 · **State:** now
 
-**Why:** Joseph, 11 Dec 2026: he runs Astra at work; Athenaeum's creative experience, now that its prerequisites are in place (deck d180).
+**Why:** Your lab passed every acceptance point and three of your four API asks are in the API (deck d183). Joseph has not tried it on his phone yet.
 
-**What it unlocks:** The intellectual landscape the owner asked for, built on the real knowledge API, for him to judge before anything replaces the present pages.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/ATH-ASTRA-1.md (the whole assignment: baseline, interface, acceptance)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. Read ATH-ASTRA-1.md whole, and everything it lists under Baseline or Read first, before writing anything.
-2. Meet every acceptance point and say in a short note how you checked each.
-
-**Make:** `branch astra/ATH-AST-01, or athenaeum_astra_lab_{YYYYMMDD-HHMM}.zip + .sha256.txt`
-
-**Save in:** a branch in jpavia10/prometheus-hub (never main), or the folder named here as a ZIP when you cannot push: Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `as ATH-ASTRA-1.md says`
-
-**Before you save, check every one of these yourself:**
-- [ ] Every acceptance point in ATH-ASTRA-1.md holds on the baseline you name.
-- [ ] Nothing outside the files it allows is changed.
-- [ ] No real personal data.
-
-**How many:** 1
-
-**Done when:** Claude checks every acceptance point in ATH-ASTRA-1.md and they hold.
-
-**How Claude checks it:**
-- Claude runs it against ATH-ASTRA-1.md's acceptance list on the baseline.
-
-**Not done (sent back) if:**
-- an acceptance point in ATH-ASTRA-1.md fails
-- a change outside the files the assignment allows
-- real personal data
-- delivered anywhere but the place named here
-
-## 2. ATH-AST-02 · Athenaeum: what the knowledge API lacks, from the builder's side (notes with the calls you wanted)
-
-**Due:** 2026-12-23 · **State:** now
-
-**Why:** Joseph, 11 Dec 2026: he runs Astra at work; Athenaeum's creative experience, now that its prerequisites are in place (deck d180).
-
-**What it unlocks:** Claude adds the calls that hold up, so the creative build never works around the API.
+**What it unlocks:** A lab the owner can judge as the Athenaeum experience, on the API as it now stands.
 
 **Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/ATH-ASTRA-1.md (the whole assignment: baseline, interface, acceptance)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/ATHENAEUM-KNOWLEDGE.md (section 5: searchPage, moment, openExampleKnowledge)
+- https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/lab/astra/ (your lab, live and unlinked)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/ATH-ASTRA-1.md
 
 **Do this:**
-1. Read ATH-ASTRA-1.md whole, and everything it lists under Baseline or Read first, before writing anything.
-2. Meet every acceptance point and say in a short note how you checked each.
+1. Open with openExampleKnowledge() instead of binding the four globals yourself.
+2. Find: page with searchPage and say 'that is all' when nextCursor is null; Refinement moments: use each moment's locator, not node.id+'@'+i.
+3. Small fixes from the review: '1 routes' reads '1 route'; a set-aside route can be shown (and marked as set aside) when the reader asks for it.
+4. Keep every rule from round 1; change only pillars/athenaeum/lab/astra/.
 
-**Make:** `athenaeum_astra_api-notes_{YYYYMMDD-HHMM}.md`
+**Make:** `branch astra/ATH-AST-03, or athenaeum_astra_lab-r2_{YYYYMMDD-HHMM}.zip + .sha256.txt`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+**Save in:** a branch in jpavia10/prometheus-hub (never main), or as a ZIP: Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
 **Shape:** `as ATH-ASTRA-1.md says`
 

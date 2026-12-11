@@ -3169,7 +3169,7 @@
      "review": "Withdrawn 2026-11-16: the desk it audits was replaced by the game menu; HUB-GEM menu audit covers it."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-26",
      "id": "HUB-GPT-02",
      "title": "TRIAL: blind second read of 45 rows from 15 Gemini files nobody has read yet",
@@ -3244,7 +3244,8 @@
       "fewer than 45 rows, or rows padded to reach the count",
       "a file saved anywhere but the folder named here, or under another name"
      ],
-     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; due moved from 6 Dec)"
+     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; due moved from 6 Dec)",
+     "review": "Reviewed by Claude 2026-12-11 (score 9, row 343): 45 of 45 rows in the sheet's exact fields; 28 pages opened, 17 not opened with the reason named (403, sign-in walls, a PDF too large). quote_on_page: 24 yes, 1 partly, 14 no, 6 n/a. Claude re-found 19 of the 22 quotes it could reach word for word; the 3 not found are on script-rendered pages. The trial passes (8 or better): ChatGPT is now a second reader, and the next sheet is HUB-GPT-14."
     },
     {
      "id": "HUB-GPT-03",
@@ -3419,7 +3420,7 @@
     {
      "id": "HUB-GPT-12",
      "title": "Red team: break the record contract, hand-off and reveal (failing tests only)",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-11",
      "due": "2026-12-16",
      "why": "Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.",
@@ -3453,7 +3454,8 @@
       "a change outside the files the assignment allows",
       "real personal data",
       "delivered anywhere but the place named here"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-11 (score 9, row 342): 5 defects proved, each with a failing test, all real breaches of RECORDS.md section 3: ids were trimmed so ' x' and 'x' resolved to one record; an AI-proposed link could arrive accepted; a source or causal link could name no source; a record could be linked to itself through a prefix alias; and dedupe merged links across collections. All 5 fail on baseline 4c3098c1 and pass after the fix in kit/links.js (deck d183); proofs/unit/redteam-records.test.mjs is kept as written. Scope covered records and links only: hand-off, reveal and quick-capture are round 2 (HUB-GPT-15)."
     },
     {
      "id": "HUB-GPT-13",
@@ -3489,6 +3491,126 @@
      ],
      "rejected_if": [
       "an acceptance point in PROOF-SHARDS-chatgpt.md fails",
+      "a change outside the files the assignment allows",
+      "real personal data",
+      "delivered anywhere but the place named here"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-11",
+     "id": "HUB-GPT-14",
+     "title": "Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial)",
+     "due": "2026-12-18",
+     "why": "Your trial read scored 9: you are now a second reader. Trial 1 covered 3 rows of each of 15 Gemini files; the rest of their rows still have no second read, so they are not shown in their pillars.",
+     "unlocks": "Every row you confirm goes into its pillar with your name as its second reader; a row you cannot confirm goes back to Gemini to re-source.",
+     "inputs": [
+      "The trial sheet, for the 15 file names and the row shape: https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/review/chatgpt-trial-1.json",
+      "The 15 files themselves: search Drive (Prometheus Hub) by each file name in the trial sheet's 'file' field; each is a JSON array of rows with a source URL",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "For each of the 15 files, read every row that is not already in trial 1 (trial 1 lists file + row).",
+      "Open the row's own page. Write what the page says for the row's values, in the page's words, and copy the sentence that shows them.",
+      "If a page will not open, say what happened (403, sign-in, PDF too large) and move on: never fill from memory.",
+      "Keep the trial's fields, plus 'file' (the Gemini file name)."
+     ],
+     "deliver": {
+      "file": "hub_chatgpt_second-read-r2_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row: file, task, row, opened, page_says, quote_on_page, quote"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "file",
+       "type": "text",
+       "rule": "the Gemini file name"
+      },
+      {
+       "name": "task",
+       "type": "text",
+       "rule": "the row's task from the sheet"
+      },
+      {
+       "name": "row",
+       "type": "number",
+       "rule": "the row's row from the sheet"
+      },
+      {
+       "name": "opened",
+       "type": "text",
+       "rule": "'yes', or what happened (404, login wall, redirected to ..., PDF too large ...)"
+      },
+      {
+       "name": "page_says",
+       "type": "text",
+       "rule": "one 'field: value' per field under 'read', separated by ' | ', in the page's words; 'not stated' when the page does not say"
+      },
+      {
+       "name": "quote_on_page",
+       "type": "text",
+       "rule": "yes, partly, no, or n/a when the row has no quote_to_find"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "the sentence on the page that shows your values, copied word for word, 300 characters at most"
+      }
+     ],
+     "self_check": [
+      "Every value is what the page you opened today says, not what you expect it to say.",
+      "Every quote is copied word for word and Ctrl+F finds it on the page.",
+      "45 rows, k 1 to 45, valid JSON, named exactly as asked."
+     ],
+     "done_when": "45 rows, each with what its page says or exactly why it could not be read.",
+     "checks": [
+      "Claude compares every row with Gemini's file (the copies in the desk's _kept folder in Drive) and opens 6 of your quotes."
+     ],
+     "rejected_if": [
+      "a value that is not on the page (Claude opens rows at random)",
+      "a quote that Ctrl+F does not find on the page it cites",
+      "Gemini's own words copied back instead of the page's",
+      "fewer than 45 rows, or rows padded to reach the count",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; due moved from 6 Dec)"
+    },
+    {
+     "id": "HUB-GPT-15",
+     "title": "Red team, round 2: hand-off, reveal and quick capture (failing tests only)",
+     "state": "now",
+     "added": "2026-12-11",
+     "due": "2026-12-18",
+     "why": "Round 1 (HUB-GPT-12) proved 5 real defects in records and links, all fixed in d183 with your tests kept. It did not reach the three other surfaces the assignment named.",
+     "unlocks": "Every defect you prove in hand-off, reveal or quick capture is fixed, with your test kept.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/RED-TEAM-chatgpt.md (the whole assignment: baseline, interface, acceptance)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "Read RED-TEAM-chatgpt.md again; the baseline is now main at deck d183 or later (name the commit).",
+      "Attack the rest of kit/kit.js the brief names: the hand-off (PK.handTo, PK.takeHand), the reveal (PK.reveal) and the generic quick-capture reader (its line 17-19 list is the place to start). Leave records and links alone unless the fix in d183 opened a new hole.",
+      "Deliver failing tests only, one per defect, with a one-line README per test saying which contract line it breaks."
+     ],
+     "deliver": {
+      "file": "hub_chatgpt_redteam-r2_{YYYYMMDD-HHMM}.zip + .sha256.txt",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "as RED-TEAM-chatgpt.md says"
+     },
+     "count": 3,
+     "self_check": [
+      "Every acceptance point in RED-TEAM-chatgpt.md holds on the baseline you name.",
+      "Nothing outside the files it allows is changed.",
+      "No real personal data."
+     ],
+     "done_when": "Claude checks every acceptance point in RED-TEAM-chatgpt.md and they hold.",
+     "checks": [
+      "Claude runs it against RED-TEAM-chatgpt.md's acceptance list on the baseline."
+     ],
+     "rejected_if": [
+      "an acceptance point in RED-TEAM-chatgpt.md fails",
       "a change outside the files the assignment allows",
       "real personal data",
       "delivered anywhere but the place named here"

@@ -65,9 +65,11 @@ mind"); the same mark from anyone else reads as a refinement. What was thought b
 | `stats()` | nodes, relations, ideas, questions, routes, routes no longer pointing at a real record, decisions |
 | `get(ref)` | `{ id, collection, sourceId, title, record }` |
 | `search(q, { limit, include })` | ranked records by recorded fields and question routes; dates and categories never decide identity |
+| `searchPage(q, { limit, include, cursor })` | `{ hits, total, nextCursor }`: the same ranking a page at a time; `nextCursor` is null once exhausted; order fixed for one snapshot (Astra, ATH-AST-02) |
 | `connections(ref, { includeRejected })` | every relation touching a record, with type, status and provenance |
 | `related(ref, { limit })` | unlinked ideas sharing tags or rare terms (suggestions) |
-| `versions(ref)` | origin and refinements |
+| `versions(ref)` | origin and refinements, each with a `locator` (`<ref>#origin`, `#chain[N]`: a chain is only appended to, so N stays) and, when written through `refine()`, its own `id` |
+| `moment(locator)` | one moment by `<ref>#origin`, `#chain[N]` or `#<moment id>`, or null (Astra, ATH-AST-02) |
 | `questions()` | each question with its routes: relation id, idea, reason, proposer, effective status |
 | `facets()` | recorded tags and themes as ways in |
 | `historyFor({ regions, from, to, includeWorld, limit })` | canonical history entries around a place and span (nearness is not participation) |
@@ -75,6 +77,11 @@ mind"); the same mark from anyone else reads as a refinement. What was thought b
 | `review(relationId, status, reason)` | the row to append; the app stores it (`S.add("reviews", row)`) |
 | `capture(fields, { by })` | a new idea, checked and shaped (title, body, tags, why, status); the app stores it (`S.add("ideas", row)`) |
 | `refine(ref, text, { by, kind, supersedes })` | `{ idea, entry }`: a refinement, or the owner's change of position, for the app to append to that idea's chain |
+
+`openExampleKnowledge()` opens the same surface on the shipped example data only (`ideas-seed.js`, `data/ideas-curated.js`,
+`data/world-history.js`, `data/ideas-realworld.js`, loaded as scripts first), so a prototype never binds a person's vault by accident.
+Astra's fourth ask, `contextWindows(ideaRef)` (a documented place and span for an idea), waits for recorded data: no idea records a
+setting yet, and an idea's own date is not historical evidence, so the API offers nothing it would have to guess.
 
 ## 6. Storage, recovery, privacy
 

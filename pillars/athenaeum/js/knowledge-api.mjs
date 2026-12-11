@@ -10,9 +10,11 @@
    mind: nothing in this API infers one.
 
    openKnowledge({ vault, curated, history, research, reviews }) -> {
-     stats(), get(ref), search(q, opts), connections(ref, opts), related(ref, opts), versions(ref), questions(), facets(),
-     historyFor({ regions, from, to, includeWorld, limit }), reviews(), review(relationId, status, reason),
-     capture(fields, { by }), refine(ref, text, { by, kind, supersedes }) }
+     stats(), get(ref), search(q, opts), searchPage(q, { include, limit, cursor }), connections(ref, opts), related(ref, opts),
+     versions(ref), moment(locator), questions(), facets(), historyFor({ regions, from, to, includeWorld, limit }), reviews(),
+     review(relationId, status, reason), capture(fields, { by }), refine(ref, text, { by, kind, supersedes }) }
+   openExampleKnowledge() opens the same surface on the shipped example data only (the four script globals), never a person's vault.
+   searchPage, moment and openExampleKnowledge were asked for by Astra while building the first experience (ATH-AST-02, 11 Dec 2026).
 
    capture and refine are how anything other than the present forms (Astra, an AI's proposal) adds to the vault. Like review(), they
    only shape and check the row; the app stores it. Each needs `by`: the owner, or a named AI ("ai:<agent>[:<model>]"). An AI's idea is
@@ -30,6 +32,8 @@ const IDEA_STATUS = ["live", "parked", "merged", "done"], KINDS = ["refinement",
 const localDay = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const who = (by) => { const a = author(by); ok(a, 'by must be "owner" or "ai:<agent>[:<model>]"'); return a; };
 const ok = (b, m) => { if (!b) throw new TypeError(m); };
+const fnv = (t) => { let h = 0x811c9dc5; for (const c of t) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h.toString(36); };
+const MAX_HITS = 5000;
 
 /** The editorial question routes that still point at real records: v1's hand-built routes, then the v2 and v3 catalogs. A route
     whose anchor no longer appears in its record's title is dropped and reported, never guessed. */
@@ -68,6 +72,14 @@ export function openKnowledge({ vault = [], curated = [], history = [], research
   const titles = new Map([...vault.map((r) => [ref("vault", r.id), r.title]), ...curated.map((r) => [ref("curated", r.id), r.title])]);
   const { decisions, ledger, current } = decide(relations, reviews, titles);
   const model = createKnowledge({ vault, curated, history, research, overlay: { ...overlay, decisions } });
+  /* Each moment keeps its place: "<idea ref>#origin" or "#chain[N]" (a chain is only ever appended to, so N never moves), and a
+     moment written through refine() also carries an id of its own. */
+  const momentsOf = (id) => {
+    const n = model.get(id); if (!n) return [];
+    const chain = Array.isArray(n.record.chain) ? n.record.chain : [];
+    return model.moments(n.id).map((m) => { const f = m.ref.field, i = /^chain\[(\d+)\]$/.exec(f), mid = i && typeof chain[+i[1]]?.id === "string" ? chain[+i[1]].id : null;
+      return Object.freeze({ ...m, locator: n.id + "#" + (f === "record" ? "origin" : f), ...(mid ? { id: mid } : {}) }); });
+  };
   return Object.freeze({
     schema: knowledgeApi,
     stats: () => ({ ...model.stats(), questions: model.all("inquiry").length, routes: overlay.relations.length, routeIssues: issues.length, reviews: ledger.length, applied: decisions.length }),
@@ -75,12 +87,26 @@ export function openKnowledge({ vault = [], curated = [], history = [], research
     get(id) { const n = model.get(id); return n ? { id: n.id, collection: n.id.split("/")[1], sourceId: n.sourceId, title: n.title, record: n.record } : null; },
     /** Ranked records for a query, by recorded fields and question routes; dates and categories never decide identity. */
     search(q, { limit = 20, include = ["vault", "curated"] } = {}) { return model.discover(String(q || ""), { namespaces: include, limit }); },
+    /** The same ranking a page at a time: { hits, total, nextCursor }. nextCursor is null once the results are exhausted, so a reader
+        can tell "that is all" from "there is more". The order is fixed for one openKnowledge() snapshot; total counts at most 5000. */
+    searchPage(q, { limit = 20, include = ["vault", "curated"], cursor = null } = {}) {
+      ok(Number.isInteger(limit) && limit >= 1 && limit <= 200, "limit is 1 to 200");
+      const all = model.discover(String(q || ""), { namespaces: include, limit: MAX_HITS });
+      const at = cursor == null ? 0 : Number((/^o:(\d+)$/.exec(String(cursor)) || [])[1] ?? NaN);
+      ok(Number.isInteger(at) && at >= 0 && at <= all.length, "cursor is a nextCursor from this search");
+      return { hits: all.slice(at, at + limit), total: all.length, nextCursor: at + limit < all.length ? "o:" + (at + limit) : null };
+    },
     /** Every relation touching a record, with its type, status and provenance. Rejected routes are left out unless asked for. */
     connections(id, opts) { return model.connections(id, opts); },
     /** Ideas that share tags or terms and are not yet linked: a suggestion, never a relationship. */
     related(id, opts) { return model.suggest(id, opts); },
     /** An idea's origin and every refinement after it, each with its date and who made it where that is recorded. */
-    versions(id) { return model.moments(id); },
+    versions(id) { return momentsOf(id); },
+    /** One moment by its locator ("<idea ref>#origin", "#chain[N]", or "#<moment id>"), or null. */
+    moment(locator) {
+      const s = String(locator || ""), k = s.lastIndexOf("#"); if (k < 1) return null;
+      const key = s.slice(k + 1); return momentsOf(s.slice(0, k)).find((m) => m.locator.endsWith("#" + key) || m.id === key) || null;
+    },
     /** The questions and the routes from each to the ideas it reaches: each route's relation id (for review), the idea, the reason,
         who proposed it and its effective status. Set-aside routes are included so a reader can show them and undo the decision. */
     questions() {
@@ -112,7 +138,8 @@ export function openKnowledge({ vault = [], curated = [], history = [], research
       ok(kind !== "position-change" || a.kind === "owner", "only the owner records a change of position");
       const len = Array.isArray(n.record.chain) ? n.record.chain.length : 0;
       ok(supersedes == null || supersedes === "origin" || (new RegExp("^chain\\[(\\d+)\\]$").test(supersedes) && +supersedes.slice(6, -1) < len), "supersedes is origin or chain[N] of this idea");
-      return { idea: n.sourceId, entry: { date: today || localDay(), text: x, by: a.kind === "owner" ? "owner" : String(by), ...(kind === "position-change" ? { kind } : {}), ...(supersedes != null ? { supersedes } : {}) } };
+      const date = today || localDay(), by2 = a.kind === "owner" ? "owner" : String(by);
+      return { idea: n.sourceId, entry: { id: "m-" + fnv([n.id, len, date, by2, x].join("\u0001")), date, text: x, by: by2, ...(kind === "position-change" ? { kind } : {}), ...(supersedes != null ? { supersedes } : {}) } };
     },
     /** The row to append for a decision on a route; the caller stores it (Athenaeum: S.add("reviews", row)). */
     review(relationId, status, reason) {
@@ -123,4 +150,12 @@ export function openKnowledge({ vault = [], curated = [], history = [], research
       return { relation: rel.id, status, reason: reason ? String(reason).slice(0, 400) : "", target: rel.to, titleThen: titles.get(rel.to) ?? null, expected: prior };
     },
   });
+}
+
+/** The discovery surface on the shipped example data alone (ideas-seed.js, data/ideas-curated.js, data/world-history.js and
+    data/ideas-realworld.js, loaded as scripts first): what a prototype opens on, so it never binds a person's vault by accident. */
+export function openExampleKnowledge(g = globalThis) {
+  const data = { vault: g.ATHENAEUM_IDEAS, curated: g.ATHENAEUM_CURATED, history: g.PK_HISTORY?.entries, research: g.ATHENAEUM_REALWORLD };
+  for (const [k, v] of Object.entries(data)) ok(v != null, `the shipped example ${k} is not loaded (add its script tag first)`);
+  return openKnowledge(data);
 }

@@ -1,6 +1,6 @@
 {
- "built": "2026-12-11T15:26:55Z",
- "checked": "2026-12-11T15:26:55Z",
+ "built": "2026-12-11T19:06:55Z",
+ "checked": "2026-12-11T19:06:55Z",
  "version": 2,
  "today": "2026-12-11",
  "sources": {
@@ -18,12 +18,12 @@
    "entries": 212,
    "synced": "2026-12-08T07:10:47Z"
   },
-  "titan_scores": 188,
-  "hub_scores": 353,
+  "titan_scores": 191,
+  "hub_scores": 357,
   "pending_scores": 3
  },
  "totals": {
-  "todo": 277,
+  "todo": 276,
   "late": 6,
   "due7": 248,
   "delivered": 36,
@@ -32,18 +32,18 @@
  },
  "per": {
   "Gemini": {
-   "todo": 113,
+   "todo": 114,
    "late": 2,
-   "due7": 102,
+   "due7": 103,
    "delivered": 0,
    "queued": 2,
    "done7": 72,
    "withdrawn": 67,
-   "items": 1537,
+   "items": 1539,
    "floor": 81,
    "by": {
     "hub": 105,
-    "titan": 7,
+    "titan": 8,
     "tproj": 1,
     "board": 0
    },
@@ -64,97 +64,96 @@
    }
   },
   "Grok": {
-   "todo": 62,
+   "todo": 61,
    "late": 2,
-   "due7": 59,
+   "due7": 58,
    "delivered": 0,
    "queued": 1,
    "done7": 52,
    "withdrawn": 61,
-   "items": 704,
+   "items": 697,
    "floor": 54,
    "by": {
     "hub": 56,
-    "titan": 6,
+    "titan": 5,
     "tproj": 0,
     "board": 0
    },
    "probation": true,
    "scores": {
-    "n": 96,
-    "avg": 9.24,
-    "last10": 9.8,
+    "n": 97,
+    "avg": 9.23,
+    "last10": 9.6,
     "last": {
      "ai": "Grok",
-     "n": 341,
-     "date": "2026-12-10",
-     "what": "selling_grok_r4-fees-check_20261207-1753.md",
-     "task": "SEL-GRK-04",
-     "where": "Prometheus Hub",
-     "score": 10.0
+     "n": 45,
+     "date": "2026-12-11",
+     "what": "changes_grok_20261211-1017.jsonl (HW-grok-story-check-20261210-1, 3 lines)",
+     "score": 8.0,
+     "where": "Titan"
     }
    }
   },
   "Muse": {
-   "todo": 28,
+   "todo": 27,
    "late": 2,
-   "due7": 26,
+   "due7": 25,
    "delivered": 36,
    "queued": 31,
    "done7": 4,
    "withdrawn": 42,
-   "items": 119,
+   "items": 36,
    "floor": 81,
    "by": {
     "hub": 23,
-    "titan": 3,
+    "titan": 2,
     "tproj": 2,
     "board": 0
    },
    "probation": false,
    "scores": {
-    "n": 70,
-    "avg": 8.64,
-    "last10": 9.2,
+    "n": 72,
+    "avg": 8.67,
+    "last10": 9.5,
     "last": {
      "ai": "Muse",
-     "n": 271,
-     "date": "2026-12-07",
-     "what": "midas_muse_terms-check_20261207-0730.md",
-     "task": "MID-MUS-04",
-     "where": "Prometheus Hub",
-     "score": 10.0
+     "n": 57,
+     "date": "2026-12-11",
+     "what": "changes_muse_20261211-1834.jsonl (HW-muse-arbitrate-20261210-2, 4 lines)",
+     "score": 10.0,
+     "where": "Titan"
     }
    }
   },
   "ChatGPT": {
-   "todo": 63,
+   "todo": 64,
    "late": 0,
-   "due7": 60,
+   "due7": 61,
    "delivered": 0,
    "queued": 0,
    "done7": 0,
    "withdrawn": 2,
-   "items": 533,
+   "items": 515,
    "floor": 54,
    "by": {
     "hub": 61,
-    "titan": 2,
+    "titan": 3,
     "tproj": 0,
     "board": 0
    },
    "probation": false,
    "scores": {
-    "n": 2,
-    "avg": 6.5,
-    "last10": 6.5,
+    "n": 4,
+    "avg": 7.75,
+    "last10": 7.75,
     "last": {
      "ai": "ChatGPT",
-     "n": 2,
-     "date": "2026-10-29",
-     "what": "World-contract prompt (relayed in chat by the owner: a shared world contract + a regression gate before more themes)",
-     "score": 8.0,
-     "where": "Titan"
+     "n": 343,
+     "date": "2026-12-11",
+     "what": "hub_chatgpt_second-read-trial1_20261211-1826.json (45 rows)",
+     "task": "HUB-GPT-02",
+     "where": "Prometheus Hub",
+     "score": 9.0
     }
    }
   },
@@ -183,27 +182,35 @@
    }
   },
   "Astra": {
-   "todo": 2,
+   "todo": 1,
    "late": 0,
    "due7": 0,
    "delivered": 0,
    "queued": 0,
    "done7": 0,
    "withdrawn": 0,
-   "items": 2,
+   "items": 1,
    "floor": 0,
    "by": {
-    "hub": 2,
+    "hub": 1,
     "titan": 0,
     "tproj": 0,
     "board": 0
    },
    "probation": false,
    "scores": {
-    "n": 0,
-    "avg": null,
-    "last10": null,
-    "last": null
+    "n": 2,
+    "avg": 10.0,
+    "last10": 10.0,
+    "last": {
+     "ai": "Astra",
+     "n": 345,
+     "date": "2026-12-11",
+     "what": "athenaeum_astra_api-notes_20261211-1813.md (4 asks)",
+     "task": "ATH-AST-02",
+     "where": "Prometheus Hub",
+     "score": 10.0
+    }
    }
   },
   "Gemini API": {
@@ -423,13 +430,13 @@
    }
   },
   "Athenaeum": {
-   "todo": 10,
+   "todo": 9,
    "delivered": 1,
    "by": {
     "Gemini": 3,
     "Grok": 2,
     "ChatGPT": 3,
-    "Astra": 2
+    "Astra": 1
    }
   },
   "Odyssey": {
@@ -594,10 +601,10 @@
    "todo": 23,
    "delivered": 0,
    "by": {
-    "Gemini": 8,
-    "Grok": 6,
-    "Muse": 5,
-    "ChatGPT": 2,
+    "Gemini": 9,
+    "Grok": 5,
+    "Muse": 4,
+    "ChatGPT": 3,
     "Gemini API": 2
    }
   },
@@ -2336,12 +2343,12 @@
    "pid": "hub",
    "id": "HUB-GPT-02",
    "title": "TRIAL: blind second read of 45 rows from 15 Gemini files nobody has read yet",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-15",
    "items": 45,
    "closed": "",
-   "review": "",
-   "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; due moved from 6 Dec)",
+   "review": "Reviewed by Claude 2026-12-11 (score 9, row 343): 45 of 45 rows in the sheet's exact fields; 28 pages opened, 17 not opened with the reason named (403, sign-in walls, a PDF too large). quote_on_page: 24 yes, 1 partly, 14 no, 6 n/a. Claude re-found 19 of the 22 quotes it could reach word for word; the 3 not found are on script-rendered pages. The trial passes (8 or better): ChatGPT is now a second reader, and the next sheet is HUB-GPT-14.",
+   "reopened": "",
    "delivered": null,
    "detail": {
     "why": "15 of Gemini's run-4 and run-6 files (Nov 18-21) passed Claude's checks, but their sources are government, maker and archive pages Claude's container cannot open, and Muse's second-read slots are full. Until someone opens the pages, none of them is shown in the pillars.",
@@ -2463,11 +2470,11 @@
    "pid": "hub",
    "id": "HUB-GPT-12",
    "title": "Red team: break the record contract, hand-off and reveal (failing tests only)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-16",
    "items": 3,
    "closed": "",
-   "review": "",
+   "review": "Reviewed by Claude 2026-12-11 (score 9, row 342): 5 defects proved, each with a failing test, all real breaches of RECORDS.md section 3: ids were trimmed so ' x' and 'x' resolved to one record; an AI-proposed link could arrive accepted; a source or causal link could name no source; a record could be linked to itself through a prefix alias; and dedupe merged links across collections. All 5 fail on baseline 4c3098c1 and pass after the fix in kit/links.js (deck d183); proofs/unit/redteam-records.test.mjs is kept as written. Scope covered records and links only: hand-off, reveal and quick-capture are round 2 (HUB-GPT-15).",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -2513,6 +2520,71 @@
     "done": "Claude checks every acceptance point in PROOF-SHARDS-chatgpt.md and they hold.",
     "checks": [
      "Claude runs it against PROOF-SHARDS-chatgpt.md's acceptance list on the baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-GPT-14",
+   "title": "Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 15,
+   "closed": "",
+   "review": "",
+   "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; due moved from 6 Dec)",
+   "delivered": null,
+   "detail": {
+    "why": "Your trial read scored 9: you are now a second reader. Trial 1 covered 3 rows of each of 15 Gemini files; the rest of their rows still have no second read, so they are not shown in their pillars.",
+    "steps": [
+     "For each of the 15 files, read every row that is not already in trial 1 (trial 1 lists file + row).",
+     "Open the row's own page. Write what the page says for the row's values, in the page's words, and copy the sentence that shows them.",
+     "If a page will not open, say what happened (403, sign-in, PDF too large) and move on: never fill from memory.",
+     "Keep the trial's fields, plus 'file' (the Gemini file name)."
+    ],
+    "make": "hub_chatgpt_second-read-r2_{YYYYMMDD-HHMM}.json",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "JSON array, one object per row: file, task, row, opened, page_says, quote_on_page, quote",
+    "done": "45 rows, each with what its page says or exactly why it could not be read.",
+    "checks": [
+     "Claude compares every row with Gemini's file (the copies in the desk's _kept folder in Drive) and opens 6 of your quotes."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-GPT-15",
+   "title": "Red team, round 2: hand-off, reveal and quick capture (failing tests only)",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 3,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Round 1 (HUB-GPT-12) proved 5 real defects in records and links, all fixed in d183 with your tests kept. It did not reach the three other surfaces the assignment named.",
+    "steps": [
+     "Read RED-TEAM-chatgpt.md again; the baseline is now main at deck d183 or later (name the commit).",
+     "Attack the rest of kit/kit.js the brief names: the hand-off (PK.handTo, PK.takeHand), the reveal (PK.reveal) and the generic quick-capture reader (its line 17-19 list is the place to start). Leave records and links alone unless the fix in d183 opened a new hole.",
+     "Deliver failing tests only, one per defect, with a one-line README per test saying which contract line it breaks."
+    ],
+    "make": "hub_chatgpt_redteam-r2_{YYYYMMDD-HHMM}.zip + .sha256.txt",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as RED-TEAM-chatgpt.md says",
+    "done": "Claude checks every acceptance point in RED-TEAM-chatgpt.md and they hold.",
+    "checks": [
+     "Claude runs it against RED-TEAM-chatgpt.md's acceptance list on the baseline."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_chatgpt.md"
    },
@@ -15059,11 +15131,11 @@
    "pid": "athenaeum",
    "id": "ATH-AST-01",
    "title": "Athenaeum: the creative experience, a lab prototype on the knowledge API (branch astra/ATH-AST-01 or a ZIP)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-23",
    "items": 1,
    "closed": "",
-   "review": "",
+   "review": "Reviewed by Claude 2026-12-11 (score 10, row 344): SHA-256 matches; run at 390x844 with touch: no console errors, no request outside the page's own folder and data (its CSP has connect-src 'none'), every route through openKnowledge() only. Every rule holds: question routes read 'asks · proposed · ChatGPT', imported refinements read 'Author unrecorded', a change of position appears only for an explicit position-change moment, history is labelled 'Context only'. Follow, Retrace (browser back), Find, an empty search and All questions all work; no WebGL; reduced-motion CSS. Placed unlinked at pillars/athenaeum/lab/astra/ (deck d183) for Joseph to try on his phone; whether it ships is his call.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -15090,11 +15162,11 @@
    "pid": "athenaeum",
    "id": "ATH-AST-02",
    "title": "Athenaeum: what the knowledge API lacks, from the builder's side (notes with the calls you wanted)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-23",
    "items": 1,
    "closed": "",
-   "review": "",
+   "review": "Reviewed by Claude 2026-12-11 (score 10, row 345): four asks, each with the call, its arguments, what it returns and the screen that needed it. Added to the knowledge API (deck d183, tested): searchPage(q, {limit, include, cursor}) -> {hits, total, nextCursor}; a locator on every moment and moment(locator), with an id of its own on every moment written through refine(); openExampleKnowledge(). Held: contextWindows(ideaRef): no idea records a place and span yet, and an idea's own date is not evidence, so the API offers nothing it would guess.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -15105,6 +15177,39 @@
     ],
     "make": "athenaeum_astra_api-notes_{YYYYMMDD-HHMM}.md",
     "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as ATH-ASTRA-1.md says",
+    "done": "Claude checks every acceptance point in ATH-ASTRA-1.md and they hold.",
+    "checks": [
+     "Claude runs it against ATH-ASTRA-1.md's acceptance list on the baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/docs/agents/QUEUE_astra.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Astra",
+   "src": "hub",
+   "where": "Athenaeum",
+   "pid": "athenaeum",
+   "id": "ATH-AST-03",
+   "title": "Common Threads, round 2: use the new API calls, and the owner's phone pass",
+   "status": "todo",
+   "due": "2026-12-23",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Your lab passed every acceptance point and three of your four API asks are in the API (deck d183). Joseph has not tried it on his phone yet.",
+    "steps": [
+     "Open with openExampleKnowledge() instead of binding the four globals yourself.",
+     "Find: page with searchPage and say 'that is all' when nextCursor is null; Refinement moments: use each moment's locator, not node.id+'@'+i.",
+     "Small fixes from the review: '1 routes' reads '1 route'; a set-aside route can be shown (and marked as set aside) when the reader asks for it.",
+     "Keep every rule from round 1; change only pillars/athenaeum/lab/astra/."
+    ],
+    "make": "branch astra/ATH-AST-03, or athenaeum_astra_lab-r2_{YYYYMMDD-HHMM}.zip + .sha256.txt",
+    "folder": "a branch in jpavia10/prometheus-hub (never main), or as a ZIP: Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
     "shape": "as ATH-ASTRA-1.md says",
     "done": "Claude checks every acceptance point in ATH-ASTRA-1.md and they hold.",
     "checks": [
@@ -31037,6 +31142,28 @@
    "late": false
   },
   {
+   "ai": "Gemini",
+   "src": "titan",
+   "where": "Titan",
+   "pid": "titan",
+   "id": "HW-gemini-verify-20261211-1",
+   "title": "Verify facts others wrote · 2 items",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 2,
+   "closed": "",
+   "review": "",
+   "delivered": null,
+   "detail": {
+    "why": "Generated by Titan's research loop from a gap in the collection data.",
+    "make": "changes_gemini_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
+    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
+    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-gemini-verify-20261211-1.jsonl",
+    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Grok",
    "src": "titan",
    "where": "Titan",
@@ -31129,28 +31256,6 @@
    "src": "titan",
    "where": "Titan",
    "pid": "titan",
-   "id": "HW-grok-story-check-20261210-1",
-   "title": "Fact-check stories · 7 items",
-   "status": "todo",
-   "due": "2026-12-17",
-   "items": 7,
-   "closed": "",
-   "review": "",
-   "delivered": null,
-   "detail": {
-    "why": "Generated by Titan's research loop from a gap in the collection data.",
-    "make": "changes_grok_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
-    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
-    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-grok-story-check-20261210-1.jsonl",
-    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_grok.md"
-   },
-   "late": false
-  },
-  {
-   "ai": "Grok",
-   "src": "titan",
-   "where": "Titan",
-   "pid": "titan",
    "id": "HW-grok-arbitrate-20261210-1",
    "title": "Third reader on disagreements · 3 items",
    "status": "todo",
@@ -31195,11 +31300,11 @@
    "src": "titan",
    "where": "Titan",
    "pid": "titan",
-   "id": "HW-muse-verify-20261210-1",
-   "title": "Verify facts others wrote · 80 items",
+   "id": "HW-muse-story-check-20261211-1",
+   "title": "Fact-check stories · 1 item",
    "status": "todo",
-   "due": "2026-12-17",
-   "items": 80,
+   "due": "2026-12-18",
+   "items": 1,
    "closed": "",
    "review": "",
    "delivered": null,
@@ -31207,29 +31312,7 @@
     "why": "Generated by Titan's research loop from a gap in the collection data.",
     "make": "changes_muse_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
     "folder": "Titan Reliquary/collection-incoming (AI change files)/",
-    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-muse-verify-20261210-1.jsonl",
-    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_muse.md"
-   },
-   "late": false
-  },
-  {
-   "ai": "Muse",
-   "src": "titan",
-   "where": "Titan",
-   "pid": "titan",
-   "id": "HW-muse-arbitrate-20261210-2",
-   "title": "Third reader on disagreements · 4 items",
-   "status": "todo",
-   "due": "2026-12-17",
-   "items": 4,
-   "closed": "",
-   "review": "",
-   "delivered": null,
-   "detail": {
-    "why": "Generated by Titan's research loop from a gap in the collection data.",
-    "make": "changes_muse_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
-    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
-    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-muse-arbitrate-20261210-2.jsonl",
+    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-muse-story-check-20261211-1.jsonl",
     "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_muse.md"
    },
    "late": false
@@ -31274,6 +31357,28 @@
     "make": "changes_chatgpt_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
     "folder": "Titan Reliquary/collection-incoming (AI change files)/",
     "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-chatgpt-fill-20261211-1.jsonl",
+    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "titan",
+   "where": "Titan",
+   "pid": "titan",
+   "id": "HW-chatgpt-verify-20261211-1",
+   "title": "Verify facts others wrote · 12 items",
+   "status": "todo",
+   "due": "2026-12-18",
+   "items": 12,
+   "closed": "",
+   "review": "",
+   "delivered": null,
+   "detail": {
+    "why": "Generated by Titan's research loop from a gap in the collection data.",
+    "make": "changes_chatgpt_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
+    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
+    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-chatgpt-verify-20261211-1.jsonl",
     "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_chatgpt.md"
    },
    "late": false
@@ -34063,6 +34168,22 @@
    "where": "Titan"
   },
   {
+   "ai": "Muse",
+   "n": 56,
+   "date": "2026-12-11",
+   "what": "changes_muse_20261211-1833.jsonl (HW-muse-verify-20261210-1, 67 lines)",
+   "score": 9.0,
+   "where": "Titan"
+  },
+  {
+   "ai": "Muse",
+   "n": 57,
+   "date": "2026-12-11",
+   "what": "changes_muse_20261211-1834.jsonl (HW-muse-arbitrate-20261210-2, 4 lines)",
+   "score": 10.0,
+   "where": "Titan"
+  },
+  {
    "ai": "Grok",
    "n": 1,
    "date": "2026-10-01",
@@ -34412,6 +34533,14 @@
    "date": "2026-12-05",
    "what": "Titan homework back in rotation: changes_grok_20261205-1033/-1034/-1046 (arbitrate 1 and 2), -1035/-1044/-1051/-1055/-1057/-1101 (verify 1), -1040/-1041/-1042 (",
    "score": 9.0,
+   "where": "Titan"
+  },
+  {
+   "ai": "Grok",
+   "n": 45,
+   "date": "2026-12-11",
+   "what": "changes_grok_20261211-1017.jsonl (HW-grok-story-check-20261210-1, 3 lines)",
+   "score": 8.0,
    "where": "Titan"
   },
   {
@@ -38167,6 +38296,42 @@
    "date": "2026-12-10",
    "what": "selling_grok_r4-fees-check_20261207-1753.md",
    "task": "SEL-GRK-04",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "ChatGPT",
+   "n": 342,
+   "date": "2026-12-11",
+   "what": "hub_chatgpt_redteam_20261211-1829.zip (5 failing tests + README)",
+   "task": "HUB-GPT-12",
+   "where": "Prometheus Hub",
+   "score": 9.0
+  },
+  {
+   "ai": "ChatGPT",
+   "n": 343,
+   "date": "2026-12-11",
+   "what": "hub_chatgpt_second-read-trial1_20261211-1826.json (45 rows)",
+   "task": "HUB-GPT-02",
+   "where": "Prometheus Hub",
+   "score": 9.0
+  },
+  {
+   "ai": "Astra",
+   "n": 344,
+   "date": "2026-12-11",
+   "what": "athenaeum_astra_lab_20261211-1813.zip (Common Threads, SHA-256 verified)",
+   "task": "ATH-AST-01",
+   "where": "Prometheus Hub",
+   "score": 10.0
+  },
+  {
+   "ai": "Astra",
+   "n": 345,
+   "date": "2026-12-11",
+   "what": "athenaeum_astra_api-notes_20261211-1813.md (4 asks)",
+   "task": "ATH-AST-02",
    "where": "Prometheus Hub",
    "score": 10.0
   },

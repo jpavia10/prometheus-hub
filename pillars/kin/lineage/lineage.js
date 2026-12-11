@@ -1074,7 +1074,7 @@
         for (const [k, kind, ref] of [["testimony", "answers", "ref"], ["searches", "searched-for", "q"]]) {
           const have = new Set(S.list(k).map((y) => y.id)), add = (x[k] || []).filter((y) => y && y.id && !have.has(y.id));
           if (!add.length) continue; S.set(k, [...S.list(k), ...add]); n += add.length;
-          for (const y of add) { const to = kinRef(y[ref]); if (to && window.PLinks) PLinks.linkRefs(PRec.ref("kin", k === "testimony" ? "testimony" : "search", y.id), to, { kind, basis: "source", source: k === "testimony" ? `${y.who}, ${y.how}, ${y.date}` : y.where, label: y.ask || y.terms }); }
+          for (const y of add) { const to = kinRef(y[ref]); if (to && window.PLinks) try { PLinks.linkRefs(PRec.ref("kin", k === "testimony" ? "testimony" : "search", y.id), to, { kind, basis: "source", source: k === "testimony" ? `${y.who}, ${y.how}, ${y.date}` : y.where, label: y.ask || y.terms }); } catch (_) { /* a row with no named source keeps its record, unlinked (a source link names its source) */ } }
         }
         saveLocal(loc); drawTree(root); legend(tree); dossier(dos, ui.sel); toast(n ? `${n} additions merged into your tree.` : "Nothing new in that file.");
       } catch (err) { toast("That file could not be added: " + err.message); } });

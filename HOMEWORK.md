@@ -2,14 +2,14 @@
 
 # Homework board: every pillar, every AI
 
-Updated 2026-12-11 15:26 UTC. Open tasks (now + next). Titan counts its homework sheets + projects.
+Updated 2026-12-11 19:06 UTC. Open tasks (now + next). Titan counts its homework sheets + projects.
 
 | Pillar | State | Grok | Gemini | Muse | ChatGPT | Carbon | Astra | Claude |
 |---|---|---|---|---|---|---|---|---|
 | Prometheus Hub | live | 2 | 4 | 4 | 6 | 1 | — | — |
 | Kairos Meridian | live | 2 | 3 | 3 | 2 | — | — | — |
 | Midas Ledger | live | 2 | 4 | 3 | 2 | — | — | — |
-| Titan Reliquary | live | 6 | 10 | 6 | 2 | — | — | — |
+| Titan Reliquary | live | 5 | 11 | 5 | 3 | — | — | — |
 | Hephaestus Hearth | live | 2 | 3 | 4 | 2 | — | — | — |
 | Garage | live | 2 | 3 | 3 | 2 | 1 | — | — |
 | Apollo Temple | live | 2 | 3 | 3 | 2 | — | — | — |
@@ -20,7 +20,7 @@ Updated 2026-12-11 15:26 UTC. Open tasks (now + next). Titan counts its homework
 | Hermes Post | live | 2 | 3 | 3 | 2 | — | — | — |
 | Bossa Piano Studio | live | 2 | 4 | 3 | 2 | — | — | — |
 | Bastion · Mountain Prep | live | 2 | 3 | 3 | 2 | — | — | — |
-| Athenaeum · Idea Vault | live | 2 | 3 | 3 | 3 | — | 2 | — |
+| Athenaeum · Idea Vault | live | 2 | 3 | 3 | 3 | — | 1 | — |
 | Odyssey · Trips & Away Mode | live | 2 | 4 | 3 | 2 | — | — | — |
 | Privacy · CA DROP | live | 2 | 4 | 3 | 2 | — | — | — |
 | Argus Album | live | 2 | 3 | 3 | 2 | — | — | — |

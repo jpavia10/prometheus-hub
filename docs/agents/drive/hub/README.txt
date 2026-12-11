@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 2 open in this pillar.
 
 
 - HUB-GRK-06 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-11 15:26 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-11 15:26 UTC · 4 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 4 open in this pillar.
 
 
 - HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time) · due 2026-12-13
@@ -32,7 +32,7 @@ Updated 2026-12-11 15:26 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-11 15:26 UTC · 4 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 4 open in this pillar.
 
 
 - HUB-MUS-11 · Workflows B, C and D on a phone: walk each end to end, 12 findings · due 2026-12-17
@@ -46,25 +46,25 @@ Updated 2026-12-11 15:26 UTC · 4 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-11 15:26 UTC · 6 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 6 open in this pillar.
 
 
-- HUB-GPT-02 · TRIAL: blind second read of 45 rows from 15 Gemini files nobody has read yet · due 2026-12-15
-    make: hub_chatgpt_second-read-trial1_{YYYYMMDD-HHMM}.json · how many: 45 · done when: 45 rows, each with what its page says or exactly why it could not be read.
-- HUB-GPT-12 · Red team: break the record contract, hand-off and reveal (failing tests only) · due 2026-12-16
-    make: hub_chatgpt_redteam_{YYYYMMDD-HHMM}.zip + .sha256.txt · how many: 3 · done when: Claude checks every acceptance point in RED-TEAM-chatgpt.md and they hold.
 - HUB-GPT-03 · Prometheus Hub: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
     make: hub_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ hub_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
 - HUB-GPT-10 · Workflow E: travel preparation joined by reference (a pure module + 12 tests) · due 2026-12-18
     make: hub_chatgpt_travel-prep_{YYYYMMDD-HHMM}.zip + .sha256.txt · how many: 12 · done when: Claude checks every acceptance point in WORKFLOW-E-chatgpt.md and they hold.
 - HUB-GPT-11 · Workflow A: an idea traced to everything built from it, rejected results included (a pure module + 12 tests) · due 2026-12-18
     make: hub_chatgpt_work-trace_{YYYYMMDD-HHMM}.zip + .sha256.txt · how many: 12 · done when: Claude checks every acceptance point in WORKFLOW-A-chatgpt.md and they hold.
+- HUB-GPT-14 · Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial) · due 2026-12-18
+    make: hub_chatgpt_second-read-r2_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 45 rows, each with what its page says or exactly why it could not be read.
+- HUB-GPT-15 · Red team, round 2: hand-off, reveal and quick capture (failing tests only) · due 2026-12-18
+    make: hub_chatgpt_redteam-r2_{YYYYMMDD-HHMM}.zip + .sha256.txt · how many: 3 · done when: Claude checks every acceptance point in RED-TEAM-chatgpt.md and they hold.
 - HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed · due 2026-12-20
     make: hub_chatgpt_proof-shards_{YYYYMMDD-HHMM}.patch + .sha256.txt · how many: 1 · done when: Claude checks every acceptance point in PROOF-SHARDS-chatgpt.md and they hold.
 
 ## Carbon
 
-Updated 2026-12-11 15:26 UTC · 1 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 1 open in this pillar.
 
 
 - HUB-CAR-01 · An optional shared atmosphere engine: the study, a prototype on two pillars, the numbers (branch carbon/HUB-CAR-01) · due 2026-12-22
@@ -72,7 +72,7 @@ Updated 2026-12-11 15:26 UTC · 1 open in this pillar.
 
 ## Astra
 
-Updated 2026-12-11 15:26 UTC · 0 open in this pillar.
+Updated 2026-12-11 19:06 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Prometheus Hub right now.
