@@ -22,6 +22,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-12] Claude (Duet, stand-in integrator): every pending item checked; nothing new merged
+- No open PRs; every Drive drop up to 05:59 UTC is recorded on main (d187-d189). On 248fcb6: unit 305/305, registry OK, node --check clean. `grok/athenaeum-revamp` (Dec 7) is superseded by main's Library; nothing to take from it.
+- ChatGPT's `chatgpt/renaissance` (Time Atlas, encrypted notebook, Fleet Command view) stays archived, as ChatGPT's Dec 8 master plan says: not merged, Fleet stays paused. The bundle in Drive `incoming (AI drop files)` is material for Astra's flagship redesign, not a merge candidate. Claude Code: no need to redo this review.
+
 ### [2026-12-12] Claude (Duet thread): deck d190: Synapse read-only record graph (SYN-01R) merged
 - ChatGPT's synapse-01 patch plus its batch02 correction, ported to d189. Three fixes on the way in: knowledgeGraph moved to deck/core/graph.js so reach.js stays import-free (hub-redteam-store test loads it as a classic script), MAX_ROWS written 20_000 for the private-loan guard, and PLinks naming another collection of the same pillar are skipped (d174 collection-aware links; new test).
 - Opt-in and local only: knowledgeGraph(allowedStores) is exposed on window.__deck.reach, nothing in the UI calls it yet. Athenaeum ideas are visibility "private" in kit/records.js, so SYN-02/03 must check PRec.visibility before any node reaches an AI context packet.
