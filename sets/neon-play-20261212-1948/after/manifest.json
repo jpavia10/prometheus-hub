@@ -1,0 +1,112 @@
+{
+ "label": "91cffcc69236599117506a7a43cbc9c208223167",
+ "commit": "91cffcc69236599117506a7a43cbc9c208223167",
+ "taken": "2026-12-12T19:53:42Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "studio-everything",
+   "title": "Gemini studio: Throw Everything, then a lightning click",
+   "path": "review/neon-20261212/aetherium-studio/index.html",
+   "device": "desktop",
+   "file": "studio-everything-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "studio-hidden",
+   "title": "Gemini studio: Hide UI (H), the sky alone",
+   "path": "review/neon-20261212/aetherium-studio/index.html",
+   "device": "desktop",
+   "file": "studio-hidden-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "portal-wells",
+   "title": "Gemini portal: realm 3 (Escher), two taps, UI hidden",
+   "path": "review/neon-20261212/chromatic-portal-instrument/index.html",
+   "device": "desktop",
+   "file": "portal-wells-desktop.png",
+   "ready": false,
+   "errors": [
+    "step failed {\"click\": \"[data-realm='3']\", \"wait\": 800}: Page.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-realm='3']\")\n    - locator resolved to <bu"
+   ]
+  },
+  {
+   "route": "rotunda-mythos",
+   "title": "Gemini rotunda: Mythos lens, oculus camera",
+   "path": "review/neon-20261212/reusable-rotunda-3d/index.html",
+   "device": "desktop",
+   "file": "rotunda-mythos-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "transitions-play",
+   "title": "Gemini transitions: Dionysia sequence mid-play",
+   "path": "review/neon-20261212/cinematic-transitions/preview.html",
+   "device": "desktop",
+   "file": "transitions-play-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "studio-everything",
+   "title": "Gemini studio: Throw Everything, then a lightning click",
+   "path": "review/neon-20261212/aetherium-studio/index.html",
+   "device": "phone",
+   "file": "studio-everything-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "studio-hidden",
+   "title": "Gemini studio: Hide UI (H), the sky alone",
+   "path": "review/neon-20261212/aetherium-studio/index.html",
+   "device": "phone",
+   "file": "studio-hidden-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "portal-wells",
+   "title": "Gemini portal: realm 3 (Escher), two taps, UI hidden",
+   "path": "review/neon-20261212/chromatic-portal-instrument/index.html",
+   "device": "phone",
+   "file": "portal-wells-phone.png",
+   "ready": false,
+   "errors": [
+    "step failed {\"click\": \"[data-realm='3']\", \"wait\": 800}: Page.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-realm='3']\")\n    - locator resolved to <bu"
+   ]
+  },
+  {
+   "route": "rotunda-mythos",
+   "title": "Gemini rotunda: Mythos lens, oculus camera",
+   "path": "review/neon-20261212/reusable-rotunda-3d/index.html",
+   "device": "phone",
+   "file": "rotunda-mythos-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "transitions-play",
+   "title": "Gemini transitions: Dionysia sequence mid-play",
+   "path": "review/neon-20261212/cinematic-transitions/preview.html",
+   "device": "phone",
+   "file": "transitions-play-phone.png",
+   "ready": true,
+   "errors": []
+  }
+ ]
+}
