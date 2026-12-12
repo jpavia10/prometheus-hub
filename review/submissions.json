@@ -3,6 +3,26 @@
  "updated": "2026-12-12",
  "entries": [
   {
+   "pillar": "Hub (town and transitions)",
+   "agent": "Gemini (Neon)",
+   "title": "Neon's first drop: portal instrument, atmosphere studio, rotunda, transition keyframes",
+   "status": "reviewed, not integrated (branch only)",
+   "summary": "Four standalone pieces, shot unchanged on desktop and phone and played with clicks, taps and keys. The portal shader is the strongest and is kept as a reference for Aetherium's portal layer; the studio is superseded by Aetherium; the rotunda's manifest shape is kept for the shared scene; the transition keyframes are 1920x1080 (not the 2720x1530 claimed) and the Veo clip was not delivered.",
+   "preview": null,
+   "code": "https://github.com/jpavia10/prometheus-hub/tree/neon/review-20261212",
+   "set": "neon-play-20261212-1948",
+   "routes": [
+    "studio-everything",
+    "studio-hidden",
+    "portal-wells",
+    "rotunda-mythos",
+    "transitions-play"
+   ],
+   "design": null,
+   "engineering": null,
+   "verdict": "Claude's view: one piece worth keeping as reference, none ready for the town. No working preview on Pages because unreviewed experiments stay off main; the interaction shots here, the plain shots in docs/review/NEON-REVIEW-2026-12-12.md, and the branch are the evidence. Full review: docs/review/NEON-REVIEW-2026-12-12.md."
+  },
+  {
    "pillar": "Garage",
    "agent": "Claude",
    "title": "Garage: the HYBRID outline is gone and the 3D vehicle leads the page",

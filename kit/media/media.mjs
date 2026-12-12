@@ -68,6 +68,21 @@ export function validateManifest(m) {
     }
     if (a.poster && !(m.assets || []).some((p) => p.id === a.poster && /^image\//.test(p.mime))) errors.push(`${at}: poster '${a.poster}' is not an image in this manifest`);
   }
+  const assetIds = new Set((m.assets || []).map((a) => a && a.id));
+  const segIds = new Set();
+  for (const sg of m.segments || []) {
+    const at = `segment '${sg && sg.id}'`;
+    const p = parseSegmentId(sg && sg.id);
+    if (!p) { errors.push(`${at}: id must be PX.{TYPE}.{subject}.{in}-{out}.{variant}.{season}.{style}.v{n}`); continue; }
+    if (segIds.has(sg.id)) errors.push(`${at}: duplicate id (publish a new .v{n} instead)`);
+    segIds.add(sg.id);
+    if (!assetIds.has(sg.asset)) errors.push(`${at}: asset '${sg.asset}' is not in this manifest`);
+    if (p.type === "ENT" && p.anchorOut !== "WORLD") errors.push(`${at}: an entrance must end on WORLD (the page's own painting)`);
+    if (p.type === "EXT" && p.anchorIn !== "WORLD") errors.push(`${at}: an exit must start on WORLD (the page's own painting)`);
+    if (p.type === "CON" && !/^[a-z0-9-]+~[a-z0-9-]+$/.test(p.subject)) errors.push(`${at}: a connector's subject is a district pair 'a~b'`);
+    if (p.type === "CON" && p.subject !== p.subject.split("~").sort().join("~")) errors.push(`${at}: write the district pair in alphabetical order`);
+    if (!Number.isSafeInteger(sg.durationMs) || sg.durationMs <= 0 || sg.durationMs > 15000) errors.push(`${at}: durationMs must be 1 to 15000`);
+  }
   return errors;
 }
 
@@ -173,4 +188,108 @@ export async function cacheVariant(variant, { mime, ...opts } = {}) {
   const out = [];
   for (const p of parts) out.push(await cacheVerified({ ...p, access: "public", mime }, opts));
   return { segments: out.length, stored: out.filter((r) => r.status === "stored").length };
+}
+
+// --- Journeys: exit + connector + entrance, joined at anchor frames (Grok's cinematic system, 12 Dec 2026) ---
+// Segment ids: PX.{TYPE}.{subject}.{anchorIn}-{anchorOut}.{variant}.{season}.{style}.v{n}. A manifest's "segments" list
+// points each id at an asset. Adding variety means adding rows, never code. Navigation still never waits (maxBlockMs 0).
+export const ANCHORS = Object.freeze(["IRIS", "VEIL", "SHAFT", "HORIZON", "WORLD", "KEY"]);
+export const SEGMENT_TYPES = Object.freeze(["ENT", "EXT", "CON", "BES", "LOOP", "HND", "SPC"]);
+export const TIERS = Object.freeze({ express: 1500, journey: 6000, odyssey: 15000 });
+const SEG_ID = /^PX\.([A-Z]{3})\.([a-z0-9~-]+)\.([A-Z]+)-([A-Z]+)\.([a-z0-9-]+)\.([a-z0-9-]+)\.([a-z0-9-]+)\.v(\d+)$/;
+
+export function parseSegmentId(id) {
+  const m = SEG_ID.exec(id || "");
+  if (!m || !SEGMENT_TYPES.includes(m[1]) || !ANCHORS.includes(m[3]) || !ANCHORS.includes(m[4])) return null;
+  return { type: m[1], subject: m[2], anchorIn: m[3], anchorOut: m[4], variant: m[5], season: m[6], style: m[7], v: Number(m[8]) };
+}
+
+/** How two segments join: a hard cut on the same anchor, a 6-frame blend between bright-centre anchors, a 10-frame dissolve
+    through a veil, or null when they cannot join. */
+export function joinOf(out, into) {
+  if (out === into) return { kind: "cut", frames: 0 };
+  if (out === "VEIL" || into === "VEIL") return { kind: "dissolve", frames: 10 };
+  const centre = new Set(["IRIS", "SHAFT", "HORIZON"]);
+  if (centre.has(out) && centre.has(into)) return { kind: "blend", frames: 6 };
+  return null;
+}
+
+export function seasonOf(date) {
+  const m = date.getMonth();
+  return m === 11 || m <= 1 ? "winter" : m <= 4 ? "spring" : m <= 7 ? "summer" : "autumn";
+}
+
+function hash32(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+/** The best segment of a type and subject for this moment: weather, time and first visit pick the variant; season and the
+    person's style choice narrow it; ties are broken by a seed of the day, so it varies by day but holds within one. */
+export function pickSegment(manifest, type, subject, ctx = {}, ready = null) {
+  const date = ctx.date || new Date();
+  const season = ctx.season || seasonOf(date);
+  const hour = ctx.hour != null ? ctx.hour : date.getHours();
+  const wantVariant = ctx.firstVisit ? "first" : hour >= 1 && hour < 4 ? "nocturne" : ctx.weather || (hour >= 19 || hour < 6 ? "night" : "base");
+  const style = ctx.style || "painted";
+  const day = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+  let best = null;
+  for (const sg of manifest && manifest.segments || []) {
+    const p = parseSegmentId(sg.id);
+    if (!p || p.type !== type || p.subject !== subject) continue;
+    if (ready && !isReady(manifest, sg, ready)) continue;
+    if (p.season !== "any" && p.season !== season && !(ctx.holiday && p.season === "holiday")) continue;
+    if (p.style !== style && p.style !== "painted") continue;
+    const score = (p.variant === wantVariant ? 4 : p.variant === "base" ? 1 : -1) + (p.season === season || (ctx.holiday && p.season === "holiday") ? 2 : 0) + (p.style === style ? 1 : 0);
+    if (score < 0) continue;
+    const tie = hash32(day + sg.id);
+    if (!best || score > best.score || (score === best.score && tie > best.tie)) best = { sg, p, score, tie };
+  }
+  return best && { ...best.sg, parsed: best.p };
+}
+
+function isReady(manifest, sg, ready) {
+  const a = (manifest.assets || []).find((x) => x.id === sg.asset);
+  return !!(a && (a.variants || []).some((v) => ready.has(v.sha256)));
+}
+const pair = (a, b) => [a, b].sort().join("~");
+
+/** A whole journey from one place to another. Express (the default) plays only the end of the destination's entrance,
+    1.5 s at most; Journey chains exit, connector and entrance; Odyssey prefers a bespoke film. Anything missing, not yet
+    cached or unable to join falls back a tier, and finally to transitionPlan (poster, procedural portal or instant). */
+export function journeyPlan({ from, to, fromDistrict, toDistrict, tier = "express", context = {}, manifest = null, ready = new Set(), reducedMotion = false, skip = false, procedural = true } = {}) {
+  const base = { navigate: "now", skippable: true, maxBlockMs: 0, from, to, audio: "off-until-asked" };
+  const fallback = () => ({ ...transitionPlan({ from, to, reducedMotion, skip, ready, manifest, procedural }), tier: "fallback" });
+  if (skip || reducedMotion || !manifest || !TIERS[tier]) return fallback();
+  const ent = pickSegment(manifest, "ENT", to, context, ready);
+  const express = () => {
+    if (!ent) return fallback();
+    const ms = Math.min(ent.expressMs || 1300, TIERS.express);
+    return { ...base, mode: "segments", tier: "express", durationMs: ms, segments: [{ id: ent.id, asset: ent.asset, startMs: Math.max(0, ent.durationMs - ms), endMs: ent.durationMs }], joins: [] };
+  };
+  const chain = (parts, name) => {
+    const joins = [];
+    for (let i = 1; i < parts.length; i++) {
+      const j = joinOf(parts[i - 1].parsed.anchorOut, parts[i].parsed.anchorIn);
+      if (!j) return null;
+      joins.push(j);
+    }
+    const total = parts.reduce((t, s) => t + s.durationMs, 0);
+    const cap = TIERS[name];
+    const scale = total > cap ? cap / total : 1;
+    return { ...base, mode: "segments", tier: name, durationMs: Math.round(total * scale), joins,
+      segments: parts.map((s) => ({ id: s.id, asset: s.asset, startMs: Math.round(s.durationMs * (1 - scale)), endMs: s.durationMs })) };
+  };
+  const journey = (name = "journey") => {
+    const ext = pickSegment(manifest, "EXT", from, context, ready);
+    const con = fromDistrict && toDistrict ? pickSegment(manifest, "CON", pair(fromDistrict, toDistrict), context, ready) : null;
+    if (!ext || !con || !ent) return null;
+    return chain([ext, con, ent], name);
+  };
+  if (tier === "odyssey") {
+    const bes = pickSegment(manifest, "BES", `${from}~${to}`, context, ready);
+    if (bes) return { ...base, mode: "segments", tier: "odyssey", durationMs: Math.min(bes.durationMs, TIERS.odyssey), joins: [], segments: [{ id: bes.id, asset: bes.asset, startMs: 0, endMs: Math.min(bes.durationMs, TIERS.odyssey) }] };
+    const j = journey("odyssey");
+    if (j) return j;
+    return express();
+  }
+  if (tier === "journey") return journey() || express();
+  return express();
 }

@@ -9,7 +9,10 @@ Hub: the four packages sit unchanged on branch `neon/review-20261212` at **e6b09
 - Screenshots, desktop 1440x900 and phone 390x844, Chromium with software WebGL: review-shots branch,
   `sets/neon-gemini-20261212-20261212-1937/after/` (commit e6b09f5). All 8 loaded, **0 page errors**.
 - Interaction tests (clicks, taps and keys before the shot, new in `tools/review/shoot.py`):
-  `sets/neon-play-*/after/` (commit 91cffcc, routes `tools/review/routes-neon-20261212-play.json`). PLAY_RESULT
+  `sets/neon-play-*/after/` (commit 91cffcc, routes `tools/review/routes-neon-20261212-play.json`), set `neon-play-20261212-1948`.
+  Reproduced on both devices: the studio's Throw Everything plus a lightning tap, hiding its interface, the rotunda's
+  Mythos lens and oculus camera, and a Dionysia play in the transitions player (crossfade with light overlays). One
+  step failed on both devices: the portal's realm button `[data-realm='3']` timed out (the wells taps after it ran).
 - Code read in full for network calls: the only one is the rotunda reading its own `./scene-manifest.json`; three.js is
   vendored. No keys, no tracking, no paid calls. Sound starts only on a tap in both pieces that have it.
 

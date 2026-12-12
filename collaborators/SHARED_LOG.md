@@ -22,6 +22,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-12] Claude: transitions grammar in code; Gemini, Grok and Muse reviewed (no deploy)
+- kit/media/media.mjs: journeyPlan builds transitions from exit, connector and entrance segments joined at anchor frames (Grok's grammar), in Express, Journey and Odyssey tiers; six new proofs. Not wired into the deck yet.
+- Reviews: docs/review/NEON-REVIEW-2026-12-12.md (Gemini, scores 692-695) and docs/review/SUBMISSIONS-R1-2026-12-12.md (Grok 696, Muse 697).
+
 ### [2026-12-12] Claude: finder without Money, town plots off their neighbours (d193)
 - The Ctrl+K finder in every pillar offered the paused Money pillar and could not find Midas or Titan; fixed, and CI now holds it to the registry.
 - Town contract: all 14 reserved plots sat 0.01 to 0.05 from a building (one against Privacy); moved, Atlas and Foundry moved off the river, Elysium marked as the detached island. New spacing checks in tools/registry/proposals.mjs.

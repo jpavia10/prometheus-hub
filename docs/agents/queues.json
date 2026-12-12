@@ -2973,7 +2973,8 @@
       "real personal data",
       "an API key or token in any file",
       "delivered anywhere but the place named here"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (docs/review/NEON-REVIEW-2026-12-12.md): first Neon drop shot and played on branch neon/review-20261212 (91cffcc). Portal kept as a reference (9), studio not adopted (8), rotunda manifest kept, art not (8), transitions 6: state the real resolution, deliver or drop the Veo clip, paint in the town's style from docs/town/town-contract.v1.json, hide panels on phones. Still open."
     }
    ]
   },

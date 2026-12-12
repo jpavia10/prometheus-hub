@@ -95,3 +95,75 @@ test("verified caching stores only content whose size and SHA-256 match, segment
   await assert.rejects(cacheVerified({ ...bad, url: "https://other.example/x.bin" }, { cache, fetcher, allowedOrigins: [O] }), /Origin denied/);
   assert.throws(() => assetKey({ sha256: H("x"), access: "private" }), /Private/);
 });
+
+// --- journeys (Grok's anchor grammar) ---
+import { journeyPlan, parseSegmentId, joinOf, pickSegment } from "../../kit/media/media.mjs";
+function journeys() {
+  const m = sample();
+  m.packs.push({ id: "px" });
+  const add = (name, bytes) => { const v = variant("high", bytes); m.assets.push({ id: `px/${name}@1`, access: "public", mime: "video/mp4", license: "owned", source: "test", variants: [v] }); return v.sha256; };
+  const seg = (id, name, durationMs, extra = {}) => { m.segments = m.segments || []; m.segments.push({ id, asset: `px/${name}@1`, durationMs, ...extra }); };
+  const h = {
+    ent: add("ent-kin", 3e6), entSnow: add("ent-kin-snow", 3e6), ext: add("ext-hub", 3e6), con: add("con-life-civic", 4e6), bes: add("bes", 9e6), veil: add("con-veil", 4e6),
+  };
+  seg("PX.ENT.kin.IRIS-WORLD.base.any.painted.v1", "ent-kin", 6000);
+  seg("PX.ENT.kin.IRIS-WORLD.snow.winter.painted.v1", "ent-kin-snow", 6000);
+  seg("PX.EXT.hub.WORLD-IRIS.base.any.painted.v1", "ext-hub", 5000);
+  seg("PX.CON.civic~life.IRIS-IRIS.base.any.painted.v1", "con-life-civic", 8000);
+  seg("PX.BES.hub~kin.IRIS-WORLD.first.any.painted.v1", "bes", 14000);
+  return { m, h };
+}
+const all = (h) => new Set(Object.values(h));
+const DAY = new Date(2026, 6, 4, 14);
+
+test("segment ids parse, and entrances must end on the page's own painting", () => {
+  assert.deepEqual(parseSegmentId("PX.CON.civic~life.IRIS-VEIL.rain.any.painted.v2"), { type: "CON", subject: "civic~life", anchorIn: "IRIS", anchorOut: "VEIL", variant: "rain", season: "any", style: "painted", v: 2 });
+  assert.equal(parseSegmentId("PX.ENT.kin.IRIS-MOON.base.any.painted.v1"), null);
+  const { m } = journeys();
+  assert.deepEqual(validateManifest(m), []);
+  m.segments.push({ id: "PX.ENT.kin.IRIS-IRIS.night.any.painted.v1", asset: "px/ent-kin@1", durationMs: 4000 }, { id: "PX.CON.life~civic.IRIS-IRIS.base.any.painted.v1", asset: "px/nope@1", durationMs: 4000 });
+  const e = validateManifest(m).join("\n");
+  assert.match(e, /must end on WORLD/); assert.match(e, /alphabetical/); assert.match(e, /not in this manifest/);
+});
+
+test("anchors join by cut, blend or dissolve, and WORLD joins only itself", () => {
+  assert.equal(joinOf("IRIS", "IRIS").kind, "cut");
+  assert.equal(joinOf("IRIS", "SHAFT").frames, 6);
+  assert.equal(joinOf("VEIL", "WORLD").kind, "dissolve");
+  assert.equal(joinOf("WORLD", "IRIS"), null);
+});
+
+test("express plays only the last 1.3 s of the entrance and never blocks navigation", () => {
+  const { m, h } = journeys();
+  const p = journeyPlan({ from: "hub", to: "kin", manifest: m, ready: all(h), context: { date: DAY } });
+  assert.equal(p.tier, "express"); assert.equal(p.maxBlockMs, 0); assert.equal(p.navigate, "now");
+  assert.ok(p.durationMs <= 1500);
+  assert.deepEqual(p.segments, [{ id: "PX.ENT.kin.IRIS-WORLD.base.any.painted.v1", asset: "px/ent-kin@1", startMs: 4700, endMs: 6000 }]);
+});
+
+test("a snowy winter evening picks the snow entrance; summer never does", () => {
+  const { m, h } = journeys();
+  const w = journeyPlan({ from: "hub", to: "kin", manifest: m, ready: all(h), context: { date: new Date(2026, 11, 20, 18), weather: "snow" } });
+  assert.match(w.segments[0].id, /snow\.winter/);
+  const s = journeyPlan({ from: "hub", to: "kin", manifest: m, ready: all(h), context: { date: DAY, weather: "snow" } });
+  assert.match(s.segments[0].id, /base\.any/);
+});
+
+test("journey chains exit, connector and entrance within 6 s; odyssey prefers the bespoke film", () => {
+  const { m, h } = journeys();
+  const j = journeyPlan({ from: "hub", to: "kin", fromDistrict: "civic", toDistrict: "life", tier: "journey", manifest: m, ready: all(h), context: { date: DAY } });
+  assert.equal(j.tier, "journey"); assert.equal(j.segments.length, 3); assert.equal(j.durationMs, 6000);
+  assert.deepEqual(j.joins.map((x) => x.kind), ["cut", "cut"]);
+  const o = journeyPlan({ from: "hub", to: "kin", fromDistrict: "civic", toDistrict: "life", tier: "odyssey", manifest: m, ready: all(h), context: { date: DAY, firstVisit: true } });
+  assert.equal(o.tier, "odyssey"); assert.equal(o.durationMs, 14000); assert.equal(o.segments.length, 1);
+});
+
+test("anything not cached falls back a tier, then to the old plan; reduced motion never plays video", () => {
+  const { m, h } = journeys();
+  const noCon = new Set([h.ent, h.ext]);
+  assert.equal(journeyPlan({ from: "hub", to: "kin", fromDistrict: "civic", toDistrict: "life", tier: "journey", manifest: m, ready: noCon, context: { date: DAY } }).tier, "express");
+  const none = journeyPlan({ from: "hub", to: "kin", tier: "journey", manifest: m, ready: new Set(), context: { date: DAY } });
+  assert.equal(none.tier, "fallback");
+  assert.notEqual(journeyPlan({ from: "hub", to: "kin", manifest: m, ready: all(h), reducedMotion: true }).mode, "segments");
+  assert.equal(pickSegment(m, "ENT", "atlas", { date: DAY }), null);
+});

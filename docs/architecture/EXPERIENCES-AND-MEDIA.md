@@ -36,6 +36,21 @@ Records already have one owner and read access by reference (RECORDS.md, SYNAPSE
   off until asked. Titan and Midas remain plain links.
 - **Private media** never enters a manifest, a cache key, a URL or a service-worker precache.
 
+## Journeys: exit + connector + entrance (Grok's grammar, adopted 12 Dec)
+`journeyPlan()` in `kit/media/media.mjs` builds a transition from short segments listed in the manifest's `segments`:
+
+- **Ids**: `PX.{TYPE}.{subject}.{anchorIn}-{anchorOut}.{variant}.{season}.{style}.v{n}`. Types ENT (entrance, must end on
+  WORLD = the place's own painting, so the page swaps in under the last frame), EXT (exit, starts on WORLD), CON (district
+  connector, subject `a~b` in alphabetical order), BES (bespoke film for one pair), LOOP, HND, SPC.
+- **Anchors**: IRIS (ember sphere, dark edges), VEIL (mist or snow filling the frame), SHAFT, HORIZON, WORLD. Same anchor:
+  hard cut. IRIS, SHAFT, HORIZON with each other: 6-frame blend. VEIL with anything: 10-frame dissolve. Otherwise no join.
+- **Tiers**: express (default, the last 1.0 to 1.3 s of the entrance, never over 1.5 s), journey (exit + connector +
+  entrance, trimmed to 6 s), odyssey (a bespoke film or the full chain, up to 15 s).
+- **Variants**: weather, night, nocturne (1 to 4 AM) and first visit pick the variant; season and the person's style
+  narrow it; ties use a seed of the day, so the town varies day to day but holds within one. Missing, uncached or
+  unjoinable segments fall back a tier, then to `transitionPlan`. Reduced motion never plays video.
+- Adding variety is adding rows. Astra and Iris Atelier produce segments to this contract; no code changes per film.
+
 ## Who makes the media
 Iris Atelier (accepted 12 Dec) owns prompts, variants, approvals and provenance for generated media. Generation with Nano
 Banana or Grok Imagine runs only when Joseph authorizes it; the pipeline above does not depend on any one generator.
