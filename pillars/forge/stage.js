@@ -41,13 +41,17 @@
   }
   const COMMISSIONS = {
     label: "The commissions: one anvil for each piece of work that matters, as hot as it is far along. Tap one for the AI making it.",
-    height: [520, 420],
     data() { const D = window.FORGE ? FORGE.data() : null; if (!D || !D.tasks.length) return null; const L = pieces(D); return { D, L, susp: D.tasks.filter((t) => t.status === "suspended").length }; },
     readouts(X) { const fire = X.L.filter((p) => p.st === "fire" || p.st === "late" || p.st === "owner").length, rev = X.L.filter((p) => p.st === "review").length;
       return [{ v: fire, k: "In the fire" }, { v: rev, k: rev ? "Delivered, on review" : "Nothing waiting on review" }, { v: X.susp, k: "Suspended, kept for later" }]; },
-    layout(S, n) { const cols = S.w < 620 ? Math.min(3, n) : Math.min(5, n), rows = Math.ceil(n / cols), out = [];
-      for (let i = 0; i < n; i++) { const r = Math.floor(i / cols), c = i % cols, inRow = Math.min(cols, n - r * cols), gw = S.w / inRow, depth = rows > 1 ? 0.84 + 0.16 * (r / (rows - 1)) : 1;
-        out.push({ cx: gw * (c + 0.5), by: S.h * (rows > 1 ? 0.30 + 0.62 * ((r + 1) / rows) - 0.08 : 0.66), s: Math.min(1.25, (gw / 120)) * depth, gw }); }
+    layout(S, n) {   /* wide: rows of up to four anvils; narrow (a phone): one commission per line, anvil left and words right, so nothing overlaps */
+      const out = [];
+      if (S.w < 620) { const rh = S.h / n, sc = Math.min(0.85, (rh * 0.78) / 48);
+        for (let i = 0; i < n; i++) out.push({ list: true, cx: 30 + 46 * sc, by: rh * i + rh * 0.5 + 22 * sc, ty: rh * i + rh * 0.5, s: sc, gw: S.w - 30 - 92 * sc - 16 });
+        return out; }
+      const cols = Math.min(4, n), rows = Math.ceil(n / cols), rh = S.h / rows;
+      for (let i = 0; i < n; i++) { const r = Math.floor(i / cols), c = i % cols, inRow = Math.min(cols, n - r * cols), gw = S.w / inRow, sc = Math.min(1.7, gw / 150, (rh - 62) / 52);
+        out.push({ cx: gw * (c + 0.5), by: rh * r + rh * 0.08 + 50 * sc, s: sc, gw }); }
       return out; },
     tap(x, y, S) { const X = S.data; if (!X) return; const P = COMMISSIONS.layout(S, X.L.length); let best = 0, bd = 1e9; P.forEach((p, i) => { const d = Math.hypot(p.cx - x, p.by - 30 - y); if (d < bd) { bd = d; best = i; } }); if (window.FORGE && FORGE.openAI) FORGE.openAI(X.L[best].ai); },
     draw(g, S, I) {
@@ -63,10 +67,17 @@
         I.glow(g, col, 18 * pulse); g.fillStyle = I.rgba(col, 0.95 * grow); g.beginPath(); g.moveTo(cx - iw / 2 + 3 * s, iy); g.lineTo(cx + iw / 2, iy); g.lineTo(cx + iw / 2 - 3 * s, iy + ih); g.lineTo(cx - iw / 2, iy + ih); g.closePath(); g.fill(); I.noGlow(g);
         I.line(g, cx - iw / 2 + 4 * s, iy + 1.5 * s, cx + iw / 2 - 2 * s, iy + 1.5 * s, "#ffffff", 1, 0.55 * grow);
         if (p.st === "fire" || p.st === "late" || p.st === "owner") for (let k = 0; k < 7; k++) { const r = I.rand(i * 31 + k)(), life = S.still ? r : ((S.t * (0.6 + r * 0.5) + r) % 1), a = -Math.PI / 2 + (r - 0.5) * 1.6, d = life * 46 * s; I.dot(g, cx + Math.cos(a) * d, iy + Math.sin(a) * d, 1.3 * s, "#fff1c9", (1 - life) * 0.9); }
-        const tw = P[i].gw - 10, ty = by + 18 * Math.max(0.9, s);
-        I.text(g, I.fit(g, p.name, tw, w < 620 ? 12.5 : 13.5, 600), cx, ty, { size: w < 620 ? 12.5 : 13.5, weight: 600, align: "center" });
-        I.text(g, I.fit(g, p.ai + " · " + p.flag, tw, 10.5), cx, ty + 16, { size: 10.5, align: "center", color: "#cfd8ea", alpha: 0.85 });
-        I.text(g, I.fit(g, p.note, tw, 10.5, 600), cx, ty + 30, { size: 10.5, weight: 600, align: "center", color: col, alpha: 0.95 }); });
+        if (P[i].list) { const tx = cx + 46 * s + 14, tw = P[i].gw, ty = P[i].ty;
+          I.text(g, I.fit(g, p.name, tw, 14, 600), tx, ty - 8, { size: 14, weight: 600 });
+          const meta = p.ai + " · " + p.flag + " · "; I.text(g, I.fit(g, meta, tw, 11.5), tx, ty + 10, { size: 11.5, color: "#cfd8ea", alpha: 0.85 });
+          g.font = "500 11.5px Outfit, system-ui, sans-serif"; const mw = Math.min(tw, g.measureText(meta).width);
+          I.text(g, I.fit(g, p.note, Math.max(20, tw - mw), 11.5, 600), tx + mw, ty + 10, { size: 11.5, weight: 600, color: col, alpha: 0.95 });
+          if (i < L.length - 1) { const ly = (S.h / L.length) * (i + 1); I.line(g, tx, ly, w - 14, ly, "#ffffff", 1, 0.07); }
+          return; }
+        const tw = P[i].gw - 16, ty = by + 18, big = Math.min(15, 11 + s * 2.2);
+        I.text(g, I.fit(g, p.name, tw, big, 600), cx, ty, { size: big, weight: 600, align: "center" });
+        I.text(g, I.fit(g, p.ai + " · " + p.flag, tw, 11.5), cx, ty + 18, { size: 11.5, align: "center", color: "#cfd8ea", alpha: 0.85 });
+        I.text(g, I.fit(g, p.note, tw, 11.5, 600), cx, ty + 33, { size: 11.5, weight: 600, align: "center", color: col, alpha: 0.95 }); });
     },
   };
   const CRUCIBLES = {
