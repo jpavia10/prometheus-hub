@@ -2,9 +2,74 @@
    counted), all on one scale; a white line marks its floor, the load the owner set for it (Gemini has none since 7 Dec 2026); embers rise for every task to
    do; a cracked rim when it is on probation. 2026-11-24 (owner: "Is this accurate?"): the metal used to show the average score, so an
    AI with 2 tasks looked as full as one with 60; scores are in the Scores tab and the tiles. */
+/* 2026-12-12, design first (docs/strategy/DESIGN-FIRST.md), a lab view behind ?lab=commissions: "The commissions". The crucibles
+   measure how much homework each AI holds, which rewards volume; the directive says stop confusing activity with progress. This view
+   shows the few commissions that matter instead: one anvil each, the piece on it as hot as the work is far along (in the fire,
+   delivered and on review, accepted), with who is making it, for which flagship, and when. Astra's redesign is Joseph's own
+   commission and has no task, so it is drawn from here. The crucibles stay the default until Joseph approves this. */
 (function () {
   const I = PK.ink;
-  PK.stage({
+  const DEFAULT_LAB = true;   /* LAB BRANCH ONLY: main keeps false, so the crucibles stay the default there */
+  const LAB = DEFAULT_LAB || /[?&]lab=commissions\b/.test(location.search);
+  const SHORT = { "HEA-GEM-50": "The arrival", "HEA-GEM-41": "Hearth 3D, round 3", "HEA-GEM-42": "The floor cutaways", "HUB-CAR-01": "One atmosphere",
+    "FDY-CAR-01": "The Foundry lab", "HUB-GPT-18": "Design critic", "HUB-MUS-16": "The first ten seconds", "MID-MUS-07": "Midas's signature brief" };
+  const FLAG = { hub: "Hub", hearth: "Hearth", athenaeum: "Athenaeum", foundry: "Foundry", forge: "Forge", midas: "Midas", titan: "Titan" };
+  const HEAT = { fire: "#ff6a2b", review: "#ffd27a", done: "#fff3d8", late: "#ff3d4f", owner: "#ffb35c" };
+  const short = (t) => SHORT[t.id] || (t.title || "").split(/[:(]/)[0].replace(/^[A-Z][a-z]+ (Hub|3D)?\s*/, "").trim().slice(0, 28) || t.id;
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const day = (d) => d ? MON[+d.slice(5, 7) - 1] + " " + (+d.slice(8, 10)) : "";
+  function pieces(D) {
+    const today = I.today();
+    const L = D.tasks.filter((t) => t.class === "X" && !["withdrawn", "suspended"].includes(t.status)).map((t) => {
+      const st = t.status === "done" ? "done" : t.status === "delivered" ? "review" : (t.due && t.due < today ? "late" : "fire");
+      return { id: t.id, ai: t.ai, name: short(t), flag: FLAG[t.pid] || t.where || "", st, due: t.due, note: st === "done" ? "accepted" : st === "review" ? "delivered, on review" : st === "late" ? "late, due " + day(t.due) : "due " + day(t.due) };
+    });
+    L.sort((a, b) => ({ review: 0, late: 1, fire: 2, done: 3 })[a.st] - ({ review: 0, late: 1, fire: 2, done: 3 })[b.st] || String(a.due).localeCompare(String(b.due)));
+    L.unshift({ id: "astra", ai: "Astra", name: "The flagship redesign", flag: "Hub", st: "owner", note: "Joseph's own commission" });
+    return L;
+  }
+  function anvil(g, cx, by, s, edge) {   /* a forge anvil in silhouette: horn to the left, heel to the right, waist, foot */
+    g.beginPath();
+    g.moveTo(cx - 46 * s, by - 34 * s); g.quadraticCurveTo(cx - 30 * s, by - 30 * s, cx - 22 * s, by - 26 * s);
+    g.lineTo(cx - 22 * s, by - 40 * s); g.lineTo(cx + 34 * s, by - 40 * s); g.lineTo(cx + 34 * s, by - 28 * s); g.lineTo(cx + 18 * s, by - 24 * s);
+    g.quadraticCurveTo(cx + 10 * s, by - 16 * s, cx + 14 * s, by - 8 * s); g.lineTo(cx + 26 * s, by - 2 * s); g.lineTo(cx + 26 * s, by);
+    g.lineTo(cx - 24 * s, by); g.lineTo(cx - 24 * s, by - 2 * s); g.lineTo(cx - 12 * s, by - 8 * s); g.quadraticCurveTo(cx - 8 * s, by - 16 * s, cx - 14 * s, by - 24 * s);
+    g.quadraticCurveTo(cx - 36 * s, by - 26 * s, cx - 46 * s, by - 34 * s); g.closePath();
+    const m = g.createLinearGradient(0, by - 40 * s, 0, by); m.addColorStop(0, "#2a2f3a"); m.addColorStop(0.12, "#1a1d25"); m.addColorStop(1, "#0b0c10");
+    g.fillStyle = m; g.fill(); g.strokeStyle = I.rgba(edge, 0.35); g.lineWidth = 1; g.stroke();
+    I.line(g, cx - 22 * s, by - 40 * s, cx + 34 * s, by - 40 * s, edge, 1.2, 0.55);   /* the face catches the light of the piece */
+  }
+  const COMMISSIONS = {
+    label: "The commissions: one anvil for each piece of work that matters, as hot as it is far along. Tap one for the AI making it.",
+    height: [520, 420],
+    data() { const D = window.FORGE ? FORGE.data() : null; if (!D || !D.tasks.length) return null; const L = pieces(D); return { D, L, susp: D.tasks.filter((t) => t.status === "suspended").length }; },
+    readouts(X) { const fire = X.L.filter((p) => p.st === "fire" || p.st === "late" || p.st === "owner").length, rev = X.L.filter((p) => p.st === "review").length;
+      return [{ v: fire, k: "In the fire" }, { v: rev, k: rev ? "Delivered, on review" : "Nothing waiting on review" }, { v: X.susp, k: "Suspended, kept for later" }]; },
+    layout(S, n) { const cols = S.w < 620 ? Math.min(3, n) : Math.min(5, n), rows = Math.ceil(n / cols), out = [];
+      for (let i = 0; i < n; i++) { const r = Math.floor(i / cols), c = i % cols, inRow = Math.min(cols, n - r * cols), gw = S.w / inRow, depth = rows > 1 ? 0.84 + 0.16 * (r / (rows - 1)) : 1;
+        out.push({ cx: gw * (c + 0.5), by: S.h * (rows > 1 ? 0.30 + 0.62 * ((r + 1) / rows) - 0.08 : 0.66), s: Math.min(1.25, (gw / 120)) * depth, gw }); }
+      return out; },
+    tap(x, y, S) { const X = S.data; if (!X) return; const P = COMMISSIONS.layout(S, X.L.length); let best = 0, bd = 1e9; P.forEach((p, i) => { const d = Math.hypot(p.cx - x, p.by - 30 - y); if (d < bd) { bd = d; best = i; } }); if (window.FORGE && FORGE.openAI) FORGE.openAI(X.L[best].ai); },
+    draw(g, S, I) {
+      const X = S.data, w = S.w, h = S.h, L = X.L, P = COMMISSIONS.layout(S, L.length);
+      const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, "rgba(10,8,12,0.0)"); bg.addColorStop(0.55, "rgba(40,16,8,0.35)"); bg.addColorStop(1, "rgba(90,30,10,0.55)"); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+      I.halo(g, w * 0.5, h * 1.05, Math.max(w, h) * 0.75, "#ff5a1f", 0.28);   /* the hearth below, out of frame */
+      const R = I.rand(7); for (let k = 0; k < 40; k++) { const r = R(), r2 = R(), life = S.still ? r2 : ((S.t * (0.05 + r * 0.08) + r2) % 1), x = r * w + Math.sin(S.t * 0.7 + k) * 8, y = h - life * h * 1.1; I.dot(g, x, y, 0.6 + r * 1.2, "#ffb067", (1 - life) * 0.6); }
+      L.forEach((p, i) => { const { cx, by, s } = P[i], col = HEAT[p.st], grow = S.still ? 1 : I.ease(Math.min(1, S.t / 1.4 - i * 0.07)), pulse = p.st === "review" && !S.still ? 0.75 + 0.25 * Math.sin(S.t * 3 + i) : 1;
+        I.halo(g, cx, by - 44 * s, 70 * s * grow, col, 0.32 * pulse);
+        anvil(g, cx, by, s, col);
+        /* the piece on the face: an ingot for work in the fire, a finished bar for review, a bright blade when accepted */
+        const iw = (p.st === "done" ? 46 : p.st === "review" ? 40 : 30) * s, ih = 7 * s, iy = by - 40 * s - ih;
+        I.glow(g, col, 18 * pulse); g.fillStyle = I.rgba(col, 0.95 * grow); g.beginPath(); g.moveTo(cx - iw / 2 + 3 * s, iy); g.lineTo(cx + iw / 2, iy); g.lineTo(cx + iw / 2 - 3 * s, iy + ih); g.lineTo(cx - iw / 2, iy + ih); g.closePath(); g.fill(); I.noGlow(g);
+        I.line(g, cx - iw / 2 + 4 * s, iy + 1.5 * s, cx + iw / 2 - 2 * s, iy + 1.5 * s, "#ffffff", 1, 0.55 * grow);
+        if (p.st === "fire" || p.st === "late" || p.st === "owner") for (let k = 0; k < 7; k++) { const r = I.rand(i * 31 + k)(), life = S.still ? r : ((S.t * (0.6 + r * 0.5) + r) % 1), a = -Math.PI / 2 + (r - 0.5) * 1.6, d = life * 46 * s; I.dot(g, cx + Math.cos(a) * d, iy + Math.sin(a) * d, 1.3 * s, "#fff1c9", (1 - life) * 0.9); }
+        const tw = P[i].gw - 10, ty = by + 18 * Math.max(0.9, s);
+        I.text(g, I.fit(g, p.name, tw, w < 620 ? 12.5 : 13.5, 600), cx, ty, { size: w < 620 ? 12.5 : 13.5, weight: 600, align: "center" });
+        I.text(g, I.fit(g, p.ai + " · " + p.flag, tw, 10.5), cx, ty + 16, { size: 10.5, align: "center", color: "#cfd8ea", alpha: 0.85 });
+        I.text(g, I.fit(g, p.note, tw, 10.5, 600), cx, ty + 30, { size: 10.5, weight: 600, align: "center", color: col, alpha: 0.95 }); });
+    },
+  };
+  const CRUCIBLES = {
     label: "Each AI as a crucible filled to its open homework, with its floor marked. Tap one for that AI.",
     /* tap a crucible: that AI's card (what it has, what it did this week, its scores over time, what is next) */
     tap(x, y, S) { const L = S.data && S.data.show; if (!L || !L.length) return; const i = Math.max(0, Math.min(L.length - 1, Math.floor(x / (S.w / L.length)))); if (window.FORGE && FORGE.openAI) FORGE.openAI(L[i].ai); },
@@ -30,5 +95,6 @@
         const todo = p.open.length + " to do"; I.text(g, todo, cx, bot + 37, { size: fit(todo, 10.5), weight: 600, align: "center", color: lvl ? heat : "#cfd8ea", alpha: 0.95 });
         if (p.floor) { const fl = "floor " + p.floor; I.text(g, fl, cx, bot + 50, { size: fit(fl, 9.5), align: "center", color: p.open.length < p.floor ? "#ff9aa8" : "#cfd8ea", alpha: 0.85 }); } });
     },
-  });
+  };
+  PK.stage(LAB ? COMMISSIONS : CRUCIBLES);
 })();
