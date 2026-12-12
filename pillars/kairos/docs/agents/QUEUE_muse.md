@@ -4,13 +4,13 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-12 07:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
 ## 1. KAI-MUS-07 · Kairos Meridian: Audit 'Mail and parcel holidays, 2027' against today's pages
 
-**Due:** 2026-12-19 · **State:** now
+**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
 
 **Why:** 'Mail and parcel holidays, 2027' is live in Kairos Meridian. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
@@ -48,7 +48,7 @@ Updated 2026-12-12 07:08 UTC · 3 open · Rules for every pillar: https://github
 
 ## 2. KAI-MUS-08 · Kairos Meridian on a phone: a walk through every section, 8 findings
 
-**Due:** 2026-12-19 · **State:** now
+**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
 
 **Why:** Muse's 11 Dec phone walk of three workflows found 11 real defects; Kairos Meridian's own sections have not been walked on a phone by anyone but Claude's proofs.
 
@@ -89,7 +89,7 @@ Updated 2026-12-12 07:08 UTC · 3 open · Rules for every pillar: https://github
 
 ## 3. KAI-MUS-09 · Kairos Meridian: the 2027 fixed dates the calendar shows (federal holidays, the IRS tax calendar, clock changes) against OPM, IRS and NIST
 
-**Due:** 2026-12-19 · **State:** now
+**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
 
 **Why:** Kairos marks these days on every calendar and the desk's Time view; a wrong one misleads all year.
 

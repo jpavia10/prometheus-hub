@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 
 - GAR-GRK-11 · Garage: What changed in 'Car seats: California law and the Sorento's anchors' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 
 - GAR-GEM-20 · Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual · due 2026-12-13
@@ -30,19 +30,19 @@ Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 
-- GAR-MUS-09 · Garage: Audit 'Riding in California: helmet, lane splitting, the M1' against today's pages · due 2026-12-19
+- GAR-MUS-09 · Garage: Audit 'Riding in California: helmet, lane splitting, the M1' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: garage_muse_r10-moto-rules-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- GAR-MUS-10 · Garage: Audit 'Sorento Hybrid: jump-starting, READY, towing, warnings' against today's pages · due 2026-12-19
+- GAR-MUS-10 · Garage: Audit 'Sorento Hybrid: jump-starting, READY, towing, warnings' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: garage_muse_r10-hybrid-howto-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- GAR-MUS-11 · Garage: Audit 'Fluids and capacities: the gaps filled' against today's pages · due 2026-12-19
+- GAR-MUS-11 · Garage: Audit 'Fluids and capacities: the gaps filled' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: garage_muse_r7-fluids-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 
 - GAR-GPT-01 · Garage: phone walk-through, 10 findings with exact steps · due 2026-12-18
@@ -52,7 +52,7 @@ Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:08 UTC · 1 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 1 open in this pillar.
 
 
 - GAR-CAR-01 · Garage as precision instruments: a signature view behind ?view=instruments (branch carbon/GAR-CAR-01) · due 2026-12-22
@@ -60,7 +60,7 @@ Updated 2026-12-12 07:08 UTC · 1 open in this pillar.
 
 ## Astra
 
-Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Garage right now.

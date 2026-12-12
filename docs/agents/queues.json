@@ -3764,7 +3764,7 @@
     {
      "id": "HUB-GPT-11",
      "title": "Workflow A: an idea traced to everything built from it, rejected results included (a pure module + 12 tests)",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.",
@@ -3798,7 +3798,8 @@
       "a change outside the files the assignment allows",
       "real personal data",
       "delivered anywhere but the place named here"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 609): kit/work-trace.mjs (pure, no imports) and 19 tests, 18 isolated plus one on the real PRec and PLinks; all pass on main with the full suite (290). A rejected result's link stays live and its verdict rides separately in the link label; missing records stay found:false; cycles end; two roots never invent one idea. Every acceptance point holds; in d188."
     },
     {
      "id": "HUB-GPT-12",
@@ -3962,7 +3963,7 @@
     {
      "id": "HUB-GPT-15",
      "title": "Red team, round 2: hand-off, reveal and quick capture (failing tests only)",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "Round 1 (HUB-GPT-12) proved 5 real defects in records and links, all fixed in d183 with your tests kept. It did not reach the three other surfaces the assignment named.",
@@ -3997,7 +3998,8 @@
       "a change outside the files the assignment allows",
       "real personal data",
       "delivered anywhere but the place named here"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 608): 4 faults proved, each with a failing test: a second hand-off silently replaced a waiting one; quick capture wrote into a disabled box and over the owner's draft; reveal left its target inside a closed section. All 4 fail on 8fe6a0d9 and pass after the fix in kit/kit.js (deck d188); proofs/unit/redteam-handoff.test.mjs is kept as written."
     },
     {
      "state": "now",

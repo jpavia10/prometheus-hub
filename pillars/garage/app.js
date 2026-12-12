@@ -382,7 +382,7 @@
       const x = S.list(K("history")).find((r) => r.id === b.dataset.receipt); if (!x) return;
       const from = recRef("service", x.id);
       if (!PK.handTo("records", "add-doc", { fields: { title: `${vehicleName()} · ${x.service} · ${x.date}`, category: "vehicle", date: x.date, notes: `${num(x.odometer)} mi${x.cost ? " · " + money(x.cost) : ""}` },
-        link: { from, kind: "receipt", label: `${vehicleName()}: ${x.service} (${x.date})` }, back: "../garage/#rec=" + encodeURIComponent(from) }, "../records/")) toast("This browser will not hand the receipt over");
+        link: { from, kind: "receipt", label: `${vehicleName()}: ${x.service} (${x.date})` }, back: "../garage/#rec=" + encodeURIComponent(from) }, "../records/")) toast(PK.handTo.busy ? `A hand-off to ${PK.handTo.busy} is still waiting: open it there first` : "This browser will not hand the receipt over");
     }));
 
     const fills = S.list(K("fuel")).sort((a, b) => b.odometer - a.odometer);

@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 
 - HEA-GRK-08 · Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:08 UTC · 4 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 4 open in this pillar.
 
 
 - HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other) · due 2026-12-13
@@ -32,19 +32,19 @@ Updated 2026-12-12 07:08 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 
-- HEA-MUS-09 · Hephaestus Hearth: Audit 'Freezing pipes at 4,600 ft' against today's pages · due 2026-12-19
+- HEA-MUS-09 · Hephaestus Hearth: Audit 'Freezing pipes at 4,600 ft' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: hearth_muse_r10-winterize-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- HEA-MUS-10 · Hephaestus Hearth: Audit 'Kern County permits for work on the house' against today's pages · due 2026-12-19
+- HEA-MUS-10 · Hephaestus Hearth: Audit 'Kern County permits for work on the house' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: hearth_muse_r10-kern-permits-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- HEA-MUS-11 · Hephaestus Hearth: Audit 'Wood stoves and burn days' against today's pages · due 2026-12-19
+- HEA-MUS-11 · Hephaestus Hearth: Audit 'Wood stoves and burn days' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: hearth_muse_r10-woodstove-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 
 - HEA-GPT-01 · Hephaestus Hearth: phone walk-through, 10 findings with exact steps · due 2026-12-18
@@ -54,14 +54,14 @@ Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Hephaestus Hearth right now.
 
 ## Astra
 
-Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Hephaestus Hearth right now.

@@ -4,52 +4,11 @@
 
 **LIVE (Joseph, 11 Dec 2026: 'ChatGPT is live now ... It can do a lot more than we are utilizing'): at least 2 open tasks in every pillar, and the hardest engineering in the hub: proven defect hunts, phone walk-throughs, and packages with interfaces and acceptance tests (docs/architecture/assignments/). Each brief names its baseline; meet every acceptance point.**
 
-Updated 2026-12-12 07:08 UTC · 6 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_chatgpt.txt.
+Updated 2026-12-12 07:21 UTC · 4 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_chatgpt.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HUB-GPT-11 · Workflow A: an idea traced to everything built from it, rejected results included (a pure module + 12 tests)
-
-**Due:** 2026-12-18 · **State:** now
-
-**Why:** Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.
-
-**What it unlocks:** Every idea shows its projects, assignments and results; a rejected result stays findable as negative evidence.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/WORKFLOW-A-chatgpt.md (the whole assignment: baseline, interface, acceptance)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. Read WORKFLOW-A-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.
-2. Meet every acceptance point and say in a short note how you checked each.
-
-**Make:** `hub_chatgpt_work-trace_{YYYYMMDD-HHMM}.zip + .sha256.txt`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `as WORKFLOW-A-chatgpt.md says`
-
-**Before you save, check every one of these yourself:**
-- [ ] Every acceptance point in WORKFLOW-A-chatgpt.md holds on the baseline you name.
-- [ ] Nothing outside the files it allows is changed.
-- [ ] No real personal data.
-
-**How many:** 12
-
-**Done when:** Claude checks every acceptance point in WORKFLOW-A-chatgpt.md and they hold.
-
-**How Claude checks it:**
-- Claude runs it against WORKFLOW-A-chatgpt.md's acceptance list on the baseline.
-
-**Not done (sent back) if:**
-- an acceptance point in WORKFLOW-A-chatgpt.md fails
-- a change outside the files the assignment allows
-- real personal data
-- delivered anywhere but the place named here
-
-## 2. HUB-GPT-14 · Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial)
+## 1. HUB-GPT-14 · Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -102,49 +61,7 @@ Updated 2026-12-12 07:08 UTC · 6 open · Rules for every pillar: https://github
 - fewer than 45 rows, or rows padded to reach the count
 - a file saved anywhere but the folder named here, or under another name
 
-## 3. HUB-GPT-15 · Red team, round 2: hand-off, reveal and quick capture (failing tests only)
-
-**Due:** 2026-12-18 · **State:** now
-
-**Why:** Round 1 (HUB-GPT-12) proved 5 real defects in records and links, all fixed in d183 with your tests kept. It did not reach the three other surfaces the assignment named.
-
-**What it unlocks:** Every defect you prove in hand-off, reveal or quick capture is fixed, with your test kept.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/RED-TEAM-chatgpt.md (the whole assignment: baseline, interface, acceptance)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. Read RED-TEAM-chatgpt.md again; the baseline is now main at deck d183 or later (name the commit).
-2. Attack the rest of kit/kit.js the brief names: the hand-off (PK.handTo, PK.takeHand), the reveal (PK.reveal) and the generic quick-capture reader (its line 17-19 list is the place to start). Leave records and links alone unless the fix in d183 opened a new hole.
-3. Deliver failing tests only, one per defect, with a one-line README per test saying which contract line it breaks.
-
-**Make:** `hub_chatgpt_redteam-r2_{YYYYMMDD-HHMM}.zip + .sha256.txt`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `as RED-TEAM-chatgpt.md says`
-
-**Before you save, check every one of these yourself:**
-- [ ] Every acceptance point in RED-TEAM-chatgpt.md holds on the baseline you name.
-- [ ] Nothing outside the files it allows is changed.
-- [ ] No real personal data.
-
-**How many:** 3
-
-**Done when:** Claude checks every acceptance point in RED-TEAM-chatgpt.md and they hold.
-
-**How Claude checks it:**
-- Claude runs it against RED-TEAM-chatgpt.md's acceptance list on the baseline.
-
-**Not done (sent back) if:**
-- an acceptance point in RED-TEAM-chatgpt.md fails
-- a change outside the files the assignment allows
-- real personal data
-- delivered anywhere but the place named here
-
-## 4. HUB-GPT-16 · Second reader, round 11 part 1: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open
+## 2. HUB-GPT-16 · Second reader, round 11 part 1: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -195,7 +112,7 @@ Updated 2026-12-12 07:08 UTC · 6 open · Rules for every pillar: https://github
 - fewer than 45 rows, or rows padded to reach the count
 - a file saved anywhere but the folder named here, or under another name
 
-## 5. HUB-GPT-17 · Second reader, round 11 part 2: 157 rows from Gemini's 11 Dec files whose pages Claude's reader could not open
+## 3. HUB-GPT-17 · Second reader, round 11 part 2: 157 rows from Gemini's 11 Dec files whose pages Claude's reader could not open
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -246,7 +163,7 @@ Updated 2026-12-12 07:08 UTC · 6 open · Rules for every pillar: https://github
 - fewer than 45 rows, or rows padded to reach the count
 - a file saved anywhere but the folder named here, or under another name
 
-## 6. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
+## 4. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
 
 **Due:** 2026-12-20 · **State:** now
 

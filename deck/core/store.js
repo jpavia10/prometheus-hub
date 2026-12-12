@@ -21,15 +21,20 @@ const rawSet = (k, v) => { if (ls) { try { ls.setItem(k, v); return true; } catc
 const rawDel = (k) => { if (ls) ls.removeItem(k); else mem.delete(k); };
 const emit = (slice) => { for (const f of subs) { try { f(slice); } catch (e) { console.error(e); } } };
 
+/* Duet, DUET-RT-01 (12 Dec 2026): a stored slice this deck cannot read (saved by a newer deck, or cut short) is kept as it was. The view
+   gets an empty copy to show, but no save may write over the stored one until a file is imported over it or the device is wiped. */
+const kept = new Set();
+const KEPT = "Part of this deck was saved by a newer version or is damaged, so it was kept as it was and nothing was saved over it. Reload to get the newer deck, or restore a backup.";
 function load(slice) {
   const def = defs.get(slice); if (!def) throw new Error("unknown slice " + slice);
-  let data = null;
-  try { const raw = rawGet(NS + slice); if (raw) { const o = JSON.parse(raw); data = o.schema === def.schema ? o.data : def.migrate ? def.migrate(o.data, o.schema) : null; } } catch (e) { data = null; }
-  if (data == null) data = def.init();
+  let data = null, raw = null;
+  try { raw = rawGet(NS + slice); if (raw) { const o = JSON.parse(raw); data = o.schema === def.schema ? o.data : def.migrate ? def.migrate(o.data, o.schema) : null; } } catch (e) { data = null; }
+  if (data == null) { if (raw) { kept.add(slice); store.lastError = KEPT; } data = def.init(); }
   cache.set(slice, data); return data;
 }
 function save(slice) {
   const def = defs.get(slice);
+  if (kept.has(slice)) { store.lastError = KEPT; return false; }
   const ok = rawSet(NS + slice, JSON.stringify({ schema: def.schema, saved: new Date().toISOString(), data: cache.get(slice) }));
   if (!ok) store.lastError = "This browser would not save (storage full or blocked). Export a backup now.";
   return ok;
@@ -71,9 +76,9 @@ export const store = {
       const def = defs.get(slice); if (!def || !part || part.data == null) continue;
       const data = part.schema === def.schema ? part.data : def.migrate ? def.migrate(part.data, part.schema) : null;
       if (data == null) continue;
-      const raw = rawGet(NS + slice), had = cache.has(slice), prev = cache.get(slice);
+      const raw = rawGet(NS + slice), had = cache.has(slice), prev = cache.get(slice), wasKept = kept.delete(slice);   // a file loaded on purpose may replace a kept slice
       cache.set(slice, JSON.parse(JSON.stringify(data)));
-      if (!save(slice)) { if (had) cache.set(slice, prev); else cache.delete(slice); continue; }
+      if (!save(slice)) { if (had) cache.set(slice, prev); else cache.delete(slice); if (wasKept) kept.add(slice); continue; }
       before[slice] = raw; done.push(slice);
     }
     if (done.length) undo = { before, at: Date.now() };
@@ -82,14 +87,21 @@ export const store = {
   },
   canUndo: () => !!undo,
   undoImport() {
+    // Duet, DUET-RT-02 (12 Dec 2026): Undo says it worked only when every slice is back; a refused write keeps the undo for another try.
     if (!undo) return false;
-    for (const [slice, raw] of Object.entries(undo.before)) { if (raw == null) rawDel(NS + slice); else rawSet(NS + slice, raw); cache.delete(slice); }
-    const s = Object.keys(undo.before); undo = null; for (const x of s) emit(x); return true;
+    const back = [], failed = [];
+    for (const [slice, raw] of Object.entries(undo.before)) {
+      let ok = true; if (raw == null) { try { rawDel(NS + slice); } catch (e) { ok = false; } } else ok = rawSet(NS + slice, raw);
+      if (ok) { cache.delete(slice); back.push(slice); } else failed.push(slice);
+    }
+    for (const s of back) delete undo.before[s];
+    if (failed.length) { store.lastError = "This browser would not put the earlier data back (storage full or blocked). Free some space and press Undo again."; for (const x of back) emit(x); return false; }
+    undo = null; for (const x of back) emit(x); return true;
   },
   /** Forget everything on this device (after the caller has confirmed). */
-  wipe() { for (const s of defs.keys()) { rawDel(NS + s); cache.delete(s); } undo = null; for (const s of defs.keys()) emit(s); },
+  wipe() { for (const s of defs.keys()) { rawDel(NS + s); cache.delete(s); } undo = null; kept.clear(); for (const s of defs.keys()) emit(s); },
 };
 
 if (typeof window !== "undefined") {
-  window.addEventListener("storage", (e) => { if (e.key && e.key.startsWith(NS)) { const s = e.key.slice(NS.length); if (defs.has(s)) { cache.delete(s); emit(s); } } });
+  window.addEventListener("storage", (e) => { if (e.key && e.key.startsWith(NS)) { const s = e.key.slice(NS.length); if (defs.has(s)) { cache.delete(s); kept.delete(s); emit(s); } } });
 }

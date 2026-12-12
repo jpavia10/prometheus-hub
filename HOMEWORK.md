@@ -2,11 +2,11 @@
 
 # Homework board: every pillar, every AI
 
-Updated 2026-12-12 07:08 UTC. Open tasks (now + next). Titan counts its homework sheets + projects.
+Updated 2026-12-12 07:21 UTC. Open tasks (now + next). Titan counts its homework sheets + projects.
 
 | Pillar | State | Grok | Gemini | Muse | ChatGPT | Carbon | Astra | Claude |
 |---|---|---|---|---|---|---|---|---|
-| Prometheus Hub | live | 2 | 5 | 3 | 6 | 1 | 1 | — |
+| Prometheus Hub | live | 2 | 5 | 3 | 4 | 1 | 1 | — |
 | Kairos Meridian | live | 2 | 3 | 3 | 2 | — | — | — |
 | Midas Ledger | live | 2 | 4 | 3 | 2 | — | — | — |
 | Titan Reliquary | live | 2 | 15 | 3 | 4 | — | — | — |

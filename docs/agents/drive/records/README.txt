@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 
 - REC-GRK-10 · Records: What changed in 'Kern County property tax, bill by bill' against today's pages · due 2026-12-19
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 
 - REC-GEM-19 · Records: ordering California birth, marriage and death certificates: CDPH and the Kern County Recorder (fees, forms, sworn statement) · due 2026-12-18
@@ -30,19 +30,19 @@ Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 
-- REC-MUS-07 · Records: Audit 'REAL ID and California license fees' against today's pages · due 2026-12-19
+- REC-MUS-07 · Records: Audit 'REAL ID and California license fees' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: records_muse_r10-real-id-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- REC-MUS-08 · Records: Audit 'Social Security card and your earnings record' against today's pages · due 2026-12-19
+- REC-MUS-08 · Records: Audit 'Social Security card and your earnings record' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: records_muse_r10-ssa-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- REC-MUS-09 · Records: Audit 'Kern County Recorder: deeds and copies' against today's pages · due 2026-12-19
+- REC-MUS-09 · Records: Audit 'Kern County Recorder: deeds and copies' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: records_muse_r10-kern-recorder-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 
 - REC-GPT-01 · Records · Paper Killer: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Records · Paper Killer right now.
 
 ## Astra
 
-Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Records · Paper Killer right now.

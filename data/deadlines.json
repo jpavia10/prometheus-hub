@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 07:08 UTC",
+ "updated": "2026-12-12 07:21 UTC",
  "tasks": [
   {
    "due": "2026-11-09",
@@ -1019,32 +1019,10 @@
    "pillar_name": "Prometheus Hub",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
-   "id": "HUB-GPT-11",
-   "title": "Workflow A: an idea traced to everything built from it, rejected results included (a pure module + 12 tests)",
-   "state": "now",
-   "count": 12
-  },
-  {
-   "due": "2026-12-18",
-   "pillar": "hub",
-   "pillar_name": "Prometheus Hub",
-   "ai": "chatgpt",
-   "ai_name": "ChatGPT",
    "id": "HUB-GPT-14",
    "title": "Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial)",
    "state": "now",
    "count": 15
-  },
-  {
-   "due": "2026-12-18",
-   "pillar": "hub",
-   "pillar_name": "Prometheus Hub",
-   "ai": "chatgpt",
-   "ai_name": "ChatGPT",
-   "id": "HUB-GPT-15",
-   "title": "Red team, round 2: hand-off, reveal and quick capture (failing tests only)",
-   "state": "now",
-   "count": 3
   },
   {
    "due": "2026-12-18",

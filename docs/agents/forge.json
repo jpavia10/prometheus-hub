@@ -1,6 +1,6 @@
 {
- "built": "2026-12-12T07:19:18Z",
- "checked": "2026-12-12T07:19:18Z",
+ "built": "2026-12-12T07:21:12Z",
+ "checked": "2026-12-12T07:21:12Z",
  "version": 2,
  "today": "2026-12-11",
  "sources": {
@@ -19,13 +19,13 @@
    "synced": "2026-12-12T07:19:18Z"
   },
   "titan_scores": 200,
-  "hub_scores": 618,
+  "hub_scores": 621,
   "pending_scores": 3
  },
  "totals": {
-  "todo": 235,
+  "todo": 233,
   "late": 3,
-  "due7": 157,
+  "due7": 155,
   "delivered": 83,
   "queued": 7,
   "withdrawn": 174
@@ -137,36 +137,36 @@
    }
   },
   "ChatGPT": {
-   "todo": 65,
+   "todo": 63,
    "late": 0,
-   "due7": 59,
+   "due7": 57,
    "delivered": 0,
    "queued": 0,
    "done7": 0,
    "withdrawn": 2,
-   "items": 822,
+   "items": 807,
    "floor": 54,
    "by": {
-    "hub": 61,
+    "hub": 59,
     "titan": 2,
     "tproj": 2,
     "board": 0
    },
    "probation": false,
    "scores": {
-    "n": 11,
-    "avg": 8.64,
-    "last10": 9.0,
+    "n": 13,
+    "avg": 8.85,
+    "last10": 9.3,
     "last": {
      "ai": "ChatGPT",
-     "n": 523,
+     "n": 609,
      "date": "2026-12-12",
-     "what": "Athenaeum-Knowledge-Foundation-v6-owner-review.zip (sha fb426c5b..., verified; integrated in d177, scored late)",
-     "task": "(owner-authorized)",
+     "what": "hub_chatgpt_work-trace_20261212-0356.zip + verification note (SHA-256 verified)",
+     "task": "HUB-GPT-11",
      "where": "Prometheus Hub",
-     "accepted": 1,
+     "accepted": 2,
      "sent_back": false,
-     "score": 9.0,
+     "score": 10.0,
      "pillar": "Prometheus Hub"
     }
    }
@@ -330,21 +330,32 @@
    },
    "probation": false,
    "scores": {
-    "n": 0,
-    "avg": null,
-    "last10": null,
-    "last": null
+    "n": 1,
+    "avg": 10.0,
+    "last10": 10.0,
+    "last": {
+     "ai": "Claude",
+     "n": 607,
+     "date": "2026-12-12",
+     "what": "hub_duet_redteam_20261211-2018.zip (5 failing tests + helpers + notes)",
+     "task": "DUET-3",
+     "where": "Prometheus Hub",
+     "accepted": 2,
+     "sent_back": false,
+     "score": 10.0,
+     "pillar": "Prometheus Hub"
+    }
    }
   }
  },
  "places": {
   "Prometheus Hub": {
-   "todo": 15,
+   "todo": 13,
    "delivered": 2,
    "by": {
     "Grok": 2,
     "Gemini": 5,
-    "ChatGPT": 6,
+    "ChatGPT": 4,
     "Carbon": 1,
     "Astra": 1
    }
@@ -2629,11 +2640,11 @@
    "pid": "hub",
    "id": "HUB-GPT-11",
    "title": "Workflow A: an idea traced to everything built from it, rejected results included (a pure module + 12 tests)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 12,
    "closed": "",
-   "review": "",
+   "review": "Reviewed by Claude 2026-12-12 (score 10, row 609): kit/work-trace.mjs (pure, no imports) and 19 tests, 18 isolated plus one on the real PRec and PLinks; all pass on main with the full suite (290). A rejected result's link stays live and its verdict rides separately in the link label; missing records stay found:false; cycles end; two roots never invent one idea. Every acceptance point holds; in d188.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -2755,11 +2766,11 @@
    "pid": "hub",
    "id": "HUB-GPT-15",
    "title": "Red team, round 2: hand-off, reveal and quick capture (failing tests only)",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-18",
    "items": 3,
    "closed": "",
-   "review": "",
+   "review": "Reviewed by Claude 2026-12-12 (score 10, row 608): 4 faults proved, each with a failing test: a second hand-off silently replaced a waiting one; quick capture wrote into a disabled box and over the owner's draft; reveal left its target inside a closed section. All 4 fail on 8fe6a0d9 and pass after the fix in kit/kit.js (deck d188); proofs/unit/redteam-handoff.test.mjs is kept as written.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -50679,6 +50690,42 @@
    "pillar": "Odyssey"
   },
   {
+   "ai": "Claude",
+   "n": 607,
+   "date": "2026-12-12",
+   "what": "hub_duet_redteam_20261211-2018.zip (5 failing tests + helpers + notes)",
+   "task": "DUET-3",
+   "where": "Prometheus Hub",
+   "accepted": 2,
+   "sent_back": false,
+   "score": 10.0,
+   "pillar": "Prometheus Hub"
+  },
+  {
+   "ai": "ChatGPT",
+   "n": 608,
+   "date": "2026-12-12",
+   "what": "hub_chatgpt_redteam-r2_20261212-0359.zip (SHA-256 verified)",
+   "task": "HUB-GPT-15",
+   "where": "Prometheus Hub",
+   "accepted": 2,
+   "sent_back": false,
+   "score": 10.0,
+   "pillar": "Prometheus Hub"
+  },
+  {
+   "ai": "ChatGPT",
+   "n": 609,
+   "date": "2026-12-12",
+   "what": "hub_chatgpt_work-trace_20261212-0356.zip + verification note (SHA-256 verified)",
+   "task": "HUB-GPT-11",
+   "where": "Prometheus Hub",
+   "accepted": 2,
+   "sent_back": false,
+   "score": 10.0,
+   "pillar": "Prometheus Hub"
+  },
+  {
    "ai": "Gemini",
    "n": 1,
    "date": "2026-11-20",
@@ -50896,33 +50943,9 @@
  ],
  "quality": {
   "totals": {
-   "scores_n": 818,
+   "scores_n": 821,
    "avg": 9.02,
    "last10": [
-    {
-     "date": "2026-12-12",
-     "score": 10.0,
-     "pillar": "Bossa Piano Studio",
-     "sent_back": false,
-     "task": "PIA-GRK-07",
-     "what": "piano_grok_r11-midi-phone-check_20261211-1931.md"
-    },
-    {
-     "date": "2026-12-12",
-     "score": 10.0,
-     "pillar": "Bossa Piano Studio",
-     "sent_back": false,
-     "task": "PIA-GRK-08",
-     "what": "piano_grok_songbooks_20261211-1939.json"
-    },
-    {
-     "date": "2026-12-12",
-     "score": 10.0,
-     "pillar": "Polis",
-     "sent_back": false,
-     "task": "POL-GRK-08",
-     "what": "polis_grok_r11-ca-laws-2027-check_20261211-1931.md"
-    },
     {
      "date": "2026-12-12",
      "score": 10.0,
@@ -50978,14 +51001,38 @@
      "sent_back": false,
      "task": "ODY-AST-01",
      "what": "odyssey_astra_trip-prep_20261212-0327.zip (SHA-256 verified)"
+    },
+    {
+     "date": "2026-12-12",
+     "score": 10.0,
+     "pillar": "Prometheus Hub",
+     "sent_back": false,
+     "task": "DUET-3",
+     "what": "hub_duet_redteam_20261211-2018.zip (5 failing tests + helpers + notes)"
+    },
+    {
+     "date": "2026-12-12",
+     "score": 10.0,
+     "pillar": "Prometheus Hub",
+     "sent_back": false,
+     "task": "HUB-GPT-15",
+     "what": "hub_chatgpt_redteam-r2_20261212-0359.zip (SHA-256 verified)"
+    },
+    {
+     "date": "2026-12-12",
+     "score": 10.0,
+     "pillar": "Prometheus Hub",
+     "sent_back": false,
+     "task": "HUB-GPT-11",
+     "what": "hub_chatgpt_work-trace_20261212-0356.zip + verification note (SHA-256 verified)"
     }
    ],
    "last10_avg": 10.0,
    "sent_back": 46,
-   "sent_back_rate": 0.0562,
-   "on_time": 725,
-   "on_time_of": 732,
-   "on_time_rate": 0.9904
+   "sent_back_rate": 0.056,
+   "on_time": 727,
+   "on_time_of": 734,
+   "on_time_rate": 0.9905
   },
   "by_ai": {
    "Gemini": {
@@ -51265,25 +51312,9 @@
     "on_time_rate": 0.973
    },
    "ChatGPT": {
-    "scores_n": 11,
-    "avg": 8.64,
+    "scores_n": 13,
+    "avg": 8.85,
     "last10": [
-     {
-      "date": "2026-10-29",
-      "score": 8.0,
-      "pillar": "Titan",
-      "sent_back": false,
-      "task": "",
-      "what": "World-contract prompt (relayed in chat by the owner: a shared world contract + a"
-     },
-     {
-      "date": "2026-12-11",
-      "score": 9.0,
-      "pillar": "Titan",
-      "sent_back": false,
-      "task": "",
-      "what": "changes_chatgpt_20261211-1745.jsonl (HW-chatgpt-arbitrate-20261211-1, 2 lines)"
-     },
      {
       "date": "2026-12-11",
       "score": 9.0,
@@ -51347,13 +51378,29 @@
       "sent_back": false,
       "task": "(owner-authorized)",
       "what": "Athenaeum-Knowledge-Foundation-v6-owner-review.zip (sha fb426c5b..., verified; i"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 10.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB-GPT-15",
+      "what": "hub_chatgpt_redteam-r2_20261212-0359.zip (SHA-256 verified)"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 10.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB-GPT-11",
+      "what": "hub_chatgpt_work-trace_20261212-0356.zip + verification note (SHA-256 verified)"
      }
     ],
-    "last10_avg": 9.0,
+    "last10_avg": 9.3,
     "sent_back": 1,
-    "sent_back_rate": 0.0909,
-    "on_time": 4,
-    "on_time_of": 4,
+    "sent_back_rate": 0.0769,
+    "on_time": 6,
+    "on_time_of": 6,
     "on_time_rate": 1.0
    },
    "Astra": {
@@ -51478,6 +51525,26 @@
      }
     ],
     "last10_avg": 6.71,
+    "sent_back": 0,
+    "sent_back_rate": 0.0,
+    "on_time": 0,
+    "on_time_of": 0,
+    "on_time_rate": null
+   },
+   "Claude": {
+    "scores_n": 1,
+    "avg": 10.0,
+    "last10": [
+     {
+      "date": "2026-12-12",
+      "score": 10.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "DUET-3",
+      "what": "hub_duet_redteam_20261211-2018.zip (5 failing tests + helpers + notes)"
+     }
+    ],
+    "last10_avg": 10.0,
     "sent_back": 0,
     "sent_back_rate": 0.0,
     "on_time": 0,
@@ -53787,33 +53854,9 @@
     "on_time_rate": 1.0
    },
    "Prometheus Hub": {
-    "scores_n": 44,
-    "avg": 9.14,
+    "scores_n": 47,
+    "avg": 9.19,
     "last10": [
-     {
-      "date": "2026-12-12",
-      "score": 9.0,
-      "pillar": "Prometheus Hub",
-      "sent_back": false,
-      "task": "HUB-MUS-11",
-      "what": "hub_muse_workflows-phone_20261211-1901.json"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Prometheus Hub",
-      "sent_back": false,
-      "task": "HUB-GRK-06",
-      "what": "hub_grok_links_20261211-0957.json"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 9.0,
-      "pillar": "Prometheus Hub",
-      "sent_back": false,
-      "task": "HUB-GRK-07",
-      "what": "hub_grok_weather-chip_20261211-1320.json (latest; earlier copy hub_grok_weather-"
-     },
      {
       "date": "2026-12-12",
       "score": 9.0,
@@ -53869,14 +53912,38 @@
       "sent_back": false,
       "task": "(notes)",
       "what": "grok_browser-recheck-addendum_20261211-1945.md"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 10.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "DUET-3",
+      "what": "hub_duet_redteam_20261211-2018.zip (5 failing tests + helpers + notes)"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 10.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB-GPT-15",
+      "what": "hub_chatgpt_redteam-r2_20261212-0359.zip (SHA-256 verified)"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 10.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB-GPT-11",
+      "what": "hub_chatgpt_work-trace_20261212-0356.zip + verification note (SHA-256 verified)"
      }
     ],
-    "last10_avg": 9.7,
+    "last10_avg": 9.9,
     "sent_back": 1,
-    "sent_back_rate": 0.0227,
-    "on_time": 32,
-    "on_time_of": 35,
-    "on_time_rate": 0.9143
+    "sent_back_rate": 0.0213,
+    "on_time": 34,
+    "on_time_of": 37,
+    "on_time_rate": 0.9189
    },
    "Quartermaster": {
     "scores_n": 10,
@@ -59452,8 +59519,8 @@
    },
    "ChatGPT": {
     "Prometheus Hub": {
-     "scores_n": 6,
-     "avg": 9.33,
+     "scores_n": 8,
+     "avg": 9.5,
      "last10": [
       {
        "date": "2026-12-11",
@@ -59502,13 +59569,29 @@
        "sent_back": false,
        "task": "(owner-authorized)",
        "what": "Athenaeum-Knowledge-Foundation-v6-owner-review.zip (sha fb426c5b..., verified; i"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 10.0,
+       "pillar": "Prometheus Hub",
+       "sent_back": false,
+       "task": "HUB-GPT-15",
+       "what": "hub_chatgpt_redteam-r2_20261212-0359.zip (SHA-256 verified)"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 10.0,
+       "pillar": "Prometheus Hub",
+       "sent_back": false,
+       "task": "HUB-GPT-11",
+       "what": "hub_chatgpt_work-trace_20261212-0356.zip + verification note (SHA-256 verified)"
       }
      ],
-     "last10_avg": 9.33,
+     "last10_avg": 9.5,
      "sent_back": 0,
      "sent_back_rate": 0.0,
-     "on_time": 4,
-     "on_time_of": 4,
+     "on_time": 6,
+     "on_time_of": 6,
      "on_time_rate": 1.0
     },
     "Titan": {
@@ -59701,6 +59784,28 @@
       }
      ],
      "last10_avg": 6.71,
+     "sent_back": 0,
+     "sent_back_rate": 0.0,
+     "on_time": 0,
+     "on_time_of": 0,
+     "on_time_rate": null
+    }
+   },
+   "Claude": {
+    "Prometheus Hub": {
+     "scores_n": 1,
+     "avg": 10.0,
+     "last10": [
+      {
+       "date": "2026-12-12",
+       "score": 10.0,
+       "pillar": "Prometheus Hub",
+       "sent_back": false,
+       "task": "DUET-3",
+       "what": "hub_duet_redteam_20261211-2018.zip (5 failing tests + helpers + notes)"
+      }
+     ],
+     "last10_avg": 10.0,
      "sent_back": 0,
      "sent_back_rate": 0.0,
      "on_time": 0,

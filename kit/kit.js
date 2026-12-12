@@ -214,8 +214,15 @@
   /* Hand-offs between pillars (docs/architecture/RECORDS.md): one pillar opens another ready to act on a record of its own (file a
      receipt, add photos, say which policy covers an item). Nothing is saved until the person saves it there; that pillar then links
      its new record back with PLinks. `back` is where to return afterwards. */
+  /* ChatGPT red team r2 (12 Dec 2026): one hand-off at a time. A recent one not yet taken that is going somewhere else is not replaced
+     (the second is refused and the caller says so); one older than ten minutes, or going to the same place, may be replaced. */
   function handTo(pillar, command, payload, href) {
-    try { sessionStorage.setItem("prometheus.handoff", JSON.stringify(Object.assign({}, payload, { pillar, command }))); } catch (_) { return false; }
+    try {
+      const raw = sessionStorage.getItem("prometheus.handoff"), cur = raw ? JSON.parse(raw) : null;
+      if (cur && (cur.pillar !== pillar || cur.command !== command) && Date.now() - (+cur.at || 0) < 10 * 60 * 1000) { handTo.busy = cur.pillar; return false; }
+    } catch (_) { /* an unreadable slot is replaced */ }
+    try { sessionStorage.setItem("prometheus.handoff", JSON.stringify(Object.assign({}, payload, { pillar, command, at: Date.now() }))); } catch (_) { handTo.busy = null; return false; }
+    handTo.busy = null;
     if (href) location.href = href;
     return true;
   }
@@ -414,6 +421,7 @@
     var again = node.id ? "#" + esc(node.id) : node.dataset && node.dataset.rec ? '[data-rec="' + esc(node.dataset.rec) + '"]' : null;
     for (var a = node; a && a !== document.body; a = a.parentElement) {          // a pillar's own tabs (PK.tabs): open the hidden panel's tab
       if (a.hidden && a.id) { var t = document.querySelector('[role="tab"][aria-controls="' + a.id + '"]'); if (t) t.click(); }
+      if (a.tagName === "DETAILS" && !a.open) a.open = true;                   // and any closed <details> around it (ChatGPT red team r2)
     }
     if (!node.isConnected && again) node = document.querySelector(again) || node;   // opening a tab can repaint it and replace the node
     if (made) {
@@ -893,12 +901,19 @@
       if (!rawH) return;
       var hand = JSON.parse(rawH);
       if (!hand || hand.pillar !== pillar || !hand.text) return;
-      var target = main.querySelector("#k-nl") ||
-        Array.prototype.find.call(main.querySelectorAll('input[type="text"], input:not([type]), textarea'), function (inp) {
-          if (inp.type === "search" || inp.readOnly || inp.disabled) return false;
-          var nm = (inp.name || inp.id || inp.placeholder || "").toLowerCase();
-          return !/filter|search|find/.test(nm);
-        });
+      // ChatGPT red team r2 (12 Dec 2026): the preferred box passes the same test as the rest (not read-only or disabled), and a box that
+      // already holds words is left alone with the hand-off kept, so nothing typed or handed over is lost.
+      var usable = function (inp) {
+        if (!inp || inp.type === "search" || inp.readOnly || inp.disabled) return false;
+        var nm = (inp.name || inp.id || inp.placeholder || "").toLowerCase();
+        return !/filter|search|find/.test(nm);
+      };
+      var nl = main.querySelector("#k-nl");
+      var target = usable(nl) ? nl : Array.prototype.find.call(main.querySelectorAll('input[type="text"], input:not([type]), textarea'), usable);
+      if (target && String(target.value || "").trim()) {
+        if (window.PK && window.PK.toast) window.PK.toast("Your words here were kept; the text from Hub is still waiting. Clear the box to take it.");
+        target = null;
+      }
       if (target) {
         sessionStorage.removeItem("prometheus.handoff");   // taken only once it has somewhere to go
         var hostSec = target.closest(".pk-sec");

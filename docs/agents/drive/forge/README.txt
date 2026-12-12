@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 
 - FOR-GRK-09 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (a week later: 17 to 19 Dec) · due 2026-12-19
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 
 - FOR-GEM-12 · Forge: ChatGPT plan limits in December 2026 (messages, files, deep research), from OpenAI's help center · due 2026-12-18
@@ -30,19 +30,19 @@ Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 
-- FOR-MUS-04 · Forge on a phone: a walk through every section, 8 findings · due 2026-12-19
+- FOR-MUS-04 · Forge on a phone: a walk through every section, 8 findings · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: forge_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
-- FOR-MUS-05 · Forge: the Quality tab's numbers checked by hand against the scorecard (10 numbers, three AIs) · due 2026-12-19
+- FOR-MUS-05 · Forge: the Quality tab's numbers checked by hand against the scorecard (10 numbers, three AIs) · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: forge_muse_quality-numbers-check_{YYYYMMDD-HHMM}.md · how many: 10 · done when: 10 rows read against their sources today (or every one there is).
-- FOR-MUS-06 · Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries · due 2026-12-19
+- FOR-MUS-06 · Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: forge_muse_briefs-collisions_{YYYYMMDD-HHMM}.md · how many: 8 · done when: 8 rows read against their sources today (or every one there is).
 
 ## ChatGPT
 
-Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 
 - FOR-GPT-01 · Forge: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Forge right now.
 
 ## Astra
 
-Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Forge right now.

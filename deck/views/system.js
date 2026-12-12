@@ -62,7 +62,9 @@ export function render(root, route, ctx) {
           if (!pr.add.length && !pr.change.length && !pr.idbCount) return toast("Nothing to restore: this device already holds the same.");
           const ok = await ask("Restore from this backup?", `${pr.add.length} new, ${pr.change.length} changed stores (${pr.pillars.join(", ") || "deck"}), and ${pr.idbCount || 0} Argus photo blobs. ${pr.same.length} stores unchanged. External (${(pr.excludedExternal || []).join(", ")}) untouched.`, "Restore");
           if (ok) { let r; try { r = restoreAll(file); } catch (e) { return toast("This browser would not save the backup (storage full or blocked). Nothing on this device was changed."); }
-            await restoreIndexedDB(file); toast(r.rollbackSaved ? "Restored with rollback snapshot. Reloading." : "Restored. This browser would not keep a rollback snapshot, so it cannot be undone. Reloading."); setTimeout(() => location.reload(), r.rollbackSaved ? 600 : 1800); } } }, "Restore from a file"),
+            const put = await restoreIndexedDB(file), lost = Math.max(0, (pr.idbCount || 0) - put);
+            const ph = pr.idbCount ? (lost ? ` ${put} of ${pr.idbCount} Argus photos came back; ${lost} did not (the photo archive refused them or they were saved as text only).` : ` All ${put} Argus photos came back.`) : "";
+            toast((r.rollbackSaved ? "Restored with rollback snapshot." : "Restored. This browser would not keep a rollback snapshot, so it cannot be undone.") + ph + " Reloading."); setTimeout(() => location.reload(), lost ? 4200 : r.rollbackSaved ? 600 : 1800); } } }, "Restore from a file"),
         hasRollback ? h("button.btn.ghost.small", { type: "button", id: "rollback-restore", onclick: () => { const n = rollbackRestore(); toast(`Rolled back ${n} stores. Reloading.`); setTimeout(() => location.reload(), 400); } }, "Rollback restore") : null)),
     (() => { const L = window.PromLock; if (!L) return null; const on = L.has();
       return h("section.panel", { id: "lock-panel" }, h("header.panel-head", h("h2", "Passcode"), chip(on ? "on" : "off", on ? "" : "warn")),

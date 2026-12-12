@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 
 - KIN-GRK-07 · Kin: What changed in 'Family pictures for the Pavia, Sanders and Termenas albums' against today's pages · due 2026-12-19
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 
 - KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname · due 2026-12-13
@@ -30,19 +30,19 @@ Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 
-- KIN-MUS-10 · Kin: second reader on the 8 finds in Gemini's research log that Claude's reader could not open (L57, L59, L61, L63) · due 2026-12-19
+- KIN-MUS-10 · Kin: second reader on the 8 finds in Gemini's research log that Claude's reader could not open (L57, L59, L61, L63) · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: kin_muse_research-log-check_{YYYYMMDD-HHMM}.md · how many: 8 · done when: 8 finds read against their pages today.
-- KIN-MUS-11 · Kin: Audit 'Find a Grave memorials' against today's pages · due 2026-12-19
+- KIN-MUS-11 · Kin: Audit 'Find a Grave memorials' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: kin_muse_r11-graves-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- KIN-MUS-12 · Kin: Audit 'Joseph Pavia's naturalization in Detroit' against today's pages · due 2026-12-19
+- KIN-MUS-12 · Kin: Audit 'Joseph Pavia's naturalization in Detroit' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: kin_muse_r11-pavia-petition-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 
 - KIN-GPT-01 · Kin: phone walk-through, 10 findings with exact steps · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Kin right now.
 
 ## Astra
 
-Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Kin right now.

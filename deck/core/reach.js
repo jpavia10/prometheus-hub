@@ -356,7 +356,11 @@ export async function restoreIndexedDB(file) {
       s.setItem("prometheus.argus.idbMeta", JSON.stringify(meta));
     } catch {}
   }
-  if (!rows.length || typeof globalThis.indexedDB === "undefined") return rows.length;
+  // Duet, DUET-RT-03 (12 Dec 2026): the count is the photos actually written to the archive, and 0 when it would not open, so the
+  // System page can say how many did not come back instead of "Restored" for every row in the file.
+  if (!rows.length) return 0;
+  if (typeof globalThis.indexedDB === "undefined") return 0;
+  let written = 0;
   try {
     const db = await new Promise((res, rej) => {
       const r = globalThis.indexedDB.open("prometheus-argus", 1);
@@ -370,14 +374,14 @@ export async function restoreIndexedDB(file) {
       for (const r of rows) {
         const record = { ...r };
         if (!record.blob && record.blobDataUrl) record.blob = dataUrlToBlob(record.blobDataUrl);
-        if (record.blob) store.put(record);
+        if (record.blob) { store.put(record); written++; }
       }
       t.oncomplete = () => res();
       t.onerror = () => rej(t.error);
     });
     db.close();
-  } catch {}
-  return rows.length;
+  } catch (e) { return 0; }
+  return written;
 }
 
 export function restoreAll(file) {

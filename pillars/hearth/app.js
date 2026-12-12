@@ -234,7 +234,7 @@
   const enc = encodeURIComponent;
   const hRef = (c, id) => (window.PRec ? PRec.ref("hearth", c, id) : `hearth/${c}/${enc(id)}`);
   const backTo = (ref) => "../hearth/#rec=" + enc(ref);
-  const handOver = (pillar, command, payload, page) => { if (!PK.handTo || !PK.handTo(pillar, command, payload, page)) toast("This browser will not hand it over"); };
+  const handOver = (pillar, command, payload, page) => { if (!PK.handTo || !PK.handTo(pillar, command, payload, page)) toast(PK.handTo && PK.handTo.busy ? `A hand-off to ${PK.handTo.busy} is still waiting: open it there first` : "This browser will not hand it over"); };
   const fileInRecords = (ref, title, category, notes) => handOver("records", "add-doc", { fields: { title, category: category || "home", date: day(), notes: notes || "" }, link: { from: ref, kind: "documented-by", label: title }, back: backTo(ref) }, "../records/");
   const photosInArgus = (ref, caption, role, group) => handOver("argus", "add-photos", { fields: { pillar: "Hearth", role: role || "single", pairId: group || "", caption }, link: { to: ref, kind: "shows", label: caption }, back: backTo(ref) }, "../argus/");
   const coverInAegis = (ref, title) => handOver("aegis", "link-coverage", { link: { to: ref, kind: "covers", label: title }, back: backTo(ref) }, "../aegis/");

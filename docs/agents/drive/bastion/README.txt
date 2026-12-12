@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 
 - BAS-GRK-11 · Bastion: What changed in 'The kit for four, item by item' against today's pages · due 2026-12-19
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 
 - BAS-GEM-21 · Bastion: SCE's Public Safety Power Shutoffs for the Frazier Park area: how notices come, and the medical baseline program · due 2026-12-18
@@ -30,19 +30,19 @@ Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 
-- BAS-MUS-08 · Bastion: Audit 'Storing and treating water' against today's pages · due 2026-12-19
+- BAS-MUS-08 · Bastion: Audit 'Storing and treating water' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: bastion_muse_r11-water-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- BAS-MUS-09 · Bastion: Audit 'Closures on the ways out since 2020' against today's pages · due 2026-12-19
+- BAS-MUS-09 · Bastion: Audit 'Closures on the ways out since 2020' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: bastion_muse_r10-closures-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- BAS-MUS-10 · Bastion: Audit 'Storing generator fuel: the fire code's limits' against today's pages · due 2026-12-19
+- BAS-MUS-10 · Bastion: Audit 'Storing generator fuel: the fire code's limits' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
     make: bastion_muse_r7-fuel-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 
 - BAS-GPT-01 · Bastion · Mountain Prep: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Bastion · Mountain Prep right now.
 
 ## Astra
 
-Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Bastion · Mountain Prep right now.

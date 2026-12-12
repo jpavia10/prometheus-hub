@@ -1,6 +1,6 @@
 HOMEWORK — ChatGPT (every pillar)
 
-Updated 2026-12-12 07:08 UTC. 65 to do across 29 pillars.
+Updated 2026-12-12 07:21 UTC. 63 to do across 29 pillars.
 
 When Joseph asks 'do you have any homework for the Prometheus Hub project?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next, and keep going until every task you can do in this session is done. Then give Joseph a summary: for each task you worked, its id, done or not, the file (or branch) you saved and where, and what stopped you if it is not done; then how many are left. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -18,110 +18,68 @@ EVERY TASK BELOW IS SENT BACK IF:
 - a file saved anywhere but the folder named here, or under another name
 
 IN THIS ORDER:
-1. [Prometheus Hub] HUB-GPT-11 · Workflow A: an idea traced to everything built from it, rejected results included (a pure module + 12 tests) · due 2026-12-18
-2. [Prometheus Hub] HUB-GPT-14 · Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial) · due 2026-12-18
-3. [Prometheus Hub] HUB-GPT-15 · Red team, round 2: hand-off, reveal and quick capture (failing tests only) · due 2026-12-18
-4. [Prometheus Hub] HUB-GPT-16 · Second reader, round 11 part 1: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open · due 2026-12-18
-5. [Prometheus Hub] HUB-GPT-17 · Second reader, round 11 part 2: 157 rows from Gemini's 11 Dec files whose pages Claude's reader could not open · due 2026-12-18
-6. [Kairos Meridian] KAI-GPT-01 · Kairos Meridian: phone walk-through, 10 findings with exact steps · due 2026-12-18
-7. [Kairos Meridian] KAI-GPT-02 · Kairos Meridian: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-8. [Midas Ledger] MID-GPT-02 · Midas Ledger: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-9. [Midas Ledger] MID-GPT-03 · Midas Ledger: phone walk-through, 10 findings with exact steps · due 2026-12-18
-10. [Hephaestus Hearth] HEA-GPT-01 · Hephaestus Hearth: phone walk-through, 10 findings with exact steps · due 2026-12-18
-11. [Hephaestus Hearth] HEA-GPT-02 · Hephaestus Hearth: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-12. [Garage] GAR-GPT-01 · Garage: phone walk-through, 10 findings with exact steps · due 2026-12-18
-13. [Garage] GAR-GPT-02 · Garage: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-14. [Apollo Temple] APO-GPT-01 · Apollo Temple: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-15. [Apollo Temple] APO-GPT-02 · Apollo Temple: phone walk-through, 10 findings with exact steps · due 2026-12-18
-16. [Agora] SEL-GPT-01 · Agora: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-17. [Agora] SEL-GPT-02 · Agora: phone walk-through, 10 findings with exact steps · due 2026-12-18
-18. [Records · Paper Killer] REC-GPT-01 · Records · Paper Killer: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-19. [Records · Paper Killer] REC-GPT-02 · Records · Paper Killer: phone walk-through, 10 findings with exact steps · due 2026-12-18
-20. [Icarus Stake] ICA-GPT-01 · Icarus Stake: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-21. [Icarus Stake] ICA-GPT-02 · Icarus Stake: phone walk-through, 10 findings with exact steps · due 2026-12-18
-22. [Hermes Post] HER-GPT-01 · Hermes Post: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-23. [Hermes Post] HER-GPT-02 · Hermes Post: phone walk-through, 10 findings with exact steps · due 2026-12-18
-24. [Bossa Piano Studio] PIA-GPT-01 · Bossa Piano Studio: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-25. [Bossa Piano Studio] PIA-GPT-02 · Bossa Piano Studio: phone walk-through, 10 findings with exact steps · due 2026-12-18
-26. [Bastion · Mountain Prep] BAS-GPT-01 · Bastion · Mountain Prep: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-27. [Bastion · Mountain Prep] BAS-GPT-02 · Bastion · Mountain Prep: phone walk-through, 10 findings with exact steps · due 2026-12-18
-28. [Athenaeum · Idea Vault] ATH-GPT-01 · Athenaeum · Idea Vault: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-29. [Athenaeum · Idea Vault] ATH-GPT-02 · Athenaeum · Idea Vault: phone walk-through, 10 findings with exact steps · due 2026-12-18
-30. [Odyssey · Trips & Away Mode] ODY-GPT-01 · Odyssey · Trips & Away Mode: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-31. [Odyssey · Trips & Away Mode] ODY-GPT-02 · Odyssey · Trips & Away Mode: phone walk-through, 10 findings with exact steps · due 2026-12-18
-32. [Privacy · CA DROP] PRI-GPT-01 · Privacy · CA DROP: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-33. [Privacy · CA DROP] PRI-GPT-02 · Privacy · CA DROP: phone walk-through, 10 findings with exact steps · due 2026-12-18
-34. [Argus Album] ARG-GPT-01 · Argus Album: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-35. [Argus Album] ARG-GPT-02 · Argus Album: phone walk-through, 10 findings with exact steps · due 2026-12-18
-36. [Ludus Arcade] GAM-GPT-01 · Ludus Arcade: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-37. [Ludus Arcade] GAM-GPT-02 · Ludus Arcade: phone walk-through, 10 findings with exact steps · due 2026-12-18
-38. [Forge] FOR-GPT-01 · Forge: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-39. [Forge] FOR-GPT-02 · Forge: phone walk-through, 10 findings with exact steps · due 2026-12-18
-40. [Foundry] FDY-GPT-01 · Foundry: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-41. [Foundry] FDY-GPT-02 · Foundry: phone walk-through, 10 findings with exact steps · due 2026-12-18
-42. [Observatory] OBS-GPT-01 · Observatory: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-43. [Observatory] OBS-GPT-02 · Observatory: phone walk-through, 10 findings with exact steps · due 2026-12-18
-44. [Kin] KIN-GPT-01 · Kin: phone walk-through, 10 findings with exact steps · due 2026-12-18
-45. [Kin] KIN-GPT-02 · Kin: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-46. [Aether · Atmospheric & Field Lab] AET-GPT-01 · Aether · Atmospheric & Field Lab: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-47. [Aether · Atmospheric & Field Lab] AET-GPT-02 · Aether · Atmospheric & Field Lab: phone walk-through, 10 findings with exact steps · due 2026-12-18
-48. [Polis · Civic & Legal Watch] POL-GPT-01 · Polis · Civic & Legal Watch: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-49. [Polis · Civic & Legal Watch] POL-GPT-02 · Polis · Civic & Legal Watch: phone walk-through, 10 findings with exact steps · due 2026-12-18
-50. [Mythos · Creative & Lore Studio] MYT-GPT-01 · Mythos · Creative & Lore Studio: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-51. [Mythos · Creative & Lore Studio] MYT-GPT-02 · Mythos · Creative & Lore Studio: phone walk-through, 10 findings with exact steps · due 2026-12-18
-52. [Continuity · Sovereign Vault] CON-GPT-01 · Continuity · Sovereign Vault: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-53. [Continuity · Sovereign Vault] CON-GPT-02 · Continuity · Sovereign Vault: phone walk-through, 10 findings with exact steps · due 2026-12-18
-54. [Atlas · Work & Pay] ATL-GPT-01 · Atlas · Work & Pay: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-55. [Atlas · Work & Pay] ATL-GPT-02 · Atlas · Work & Pay: phone walk-through, 10 findings with exact steps · due 2026-12-18
-56. [Aegis · Insurance & Cover] AEG-GPT-01 · Aegis · Insurance & Cover: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-57. [Aegis · Insurance & Cover] AEG-GPT-02 · Aegis · Insurance & Cover: phone walk-through, 10 findings with exact steps · due 2026-12-18
-58. [Quartermaster · Supply & Valley Runs] QMR-GPT-01 · Quartermaster · Supply & Valley Runs: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-59. [Quartermaster · Supply & Valley Runs] QMR-GPT-02 · Quartermaster · Supply & Valley Runs: phone walk-through, 10 findings with exact steps · due 2026-12-18
-60. [Prometheus Hub] HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed · due 2026-12-20
-61. [Athenaeum · Idea Vault] ATH-GPT-03 · Athenaeum: before any transcript import, the threat model and the import gate (15 tests) · due 2026-12-20
+1. [Prometheus Hub] HUB-GPT-14 · Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial) · due 2026-12-18
+2. [Prometheus Hub] HUB-GPT-16 · Second reader, round 11 part 1: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open · due 2026-12-18
+3. [Prometheus Hub] HUB-GPT-17 · Second reader, round 11 part 2: 157 rows from Gemini's 11 Dec files whose pages Claude's reader could not open · due 2026-12-18
+4. [Kairos Meridian] KAI-GPT-01 · Kairos Meridian: phone walk-through, 10 findings with exact steps · due 2026-12-18
+5. [Kairos Meridian] KAI-GPT-02 · Kairos Meridian: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+6. [Midas Ledger] MID-GPT-02 · Midas Ledger: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+7. [Midas Ledger] MID-GPT-03 · Midas Ledger: phone walk-through, 10 findings with exact steps · due 2026-12-18
+8. [Hephaestus Hearth] HEA-GPT-01 · Hephaestus Hearth: phone walk-through, 10 findings with exact steps · due 2026-12-18
+9. [Hephaestus Hearth] HEA-GPT-02 · Hephaestus Hearth: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+10. [Garage] GAR-GPT-01 · Garage: phone walk-through, 10 findings with exact steps · due 2026-12-18
+11. [Garage] GAR-GPT-02 · Garage: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+12. [Apollo Temple] APO-GPT-01 · Apollo Temple: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+13. [Apollo Temple] APO-GPT-02 · Apollo Temple: phone walk-through, 10 findings with exact steps · due 2026-12-18
+14. [Agora] SEL-GPT-01 · Agora: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+15. [Agora] SEL-GPT-02 · Agora: phone walk-through, 10 findings with exact steps · due 2026-12-18
+16. [Records · Paper Killer] REC-GPT-01 · Records · Paper Killer: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+17. [Records · Paper Killer] REC-GPT-02 · Records · Paper Killer: phone walk-through, 10 findings with exact steps · due 2026-12-18
+18. [Icarus Stake] ICA-GPT-01 · Icarus Stake: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+19. [Icarus Stake] ICA-GPT-02 · Icarus Stake: phone walk-through, 10 findings with exact steps · due 2026-12-18
+20. [Hermes Post] HER-GPT-01 · Hermes Post: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+21. [Hermes Post] HER-GPT-02 · Hermes Post: phone walk-through, 10 findings with exact steps · due 2026-12-18
+22. [Bossa Piano Studio] PIA-GPT-01 · Bossa Piano Studio: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+23. [Bossa Piano Studio] PIA-GPT-02 · Bossa Piano Studio: phone walk-through, 10 findings with exact steps · due 2026-12-18
+24. [Bastion · Mountain Prep] BAS-GPT-01 · Bastion · Mountain Prep: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+25. [Bastion · Mountain Prep] BAS-GPT-02 · Bastion · Mountain Prep: phone walk-through, 10 findings with exact steps · due 2026-12-18
+26. [Athenaeum · Idea Vault] ATH-GPT-01 · Athenaeum · Idea Vault: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+27. [Athenaeum · Idea Vault] ATH-GPT-02 · Athenaeum · Idea Vault: phone walk-through, 10 findings with exact steps · due 2026-12-18
+28. [Odyssey · Trips & Away Mode] ODY-GPT-01 · Odyssey · Trips & Away Mode: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+29. [Odyssey · Trips & Away Mode] ODY-GPT-02 · Odyssey · Trips & Away Mode: phone walk-through, 10 findings with exact steps · due 2026-12-18
+30. [Privacy · CA DROP] PRI-GPT-01 · Privacy · CA DROP: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+31. [Privacy · CA DROP] PRI-GPT-02 · Privacy · CA DROP: phone walk-through, 10 findings with exact steps · due 2026-12-18
+32. [Argus Album] ARG-GPT-01 · Argus Album: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+33. [Argus Album] ARG-GPT-02 · Argus Album: phone walk-through, 10 findings with exact steps · due 2026-12-18
+34. [Ludus Arcade] GAM-GPT-01 · Ludus Arcade: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+35. [Ludus Arcade] GAM-GPT-02 · Ludus Arcade: phone walk-through, 10 findings with exact steps · due 2026-12-18
+36. [Forge] FOR-GPT-01 · Forge: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+37. [Forge] FOR-GPT-02 · Forge: phone walk-through, 10 findings with exact steps · due 2026-12-18
+38. [Foundry] FDY-GPT-01 · Foundry: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+39. [Foundry] FDY-GPT-02 · Foundry: phone walk-through, 10 findings with exact steps · due 2026-12-18
+40. [Observatory] OBS-GPT-01 · Observatory: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+41. [Observatory] OBS-GPT-02 · Observatory: phone walk-through, 10 findings with exact steps · due 2026-12-18
+42. [Kin] KIN-GPT-01 · Kin: phone walk-through, 10 findings with exact steps · due 2026-12-18
+43. [Kin] KIN-GPT-02 · Kin: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+44. [Aether · Atmospheric & Field Lab] AET-GPT-01 · Aether · Atmospheric & Field Lab: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+45. [Aether · Atmospheric & Field Lab] AET-GPT-02 · Aether · Atmospheric & Field Lab: phone walk-through, 10 findings with exact steps · due 2026-12-18
+46. [Polis · Civic & Legal Watch] POL-GPT-01 · Polis · Civic & Legal Watch: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+47. [Polis · Civic & Legal Watch] POL-GPT-02 · Polis · Civic & Legal Watch: phone walk-through, 10 findings with exact steps · due 2026-12-18
+48. [Mythos · Creative & Lore Studio] MYT-GPT-01 · Mythos · Creative & Lore Studio: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+49. [Mythos · Creative & Lore Studio] MYT-GPT-02 · Mythos · Creative & Lore Studio: phone walk-through, 10 findings with exact steps · due 2026-12-18
+50. [Continuity · Sovereign Vault] CON-GPT-01 · Continuity · Sovereign Vault: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+51. [Continuity · Sovereign Vault] CON-GPT-02 · Continuity · Sovereign Vault: phone walk-through, 10 findings with exact steps · due 2026-12-18
+52. [Atlas · Work & Pay] ATL-GPT-01 · Atlas · Work & Pay: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+53. [Atlas · Work & Pay] ATL-GPT-02 · Atlas · Work & Pay: phone walk-through, 10 findings with exact steps · due 2026-12-18
+54. [Aegis · Insurance & Cover] AEG-GPT-01 · Aegis · Insurance & Cover: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+55. [Aegis · Insurance & Cover] AEG-GPT-02 · Aegis · Insurance & Cover: phone walk-through, 10 findings with exact steps · due 2026-12-18
+56. [Quartermaster · Supply & Valley Runs] QMR-GPT-01 · Quartermaster · Supply & Valley Runs: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+57. [Quartermaster · Supply & Valley Runs] QMR-GPT-02 · Quartermaster · Supply & Valley Runs: phone walk-through, 10 findings with exact steps · due 2026-12-18
+58. [Prometheus Hub] HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed · due 2026-12-20
+59. [Athenaeum · Idea Vault] ATH-GPT-03 · Athenaeum: before any transcript import, the threat model and the import gate (15 tests) · due 2026-12-20
 
 ==================== 1. PROMETHEUS HUB ====================
-## 1. HUB-GPT-11 · Workflow A: an idea traced to everything built from it, rejected results included (a pure module + 12 tests)
-
-**Due:** 2026-12-18 · **State:** now
-
-**What it unlocks:** Every idea shows its projects, assignments and results; a rejected result stays findable as negative evidence.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/WORKFLOW-A-chatgpt.md (the whole assignment: baseline, interface, acceptance)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. Read WORKFLOW-A-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.
-2. Meet every acceptance point and say in a short note how you checked each.
-
-**Make:** `hub_chatgpt_work-trace_{YYYYMMDD-HHMM}.zip + .sha256.txt`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `as WORKFLOW-A-chatgpt.md says`
-
-**Before you save, check every one of these yourself:**
-- [ ] Every acceptance point in WORKFLOW-A-chatgpt.md holds on the baseline you name.
-- [ ] Nothing outside the files it allows is changed.
-- [ ] No real personal data.
-
-**How many:** 12
-
-**Done when:** Claude checks every acceptance point in WORKFLOW-A-chatgpt.md and they hold.
-
-**How Claude checks it:**
-- Claude runs it against WORKFLOW-A-chatgpt.md's acceptance list on the baseline.
-
-**Not done (sent back) if:** (and the rules at the top)
-- an acceptance point in WORKFLOW-A-chatgpt.md fails
-- a change outside the files the assignment allows
-- real personal data
-- delivered anywhere but the place named here
-
-==================== 2. PROMETHEUS HUB ====================
-## 2. HUB-GPT-14 · Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial)
+## 1. HUB-GPT-14 · Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -171,49 +129,8 @@ IN THIS ORDER:
 - Gemini's own words copied back instead of the page's
 - fewer than 45 rows, or rows padded to reach the count
 
-==================== 3. PROMETHEUS HUB ====================
-## 3. HUB-GPT-15 · Red team, round 2: hand-off, reveal and quick capture (failing tests only)
-
-**Due:** 2026-12-18 · **State:** now
-
-**What it unlocks:** Every defect you prove in hand-off, reveal or quick capture is fixed, with your test kept.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/RED-TEAM-chatgpt.md (the whole assignment: baseline, interface, acceptance)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. Read RED-TEAM-chatgpt.md again; the baseline is now main at deck d183 or later (name the commit).
-2. Attack the rest of kit/kit.js the brief names: the hand-off (PK.handTo, PK.takeHand), the reveal (PK.reveal) and the generic quick-capture reader (its line 17-19 list is the place to start). Leave records and links alone unless the fix in d183 opened a new hole.
-3. Deliver failing tests only, one per defect, with a one-line README per test saying which contract line it breaks.
-
-**Make:** `hub_chatgpt_redteam-r2_{YYYYMMDD-HHMM}.zip + .sha256.txt`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `as RED-TEAM-chatgpt.md says`
-
-**Before you save, check every one of these yourself:**
-- [ ] Every acceptance point in RED-TEAM-chatgpt.md holds on the baseline you name.
-- [ ] Nothing outside the files it allows is changed.
-- [ ] No real personal data.
-
-**How many:** 3
-
-**Done when:** Claude checks every acceptance point in RED-TEAM-chatgpt.md and they hold.
-
-**How Claude checks it:**
-- Claude runs it against RED-TEAM-chatgpt.md's acceptance list on the baseline.
-
-**Not done (sent back) if:** (and the rules at the top)
-- an acceptance point in RED-TEAM-chatgpt.md fails
-- a change outside the files the assignment allows
-- real personal data
-- delivered anywhere but the place named here
-
-==================== 4. PROMETHEUS HUB ====================
-## 4. HUB-GPT-16 · Second reader, round 11 part 1: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open
+==================== 2. PROMETHEUS HUB ====================
+## 2. HUB-GPT-16 · Second reader, round 11 part 1: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -261,8 +178,8 @@ IN THIS ORDER:
 - Gemini's own words copied back instead of the page's
 - fewer than 45 rows, or rows padded to reach the count
 
-==================== 5. PROMETHEUS HUB ====================
-## 5. HUB-GPT-17 · Second reader, round 11 part 2: 157 rows from Gemini's 11 Dec files whose pages Claude's reader could not open
+==================== 3. PROMETHEUS HUB ====================
+## 3. HUB-GPT-17 · Second reader, round 11 part 2: 157 rows from Gemini's 11 Dec files whose pages Claude's reader could not open
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -310,8 +227,8 @@ IN THIS ORDER:
 - Gemini's own words copied back instead of the page's
 - fewer than 45 rows, or rows padded to reach the count
 
-==================== 6. KAIROS MERIDIAN ====================
-## 6. KAI-GPT-01 · Kairos Meridian: phone walk-through, 10 findings with exact steps
+==================== 4. KAIROS MERIDIAN ====================
+## 4. KAI-GPT-01 · Kairos Meridian: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -360,8 +277,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 7. KAIROS MERIDIAN ====================
-## 7. KAI-GPT-02 · Kairos Meridian: find real defects in its code, each one proven (6 confirmed)
+==================== 5. KAIROS MERIDIAN ====================
+## 5. KAI-GPT-02 · Kairos Meridian: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -419,8 +336,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 8. MIDAS LEDGER ====================
-## 8. MID-GPT-02 · Midas Ledger: find real defects in its code, each one proven (6 confirmed)
+==================== 6. MIDAS LEDGER ====================
+## 6. MID-GPT-02 · Midas Ledger: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -477,8 +394,8 @@ IN THIS ORDER:
 - real personal data, or any real figure
 - files saved anywhere but the folder named here
 
-==================== 9. MIDAS LEDGER ====================
-## 9. MID-GPT-03 · Midas Ledger: phone walk-through, 10 findings with exact steps
+==================== 7. MIDAS LEDGER ====================
+## 7. MID-GPT-03 · Midas Ledger: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -527,8 +444,8 @@ IN THIS ORDER:
 - real personal data or any real figure
 - files saved anywhere but the folder named here
 
-==================== 10. HEPHAESTUS HEARTH ====================
-## 10. HEA-GPT-01 · Hephaestus Hearth: phone walk-through, 10 findings with exact steps
+==================== 8. HEPHAESTUS HEARTH ====================
+## 8. HEA-GPT-01 · Hephaestus Hearth: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -577,8 +494,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 11. HEPHAESTUS HEARTH ====================
-## 11. HEA-GPT-02 · Hephaestus Hearth: find real defects in its code, each one proven (6 confirmed)
+==================== 9. HEPHAESTUS HEARTH ====================
+## 9. HEA-GPT-02 · Hephaestus Hearth: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -636,8 +553,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 12. GARAGE ====================
-## 12. GAR-GPT-01 · Garage: phone walk-through, 10 findings with exact steps
+==================== 10. GARAGE ====================
+## 10. GAR-GPT-01 · Garage: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -686,8 +603,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 13. GARAGE ====================
-## 13. GAR-GPT-02 · Garage: find real defects in its code, each one proven (6 confirmed)
+==================== 11. GARAGE ====================
+## 11. GAR-GPT-02 · Garage: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -745,8 +662,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 14. APOLLO TEMPLE ====================
-## 14. APO-GPT-01 · Apollo Temple: find real defects in its code, each one proven (6 confirmed)
+==================== 12. APOLLO TEMPLE ====================
+## 12. APO-GPT-01 · Apollo Temple: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -804,8 +721,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 15. APOLLO TEMPLE ====================
-## 15. APO-GPT-02 · Apollo Temple: phone walk-through, 10 findings with exact steps
+==================== 13. APOLLO TEMPLE ====================
+## 13. APO-GPT-02 · Apollo Temple: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -854,8 +771,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 16. AGORA ====================
-## 16. SEL-GPT-01 · Agora: find real defects in its code, each one proven (6 confirmed)
+==================== 14. AGORA ====================
+## 14. SEL-GPT-01 · Agora: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -913,8 +830,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 17. AGORA ====================
-## 17. SEL-GPT-02 · Agora: phone walk-through, 10 findings with exact steps
+==================== 15. AGORA ====================
+## 15. SEL-GPT-02 · Agora: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -963,8 +880,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 18. RECORDS · PAPER KILLER ====================
-## 18. REC-GPT-01 · Records · Paper Killer: find real defects in its code, each one proven (6 confirmed)
+==================== 16. RECORDS · PAPER KILLER ====================
+## 16. REC-GPT-01 · Records · Paper Killer: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1022,8 +939,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 19. RECORDS · PAPER KILLER ====================
-## 19. REC-GPT-02 · Records · Paper Killer: phone walk-through, 10 findings with exact steps
+==================== 17. RECORDS · PAPER KILLER ====================
+## 17. REC-GPT-02 · Records · Paper Killer: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1072,8 +989,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 20. ICARUS STAKE ====================
-## 20. ICA-GPT-01 · Icarus Stake: find real defects in its code, each one proven (6 confirmed)
+==================== 18. ICARUS STAKE ====================
+## 18. ICA-GPT-01 · Icarus Stake: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1132,8 +1049,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 21. ICARUS STAKE ====================
-## 21. ICA-GPT-02 · Icarus Stake: phone walk-through, 10 findings with exact steps
+==================== 19. ICARUS STAKE ====================
+## 19. ICA-GPT-02 · Icarus Stake: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1182,8 +1099,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 22. HERMES POST ====================
-## 22. HER-GPT-01 · Hermes Post: find real defects in its code, each one proven (6 confirmed)
+==================== 20. HERMES POST ====================
+## 20. HER-GPT-01 · Hermes Post: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1242,8 +1159,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 23. HERMES POST ====================
-## 23. HER-GPT-02 · Hermes Post: phone walk-through, 10 findings with exact steps
+==================== 21. HERMES POST ====================
+## 21. HER-GPT-02 · Hermes Post: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1292,8 +1209,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 24. BOSSA PIANO STUDIO ====================
-## 24. PIA-GPT-01 · Bossa Piano Studio: find real defects in its code, each one proven (6 confirmed)
+==================== 22. BOSSA PIANO STUDIO ====================
+## 22. PIA-GPT-01 · Bossa Piano Studio: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1351,8 +1268,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 25. BOSSA PIANO STUDIO ====================
-## 25. PIA-GPT-02 · Bossa Piano Studio: phone walk-through, 10 findings with exact steps
+==================== 23. BOSSA PIANO STUDIO ====================
+## 23. PIA-GPT-02 · Bossa Piano Studio: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1401,8 +1318,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 26. BASTION · MOUNTAIN PREP ====================
-## 26. BAS-GPT-01 · Bastion · Mountain Prep: find real defects in its code, each one proven (6 confirmed)
+==================== 24. BASTION · MOUNTAIN PREP ====================
+## 24. BAS-GPT-01 · Bastion · Mountain Prep: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1460,8 +1377,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 27. BASTION · MOUNTAIN PREP ====================
-## 27. BAS-GPT-02 · Bastion · Mountain Prep: phone walk-through, 10 findings with exact steps
+==================== 25. BASTION · MOUNTAIN PREP ====================
+## 25. BAS-GPT-02 · Bastion · Mountain Prep: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1510,8 +1427,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 28. ATHENAEUM · IDEA VAULT ====================
-## 28. ATH-GPT-01 · Athenaeum · Idea Vault: find real defects in its code, each one proven (6 confirmed)
+==================== 26. ATHENAEUM · IDEA VAULT ====================
+## 26. ATH-GPT-01 · Athenaeum · Idea Vault: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1569,8 +1486,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 29. ATHENAEUM · IDEA VAULT ====================
-## 29. ATH-GPT-02 · Athenaeum · Idea Vault: phone walk-through, 10 findings with exact steps
+==================== 27. ATHENAEUM · IDEA VAULT ====================
+## 27. ATH-GPT-02 · Athenaeum · Idea Vault: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1619,8 +1536,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 30. ODYSSEY · TRIPS & AWAY MODE ====================
-## 30. ODY-GPT-01 · Odyssey · Trips & Away Mode: find real defects in its code, each one proven (6 confirmed)
+==================== 28. ODYSSEY · TRIPS & AWAY MODE ====================
+## 28. ODY-GPT-01 · Odyssey · Trips & Away Mode: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1678,8 +1595,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 31. ODYSSEY · TRIPS & AWAY MODE ====================
-## 31. ODY-GPT-02 · Odyssey · Trips & Away Mode: phone walk-through, 10 findings with exact steps
+==================== 29. ODYSSEY · TRIPS & AWAY MODE ====================
+## 29. ODY-GPT-02 · Odyssey · Trips & Away Mode: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1728,8 +1645,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 32. PRIVACY · CA DROP ====================
-## 32. PRI-GPT-01 · Privacy · CA DROP: find real defects in its code, each one proven (6 confirmed)
+==================== 30. PRIVACY · CA DROP ====================
+## 30. PRI-GPT-01 · Privacy · CA DROP: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1788,8 +1705,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 33. PRIVACY · CA DROP ====================
-## 33. PRI-GPT-02 · Privacy · CA DROP: phone walk-through, 10 findings with exact steps
+==================== 31. PRIVACY · CA DROP ====================
+## 31. PRI-GPT-02 · Privacy · CA DROP: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1838,8 +1755,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 34. ARGUS ALBUM ====================
-## 34. ARG-GPT-01 · Argus Album: find real defects in its code, each one proven (6 confirmed)
+==================== 32. ARGUS ALBUM ====================
+## 32. ARG-GPT-01 · Argus Album: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1897,8 +1814,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 35. ARGUS ALBUM ====================
-## 35. ARG-GPT-02 · Argus Album: phone walk-through, 10 findings with exact steps
+==================== 33. ARGUS ALBUM ====================
+## 33. ARG-GPT-02 · Argus Album: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -1947,8 +1864,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 36. LUDUS ARCADE ====================
-## 36. GAM-GPT-01 · Ludus Arcade: find real defects in its code, each one proven (6 confirmed)
+==================== 34. LUDUS ARCADE ====================
+## 34. GAM-GPT-01 · Ludus Arcade: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2006,8 +1923,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 37. LUDUS ARCADE ====================
-## 37. GAM-GPT-02 · Ludus Arcade: phone walk-through, 10 findings with exact steps
+==================== 35. LUDUS ARCADE ====================
+## 35. GAM-GPT-02 · Ludus Arcade: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2056,8 +1973,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 38. FORGE ====================
-## 38. FOR-GPT-01 · Forge: find real defects in its code, each one proven (6 confirmed)
+==================== 36. FORGE ====================
+## 36. FOR-GPT-01 · Forge: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2115,8 +2032,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 39. FORGE ====================
-## 39. FOR-GPT-02 · Forge: phone walk-through, 10 findings with exact steps
+==================== 37. FORGE ====================
+## 37. FOR-GPT-02 · Forge: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2165,8 +2082,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 40. FOUNDRY ====================
-## 40. FDY-GPT-01 · Foundry: find real defects in its code, each one proven (6 confirmed)
+==================== 38. FOUNDRY ====================
+## 38. FDY-GPT-01 · Foundry: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2224,8 +2141,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 41. FOUNDRY ====================
-## 41. FDY-GPT-02 · Foundry: phone walk-through, 10 findings with exact steps
+==================== 39. FOUNDRY ====================
+## 39. FDY-GPT-02 · Foundry: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2274,8 +2191,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 42. OBSERVATORY ====================
-## 42. OBS-GPT-01 · Observatory: find real defects in its code, each one proven (6 confirmed)
+==================== 40. OBSERVATORY ====================
+## 40. OBS-GPT-01 · Observatory: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2333,8 +2250,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 43. OBSERVATORY ====================
-## 43. OBS-GPT-02 · Observatory: phone walk-through, 10 findings with exact steps
+==================== 41. OBSERVATORY ====================
+## 41. OBS-GPT-02 · Observatory: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2383,8 +2300,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 44. KIN ====================
-## 44. KIN-GPT-01 · Kin: phone walk-through, 10 findings with exact steps
+==================== 42. KIN ====================
+## 42. KIN-GPT-01 · Kin: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2433,8 +2350,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 45. KIN ====================
-## 45. KIN-GPT-02 · Kin: find real defects in its code, each one proven (6 confirmed)
+==================== 43. KIN ====================
+## 43. KIN-GPT-02 · Kin: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2493,8 +2410,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 46. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 46. AET-GPT-01 · Aether · Atmospheric & Field Lab: find real defects in its code, each one proven (6 confirmed)
+==================== 44. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 44. AET-GPT-01 · Aether · Atmospheric & Field Lab: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2552,8 +2469,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 47. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 47. AET-GPT-02 · Aether · Atmospheric & Field Lab: phone walk-through, 10 findings with exact steps
+==================== 45. AETHER · ATMOSPHERIC & FIELD LAB ====================
+## 45. AET-GPT-02 · Aether · Atmospheric & Field Lab: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2602,8 +2519,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 48. POLIS · CIVIC & LEGAL WATCH ====================
-## 48. POL-GPT-01 · Polis · Civic & Legal Watch: find real defects in its code, each one proven (6 confirmed)
+==================== 46. POLIS · CIVIC & LEGAL WATCH ====================
+## 46. POL-GPT-01 · Polis · Civic & Legal Watch: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2661,8 +2578,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 49. POLIS · CIVIC & LEGAL WATCH ====================
-## 49. POL-GPT-02 · Polis · Civic & Legal Watch: phone walk-through, 10 findings with exact steps
+==================== 47. POLIS · CIVIC & LEGAL WATCH ====================
+## 47. POL-GPT-02 · Polis · Civic & Legal Watch: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2711,8 +2628,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 50. MYTHOS · CREATIVE & LORE STUDIO ====================
-## 50. MYT-GPT-01 · Mythos · Creative & Lore Studio: find real defects in its code, each one proven (6 confirmed)
+==================== 48. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 48. MYT-GPT-01 · Mythos · Creative & Lore Studio: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2770,8 +2687,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 51. MYTHOS · CREATIVE & LORE STUDIO ====================
-## 51. MYT-GPT-02 · Mythos · Creative & Lore Studio: phone walk-through, 10 findings with exact steps
+==================== 49. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 49. MYT-GPT-02 · Mythos · Creative & Lore Studio: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2820,8 +2737,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 52. CONTINUITY · SOVEREIGN VAULT ====================
-## 52. CON-GPT-01 · Continuity · Sovereign Vault: find real defects in its code, each one proven (6 confirmed)
+==================== 50. CONTINUITY · SOVEREIGN VAULT ====================
+## 50. CON-GPT-01 · Continuity · Sovereign Vault: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2880,8 +2797,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 53. CONTINUITY · SOVEREIGN VAULT ====================
-## 53. CON-GPT-02 · Continuity · Sovereign Vault: phone walk-through, 10 findings with exact steps
+==================== 51. CONTINUITY · SOVEREIGN VAULT ====================
+## 51. CON-GPT-02 · Continuity · Sovereign Vault: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2930,8 +2847,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 54. ATLAS · WORK & PAY ====================
-## 54. ATL-GPT-01 · Atlas · Work & Pay: find real defects in its code, each one proven (6 confirmed)
+==================== 52. ATLAS · WORK & PAY ====================
+## 52. ATL-GPT-01 · Atlas · Work & Pay: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -2990,8 +2907,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 55. ATLAS · WORK & PAY ====================
-## 55. ATL-GPT-02 · Atlas · Work & Pay: phone walk-through, 10 findings with exact steps
+==================== 53. ATLAS · WORK & PAY ====================
+## 53. ATL-GPT-02 · Atlas · Work & Pay: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -3040,8 +2957,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 56. AEGIS · INSURANCE & COVER ====================
-## 56. AEG-GPT-01 · Aegis · Insurance & Cover: find real defects in its code, each one proven (6 confirmed)
+==================== 54. AEGIS · INSURANCE & COVER ====================
+## 54. AEG-GPT-01 · Aegis · Insurance & Cover: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -3100,8 +3017,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 57. AEGIS · INSURANCE & COVER ====================
-## 57. AEG-GPT-02 · Aegis · Insurance & Cover: phone walk-through, 10 findings with exact steps
+==================== 55. AEGIS · INSURANCE & COVER ====================
+## 55. AEG-GPT-02 · Aegis · Insurance & Cover: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -3150,8 +3067,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 58. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 58. QMR-GPT-01 · Quartermaster · Supply & Valley Runs: find real defects in its code, each one proven (6 confirmed)
+==================== 56. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 56. QMR-GPT-01 · Quartermaster · Supply & Valley Runs: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -3210,8 +3127,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 59. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 59. QMR-GPT-02 · Quartermaster · Supply & Valley Runs: phone walk-through, 10 findings with exact steps
+==================== 57. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 57. QMR-GPT-02 · Quartermaster · Supply & Valley Runs: phone walk-through, 10 findings with exact steps
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -3260,8 +3177,8 @@ IN THIS ORDER:
 - real personal data
 - files saved anywhere but the folder named here
 
-==================== 60. PROMETHEUS HUB ====================
-## 60. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
+==================== 58. PROMETHEUS HUB ====================
+## 58. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
 
 **Due:** 2026-12-20 · **State:** now
 
@@ -3300,8 +3217,8 @@ IN THIS ORDER:
 - real personal data
 - delivered anywhere but the place named here
 
-==================== 61. ATHENAEUM · IDEA VAULT ====================
-## 61. ATH-GPT-03 · Athenaeum: before any transcript import, the threat model and the import gate (15 tests)
+==================== 59. ATHENAEUM · IDEA VAULT ====================
+## 59. ATH-GPT-03 · Athenaeum: before any transcript import, the threat model and the import gate (15 tests)
 
 **Due:** 2026-12-20 · **State:** now
 
