@@ -1,0 +1,90 @@
+{
+ "label": "neon/review-20261212",
+ "commit": "e6b09f5471f3725df06e6ef95583b31c78c6bd02",
+ "taken": "2026-12-12T19:41:20Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "neon-studio",
+   "title": "Gemini: Aetherium studio (as delivered)",
+   "path": "review/neon-20261212/aetherium-studio/index.html",
+   "device": "desktop",
+   "file": "neon-studio-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "neon-portal",
+   "title": "Gemini: chromatic portal instrument (as delivered)",
+   "path": "review/neon-20261212/chromatic-portal-instrument/index.html",
+   "device": "desktop",
+   "file": "neon-portal-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "neon-rotunda",
+   "title": "Gemini: reusable rotunda, Three.js (as delivered)",
+   "path": "review/neon-20261212/reusable-rotunda-3d/index.html",
+   "device": "desktop",
+   "file": "neon-rotunda-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "neon-transitions",
+   "title": "Gemini: transition player (as delivered)",
+   "path": "review/neon-20261212/cinematic-transitions/preview.html",
+   "device": "desktop",
+   "file": "neon-transitions-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "neon-studio",
+   "title": "Gemini: Aetherium studio (as delivered)",
+   "path": "review/neon-20261212/aetherium-studio/index.html",
+   "device": "phone",
+   "file": "neon-studio-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "neon-portal",
+   "title": "Gemini: chromatic portal instrument (as delivered)",
+   "path": "review/neon-20261212/chromatic-portal-instrument/index.html",
+   "device": "phone",
+   "file": "neon-portal-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "neon-rotunda",
+   "title": "Gemini: reusable rotunda, Three.js (as delivered)",
+   "path": "review/neon-20261212/reusable-rotunda-3d/index.html",
+   "device": "phone",
+   "file": "neon-rotunda-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "neon-transitions",
+   "title": "Gemini: transition player (as delivered)",
+   "path": "review/neon-20261212/cinematic-transitions/preview.html",
+   "device": "phone",
+   "file": "neon-transitions-phone.png",
+   "ready": true,
+   "errors": []
+  }
+ ]
+}
