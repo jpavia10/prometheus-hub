@@ -1,12 +1,51 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "pillar": "hearth",
  "agents": [
   {
    "id": "gemini",
    "name": "Gemini",
    "tasks": [
+    {
+     "id": "HEA-GEM-50",
+     "title": "Hearth: the arrival, the home as a place you walk up to and into (a lab page on the same 3D scene, after 42 and 41)",
+     "state": "now",
+     "added": "2026-12-12",
+     "due": "2026-12-23",
+     "class": "X",
+     "why": "Joseph, 12 Dec 2026 (design-first): Gemini 4 Neon on visual experiences; Hearth's digital home is especially important.",
+     "unlocks": "The house as the place he arrives at, in the light of the hour, with every room one tap away and nothing in the way of using it.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HEARTH-HOME-neon.md (the whole commission)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 5 to 7)"
+     ],
+     "steps": [
+      "Read HEARTH-HOME-neon.md and DESIGN-FIRST.md whole before starting.",
+      "Meet every point of the brief and say in a short note how you checked each."
+     ],
+     "deliver": {
+      "file": "branch neon/HEA-GEM-50, or hearth_gemini_arrival_{YYYYMMDD-HHMM}.zip",
+      "folder": "Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/",
+      "shape": "as HEARTH-HOME-neon.md says"
+     },
+     "count": 1,
+     "self_check": [
+      "Every point in HEARTH-HOME-neon.md is met.",
+      "No real personal data.",
+      "Nothing outside what the brief allows is changed."
+     ],
+     "done_when": "Claude checks it against HEARTH-HOME-neon.md and DESIGN-FIRST.md section 7, and it holds.",
+     "checks": [
+      "Claude reviews it against HEARTH-HOME-neon.md; visual work goes on the review page with before/after screenshots."
+     ],
+     "rejected_if": [
+      "a point in HEARTH-HOME-neon.md is not met",
+      "visual work without real screenshots (concept art is not evidence)",
+      "real personal data",
+      "delivered anywhere but the place named here"
+     ]
+    },
     {
      "id": "HEA-GEM-01",
      "title": "Scan the house with a phone: 8 apps compared on 10 fixed columns",
@@ -2602,7 +2641,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-06",
      "id": "HEA-GEM-43",
      "title": "Hearth: the 2027 electric and gas baseline for Frazier Park (SCE and SoCalGas)",
@@ -2675,7 +2714,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "done",
@@ -2972,7 +3018,7 @@
      "review": "Reviewed by Claude 2026-12-11 (score 10, row 380): 20 rows; quote check: 13 found on the page, 7 pages closed to a reader, 0 not matched. 13 rows shown in the pillar (research-r11.js); 7 wait for a second reader."
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "id": "HEA-GEM-48",
      "title": "Hephaestus Hearth: safe heating in a mountain house: CO alarm rules, chimney sweep intervals, propane tank clearances",
@@ -3042,10 +3088,17 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "HEA-GEM-49",
      "title": "Hephaestus Hearth: four Kern County permit rows found again on the county's own pages (water heater, heating stove, general alteration rule, window awnings), plus the SolarAPP+ storage add-on fee",
@@ -3116,7 +3169,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -3398,7 +3458,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-10",
      "id": "HEA-GRK-08",
      "title": "Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators (round 2: 8 to 18 Dec)",
@@ -3467,7 +3527,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "news and price watching nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "done",
@@ -3513,7 +3580,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "HEA-GRK-10",
      "title": "Hephaestus Hearth: What changed in 'The deck's code basis for a 2026 permit' against today's pages",
@@ -3552,7 +3619,14 @@
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
      "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
-     "closed": "2026-12-10"
+     "closed": "2026-12-10",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -4060,7 +4134,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "HEA-MUS-12",
      "title": "Hephaestus Hearth: Audit 'The six deck inspections, with the code's own words' against today's pages",
@@ -4099,10 +4173,17 @@
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
      "review": "Reviewed by Claude 2026-12-12 (score 10, row 526): 6 agree; 9 CEA rows marked gone because the whole CEA site returned 404 that day (it is back); no figure changed. Noted in the panel.",
-     "done": "2026-12-12"
+     "done": "2026-12-12",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "HEA-MUS-13",
      "title": "Hephaestus Hearth: Audit 'How long each part of the house lasts' against today's pages",
@@ -4141,10 +4222,17 @@
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
      "review": "Reviewed by Claude 2026-12-12 (score 10, row 526): 6 agree; 9 CEA rows marked gone because the whole CEA site returned 404 that day (it is back); no figure changed. Noted in the panel.",
-     "done": "2026-12-12"
+     "done": "2026-12-12",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "HEA-MUS-14",
      "title": "Hephaestus Hearth: Audit 'Life expectancy of home components' against today's pages",
@@ -4183,7 +4271,14 @@
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
      "review": "Reviewed by Claude 2026-12-12 (score 10, row 526): 6 agree; 9 CEA rows marked gone because the whole CEA site returned 404 that day (it is back); no figure changed. Noted in the panel.",
-     "done": "2026-12-12"
+     "done": "2026-12-12",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -4194,7 +4289,7 @@
     {
      "id": "HEA-GPT-01",
      "title": "Hephaestus Hearth: phone walk-through, 10 findings with exact steps",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
@@ -4271,12 +4366,19 @@
       "real personal data",
       "files saved anywhere but the folder named here"
      ],
-     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; rewritten to PHONE-WALK.md)"
+     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; rewritten to PHONE-WALK.md)",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Premature",
+      "why": "redo on the redesigned flagship",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "id": "HEA-GPT-02",
      "title": "Hephaestus Hearth: find real defects in its code, each one proven (6 confirmed)",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
@@ -4365,7 +4467,14 @@
       "a change to any file other than the test files",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Premature",
+      "why": "hunt defects in the redesigned flagship, not the old one",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   }

@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py turns it into docs/agents/QUEUE_{ai}.md and the Drive docs).",
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "pillar": "quartermaster",
  "agents": [
   {
@@ -224,7 +224,7 @@
      "review": "Reviewed by Claude 2026-12-11 (score 10, row 413): 15 rows; quote check: 13 found on the page, 2 pages closed to a reader, 0 not matched. 13 rows shown in the pillar (research-r11.js); 2 wait for a second reader."
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "id": "QMR-GEM-04",
      "title": "Quartermaster: valley-run store hours and 2027 holiday closures (Costco, Walmart, Home Depot, Lowe's in Bakersfield and Santa Clarita)",
@@ -293,10 +293,17 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "id": "QMR-GEM-05",
      "title": "Quartermaster: rotating a long-term food supply: USDA and FEMA guidance on first-in-first-out, containers and storage temperature",
@@ -365,10 +372,17 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "id": "QMR-GEM-06",
      "title": "Quartermaster: Costco and Sam's Club membership tiers and fees (2026-2027)",
@@ -437,7 +451,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -694,7 +715,7 @@
     {
      "id": "QMR-MUS-07",
      "title": "Quartermaster on a phone: a walk through every section, 8 findings",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "due": "2026-12-19",
      "why": "Muse's 11 Dec phone walk of three workflows found 11 real defects; Quartermaster's own sections have not been walked on a phone by anyone but Claude's proofs.",
@@ -728,10 +749,17 @@
       "taste or wording",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep, not a product decision",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "QMR-MUS-08",
      "title": "Quartermaster: Audit 'How long 30 pantry staples keep, and FEMA's and USDA's household storage guidance' against today's pages (round 2: 12 to 19 Dec)",
@@ -769,10 +797,17 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "QMR-MUS-09",
      "title": "Quartermaster: Audit 'Free USPS shipping supplies and the Priority Mail box sizes and weights' against today's pages (round 2: 12 to 19 Dec)",
@@ -810,7 +845,14 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -964,7 +1006,7 @@
      "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-10",
      "id": "QMR-GRK-03",
      "title": "Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums (round 2: 8 to 18 Dec)",
@@ -1033,7 +1075,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "news and price watching nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "done",
@@ -1152,7 +1201,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "QMR-GRK-06",
      "title": "Quartermaster: What changed in 'The cost of a valley run' against today's pages (a week later: 17 to 19 Dec)",
@@ -1192,7 +1241,14 @@
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
-     "closed": "2026-12-10"
+     "closed": "2026-12-10",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -1203,7 +1259,7 @@
     {
      "id": "QMR-GPT-01",
      "title": "Quartermaster · Supply & Valley Runs: find real defects in its code, each one proven (6 confirmed)",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
@@ -1293,12 +1349,19 @@
       "a change to any file other than the test files",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep; critical defects still get fixed when found",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "id": "QMR-GPT-02",
      "title": "Quartermaster · Supply & Valley Runs: phone walk-through, 10 findings with exact steps",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
@@ -1374,7 +1437,14 @@
       "taste, wording or desktop-only findings",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep, not a product decision",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   }

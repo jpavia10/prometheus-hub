@@ -1,0 +1,79 @@
+name: visual-review
+# Owner directive 2026-12-12, section 8 ("I want to see what has changed"): real browser screenshots, desktop and phone,
+# before (the base, normally main) and after (the submitted branch), from the code itself. Shots and their manifest go to
+# the branch review-shots (never main, so no redeploy); the page review/ on the live site reads them from there.
+# Runs on every push to a lab/, astra/, carbon/, neon/ or duet/ branch, and on demand for any ref (Titan too: repo input).
+on:
+  push:
+    branches: ["lab/**", "astra/**", "carbon/**", "neon/**", "duet/**"]
+  workflow_dispatch:
+    inputs:
+      ref: { description: "branch, tag or commit to show (after)", required: true }
+      base: { description: "what to compare it with (before)", default: "main" }
+      repo: { description: "repository (owner/name)", default: "jpavia10/prometheus-hub" }
+      routes: { description: "routes file inside the after checkout (optional; default list in tools/review/shoot.py)", default: "" }
+      label: { description: "a short name for this set (optional)", default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: visual-review-publish
+  cancel-in-progress: false
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Settings
+        id: s
+        run: |
+          REF="${{ github.event.inputs.ref || github.ref_name }}"
+          BASE="${{ github.event.inputs.base || 'main' }}"
+          REPO="${{ github.event.inputs.repo || github.repository }}"
+          LABEL="${{ github.event.inputs.label }}"
+          [ -z "$LABEL" ] && LABEL="$(echo "$REF" | tr '/' '-' | tr -cd 'A-Za-z0-9._-')"
+          echo "ref=$REF" >> $GITHUB_OUTPUT; echo "base=$BASE" >> $GITHUB_OUTPUT; echo "repo=$REPO" >> $GITHUB_OUTPUT
+          echo "label=$LABEL-$(date -u +%Y%m%d-%H%M)" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with: { path: tool }
+      - uses: actions/checkout@v4
+        with: { repository: "${{ steps.s.outputs.repo }}", ref: "${{ steps.s.outputs.base }}", path: before }
+      - uses: actions/checkout@v4
+        with: { repository: "${{ steps.s.outputs.repo }}", ref: "${{ steps.s.outputs.ref }}", path: after }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Browser
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Shoot before and after
+        run: |
+          R=""; [ -n "${{ github.event.inputs.routes }}" ] && R="--routes after/${{ github.event.inputs.routes }}"
+          python3 tool/tools/review/shoot.py --site before --out out/before --label "${{ steps.s.outputs.base }}" $R
+          python3 tool/tools/review/shoot.py --site after --out out/after --label "${{ steps.s.outputs.ref }}" $R
+      - uses: actions/upload-artifact@v4
+        with: { name: "shots-${{ steps.s.outputs.label }}", path: out }
+      - name: Publish to review-shots
+        run: |
+          set -e
+          L="${{ steps.s.outputs.label }}"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf pub; git clone -q --depth 1 --branch review-shots "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pub \
+              || { rm -rf pub; git init -q pub && git -C pub checkout -q --orphan review-shots && git -C pub remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; }
+            mkdir -p "pub/sets/$L"; cp -r out/before out/after "pub/sets/$L/"
+            python3 - "$L" "${{ steps.s.outputs.repo }}" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" <<'PY'
+          import json, os, sys
+          label, repo, run = sys.argv[1:4]
+          f = "pub/index.json"
+          idx = json.load(open(f)) if os.path.exists(f) else {"about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.", "sets": []}
+          b = json.load(open(f"pub/sets/{label}/before/manifest.json")); a = json.load(open(f"pub/sets/{label}/after/manifest.json"))
+          idx["sets"] = [s for s in idx["sets"] if s["label"] != label]
+          idx["sets"].insert(0, {"label": label, "repo": repo, "run": run, "before": {"ref": b["label"], "commit": b["commit"]}, "after": {"ref": a["label"], "commit": a["commit"]}, "taken": a["taken"]})
+          json.dump(idx, open(f, "w"), indent=1)
+          PY
+            cd pub; git add -A; git commit -q -m "review shots: $L"
+            if git push -q origin HEAD:review-shots; then exit 0; fi
+            cd ..; sleep $((i * 5))
+          done
+          exit 1

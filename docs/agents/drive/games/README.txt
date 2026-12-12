@@ -8,58 +8,42 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 13:01 UTC · 2 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- GAM-GRK-05 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 (round 2: 8 to 18 Dec) · due 2026-12-18
-    make: games_grok_patches-30d_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- GAM-GRK-08 · Ludus Arcade: What changed in 'PlayStation Plus Essential, Extra and Premium additions for December 2026 and January 2027' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
-    make: games_grok_r11-ps-plus-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+No homework for Grok in Ludus Arcade right now.
 
 ## Gemini
 
-Updated 2026-12-12 13:01 UTC · 3 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- GAM-GEM-13 · Ludus Arcade: ESRB rating categories and content descriptors (ESRB's own definitions) · due 2026-12-18
-    make: games_gemini_ratings_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
-- GAM-GEM-14 · Ludus Arcade: PlayStation price changes announced in 2026 (consoles, PS Plus), from PlayStation's own posts · due 2026-12-18
-    make: games_gemini_ps-price_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it (fewer true rows beat filler).
-- GAM-GEM-09 · Games: GTA VI updates and fixes from Dec 16 to Jan 15 · due 2026-12-22
-    make: games_gemini_gta6-updates-2_{YYYYMMDD-HHMM}.json · how many: 0 · done when: Every update listed.
+No homework for Gemini in Ludus Arcade right now.
 
 ## Muse
 
-Updated 2026-12-12 13:01 UTC · 3 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- GAM-MUS-08 · Ludus Arcade on a phone: a walk through every section, 8 findings · due 2026-12-19
-    make: games_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
-- GAM-MUS-09 · Ludus Arcade: Audit 'GTA VI: the first week, from Rockstar's own pages' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
-    make: games_muse_r6-gta6-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- GAM-MUS-10 · Ludus Arcade: Audit 'The winter sales' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
-    make: games_muse_r11-sales-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+No homework for Muse in Ludus Arcade right now.
 
 ## ChatGPT
 
-Updated 2026-12-12 13:01 UTC · 2 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- GAM-GPT-01 · Ludus Arcade: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-    make: games_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ games_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
-- GAM-GPT-02 · Ludus Arcade: phone walk-through, 10 findings with exact steps · due 2026-12-18
-    make: games_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 findings, 6 of them reproduced by Claude at 390 px.
+No homework for ChatGPT in Ludus Arcade right now.
 
 ## Carbon
 
-Updated 2026-12-12 13:01 UTC · 0 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Ludus Arcade right now.
 
 ## Astra
 
-Updated 2026-12-12 13:01 UTC · 0 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Ludus Arcade right now.

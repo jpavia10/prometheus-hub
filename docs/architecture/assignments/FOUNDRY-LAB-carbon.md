@@ -1,4 +1,7 @@
 <!-- doc-status: current; normative: yes (for Carbon, FDY-CAR-01) -->
+
+> **12 Dec 2026, design-first (docs/strategy/DESIGN-FIRST.md):** this is now part of the shared design system commission (15%). Push to `carbon/*` and the Visual review workflow publishes before/after phone and desktop screenshots on https://jpavia10.github.io/prometheus-hub/review/; visual work is accepted only with that evidence (section 7).
+
 # The experimental lab in Foundry, and its first experiment (Claude, 11 Dec 2026)
 
 The commission, section XIX: "an isolated experimental environment where ambitious interactions can be developed without

@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "pillar": "kairos",
  "agents": [
   {
@@ -681,7 +681,7 @@
      "review": "Done 2026-11-21 (Claude): Built into Kairos: its 11 federal dates equal the ones already there; 10 new state, court and school dates added (weekdays and the fourth-Friday rule checked). Honest about the calendars not out yet. Score 10/10 (#80)."
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-11-21",
      "why": "Kairos carries California's 2027 holidays from a tentative calendar; CalHR publishes the final list near the end of the year.",
      "unlocks": "The 'tentative' notes come off Kairos's California rows.",
@@ -751,7 +751,14 @@
      "id": "KAI-GEM-14",
      "title": "Kairos: California's final 2027 state holidays (CalHR), when published",
      "due": "2026-12-31",
-     "review": "Reviewed by Claude 2026-12-11 (score 10, row 387): Not published yet as of 11 Dec, checked and said so with the pages it read; the task stays open until the 2027 list is posted. Kept open: answer again once the 2027 list is published."
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 387): Not published yet as of 11 Dec, checked and said so with the pages it read; the task stays open until the 2027 list is posted. Kept open: answer again once the 2027 list is published.",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "done",
@@ -822,7 +829,7 @@
      "review": "Not wired: an honest negative, nothing to build yet. Checked 26 Nov 2026: 2 rows (check_delivery all PASS); Kern County has not posted its 2027 holidays (the Assessor-Recorder page lists 2026 only). Scored #197 (9). The recheck is KAI-GEM-17."
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-11-26",
      "why": "KAI-GEM-15 found nothing yet (23 Nov 2026: only the 2026 Recorder schedule is up). County offices close on days the state calendar does not show.",
      "unlocks": "Kairos marks the days Kern's offices are closed.",
@@ -889,7 +896,14 @@
      "id": "KAI-GEM-17",
      "title": "Kairos: Kern County offices' 2027 holiday closures, once Kern posts them",
      "due": "2027-01-15",
-     "review": "Reviewed by Claude 2026-12-11 (score 10, row 388): Not published yet as of 11 Dec, checked and said so with the pages it read; the task stays open until the 2027 list is posted. Kept open: answer again once the 2027 list is published."
+     "review": "Reviewed by Claude 2026-12-11 (score 10, row 388): Not published yet as of 11 Dec, checked and said so with the pages it read; the task stays open until the 2027 list is posted. Kept open: answer again once the 2027 list is published.",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "done",
@@ -1244,7 +1258,7 @@
      "review": "Reviewed by Claude 2026-12-11 (score 10, row 389): 24 rows; quote check: 24 found on the page, 0 pages closed to a reader, 0 not matched. 24 rows shown in the pillar (research-r11.js)."
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "id": "KAI-GEM-22",
      "title": "Kairos: Social Security and SSI payment dates in 2027 (SSA's own schedule)",
@@ -1313,7 +1327,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "now",
@@ -1750,7 +1771,7 @@
     {
      "id": "KAI-MUS-10",
      "title": "Kairos Meridian on a phone: a walk through every section, 8 findings",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "due": "2026-12-19",
      "why": "Muse's 11 Dec phone walk of three workflows found 11 real defects; Kairos Meridian's own sections have not been walked on a phone by anyone but Claude's proofs.",
@@ -1784,10 +1805,17 @@
       "taste or wording",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep, not a product decision",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "KAI-MUS-11",
      "title": "Kairos Meridian: the 2027 fixed dates the calendar shows (federal holidays, the IRS tax calendar, clock changes) against OPM, IRS and NIST (round 2: 12 to 19 Dec)",
@@ -1826,10 +1854,17 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "checking work, not making the experience",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "KAI-MUS-12",
      "title": "Kairos Meridian: Audit 'Mail and parcel holidays, 2027' against today's pages (round 2: 12 to 19 Dec)",
@@ -1867,7 +1902,14 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -2344,7 +2386,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "KAI-GRK-10",
      "title": "Kairos Meridian: What changed in 'The sky in 2027' against today's pages (round 2: 12 to 19 Dec)",
@@ -2383,10 +2425,17 @@
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
-     "closed": "2026-12-10"
+     "closed": "2026-12-10",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "KAI-GRK-11",
      "title": "Kairos Meridian: What changed in 'Sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)' against today's pages (a week later: 17 to 19 Dec)",
@@ -2426,7 +2475,14 @@
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
-     "closed": "2026-12-10"
+     "closed": "2026-12-10",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -2437,7 +2493,7 @@
     {
      "id": "KAI-GPT-01",
      "title": "Kairos Meridian: phone walk-through, 10 findings with exact steps",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
@@ -2514,12 +2570,19 @@
       "real personal data",
       "files saved anywhere but the folder named here"
      ],
-     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; rewritten to PHONE-WALK.md)"
+     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; rewritten to PHONE-WALK.md)",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep, not a product decision",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "id": "KAI-GPT-02",
      "title": "Kairos Meridian: find real defects in its code, each one proven (6 confirmed)",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
@@ -2608,7 +2671,14 @@
       "a change to any file other than the test files",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep; critical defects still get fixed when found",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   }

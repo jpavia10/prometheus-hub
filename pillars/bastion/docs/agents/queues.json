@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "pillar": "bastion",
  "agents": [
   {
@@ -1457,7 +1457,7 @@
      "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "id": "BAS-GEM-21",
      "title": "Bastion: SCE's Public Safety Power Shutoffs for the Frazier Park area: how notices come, and the medical baseline program",
@@ -1525,10 +1525,17 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "id": "BAS-GEM-22",
      "title": "Bastion: getting emergency alerts in Kern County: ReadyKern, Wireless Emergency Alerts, NOAA Weather Radio",
@@ -1598,10 +1605,17 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "id": "BAS-GEM-23",
      "title": "Bastion: CAL FIRE defensible space zones 0-2 and where the Zone 0 (ember-resistant) rule stands",
@@ -1670,7 +1684,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "now",
@@ -2156,7 +2177,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "BAS-GRK-11",
      "title": "Bastion: What changed in 'The kit for four, item by item' against today's pages",
@@ -2195,10 +2216,17 @@
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
      "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
-     "closed": "2026-12-10"
+     "closed": "2026-12-10",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "BAS-GRK-12",
      "title": "Bastion: What changed in 'The official checklists, item by item' against today's pages",
@@ -2237,7 +2265,14 @@
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
      "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
-     "closed": "2026-12-10"
+     "closed": "2026-12-10",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -2672,7 +2707,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "BAS-MUS-11",
      "title": "Bastion: Audit 'Defensible space: Kern County's zones 0, 1 and 2' against today's pages",
@@ -2711,12 +2746,19 @@
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
      "review": "Reviewed by Claude 2026-12-12 (score 10, row 526): 6 agree; 9 CEA rows marked gone because the whole CEA site returned 404 that day (it is back); no figure changed. Noted in the panel.",
-     "done": "2026-12-12"
+     "done": "2026-12-12",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "id": "BAS-MUS-12",
      "title": "Bastion on a phone: a walk through every section, 8 findings",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "due": "2026-12-19",
      "why": "Muse's 11 Dec phone walk of three workflows found 11 real defects; Bastion's own sections have not been walked on a phone by anyone but Claude's proofs.",
@@ -2750,10 +2792,17 @@
       "taste or wording",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep, not a product decision",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "BAS-MUS-13",
      "title": "Bastion: Audit 'Storing generator fuel: the fire code's limits' against today's pages (round 2: 12 to 19 Dec)",
@@ -2791,7 +2840,14 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -2802,7 +2858,7 @@
     {
      "id": "BAS-GPT-01",
      "title": "Bastion · Mountain Prep: find real defects in its code, each one proven (6 confirmed)",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
@@ -2891,12 +2947,19 @@
       "a change to any file other than the test files",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep; critical defects still get fixed when found",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "id": "BAS-GPT-02",
      "title": "Bastion · Mountain Prep: phone walk-through, 10 findings with exact steps",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
@@ -2972,7 +3035,14 @@
       "taste, wording or desktop-only findings",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep, not a product decision",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   }

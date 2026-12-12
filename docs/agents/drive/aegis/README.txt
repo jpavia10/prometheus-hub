@@ -8,58 +8,42 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 13:01 UTC · 2 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- AEG-GRK-03 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy (round 2: 8 to 18 Dec) · due 2026-12-18
-    make: aegis_grok_cdi-news_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- AEG-GRK-06 · Aegis: What changed in 'California auto insurance minimums (since 1 Jan 2025)' against today's pages · due 2026-12-19
-    make: aegis_grok_r9-auto-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+No homework for Grok in Aegis · Insurance & Cover right now.
 
 ## Gemini
 
-Updated 2026-12-12 13:01 UTC · 3 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them · due 2026-12-13
-    make: aegis_gemini_wildfire-discounts_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows from the Department of Insurance.
-- AEG-GEM-08 · Aegis: motorcycle insurance in California (the MT-07) · due 2026-12-13
-    make: aegis_gemini_motorcycle_{YYYYMMDD-HHMM}.json · how many: 6 · done when: 6 rows from the DMV and CDI.
-- AEG-GEM-12 · Aegis: the California FAIR Plan in 2027: coverage limits and the insurance commissioner's Sustainable Insurance Strategy changes · due 2026-12-18
-    make: aegis_gemini_fair-plan_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
+No homework for Gemini in Aegis · Insurance & Cover right now.
 
 ## Muse
 
-Updated 2026-12-12 13:01 UTC · 3 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- AEG-MUS-07 · Aegis: Audit 'Warranty law: Song-Beverly and Magnuson-Moss' against today's pages · due 2026-12-19
-    make: aegis_muse_r9-warranty-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- AEG-MUS-08 · Aegis: Audit 'After a car accident in California' against today's pages · due 2026-12-19
-    make: aegis_muse_r9-crash-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- AEG-MUS-09 · Aegis on a phone: a walk through every section, 8 findings · due 2026-12-19
-    make: aegis_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
+No homework for Muse in Aegis · Insurance & Cover right now.
 
 ## ChatGPT
 
-Updated 2026-12-12 13:01 UTC · 2 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- AEG-GPT-01 · Aegis · Insurance & Cover: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-    make: aegis_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ aegis_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
-- AEG-GPT-02 · Aegis · Insurance & Cover: phone walk-through, 10 findings with exact steps · due 2026-12-18
-    make: aegis_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 findings, 6 of them reproduced by Claude at 390 px.
+No homework for ChatGPT in Aegis · Insurance & Cover right now.
 
 ## Carbon
 
-Updated 2026-12-12 13:01 UTC · 0 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Aegis · Insurance & Cover right now.
 
 ## Astra
 
-Updated 2026-12-12 13:01 UTC · 0 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Aegis · Insurance & Cover right now.

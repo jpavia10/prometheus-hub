@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prometheus · Visual review</title>
+<meta name="theme-color" content="#0b0a09">
+<style>
+:root { --ink: #f3ece2; --dim: #a79d90; --faint: #6e665c; --line: rgba(243,236,226,.10); --ember: #ff8a3d; --gold: #e8c27a; --bg: #0b0a09; --card: #14120f; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+body { background: radial-gradient(120% 60% at 50% -10%, #2a1a0e 0%, var(--bg) 55%) fixed; }
+header { padding: max(28px, env(safe-area-inset-top)) 22px 10px; max-width: 1280px; margin: 0 auto; }
+.eyebrow { font: 600 11px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--ember); }
+h1 { font-weight: 400; font-size: clamp(30px, 6vw, 52px); letter-spacing: -.01em; margin: 10px 0 6px; }
+.lede { color: var(--dim); max-width: 62ch; margin: 0; }
+nav.tabs { display: flex; gap: 8px; margin: 18px 0 0; flex-wrap: wrap; }
+nav.tabs button { font: 500 13px ui-sans-serif, system-ui, sans-serif; color: var(--dim); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
+nav.tabs button[aria-pressed=true] { color: var(--bg); background: var(--gold); border-color: var(--gold); }
+main { max-width: 1280px; margin: 0 auto; padding: 10px 22px 80px; }
+.set { border-top: 1px solid var(--line); padding: 26px 0 8px; }
+.set h2 { font-weight: 400; font-size: 24px; margin: 0 0 4px; }
+.meta { font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--faint); word-break: break-all; }
+.meta a, .links a { color: var(--gold); }
+.links { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0 0; font: 500 13px ui-sans-serif, system-ui, sans-serif; }
+.pill { display: inline-block; font: 600 11px ui-sans-serif, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); }
+.pill.ok { color: #9fe0b0; border-color: rgba(159,224,176,.35); } .pill.warn { color: #ffb48a; border-color: rgba(255,180,138,.4); }
+.route { margin: 22px 0 6px; }
+.route h3 { font: 600 12px ui-sans-serif, system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin: 0 0 10px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair.phone { grid-template-columns: repeat(2, minmax(0, 220px)); }
+figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+figcaption { font: 11px/1.4 ui-sans-serif, system-ui, sans-serif; color: var(--faint); padding: 7px 10px; display: flex; justify-content: space-between; gap: 8px; }
+figcaption b { color: var(--dim); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.err { color: #ffb48a; }
+.empty { color: var(--dim); padding: 30px 0; }
+.sub { border-top: 1px solid var(--line); padding: 22px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 18px; }
+.sub h2 { font-weight: 400; font-size: 22px; margin: 4px 0; }
+.score { font: 12px/1.6 ui-sans-serif, system-ui, sans-serif; color: var(--dim); }
+dialog { padding: 0; border: 0; background: #000; max-width: 96vw; max-height: 94vh; }
+dialog img { display: block; max-width: 96vw; max-height: 94vh; }
+dialog::backdrop { background: rgba(0,0,0,.85); }
+@media (max-width: 720px) { .pair { grid-template-columns: 1fr; } .pair.phone { grid-template-columns: 1fr 1fr; } .sub { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Prometheus · Titan</div>
+  <h1>Visual review</h1>
+  <p class="lede">What changed, from the real app. Every picture here is a browser screenshot of the submitted code, before and after, desktop and phone, with the exact commit. Nothing on this page is concept art.</p>
+  <nav class="tabs" aria-label="Show">
+    <button data-tab="subs" aria-pressed="true">Submissions</button>
+    <button data-tab="sets" aria-pressed="false">All screenshot sets</button>
+  </nav>
+</header>
+<main id="main"><p class="empty">Loading…</p></main>
+<dialog id="zoom"><img alt=""></dialog>
+<script type="module">
+const RAW = "https://raw.githubusercontent.com/jpavia10/prometheus-hub/review-shots/";
+const GH = (repo, sha) => `https://github.com/${repo}/commit/${sha}`;
+const $ = (s) => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (v == null) continue; if (k === "text") e.textContent = v; else e.setAttribute(k, v); } for (const k of kids.flat()) if (k != null) e.append(k); return e; };
+const get = async (u) => { const r = await fetch(u, { cache: "no-store" }); if (!r.ok) throw new Error(r.status + " " + u); return r.json(); };
+let idx = { sets: [] }, subs = { entries: [] }; const man = {};
+async function manifests(label) { if (man[label]) return man[label]; const [b, a] = await Promise.all([get(`${RAW}sets/${label}/before/manifest.json`), get(`${RAW}sets/${label}/after/manifest.json`)]); return (man[label] = { b, a }); }
+function shot(label, side, s) {
+  if (!s || !s.file) return el("figure", {}, el("figcaption", {}, el("b", { text: side }), el("span", { class: "err", text: "no picture: " + ((s && s.errors && s.errors[0]) || "not captured") })));
+  const src = `${RAW}sets/${label}/${side}/${s.file}`;
+  const img = el("img", { src, loading: "lazy", alt: `${s.title}, ${s.device}, ${side}` }); img.onclick = () => { $("#zoom img").src = src; $("#zoom").showModal(); };
+  return el("figure", {}, img, el("figcaption", {}, el("b", { text: side }), s.errors && s.errors.length ? el("span", { class: "err", text: `${s.errors.length} page error(s)` }) : el("span", { text: s.ready ? "loaded" : "did not finish loading" })));
+}
+async function setView(set, only) {
+  const { b, a } = await manifests(set.label);
+  const box = el("section", { class: "set" });
+  box.append(el("h2", { text: set.after.ref }),
+    el("div", { class: "meta" }, `after ${set.after.commit.slice(0, 10)} · before ${set.before.ref} ${set.before.commit.slice(0, 10)} · taken ${set.taken.replace("T", " ").replace("Z", " UTC")} · `, el("a", { href: set.run, text: "run" }), " · ", el("a", { href: GH(set.repo, set.after.commit), text: "code" })));
+  const ids = [...new Set(a.shots.map((s) => s.route))].filter((r) => !only || only.includes(r));
+  for (const r of ids) {
+    const find = (m, d) => m.shots.find((s) => s.route === r && s.device === d);
+    const t = (find(a, "desktop") || find(a, "phone")).title;
+    box.append(el("div", { class: "route" }, el("h3", { text: t }),
+      el("div", { class: "pair" }, shot(set.label, "before", find(b, "desktop")), shot(set.label, "after", find(a, "desktop"))),
+      el("div", { class: "pair phone", style: "margin-top:10px" }, shot(set.label, "before", find(b, "phone")), shot(set.label, "after", find(a, "phone")))));
+  }
+  return box;
+}
+async function show(tab) {
+  document.querySelectorAll("nav.tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tab === tab)));
+  const main = $("#main"); main.replaceChildren();
+  if (tab === "subs") {
+    if (!subs.entries.length) { main.append(el("p", { class: "empty", text: "No visual submissions yet. Each one appears here with its screenshots, its preview link and its design score as soon as it is reviewed." })); return; }
+    for (const e of subs.entries) {
+      const head = el("div", {}, el("div", { class: "eyebrow", text: `${e.pillar} · ${e.agent}` }), el("h2", { text: e.title }),
+        el("div", {}, el("span", { class: "pill " + (e.status === "accepted" ? "ok" : e.status === "returned" ? "warn" : ""), text: e.status || "in review" })),
+        e.summary ? el("p", { class: "lede", text: e.summary }) : null,
+        el("div", { class: "links" }, e.preview ? el("a", { href: e.preview, text: "Open the preview" }) : null, e.code ? el("a", { href: e.code, text: "Code" }) : null),
+        e.design ? el("p", { class: "score", text: `Design ${e.design}/100 · Engineering ${e.engineering ?? "–"}/10 · ${e.verdict || ""}` }) : null);
+      const right = el("div"); const set = idx.sets.find((s) => s.label === e.set);
+      right.append(set ? await setView(set, e.routes) : el("p", { class: "empty", text: "Screenshots are being taken." }));
+      main.append(el("article", { class: "sub" }, head, right));
+    }
+  } else {
+    if (!idx.sets.length) { main.append(el("p", { class: "empty", text: "No screenshot sets yet." })); return; }
+    for (const s of idx.sets.slice(0, 12)) main.append(await setView(s));
+  }
+}
+document.querySelectorAll("nav.tabs button").forEach((b) => (b.onclick = () => show(b.dataset.tab)));
+$("#zoom").onclick = () => $("#zoom").close();
+try { [idx, subs] = await Promise.all([get(RAW + "index.json").catch(() => ({ sets: [] })), get("submissions.json")]); } catch (e) { /* empty below */ }
+show(subs.entries.length ? "subs" : "sets");
+</script>
+</body>
+</html>

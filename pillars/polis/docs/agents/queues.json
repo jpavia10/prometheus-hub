@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "pillar": "polis",
  "agents": [
   {
@@ -672,7 +672,7 @@
      "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-11-24",
      "why": "The same watch as POL-GEM-08, for the next two months.",
      "unlocks": "Polis stays current.",
@@ -731,10 +731,17 @@
      ],
      "id": "POL-GEM-11",
      "title": "Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities",
-     "due": "2027-01-20"
+     "due": "2027-01-20",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-06",
      "id": "POL-GEM-12",
      "title": "Polis: the Kern County Board of Supervisors' 2027 meetings and how to speak at one",
@@ -801,7 +808,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "done",
@@ -1020,7 +1034,7 @@
      "review": "Reviewed by Claude 2026-12-11 (score 10, row 407): 12 rows; quote check: 12 found on the page, 0 pages closed to a reader, 0 not matched. 12 rows shown in the pillar (research-r11.js)."
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "id": "POL-GEM-16",
      "title": "Polis: the Kern County Board of Supervisors' 2027 meeting calendar and how to comment",
@@ -1088,10 +1102,17 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "POL-GEM-17",
      "title": "Polis: the certified November 2026 results for the 14 rows of the r11 panel (statewide and Kern County), from the Statement of Vote",
@@ -1160,7 +1181,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -1398,7 +1426,7 @@
      "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-10",
      "id": "POL-GRK-06",
      "title": "Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities (round 2: 8 to 18 Dec)",
@@ -1466,7 +1494,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "news and price watching nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "done",
@@ -1586,7 +1621,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "POL-GRK-09",
      "title": "Polis: What changed in 'California laws signed in September 2026' against today's pages (a week later: 17 to 19 Dec)",
@@ -1626,7 +1661,14 @@
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
-     "closed": "2026-12-10"
+     "closed": "2026-12-10",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -2015,7 +2057,7 @@
     {
      "id": "POL-MUS-10",
      "title": "Polis on a phone: a walk through every section, 8 findings",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "due": "2026-12-19",
      "why": "Muse's 11 Dec phone walk of three workflows found 11 real defects; Polis's own sections have not been walked on a phone by anyone but Claude's proofs.",
@@ -2049,10 +2091,17 @@
       "taste or wording",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep, not a product decision",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "POL-MUS-11",
      "title": "Polis: Audit '2026 Planning Commission decisions on the mountain' against today's pages (round 2: 12 to 19 Dec)",
@@ -2090,10 +2139,17 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "POL-MUS-12",
      "title": "Polis: Audit 'The certified November 2026 results for Kern County and the state measures' against today's pages (round 2: 12 to 19 Dec)",
@@ -2131,7 +2187,14 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -2142,7 +2205,7 @@
     {
      "id": "POL-GPT-01",
      "title": "Polis · Civic & Legal Watch: find real defects in its code, each one proven (6 confirmed)",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
@@ -2231,12 +2294,19 @@
       "a change to any file other than the test files",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep; critical defects still get fixed when found",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "id": "POL-GPT-02",
      "title": "Polis · Civic & Legal Watch: phone walk-through, 10 findings with exact steps",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
@@ -2312,7 +2382,14 @@
       "taste, wording or desktop-only findings",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep, not a product decision",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   }

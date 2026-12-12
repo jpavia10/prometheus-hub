@@ -2,113 +2,13 @@
 
 # Garage · homework for Gemini
 
-**LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
+**DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. You are Gemini 4 Neon: visual experiences, atmosphere, assets and architectural visualization, Hearth's digital home first (docs/architecture/assignments/HEARTH-HOME-neon.md). Each round must look visibly better than the last, shown in real screenshots.**
 
-Updated 2026-12-12 13:01 UTC · 4 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-12 15:45 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. GAR-GEM-20 · Garage: the MT-07's cold weather and winter storage, from Yamaha's owner's manual
-
-**Due:** 2026-12-13 · **State:** now
-
-**Why:** Run 9 (GAR-GEM-19) gave the Sorento's winter rules; its other ten rows were for a GMC Canyon, a vehicle Joseph does not own. The 2021 Yamaha MT-07 still has none.
-
-**What it unlocks:** Garage's winter panel covers both vehicles.
-
-**Read first:**
-- https://library.ymcapps.net/library/om/contents/html/10/BAT-28199-10_02/5-1.html
-
-**Do this:**
-1. Battery care and charging in storage, fuel and stabiliser, coolant and antifreeze, tyres, cold starts, storage longer than a month, what not to do: from the 2021 MT-07 owner's manual only.
-2. Give the manual page for each row.
-
-**Make:** `garage_gemini_mt07-winter_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `vehicle` (text): 2021 Yamaha MT-07, every row
-- `topic` (text): battery, fuel, coolant, tyres, start, storage
-- `instruction` (text): what the manual says to do
-- `page` (text): the manual's page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 10
-
-**Done when:** 10 MT-07 rows from Yamaha's manual.
-
-**How Claude checks it:**
-- Claude checks three rows against their pages.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler)
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 2. GAR-GEM-21 · Garage: the Sorento Hybrid's 12-volt battery and hybrid battery warranty and care, from Kia
-
-**Due:** 2026-12-13 · **State:** now
-
-**Why:** Run 9's winter rows mention the batteries; Garage has no row for their warranty terms or the 12-volt reset steps.
-
-**What it unlocks:** Garage knows what the hybrid battery warranty covers before it is needed.
-
-**Read first:**
-- https://www.kia.com/us/en/warranty
-
-**Do this:**
-1. The hybrid battery warranty (years, miles, California terms), the 12-volt battery's, and the manual's steps after the 12-volt battery dies (the reset button, jump-start points).
-
-**Make:** `garage_gemini_sorento-batteries_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): warranty or step
-- `value` (text): as printed
-- `page` (text): manual page, if from the manual
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 8
-
-**Done when:** 8 rows from Kia.
-
-**How Claude checks it:**
-- Claude checks three rows against their pages.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler)
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 3. GAR-GEM-27 · Garage: two maintenance rows re-cited (Sorento spark plug interval on Kia webhelp; the MT-07 fork-oil quote split into its own sentences)
+## 1. GAR-GEM-27 · Garage: two maintenance rows re-cited (Sorento spark plug interval on Kia webhelp; the MT-07 fork-oil quote split into its own sentences)
 
 **Due:** 2026-12-17 · **State:** now
 
@@ -146,57 +46,6 @@ Updated 2026-12-12 13:01 UTC · 4 open · Rules for every pillar: https://github
 **How many:** 2
 
 **Done when:** 2 rows, each from the page that publishes it (fewer true rows beat filler).
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 4. GAR-GEM-26 · Garage: winter on I-5 over Tejon Pass: Caltrans closures, chain controls and where to check before driving
-
-**Due:** 2026-12-18 · **State:** now
-
-**Why:** The Grapevine closes in snow several times a winter; the trip-check routine is missing.
-
-**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
-
-**Read first:**
-- https://quickmap.dot.ca.gov/
-- https://dot.ca.gov/
-- https://www.chp.ca.gov/
-
-**Do this:**
-1. Caltrans and CHP pages only: what triggers a closure or escort, the chain control levels, the road-conditions phone line and QuickMap.
-
-**Make:** `garage_gemini_grapevine-winter_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.

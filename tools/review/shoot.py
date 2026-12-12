@@ -1,0 +1,77 @@
+"""Visual evidence: real browser screenshots of the implemented app, desktop and phone (owner directive 2026-12-12, section 8).
+
+    python3 tools/review/shoot.py --site DIR --out DIR --label NAME [--routes FILE] [--now 2026-12-12T16:30]
+
+Serves DIR (a checkout of this repo) on a local port, opens every route in Chromium at 1440x900 (desktop) and 390x844
+(phone, touch), skips the once-a-session intro, waits for the page to settle, and writes one PNG per route and device plus
+manifest.json: the label, the commit (git rev-parse in DIR), the time, and per shot its route, size and any page errors.
+Screenshots come only from the code in DIR: this tool never draws, mocks or edits a picture (concept art is not evidence).
+"""
+import argparse, http.server, json, os, socketserver, subprocess, threading, datetime, functools
+
+DEFAULT_ROUTES = [
+    {"id": "desk", "path": "index.html#/", "wait": ".realm .rl-pl", "settle": 3500, "title": "The desk (town home)"},
+    {"id": "desk-orbit", "path": "index.html?home=orbit#/", "wait": "body", "settle": 3500, "title": "The desk (orrery)"},
+    {"id": "hearth", "path": "pillars/hearth/", "wait": "body", "settle": 2500, "title": "Hephaestus Hearth"},
+    {"id": "athenaeum", "path": "pillars/athenaeum/", "wait": "body", "settle": 2500, "title": "Athenaeum"},
+    {"id": "foundry", "path": "pillars/foundry/", "wait": "body", "settle": 2500, "title": "Foundry"},
+    {"id": "forge", "path": "pillars/forge/", "wait": "body", "settle": 2500, "title": "Forge"},
+]
+DEVICES = {"desktop": {"viewport": {"width": 1440, "height": 900}}, "phone": {"viewport": {"width": 390, "height": 844}, "has_touch": True, "is_mobile": True, "device_scale_factor": 2}}
+SKIP_INTRO = "try { sessionStorage.setItem('prom.deck.boot','1'); sessionStorage.setItem('prometheus.splash.seen.v1','1'); sessionStorage.setItem('prom.deck.opened','1'); } catch (e) {}"
+
+
+def serve(root):
+    h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=root)
+    h.log_message = lambda *a: None
+    s = socketserver.ThreadingTCPServer(("127.0.0.1", 0), h); s.daemon_threads = True
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    return s, s.server_address[1]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--site", required=True); ap.add_argument("--out", required=True); ap.add_argument("--label", required=True)
+    ap.add_argument("--routes"); ap.add_argument("--now", default="2026-12-12T16:30")
+    a = ap.parse_args()
+    routes = json.load(open(a.routes)) if a.routes else DEFAULT_ROUTES
+    try: sha = subprocess.check_output(["git", "-C", a.site, "rev-parse", "HEAD"], text=True).strip()
+    except Exception: sha = "unknown"
+    os.makedirs(a.out, exist_ok=True)
+    srv, port = serve(os.path.abspath(a.site))
+    from playwright.sync_api import sync_playwright
+    shots = []
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
+        for dev, opts in DEVICES.items():
+            ctx = b.new_context(**opts, timezone_id="America/Los_Angeles", locale="en-US", reduced_motion="no-preference")
+            ctx.add_init_script(SKIP_INTRO)
+            for r in routes:
+                pg = ctx.new_page(); errs = []
+                pg.on("pageerror", lambda e, errs=errs: errs.append(str(e)[:200]))
+                sep = "&" if "?" in r["path"].split("#")[0] else "?"
+                base, _, frag = r["path"].partition("#")
+                url = f"http://127.0.0.1:{port}/{base}{sep}now={a.now}" + (f"#{frag}" if frag else "")
+                ok = True
+                try:
+                    pg.goto(url, wait_until="load", timeout=30000)
+                    try: pg.wait_for_selector(r.get("wait", "body"), timeout=15000)
+                    except Exception: ok = False
+                    pg.wait_for_timeout(r.get("settle", 2500))
+                    f = f"{r['id']}-{dev}.png"
+                    pg.screenshot(path=os.path.join(a.out, f))
+                except Exception as e:
+                    errs.append("capture failed: " + str(e)[:200]); f = None; ok = False
+                shots.append({"route": r["id"], "title": r.get("title", r["id"]), "path": r["path"], "device": dev, "file": f, "ready": ok, "errors": errs})
+                pg.close()
+            ctx.close()
+        b.close()
+    srv.shutdown()
+    m = {"label": a.label, "commit": sha, "taken": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "clock": a.now,
+         "devices": {k: v["viewport"] for k, v in DEVICES.items()}, "shots": shots}
+    json.dump(m, open(os.path.join(a.out, "manifest.json"), "w"), indent=1)
+    print(f"{a.label}: {sum(1 for s in shots if s['file'])} shots at {sha[:8]}, {sum(len(s['errors']) for s in shots)} page errors")
+
+
+if __name__ == "__main__":
+    main()

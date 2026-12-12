@@ -14,6 +14,9 @@ class Names(unittest.TestCase):
 
 class States(unittest.TestCase):
     def setUp(self): B.WARN.clear()
+    def test_suspended_is_never_open(self):  # owner directive 2026-12-12: suspended work is set aside, not counted, not deleted
+        self.assertEqual(B.status_of("suspended", "X-1", None, "", {})[0], "suspended")
+
     def test_withdrawn_is_never_open(self):  # withdrawn tasks were counted as open (Gemini showed 87 out, 19 real)
         self.assertEqual(B.status_of("withdrawn", "X-1", None, "", {})[0], "withdrawn")
         self.assertEqual(B.status_of("parked", "X-1", None, "", {"X-1": {"ts": "2026-11-19"}})[0], "withdrawn")
@@ -57,7 +60,7 @@ class Snapshot(unittest.TestCase):
         self.assertEqual(d["totals"]["todo"], sum(t["status"] == "todo" for t in T))
         self.assertEqual(d["totals"]["delivered"], sum(t["status"] == "delivered" for t in T))
         self.assertEqual(sum(p["todo"] for p in d["per"].values()), d["totals"]["todo"])
-        self.assertTrue(all(t["status"] in ("todo", "queued", "delivered", "done", "withdrawn") for t in T))
+        self.assertTrue(all(t["status"] in ("todo", "queued", "delivered", "done", "withdrawn", "suspended") for t in T))
         self.assertTrue(all(not t["late"] or t["status"] == "todo" for t in T))
         self.assertTrue(all(t["ai"] in B.AIS for t in T), sorted({t["ai"] for t in T} - set(B.AIS)))
         for a, p in d["per"].items(): self.assertEqual(p["todo"], sum(1 for t in T if t["ai"] == a and t["status"] == "todo"), a)

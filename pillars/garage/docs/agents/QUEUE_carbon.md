@@ -2,49 +2,10 @@
 
 # Garage · homework for Carbon
 
-**BUILDER (Joseph, 11 Dec 2026: he runs you, Gemini 4 Carbon, in Antigravity): big builds, each on a branch carbon/<task id> in jpavia10/prometheus-hub, never main. Claude reviews and merges. Read AGENTS.md and the task's brief in docs/architecture/assignments/ first.**
+**DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. BUILDER (Gemini 4 Carbon in Antigravity): substantial implementation, the shared atmosphere and design system, graphics performance, each on a branch carbon/<task id> in jpavia10/prometheus-hub, never main. Claude reviews and merges. Read AGENTS.md and the task's brief in docs/architecture/assignments/ first.**
 
-Updated 2026-12-12 13:01 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Carbon/HOMEWORK — Carbon (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_carbon.txt.
+Updated 2026-12-12 15:45 UTC · 0 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Carbon/HOMEWORK — Carbon (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_carbon.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. GAR-CAR-01 · Garage as precision instruments: a signature view behind ?view=instruments (branch carbon/GAR-CAR-01)
-
-**Due:** 2026-12-22 · **State:** now
-
-**Why:** Joseph, 11 Dec 2026: he runs Gemini 4 Carbon in Antigravity; peak season, full effort. The evolution commission, sections XVIII and XIX.
-
-**What it unlocks:** Garage's signature experience from the records it already keeps; Joseph decides if it becomes the default.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/GARAGE-INSTRUMENTS-carbon.md (the whole assignment: baseline, interface, acceptance)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. Read GARAGE-INSTRUMENTS-carbon.md whole, and everything it lists under Baseline or Read first, before writing anything.
-2. Meet every acceptance point and say in a short note how you checked each.
-
-**Make:** `branch carbon/GAR-CAR-01`
-
-**Save in:** a branch in jpavia10/prometheus-hub (never main), or the folder named here as a ZIP when you cannot push: Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `as GARAGE-INSTRUMENTS-carbon.md says`
-
-**Before you save, check every one of these yourself:**
-- [ ] Every acceptance point in GARAGE-INSTRUMENTS-carbon.md holds on the baseline you name.
-- [ ] Nothing outside the files it allows is changed.
-- [ ] No real personal data.
-
-**How many:** 1
-
-**Done when:** Claude checks every acceptance point in GARAGE-INSTRUMENTS-carbon.md and they hold.
-
-**How Claude checks it:**
-- Claude runs it against GARAGE-INSTRUMENTS-carbon.md's acceptance list on the baseline.
-
-**Not done (sent back) if:**
-- an acceptance point in GARAGE-INSTRUMENTS-carbon.md fails
-- a change outside the files the assignment allows
-- real personal data
-- delivered anywhere but the place named here
+No homework for Carbon in Garage right now. Check your HOMEWORK doc for the other pillars.

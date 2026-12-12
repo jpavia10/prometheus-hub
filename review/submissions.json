@@ -1,0 +1,5 @@
+{
+ "about": "The visual review board (owner directive 2026-12-12, section 8). One entry per significant visual submission, newest first. Claude keeps it: an entry goes up only with real screenshots from the submitted code (a set in the review-shots branch, made by .github/workflows/visual-review.yml), the exact commit and its base, and a working preview link. Concept art may sit beside it, labelled as concept, never as evidence. Scores: collaborators/CREATIVE_SCORES.md (design) and collaborators/CONTRIBUTOR_SCORES.md (engineering) are separate.",
+ "updated": "2026-12-12",
+ "entries": []
+}

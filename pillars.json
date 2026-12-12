@@ -1,6 +1,6 @@
 {
  "about": "Canonical Prometheus Hub registry (schema v4, validated by tools/registry/validate.mjs): hub desk + 27 active local pillars + 2 external protected pillars (titan, midas) + paused fleet.",
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "ais": [
   {
    "id": "grok",
@@ -9,8 +9,9 @@
    "drive_folder": "Grok",
    "status": "active",
    "until": "2026-12-22",
-   "min": 2,
-   "note": "Joseph, 11 Dec 2026: active through 21 Dec; every task due by 20 Dec (was until 20 Dec)"
+   "min": 0,
+   "note": "Joseph, 11 Dec 2026: active through 21 Dec; every task due by 20 Dec (was until 20 Dec) | Joseph, 12 Dec 2026 (design-first directive): \"I explicitly revoke the requirement to keep every agent loaded with assignments merely to satisfy a numerical floor.\" No minimum; work comes from the campaign in docs/strategy/DESIGN-FIRST.md.",
+   "min_before_2026_12_12": 2
   },
   {
    "id": "gemini",
@@ -18,8 +19,9 @@
    "also": "Argon",
    "drive_folder": "Gemini",
    "status": "active",
-   "min": 3,
-   "note": "Joseph, 7 Dec 2026: the main worker, pushed hardest; at least 3 open tasks in every pillar, more wherever there is real work. 11 Dec: Gemini 4 Neon (the Gemini app) has been doing good work"
+   "min": 0,
+   "note": "Joseph, 7 Dec 2026: the main worker, pushed hardest; at least 3 open tasks in every pillar, more wherever there is real work. 11 Dec: Gemini 4 Neon (the Gemini app) has been doing good work | Joseph, 12 Dec 2026 (design-first directive): \"I explicitly revoke the requirement to keep every agent loaded with assignments merely to satisfy a numerical floor.\" No minimum; work comes from the campaign in docs/strategy/DESIGN-FIRST.md.",
+   "min_before_2026_12_12": 3
   },
   {
    "id": "muse",
@@ -27,8 +29,9 @@
    "also": "Sebastian",
    "drive_folder": "Sebastian",
    "status": "active",
-   "min": 3,
-   "note": "Joseph, 11 Dec 2026: idle with plenty of tokens, full effort in peak season: at least 3 open tasks in every pillar (was 2)"
+   "min": 0,
+   "note": "Joseph, 11 Dec 2026: idle with plenty of tokens, full effort in peak season: at least 3 open tasks in every pillar (was 2) | Joseph, 12 Dec 2026 (design-first directive): \"I explicitly revoke the requirement to keep every agent loaded with assignments merely to satisfy a numerical floor.\" No minimum; work comes from the campaign in docs/strategy/DESIGN-FIRST.md.",
+   "min_before_2026_12_12": 3
   },
   {
    "id": "chatgpt",
@@ -36,8 +39,9 @@
    "also": "",
    "drive_folder": "ChatGPT",
    "status": "active",
-   "note": "Joseph, 11 Dec 2026: live now, nothing parked, to be challenged with hard engineering and audits: at least 2 open tasks in every pillar",
-   "min": 2
+   "note": "Joseph, 11 Dec 2026: live now, nothing parked, to be challenged with hard engineering and audits: at least 2 open tasks in every pillar | Joseph, 12 Dec 2026 (design-first directive): \"I explicitly revoke the requirement to keep every agent loaded with assignments merely to satisfy a numerical floor.\" No minimum; work comes from the campaign in docs/strategy/DESIGN-FIRST.md.",
+   "min": 0,
+   "min_before_2026_12_12": 2
   },
   {
    "id": "carbon",
@@ -46,7 +50,7 @@
    "drive_folder": "Carbon",
    "status": "active",
    "role": "builder",
-   "note": "Joseph, 11 Dec 2026: he runs Carbon in Antigravity; large builds on a branch carbon/<task id>, never main; Claude reviews and merges. No per-pillar minimum: fewer, bigger tasks"
+   "note": "Joseph, 11 Dec 2026: he runs Carbon in Antigravity; large builds on a branch carbon/<task id>, never main; Claude reviews and merges. No per-pillar minimum: fewer, bigger tasks | Joseph, 12 Dec 2026 (design-first directive): \"I explicitly revoke the requirement to keep every agent loaded with assignments merely to satisfy a numerical floor.\" No minimum; work comes from the campaign in docs/strategy/DESIGN-FIRST.md."
   },
   {
    "id": "astra",
@@ -55,7 +59,7 @@
    "drive_folder": "Astra",
    "status": "active",
    "role": "creative builder",
-   "note": "Joseph, 11 Dec 2026: he runs Astra at work; Athenaeum's creative experience on the knowledge API (docs/architecture/ATHENAEUM-KNOWLEDGE.md), delivered as a package or a branch astra/<task id>. No per-pillar minimum"
+   "note": "Joseph, 11 Dec 2026: he runs Astra at work; Athenaeum's creative experience on the knowledge API (docs/architecture/ATHENAEUM-KNOWLEDGE.md), delivered as a package or a branch astra/<task id>. No per-pillar minimum | Joseph, 12 Dec 2026 (design-first directive): \"I explicitly revoke the requirement to keep every agent loaded with assignments merely to satisfy a numerical floor.\" No minimum; work comes from the campaign in docs/strategy/DESIGN-FIRST.md."
   },
   {
    "id": "argon",
@@ -64,7 +68,7 @@
    "role": "planner_reviewer",
    "drive_folder": "Argon",
    "status": "retired",
-   "note": "Joseph, 7 Dec 2026: retired"
+   "note": "Joseph, 7 Dec 2026: retired | Joseph, 12 Dec 2026 (design-first directive): \"I explicitly revoke the requirement to keep every agent loaded with assignments merely to satisfy a numerical floor.\" No minimum; work comes from the campaign in docs/strategy/DESIGN-FIRST.md."
   },
   {
    "id": "hydrogen",
@@ -73,7 +77,7 @@
    "role": "implementer_verifier",
    "drive_folder": "Hydrogen",
    "status": "api",
-   "note": "Gemini API models are Claude's to run (Joseph, 7 Dec 2026: every free model, every day)"
+   "note": "Gemini API models are Claude's to run (Joseph, 7 Dec 2026: every free model, every day) | Joseph, 12 Dec 2026 (design-first directive): \"I explicitly revoke the requirement to keep every agent loaded with assignments merely to satisfy a numerical floor.\" No minimum; work comes from the campaign in docs/strategy/DESIGN-FIRST.md."
   }
  ],
  "pillars": [
@@ -1378,5 +1382,10 @@
    "repo": "jpavia10/fleet-command",
    "live": "https://jpavia10.github.io/fleet-command/"
   }
- ]
+ ],
+ "directive": {
+  "since": "2026-12-12",
+  "doc": "docs/strategy/DESIGN-FIRST.md",
+  "summary": "Design-first: about 45% visual design and immersion, 30% interaction and usefulness, 15% cohesion and shared design, 10% essential engineering, 0% research without a purpose. No homework floors. Flagships first: Hub, Hearth, Athenaeum, Foundry and Forge, Midas, Titan. Suspend, never delete; earlier work keeps its credit."
+ }
 }

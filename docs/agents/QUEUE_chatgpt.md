@@ -2,168 +2,53 @@
 
 # Prometheus Hub · homework for ChatGPT
 
-**LIVE (Joseph, 11 Dec 2026: 'ChatGPT is live now ... It can do a lot more than we are utilizing'): at least 2 open tasks in every pillar, and the hardest engineering in the hub: proven defect hunts, phone walk-throughs, and packages with interfaces and acceptance tests (docs/architecture/assignments/). Each brief names its baseline; meet every acceptance point.**
+**DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. Architecture, critical review, usability evaluation and challenging design decisions (docs/architecture/assignments/DESIGN-CRITIC-chatgpt.md); less repeated fact-checking.**
 
-Updated 2026-12-12 13:01 UTC · 4 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_chatgpt.txt.
+Updated 2026-12-12 15:45 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_chatgpt.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HUB-GPT-14 · Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial)
+## 1. HUB-GPT-18 · Design critic: the six flagships judged against exceptional products, then every review-page submission
 
-**Due:** 2026-12-18 · **State:** now
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** Your trial read scored 9: you are now a second reader. Trial 1 covered 3 rows of each of 15 Gemini files; the rest of their rows still have no second read, so they are not shown in their pillars.
+**Why:** Joseph, 12 Dec 2026 (design-first): ChatGPT moves from re-checking facts to architecture, critical review and usability evaluation.
 
-**What it unlocks:** Every row you confirm goes into its pillar with your name as its second reader; a row you cannot confirm goes back to Gemini to re-source.
+**What it unlocks:** An honest outside view of where the flagships fall short of one recognizable universe, and what to change first.
 
 **Read first:**
-- The trial sheet, for the 15 file names and the row shape: https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/review/chatgpt-trial-1.json
-- The 15 files themselves: search Drive (Prometheus Hub) by each file name in the trial sheet's 'file' field; each is a JSON array of rows with a source URL
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/DESIGN-CRITIC-chatgpt.md (the whole commission)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 5 to 7)
 
 **Do this:**
-1. For each of the 15 files, read every row that is not already in trial 1 (trial 1 lists file + row).
-2. Open the row's own page. Write what the page says for the row's values, in the page's words, and copy the sentence that shows them.
-3. If a page will not open, say what happened (403, sign-in, PDF too large) and move on: never fill from memory.
-4. Keep the trial's fields, plus 'file' (the Gemini file name).
+1. Read DESIGN-CRITIC-chatgpt.md and DESIGN-FIRST.md whole before starting.
+2. Meet every point of the brief and say in a short note how you checked each.
 
-**Make:** `hub_chatgpt_second-read-r2_{YYYYMMDD-HHMM}.json`
+**Make:** `hub_chatgpt_critique_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
-**Shape:** `JSON array, one object per row: file, task, row, opened, page_says, quote_on_page, quote`
-
-**Every field, exactly:**
-- `file` (text): the Gemini file name
-- `task` (text): the row's task from the sheet
-- `row` (number): the row's row from the sheet
-- `opened` (text): 'yes', or what happened (404, login wall, redirected to ..., PDF too large ...)
-- `page_says` (text): one 'field: value' per field under 'read', separated by ' | ', in the page's words; 'not stated' when the page does not say
-- `quote_on_page` (text): yes, partly, no, or n/a when the row has no quote_to_find
-- `quote` (text): the sentence on the page that shows your values, copied word for word, 300 characters at most
+**Shape:** `as DESIGN-CRITIC-chatgpt.md says`
 
 **Before you save, check every one of these yourself:**
-- [ ] Every value is what the page you opened today says, not what you expect it to say.
-- [ ] Every quote is copied word for word and Ctrl+F finds it on the page.
-- [ ] 45 rows, k 1 to 45, valid JSON, named exactly as asked.
+- [ ] Every point in DESIGN-CRITIC-chatgpt.md is met.
+- [ ] No real personal data.
+- [ ] Nothing outside what the brief allows is changed.
 
-**How many:** 15
+**How many:** 1
 
-**Done when:** 45 rows, each with what its page says or exactly why it could not be read.
-
-**How Claude checks it:**
-- Claude compares every row with Gemini's file (the copies in the desk's _kept folder in Drive) and opens 6 of your quotes.
-
-**Not done (sent back) if:**
-- a value that is not on the page (Claude opens rows at random)
-- a quote that Ctrl+F does not find on the page it cites
-- Gemini's own words copied back instead of the page's
-- fewer than 45 rows, or rows padded to reach the count
-- a file saved anywhere but the folder named here, or under another name
-
-## 2. HUB-GPT-16 · Second reader, round 11 part 1: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open
-
-**Due:** 2026-12-18 · **State:** now
-
-**Why:** Gemini delivered 70 files on 11 Dec. Claude found 741 quotes on their pages; these rows sit on pages a script cannot open (bot walls, pages built by script, blocked sites), so nothing shows them until a person-like reader opens them. You passed the trial (row 343).
-
-**What it unlocks:** Every row you confirm goes into its pillar (or Athenaeum's world history) with your name as its second reader; a row you cannot confirm goes back to Gemini.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/review/chatgpt-second-read-r11-1.json (the sheet: 179 rows, each with its page, what it claims and the quote to find)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. Open each row's page in your browser. Check every field under 'about' against the page, and Ctrl+F the quote.
-2. If the page will not open, say what happened (403, sign-in, PDF too large) and move on: never fill from memory.
-3. Same fields as your trial (k, task, file, row, opened, page_says, quote_on_page, quote).
-
-**Make:** `hub_chatgpt_second-read-r11-1_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row`
-
-**Every field, exactly:**
-- `file` (text): the Gemini file name
-- `task` (text): the row's task from the sheet
-- `row` (number): the row's row from the sheet
-- `opened` (text): 'yes', or what happened (404, login wall, redirected to ..., PDF too large ...)
-- `page_says` (text): one 'field: value' per field under 'read', separated by ' | ', in the page's words; 'not stated' when the page does not say
-- `quote_on_page` (text): yes, partly, no, or n/a when the row has no quote_to_find
-- `quote` (text): the sentence on the page that shows your values, copied word for word, 300 characters at most
-
-**Before you save, check every one of these yourself:**
-- [ ] Every value is what the page you opened today says, not what you expect it to say.
-- [ ] Every quote is copied word for word and Ctrl+F finds it on the page.
-- [ ] 45 rows, k 1 to 45, valid JSON, named exactly as asked.
-
-**How many:** 179
-
-**Done when:** 45 rows, each with what its page says or exactly why it could not be read.
+**Done when:** Claude checks it against DESIGN-CRITIC-chatgpt.md and DESIGN-FIRST.md section 7, and it holds.
 
 **How Claude checks it:**
-- Claude compares every row with Gemini's file (the copies in the desk's _kept folder in Drive) and opens 6 of your quotes.
+- Claude reviews it against DESIGN-CRITIC-chatgpt.md; visual work goes on the review page with before/after screenshots.
 
 **Not done (sent back) if:**
-- a value that is not on the page (Claude opens rows at random)
-- a quote that Ctrl+F does not find on the page it cites
-- Gemini's own words copied back instead of the page's
-- fewer than 45 rows, or rows padded to reach the count
-- a file saved anywhere but the folder named here, or under another name
+- a point in DESIGN-CRITIC-chatgpt.md is not met
+- visual work without real screenshots (concept art is not evidence)
+- real personal data
+- delivered anywhere but the place named here
 
-## 3. HUB-GPT-17 · Second reader, round 11 part 2: 157 rows from Gemini's 11 Dec files whose pages Claude's reader could not open
-
-**Due:** 2026-12-18 · **State:** now
-
-**Why:** Gemini delivered 70 files on 11 Dec. Claude found 741 quotes on their pages; these rows sit on pages a script cannot open (bot walls, pages built by script, blocked sites), so nothing shows them until a person-like reader opens them. You passed the trial (row 343).
-
-**What it unlocks:** Every row you confirm goes into its pillar (or Athenaeum's world history) with your name as its second reader; a row you cannot confirm goes back to Gemini.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/review/chatgpt-second-read-r11-2.json (the sheet: 179 rows, each with its page, what it claims and the quote to find)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. Open each row's page in your browser. Check every field under 'about' against the page, and Ctrl+F the quote.
-2. If the page will not open, say what happened (403, sign-in, PDF too large) and move on: never fill from memory.
-3. Same fields as your trial (k, task, file, row, opened, page_says, quote_on_page, quote).
-
-**Make:** `hub_chatgpt_second-read-r11-2_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row`
-
-**Every field, exactly:**
-- `file` (text): the Gemini file name
-- `task` (text): the row's task from the sheet
-- `row` (number): the row's row from the sheet
-- `opened` (text): 'yes', or what happened (404, login wall, redirected to ..., PDF too large ...)
-- `page_says` (text): one 'field: value' per field under 'read', separated by ' | ', in the page's words; 'not stated' when the page does not say
-- `quote_on_page` (text): yes, partly, no, or n/a when the row has no quote_to_find
-- `quote` (text): the sentence on the page that shows your values, copied word for word, 300 characters at most
-
-**Before you save, check every one of these yourself:**
-- [ ] Every value is what the page you opened today says, not what you expect it to say.
-- [ ] Every quote is copied word for word and Ctrl+F finds it on the page.
-- [ ] 45 rows, k 1 to 45, valid JSON, named exactly as asked.
-
-**How many:** 157
-
-**Done when:** 45 rows, each with what its page says or exactly why it could not be read.
-
-**How Claude checks it:**
-- Claude compares every row with Gemini's file (the copies in the desk's _kept folder in Drive) and opens 6 of your quotes.
-
-**Not done (sent back) if:**
-- a value that is not on the page (Claude opens rows at random)
-- a quote that Ctrl+F does not find on the page it cites
-- Gemini's own words copied back instead of the page's
-- fewer than 45 rows, or rows padded to reach the count
-- a file saved anywhere but the folder named here, or under another name
-
-## 4. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
+## 2. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
 
 **Due:** 2026-12-20 · **State:** now
 

@@ -2,9 +2,9 @@
 
 # Hephaestus Hearth · homework for Gemini
 
-**LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
+**DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. You are Gemini 4 Neon: visual experiences, atmosphere, assets and architectural visualization, Hearth's digital home first (docs/architecture/assignments/HEARTH-HOME-neon.md). Each round must look visibly better than the last, shown in real screenshots.**
 
-Updated 2026-12-12 13:01 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-12 15:45 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -60,160 +60,7 @@ Updated 2026-12-12 13:01 UTC · 5 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-## 2. HEA-GEM-43 · Hearth: the 2027 electric and gas baseline for Frazier Park (SCE and SoCalGas)
-
-**Due:** 2026-12-13 · **State:** now
-
-**Why:** Hearth tracks the house's energy; the bill depends on the baseline allowance for its climate zone and the tier prices.
-
-**What it unlocks:** Hearth can estimate a month's bill.
-
-**Read first:**
-- https://www.sce.com/regulatory/tariff-books/rates-pricing-choices
-- https://www.socalgas.com/regulatory/tariffs
-
-**Do this:**
-1. SCE's baseline region for Frazier Park and its summer and winter daily allowance, the current residential tier prices; SoCalGas's climate zone, baseline therms per day by season, and the current price per therm.
-
-**Make:** `hearth_gemini_energy-baseline_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `utility` (text): SCE or SoCalGas
-- `item` (text): the figure
-- `value` (text): as printed
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows from the utilities' own tariffs.
-
-**How Claude checks it:**
-- Claude checks three rows against their pages.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler)
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 3. HEA-GEM-49 · Hephaestus Hearth: four Kern County permit rows found again on the county's own pages (water heater, heating stove, general alteration rule, window awnings), plus the SolarAPP+ storage add-on fee
-
-**Due:** 2026-12-17 · **State:** now
-
-**Why:** Muse's audit (12 Dec) showed the panel's four rows quoted the City of Taft, not Kern County, so they are out of the panel; the SolarAPP+ add-on fee read differently from the panel.
-
-**What it unlocks:** The rows go back into the panel once Claude's quote check and a second reader have checked them.
-
-**Read first:**
-- https://www.kernpublicworks.com/services/development
-- Kern County Code of Building Regulations (the county's own PDF)
-- https://www.kernpublicworks.com/services/development/building-inspection/solarapp-streamlined-permitting-process
-
-**Do this:**
-1. For each of the four jobs, the rule as Kern County itself prints it for unincorporated areas (Frazier Park), from the county building department or the county code. If the county does not say it, write not stated by the county; never use a city's page.
-2. The current SolarAPP+ add-on fee for energy storage, from Kern's or SolarAPP+'s own page.
-
-**Make:** `hearth_gemini_kern-permits-resource_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 5
-
-**Done when:** 5 rows, each from the page that publishes it (fewer true rows beat filler).
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 4. HEA-GEM-48 · Hephaestus Hearth: safe heating in a mountain house: CO alarm rules, chimney sweep intervals, propane tank clearances
-
-**Due:** 2026-12-18 · **State:** now
-
-**Why:** The house heats with propane and wood; the safety rules are not in Hearth.
-
-**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
-
-**Read first:**
-- https://osfm.fire.ca.gov/
-- https://www.nfpa.org/
-- https://www.cpsc.gov/
-
-**Do this:**
-1. California's CO-alarm law (SB 183), NFPA 211 chimney inspection, propane tank clearances from the state fire marshal or NFPA 58 summaries on official pages.
-
-**Make:** `hearth_gemini_heat-safety_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 15
-
-**Done when:** 15 rows, each from the page that publishes it (fewer true rows beat filler).
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 5. HEA-GEM-41 · Hearth 3D, round 3 on main d154: labels that never overlap, furniture for the 5 empty rooms, 30 fps budget
+## 2. HEA-GEM-41 · Hearth 3D, round 3 on main d154: labels that never overlap, furniture for the 5 empty rooms, 30 fps budget
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -272,3 +119,43 @@ Updated 2026-12-12 13:01 UTC · 5 open · Rules for every pillar: https://github
 - positions added to js/ instead of the config
 - an index.html, app.js or app.css in the zip
 - a criterion marked pass without a number
+
+## 3. HEA-GEM-50 · Hearth: the arrival, the home as a place you walk up to and into (a lab page on the same 3D scene, after 42 and 41)
+
+**Due:** 2026-12-23 · **State:** now
+
+**Why:** Joseph, 12 Dec 2026 (design-first): Gemini 4 Neon on visual experiences; Hearth's digital home is especially important.
+
+**What it unlocks:** The house as the place he arrives at, in the light of the hour, with every room one tap away and nothing in the way of using it.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HEARTH-HOME-neon.md (the whole commission)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 5 to 7)
+
+**Do this:**
+1. Read HEARTH-HOME-neon.md and DESIGN-FIRST.md whole before starting.
+2. Meet every point of the brief and say in a short note how you checked each.
+
+**Make:** `branch neon/HEA-GEM-50, or hearth_gemini_arrival_{YYYYMMDD-HHMM}.zip`
+
+**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
+
+**Shape:** `as HEARTH-HOME-neon.md says`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every point in HEARTH-HOME-neon.md is met.
+- [ ] No real personal data.
+- [ ] Nothing outside what the brief allows is changed.
+
+**How many:** 1
+
+**Done when:** Claude checks it against HEARTH-HOME-neon.md and DESIGN-FIRST.md section 7, and it holds.
+
+**How Claude checks it:**
+- Claude reviews it against HEARTH-HOME-neon.md; visual work goes on the review page with before/after screenshots.
+
+**Not done (sent back) if:**
+- a point in HEARTH-HOME-neon.md is not met
+- visual work without real screenshots (concept art is not evidence)
+- real personal data
+- delivered anywhere but the place named here

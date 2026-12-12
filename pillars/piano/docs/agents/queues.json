@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "pillar": "piano",
  "agents": [
   {
@@ -668,7 +668,7 @@
      "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-06",
      "id": "PIA-GEM-10",
      "title": "Piano: the 1931 songs' copyright records (are they really public domain on 1 January 2027?)",
@@ -740,7 +740,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "done",
@@ -959,7 +966,7 @@
      "review": "Reviewed by Claude 2026-12-11 (score 10, row 404): 10 rows; quote check: 9 found on the page, 1 pages closed to a reader, 0 not matched. 9 rows shown in the pillar (research-r11.js); 1 wait for a second reader."
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "id": "PIA-GEM-14",
      "title": "Bossa Piano Studio: where to get public-domain sheet music legally (IMSLP, Library of Congress, Mutopia) and each one's licence terms",
@@ -1029,10 +1036,17 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "id": "PIA-GEM-15",
      "title": "Bossa Piano Studio: digital piano care from the makers (Yamaha, Roland, Kawai): cleaning, placement, humidity",
@@ -1102,7 +1116,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "research without a demonstrated purpose (0% under the directive)",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -1541,7 +1562,7 @@
      "review": "Reviewed by Claude 2026-12-12 (score 10, row 598): 12 songbooks: prices are live (6 changed since), every source the publisher's own page; no front pages this time."
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "PIA-GRK-09",
      "title": "Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages) (round 4: 12 to 19 Dec)",
@@ -1609,10 +1630,17 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "news and price watching nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "PIA-GRK-10",
      "title": "Bossa Piano Studio: What changed in 'Connecting a digital piano to an Android phone (USB-OTG and Bluetooth MIDI), from Android's and the makers' docs' against today's pages (a week later: 17 to 19 Dec)",
@@ -1652,7 +1680,14 @@
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
-     "closed": "2026-12-10"
+     "closed": "2026-12-10",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -2008,7 +2043,7 @@
     {
      "id": "PIA-MUS-09",
      "title": "Bossa Piano Studio on a phone: a walk through every section, 8 findings",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "due": "2026-12-19",
      "why": "Muse's 11 Dec phone walk of three workflows found 11 real defects; Bossa Piano Studio's own sections have not been walked on a phone by anyone but Claude's proofs.",
@@ -2042,10 +2077,17 @@
       "taste or wording",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep, not a product decision",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "PIA-MUS-10",
      "title": "Bossa Piano Studio: the 24 tunes' composers and lyricists, read fresh from the publishers' and the Copyright Office's own records (round 2: 12 to 19 Dec)",
@@ -2085,10 +2127,17 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "checking work, not making the experience",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "PIA-MUS-11",
      "title": "Bossa Piano Studio: Audit 'The published key of each bossa tune' against today's pages (round 2: 12 to 19 Dec)",
@@ -2126,7 +2175,14 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -2137,7 +2193,7 @@
     {
      "id": "PIA-GPT-01",
      "title": "Bossa Piano Studio: find real defects in its code, each one proven (6 confirmed)",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
@@ -2226,12 +2282,19 @@
       "a change to any file other than the test files",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep; critical defects still get fixed when found",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "id": "PIA-GPT-02",
      "title": "Bossa Piano Studio: phone walk-through, 10 findings with exact steps",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
@@ -2307,7 +2370,14 @@
       "taste, wording or desktop-only findings",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep, not a product decision",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   }

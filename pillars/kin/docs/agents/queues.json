@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "pillar": "kin",
  "agents": [
   {
@@ -5816,7 +5816,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-06",
      "id": "KIN-GEM-62",
      "title": "Kin: the Matukaitis family in Hartshorne in the 1910 and 1920 censuses",
@@ -5893,7 +5893,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Dependent on Joseph's approval",
+      "why": "new genealogy research: his call whether Kin research continues",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "done",
@@ -6196,7 +6203,7 @@
     {
      "id": "KIN-GEM-67",
      "title": "Kin: the 8 research questions nobody is on, every search logged (Workflow D) (round 2: 12 to 19 Dec)",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "due": "2026-12-19",
      "why": "Joseph, 11 Dec 2026: Gemini 4 Neon has been doing good work; full effort. Kin now keeps every search as a record linked to its question (Workflow D, deck d178), so a search is never repeated.",
@@ -6270,7 +6277,14 @@
       "a conclusion beyond the record",
       "a living person's address or phone number",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Dependent on Joseph's approval",
+      "why": "new genealogy research: his call whether Kin research continues",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -6435,7 +6449,7 @@
      "closed": "2026-12-10"
     },
     {
-     "state": "next",
+     "state": "suspended",
      "added": "2026-12-07",
      "id": "KIN-GRK-04",
      "title": "Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65)",
@@ -6469,7 +6483,14 @@
      "rejected_if": [
       "a verdict without the page it came from",
       "a row Gemini missed that has no URL and quote of its own"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "next",
+      "class": "Dependent on Joseph's approval",
+      "why": "genealogy second read: his call whether Kin research continues",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "done",
@@ -6588,7 +6609,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "KIN-GRK-07",
      "title": "Kin: What changed in 'Family pictures for the Pavia, Sanders and Termenas albums' against today's pages",
@@ -6627,7 +6648,14 @@
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
      "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
-     "closed": "2026-12-10"
+     "closed": "2026-12-10",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -7611,7 +7639,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "KIN-MUS-13",
      "title": "Kin: Audit 'The Sanders candidates (A and B, 1950)' against today's pages",
@@ -7650,10 +7678,17 @@
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
      "review": "Reviewed by Claude 2026-12-12 (score 10, row 526): 6 agree; 9 CEA rows marked gone because the whole CEA site returned 404 that day (it is back); no figure changed. Noted in the panel.",
-     "done": "2026-12-12"
+     "done": "2026-12-12",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "KIN-MUS-14",
      "title": "Kin: Audit 'Charles A. Sanders's brothers and sisters' against today's pages",
@@ -7692,10 +7727,17 @@
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
      "review": "Reviewed by Claude 2026-12-12 (score 10, row 526): 6 agree; 9 CEA rows marked gone because the whole CEA site returned 404 that day (it is back); no figure changed. Noted in the panel.",
-     "done": "2026-12-12"
+     "done": "2026-12-12",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "KIN-MUS-15",
      "title": "Kin: Audit 'Malta: Pavia and Calleja parish records' against today's pages",
@@ -7734,7 +7776,14 @@
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
      "review": "Reviewed by Claude 2026-12-12 (score 10, row 526): 6 agree; 9 CEA rows marked gone because the whole CEA site returned 404 that day (it is back); no figure changed. Noted in the panel.",
-     "done": "2026-12-12"
+     "done": "2026-12-12",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "re-checking research nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -7745,7 +7794,7 @@
     {
      "id": "KIN-GPT-01",
      "title": "Kin: phone walk-through, 10 findings with exact steps",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "The evolution commission: 'My phone is a primary device. A sophisticated desktop experience that is frustrating on mobile is incomplete.' Joseph, 11 Dec 2026: ChatGPT is live, full effort.",
@@ -7822,12 +7871,19 @@
       "real personal data",
       "files saved anywhere but the folder named here"
      ],
-     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; rewritten to PHONE-WALK.md)"
+     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; rewritten to PHONE-WALK.md)",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep, not a product decision",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "id": "KIN-GPT-02",
      "title": "Kin: find real defects in its code, each one proven (6 confirmed)",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "Joseph, 11 Dec 2026: ChatGPT is live and is to be challenged; the evolution commission puts reliability before new surface. Every defect you prove is fixed on main with your test.",
@@ -7917,7 +7973,14 @@
       "a change to any file other than the test files",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "a 29-pillar audit sweep; critical defects still get fixed when found",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   }

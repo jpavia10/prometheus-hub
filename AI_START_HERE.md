@@ -1,6 +1,8 @@
 <!-- doc-status: current; normative: yes -->
 # Prometheus: start here (any AI, every pillar)
 
+> **DESIGN FIRST (Joseph, 12 Dec 2026):** read `docs/strategy/DESIGN-FIRST.md` before any homework. Quality over quantity, depth over breadth, experience over statistics, working implementations over promises. Homework is now a few substantial creative commissions, not a quota: no AI is kept loaded to a number, low-value tasks are suspended (not deleted, and work you already delivered keeps its credit). Visual work counts only with real browser screenshots, before and after, on phone and desktop, and a preview he can open (push to a `lab/`, `astra/`, `carbon/`, `neon/` or `duet/` branch and the screenshots are taken for you; they show on https://jpavia10.github.io/prometheus-hub/review/).
+
 **New AI? Read `CONTRIBUTING.md` first** (one page: what Prometheus is, your homework, how to deliver, the standard, privacy, how you are checked). Your feedback: `collaborators/FEEDBACK_{ai}.md`.
 
 Joseph's projects are **pillars** that open from one desk, Prometheus Hub. Each pillar is its own app with its own GitHub repo and its own Drive folder, and every pillar works the same way, so you always know where to look. **Titan Reliquary is the one exception:** it keeps its own rules (`AI_START_HERE.md` in `jpavia10/titan-reliquary`), its own research loop and its own Drive folder `Titan Reliquary/`.
@@ -25,8 +27,8 @@ give him a summary:
 4. Finish with a summary for Joseph: for each task you worked, its id, done or not, the file or branch you saved and where, and what
    stopped you if it is not done; then how many are left.
 
-The board for every pillar and every AI: `HOMEWORK.md` in this repo. (Since 11 Dec 2026 every AI is active and nothing is parked:
-Joseph, "full effort from everyone, this is peak season".)
+The board for every pillar and every AI: `HOMEWORK.md` in this repo. (Since 12 Dec 2026 the work is design first: `docs/strategy/DESIGN-FIRST.md`. An empty page means there is nothing worth your time
+right now, which is fine. The 11 Dec "full effort, peak season" note is superseded.)
 
 ## 2. Where everything is (the same in every pillar)
 

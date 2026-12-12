@@ -35,6 +35,7 @@ RAW_MIDAS = "https://raw.githubusercontent.com/jpavia10/midas-ledger/main/"
 AIS = ["Gemini", "Grok", "Muse", "ChatGPT", "Carbon", "Astra", "Gemini API", "Argon", "Hydrogen", "Claude"]   # Carbon and Astra: Joseph, 11 Dec 2026
 FLOOR = {"Gemini": 0, "Grok": 0, "Muse": 0, "ChatGPT": 0, "Carbon": 0, "Astra": 0, "Gemini API": 1, "Argon": 0, "Hydrogen": 1}   # since 2026-12-07 the active AIs' floors are pillars.json ais[].min x the pillars that take homework (main() fills them); owner, 2026-11-16; Gemini 50 from 2026-11-21 to 2026-12-07; 2026-11-23 "Rely on gemini mostly ... Muse can do a modest amount ... Im planning to cancel grok in 1 month": Grok 0 (no new work, only the Midas book until it goes), Muse 3, ChatGPT 0 (parked)
 OPEN = {"now"}; LATER = {"next", "later", "always"}; CLOSED = {"done"}; GONE = {"withdrawn", "parked", "dropped", "cancelled"}
+SUSPENDED = {"suspended"}   # owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): set aside, not deleted, never counted as open or late
 KIND = {"cite": "Cite catalogue facts", "catno": "Settle catalogue numbers", "verify": "Verify facts others wrote", "read-mint": "Read mint marks from photos",
         "story-check": "Fact-check stories", "plain-story": "Rewrite stories in plain English", "research": "Research open questions", "value": "Price coins with a dated source",
         "arbitrate": "Third reader on disagreements", "contradiction": "Settle contradictions", "fill": "Fill Phase 2 facts"}
@@ -88,6 +89,7 @@ def ledger_map():
 def status_of(state, key, alias, reopened, led):
     st = str(state or "now").lower()
     if st in GONE: return "withdrawn", None
+    if st in SUSPENDED: return "suspended", None
     if st in CLOSED: return "done", None
     e = led.get(key) or (led.get(alias) if alias else None)
     # 2026-11-20 (Gemini trial 4 #5): a delivery stamped the same day as a date-only reopen used to keep the task "delivered";
@@ -401,7 +403,7 @@ def main(argv):
     today_d = today
     mins = {ai_name(a["id"]): a.get("min", 0) for a in reg.get("ais", []) if a.get("status") == "active" and a.get("min") and (not a.get("until") or today_d < a["until"])}
     hw = [(p.get("name") or p["id"]).split(" · ")[0] for p in lst if (p.get("id") == "hub" or (p.get("home") and p.get("state") != "paused")) and p.get("homework", True)]
-    for a, m in mins.items(): FLOOR[a] = m * len(hw)    # Joseph, 7 Dec 2026: "a lot of homework for all agents for all pillars"
+    for a, m in mins.items(): FLOOR[a] = m * len(hw)    # Joseph, 7 Dec 2026 (floors). REVOKED 12 Dec 2026: every ais[].min is 0, so no AI has a floor; this line stays so a future floor must be set on purpose
     per = {}
     for a in AIS:
         mine = [t for t in tasks if t["ai"] == a]
@@ -410,7 +412,7 @@ def main(argv):
         last10 = sc[-10:]
         per[a] = {"todo": len(todo), "late": sum(t["late"] for t in todo), "due7": sum(1 for t in todo if t["due"] and today <= t["due"] <= week),
                   "delivered": sum(t["status"] == "delivered" for t in mine), "queued": sum(t["status"] == "queued" for t in mine),
-                  "done7": sum(1 for t in mine if t["status"] == "done" and t.get("closed", "") >= ago7), "withdrawn": sum(t["status"] == "withdrawn" for t in mine),
+                  "done7": sum(1 for t in mine if t["status"] == "done" and t.get("closed", "") >= ago7), "withdrawn": sum(t["status"] == "withdrawn" for t in mine), "suspended": sum(t["status"] == "suspended" for t in mine),
                   "items": sum(t["items"] for t in todo), "floor": FLOOR.get(a, 0), "by": {s: sum(1 for t in todo if t["src"] == s) for s in ("hub", "titan", "tproj", "board")},
                   "probation": prob.get(a, False),
                   "scores": {"n": len(sc), "avg": round(sum(s["score"] for s in sc) / len(sc), 2) if sc else None, "last10": round(sum(s["score"] for s in last10) / len(last10), 2) if last10 else None,
@@ -426,7 +428,7 @@ def main(argv):
             "sources": {"queues": {"read": q_ok, "of": q_all}, "titan_loop": {"read": tl_ok, "of": 5}, "titan_projects": tp_ok, "workboard": wb_ok,
                         "ledger": {"entries": len(led), "synced": synced}, "titan_scores": len(ts), "hub_scores": len(hs), "pending_scores": len(pending)},
             "totals": {"todo": sum(t["status"] == "todo" for t in tasks), "late": sum(t["late"] for t in tasks), "due7": sum(p["due7"] for p in per.values()),
-                       "delivered": sum(t["status"] == "delivered" for t in tasks), "queued": sum(t["status"] == "queued" for t in tasks), "withdrawn": sum(t["status"] == "withdrawn" for t in tasks)},
+                       "delivered": sum(t["status"] == "delivered" for t in tasks), "queued": sum(t["status"] == "queued" for t in tasks), "withdrawn": sum(t["status"] == "withdrawn" for t in tasks), "suspended": sum(t["status"] == "suspended" for t in tasks)},
             "per": per, "places": places, "minimum": mins, "homework_places": hw, "tasks": tasks, "scores": ts, "hub_scores": hs, "pending_scores": pending,
             "quality": qual, "warnings": sorted(set(WARN))}
     old = None
@@ -439,7 +441,7 @@ def main(argv):
         doc = {"built": now if changed else old.get("built", now), "checked": now, **body}
         with open(out_path, "w", encoding="utf-8") as f: json.dump(doc, f, ensure_ascii=False, indent=1); f.write("\n")
     t = body["totals"]
-    print(f"forge: {t['todo']} to do ({t['late']} late), {t['delivered']} delivered awaiting a check, {t['queued']} queued, {t['withdrawn']} withdrawn; "
+    print(f"forge: {t['todo']} to do ({t['late']} late), {t['delivered']} delivered awaiting a check, {t['queued']} queued, {t['withdrawn']} withdrawn, {t['suspended']} suspended; "
           f"queues {q_ok}/{q_all}, Titan loop {tl_ok}/5, {len(ts)} Titan scores, {len(hs)} hub scores, {len(WARN)} warnings")
     # 12 Dec 2026: 36 of Muse's 7 Dec files sat "delivered" for five days because each intake searched Drive by time window. A delivery
     # the ledger knows about but nobody has checked for over a day is named here, so the next intake starts from it.

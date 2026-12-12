@@ -3,7 +3,8 @@
 
 Every pillar keeps its homework in docs/agents/queues.json (in its own repo, or under pillars/{id}/ here until it has one). This script:
   1. writes each pillar's docs/agents/QUEUE_{ai}.md for every active AI (pillars.json ais[].status; an inactive AI's empty page is removed),
-     and fails --check when an active AI has fewer open tasks in a pillar than its minimum (ais[].min; Joseph, 7 Dec 2026),
+     and fails --check when an active AI has fewer open tasks in a pillar than its minimum (ais[].min; Joseph, 7 Dec 2026; every min is 0 since
+     the design-first directive of 12 Dec 2026, docs/strategy/DESIGN-FIRST.md: there are no floors, so --check only catches a min someone set back),
   2. writes HOMEWORK.md here (the board: every pillar x every AI) and data/board.json (the desk reads it),
   3. writes docs/agents/drive/HOMEWORK_{ai}.txt (the text of each AI's Drive doc 'HOMEWORK — {Name} (every pillar)') and
      docs/agents/drive/{pillar}/README.txt (the text of 'Prometheus Hub/Pillars/{Pillar}/README — {Pillar}': what it is + each AI's list).
@@ -117,17 +118,15 @@ def task_md(i, t, p, folder, common=False):
 
 # Owner, 2026-11-18: finished work shows on the Forge by itself, from one Drive file every AI edits in place (docs/agents/COMPLETIONS.md).
 PROBATION_ONE = set()   # was {"grok"} (owner 2026-11-19: one task per session); Joseph, 11 Dec 2026: "nothing parked on any AI. Full effort from everyone"
-NOTE = {"gemini": "LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, "
-                  "and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.",
-        "muse": "Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows "
-                "(open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).",
-        "grok": "UNTIL 21 DEC 2026 (Joseph, 11 Dec 2026: 'Grok is active til 21st'): at least 2 open tasks in every pillar, every one due by 20 Dec. Full effort: do every task you can each time he asks. "
-                "Your strength here is what is true today: live pages, recalls, news and posts from official accounts.",
-        "chatgpt": "LIVE (Joseph, 11 Dec 2026: 'ChatGPT is live now ... It can do a lot more than we are utilizing'): at least 2 open tasks in every pillar, and the hardest engineering in the hub: "
-                   "proven defect hunts, phone walk-throughs, and packages with interfaces and acceptance tests (docs/architecture/assignments/). Each brief names its baseline; meet every acceptance point.",
-        "carbon": "BUILDER (Joseph, 11 Dec 2026: he runs you, Gemini 4 Carbon, in Antigravity): big builds, each on a branch carbon/<task id> in jpavia10/prometheus-hub, never main. "
-                  "Claude reviews and merges. Read AGENTS.md and the task's brief in docs/architecture/assignments/ first.",
-        "astra": "CREATIVE BUILDER (Joseph, 11 Dec 2026: he runs you at work): Athenaeum's creative experience on its knowledge API. Read docs/architecture/assignments/ATH-ASTRA-1.md first."}   # shown at the top of the AI's pages
+NOTE = {"gemini": "DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. You are Gemini 4 Neon: visual experiences, atmosphere, assets and architectural visualization, Hearth's digital home first "
+                  "(docs/architecture/assignments/HEARTH-HOME-neon.md). Each round must look visibly better than the last, shown in real screenshots.",
+        "muse": "DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. Integration, refinement, interaction quality and independent evaluation (docs/architecture/assignments/FIRST-TEN-SECONDS-muse.md).",
+        "grok": "DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. No standing work: your watches are suspended. Joseph or Claude will call on you when a commission needs what is true today.",
+        "chatgpt": "DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. Architecture, critical review, usability evaluation and challenging design decisions (docs/architecture/assignments/DESIGN-CRITIC-chatgpt.md); "
+                   "less repeated fact-checking.",
+        "carbon": "DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. BUILDER (Gemini 4 Carbon in Antigravity): substantial implementation, the shared atmosphere and design system, graphics performance, each on a branch "
+                  "carbon/<task id> in jpavia10/prometheus-hub, never main. Claude reviews and merges. Read AGENTS.md and the task's brief in docs/architecture/assignments/ first.",
+        "astra": "DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. CREATIVE BUILDER: you are on Joseph's own commission, the redesigned flagship Prometheus experience. Nothing here competes with it."}   # shown at the top of the AI's pages
 LEDGER_RULE = ("WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json "
                "(Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "
                "\"done\" list, {\"key\": \"<task id>\", \"by\": \"<your name>\", \"what\": \"<file name> in <folder>\", \"ts\": \"<now, UTC, ISO 8601>\"}, set \"updated\", save. "

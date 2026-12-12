@@ -2,64 +2,13 @@
 
 # Privacy · CA DROP · homework for Gemini
 
-**LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
+**DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. You are Gemini 4 Neon: visual experiences, atmosphere, assets and architectural visualization, Hearth's digital home first (docs/architecture/assignments/HEARTH-HOME-neon.md). Each round must look visibly better than the last, shown in real screenshots.**
 
-Updated 2026-12-12 13:01 UTC · 4 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-12 15:45 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24
-
-**Due:** 2026-12-13 · **State:** now
-
-**Why:** Privacy's S24 list was written for One UI 6. One UI 7 added settings (Knox Matrix, privacy dashboard changes, theft protection).
-
-**What it unlocks:** The S24 checklist is current.
-
-**Read first:**
-- https://www.samsung.com/us/support/
-
-**Do this:**
-1. Each privacy or security setting new or changed in One UI 7 on the S24: where it is, what it does, its default, and the safest choice, from Samsung's own pages.
-
-**Make:** `privacy_gemini_oneui7_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `setting` (text): its name
-- `where` (text): Settings path
-- `does` (text): as Samsung says
-- `default` (text): on or off
-- `safest` (text): on or off
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows from Samsung.
-
-**How Claude checks it:**
-- Claude checks three rows against their pages.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler)
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 2. PRI-GEM-23 · Privacy: two rows re-cited on pages that carry them (ChexSystems' freeze phone number; Meta's 'Activity from other businesses' settings path)
+## 1. PRI-GEM-23 · Privacy: two rows re-cited on pages that carry them (ChexSystems' freeze phone number; Meta's 'Activity from other businesses' settings path)
 
 **Due:** 2026-12-17 · **State:** now
 
@@ -97,106 +46,6 @@ Updated 2026-12-12 13:01 UTC · 4 open · Rules for every pillar: https://github
 **How many:** 2
 
 **Done when:** 2 rows, each from the page that publishes it (fewer true rows beat filler).
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 3. PRI-GEM-21 · Privacy: a Google account, setting by setting (Web & App Activity, Timeline, ad personalization, auto-delete)
-
-**Due:** 2026-12-18 · **State:** now
-
-**Why:** Privacy covers Meta and Microsoft; Google is missing.
-
-**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
-
-**Read first:**
-- https://myaccount.google.com/
-- https://support.google.com/accounts/
-
-**Do this:**
-1. Each setting: what it does, the default, where to change it, from Google's help pages.
-
-**Make:** `privacy_gemini_google_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 20
-
-**Done when:** 20 rows, each from the page that publishes it (fewer true rows beat filler).
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 4. PRI-GEM-22 · Privacy: California's DROP (the Delete Act's one-stop deletion): how to use it and the broker deadlines
-
-**Due:** 2026-12-18 · **State:** now
-
-**Why:** The pillar is named for it.
-
-**What it unlocks:** Shown in the pillar as a sourced panel once Claude's quote check and a second reader have checked it.
-
-**Read first:**
-- https://cppa.ca.gov/
-- https://privacy.ca.gov/
-
-**Do this:**
-1. From CPPA pages: launch, how to file, when brokers must start processing, and the fees for brokers.
-
-**Make:** `privacy_gemini_drop_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 12
-
-**Done when:** 12 rows, each from the page that publishes it (fewer true rows beat filler).
 
 **How Claude checks it:**
 - Claude opens three rows' pages and finds each quote.

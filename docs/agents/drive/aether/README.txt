@@ -8,58 +8,42 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 13:01 UTC · 2 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- AET-GRK-10 · Aether: What changed in 'Grapevine closures on the record' against today's pages · due 2026-12-19
-    make: aether_grok_r7-grapevine-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- AET-GRK-11 · Aether: What changed in 'Power shutoffs this fall, circuit by circuit' against today's pages · due 2026-12-19
-    make: aether_grok_r5-psps-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+No homework for Grok in Aether · Atmospheric & Field Lab right now.
 
 ## Gemini
 
-Updated 2026-12-12 13:01 UTC · 3 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- AET-GEM-22 · Aether: snow at Frazier Park by month (NOAA normals and records) · due 2026-12-13
-    make: aether_gemini_snow-normals_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 months from one named station.
-- AET-GEM-26 · Aether: NOAA climate normals (1991-2020) for the station nearest Frazier Park: temperature, snow, freeze dates · due 2026-12-18
-    make: aether_gemini_normals_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
-- AET-GEM-27 · Aether: lightning and summer thunderstorms in the Kern mountains: NWS safety guidance and the monsoon season · due 2026-12-18
-    make: aether_gemini_lightning_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it (fewer true rows beat filler).
+No homework for Gemini in Aether · Atmospheric & Field Lab right now.
 
 ## Muse
 
-Updated 2026-12-12 13:01 UTC · 3 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- AET-MUS-11 · Aether: Audit 'What a 400 W solar array makes here, month by month' against today's pages · due 2026-12-19
-    make: aether_muse_r6-pvwatts-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- AET-MUS-12 · Aether: Audit 'Every Grapevine closure, winters 2020-21 to 2025-26' against today's pages · due 2026-12-19
-    make: aether_muse_r6-grapevine-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- AET-MUS-13 · Aether: Audit 'The RIDGE and TEJON circuits' shut-offs, 2021 to 2026' against today's pages · due 2026-12-19
-    make: aether_muse_r6-psps-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+No homework for Muse in Aether · Atmospheric & Field Lab right now.
 
 ## ChatGPT
 
-Updated 2026-12-12 13:01 UTC · 2 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- AET-GPT-01 · Aether · Atmospheric & Field Lab: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-    make: aether_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ aether_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
-- AET-GPT-02 · Aether · Atmospheric & Field Lab: phone walk-through, 10 findings with exact steps · due 2026-12-18
-    make: aether_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 findings, 6 of them reproduced by Claude at 390 px.
+No homework for ChatGPT in Aether · Atmospheric & Field Lab right now.
 
 ## Carbon
 
-Updated 2026-12-12 13:01 UTC · 0 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Aether · Atmospheric & Field Lab right now.
 
 ## Astra
 
-Updated 2026-12-12 13:01 UTC · 0 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Aether · Atmospheric & Field Lab right now.

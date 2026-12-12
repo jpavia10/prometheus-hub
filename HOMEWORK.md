@@ -2,41 +2,41 @@
 
 # Homework board: every pillar, every AI
 
-Updated 2026-12-12 13:01 UTC. Open tasks (now + next). Titan counts its homework sheets + projects.
+Updated 2026-12-12 15:45 UTC. Open tasks (now + next). Titan counts its homework sheets + projects.
 
 | Pillar | State | Grok | Gemini | Muse | ChatGPT | Carbon | Astra | Claude |
 |---|---|---|---|---|---|---|---|---|
-| Prometheus Hub | live | 2 | 5 | 3 | 4 | 1 | 1 | — |
-| Kairos Meridian | live | 2 | 4 | 3 | 2 | — | — | — |
-| Midas Ledger | live | 2 | 4 | 3 | 2 | — | — | — |
-| Titan Reliquary | live | 2 | 15 | 3 | 4 | — | — | — |
-| Hephaestus Hearth | live | 2 | 5 | 3 | 2 | — | — | — |
-| Garage | live | 2 | 4 | 3 | 2 | 1 | — | — |
-| Apollo Temple | live | 2 | 3 | 3 | 2 | — | — | — |
+| Prometheus Hub | live | — | 2 | 2 | 2 | 1 | — | — |
+| Kairos Meridian | live | — | 1 | — | — | — | — | — |
+| Midas Ledger | live | 2 | — | 3 | 1 | — | — | — |
+| Titan Reliquary | live | 2 | 15 | 4 | 4 | — | — | — |
+| Hephaestus Hearth | live | — | 3 | — | — | — | — | — |
+| Garage | live | — | 1 | — | — | — | — | — |
+| Apollo Temple | live | — | — | — | — | — | — | — |
 | Money · payoff simulator | paused | — | — | — | — | — | — | — |
-| Agora | live | 2 | 4 | 3 | 2 | — | — | — |
-| Records · Paper Killer | live | 2 | 3 | 3 | 2 | — | — | — |
-| Icarus Stake | live | 2 | 3 | 3 | 2 | — | — | — |
-| Hermes Post | live | 2 | 3 | 3 | 2 | — | — | — |
-| Bossa Piano Studio | live | 2 | 3 | 3 | 2 | — | — | — |
-| Bastion · Mountain Prep | live | 2 | 4 | 3 | 2 | — | — | — |
-| Athenaeum · Idea Vault | live | 2 | 4 | 3 | 3 | — | — | — |
-| Odyssey · Trips & Away Mode | live | 2 | 3 | 3 | 2 | — | — | — |
-| Privacy · CA DROP | live | 2 | 4 | 3 | 2 | — | — | — |
-| Argus Album | live | 2 | 3 | 3 | 2 | — | — | — |
-| Ludus Arcade | live | 2 | 3 | 3 | 2 | — | — | — |
-| Forge | live | 2 | 3 | 3 | 2 | — | — | — |
-| Foundry | live | 2 | 3 | 3 | 2 | 1 | — | — |
-| Observatory | live | 2 | 3 | 3 | 2 | — | — | — |
-| Kin | live | 2 | 3 | 3 | 2 | — | — | — |
+| Agora | live | — | — | — | — | — | — | — |
+| Records · Paper Killer | live | — | — | — | — | — | — | — |
+| Icarus Stake | live | — | — | — | — | — | — | — |
+| Hermes Post | live | — | — | — | — | — | — | — |
+| Bossa Piano Studio | live | — | — | — | — | — | — | — |
+| Bastion · Mountain Prep | live | — | 1 | — | — | — | — | — |
+| Athenaeum · Idea Vault | live | — | 1 | — | 1 | — | — | — |
+| Odyssey · Trips & Away Mode | live | — | — | — | — | — | — | — |
+| Privacy · CA DROP | live | — | 1 | — | — | — | — | — |
+| Argus Album | live | — | — | — | — | — | — | — |
+| Ludus Arcade | live | — | — | — | — | — | — | — |
+| Forge | live | — | — | 1 | — | — | — | — |
+| Foundry | live | — | — | — | — | 1 | — | — |
+| Observatory | live | — | — | — | — | — | — | — |
+| Kin | live | — | 1 | — | — | — | — | — |
 | Sylade · Presence | live | — | — | — | — | — | — | — |
-| Aether · Atmospheric & Field Lab | live | 2 | 3 | 3 | 2 | — | — | — |
-| Polis · Civic & Legal Watch | live | 2 | 4 | 3 | 2 | — | — | — |
-| Mythos · Creative & Lore Studio | live | 2 | 3 | 3 | 2 | — | — | — |
-| Continuity · Sovereign Vault | live | 2 | 3 | 3 | 2 | — | — | — |
-| Atlas · Work & Pay | live | 2 | 3 | 3 | 2 | — | — | — |
-| Aegis · Insurance & Cover | live | 2 | 3 | 3 | 2 | — | — | — |
-| Quartermaster · Supply & Valley Runs | live | 2 | 3 | 3 | 2 | — | — | — |
+| Aether · Atmospheric & Field Lab | live | — | — | — | — | — | — | — |
+| Polis · Civic & Legal Watch | live | — | — | — | — | — | — | — |
+| Mythos · Creative & Lore Studio | live | — | — | — | — | — | — | — |
+| Continuity · Sovereign Vault | live | — | — | — | — | — | — | — |
+| Atlas · Work & Pay | live | — | — | — | — | — | — | — |
+| Aegis · Insurance & Cover | live | — | — | — | — | — | — | — |
+| Quartermaster · Supply & Valley Runs | live | — | — | — | — | — | — | — |
 | Fleet Command | paused | — | — | — | — | — | — | — |
 
 Each AI's full list, every pillar on one page: Drive 'Prometheus Hub/{AI folder}/HOMEWORK — {Name} (every pillar)' (text in docs/agents/drive/HOMEWORK_{ai}.txt).

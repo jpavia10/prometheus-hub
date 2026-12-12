@@ -15,7 +15,7 @@
   const ROLE_TAG = { Carbon: "Gemini 4 Carbon in Antigravity · builds on branches", Astra: "Athenaeum's creative builder", Argon: "Gemini agent · orchestrator", Hydrogen: "Gemini agent · executor", "Gemini API": "the API, one sub-source per model" };
   const SRC = { hub: "Prometheus pillars", titan: "Titan · research loop", tproj: "Titan · projects", board: "Gemini agents' workboard", mine: "Your hand-outs" };
   const SRC_SHORT = { hub: "Pillars", titan: "Titan loop", tproj: "Titan projects", board: "Workboard", mine: "Yours" };
-  const STATES = { todo: "To do", late: "Late", week: "Due this week", queued: "Later", delivered: "Delivered, not checked", done: "Done", withdrawn: "Withdrawn" };
+  const STATES = { todo: "To do", late: "Late", week: "Due this week", queued: "Later", delivered: "Delivered, not checked", done: "Done", withdrawn: "Withdrawn", suspended: "Suspended" };
   const SNAP = Q.get("forge") || "../../docs/agents/forge.json";
   const today = day();
   const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
@@ -179,14 +179,14 @@
   }
   const inState = (t, s) => s === "todo" ? isTodo(t) : s === "late" ? isTodo(t) && t.late : s === "week" ? isTodo(t) && t.due && t.due >= today && days(today, t.due) <= 7 : t.status === s;
   function paintFilters() {
-    const ais = ["all", ...AIS.filter((a) => allTasks().some((t) => t.ai === a && t.status !== "withdrawn"))];
+    const ais = ["all", ...AIS.filter((a) => allTasks().some((t) => t.ai === a && t.status !== "withdrawn" && t.status !== "suspended"))];
     const wh = ["all", ...new Set([...Object.keys((snap && snap.places) || {}), ...allTasks().map((t) => t.where), ...(F.where !== "all" ? [F.where] : [])])].sort((a, b) => (a === "all" ? -1 : b === "all" ? 1 : a.localeCompare(b)));   // trial 4 #12
     const sel = h("select.fsel", { "aria-label": "Place", onchange: (e) => { F.where = e.target.value; paintTasks(); } }, ...wh.map((w) => h("option", { value: w, selected: w === F.where }, w === "all" ? "Every place" : w)));
     const q = h("input.fq", { type: "search", placeholder: "Search tasks", "aria-label": "Search tasks", value: F.q, oninput: (e) => { F.q = e.target.value; paintTasks(); } });
     $("#f-filters").replaceChildren(
       seg("AI", ais.map((a) => [a, a === "all" ? "All" : a]), F.ai, (v) => (F.ai = v)),
       seg("Source", [["all", "All"], ...Object.keys(SRC).map((k) => [k, SRC_SHORT[k]])], F.src, (v) => (F.src = v)),
-      seg("State", [["todo", "To do"], ["late", "Late"], ["week", "This week"], ["delivered", "Delivered"], ["queued", "Later"], ["done", "Done"], ["withdrawn", "Withdrawn"]], F.state, (v) => (F.state = v)),
+      seg("State", [["todo", "To do"], ["late", "Late"], ["week", "This week"], ["delivered", "Delivered"], ["queued", "Later"], ["done", "Done"], ["withdrawn", "Withdrawn"], ["suspended", "Suspended"]], F.state, (v) => (F.state = v)),
       h("div.frow2", null, sel, q));
   }
   function paintTasks() {

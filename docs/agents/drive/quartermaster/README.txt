@@ -8,58 +8,42 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 13:01 UTC · 2 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- QMR-GRK-03 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums (round 2: 8 to 18 Dec) · due 2026-12-18
-    make: quartermaster_grok_delivery-93225_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- QMR-GRK-06 · Quartermaster: What changed in 'The cost of a valley run' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
-    make: quartermaster_grok_r11-run-cost-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+No homework for Grok in Quartermaster · Supply & Valley Runs right now.
 
 ## Gemini
 
-Updated 2026-12-12 13:01 UTC · 3 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- QMR-GEM-04 · Quartermaster: valley-run store hours and 2027 holiday closures (Costco, Walmart, Home Depot, Lowe's in Bakersfield and Santa Clarita) · due 2026-12-18
-    make: quartermaster_gemini_store-hours_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
-- QMR-GEM-05 · Quartermaster: rotating a long-term food supply: USDA and FEMA guidance on first-in-first-out, containers and storage temperature · due 2026-12-18
-    make: quartermaster_gemini_rotation_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
-- QMR-GEM-06 · Quartermaster: Costco and Sam's Club membership tiers and fees (2026-2027) · due 2026-12-18
-    make: quartermaster_gemini_membership_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from the page that publishes it (fewer true rows beat filler).
+No homework for Gemini in Quartermaster · Supply & Valley Runs right now.
 
 ## Muse
 
-Updated 2026-12-12 13:01 UTC · 3 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- QMR-MUS-07 · Quartermaster on a phone: a walk through every section, 8 findings · due 2026-12-19
-    make: quartermaster_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
-- QMR-MUS-08 · Quartermaster: Audit 'How long 30 pantry staples keep, and FEMA's and USDA's household storage guidance' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
-    make: quartermaster_muse_r11-staples-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- QMR-MUS-09 · Quartermaster: Audit 'Free USPS shipping supplies and the Priority Mail box sizes and weights' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
-    make: quartermaster_muse_r11-ship-supplies-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+No homework for Muse in Quartermaster · Supply & Valley Runs right now.
 
 ## ChatGPT
 
-Updated 2026-12-12 13:01 UTC · 2 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
-- QMR-GPT-01 · Quartermaster · Supply & Valley Runs: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-    make: quartermaster_chatgpt_defects_{YYYYMMDD-HHMM}.json (+ quartermaster_chatgpt_defects-tests_{YYYYMMDD-HHMM}.zip when you wrote tests) · how many: 6 · done when: 6 findings that Claude reproduces on the baseline you name.
-- QMR-GPT-02 · Quartermaster · Supply & Valley Runs: phone walk-through, 10 findings with exact steps · due 2026-12-18
-    make: quartermaster_chatgpt_phone-walk_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 findings, 6 of them reproduced by Claude at 390 px.
+No homework for ChatGPT in Quartermaster · Supply & Valley Runs right now.
 
 ## Carbon
 
-Updated 2026-12-12 13:01 UTC · 0 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Quartermaster · Supply & Valley Runs right now.
 
 ## Astra
 
-Updated 2026-12-12 13:01 UTC · 0 open in this pillar.
+Updated 2026-12-12 15:45 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Quartermaster · Supply & Valley Runs right now.

@@ -2,13 +2,53 @@
 
 # Prometheus Hub · homework for Muse
 
-**Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
+**DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. Integration, refinement, interaction quality and independent evaluation (docs/architecture/assignments/FIRST-TEN-SECONDS-muse.md).**
 
-Updated 2026-12-12 13:01 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 15:45 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HUB-MUS-14 · Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park (round 2: 12 to 19 Dec)
+## 1. HUB-MUS-16 · The hub's first ten seconds: walk it, the three frictions, the exact refinements, your verdict
+
+**Due:** 2026-12-17 · **State:** now
+
+**Why:** Joseph, 12 Dec 2026 (design-first): Muse on integration, refinement, interaction quality and independent evaluation.
+
+**What it unlocks:** An opening that feels like arriving somewhere and still lets him do what he came for in seconds.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/FIRST-TEN-SECONDS-muse.md (the whole commission)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 5 to 7)
+
+**Do this:**
+1. Read FIRST-TEN-SECONDS-muse.md and DESIGN-FIRST.md whole before starting.
+2. Meet every point of the brief and say in a short note how you checked each.
+
+**Make:** `hub_muse_first-ten-seconds_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `as FIRST-TEN-SECONDS-muse.md says`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every point in FIRST-TEN-SECONDS-muse.md is met.
+- [ ] No real personal data.
+- [ ] Nothing outside what the brief allows is changed.
+
+**How many:** 1
+
+**Done when:** Claude checks it against FIRST-TEN-SECONDS-muse.md and DESIGN-FIRST.md section 7, and it holds.
+
+**How Claude checks it:**
+- Claude reviews it against FIRST-TEN-SECONDS-muse.md; visual work goes on the review page with before/after screenshots.
+
+**Not done (sent back) if:**
+- a point in FIRST-TEN-SECONDS-muse.md is not met
+- visual work without real screenshots (concept art is not evidence)
+- real personal data
+- delivered anywhere but the place named here
+
+## 2. HUB-MUS-14 · Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park (round 2: 12 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -50,80 +90,3 @@ Updated 2026-12-12 13:01 UTC · 3 open · Rules for every pillar: https://github
 - a cause with no code line or no source data behind it
 - taste or wording
 - files saved anywhere but the folder named here
-
-## 2. HUB-MUS-15 · Workflows B, C and D on a phone: walk each end to end, 12 findings (round 3: 12 to 19 Dec)
-
-**Due:** 2026-12-19 · **State:** now
-
-**Why:** Joseph, 11 Dec 2026: Muse full effort. Three cross-pillar workflows shipped this week (d175-d178); none has been used by anyone but Claude's proofs.
-
-**What it unlocks:** Fixes for every finding, before the next workflows are built on the same hand-offs.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md (section 6: each workflow step by step)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md
-- https://jpavia10.github.io/prometheus-hub/
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. At 390 px, do each workflow exactly as RECORDS.md section 6 describes it, with made-up data: B (a renovation from materials to a documented, covered asset), C (a vehicle service from due date to filed receipt), D (a relative's answer and a logged search in Kin).
-2. At every hand-off between pillars, check you land on the right record, the way back works, and nothing you typed is lost.
-3. Report as PHONE-WALK.md says, adding the workflow letter to 'where'.
-4. Round 3: only what is new or changed since your HUB-MUS-12 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
-
-**Make:** `hub_muse_workflows-phone_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array as in PHONE-WALK.md, 'where' starting with B, C or D`
-
-**Before you save, check every one of these yourself:**
-- [ ] Each finding seen twice.
-- [ ] Made-up data only.
-
-**How many:** 12
-
-**Done when:** 12 findings, 6 of them reproduced by Claude.
-
-**How Claude checks it:**
-- Claude repeats 6 at random at 390 px.
-
-**Not done (sent back) if:**
-- fewer than 4 of the 6 reproduce
-- taste or wording
-- real personal data
-- files saved anywhere but the folder named here
-
-## 3. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)
-
-**Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
-
-**Why:** Nothing Gemini delivers is built on until a second reader has checked it.
-
-**What it unlocks:** Claude builds the panel from the file only after this check.
-
-**Read first:**
-- Gemini's file hub_gemini_forge-phone-audit_*.json in the folder below (HUB-GEM-29), once it is there
-
-**Do this:**
-1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
-
-**Make:** `hub_muse_forge-phone-audit-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
-
-**Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
-
-**Done when:** 10 rows read against their pages.
-
-**How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
-
-**Not done (sent back) if:**
-- a verdict without the page it came from
-- a row Gemini missed that has no URL and quote of its own

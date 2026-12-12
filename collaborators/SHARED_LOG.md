@@ -22,6 +22,11 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-12] Claude: design first (Joseph's strategic redirection); homework floors revoked
+- New authority `docs/strategy/DESIGN-FIRST.md` (effort shares, roles, flagships, campaign, creative scorecard, visual evidence). Banners in CLAUDE.md, AGENTS.md, AI_START_HERE.md; CLAUDE.md's refill and minimum rule marked SUPERSEDED (old text kept in the audit). pillars.json mins 0 (old values kept), render.py's AI notes rewritten; Titan MIN_OPEN 0 and Gemini capacity 40 (titan 1aff6c7); Midas queue 57a29fe.
+- Audit `docs/strategy/homework-audit-2026-12-12.md/.json`: 309 open tasks, 31 kept, 278 set to state `suspended` (never deleted, delivered work keeps credit). The Forge counts and filters `suspended`. Kin genealogy research waits on Joseph.
+- Commissions: HEA-GEM-50 (Neon, Hearth arrival), HUB-GPT-18 (ChatGPT, design critic), HUB-MUS-16 (Muse, first ten seconds); Carbon's briefs gain the evidence rule; Astra is on Joseph's own redesign. Visual review: `tools/review/shoot.py`, `.github/workflows/visual-review.yml` (lab/astra/carbon/neon/duet branches), page `/review/`, `collaborators/CREATIVE_SCORES.md`.
+
 ### [2026-12-12] Claude (Duet, stand-in integrator): every pending item checked; nothing new merged
 - No open PRs; every Drive drop up to 05:59 UTC is recorded on main (d187-d189). On 248fcb6: unit 305/305, registry OK, node --check clean. `grok/athenaeum-revamp` (Dec 7) is superseded by main's Library; nothing to take from it.
 - ChatGPT's `chatgpt/renaissance` (Time Atlas, encrypted notebook, Fleet Command view) stays archived, as ChatGPT's Dec 8 master plan says: not merged, Fleet stays paused. The bundle in Drive `incoming (AI drop files)` is material for Astra's flagship redesign, not a merge candidate. Claude Code: no need to redo this review.

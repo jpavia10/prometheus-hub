@@ -1,6 +1,6 @@
 {
  "about": "Homework for this pillar, one list per AI (Claude writes it; tools/kit/render.py in jpavia10/prometheus-hub turns it into docs/agents/QUEUE_{ai}.md and the Drive docs). Every task says exactly what to read, what to make, how many, where to save it, how Claude checks it and what makes it not done. A task is done only when the file passes the checks, never because it was sent.",
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "pillar": "hub",
  "agents": [
   {
@@ -422,7 +422,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "HUB-GRK-08",
      "title": "Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (a week later: 17 to 19 Dec)",
@@ -493,7 +493,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "news and price watching nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "done",
@@ -570,7 +577,7 @@
      "review": "Reviewed by Claude 2026-12-12 (score 10, row 585): 14 doors re-read: Midas's console 404 is gone, Argus still logged one 404 (the missing C263 cutout; Argus now reads Titan's cutout list and asks for the plain photo, no failed request)."
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "id": "HUB-GRK-10",
      "title": "Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 4: 12 to 19 Dec)",
@@ -639,7 +646,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "news and price watching nobody acts on",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -2419,7 +2433,7 @@
      "closed": "2026-12-06"
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-06",
      "id": "HUB-GEM-28",
      "title": "Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time)",
@@ -2502,10 +2516,17 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler)",
       "a value for a period not published yet presented as if it were (write \"not published as of {date}\")"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Premature",
+      "why": "measure after the flagship redesign, not before",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-07",
      "id": "HUB-GEM-29",
      "title": "Prometheus Hub: the Forge on a phone after the minimum matrix (build d160): 15 findings",
@@ -2574,7 +2595,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Premature",
+      "why": "measure after the flagship redesign, not before",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "now",
@@ -2644,7 +2672,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-07",
      "id": "HUB-GEM-31",
      "title": "Prometheus Hub: five key pages measured with PageSpeed Insights (mobile) on today's build",
@@ -2728,7 +2756,14 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Premature",
+      "why": "measure after the flagship redesign, not before",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "done",
@@ -2902,6 +2937,45 @@
    "id": "muse",
    "name": "Muse",
    "tasks": [
+    {
+     "id": "HUB-MUS-16",
+     "title": "The hub's first ten seconds: walk it, the three frictions, the exact refinements, your verdict",
+     "state": "now",
+     "added": "2026-12-12",
+     "due": "2026-12-17",
+     "class": "X",
+     "why": "Joseph, 12 Dec 2026 (design-first): Muse on integration, refinement, interaction quality and independent evaluation.",
+     "unlocks": "An opening that feels like arriving somewhere and still lets him do what he came for in seconds.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/FIRST-TEN-SECONDS-muse.md (the whole commission)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 5 to 7)"
+     ],
+     "steps": [
+      "Read FIRST-TEN-SECONDS-muse.md and DESIGN-FIRST.md whole before starting.",
+      "Meet every point of the brief and say in a short note how you checked each."
+     ],
+     "deliver": {
+      "file": "hub_muse_first-ten-seconds_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "as FIRST-TEN-SECONDS-muse.md says"
+     },
+     "count": 1,
+     "self_check": [
+      "Every point in FIRST-TEN-SECONDS-muse.md is met.",
+      "No real personal data.",
+      "Nothing outside what the brief allows is changed."
+     ],
+     "done_when": "Claude checks it against FIRST-TEN-SECONDS-muse.md and DESIGN-FIRST.md section 7, and it holds.",
+     "checks": [
+      "Claude reviews it against FIRST-TEN-SECONDS-muse.md; visual work goes on the review page with before/after screenshots."
+     ],
+     "rejected_if": [
+      "a point in FIRST-TEN-SECONDS-muse.md is not met",
+      "visual work without real screenshots (concept art is not evidence)",
+      "real personal data",
+      "delivered anywhere but the place named here"
+     ]
+    },
     {
      "id": "HUB-MUS-01",
      "title": "The words on every door: 11 doors, three lines each",
@@ -3312,7 +3386,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "next",
+     "state": "suspended",
      "added": "2026-12-07",
      "id": "HUB-MUS-09",
      "title": "Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)",
@@ -3346,7 +3420,14 @@
      "rejected_if": [
       "a verdict without the page it came from",
       "a row Gemini missed that has no URL and quote of its own"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "next",
+      "class": "Low-value or redundant",
+      "why": "repetitive research verification",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "state": "done",
@@ -3556,7 +3637,7 @@
     {
      "id": "HUB-MUS-15",
      "title": "Workflows B, C and D on a phone: walk each end to end, 12 findings (round 3: 12 to 19 Dec)",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "due": "2026-12-19",
      "why": "Joseph, 11 Dec 2026: Muse full effort. Three cross-pillar workflows shipped this week (d175-d178); none has been used by anyone but Claude's proofs.",
@@ -3592,7 +3673,14 @@
       "taste or wording",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Premature",
+      "why": "walk the workflows again on the redesigned hub",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -3600,6 +3688,45 @@
    "id": "chatgpt",
    "name": "ChatGPT",
    "tasks": [
+    {
+     "id": "HUB-GPT-18",
+     "title": "Design critic: the six flagships judged against exceptional products, then every review-page submission",
+     "state": "now",
+     "added": "2026-12-12",
+     "due": "2026-12-19",
+     "class": "X",
+     "why": "Joseph, 12 Dec 2026 (design-first): ChatGPT moves from re-checking facts to architecture, critical review and usability evaluation.",
+     "unlocks": "An honest outside view of where the flagships fall short of one recognizable universe, and what to change first.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/DESIGN-CRITIC-chatgpt.md (the whole commission)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 5 to 7)"
+     ],
+     "steps": [
+      "Read DESIGN-CRITIC-chatgpt.md and DESIGN-FIRST.md whole before starting.",
+      "Meet every point of the brief and say in a short note how you checked each."
+     ],
+     "deliver": {
+      "file": "hub_chatgpt_critique_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "as DESIGN-CRITIC-chatgpt.md says"
+     },
+     "count": 1,
+     "self_check": [
+      "Every point in DESIGN-CRITIC-chatgpt.md is met.",
+      "No real personal data.",
+      "Nothing outside what the brief allows is changed."
+     ],
+     "done_when": "Claude checks it against DESIGN-CRITIC-chatgpt.md and DESIGN-FIRST.md section 7, and it holds.",
+     "checks": [
+      "Claude reviews it against DESIGN-CRITIC-chatgpt.md; visual work goes on the review page with before/after screenshots."
+     ],
+     "rejected_if": [
+      "a point in DESIGN-CRITIC-chatgpt.md is not met",
+      "visual work without real screenshots (concept art is not evidence)",
+      "real personal data",
+      "delivered anywhere but the place named here"
+     ]
+    },
     {
      "id": "HUB-GPT-01",
      "title": "Phone audit of the desk: 25 findings",
@@ -3965,7 +4092,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "id": "HUB-GPT-14",
      "title": "Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial)",
@@ -4042,7 +4169,14 @@
       "fewer than 45 rows, or rows padded to reach the count",
       "a file saved anywhere but the folder named here, or under another name"
      ],
-     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; due moved from 6 Dec)"
+     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; due moved from 6 Dec)",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "repetitive research verification",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
      "id": "HUB-GPT-15",
@@ -4086,7 +4220,7 @@
      "review": "Reviewed by Claude 2026-12-12 (score 10, row 608): 4 faults proved, each with a failing test: a second hand-off silently replaced a waiting one; quick capture wrote into a disabled box and over the owner's draft; reveal left its target inside a closed section. All 4 fail on 8fe6a0d9 and pass after the fix in kit/kit.js (deck d188); proofs/unit/redteam-handoff.test.mjs is kept as written."
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "id": "HUB-GPT-16",
      "title": "Second reader, round 11 part 1: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open",
@@ -4161,10 +4295,17 @@
       "fewer than 45 rows, or rows padded to reach the count",
       "a file saved anywhere but the folder named here, or under another name"
      ],
-     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; due moved from 6 Dec)"
+     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; due moved from 6 Dec)",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "repetitive research verification",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     },
     {
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-11",
      "id": "HUB-GPT-17",
      "title": "Second reader, round 11 part 2: 157 rows from Gemini's 11 Dec files whose pages Claude's reader could not open",
@@ -4239,7 +4380,14 @@
       "fewer than 45 rows, or rows padded to reach the count",
       "a file saved anywhere but the folder named here, or under another name"
      ],
-     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; due moved from 6 Dec)"
+     "reopened": "2026-12-11 (Joseph: ChatGPT is live, nothing parked; due moved from 6 Dec)",
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Low-value or redundant",
+      "why": "repetitive research verification",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   },
@@ -4331,7 +4479,7 @@
     {
      "id": "HUB-AST-01",
      "title": "Bastion, Quartermaster, Odyssey and Kairos: open the record a link points at (#rec=), as Garage and Hearth do",
-     "state": "now",
+     "state": "suspended",
      "added": "2026-12-12",
      "due": "2026-12-19",
      "why": "Your ODY-AST-01 check found it: a #rec= link into Garage marks the record, but Bastion, Quartermaster, Odyssey and Kairos open the pillar and stop. Every cross-pillar hand-off and the trip-prep panel depend on landing on the record.",
@@ -4363,7 +4511,14 @@
       "a stored record changed or a new storage key",
       "real personal data in a test",
       "delivered anywhere but the folder named here"
-     ]
+     ],
+     "suspended": {
+      "on": "2026-12-12",
+      "was": "now",
+      "class": "Meaningful functional development",
+      "why": "useful, but Astra is on his flagship commission; reassign to an implementation agent later",
+      "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
+     }
     }
    ]
   }

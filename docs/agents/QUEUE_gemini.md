@@ -2,115 +2,13 @@
 
 # Prometheus Hub · homework for Gemini
 
-**LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
+**DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. You are Gemini 4 Neon: visual experiences, atmosphere, assets and architectural visualization, Hearth's digital home first (docs/architecture/assignments/HEARTH-HOME-neon.md). Each round must look visibly better than the last, shown in real screenshots.**
 
-Updated 2026-12-12 13:01 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-12 15:45 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time)
-
-**Due:** 2026-12-13 · **State:** now
-
-**Why:** Run 9 (HUB-GEM-25) reported 'none found' where Claude found three small controls (More at 22 px). Measure, do not assume.
-
-**What it unlocks:** The next four pillars are measured for real.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/kairos/
-
-**Do this:**
-1. At 384x832 and 412x915: every control smaller than 44 px, any sideways scroll, any text under 4.5:1 contrast; one row per finding with its size.
-2. Deliver the screenshots you name, in the same folder.
-
-**Make:** `hub_gemini_phone-audit-2_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `pillar` (text): kairos, midas, icarus or money
-- `size` (text): 384x832 or 412x915
-- `where` (text): the element (its text or selector)
-- `problem` (text): what and how big
-- `screenshot` (text): its file name
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 20
-
-**Done when:** Every finding with its measurement and screenshot.
-
-**How Claude checks it:**
-- Claude checks three rows against their pages.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject (run 9: ten winter rows were for a 2016 GMC Canyon when the task named the 2021 MT-07)
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler)
-- a value for a period not published yet presented as if it were (write "not published as of {date}")
-
-## 2. HUB-GEM-29 · Prometheus Hub: the Forge on a phone after the minimum matrix (build d160): 15 findings
-
-**Due:** 2026-12-14 · **State:** now
-
-**Why:** The Forge now marks every AI below its minimum in every pillar; Joseph reads it on his phone.
-
-**What it unlocks:** Prometheus Hub shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/forge/
-
-**Do this:**
-1. Open https://jpavia10.github.io/prometheus-hub/pillars/forge/ at 390 px wide (a phone or the browser's phone view).
-2. 15 findings: what is hard to read, tap or understand, each with the element, what you saw and the fix you suggest. Say which are blocking.
-
-**Make:** `hub_gemini_forge-phone-audit_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `where` (text): the element
-- `finding` (text): what you saw
-- `fix` (text): the change you suggest
-- `blocking` (text): yes or no
-- `checked` (date): YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 15
-
-**Done when:** 15 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 3. HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)
+## 1. HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)
 
 **Due:** 2026-12-14 · **State:** now
 
@@ -159,60 +57,7 @@ Updated 2026-12-12 13:01 UTC · 5 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 4. HUB-GEM-31 · Prometheus Hub: five key pages measured with PageSpeed Insights (mobile) on today's build
-
-**Due:** 2026-12-14 · **State:** now
-
-**Why:** The last speed measurement was weeks and twenty builds ago.
-
-**What it unlocks:** Prometheus Hub shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://pagespeed.web.dev
-
-**Do this:**
-1. Run https://pagespeed.web.dev on the home, Forge, Kin, Hearth and Odyssey pages (mobile).
-2. Per page: performance score, LCP, TBT, CLS and the three biggest opportunities, as the report words them.
-
-**Make:** `hub_gemini_pagespeed_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `page` (url): the page
-- `score` (number): performance
-- `lcp_s` (number): seconds
-- `tbt_ms` (number): ms
-- `cls` (number): 
-- `opportunities` (list): the report's own words
-- `report_url` (url): the report link
-- `checked` (date): YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 5
-
-**Done when:** 5 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:**
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-- a file saved anywhere but the folder named here, or under another name
-
-## 5. HUB-GEM-33 · Re-source the rows of your 11 Dec run that did not hold (19 single rows, plus Piano's composer dates and Polis's effective dates)
+## 2. HUB-GEM-33 · Re-source the rows of your 11 Dec run that did not hold (19 single rows, plus Piano's composer dates and Polis's effective dates)
 
 **Due:** 2026-12-16 · **State:** now
 
