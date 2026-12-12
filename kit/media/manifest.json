@@ -1,8 +1,46 @@
 {
-  "media": 1,
-  "about": "Pregenerated media for the Hub (kit/media/media.mjs). Empty on purpose: no media repo or host is approved yet, and no paid generation runs without Joseph's yes. When one is approved, its https origin goes in origins and each asset is listed with its SHA-256, size, licence and source.",
-  "origins": [],
-  "packs": [],
-  "assets": [],
-  "transitions": []
+ "media": 1,
+ "about": "Pregenerated media for the Hub (kit/media/media.mjs). Files live in three free public GitHub repos served by GitHub Pages on the Hub's own origin (Joseph chose public repos on 12 Dec 2026): prometheus-media-transitions, -worlds and -audio. Each file is stored content-addressed (a/<sha256>.<ext>, hashed parts above 32 MB) and listed here with its SHA-256, size, licence and source. Publish with tools/media/publish.mjs. Public media only: nothing personal, private or derived from private records. No paid generation without Joseph's yes.",
+ "origins": [
+  "https://jpavia10.github.io"
+ ],
+ "packs": [
+  {
+   "id": "transitions",
+   "base": "https://jpavia10.github.io/prometheus-media-transitions/",
+   "repo": "jpavia10/prometheus-media-transitions",
+   "holds": "transition segments, anchor plates and posters (kit/media journeyPlan)"
+  },
+  {
+   "id": "worlds",
+   "base": "https://jpavia10.github.io/prometheus-media-worlds/",
+   "repo": "jpavia10/prometheus-media-worlds",
+   "holds": "world paintings, depth and light maps, district and alternate-world plates, 3D models"
+  },
+  {
+   "id": "audio",
+   "base": "https://jpavia10.github.io/prometheus-media-audio/",
+   "repo": "jpavia10/prometheus-media-audio",
+   "holds": "ambience beds, transition stems and music (CC0, public domain or owned)"
+  }
+ ],
+ "assets": [
+  {
+   "id": "transitions/test-card@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "CC0 (made by Claude for the Hub)",
+   "source": "Drawn with Python PIL on 12 Dec 2026 to test the media path; no generator, no personal content",
+   "variants": [
+    {
+     "quality": "high",
+     "sha256": "34a44acea25cc298ce7e6f74d5107e445dc0813405ffda0cfcb709d8df4abb28",
+     "bytes": 2698,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/34a44acea25cc298ce7e6f74d5107e445dc0813405ffda0cfcb709d8df4abb28.webp"
+    }
+   ]
+  }
+ ],
+ "transitions": [],
+ "segments": []
 }

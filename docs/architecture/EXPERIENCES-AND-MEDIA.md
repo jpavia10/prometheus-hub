@@ -20,9 +20,14 @@ Records already have one owner and read access by reference (RECORDS.md, SYNAPSE
 ## Media: big libraries, small app
 `kit/media/media.mjs` (tested in `proofs/unit/media.test.mjs`), manifest `kit/media/manifest.json`:
 
-- **Where**: separate media repos (`prometheus-media-town`, `-transitions`, `-worlds`, `-audio`, ChatGPT's proposal) or another
-  free host. Each approved https origin is listed; none is approved yet, so the manifest is empty. No paid generation or hosting
-  without Joseph's yes.
+- **Where**: three free public repos, approved by Joseph on 12 Dec 2026 ("Yes, public repos"), served from the Hub's own
+  origin `https://jpavia10.github.io` so there is no cross-site fetch: `prometheus-media-transitions` (transition films,
+  anchor plates, posters), `prometheus-media-worlds` (world paintings, depth and light maps, plates, 3D models) and
+  `prometheus-media-audio` (ambience beds, stems, music). Each pack's `base` must be its own repo's folder, and the
+  validator refuses a file that lives anywhere else. Publish with `tools/media/publish.mjs`, which writes the file, the
+  repo's `pack.json` and this manifest together; each media repo checks its own files on every push. Public means:
+  nothing personal or private, nothing from Kin, Titan or Midas records, no keys, a licence and source for every file.
+  No paid generation or hosting without Joseph's yes.
 - **Ids and integrity**: `<pack>/<name>@<revision>`, immutable; every file and segment carries SHA-256 and size and is verified
   before it is cached (content-addressed keys, so shared files are stored once). Files over 32 MB must be split into hashed
   segments; caching is resumable segment by segment.

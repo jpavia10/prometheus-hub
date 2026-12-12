@@ -52,6 +52,9 @@ export function validateManifest(m) {
       if (segs.length && sum !== f.bytes) errors.push(`${at}: segments add up to ${sum} bytes, not ${f.bytes}`);
     }
   };
+  for (const p of m.packs || []) {
+    if (p.base !== undefined && !(typeof p.base === "string" && p.base.endsWith("/") && urlOk(p.base + "x", origins))) errors.push(`pack '${p.id}': base must be an https folder on an approved origin, ending in /`);
+  }
   for (const a of m.assets || []) {
     const at = `media '${a && a.id}'`;
     if (!a || !ASSET_ID.test(a.id || "")) { errors.push(`${at}: id must be '<pack>/<name>@<revision>'`); continue; }
@@ -62,9 +65,11 @@ export function validateManifest(m) {
     if (!MIME.has(a.mime)) errors.push(`${at}: mime '${a.mime}' is not allowed`);
     if (!a.license || !a.source) errors.push(`${at}: needs license and source (provenance)`);
     if (!(a.variants || []).length) errors.push(`${at}: needs at least one quality variant`);
+    const home = (packs.get(a.id.split("/")[0]) || {}).base;
     for (const v of a.variants || []) {
       if (!QUALITIES.includes(v.quality)) errors.push(`${at}: unknown quality '${v.quality}'`);
       checkFile(v, `${at} ${v.quality}`);
+      if (home && [v, ...(v.segments || [])].some((f) => typeof f.url === "string" && !f.url.startsWith(home))) errors.push(`${at} ${v.quality}: files must live in the pack's own repo (${home})`);
     }
     if (a.poster && !(m.assets || []).some((p) => p.id === a.poster && /^image\//.test(p.mime))) errors.push(`${at}: poster '${a.poster}' is not an image in this manifest`);
   }

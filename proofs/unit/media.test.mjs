@@ -22,10 +22,23 @@ function sample() {
   };
 }
 
-test("the manifest on main is valid and empty: no media host is approved yet", () => {
+test("the manifest on main is valid and points only at the three public media repos on the Hub's own origin", () => {
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, "kit/media/manifest.json"), "utf8"));
   assert.deepEqual(validateManifest(m), []);
-  assert.equal(m.origins.length, 0);
+  assert.deepEqual(m.origins, ["https://jpavia10.github.io"]);
+  assert.deepEqual(m.packs.map((p) => p.base), ["transitions", "worlds", "audio"].map((k) => `https://jpavia10.github.io/prometheus-media-${k}/`));
+  for (const a of m.assets) assert.equal(a.access, "public");
+});
+
+test("a file outside its pack's own repo is refused, even on the same origin", () => {
+  const m = sample();
+  m.packs = [{ id: "transitions", base: `${O}/media-transitions/` }, { id: "arts", base: `${O}/media-arts/` }];
+  for (const a of m.assets) for (const v of a.variants) v.url = v.url.replace(O + "/", `${O}/media-${a.id.split("/")[0]}/`);
+  assert.deepEqual(validateManifest(m), []);
+  m.assets[2].variants[0].url = `${O}/media-transitions/x.webm`;
+  assert.match(validateManifest(m).join("\n"), /pack's own repo/);
+  m.packs[0].base = "http://elsewhere.example/";
+  assert.match(validateManifest(m).join("\n"), /base must be an https folder/);
 });
 
 test("a manifest is refused for private media, foreign origins, query strings, unsplit large files and reused revisions", () => {
