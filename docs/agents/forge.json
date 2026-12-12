@@ -1,6 +1,6 @@
 {
- "built": "2026-12-12T19:22:29Z",
- "checked": "2026-12-12T19:22:29Z",
+ "built": "2026-12-12T19:34:53Z",
+ "checked": "2026-12-12T19:34:53Z",
  "version": 2,
  "today": "2026-12-12",
  "sources": {
@@ -23,9 +23,9 @@
   "pending_scores": 3
  },
  "totals": {
-  "todo": 44,
+  "todo": 43,
   "late": 2,
-  "due7": 30,
+  "due7": 29,
   "delivered": 3,
   "queued": 17,
   "withdrawn": 174,
@@ -141,18 +141,18 @@
    }
   },
   "ChatGPT": {
-   "todo": 8,
+   "todo": 7,
    "late": 0,
-   "due7": 6,
+   "due7": 5,
    "delivered": 0,
    "queued": 2,
-   "done7": 0,
+   "done7": 1,
    "withdrawn": 2,
    "suspended": 56,
-   "items": 31,
+   "items": 30,
    "floor": 0,
    "by": {
-    "hub": 4,
+    "hub": 3,
     "titan": 2,
     "tproj": 2,
     "board": 0
@@ -361,12 +361,12 @@
  },
  "places": {
   "Prometheus Hub": {
-   "todo": 7,
+   "todo": 6,
    "delivered": 0,
    "by": {
     "Gemini": 1,
     "Muse": 1,
-    "ChatGPT": 2,
+    "ChatGPT": 1,
     "Carbon": 2,
     "Astra": 1
    }
@@ -3070,13 +3070,13 @@
    "pid": "hub",
    "id": "HUB-GPT-19",
    "title": "Decide the final pillar list before the town is redesigned (you have full authority to add pillars), with Joseph's entertainment, videos and music ideas",
-   "status": "todo",
+   "status": "done",
    "due": "2026-12-16",
    "class": "X",
    "brief": "HUB-CAMPAIGN-2026-12-12.md",
    "items": 1,
-   "closed": "",
-   "review": "",
+   "closed": "2026-12-12",
+   "review": "Reviewed by Claude 2026-12-12 (score 9, row 690; foundation row 691): all six files checked by SHA-256, preflight 11/11 and foundation 17/17 tests pass and the list holds (29 + 12 = 41, 7 districts). Accepted with corrections, not as delivered: 18 hue clashes (every proposal touched), build.py regenerates the old list with every protection 'standard', Kin and Hermes missing from the town's protected list, Odyssey placed in the homestead. Corrected list in docs/pillars/proposed.json (plus Iris Atelier), reasons in docs/pillars/C1-DECISIONS.md, town in docs/town/town-contract.v1.json.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -3282,7 +3282,7 @@
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "Joseph, 12 Dec call: he likes the city with the pillars; \"more of like a animated effect, like more depth, and better.\" Waits for HUB-GPT-19.",
+    "why": "Joseph, 12 Dec call: he likes the city with the pillars; \"more of like a animated effect, like more depth, and better.\" HUB-GPT-19 landed 12 Dec; the layout is in the town contract.",
     "steps": [
      "Read HUB-CAMPAIGN-2026-12-12.md section C2 and DESIGN-FIRST.md whole before starting.",
      "Meet every point of the section and say in a short note how you checked each."
@@ -57399,8 +57399,8 @@
    "last10_avg": 9.7,
    "sent_back": 46,
    "sent_back_rate": 0.0508,
-   "on_time": 727,
-   "on_time_of": 734,
+   "on_time": 728,
+   "on_time_of": 735,
    "on_time_rate": 0.9905
   },
   "by_ai": {
@@ -57768,8 +57768,8 @@
     "last10_avg": 9.2,
     "sent_back": 1,
     "sent_back_rate": 0.0667,
-    "on_time": 6,
-    "on_time_of": 6,
+    "on_time": 7,
+    "on_time_of": 7,
     "on_time_rate": 1.0
    },
    "Astra": {
@@ -60318,9 +60318,9 @@
     "last10_avg": 9.6,
     "sent_back": 1,
     "sent_back_rate": 0.0196,
-    "on_time": 34,
-    "on_time_of": 37,
-    "on_time_rate": 0.9189
+    "on_time": 35,
+    "on_time_of": 38,
+    "on_time_rate": 0.9211
    },
    "Quartermaster": {
     "scores_n": 13,
@@ -66607,8 +66607,8 @@
      "last10_avg": 9.3,
      "sent_back": 0,
      "sent_back_rate": 0.0,
-     "on_time": 6,
-     "on_time_of": 6,
+     "on_time": 7,
+     "on_time_of": 7,
      "on_time_rate": 1.0
     },
     "Titan": {
