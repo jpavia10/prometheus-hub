@@ -25,6 +25,15 @@ The look: the painting or 3D town, depth, life in the streets, each building sho
 the click-in transitions (C3) and sound (C4). Branch `astra/town-depth`; the visual-review workflow shoots desktop and phone on
 every push.
 
+## Asked for by the peer reviews (Muse, Gemini, 12 Dec)
+
+- A finder reaches any place in two taps from a cold start; the map is the invitation, never a toll.
+- Three levels: the valley (seven districts), the district street, and the finder.
+- On a phone, one district per screen and no sideways scrolling without a visible cue.
+- Building exteriors show activity only as light, smoke and motion, never names, balances, photos or health.
+- A calm mode that keeps every function with still plates and instant transitions.
+- Grok's Undercroft is the town's underground (the contract's catacombs and vaults) and can carry long transitions.
+
 ## Still blocking or open
 
 1. **The final list.** 13 proposed pillars (docs/pillars/proposed.json) wait for Joseph. The contract already gives each one a

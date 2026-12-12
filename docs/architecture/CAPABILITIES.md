@@ -17,3 +17,13 @@ A capability is shared behaviour, not a place: it owns no records. It reads the 
 | Evolution Timeline | How a project, pillar or idea changed | work-trace.mjs, history.js | Partly: work-trace on main (ChatGPT, HUB-GPT-11). |
 
 None of these is called complete until a pillar uses it on a real screen with phone and desktop shots.
+
+## Build plan: four engines behind ten modes (Muse's review, accepted 12 Dec)
+
+- **Time engine**: Time Machine, Evolution Timeline.
+- **Scenario engine**: Scenario Engine, Expedition Mode.
+- **Discovery engine**: Discovery Engine, Personal Intelligence (opt-in per pillar, shows its sources, never writes; private
+  records are filtered when suggestions are made, not when they are drawn).
+- **Presentation engine**: Director Mode, Exhibition Mode, Creator Mode, and Aetherium.
+- **Universal Workbench** is the shell they mount in. Every engine is read-only against pillar stores; writes go through the
+  owning pillar. Packs and exports never contain anything derived from private records.
