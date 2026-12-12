@@ -10,6 +10,7 @@ import { setFixed, searchAll } from "./core/feeds.js";
 import { referenceDeadlines, sweepPillars, keepData } from "./core/deadlines.js";
 import { syncBridges, mirrorDeckToPillars } from "./core/legacy.js";
 import { loadManifests, searchRecords, commands, handOff } from "./core/reach.js";
+import { knowledgeGraph } from "./core/graph.js";
 import { startSky } from "./core/atmo.js";
 import * as wx from "./core/weather.js";
 import { makeEvent, kindOf } from "./models/time.js";
@@ -18,7 +19,7 @@ import { soundOn, setSound, tick, blip } from "./core/fx.js";
 import { CONTEXT_MODES, getSavedContextMode, setSavedContextMode, resolveContextMode } from "./core/intel.js";
 const MIDAS = "../midas-ledger/";   /* Midas Ledger: the money pillar, same origin (jpavia10.github.io), its book encrypted */
 
-export const BUILD = "d189";
+export const BUILD = "d190";
 const params = new URLSearchParams(location.search);
 if (params.get("now")) clock.set(params.get("now"));
 for (const sl of SLICES) store.define(sl.id, sl.model.slice);
@@ -437,7 +438,7 @@ async function boot() {
     setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 8000 }) : go()), sw === "now" ? 300 : 6000);
   }
 }
-window.__deck = { store, clock, ctx, state, BUILD, reach: { searchRecords, commands } };                               // for the proofs and for the curious
+window.__deck = { store, clock, ctx, state, BUILD, reach: { searchRecords, commands, knowledgeGraph } };                               // for the proofs and for the curious
 /* Shell worker: https, and localhost, which Lighthouse treats as a secure context.
    prometheus.test stays plain http, so the proofs do not register it. The script
    URL is next to this module, so GitHub Pages' /prometheus-hub/ base still resolves. */
