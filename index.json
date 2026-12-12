@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-meridian-20261212-2210",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49032593330",
+   "before": {
+    "ref": "main",
+    "commit": "3c9d95003e3bd00e5682fc1cb9280757907c8c48"
+   },
+   "after": {
+    "ref": "astra/meridian",
+    "commit": "63ec3e3c6f09c391e316f500fc95ea9f893b0ddf"
+   },
+   "taken": "2026-12-12T22:15:05Z"
+  },
+  {
    "label": "astra-flagship-r1-20261212-2205",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49032183269",
