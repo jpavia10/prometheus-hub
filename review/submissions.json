@@ -3,6 +3,22 @@
  "updated": "2026-12-12",
  "entries": [
   {
+   "pillar": "Garage",
+   "agent": "Claude",
+   "title": "Garage: the HYBRID outline is gone and the 3D vehicle leads the page",
+   "status": "live (Joseph asked for it on the 12 Dec call)",
+   "summary": "Joseph: the two-circles-and-five-sides HYBRID outline \"does not need to be there\" and the 3D models should be in the forefront. The outline is removed from the stage, and the vehicle bays and the 3D showroom are now one first panel, \"The bay\". The hero picture of the car and the bike is unchanged.",
+   "preview": "https://jpavia10.github.io/prometheus-hub/pillars/garage/",
+   "code": "https://github.com/jpavia10/prometheus-hub/commit/9a1604b",
+   "set": "garage-showroom-first-20261212-1630",
+   "routes": [
+    "garage"
+   ],
+   "design": null,
+   "engineering": null,
+   "verdict": "Claude's view: the clutter is gone; the 3D showroom still sits below the first screen on a phone, so the bigger step (a showroom-led page) belongs to the town and Garage redesign (campaign C8)."
+  },
+  {
    "pillar": "Forge",
    "agent": "Claude",
    "title": "The Forge as commissions: one anvil per piece of work that matters",
