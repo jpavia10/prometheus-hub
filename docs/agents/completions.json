@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-11T19:06:35Z",
+ "updated": "2026-12-12T04:32:05Z",
  "about": "Forge completions ledger. When ANY fleet AI finishes a task, it appends one entry here: {key, by, what, ts}. key = the task id exactly as Forge shows it (hub/Midas task id like KAI-GEM-10 or MID-MUS-03; Titan homework id like HW-muse-verify-20261113-1; Titan project key T-<ai>-<n> like T-muse-12). Forge (Prometheus Hub, pillars/forge) reads this file live and shows a listed task as 'delivered' even before the integrator flips the queue in its repo. An entry means DELIVERED (the file is in the named Drive folder), not accepted: the integrator's check still decides acceptance, and the queue flip in the repo remains the permanent record. If you cannot edit this file, save DONE_<key>.json with the same fields into the same Drive folder as your deliverable and say so in your report; Sebastian folds those in.",
  "done": [
   {
@@ -1844,7 +1844,499 @@
    "by": "muse",
    "what": "selling_muse_signature-brief_20261211-1812.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
    "ts": "2026-12-11T19:06:35Z"
+  },
+  {
+   "key": "HW-muse-story-check-20261211-1",
+   "by": "muse",
+   "what": "changes_muse_20261212-0354.jsonl in Titan Reliquary/collection-incoming (AI change files)",
+   "ts": "2026-12-12T03:54:00Z"
+  },
+  {
+   "key": "APO-MUS-08",
+   "by": "muse",
+   "what": "apollo_muse_r11-sleep-check_20261212-0354.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:54:55Z"
+  },
+  {
+   "key": "GAR-MUS-09",
+   "by": "muse",
+   "what": "garage_muse_r10-moto-rules-check_20261212-0354.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:54:55Z"
+  },
+  {
+   "key": "APO-MUS-09",
+   "by": "muse",
+   "what": "apollo_muse_r7-guidelines-check_20261212-0354.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:54:57Z"
+  },
+  {
+   "key": "GAR-MUS-10",
+   "by": "muse",
+   "what": "garage_muse_r10-hybrid-howto-check_20261212-0354.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:54:57Z"
+  },
+  {
+   "key": "SEL-MUS-07",
+   "by": "muse",
+   "what": "selling_muse_r10-grading-check_20261212-0354.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:54:58Z"
+  },
+  {
+   "key": "GAR-MUS-11",
+   "by": "muse",
+   "what": "garage_muse_r7-fluids-check_20261212-0354.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:00Z"
+  },
+  {
+   "key": "SEL-MUS-08",
+   "by": "muse",
+   "what": "selling_muse_r10-usps-coins-check_20261212-0354.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:00Z"
+  },
+  {
+   "key": "APO-MUS-07",
+   "by": "muse",
+   "what": "apollo_muse_r11-limits-check_20261212-0354.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:02Z"
+  },
+  {
+   "key": "SEL-MUS-09",
+   "by": "muse",
+   "what": "selling_muse_r10-buyback-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:07Z"
+  },
+  {
+   "key": "REC-MUS-07",
+   "by": "muse",
+   "what": "records_muse_r10-real-id-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:10Z"
+  },
+  {
+   "key": "REC-MUS-08",
+   "by": "muse",
+   "what": "records_muse_r10-ssa-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:11Z"
+  },
+  {
+   "key": "REC-MUS-09",
+   "by": "muse",
+   "what": "records_muse_r10-kern-recorder-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:14Z"
+  },
+  {
+   "key": "ICA-MUS-06",
+   "by": "muse",
+   "what": "icarus_muse_r11-expirations-2027-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:21Z"
+  },
+  {
+   "key": "ICA-MUS-07",
+   "by": "muse",
+   "what": "icarus_muse_r6-bea-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:24Z"
+  },
+  {
+   "key": "HER-MUS-06",
+   "by": "muse",
+   "what": "hermes_muse_r11-late-fees-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:25Z"
+  },
+  {
+   "key": "HER-MUS-07",
+   "by": "muse",
+   "what": "hermes_muse_r6-lure-dates-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:27Z"
+  },
+  {
+   "key": "KIN-MUS-12",
+   "by": "muse",
+   "what": "kin_muse_r11-pavia-petition-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:39Z"
+  },
+  {
+   "key": "ATL-MUS-06",
+   "by": "muse",
+   "what": "atlas_muse_r11-withholding-2027-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:40Z"
+  },
+  {
+   "key": "AET-MUS-08",
+   "by": "muse",
+   "what": "aether_muse_r11-quakes-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:42Z"
+  },
+  {
+   "key": "KAI-MUS-07",
+   "by": "muse",
+   "what": "kairos_muse_r10-carriers-2027-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:42Z"
+  },
+  {
+   "key": "AEG-MUS-04",
+   "by": "muse",
+   "what": "aegis_muse_r11-life-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:44Z"
+  },
+  {
+   "key": "KAI-MUS-09",
+   "by": "muse",
+   "what": "kairos_muse_fixed-2027-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:44Z"
+  },
+  {
+   "key": "AET-MUS-09",
+   "by": "muse",
+   "what": "aether_muse_r11-wind-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:45Z"
+  },
+  {
+   "key": "AEG-MUS-05",
+   "by": "muse",
+   "what": "aegis_muse_r11-umbrella-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:47Z"
+  },
+  {
+   "key": "AET-MUS-10",
+   "by": "muse",
+   "what": "aether_muse_r9-outlook-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:47Z"
+  },
+  {
+   "key": "HEA-MUS-09",
+   "by": "muse",
+   "what": "hearth_muse_r10-winterize-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:47Z"
+  },
+  {
+   "key": "AEG-MUS-06",
+   "by": "muse",
+   "what": "aegis_muse_r9-homeowners-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:49Z"
+  },
+  {
+   "key": "CON-MUS-07",
+   "by": "muse",
+   "what": "continuity_muse_r7-ahcd-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:50Z"
+  },
+  {
+   "key": "HEA-MUS-10",
+   "by": "muse",
+   "what": "hearth_muse_r10-kern-permits-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:50Z"
+  },
+  {
+   "key": "CON-MUS-08",
+   "by": "muse",
+   "what": "continuity_muse_r5-tod-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:53Z"
+  },
+  {
+   "key": "ATL-MUS-04",
+   "by": "muse",
+   "what": "atlas_muse_r11-retire-limits-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:55Z"
+  },
+  {
+   "key": "ATL-MUS-05",
+   "by": "muse",
+   "what": "atlas_muse_r11-ui-2027-check_20261212-0355.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:55:58Z"
+  },
+  {
+   "key": "QMR-MUS-04",
+   "by": "muse",
+   "what": "quartermaster_muse_r11-ship-supplies-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:07Z"
+  },
+  {
+   "key": "QMR-MUS-05",
+   "by": "muse",
+   "what": "quartermaster_muse_r11-staples-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:09Z"
+  },
+  {
+   "key": "HUB-MUS-13",
+   "by": "muse",
+   "what": "hub_muse_weather-chip-why_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:11Z"
+  },
+  {
+   "key": "ODY-MUS-09",
+   "by": "muse",
+   "what": "odyssey_muse_r7-parksgaps-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:13Z"
+  },
+  {
+   "key": "PRI-MUS-10",
+   "by": "muse",
+   "what": "privacy_muse_r11-freezes-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:15Z"
+  },
+  {
+   "key": "PRI-MUS-11",
+   "by": "muse",
+   "what": "privacy_muse_r11-meta-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:17Z"
+  },
+  {
+   "key": "PRI-MUS-12",
+   "by": "muse",
+   "what": "privacy_muse_r7-amazon-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:19Z"
+  },
+  {
+   "key": "OBS-MUS-07",
+   "by": "muse",
+   "what": "observatory_muse_r11-workflow-f-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:24Z"
+  },
+  {
+   "key": "POL-MUS-07",
+   "by": "muse",
+   "what": "polis_muse_r11-junk-fees-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:24Z"
+  },
+  {
+   "key": "FOR-MUS-05",
+   "by": "muse",
+   "what": "forge_muse_quality-numbers-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:25Z"
+  },
+  {
+   "key": "OBS-MUS-08",
+   "by": "muse",
+   "what": "observatory_muse_r6-apis-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:26Z"
+  },
+  {
+   "key": "POL-MUS-08",
+   "by": "muse",
+   "what": "polis_muse_r11-nov-results-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:26Z"
+  },
+  {
+   "key": "FDY-MUS-06",
+   "by": "muse",
+   "what": "foundry_muse_r11-provisional-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:27Z"
+  },
+  {
+   "key": "KIN-MUS-10",
+   "by": "muse",
+   "what": "kin_muse_research-log-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:28Z"
+  },
+  {
+   "key": "POL-MUS-09",
+   "by": "muse",
+   "what": "polis_muse_r6-planning-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:28Z"
+  },
+  {
+   "key": "MYT-MUS-04",
+   "by": "muse",
+   "what": "mythos_muse_r11-publishing-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:29Z"
+  },
+  {
+   "key": "OBS-MUS-06",
+   "by": "muse",
+   "what": "observatory_muse_r11-glossary-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:29Z"
+  },
+  {
+   "key": "KIN-MUS-11",
+   "by": "muse",
+   "what": "kin_muse_r11-graves-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:30Z"
+  },
+  {
+   "key": "PIA-MUS-07",
+   "by": "muse",
+   "what": "piano_muse_composers-fresh_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:35Z"
+  },
+  {
+   "key": "BAS-MUS-08",
+   "by": "muse",
+   "what": "bastion_muse_r11-water-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:37Z"
+  },
+  {
+   "key": "BAS-MUS-09",
+   "by": "muse",
+   "what": "bastion_muse_r10-closures-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:39Z"
+  },
+  {
+   "key": "BAS-MUS-10",
+   "by": "muse",
+   "what": "bastion_muse_r7-fuel-check_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:41Z"
+  },
+  {
+   "key": "FOR-MUS-06",
+   "by": "muse",
+   "what": "forge_muse_briefs-collisions_20261212-0356.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:56:54Z"
+  },
+  {
+   "key": "ARG-MUS-08",
+   "by": "muse",
+   "what": "argus_muse_r11-gphotos-check_20261212-0358.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:58:11Z"
+  },
+  {
+   "key": "GAM-MUS-05",
+   "by": "muse",
+   "what": "games_muse_r11-q1-2027-check_20261212-0358.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:58:12Z"
+  },
+  {
+   "key": "GAM-MUS-06",
+   "by": "muse",
+   "what": "games_muse_r11-sales-check_20261212-0358.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:58:14Z"
+  },
+  {
+   "key": "GAM-MUS-07",
+   "by": "muse",
+   "what": "games_muse_r6-gta6-check_20261212-0358.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:58:15Z"
+  },
+  {
+   "key": "HEA-MUS-11",
+   "by": "muse",
+   "what": "hearth_muse_r10-woodstove-check_20261212-0359.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:59:06Z"
+  },
+  {
+   "key": "ATH-MUS-07",
+   "by": "muse",
+   "what": "athenaeum_muse_history-r11-check_20261212-0359.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:59:10Z"
+  },
+  {
+   "key": "ODY-MUS-07",
+   "by": "muse",
+   "what": "odyssey_muse_r11-state-parks-check_20261212-0359.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:59:13Z"
+  },
+  {
+   "key": "ODY-MUS-08",
+   "by": "muse",
+   "what": "odyssey_muse_r7-weekends-check_20261212-0359.md in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T03:59:16Z"
+  },
+  {
+   "key": "KAI-MUS-08",
+   "by": "muse",
+   "what": "kairos_muse_phone-walk_20261212-0409.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:10:01Z"
+  },
+  {
+   "key": "TITAN-NEXT-WALK",
+   "by": "muse",
+   "what": "titan_muse_next-phone-walk_20261212-0410.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:10:41Z"
+  },
+  {
+   "key": "FDY-MUS-08",
+   "by": "muse",
+   "what": "foundry_muse_phone-walk_20261212-0415.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:15:49Z"
+  },
+  {
+   "key": "MYT-MUS-05",
+   "by": "muse",
+   "what": "mythos_muse_phone-walk_20261212-0415.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:15:52Z"
+  },
+  {
+   "key": "PIA-MUS-06",
+   "by": "muse",
+   "what": "piano_muse_phone-walk_20261212-0416.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:16:33Z"
+  },
+  {
+   "key": "FOR-MUS-04",
+   "by": "muse",
+   "what": "forge_muse_phone-walk_20261212-0416.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:16:36Z"
+  },
+  {
+   "key": "PIA-MUS-08",
+   "by": "muse",
+   "what": "piano_muse_phone-walk_20261212-0418.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:18:28Z"
+  },
+  {
+   "key": "CON-MUS-09",
+   "by": "muse",
+   "what": "continuity_muse_phone-walk_20261212-0418.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:18:30Z"
+  },
+  {
+   "key": "ICA-MUS-08",
+   "by": "muse",
+   "what": "icarus_muse_phone-walk_20261212-0418.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:18:31Z"
+  },
+  {
+   "key": "HER-MUS-08",
+   "by": "muse",
+   "what": "hermes_muse_phone-walk_20261212-0418.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:18:34Z"
+  },
+  {
+   "key": "ATH-MUS-05",
+   "by": "muse",
+   "what": "athenaeum_muse_phone-walk_20261212-0419.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:19:28Z"
+  },
+  {
+   "key": "QMR-MUS-06",
+   "by": "muse",
+   "what": "quartermaster_muse_phone-walk_20261212-0419.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:19:30Z"
+  },
+  {
+   "key": "ARG-MUS-10",
+   "by": "muse",
+   "what": "argus_muse_phone-walk_20261212-0419.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:19:53Z"
+  },
+  {
+   "key": "FDY-MUS-07",
+   "by": "muse",
+   "what": "foundry_muse_phone-walk_20261212-0419.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:19:55Z"
+  },
+  {
+   "key": "ATH-MUS-08",
+   "by": "muse",
+   "what": "athenaeum_muse_phone-walk_20261212-0421.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:21:54Z"
+  },
+  {
+   "key": "ARG-MUS-09",
+   "by": "muse",
+   "what": "argus_muse_phone-walk_20261212-0421.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:21:56Z"
+  },
+  {
+   "key": "MYT-MUS-06",
+   "by": "muse",
+   "what": "mythos_muse_phone-walk_20261212-0432.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:32:03Z"
+  },
+  {
+   "key": "HUB-MUS-12",
+   "by": "muse",
+   "what": "hub_muse_workflows-phone_20261212-0432.json in Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+   "ts": "2026-12-12T04:32:05Z"
   }
  ],
- "synced": "2026-12-11T19:16:44Z"
+ "synced": "2026-12-12T07:19:18Z"
 }
