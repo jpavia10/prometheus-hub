@@ -1,0 +1,19 @@
+{
+ "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
+ "sets": [
+  {
+   "label": "baseline-2026-12-12-20261212-1546",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/48993459955",
+   "before": {
+    "ref": "main",
+    "commit": "de2d1a93611f195e260f7fe2956e82019bf715e2"
+   },
+   "after": {
+    "ref": "main",
+    "commit": "de2d1a93611f195e260f7fe2956e82019bf715e2"
+   },
+   "taken": "2026-12-12T15:49:42Z"
+  }
+ ]
+}

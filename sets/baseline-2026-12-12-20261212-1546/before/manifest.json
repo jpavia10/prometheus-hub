@@ -1,0 +1,126 @@
+{
+ "label": "main",
+ "commit": "de2d1a93611f195e260f7fe2956e82019bf715e2",
+ "taken": "2026-12-12T15:48:34Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "desk",
+   "title": "The desk (town home)",
+   "path": "index.html#/",
+   "device": "desktop",
+   "file": "desk-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk-orbit",
+   "title": "The desk (orrery)",
+   "path": "index.html?home=orbit#/",
+   "device": "desktop",
+   "file": "desk-orbit-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "hearth",
+   "title": "Hephaestus Hearth",
+   "path": "pillars/hearth/",
+   "device": "desktop",
+   "file": "hearth-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "athenaeum",
+   "title": "Athenaeum",
+   "path": "pillars/athenaeum/",
+   "device": "desktop",
+   "file": "athenaeum-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "foundry",
+   "title": "Foundry",
+   "path": "pillars/foundry/",
+   "device": "desktop",
+   "file": "foundry-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "forge",
+   "title": "Forge",
+   "path": "pillars/forge/",
+   "device": "desktop",
+   "file": "forge-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk",
+   "title": "The desk (town home)",
+   "path": "index.html#/",
+   "device": "phone",
+   "file": "desk-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk-orbit",
+   "title": "The desk (orrery)",
+   "path": "index.html?home=orbit#/",
+   "device": "phone",
+   "file": "desk-orbit-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "hearth",
+   "title": "Hephaestus Hearth",
+   "path": "pillars/hearth/",
+   "device": "phone",
+   "file": "hearth-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "athenaeum",
+   "title": "Athenaeum",
+   "path": "pillars/athenaeum/",
+   "device": "phone",
+   "file": "athenaeum-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "foundry",
+   "title": "Foundry",
+   "path": "pillars/foundry/",
+   "device": "phone",
+   "file": "foundry-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "forge",
+   "title": "Forge",
+   "path": "pillars/forge/",
+   "device": "phone",
+   "file": "forge-phone.png",
+   "ready": true,
+   "errors": []
+  }
+ ]
+}
