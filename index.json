@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "lab-forge-commissions-20261212-1553",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/48994112524",
+   "before": {
+    "ref": "main",
+    "commit": "b540853070a1b3b518830fb2b66d30642d94a22f"
+   },
+   "after": {
+    "ref": "lab/forge-commissions",
+    "commit": "a94100f427870afe4d1b20581690979ea84ebb23"
+   },
+   "taken": "2026-12-12T15:56:28Z"
+  },
+  {
    "label": "baseline-2026-12-12-20261212-1546",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/48993459955",
