@@ -1337,13 +1337,13 @@
      }
     },
     {
-     "state": "now",
+     "state": "next",
      "added": "2026-12-12",
      "id": "KAI-GEM-23",
      "title": "Kairos: the UPS year-end delivery-time extension row re-cited on a page that loads (the PDF now returns blank)",
-     "due": "2026-12-17",
+     "due": "2026-12-24",
      "class": "E",
-     "why": "Muse's audit (12 Dec): the cited UPS PDF is a 30-byte blank; UPS's holiday page renders by script.",
+     "why": "12 Dec replan (Joseph's call): source fixes come after your design commissions (Neon, Hearth, Kin album). Muse's audit (12 Dec): the cited UPS PDF is a 30-byte blank; UPS's holiday page renders by script.",
      "unlocks": "The rows go back into the panel once Claude's quote check and a second reader have checked them.",
      "inputs": [
       "https://www.ups.com/us/en/support/shipping-support/shipping-services/holiday-shipping-schedule"

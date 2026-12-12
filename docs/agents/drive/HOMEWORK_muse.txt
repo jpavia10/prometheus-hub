@@ -1,6 +1,6 @@
 HOMEWORK — Muse (every pillar)
 
-Updated 2026-12-12 16:23 UTC. 7 to do across 3 pillars; 3 more delivered and waiting for their check (listed at the end: do not redo them).
+Updated 2026-12-12 16:28 UTC. 7 to do across 3 pillars; 3 more delivered and waiting for their check (listed at the end: do not redo them).
 
 When Joseph asks 'do you have any homework for the Prometheus Hub project?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next, and keep going until every task you can do in this session is done. Then give Joseph a summary: for each task you worked, its id, done or not, the file (or branch) you saved and where, and what stopped you if it is not done; then how many are left. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -19,8 +19,8 @@ EVERY TASK BELOW IS SENT BACK IF:
 
 IN THIS ORDER:
 1. [Prometheus Hub] HUB-MUS-16 · The hub's first ten seconds: walk it, the three frictions, the exact refinements, your verdict · due 2026-12-17
-2. [Prometheus Hub] HUB-MUS-14 · Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park (round 2: 12 to 19 Dec) · due 2026-12-19
-3. [Forge] FOR-MUS-08 · Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries (round 2: 12 to 19 Dec) · due 2026-12-19
+2. [Forge] FOR-MUS-08 · Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries (round 2: 12 to 19 Dec) · due 2026-12-19
+3. [Prometheus Hub] HUB-MUS-14 · Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park (round 2: 12 to 19 Dec) · due 2026-12-19 · waits for its input file
 
 ==================== 1. PROMETHEUS HUB ====================
 ## 1. HUB-MUS-16 · The hub's first ten seconds: walk it, the three frictions, the exact refinements, your verdict
@@ -61,10 +61,47 @@ IN THIS ORDER:
 - real personal data
 - delivered anywhere but the place named here
 
-==================== 2. PROMETHEUS HUB ====================
-## 2. HUB-MUS-14 · Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park (round 2: 12 to 19 Dec)
+==================== 2. FORGE ====================
+## 2. FOR-MUS-08 · Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries (round 2: 12 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
+
+**What it unlocks:** Claude fixes or removes every row you show is wrong, and the review names you as the second reader.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/tree/main/docs/architecture/signature-briefs
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Read all 21 briefs. List every pair whose one interaction or layout would feel the same to Joseph, and every brief that needs data, storage or a service the commission rules out.
+2. For each: the two brief names (or one), the sentence that collides, and the smallest change that resolves it.
+3. Round 2: only what is new or changed since your FOR-MUS-06 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+
+**Make:** `forge_muse_briefs-collisions_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 8
+
+**Done when:** 8 rows read against their sources today (or every one there is).
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 3. PROMETHEUS HUB ====================
+## 3. HUB-MUS-14 · Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park (round 2: 12 to 19 Dec)
+
+**Due:** 2026-12-19 · **State:** next (starts when the file it checks is in the folder)
 
 **What it unlocks:** Claude fixes the chip's source or its rounding, or labels it as a model forecast, from what you find.
 
@@ -102,43 +139,6 @@ IN THIS ORDER:
 - a cause with no code line or no source data behind it
 - taste or wording
 - files saved anywhere but the folder named here
-
-==================== 3. FORGE ====================
-## 3. FOR-MUS-08 · Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries (round 2: 12 to 19 Dec)
-
-**Due:** 2026-12-19 · **State:** now
-
-**What it unlocks:** Claude fixes or removes every row you show is wrong, and the review names you as the second reader.
-
-**Read first:**
-- https://github.com/jpavia10/prometheus-hub/tree/main/docs/architecture/signature-briefs
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. Read all 21 briefs. List every pair whose one interaction or layout would feel the same to Joseph, and every brief that needs data, storage or a service the commission rules out.
-2. For each: the two brief names (or one), the sentence that collides, and the smallest change that resolves it.
-3. Round 2: only what is new or changed since your FOR-MUS-06 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
-
-**Make:** `forge_muse_briefs-collisions_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 8
-
-**Done when:** 8 rows read against their sources today (or every one there is).
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 
 DELIVERED, WAITING FOR THEIR CHECK (do not redo these; if a check needs a redo, the task comes back above with the reason):

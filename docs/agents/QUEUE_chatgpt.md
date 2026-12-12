@@ -4,7 +4,7 @@
 
 **DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. Architecture, critical review, usability evaluation and challenging design decisions (docs/architecture/assignments/DESIGN-CRITIC-chatgpt.md); less repeated fact-checking.**
 
-Updated 2026-12-12 16:23 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_chatgpt.txt.
+Updated 2026-12-12 16:28 UTC · 4 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_chatgpt.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -84,6 +84,7 @@ Updated 2026-12-12 16:23 UTC · 3 open · Rules for every pillar: https://github
 
 **How Claude checks it:**
 - Claude reviews it against DESIGN-CRITIC-chatgpt.md; visual work goes on the review page with before/after screenshots.
+- Any Gemini Neon work you score is judged only on Claude's own screenshots matched to its code, never on Neon's renders.
 
 **Not done (sent back) if:**
 - a point in DESIGN-CRITIC-chatgpt.md is not met
@@ -93,9 +94,9 @@ Updated 2026-12-12 16:23 UTC · 3 open · Rules for every pillar: https://github
 
 ## 3. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
 
-**Due:** 2026-12-20 · **State:** now
+**Due:** 2026-12-20 · **State:** next (starts when the file it checks is in the folder)
 
-**Why:** Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.
+**Why:** 12 Dec replan (Joseph's call): engineering is 10% of effort; the pillar list (HUB-GPT-19) and the design critique (HUB-GPT-18) come first. Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.
 
 **What it unlocks:** The live check after every deploy finishes in minutes instead of nearly timing out.
 
@@ -130,4 +131,93 @@ Updated 2026-12-12 16:23 UTC · 3 open · Rules for every pillar: https://github
 - an acceptance point in PROOF-SHARDS-chatgpt.md fails
 - a change outside the files the assignment allows
 - real personal data
+- delivered anywhere but the place named here
+
+## 4. HUB-GPT-20 · Titan: judge the classic-against-new comparison and say what must move before classic can retire
+
+**Due:** 2026-12-23 · **State:** next (starts when the file it checks is in the folder)
+
+**Why:** Joseph, 12 Dec: he likes Titan's new front better and keeps the classic only "to compare and contrast", not permanently. Retiring classic is his call; your judgment decides when it is safe to ask him.
+
+**What it unlocks:** The order of Titan's next design work (Duet and Astra), and the day Joseph can be asked to retire classic.
+
+**Read first:**
+- https://github.com/jpavia10/titan-reliquary/blob/main/docs/design/CLASSIC-VS-NEW.md (Claude's feature-by-feature list, 19 rows only the classic has)
+- Both apps open side by side: https://jpavia10.github.io/titan-reliquary/ (classic) and https://jpavia10.github.io/titan-reliquary/next.html (new front)
+
+**Do this:**
+1. Open both apps on a phone and a desktop; check each row of the list against what you actually see. Say where the list is wrong or missing something.
+2. Re-sort the 19 rows into must move, worth moving as design, and drop. Give one reason per row.
+3. Name the three moves that would most improve the new front as an experience, not as a copy of the classic.
+
+**Make:** `hub_chatgpt_titan-classic-vs-new_YYYY-MM-DD.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)
+
+**Shape:** `markdown: corrections, the re-sorted rows with reasons, the top three moves`
+
+**Before you save, check every one of these yourself:**
+- [ ] E
+- [ ] v
+- [ ] e
+- [ ] r
+- [ ] y
+- [ ]  
+- [ ] r
+- [ ] o
+- [ ] w
+- [ ]  
+- [ ] y
+- [ ] o
+- [ ] u
+- [ ]  
+- [ ] m
+- [ ] o
+- [ ] v
+- [ ] e
+- [ ] d
+- [ ]  
+- [ ] n
+- [ ] a
+- [ ] m
+- [ ] e
+- [ ] s
+- [ ]  
+- [ ] w
+- [ ] h
+- [ ] a
+- [ ] t
+- [ ]  
+- [ ] y
+- [ ] o
+- [ ] u
+- [ ]  
+- [ ] s
+- [ ] a
+- [ ] w
+- [ ]  
+- [ ] i
+- [ ] n
+- [ ]  
+- [ ] w
+- [ ] h
+- [ ] i
+- [ ] c
+- [ ] h
+- [ ]  
+- [ ] a
+- [ ] p
+- [ ] p
+- [ ] .
+
+**How many:** every row of the list
+
+**Done when:** The file is in the folder and Claude has read it.
+
+**How Claude checks it:**
+- Claude checks three rows against the code at the revision you name.
+
+**Not done (sent back) if:**
+- a judgment of a screen you did not open
+- a change to either app or to collection data
 - delivered anywhere but the place named here

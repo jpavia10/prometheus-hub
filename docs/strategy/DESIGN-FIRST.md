@@ -52,8 +52,9 @@ News, prices and errands nobody acts on (his example: gas prices in Tehachapi, a
 
 ## 3. Roles
 
-- **Astra (6.3):** Joseph's own commission, a redesigned flagship Prometheus experience (relayed 12 Dec: "Astra 6.3 is tasked to
-  redesign now"). Authorized, owner-directed creative work. Nobody redirects Astra to technical tasks or gives it chores. Claude
+- **Astra (6.3): Joseph's lead builder** ("my builder", 12 Dec). Joseph's own commission, a redesigned flagship Prometheus
+  experience (relayed 12 Dec: "Astra 6.3 is tasked to redesign now"), and now the Hub campaign's town, transitions, sound and
+  Odyssey, Kin and Athenaeum (C2, C3, C4, C6). Leads the visuals; Claude integrates. Authorized, owner-directed creative work. Nobody redirects Astra to technical tasks or gives it chores. Claude
   plans around it, never in parallel with it, and judges it as a creative director on the review page.
 - **Gemini 4 Neon (Gemini):** visual experiences, atmosphere, assets, architectural visualization. Hearth's digital home first.
   Each round must be visibly better than the last. **Reviewed first (Joseph, 12 Dec: "Neon should go under review first... I don't
@@ -62,7 +63,8 @@ News, prices and errands nobody acts on (his example: gas prices in Tehachapi, a
   Neon never merges its own work.
 - **Gemini 4 Carbon, Argon and other implementation agents:** substantial implementation, integration, graphics performance and
   the shared design system, each with one clear owner of each interface.
-- **ChatGPT:** architecture, critical review, usability evaluation, challenging design decisions. Less repeated fact-checking.
+- **ChatGPT (6.2, high effort): Joseph's reviewer.** Reviews everything and writes the prompts Joseph gives to Claude and to Astra
+  (12 Dec). Architecture, critical review, usability evaluation, challenging design decisions. Less repeated fact-checking.
   **Has full authority to add pillars** (Joseph, 12 Dec: "ChatGPT has full authority to add pillars. It's very smart."). It
   settles the final pillar list (including his entertainment, videos and music ideas) before the town is redesigned. Retiring a
   pillar stays Joseph's call.

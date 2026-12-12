@@ -1,6 +1,6 @@
 HOMEWORK — ChatGPT (every pillar)
 
-Updated 2026-12-12 16:23 UTC. 9 to do across 4 pillars.
+Updated 2026-12-12 16:28 UTC. 10 to do across 4 pillars.
 
 When Joseph asks 'do you have any homework for the Prometheus Hub project?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next, and keep going until every task you can do in this session is done. Then give Joseph a summary: for each task you worked, its id, done or not, the file (or branch) you saved and where, and what stopped you if it is not done; then how many are left. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -21,8 +21,9 @@ IN THIS ORDER:
 1. [Prometheus Hub] HUB-GPT-19 · Decide the final pillar list before the town is redesigned (you have full authority to add pillars), with Joseph's entertainment, videos and music ideas · due 2026-12-16
 2. [Midas Ledger] MID-GPT-02 · Midas Ledger: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
 3. [Prometheus Hub] HUB-GPT-18 · Design critic: the six flagships judged against exceptional products, then every review-page submission · due 2026-12-19
-4. [Prometheus Hub] HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed · due 2026-12-20
-5. [Athenaeum · Idea Vault] ATH-GPT-03 · Athenaeum: before any transcript import, the threat model and the import gate (15 tests) · due 2026-12-20
+4. [Athenaeum · Idea Vault] ATH-GPT-03 · Athenaeum: before any transcript import, the threat model and the import gate (15 tests) · due 2026-12-20
+5. [Prometheus Hub] HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed · due 2026-12-20 · waits for its input file
+6. [Prometheus Hub] HUB-GPT-20 · Titan: judge the classic-against-new comparison and say what must move before classic can retire · due 2026-12-23 · waits for its input file
 
 ==================== 1. PROMETHEUS HUB ====================
 ## 1. HUB-GPT-19 · Decide the final pillar list before the town is redesigned (you have full authority to add pillars), with Joseph's entertainment, videos and music ideas
@@ -156,6 +157,7 @@ IN THIS ORDER:
 
 **How Claude checks it:**
 - Claude reviews it against DESIGN-CRITIC-chatgpt.md; visual work goes on the review page with before/after screenshots.
+- Any Gemini Neon work you score is judged only on Claude's own screenshots matched to its code, never on Neon's renders.
 
 **Not done (sent back) if:** (and the rules at the top)
 - a point in DESIGN-CRITIC-chatgpt.md is not met
@@ -163,48 +165,8 @@ IN THIS ORDER:
 - real personal data
 - delivered anywhere but the place named here
 
-==================== 4. PROMETHEUS HUB ====================
-## 4. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
-
-**Due:** 2026-12-20 · **State:** now
-
-**What it unlocks:** The live check after every deploy finishes in minutes instead of nearly timing out.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PROOF-SHARDS-chatgpt.md (the whole assignment: baseline, interface, acceptance)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. Read PROOF-SHARDS-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.
-2. Meet every acceptance point and say in a short note how you checked each.
-
-**Make:** `hub_chatgpt_proof-shards_{YYYYMMDD-HHMM}.patch + .sha256.txt`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `as PROOF-SHARDS-chatgpt.md says`
-
-**Before you save, check every one of these yourself:**
-- [ ] Every acceptance point in PROOF-SHARDS-chatgpt.md holds on the baseline you name.
-- [ ] Nothing outside the files it allows is changed.
-- [ ] No real personal data.
-
-**How many:** 1
-
-**Done when:** Claude checks every acceptance point in PROOF-SHARDS-chatgpt.md and they hold.
-
-**How Claude checks it:**
-- Claude runs it against PROOF-SHARDS-chatgpt.md's acceptance list on the baseline.
-
-**Not done (sent back) if:** (and the rules at the top)
-- an acceptance point in PROOF-SHARDS-chatgpt.md fails
-- a change outside the files the assignment allows
-- real personal data
-- delivered anywhere but the place named here
-
-==================== 5. ATHENAEUM · IDEA VAULT ====================
-## 5. ATH-GPT-03 · Athenaeum: before any transcript import, the threat model and the import gate (15 tests)
+==================== 4. ATHENAEUM · IDEA VAULT ====================
+## 4. ATH-GPT-03 · Athenaeum: before any transcript import, the threat model and the import gate (15 tests)
 
 **Due:** 2026-12-20 · **State:** now
 
@@ -241,4 +203,132 @@ IN THIS ORDER:
 - an acceptance point in ATH-IMPORT-SAFETY-chatgpt.md fails
 - a change outside the files the assignment allows
 - real personal data
+- delivered anywhere but the place named here
+
+==================== 5. PROMETHEUS HUB ====================
+## 5. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
+
+**Due:** 2026-12-20 · **State:** next (starts when the file it checks is in the folder)
+
+**What it unlocks:** The live check after every deploy finishes in minutes instead of nearly timing out.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PROOF-SHARDS-chatgpt.md (the whole assignment: baseline, interface, acceptance)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. Read PROOF-SHARDS-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.
+2. Meet every acceptance point and say in a short note how you checked each.
+
+**Make:** `hub_chatgpt_proof-shards_{YYYYMMDD-HHMM}.patch + .sha256.txt`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `as PROOF-SHARDS-chatgpt.md says`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every acceptance point in PROOF-SHARDS-chatgpt.md holds on the baseline you name.
+- [ ] Nothing outside the files it allows is changed.
+- [ ] No real personal data.
+
+**How many:** 1
+
+**Done when:** Claude checks every acceptance point in PROOF-SHARDS-chatgpt.md and they hold.
+
+**How Claude checks it:**
+- Claude runs it against PROOF-SHARDS-chatgpt.md's acceptance list on the baseline.
+
+**Not done (sent back) if:** (and the rules at the top)
+- an acceptance point in PROOF-SHARDS-chatgpt.md fails
+- a change outside the files the assignment allows
+- real personal data
+- delivered anywhere but the place named here
+
+==================== 6. PROMETHEUS HUB ====================
+## 6. HUB-GPT-20 · Titan: judge the classic-against-new comparison and say what must move before classic can retire
+
+**Due:** 2026-12-23 · **State:** next (starts when the file it checks is in the folder)
+
+**What it unlocks:** The order of Titan's next design work (Duet and Astra), and the day Joseph can be asked to retire classic.
+
+**Read first:**
+- https://github.com/jpavia10/titan-reliquary/blob/main/docs/design/CLASSIC-VS-NEW.md (Claude's feature-by-feature list, 19 rows only the classic has)
+- Both apps open side by side: https://jpavia10.github.io/titan-reliquary/ (classic) and https://jpavia10.github.io/titan-reliquary/next.html (new front)
+
+**Do this:**
+1. Open both apps on a phone and a desktop; check each row of the list against what you actually see. Say where the list is wrong or missing something.
+2. Re-sort the 19 rows into must move, worth moving as design, and drop. Give one reason per row.
+3. Name the three moves that would most improve the new front as an experience, not as a copy of the classic.
+
+**Make:** `hub_chatgpt_titan-classic-vs-new_YYYY-MM-DD.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)
+
+**Shape:** `markdown: corrections, the re-sorted rows with reasons, the top three moves`
+
+**Before you save, check every one of these yourself:**
+- [ ] E
+- [ ] v
+- [ ] e
+- [ ] r
+- [ ] y
+- [ ]  
+- [ ] r
+- [ ] o
+- [ ] w
+- [ ]  
+- [ ] y
+- [ ] o
+- [ ] u
+- [ ]  
+- [ ] m
+- [ ] o
+- [ ] v
+- [ ] e
+- [ ] d
+- [ ]  
+- [ ] n
+- [ ] a
+- [ ] m
+- [ ] e
+- [ ] s
+- [ ]  
+- [ ] w
+- [ ] h
+- [ ] a
+- [ ] t
+- [ ]  
+- [ ] y
+- [ ] o
+- [ ] u
+- [ ]  
+- [ ] s
+- [ ] a
+- [ ] w
+- [ ]  
+- [ ] i
+- [ ] n
+- [ ]  
+- [ ] w
+- [ ] h
+- [ ] i
+- [ ] c
+- [ ] h
+- [ ]  
+- [ ] a
+- [ ] p
+- [ ] p
+- [ ] .
+
+**How many:** every row of the list
+
+**Done when:** The file is in the folder and Claude has read it.
+
+**How Claude checks it:**
+- Claude checks three rows against the code at the revision you name.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a judgment of a screen you did not open
+- a change to either app or to collection data
 - delivered anywhere but the place named here

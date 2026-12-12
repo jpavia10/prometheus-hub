@@ -1,6 +1,6 @@
 HOMEWORK — Gemini (every pillar)
 
-Updated 2026-12-12 16:23 UTC. 27 to do across 9 pillars.
+Updated 2026-12-12 16:28 UTC. 27 to do across 9 pillars.
 
 When Joseph asks 'do you have any homework for the Prometheus Hub project?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next, and keep going until every task you can do in this session is done. Then give Joseph a summary: for each task you worked, its id, done or not, the file (or branch) you saved and where, and what stopped you if it is not done; then how many are left. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -20,16 +20,16 @@ EVERY TASK BELOW IS SENT BACK IF:
 IN THIS ORDER:
 1. [Hephaestus Hearth] HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other) · due 2026-12-13
 2. [Kin] KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname · due 2026-12-13
-3. [Prometheus Hub] HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each) · due 2026-12-14
-4. [Prometheus Hub] HUB-GEM-33 · Re-source the rows of your 11 Dec run that did not hold (19 single rows, plus Piano's composer dates and Polis's effective dates) · due 2026-12-16
-5. [Kairos Meridian] KAI-GEM-23 · Kairos: the UPS year-end delivery-time extension row re-cited on a page that loads (the PDF now returns blank) · due 2026-12-17
-6. [Garage] GAR-GEM-27 · Garage: two maintenance rows re-cited (Sorento spark plug interval on Kia webhelp; the MT-07 fork-oil quote split into its own sentences) · due 2026-12-17
-7. [Bastion · Mountain Prep] BAS-GEM-24 · Bastion: six road-closure and fuel-code rows re-cited (Kern press release and Ventura Board letter for two closures; ICC Chapter 61 section pages for four fuel rows) · due 2026-12-17
-8. [Athenaeum · Idea Vault] ATH-GEM-27 · Athenaeum: the 1917 Mexican Constitution entry re-cited, and day-level sources for the Coloma gold find and the Treaty of Guadalupe Hidalgo · due 2026-12-17
-9. [Privacy · CA DROP] PRI-GEM-23 · Privacy: two rows re-cited on pages that carry them (ChexSystems' freeze phone number; Meta's 'Activity from other businesses' settings path) · due 2026-12-17
-10. [Hephaestus Hearth] HEA-GEM-41 · Hearth 3D, round 3 on main d154: labels that never overlap, furniture for the 5 empty rooms, 30 fps budget · due 2026-12-19
-11. [Prometheus Hub] HUB-GEM-34 · Neon: the transition films and the atmosphere presets' imagery, made with the existing Gemini tooling only (branch neon/transitions) · due 2026-12-22
-12. [Hephaestus Hearth] HEA-GEM-50 · Hearth: the arrival, the home as a place you walk up to and into (a lab page on the same 3D scene, after 42 and 41) · due 2026-12-23
+3. [Hephaestus Hearth] HEA-GEM-41 · Hearth 3D, round 3 on main d154: labels that never overlap, furniture for the 5 empty rooms, 30 fps budget · due 2026-12-19
+4. [Prometheus Hub] HUB-GEM-34 · Neon: the transition films and the atmosphere presets' imagery, made with the existing Gemini tooling only (branch neon/transitions) · due 2026-12-22
+5. [Hephaestus Hearth] HEA-GEM-50 · Hearth: the arrival, the home as a place you walk up to and into (a lab page on the same 3D scene, after 42 and 41) · due 2026-12-23
+6. [Prometheus Hub] HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each) · due 2026-12-19 · waits for its input file
+7. [Prometheus Hub] HUB-GEM-33 · Re-source the rows of your 11 Dec run that did not hold (19 single rows, plus Piano's composer dates and Polis's effective dates) · due 2026-12-23 · waits for its input file
+8. [Kairos Meridian] KAI-GEM-23 · Kairos: the UPS year-end delivery-time extension row re-cited on a page that loads (the PDF now returns blank) · due 2026-12-24 · waits for its input file
+9. [Garage] GAR-GEM-27 · Garage: two maintenance rows re-cited (Sorento spark plug interval on Kia webhelp; the MT-07 fork-oil quote split into its own sentences) · due 2026-12-24 · waits for its input file
+10. [Bastion · Mountain Prep] BAS-GEM-24 · Bastion: six road-closure and fuel-code rows re-cited (Kern press release and Ventura Board letter for two closures; ICC Chapter 61 section pages for four fuel rows) · due 2026-12-24 · waits for its input file
+11. [Athenaeum · Idea Vault] ATH-GEM-27 · Athenaeum: the 1917 Mexican Constitution entry re-cited, and day-level sources for the Coloma gold find and the Treaty of Guadalupe Hidalgo · due 2026-12-24 · waits for its input file
+12. [Privacy · CA DROP] PRI-GEM-23 · Privacy: two rows re-cited on pages that carry them (ChexSystems' freeze phone number; Meta's 'Activity from other businesses' settings path) · due 2026-12-24 · waits for its input file
 
 ==================== 1. HEPHAESTUS HEARTH ====================
 ## 1. HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other)
@@ -72,6 +72,7 @@ IN THIS ORDER:
 **Done when:** Three pictures that match the exterior and each other.
 
 **How Claude checks it:**
+- Independent review first (Joseph, 12 Dec: Neon "should go under review first"): Claude shoots the branch with tools/review/shoot.py and matches the shots to the code; Neon's own previews and renders are not evidence. Nothing is integrated until that review holds.
 - Claude compares each against the exterior and house-config.json.
 
 **Not done (sent back) if:** (and the rules at the top)
@@ -132,345 +133,8 @@ IN THIS ORDER:
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-==================== 3. PROMETHEUS HUB ====================
-## 3. HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)
-
-**Due:** 2026-12-14 · **State:** now
-
-**What it unlocks:** Prometheus Hub shows it as a sourced panel once Claude and a second reader have checked it.
-
-**Read first:**
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars.json
-
-**Do this:**
-1. Read each pillar's 'what' in pillars.json and open its page.
-2. Write one plain line per pillar, under 70 characters, saying what it does for Joseph. No marketing words.
-
-**Make:** `hub_gemini_pillar-lines_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `pillar` (text): pillar id
-- `now` (text): the current line
-- `new` (text): under 70 characters
-- `why` (text): what the new line fixes
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 28
-
-**Done when:** 28 rows, each from the page that publishes it.
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 4. PROMETHEUS HUB ====================
-## 4. HUB-GEM-33 · Re-source the rows of your 11 Dec run that did not hold (19 single rows, plus Piano's composer dates and Polis's effective dates)
-
-**Due:** 2026-12-16 · **State:** now
-
-**What it unlocks:** Each fixed row joins its panel or Athenaeum's history.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/review/gemini-resource-r11.json (each row: file, row, why)
-
-**Do this:**
-1. For each row: find a page that says it and copy the quote word for word, or trim the claim to what the cited page says. Keep the original file's shape.
-2. One fix file per original file, named {original slug}-fix_{YYYYMMDD-HHMM}.json, rows keeping their original n.
-
-**Make:** `{original slug}-fix_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `the original file's shape, only the fixed rows`
-
-**Every field, exactly:**
-- `country` (text): issuing country in English, or null
-- `year` (text): Western year of the date on the shown side, or null
-- `denom` (text): value and unit as on the coin, or null
-- `mint` (text): mint mark letters; "" if the shown side has none; null if you cannot tell
-- `km` (text): Krause number without 'KM#', or null
-- `confidence` (text): high / med / low for the whole answer
-
-**Before you save, check every one of these yourself:**
-- [ ] All 30 keys, each with the six fields.
-- [ ] Every null is a real 'cannot tell', not a skipped photo.
-- [ ] Nothing came from the Titan repository's data or an earlier run.
-- [ ] Valid JSON, named exactly as asked.
-
-**How many:** 21
-
-**Done when:** All 30 answered and saved.
-
-**How Claude checks it:**
-- Claude scores it with tools/bakeoff/score.py against the sealed key (its sha256 is in tools/bakeoff/commitments.jsonl) and tells you only the totals.
-
-**Not done (sent back) if:** (and the rules at the top)
-- an answer that matches the record but not the photo (looked up)
-- fewer than the count
-- not the shape PROMPT.md asks for
-
-==================== 5. KAIROS MERIDIAN ====================
-## 5. KAI-GEM-23 · Kairos: the UPS year-end delivery-time extension row re-cited on a page that loads (the PDF now returns blank)
-
-**Due:** 2026-12-17 · **State:** now
-
-**What it unlocks:** The rows go back into the panel once Claude's quote check and a second reader have checked them.
-
-**Read first:**
-- https://www.ups.com/us/en/support/shipping-support/shipping-services/holiday-shipping-schedule
-
-**Do this:**
-1. The extension line (Nov 27 - Jan 2: 90 minutes / 3:00 p.m. / end of day) word for word from a UPS page or UPS PDF that loads today.
-
-**Make:** `kairos_gemini_ups-holiday-recite_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 1
-
-**Done when:** 1 rows, each from the page that publishes it (fewer true rows beat filler).
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 6. GARAGE ====================
-## 6. GAR-GEM-27 · Garage: two maintenance rows re-cited (Sorento spark plug interval on Kia webhelp; the MT-07 fork-oil quote split into its own sentences)
-
-**Due:** 2026-12-17 · **State:** now
-
-**What it unlocks:** The rows go back into the panel once Claude's quote check and a second reader have checked them.
-
-**Read first:**
-- https://webhelp.kia.com/
-- Yamaha MT-07 owner's manual (yamaha-motor.com manual library), p. 7-30
-
-**Do this:**
-1. The Kia webhelp scheduled-maintenance topic for the MQ4 Sorento Hybrid that states the spark plug interval, quoted word for word.
-2. The MT-07 fork-oil interval as one sentence from p. 7-30, or two quotes each word for word.
-
-**Make:** `garage_gemini_fluids-recite_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 2
-
-**Done when:** 2 rows, each from the page that publishes it (fewer true rows beat filler).
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 7. BASTION · MOUNTAIN PREP ====================
-## 7. BAS-GEM-24 · Bastion: six road-closure and fuel-code rows re-cited (Kern press release and Ventura Board letter for two closures; ICC Chapter 61 section pages for four fuel rows)
-
-**Due:** 2026-12-17 · **State:** now
-
-**What it unlocks:** The rows go back into the panel once Claude's quote check and a second reader have checked them.
-
-**Read first:**
-- https://www.kernpublicworks.com/
-- https://www.venturacounty.gov/
-- https://codes.iccsafe.org/
-
-**Do this:**
-1. Each row's quote on a page that shows it today (the county's press release or Board letter; ICC's section URL), word for word.
-
-**Make:** `bastion_gemini_closures-fuel-recite_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 6
-
-**Done when:** 6 rows, each from the page that publishes it (fewer true rows beat filler).
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 8. ATHENAEUM · IDEA VAULT ====================
-## 8. ATH-GEM-27 · Athenaeum: the 1917 Mexican Constitution entry re-cited, and day-level sources for the Coloma gold find and the Treaty of Guadalupe Hidalgo
-
-**Due:** 2026-12-17 · **State:** now
-
-**What it unlocks:** The rows go back into the panel once Claude's quote check and a second reader have checked them.
-
-**Read first:**
-- https://www.inah.gob.mx/
-- https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo
-- https://www.parks.ca.gov/
-
-**Do this:**
-1. An official page for the 5 February 1917 promulgation, word for word.
-2. Official pages that give 24 January 1848 (Coloma) and 2 February 1848 (the treaty), word for word.
-
-**Make:** `athenaeum_gemini_history-recite_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 3
-
-**Done when:** 3 rows, each from the page that publishes it (fewer true rows beat filler).
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 9. PRIVACY · CA DROP ====================
-## 9. PRI-GEM-23 · Privacy: two rows re-cited on pages that carry them (ChexSystems' freeze phone number; Meta's 'Activity from other businesses' settings path)
-
-**Due:** 2026-12-17 · **State:** now
-
-**What it unlocks:** The rows go back into the panel once Claude's quote check and a second reader have checked them.
-
-**Read first:**
-- https://www.chexsystems.com/
-- https://www.facebook.com/help/
-
-**Do this:**
-1. ChexSystems' own page that prints its security-freeze phone number, with the line word for word.
-2. Meta's help-center page that names the path to Activity from other businesses, word for word.
-
-**Make:** `privacy_gemini_freeze-meta-recite_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 2
-
-**Done when:** 2 rows, each from the page that publishes it (fewer true rows beat filler).
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-- Muse second-reads the file before anything is built on it.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 10. HEPHAESTUS HEARTH ====================
-## 10. HEA-GEM-41 · Hearth 3D, round 3 on main d154: labels that never overlap, furniture for the 5 empty rooms, 30 fps budget
+==================== 3. HEPHAESTUS HEARTH ====================
+## 3. HEA-GEM-41 · Hearth 3D, round 3 on main d154: labels that never overlap, furniture for the 5 empty rooms, 30 fps budget
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -520,6 +184,7 @@ IN THIS ORDER:
 **Done when:** All 4 criteria in the CHANGELOG with measured results, and Claude's phone-size browser test agrees.
 
 **How Claude checks it:**
+- Independent review first (Joseph, 12 Dec: Neon "should go under review first"): Claude shoots the branch with tools/review/shoot.py and matches the shots to the code; Neon's own previews and renders are not evidence. Nothing is integrated until that review holds.
 - Claude runs Hearth at 384 x 832: labels counted for overlap on every floor, api._debug() numbers, rebuild() and walk collision still pass, no script errors.
 
 **Not done (sent back) if:** (and the rules at the top)
@@ -528,8 +193,8 @@ IN THIS ORDER:
 - an index.html, app.js or app.css in the zip
 - a criterion marked pass without a number
 
-==================== 11. PROMETHEUS HUB ====================
-## 11. HUB-GEM-34 · Neon: the transition films and the atmosphere presets' imagery, made with the existing Gemini tooling only (branch neon/transitions)
+==================== 4. PROMETHEUS HUB ====================
+## 4. HUB-GEM-34 · Neon: the transition films and the atmosphere presets' imagery, made with the existing Gemini tooling only (branch neon/transitions)
 
 **Due:** 2026-12-22 · **State:** now
 
@@ -570,8 +235,8 @@ IN THIS ORDER:
 - an API key or token in any file
 - delivered anywhere but the place named here
 
-==================== 12. HEPHAESTUS HEARTH ====================
-## 12. HEA-GEM-50 · Hearth: the arrival, the home as a place you walk up to and into (a lab page on the same 3D scene, after 42 and 41)
+==================== 5. HEPHAESTUS HEARTH ====================
+## 5. HEA-GEM-50 · Hearth: the arrival, the home as a place you walk up to and into (a lab page on the same 3D scene, after 42 and 41)
 
 **Due:** 2026-12-23 · **State:** now
 
@@ -601,6 +266,7 @@ IN THIS ORDER:
 **Done when:** Claude checks it against HEARTH-HOME-neon.md and DESIGN-FIRST.md section 7, and it holds.
 
 **How Claude checks it:**
+- Independent review first (Joseph, 12 Dec: Neon "should go under review first"): Claude shoots the branch with tools/review/shoot.py and matches the shots to the code; Neon's own previews and renders are not evidence. Nothing is integrated until that review holds.
 - Claude reviews it against HEARTH-HOME-neon.md; visual work goes on the review page with before/after screenshots.
 
 **Not done (sent back) if:** (and the rules at the top)
@@ -608,3 +274,340 @@ IN THIS ORDER:
 - visual work without real screenshots (concept art is not evidence)
 - real personal data
 - delivered anywhere but the place named here
+
+==================== 6. PROMETHEUS HUB ====================
+## 6. HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)
+
+**Due:** 2026-12-19 · **State:** next (starts when the file it checks is in the folder)
+
+**What it unlocks:** Prometheus Hub shows it as a sourced panel once Claude and a second reader have checked it.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars.json
+
+**Do this:**
+1. Read each pillar's 'what' in pillars.json and open its page.
+2. Write one plain line per pillar, under 70 characters, saying what it does for Joseph. No marketing words.
+
+**Make:** `hub_gemini_pillar-lines_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `pillar` (text): pillar id
+- `now` (text): the current line
+- `new` (text): under 70 characters
+- `why` (text): what the new line fixes
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 28
+
+**Done when:** 28 rows, each from the page that publishes it.
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 7. PROMETHEUS HUB ====================
+## 7. HUB-GEM-33 · Re-source the rows of your 11 Dec run that did not hold (19 single rows, plus Piano's composer dates and Polis's effective dates)
+
+**Due:** 2026-12-23 · **State:** next (starts when the file it checks is in the folder)
+
+**What it unlocks:** Each fixed row joins its panel or Athenaeum's history.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/review/gemini-resource-r11.json (each row: file, row, why)
+
+**Do this:**
+1. For each row: find a page that says it and copy the quote word for word, or trim the claim to what the cited page says. Keep the original file's shape.
+2. One fix file per original file, named {original slug}-fix_{YYYYMMDD-HHMM}.json, rows keeping their original n.
+
+**Make:** `{original slug}-fix_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `the original file's shape, only the fixed rows`
+
+**Every field, exactly:**
+- `country` (text): issuing country in English, or null
+- `year` (text): Western year of the date on the shown side, or null
+- `denom` (text): value and unit as on the coin, or null
+- `mint` (text): mint mark letters; "" if the shown side has none; null if you cannot tell
+- `km` (text): Krause number without 'KM#', or null
+- `confidence` (text): high / med / low for the whole answer
+
+**Before you save, check every one of these yourself:**
+- [ ] All 30 keys, each with the six fields.
+- [ ] Every null is a real 'cannot tell', not a skipped photo.
+- [ ] Nothing came from the Titan repository's data or an earlier run.
+- [ ] Valid JSON, named exactly as asked.
+
+**How many:** 21
+
+**Done when:** All 30 answered and saved.
+
+**How Claude checks it:**
+- Claude scores it with tools/bakeoff/score.py against the sealed key (its sha256 is in tools/bakeoff/commitments.jsonl) and tells you only the totals.
+
+**Not done (sent back) if:** (and the rules at the top)
+- an answer that matches the record but not the photo (looked up)
+- fewer than the count
+- not the shape PROMPT.md asks for
+
+==================== 8. KAIROS MERIDIAN ====================
+## 8. KAI-GEM-23 · Kairos: the UPS year-end delivery-time extension row re-cited on a page that loads (the PDF now returns blank)
+
+**Due:** 2026-12-24 · **State:** next (starts when the file it checks is in the folder)
+
+**What it unlocks:** The rows go back into the panel once Claude's quote check and a second reader have checked them.
+
+**Read first:**
+- https://www.ups.com/us/en/support/shipping-support/shipping-services/holiday-shipping-schedule
+
+**Do this:**
+1. The extension line (Nov 27 - Jan 2: 90 minutes / 3:00 p.m. / end of day) word for word from a UPS page or UPS PDF that loads today.
+
+**Make:** `kairos_gemini_ups-holiday-recite_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 1
+
+**Done when:** 1 rows, each from the page that publishes it (fewer true rows beat filler).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 9. GARAGE ====================
+## 9. GAR-GEM-27 · Garage: two maintenance rows re-cited (Sorento spark plug interval on Kia webhelp; the MT-07 fork-oil quote split into its own sentences)
+
+**Due:** 2026-12-24 · **State:** next (starts when the file it checks is in the folder)
+
+**What it unlocks:** The rows go back into the panel once Claude's quote check and a second reader have checked them.
+
+**Read first:**
+- https://webhelp.kia.com/
+- Yamaha MT-07 owner's manual (yamaha-motor.com manual library), p. 7-30
+
+**Do this:**
+1. The Kia webhelp scheduled-maintenance topic for the MQ4 Sorento Hybrid that states the spark plug interval, quoted word for word.
+2. The MT-07 fork-oil interval as one sentence from p. 7-30, or two quotes each word for word.
+
+**Make:** `garage_gemini_fluids-recite_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 2
+
+**Done when:** 2 rows, each from the page that publishes it (fewer true rows beat filler).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 10. BASTION · MOUNTAIN PREP ====================
+## 10. BAS-GEM-24 · Bastion: six road-closure and fuel-code rows re-cited (Kern press release and Ventura Board letter for two closures; ICC Chapter 61 section pages for four fuel rows)
+
+**Due:** 2026-12-24 · **State:** next (starts when the file it checks is in the folder)
+
+**What it unlocks:** The rows go back into the panel once Claude's quote check and a second reader have checked them.
+
+**Read first:**
+- https://www.kernpublicworks.com/
+- https://www.venturacounty.gov/
+- https://codes.iccsafe.org/
+
+**Do this:**
+1. Each row's quote on a page that shows it today (the county's press release or Board letter; ICC's section URL), word for word.
+
+**Make:** `bastion_gemini_closures-fuel-recite_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 6
+
+**Done when:** 6 rows, each from the page that publishes it (fewer true rows beat filler).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 11. ATHENAEUM · IDEA VAULT ====================
+## 11. ATH-GEM-27 · Athenaeum: the 1917 Mexican Constitution entry re-cited, and day-level sources for the Coloma gold find and the Treaty of Guadalupe Hidalgo
+
+**Due:** 2026-12-24 · **State:** next (starts when the file it checks is in the folder)
+
+**What it unlocks:** The rows go back into the panel once Claude's quote check and a second reader have checked them.
+
+**Read first:**
+- https://www.inah.gob.mx/
+- https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo
+- https://www.parks.ca.gov/
+
+**Do this:**
+1. An official page for the 5 February 1917 promulgation, word for word.
+2. Official pages that give 24 January 1848 (Coloma) and 2 February 1848 (the treaty), word for word.
+
+**Make:** `athenaeum_gemini_history-recite_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 3
+
+**Done when:** 3 rows, each from the page that publishes it (fewer true rows beat filler).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 12. PRIVACY · CA DROP ====================
+## 12. PRI-GEM-23 · Privacy: two rows re-cited on pages that carry them (ChexSystems' freeze phone number; Meta's 'Activity from other businesses' settings path)
+
+**Due:** 2026-12-24 · **State:** next (starts when the file it checks is in the folder)
+
+**What it unlocks:** The rows go back into the panel once Claude's quote check and a second reader have checked them.
+
+**Read first:**
+- https://www.chexsystems.com/
+- https://www.facebook.com/help/
+
+**Do this:**
+1. ChexSystems' own page that prints its security-freeze phone number, with the line word for word.
+2. Meta's help-center page that names the path to Activity from other businesses, word for word.
+
+**Make:** `privacy_gemini_freeze-meta-recite_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 2
+
+**Done when:** 2 rows, each from the page that publishes it (fewer true rows beat filler).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+- Muse second-reads the file before anything is built on it.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)

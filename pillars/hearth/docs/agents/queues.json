@@ -37,6 +37,7 @@
      ],
      "done_when": "Claude checks it against HEARTH-HOME-neon.md and DESIGN-FIRST.md section 7, and it holds.",
      "checks": [
+      "Independent review first (Joseph, 12 Dec: Neon \"should go under review first\"): Claude shoots the branch with tools/review/shoot.py and matches the shots to the code; Neon's own previews and renders are not evidence. Nothing is integrated until that review holds.",
       "Claude reviews it against HEARTH-HOME-neon.md; visual work goes on the review page with before/after screenshots."
      ],
      "rejected_if": [
@@ -2554,6 +2555,7 @@
      ],
      "done_when": "All 4 criteria in the CHANGELOG with measured results, and Claude's phone-size browser test agrees.",
      "checks": [
+      "Independent review first (Joseph, 12 Dec: Neon \"should go under review first\"): Claude shoots the branch with tools/review/shoot.py and matches the shots to the code; Neon's own previews and renders are not evidence. Nothing is integrated until that review holds.",
       "Claude runs Hearth at 384 x 832: labels counted for overlap on every floor, api._debug() numbers, rebuild() and walk collision still pass, no script errors."
      ],
      "rejected_if": [
@@ -2631,6 +2633,7 @@
      ],
      "done_when": "Three pictures that match the exterior and each other.",
      "checks": [
+      "Independent review first (Joseph, 12 Dec: Neon \"should go under review first\"): Claude shoots the branch with tools/review/shoot.py and matches the shots to the code; Neon's own previews and renders are not evidence. Nothing is integrated until that review holds.",
       "Claude compares each against the exterior and house-config.json."
      ],
      "rejected_if": [

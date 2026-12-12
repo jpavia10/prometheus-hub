@@ -2605,13 +2605,13 @@
      }
     },
     {
-     "state": "now",
+     "state": "next",
      "added": "2026-12-07",
      "id": "HUB-GEM-30",
      "title": "Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)",
-     "due": "2026-12-14",
+     "due": "2026-12-19",
      "class": "F",
-     "why": "The desk shows one line per pillar; several are jargon (\"Zero-knowledge encrypted\", \"multi-condition\").",
+     "why": "12 Dec replan (Joseph's call): waits for the final pillar list (HUB-GPT-19, due 16 Dec): new pillars need lines too, and retired ones need none. The desk shows one line per pillar; several are jargon (\"Zero-knowledge encrypted\", \"multi-condition\").",
      "unlocks": "Prometheus Hub shows it as a sourced panel once Claude and a second reader have checked it.",
      "inputs": [
       "https://github.com/jpavia10/prometheus-hub/blob/main/pillars.json"
@@ -2865,11 +2865,11 @@
     {
      "id": "HUB-GEM-33",
      "title": "Re-source the rows of your 11 Dec run that did not hold (19 single rows, plus Piano's composer dates and Polis's effective dates)",
-     "state": "now",
+     "state": "next",
      "added": "2026-12-11",
-     "due": "2026-12-16",
+     "due": "2026-12-23",
      "class": "E",
-     "why": "Your 11 Dec run scored 9-10 almost everywhere; these 19 rows are what kept a few files from 10.",
+     "why": "12 Dec replan (Joseph's call): source fixes come after your Neon commission (HUB-GEM-34) and Hearth. Your 11 Dec run scored 9-10 almost everywhere; these 19 rows are what kept a few files from 10.",
      "unlocks": "Each fixed row joins its panel or Athenaeum's history.",
      "inputs": [
       "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/review/gemini-resource-r11.json (each row: file, row, why)"
@@ -3638,13 +3638,13 @@
      "review": "Reviewed by Claude 2026-12-12 (score 10, row 652): Traced the warm chip to GFS against NWS's period forecast (not a point, elevation or unit bug) and found two real defects: the today row now agrees with the face, the source is labelled and the model pinned."
     },
     {
-     "state": "now",
+     "state": "next",
      "added": "2026-12-12",
      "id": "HUB-MUS-14",
      "title": "Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park (round 2: 12 to 19 Dec)",
      "due": "2026-12-19",
      "class": "F",
-     "why": "Grok's three reads on 11 Dec (HUB-GRK-07) found the chip's high 4-10 F above the NWS forecast all day, and its day row saying Fog under a Clear face.",
+     "why": "12 Dec replan (Joseph's call): a real defect, but after the hub's first ten seconds (HUB-MUS-16). Grok's three reads on 11 Dec (HUB-GRK-07) found the chip's high 4-10 F above the NWS forecast all day, and its day row saying Fog under a Clear face.",
      "unlocks": "Claude fixes the chip's source or its rounding, or labels it as a model forecast, from what you find.",
      "inputs": [
       "https://github.com/jpavia10/prometheus-hub/blob/main/deck/views/wxchip.js",
@@ -3763,7 +3763,8 @@
      ],
      "done_when": "Claude checks it against DESIGN-CRITIC-chatgpt.md and DESIGN-FIRST.md section 7, and it holds.",
      "checks": [
-      "Claude reviews it against DESIGN-CRITIC-chatgpt.md; visual work goes on the review page with before/after screenshots."
+      "Claude reviews it against DESIGN-CRITIC-chatgpt.md; visual work goes on the review page with before/after screenshots.",
+      "Any Gemini Neon work you score is judged only on Claude's own screenshots matched to its code, never on Neon's renders."
      ],
      "rejected_if": [
       "a point in DESIGN-CRITIC-chatgpt.md is not met",
@@ -4100,11 +4101,11 @@
     {
      "id": "HUB-GPT-13",
      "title": "The live proof suite in parallel shards, under 10 minutes, no proof changed",
-     "state": "now",
+     "state": "next",
      "added": "2026-12-11",
      "due": "2026-12-20",
      "class": "E",
-     "why": "Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.",
+     "why": "12 Dec replan (Joseph's call): engineering is 10% of effort; the pillar list (HUB-GPT-19) and the design critique (HUB-GPT-18) come first. Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.",
      "unlocks": "The live check after every deploy finishes in minutes instead of nearly timing out.",
      "inputs": [
       "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PROOF-SHARDS-chatgpt.md (the whole assignment: baseline, interface, acceptance)",
@@ -4476,6 +4477,41 @@
       "an API key or token in any file",
       "delivered anywhere but the place named here"
      ]
+    },
+    {
+     "id": "HUB-GPT-20",
+     "title": "Titan: judge the classic-against-new comparison and say what must move before classic can retire",
+     "state": "next",
+     "added": "2026-12-12",
+     "due": "2026-12-23",
+     "class": "X",
+     "why": "Joseph, 12 Dec: he likes Titan's new front better and keeps the classic only \"to compare and contrast\", not permanently. Retiring classic is his call; your judgment decides when it is safe to ask him.",
+     "unlocks": "The order of Titan's next design work (Duet and Astra), and the day Joseph can be asked to retire classic.",
+     "inputs": [
+      "https://github.com/jpavia10/titan-reliquary/blob/main/docs/design/CLASSIC-VS-NEW.md (Claude's feature-by-feature list, 19 rows only the classic has)",
+      "Both apps open side by side: https://jpavia10.github.io/titan-reliquary/ (classic) and https://jpavia10.github.io/titan-reliquary/next.html (new front)"
+     ],
+     "steps": [
+      "Open both apps on a phone and a desktop; check each row of the list against what you actually see. Say where the list is wrong or missing something.",
+      "Re-sort the 19 rows into must move, worth moving as design, and drop. Give one reason per row.",
+      "Name the three moves that would most improve the new front as an experience, not as a copy of the classic."
+     ],
+     "deliver": {
+      "file": "hub_chatgpt_titan-classic-vs-new_YYYY-MM-DD.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+      "shape": "markdown: corrections, the re-sorted rows with reasons, the top three moves"
+     },
+     "count": "every row of the list",
+     "self_check": "Every row you moved names what you saw in which app.",
+     "done_when": "The file is in the folder and Claude has read it.",
+     "checks": [
+      "Claude checks three rows against the code at the revision you name."
+     ],
+     "rejected_if": [
+      "a judgment of a screen you did not open",
+      "a change to either app or to collection data",
+      "delivered anywhere but the place named here"
+     ]
     }
    ]
   },
@@ -4662,6 +4698,7 @@
      "why": "Joseph, 12 Dec call: he likes the city with the pillars; \"more of like a animated effect, like more depth, and better.\" Waits for HUB-GPT-19.",
      "unlocks": "A town that feels alive and deep, built once for every pillar.",
      "inputs": [
+      "The final pillar list from ChatGPT (HUB-GPT-19, due 16 Dec): lay the town out for that list, not today's 28.",
       "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C2: the whole commission)",
       "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)"
      ],

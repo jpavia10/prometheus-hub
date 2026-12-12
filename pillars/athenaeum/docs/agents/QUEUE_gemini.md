@@ -4,15 +4,15 @@
 
 **DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. You are Gemini 4 Neon: visual experiences, atmosphere, assets and architectural visualization, Hearth's digital home first (docs/architecture/assignments/HEARTH-HOME-neon.md). Each round must look visibly better than the last, shown in real screenshots.**
 
-Updated 2026-12-12 16:23 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-12 16:28 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
 ## 1. ATH-GEM-27 · Athenaeum: the 1917 Mexican Constitution entry re-cited, and day-level sources for the Coloma gold find and the Treaty of Guadalupe Hidalgo
 
-**Due:** 2026-12-17 · **State:** now
+**Due:** 2026-12-24 · **State:** next (starts when the file it checks is in the folder)
 
-**Why:** Muse's audit (12 Dec): the SCJN page loops on itself; the two 1848 entries now show only the year because their pages give no day.
+**Why:** 12 Dec replan (Joseph's call): source fixes come after your design commissions (Neon, Hearth, Kin album). Muse's audit (12 Dec): the SCJN page loops on itself; the two 1848 entries now show only the year because their pages give no day.
 
 **What it unlocks:** The rows go back into the panel once Claude's quote check and a second reader have checked them.
 

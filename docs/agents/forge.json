@@ -1,6 +1,6 @@
 {
- "built": "2026-12-12T16:23:18Z",
- "checked": "2026-12-12T16:23:18Z",
+ "built": "2026-12-12T16:28:16Z",
+ "checked": "2026-12-12T16:28:16Z",
  "version": 2,
  "today": "2026-12-12",
  "sources": {
@@ -23,28 +23,28 @@
   "pending_scores": 3
  },
  "totals": {
-  "todo": 53,
+  "todo": 44,
   "late": 2,
-  "due7": 38,
+  "due7": 30,
   "delivered": 3,
-  "queued": 7,
+  "queued": 17,
   "withdrawn": 174,
   "suspended": 278
  },
  "per": {
   "Gemini": {
-   "todo": 25,
+   "todo": 18,
    "late": 0,
-   "due7": 23,
+   "due7": 16,
    "delivered": 0,
-   "queued": 2,
+   "queued": 9,
    "done7": 71,
    "withdrawn": 67,
    "suspended": 86,
-   "items": 148,
+   "items": 85,
    "floor": 0,
    "by": {
-    "hub": 12,
+    "hub": 5,
     "titan": 12,
     "tproj": 1,
     "board": 0
@@ -105,18 +105,18 @@
    }
   },
   "Muse": {
-   "todo": 6,
+   "todo": 5,
    "late": 0,
-   "due7": 6,
+   "due7": 5,
    "delivered": 3,
-   "queued": 1,
+   "queued": 2,
    "done7": 4,
    "withdrawn": 44,
    "suspended": 79,
-   "items": 21,
+   "items": 12,
    "floor": 0,
    "by": {
-    "hub": 3,
+    "hub": 2,
     "titan": 1,
     "tproj": 2,
     "board": 0
@@ -141,18 +141,18 @@
    }
   },
   "ChatGPT": {
-   "todo": 9,
+   "todo": 8,
    "late": 0,
    "due7": 6,
    "delivered": 0,
-   "queued": 0,
+   "queued": 2,
    "done7": 0,
    "withdrawn": 2,
    "suspended": 56,
-   "items": 32,
+   "items": 31,
    "floor": 0,
    "by": {
-    "hub": 5,
+    "hub": 4,
     "titan": 2,
     "tproj": 2,
     "board": 0
@@ -361,21 +361,14 @@
  },
  "places": {
   "Prometheus Hub": {
-   "todo": 11,
+   "todo": 7,
    "delivered": 0,
    "by": {
-    "Gemini": 3,
-    "Muse": 2,
-    "ChatGPT": 3,
+    "Gemini": 1,
+    "Muse": 1,
+    "ChatGPT": 2,
     "Carbon": 2,
     "Astra": 1
-   }
-  },
-  "Kairos Meridian": {
-   "todo": 1,
-   "delivered": 0,
-   "by": {
-    "Gemini": 1
    }
   },
   "Hephaestus Hearth": {
@@ -385,33 +378,11 @@
     "Gemini": 3
    }
   },
-  "Garage": {
-   "todo": 1,
-   "delivered": 0,
-   "by": {
-    "Gemini": 1
-   }
-  },
-  "Bastion": {
-   "todo": 1,
-   "delivered": 0,
-   "by": {
-    "Gemini": 1
-   }
-  },
   "Athenaeum": {
-   "todo": 2,
-   "delivered": 0,
-   "by": {
-    "Gemini": 1,
-    "ChatGPT": 1
-   }
-  },
-  "Privacy": {
    "todo": 1,
    "delivered": 0,
    "by": {
-    "Gemini": 1
+    "ChatGPT": 1
    }
   },
   "Forge": {
@@ -462,6 +433,16 @@
     "Argon": 1
    }
   },
+  "Kairos Meridian": {
+   "todo": 0,
+   "delivered": 0,
+   "by": {}
+  },
+  "Garage": {
+   "todo": 0,
+   "delivered": 0,
+   "by": {}
+  },
   "Apollo Temple": {
    "todo": 0,
    "delivered": 0,
@@ -492,7 +473,17 @@
    "delivered": 0,
    "by": {}
   },
+  "Bastion": {
+   "todo": 0,
+   "delivered": 0,
+   "by": {}
+  },
   "Odyssey": {
+   "todo": 0,
+   "delivered": 0,
+   "by": {}
+  },
+  "Privacy": {
    "todo": 0,
    "delivered": 0,
    "by": {}
@@ -1957,8 +1948,8 @@
    "pid": "hub",
    "id": "HUB-GEM-30",
    "title": "Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)",
-   "status": "todo",
-   "due": "2026-12-14",
+   "status": "queued",
+   "due": "2026-12-19",
    "class": "F",
    "brief": "",
    "items": 28,
@@ -1967,7 +1958,7 @@
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "The desk shows one line per pillar; several are jargon (\"Zero-knowledge encrypted\", \"multi-condition\").",
+    "why": "12 Dec replan (Joseph's call): waits for the final pillar list (HUB-GPT-19, due 16 Dec): new pillars need lines too, and retired ones need none. The desk shows one line per pillar; several are jargon (\"Zero-knowledge encrypted\", \"multi-condition\").",
     "steps": [
      "Read each pillar's 'what' in pillars.json and open its page.",
      "Write one plain line per pillar, under 70 characters, saying what it does for Joseph. No marketing words."
@@ -2060,8 +2051,8 @@
    "pid": "hub",
    "id": "HUB-GEM-33",
    "title": "Re-source the rows of your 11 Dec run that did not hold (19 single rows, plus Piano's composer dates and Polis's effective dates)",
-   "status": "todo",
-   "due": "2026-12-16",
+   "status": "queued",
+   "due": "2026-12-23",
    "class": "E",
    "brief": "",
    "items": 21,
@@ -2070,7 +2061,7 @@
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "Your 11 Dec run scored 9-10 almost everywhere; these 19 rows are what kept a few files from 10.",
+    "why": "12 Dec replan (Joseph's call): source fixes come after your Neon commission (HUB-GEM-34) and Hearth. Your 11 Dec run scored 9-10 almost everywhere; these 19 rows are what kept a few files from 10.",
     "steps": [
      "For each row: find a page that says it and copy the quote word for word, or trim the claim to what the cited page says. Keep the original file's shape.",
      "One fix file per original file, named {original slug}-fix_{YYYYMMDD-HHMM}.json, rows keeping their original n."
@@ -2603,7 +2594,7 @@
    "pid": "hub",
    "id": "HUB-MUS-14",
    "title": "Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park (round 2: 12 to 19 Dec)",
-   "status": "todo",
+   "status": "queued",
    "due": "2026-12-19",
    "class": "F",
    "brief": "",
@@ -2613,7 +2604,7 @@
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "Grok's three reads on 11 Dec (HUB-GRK-07) found the chip's high 4-10 F above the NWS forecast all day, and its day row saying Fog under a Clear face.",
+    "why": "12 Dec replan (Joseph's call): a real defect, but after the hub's first ten seconds (HUB-MUS-16). Grok's three reads on 11 Dec (HUB-GRK-07) found the chip's high 4-10 F above the NWS forecast all day, and its day row saying Fog under a Clear face.",
     "steps": [
      "Read wxchip.js: which service and which point (latitude, longitude, elevation) the chip asks for, and which fields it shows as the high, the low and the condition.",
      "On three days, at morning, midday and evening, write the chip's numbers beside NWS's for the same hours, and the source service's raw numbers for that point.",
@@ -2693,7 +2684,8 @@
     "shape": "as DESIGN-CRITIC-chatgpt.md says",
     "done": "Claude checks it against DESIGN-CRITIC-chatgpt.md and DESIGN-FIRST.md section 7, and it holds.",
     "checks": [
-     "Claude reviews it against DESIGN-CRITIC-chatgpt.md; visual work goes on the review page with before/after screenshots."
+     "Claude reviews it against DESIGN-CRITIC-chatgpt.md; visual work goes on the review page with before/after screenshots.",
+     "Any Gemini Neon work you score is judged only on Claude's own screenshots matched to its code, never on Neon's renders."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_chatgpt.md"
    },
@@ -2908,7 +2900,7 @@
    "pid": "hub",
    "id": "HUB-GPT-13",
    "title": "The live proof suite in parallel shards, under 10 minutes, no proof changed",
-   "status": "todo",
+   "status": "queued",
    "due": "2026-12-20",
    "class": "E",
    "brief": "PROOF-SHARDS-chatgpt.md",
@@ -2918,7 +2910,7 @@
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.",
+    "why": "12 Dec replan (Joseph's call): engineering is 10% of effort; the pillar list (HUB-GPT-19) and the design critique (HUB-GPT-18) come first. Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.",
     "steps": [
      "Read PROOF-SHARDS-chatgpt.md whole, and everything it lists under Baseline or Read first, before writing anything.",
      "Meet every acceptance point and say in a short note how you checked each."
@@ -3099,6 +3091,40 @@
     "done": "Claude checks it against section C1 and DESIGN-FIRST.md section 7, and it holds.",
     "checks": [
      "Claude reviews it; visual work goes on the review page with before/after screenshots from tools/review/shoot.py."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-GPT-20",
+   "title": "Titan: judge the classic-against-new comparison and say what must move before classic can retire",
+   "status": "queued",
+   "due": "2026-12-23",
+   "class": "X",
+   "brief": "",
+   "items": "every row of the list",
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 12 Dec: he likes Titan's new front better and keeps the classic only \"to compare and contrast\", not permanently. Retiring classic is his call; your judgment decides when it is safe to ask him.",
+    "steps": [
+     "Open both apps on a phone and a desktop; check each row of the list against what you actually see. Say where the list is wrong or missing something.",
+     "Re-sort the 19 rows into must move, worth moving as design, and drop. Give one reason per row.",
+     "Name the three moves that would most improve the new front as an experience, not as a copy of the classic."
+    ],
+    "make": "hub_chatgpt_titan-classic-vs-new_YYYY-MM-DD.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)",
+    "shape": "markdown: corrections, the re-sorted rows with reasons, the top three moves",
+    "done": "The file is in the folder and Claude has read it.",
+    "checks": [
+     "Claude checks three rows against the code at the revision you name."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_chatgpt.md"
    },
@@ -4080,8 +4106,8 @@
    "pid": "kairos",
    "id": "KAI-GEM-23",
    "title": "Kairos: the UPS year-end delivery-time extension row re-cited on a page that loads (the PDF now returns blank)",
-   "status": "todo",
-   "due": "2026-12-17",
+   "status": "queued",
+   "due": "2026-12-24",
    "class": "E",
    "brief": "",
    "items": 1,
@@ -4090,7 +4116,7 @@
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "Muse's audit (12 Dec): the cited UPS PDF is a 30-byte blank; UPS's holiday page renders by script.",
+    "why": "12 Dec replan (Joseph's call): source fixes come after your design commissions (Neon, Hearth, Kin album). Muse's audit (12 Dec): the cited UPS PDF is a 30-byte blank; UPS's holiday page renders by script.",
     "steps": [
      "The extension line (Nov 27 - Jan 2: 90 minutes / 3:00 p.m. / end of day) word for word from a UPS page or UPS PDF that loads today."
     ],
@@ -4951,6 +4977,7 @@
     "shape": "as HEARTH-HOME-neon.md says",
     "done": "Claude checks it against HEARTH-HOME-neon.md and DESIGN-FIRST.md section 7, and it holds.",
     "checks": [
+     "Independent review first (Joseph, 12 Dec: Neon \"should go under review first\"): Claude shoots the branch with tools/review/shoot.py and matches the shots to the code; Neon's own previews and renders are not evidence. Nothing is integrated until that review holds.",
      "Claude reviews it against HEARTH-HOME-neon.md; visual work goes on the review page with before/after screenshots."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_gemini.md"
@@ -6208,6 +6235,7 @@
     "shape": "zip holding only the changed files under pillars/hearth/js/ and pillars/hearth/data/house-config.json, plus CHANGELOG.md: criterion | what you changed | how you checked it | result (with the number)",
     "done": "All 4 criteria in the CHANGELOG with measured results, and Claude's phone-size browser test agrees.",
     "checks": [
+     "Independent review first (Joseph, 12 Dec: Neon \"should go under review first\"): Claude shoots the branch with tools/review/shoot.py and matches the shots to the code; Neon's own previews and renders are not evidence. Nothing is integrated until that review holds.",
      "Claude runs Hearth at 384 x 832: labels counted for overlap on every floor, api._debug() numbers, rebuild() and walk collision still pass, no script errors."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_gemini.md"
@@ -6242,6 +6270,7 @@
     "shape": "JSON array, one object per row, exactly the fields below",
     "done": "Three pictures that match the exterior and each other.",
     "checks": [
+     "Independent review first (Joseph, 12 Dec: Neon \"should go under review first\"): Claude shoots the branch with tools/review/shoot.py and matches the shots to the code; Neon's own previews and renders are not evidence. Nothing is integrated until that review holds.",
      "Claude compares each against the exterior and house-config.json."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_gemini.md"
@@ -8232,8 +8261,8 @@
    "pid": "garage",
    "id": "GAR-GEM-27",
    "title": "Garage: two maintenance rows re-cited (Sorento spark plug interval on Kia webhelp; the MT-07 fork-oil quote split into its own sentences)",
-   "status": "todo",
-   "due": "2026-12-17",
+   "status": "queued",
+   "due": "2026-12-24",
    "class": "E",
    "brief": "",
    "items": 2,
@@ -8242,7 +8271,7 @@
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "Muse's audit (12 Dec): the Kia technical-info link is an empty shell, and the MT-07 quote joins two sentences that are not next to each other in the manual.",
+    "why": "12 Dec replan (Joseph's call): source fixes come after your design commissions (Neon, Hearth, Kin album). Muse's audit (12 Dec): the Kia technical-info link is an empty shell, and the MT-07 quote joins two sentences that are not next to each other in the manual.",
     "steps": [
      "The Kia webhelp scheduled-maintenance topic for the MQ4 Sorento Hybrid that states the spark plug interval, quoted word for word.",
      "The MT-07 fork-oil interval as one sentence from p. 7-30, or two quotes each word for word."
@@ -18539,8 +18568,8 @@
    "pid": "bastion",
    "id": "BAS-GEM-24",
    "title": "Bastion: six road-closure and fuel-code rows re-cited (Kern press release and Ventura Board letter for two closures; ICC Chapter 61 section pages for four fuel rows)",
-   "status": "todo",
-   "due": "2026-12-17",
+   "status": "queued",
+   "due": "2026-12-24",
    "class": "E",
    "brief": "",
    "items": 6,
@@ -18549,7 +18578,7 @@
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "Muse's audits (12 Dec): two closure pages changed or refuse readers, and ICC's chapter page renders empty; no fact was wrong.",
+    "why": "12 Dec replan (Joseph's call): source fixes come after your design commissions (Neon, Hearth, Kin album). Muse's audits (12 Dec): two closure pages changed or refuse readers, and ICC's chapter page renders empty; no fact was wrong.",
     "steps": [
      "Each row's quote on a page that shows it today (the county's press release or Board letter; ICC's section URL), word for word."
     ],
@@ -20311,8 +20340,8 @@
    "pid": "athenaeum",
    "id": "ATH-GEM-27",
    "title": "Athenaeum: the 1917 Mexican Constitution entry re-cited, and day-level sources for the Coloma gold find and the Treaty of Guadalupe Hidalgo",
-   "status": "todo",
-   "due": "2026-12-17",
+   "status": "queued",
+   "due": "2026-12-24",
    "class": "E",
    "brief": "",
    "items": 3,
@@ -20321,7 +20350,7 @@
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "Muse's audit (12 Dec): the SCJN page loops on itself; the two 1848 entries now show only the year because their pages give no day.",
+    "why": "12 Dec replan (Joseph's call): source fixes come after your design commissions (Neon, Hearth, Kin album). Muse's audit (12 Dec): the SCJN page loops on itself; the two 1848 entries now show only the year because their pages give no day.",
     "steps": [
      "An official page for the 5 February 1917 promulgation, word for word.",
      "Official pages that give 24 January 1848 (Coloma) and 2 February 1848 (the treaty), word for word."
@@ -23990,8 +24019,8 @@
    "pid": "privacy",
    "id": "PRI-GEM-23",
    "title": "Privacy: two rows re-cited on pages that carry them (ChexSystems' freeze phone number; Meta's 'Activity from other businesses' settings path)",
-   "status": "todo",
-   "due": "2026-12-17",
+   "status": "queued",
+   "due": "2026-12-24",
    "class": "E",
    "brief": "",
    "items": 2,
@@ -24000,7 +24029,7 @@
    "reopened": "",
    "delivered": null,
    "detail": {
-    "why": "Muse's audit (12 Dec): the ChexSystems number and the Meta settings path are not on the pages cited.",
+    "why": "12 Dec replan (Joseph's call): source fixes come after your design commissions (Neon, Hearth, Kin album). Muse's audit (12 Dec): the ChexSystems number and the Meta settings path are not on the pages cited.",
     "steps": [
      "ChexSystems' own page that prints its security-freeze phone number, with the line word for word.",
      "Meta's help-center page that names the path to Activity from other businesses, word for word."

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 16:23 UTC",
+ "updated": "2026-12-12 16:28 UTC",
  "pillars": [
   {
    "id": "hub",
@@ -10,7 +10,7 @@
     "grok": 0,
     "gemini": 3,
     "muse": 2,
-    "chatgpt": 3,
+    "chatgpt": 4,
     "carbon": 2,
     "astra": 3,
     "argon": 0,

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 16:23 UTC",
+ "updated": "2026-12-12 16:28 UTC",
  "tasks": [
   {
    "due": "2026-11-09",
@@ -57,28 +57,6 @@
    "count": 40
   },
   {
-   "due": "2026-12-14",
-   "pillar": "hub",
-   "pillar_name": "Prometheus Hub",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "HUB-GEM-30",
-   "title": "Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)",
-   "state": "now",
-   "count": 28
-  },
-  {
-   "due": "2026-12-16",
-   "pillar": "hub",
-   "pillar_name": "Prometheus Hub",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "HUB-GEM-33",
-   "title": "Re-source the rows of your 11 Dec run that did not hold (19 single rows, plus Piano's composer dates and Polis's effective dates)",
-   "state": "now",
-   "count": 21
-  },
-  {
    "due": "2026-12-16",
    "pillar": "hub",
    "pillar_name": "Prometheus Hub",
@@ -102,39 +80,6 @@
   },
   {
    "due": "2026-12-17",
-   "pillar": "athenaeum",
-   "pillar_name": "Athenaeum · Idea Vault",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "ATH-GEM-27",
-   "title": "Athenaeum: the 1917 Mexican Constitution entry re-cited, and day-level sources for the Coloma gold find and the Treaty of Guadalupe Hidalgo",
-   "state": "now",
-   "count": 3
-  },
-  {
-   "due": "2026-12-17",
-   "pillar": "bastion",
-   "pillar_name": "Bastion · Mountain Prep",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "BAS-GEM-24",
-   "title": "Bastion: six road-closure and fuel-code rows re-cited (Kern press release and Ventura Board letter for two closures; ICC Chapter 61 section pages for four fuel rows)",
-   "state": "now",
-   "count": 6
-  },
-  {
-   "due": "2026-12-17",
-   "pillar": "garage",
-   "pillar_name": "Garage",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "GAR-GEM-27",
-   "title": "Garage: two maintenance rows re-cited (Sorento spark plug interval on Kia webhelp; the MT-07 fork-oil quote split into its own sentences)",
-   "state": "now",
-   "count": 2
-  },
-  {
-   "due": "2026-12-17",
    "pillar": "hub",
    "pillar_name": "Prometheus Hub",
    "ai": "muse",
@@ -143,28 +88,6 @@
    "title": "The hub's first ten seconds: walk it, the three frictions, the exact refinements, your verdict",
    "state": "now",
    "count": 1
-  },
-  {
-   "due": "2026-12-17",
-   "pillar": "kairos",
-   "pillar_name": "Kairos Meridian",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "KAI-GEM-23",
-   "title": "Kairos: the UPS year-end delivery-time extension row re-cited on a page that loads (the PDF now returns blank)",
-   "state": "now",
-   "count": 1
-  },
-  {
-   "due": "2026-12-17",
-   "pillar": "privacy",
-   "pillar_name": "Privacy · CA DROP",
-   "ai": "gemini",
-   "ai_name": "Gemini",
-   "id": "PRI-GEM-23",
-   "title": "Privacy: two rows re-cited on pages that carry them (ChexSystems' freeze phone number; Meta's 'Activity from other businesses' settings path)",
-   "state": "now",
-   "count": 2
   },
   {
    "due": "2026-12-18",
@@ -214,6 +137,17 @@
    "due": "2026-12-19",
    "pillar": "hub",
    "pillar_name": "Prometheus Hub",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "HUB-GEM-30",
+   "title": "Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)",
+   "state": "next",
+   "count": 28
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
    "ai": "chatgpt",
    "ai_name": "ChatGPT",
    "id": "HUB-GPT-18",
@@ -229,7 +163,7 @@
    "ai_name": "Muse",
    "id": "HUB-MUS-14",
    "title": "Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park (round 2: 12 to 19 Dec)",
-   "state": "now",
+   "state": "next",
    "count": 9
   },
   {
@@ -262,7 +196,7 @@
    "ai_name": "ChatGPT",
    "id": "HUB-GPT-13",
    "title": "The live proof suite in parallel shards, under 10 minutes, no proof changed",
-   "state": "now",
+   "state": "next",
    "count": 1
   },
   {
@@ -308,6 +242,83 @@
    "title": "Hearth: the arrival, the home as a place you walk up to and into (a lab page on the same 3D scene, after 42 and 41)",
    "state": "now",
    "count": 1
+  },
+  {
+   "due": "2026-12-23",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "HUB-GEM-33",
+   "title": "Re-source the rows of your 11 Dec run that did not hold (19 single rows, plus Piano's composer dates and Polis's effective dates)",
+   "state": "next",
+   "count": 21
+  },
+  {
+   "due": "2026-12-23",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HUB-GPT-20",
+   "title": "Titan: judge the classic-against-new comparison and say what must move before classic can retire",
+   "state": "next",
+   "count": "every row of the list"
+  },
+  {
+   "due": "2026-12-24",
+   "pillar": "athenaeum",
+   "pillar_name": "Athenaeum · Idea Vault",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "ATH-GEM-27",
+   "title": "Athenaeum: the 1917 Mexican Constitution entry re-cited, and day-level sources for the Coloma gold find and the Treaty of Guadalupe Hidalgo",
+   "state": "next",
+   "count": 3
+  },
+  {
+   "due": "2026-12-24",
+   "pillar": "bastion",
+   "pillar_name": "Bastion · Mountain Prep",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "BAS-GEM-24",
+   "title": "Bastion: six road-closure and fuel-code rows re-cited (Kern press release and Ventura Board letter for two closures; ICC Chapter 61 section pages for four fuel rows)",
+   "state": "next",
+   "count": 6
+  },
+  {
+   "due": "2026-12-24",
+   "pillar": "garage",
+   "pillar_name": "Garage",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "GAR-GEM-27",
+   "title": "Garage: two maintenance rows re-cited (Sorento spark plug interval on Kia webhelp; the MT-07 fork-oil quote split into its own sentences)",
+   "state": "next",
+   "count": 2
+  },
+  {
+   "due": "2026-12-24",
+   "pillar": "kairos",
+   "pillar_name": "Kairos Meridian",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "KAI-GEM-23",
+   "title": "Kairos: the UPS year-end delivery-time extension row re-cited on a page that loads (the PDF now returns blank)",
+   "state": "next",
+   "count": 1
+  },
+  {
+   "due": "2026-12-24",
+   "pillar": "privacy",
+   "pillar_name": "Privacy · CA DROP",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "PRI-GEM-23",
+   "title": "Privacy: two rows re-cited on pages that carry them (ChexSystems' freeze phone number; Meta's 'Activity from other businesses' settings path)",
+   "state": "next",
+   "count": 2
   },
   {
    "due": "2026-12-26",

@@ -8,43 +8,43 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 16:23 UTC · 0 open in this pillar.
+Updated 2026-12-12 16:28 UTC · 0 open in this pillar.
 
 
 No homework for Grok in Kairos Meridian right now.
 
 ## Gemini
 
-Updated 2026-12-12 16:23 UTC · 1 open in this pillar.
+Updated 2026-12-12 16:28 UTC · 1 open in this pillar.
 
 
-- KAI-GEM-23 · Kairos: the UPS year-end delivery-time extension row re-cited on a page that loads (the PDF now returns blank) · due 2026-12-17
+- KAI-GEM-23 · Kairos: the UPS year-end delivery-time extension row re-cited on a page that loads (the PDF now returns blank) · due 2026-12-24 · waits for its input file
     make: kairos_gemini_ups-holiday-recite_{YYYYMMDD-HHMM}.json · how many: 1 · done when: 1 rows, each from the page that publishes it (fewer true rows beat filler).
 
 ## Muse
 
-Updated 2026-12-12 16:23 UTC · 0 open in this pillar.
+Updated 2026-12-12 16:28 UTC · 0 open in this pillar.
 
 
 No homework for Muse in Kairos Meridian right now.
 
 ## ChatGPT
 
-Updated 2026-12-12 16:23 UTC · 0 open in this pillar.
+Updated 2026-12-12 16:28 UTC · 0 open in this pillar.
 
 
 No homework for ChatGPT in Kairos Meridian right now.
 
 ## Carbon
 
-Updated 2026-12-12 16:23 UTC · 0 open in this pillar.
+Updated 2026-12-12 16:28 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Kairos Meridian right now.
 
 ## Astra
 
-Updated 2026-12-12 16:23 UTC · 0 open in this pillar.
+Updated 2026-12-12 16:28 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Kairos Meridian right now.

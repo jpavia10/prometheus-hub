@@ -1,5 +1,7 @@
-<!-- doc-status: current; normative: no -->
+<!-- doc-status: historical; normative: no (superseded 12 Dec 2026 by docs/strategy/DESIGN-FIRST.md and docs/agents/queues.json; kept as a record) -->
 # Prometheus Hub — Antigravity Workboard (Argon + Hydrogen)
+
+> **Historical (12 Dec 2026).** This board no longer assigns work. Current work: `docs/agents/queues.json` (rendered as each AI's QUEUE and HOMEWORK pages) under `docs/strategy/DESIGN-FIRST.md`.
 
 Tracks concrete engineering assignments across Sprints 0–9. Historical queues in `HOMEWORK.md` and `docs/agents/` remain intact as historical records.
 
