@@ -11,11 +11,15 @@ import argparse, http.server, json, os, socketserver, subprocess, threading, dat
 
 DEFAULT_ROUTES = [
     {"id": "desk", "path": "index.html#/", "wait": ".realm .rl-pl", "settle": 3500, "title": "The desk (town home)"},
-    {"id": "desk-orbit", "path": "index.html?home=orbit#/", "wait": "body", "settle": 3500, "title": "The desk (orrery)"},
+    {"id": "desk-orrery", "path": "index.html?home=reactor#/", "wait": "body", "settle": 3500, "title": "The desk (orrery; ?home=reactor; 'orbit' is the town, Astra caught this)"},
     {"id": "hearth", "path": "pillars/hearth/", "wait": "body", "settle": 2500, "title": "Hephaestus Hearth"},
     {"id": "athenaeum", "path": "pillars/athenaeum/", "wait": "body", "settle": 2500, "title": "Athenaeum"},
     {"id": "foundry", "path": "pillars/foundry/", "wait": "body", "settle": 2500, "title": "Foundry"},
     {"id": "forge", "path": "pillars/forge/", "wait": "body", "settle": 2500, "title": "Forge"},
+    {"id": "garage", "path": "pillars/garage/", "wait": "body", "settle": 4000, "title": "Garage"},
+    {"id": "odyssey", "path": "pillars/odyssey/", "wait": "body", "settle": 2500, "title": "Odyssey"},
+    {"id": "kin", "path": "pillars/kin/", "wait": "body", "settle": 2500, "title": "Kin"},
+    {"id": "mythos", "path": "pillars/mythos/", "wait": "body", "settle": 2500, "title": "Mythos"},
 ]
 DEVICES = {"desktop": {"viewport": {"width": 1440, "height": 900}}, "phone": {"viewport": {"width": 390, "height": 844}, "has_touch": True, "is_mobile": True, "device_scale_factor": 2}}
 SKIP_INTRO = "try { sessionStorage.setItem('prom.deck.boot','1'); sessionStorage.setItem('prometheus.splash.seen.v1','1'); sessionStorage.setItem('prom.deck.opened','1'); } catch (e) {}"

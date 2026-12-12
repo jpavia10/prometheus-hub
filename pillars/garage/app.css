@@ -107,3 +107,6 @@
 #g-services .kv.svc .svc-needs{grid-column:1/-1;font-size:13px;line-height:1.45;color:var(--muted);padding-top:6px;border-top:1px dashed var(--line)}
 #g-services .kv.svc .svc-needs b{color:var(--ink);font-weight:600;letter-spacing:.04em;margin-right:4px}
 #g-services .kv.svc .svc-needs i{display:block;font-size:12px;opacity:.85}
+/* 2026-12-12 (owner: "the 3D models in the forefront"): the showroom is the first thing on the page; vehicle picker sits above the model */
+.showroom-hero #g-vehicles{margin-bottom:10px}
+.showroom-hero #g-plate{margin-top:12px}

@@ -193,14 +193,12 @@
 
   app.innerHTML = `
     <section class="grid">
-      <div class="glass span-12 bay-panel"><h2>Vehicles — the bays</h2>
-        <div class="row-actions" id="g-vehicles" style="margin-bottom:8px"></div>
-        <div id="g-plate"></div>
-        <p class="note">Each vehicle keeps its own odometer, service list, fuel log and paperwork on this device. The Sorento's records are exactly where they always were.</p>
-      </div>
-      <div class="glass span-12 showroom"><h2>Vehicles in 3D — showroom</h2>
+      <div class="glass span-12 showroom showroom-hero"><h2>The bay</h2>
+        <div class="row-actions" id="g-vehicles"></div>
         <div class="stage-frame"><canvas id="g-3d" aria-label="Interactive 3D model of the active vehicle"></canvas></div>
         <p class="note" id="g-3d-cap" style="margin-top:8px"></p>
+        <div id="g-plate"></div>
+        <p class="note">Each vehicle keeps its own odometer, service list, fuel log and paperwork on this device. The Sorento's records are exactly where they always were.</p>
       </div>
       <div class="glass span-6"><h2>Odometer &amp; economy</h2>
         <div id="g-odo-plate"></div>
