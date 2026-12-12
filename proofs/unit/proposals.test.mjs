@@ -59,3 +59,16 @@ test("the town must place every destination, keep Titan and Midas behind links, 
     assert.ok(errs.some((e) => e.includes(want)), `${want}\n${errs.join("\n")}`);
   }
 });
+
+test("town space: no plot against a neighbour's wall (the old plot beside Privacy), nothing in the river, every building in its own quarter", () => {
+  const errs = withDocs((_, town) => {
+    const pv = town.places.find((p) => p.id === "privacy");
+    const plot = town.reservedPlots.find((r) => r.district === "civic"); plot.x = pv.x + 0.01; plot.y = pv.y;
+    Object.assign(town.places.find((p) => p.id === "atlas"), { x: 0.62, y: 0.9 });      // on the river line
+    Object.assign(town.places.find((p) => p.id === "kairos"), { x: 0.3, y: 0.86 });     // a life building out in the arts quarter
+    delete town.places.find((p) => p.id === "elysium").detached;                         // the island must say why it stands apart
+  });
+  for (const want of ["'privacy' and reserved plot", "'atlas' stands in the water", "'kairos' is nearer another district", "'elysium' is nearer another district"]) {
+    assert.ok(errs.some((e) => e.includes(want)), `${want}\n${errs.join("\n")}`);
+  }
+});

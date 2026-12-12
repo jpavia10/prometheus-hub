@@ -288,6 +288,21 @@ export function validateRegistry({ rootDir = DEFAULT_ROOT } = {}) {
     }
   }
 
+  // the Ctrl+K finder inside every pillar (kit/kit.js PAL_ROUTES) is hand-written: it once still offered the paused Money
+  // pillar and left out Midas and Titan. Every live destination must be findable there, and nothing paused may be.
+  const kitRel = "kit/kit.js";
+  if (exists(kitRel)) {
+    const src = fs.readFileSync(path.join(rootDir, kitRel), "utf8");
+    const block = (src.match(/var PAL_ROUTES = \[([\s\S]*?)\n  \];/) || [])[1] || "";
+    const hrefs = [...block.matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
+    const target = (p) => p.hostingType === "external" ? p.route : "../" + String(p.route || "").replace(/^pillars\//, "");
+    if (!block) errors.push(`${kitRel}: the finder list PAL_ROUTES was not found`);
+    else {
+      for (const p of active) if (!hrefs.includes(target(p))) errors.push(`${kitRel}: live destination '${p.id}' is missing from the finder (href ${target(p)})`);
+      for (const p of (reg.pillars || []).filter((x) => x.state !== "live" && x.route)) if (hrefs.includes(target(p))) errors.push(`${kitRel}: the finder still offers '${p.id}', which is ${p.state}`);
+    }
+  }
+
   errors.push(...validateProposals({ rootDir, registry: reg }));
 
   return {

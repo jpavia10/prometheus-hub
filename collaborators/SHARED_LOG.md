@@ -22,6 +22,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-12] Claude: finder without Money, town plots off their neighbours (d193)
+- The Ctrl+K finder in every pillar offered the paused Money pillar and could not find Midas or Titan; fixed, and CI now holds it to the registry.
+- Town contract: all 14 reserved plots sat 0.01 to 0.05 from a building (one against Privacy); moved, Atlas and Foundry moved off the river, Elysium marked as the detached island. New spacing checks in tools/registry/proposals.mjs.
+
 ### [2026-12-12] Claude: town ready for Astra, decision log (d192)
 - Every live pillar must now have a spot in the town painting (the check fails otherwise) and one without a spot waits on the near shore instead of the spire.
 - Town brief for Astra: docs/town/ASTRA-TOWN-BRIEF.md. Decisions of the day: docs/architecture/DECISIONS-2026-12-12.md. 

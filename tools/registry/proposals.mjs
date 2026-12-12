@@ -75,6 +75,41 @@ export function validateProposals({ rootDir, registry }) {
     for (const t of town.trails || []) if (!node(t.from) || !node(t.to)) errors.push(`${TOWN_REL}: trail '${t.id}' names an unknown place`);
     for (const u of town.underground || []) if (!known.has(u.under)) errors.push(`${TOWN_REL}: underground '${u.id}' sits under an unknown place`);
     for (const w of town.waterways || []) for (const [x, y] of w.path || []) if (!inMap(x, y)) errors.push(`${TOWN_REL}: waterway '${w.id}' leaves the map`);
+    errors.push(...townSpace(town));
   }
   return errors;
+}
+
+// Spatial sense (added for the pre-Astra round, 12 Dec): a reserved plot once sat 0.01 from Privacy, so a future building
+// would have shared its walls, and two places sat on the river. Every place, plot and the Agora keeps MIN_GAP from every
+// other; nothing stands in the water unless it says so (onWater: an island or a lamp on the canal); a place or plot is
+// nearer its own district's centre than any other's unless it says why it stands apart (detached).
+export const MIN_GAP = 0.06;
+const WATER_GAP = 0.015, PLOT_WATER_GAP = 0.025;
+function segDist([px, py], [ax, ay], [bx, by]) {
+  const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+}
+export function townSpace(town) {
+  const errs = [], centres = Object.entries(town.districts || {});
+  const pts = (town.places || []).map((p) => ({ ...p, kind: "place" }))
+    .concat((town.reservedPlots || []).map((r) => ({ ...r, kind: "reserved plot" })))
+    .concat(town.hub ? [{ ...town.hub, kind: "the Agora" }] : []);
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (d < MIN_GAP) errs.push(`${TOWN_REL}: ${a.kind} '${a.id}' and ${b.kind} '${b.id}' are ${d.toFixed(3)} apart (keep at least ${MIN_GAP})`);
+  }
+  const water = (p) => Math.min(9, ...(town.waterways || []).flatMap((w) => {
+    const path = w.path.concat(w.id === "upper-lake" ? [w.path[0]] : []);
+    return path.slice(1).map((b, k) => segDist([p.x, p.y], path[k], b));
+  }));
+  for (const p of pts) {
+    if (p.kind === "the Agora") continue;
+    const gap = p.kind === "place" ? WATER_GAP : PLOT_WATER_GAP;
+    if (!p.onWater && water(p) < gap) errs.push(`${TOWN_REL}: ${p.kind} '${p.id}' stands in the water (mark onWater if it is meant to, like an island)`);
+    if (p.detached || !p.district) continue;
+    const own = town.districts[p.district], d = (c) => Math.hypot(p.x - c[0], p.y - c[1]);
+    if (own && centres.some(([k, v]) => k !== p.district && d(v.center) < d(own.center))) errs.push(`${TOWN_REL}: ${p.kind} '${p.id}' is nearer another district than its own '${p.district}' (move it, or say why in detached)`);
+  }
+  return errs;
 }

@@ -397,13 +397,15 @@
    "entry": "ferry",
    "interior": false,
    "underground": false,
-   "note": "island retreat in the upper lake, reached by ferry or the lake trail; full-screen atmospheres"
+   "note": "island retreat in the upper lake, reached by ferry or the lake trail; full-screen atmospheres",
+   "onWater": true,
+   "detached": "an island in the Upper Lake, reached by ferry from the Arts quarter"
   },
   {
    "id": "foundry",
    "district": "industry",
-   "x": 0.5,
-   "y": 0.86,
+   "x": 0.52,
+   "y": 0.83,
    "elevation": 8,
    "entry": "door",
    "interior": true,
@@ -435,8 +437,8 @@
   {
    "id": "atlas",
    "district": "industry",
-   "x": 0.62,
-   "y": 0.9,
+   "x": 0.66,
+   "y": 0.86,
    "elevation": 6,
    "entry": "door",
    "interior": true,
@@ -452,7 +454,8 @@
    "entry": "door",
    "interior": false,
    "underground": false,
-   "note": "Sylade's lamp on the canal (presence only)"
+   "note": "Sylade's lamp on the canal (presence only)",
+   "onWater": true
   },
   {
    "id": "titan",
@@ -558,99 +561,99 @@
   {
    "id": "homestead-r1",
    "district": "homestead",
-   "x": 0.31,
-   "y": 0.46,
+   "x": 0.35,
+   "y": 0.49,
    "note": "reserved for a future pillar or wing"
   },
   {
    "id": "homestead-r2",
    "district": "homestead",
-   "x": 0.18,
-   "y": 0.59,
+   "x": 0.14,
+   "y": 0.52,
    "note": "reserved for a future pillar or wing"
   },
   {
    "id": "life-r1",
    "district": "life",
-   "x": 0.77,
-   "y": 0.44,
+   "x": 0.66,
+   "y": 0.39,
    "note": "reserved for a future pillar or wing"
   },
   {
    "id": "life-r2",
    "district": "life",
-   "x": 0.64,
-   "y": 0.57,
+   "x": 0.73,
+   "y": 0.64,
    "note": "reserved for a future pillar or wing"
   },
   {
    "id": "knowledge-r1",
    "district": "knowledge",
-   "x": 0.57,
-   "y": 0.18,
+   "x": 0.5,
+   "y": 0.16,
    "note": "reserved for a future pillar or wing"
   },
   {
    "id": "knowledge-r2",
    "district": "knowledge",
-   "x": 0.44,
-   "y": 0.31,
+   "x": 0.41,
+   "y": 0.2,
    "note": "reserved for a future pillar or wing"
   },
   {
    "id": "arts-r1",
    "district": "arts",
-   "x": 0.37,
-   "y": 0.68,
+   "x": 0.27,
+   "y": 0.71,
    "note": "reserved for a future pillar or wing"
   },
   {
    "id": "arts-r2",
    "district": "arts",
-   "x": 0.24,
-   "y": 0.81,
+   "x": 0.39,
+   "y": 0.61,
    "note": "reserved for a future pillar or wing"
   },
   {
    "id": "industry-r1",
    "district": "industry",
-   "x": 0.59,
-   "y": 0.78,
+   "x": 0.52,
+   "y": 0.73,
    "note": "reserved for a future pillar or wing"
   },
   {
    "id": "industry-r2",
    "district": "industry",
-   "x": 0.46,
-   "y": 0.91,
+   "x": 0.62,
+   "y": 0.73,
    "note": "reserved for a future pillar or wing"
   },
   {
    "id": "commerce-r1",
    "district": "commerce",
-   "x": 0.91,
-   "y": 0.76,
+   "x": 0.76,
+   "y": 0.78,
    "note": "reserved for a future pillar or wing"
   },
   {
    "id": "commerce-r2",
    "district": "commerce",
-   "x": 0.78,
-   "y": 0.89,
+   "x": 0.82,
+   "y": 0.69,
    "note": "reserved for a future pillar or wing"
   },
   {
    "id": "civic-r1",
    "district": "civic",
-   "x": 0.77,
-   "y": 0.22,
+   "x": 0.62,
+   "y": 0.17,
    "note": "reserved for a future pillar or wing"
   },
   {
    "id": "civic-r2",
    "district": "civic",
-   "x": 0.64,
-   "y": 0.35,
+   "x": 0.83,
+   "y": 0.33,
    "note": "reserved for a future pillar or wing"
   }
  ],

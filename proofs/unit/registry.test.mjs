@@ -69,6 +69,8 @@ test("a fully built new pillar passes with no count to edit (the Hub can grow pa
     fs.writeFileSync(deckPath, fs.readFileSync(deckPath, "utf8").replace('P("games",', 'P("zeta", "Zeta Test", "Zeta", "A test pillar.", "pillars/zeta/", 100, "pad"),\n  P("games",'));
     const reachPath = path.join(tmp, "deck/core/reach.js");
     fs.writeFileSync(reachPath, fs.readFileSync(reachPath, "utf8").replace('"pillars/games/pillar.json"', '"pillars/games/pillar.json", "pillars/zeta/pillar.json"'));
+    const kitPath = path.join(tmp, "kit/kit.js");  // and findable from Ctrl+K inside every pillar
+    if (fs.existsSync(kitPath)) fs.writeFileSync(kitPath, fs.readFileSync(kitPath, "utf8").replace("var PAL_ROUTES = [", 'var PAL_ROUTES = [\n    { name: "Zeta Test", sub: "A test pillar", href: "../zeta/", k: "zeta" },'));
     const res = validateRegistry({ rootDir: tmp });
     assert.equal(res.ok, true, res.errors.join("\n"));
     const base = validateRegistry({ rootDir: ROOT }).stats;
@@ -227,5 +229,21 @@ test("every live destination needs a place in the town painting, or it would sit
     assert.equal(res.ok, false);
     assert.ok(res.errors.some((e) => e.includes("'games' has no place in the town")), res.errors.join("\n"));
     assert.ok(res.errors.some((e) => e.includes("'kin' must be [x, y]")), res.errors.join("\n"));
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test("the Ctrl+K finder offers every live destination and nothing paused (it once offered Money and missed Midas and Titan)", () => {
+  const tmp = makeSandboxCopy();
+  try {
+    fs.mkdirSync(path.join(tmp, "kit"), { recursive: true });
+    const src = fs.readFileSync(path.join(ROOT, "kit/kit.js"), "utf8");
+    fs.writeFileSync(path.join(tmp, "kit/kit.js"), src);
+    assert.equal(validateRegistry({ rootDir: tmp }).ok, true, validateRegistry({ rootDir: tmp }).errors.join("\n"));
+    const bad = src.replace(/\n    \{ name: "Titan Reliquary"[^\n]*/, "")
+      .replace("var PAL_ROUTES = [", 'var PAL_ROUTES = [\n    { name: "Money", sub: "x", href: "../money/", k: "money" },');
+    fs.writeFileSync(path.join(tmp, "kit/kit.js"), bad);
+    const res = validateRegistry({ rootDir: tmp });
+    assert.ok(res.errors.some((e) => e.includes("'titan' is missing from the finder")), res.errors.join("\n"));
+    assert.ok(res.errors.some((e) => e.includes("still offers 'money', which is paused")), res.errors.join("\n"));
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
