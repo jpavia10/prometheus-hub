@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
+Updated 2026-12-12 13:01 UTC · 2 open in this pillar.
 
 
 - SEL-GRK-06 · Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027 (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:47 UTC · 4 open in this pillar.
+Updated 2026-12-12 13:01 UTC · 4 open in this pillar.
 
 
 - SEL-GEM-11 · Agora: the Form 1099-K thresholds for 2026 and 2027 · due 2026-12-13
@@ -32,7 +32,7 @@ Updated 2026-12-12 07:47 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
+Updated 2026-12-12 13:01 UTC · 3 open in this pillar.
 
 
 - SEL-MUS-10 · Agora on a phone: a walk through every section, 8 findings · due 2026-12-19
@@ -44,7 +44,7 @@ Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
+Updated 2026-12-12 13:01 UTC · 2 open in this pillar.
 
 
 - SEL-GPT-01 · Agora: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -54,14 +54,14 @@ Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
+Updated 2026-12-12 13:01 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Agora right now.
 
 ## Astra
 
-Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
+Updated 2026-12-12 13:01 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Agora right now.

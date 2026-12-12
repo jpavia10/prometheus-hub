@@ -1,6 +1,6 @@
 HOMEWORK — Carbon (every pillar)
 
-Updated 2026-12-12 07:47 UTC. 3 to do across 3 pillars.
+Updated 2026-12-12 13:01 UTC. 3 to do across 3 pillars.
 
 When Joseph asks 'do you have any homework for the Prometheus Hub project?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next, and keep going until every task you can do in this session is done. Then give Joseph a summary: for each task you worked, its id, done or not, the file (or branch) you saved and where, and what stopped you if it is not done; then how many are left. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 

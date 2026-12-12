@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
+Updated 2026-12-12 13:01 UTC · 2 open in this pillar.
 
 
 - AEG-GRK-03 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
+Updated 2026-12-12 13:01 UTC · 3 open in this pillar.
 
 
 - AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them · due 2026-12-13
@@ -30,7 +30,7 @@ Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
+Updated 2026-12-12 13:01 UTC · 3 open in this pillar.
 
 
 - AEG-MUS-07 · Aegis: Audit 'Warranty law: Song-Beverly and Magnuson-Moss' against today's pages · due 2026-12-19
@@ -42,7 +42,7 @@ Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
+Updated 2026-12-12 13:01 UTC · 2 open in this pillar.
 
 
 - AEG-GPT-01 · Aegis · Insurance & Cover: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
+Updated 2026-12-12 13:01 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Aegis · Insurance & Cover right now.
 
 ## Astra
 
-Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
+Updated 2026-12-12 13:01 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Aegis · Insurance & Cover right now.
