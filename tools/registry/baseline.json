@@ -1,0 +1,134 @@
+{
+  "baseline": 1,
+  "reviewed": "2026-12-12",
+  "about": "Reviewed set of Hub destinations. The validator no longer counts destinations: adding a fully built pillar needs no change here. Every id below must stay live with the same hosting and protection level. Retiring or pausing one, or changing its protection, is the owner's decision only: record it under retired (or change the entry) with who approved it and when, in the same commit.",
+  "destinations": {
+    "kairos": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "midas": {
+      "hostingType": "external",
+      "protectionLevel": "link_only"
+    },
+    "titan": {
+      "hostingType": "external",
+      "protectionLevel": "locked_link_only"
+    },
+    "hearth": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "garage": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "apollo": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "selling": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "records": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "icarus": {
+      "hostingType": "local",
+      "protectionLevel": "journal_only"
+    },
+    "hermes": {
+      "hostingType": "local",
+      "protectionLevel": "private_local"
+    },
+    "piano": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "bastion": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "athenaeum": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "odyssey": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "privacy": {
+      "hostingType": "local",
+      "protectionLevel": "private_local"
+    },
+    "argus": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "games": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "forge": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "foundry": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "observatory": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "kin": {
+      "hostingType": "local",
+      "protectionLevel": "private_local"
+    },
+    "presence": {
+      "hostingType": "local",
+      "protectionLevel": "presence_only"
+    },
+    "aether": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "polis": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "mythos": {
+      "hostingType": "local",
+      "protectionLevel": "standard"
+    },
+    "continuity": {
+      "hostingType": "local",
+      "protectionLevel": "ram_crypto_only"
+    },
+    "atlas": {
+      "hostingType": "local",
+      "protectionLevel": "private_local"
+    },
+    "aegis": {
+      "hostingType": "local",
+      "protectionLevel": "private_local"
+    },
+    "quartermaster": {
+      "hostingType": "local",
+      "protectionLevel": "private_local"
+    }
+  },
+  "paused": {
+    "fleet": {
+      "hostingType": "external",
+      "protectionLevel": "paused"
+    },
+    "money": {
+      "hostingType": "local",
+      "protectionLevel": "sample_local"
+    }
+  },
+  "retired": []
+}

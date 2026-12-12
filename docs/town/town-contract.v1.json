@@ -1,0 +1,924 @@
+{
+ "townContract": 1,
+ "version": "1.0.0",
+ "accepted": "2026-12-12",
+ "about": "Geography of the Hub town for Astra (C4/C6). The Hub city with its pillars stays at the centre. Coordinates are a 0 to 1 map (x east, y south), elevation in metres above the river mouth. Every live destination and every accepted proposal is placed once; reserved plots keep room to grow. Astra owns how all of this looks; this file only fixes where things are and how they connect.",
+ "hub": {
+  "id": "hub",
+  "name": "The Agora",
+  "x": 0.5,
+  "y": 0.55,
+  "elevation": 30,
+  "note": "the city of pillars: the plaza every road, bridge and stair leads back to"
+ },
+ "districts": {
+  "homestead": {
+   "name": "Hearth Hills",
+   "terrain": "terraced west hillside above the river bend; vineyards, greenhouses, a valley road west",
+   "character": "timber and stone farmhouses, lantern-lit terraces, smoke from chimneys",
+   "sound": "wind in grass, distant bells, kitchen clatter, hens",
+   "atmosphere": "hearth-dusk",
+   "center": [
+    0.24,
+    0.52
+   ]
+  },
+  "life": {
+   "name": "Old Town",
+   "terrain": "lanes and courtyards east of the Agora, gently sloping to the river",
+   "character": "warm plaster houses, a clock tower, the post house, family hall with a great tree",
+   "sound": "courtyard fountains, footsteps, pigeons, the clock's chime on the hour",
+   "atmosphere": "golden-hour",
+   "center": [
+    0.7,
+    0.5
+   ]
+  },
+  "knowledge": {
+   "name": "Acropolis",
+   "terrain": "rocky hill north of the Agora climbing to Pelion Ridge; the Observatory on the summit",
+   "character": "columned halls, libraries carved into the rock, a funicular and switchback stairs",
+   "sound": "page turns, wind on stone, a far choir at dusk",
+   "atmosphere": "starfield-clear",
+   "center": [
+    0.5,
+    0.24
+   ]
+  },
+  "arts": {
+   "name": "Riverside Theatre Quarter",
+   "terrain": "both banks of the Eridanos south-west of the Agora, bridges and an island",
+   "character": "theatres, a music hall with a glowing dome, galleries, lanterns on the water",
+   "sound": "distant orchestra tuning, crowd murmur, water under bridges",
+   "atmosphere": "neon-river",
+   "center": [
+    0.3,
+    0.74
+   ]
+  },
+  "industry": {
+   "name": "Foundry Works",
+   "terrain": "river delta south of the Agora, canals, cranes, a rail spur into the hills",
+   "character": "brick and iron halls, furnace glow, workshops with open doors",
+   "sound": "hammers, steam, rail, canal locks",
+   "atmosphere": "ember-haze",
+   "center": [
+    0.52,
+    0.84
+   ]
+  },
+  "commerce": {
+   "name": "Harbor Market",
+   "terrain": "south-east coast where the river meets the sea; piers, a lighthouse, sealed vaults under the quay",
+   "character": "market arcades, ships at anchor, the reliquary vault and the treasury with sealed doors",
+   "sound": "gulls, rigging, waves on the quay, market calls",
+   "atmosphere": "sea-fog-dawn",
+   "center": [
+    0.84,
+    0.82
+   ]
+  },
+  "civic": {
+   "name": "Forum",
+   "terrain": "plateau between the Acropolis and Old Town",
+   "character": "assembly steps, archive towers, a bunker door in the hillside",
+   "sound": "low voices, banners, rain on stone",
+   "atmosphere": "overcast-calm",
+   "center": [
+    0.7,
+    0.28
+   ]
+  }
+ },
+ "places": [
+  {
+   "id": "hearth",
+   "district": "homestead",
+   "x": 0.22,
+   "y": 0.5,
+   "elevation": 40,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "the farmhouse at the heart of the terraces"
+  },
+  {
+   "id": "garage",
+   "district": "homestead",
+   "x": 0.16,
+   "y": 0.6,
+   "elevation": 25,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "barn workshop on the valley road; vehicles parked out front"
+  },
+  {
+   "id": "bastion",
+   "district": "homestead",
+   "x": 0.12,
+   "y": 0.44,
+   "elevation": 60,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "stone storehouse above the road"
+  },
+  {
+   "id": "quartermaster",
+   "district": "homestead",
+   "x": 0.06,
+   "y": 0.56,
+   "elevation": 20,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "supply depot where the valley road leaves town"
+  },
+  {
+   "id": "aether",
+   "district": "homestead",
+   "x": 0.18,
+   "y": 0.36,
+   "elevation": 110,
+   "entry": "door",
+   "interior": false,
+   "underground": false,
+   "note": "weather mast and turbines on the ridge"
+  },
+  {
+   "id": "aegis",
+   "district": "homestead",
+   "x": 0.28,
+   "y": 0.42,
+   "elevation": 55,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "watch house with the town's lantern"
+  },
+  {
+   "id": "demeter",
+   "district": "homestead",
+   "x": 0.3,
+   "y": 0.58,
+   "elevation": 30,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "glass conservatory over the garden terraces"
+  },
+  {
+   "id": "ambrosia",
+   "district": "homestead",
+   "x": 0.25,
+   "y": 0.62,
+   "elevation": 28,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "kitchen house with an outdoor hearth, next to the garden"
+  },
+  {
+   "id": "artemis",
+   "district": "homestead",
+   "x": 0.08,
+   "y": 0.68,
+   "elevation": 15,
+   "entry": "gate",
+   "interior": false,
+   "underground": false,
+   "note": "meadow sanctuary at the forest edge"
+  },
+  {
+   "id": "kin",
+   "district": "life",
+   "x": 0.72,
+   "y": 0.46,
+   "elevation": 35,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "family hall around a great tree"
+  },
+  {
+   "id": "chronicle",
+   "district": "life",
+   "x": 0.78,
+   "y": 0.42,
+   "elevation": 40,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "memory house beside the family hall"
+  },
+  {
+   "id": "kairos",
+   "district": "life",
+   "x": 0.64,
+   "y": 0.48,
+   "elevation": 45,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "clock tower over the Old Town square"
+  },
+  {
+   "id": "apollo",
+   "district": "life",
+   "x": 0.76,
+   "y": 0.56,
+   "elevation": 25,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "bath house and gymnasium"
+  },
+  {
+   "id": "hermes",
+   "district": "life",
+   "x": 0.66,
+   "y": 0.58,
+   "elevation": 22,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "post house by the river steps"
+  },
+  {
+   "id": "argus",
+   "district": "life",
+   "x": 0.82,
+   "y": 0.5,
+   "elevation": 30,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "camera obscura tower"
+  },
+  {
+   "id": "athenaeum",
+   "district": "knowledge",
+   "x": 0.5,
+   "y": 0.26,
+   "elevation": 90,
+   "entry": "door",
+   "interior": true,
+   "underground": true,
+   "note": "the great library; history stacks run underground"
+  },
+  {
+   "id": "academia",
+   "district": "knowledge",
+   "x": 0.42,
+   "y": 0.3,
+   "elevation": 80,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "lecture halls and practice courts"
+  },
+  {
+   "id": "observatory",
+   "district": "knowledge",
+   "x": 0.5,
+   "y": 0.06,
+   "elevation": 420,
+   "entry": "trail",
+   "interior": true,
+   "underground": false,
+   "note": "domes on the summit of Pelion Ridge"
+  },
+  {
+   "id": "archimedes",
+   "district": "knowledge",
+   "x": 0.58,
+   "y": 0.32,
+   "elevation": 85,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "experiment hall with working machines in the courtyard"
+  },
+  {
+   "id": "dionysia",
+   "district": "arts",
+   "x": 0.26,
+   "y": 0.78,
+   "elevation": 12,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "cinema palace on the west bank"
+  },
+  {
+   "id": "orpheus",
+   "district": "arts",
+   "x": 0.34,
+   "y": 0.7,
+   "elevation": 14,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "music hall under a glowing dome"
+  },
+  {
+   "id": "calliope",
+   "district": "arts",
+   "x": 0.38,
+   "y": 0.78,
+   "elevation": 12,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "reading room in a riverside tower"
+  },
+  {
+   "id": "games",
+   "district": "arts",
+   "x": 0.22,
+   "y": 0.86,
+   "elevation": 10,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "arcade pavilion on the pier"
+  },
+  {
+   "id": "mythos",
+   "district": "arts",
+   "x": 0.31,
+   "y": 0.84,
+   "elevation": 10,
+   "entry": "stair",
+   "interior": true,
+   "underground": true,
+   "note": "storyteller's hall; the game table is in the catacombs below"
+  },
+  {
+   "id": "piano",
+   "district": "arts",
+   "x": 0.4,
+   "y": 0.7,
+   "elevation": 16,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "recital room beside the music hall"
+  },
+  {
+   "id": "aesthetica",
+   "district": "arts",
+   "x": 0.2,
+   "y": 0.72,
+   "elevation": 14,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "gallery with changing exhibitions"
+  },
+  {
+   "id": "iris",
+   "district": "arts",
+   "x": 0.17,
+   "y": 0.8,
+   "elevation": 12,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "atelier where generated images, film and sound are made and approved"
+  },
+  {
+   "id": "elysium",
+   "district": "arts",
+   "x": 0.16,
+   "y": 0.18,
+   "elevation": 160,
+   "entry": "ferry",
+   "interior": false,
+   "underground": false,
+   "note": "island retreat in the upper lake, reached by ferry or the lake trail; full-screen atmospheres"
+  },
+  {
+   "id": "foundry",
+   "district": "industry",
+   "x": 0.5,
+   "y": 0.86,
+   "elevation": 8,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "the great furnace hall"
+  },
+  {
+   "id": "forge",
+   "district": "industry",
+   "x": 0.58,
+   "y": 0.82,
+   "elevation": 10,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "assignment forge and commission board"
+  },
+  {
+   "id": "daedalus",
+   "district": "industry",
+   "x": 0.44,
+   "y": 0.9,
+   "elevation": 6,
+   "entry": "door",
+   "interior": true,
+   "underground": true,
+   "note": "electronics workshop; machine hall underground"
+  },
+  {
+   "id": "atlas",
+   "district": "industry",
+   "x": 0.62,
+   "y": 0.9,
+   "elevation": 6,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "counting house for work and pay"
+  },
+  {
+   "id": "presence",
+   "district": "industry",
+   "x": 0.56,
+   "y": 0.94,
+   "elevation": 4,
+   "entry": "door",
+   "interior": false,
+   "underground": false,
+   "note": "Sylade's lamp on the canal (presence only)"
+  },
+  {
+   "id": "titan",
+   "district": "commerce",
+   "x": 0.86,
+   "y": 0.78,
+   "elevation": 6,
+   "entry": "link",
+   "interior": false,
+   "underground": true,
+   "note": "the reliquary vault under the quay; opens Titan in its own app"
+  },
+  {
+   "id": "midas",
+   "district": "commerce",
+   "x": 0.9,
+   "y": 0.84,
+   "elevation": 6,
+   "entry": "link",
+   "interior": false,
+   "underground": true,
+   "note": "the treasury with a sealed door; opens Midas in its own app"
+  },
+  {
+   "id": "selling",
+   "district": "commerce",
+   "x": 0.8,
+   "y": 0.88,
+   "elevation": 5,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "market arcade"
+  },
+  {
+   "id": "icarus",
+   "district": "commerce",
+   "x": 0.94,
+   "y": 0.74,
+   "elevation": 30,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "lighthouse watch (journal only)"
+  },
+  {
+   "id": "odyssey",
+   "district": "commerce",
+   "x": 0.9,
+   "y": 0.94,
+   "elevation": 2,
+   "entry": "pier",
+   "interior": true,
+   "underground": false,
+   "note": "departure pier and map room; trails and sea routes start here"
+  },
+  {
+   "id": "polis",
+   "district": "civic",
+   "x": 0.66,
+   "y": 0.26,
+   "elevation": 70,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "assembly steps"
+  },
+  {
+   "id": "records",
+   "district": "civic",
+   "x": 0.74,
+   "y": 0.3,
+   "elevation": 65,
+   "entry": "door",
+   "interior": true,
+   "underground": true,
+   "note": "archive tower; deep stacks underground"
+  },
+  {
+   "id": "privacy",
+   "district": "civic",
+   "x": 0.78,
+   "y": 0.22,
+   "elevation": 75,
+   "entry": "door",
+   "interior": true,
+   "underground": false,
+   "note": "the quiet house with drawn curtains"
+  },
+  {
+   "id": "continuity",
+   "district": "civic",
+   "x": 0.72,
+   "y": 0.18,
+   "elevation": 80,
+   "entry": "vault",
+   "interior": true,
+   "underground": true,
+   "note": "bunker door in the hillside"
+  }
+ ],
+ "reservedPlots": [
+  {
+   "id": "homestead-r1",
+   "district": "homestead",
+   "x": 0.31,
+   "y": 0.46,
+   "note": "reserved for a future pillar or wing"
+  },
+  {
+   "id": "homestead-r2",
+   "district": "homestead",
+   "x": 0.18,
+   "y": 0.59,
+   "note": "reserved for a future pillar or wing"
+  },
+  {
+   "id": "life-r1",
+   "district": "life",
+   "x": 0.77,
+   "y": 0.44,
+   "note": "reserved for a future pillar or wing"
+  },
+  {
+   "id": "life-r2",
+   "district": "life",
+   "x": 0.64,
+   "y": 0.57,
+   "note": "reserved for a future pillar or wing"
+  },
+  {
+   "id": "knowledge-r1",
+   "district": "knowledge",
+   "x": 0.57,
+   "y": 0.18,
+   "note": "reserved for a future pillar or wing"
+  },
+  {
+   "id": "knowledge-r2",
+   "district": "knowledge",
+   "x": 0.44,
+   "y": 0.31,
+   "note": "reserved for a future pillar or wing"
+  },
+  {
+   "id": "arts-r1",
+   "district": "arts",
+   "x": 0.37,
+   "y": 0.68,
+   "note": "reserved for a future pillar or wing"
+  },
+  {
+   "id": "arts-r2",
+   "district": "arts",
+   "x": 0.24,
+   "y": 0.81,
+   "note": "reserved for a future pillar or wing"
+  },
+  {
+   "id": "industry-r1",
+   "district": "industry",
+   "x": 0.59,
+   "y": 0.78,
+   "note": "reserved for a future pillar or wing"
+  },
+  {
+   "id": "industry-r2",
+   "district": "industry",
+   "x": 0.46,
+   "y": 0.91,
+   "note": "reserved for a future pillar or wing"
+  },
+  {
+   "id": "commerce-r1",
+   "district": "commerce",
+   "x": 0.91,
+   "y": 0.76,
+   "note": "reserved for a future pillar or wing"
+  },
+  {
+   "id": "commerce-r2",
+   "district": "commerce",
+   "x": 0.78,
+   "y": 0.89,
+   "note": "reserved for a future pillar or wing"
+  },
+  {
+   "id": "civic-r1",
+   "district": "civic",
+   "x": 0.77,
+   "y": 0.22,
+   "note": "reserved for a future pillar or wing"
+  },
+  {
+   "id": "civic-r2",
+   "district": "civic",
+   "x": 0.64,
+   "y": 0.35,
+   "note": "reserved for a future pillar or wing"
+  }
+ ],
+ "expansion": [
+  {
+   "id": "east-plateau",
+   "x": 0.95,
+   "y": 0.4,
+   "note": "room for a new district (Entertainment lens or a later pillar family)"
+  },
+  {
+   "id": "far-shore",
+   "x": 0.6,
+   "y": 0.99,
+   "note": "across the delta; reached by ferry"
+  },
+  {
+   "id": "sky-isles",
+   "x": 0.35,
+   "y": 0.02,
+   "note": "floating islands above the ridge for Elysium and Aetherium showcases"
+  }
+ ],
+ "waterways": [
+  {
+   "id": "eridanos",
+   "name": "River Eridanos",
+   "path": [
+    [
+     0.14,
+     0.14
+    ],
+    [
+     0.2,
+     0.3
+    ],
+    [
+     0.3,
+     0.5
+    ],
+    [
+     0.34,
+     0.66
+    ],
+    [
+     0.42,
+     0.8
+    ],
+    [
+     0.62,
+     0.9
+    ],
+    [
+     0.86,
+     0.92
+    ]
+   ],
+   "note": "from the upper lake to the harbor"
+  },
+  {
+   "id": "upper-lake",
+   "name": "Upper Lake",
+   "path": [
+    [
+     0.1,
+     0.12
+    ],
+    [
+     0.2,
+     0.12
+    ],
+    [
+     0.22,
+     0.22
+    ],
+    [
+     0.12,
+     0.22
+    ]
+   ],
+   "note": "Elysium's island sits in it"
+  },
+  {
+   "id": "works-canal",
+   "name": "Works Canal",
+   "path": [
+    [
+     0.42,
+     0.8
+    ],
+    [
+     0.5,
+     0.88
+    ],
+    [
+     0.6,
+     0.94
+    ]
+   ],
+   "note": "barges between the works and the harbor"
+  }
+ ],
+ "trails": [
+  {
+   "id": "ridge-trail",
+   "from": "knowledge",
+   "to": "observatory",
+   "note": "switchbacks from the Acropolis to the summit; night walk with stars"
+  },
+  {
+   "id": "lake-trail",
+   "from": "hub",
+   "to": "elysium",
+   "note": "up the river to the lake and the ferry"
+  },
+  {
+   "id": "valley-road",
+   "from": "homestead",
+   "to": "quartermaster",
+   "note": "the road out of town past the depot"
+  },
+  {
+   "id": "coast-path",
+   "from": "commerce",
+   "to": "odyssey",
+   "note": "along the cliffs to the pier and the lighthouse"
+  },
+  {
+   "id": "forest-path",
+   "from": "artemis",
+   "to": "aether",
+   "note": "through the wood to the weather mast"
+  }
+ ],
+ "underground": [
+  {
+   "id": "catacombs",
+   "under": "mythos",
+   "note": "the game table, lit by candles; the D&D campaign lives here"
+  },
+  {
+   "id": "vaults",
+   "under": "titan",
+   "note": "sealed; Titan's data never moves into the Hub"
+  },
+  {
+   "id": "treasury",
+   "under": "midas",
+   "note": "sealed; Midas internals never move into the Hub"
+  },
+  {
+   "id": "stacks",
+   "under": "athenaeum",
+   "note": "history stacks"
+  },
+  {
+   "id": "deep-archive",
+   "under": "records",
+   "note": "document stacks"
+  },
+  {
+   "id": "bunker",
+   "under": "continuity",
+   "note": "continuity binder"
+  },
+  {
+   "id": "machine-hall",
+   "under": "daedalus",
+   "note": "server racks and test benches"
+  }
+ ],
+ "connections": [
+  [
+   "kin",
+   "chronicle",
+   "family and life story share a garden gate"
+  ],
+  [
+   "demeter",
+   "ambrosia",
+   "garden to kitchen"
+  ],
+  [
+   "archimedes",
+   "observatory",
+   "models and the sky"
+  ],
+  [
+   "iris",
+   "aesthetica",
+   "made and shown"
+  ],
+  [
+   "iris",
+   "dionysia",
+   "generated film into the cinema"
+  ],
+  [
+   "orpheus",
+   "piano",
+   "listening and playing"
+  ],
+  [
+   "calliope",
+   "athenaeum",
+   "reading room and library (shelf stays Athenaeum's)"
+  ],
+  [
+   "mythos",
+   "games",
+   "story table and arcade"
+  ],
+  [
+   "foundry",
+   "forge",
+   "builds and commissions"
+  ],
+  [
+   "daedalus",
+   "foundry",
+   "electronics into builds"
+  ],
+  [
+   "odyssey",
+   "garage",
+   "trips and vehicles"
+  ],
+  [
+   "artemis",
+   "demeter",
+   "animals and garden"
+  ],
+  [
+   "academia",
+   "athenaeum",
+   "lessons and sources"
+  ],
+  [
+   "polis",
+   "records",
+   "civic notes and documents"
+  ],
+  [
+   "hermes",
+   "kairos",
+   "mail and the calendar"
+  ],
+  [
+   "elysium",
+   "hub",
+   "the retreat is one ferry from the Agora"
+  ]
+ ],
+ "time": {
+  "seasons": "follow deck/core/season.js (real date)",
+  "dayNight": "follow local time; reduced motion freezes clouds and water",
+  "weather": "Aetherium presets per district; live weather tints only, never blocks"
+ },
+ "protected": {
+  "titan": "link out only, classic Titan untouched",
+  "midas": "link out only",
+  "fleet": "paused, not placed",
+  "money": "paused, not placed",
+  "kin": "private records, never shown on the map surface",
+  "continuity": "never shows contents"
+ },
+ "paused": [
+  "fleet",
+  "money"
+ ]
+}

@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { validateProposals } from "./proposals.mjs";
 
 const DEFAULT_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..", "..");
 
@@ -38,6 +39,10 @@ function parseKitIcons(src) {
   return keys;
 }
 
+const BASELINE_REL = "tools/registry/baseline.json";
+const STATES = new Set(["live", "paused"]);
+const HOSTING = new Set(["desk", "local", "external"]);
+
 export function validateRegistry({ rootDir = DEFAULT_ROOT } = {}) {
   const errors = [];
   const readText = (rel) => fs.readFileSync(path.join(rootDir, rel), "utf8");
@@ -64,6 +69,7 @@ export function validateRegistry({ rootDir = DEFAULT_ROOT } = {}) {
   const seenIds = new Set();
   const seenRoutes = new Set();
   const byId = new Map();
+  const seenManifests = new Map();
 
   for (const p of reg.pillars || []) {
     if (!p.id) { errors.push("pillars.json: entry missing id"); continue; }
@@ -73,6 +79,13 @@ export function validateRegistry({ rootDir = DEFAULT_ROOT } = {}) {
 
     for (const req of ["name", "shortName", "what", "state", "hostingType", "dataOwner", "protectionLevel"]) {
       if (p[req] == null || p[req] === "") errors.push(`pillars.json[${p.id}]: missing field '${req}'`);
+    }
+    if (!STATES.has(p.state)) errors.push(`pillars.json[${p.id}]: unknown state '${p.state}' (expected ${[...STATES].join(", ")})`);
+    if (!HOSTING.has(p.hostingType)) errors.push(`pillars.json[${p.id}]: unknown hostingType '${p.hostingType}' (expected ${[...HOSTING].join(", ")})`);
+    if (!/^[a-z][a-z0-9-]*$/.test(p.id)) errors.push(`pillars.json[${p.id}]: id must be lower case letters, digits and hyphens`);
+    if (p.manifestPath) {
+      if (seenManifests.has(p.manifestPath)) errors.push(`pillars.json[${p.id}]: manifestPath '${p.manifestPath}' is shared with '${seenManifests.get(p.manifestPath)}'`);
+      else seenManifests.set(p.manifestPath, p.id);
     }
     if (p.state === "live" && p.hostingType !== "desk") {
       if (!p.route) errors.push(`pillars.json[${p.id}]: live destination missing route`);
@@ -90,9 +103,39 @@ export function validateRegistry({ rootDir = DEFAULT_ROOT } = {}) {
   const localActive = active.filter((p) => p.hostingType === "local");
   const extActive = active.filter((p) => p.hostingType === "external");
 
-  if (active.length !== 29) errors.push(`Expected 29 active Hub destinations in pillars.json, found ${active.length}`);
-  if (localActive.length !== 27) errors.push(`Expected 27 active local pillars in pillars.json, found ${localActive.length}`);
-  if (extActive.length !== 2) errors.push(`Expected 2 active external pillars in pillars.json, found ${extActive.length}`);
+  // No fixed destination count (12 Dec 2026: the Hub grows past 29). What is pinned instead is the reviewed baseline in
+  // tools/registry/baseline.json: every reviewed destination stays live with the same hosting and protection level, and a
+  // retirement or a protection change is the owner's decision, recorded there with who approved it and when.
+  let baseline = null;
+  if (exists(BASELINE_REL)) {
+    try { baseline = JSON.parse(readText(BASELINE_REL)); } catch (e) { errors.push(`${BASELINE_REL}: invalid JSON (${e.message})`); }
+  } else errors.push(`${BASELINE_REL}: missing (the reviewed destination baseline)`);
+  const retired = new Map();
+  if (baseline) {
+    for (const r of baseline.retired || []) {
+      if (!r || !r.id || !r.approvedBy || !/^\d{4}-\d{2}-\d{2}$/.test(String(r.date || ""))) errors.push(`${BASELINE_REL}: every retired entry needs id, approvedBy and date (YYYY-MM-DD)`);
+      else retired.set(r.id, r);
+    }
+    for (const [id, want] of Object.entries(baseline.destinations || {})) {
+      if (retired.has(id)) continue;
+      const e = byId.get(id);
+      if (!e) { errors.push(`Reviewed destination '${id}' is missing from pillars.json (retiring a pillar is the owner's decision: record it in ${BASELINE_REL} retired with approvedBy and date)`); continue; }
+      if (e.state !== "live") errors.push(`Reviewed destination '${id}' is '${e.state}', expected 'live' (pausing a pillar is the owner's decision: record it in ${BASELINE_REL})`);
+      if (e.hostingType !== want.hostingType) errors.push(`Reviewed destination '${id}' hostingType '${e.hostingType}' != baseline '${want.hostingType}'`);
+      if (e.protectionLevel !== want.protectionLevel) errors.push(`Reviewed destination '${id}' protectionLevel '${e.protectionLevel}' != baseline '${want.protectionLevel}' (protection changes need the owner's approval, recorded in ${BASELINE_REL})`);
+    }
+    for (const [id, want] of Object.entries(baseline.paused || {})) {
+      const e = byId.get(id);
+      if (!e) continue;
+      if (e.state !== "paused" && !(baseline.destinations || {})[id]) errors.push(`Paused entry '${id}' is '${e.state}': un-pausing is the owner's decision, record it in ${BASELINE_REL}`);
+      if (e.protectionLevel !== want.protectionLevel && !(baseline.destinations || {})[id]) errors.push(`Paused entry '${id}' protectionLevel '${e.protectionLevel}' != baseline '${want.protectionLevel}'`);
+    }
+    for (const r of retired.values()) {
+      const e = byId.get(r.id);
+      if (e && e.state === "live") errors.push(`Retired destination '${r.id}' is still live in pillars.json`);
+    }
+  }
+  if (active.length < 1) errors.push("pillars.json: no active Hub destinations");
 
   for (const extId of ["titan", "midas"]) {
     const e = byId.get(extId);
@@ -101,7 +144,9 @@ export function validateRegistry({ rootDir = DEFAULT_ROOT } = {}) {
 
   const deckPillars = parseDeckPillars(readText("deck/pillars.js"));
   const deckById = new Map(deckPillars.map((d) => [d.id, d]));
-  if (deckPillars.length !== 29) errors.push(`deck/pillars.js: expected 29 PILLARS, found ${deckPillars.length}`);
+  if (deckPillars.length !== active.length) errors.push(`deck/pillars.js: ${deckPillars.length} PILLARS but pillars.json has ${active.length} active destinations`);
+  if (deckById.size !== deckPillars.length) errors.push("deck/pillars.js: duplicate pillar id in PILLARS");
+  for (const d of deckPillars) { const r = byId.get(d.id); if (r && r.hostingType === "desk") errors.push(`deck/pillars.js: the desk '${d.id}' must not appear in PILLARS`); }
   if (deckById.has("fleet")) errors.push("deck/pillars.js: paused pillar 'fleet' must NOT appear in PILLARS");
 
   for (const d of deckPillars) {
@@ -146,6 +191,8 @@ export function validateRegistry({ rootDir = DEFAULT_ROOT } = {}) {
         const gap = [];
         const note = (msg) => { errors.push(msg); gap.push(msg); };
         if (man.manifest !== 1) note(`${r.manifestPath}: manifest version must be 1`);
+        const folder = dirRel.split("/").pop();   // presence lives in pillars/sylade/ and its manifest says 'sylade'
+        if (man.id && man.id !== r.id && man.id !== folder) note(`${r.manifestPath}: manifest id '${man.id}' matches neither pillar id '${r.id}' nor its folder '${folder}'`);
         if (!man.id || !man.name || !man.mission || !man.signature) note(`${r.manifestPath}: missing core metadata fields`);
         if (man.route !== r.route) note(`${r.manifestPath}: route '${man.route}' != '${r.route}'`);
         if (!Array.isArray(man.owns) || !Array.isArray(man.publishes) || !Array.isArray(man.search) || !Array.isArray(man.commands)) {
@@ -228,6 +275,8 @@ export function validateRegistry({ rootDir = DEFAULT_ROOT } = {}) {
     if (!capIds.has(r.id)) errors.push(`pillars.json capabilities missing active local pillar '${r.id}'`);
   }
   if ((reg.capabilities || []).length !== capIds.size) errors.push("pillars.json capabilities contains duplicate IDs");
+
+  errors.push(...validateProposals({ rootDir, registry: reg }));
 
   return {
     ok: errors.length === 0,

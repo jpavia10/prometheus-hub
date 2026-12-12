@@ -19,7 +19,6 @@ import { CONTEXT_MODES, getSavedContextMode, resolveContextMode } from "../core/
 const still = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ART = (f) => new URL(`../../art/realm/${f}`, import.meta.url).href;
 const LABEL = Object.fromEntries(PILLAR_DOMAINS.filter((d) => d.quad).map((d) => [d.id, d.label]));
-const MAXP = 40;                      // room for every place in the town (29 since d84)
 function hueRgb(hue, s = 0.9, l = 0.62) { const k = (n) => (n + hue / 30) % 12, a = s * Math.min(l, 1 - l); const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return [f(0), f(8), f(4)]; }
 
 const VS = "attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }";
@@ -341,7 +340,7 @@ export function realm(ctx) {
     paintCard();
   }
   function size() { const w = stage.clientWidth, hh = stage.clientHeight; if (!w || !hh) return; cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr); fxCv.width = Math.round(w * fxDpr); fxCv.height = Math.round(hh * fxDpr); if (gl) gl.viewport(0, 0, cv.width, cv.height); places.forEach((pl) => { pl.lw = 0; }); clampV(); }
-  const PCA = new Float32Array(MAXP * 3);
+  const PCA = new Float32Array(Math.max(1, places.length) * 3);   // sized to the town, no fixed cap (was 40; the Hub grows past 41)
   places.forEach((pl, i) => { const c = hueRgb(pl.p.hue); PCA.set(c, i * 3); });
   let raf = 0, dead = false, seen = true, last = 0, slow = 0, par = [0, 0], ptx = 0, pty = 0, drift = 1;
   function frame(now) {

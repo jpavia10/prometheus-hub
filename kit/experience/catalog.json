@@ -1,0 +1,26 @@
+{
+  "about": "Experiences other pillars may borrow (kit/experience/registry.mjs). Each pillar's signature visual is added automatically from pillars.json; this file lists the rest. Owners keep the only copy; borrowers get a view.",
+  "catalog": 1,
+  "experiences": [
+    { "id": "hub/town", "owner": "hub", "kind": "environment", "title": "The Hub town at night (one painting, live lights per place)",
+      "version": "1.0.0", "revision": 1, "lifecycle": "approved", "access": "public", "share": "all",
+      "entry": { "module": "deck/views/realm.js" }, "dependencies": ["hub/town-sound@^1"],
+      "provenance": { "source": "deck/views/realm.js", "license": "project" }, "reducedMotion": "static" },
+    { "id": "hub/town-sound", "owner": "hub", "kind": "audio", "title": "Town soundscape", "version": "1.0.0", "revision": 1,
+      "lifecycle": "approved", "access": "public", "share": "all", "entry": { "module": "deck/views/townsound.js" },
+      "provenance": { "source": "deck/views/townsound.js", "license": "project" }, "reducedMotion": "off" },
+    { "id": "hub/sky", "owner": "hub", "kind": "atmosphere", "title": "The deck's live sky (time of day and real weather)", "version": "1.0.0", "revision": 1,
+      "lifecycle": "approved", "access": "public", "share": "all", "entry": { "module": "deck/core/atmo.js" },
+      "provenance": { "source": "deck/core/atmo.js", "license": "project" }, "reducedMotion": "static" },
+    { "id": "hub/intro", "owner": "hub", "kind": "transition", "title": "Intro splash over the town", "version": "1.0.0", "revision": 1,
+      "lifecycle": "approved", "access": "public", "share": "owner", "entry": { "module": "deck/splash.js" },
+      "provenance": { "source": "Gemini, deck/splash.js", "license": "project" }, "reducedMotion": "off" },
+    { "id": "athenaeum/night-sky", "owner": "athenaeum", "kind": "visualization", "title": "Athenaeum's sky of ideas", "version": "1.0.0", "revision": 1,
+      "lifecycle": "approved", "access": "public",
+      "views": { "observatory": { "mode": "backdrop" }, "calliope": { "mode": "backdrop" }, "academia": { "mode": "backdrop" } },
+      "entry": { "module": "pillars/athenaeum/js/sky.js" }, "provenance": { "source": "pillars/athenaeum/js/sky.js", "license": "project" }, "reducedMotion": "static" },
+    { "id": "odyssey/globe", "owner": "odyssey", "kind": "visualization", "title": "Odyssey globe", "version": "1.0.0", "revision": 1,
+      "lifecycle": "approved", "access": "public", "views": { "hub": { "mode": "inset" }, "chronicle": { "mode": "inset" }, "kin": { "mode": "inset" } },
+      "entry": { "module": "pillars/odyssey/globe.js" }, "provenance": { "source": "pillars/odyssey/globe.js", "license": "project" }, "reducedMotion": "static" }
+  ]
+}

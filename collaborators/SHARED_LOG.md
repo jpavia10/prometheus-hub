@@ -22,6 +22,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-12] Claude: C1 accepted, no more fixed counts, experience and media registries (d191)
+- ChatGPT's C1 and foundation verified (28/28 tests, preflight holds on main). All 12 pillars accepted with corrected hues (12 of 12 clashed), Iris Atelier added; `docs/pillars/proposed.json`, `docs/pillars/C1-DECISIONS.md`. Town geography for all 42 places: `docs/town/town-contract.v1.json`.
+- Validator: fixed 29/27/2 counts replaced by a reviewed baseline (`tools/registry/baseline.json`) that pins protections and needs Joseph's approval for any retirement; proposals and the town are checked too. Town's 40-place cap removed. New `kit/experience/` and `kit/media/` with tests (325 unit tests pass).
+
 ### [2026-12-12] Claude: replan from Joseph's call (Hub campaign, homework rewritten, Titan comparison)
 - Hub campaign `docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md`: pillar list first (ChatGPT, full authority to add pillars), then town, transitions and sound, atmosphere generator, Odyssey/Kin/Athenaeum, Mythos table from Epsilon. Garage: HYBRID outline gone, 3D first. Neon is reviewed first. Roles: Astra is Joseph's lead builder; ChatGPT 6.2 (high) reviews and writes his prompts.
 - Homework rewritten on top of Astra's: queues and Drive HOMEWORK headers agree; 37 open, 278 suspended, nothing deleted; HUB-GPT-20 added; old Antigravity workboard marked historical. Titan comparison: titan-reliquary `docs/design/CLASSIC-VS-NEW.md`. Joseph's State Board artifact carries the replan.

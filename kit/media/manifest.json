@@ -1,0 +1,8 @@
+{
+  "media": 1,
+  "about": "Pregenerated media for the Hub (kit/media/media.mjs). Empty on purpose: no media repo or host is approved yet, and no paid generation runs without Joseph's yes. When one is approved, its https origin goes in origins and each asset is listed with its SHA-256, size, licence and source.",
+  "origins": [],
+  "packs": [],
+  "assets": [],
+  "transitions": []
+}
