@@ -91,7 +91,7 @@ vec4 clouds(vec3 rd, float cover){
   // high cirrus first, behind the deck
   vec2 pc = rd.xz / (rd.y + .03) * .32 + vec2(uT * .006, 0.);
   float ci = pow(fbm2(vec2(pc.x * .7, pc.y * 3.4) + fbm2(pc * 1.3) * .8), 2.6) * smoothstep(.02, .3, rd.y) * cover;
-  vec3 cc = mix(uTop * .6 + uHor * .3, uSunCol * 1.1, .35 + .65 * pow(sd, 3.));
+  vec3 cc = mix(uTop * .6 + uHor * .3, uSunCol * 1.1, (.35 + .65 * pow(sd, 3.)) * smoothstep(-.12, .08, sun.y));
   vec4 o = vec4(cc * ci * .7, ci * .55);
   // the main deck
   vec2 p = rd.xz / (rd.y + .07) * .85 + vec2(uSeed * .37, 0.);
@@ -101,9 +101,11 @@ vec4 clouds(vec3 rd, float cover){
     float s1 = cloudD(p + sdir, cover), s2 = cloudD(p + sdir * 2.4, cover);
     float lit = exp(-(s1 * 1.1 + s2 * .7) * 1.5);
     vec3 shade = uHor * .32 + uTop * .3;
-    vec3 c = mix(shade, uSunCol * 1.15 + uHor * .35, lit);
+    float day = smoothstep(-.12, .08, sun.y);                       // below the horizon the sun stops lighting the deck
+    vec3 litCol = mix(uHor * .55 + uTop * .25 + uAccA * .08, uSunCol * 1.15 + uHor * .35, day);
+    vec3 c = mix(shade, litCol, lit);
     c *= .78 + .22 * smoothstep(.0, .7, d);                       // denser cores read thicker
-    c += uSunCol * (pow(sd, 10.) * (1. - d) * 2.8 + pow(sd, 3.) * .25);   // silver lining
+    c += uSunCol * (pow(sd, 10.) * (1. - d) * 2.8 + pow(sd, 3.) * .25) * day;   // silver lining, daytime only
     c += vec3(.75, .8, 1.) * uFlash * 3.5 * d * exp(-length(p - vec2(uBoltX.x * 6. - 3., 2.)) * .35);  // lightning inside
     float a = d * smoothstep(.0, .14, rd.y) * .96;
     o = vec4(o.rgb * (1. - a) + c * a, 1. - (1. - o.a) * (1. - a));
@@ -128,20 +130,22 @@ vec3 fractalLayer(vec2 uv){
   float trap = 9., acc = 0.;
   for (int i = 0; i < 14; i++){ p = abs(p) / dot(p, p) + c; trap = min(trap, abs(p.y)); acc += exp(-length(p) * .7); }
   // dark between the filaments, so it glows like stained glass at night instead of washing the sky white
-  float k = acc / 14., glow = exp(-trap * 6.);
+  float k = acc / 14., glow = exp(-trap * 55.);
   vec3 tint = mix(uAccA, uAccB, .5 + .5 * sin(k * 7. + uT * .15));
-  return tint * (pow(glow, 1.6) * 1.4 + pow(k, 3.) * .3);
+  float vign = smoothstep(1.25, .2, length((uv - .5) * vec2(uRes.x / uRes.y, 1.)));
+  return tint * (glow * .9 + pow(k, 4.) * .12) * vign;
 }
-vec3 portal(vec2 uv){
+vec4 portal(vec2 uv){
   vec2 c = mix(vec2(.5, .55), uPtr.xy, .35 * uPtr.z);
   vec2 p = (uv - c) * vec2(uRes.x / uRes.y, 1.);
   float r = length(p), a = atan(p.y, p.x);
   float tun = fbm2(vec2(a * 3. / 3.14159 + 1. / (r + .05) * .4, 1. / (r + .05) - uT * .9));
   float swirl = sin(a * 6. + 8. / (r + .08) - uT * 2.) * .5 + .5;
-  vec3 col = mix(uAccA, uAccB, swirl) * tun * smoothstep(.55, .0, r) * 2.2;
-  col += uAccB * 4. * exp(-abs(r - .22 - .02 * sin(uT * 2.)) * 60.);   // rim
-  col += vec3(1.) * 6. * exp(-r * 40.);
-  return col;
+  float inside = smoothstep(.6, .05, r);
+  vec3 col = mix(uAccA, uAccB, swirl) * pow(tun, 1.8) * inside * 1.6 * smoothstep(.0, .12, r);   // dark throat, bright walls
+  col += uAccB * 2.2 * exp(-abs(r - .22 - .02 * sin(uT * 2.)) * 70.);   // rim
+  col += mix(uAccB, vec3(1.), .5) * 2.5 * exp(-r * 55.);                 // a small hot core, not a white sun
+  return vec4(col, inside * .75);
 }
 vec3 meteors(vec3 rd){
   vec3 acc = vec3(0);
@@ -191,9 +195,9 @@ vec3 energy(vec2 uv){
   float d = length(p - m);
   float f = 0.;
   for (int i = 0; i < 4; i++){ float fi = float(i); f += sin(d * (18. + fi * 7.) - uT * (3. + fi) + fbm2(p * 3. + fi + uT * .2) * 4.); }
-  float arcs = pow(max(0., 1. - abs(fbm2(p * 4. + uT * .6) - .5) * 14.), 3.);
+  float arcs = pow(max(0., 1. - abs(fbm2(p * 4. + uT * .6) - .5) * 22.), 4.);
   vec3 c = mix(uAccA, uAccB, .5 + .5 * sin(d * 6. - uT)) * (pow(abs(f) / 4., 6.) * 1.6 + arcs * 1.4) * exp(-d * (1.4 - uPtr.z * .6));
-  return c * (1. + uAudio.z * 2.);
+  return c * (1. + uAudio.z * 2.) * mix(.18, 1., uPtr.z);
 }
 vec3 boltLayer(vec2 uv){
   if (uFlash <= 0.) return vec3(0);
@@ -240,7 +244,7 @@ void main(){
   col += uTop * uFlash * uW3.y * .35;
   if (uW2.x > .001) col += godrays(uv, rd, cover) * uW2.x;
   if (uW3.w > .001) col = land(uv, col, uW3.w);
-  if (uW2.z > .001) col += portal(uv) * uW2.z;
+  if (uW2.z > .001){ vec4 pp = portal(uv); col = col * (1. - pp.a * min(uW2.z, 1.)) + pp.rgb * uW2.z; }
   if (uW3.x > .001) col += energy(uv) * uW3.x;
   if (uW3.z > .001){ vec3 b = boom(uv, col); col += b * uW3.z; }
   if (uW1.w > .001){ float fog = exp(-max(rd.y, 0.) * 7.) * (.55 + .45 * fbm2(uv * vec2(3., 8.) + vec2(uT * .02 * (1. + uWind), 0.))); col = mix(col, uHor * .8 + uSunCol * .1, fog * uW1.w * .85); }
