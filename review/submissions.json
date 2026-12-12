@@ -3,6 +3,27 @@
  "updated": "2026-12-12",
  "entries": [
   {
+   "pillar": "Hub (atmosphere for every pillar)",
+   "agent": "Claude",
+   "title": "Aetherium: one sky engine with a preset for each flagship, Throw everything, an editor and saved compositions",
+   "status": "lab (branch lab/aetherium, not on main)",
+   "summary": "WebGL2 sky with clouds, aurora, nebula, rain, snow, fog, light shafts, lightning, fireworks, meteors, a portal, a fractal dream layer, a touch-following energy field and explosions; 12 presets, acts, editor, saved compositions, sound off until asked, reduced-motion and low-power paths. Five rounds of shots; the last two have 32 of 32 views with no page errors, and the live route presses Fireworks, Boom, taps the sky and hides the interface on both devices.",
+   "preview": null,
+   "code": "https://github.com/jpavia10/prometheus-hub/tree/lab/aetherium",
+   "set": "aetherium-r5-20261212-2026",
+   "routes": [
+    "aeth-agora",
+    "aeth-mythos",
+    "aeth-dream",
+    "aeth-kin",
+    "aeth-live-tap",
+    "aeth-max-all"
+   ],
+   "design": null,
+   "engineering": null,
+   "verdict": "Claude's view: Mythos, the psychedelic dream, Agora night, Kin's lanterns and Athenaeum's storm are worth showing; Festival is flat grey, Garage has no neon yet, Cosmic garden is hazy and Everything at once is crowded. Stays in the lab until Astra sets the town's look."
+  },
+  {
    "pillar": "Hub (town and transitions)",
    "agent": "Gemini (Neon)",
    "title": "Neon's first drop: portal instrument, atmosphere studio, rotunda, transition keyframes",
