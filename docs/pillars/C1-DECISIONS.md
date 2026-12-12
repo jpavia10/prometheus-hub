@@ -45,3 +45,38 @@ All twelve of ChatGPT's additions are accepted as pillars, with these changes:
 ## Open
 - Peer reviews of C1 (Gemini, Grok, Muse, Neon): none received by 12 Dec 2026 19:30 PT.
 - New icons for the 13 proposals are drawn on the `lab/pillars-c1` branch, not yet on main.
+
+## Peer reviews reconciled (12 Dec, 19:10 to 19:25 UTC drops: Muse, Gemini, Grok)
+
+All three read ChatGPT's R2 list. None asked to retire a live pillar. What changed, and what did not:
+
+**Accepted**
+- Muse: register a proposed pillar only when its signature experience exists. This was already the rule here (the 13 stay in
+  docs/pillars/proposed.json, outside pillars.json); it is now explicit. Suggested build order: Dionysia, Orpheus, Iris, then
+  Ambrosia and Chronicle.
+- Muse: Chronicle keeps no dates of its own; dates come from the records it references. Enforce in code when it is built.
+- Muse: the ten capabilities are four engines (time, scenario, discovery, presentation) behind ten modes. Recorded in
+  docs/architecture/CAPABILITIES.md as the build plan.
+- Muse and Gemini: a finder that reaches any place in two taps from a cold start, and a phone layout of one district per screen.
+  Both go to Astra's town brief.
+- Gemini: building exteriors show only ambient cues (light, smoke, motion), never names, balances, photos or health.
+
+**Turned into places or experiences, not pillars** (each owns nothing new, so none needs a pillar's records or protections)
+- Grok's Hypogeum (the Undercroft): the Agora's underground layer and the spine for long transitions. The town contract already
+  has catacombs and vaults; this names and orders them.
+- Grok's Speculum (the Mirror Town): an alternate skin of the town that reuses the same place map. An experience owned by the Hub.
+- Grok's Long Canvas: a landmark (the clock tower) and an experience, not a destination.
+- Grok's Labyrinthos: a wing of Ludus. Megethos (the scale shaft): a wing of Observatory. The Cabinet of the Never-Was: a wing
+  of Aesthetica, always labelled fictional, never touching Titan's records.
+- Gemini's Morpheus Pavilion: the home of Aetherium, placed at Elysium's edge. Gemini's Pygmalion Atelier: folded into Iris
+  Atelier, which already owns making and approving generated images, video and sound.
+- Grok's Oneiros (a film generated each night): a wing of Dionysia, held until Joseph approves a generator and its cost. It reads
+  only a fixed list of harmless motif tags, never records.
+
+**Still open (his call or later evidence)**
+- Elysium: Muse and Gemini both say it is a mode or the town's wilderness edge rather than a building. It stays proposed, owning
+  only saved scenes.
+- Aesthetica against Exhibition Mode (Muse: one owner). Stays proposed; decide when Exhibition Mode is built.
+- Academia and Archimedes: weakest cases (Muse). Stay proposed, last in the order.
+- Muse found that Selling's signature brief would post realized net to the money bus (only Midas may). The brief must be
+  corrected before Selling's signature is built.
