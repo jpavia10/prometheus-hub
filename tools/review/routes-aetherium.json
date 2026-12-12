@@ -1,0 +1,17 @@
+[
+ {"id": "aeth-agora", "path": "lab/aetherium/?preset=agora&still=1&t=14", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Aetherium: Agora night (hub), controls shown"},
+ {"id": "aeth-hearth", "path": "lab/aetherium/?preset=hearth&still=1&ui=0&t=14", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Aetherium: Snow by the fire (Hearth)"},
+ {"id": "aeth-kin", "path": "lab/aetherium/?preset=kin&still=1&ui=0&t=14", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Aetherium: Lanterns (Kin)"},
+ {"id": "aeth-athenaeum", "path": "lab/aetherium/?preset=athenaeum&still=1&ui=0&t=14", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Aetherium: Athenaeum"},
+ {"id": "aeth-odyssey", "path": "lab/aetherium/?preset=odyssey&still=1&ui=0&flash=1&t=14", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Aetherium: Storm with lightning (Odyssey)"},
+ {"id": "aeth-observatory", "path": "lab/aetherium/?preset=observatory&still=1&ui=0&t=14", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Aetherium: Aurora (Observatory)"},
+ {"id": "aeth-mythos", "path": "lab/aetherium/?preset=mythos&still=1&ui=0&t=14", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Aetherium: Portal (Mythos)"},
+ {"id": "aeth-garage", "path": "lab/aetherium/?preset=garage&still=1&ui=0&t=14", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Aetherium: Neon rain (Garage)"},
+ {"id": "aeth-elysium", "path": "lab/aetherium/?preset=elysium&still=1&ui=0&t=14", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Aetherium: Cosmic garden (Elysium)"},
+ {"id": "aeth-dream", "path": "lab/aetherium/?preset=dream&still=1&ui=0&t=14", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Aetherium: Psychedelic dream"},
+ {"id": "aeth-festival", "path": "lab/aetherium/?preset=festival&still=1&ui=0&boom=.6&t=14", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Aetherium: Festival fireworks and a fictional explosion"},
+ {"id": "aeth-max-fireworks", "path": "lab/aetherium/?maximal=1&act=2&still=1&ui=0", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Throw everything, act 3: fireworks over aurora"},
+ {"id": "aeth-max-portal", "path": "lab/aetherium/?maximal=1&act=4&still=1&ui=0", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Throw everything, act 5: through the portal"},
+ {"id": "aeth-max-all", "path": "lab/aetherium/?maximal=1&act=5&still=1", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Throw everything, act 6: everything at once (controls shown)"},
+ {"id": "aeth-editor", "path": "lab/aetherium/?preset=observatory&still=1&edit=1&t=14", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Aetherium: sky editor open"}
+]
