@@ -18,7 +18,7 @@ import { soundOn, setSound, tick, blip } from "./core/fx.js";
 import { CONTEXT_MODES, getSavedContextMode, setSavedContextMode, resolveContextMode } from "./core/intel.js";
 const MIDAS = "../midas-ledger/";   /* Midas Ledger: the money pillar, same origin (jpavia10.github.io), its book encrypted */
 
-export const BUILD = "d184";
+export const BUILD = "d185";
 const params = new URLSearchParams(location.search);
 if (params.get("now")) clock.set(params.get("now"));
 for (const sl of SLICES) store.define(sl.id, sl.model.slice);
@@ -36,6 +36,15 @@ export function go(hash) { if (location.hash === hash) render(true); else locati
 addEventListener("hashchange", () => render(false));
 addEventListener("pageshow", (e) => { if (e.persisted) render(true, true); });               // back from a pillar out of the browser's cache: rebuild the live view
 
+/* Muse phone walk F12 (2026-12-11): leaving the deck for a pillar page (a Time obligation card opens Garage) and coming back
+   puts the view where it was. The deck scrolls #view, not the window, so the browser cannot restore it on its own. */
+const SCROLL_KEY = "prometheus.deck.scroll";
+addEventListener("pageshow", (e) => { if (e.persisted) try { sessionStorage.removeItem(SCROLL_KEY); } catch (_) {} });
+addEventListener("pagehide", () => { try { const v = document.getElementById("view"); if (v) sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ hash: location.hash, top: v.scrollTop })); } catch (e) {} });
+function backTop(hash) {
+  try { const s = JSON.parse(sessionStorage.getItem(SCROLL_KEY) || "null"); sessionStorage.removeItem(SCROLL_KEY); return s && s.hash === hash && s.top > 0 ? s.top : 0; } catch (e) { return 0; }
+}
+
 async function render(same, rebuild) {
   const r = parse(location.hash); const known = r.cap === "picture" || r.cap === "system" || cap(r.cap);
   if (!known) { location.replace("#/"); return; }
@@ -48,14 +57,14 @@ async function render(same, rebuild) {
   const load = r.cap === "picture" ? import("./views/picture.js") : r.cap === "system" ? import("./views/system.js") : cap(r.cap).view();
   const mod = await load; const prev = state.route; const swap = () => {
     if (state.cleanup) { try { state.cleanup(); } catch (e) { console.error(e); } state.cleanup = null; }
-    const main = $("#view"); const keep = same && prev && prev.key === r.key ? main.scrollTop : 0;
+    const main = $("#view"); const back = !prev ? backTop(location.hash) : 0; const keep = same && prev && prev.key === r.key ? main.scrollTop : back;
     const fresh = !same || !prev || prev.key !== r.key;                              // a new place animates in; a redraw of the same place does not
     const box = h("div.view-inner" + (fresh ? ".enter" : ""), { dataset: { cap: r.cap } }); main.replaceChildren(box); main.dataset.cap = r.cap; document.body.dataset.cap = r.cap;
     /* HUB-GEM-09 (2026-11-17, from the 1930 audit's stage-fallback item + hub spec §H):
        a view that throws during render must not take the deck's navigation with it —
        the route still lands, the dock/rail still draw, and the pane shows a fallback
        card instead of a blank or a dead shell. */
-    setQuiet(!fresh); try { state.cleanup = mod.render(box, r, ctx) || null; } catch (e) { console.error("[deck] view render failed", r.cap, e); state.cleanup = null; box.replaceChildren(h("div.view-fallback", null, h("h2", null, "This pillar hit a snag"), h("p", null, "The view failed to render, but the deck is fine — pick another pillar, or reload to try again."), h("p.stat-s", null, String((e && e.message) || e)))); } finally { setQuiet(false); } main.scrollTop = keep; state.route = r; state.dirty = false; drawDock(); drawRail();
+    setQuiet(!fresh); try { state.cleanup = mod.render(box, r, ctx) || null; } catch (e) { console.error("[deck] view render failed", r.cap, e); state.cleanup = null; box.replaceChildren(h("div.view-fallback", null, h("h2", null, "This pillar hit a snag"), h("p", null, "The view failed to render, but the deck is fine — pick another pillar, or reload to try again."), h("p.stat-s", null, String((e && e.message) || e)))); } finally { setQuiet(false); } main.scrollTop = keep; if (back) requestAnimationFrame(() => { if (main.scrollTop < back) main.scrollTop = back; }); state.route = r; state.dirty = false; drawDock(); drawRail();
     document.title = r.cap === "picture" ? "Prometheus" : `${r.cap === "system" ? "System" : cap(r.cap).name} · Prometheus`;
   };
   const moving = !same && prev && prev.cap !== r.cap;

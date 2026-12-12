@@ -4,7 +4,7 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-11 22:08 UTC · 6 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 01:13 UTC · 7 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -158,7 +158,45 @@ Updated 2026-12-11 22:08 UTC · 6 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 4. KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37)
+## 4. KIN-MUS-10 · Kin: second reader on the 8 finds in Gemini's research log that Claude's reader could not open (L57, L59, L61, L63)
+
+**Due:** 2026-12-19 · **State:** now
+
+**Why:** Gemini's KIN-GEM-66 found obituaries and a FamilySearch profile that bear on Q43, Q45, Q47 and Q49; those pages refuse a script, so they wait as 'reported, not yet read'.
+
+**What it unlocks:** Each find you confirm moves from 'reported' to 'read by Muse' in Kin's research log; one that differs is struck.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/lineage/data.js (L56-L63, near the end)
+- kin_gemini_research-log_20261211-1815.json in the hub drop folder (the 'found' list with URL and quote)
+
+**Do this:**
+1. Open each of the 8 'found' URLs Claude marked unread (Legacy.com x3, the Plymouth Crier PDF, the two Modetz pages, MLive, the FamilySearch profile).
+2. For each: is Gemini's quote on the page, word for word? Does the page say what Gemini says it bears on? Write agree, differs (the page's words) or gone.
+3. Name no living person beyond what the question already names.
+
+**Make:** `kin_muse_research-log-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 8
+
+**Done when:** 8 finds read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:**
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+## 5. KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37)
 
 **Due:** 2026-12-06 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
 
@@ -212,7 +250,7 @@ Updated 2026-12-11 22:08 UTC · 6 open · Rules for every pillar: https://github
 - addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
 - searches that found nothing left out
 
-## 5. KIN-MUS-09 · Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63)
+## 6. KIN-MUS-09 · Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63)
 
 **Due:** 2026-12-18 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
 
@@ -246,7 +284,7 @@ Updated 2026-12-11 22:08 UTC · 6 open · Rules for every pillar: https://github
 - a verdict without the page it came from
 - a row Gemini missed that has no URL and quote of its own
 
-## 6. KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56)
+## 7. KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56)
 
 **Due:** 2026-12-20 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
 

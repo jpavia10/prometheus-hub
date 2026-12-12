@@ -114,6 +114,18 @@
    "task": "QMR-GEM-02",
    "row": 6,
    "why": "the quote is not on the cited page as served on 11 Dec (Claude's check)"
+  },
+  {
+   "file": "piano_gemini_composers_20261211-1800.json",
+   "task": "PIA-GEM-11",
+   "row": "all 24",
+   "why": "Muse's second read (PIA-MUS, 11 Dec): the release facts are right, but the composers' and lyricists' birth and death years and the English lyricists are not on the cited Discogs pages; cite a page that states each (a publisher, the Library of Congress, an encyclopedia article) or leave the field out"
+  },
+  {
+   "file": "polis_gemini_ca-laws-2027_20261211-1830.json",
+   "task": "POL-GEM-13",
+   "row": "all 25",
+   "why": "Muse's second read (POL-MUS-05): no signing release states a 1 Jan 2027 effective date, and several give only the bill's title; the panel now shows the signing date and the release's words. Add each bill's operative date and substance from leginfo.legislature.ca.gov (the bill's own page)"
   }
  ]
 }

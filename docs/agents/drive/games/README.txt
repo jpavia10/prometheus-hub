@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
 - GAM-GRK-05 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 (round 2: 8 to 18 Dec) · due 2026-12-18
     make: games_grok_patches-30d_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- GAM-GRK-06 · Ludus Arcade: What changed in 'GTA VI updates since launch' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
-    make: games_grok_r7-gta6-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- GAM-GRK-07 · Ludus Arcade: What changed in 'PlayStation Plus Essential, Extra and Premium additions for December 2026 and January 2027' against today's pages · due 2026-12-19
+    make: games_grok_r11-ps-plus-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - GAM-GEM-13 · Ludus Arcade: ESRB rating categories and content descriptors (ESRB's own definitions) · due 2026-12-18
@@ -30,19 +30,19 @@ Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - GAM-MUS-02 · Ludus Arcade: Audit 'Anno 117: the DLC and the season pass' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: games_muse_r6-anno-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- GAM-MUS-04 · Ludus Arcade: the signature-experience brief Carbon will build from · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: games_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
-- GAM-MUS-03 · Ludus Arcade: second reader on Gemini's PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages) (GAM-GEM-10) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: games_muse_q1-2027-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+- GAM-MUS-05 · Ludus Arcade: Audit 'PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages)' against today's pages · due 2026-12-19
+    make: games_muse_r11-q1-2027-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- GAM-MUS-06 · Ludus Arcade: Audit 'The winter sales' against today's pages · due 2026-12-19
+    make: games_muse_r11-sales-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
 - GAM-GPT-01 · Ludus Arcade: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Ludus Arcade right now.
 
 ## Astra
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Ludus Arcade right now.

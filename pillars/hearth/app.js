@@ -279,6 +279,7 @@
     const f = $("#h-asset"); if (!f) return;
     f.reset(); f.dataset.phase = String(p.id);
     if (f.elements.room) f.elements.room.value = p.room || ""; if (f.elements.kind) f.elements.kind.value = "fixture"; if (f.elements.purchased) f.elements.purchased.value = day();
+    if (f.elements.category) f.elements.category.value = "other"; /* Muse phone walk F10: not the first appliance (refrigerator) for decking or a fixture */
     let note = $("#h-asset-from"); if (!note) { note = h("p.stat-s", { id: "h-asset-from" }); f.prepend(note); }
     note.textContent = `What did ${p.title.replace(/^Phase \d+ · /, "")} install? It stays linked to the project.`;
     if (PK.reveal) PK.reveal(f); try { f.elements.name.focus(); } catch (_) {}

@@ -236,7 +236,14 @@
     const byDate = {}; mine.forEach((r) => { byDate[r.date] = (byDate[r.date] || []); byDate[r.date].push(r); });
     const riskCards = [];
     const overdue = window.PB ? PB.deadlines.overdue(t) : [];
-    overdue.forEach((o) => riskCards.push(`<div class="kv risk-card risk-overdue"><span><b class="down">OVERDUE</b> · ${o.date} · ${esc(o.title)}</span><b>${esc(o.source)}</b></div>`));
+    /* Muse phone walk F7 (2026-12-11): an overdue row opens the record it came from, like the trail rows above. */
+    const overdueHref = (o) => {
+      const pr = o.ref && window.PRec ? PRec.parse(String(o.ref)) : null;
+      if (pr && pr.pillar) return `../${pr.pillar}/#rec=${encodeURIComponent(o.ref)}`;
+      const src = String(o.source || "").split(/[-:./ ]/)[0].toLowerCase();
+      return src && src !== "kairos" && /^[a-z0-9-]+$/.test(src) && window.PK_RECORDS && PK_RECORDS.pillars && PK_RECORDS.pillars[src] ? `../${src}/` : "";
+    };
+    overdue.forEach((o) => { const href = overdueHref(o); riskCards.push(`<div class="kv risk-card risk-overdue"><span><b class="down">OVERDUE</b> · ${o.date} · ${href ? `<a href="${esc(href)}">${esc(o.title)}</a>` : esc(o.title)}</span><b>${href ? `<a href="${esc(href)}">${esc(o.source)} · open it</a>` : esc(o.source)}</b></div>`); });
     Object.entries(byDate).forEach(([dt, list]) => {
       if (list.length >= 3) riskCards.push(`<div class="kv risk-card risk-cluster"><span><b class="warn">CLUSTER (${list.length} items)</b> · ${dt}: ${list.map((x) => esc(x.title)).join(", ")}</span><b>Congestion</b></div>`);
       if (fixedByDate.has(dt)) riskCards.push(`<div class="kv risk-card risk-overlap"><span><b class="warn">HOLIDAY/TAX OVERLAP</b> · ${dt} (${fixedByDate.get(dt)[0]}): ${list.map((x) => esc(x.title)).join(", ")}</span><b>Check hours</b></div>`);

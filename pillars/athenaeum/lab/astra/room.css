@@ -289,3 +289,66 @@ main {
     1.2rem/1.4 Georgia,
     serif;
 }
+#build,
+#journey {
+  max-width: 46rem;
+  margin: auto;
+  padding: 1rem 6vw;
+  overflow-wrap: anywhere;
+}
+#build {
+  font-size: 0.85rem;
+  color: #b9c7de;
+}
+#demo,
+#journey button {
+  padding: 0.5rem 0;
+  text-align: left;
+  color: #a9e2d9;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+#journey h1 {
+  font: italic clamp(2.1rem, 5vw, 3.5rem) / 1.03 Georgia;
+  margin: 0.25em 0;
+}
+#journey h2 {
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+#journey nav {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  border-block: 1px solid #526079;
+  margin: 1em 0;
+}
+#journey nav button {
+  padding: 0.5rem;
+  text-decoration: none;
+}
+#journey button[aria-pressed="true"] {
+  background: #c1ded9;
+  color: #152236;
+}
+#journey ol {
+  padding-left: 1.5rem;
+}
+#journey li {
+  border-left: 2px solid #87b2b9;
+  padding: 0 0 1.25rem 1rem;
+  margin: 0.7rem 0;
+}
+#journey li small {
+  display: block;
+  color: #e4bfad;
+}
+#journey li > button:first-of-type {
+  font: 1.35rem Georgia;
+}
+#journey summary {
+  min-height: 44px;
+}
+#journey #filter {
+  display: block;
+}

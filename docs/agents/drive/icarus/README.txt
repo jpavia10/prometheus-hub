@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
-- ICA-GRK-06 · Icarus Stake: What changed in 'Series I savings bonds from 1 Nov 2026' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
-    make: icarus_grok_r9-ibonds-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- ICA-GRK-07 · Icarus Stake: the last 10 official releases (BLS, BEA, Fed, Treasury): did each come out on the date Icarus lists? (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
-    make: icarus_grok_release-check_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- ICA-GRK-08 · Icarus Stake: What changed in '2027 capital gains brackets, the NIIT threshold and the wash-sale rule (IRS)' against today's pages · due 2026-12-19
+    make: icarus_grok_r11-cap-gains-2027-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- ICA-GRK-09 · Icarus Stake: What changed in 'The announced Q4 2026 report dates for the 20 largest US companies (their own IR pages)' against today's pages · due 2026-12-19
+    make: icarus_grok_r11-earnings-q4-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - ICA-GEM-17 · Icarus: the latest Treasury bill auction rates · due 2026-12-13
@@ -30,19 +30,19 @@ Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - ICA-MUS-03 · Icarus Stake: Audit '2027 release dates from the BLS' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: icarus_muse_r7-bls-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- ICA-MUS-05 · Icarus Stake: the signature-experience brief Carbon will build from · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: icarus_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
-- ICA-MUS-04 · Icarus Stake: second reader on Gemini's 2027 options expiration days and index rebalance dates (OCC, Cboe, S&P) (ICA-GEM-18) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: icarus_muse_expirations-2027-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+- ICA-MUS-06 · Icarus Stake: Audit '2027 options expiration days and index rebalance dates (OCC, Cboe, S&P)' against today's pages · due 2026-12-19
+    make: icarus_muse_r11-expirations-2027-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- ICA-MUS-07 · Icarus Stake: Audit '2027: BEA releases and Treasury's refunding dates' against today's pages · due 2026-12-19
+    make: icarus_muse_r6-bea-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
 - ICA-GPT-01 · Icarus Stake: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Icarus Stake right now.
 
 ## Astra
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Icarus Stake right now.

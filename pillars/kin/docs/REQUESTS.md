@@ -146,7 +146,7 @@ Not drafted: the Wayne County search for Francis and Glenda's marriage record (Q
 
 ## 6. VA: claim file XC 756 521 (Q10)
 
-**Send to:** FOIA.vbaco@va.gov (the VA's own FOIA page asks for email or the National FOIA Portal). Fill in VA Form 20-10206 (Freedom of Information Act or Privacy Act Request) with the facts below, sign it **in ink**, scan it and attach it with this letter. Attach the 1935 death certificate image as proof of death.
+**Send to:** FOIA.vbaco@va.gov (the VA's own FOIA page asks for email or the National FOIA Portal). *(11 Dec 2026, Grok KIN-GRK-05, confirmed by Claude: the old page benefits.va.gov/foia/ now shows "Page Not Found"; the form lives at va.gov/forms/20-10206/. Confirm the address on department.va.gov/foia/ or send through the National FOIA Portal before mailing.)* Fill in VA Form 20-10206 (Freedom of Information Act or Privacy Act Request) with the facts below, sign it **in ink**, scan it and attach it with this letter. Attach the 1935 death certificate image as proof of death.
 **Before you send:** a deceased veteran's file is open to anyone under FOIA, and these requests are usually free. Some XC files from this era have been moved to the National Archives; if the VA answers that it no longer holds the file, ask them which NARA office has it.
 
 > Subject: FOIA request: claims folder XC 756 521, Joseph Michael Termenas, deceased 1935

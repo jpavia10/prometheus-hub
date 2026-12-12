@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
-- HER-GRK-06 · Hermes Post: re-check 15 of the billers' fraud and customer-service numbers Hermes shows (round 2: 8 to 18 Dec) · due 2026-12-18
-    make: hermes_grok_biller-numbers_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- HER-GRK-07 · Hermes Post: scam warnings in the last 30 days from the FTC, FBI IC3, the California AG, USPIS and the Kern County Sheriff (round 2: 8 to 18 Dec) · due 2026-12-18
-    make: hermes_grok_scams-30d_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- HER-GRK-08 · Hermes Post: What changed in 'Reporting spam texts and calls' against today's pages · due 2026-12-19
+    make: hermes_grok_r11-carrier-spam-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- HER-GRK-09 · Hermes Post: What changed in '30 package and delivery scam texts and each company's own 'how we contact you' statement (USPS, UPS, FedEx, Amazon)' against today's pages · due 2026-12-19
+    make: hermes_grok_r11-delivery-scams-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - HER-GEM-19 · Hermes Post: USPS prices from January 2027 (stamps, postcards, Priority Mail), from the Postal Service's filing · due 2026-12-18
@@ -30,19 +30,19 @@ Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - HER-MUS-03 · Hermes Post: Audit 'Where to report each kind of lure' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: hermes_muse_r6-report-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- HER-MUS-05 · Hermes Post: the signature-experience brief Carbon will build from · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: hermes_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
-- HER-MUS-04 · Hermes Post: second reader on Gemini's reporting spam texts and calls: Verizon, AT&T, T-Mobile and Samsung's own spam protection (HER-GEM-16) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: hermes_muse_carrier-spam-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+- HER-MUS-06 · Hermes Post: Audit 'California utilities' grace periods and late-fee rules (CPUC, SCE, SoCalGas)' against today's pages · due 2026-12-19
+    make: hermes_muse_r11-late-fees-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- HER-MUS-07 · Hermes Post: Audit 'When each lure's warning was first published' against today's pages · due 2026-12-19
+    make: hermes_muse_r6-lure-dates-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
 - HER-GPT-01 · Hermes Post: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Hermes Post right now.
 
 ## Astra
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Hermes Post right now.

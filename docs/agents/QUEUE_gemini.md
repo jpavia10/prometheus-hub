@@ -4,7 +4,7 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 22:08 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-12 01:13 UTC · 5 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -212,7 +212,7 @@ Updated 2026-12-11 22:08 UTC · 5 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 5. HUB-GEM-33 · Re-source the 19 rows of your 11 Dec run that did not hold (13 quotes not on their page, 6 claims a second read could not find)
+## 5. HUB-GEM-33 · Re-source the rows of your 11 Dec run that did not hold (19 single rows, plus Piano's composer dates and Polis's effective dates)
 
 **Due:** 2026-12-16 · **State:** now
 
@@ -247,7 +247,7 @@ Updated 2026-12-11 22:08 UTC · 5 open · Rules for every pillar: https://github
 - [ ] Nothing came from the Titan repository's data or an earlier run.
 - [ ] Valid JSON, named exactly as asked.
 
-**How many:** 19
+**How many:** 21
 
 **Done when:** All 30 answered and saved.
 

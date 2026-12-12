@@ -4,11 +4,89 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 01:13 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15)
+## 1. ATH-MUS-05 · Athenaeum on a phone: a walk through every section, 8 findings
+
+**Due:** 2026-12-19 · **State:** now
+
+**Why:** Muse's 11 Dec phone walk of three workflows found 11 real defects; Athenaeum's own sections have not been walked on a phone by anyone but Claude's proofs.
+
+**What it unlocks:** Claude reproduces each finding on main and fixes every one that holds, with a test.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. At 390 px, open Athenaeum and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.
+2. Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.
+3. Report as PHONE-WALK.md says.
+
+**Make:** `athenaeum_muse_phone-walk_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array as in PHONE-WALK.md`
+
+**Before you save, check every one of these yourself:**
+- [ ] Each finding seen twice.
+- [ ] Made-up data only.
+
+**How many:** 8
+
+**Done when:** 8 findings, 4 of them reproduced by Claude.
+
+**How Claude checks it:**
+- Claude repeats 4 at random at 390 px.
+
+**Not done (sent back) if:**
+- fewer than 3 of the 4 reproduce
+- taste or wording
+- real personal data
+- files saved anywhere but the folder named here
+
+## 2. ATH-MUS-07 · Athenaeum: second reader on the 30 world-history entries added on 11 Dec (Gemini's r11 history files)
+
+**Due:** 2026-12-19 · **State:** now
+
+**Why:** 30 entries joined the chronicle in d184 on Claude's quote check alone; every history entry gets a second reader from another family.
+
+**What it unlocks:** Claude fixes or removes every row you show is wrong, and the review names you as the second reader.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json (entries added 2026-12-11)
+- https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/
+
+**Do this:**
+1. Take every entry added on 11 Dec. Open its source today.
+2. Is the date right, and does the page say what the entry says? Write agree, differs (with the page's words) or gone.
+
+**Make:** `athenaeum_muse_history-r11-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 30
+
+**Done when:** 30 rows read against their sources today (or every one there is).
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:**
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+## 3. ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15)
 
 **Due:** 2026-12-10 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
 
@@ -53,71 +131,3 @@ Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github
 - Wikipedia, a blog, a forum or an AI summary as the source
 - an entry already in the dataset
 - rows missing to reach the count
-
-## 2. ATH-MUS-03 · Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21)
-
-**Due:** 2026-12-18 · **State:** delivered 2026-12-11, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** Nothing Gemini delivers is built on until a second reader has checked it.
-
-**What it unlocks:** Claude builds the panel from the file only after this check.
-
-**Read first:**
-- Gemini's file athenaeum_gemini_history-goldrush_*.json in the folder below (ATH-GEM-21), once it is there
-
-**Do this:**
-1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
-
-**Make:** `athenaeum_muse_history-goldrush-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
-
-**Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
-
-**Done when:** 10 rows read against their pages.
-
-**How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
-
-**Not done (sent back) if:**
-- a verdict without the page it came from
-- a row Gemini missed that has no URL and quote of its own
-
-## 3. ATH-MUS-04 · Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22)
-
-**Due:** 2026-12-18 · **State:** delivered 2026-12-11, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** Nothing Gemini delivers is built on until a second reader has checked it.
-
-**What it unlocks:** Claude builds the panel from the file only after this check.
-
-**Read first:**
-- Gemini's file athenaeum_gemini_history-mexico_*.json in the folder below (ATH-GEM-22), once it is there
-
-**Do this:**
-1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
-
-**Make:** `athenaeum_muse_history-mexico-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
-
-**Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
-
-**Done when:** 10 rows read against their pages.
-
-**How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
-
-**Not done (sent back) if:**
-- a verdict without the page it came from
-- a row Gemini missed that has no URL and quote of its own

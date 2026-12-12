@@ -273,7 +273,7 @@
      "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "HUB-GRK-06",
      "title": "Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 2: 8 to 18 Dec)",
@@ -342,10 +342,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 507): All 28 doors opened at phone size; flagged the Argus picture that does not load (fixed).",
+     "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "HUB-GRK-07",
      "title": "Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (round 2: 8 to 18 Dec)",
@@ -405,6 +407,153 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "3 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 9, row 508): 2 of the 3 reads in one day; found the chip's high runs 4-6 F above NWS and the day row says Fog while the face says Clear (a task to check the chip's source goes out).",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "HUB-GRK-08",
+     "title": "Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (round 3: 12 to 19 Dec)",
+     "due": "2026-12-19",
+     "why": "The town changes its painting with the weather; it must match what NWS says.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://forecast.weather.gov/MapClick.php?lat=34.82&lon=-118.94",
+      "https://jpavia10.github.io/prometheus-hub/"
+     ],
+     "steps": [
+      "At three times on one day, note the desk's weather chip and NWS's forecast for Frazier Park (forecast.weather.gov, lat 34.82, lon -118.94).",
+      "Per check: time, the chip's words, NWS's words, match or not.",
+      "Round 3: only what is new or changed since your HUB-GRK-07 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "hub_grok_weather-chip_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 3,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "3 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "HUB-GRK-09",
+     "title": "Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 3: 12 to 19 Dec)",
+     "due": "2026-12-19",
+     "why": "A pillar link that 404s or shows an error is invisible until Joseph taps it.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/"
+     ],
+     "steps": [
+      "Open https://jpavia10.github.io/prometheus-hub/ and open every pillar door.",
+      "Per pillar: opens (yes/no), the page title, and any error or blank area you see, with a screenshot description.",
+      "Round 3: only what is new or changed since your HUB-GRK-06 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "hub_grok_links_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 28,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "28 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
      "checks": [
       "Claude opens three rows' pages and finds each quote."
      ],
@@ -2604,7 +2753,7 @@
     },
     {
      "id": "HUB-GEM-33",
-     "title": "Re-source the 19 rows of your 11 Dec run that did not hold (13 quotes not on their page, 6 claims a second read could not find)",
+     "title": "Re-source the rows of your 11 Dec run that did not hold (19 single rows, plus Piano's composer dates and Polis's effective dates)",
      "state": "now",
      "added": "2026-12-11",
      "due": "2026-12-16",
@@ -2622,7 +2771,7 @@
       "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
       "shape": "the original file's shape, only the fixed rows"
      },
-     "count": 19,
+     "count": 21,
      "fields": [
       {
        "name": "country",
@@ -3162,7 +3311,7 @@
     {
      "id": "HUB-MUS-11",
      "title": "Workflows B, C and D on a phone: walk each end to end, 12 findings",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-11",
      "due": "2026-12-17",
      "why": "Joseph, 11 Dec 2026: Muse full effort. Three cross-pillar workflows shipped this week (d175-d178); none has been used by anyone but Claude's proofs.",
@@ -3197,7 +3346,9 @@
       "taste or wording",
       "real personal data",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 9, row 451): 12 findings on 4c3098c with steps, expected and seen; 11 held and are fixed with the proof PHONE-WALK-M (future/duplicate service, Quartermaster intake x3, Kairos overdue link, wrapping, 44px targets, install category, Kin empty answer, Time back). F5 did not hold: Hearth's run marker is on the Materials tab row.",
+     "done": "2026-12-12"
     }
    ]
   },
@@ -3770,7 +3921,7 @@
      "state": "now",
      "added": "2026-12-11",
      "id": "HUB-GPT-17",
-     "title": "Second reader, round 11 part 2: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open",
+     "title": "Second reader, round 11 part 2: 157 rows from Gemini's 11 Dec files whose pages Claude's reader could not open",
      "due": "2026-12-18",
      "why": "Gemini delivered 70 files on 11 Dec. Claude found 741 quotes on their pages; these rows sit on pages a script cannot open (bot walls, pages built by script, blocked sites), so nothing shows them until a person-like reader opens them. You passed the trial (row 343).",
      "unlocks": "Every row you confirm goes into its pillar (or Athenaeum's world history) with your name as its second reader; a row you cannot confirm goes back to Gemini.",
@@ -3788,7 +3939,7 @@
       "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
       "shape": "JSON array, one object per row"
      },
-     "count": 179,
+     "count": 157,
      "fields": [
       {
        "name": "file",

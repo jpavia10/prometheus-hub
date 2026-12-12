@@ -231,7 +231,7 @@
     const grid = $("#g-grid"); grid.innerHTML = "";
     if (!shown.length) grid.append(h("p.empty", null, dupOnly ? "No duplicate photos detected." : "No photos match."));
     shown.slice(0, 400).forEach((i) => grid.append(h("button.ph", { type: "button", title: i.title, onclick: () => open(i) },
-      h("img", { src: i.src, alt: i.title, loading: "lazy", decoding: "async" }),
+      h("img", { src: i.src, alt: i.title, loading: "lazy", decoding: "async", onerror: i.fallback ? (e) => { const im = e.currentTarget || e.target; if (im && im.src !== i.fallback) { im.src = i.fallback; i.src = i.fallback; } } : null }),
       i.dup ? h("b.ph-dup", null, "DUP") : null,
       i.grade != null ? h("b.ph-badge", null, `${i.role && i.role !== "single" ? i.role[0].toUpperCase() + " · " : ""}${i.grade}%`) : null,
       h("span", null, i.title, h("small", null, `${i.pillar}${i.pairId ? " · " + i.pairId : ""} · ${i.sub}`)))));
@@ -449,7 +449,7 @@
   allLocal().then((r) => { local = r; syncIdbMirror(local); render(); });
   fetch(TITAN + "data/index.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => {
     titan = (d.flips || []).filter((c) => c.thumb).map((c) => ({
-      src: TITAN + c.thumb.replace("photos/p1/", "photos/cut/"), pillar: "Titan",
+      src: TITAN + c.thumb.replace("photos/p1/", "photos/cut/"), fallback: TITAN + c.thumb, pillar: "Titan",   // Grok ARG-GRK-06: a coin with no cutout yet (C263 reverse) shows its plain photo
       title: c.label || `${c.country} ${c.year}`, sub: c.id || "", group: c.country || "Coin", id: c.id || "",
       link: `${TITAN}#flips`, grade: null,
     }));

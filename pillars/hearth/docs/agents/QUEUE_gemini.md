@@ -4,7 +4,7 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-12 01:13 UTC · 4 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -160,3 +160,63 @@ Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
+
+## 4. HEA-GEM-41 · Hearth 3D, round 3 on main d154: labels that never overlap, furniture for the 5 empty rooms, 30 fps budget
+
+**Due:** 2026-12-19 · **State:** now
+
+**Why:** Your v19 look is merged (d154) with every position in the config. Still open from step 2: room labels overlap in the Dollhouse view, names are cut off in narrow rooms in the 2D plan, and five rooms are empty (mudroom, deck1, deck2, master-deck, attic).
+
+**What it unlocks:** A Dollhouse view where every room name can be read and tapped, and a house that looks lived in from every side, at a size a phone can draw.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/hearth/js (README.md: 'Before you send a 3D drop')
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/data/house-config.json (fixtures, lot, lighting)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/HEARTH_PLAN.md (step 2 and its d154 note)
+- The house photos in pillars/hearth/media/stills/ (deck_*, ext_*, mudroom and attic shots where they exist)
+
+**Do this:**
+1. git pull main first (d154 or later); do not start from v19.
+2. Labels: in Dollhouse and Plan, no two room labels overlap at 384 x 832 (shrink, stack or leader-line them); in the 2D plan no name is cut off.
+3. Furniture for mudroom, deck1, deck2, master-deck and attic as new cfg.fixtures entries only (existing kinds, or a new kind with its shape in geometry-interior.js), each from a photo where one exists; name the photo in a 'source' field.
+4. Keep the merged build at or under 220 draw calls and 130,000 triangles in Exterior (api._debug()); say both numbers for Exterior and Dollhouse.
+
+**Make:** `hearth_gemini_3d-round3_{YYYYMMDD-HHMM}.zip`
+
+**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
+
+**Shape:** `zip holding only the changed files under pillars/hearth/js/ and pillars/hearth/data/house-config.json, plus CHANGELOG.md: criterion | what you changed | how you checked it | result (with the number)`
+
+**Every field, exactly:**
+- `criterion` (text): one of the 4 steps above, word for word
+- `result` (text): pass with the number measured (overlapping labels 0, draw calls, triangles), or not yet with why
+
+**One finished row, as an example (use your own data, never copy this):**
+
+```
+{
+ "criterion": "Keep the merged build at or under 220 draw calls and 130,000 triangles in Exterior",
+ "what": "deck chairs as 2 instanced runs",
+ "checked": "api._debug() in a 384 x 832 Chromium",
+ "result": "pass: Exterior 204 calls, 118,400 triangles; Dollhouse 171 calls, 69,000"
+}
+```
+
+**Before you save, check every one of these yourself:**
+- [ ] Your branch starts from main d154 or later (git log shows 'Hearth d154').
+- [ ] grep -n 'y2 = 17.95' js/ finds nothing; every new position is in house-config.json.
+- [ ] node --test proofs/unit/*.test.mjs passes.
+- [ ] Nothing outside pillars/hearth/js/ and data/house-config.json is in the zip.
+
+**How many:** 4
+
+**Done when:** All 4 criteria in the CHANGELOG with measured results, and Claude's phone-size browser test agrees.
+
+**How Claude checks it:**
+- Claude runs Hearth at 384 x 832: labels counted for overlap on every floor, api._debug() numbers, rebuild() and walk collision still pass, no script errors.
+
+**Not done (sent back) if:**
+- a drop built on v19 or any branch older than d154
+- positions added to js/ instead of the config
+- an index.html, app.js or app.css in the zip
+- a criterion marked pass without a number

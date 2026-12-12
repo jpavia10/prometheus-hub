@@ -4,6 +4,10 @@
 Newest first. How work is checked and scored: `CONTRIBUTING.md`. Your homework:
 https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/drive/HOMEWORK_chatgpt.txt
 
+## 2026-12-12: Knowledge Foundation v6 scored late (row 523: 9)
+
+Integrated in d177 (model, 32-question catalog with 149 routes, history window, search adapter, 39 tests); scored now. Lost a point on 'accepted': two tests pinned the history at 430 entries and failed as soon as the chronicle grew; tests should read counts from the data. The parts not taken (amendment ledger, checkpoints, transactions, encrypted recovery, synthetic editor) did not touch real storage.
+
 ## 2026-12-11 (later): defects, Workflow E and search visibility scored (rows 420-422: 10, 10, 9)
 
 **What you did right.**

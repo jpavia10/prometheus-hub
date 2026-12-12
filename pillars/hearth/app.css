@@ -279,6 +279,8 @@ tr.st-purchased .h-status { color: var(--good); border-color: rgba(125, 255, 192
 .h-trail{margin-top:4px;line-height:1.5}
 .h-trail a{color:var(--acc,#8fd0ff);text-decoration:underline;text-underline-offset:2px}
 .kv.h-asset > span:first-child{min-width:0;flex:1 1 auto}
+/* Muse phone walk F8 (2026-12-11): a long unbroken name, model or serial wraps instead of widening the card past the screen */
+.kv.h-asset > span:first-child, .kv.h-asset > span:first-child b, .kv.h-asset .stat-s, .h-inv-group h3 { overflow-wrap: anywhere; word-break: normal; }
 #app .kv.h-asset .h-asset-acts{display:flex;flex-wrap:wrap;margin:6px 0 0;gap:6px;max-width:100%}
 .h-upkeep{margin-top:4px}
 #app .kv.h-asset .h-asset-acts > .btn{flex:0 0 auto;white-space:nowrap}

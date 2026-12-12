@@ -411,6 +411,11 @@
     S.set(K("services"), svcs); f.reset(); paint(); });
   $("#g-log").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target;
     const it = S.get(K("services"), []).find((x) => x.id === f.service.value) || { id: null, name: f.service.value };
+    // Muse's phone walk (HUB-MUS, 11 Dec 2026): a future date moved the obligation silently, and an identical log was taken twice
+    const now = new Date(), todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    if (f.date.value && f.date.value > todayStr && !confirm(`${f.date.value} is in the future. Log it anyway? The next due date will count from it.`)) return;
+    if (S.get(K("history"), []).some((h) => h.service === it.name && h.date === f.date.value && (+h.odometer || 0) === (+f.odometer.value || 0))
+        && !confirm(`${it.name} on ${f.date.value} at ${(+f.odometer.value || 0).toLocaleString()} mi is already logged. Log another?`)) return;
     S.add(K("history"), { service: it.name, ...(it.id ? { scheduleId: it.id } : {}), date: f.date.value, odometer: +f.odometer.value || 0, cost: +f.cost.value || 0, notes: f.notes.value.trim() });
     if (+f.odometer.value > odo()) S.set(K("odometer"), +f.odometer.value);
     if (window.PB && +f.cost.value > 0) PB.money.add({ kind: "service", amount: -Math.abs(+f.cost.value), date: f.date.value, source: "garage", label: vehicleName() + ": " + it.name });

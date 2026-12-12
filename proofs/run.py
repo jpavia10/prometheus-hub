@@ -1336,6 +1336,58 @@ with sync_playwright() as p:
           and len(kd.get("mine") or []) == 1 and kd.get("slink") == [["searched-for", "question"]] and kd.get("after_reload") == [1, 1] and not kd["errors"],
           f"question {pick and pick['ref']}; said {kd.get('said')}; stored {kd.get('stored')}; link {kd.get('link')}; plan {kd.get('plan_said')}; asked {kd.get('asked')}; search {kd.get('mine')} {kd.get('slink')}; reload {kd.get('after_reload')}; errors {kd['errors'] or 'none'}")
 
+    # PHONE-WALK-M (2026-12-12; Muse's workflow phone walk on 4c3098c, hub_muse_workflows-phone_20261211-1901.json): each finding that
+    # held on main is pinned here on a touch phone. F1/F6 Garage asks before a future date or a second identical service; F2/F3/F4
+    # Quartermaster says Hearth was never opened, lists every open material and counts a done valley stop as bought; F7 a Kairos overdue
+    # row opens its record; F8 a long item name wraps inside its card; F9 small buttons and tabs are 44px; F10 the installed-item hand-off
+    # starts at category "other"; F11 an empty Kin answer says what is missing; F12 back from a pillar puts the Time view where it was.
+    cm = b.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True); pm = cm.new_page(); errsm = []; mw = {}
+    pm.on("pageerror", lambda e: errsm.append(str(e)[:200]) if not vt_dropped(e) else None)
+    dialogs = []
+    pm.on("dialog", lambda d: (dialogs.append(d.message[:90]), d.dismiss()))
+    try:
+        P = URL + "pillars/"
+        pm.goto(P + "quartermaster/?still=1", wait_until="load"); pm.wait_for_timeout(900)
+        mw["qm_unopened"] = pm.evaluate("() => /not been opened/.test((document.querySelector('#qm-hearth-mats') || {}).textContent || '')")
+        pm.goto(P + "hearth/?still=1", wait_until="load"); pm.wait_for_timeout(900)
+        pm.evaluate("""() => { const ph = JSON.parse(localStorage.getItem('prometheus.hearth.phases') || '[]'); if (ph[0]) ph[0].status = 'in-progress'; localStorage.setItem('prometheus.hearth.phases', JSON.stringify(ph));
+          const a = JSON.parse(localStorage.getItem('prometheus.hearth.assets') || '[]'); a.push({ id: 'proof-long', name: 'Proof' + 'X'.repeat(90), model: 'M'.repeat(70), room: (JSON.parse(localStorage.getItem('prometheus.hearth.rooms') || '[]')[0] || {}).id || '' }); localStorage.setItem('prometheus.hearth.assets', JSON.stringify(a)); }""")
+        pm.reload(wait_until="load"); pm.wait_for_timeout(900)
+        mw["installed_cat"] = pm.evaluate("() => { const b = document.querySelector('[data-action=installed]'); if (!b) return 'no button'; b.click(); const f = document.querySelector('#h-asset'); return f && f.elements.category.value; }")
+        mw["wrap"] = pm.evaluate("""() => { const t = document.querySelector('.pk-tabs [aria-controls="p-inv"], #t-inv'); if (t) t.click(); const c = document.querySelector('[data-asset="proof-long"]');
+          return c ? [document.documentElement.scrollWidth <= 390, c.scrollWidth <= c.clientWidth + 1] : ['no card']; }""")
+        mw["tap"] = pm.evaluate("() => { const b = document.querySelector('.btn.small'); return b ? parseFloat(getComputedStyle(b).minHeight) : 0; }")
+        pm.goto(P + "quartermaster/?still=1", wait_until="load"); pm.wait_for_timeout(900)
+        mw["qm_all"] = pm.evaluate("() => { const n = JSON.parse(localStorage.getItem('prometheus.hearth.materials') || '[]').filter((m) => !/purchased|installed|on-site/.test(m.status || '')).length; return [n, document.querySelectorAll('#qm-hearth-mats [data-mat]').length]; }")
+        pm.evaluate("() => document.querySelector('#qm-hearth-mats [data-mat] button').click()"); pm.wait_for_timeout(300)
+        pm.evaluate("() => { const k = 'prometheus.quartermaster.stops'; const a = JSON.parse(localStorage.getItem(k) || '[]'); a.forEach((x) => { if (x.ref || x.from || /hearth/i.test(JSON.stringify(x))) x.done = true; }); localStorage.setItem(k, JSON.stringify(a)); }")
+        pm.reload(wait_until="load"); pm.wait_for_timeout(900)
+        mw["qm_bought"] = pm.evaluate("() => (document.querySelector('#qm-hearth-mats .pill') || {}).textContent || ''")
+        pm.evaluate("() => { localStorage.setItem('prometheus.bus.deadlines', JSON.stringify([{ id: 'proof-od', title: 'Proof renewal', date: '2020-01-02', source: 'records', ref: 'records/doc/proof-od', done: false }])); }")
+        pm.goto(P + "kairos/?still=1", wait_until="load"); pm.wait_for_timeout(900)
+        mw["overdue_link"] = pm.evaluate("() => { const a = document.querySelector('#k-risk-out .risk-overdue a'); return a ? a.getAttribute('href') : null; }")
+        pm.goto(P + "kin/?still=1", wait_until="load"); pm.wait_for_selector("#ln-tree .ln-node", state="attached", timeout=15000); pm.wait_for_timeout(500)
+        mw["kin_empty"] = pm.evaluate("""() => { const tb = document.querySelector('.pk-tabs [aria-controls="ln-askp"]'); if (tb) tb.click(); const b = document.querySelector('#ln-askp [data-answer]'); if (!b) return 'no question';
+          b.click(); const f = document.querySelector('#ln-askp form.ln-answer'); f.words.value = '   '; f.requestSubmit(); const e = f.querySelector('.ln-err');
+          return [!!e && !e.hidden && e.textContent, f.words.getAttribute('aria-invalid'), JSON.parse(localStorage.getItem('prometheus.kin.testimony') || '[]').length]; }""")
+        pm.goto(P + "garage/?still=1", wait_until="load"); pm.wait_for_timeout(900)
+        mw["garage"] = pm.evaluate("""() => { const f = document.querySelector('#g-log'); if (!f) return 'no form'; const t = new Date(); t.setDate(t.getDate() + 30);
+          f.date.value = t.toISOString().slice(0, 10); f.odometer.value = '1234'; f.requestSubmit(); return JSON.parse(localStorage.getItem('prometheus.garage.history') || '[]').length; }""")
+        pm.goto(URL + "#/time", wait_until="load"); pm.wait_for_timeout(2000)
+        pm.evaluate("() => { document.getElementById('view').scrollTop = 600; }"); pm.wait_for_timeout(200)
+        top0 = pm.evaluate("() => document.getElementById('view').scrollTop")
+        pm.goto(P + "garage/?still=1", wait_until="load"); pm.wait_for_timeout(500); pm.go_back(wait_until="load"); pm.wait_for_timeout(2000)
+        mw["back"] = [top0, pm.evaluate("() => document.getElementById('view').scrollTop")]
+    except Exception as e: mw["failed"] = str(e)[:200]
+    mw["dialogs"] = dialogs[:3]; mw["errors"] = errsm[:4]
+    cm.close()
+    proof("PHONE-WALK-M", "Muse's phone walk, the findings that held: Garage asks before a future or repeated service; Quartermaster names an unopened Hearth, lists every open material and counts a done stop as bought; a Kairos overdue row opens its record; long names wrap; 44px small buttons on touch; the install hand-off starts at 'other'; an empty Kin answer says what is missing; back keeps the Time view's place",
+          not mw.get("failed") and mw.get("qm_unopened") is True and mw.get("installed_cat") == "other" and mw.get("wrap") == [True, True] and mw.get("tap", 0) >= 44
+          and mw.get("qm_all") and mw["qm_all"][0] == mw["qm_all"][1] and mw["qm_all"][1] > 8 and "bought" in mw.get("qm_bought", "")
+          and (mw.get("overdue_link") or "").startswith("../records/#rec=") and isinstance(mw.get("kin_empty"), list) and mw["kin_empty"][0] and mw["kin_empty"][1] == "true" and mw["kin_empty"][2] == 0
+          and mw.get("garage") == 0 and any("future" in d for d in mw["dialogs"]) and mw.get("back", [0, 0])[0] > 0 and mw["back"][0] == mw["back"][1] and not mw["errors"],
+          "; ".join(f"{k} {v}" for k, v in mw.items()))
+
     skipped = [e for e in errs if "ViewTransition opt-in disabled" in e]; errs = [e for e in errs if e not in skipped]   # the browser dropping its own page-to-page morph is reported, not failed: no script of ours is involved and the page still lands
     proof("DECK-2", "No script errors during the run", not errs, ("; ".join(errs[:4]) or "none") + (f"; the browser skipped the page-to-page morph {len(skipped)} time(s) (open item: cause not found)" if skipped else ""))
     b.close()

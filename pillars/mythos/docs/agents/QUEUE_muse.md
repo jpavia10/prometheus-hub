@@ -4,7 +4,7 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 01:13 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -46,82 +46,81 @@ Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 2. MYT-MUS-03 · Mythos · Creative & Lore Studio: the signature-experience brief Carbon will build from
+## 2. MYT-MUS-04 · Mythos: Audit 'Self-publishing terms in 2027' against today's pages
 
-**Due:** 2026-12-18 · **State:** delivered 2026-12-11, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.
+**Why:** 'Self-publishing terms in 2027' is live in Mythos. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
-**What it unlocks:** The best briefs become Carbon's build tasks; Mythos · Creative & Lore Studio's becomes its signature view if Joseph approves.
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
-- https://jpavia10.github.io/prometheus-hub/pillars/mythos/
-- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/mythos
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/mythos/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, canon-data.js, app.js, ../../kit/studio-cockpit.js, ../../kit/stage.js, stage.js, ../../kit/refs.js, research-r7.js, research-r6.js
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/mythos/pillar.json
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+- https://jpavia10.github.io/prometheus-hub/pillars/mythos/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/research-r11.js
 
 **Do this:**
-1. Use Mythos · Creative & Lore Studio on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: entry, beat, motif).
-2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
-3. Cut anything you could say of any pillar.
+1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `mythos_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+**Make:** `mythos_muse_r11-publishing-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
-**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
-
-**Before you save, check every one of these yourself:**
-- [ ] Every field you name exists in the pillar's records today.
-- [ ] Each of the eight sections is there and specific to this pillar.
-- [ ] The two common tasks are counted in taps, now and after.
-
-**How many:** 1
-
-**Done when:** A brief Claude can hand to Carbon without a question.
-
-**How Claude checks it:**
-- Claude checks every named field against the pillar's records and the live page.
-
-**Not done (sent back) if:**
-- generic advice or a feature list
-- data the pillar does not have
-- a desktop-first layout
-- another pillar's brief with the names changed
-- files saved anywhere but the folder named here
-
-## 3. MYT-MUS-02 · Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07)
-
-**Due:** 2026-12-18 · **State:** delivered 2026-12-11, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** Nothing Gemini delivers is built on until a second reader has checked it.
-
-**What it unlocks:** Claude builds the panel from the file only after this check.
-
-**Read first:**
-- Gemini's file mythos_gemini_craft-texts_*.json in the folder below (MYT-GEM-07), once it is there
-
-**Do this:**
-1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
-
-**Make:** `mythos_muse_craft-texts-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
 
 **Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
 
-**Done when:** 10 rows read against their pages.
+**How many:** 15
+
+**Done when:** 15 rows read against their pages today.
 
 **How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
+- Claude re-opens three of your rows, every 'changed' first.
 
 **Not done (sent back) if:**
 - a verdict without the page it came from
-- a row Gemini missed that has no URL and quote of its own
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+## 3. MYT-MUS-05 · Mythos on a phone: a walk through every section, 8 findings
+
+**Due:** 2026-12-19 · **State:** now
+
+**Why:** Muse's 11 Dec phone walk of three workflows found 11 real defects; Mythos's own sections have not been walked on a phone by anyone but Claude's proofs.
+
+**What it unlocks:** Claude reproduces each finding on main and fixes every one that holds, with a test.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/mythos/
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. At 390 px, open Mythos and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.
+2. Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.
+3. Report as PHONE-WALK.md says.
+
+**Make:** `mythos_muse_phone-walk_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array as in PHONE-WALK.md`
+
+**Before you save, check every one of these yourself:**
+- [ ] Each finding seen twice.
+- [ ] Made-up data only.
+
+**How many:** 8
+
+**Done when:** 8 findings, 4 of them reproduced by Claude.
+
+**How Claude checks it:**
+- Claude repeats 4 at random at 390 px.
+
+**Not done (sent back) if:**
+- fewer than 3 of the 4 reproduce
+- taste or wording
+- real personal data
+- files saved anywhere but the folder named here

@@ -4,120 +4,121 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 01:13 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. FOR-MUS-03 · Forge: the signature-experience brief Carbon will build from
+## 1. FOR-MUS-04 · Forge on a phone: a walk through every section, 8 findings
 
-**Due:** 2026-12-18 · **State:** delivered 2026-12-11, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.
+**Why:** Muse's 11 Dec phone walk of three workflows found 11 real defects; Forge's own sections have not been walked on a phone by anyone but Claude's proofs.
 
-**What it unlocks:** The best briefs become Carbon's build tasks; Forge's becomes its signature view if Joseph approves.
+**What it unlocks:** Claude reproduces each finding on main and fixes every one that holds, with a test.
 
 **Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
 - https://jpavia10.github.io/prometheus-hub/pillars/forge/
-- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/forge
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/forge/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, app.js, ../../kit/journey-craft-cockpit.js, ../../kit/stage.js, stage.js
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/forge/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md
 - https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
 
 **Do this:**
-1. Use Forge on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: assignment).
-2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
-3. Cut anything you could say of any pillar.
+1. At 390 px, open Forge and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.
+2. Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.
+3. Report as PHONE-WALK.md says.
 
-**Make:** `forge_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+**Make:** `forge_muse_phone-walk_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
-**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+**Shape:** `JSON array as in PHONE-WALK.md`
 
 **Before you save, check every one of these yourself:**
-- [ ] Every field you name exists in the pillar's records today.
-- [ ] Each of the eight sections is there and specific to this pillar.
-- [ ] The two common tasks are counted in taps, now and after.
+- [ ] Each finding seen twice.
+- [ ] Made-up data only.
 
-**How many:** 1
+**How many:** 8
 
-**Done when:** A brief Claude can hand to Carbon without a question.
+**Done when:** 8 findings, 4 of them reproduced by Claude.
 
 **How Claude checks it:**
-- Claude checks every named field against the pillar's records and the live page.
+- Claude repeats 4 at random at 390 px.
 
 **Not done (sent back) if:**
-- generic advice or a feature list
-- data the pillar does not have
-- a desktop-first layout
-- another pillar's brief with the names changed
+- fewer than 3 of the 4 reproduce
+- taste or wording
+- real personal data
 - files saved anywhere but the folder named here
 
-## 2. FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09)
+## 2. FOR-MUS-05 · Forge: the Quality tab's numbers checked by hand against the scorecard (10 numbers, three AIs)
 
-**Due:** 2026-12-18 · **State:** delivered 2026-12-11, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** Nothing Gemini delivers is built on until a second reader has checked it.
+**Why:** Gemini built the Forge's Quality tab (score trend, sent-back and on-time rates); your 11 Dec read found no rows to check. The numbers are now live.
 
-**What it unlocks:** Claude builds the panel from the file only after this check.
+**What it unlocks:** Claude fixes or removes every row you show is wrong, and the review names you as the second reader.
 
 **Read first:**
-- Gemini's file forge_gemini_forge-quality_*.json in the folder below (FOR-GEM-09), once it is there
+- https://jpavia10.github.io/prometheus-hub/pillars/forge/ (Quality tab)
+- https://github.com/jpavia10/prometheus-hub/blob/main/collaborators/CONTRIBUTOR_SCORES.md
 
 **Do this:**
-1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
+1. Pick 10 numbers on the Quality tab across Gemini, Grok and ChatGPT (an average score, a sent-back rate, an on-time rate).
+2. Recompute each from CONTRIBUTOR_SCORES.md and the queues by hand; write agree or differs with your figure and how you got it.
 
-**Make:** `forge_muse_forge-quality-check_{YYYYMMDD-HHMM}.md`
+**Make:** `forge_muse_quality-numbers-check_{YYYYMMDD-HHMM}.md`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
+**Shape:** `markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list`
 
 **Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
 
-**Done when:** 10 rows read against their pages.
+**How many:** 10
+
+**Done when:** 10 rows read against their sources today (or every one there is).
 
 **How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
+- Claude re-opens three of your rows, every 'changed' first.
 
 **Not done (sent back) if:**
 - a verdict without the page it came from
-- a row Gemini missed that has no URL and quote of its own
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 3. FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10)
+## 3. FOR-MUS-06 · Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries
 
-**Due:** 2026-12-18 · **State:** delivered 2026-12-11, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** Nothing Gemini delivers is built on until a second reader has checked it.
+**Why:** Carbon builds from these briefs; two pillars claiming the same gesture, or a brief that breaks a boundary (private data in a preview, a protected pillar), should be caught before code.
 
-**What it unlocks:** Claude builds the panel from the file only after this check.
+**What it unlocks:** Claude fixes or removes every row you show is wrong, and the review names you as the second reader.
 
 **Read first:**
-- Gemini's file forge_gemini_sent-back_*.json in the folder below (FOR-GEM-10), once it is there
+- https://github.com/jpavia10/prometheus-hub/tree/main/docs/architecture/signature-briefs
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
 
 **Do this:**
-1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
+1. Read all 21 briefs. List every pair whose one interaction or layout would feel the same to Joseph, and every brief that needs data, storage or a service the commission rules out.
+2. For each: the two brief names (or one), the sentence that collides, and the smallest change that resolves it.
 
-**Make:** `forge_muse_sent-back-check_{YYYYMMDD-HHMM}.md`
+**Make:** `forge_muse_briefs-collisions_{YYYYMMDD-HHMM}.md`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
+**Shape:** `markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list`
 
 **Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
 
-**Done when:** 10 rows read against their pages.
+**How many:** 8
+
+**Done when:** 8 rows read against their sources today (or every one there is).
 
 **How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
+- Claude re-opens three of your rows, every 'changed' first.
 
 **Not done (sent back) if:**
 - a verdict without the page it came from
-- a row Gemini missed that has no URL and quote of its own
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)

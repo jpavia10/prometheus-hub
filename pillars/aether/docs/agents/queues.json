@@ -2179,7 +2179,7 @@
      "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "AET-GRK-06",
      "title": "Aether: I-5 Grapevine closures and SCE shut-offs in the last 30 days for the record (round 2: 8 to 18 Dec)",
@@ -2248,10 +2248,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 493): 7 rows; 5 quotes found today, 1 page closed, 1 row without a quote.",
+     "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "AET-GRK-07",
      "title": "Aether: the 12 sensors Aether reads: live or offline today, and their last reading time (round 2: 8 to 18 Dec)",
@@ -2319,7 +2321,93 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 494): 12 sensors live or offline with last reading; the readings have moved on since (live data, as expected).",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "AET-GRK-08",
+     "title": "Aether: What changed in 'The air-quality stations nearest Frazier Park and their 2025-26 days over AQI 100 (EPA AirData)' against today's pages",
+     "due": "2026-12-19",
+     "why": "'The air-quality stations nearest Frazier Park and their 2025-26 days over AQI 100 (EPA AirData)' is live in Aether. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/aether/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r11.js"
+     ],
+     "steps": [
+      "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "aether_grok_r11-aqi-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "12 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
+     "closed": "2026-12-10"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "AET-GRK-09",
+     "title": "Aether: What changed in 'NOAA's January and February 2027 outlooks for the Kern mountains, once issued' against today's pages",
+     "due": "2026-12-19",
+     "why": "'NOAA's January and February 2027 outlooks for the Kern mountains, once issued' is live in Aether. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/aether/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r11.js"
+     ],
+     "steps": [
+      "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "aether_grok_r11-outlook-jan-feb-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "12 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
+     "closed": "2026-12-10"
     }
    ]
   },
@@ -2541,7 +2629,7 @@
      ]
     },
     {
-     "state": "next",
+     "state": "done",
      "added": "2026-12-07",
      "id": "AET-MUS-06",
      "title": "Aether: second reader on Gemini's wind at Tejon Pass: NWS wind advisory criteria for the I-5 corridor and the windiest months on record (AET-GEM-23)",
@@ -2575,12 +2663,14 @@
      "rejected_if": [
       "a verdict without the page it came from",
       "a row Gemini missed that has no URL and quote of its own"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 427): Second read of Gemini's wind rows: 9 agree, 1 differs (row 7); row 7 left out of the panel on this read.",
+     "done": "2026-12-12"
     },
     {
      "id": "AET-MUS-07",
      "title": "Aether · Atmospheric & Field Lab: the signature-experience brief Carbon will build from",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
@@ -2619,6 +2709,88 @@
       "a desktop-first layout",
       "another pillar's brief with the names changed",
       "files saved anywhere but the folder named here"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 426): All 8 sections, one named interaction, the pillar's real collections and code paths, tap counts before and after, risks and checks; committed as docs/architecture/signature-briefs/aether.md. A proposal for Joseph to choose from.",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "AET-MUS-08",
+     "title": "Aether: Audit 'Earthquakes near Frazier Park' against today's pages",
+     "due": "2026-12-19",
+     "why": "'Earthquakes near Frazier Park' is live in Aether. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/aether/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r11.js"
+     ],
+     "steps": [
+      "Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "aether_muse_r11-quakes-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "15 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "AET-MUS-09",
+     "title": "Aether: Audit 'Wind at Tejon Pass' against today's pages",
+     "due": "2026-12-19",
+     "why": "'Wind at Tejon Pass' is live in Aether. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/aether/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r11.js"
+     ],
+     "steps": [
+      "Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "aether_muse_r11-wind-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "15 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ]
     }
    ]

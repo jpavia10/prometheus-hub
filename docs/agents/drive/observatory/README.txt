@@ -8,19 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
-- OBS-GRK-06 · Observatory: the 22 feeds still answer today: status, last item date and any move (round 2: 8 to 18 Dec) · due 2026-12-18
-    make: observatory_grok_feeds-alive_{YYYYMMDD-HHMM}.json · how many: 22 · done when: 22 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- OBS-GRK-07 · Observatory: What changed in 'The official feeds for every subject' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
-    make: observatory_grok_r4-feeds-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- OBS-GRK-08 · Observatory: 10 developments of the last 30 days from official accounts and live pages, each on an Athenaeum question (Workflow F) · due 2026-12-20
-    make: observatory_grok_workflow-f_{YYYYMMDD-HHMM}.json · how many: 10 · done when: The count of rows, each opening and saying what the row says, each on a real question.
+- OBS-GRK-09 · Observatory: What changed in 'Five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon' against today's pages · due 2026-12-19
+    make: observatory_grok_r11-accounts-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- OBS-GRK-10 · Observatory: What changed in 'Each subject's scheduled 2027 events (conferences, launches, data releases)' against today's pages · due 2026-12-19
+    make: observatory_grok_r11-events-2027-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - OBS-GEM-13 · Observatory: NASA and ESA mission milestones scheduled for 2027 (launches, flybys, landings) · due 2026-12-18
@@ -32,19 +30,19 @@ Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - OBS-MUS-03 · Observatory: Audit 'Each feed's terms' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: observatory_muse_r7-terms-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- OBS-MUS-05 · Observatory: the signature-experience brief Carbon will build from · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: observatory_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
-- OBS-MUS-04 · Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: observatory_muse_accounts-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+- OBS-MUS-06 · Observatory: Audit '40 terms across the 8 subjects with their official definitions' against today's pages · due 2026-12-19
+    make: observatory_muse_r11-glossary-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- OBS-MUS-07 · Observatory: Audit '15 developments of the last 60 days that bear on Athenaeum's questions (Workflow F)' against today's pages · due 2026-12-19
+    make: observatory_muse_r11-workflow-f-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
 - OBS-GPT-01 · Observatory: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -54,14 +52,14 @@ Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Observatory right now.
 
 ## Astra
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Observatory right now.

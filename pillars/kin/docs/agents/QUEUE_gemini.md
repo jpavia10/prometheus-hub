@@ -4,7 +4,7 @@
 
 **LOADED (Joseph, 7 Dec 2026): you are the main worker and you are pushed hardest. You have at least 3 open tasks in every pillar, and more wherever there is real work. Every task is work a pillar will use and that someone checks: quality counts as much as the count.**
 
-Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
+Updated 2026-12-12 01:13 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Gemini/HOMEWORK — Gemini (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_gemini.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -109,9 +109,9 @@ Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler)
 - a value for a period not published yet presented as if it were (write "not published as of {date}")
 
-## 3. KIN-GEM-66 · Kin: the 8 research questions nobody is on, every search logged (Workflow D)
+## 3. KIN-GEM-67 · Kin: the 8 research questions nobody is on, every search logged (Workflow D) (round 2: 12 to 19 Dec)
 
-**Due:** 2026-12-17 · **State:** now
+**Due:** 2026-12-19 · **State:** now
 
 **Why:** Joseph, 11 Dec 2026: Gemini 4 Neon has been doing good work; full effort. Kin now keeps every search as a record linked to its question (Workflow D, deck d178), so a search is never repeated.
 
@@ -126,6 +126,7 @@ Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github
 1. For each of the 8 questions, search the records its 'sources' line names, the free ones online (state and county indexes, FamilySearch catalog pages that open without login, Find a Grave, newspaper and obituary sites, Michiganology).
 2. Log every search, found or not: where, the exact terms, what came back. A 'not found' in a named index is a result.
 3. When a record answers or narrows a question, give its URL, what it says word for word (300 characters at most) and which question it bears on. Never a conclusion beyond what the record says.
+4. Round 2: only what is new or changed since your KIN-GEM-66 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
 
 **Make:** `kin_gemini_research-log_{YYYYMMDD-HHMM}.json`
 

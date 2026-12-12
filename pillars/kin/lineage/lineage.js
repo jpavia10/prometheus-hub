@@ -878,9 +878,16 @@
       const b = e.target.closest("[data-answer]"); if (!b) return;
       const li = b.closest("li[data-g]"), g = T.find((x) => x.who === li.dataset.g), i = +li.dataset.i, x = g && g.ask[i]; if (!x || li.querySelector("form")) return;
       const f = h("form", { class: "ln-answer" });
-      f.innerHTML = `<label>Who answered<input name="who" maxlength="80" required value="${esc(g.who)}"></label><label>How<select name="how"><option>in person</option><option>phone call</option><option>text message</option><option>letter</option><option>email</option></select></label><label>When<input name="date" type="date" required value="${today}"></label><label class="wide">What they said, in their words<textarea name="words" rows="3" maxlength="2000" required></textarea></label><button class="btn small" type="submit">Keep their answer</button>`;
+      f.innerHTML = `<label>Who answered<input name="who" maxlength="80" required value="${esc(g.who)}"></label><label>How<select name="how"><option>in person</option><option>phone call</option><option>text message</option><option>letter</option><option>email</option></select></label><label>When<input name="date" type="date" required value="${today}"></label><label class="wide">What they said, in their words<textarea name="words" rows="3" maxlength="2000" required></textarea></label><p class="ln-err" role="alert" hidden></p><button class="btn small" type="submit">Keep their answer</button>`;
+      /* Muse phone walk F11 (2026-12-11): an empty answer says what is missing on the page and marks the field (blank or only spaces) */
+      const missing = () => { const w = f.words, err = f.querySelector(".ln-err"); const bad = !w.value.trim() ? w : !f.who.value.trim() ? f.who : !f.date.value ? f.date : null;
+        [f.words, f.who, f.date].forEach((x) => x.removeAttribute("aria-invalid"));
+        if (!bad) { err.hidden = true; return false; }
+        bad.setAttribute("aria-invalid", "true"); err.textContent = bad === w ? "Write what they said first." : bad === f.who ? "Say who answered first." : "Give the date first."; err.hidden = false; bad.focus(); return true; };
+      f.addEventListener("invalid", (ev) => { ev.preventDefault(); missing(); }, true);
       f.addEventListener("submit", (ev) => {
         ev.preventDefault();
+        if (missing()) return;
         const rec = keepTestimony({ who: f.who.value.trim(), how: f.how.value, date: f.date.value, words: f.words.value.trim(), ask: x.q, ref: x.ref, group: g.who });
         done[key(g, i)] = 1; S.set("asked", done); paint(); document.dispatchEvent(new CustomEvent("kin:said")); toast(`Kept as what ${rec.who} reported.`);
       });

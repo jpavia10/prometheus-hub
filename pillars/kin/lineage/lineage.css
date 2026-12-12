@@ -393,4 +393,5 @@ body.ln-sheet-on { overflow: hidden; }
 .ln-answer, .ln-search { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 8px 0 12px; }
 .ln-answer label, .ln-search label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
 .ln-answer .wide, .ln-search .wide { grid-column: 1 / -1; }
+.ln-answer .ln-err { grid-column: 1 / -1; margin: 0; color: var(--danger, #ff8a8a); font-size: 13px; } .ln-answer [aria-invalid="true"] { border-color: var(--danger, #ff8a8a); }
 .ln-log li.ln-mine b { color: var(--ok); }

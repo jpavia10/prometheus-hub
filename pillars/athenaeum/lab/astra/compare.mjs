@@ -148,6 +148,9 @@ export function comparison(K, open) {
       );
       return;
     }
+    const explore = element("button", "Explore indirect paths →");
+    explore.onclick = () => open({ journey: refs });
+    columns.before(explore);
     const direct = edges[0].filter((e) => e.other === refs[1]);
     for (const e of direct)
       tray.append(

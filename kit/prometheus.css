@@ -291,6 +291,8 @@ body.pk-v2 .btn { position: relative; overflow: hidden; display: inline-flex; al
 body.pk-v2 .btn:active { transform: scale(.95); } body.pk-v2 .btn:hover { filter: brightness(1.08); }
 body.pk-v2 .btn.quiet { color: var(--ink); background: rgba(255, 255, 255, .06); border: 1px solid var(--line-strong); box-shadow: none; }
 body.pk-v2 .btn.small { min-height: 34px; padding: 0 13px; font-size: 12.5px; }
+/* Muse phone walk F9 (2026-12-11): on a touch screen every small button and tab chip is a full 44px target (Queue supplies, File the receipt, Log the search, the pillar tabs) */
+@media (pointer: coarse) { .btn.small, body.pk-v2 .btn.small, body.pk-v2 .tab, .tab { min-height: 44px; } }
 body.pk-v2 .row-actions { gap: 8px; }
 body.pk-v2 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), body.pk-v2 select, body.pk-v2 textarea { min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line-strong); background: rgba(255, 255, 255, .06); color: var(--ink); font: 400 16px var(--sans); }
 body.pk-v2 textarea { padding: 12px 14px; } body.pk-v2 label.f { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
@@ -543,6 +545,7 @@ body.pk-world-peek .bar { background: rgba(5, 7, 14, 0.52); border-bottom-color:
 .pk-cp-pill { min-height: 30px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--muted); font-size: 11.5px; font-weight: 500; cursor: pointer; transition: border-color .16s, background .16s, color .16s; }
 .pk-cp-pill:hover { color: #fff; border-color: var(--world-accent, var(--accent)); }
 .pk-cp-pill.on { color: var(--ink-strong); font-weight: 600; background: var(--pearl); border-color: #fff; }
+@media (pointer: coarse) { .pk-cp-pill { min-height: 44px; } } /* Muse phone walk F9: the Garage load chips are touch targets too */
 .pk-cp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; }
 .pk-cp-lbl { font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); flex: none; }
 .pk-cp-range { flex: 1 1 140px; min-width: 0; accent-color: var(--world-accent, var(--accent)); cursor: pointer; }

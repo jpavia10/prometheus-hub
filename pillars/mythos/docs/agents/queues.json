@@ -1041,7 +1041,7 @@
      "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "MYT-GRK-05",
      "title": "Mythos: books and films from 1931 entering the US public domain on 1 Jan 2027 that fit the canon (round 2: 8 to 18 Dec)",
@@ -1109,10 +1109,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 513): Duke's 2027 list unchanged since 7 Dec; quotes found.",
+     "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "MYT-GRK-06",
      "title": "Mythos: What changed in 'Registering your work' against today's pages (round 2: the rows you did not read on 7 Dec)",
@@ -1150,7 +1152,93 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 486): Re-read every row of the earlier panel against today's page: all agree, each with the quote found today.",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "MYT-GRK-07",
+     "title": "Mythos: What changed in '15 sources of fonts and art safe for a book cover, with their exact licence terms' against today's pages",
+     "due": "2026-12-19",
+     "why": "'15 sources of fonts and art safe for a book cover, with their exact licence terms' is live in Mythos. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/mythos/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/research-r11.js"
+     ],
+     "steps": [
+      "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "mythos_grok_r11-cover-licences-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "12 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
+     "closed": "2026-12-10"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "MYT-GRK-08",
+     "title": "Mythos: What changed in '15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions' against today's pages",
+     "due": "2026-12-19",
+     "why": "'15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions' is live in Mythos. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/mythos/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/research-r11.js"
+     ],
+     "steps": [
+      "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "mythos_grok_r11-craft-texts-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "12 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
+     "closed": "2026-12-10"
     }
    ]
   },
@@ -1199,7 +1287,7 @@
      ]
     },
     {
-     "state": "next",
+     "state": "done",
      "added": "2026-12-07",
      "id": "MYT-MUS-02",
      "title": "Mythos: second reader on Gemini's 15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions (MYT-GEM-07)",
@@ -1233,12 +1321,14 @@
      "rejected_if": [
       "a verdict without the page it came from",
       "a row Gemini missed that has no URL and quote of its own"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 458): Second read of the craft texts: agrees; notes the Gutenberg quotes are the site's own summaries.",
+     "done": "2026-12-12"
     },
     {
      "id": "MYT-MUS-03",
      "title": "Mythos · Creative & Lore Studio: the signature-experience brief Carbon will build from",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
@@ -1276,6 +1366,87 @@
       "data the pillar does not have",
       "a desktop-first layout",
       "another pillar's brief with the names changed",
+      "files saved anywhere but the folder named here"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 459): All 8 sections, one named interaction, the pillar's real collections and code paths, tap counts before and after, risks and checks; committed as docs/architecture/signature-briefs/mythos.md. A proposal for Joseph to choose from.",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "MYT-MUS-04",
+     "title": "Mythos: Audit 'Self-publishing terms in 2027' against today's pages",
+     "due": "2026-12-19",
+     "why": "'Self-publishing terms in 2027' is live in Mythos. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/mythos/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/research-r11.js"
+     ],
+     "steps": [
+      "Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "mythos_muse_r11-publishing-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "15 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ]
+    },
+    {
+     "id": "MYT-MUS-05",
+     "title": "Mythos on a phone: a walk through every section, 8 findings",
+     "state": "now",
+     "added": "2026-12-12",
+     "due": "2026-12-19",
+     "why": "Muse's 11 Dec phone walk of three workflows found 11 real defects; Mythos's own sections have not been walked on a phone by anyone but Claude's proofs.",
+     "unlocks": "Claude reproduces each finding on main and fixes every one that holds, with a test.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/mythos/",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "At 390 px, open Mythos and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.",
+      "Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.",
+      "Report as PHONE-WALK.md says."
+     ],
+     "deliver": {
+      "file": "mythos_muse_phone-walk_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array as in PHONE-WALK.md"
+     },
+     "count": 8,
+     "self_check": [
+      "Each finding seen twice.",
+      "Made-up data only."
+     ],
+     "done_when": "8 findings, 4 of them reproduced by Claude.",
+     "checks": [
+      "Claude repeats 4 at random at 390 px."
+     ],
+     "rejected_if": [
+      "fewer than 3 of the 4 reproduce",
+      "taste or wording",
+      "real personal data",
       "files saved anywhere but the folder named here"
      ]
     }

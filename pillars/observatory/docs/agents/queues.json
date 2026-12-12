@@ -1298,7 +1298,7 @@
      "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "OBS-GRK-06",
      "title": "Observatory: the 22 feeds still answer today: status, last item date and any move (round 2: 8 to 18 Dec)",
@@ -1367,10 +1367,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 514): 22 feeds: 14 quotes found, 4 items rolled off, 4 pages closed; the FTC block on servers told apart from an outage.",
+     "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "OBS-GRK-07",
      "title": "Observatory: What changed in 'The official feeds for every subject' against today's pages (round 2: the rows you did not read on 7 Dec)",
@@ -1408,12 +1410,14 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 487): Re-read the r4 feed rows: 4 changed because the feed items rolled off; the feeds themselves are alive. Correct reading of a live source.",
+     "done": "2026-12-12"
     },
     {
      "id": "OBS-GRK-08",
      "title": "Observatory: 10 developments of the last 30 days from official accounts and live pages, each on an Athenaeum question (Workflow F)",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-11",
      "due": "2026-12-20",
      "why": "The evolution commission, Workflow F: 'Observatory discovers a significant external development. Athenaeum connects it to an existing intellectual question. Foundry proposes a test.' Joseph, 11 Dec 2026: full effort from everyone.",
@@ -1481,7 +1485,93 @@
       "a question id that does not exist",
       "a claim that a development answers a question",
       "files saved anywhere but the folder named here"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 515): 10 developments with the question each bears on; 8 quotes found, 2 pages closed.",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "OBS-GRK-09",
+     "title": "Observatory: What changed in 'Five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon' against today's pages",
+     "due": "2026-12-19",
+     "why": "'Five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon' is live in Observatory. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/observatory/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/research-r11.js"
+     ],
+     "steps": [
+      "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "observatory_grok_r11-accounts-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "12 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
+     "closed": "2026-12-10"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "OBS-GRK-10",
+     "title": "Observatory: What changed in 'Each subject's scheduled 2027 events (conferences, launches, data releases)' against today's pages",
+     "due": "2026-12-19",
+     "why": "'Each subject's scheduled 2027 events (conferences, launches, data releases)' is live in Observatory. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/observatory/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/research-r11.js"
+     ],
+     "steps": [
+      "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "observatory_grok_r11-events-2027-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "12 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
+     "closed": "2026-12-10"
     }
    ]
   },
@@ -1626,7 +1716,7 @@
      ]
     },
     {
-     "state": "next",
+     "state": "done",
      "added": "2026-12-07",
      "id": "OBS-MUS-04",
      "title": "Observatory: second reader on Gemini's five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon (OBS-GEM-09)",
@@ -1660,12 +1750,14 @@
      "rejected_if": [
       "a verdict without the page it came from",
       "a row Gemini missed that has no URL and quote of its own"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 460): Second read of the official accounts: 9 agree; row 27 differs and is left out.",
+     "done": "2026-12-12"
     },
     {
      "id": "OBS-MUS-05",
      "title": "Observatory: the signature-experience brief Carbon will build from",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
@@ -1704,6 +1796,88 @@
       "a desktop-first layout",
       "another pillar's brief with the names changed",
       "files saved anywhere but the folder named here"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 461): All 8 sections, one named interaction, the pillar's real collections and code paths, tap counts before and after, risks and checks; committed as docs/architecture/signature-briefs/observatory.md. A proposal for Joseph to choose from.",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "OBS-MUS-06",
+     "title": "Observatory: Audit '40 terms across the 8 subjects with their official definitions' against today's pages",
+     "due": "2026-12-19",
+     "why": "'40 terms across the 8 subjects with their official definitions' is live in Observatory. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/observatory/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/research-r11.js"
+     ],
+     "steps": [
+      "Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "observatory_muse_r11-glossary-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "15 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "OBS-MUS-07",
+     "title": "Observatory: Audit '15 developments of the last 60 days that bear on Athenaeum's questions (Workflow F)' against today's pages",
+     "due": "2026-12-19",
+     "why": "'15 developments of the last 60 days that bear on Athenaeum's questions (Workflow F)' is live in Observatory. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/observatory/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/research-r11.js"
+     ],
+     "steps": [
+      "Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "observatory_muse_r11-workflow-f-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "15 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ]
     }
    ]

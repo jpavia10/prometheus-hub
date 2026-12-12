@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
 - POL-GRK-06 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities (round 2: 8 to 18 Dec) · due 2026-12-18
     make: polis_grok_agendas-30d_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- POL-GRK-07 · Polis: re-check 12 of the Kern rules Polis shows against the county code today (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
-    make: polis_grok_rules-check_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- POL-GRK-08 · Polis: What changed in 'California laws signed in September 2026' against today's pages · due 2026-12-19
+    make: polis_grok_r11-ca-laws-2027-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - POL-GEM-12 · Polis: the Kern County Board of Supervisors' 2027 meetings and how to speak at one · due 2026-12-13
@@ -30,19 +30,19 @@ Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - POL-MUS-04 · Polis: Audit '2027 election dates for Kern County voters' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: polis_muse_r9-elections-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- POL-MUS-06 · Polis · Civic & Legal Watch: the signature-experience brief Carbon will build from · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: polis_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
-- POL-MUS-05 · Polis: second reader on Gemini's California laws taking effect 1 Jan 2027 that touch a homeowner, a driver or a parent (POL-GEM-13) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: polis_muse_ca-laws-2027-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+- POL-MUS-07 · Polis: Audit 'California's consumer laws on auto-renewals, junk fees and cancelling online (AG, statutes)' against today's pages · due 2026-12-19
+    make: polis_muse_r11-junk-fees-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- POL-MUS-08 · Polis: Audit 'The certified November 2026 results for Kern County and the state measures' against today's pages · due 2026-12-19
+    make: polis_muse_r11-nov-results-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
 - POL-GPT-01 · Polis · Civic & Legal Watch: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Polis · Civic & Legal Watch right now.
 
 ## Astra
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Polis · Civic & Legal Watch right now.

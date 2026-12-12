@@ -8,41 +8,41 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
-- FOR-GRK-05 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (round 2: 8 to 18 Dec) · due 2026-12-18
-    make: forge_grok_ai-plans_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- FOR-GRK-06 · Forge: check 25 Forge rows against their queue files (state, due, owner) (round 2: 8 to 18 Dec) · due 2026-12-18
+- FOR-GRK-07 · Forge: check 25 Forge rows against their queue files (state, due, owner) (round 3: 12 to 19 Dec) · due 2026-12-19
     make: forge_grok_forge-audit_{YYYYMMDD-HHMM}.json · how many: 25 · done when: 25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- FOR-GRK-08 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (round 3: 12 to 19 Dec) · due 2026-12-19
+    make: forge_grok_ai-plans_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
-- FOR-GEM-10 · Forge: every task sent back in the last three weeks: why, and what its text should have said · due 2026-12-14
-    make: forge_gemini_sent-back_{YYYYMMDD-HHMM}.json · how many: 20 · done when: 20 rows, each from the page that publishes it.
 - FOR-GEM-12 · Forge: ChatGPT plan limits in December 2026 (messages, files, deep research), from OpenAI's help center · due 2026-12-18
     make: forge_gemini_chatgpt-limits_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
 - FOR-GEM-13 · Forge: Google Drive limits that bite an AI drop folder (upload size, daily upload cap, API quotas) · due 2026-12-18
     make: forge_gemini_drive-limits_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
+- FOR-GEM-14 · Forge: every task sent back in the last three weeks: why, and what its text should have said (round 2: 12 to 19 Dec) · due 2026-12-19
+    make: forge_gemini_sent-back_{YYYYMMDD-HHMM}.json · how many: 20 · done when: 20 rows, each from the page that publishes it.
 
 ## Muse
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
-- FOR-MUS-03 · Forge: the signature-experience brief Carbon will build from · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: forge_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
-- FOR-MUS-01 · Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: forge_muse_forge-quality-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
-- FOR-MUS-02 · Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: forge_muse_sent-back-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+- FOR-MUS-04 · Forge on a phone: a walk through every section, 8 findings · due 2026-12-19
+    make: forge_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
+- FOR-MUS-05 · Forge: the Quality tab's numbers checked by hand against the scorecard (10 numbers, three AIs) · due 2026-12-19
+    make: forge_muse_quality-numbers-check_{YYYYMMDD-HHMM}.md · how many: 10 · done when: 10 rows read against their sources today (or every one there is).
+- FOR-MUS-06 · Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries · due 2026-12-19
+    make: forge_muse_briefs-collisions_{YYYYMMDD-HHMM}.md · how many: 8 · done when: 8 rows read against their sources today (or every one there is).
 
 ## ChatGPT
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
 - FOR-GPT-01 · Forge: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Forge right now.
 
 ## Astra
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Forge right now.

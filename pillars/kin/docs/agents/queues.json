@@ -6116,7 +6116,7 @@
     {
      "id": "KIN-GEM-66",
      "title": "Kin: the 8 research questions nobody is on, every search logged (Workflow D)",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-11",
      "due": "2026-12-17",
      "why": "Joseph, 11 Dec 2026: Gemini 4 Neon has been doing good work; full effort. Kin now keeps every search as a record linked to its question (Workflow D, deck d178), so a search is never repeated.",
@@ -6130,6 +6130,87 @@
       "For each of the 8 questions, search the records its 'sources' line names, the free ones online (state and county indexes, FamilySearch catalog pages that open without login, Find a Grave, newspaper and obituary sites, Michiganology).",
       "Log every search, found or not: where, the exact terms, what came back. A 'not found' in a named index is a result.",
       "When a record answers or narrows a question, give its URL, what it says word for word (300 characters at most) and which question it bears on. Never a conclusion beyond what the record says."
+     ],
+     "deliver": {
+      "file": "kin_gemini_research-log_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "{\"searches\": [one per search: the fields below], \"found\": [{q, url, says, bears_on}]}"
+     },
+     "count": 24,
+     "fields": [
+      {
+       "name": "q",
+       "type": "text",
+       "rule": "the question id, e.g. Q45"
+      },
+      {
+       "name": "where",
+       "type": "text",
+       "rule": "the index or site and collection"
+      },
+      {
+       "name": "terms",
+       "type": "text",
+       "rule": "the exact names, years and places searched"
+      },
+      {
+       "name": "result",
+       "type": "text",
+       "rule": "found, not found or candidate"
+      },
+      {
+       "name": "url",
+       "type": "text",
+       "rule": "the search or record page"
+      },
+      {
+       "name": "note",
+       "type": "text",
+       "rule": "what came back, in one line"
+      },
+      {
+       "name": "date",
+       "type": "text",
+       "rule": "the day you searched, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "At least 3 searches per question, 24 or more in all.",
+      "Every 'found' row's quote is on its page.",
+      "No address or phone number of a living person."
+     ],
+     "done_when": "24 or more logged searches across the 8 questions, every found record opening and saying what the row says.",
+     "checks": [
+      "Claude opens 8 searches and every found record."
+     ],
+     "rejected_if": [
+      "fewer than 24 searches",
+      "a found record whose page does not say it",
+      "a conclusion beyond the record",
+      "a living person's address or phone number",
+      "files saved anywhere but the folder named here"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 522): 34 searches on the 8 open questions, 10 finds; in Kin's research log as L56-L63, one entry per question. The 2 finds a script can read hold on the page (Joel Marten's 1715 will abstract; Kathy's obituary); 8 sit on pages that refuse scripts and are marked 'reported, not yet read'. Not-found searches name the index, so none is repeated.",
+     "done": "2026-12-12"
+    },
+    {
+     "id": "KIN-GEM-67",
+     "title": "Kin: the 8 research questions nobody is on, every search logged (Workflow D) (round 2: 12 to 19 Dec)",
+     "state": "now",
+     "added": "2026-12-12",
+     "due": "2026-12-19",
+     "why": "Joseph, 11 Dec 2026: Gemini 4 Neon has been doing good work; full effort. Kin now keeps every search as a record linked to its question (Workflow D, deck d178), so a search is never repeated.",
+     "unlocks": "Answers or ruled-out records for Q37, Q43-Q49, each search shown in Kin's research log against its question.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/kin/lineage/data.js (questions Q37, Q43, Q44, Q45, Q46, Q47, Q48, Q49: each names the records that answer it)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md (section 6, Workflow D)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "For each of the 8 questions, search the records its 'sources' line names, the free ones online (state and county indexes, FamilySearch catalog pages that open without login, Find a Grave, newspaper and obituary sites, Michiganology).",
+      "Log every search, found or not: where, the exact terms, what came back. A 'not found' in a named index is a result.",
+      "When a record answers or narrows a question, give its URL, what it says word for word (300 characters at most) and which question it bears on. Never a conclusion beyond what the record says.",
+      "Round 2: only what is new or changed since your KIN-GEM-66 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
      ],
      "deliver": {
       "file": "kin_gemini_research-log_{YYYYMMDD-HHMM}.json",
@@ -6391,7 +6472,7 @@
      ]
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "KIN-GRK-05",
      "title": "Kin: the 8 archives Kin's letters go to: today's forms, fees and addresses (round 2: 8 to 18 Dec)",
@@ -6459,7 +6540,51 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 512): 8 archives re-read; found the VA's FOIA page now 404 (confirmed today); Kin's VA letter now says to confirm the address.",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "KIN-GRK-06",
+     "title": "Kin: What changed in 'Ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107)' against today's pages",
+     "due": "2026-12-19",
+     "why": "'Ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107)' is live in Kin. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/kin/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/research-r11.js"
+     ],
+     "steps": [
+      "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "kin_grok_r11-bonus-packet-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "12 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
+     "closed": "2026-12-10"
     }
    ]
   },
@@ -7303,6 +7428,46 @@
      "rejected_if": [
       "a verdict without the page it came from",
       "a row Gemini missed that has no URL and quote of its own"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "KIN-MUS-10",
+     "title": "Kin: second reader on the 8 finds in Gemini's research log that Claude's reader could not open (L57, L59, L61, L63)",
+     "due": "2026-12-19",
+     "why": "Gemini's KIN-GEM-66 found obituaries and a FamilySearch profile that bear on Q43, Q45, Q47 and Q49; those pages refuse a script, so they wait as 'reported, not yet read'.",
+     "unlocks": "Each find you confirm moves from 'reported' to 'read by Muse' in Kin's research log; one that differs is struck.",
+     "inputs": [
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/lineage/data.js (L56-L63, near the end)",
+      "kin_gemini_research-log_20261211-1815.json in the hub drop folder (the 'found' list with URL and quote)"
+     ],
+     "steps": [
+      "Open each of the 8 'found' URLs Claude marked unread (Legacy.com x3, the Plymouth Crier PDF, the two Modetz pages, MLive, the FamilySearch profile).",
+      "For each: is Gemini's quote on the page, word for word? Does the page say what Gemini says it bears on? Write agree, differs (the page's words) or gone.",
+      "Name no living person beyond what the question already names."
+     ],
+     "deliver": {
+      "file": "kin_muse_research-log-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 8,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "8 finds read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ]
     }
    ]

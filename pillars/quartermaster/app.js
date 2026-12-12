@@ -325,15 +325,24 @@
 
     /* Hearth: materials still to buy for renovations not yet finished, read from Hearth's own list (Hearth stays the owner; this only
        reads). Queuing one adds a valley-run stop linked to the material, and Hearth's row shows it as on the run (Workflow B). */
-    let hm = []; try { hm = JSON.parse(localStorage.getItem("prometheus.hearth.materials") || "[]"); } catch (_) { hm = []; }
+    const hmRaw = localStorage.getItem("prometheus.hearth.materials");
+    let hm = []; try { hm = JSON.parse(hmRaw || "[]"); } catch (_) { hm = []; }
     let hp = []; try { hp = JSON.parse(localStorage.getItem("prometheus.hearth.phases") || "[]"); } catch (_) { hp = []; }
     const finished = new Set((Array.isArray(hp) ? hp : []).filter((x) => x && x.status === "completed").map((x) => String(x.id)));
-    const toBuy = (Array.isArray(hm) ? hm : []).filter((m) => m && m.id && !["purchased", "installed", "on-site"].includes(m.status) && !finished.has(String(m.phase)));
-    const onRun = new Set(window.PLinks && window.PRec ? toBuy.filter((m) => PLinks.about(PRec.ref("hearth", "material", m.id), "supplies-for").length).map((m) => m.id) : []);
+    // Muse's phone walk (11 Dec 2026): a done stop left its material "on a run" and open; only 8 of 13 rows showed; and before Hearth's
+    // first visit the intake claimed nothing was left to buy. A material whose run stops are all done now counts as bought on a run
+    // (Hearth still owns its status and shows "bought on a valley run"), every open row is listed, and an unopened Hearth is said so.
+    const runsOf = (m) => window.PLinks && window.PRec ? PLinks.about(PRec.ref("hearth", "material", m.id), "supplies-for").filter((x) => x.peer && x.peer.found) : [];
+    const pending = (Array.isArray(hm) ? hm : []).filter((m) => m && m.id && !["purchased", "installed", "on-site"].includes(m.status) && !finished.has(String(m.phase)));
+    const bought = pending.filter((m) => { const r = runsOf(m); return r.length && r.every((x) => x.peer.status === "done"); });
+    const toBuy = pending.filter((m) => !bought.includes(m));
+    const onRun = new Set(toBuy.filter((m) => runsOf(m).length).map((m) => m.id));
     const hearthMats = h("div.qm-corridor", { id: "qm-hearth-mats" },
-      h("div.qm-cor-head", null, h("b", null, "Hearth · Materials Still to Buy"), h("span.pill", null, `${toBuy.length} open · ${onRun.size} on a run`)),
-      h("p.stat-s", null, toBuy.length ? "From Hearth's renovation list. Quantities and prices are Hearth's; set them there." : "Nothing left to buy for the open renovations on this device."));
-    for (const m of toBuy.slice(0, 8)) {
+      h("div.qm-cor-head", null, h("b", null, "Hearth · Materials Still to Buy"), h("span.pill", null, `${toBuy.length} open · ${onRun.size} on a run${bought.length ? ` · ${bought.length} bought` : ""}`)),
+      h("p.stat-s", null, hmRaw == null ? "Hearth has not been opened on this device yet. Open Hearth once and its renovation materials appear here."
+        : toBuy.length ? "From Hearth's renovation list. Quantities and prices are Hearth's; set them there." : "Nothing left to buy for the open renovations on this device."),
+      bought.length ? h("p.stat-s", null, `${bought.length} bought on a valley run: `, h("a", { href: "../hearth/" }, "mark them purchased in Hearth"), ` (${bought.map((m) => m.name).join(", ")}).`) : null);
+    for (const m of toBuy) {
       const label = `Hearth Phase ${m.phase}: ${m.name}${m.qty ? ` (${m.qty} ${m.unit || ""})` : ""}`.trim();
       hearthMats.append(h("div.kv", { "data-mat": m.id },
         h("span", null, h("b", null, m.name), h("br"), h("span.stat-s", null, `Phase ${m.phase} · ${m.category || "material"} · ${m.qty != null ? `${m.qty} ${m.unit || ""}` : "quantity not set in Hearth"}`)),

@@ -4,7 +4,7 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-11 22:08 UTC · 4 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 01:13 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -125,37 +125,3 @@ Updated 2026-12-11 22:08 UTC · 4 open · Rules for every pillar: https://github
 **Not done (sent back) if:**
 - a room not checked
 - a file saved anywhere but the folder named here, or under another name
-
-## 4. HEA-MUS-08 · Hephaestus Hearth: second reader on Gemini's freezing pipes at 4,600 ft: prevention and what to do when one freezes (DOE, Red Cross, IBHS) (HEA-GEM-44)
-
-**Due:** 2026-12-18 · **State:** delivered 2026-12-11, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** Nothing Gemini delivers is built on until a second reader has checked it.
-
-**What it unlocks:** Claude builds the panel from the file only after this check.
-
-**Read first:**
-- Gemini's file hearth_gemini_winterize_*.json in the folder below (HEA-GEM-44), once it is there
-
-**Do this:**
-1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
-
-**Make:** `hearth_muse_winterize-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
-
-**Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
-
-**Done when:** 10 rows read against their pages.
-
-**How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
-
-**Not done (sent back) if:**
-- a verdict without the page it came from
-- a row Gemini missed that has no URL and quote of its own

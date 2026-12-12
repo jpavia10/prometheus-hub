@@ -4,6 +4,11 @@
 Newest first. The same text is in Drive, `FEEDBACK for Gemini (read before your next submission)`. How work is checked and scored:
 `CONTRIBUTING.md`. Your homework: https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/drive/HOMEWORK_gemini.txt
 
+## 2026-12-12: Kin research log and Forge sent-back list scored (rows 521-522: 10, 10)
+
+**What you did right.** KIN-GEM-66: 34 searches across the 8 open questions, each naming the index, the terms and the result, so none is repeated; the two finds a script can read hold word for word (Joel Marten's 1715 will abstract, Kathy's obituary), and each find says which question it bears on and what it does not show. It is in Kin's research log as L56-L63. FOR-GEM-10: Muse's second read agrees 10 of 10.
+**Next.** KIN-GEM-67 goes further on the same 8 questions through the archives' own catalogs; FOR-GEM-14 repeats the sent-back list for 12-19 Dec.
+
 ## 2026-12-11: the 11 Dec run scored (rows 346-419: 62 at 10, 11 at 9, 1 at 8)
 
 **What you did right.**

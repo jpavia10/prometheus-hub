@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
-- ARG-GRK-06 · Argus Album: do Argus's album pictures open, at the right size, on a phone today: 25 checked (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
-    make: argus_grok_pixel-check_{YYYYMMDD-HHMM}.json · how many: 25 · done when: 25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- ARG-GRK-07 · Argus Album: What changed in 'Which phone browsers can open a HEIC photo' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
-    make: argus_grok_r6-heif-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- ARG-GRK-08 · Argus Album: What changed in 'Archiving photos' against today's pages · due 2026-12-19
+    make: argus_grok_r11-archival-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- ARG-GRK-09 · Argus Album: What changed in 'AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes)' against today's pages · due 2026-12-19
+    make: argus_grok_r11-avif-jxl-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - ARG-GEM-18 · Argus Album: RAW on a Samsung phone: Expert RAW and Pro mode, what each saves and the file sizes · due 2026-12-18
@@ -30,19 +30,19 @@ Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - ARG-MUS-05 · Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: argus_muse_r7-takeout-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- ARG-MUS-07 · Argus Album: the signature-experience brief Carbon will build from · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: argus_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
-- ARG-MUS-06 · Argus Album: second reader on Gemini's AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes) (ARG-GEM-15) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: argus_muse_avif-jxl-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+- ARG-MUS-08 · Argus Album: Audit 'Google Photos' against today's pages · due 2026-12-19
+    make: argus_muse_r11-gphotos-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- ARG-MUS-09 · Argus Album on a phone: a walk through every section, 8 findings · due 2026-12-19
+    make: argus_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
 
 ## ChatGPT
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
 - ARG-GPT-01 · Argus Album: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Argus Album right now.
 
 ## Astra
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Argus Album right now.

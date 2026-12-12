@@ -569,7 +569,7 @@
      "review": "Reviewed by Claude 2026-12-11 (score 9, row 419): The Forge's Quality tab, built: last-10 score trend, sent-back share and on-time share per AI, per pillar and AI x pillar, with a fallback for an older snapshot; test_build 12 of 12, FORGE proofs pass. Accurate 1: its pillar map named Quartermaster's prefix QTR/QUA, but the tasks use QMR, so Quartermaster's scores fell to the hub (fixed at intake). Live in d184."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "FOR-GEM-10",
      "title": "Forge: every task sent back in the last three weeks: why, and what its text should have said",
@@ -633,7 +633,9 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 521): Every task sent back in three weeks, why, and what its text should have said; Muse's second read agrees 10 of 10. Feeds the brief-writing checklist.",
+     "done": "2026-12-12"
     },
     {
      "state": "done",
@@ -837,6 +839,74 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "12 rows, each from the page that publishes it (fewer true rows beat filler).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "FOR-GEM-14",
+     "title": "Forge: every task sent back in the last three weeks: why, and what its text should have said (round 2: 12 to 19 Dec)",
+     "due": "2026-12-19",
+     "why": "Sent-back work wastes Joseph's quota twice; better task text prevents it.",
+     "unlocks": "Forge shows it as a sourced panel once Claude and a second reader have checked it.",
+     "inputs": [
+      "https://github.com/jpavia10/prometheus-hub/blob/main/collaborators/CONTRIBUTOR_SCORES.md"
+     ],
+     "steps": [
+      "From the hub's and Titan's CONTRIBUTOR_SCORES.md and the queues (tasks with 'reopened'): every task sent back since 16 Nov.",
+      "Per task: the reason, and the one line the task should have said to prevent it.",
+      "Round 2: only what is new or changed since your FOR-GEM-10 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "forge_gemini_sent-back_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 20,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "task",
+       "type": "text",
+       "rule": "task id"
+      },
+      {
+       "name": "reason",
+       "type": "text",
+       "rule": "why it was sent back"
+      },
+      {
+       "name": "better_line",
+       "type": "text",
+       "rule": "the line the task should have had"
+      },
+      {
+       "name": "source",
+       "type": "text",
+       "rule": "the score row number"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "20 rows, each from the page that publishes it.",
      "checks": [
       "Claude opens three rows' pages and finds each quote.",
       "Muse second-reads the file before anything is built on it."
@@ -1089,7 +1159,7 @@
      "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "FOR-GRK-05",
      "title": "Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (round 2: 8 to 18 Dec)",
@@ -1160,10 +1230,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 500): 8 plan limits; 6 quotes found, 2 pages closed.",
+     "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "FOR-GRK-06",
      "title": "Forge: check 25 Forge rows against their queue files (state, due, owner) (round 2: 8 to 18 Dec)",
@@ -1232,6 +1304,154 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 501): 25 Forge rows against their queues: 25 quotes found; the one state difference is the snapshot's age, noted as such.",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "FOR-GRK-07",
+     "title": "Forge: check 25 Forge rows against their queue files (state, due, owner) (round 3: 12 to 19 Dec)",
+     "due": "2026-12-19",
+     "why": "The Forge is only as good as what it reads.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/forge/",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/forge.json"
+     ],
+     "steps": [
+      "Open the Forge and pick 25 tasks across pillars. For each, open the pillar's queues.json on GitHub: do state, due and AI match?",
+      "Round 3: only what is new or changed since your FOR-GRK-06 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "forge_grok_forge-audit_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 25,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "FOR-GRK-08",
+     "title": "Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (round 3: 12 to 19 Dec)",
+     "due": "2026-12-19",
+     "why": "Joseph pays for several AIs; the Forge should know what each plan allows.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://one.google.com/about/ai-premium",
+      "https://x.ai/grok",
+      "https://openai.com/chatgpt/pricing/",
+      "https://www.anthropic.com/pricing"
+     ],
+     "steps": [
+      "From each company's pricing page: the plan Joseph is on (ask nothing; list each paid tier), message or usage limits, and the price.",
+      "Round 3: only what is new or changed since your FOR-GRK-05 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "forge_grok_ai-plans_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 8,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
      ]
     }
    ]
@@ -1241,7 +1461,7 @@
    "name": "Muse",
    "tasks": [
     {
-     "state": "next",
+     "state": "done",
      "added": "2026-12-07",
      "id": "FOR-MUS-01",
      "title": "Forge: second reader on Gemini's the Forge's quality view, built: score trend, sent-back rate and on-time rate per AI per pillar (FOR-GEM-09)",
@@ -1275,10 +1495,12 @@
      "rejected_if": [
       "a verdict without the page it came from",
       "a row Gemini missed that has no URL and quote of its own"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 439): Reported plainly that the brief gave it nothing to read (no rows in the Quality tab delivery); the fault is the task, not the reader.",
+     "done": "2026-12-12"
     },
     {
-     "state": "next",
+     "state": "done",
      "added": "2026-12-07",
      "id": "FOR-MUS-02",
      "title": "Forge: second reader on Gemini's every task sent back in the last three weeks: why, and what its text should have said (FOR-GEM-10)",
@@ -1312,12 +1534,14 @@
      "rejected_if": [
       "a verdict without the page it came from",
       "a row Gemini missed that has no URL and quote of its own"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 440): Second read of Gemini's sent-back list (FOR-GEM-10): 10 of 10 agree.",
+     "done": "2026-12-12"
     },
     {
      "id": "FOR-MUS-03",
      "title": "Forge: the signature-experience brief Carbon will build from",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-11",
      "due": "2026-12-18",
      "why": "The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.",
@@ -1356,6 +1580,125 @@
       "a desktop-first layout",
       "another pillar's brief with the names changed",
       "files saved anywhere but the folder named here"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 441): All 8 sections, one named interaction, the pillar's real collections and code paths, tap counts before and after, risks and checks; committed as docs/architecture/signature-briefs/forge.md. A proposal for Joseph to choose from.",
+     "done": "2026-12-12"
+    },
+    {
+     "id": "FOR-MUS-04",
+     "title": "Forge on a phone: a walk through every section, 8 findings",
+     "state": "now",
+     "added": "2026-12-12",
+     "due": "2026-12-19",
+     "why": "Muse's 11 Dec phone walk of three workflows found 11 real defects; Forge's own sections have not been walked on a phone by anyone but Claude's proofs.",
+     "unlocks": "Claude reproduces each finding on main and fixes every one that holds, with a test.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/forge/",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "At 390 px, open Forge and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.",
+      "Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.",
+      "Report as PHONE-WALK.md says."
+     ],
+     "deliver": {
+      "file": "forge_muse_phone-walk_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array as in PHONE-WALK.md"
+     },
+     "count": 8,
+     "self_check": [
+      "Each finding seen twice.",
+      "Made-up data only."
+     ],
+     "done_when": "8 findings, 4 of them reproduced by Claude.",
+     "checks": [
+      "Claude repeats 4 at random at 390 px."
+     ],
+     "rejected_if": [
+      "fewer than 3 of the 4 reproduce",
+      "taste or wording",
+      "real personal data",
+      "files saved anywhere but the folder named here"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "FOR-MUS-05",
+     "title": "Forge: the Quality tab's numbers checked by hand against the scorecard (10 numbers, three AIs)",
+     "due": "2026-12-19",
+     "why": "Gemini built the Forge's Quality tab (score trend, sent-back and on-time rates); your 11 Dec read found no rows to check. The numbers are now live.",
+     "unlocks": "Claude fixes or removes every row you show is wrong, and the review names you as the second reader.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/forge/ (Quality tab)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/collaborators/CONTRIBUTOR_SCORES.md"
+     ],
+     "steps": [
+      "Pick 10 numbers on the Quality tab across Gemini, Grok and ChatGPT (an average score, a sent-back rate, an on-time rate).",
+      "Recompute each from CONTRIBUTOR_SCORES.md and the queues by hand; write agree or differs with your figure and how you got it."
+     ],
+     "deliver": {
+      "file": "forge_muse_quality-numbers-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list"
+     },
+     "count": 10,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "10 rows read against their sources today (or every one there is).",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "FOR-MUS-06",
+     "title": "Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries",
+     "due": "2026-12-19",
+     "why": "Carbon builds from these briefs; two pillars claiming the same gesture, or a brief that breaks a boundary (private data in a preview, a protected pillar), should be caught before code.",
+     "unlocks": "Claude fixes or removes every row you show is wrong, and the review names you as the second reader.",
+     "inputs": [
+      "https://github.com/jpavia10/prometheus-hub/tree/main/docs/architecture/signature-briefs",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "Read all 21 briefs. List every pair whose one interaction or layout would feel the same to Joseph, and every brief that needs data, storage or a service the commission rules out.",
+      "For each: the two brief names (or one), the sentence that collides, and the smallest change that resolves it."
+     ],
+     "deliver": {
+      "file": "forge_muse_briefs-collisions_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list"
+     },
+     "count": 8,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "8 rows read against their sources today (or every one there is).",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ]
     }
    ]

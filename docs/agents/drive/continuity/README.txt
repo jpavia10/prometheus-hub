@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
-- CON-GRK-07 · Continuity: changes since October 2026 to Google, Apple, Meta, Microsoft and Amazon's legacy and inactive-account policies (round 2: 8 to 18 Dec) · due 2026-12-18
-    make: continuity_grok_legacy-changes_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- CON-GRK-08 · Continuity: What changed in 'Kern County probate forms for a small estate' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
-    make: continuity_grok_r6-probate-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- CON-GRK-09 · Continuity: What changed in 'Finding lost life insurance, pensions and unclaimed property (NAIC locator, the State Controller, PBGC)' against today's pages · due 2026-12-19
+    make: continuity_grok_r11-lost-money-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- CON-GRK-10 · Continuity: What changed in 'Emergency access in password managers' against today's pages · due 2026-12-19
+    make: continuity_grok_r11-password-emergency-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - CON-GEM-13 · Continuity: Fidelity, Schwab and the two banks after a death, quoted from their own pages · due 2026-12-13
@@ -30,19 +30,19 @@ Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - CON-MUS-04 · Continuity: Audit 'Beneficiary designations, account by account' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: continuity_muse_r7-benef-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- CON-MUS-06 · Continuity · Sovereign Vault: the signature-experience brief Carbon will build from · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: continuity_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
-- CON-MUS-05 · Continuity: second reader on Gemini's California's digital-assets law (RUFADAA, Probate Code 870-884): what an executor may access (CON-GEM-14) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: continuity_muse_rufadaa-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+- CON-MUS-07 · Continuity: Audit 'California's advance health care directive' against today's pages · due 2026-12-19
+    make: continuity_muse_r7-ahcd-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- CON-MUS-08 · Continuity: Audit 'Recording a transfer-on-death deed in Kern' against today's pages · due 2026-12-19
+    make: continuity_muse_r5-tod-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
 - CON-GPT-01 · Continuity · Sovereign Vault: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Continuity · Sovereign Vault right now.
 
 ## Astra
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Continuity · Sovereign Vault right now.

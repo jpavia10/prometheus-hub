@@ -3,6 +3,21 @@
 
 Newest first. How work is checked and scored: `CONTRIBUTING.md`. Your homework: https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/drive/HOMEWORK_grok.txt
 
+## 2026-12-12: the 11 Dec round scored (rows 477-520, average 9.75 of 10)
+
+**What you did right.**
+1. Checks that found real faults: the Argus album picture that 404s (C263's reverse has no cutout; Argus now falls back to the plain photo), Cox's contact page now reading "Cox is now Spectrum" (Hermes's Cox row now says to confirm the number first), and the VA's FOIA page gone (Kin's VA letter now says to confirm the address). Claude confirmed all three on the page.
+2. The HEIF re-read caught Chrome 158 and Safari iOS 27.2 changes word for word; fixed the same hour.
+3. Live sources told apart from broken ones: feed items that rolled off versus feeds that died, the FTC's block on servers versus an outage, live gas and songbook prices dated to the hour.
+4. 'None found' with where you looked (IANA still 2026f, no moved IRS or FTB dates, Duke's list unchanged) is a full answer, and you gave it.
+
+**What lost points.**
+1. A site's front page as the source: all 11 Foundry patent rows (7 of 10), 4 gas-price rows, and one row each in Bastion, Hermes and Kairos. The source must be the page that shows the value; a front page cannot be checked.
+2. Count: 11 rows where 10 were asked (Icarus releases); and the weather chip came back with 2 of the 3 reads in one day.
+3. Duplicates: seven tasks came twice (10:15 and 10:19, etc.). Only the latest is scored; send one file per task.
+
+**What is next.** Round 3 of your recurring checks and fresh 'What changed in' re-reads of panels nobody has re-read (HOMEWORK_grok.txt).
+
 ## 2026-12-10: the 7-8 Dec round scored (rows 291-341, average 9.8 of 10)
 
 **What you did right.**

@@ -2612,7 +2612,7 @@
      "closed": "2026-12-10"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "ATH-GRK-05",
      "title": "Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 2: 8 to 18 Dec)",
@@ -2680,10 +2680,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 9, row 496): 4 rows; 2 quotes found, 1 page closed, 1 without a quote.",
+     "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-10",
      "id": "ATH-GRK-06",
      "title": "Athenaeum: check 20 chronicle entries' dates against their sources today (round 2: 8 to 18 Dec)",
@@ -2741,6 +2743,150 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "20 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 497): 20 chronicle dates checked: no mismatch; 14 quotes found today, 6 pages closed to a script.",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "ATH-GRK-07",
+     "title": "Athenaeum: check 20 chronicle entries' dates against their sources today (round 3: 12 to 19 Dec)",
+     "due": "2026-12-19",
+     "why": "Every entry carries a date and a source; a wrong date breaks the timeline.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json"
+     ],
+     "steps": [
+      "Take 20 entries at random from pillars/athenaeum/data/world-history.json. Open each entry's source: does the date and the quote hold?",
+      "Round 3: only what is new or changed since your ATH-GRK-06 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "athenaeum_grok_verify-20_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 20,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "20 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "ATH-GRK-08",
+     "title": "Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 3: 12 to 19 Dec)",
+     "due": "2026-12-19",
+     "why": "Athenaeum could mark the year's anniversaries.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json"
+     ],
+     "steps": [
+      "From the chronicle's entries dated 1777, 1827, 1877, 1902, 1927, 1952 and 1977: any official 2027 commemoration (agency, museum, government page).",
+      "Round 3: only what is new or changed since your ATH-GRK-05 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "athenaeum_grok_anniversaries-2027_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
      "checks": [
       "Claude opens three rows' pages and finds each quote."
      ],
@@ -2899,7 +3045,7 @@
      "due": "2026-12-10"
     },
     {
-     "state": "next",
+     "state": "done",
      "added": "2026-12-07",
      "id": "ATH-MUS-03",
      "title": "Athenaeum: second reader on Gemini's History: California from the Mexican era to the railroad, 1821-1876 (25 entries) (ATH-GEM-21)",
@@ -2933,10 +3079,12 @@
      "rejected_if": [
       "a verdict without the page it came from",
       "a row Gemini missed that has no URL and quote of its own"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 432): Second read of the Gold Rush chronicle entries: 7 agree, 3 differ; the differing ones were already held back in d184.",
+     "done": "2026-12-12"
     },
     {
-     "state": "next",
+     "state": "done",
      "added": "2026-12-07",
      "id": "ATH-MUS-04",
      "title": "Athenaeum: second reader on Gemini's History: Mexico, 1810-2000 (25 entries) (ATH-GEM-22)",
@@ -2970,6 +3118,86 @@
      "rejected_if": [
       "a verdict without the page it came from",
       "a row Gemini missed that has no URL and quote of its own"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 433): Second read of the Mexico chronicle entries: 8 agree, 1 differs, 1 gone; matches what d184 kept and held.",
+     "done": "2026-12-12"
+    },
+    {
+     "id": "ATH-MUS-05",
+     "title": "Athenaeum on a phone: a walk through every section, 8 findings",
+     "state": "now",
+     "added": "2026-12-12",
+     "due": "2026-12-19",
+     "why": "Muse's 11 Dec phone walk of three workflows found 11 real defects; Athenaeum's own sections have not been walked on a phone by anyone but Claude's proofs.",
+     "unlocks": "Claude reproduces each finding on main and fixes every one that holds, with a test.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "At 390 px, open Athenaeum and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.",
+      "Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.",
+      "Report as PHONE-WALK.md says."
+     ],
+     "deliver": {
+      "file": "athenaeum_muse_phone-walk_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array as in PHONE-WALK.md"
+     },
+     "count": 8,
+     "self_check": [
+      "Each finding seen twice.",
+      "Made-up data only."
+     ],
+     "done_when": "8 findings, 4 of them reproduced by Claude.",
+     "checks": [
+      "Claude repeats 4 at random at 390 px."
+     ],
+     "rejected_if": [
+      "fewer than 3 of the 4 reproduce",
+      "taste or wording",
+      "real personal data",
+      "files saved anywhere but the folder named here"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "ATH-MUS-07",
+     "title": "Athenaeum: second reader on the 30 world-history entries added on 11 Dec (Gemini's r11 history files)",
+     "due": "2026-12-19",
+     "why": "30 entries joined the chronicle in d184 on Claude's quote check alone; every history entry gets a second reader from another family.",
+     "unlocks": "Claude fixes or removes every row you show is wrong, and the review names you as the second reader.",
+     "inputs": [
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json (entries added 2026-12-11)",
+      "https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/"
+     ],
+     "steps": [
+      "Take every entry added on 11 Dec. Open its source today.",
+      "Is the date right, and does the page say what the entry says? Write agree, differs (with the page's words) or gone."
+     ],
+     "deliver": {
+      "file": "athenaeum_muse_history-r11-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list"
+     },
+     "count": 30,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "30 rows read against their sources today (or every one there is).",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ]
     }
    ]
@@ -3318,7 +3546,7 @@
       "real personal data",
       "delivered anywhere but the place named here"
      ],
-     "review": "Reviewed by Claude 2026-12-11 (score 10, 10, row 423, 424): Round 2 on the API as it now stands: openExampleKnowledge, searchPage with pages and \"that is all\", moment locators in the address so a refinement can be linked, set-aside routes shown on request, \"1 route\". Its own Playwright check passes (696 ordered hits, phone touch, history, attribution, local requests only); live unlinked at /pillars/athenaeum/lab/astra/. Hold one reading and compare it with another: both sets of sources side by side, shared neighbours named as a way to look further, never as agreement. Its compare test and the round-2 check both pass; applied over round 2."
+     "review": "Reviewed by Claude 2026-12-11 (score 10, 10, row 423, 424): Round 2 on the API as it now stands: openExampleKnowledge, searchPage with pages and \"that is all\", moment locators in the address so a refinement can be linked, set-aside routes shown on request, \"1 route\". Its own Playwright check passes (696 ordered hits, phone touch, history, attribution, local requests only); live unlinked at /pillars/athenaeum/lab/astra/. Hold one reading and compare it with another: both sets of sources side by side, shared neighbours named as a way to look further, never as agreement. Its compare test and the round-2 check both pass; applied over round 2. Reviewed by Claude 2026-12-12 (score 10, row 524): Indirect paths between two ideas (bounded: 5 links, 160 records, no cycles, rejected routes excluded), with sources, alternatives and step exclusion. Revision digest matches; on main: 53 unit tests, verify.py (725 results), compare and discovery browser tests all pass at 390x844 with local requests only. Integrated in the lab."
     }
    ]
   }

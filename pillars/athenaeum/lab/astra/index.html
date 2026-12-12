@@ -28,6 +28,7 @@
         <p id="kind"></p>
         <h1 id="title" tabindex="-1">Opening the example vault…</h1>
         <p id="body"></p>
+        <button id="demo" hidden>Trace farmland to desert greening →</button>
         <nav id="pages" aria-label="Search results" hidden>
           <button id="earlier">Previous page</button
           ><button id="later">Next page</button>
@@ -64,10 +65,15 @@
       </section>
     </main>
     <section id="pair" aria-label="Comparison" hidden></section>
+    <section id="journey" hidden aria-label="Indirect paths"></section>
     <footer>
       <button id="back">Retrace</button><button id="home">All questions</button
       ><small>Example vault</small>
     </footer>
+    <details id="build">
+      <summary>Development information</summary>
+      <div></div>
+    </details>
     <dialog aria-label="Search the shared archive">
       <form>
         <label for="query">What are you looking for?</label

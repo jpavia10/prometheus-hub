@@ -1,3 +1,5 @@
+import { showJourney } from "./journey.mjs";
+import { build } from "./revision.mjs";
 import { comparison } from "./compare.mjs";
 import { openExampleKnowledge } from "../../js/knowledge-api.mjs";
 import { weave } from "./weave.mjs";
@@ -120,7 +122,12 @@ function choose(i) {
     : "No threads";
   $("status").textContent = o?.status || "";
   $("choice").textContent =
-    o?.title || ($("aside").hidden ? "Nothing found" : "All routes set aside");
+    o?.title ||
+    (!$("aside").hidden
+      ? "All routes set aside"
+      : state.query
+        ? "Nothing found"
+        : "End of this thread");
   $("reason").textContent =
     o?.reason ||
     (!$("aside").hidden
@@ -164,6 +171,12 @@ function render(s, focus = false) {
     $("pair").querySelectorAll("select")[i].focus({ preventScroll: true });
   }
   compare.display(state.pair, changePair);
+  showJourney(K, state, move);
+  if (state.journey) {
+    document.querySelector("main").hidden = true;
+    $("back").disabled = !state.depth;
+    return;
+  }
   if (state.pair) {
     $("back").disabled = false;
     $("pair").querySelector("h1").focus();
@@ -328,6 +341,7 @@ function render(s, focus = false) {
         });
     }
   }
+  $("demo").hidden = state.ref !== initial.ref;
   $("title").textContent = title;
   $("body").textContent = state.missing
     ? "This moment is unavailable. Choose another thread."
@@ -376,4 +390,16 @@ new ResizeObserver(
       index,
     ),
 ).observe(canvas);
+const demo = ["athenaeum/idea/imp20261113-63", "athenaeum/curated/top-024"];
+$("demo").onclick = () => move({ journey: demo });
+const info = $("build").querySelector("div");
+for (const line of [
+  "ATH-AST-03 + Reading Together + Indirect paths",
+  "Experimental · pending independent review",
+  "Example vault active · " + K.stats().canonicalIdeas + " ideas",
+  "Revision · " + build.revision,
+  "Repository baseline · " + build.baseline,
+  "Built · " + build.utc,
+])
+  info.append(para(line));
 render(readLocation());

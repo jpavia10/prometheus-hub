@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
-- PIA-GRK-05 · Bossa Piano Studio: What changed in 'Songs entering the US public domain on 1 Jan 2027' against today's pages (round 2: the rows you did not read on 7 Dec) · due 2026-12-18
-    make: piano_grok_r9-pd2027-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- PIA-GRK-06 · Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages) (round 2: 8 to 18 Dec) · due 2026-12-18
+- PIA-GRK-07 · Bossa Piano Studio: What changed in 'Connecting a digital piano to an Android phone (USB-OTG and Bluetooth MIDI), from Android's and the makers' docs' against today's pages · due 2026-12-19
+    make: piano_grok_r11-midi-phone-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- PIA-GRK-08 · Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages) (round 3: 12 to 19 Dec) · due 2026-12-19
     make: piano_grok_songbooks_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - PIA-GEM-10 · Piano: the 1931 songs' copyright records (are they really public domain on 1 January 2027?) · due 2026-12-13
@@ -30,19 +30,19 @@ Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-11 22:08 UTC · 3 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 
 - PIA-MUS-03 · Bossa Piano Studio: Audit 'The published key of each bossa tune' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
     make: piano_muse_r6-keys-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- PIA-MUS-05 · Bossa Piano Studio: the signature-experience brief Carbon will build from · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: piano_muse_signature-brief_{YYYYMMDD-HHMM}.md · how many: 1 · done when: A brief Claude can hand to Carbon without a question.
-- PIA-MUS-04 · Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11) · due 2026-12-18 · DELIVERED 2026-12-11, waiting for its check (do not redo)
-    make: piano_muse_composers-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
+- PIA-MUS-06 · Bossa Piano Studio on a phone: a walk through every section, 8 findings · due 2026-12-19
+    make: piano_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
+- PIA-MUS-07 · Bossa Piano Studio: the 24 tunes' composers and lyricists, read fresh from the publishers' and the Copyright Office's own records · due 2026-12-19
+    make: piano_muse_composers-fresh_{YYYYMMDD-HHMM}.md · how many: 24 · done when: 24 rows read against their sources today (or every one there is).
 
 ## ChatGPT
 
-Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 
 - PIA-GPT-01 · Bossa Piano Studio: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-11 22:08 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Bossa Piano Studio right now.
 
 ## Astra
 
-Updated 2026-12-11 22:08 UTC · 0 open in this pillar.
+Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Bossa Piano Studio right now.

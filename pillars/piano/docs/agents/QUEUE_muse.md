@@ -4,7 +4,7 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 01:13 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -46,82 +46,83 @@ Updated 2026-12-11 22:08 UTC · 3 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 2. PIA-MUS-05 · Bossa Piano Studio: the signature-experience brief Carbon will build from
+## 2. PIA-MUS-06 · Bossa Piano Studio on a phone: a walk through every section, 8 findings
 
-**Due:** 2026-12-18 · **State:** delivered 2026-12-11, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** The evolution commission (section XVIII): each pillar a recognizable signature experience, not differently colored dashboard cards. Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season.
+**Why:** Muse's 11 Dec phone walk of three workflows found 11 real defects; Bossa Piano Studio's own sections have not been walked on a phone by anyone but Claude's proofs.
 
-**What it unlocks:** The best briefs become Carbon's build tasks; Bossa Piano Studio's becomes its signature view if Joseph approves.
+**What it unlocks:** Claude reproduces each finding on main and fixes every one that holds, with a test.
 
 **Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/SIGNATURE-BRIEFS.md (the eight sections, the commission's principles)
 - https://jpavia10.github.io/prometheus-hub/pillars/piano/
-- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/piano
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/piano/index.html and every script it loads, in order: ../../kit/kit.js, ../../kit/bus.js, music.js, standards.js, progressions.js, app.js, ../../kit/ref.js, bossa-ladder.js, bossa-view.js, follow.js, ../../kit/studio-cockpit.js, sources.js, ../../kit/stage.js, stage.js
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars/piano/pillar.json
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md
 - https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
 
 **Do this:**
-1. Use Bossa Piano Studio on a phone for ten minutes, then read its pillar.json and code: what it truly holds (collections: session).
-2. Write the brief in SIGNATURE-BRIEFS.md's eight sections, grounded in that data and in the creative territory the commission names for it, if any.
-3. Cut anything you could say of any pillar.
+1. At 390 px, open Bossa Piano Studio and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.
+2. Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.
+3. Report as PHONE-WALK.md says.
 
-**Make:** `piano_muse_signature-brief_{YYYYMMDD-HHMM}.md`
+**Make:** `piano_muse_phone-walk_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
-**Shape:** `Markdown, the eight sections of SIGNATURE-BRIEFS.md in order`
+**Shape:** `JSON array as in PHONE-WALK.md`
 
 **Before you save, check every one of these yourself:**
-- [ ] Every field you name exists in the pillar's records today.
-- [ ] Each of the eight sections is there and specific to this pillar.
-- [ ] The two common tasks are counted in taps, now and after.
+- [ ] Each finding seen twice.
+- [ ] Made-up data only.
 
-**How many:** 1
+**How many:** 8
 
-**Done when:** A brief Claude can hand to Carbon without a question.
+**Done when:** 8 findings, 4 of them reproduced by Claude.
 
 **How Claude checks it:**
-- Claude checks every named field against the pillar's records and the live page.
+- Claude repeats 4 at random at 390 px.
 
 **Not done (sent back) if:**
-- generic advice or a feature list
-- data the pillar does not have
-- a desktop-first layout
-- another pillar's brief with the names changed
+- fewer than 3 of the 4 reproduce
+- taste or wording
+- real personal data
 - files saved anywhere but the folder named here
 
-## 3. PIA-MUS-04 · Bossa Piano Studio: second reader on Gemini's the 24 tunes' composers and lyricists (born, died) and each tune's first recording (PIA-GEM-11)
+## 3. PIA-MUS-07 · Bossa Piano Studio: the 24 tunes' composers and lyricists, read fresh from the publishers' and the Copyright Office's own records
 
-**Due:** 2026-12-18 · **State:** delivered 2026-12-11, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** Nothing Gemini delivers is built on until a second reader has checked it.
+**Why:** The composers panel came out on 11 Dec: 0 of its 10 rows held on their pages (your own second read). The studio still needs who wrote each tune.
 
-**What it unlocks:** Claude builds the panel from the file only after this check.
+**What it unlocks:** Claude fixes or removes every row you show is wrong, and the review names you as the second reader.
 
 **Read first:**
-- Gemini's file piano_gemini_composers_*.json in the folder below (PIA-GEM-11), once it is there
+- https://jpavia10.github.io/prometheus-hub/pillars/piano/ (the 24 tunes)
+- https://publicrecords.copyright.gov/
+- https://www.hallleonard.com/
+- https://www.ascap.com/repertory
+- https://repertoire.bmi.com/
 
 **Do this:**
-1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
+1. For each tune: composer(s) and lyricist(s) as the publisher, ASCAP/BMI repertory or the Copyright Office record prints them, with the record's URL and a quote.
+2. Write 'not found' where no primary record names them; no fan sites, no Wikipedia.
 
-**Make:** `piano_muse_composers-check_{YYYYMMDD-HHMM}.md`
+**Make:** `piano_muse_composers-fresh_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
+**Shape:** `markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list`
 
 **Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
 
-**Done when:** 10 rows read against their pages.
+**How many:** 24
+
+**Done when:** 24 rows read against their sources today (or every one there is).
 
 **How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
+- Claude re-opens three of your rows, every 'changed' first.
 
 **Not done (sent back) if:**
 - a verdict without the page it came from
-- a row Gemini missed that has no URL and quote of its own
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)

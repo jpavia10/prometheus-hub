@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 22:08 UTC",
+ "updated": "2026-12-12 01:13 UTC",
  "pillars": [
   {
    "id": "hub",
@@ -9,7 +9,7 @@
    "open": {
     "grok": 2,
     "gemini": 5,
-    "muse": 4,
+    "muse": 3,
     "chatgpt": 6,
     "carbon": 1,
     "astra": 0,
@@ -75,8 +75,8 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/hearth/",
    "open": {
     "grok": 2,
-    "gemini": 3,
-    "muse": 4,
+    "gemini": 4,
+    "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
     "astra": 0,
@@ -353,7 +353,7 @@
    "state": "live",
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/observatory/",
    "open": {
-    "grok": 3,
+    "grok": 2,
     "gemini": 3,
     "muse": 3,
     "chatgpt": 2,
@@ -372,7 +372,7 @@
    "open": {
     "grok": 2,
     "gemini": 3,
-    "muse": 6,
+    "muse": 7,
     "chatgpt": 2,
     "carbon": 0,
     "astra": 0,

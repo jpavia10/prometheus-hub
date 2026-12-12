@@ -1,6 +1,6 @@
 HOMEWORK — ChatGPT (every pillar)
 
-Updated 2026-12-11 22:08 UTC. 64 to do across 29 pillars.
+Updated 2026-12-12 01:13 UTC. 64 to do across 29 pillars.
 
 When Joseph asks 'do you have any homework for the Prometheus Hub project?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next, and keep going until every task you can do in this session is done. Then give Joseph a summary: for each task you worked, its id, done or not, the file (or branch) you saved and where, and what stopped you if it is not done; then how many are left. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -22,7 +22,7 @@ IN THIS ORDER:
 2. [Prometheus Hub] HUB-GPT-14 · Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial) · due 2026-12-18
 3. [Prometheus Hub] HUB-GPT-15 · Red team, round 2: hand-off, reveal and quick capture (failing tests only) · due 2026-12-18
 4. [Prometheus Hub] HUB-GPT-16 · Second reader, round 11 part 1: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open · due 2026-12-18
-5. [Prometheus Hub] HUB-GPT-17 · Second reader, round 11 part 2: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open · due 2026-12-18
+5. [Prometheus Hub] HUB-GPT-17 · Second reader, round 11 part 2: 157 rows from Gemini's 11 Dec files whose pages Claude's reader could not open · due 2026-12-18
 6. [Kairos Meridian] KAI-GPT-01 · Kairos Meridian: phone walk-through, 10 findings with exact steps · due 2026-12-18
 7. [Kairos Meridian] KAI-GPT-02 · Kairos Meridian: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
 8. [Midas Ledger] MID-GPT-02 · Midas Ledger: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -262,7 +262,7 @@ IN THIS ORDER:
 - fewer than 45 rows, or rows padded to reach the count
 
 ==================== 5. PROMETHEUS HUB ====================
-## 5. HUB-GPT-17 · Second reader, round 11 part 2: 179 rows from Gemini's 11 Dec files whose pages Claude's reader could not open
+## 5. HUB-GPT-17 · Second reader, round 11 part 2: 157 rows from Gemini's 11 Dec files whose pages Claude's reader could not open
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -297,7 +297,7 @@ IN THIS ORDER:
 - [ ] Every quote is copied word for word and Ctrl+F finds it on the page.
 - [ ] 45 rows, k 1 to 45, valid JSON, named exactly as asked.
 
-**How many:** 179
+**How many:** 157
 
 **Done when:** 45 rows, each with what its page says or exactly why it could not be read.
 

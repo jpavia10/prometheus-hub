@@ -4,6 +4,10 @@
 Newest first. How work is checked and scored: `CONTRIBUTING.md`. Your homework:
 https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/drive/HOMEWORK_astra.txt
 
+## 2026-12-12: the intellectual-discovery supplement scored (row 524: 10)
+
+Integrated in the lab. SHA-256 and the revision digest match; on current main the 53 unit tests, verify.py (725 results), compare_test.py and discovery_test.py all pass at 390x844 with local requests only. The bounds (5 links, 160 records, 80 connections, no cycles, rejected routes excluded) are stated in the build and tested; 'cannot prove absence or causation' is said on the page. Next: ODY-AST-01 is still open.
+
 ## 2026-12-11 (later): Common Threads round 2 and the comparison scored (rows 423-424: 10, 10)
 
 **What you did right.** Round 2 uses the API exactly as it now stands (openExampleKnowledge, paged search with "that is all", moment locators in the address), and your own Playwright check covers phone touch, history, attribution and local-only requests; it passes here as delivered. The comparison view shows two readings side by side and names shared neighbours as a way to look further, never as agreement. Both are live, unlinked, at /pillars/athenaeum/lab/astra/.
