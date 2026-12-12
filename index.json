@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "aetherium-r3-20261212-2007",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49020191010",
+   "before": {
+    "ref": "ec1ef8080c1b28b34d1ff4ae3ca7b1052f354487",
+    "commit": "ec1ef8080c1b28b34d1ff4ae3ca7b1052f354487"
+   },
+   "after": {
+    "ref": "d370b9b9dd33e234cb0dbf31cc72306e5a5d2c86",
+    "commit": "d370b9b9dd33e234cb0dbf31cc72306e5a5d2c86"
+   },
+   "taken": "2026-12-12T20:13:46Z"
+  },
+  {
    "label": "aetherium-r2-20261212-1954",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49018389471",
