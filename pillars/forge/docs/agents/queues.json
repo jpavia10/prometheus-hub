@@ -1738,6 +1738,126 @@
     {
      "id": "FOR-MUS-04",
      "title": "Forge on a phone: a walk through every section, 8 findings",
+     "state": "done",
+     "added": "2026-12-12",
+     "due": "2026-12-19",
+     "why": "Muse's 11 Dec phone walk of three workflows found 11 real defects; Forge's own sections have not been walked on a phone by anyone but Claude's proofs.",
+     "unlocks": "Claude reproduces each finding on main and fixes every one that holds, with a test.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/forge/",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "At 390 px, open Forge and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.",
+      "Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.",
+      "Report as PHONE-WALK.md says."
+     ],
+     "deliver": {
+      "file": "forge_muse_phone-walk_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array as in PHONE-WALK.md"
+     },
+     "count": 8,
+     "self_check": [
+      "Each finding seen twice.",
+      "Made-up data only."
+     ],
+     "done_when": "8 findings, 4 of them reproduced by Claude.",
+     "checks": [
+      "Claude repeats 4 at random at 390 px."
+     ],
+     "rejected_if": [
+      "fewer than 3 of the 4 reproduce",
+      "taste or wording",
+      "real personal data",
+      "files saved anywhere but the folder named here"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 9, row 635): 8 findings on a 390 px phone: 7 fixed, 1 did not hold. Did not hold: the search box exists. Ledger: docs/agents/reviews/muse-phone-walks-20261212.md."
+    },
+    {
+     "state": "done",
+     "added": "2026-12-12",
+     "id": "FOR-MUS-05",
+     "title": "Forge: the Quality tab's numbers checked by hand against the scorecard (10 numbers, three AIs)",
+     "due": "2026-12-19",
+     "why": "Gemini built the Forge's Quality tab (score trend, sent-back and on-time rates); your 11 Dec read found no rows to check. The numbers are now live.",
+     "unlocks": "Claude fixes or removes every row you show is wrong, and the review names you as the second reader.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/forge/ (Quality tab)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/collaborators/CONTRIBUTOR_SCORES.md"
+     ],
+     "steps": [
+      "Pick 10 numbers on the Quality tab across Gemini, Grok and ChatGPT (an average score, a sent-back rate, an on-time rate).",
+      "Recompute each from CONTRIBUTOR_SCORES.md and the queues by hand; write agree or differs with your figure and how you got it."
+     ],
+     "deliver": {
+      "file": "forge_muse_quality-numbers-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list"
+     },
+     "count": 10,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "10 rows read against their sources today (or every one there is).",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 636): Every average and sent-back rate recomputed from the raw rows; the one difference (375 of 376 against 398 of 399) is the ledger rows the snapshot does not embed, said plainly."
+    },
+    {
+     "state": "done",
+     "added": "2026-12-12",
+     "id": "FOR-MUS-06",
+     "title": "Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries",
+     "due": "2026-12-19",
+     "why": "Carbon builds from these briefs; two pillars claiming the same gesture, or a brief that breaks a boundary (private data in a preview, a protected pillar), should be caught before code.",
+     "unlocks": "Claude fixes or removes every row you show is wrong, and the review names you as the second reader.",
+     "inputs": [
+      "https://github.com/jpavia10/prometheus-hub/tree/main/docs/architecture/signature-briefs",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "Read all 21 briefs. List every pair whose one interaction or layout would feel the same to Joseph, and every brief that needs data, storage or a service the commission rules out.",
+      "For each: the two brief names (or one), the sentence that collides, and the smallest change that resolves it."
+     ],
+     "deliver": {
+      "file": "forge_muse_briefs-collisions_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list"
+     },
+     "count": 8,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "8 rows read against their sources today (or every one there is).",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 634): The 21 signature briefs read together: 19 of 20 share one drag gesture, and the boundary rows are graded against the rules as written. Filed beside the briefs for the build choice."
+    },
+    {
+     "id": "FOR-MUS-07",
+     "title": "Forge on a phone: a walk through every section, 8 findings",
      "state": "now",
      "added": "2026-12-12",
      "due": "2026-12-19",
@@ -1777,47 +1897,8 @@
     {
      "state": "now",
      "added": "2026-12-12",
-     "id": "FOR-MUS-05",
-     "title": "Forge: the Quality tab's numbers checked by hand against the scorecard (10 numbers, three AIs)",
-     "due": "2026-12-19",
-     "why": "Gemini built the Forge's Quality tab (score trend, sent-back and on-time rates); your 11 Dec read found no rows to check. The numbers are now live.",
-     "unlocks": "Claude fixes or removes every row you show is wrong, and the review names you as the second reader.",
-     "inputs": [
-      "https://jpavia10.github.io/prometheus-hub/pillars/forge/ (Quality tab)",
-      "https://github.com/jpavia10/prometheus-hub/blob/main/collaborators/CONTRIBUTOR_SCORES.md"
-     ],
-     "steps": [
-      "Pick 10 numbers on the Quality tab across Gemini, Grok and ChatGPT (an average score, a sent-back rate, an on-time rate).",
-      "Recompute each from CONTRIBUTOR_SCORES.md and the queues by hand; write agree or differs with your figure and how you got it."
-     ],
-     "deliver": {
-      "file": "forge_muse_quality-numbers-check_{YYYYMMDD-HHMM}.md",
-      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
-      "shape": "markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list"
-     },
-     "count": 10,
-     "fields": [
-      {
-       "name": "verdict",
-       "type": "agree, changed or gone",
-       "rule": "changed and gone need the page's current words and URL"
-      }
-     ],
-     "done_when": "10 rows read against their sources today (or every one there is).",
-     "checks": [
-      "Claude re-opens three of your rows, every 'changed' first."
-     ],
-     "rejected_if": [
-      "a verdict without the page it came from",
-      "a row marked agree whose quote is not on the page today",
-      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
-    },
-    {
-     "state": "now",
-     "added": "2026-12-12",
-     "id": "FOR-MUS-06",
-     "title": "Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries",
+     "id": "FOR-MUS-08",
+     "title": "Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries (round 2: 12 to 19 Dec)",
      "due": "2026-12-19",
      "why": "Carbon builds from these briefs; two pillars claiming the same gesture, or a brief that breaks a boundary (private data in a preview, a protected pillar), should be caught before code.",
      "unlocks": "Claude fixes or removes every row you show is wrong, and the review names you as the second reader.",
@@ -1827,7 +1908,8 @@
      ],
      "steps": [
       "Read all 21 briefs. List every pair whose one interaction or layout would feel the same to Joseph, and every brief that needs data, storage or a service the commission rules out.",
-      "For each: the two brief names (or one), the sentence that collides, and the smallest change that resolves it."
+      "For each: the two brief names (or one), the sentence that collides, and the smallest change that resolves it.",
+      "Round 2: only what is new or changed since your FOR-MUS-06 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
      ],
      "deliver": {
       "file": "forge_muse_briefs-collisions_{YYYYMMDD-HHMM}.md",
@@ -1843,6 +1925,46 @@
       }
      ],
      "done_when": "8 rows read against their sources today (or every one there is).",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "FOR-MUS-09",
+     "title": "Forge: the Quality tab's numbers checked by hand against the scorecard (10 numbers, three AIs) (round 2: 12 to 19 Dec)",
+     "due": "2026-12-19",
+     "why": "Gemini built the Forge's Quality tab (score trend, sent-back and on-time rates); your 11 Dec read found no rows to check. The numbers are now live.",
+     "unlocks": "Claude fixes or removes every row you show is wrong, and the review names you as the second reader.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/forge/ (Quality tab)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/collaborators/CONTRIBUTOR_SCORES.md"
+     ],
+     "steps": [
+      "Pick 10 numbers on the Quality tab across Gemini, Grok and ChatGPT (an average score, a sent-back rate, an on-time rate).",
+      "Recompute each from CONTRIBUTOR_SCORES.md and the queues by hand; write agree or differs with your figure and how you got it.",
+      "Round 2: only what is new or changed since your FOR-MUS-05 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "forge_muse_quality-numbers-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list"
+     },
+     "count": 10,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "10 rows read against their sources today (or every one there is).",
      "checks": [
       "Claude re-opens three of your rows, every 'changed' first."
      ],

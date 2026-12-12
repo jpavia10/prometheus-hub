@@ -3043,6 +3043,80 @@
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
      ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "HEA-GEM-49",
+     "title": "Hephaestus Hearth: four Kern County permit rows found again on the county's own pages (water heater, heating stove, general alteration rule, window awnings), plus the SolarAPP+ storage add-on fee",
+     "due": "2026-12-17",
+     "why": "Muse's audit (12 Dec) showed the panel's four rows quoted the City of Taft, not Kern County, so they are out of the panel; the SolarAPP+ add-on fee read differently from the panel.",
+     "unlocks": "The rows go back into the panel once Claude's quote check and a second reader have checked them.",
+     "inputs": [
+      "https://www.kernpublicworks.com/services/development",
+      "Kern County Code of Building Regulations (the county's own PDF)",
+      "https://www.kernpublicworks.com/services/development/building-inspection/solarapp-streamlined-permitting-process"
+     ],
+     "steps": [
+      "For each of the four jobs, the rule as Kern County itself prints it for unincorporated areas (Frazier Park), from the county building department or the county code. If the county does not say it, write not stated by the county; never use a city's page.",
+      "The current SolarAPP+ add-on fee for energy storage, from Kern's or SolarAPP+'s own page."
+     ],
+     "deliver": {
+      "file": "hearth_gemini_kern-permits-resource_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 5,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "5 rows, each from the page that publishes it (fewer true rows beat filler).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
     }
    ]
   },
@@ -3860,7 +3934,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-12",
      "id": "HEA-MUS-09",
      "title": "Hephaestus Hearth: Audit 'Freezing pipes at 4,600 ft' against today's pages",
@@ -3898,11 +3972,11 @@
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
-     "review": "Reviewed by Claude 2026-12-12 (score 10, row 526): 6 agree; 9 CEA rows marked gone because the whole CEA site returned 404 that day (it is back); no figure changed. Noted in the panel.",
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 647): 15 agree; every quote on its page today, checked dates moved up.",
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-12",
      "id": "HEA-MUS-10",
      "title": "Hephaestus Hearth: Audit 'Kern County permits for work on the house' against today's pages",
@@ -3940,11 +4014,11 @@
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
-     "review": "Reviewed by Claude 2026-12-12 (score 10, row 526): 6 agree; 9 CEA rows marked gone because the whole CEA site returned 404 that day (it is back); no figure changed. Noted in the panel.",
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 646): The most important audit of the batch: four rows quoted the City of Taft, not Kern County. They are out of the panel until Gemini finds the county's own words; the storage fee figure is marked unconfirmed.",
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-12",
      "id": "HEA-MUS-11",
      "title": "Hephaestus Hearth: Audit 'Wood stoves and burn days' against today's pages",
@@ -3962,6 +4036,132 @@
      ],
      "deliver": {
       "file": "hearth_muse_r10-woodstove-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "15 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 648): 12 agree; every quote on its page today, checked dates moved up.",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "HEA-MUS-12",
+     "title": "Hephaestus Hearth: Audit 'The six deck inspections, with the code's own words' against today's pages",
+     "due": "2026-12-19",
+     "why": "'The six deck inspections, with the code's own words' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/hearth/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r9.js"
+     ],
+     "steps": [
+      "Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "hearth_muse_r9-deckinsp-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "15 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 526): 6 agree; 9 CEA rows marked gone because the whole CEA site returned 404 that day (it is back); no figure changed. Noted in the panel.",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "HEA-MUS-13",
+     "title": "Hephaestus Hearth: Audit 'How long each part of the house lasts' against today's pages",
+     "due": "2026-12-19",
+     "why": "'How long each part of the house lasts' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/hearth/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r9.js"
+     ],
+     "steps": [
+      "Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "hearth_muse_r9-servicelife-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "15 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 526): 6 agree; 9 CEA rows marked gone because the whole CEA site returned 404 that day (it is back); no figure changed. Noted in the panel.",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "HEA-MUS-14",
+     "title": "Hephaestus Hearth: Audit 'Life expectancy of home components' against today's pages",
+     "due": "2026-12-19",
+     "why": "'Life expectancy of home components' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/hearth/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r9.js"
+     ],
+     "steps": [
+      "Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "hearth_muse_r9-lifeexp-check_{YYYYMMDD-HHMM}.md",
       "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
       "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
      },

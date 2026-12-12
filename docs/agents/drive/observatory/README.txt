@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - OBS-GRK-11 · Observatory: What changed in 'Each subject's scheduled 2027 events (conferences, launches, data releases)' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
 - OBS-GEM-13 · Observatory: NASA and ESA mission milestones scheduled for 2027 (launches, flybys, landings) · due 2026-12-18
@@ -30,19 +30,19 @@ Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
-- OBS-MUS-06 · Observatory: Audit '40 terms across the 8 subjects with their official definitions' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: observatory_muse_r11-glossary-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- OBS-MUS-07 · Observatory: Audit '15 developments of the last 60 days that bear on Athenaeum's questions (Workflow F)' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: observatory_muse_r11-workflow-f-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- OBS-MUS-08 · Observatory: Audit 'Official data endpoints that need no key' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
+- OBS-MUS-09 · Observatory on a phone: a walk through every section, 8 findings · due 2026-12-19
+    make: observatory_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
+- OBS-MUS-10 · Observatory: Audit 'Official data endpoints that need no key' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
     make: observatory_muse_r6-apis-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- OBS-MUS-11 · Observatory: Audit '15 developments of the last 60 days that bear on Athenaeum's questions (Workflow F)' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
+    make: observatory_muse_r11-workflow-f-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - OBS-GPT-01 · Observatory: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Observatory right now.
 
 ## Astra
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Observatory right now.

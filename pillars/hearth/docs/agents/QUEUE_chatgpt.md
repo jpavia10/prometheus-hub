@@ -4,7 +4,7 @@
 
 **LIVE (Joseph, 11 Dec 2026: 'ChatGPT is live now ... It can do a lot more than we are utilizing'): at least 2 open tasks in every pillar, and the hardest engineering in the hub: proven defect hunts, phone walk-throughs, and packages with interfaces and acceptance tests (docs/architecture/assignments/). Each brief names its baseline; meet every acceptance point.**
 
-Updated 2026-12-12 07:21 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_chatgpt.txt.
+Updated 2026-12-12 07:47 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_chatgpt.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 

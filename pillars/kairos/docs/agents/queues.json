@@ -1314,6 +1314,77 @@
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
      ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "KAI-GEM-23",
+     "title": "Kairos: the UPS year-end delivery-time extension row re-cited on a page that loads (the PDF now returns blank)",
+     "due": "2026-12-17",
+     "why": "Muse's audit (12 Dec): the cited UPS PDF is a 30-byte blank; UPS's holiday page renders by script.",
+     "unlocks": "The rows go back into the panel once Claude's quote check and a second reader have checked them.",
+     "inputs": [
+      "https://www.ups.com/us/en/support/shipping-support/shipping-services/holiday-shipping-schedule"
+     ],
+     "steps": [
+      "The extension line (Nov 27 - Jan 2: 90 minutes / 3:00 p.m. / end of day) word for word from a UPS page or UPS PDF that loads today."
+     ],
+     "deliver": {
+      "file": "kairos_gemini_ups-holiday-recite_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 1,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "1 rows, each from the page that publishes it (fewer true rows beat filler).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
     }
    ]
   },
@@ -1554,7 +1625,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-12",
      "id": "KAI-MUS-07",
      "title": "Kairos Meridian: Audit 'Mail and parcel holidays, 2027' against today's pages",
@@ -1591,10 +1662,93 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 659): 14 agree; the UPS PDF is blank: re-point to the holiday page (UPS renders by script; Gemini re-cites)."
     },
     {
      "id": "KAI-MUS-08",
+     "title": "Kairos Meridian on a phone: a walk through every section, 8 findings",
+     "state": "done",
+     "added": "2026-12-12",
+     "due": "2026-12-19",
+     "why": "Muse's 11 Dec phone walk of three workflows found 11 real defects; Kairos Meridian's own sections have not been walked on a phone by anyone but Claude's proofs.",
+     "unlocks": "Claude reproduces each finding on main and fixes every one that holds, with a test.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/kairos/",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "At 390 px, open Kairos Meridian and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.",
+      "Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.",
+      "Report as PHONE-WALK.md says."
+     ],
+     "deliver": {
+      "file": "kairos_muse_phone-walk_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array as in PHONE-WALK.md"
+     },
+     "count": 8,
+     "self_check": [
+      "Each finding seen twice.",
+      "Made-up data only."
+     ],
+     "done_when": "8 findings, 4 of them reproduced by Claude.",
+     "checks": [
+      "Claude repeats 4 at random at 390 px."
+     ],
+     "rejected_if": [
+      "fewer than 3 of the 4 reproduce",
+      "taste or wording",
+      "real personal data",
+      "files saved anywhere but the folder named here"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 658): 8 findings on a 390 px phone: 7 fixed, 1 held, carried. Ledger: docs/agents/reviews/muse-phone-walks-20261212.md."
+    },
+    {
+     "state": "done",
+     "added": "2026-12-12",
+     "id": "KAI-MUS-09",
+     "title": "Kairos Meridian: the 2027 fixed dates the calendar shows (federal holidays, the IRS tax calendar, clock changes) against OPM, IRS and NIST",
+     "due": "2026-12-19",
+     "why": "Kairos marks these days on every calendar and the desk's Time view; a wrong one misleads all year.",
+     "unlocks": "Claude fixes or removes every row you show is wrong, and the review names you as the second reader.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/kairos/",
+      "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "https://www.irs.gov/businesses/small-businesses-self-employed/tax-calendars",
+      "https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst"
+     ],
+     "steps": [
+      "List every 2027 date Kairos marks as a holiday, tax date or clock change (its fixed list).",
+      "For each: the official page's date, agree or differs, and the quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "kairos_muse_fixed-2027-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list"
+     },
+     "count": 20,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "20 rows read against their sources today (or every one there is).",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 657): 20 of 20 fixed 2027 dates agree."
+    },
+    {
+     "id": "KAI-MUS-10",
      "title": "Kairos Meridian on a phone: a walk through every section, 8 findings",
      "state": "now",
      "added": "2026-12-12",
@@ -1635,8 +1789,8 @@
     {
      "state": "now",
      "added": "2026-12-12",
-     "id": "KAI-MUS-09",
-     "title": "Kairos Meridian: the 2027 fixed dates the calendar shows (federal holidays, the IRS tax calendar, clock changes) against OPM, IRS and NIST",
+     "id": "KAI-MUS-11",
+     "title": "Kairos Meridian: the 2027 fixed dates the calendar shows (federal holidays, the IRS tax calendar, clock changes) against OPM, IRS and NIST (round 2: 12 to 19 Dec)",
      "due": "2026-12-19",
      "why": "Kairos marks these days on every calendar and the desk's Time view; a wrong one misleads all year.",
      "unlocks": "Claude fixes or removes every row you show is wrong, and the review names you as the second reader.",
@@ -1648,7 +1802,8 @@
      ],
      "steps": [
       "List every 2027 date Kairos marks as a holiday, tax date or clock change (its fixed list).",
-      "For each: the official page's date, agree or differs, and the quote under 300 characters."
+      "For each: the official page's date, agree or differs, and the quote under 300 characters.",
+      "Round 2: only what is new or changed since your KAI-MUS-09 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
      ],
      "deliver": {
       "file": "kairos_muse_fixed-2027-check_{YYYYMMDD-HHMM}.md",
@@ -1664,6 +1819,47 @@
       }
      ],
      "done_when": "20 rows read against their sources today (or every one there is).",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "KAI-MUS-12",
+     "title": "Kairos Meridian: Audit 'Mail and parcel holidays, 2027' against today's pages (round 2: 12 to 19 Dec)",
+     "due": "2026-12-19",
+     "why": "'Mail and parcel holidays, 2027' is live in Kairos Meridian. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/kairos/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kairos/research-r10.js"
+     ],
+     "steps": [
+      "Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+      "Round 2: only what is new or changed since your KAI-MUS-07 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "kairos_muse_r10-carriers-2027-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "15 rows read against their pages today.",
      "checks": [
       "Claude re-opens three of your rows, every 'changed' first."
      ],

@@ -26,7 +26,7 @@ export async function load(place, { force = false } = {}) {
   const q = `latitude=${place.lat}&longitude=${place.lon}`;
   const url = `https://api.open-meteo.com/v1/forecast?${q}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,cloud_cover,precipitation,snowfall,snow_depth,is_day,relative_humidity_2m` +
     `&hourly=temperature_2m,precipitation_probability,precipitation,snowfall,wind_gusts_10m,weather_code,is_day&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_gusts_10m_max,weather_code` +
-    `&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&forecast_days=3`;
+    `&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&forecast_days=3&models=gfs_seamless`;   // pinned (Muse, HUB-MUS-13): best_match gave GFS here, and a silent switch to ECMWF would have read 10 °F warmer
   try {
     const [fx, al] = await Promise.all([
       fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(new Error("forecast " + r.status)))),

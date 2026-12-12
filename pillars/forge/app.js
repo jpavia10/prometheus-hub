@@ -9,7 +9,7 @@
    window.FORGE = { data, load, STATES } */
 (function () {
   "use strict";
-  const { $, h, day, toast, store, download, pickFile } = PK;
+  const { $, h, day, toast, need, store, download, pickFile } = PK;
   const S = store("forge"), app = $("#app"), Q = new URLSearchParams(location.search);
   const AIS = ["Gemini", "Grok", "Muse", "ChatGPT", "Carbon", "Astra", "Gemini API", "Argon", "Hydrogen", "Claude"];
   const ROLE_TAG = { Carbon: "Gemini 4 Carbon in Antigravity · builds on branches", Astra: "Athenaeum's creative builder", Argon: "Gemini agent · orchestrator", Hydrogen: "Gemini agent · executor", "Gemini API": "the API, one sub-source per model" };
@@ -230,10 +230,12 @@
     for (const a of Object.keys(mins)) if (!cols.includes(a)) cols.push(a);
     const low = (w, a) => hw.has(w) && mins[a] && cell(w, a) < mins[a];   /* Joseph, 7 Dec 2026: every active AI has homework in every pillar */
     const places = snap ? [...new Set([...Object.keys(snap.places), ...hw])].sort((a, b) => cols.filter((c) => low(b, c)).length - cols.filter((c) => low(a, c)).length || cell(b) - cell(a) || a.localeCompare(b)) : [];
-    const head = h("tr", null, h("th", null, "Place"), ...cols.map((c) => h("th", null, c)), h("th", null, "To do"), h("th", null, "Delivered"));
+    /* The totals come right after the place, so a phone shows them without scrolling the table (Muse's phone walk, 12 Dec 2026:
+       on 390 px they were the last two of 12 columns, off-screen) */
+    const head = h("tr", null, h("th", null, "Place"), h("th", null, "To do"), h("th", null, "Delivered"), ...cols.map((c) => h("th", null, c)));
     const body = places.map((w) => { const tot = cell(w), d = dl(w); const pick = () => { F.where = w; F.ai = "all"; F.state = "todo"; paintAll(); toTasks(); };
       return h("tr" + (tot ? "" : ".zero"), { tabindex: "0", role: "button", "aria-label": "Show the tasks for " + w, onclick: pick, onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } } },
-      h("td", null, w), ...cols.map((c) => { const n = cell(w, c), lo = low(w, c); return h("td" + (lo ? ".low" : n ? "" : ".nil"), { style: n ? `--k:${Math.min(1, n / 12)}` : "", title: lo ? `below the minimum of ${mins[c]}` : null }, n ? String(n) : lo ? "0" : "·"); }), h("td", null, h("b", null, String(tot))), h("td" + (d ? ".dl" : ".nil"), null, d ? String(d) : "·")); });
+      h("td", null, w), h("td", null, h("b", null, String(tot))), h("td" + (d ? ".dl" : ".nil"), null, d ? String(d) : "·"), ...cols.map((c) => { const n = cell(w, c), lo = low(w, c); return h("td" + (lo ? ".low" : n ? "" : ".nil"), { style: n ? `--k:${Math.min(1, n / 12)}` : "", title: lo ? `below the minimum of ${mins[c]}` : null }, n ? String(n) : lo ? "0" : "·"); })); });
     $("#f-matrix").replaceChildren(h("div.mwrap", null, h("table.matrix", null, h("thead", null, head), h("tbody", null, ...body))));
   }
   function paintScores() {
@@ -425,6 +427,9 @@
   function paintAll() { paintFresh(); paintLoad(); paintFilters(); paintTasks(); paintMatrix(); paintScores(); paintQuality(); paintMine(); }
 
   $("#f-form").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target;
+    if (!f.title.value.trim()) return need(f.title, "Write the task first: what exactly, what file back");
+    if (f.due.value && f.due.value < day()) return need(f.due, "That due date is already past: check the year");   // Muse, 12 Dec 2026: a typo'd year made a task 2,537 days late
+    if (f.due.value && f.due.value > `${new Date().getFullYear() + 2}-12-31`) return need(f.due, "That due date is more than two years out: check the year");
     const a = S.add("assignments", { ai: f.ai.value, title: f.title.value.trim(), due: f.due.value, pillar: f.pillar.value.trim(), branch: f.branch.value.trim(), commitSha: f.commitSha.value.trim(), deliverable: f.deliverable.value.trim(), state: "out", given: day() });
     if (window.PB && a.due) PB.deadlines.publish({ title: `Back from ${a.ai}: ${a.title}`, date: a.due, source: "forge", kind: "homework", ref: a.id });
     if (window.PB && PB.events) PB.events.publish({ type: "forge.out", pillar: "forge", ref: a.id, title: a.title }); f.reset(); toast("Handed out"); paintAll(); });
@@ -448,7 +453,8 @@
         <button type="button" class="btn quiet small" id="fv-run">Validate Delivery</button>
         <span id="fv-out" class="stat-s"></span>
       </div>`;
-    host.appendChild(sec);
+    sec.classList.add("span-12"); const grid = host.querySelector(":scope > section.grid");
+    (grid || host).appendChild(sec);   // its own tab (Muse, 12 Dec 2026: under every tab, its verdict read as a verdict on whatever form was open)
     sec.querySelector("#fv-run").onclick = () => {
       const raw = sec.querySelector("#fv-in").value.trim();
       const out = sec.querySelector("#fv-out");

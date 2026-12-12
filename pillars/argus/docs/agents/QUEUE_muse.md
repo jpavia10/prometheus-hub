@@ -4,13 +4,54 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 07:47 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. ARG-MUS-08 · Argus Album: Audit 'Google Photos' against today's pages
+## 1. ARG-MUS-11 · Argus Album on a phone: a walk through every section, 8 findings
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
+
+**Why:** Muse's 11 Dec phone walk of three workflows found 11 real defects; Argus Album's own sections have not been walked on a phone by anyone but Claude's proofs.
+
+**What it unlocks:** Claude reproduces each finding on main and fixes every one that holds, with a test.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/argus/
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. At 390 px, open Argus Album and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.
+2. Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.
+3. Report as PHONE-WALK.md says.
+
+**Make:** `argus_muse_phone-walk_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array as in PHONE-WALK.md`
+
+**Before you save, check every one of these yourself:**
+- [ ] Each finding seen twice.
+- [ ] Made-up data only.
+
+**How many:** 8
+
+**Done when:** 8 findings, 4 of them reproduced by Claude.
+
+**How Claude checks it:**
+- Claude repeats 4 at random at 390 px.
+
+**Not done (sent back) if:**
+- fewer than 3 of the 4 reproduce
+- taste or wording
+- real personal data
+- files saved anywhere but the folder named here
+
+## 2. ARG-MUS-12 · Argus Album: Audit 'Google Photos' against today's pages (round 2: 12 to 19 Dec)
+
+**Due:** 2026-12-19 · **State:** now
 
 **Why:** 'Google Photos' is live in Argus Album. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
@@ -24,6 +65,7 @@ Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github
 1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your ARG-MUS-08 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
 
 **Make:** `argus_muse_r11-gphotos-check_{YYYYMMDD-HHMM}.md`
 
@@ -46,84 +88,41 @@ Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 2. ARG-MUS-09 · Argus Album on a phone: a walk through every section, 8 findings
+## 3. ARG-MUS-13 · Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages (round 2: 12 to 19 Dec)
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** Muse's 11 Dec phone walk of three workflows found 11 real defects; Argus Album's own sections have not been walked on a phone by anyone but Claude's proofs.
+**Why:** 'Google Takeout: what a photo's sidecar keeps' is live in Argus Album. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
-**What it unlocks:** Claude reproduces each finding on main and fixes every one that holds, with a test.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/argus/
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. At 390 px, open Argus Album and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.
-2. Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.
-3. Report as PHONE-WALK.md says.
-
-**Make:** `argus_muse_phone-walk_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array as in PHONE-WALK.md`
-
-**Before you save, check every one of these yourself:**
-- [ ] Each finding seen twice.
-- [ ] Made-up data only.
-
-**How many:** 8
-
-**Done when:** 8 findings, 4 of them reproduced by Claude.
-
-**How Claude checks it:**
-- Claude repeats 4 at random at 390 px.
-
-**Not done (sent back) if:**
-- fewer than 3 of the 4 reproduce
-- taste or wording
-- real personal data
-- files saved anywhere but the folder named here
-
-## 3. ARG-MUS-10 · Argus Album on a phone: a walk through every section, 8 findings
-
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** Muse's 11 Dec phone walk of three workflows found 11 real defects; Argus Album's own sections have not been walked on a phone by anyone but Claude's proofs.
-
-**What it unlocks:** Claude reproduces each finding on main and fixes every one that holds, with a test.
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/argus/
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+- https://jpavia10.github.io/prometheus-hub/pillars/argus/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/argus/research-r7.js
 
 **Do this:**
-1. At 390 px, open Argus Album and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.
-2. Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.
-3. Report as PHONE-WALK.md says.
+1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your ARG-MUS-05 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
 
-**Make:** `argus_muse_phone-walk_{YYYYMMDD-HHMM}.json`
+**Make:** `argus_muse_r7-takeout-check_{YYYYMMDD-HHMM}.md`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
 
-**Shape:** `JSON array as in PHONE-WALK.md`
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
 
-**Before you save, check every one of these yourself:**
-- [ ] Each finding seen twice.
-- [ ] Made-up data only.
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
 
-**How many:** 8
+**How many:** 15
 
-**Done when:** 8 findings, 4 of them reproduced by Claude.
+**Done when:** 15 rows read against their pages today.
 
 **How Claude checks it:**
-- Claude repeats 4 at random at 390 px.
+- Claude re-opens three of your rows, every 'changed' first.
 
 **Not done (sent back) if:**
-- fewer than 3 of the 4 reproduce
-- taste or wording
-- real personal data
-- files saved anywhere but the folder named here
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)

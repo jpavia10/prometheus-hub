@@ -34,8 +34,14 @@
 
   if (!S.get("seedV1")) {
     if (!S.list("stock").length) S.set("stock", DEFAULT_STOCK);
-    if (!S.list("stops").length) S.set("stops", DEFAULT_STOPS);
     S.set("seedV1", 1);
+  }
+  /* The run queue is the owner's own (Muse's phone walks, 12 Dec 2026: a device that never used Quartermaster showed two example
+     stops as a real queue and "$23 bundle savings"). Examples are no longer queued, and the two left on a device untouched go, once. */
+  if (!S.get("stopsSeedGoneV1")) {
+    const untouched = (x) => DEFAULT_STOPS.some((d) => d.id === x.id && d.item === x.item && !x.done);
+    const kept = S.list("stops").filter((x) => !untouched(x)); if (kept.length !== S.list("stops").length) S.set("stops", kept);
+    S.set("stopsSeedGoneV1", 1);
   }
 
   let activeCorridorFilter = "all";
@@ -281,6 +287,7 @@
             type: "button",
             onclick: () => {
               const need = Math.max(1, (+it.par || 1) - (+it.onHand || 0));
+              if (S.list("stops").some((x) => !x.done && x.item === `Restock ${it.name}`)) { toast(`${it.name} is already on the run`); return; }   // no double queue (Muse, 12 Dec 2026)
               S.add("stops", { item: `Restock ${it.name}`, corridor: it.corridor || "bakersfield", store: it.category, qty: need, source: "par", done: false });
               toast(`Queued ${need} × ${it.name} onto run`); paint(); notify();
             },
@@ -456,13 +463,18 @@
 
   $("#qm-stop-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
-    S.add("stops", { item: f.item.value.trim(), corridor: f.corridor.value, store: f.store.value.trim(), qty: +f.qty.value || 1, source: "manual", done: false });
+    if (!f.item.value.trim()) return PK.need(f.item, "What is the stop for?");
+    const q = +f.qty.value; if (!(q >= 1 && q <= 999)) return PK.need(f.qty, "Quantity is 1 to 999");
+    if (S.list("stops").some((x) => !x.done && x.item === f.item.value.trim())) return PK.need(f.item, "That stop is already queued");
+    S.add("stops", { item: f.item.value.trim(), corridor: f.corridor.value, store: f.store.value.trim(), qty: q, source: "manual", done: false });
     f.reset(); f.qty.value = 1; toast("Stop queued"); paint(); notify();
   });
 
   $("#qm-plan-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
     const cor = C.CORRIDORS.find((c) => c.id === f.corridor.value) || C.CORRIDORS[0];
+    if (!f.date.value) return PK.need(f.date, "Pick the day of the run");
+    if (f.date.value < PK.day()) return PK.need(f.date, `${f.date.value} is already past: check the year`);   // Muse, 12 Dec 2026
     const r = S.add("runs", { corridor: cor.id, date: f.date.value, note: f.note.value.trim() });
     const title = `Valley Run: ${cor.name.split("(")[0].trim()}${r.note ? " · " + r.note : ""}`;
     if (window.PB) {

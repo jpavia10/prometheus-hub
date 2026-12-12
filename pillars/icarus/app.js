@@ -2,7 +2,7 @@
    A trading journal ONLY: never places trades, never connects to a broker, never gives financial advice.  (ICA-GEM-04) */
 (function () {
   "use strict";
-  const { $, h, money, num, day, toast, store, download, pickFile, tabs, spark, field, G } = PK;
+  const { $, h, money, num, day, toast, need, store, download, pickFile, tabs, spark, field, G } = PK;
   const S = store("icarus");
   const app = $("#app");
 
@@ -291,7 +291,8 @@
 
     $("#i-net").textContent = closed.length ? money(net) : "—";
     $("#i-net").className = "stat-v big " + (net > 0 ? "up" : net < 0 ? "down" : "");
-    $("#i-net-s").textContent = closed.length ? `${closed.length} closed${bank ? ` · ${num((net / bank) * 100, 1)}% of bankroll` : ""}` : "No closed trades yet.";
+    const nS = closed.filter((t) => t.sample).length;
+    $("#i-net-s").textContent = closed.length ? `${closed.length} closed${nS ? ` (${nS} of them sample trades)` : ""}${bank ? ` · ${num((net / bank) * 100, 1)}% of bankroll` : ""}` : "No closed trades yet.";
 
     let eq = 0, peak = 0, dd = 0;
     const curve = [{ x: 0, y: 0 }];
@@ -420,6 +421,11 @@
       kept: F.kept.value,
       why: F.why.value.trim(),
     };
+    /* an impossible trade is refused with the reason (Muse, 12 Dec 2026: a 2027 date and a zero-quantity trade went into the win rate) */
+    if (!rec.sym) return need(F.sym, "Which symbol?");
+    if (rec.date && rec.date > day()) return need(F.date, "That day is in the future: a trade is logged after it happens");
+    if (!(rec.qty > 0)) return need(F.qty, "Quantity has to be more than 0");
+    if (!(rec.entry > 0)) return need(F.entry, "Entry price has to be more than 0");
     const hits = evalTradeRules(rec, window.ICARUS.getTrades(), +S.get("bankroll", 0) || 0);
     S.add("trades", rec);
     if ((rec.kept === "no" || hits.length) && window.PB && PB.events) {
@@ -430,20 +436,27 @@
     window.ICARUS.notify();
   });
 
+  /* The benchmark is a sample, marked as one (Muse's phone walk, 12 Dec 2026: its 20 invented trades merged into the real ledger with
+     nothing on the headline saying so). Each carries sample: true, the headline counts them apart, and the same button takes them out. */
+  const samples = () => S.list("trades").filter((t) => t.sample);
+  const benchLabel = () => { const b = $("#i-bench"); if (b) b.textContent = samples().length ? `Remove the ${samples().length} sample trades` : "Load 20-Trade Benchmark"; };
   $("#i-bench").onclick = () => {
-    if (S.list("trades").length && !confirm("Append the 20-trade Discipline Benchmark to your ledger?")) return;
+    if (samples().length) { const keep = S.list("trades").filter((t) => !t.sample), gone = samples(); S.set("trades", keep); benchLabel(); window.ICARUS.notify();
+      toast(`${gone.length} sample trades removed`, 6000, () => { S.set("trades", [...S.list("trades"), ...gone]); benchLabel(); window.ICARUS.notify(); }); return; }
+    if (S.list("trades").length && !confirm("Add 20 sample trades to your ledger? They are marked as samples, counted apart on the headline, and this button takes them out again.")) return;
     if (!S.get("bankroll")) S.set("bankroll", 10000);
-    for (const b of BENCHMARK_20) S.add("trades", b);
-    toast("20 benchmark trades loaded");
-    window.ICARUS.notify();
+    for (const b of BENCHMARK_20) S.add("trades", { ...b, sample: true });
+    toast("20 sample trades loaded");
+    benchLabel(); window.ICARUS.notify();
   };
+  benchLabel();
   $("#i-clear").onclick = () => {
     if (confirm("Remove every trade from the local Icarus ledger?")) { S.set("trades", []); window.ICARUS.notify(); }
   };
   $("#r-payoff").addEventListener("input", () => paint());
   $("#r-dd").addEventListener("change", () => paint());
   $("#i-bank").addEventListener("submit", (e) => { e.preventDefault(); S.set("bankroll", +e.target.b.value || 0); toast("Bankroll saved"); window.ICARUS.notify(); });
-  $("#i-rule").addEventListener("submit", (e) => { e.preventDefault(); S.set("rules", [...S.get("rules", []), { id: "r" + Date.now(), text: e.target.t.value.trim() }]); e.target.t.value = ""; paint(); });
+  $("#i-rule").addEventListener("submit", (e) => { e.preventDefault(); if (!e.target.t.value.trim()) return need(e.target.t, "Write the rule first"); S.set("rules", [...S.get("rules", []), { id: "r" + Date.now(), text: e.target.t.value.trim() }]); e.target.t.value = ""; paint(); });
   $("#export").onclick = () => download(`icarus_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); window.ICARUS.notify(); } catch (e) { toast(e.message); } };
 

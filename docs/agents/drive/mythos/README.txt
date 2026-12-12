@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - MYT-GRK-09 · Mythos: What changed in '15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
 - MYT-GEM-10 · Mythos: registering a book's copyright: US Copyright Office fees, forms and deposit (2027) · due 2026-12-18
@@ -30,19 +30,19 @@ Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
-- MYT-MUS-04 · Mythos: Audit 'Self-publishing terms in 2027' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
+- MYT-MUS-07 · Mythos on a phone: a walk through every section, 8 findings · due 2026-12-19
+    make: mythos_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
+- MYT-MUS-08 · Mythos: Audit 'Self-publishing terms in 2027' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
     make: mythos_muse_r11-publishing-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- MYT-MUS-05 · Mythos on a phone: a walk through every section, 8 findings · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: mythos_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
-- MYT-MUS-06 · Mythos on a phone: a walk through every section, 8 findings · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: mythos_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
+- MYT-MUS-09 · Mythos: Audit 'The public-domain texts behind the canon' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
+    make: mythos_muse_r4-texts-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - MYT-GPT-01 · Mythos · Creative & Lore Studio: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Mythos · Creative & Lore Studio right now.
 
 ## Astra
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Mythos · Creative & Lore Studio right now.

@@ -14678,10 +14678,10 @@
   },
   {
    "id": "his-coloma-1848-gold-discovery",
-   "date": "1848-01-24",
-   "precision": "day",
+   "date": "1848",
+   "precision": "year",
    "title": "James Marshall Discovers Gold at Coloma",
-   "text": "On January 24, 1848, carpenter James Marshall spotted shining flakes of gold in the sawmill tailrace he was building for Johann Sutter at Coloma on the South Fork of the American River. The strike set off the California Gold Rush and reshaped the Pacific West.",
+   "text": "In 1848 James W. Marshall found shining flecks of gold in the tailrace of the sawmill he was building with John Sutter at Coloma, on the South Fork of the American River. The find set off the California Gold Rush.",
    "regions": [
     "california",
     "united-states"
@@ -14705,14 +14705,14 @@
     "Memorializes the site in Coloma where James Marshall first found gold in 1848 on the South Fork of the American River, setting off the Gold Rush."
    ],
    "by": "Gemini (ATH-GEM-21, 11 Dec 2026)",
-   "check": "sourced by Gemini with its links (ATH-GEM-21); quote found on the page by Claude's check (11 Dec); not second-read yet"
+   "check": "sourced by Gemini with its links (ATH-GEM-21); quote found on the page by Claude's check (11 Dec); not second-read yet Corrected 12 Dec 2026 after Muse's audit: the text now says only what the cited page carries."
   },
   {
    "id": "his-san-diego-1848-california-border",
-   "date": "1848-02-02",
-   "precision": "day",
+   "date": "1848",
+   "precision": "year",
    "title": "Treaty of Guadalupe Hidalgo Fixes the California-Mexico Border",
-   "text": "The Treaty of Guadalupe Hidalgo ended the Mexican-American War on February 2, 1848, transferring Alta California to the United States. The treaty drew the new international boundary south of San Diego, separating Alta California from Baja California.",
+   "text": "The Treaty of Guadalupe Hidalgo ended the Mexican-American War in 1848 and defined the new border near San Diego; before the war that line had divided the Mexican provinces of Alta and Baja California.",
    "regions": [
     "california",
     "mesoamerica",
@@ -14738,7 +14738,7 @@
     "The border was defined by the Treaty of Guadalupe Hidalgo, which ended the Mexican War in 1848. Prior to the war, the border divided the Mexican provinces of Alta and Baja California."
    ],
    "by": "Gemini (ATH-GEM-21, 11 Dec 2026)",
-   "check": "sourced by Gemini with its links (ATH-GEM-21); quote found on the page by Claude's check (11 Dec); not second-read yet"
+   "check": "sourced by Gemini with its links (ATH-GEM-21); quote found on the page by Claude's check (11 Dec); not second-read yet Corrected 12 Dec 2026 after Muse's audit: the cited page gives the year, not the day."
   },
   {
    "id": "his-san-francisco-1848-gold-stampede",
@@ -15364,8 +15364,8 @@
    "id": "his-mexico-city-2000-pri-defeat",
    "date": "2000-07",
    "precision": "month",
-   "title": "July 2000 Presidential Election Ends 71 Years of PRI Rule",
-   "text": "In Mexico's July 2000 presidential election, voters defeated the long-ruling Institutional Revolutionary Party (PRI), electing opposition candidate Vicente Fox of the National Action Party (PAN). The peaceful transfer of power ended seven decades of single-party dominance and opened a new democratic era.",
+   "title": "July 2000: The PRI Is Defeated at the Polls",
+   "text": "In the elections of July 2000 the Institutional Revolutionary Party (PRI) was defeated; the change of party in power opened a chance for dialogue between the EZLN and the new federal government.",
    "regions": [
     "mesoamerica"
    ],
@@ -15387,7 +15387,7 @@
     "Cuando en las elecciones de julio de 2000, el Partido Revolucionario Institucional (pri) es derrotado, la alternancia abrió una posibilidad de diálogo"
    ],
    "by": "Gemini (ATH-GEM-22, 11 Dec 2026)",
-   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); not second-read yet"
+   "check": "sourced by Gemini with its links (ATH-GEM-22); quote found on the page by Claude's check (11 Dec); not second-read yet Corrected 12 Dec 2026 after Muse's audit: the text now says only what the cited page carries."
   },
   {
    "id": "his-mexico-1917-zimmermann-telegram",
@@ -15426,7 +15426,7 @@
    "date": "1917-05-18",
    "precision": "day",
    "title": "Selective Service Act Establishes the World War I Draft",
-   "text": "Enacted on May 18, 1917, the Selective Service Act created local civilian draft boards overseen by the Provost Marshal General to raise a national army. The system mobilized millions of men, including roughly 240,000 Army engineers who served in Europe.",
+   "text": "Enacted on May 18, 1917, the Selective Service Act created local civilian draft boards overseen by the Provost Marshal General to raise a national army for the First World War.",
    "regions": [
     "united-states"
    ],
@@ -15449,7 +15449,7 @@
     "Established: By the Selective Service Act (40 Stat. 76), May 18, 1917."
    ],
    "by": "Gemini (ATH-GEM-23, 11 Dec 2026)",
-   "check": "sourced by Gemini with its links (ATH-GEM-23); quote found on the page by Claude's check (11 Dec); not second-read yet"
+   "check": "sourced by Gemini with its links (ATH-GEM-23); quote found on the page by Claude's check (11 Dec); not second-read yet Corrected 12 Dec 2026 after Muse's audit: the text now says only what the cited page carries."
   },
   {
    "id": "his-washington-1918-fourteen-points",
@@ -15487,7 +15487,7 @@
    "date": "1918-09-26",
    "precision": "day",
    "title": "AEF Launches the 47-Day Meuse-Argonne Offensive",
-   "text": "On September 26, 1918, over one million American soldiers began the Meuse-Argonne Offensive, the largest and deadliest campaign in U.S. military history. Supported by the 23rd Engineers building shell-torn roads and a First Army map plant at Neufchâteau, the drive broke German defenses before the Armistice.",
+   "text": "On September 26, 1918, over one million American soldiers began the Meuse-Argonne Offensive, the largest operation of the American Expeditionary Forces and the deadliest campaign in American history. It was fought until the Armistice of November 11, 1918.",
    "regions": [
     "france",
     "united-states",
@@ -15511,7 +15511,7 @@
     "The Meuse-Argonne Offensive was the largest operation of the American Expeditionary Forces (AEF) in World War I, with over a million American soldiers participating."
    ],
    "by": "Gemini (ATH-GEM-23, 11 Dec 2026)",
-   "check": "sourced by Gemini with its links (ATH-GEM-23); quote found on the page by Claude's check (11 Dec); not second-read yet"
+   "check": "sourced by Gemini with its links (ATH-GEM-23); quote found on the page by Claude's check (11 Dec); not second-read yet Corrected 12 Dec 2026 after Muse's audit: the text now says only what the cited page carries."
   }
  ]
 }

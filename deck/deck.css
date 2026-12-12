@@ -1098,3 +1098,10 @@ body.town-diving .rl-domains, body.town-diving .rl-sky-pop, .view-inner[data-cap
 }
 
 
+
+/* A fingertip on a phone (Muse's workflow walk, 12 Dec 2026: the desk's filter chips were 26 px and small icon buttons 31-34 px) */
+@media (pointer: coarse) {
+  button.chip, a.chip { height: auto; min-height: 44px; padding: 0 14px; }
+  .icon-btn.small, .cal-nav .icon-btn { width: 44px; height: 44px; }
+}
+.wx-src { margin: 8px 0 0; font-size: 11.5px; line-height: 1.4; color: rgba(214, 226, 250, .62); }   /* what the chip reads (HUB-MUS-13) */

@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - GAM-GRK-05 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
 - GAM-GEM-13 · Ludus Arcade: ESRB rating categories and content descriptors (ESRB's own definitions) · due 2026-12-18
@@ -30,19 +30,19 @@ Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
-- GAM-MUS-05 · Ludus Arcade: Audit 'PS5 and PC releases with confirmed dates for January to March 2027 (publishers' own pages)' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: games_muse_r11-q1-2027-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- GAM-MUS-06 · Ludus Arcade: Audit 'The winter sales' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: games_muse_r11-sales-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- GAM-MUS-07 · Ludus Arcade: Audit 'GTA VI: the first week, from Rockstar's own pages' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
+- GAM-MUS-08 · Ludus Arcade on a phone: a walk through every section, 8 findings · due 2026-12-19
+    make: games_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
+- GAM-MUS-09 · Ludus Arcade: Audit 'GTA VI: the first week, from Rockstar's own pages' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
     make: games_muse_r6-gta6-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- GAM-MUS-10 · Ludus Arcade: Audit 'The winter sales' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
+    make: games_muse_r11-sales-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - GAM-GPT-01 · Ludus Arcade: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Ludus Arcade right now.
 
 ## Astra
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Ludus Arcade right now.

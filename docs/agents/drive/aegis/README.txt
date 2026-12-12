@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - AEG-GRK-03 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
 - AEG-GEM-07 · Aegis: the 'Safer from Wildfires' discounts and the steps that earn them · due 2026-12-13
@@ -30,19 +30,19 @@ Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
-- AEG-MUS-04 · Aegis: Audit 'Life insurance in California' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: aegis_muse_r11-life-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- AEG-MUS-05 · Aegis: Audit 'Umbrella insurance in California' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: aegis_muse_r11-umbrella-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- AEG-MUS-06 · Aegis: Audit 'Homeowners insurance, as the regulator explains it' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: aegis_muse_r9-homeowners-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- AEG-MUS-07 · Aegis: Audit 'Warranty law: Song-Beverly and Magnuson-Moss' against today's pages · due 2026-12-19
+    make: aegis_muse_r9-warranty-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- AEG-MUS-08 · Aegis: Audit 'After a car accident in California' against today's pages · due 2026-12-19
+    make: aegis_muse_r9-crash-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- AEG-MUS-09 · Aegis on a phone: a walk through every section, 8 findings · due 2026-12-19
+    make: aegis_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - AEG-GPT-01 · Aegis · Insurance & Cover: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Aegis · Insurance & Cover right now.
 
 ## Astra
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Aegis · Insurance & Cover right now.

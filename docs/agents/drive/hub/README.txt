@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - HUB-GRK-08 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (a week later: 17 to 19 Dec) · due 2026-12-19
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:21 UTC · 5 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 5 open in this pillar.
 
 
 - HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time) · due 2026-12-13
@@ -34,19 +34,19 @@ Updated 2026-12-12 07:21 UTC · 5 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
-- HUB-MUS-12 · Workflows B, C and D on a phone: walk each end to end, 12 findings (round 2: 12 to 19 Dec) · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: hub_muse_workflows-phone_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 findings, 6 of them reproduced by Claude.
-- HUB-MUS-13 · Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
+- HUB-MUS-14 · Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park (round 2: 12 to 19 Dec) · due 2026-12-19
     make: hub_muse_weather-chip-why_{YYYYMMDD-HHMM}.md · how many: 9 · done when: Nine paired reads and a named cause Claude can reproduce.
+- HUB-MUS-15 · Workflows B, C and D on a phone: walk each end to end, 12 findings (round 3: 12 to 19 Dec) · due 2026-12-19
+    make: hub_muse_workflows-phone_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 findings, 6 of them reproduced by Claude.
 - HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29) · due 2026-12-18 · waits for its input file
     make: hub_muse_forge-phone-audit-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:21 UTC · 4 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 4 open in this pillar.
 
 
 - HUB-GPT-14 · Second reader, round 2: every other row of the same 15 Gemini files (you passed the trial) · due 2026-12-18
@@ -60,7 +60,7 @@ Updated 2026-12-12 07:21 UTC · 4 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:21 UTC · 1 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 1 open in this pillar.
 
 
 - HUB-CAR-01 · An optional shared atmosphere engine: the study, a prototype on two pillars, the numbers (branch carbon/HUB-CAR-01) · due 2026-12-22
@@ -68,7 +68,7 @@ Updated 2026-12-12 07:21 UTC · 1 open in this pillar.
 
 ## Astra
 
-Updated 2026-12-12 07:21 UTC · 1 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 1 open in this pillar.
 
 
 - HUB-AST-01 · Bastion, Quartermaster, Odyssey and Kairos: open the record a link points at (#rec=), as Garage and Hearth do · due 2026-12-19

@@ -4,28 +4,28 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 07:47 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HEA-MUS-09 · Hephaestus Hearth: Audit 'Freezing pipes at 4,600 ft' against today's pages
+## 1. HEA-MUS-12 · Hephaestus Hearth: Audit 'The six deck inspections, with the code's own words' against today's pages
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** 'Freezing pipes at 4,600 ft' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+**Why:** 'The six deck inspections, with the code's own words' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/hearth/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r10.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r9.js
 
 **Do this:**
 1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `hearth_muse_r10-winterize-check_{YYYYMMDD-HHMM}.md`
+**Make:** `hearth_muse_r9-deckinsp-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -46,24 +46,24 @@ Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 2. HEA-MUS-10 · Hephaestus Hearth: Audit 'Kern County permits for work on the house' against today's pages
+## 2. HEA-MUS-13 · Hephaestus Hearth: Audit 'How long each part of the house lasts' against today's pages
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** 'Kern County permits for work on the house' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+**Why:** 'How long each part of the house lasts' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/hearth/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r10.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r9.js
 
 **Do this:**
 1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `hearth_muse_r10-kern-permits-check_{YYYYMMDD-HHMM}.md`
+**Make:** `hearth_muse_r9-servicelife-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -84,24 +84,24 @@ Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 3. HEA-MUS-11 · Hephaestus Hearth: Audit 'Wood stoves and burn days' against today's pages
+## 3. HEA-MUS-14 · Hephaestus Hearth: Audit 'Life expectancy of home components' against today's pages
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** 'Wood stoves and burn days' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+**Why:** 'Life expectancy of home components' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/hearth/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r10.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r9.js
 
 **Do this:**
 1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `hearth_muse_r10-woodstove-check_{YYYYMMDD-HHMM}.md`
+**Make:** `hearth_muse_r9-lifeexp-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 

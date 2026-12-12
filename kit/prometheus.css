@@ -176,7 +176,10 @@ canvas.spark { width: 100%; height: 120px; display: block; }
 .meter > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent-2), var(--accent)); box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 60%, transparent); transition: width 0.8s cubic-bezier(.2,.8,.2,1); }
 
 .foot { margin-top: 40px; color: var(--faint); font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; }
-.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 20; background: var(--pearl); color: var(--ink-strong); border-radius: 999px; padding: 10px 18px; font-weight: 500; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+[aria-invalid="true"] { border-color: #ff9a8a !important; box-shadow: 0 0 0 2px rgba(255, 154, 138, .35) !important; }   /* PK.need: the field a form is waiting for */
+/* 12 Dec 2026 (Muse's phone walks): the toast sat under the dock (z 40, bottom 12 px), so every "what is missing" message on a phone was hidden and the button read as dead. It now sits above the dock. */
+.toast button { margin-left: 10px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid currentColor; background: none; color: inherit; font: inherit; cursor: pointer; }
+.toast { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 45; width: max-content; max-width: min(560px, calc(100vw - 32px)); text-align: center; background: var(--pearl); color: var(--ink-strong); border-radius: 999px; padding: 10px 18px; font-weight: 500; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
@@ -270,6 +273,9 @@ body.pk-v2 .tabs { position: sticky; top: calc(var(--pk-bar) + env(safe-area-ins
 body.pk-v2 .tabs::-webkit-scrollbar { display: none; }
 body.pk-v2 .tab { position: relative; z-index: 1; flex: 1 0 auto; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: none; box-shadow: none; font: 500 13px var(--sans); letter-spacing: .04em; white-space: nowrap; color: var(--muted); overflow: hidden; transition: color .25s; cursor: pointer; }
 body.pk-v2 .tab[aria-selected="true"] { color: #05070f; background: none; box-shadow: none; }
+body.pk-v2 .tabs.pk-more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+body.pk-v2 .tabs.pk-more-l { -webkit-mask-image: linear-gradient(to right, transparent, #000 56px); mask-image: linear-gradient(to right, transparent, #000 56px); }
+body.pk-v2 .tabs.pk-more-l.pk-more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
 .pk-ink { position: absolute; z-index: 0; left: 0; top: 4px; height: calc(100% - 8px); border-radius: 999px; background: linear-gradient(180deg, rgba(244, 247, 251, .96), rgba(214, 228, 242, .78)); box-shadow: inset 0 0 0 1px var(--cyan), 0 0 18px -6px var(--cyan); transition: transform .45s cubic-bezier(.2, .9, .2, 1.08), width .45s cubic-bezier(.2, .9, .2, 1.08), opacity .2s; pointer-events: none; }
 .pk-off { display: none !important; }
 body.pk-v2 .pk-sections > .glass:not([class*="span-"]), body.pk-v2 .pk-sections.pk-picked > .glass { grid-column: 1 / -1; }
@@ -466,6 +472,12 @@ body.pk-v2 :is(.btn, .tab, .chip, .pk-dock a, .pk-cmd-btn, .pk-more, .pk-ref-chi
 }
 @media (prefers-reduced-motion: reduce) { .pk-ring::before { animation: none !important; } }
 
+/* Typed text never widens the page (Muse's phone walks, 12 Dec 2026: one long word in a lesson, a part, a sender or a lore title
+   made Foundry, Hermes, Mythos and Quartermaster 1,000-3,300 px wide on a 390 px phone). Tables and code keep their own layout. */
+.glass { overflow-wrap: anywhere; }
+.glass :is(button, select, table, pre, code, .tab, .btn, .pill, .chip, [role="button"]) { overflow-wrap: normal; }
+.glass label.check > :is(b, strong) { overflow-wrap: break-word; }   /* a label beside its box wraps by word, never one letter per line */
+
 /* sourced reference panels (kit/refs.js, 2026-11-24) */
 .pk-refs-after { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
 .pk-refs, .pk-refs-list, .pk-ref { min-width: 0; }  /* a long formula or address in a row wraps instead of widening the page */
@@ -481,7 +493,15 @@ body.pk-v2 :is(.btn, .tab, .chip, .pk-dock a, .pk-cmd-btn, .pk-more, .pk-ref-chi
 .pk-ref-body p { margin: 0; }
 .pk-ref-body i { font-style: normal; opacity: .7; }
 .pk-ref-body blockquote { margin: 2px 0; padding: 6px 10px; border-left: 2px solid var(--accent, #7fd4ff); opacity: .88; font-style: italic; }
-.pk-ref-src { justify-self: start; }
+.pk-ref-src { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }   /* a whole fingertip (Muse, 12 Dec 2026: it was 22 px) */
+.pk-refs-none { margin: 10px 2px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; opacity: .85; }
+details.pk-refs-after { display: block; padding: 0; }
+details.pk-refs-after > summary.pk-refs-fold { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 10px 16px; }
+details.pk-refs-after > summary.pk-refs-fold::-webkit-details-marker { display: none; }
+details.pk-refs-after > summary.pk-refs-fold::after { content: "Open"; font-size: .8em; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+details.pk-refs-after[open] > summary.pk-refs-fold::after { content: "Close"; }
+details.pk-refs-after[open] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 0 0 14px; }
+details.pk-refs-after[open] > .pk-refs { margin: 0 10px; }
 .pk-refs-foot { margin: 10px 2px 0; font-size: .82em; opacity: .62; }
 .pk-ref > summary:focus-visible { outline: 2px solid var(--accent, #7fd4ff); outline-offset: 2px; border-radius: 12px; }
 
@@ -564,3 +584,11 @@ body.pk-world-peek .bar { background: rgba(5, 7, 14, 0.52); border-bottom-color:
 /* A record opened from a link or a deadline (PK.reveal): a brief ring, no motion when motion is reduced. */
 .pk-hit { outline: 2px solid var(--acc, #8fd0ff); outline-offset: 3px; border-radius: 10px; transition: outline-color .6s ease; }
 @media (prefers-reduced-motion: reduce) { .pk-hit { transition: none; } }
+
+/* A fingertip on a phone for the shell's own controls (Muse's phone walks, 12 Dec 2026: World 90x32, More 40x44, the way back
+   121x40, the footer links 36 px and the range sliders 40 px, on every pillar) */
+@media (pointer: coarse) {
+  .pk-world-btn, .pk-more, .pk-cmd-btn, body.pk-v2 .bar a.back, .bar a.back, .skip, .foot a { min-height: 44px; min-width: 44px; }
+  .pk-world-btn, .pk-more, .foot a { display: inline-flex; align-items: center; justify-content: center; }
+  input[type="range"] { min-height: 44px; }
+}

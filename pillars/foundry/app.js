@@ -5,7 +5,7 @@
    evidence cited per idea). window.FOUNDRY = { STAGES, data } */
 (function () {
   "use strict";
-  const { $, h, day, toast, store, download, pickFile } = PK;
+  const { $, h, day, toast, need, store, download, pickFile } = PK;
   const S = store("foundry"), app = $("#app"), STAGES = ["Drawing board", "Research", "Design", "Prototype", "Test", "Built"];
   const usd = (n) => "$" + (Math.round(n * 100) / 100).toLocaleString("en-US");
   const ideas = () => { let l = []; try { l = JSON.parse(localStorage.getItem("prometheus.athenaeum.ideas") || "[]"); } catch (e) { l = []; } if (!l.length) l = window.ATHENAEUM_IDEAS || []; return l.filter((i) => !i.archived && (i.tags || []).some((t) => /invent/i.test(t))); };
@@ -91,8 +91,15 @@
       renderLinkBadges(p),
       h("div.bar-mini", null, h("i", { style: `width:${(p.stage / (STAGES.length - 1)) * 100}%` })),
       h("form.form", { style: "margin-top:8px", onsubmit: (e) => { e.preventDefault(); S.update("projects", p.id, { next: next.value.trim(), log: log(p, "Next: " + next.value.trim()) }); toast("Next step saved"); paint(); } }, h("label.f.wide", null, "Next step", next), h("button.btn.quiet.small", { type: "submit" }, "Save")),
-      h("div", { style: "margin-top:6px" }, ...parts.map((x, k) => h("div.kv", null, h("label", null, h("input", { type: "checkbox", ...(x.have ? { checked: "" } : {}), onchange: (e) => { const l = [...parts]; l[k] = { ...x, have: e.target.checked }; S.update("projects", p.id, { parts: l }); paint(); } }), " ", x.name), h("span.stat-s", null, x.cost ? usd(+x.cost) : "")))),
-      h("form.form", { onsubmit: (e) => { e.preventDefault(); if (!pname.value.trim()) return; S.update("projects", p.id, { parts: [...parts, { name: pname.value.trim(), cost: +pcost.value || 0, have: false }] }); paint(); } }, h("label.f", null, "Part", pname), h("label.f", null, "Cost", pcost), h("button.btn.quiet.small", { type: "submit" }, "Add part")),
+      h("div", { style: "margin-top:6px" }, ...parts.map((x, k) => h("div.kv", null, h("label", null, h("input", { type: "checkbox", ...(x.have ? { checked: "" } : {}), onchange: (e) => { const l = [...parts]; l[k] = { ...x, have: e.target.checked }; S.update("projects", p.id, { parts: l }); paint(); } }), " ", x.name), h("span", null, h("span.stat-s", null, x.cost ? usd(+x.cost) + " " : ""),
+        h("button.btn.quiet.small", { type: "button", "aria-label": "Remove the part " + x.name, onclick: () => {   // a typo'd part can go (Muse, 12 Dec 2026), with Undo
+          const l = parts.filter((_, j) => j !== k); S.update("projects", p.id, { parts: l }); paint();
+          toast(`Removed ${x.name}`, 6000, () => { const now = (S.list("projects").find((q) => q.id === p.id) || {}).parts || []; const back = [...now]; back.splice(Math.min(k, back.length), 0, x); S.update("projects", p.id, { parts: back }); paint(); }); } }, "×"))))),
+      h("form.form", { onsubmit: (e) => { e.preventDefault(); if (!pname.value.trim()) return need(pname, "Name the part or material first");
+        const c = pcost.value === "" ? 0 : +pcost.value;   // Muse, 12 Dec 2026: a negative cost was dropped silently and a nine-digit cost went in as typed
+        if (!Number.isFinite(c) || c < 0) return need(pcost, "A cost is $0 or more");
+        if (c > 100000) return need(pcost, "Over 100,000 for one part: check the amount");
+        S.update("projects", p.id, { parts: [...parts, { name: pname.value.trim(), cost: c, have: false }] }); paint(); } }, h("label.f", null, "Part", pname), h("label.f", null, "Cost", pcost), h("button.btn.quiet.small", { type: "submit" }, "Add part")),
       h("div.row-actions", { style: "margin-top:8px;justify-content:space-between;align-items:center" },
         h("p.stat-s", { style: "margin:0" }, `${parts.length} parts · ${have} in hand · ${usd(tot)}${(p.log || []).length ? " · last: " + p.log[p.log.length - 1].text : ""}`),
         h("button.btn.quiet.small", { type: "button", "data-action": "send-forge", onclick: () => sendToForge(p) }, "Send to Forge")));
@@ -208,8 +215,9 @@
     const LOG_KEY = "prometheus.foundry.postmortemsV1";
     const rd = () => { try { return JSON.parse(localStorage.getItem(LOG_KEY) || "[]") || []; } catch (_) { return []; } };
     const wr = (v) => { try { localStorage.setItem(LOG_KEY, JSON.stringify(v)); } catch (_) {} };
-    const sec = h("section.glass", { id: "y-gates-v2", style: "margin-top:14px" });
-    host.appendChild(sec);
+    const sec = h("section.glass.span-12", { id: "y-gates-v2", style: "margin-top:14px" });
+    (host.querySelector(":scope > section.grid") || host).appendChild(sec);   // its own tab, not under every tab (Muse, 12 Dec 2026)
+    const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));   // typed text is text, never markup
     function render() {
       const list = rd();
       sec.innerHTML = `<h2>Stage-Gate Exit Criteria &amp; Bench Failure Log</h2>
@@ -219,13 +227,17 @@
           <label class="f wide">What failed &amp; lesson kept<input name="lesson" required maxlength="180" placeholder="e.g. PLA warped in sun -> switch to ASA/PETG"></label>
           <button class="btn quiet small" type="submit">Log Lesson</button>
         </form>
-        <div style="margin-top:8px;display:grid;gap:6px">${list.map((r, i) => `<div class="kv"><span><b>${r.build}</b> — <span class="stat-s">${r.lesson}</span></span><button type="button" class="btn quiet small" data-pdel="${i}">×</button></div>`).join("")}</div>`;
+        <div style="margin-top:8px;display:grid;gap:6px">${list.map((r, i) => `<div class="kv"><span><b>${esc(r.build)}</b> — <span class="stat-s">${esc(r.lesson)}</span></span><button type="button" class="btn quiet small" data-pdel="${i}" aria-label="Delete the lesson on ${esc(r.build)}">×</button></div>`).join("")}</div>`;
       sec.querySelector("#yf-pm-form").onsubmit = (e) => {
-        e.preventDefault(); const f = e.target, n = rd();
-        n.unshift({ build: f.build.value.trim(), lesson: f.lesson.value.trim(), at: day() });
+        e.preventDefault(); const f = e.target, n = rd(), build = f.build.value.trim(), lesson = f.lesson.value.trim();
+        if (!build) return need(f.build, "Name the build or experiment first");
+        if (!lesson) return need(f.lesson, "Write what failed and the lesson kept");
+        if (n.some((r) => r.build === build && r.lesson === lesson)) return need(f.lesson, "That lesson is already in the log");   // a double tap no longer logs it twice
+        n.unshift({ build, lesson, at: day() });
         wr(n); render(); toast("Bench lesson recorded");
       };
-      sec.querySelectorAll("[data-pdel]").forEach((b) => { b.onclick = () => { const n = rd(); n.splice(+b.dataset.pdel, 1); wr(n); render(); }; });
+      sec.querySelectorAll("[data-pdel]").forEach((b) => { b.onclick = () => { const n = rd(), k = +b.dataset.pdel, gone = n[k]; n.splice(k, 1); wr(n); render();
+        toast("Lesson deleted", 6000, () => { const m = rd(); m.splice(Math.min(k, m.length), 0, gone); wr(m); render(); }); }; });
     }
     render();
   })();

@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - ODY-GRK-09 · Odyssey: What changed in 'More landmarks to name on the journeys' against today's pages · due 2026-12-19
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
 - ODY-GEM-32 · Odyssey: entering the Philippines on a US passport in 2027 · due 2026-12-13
@@ -30,19 +30,19 @@ Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
-- ODY-MUS-07 · Odyssey: Audit 'The 10 California State Parks nearest Frazier Park' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: odyssey_muse_r11-state-parks-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- ODY-MUS-08 · Odyssey: Audit 'Weekends from the top of the Grapevine' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: odyssey_muse_r7-weekends-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- ODY-MUS-09 · Odyssey: Audit 'Parks you have been to: the gaps filled' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
+- ODY-MUS-10 · Odyssey: Audit 'Philippines entry rules' against today's pages · due 2026-12-19
+    make: odyssey_muse_r7-phentry-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- ODY-MUS-11 · Odyssey on a phone: a walk through every section, 8 findings · due 2026-12-19
+    make: odyssey_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
+- ODY-MUS-12 · Odyssey: Audit 'Parks you have been to: the gaps filled' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
     make: odyssey_muse_r7-parksgaps-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - ODY-GPT-01 · Odyssey · Trips & Away Mode: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Odyssey · Trips & Away Mode right now.
 
 ## Astra
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Odyssey · Trips & Away Mode right now.

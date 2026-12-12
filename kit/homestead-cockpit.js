@@ -678,7 +678,9 @@
       var activeStops = stops.filter(function (s) { return s.on; });
       var miles = 74 + activeStops.reduce(function (s, x) { return s + x.milesExtra; }, 0);
       var shipSaved = activeStops.reduce(function (s, x) { return s + x.savedShip; }, 0);
-      var driveCost = +(miles * (4.79 / 34 + 0.14)).toFixed(2);
+      /* the vehicle's own MPG, the same figure the pillar's header shows (Muse, 12 Dec 2026: this line said 34 while the header said 36) */
+      var mpgNow = 36; try { var qd = window.QUARTERMASTER && window.QUARTERMASTER.data && window.QUARTERMASTER.data(); if (qd && qd.mpg) mpgNow = +qd.mpg; } catch (e) { /* the pillar's default */ }
+      var driveCost = +(miles * (4.79 / mpgNow + 0.14)).toFixed(2);
       var net = +(shipSaved - driveCost).toFixed(2);
 
       g.fillStyle = "rgba(10, 15, 28, 0.78)";
@@ -690,7 +692,7 @@
         ? ("✓ BUNDLED VALLEY RUN WINS (+$" + net.toFixed(2) + " net vs delivery · " + miles + " mi round trip)")
         : ("↗ SHIP INSTEAD (Driving " + miles + " mi costs $" + driveCost.toFixed(2) + " vs $" + shipSaved.toFixed(2) + " shipping)");
       g.fillText(verdict.slice(0, 74), 22, 160);
-      note.textContent = activeStops.length + " valley stops bundled (" + miles + " mi @ 34 MPG Sorento Hybrid = $" + driveCost.toFixed(2) + " fuel+wear vs $" + shipSaved + " delivery fees).";
+      note.textContent = activeStops.length + " valley stops bundled (" + miles + " mi @ " + (Math.round(mpgNow * 10) / 10) + " MPG Sorento Hybrid = $" + driveCost.toFixed(2) + " fuel+wear vs $" + shipSaved + " delivery fees).";
     }
 
     var sec = h("section.pk-cockpit-deck.glass", { "aria-label": "Quartermaster Runway & Valley Run Optimizer" },

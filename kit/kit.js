@@ -3,6 +3,9 @@
    Nothing here talks to a server. Data stays in this browser (localStorage) until the owner exports it. */
 (function () {
   "use strict";
+  /* A page-to-page transition the browser skips (a second tap mid-change, a hand-off) rejects its promises; with nobody listening that
+     surfaced as a page error on every hand-off (Muse's workflow walk, 12 Dec 2026). They are caught here, on both sides of the change. */
+  ["pagereveal", "pageswap"].forEach(function (t) { window.addEventListener(t, function (e) { var v = e.viewTransition; if (!v) return; ["ready", "finished", "updateCallbackDone"].forEach(function (k) { if (v[k] && v[k].catch) v[k].catch(function () {}); }); }); });
   /* Same shell worker as the hub, so a pillar opened on its own is installable.
      Script URL is kit/kit.js; the worker is one directory up. localhost only, plus https. */
   if (typeof navigator !== "undefined" && "serviceWorker" in navigator && document.currentScript) {
@@ -44,6 +47,25 @@
   const pad = (n) => String(n).padStart(2, "0");
   const day = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
+  /** A form that cannot be saved says why (Muse's phone walks, 12 Dec 2026: empty or impossible entries were silent, so the button
+      read as dead): the field is marked and brought into view, and a toast names what is missing. Returns false for "return need(...)". */
+  function need(field, msg) {
+    if (field && field.setAttribute) {
+      field.setAttribute("aria-invalid", "true");
+      try { field.scrollIntoView({ block: "center" }); field.focus({ preventScroll: true }); } catch (_) {}
+      const clear = () => field.removeAttribute("aria-invalid"); field.addEventListener("input", clear, { once: true }); field.addEventListener("change", clear, { once: true });
+    }
+    toast(msg); return false;
+  }
+  /* A required field the browser refuses (empty, too short, bad date) also says so in words: a phone shows the browser's own bubble
+     only briefly or not at all, and Muse's phone walks (12 Dec 2026) read those forms as dead. The first invalid field speaks. */
+  let lastInvalid = 0;
+  document.addEventListener("invalid", (e) => {
+    const f = e.target; if (!f || !f.closest || Date.now() - lastInvalid < 500) return; lastInvalid = Date.now();
+    const lab = f.closest("label"), name = (f.getAttribute("aria-label") || (lab && lab.firstChild && lab.firstChild.nodeType === 3 ? lab.firstChild.textContent : "") || f.name || "This field").trim();
+    try { f.scrollIntoView({ block: "center" }); } catch (_) {}
+    toast(`${name}: ${f.validationMessage || "needs a value"}`);
+  }, true);
   function toast(msg, ms = 6000, undo) {
     const t = h("div.toast", { role: "status" });
     t.append(document.createTextNode(msg));
@@ -125,12 +147,23 @@
       try { localStorage.setItem(id, b.id); } catch (_) {}
       onShow && onShow(b.getAttribute("aria-controls"));
     };
-    btns.forEach((b) => b.addEventListener("click", () => { show(b); if (b.id) history.replaceState(null, "", "#" + b.id); }));
+    /* A tab a person picks is a step the phone's Back goes back through (Muse's phone walks, 12 Dec 2026: Back left the pillar,
+       because each pick replaced the page's place instead of adding one). The first tab shown is the page's own entry. */
+    btns.forEach((b) => b.addEventListener("click", () => {
+      const was = btns.find((x) => x.getAttribute("aria-selected") === "true"); show(b);
+      if (b.id && was !== b) history.pushState({ pkTab: b.id }, "", "#" + b.id);
+    }));
     let first = btns[0];
     const hashTab = document.getElementById((location.hash || "").slice(1));
     if (hashTab && btns.includes(hashTab)) first = hashTab;
     else { try { first = document.getElementById(localStorage.getItem(id)) || first; } catch (_) {} }
     if (first) show(first);
+    const start = first;
+    window.addEventListener("popstate", (e) => {
+      const want = e.state && e.state.pkTab ? document.getElementById(e.state.pkTab) : document.getElementById((location.hash || "").slice(1));
+      const b = want && btns.includes(want) ? want : (!e.state ? start : null);
+      if (b && b.getAttribute("aria-selected") !== "true") show(b);
+    });
     return show;
   }
 
@@ -234,7 +267,7 @@
     } catch (_) { return null; }
   }
 
-  window.PK = { $, $$, h, money, num, day, toast, store, download, pickFile, devicePlace, tabs, spark, field, G, reduced, handTo, takeHand };
+  window.PK = { $, $$, h, money, num, day, toast, need, store, download, pickFile, devicePlace, tabs, spark, field, G, reduced, handTo, takeHand };
 
   if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("is-embed");
   const embedded = document.documentElement.classList.contains("is-embed");
@@ -370,6 +403,18 @@
     if (!on) { mark.style.opacity = "0"; return; }
     mark.style.opacity = "1"; mark.style.width = on.offsetWidth + "px"; mark.style.transform = "translateX(" + on.offsetLeft + "px)";
     var left = on.offsetLeft - 16, right = on.offsetLeft + on.offsetWidth + 16 - tabs.clientWidth; if (tabs.scrollLeft > left) tabs.scrollLeft = Math.max(0, left); else if (tabs.scrollLeft < right) tabs.scrollLeft = right;
+    cue(tabs);
+  }
+  /* A strip wider than the phone fades at the edge that has more tabs past it, so it reads as one that scrolls (Muse's phone
+     walks, 12 Dec 2026: Forge, Hermes, Kairos, Piano and Quartermaster hid their later tabs off the right edge with no hint). */
+  function cue(tb) {
+    if (!tb.__pkCue) { tb.__pkCue = 1; tb.addEventListener("scroll", function () { cueNow(tb); }, { passive: true }); }
+    cueNow(tb);
+  }
+  function cueNow(tb) {
+    var spare = tb.scrollWidth - tb.clientWidth, l = spare > 2 && tb.scrollLeft > 2, r = spare > 2 && tb.scrollLeft < spare - 2;
+    if (tb.classList.contains("pk-more-l") !== l) tb.classList.toggle("pk-more-l", l);
+    if (tb.classList.contains("pk-more-r") !== r) tb.classList.toggle("pk-more-r", r);
   }
   /* 2026-11-20: the turn runs on the Web Animations API (restarting a CSS animation needed a forced reflow of the whole page),
      and the page is marked busy for its length so the stage and the field give the frames to it (window.__pkBusy). */
@@ -399,7 +444,7 @@
     if (!old || old.dataset.sig !== sig) {
       if (old) old.remove(); old = el("div", "tabs pk-tabs"); old.dataset.sig = sig;
       var list = el("div", "pk-tablist"); list.setAttribute("role", "tablist"); list.dataset.sig = sig;
-      names.forEach(function (n, i) { var b = el("button", "tab", n); b.type = "button"; b.setAttribute("role", "tab"); b.id = "pk-tab-" + i; b.addEventListener("click", function () { show(i, true); }); list.appendChild(b); });
+      names.forEach(function (n, i) { var b = el("button", "tab", n); b.type = "button"; b.setAttribute("role", "tab"); b.id = "pk-tab-" + i; b.addEventListener("click", function () { var was = active; show(i, true); if (was !== i) { try { history.pushState({ pkSec: i }, ""); } catch (e) { /* fine */ } } }); list.appendChild(b); });
       /* The WAI-ARIA tabs pattern (2026-11-20, Gemini trial 4 #14): arrow keys, Home and End move between tabs; only the open tab
          is in the Tab order; each tab names its panel and each panel its tab. */
       list.addEventListener("keydown", function (e) {
@@ -460,6 +505,13 @@
     if (byHand) { made.grid.classList.add("pk-picked"); turnIn(made.panels[i], i - prev); var top = made.tabs.getBoundingClientRect().top; if (top < 40) window.scrollTo({ top: window.scrollY + top - 70, behavior: still ? "auto" : "smooth" }); nudge(); }
   }
 
+  /* Back and Forward step through the sections a person opened (Muse, 12 Dec 2026); the section open at load is the page's own entry */
+  var startSec = active;
+  window.addEventListener("popstate", function (e) {
+    if (!made) return;
+    var i = e.state && typeof e.state.pkSec === "number" ? e.state.pkSec : (!e.state ? Math.min(startSec, made.panels.length - 1) : -1);
+    if (i >= 0 && i < made.panels.length && i !== active) show(i, false);
+  });
   function syncCockpitButtons() {
     var on = body.classList.contains("pk-all-open");
     var btns = document.querySelectorAll(".pk-cockpit-btn");

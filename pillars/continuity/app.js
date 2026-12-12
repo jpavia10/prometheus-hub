@@ -2,7 +2,7 @@
    Passphrases and decrypted plaintext are NEVER saved to localStorage/sessionStorage. window.CONTINUITY = { encryptText, decryptVault, data } */
 (function () {
   "use strict";
-  const { $, h, day, toast, store, download, pickFile } = PK;
+  const { $, h, day, toast, need, store, download, pickFile } = PK;
   const S = store("continuity"), app = $("#app");
   const KDF_ITERATIONS = 250000;
 
@@ -190,7 +190,7 @@
     <section id="co-pane-accounts" class="grid" hidden>
       <div class="glass span-12">
         <h2>What happens to each account when its owner dies</h2>
-        <p class="sub">25 services: what to set up now, what the family can do after, in the provider's own words with a link (CON-GEM-03, checked 8/10). Mark one when it is set up; nothing here stores a password.</p>
+        <p class="sub"><span id="co-acc-intro">The services</span>: what to set up now, what the family can do after, in the provider's own words with a link (CON-GEM-03, checked 8/10). Mark one when it is set up; nothing here stores a password.</p>
         <div id="co-acc-sum" class="kv" style="margin:6px 0 10px"></div>
         <label class="f wide" style="display:block;margin:0 0 10px">Search<input id="co-aq" type="search" placeholder="Google, bank, crypto, password manager…"></label>
         <div id="co-accounts"></div>
@@ -238,6 +238,8 @@
     const rows = all.filter((r) => !q || (r.service + " " + r.feature + " " + r.set_up_now + " " + r.after_death).toLowerCase().includes(q));
     const n = all.filter((r) => done[r.n]).length;
     $("#co-acc-sum").replaceChildren(h("span", null, h("b", null, `${n} of ${all.length}`), " set up"), h("div.meter", { style: "flex:1;margin-left:12px" }, h("i", { style: `width:${Math.round((n / all.length) * 100)}%` })));
+    const intro = $("#co-acc-intro"); if (intro) intro.textContent = `${all.length} services`;
+    if (!rows.length) { box.replaceChildren(h("p.stat-s", { role: "status" }, `No service matches “${$("#co-aq").value.trim()}”. `, h("button.btn.quiet.small", { type: "button", onclick: () => { $("#co-aq").value = ""; paintAccounts(); $("#co-aq").focus(); } }, `Show all ${all.length}`))); return; }
     box.replaceChildren(...rows.map((r) => h("div.kv", { style: "align-items:flex-start" },
       h("span", null, h("b", null, r.service), " ", h("span.pill", null, r.feature), r.unchecked ? h("span.pill.warn", null, " not second-read") : null, h("br"),
         h("span", null, h("b", null, "Now: "), r.set_up_now), h("br"),
@@ -321,7 +323,11 @@
         h("p.co-locator", null, locatorNodes(s.locator)),
         h("div.co-ch-actions", null,
           h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("sections", s.id, { status: NEXT_ST[s.status] || "ready" }); paint(); emitStore(); } }, "Cycle status"),
-          h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("sections", s.id); paint(); emitStore(); } }, "Remove"))))));
+          h("button.btn.quiet.small", { type: "button", onclick: () => {   // Undo for six seconds (Muse's phone walk, 12 Dec 2026: one mis-tap lost a chapter)
+            const all = S.list("sections"), at = all.findIndex((x) => x.id === s.id), gone = all[at];
+            S.remove("sections", s.id); paint(); emitStore();
+            toast(`Removed “${s.name}”`, 6000, () => { const now = S.list("sections"); if (gone && !now.some((x) => x.id === gone.id)) { now.splice(Math.min(at, now.length), 0, gone); S.set("sections", now); paint(); emitStore(); } });
+          } }, "Remove"))))));
 
     const ready = D.sections.filter((s) => s.status === "ready").length, tot = D.sections.length || 1;
     const rdBox = document.getElementById("co-readiness");
@@ -395,14 +401,15 @@
       paint();
       emitStore();
     } catch (err) {
-      if (my === vaultOp) toast(err.message);
+      if (my === vaultOp) need(e.target.pass, /wrong passphrase/i.test(err.message) ? "That passphrase does not open this vault" : err.message);
     }
   });
 
   $("#co-btn-seal").addEventListener("click", async () => {
     const pass = $("#co-unlock-form").pass.value;
     const text = $("#co-plain").value;
-    if (!text.trim()) { toast("Write runbook notes to encrypt first"); return; }
+    if (!text.trim()) return need($("#co-plain"), "Write the runbook notes to seal first");
+    if (String(pass).length < 8) return need($("#co-pass"), "The passphrase needs at least 8 characters");
     vaultOp++;
     try {
       const env = await encryptText(text, pass);

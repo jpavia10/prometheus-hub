@@ -89,3 +89,4 @@
   .dir-n { white-space: normal; overflow-wrap: anywhere; }
   .damt, .dwhen { min-width: 0; }
 }
+.acts .btn.small { min-width: 44px; }   /* Muse, 12 Dec 2026: the delete × was 34 px wide beside Done */

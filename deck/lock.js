@@ -1,3 +1,5 @@
+/* page-to-page transitions the browser skips: their promises are caught (see kit/kit.js, 12 Dec 2026) */
+["pagereveal", "pageswap"].forEach(function (t) { window.addEventListener(t, function (e) { var v = e.viewTransition; if (!v) return; ["ready", "finished", "updateCallbackDone"].forEach(function (k) { if (v[k] && v[k].catch) v[k].catch(function () {}); }); }); });
 /* Prometheus passcode gate (Sebastian, 2026-11-14, at Joseph's direction).
    A casual-eyes lock for the deck's front door — NOT encryption: the hub's files and
    on-device data remain readable to anyone who goes looking, exactly as the owner

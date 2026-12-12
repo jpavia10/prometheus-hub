@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - ATH-GRK-09 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 4: 12 to 19 Dec) · due 2026-12-19
@@ -18,9 +18,11 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 4 open in this pillar.
 
 
+- ATH-GEM-27 · Athenaeum: the 1917 Mexican Constitution entry re-cited, and day-level sources for the Coloma gold find and the Treaty of Guadalupe Hidalgo · due 2026-12-17
+    make: athenaeum_gemini_history-recite_{YYYYMMDD-HHMM}.json · how many: 3 · done when: 3 rows, each from the page that publishes it (fewer true rows beat filler).
 - ATH-GEM-24 · Athenaeum: History: Italy, 1848-1948, from the Risorgimento to the Republic (25 entries) · due 2026-12-18
     make: athenaeum_gemini_history-italy_{YYYYMMDD-HHMM}.json · how many: 25 · done when: 25 rows, each from the page that publishes it.
 - ATH-GEM-25 · Athenaeum: History: Poland, 1772-1945, from the partitions to the end of the war (25 entries) · due 2026-12-18
@@ -30,19 +32,19 @@ Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
-- ATH-MUS-05 · Athenaeum on a phone: a walk through every section, 8 findings · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
+- ATH-MUS-09 · Athenaeum on a phone: a walk through every section, 8 findings · due 2026-12-19
     make: athenaeum_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
-- ATH-MUS-07 · Athenaeum: second reader on the 30 world-history entries added on 11 Dec (Gemini's r11 history files) · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: athenaeum_muse_history-r11-check_{YYYYMMDD-HHMM}.md · how many: 30 · done when: 30 rows read against their sources today (or every one there is).
-- ATH-MUS-08 · Athenaeum on a phone: a walk through every section, 8 findings · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
+- ATH-MUS-10 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15) (round 2: 12 to 19 Dec) · due 2026-12-19
+    make: athenaeum_muse_history-second-read_{YYYYMMDD-HHMM}.json · how many: 0 · done when: Every batch read.
+- ATH-MUS-11 · Athenaeum on a phone: a walk through every section, 8 findings · due 2026-12-19
     make: athenaeum_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
 - ATH-GPT-01 · Athenaeum · Idea Vault: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -54,14 +56,14 @@ Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Athenaeum · Idea Vault right now.
 
 ## Astra
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Athenaeum · Idea Vault right now.

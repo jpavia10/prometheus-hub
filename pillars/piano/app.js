@@ -4,7 +4,7 @@
    with active role pills & QWERTY bindings, BPM rung ladder, ear trainer, 40 bossa standards & practice log. */
 (function () {
   "use strict";
-  const { $, h, day, toast, store, download, pickFile, field, G } = PK;
+  const { $, h, day, toast, need, store, download, pickFile, field, G } = PK;
   const S = store("piano");
   const app = $("#app");
   field({ count: 900, at: [0.76, 0.32], scale: 0.24, glyph: (n) => [...G.line(Math.round(n * 0.6), -0.9, 0, 0.9, 0), ...G.ring(Math.round(n * 0.4), 0.3)] });
@@ -242,7 +242,7 @@
       <div class="glass span-12">
         <h2>Practice Log</h2>
         <form class="form" id="p-log">
-          <label class="f">Minutes<input name="minutes" type="number" min="1" required></label>
+          <label class="f">Minutes<input name="minutes" type="number" min="1" max="600" required></label>
           <label class="f wide">Focus<input name="focus" maxlength="100" placeholder="G13 rootless voicings, Girl from Ipanema changes…"></label>
           <button class="btn" type="submit">Log session</button>
         </form>
@@ -671,18 +671,22 @@
     }, h("b", null, ch.name), h("span", null, ch.spell)));
   }
 
+  /* a tempo outside 40-180 is named, never played at whatever it makes (Muse's phone walks, 12 Dec 2026) */
+  const bpmOk = () => { const v = +$("#p-bpm").value; if (!(v >= 40 && v <= 180)) { need($("#p-bpm"), "Tempo is 40 to 180 BPM"); return 0; } return v; };
   $("#p-play-prog").onclick = () => {
+    if (!bpmOk()) return;
     voiceLedActive = false;
     syncVoicingButtons();
     const prog = M.progression($("#p-key").value).map((c) => M.invertChord(c, activeInv));
-    startPlayer(prog, +$("#p-bpm").value || 60, { ribbon: true });
+    startPlayer(prog, bpmOk(), { ribbon: true });
   };
   $("#p-play-vl").onclick = () => {
     voiceLedActive = true;
     syncVoicingButtons();
     const vl = M.voiceLead(M.progression($("#p-key").value));
     renderProgRibbon();
-    startPlayer(vl, +$("#p-bpm").value || 60, { ribbon: true });
+    if (!bpmOk()) return;
+    startPlayer(vl, bpmOk(), { ribbon: true });
   };
   $("#p-stop").onclick = stopPlayer;
 
@@ -810,7 +814,8 @@
     S.set("ladder_reps", reps); paintLadder();
   };
   $("#p-miss").onclick = () => { reps = 0; S.set("ladder_reps", 0); paintLadder(); };
-  $("#p-ladder-reset").onclick = () => { reps = 0; bpm = 50; S.set("ladder_reps", 0); S.set("ladder_bpm", 50); paintLadder(); };
+  $("#p-ladder-reset").onclick = () => { const was = [reps, bpm]; reps = 0; bpm = 50; S.set("ladder_reps", 0); S.set("ladder_bpm", 50); paintLadder();   // Undo for a stray tap (Muse, 12 Dec 2026)
+    toast(`Ladder reset (was ${was[0]} reps at ${was[1]} BPM)`, 8000, () => { [reps, bpm] = was; S.set("ladder_reps", reps); S.set("ladder_bpm", bpm); paintLadder(); }); };
   paintLadder();
 
   const EAR_Q = ["maj7", "m7", "7", "m7b5", "13", "m9"];
@@ -833,13 +838,17 @@
 
   const paintLog = () => {
     const ss = S.list("sessions").sort((a, b) => b.at.localeCompare(a.at)).slice(0, 8);
-    $("#p-sessions").innerHTML = ss.map((s) => `<div class="kv"><span>${s.date} · ${esc(s.focus || "Practice")}</span><b>${s.minutes} min</b></div>`).join("") || `<p class="empty">No sessions logged yet.</p>`;
+    $("#p-sessions").innerHTML = ss.map((s) => `<div class="kv"><span>${s.date} · ${esc(s.focus || "Practice")}</span><span><b>${s.minutes} min</b> <button type="button" class="btn quiet small" data-sdel="${esc(s.id)}" aria-label="Remove this session">×</button></span></div>`).join("") || `<p class="empty">No sessions logged yet.</p>`;
+    $("#p-sessions").querySelectorAll("[data-sdel]").forEach((b) => { b.onclick = () => { const all = S.list("sessions"), x = all.find((r) => r.id === b.dataset.sdel); if (!x) return; S.remove("sessions", x.id); paintLog();
+      toast("Session removed", 6000, () => { if (!S.list("sessions").some((r) => r.id === x.id)) { S.set("sessions", [...S.list("sessions"), x]); paintLog(); } }); }; });
     paintDesk();
   };
   $("#p-log").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target;
-    const rec = S.add("sessions", { date: day(), minutes: +f.minutes.value || 0, focus: f.focus.value.trim() });
+    const mins = +f.minutes.value;
+    if (!(mins >= 1 && mins <= 600)) return need(f.minutes, "Minutes are 1 to 600 for one session");   // one extra digit made 99,999 a week (Muse, 12 Dec 2026)
+    const rec = S.add("sessions", { date: day(), minutes: mins, focus: f.focus.value.trim() });
     publishEvent("piano.session", `${rec.minutes} min · ${rec.focus || "Bossa practice"}`, rec.id);
     f.reset(); toast("Logged"); paintLog();
   });

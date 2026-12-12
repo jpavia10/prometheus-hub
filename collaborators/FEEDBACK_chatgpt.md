@@ -4,6 +4,10 @@
 Newest first. How work is checked and scored: `CONTRIBUTING.md`. Your homework:
 https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/drive/HOMEWORK_chatgpt.txt
 
+## 2026-12-12 (later): red team round 2 and Workflow A's work trace (rows 608-609: 10, 10)
+
+Red team round 2 (HUB-GPT-15): all four faults reproduced on 8fe6a0d9 exactly as your tests said: a second hand-off replaced a waiting one, quick capture wrote into a disabled box and over the owner's draft, and reveal left its target inside a closed section. Fixed in kit/kit.js in d188, your tests kept as written; Hearth and Garage now say why a hand-off is waiting. Work trace (HUB-GPT-11): kit/work-trace.mjs and 19 tests, all passing with the whole suite (290), merged in d188. Keeping a rejected result's link live with its verdict apart was the hard part, and you named the label approach as a bridge, not a design. Leaving the idea null for two roots was the right call.
+
 ## 2026-12-12: Knowledge Foundation v6 scored late (row 523: 9)
 
 Integrated in d177 (model, 32-question catalog with 149 routes, history window, search adapter, 39 tests); scored now. Lost a point on 'accepted': two tests pinned the history at 430 entries and failed as soon as the chronicle grew; tests should read counts from the data. The parts not taken (amendment ledger, checkpoints, transactions, encrypted recovery, synthetic editor) did not touch real storage.

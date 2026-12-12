@@ -9,7 +9,7 @@ import { paintLibrary } from "./library.js";
 import { openKnowledge } from "./knowledge-api.mjs";
 import { tick, blip, soundOn, setSound } from "../../../deck/core/fx.js";
 
-const { $, h, day, toast, store, download, pickFile } = window.PK, VAULT = window.VAULT, MERGE = window.ATH_MERGE;
+const { $, h, day, toast, need, store, download, pickFile } = window.PK, VAULT = window.VAULT, MERGE = window.ATH_MERGE;
 const S = store("athenaeum"), app = $("#app"), Q = new URLSearchParams(location.search);
 const STILL = Q.get("still") === "1", TODAY = /^\d{4}-\d{2}-\d{2}$/.test(Q.get("today") || "") ? Q.get("today") : day();
 const CALM = STILL || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -129,6 +129,9 @@ function hideSheet() { if (sheetEl.hidden) return; sheetEl.style.height = wide()
   grab.addEventListener("pointerup", end); grab.addEventListener("pointercancel", end); }
 
 /* ---- an idea, whole ---- */
+/* The example set's notes are placeholder word lists, kept only so the sky's relations hold ("Example note. ..."); they are not shown as
+   if they were notes (Muse's phone walks, 12 Dec 2026: 69 rows read "Example note. dont quid." in the Index). The Library already hid them. */
+const noteOf = (i) => (/^Example note\b/.test(String(i.body || "")) ? "" : String(i.body || ""));
 function save(msg) { S.set("ideas", all); if (msg) toast(msg); }
 function reason(e) { const p = []; if (e.linked) p.push("linked by you"); if (e.tags.length) p.push("shares " + e.tags.map(nice).join(", ")); if (e.terms.length) p.push("both speak of " + e.terms.slice(0, 3).join(", ")); return p.join(" · "); }
 function codex(k) {
@@ -147,7 +150,7 @@ function codex(k) {
     h("h2", { tabindex: "-1" }, i.title),
     h("div.ath-meta", null, i.strength ? h("span.ath-meter", { title: "Scored when it was imported" }, h("i", { style: `width:${Math.max(4, Math.min(100, i.strength))}%` }), h("b", null, `Strength ${i.strength}`)) : null,
       h("span.ath-pv." + pv.kind, null, pv.kind === "typed" ? "Typed by you" : pv.kind === "ai" ? "Proposed by " + ((author(i.by) || {}).label || "an AI") : "Imported"), h("span.ath-pv", null, plural(i.chain.length, "refinement"))),
-    h("p.ath-text", null, i.body),
+    h("p.ath-text", null, i.body),   /* the idea's own words, as stored; only the Index list hides the example set's placeholder notes */
     (i.tags || []).length ? h("div.ath-tags", null, ...i.tags.map((t) => h("button.ath-tag", { type: "button", onclick: () => { closeRecord(); openFind("\"" + t + "\""); } }, nice(t)))) : null,
     h("section", null, h("h3", null, "Lineage"), thread,
       h("ol.ath-spine", null, h("li.spark", null, h("time", null, fmt(i.created)), h("p", null, "The spark, as it was first kept.")),
@@ -221,10 +224,10 @@ async function loadChronicle() {
 
 /* ---- capture ---- */
 function capture() {
-  const tally = new Map(); for (const i of live) for (const t of i.tags || []) tally.set(t, (tally.get(t) || 0) + 1);
+  const tally = new Map(); for (const i of live) for (const t0 of i.tags || []) { const t = String(t0).trim().toLowerCase().replace(/\s+/g, "-"); if (t) tally.set(t, (tally.get(t) || 0) + 1); }   // "AI" and "ai" are one tag (Muse, 12 Dec 2026: + AI showed twice)
   const title = h("input", { name: "title", required: true, maxlength: "120", placeholder: "Name it", "aria-label": "Title" }), body = h("textarea", { name: "body", required: true, maxlength: "2000", rows: "5", placeholder: "The idea, in your words", "aria-label": "The idea" }), tags = h("input", { name: "tags", maxlength: "120", placeholder: "tags, separated by commas", "aria-label": "Tags" }), why = h("input", { name: "why", maxlength: "240", placeholder: "Why it matters (optional)", "aria-label": "Why it matters" }), status = h("select", { name: "status", "aria-label": "Status" }, ...["live", "parked", "merged", "done"].map((x) => h("option", null, x)));
   try { const hand = JSON.parse(sessionStorage.getItem("prometheus.handoff") || "null"); if (hand && hand.pillar === "athenaeum" && hand.text) { sessionStorage.removeItem("prometheus.handoff"); title.value = String(hand.text).slice(0, 120); body.value = String(hand.text).slice(0, 2000); } } catch (e) { /* nothing was handed over */ }   // words typed on the hub ("idea: ...") arrive here, still to be kept by hand
-  const form = h("form.ath-form", { onsubmit: (e) => { e.preventDefault(); const t = title.value.trim(), b = body.value.trim(); if (!t || !b) return;
+  const form = h("form.ath-form", { onsubmit: (e) => { e.preventDefault(); const t = title.value.trim(), b = body.value.trim(); if (!t) return need(title, "Name the idea first"); if (!b) return need(body, "Write the idea itself: it is what gets kept");
     const rec = S.add("ideas", { title: t, body: b, tags: tags.value.split(",").map((x) => x.trim().toLowerCase().replace(/\s+/g, "-")).filter(Boolean), created: TODAY, chain: [], lastResurfaced: null, archived: false, origin: "typed", ...(why.value.trim() ? { why: why.value.trim() } : {}), status: status.value });
     emit("idea.captured", rec.id, rec.title); st.cluster = -1; stop(); setT(1); rebuild(); const k = live.findIndex((x) => x.id === rec.id); st.pushed = false; history.replaceState(null, "", location.pathname + location.search + "#idea/" + encodeURIComponent(rec.id)); routed = null; setMode("sky", true); showIdea(k); sky.ignite(k); blip(); toast("Kept. A new star."); } },
     h("label", null, h("span", null, "Title"), title), h("label", null, h("span", null, "The idea"), body), h("label", null, h("span", null, "Why it matters"), why), h("div.ath-two", null, h("label", null, h("span", null, "Tags"), tags), h("label", null, h("span", null, "Status"), status)),
@@ -250,7 +253,7 @@ function paintIndex() {
       const d = new Date(String(i.created).slice(0, 10) + "T12:00:00"), dd = isNaN(d) ? "" : String(d.getDate()), my = isNaN(d) ? String(i.created || "") : d.toLocaleDateString("en-US", { month: "short", year: "2-digit" }).replace(" ", " ’");
       return h("div.ath-row", { style: `--c:${c}` }, h("button.ath-rowmain", { type: "button", disabled: i.archived, onclick: () => go("idea/" + encodeURIComponent(i.id), !!st.sel) },
         h("span.ath-kept", null, h("i"), h("span.ath-kept-d", null, dd), h("em", null, my)),
-        h("span", null, h("b", null, i.title), h("small", null, i.body), h("em", null, `${fmt(i.created)} · ${plural(i.chain.length, "refinement")}${i.strength ? " · strength " + i.strength : ""}`),
+        h("span", null, h("b", null, i.title), noteOf(i) ? h("small", null, noteOf(i)) : null, h("em", null, `${fmt(i.created)} · ${plural(i.chain.length, "refinement")}${i.strength ? " · strength " + i.strength : ""}`),
           i.chain.length ? h("span.ath-threadbar", null, h("i", { style: `width:${Math.max(3, Math.round((i.chain.length / maxChain) * 100))}%` })) : null)),
         i.archived ? h("button.btn.quiet.small", { type: "button", onclick: () => { i.archived = false; save("Restored to the sky."); rebuild(); } }, "Restore") : null); };
     if (st.sort !== "new") return src.map(card);
@@ -276,13 +279,17 @@ function paintIndex() {
 function paintShelf() {
   const seeded = new Set(chron.map((e) => String(e.event || "").toLowerCase())), mine = shelf.filter((b) => !(b.kind === "history" && seeded.has(String(b.title).toLowerCase()))).sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
   const inChron = shelf.length - mine.length, cycle = { want: "reading", reading: "done", done: "want" };
-  const form = h("form.ath-form", { id: "a-shelf-form", onsubmit: (e) => { e.preventDefault(); const f = e.target; const rec = S.add("shelf", { title: f.title.value.trim(), author: f.author.value.trim(), kind: f.kind.value, status: f.status.value, chain: f.chain.value.trim() }); emit("shelf.added", rec.id, rec.title); shelf = S.list("shelf"); toast("Shelved."); paintShelf(); } },
+  const form = h("form.ath-form", { id: "a-shelf-form", onsubmit: (e) => { e.preventDefault(); const f = e.target; if (!f.title.value.trim()) return need(f.title, "Give it a title");
+    if (S.list("shelf").some((x) => x.title.toLowerCase() === f.title.value.trim().toLowerCase() && (x.author || "") === f.author.value.trim())) return need(f.title, "That is already on the shelf");   // Muse, 12 Dec 2026
+    const rec = S.add("shelf", { title: f.title.value.trim(), author: f.author.value.trim(), kind: f.kind.value, status: f.status.value, chain: f.chain.value.trim() }); emit("shelf.added", rec.id, rec.title); shelf = S.list("shelf"); toast("Shelved."); paintShelf(); } },
     h("label", null, h("span", null, "Title"), h("input", { name: "title", required: true, maxlength: "140" })), h("label", null, h("span", null, "Author or source"), h("input", { name: "author", maxlength: "80" })),
     h("div.ath-two", null, h("label", null, h("span", null, "Kind"), h("select", { name: "kind" }, ...["book", "article", "history", "video", "other"].map((x) => h("option", null, x)))), h("label", null, h("span", null, "Status"), h("select", { name: "status" }, ...["want", "reading", "done"].map((x) => h("option", null, x))))),
     h("label", null, h("span", null, "Cause → event → consequence (for history)"), h("input", { name: "chain", maxlength: "240", placeholder: "Cause … → Event … → Consequence …" })), h("button.btn", { type: "submit" }, "Shelve it"));
   fill(pageShelf, h("div.ath-pagehead", null, h("h2", null, "Reading and history")),
     h("div.ath-list", null, ...(mine.length ? mine.map((b) => h("div.ath-row.shelf", null, h("span.ath-rowmain", null, h("span", null, h("b", null, b.title), b.author ? h("small", null, b.author) : null, b.chain ? h("em", null, b.chain) : null)),
-      h("button.ath-chip.on", { type: "button", title: "Tap to change", "aria-label": `Status ${b.status}. Tap to change.`, onclick: () => { S.update("shelf", b.id, { status: cycle[b.status] || "want" }); shelf = S.list("shelf"); paintShelf(); } }, `${b.kind} · ${b.status}`))) : [h("p.empty", null, "Nothing shelved by hand yet.")])),
+      h("button.ath-chip.on", { type: "button", title: "Tap to change", "aria-label": `Status ${b.status}. Tap to change.`, onclick: () => { S.update("shelf", b.id, { status: cycle[b.status] || "want" }); shelf = S.list("shelf"); paintShelf(); } }, `${b.kind} · ${b.status}`),
+      h("button.ath-chip", { type: "button", "aria-label": `Take ${b.title} off the shelf`, onclick: () => { const all = S.list("shelf"), at = all.findIndex((x) => x.id === b.id); S.remove("shelf", b.id); shelf = S.list("shelf"); paintShelf();   // an item can come off again (Muse, 12 Dec 2026), with Undo
+        toast("Taken off the shelf", 6000, () => { const now = S.list("shelf"); if (!now.some((x) => x.id === b.id)) { now.splice(Math.min(at, now.length), 0, b); S.set("shelf", now); shelf = S.list("shelf"); paintShelf(); } }); } }, "×"))) : [h("p.empty", null, "Nothing shelved by hand yet.")])),
     inChron ? h("button.ath-jump", { type: "button", onclick: () => go("chronicle", true) }, h("b", null, `${inChron} history entries`), h("span", null, "live in the Chronicle, each with its cause and consequence →")) : null,
     h("h3.ath-sub", null, "Shelve something"), form);
 }

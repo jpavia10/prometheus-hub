@@ -6,10 +6,21 @@
 (function () {
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function str(v) { return v == null ? "" : String(v); }
+  /* On a pillar with its own tabs the panels sit under them, so they used to follow every tab and push the pillar's own tools
+     thousands of pixels down (Muse's phone walks, 12 Dec 2026: Argus and Kairos at 10,000-12,000 px). They now sit in one closed
+     fold, "Sources behind this pillar", that says how many panels and rows it holds; a link or a reveal opens it (PK.reveal). */
   function place(p) {
     var main = document.querySelector("main"); if (!main) return;
     var grid = main.querySelector(":scope > section.grid"), own = main.querySelector(":scope > .tabs:not(.pk-tabs)");
-    if (grid && !own) grid.appendChild(p); else { var w = main.querySelector(":scope > .pk-refs-after"); if (!w) { w = el("div", "pk-refs-after"); main.appendChild(w); } w.appendChild(p); }
+    if (grid && !own) { grid.appendChild(p); return; }
+    var w = main.querySelector(":scope > .pk-refs-after");
+    if (!w) {
+      w = el("details", "pk-refs-after glass"); var s = el("summary", "pk-refs-fold"); s.appendChild(el("b", null, "Sources behind this pillar")); s.appendChild(el("span", "pill"));
+      w.appendChild(s); main.appendChild(w);
+    }
+    w.appendChild(p);
+    var ps = w.querySelectorAll(":scope > .pk-refs"), n = 0; Array.prototype.forEach.call(ps, function (x) { n += x.querySelectorAll(".pk-ref").length; });
+    w.querySelector(".pk-refs-fold .pill").textContent = ps.length + (ps.length === 1 ? " panel · " : " panels · ") + n + " sourced rows";
   }
   window.PK_REFS = function (o) {
     if (!o || !o.rows || !o.rows.length) return null;
@@ -27,6 +38,10 @@
       inp.setAttribute("aria-label", "Filter " + str(o.title));
       inp.style.flex = "1 1 200px";
       var cnt = el("span", "pill", o.rows.length + " / " + o.rows.length);
+      /* nothing matches: say so and offer the way back, never a blank panel (Muse's phone walks, 12 Dec 2026) */
+      var none = el("p", "pk-refs-none"); none.hidden = true; none.setAttribute("role", "status");
+      var clear = el("button", "btn quiet small", "Show all " + o.rows.length); clear.type = "button";
+      clear.addEventListener("click", function () { inp.value = ""; inp.dispatchEvent(new Event("input")); inp.focus(); });
       inp.addEventListener("input", function () {
         var q = inp.value.trim().toLowerCase();
         var shown = 0;
@@ -36,10 +51,13 @@
           if (hit) shown++;
         });
         cnt.textContent = shown + " / " + o.rows.length;
+        none.hidden = shown > 0;
+        if (!shown) { none.textContent = "No entry matches \u201c" + inp.value.trim() + "\u201d. "; none.appendChild(clear); }
       });
       bar.appendChild(inp);
       bar.appendChild(cnt);
       p.appendChild(bar);
+      p.appendChild(none);
     }
     o.rows.forEach(function (r) {
       var d = el("details", "pk-ref"), s = el("summary"), sub = str(o.sub ? o.sub(r) : "");

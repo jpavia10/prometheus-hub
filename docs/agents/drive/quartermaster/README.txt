@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - QMR-GRK-03 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
 - QMR-GEM-04 · Quartermaster: valley-run store hours and 2027 holiday closures (Costco, Walmart, Home Depot, Lowe's in Bakersfield and Santa Clarita) · due 2026-12-18
@@ -30,19 +30,19 @@ Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
-- QMR-MUS-04 · Quartermaster: Audit 'Free USPS shipping supplies and the Priority Mail box sizes and weights' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: quartermaster_muse_r11-ship-supplies-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- QMR-MUS-05 · Quartermaster: Audit 'How long 30 pantry staples keep, and FEMA's and USDA's household storage guidance' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: quartermaster_muse_r11-staples-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- QMR-MUS-06 · Quartermaster on a phone: a walk through every section, 8 findings · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
+- QMR-MUS-07 · Quartermaster on a phone: a walk through every section, 8 findings · due 2026-12-19
     make: quartermaster_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
+- QMR-MUS-08 · Quartermaster: Audit 'How long 30 pantry staples keep, and FEMA's and USDA's household storage guidance' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
+    make: quartermaster_muse_r11-staples-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- QMR-MUS-09 · Quartermaster: Audit 'Free USPS shipping supplies and the Priority Mail box sizes and weights' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
+    make: quartermaster_muse_r11-ship-supplies-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - QMR-GPT-01 · Quartermaster · Supply & Valley Runs: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Quartermaster · Supply & Valley Runs right now.
 
 ## Astra
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Quartermaster · Supply & Valley Runs right now.

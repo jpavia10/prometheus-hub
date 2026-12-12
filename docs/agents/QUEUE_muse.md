@@ -4,56 +4,13 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 07:47 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HUB-MUS-12 · Workflows B, C and D on a phone: walk each end to end, 12 findings (round 2: 12 to 19 Dec)
+## 1. HUB-MUS-14 · Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park (round 2: 12 to 19 Dec)
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** Joseph, 11 Dec 2026: Muse full effort. Three cross-pillar workflows shipped this week (d175-d178); none has been used by anyone but Claude's proofs.
-
-**What it unlocks:** Fixes for every finding, before the next workflows are built on the same hand-offs.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md (section 6: each workflow step by step)
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md
-- https://jpavia10.github.io/prometheus-hub/
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
-
-**Do this:**
-1. At 390 px, do each workflow exactly as RECORDS.md section 6 describes it, with made-up data: B (a renovation from materials to a documented, covered asset), C (a vehicle service from due date to filed receipt), D (a relative's answer and a logged search in Kin).
-2. At every hand-off between pillars, check you land on the right record, the way back works, and nothing you typed is lost.
-3. Report as PHONE-WALK.md says, adding the workflow letter to 'where'.
-4. Round 2: only what is new or changed since your HUB-MUS-11 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
-
-**Make:** `hub_muse_workflows-phone_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array as in PHONE-WALK.md, 'where' starting with B, C or D`
-
-**Before you save, check every one of these yourself:**
-- [ ] Each finding seen twice.
-- [ ] Made-up data only.
-
-**How many:** 12
-
-**Done when:** 12 findings, 6 of them reproduced by Claude.
-
-**How Claude checks it:**
-- Claude repeats 6 at random at 390 px.
-
-**Not done (sent back) if:**
-- fewer than 4 of the 6 reproduce
-- taste or wording
-- real personal data
-- files saved anywhere but the folder named here
-
-## 2. HUB-MUS-13 · Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park
-
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
 **Why:** Grok's three reads on 11 Dec (HUB-GRK-07) found the chip's high 4-10 F above the NWS forecast all day, and its day row saying Fog under a Clear face.
 
@@ -69,6 +26,7 @@ Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github
 1. Read wxchip.js: which service and which point (latitude, longitude, elevation) the chip asks for, and which fields it shows as the high, the low and the condition.
 2. On three days, at morning, midday and evening, write the chip's numbers beside NWS's for the same hours, and the source service's raw numbers for that point.
 3. Say which of these explains the gap: a different point or elevation, a model difference, a unit or rounding error, the day row reading a different hour than the face. Quote the code line for any bug.
+4. Round 2: only what is new or changed since your HUB-MUS-13 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
 
 **Make:** `hub_muse_weather-chip-why_{YYYYMMDD-HHMM}.md`
 
@@ -91,6 +49,49 @@ Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github
 - a read without its time and both numbers
 - a cause with no code line or no source data behind it
 - taste or wording
+- files saved anywhere but the folder named here
+
+## 2. HUB-MUS-15 · Workflows B, C and D on a phone: walk each end to end, 12 findings (round 3: 12 to 19 Dec)
+
+**Due:** 2026-12-19 · **State:** now
+
+**Why:** Joseph, 11 Dec 2026: Muse full effort. Three cross-pillar workflows shipped this week (d175-d178); none has been used by anyone but Claude's proofs.
+
+**What it unlocks:** Fixes for every finding, before the next workflows are built on the same hand-offs.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md (section 6: each workflow step by step)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md
+- https://jpavia10.github.io/prometheus-hub/
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
+
+**Do this:**
+1. At 390 px, do each workflow exactly as RECORDS.md section 6 describes it, with made-up data: B (a renovation from materials to a documented, covered asset), C (a vehicle service from due date to filed receipt), D (a relative's answer and a logged search in Kin).
+2. At every hand-off between pillars, check you land on the right record, the way back works, and nothing you typed is lost.
+3. Report as PHONE-WALK.md says, adding the workflow letter to 'where'.
+4. Round 3: only what is new or changed since your HUB-MUS-12 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+
+**Make:** `hub_muse_workflows-phone_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array as in PHONE-WALK.md, 'where' starting with B, C or D`
+
+**Before you save, check every one of these yourself:**
+- [ ] Each finding seen twice.
+- [ ] Made-up data only.
+
+**How many:** 12
+
+**Done when:** 12 findings, 6 of them reproduced by Claude.
+
+**How Claude checks it:**
+- Claude repeats 6 at random at 390 px.
+
+**Not done (sent back) if:**
+- fewer than 4 of the 6 reproduce
+- taste or wording
+- real personal data
 - files saved anywhere but the folder named here
 
 ## 3. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)

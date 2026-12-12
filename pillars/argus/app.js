@@ -87,7 +87,7 @@
     r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains("photos")) r.result.createObjectStore("photos", { keyPath: "id" }); };
     r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   });
-  const tx = async (mode, fn) => { const db = await idb; return new Promise((res, rej) => { const t = db.transaction("photos", mode), s = t.objectStore("photos"); const out = fn(s); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); }); };
+  const tx = async (mode, fn) => { const db = await idb; return new Promise((res, rej) => { const t = db.transaction("photos", mode), s = t.objectStore("photos"); const out = fn(s); t.oncomplete = () => { if (mode === "readwrite") window.dispatchEvent(new Event("argus:changed")); res(out && out.result !== undefined ? out.result : out); }; t.onerror = () => rej(t.error); }); };
   const allLocal = () => tx("readonly", (s) => s.getAll());
 
   function syncIdbMirror(rows) {
@@ -288,7 +288,7 @@
 
   $("#qc-file").addEventListener("change", async (e) => {
     const f = e.target.files[0]; if (!f) return;
-    const bmp = await createImageBitmap(f, { imageOrientation: "from-image" });
+    let bmp; try { bmp = await createImageBitmap(f, { imageOrientation: "from-image" }); } catch (err) { toast(`${f.name} is not a picture this browser can read: pick a photo`); e.target.value = ""; return; }   // was silent (Muse, 12 Dec 2026)
     const cv = document.createElement("canvas"); cv.width = bmp.width; cv.height = bmp.height; cv.getContext("2d").drawImage(bmp, 0, 0);
     const res = evaluateCoinQC(cv);
     $("#qc-summary").innerHTML = `<div class="kv"><span>Optical Grade (${f.name} · ${cv.width}×${cv.height})</span><b>${res.score}% (${res.rules.filter((r) => r[1]).length}/20 passed)</b></div>`;
@@ -314,6 +314,7 @@
 
   $("#g-form").addEventListener("submit", async (e) => {
     e.preventDefault(); const f = e.target, files = [...f.files.files]; let n = 0; const made = [];
+    if (!files.length) return PK.need(f.files, "Pick a photo first");   // Muse, 12 Dec 2026: an empty Add read as a dead button
     for (const file of files) {
       try {
         const res = await clean(file);
@@ -425,7 +426,7 @@
       if (!files.length) return;
       let done = 0;
       for (const f of files) {
-        const bmp = await createImageBitmap(f);
+        let bmp; try { bmp = await createImageBitmap(f); } catch (err) { toast(`${f.name} is not a picture this browser can read: skipped`); continue; }   // was silent (Muse, 12 Dec 2026)
         const cv = document.createElement("canvas");
         cv.width = bmp.width; cv.height = bmp.height;
         cv.getContext("2d").drawImage(bmp, 0, 0);

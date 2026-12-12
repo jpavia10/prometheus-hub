@@ -4,66 +4,28 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 07:47 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. KIN-MUS-10 · Kin: second reader on the 8 finds in Gemini's research log that Claude's reader could not open (L57, L59, L61, L63)
+## 1. KIN-MUS-13 · Kin: Audit 'The Sanders candidates (A and B, 1950)' against today's pages
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** Gemini's KIN-GEM-66 found obituaries and a FamilySearch profile that bear on Q43, Q45, Q47 and Q49; those pages refuse a script, so they wait as 'reported, not yet read'.
-
-**What it unlocks:** Each find you confirm moves from 'reported' to 'read by Muse' in Kin's research log; one that differs is struck.
-
-**Read first:**
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/lineage/data.js (L56-L63, near the end)
-- kin_gemini_research-log_20261211-1815.json in the hub drop folder (the 'found' list with URL and quote)
-
-**Do this:**
-1. Open each of the 8 'found' URLs Claude marked unread (Legacy.com x3, the Plymouth Crier PDF, the two Modetz pages, MLive, the FamilySearch profile).
-2. For each: is Gemini's quote on the page, word for word? Does the page say what Gemini says it bears on? Write agree, differs (the page's words) or gone.
-3. Name no living person beyond what the question already names.
-
-**Make:** `kin_muse_research-log-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 8
-
-**Done when:** 8 finds read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:**
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-## 2. KIN-MUS-11 · Kin: Audit 'Find a Grave memorials' against today's pages
-
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** 'Find a Grave memorials' is live in Kin. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+**Why:** 'The Sanders candidates (A and B, 1950)' is live in Kin. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/kin/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/research-r9.js
 
 **Do this:**
 1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `kin_muse_r11-graves-check_{YYYYMMDD-HHMM}.md`
+**Make:** `kin_muse_r9-sanders-cand-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -84,24 +46,62 @@ Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 3. KIN-MUS-12 · Kin: Audit 'Joseph Pavia's naturalization in Detroit' against today's pages
+## 2. KIN-MUS-14 · Kin: Audit 'Charles A. Sanders's brothers and sisters' against today's pages
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** 'Joseph Pavia's naturalization in Detroit' is live in Kin. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+**Why:** 'Charles A. Sanders's brothers and sisters' is live in Kin. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/kin/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/research-r9.js
 
 **Do this:**
 1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `kin_muse_r11-pavia-petition-check_{YYYYMMDD-HHMM}.md`
+**Make:** `kin_muse_r9-sanders-sib-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 15
+
+**Done when:** 15 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:**
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+## 3. KIN-MUS-15 · Kin: Audit 'Malta: Pavia and Calleja parish records' against today's pages
+
+**Due:** 2026-12-19 · **State:** now
+
+**Why:** 'Malta: Pavia and Calleja parish records' is live in Kin. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/kin/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/research-r9.js
+
+**Do this:**
+1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `kin_muse_r9-malta-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 

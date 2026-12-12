@@ -4,13 +4,13 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 07:47 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. ATH-MUS-05 · Athenaeum on a phone: a walk through every section, 8 findings
+## 1. ATH-MUS-09 · Athenaeum on a phone: a walk through every section, 8 findings
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
 **Why:** Muse's 11 Dec phone walk of three workflows found 11 real defects; Athenaeum's own sections have not been walked on a phone by anyone but Claude's proofs.
 
@@ -49,46 +49,56 @@ Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github
 - real personal data
 - files saved anywhere but the folder named here
 
-## 2. ATH-MUS-07 · Athenaeum: second reader on the 30 world-history entries added on 11 Dec (Gemini's r11 history files)
+## 2. ATH-MUS-10 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15) (round 2: 12 to 19 Dec)
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** 30 entries joined the chronicle in d184 on Claude's quote check alone; every history entry gets a second reader from another family.
+**Why:** Every history batch Gemini delivers gets an independent reader before it reaches Kin and Athenaeum.
 
-**What it unlocks:** Claude fixes or removes every row you show is wrong, and the review names you as the second reader.
+**What it unlocks:** The history behind every record in the tree, and Athenaeum's own timeline.
 
 **Read first:**
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json (entries added 2026-12-11)
-- https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json (the format; do not repeat an entry that is there)
+- https://jpavia10.github.io/prometheus-hub/pillars/kin/lineage/data.js (the family's people and places)
 
 **Do this:**
-1. Take every entry added on 11 Dec. Open its source today.
-2. Is the date right, and does the page say what the entry says? Write agree, differs (with the page's words) or gone.
+1. For each batch as it lands: pick every fifth row, open each source yourself, and say whether the quote is on the page, whether the date and claim match, and whether a better source exists.
+2. Round 2: only what is new or changed since your ATH-MUS-02 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
 
-**Make:** `athenaeum_muse_history-r11-check_{YYYYMMDD-HHMM}.md`
+**Make:** `athenaeum_muse_history-second-read_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
 
-**Shape:** `markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list`
+**Shape:** `JSON array, one object per entry, exactly the fields below`
 
 **Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+- `id` (text): his-<region>-<YYYY>-<word>, e.g. his-malta-1919-settegiugno; unique
+- `date` (text): YYYY-MM-DD when the day is known, else YYYY
+- `end` (text): the last year for a span (YYYY), else null
+- `precision` (text): day, month, year, decade or century: how exactly the date is known
+- `title` (text): the event in under 8 words
+- `text` (text): what happened and why it mattered to ordinary people there, in your own words, 25-70 words, plain and neutral
+- `regions` (list): from: world, europe, united-states, american-colonies, lithuania, russian-empire, poland, malta, italy, michigan, detroit, new-york, massachusetts, tennessee, north-carolina, south-carolina, virginia, pennsylvania, georgia, ohio, california, england, scotland, ireland, canada, ontario, france, germany, cherokee-nation, philippines (and the older ones in the file)
+- `themes` (list): from: war, disease, economy, politics, climate, technology, migration, law, labor, religion, society, industry, culture
+- `place` (object): { name, lat, lon } of where it happened, or null for a country-wide change
+- `sources` (list): 1-3 of { cite, url, quote }: an authoritative page (national archive, government, museum, university, Britannica or a scholarly encyclopedia; Wikipedia only to find a source, never as one), the quote word for word from that page, under 300 characters, showing the date and the claim
+- `checked` (date): the day you read the sources, YYYY-MM-DD
 
-**How many:** 30
-
-**Done when:** 30 rows read against their sources today (or every one there is).
+**Done when:** Every batch read.
 
 **How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
+- Claude compares your reading with his own on the same rows.
 
 **Not done (sent back) if:**
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+- a quote that is not on the page
+- a date the source does not give
+- Wikipedia, a blog, a forum or an AI summary as the source
+- an entry already in the dataset
+- rows missing to reach the count
 
-## 3. ATH-MUS-08 · Athenaeum on a phone: a walk through every section, 8 findings
+## 3. ATH-MUS-11 · Athenaeum on a phone: a walk through every section, 8 findings
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
 **Why:** Muse's 11 Dec phone walk of three workflows found 11 real defects; Athenaeum's own sections have not been walked on a phone by anyone but Claude's proofs.
 

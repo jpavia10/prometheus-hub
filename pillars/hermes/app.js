@@ -2,7 +2,7 @@
    + 80-message classifier self-test + Unsubscribe -> Privacy handoff + Search & Lanes + 23 Phishing Lures. */
 (function () {
   "use strict";
-  const { $, h, money, day, toast, store, download, pickFile, tabs, field, G } = PK;
+  const { $, h, money, day, toast, need, store, download, pickFile, tabs, field, G } = PK;
   const S = store("hermes");
   const app = $("#app");
 
@@ -124,6 +124,8 @@
 
     let score = 0;
     const signals = [];
+    /* a sender that is neither an address nor a domain gives the screener nothing to check: it says so instead of "clean" (Muse, 12 Dec 2026) */
+    if (sLower.trim() && !host) { score += 25; signals.push("The sender is not an email address or a domain, so it cannot be checked: treat it as unverified"); }
 
     if (matchedBiller) {
       const trusted = matchedBiller.d.some((d) => domainMatches(host, d.toLowerCase()));
@@ -342,6 +344,10 @@
 
   $("#m-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
+    if (!f.from.value.trim()) return need(f.from, "Who is it from?");
+    if (!f.about.value.trim()) return need(f.about, "One line on what it is");
+    const same = S.list("mail").find((m) => !m.done && m.from === f.from.value.trim() && m.about === f.about.value.trim() && (m.due || "") === f.due.value);
+    if (same) return need(f.about, "That item is already on the board");   // a double tap no longer counts one bill twice (Muse, 12 Dec 2026)
     S.add("mail", { from: f.from.value.trim(), about: f.about.value.trim(), kind: f.kind.value, due: f.due.value, amount: f.amount.value ? +f.amount.value : null, box: f.box.value });
     f.from.value = f.about.value = f.amount.value = f.due.value = "";
     toast("Added to board");
@@ -350,6 +356,7 @@
 
   $("#hc-form").addEventListener("submit", (e) => {
     e.preventDefault();
+    if (!$("#hc-sender").value.trim() && !$("#hc-subj").value.trim()) return need($("#hc-sender"), "Paste a sender or a subject line to screen");
     const res = classifyMessage($("#hc-sender").value, $("#hc-subj").value);
     const cls = res.score >= 50 ? "risk-high" : res.score >= 25 ? "risk-med" : "risk-low";
     $("#hc-out").innerHTML = `<div class="bill ${cls}"><div class="bill-when">${esc(res.verdict)} (Risk ${res.score}/100)</div>

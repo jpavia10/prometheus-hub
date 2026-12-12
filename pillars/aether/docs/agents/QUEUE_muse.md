@@ -4,28 +4,28 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 07:47 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. AET-MUS-08 · Aether: Audit 'Earthquakes near Frazier Park' against today's pages
+## 1. AET-MUS-11 · Aether: Audit 'What a 400 W solar array makes here, month by month' against today's pages
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** 'Earthquakes near Frazier Park' is live in Aether. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+**Why:** 'What a 400 W solar array makes here, month by month' is live in Aether. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/aether/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r6.js
 
 **Do this:**
 1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `aether_muse_r11-quakes-check_{YYYYMMDD-HHMM}.md`
+**Make:** `aether_muse_r6-pvwatts-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -46,24 +46,24 @@ Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 2. AET-MUS-09 · Aether: Audit 'Wind at Tejon Pass' against today's pages
+## 2. AET-MUS-12 · Aether: Audit 'Every Grapevine closure, winters 2020-21 to 2025-26' against today's pages
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** 'Wind at Tejon Pass' is live in Aether. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+**Why:** 'Every Grapevine closure, winters 2020-21 to 2025-26' is live in Aether. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/aether/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r6.js
 
 **Do this:**
 1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `aether_muse_r11-wind-check_{YYYYMMDD-HHMM}.md`
+**Make:** `aether_muse_r6-grapevine-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -84,24 +84,24 @@ Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 3. AET-MUS-10 · Aether: Audit 'NOAA winter outlook for the Kern mountains, Dec 2026 to Feb 2027' against today's pages
+## 3. AET-MUS-13 · Aether: Audit 'The RIDGE and TEJON circuits' shut-offs, 2021 to 2026' against today's pages
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** 'NOAA winter outlook for the Kern mountains, Dec 2026 to Feb 2027' is live in Aether. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+**Why:** 'The RIDGE and TEJON circuits' shut-offs, 2021 to 2026' is live in Aether. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/aether/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r9.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r6.js
 
 **Do this:**
 1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `aether_muse_r9-outlook-check_{YYYYMMDD-HHMM}.md`
+**Make:** `aether_muse_r6-psps-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 

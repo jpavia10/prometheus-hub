@@ -4,13 +4,13 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 07:47 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. FOR-MUS-04 · Forge on a phone: a walk through every section, 8 findings
+## 1. FOR-MUS-07 · Forge on a phone: a walk through every section, 8 findings
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
 **Why:** Muse's 11 Dec phone walk of three workflows found 11 real defects; Forge's own sections have not been walked on a phone by anyone but Claude's proofs.
 
@@ -49,46 +49,9 @@ Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github
 - real personal data
 - files saved anywhere but the folder named here
 
-## 2. FOR-MUS-05 · Forge: the Quality tab's numbers checked by hand against the scorecard (10 numbers, three AIs)
+## 2. FOR-MUS-08 · Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries (round 2: 12 to 19 Dec)
 
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** Gemini built the Forge's Quality tab (score trend, sent-back and on-time rates); your 11 Dec read found no rows to check. The numbers are now live.
-
-**What it unlocks:** Claude fixes or removes every row you show is wrong, and the review names you as the second reader.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/forge/ (Quality tab)
-- https://github.com/jpavia10/prometheus-hub/blob/main/collaborators/CONTRIBUTOR_SCORES.md
-
-**Do this:**
-1. Pick 10 numbers on the Quality tab across Gemini, Grok and ChatGPT (an average score, a sent-back rate, an on-time rate).
-2. Recompute each from CONTRIBUTOR_SCORES.md and the queues by hand; write agree or differs with your figure and how you got it.
-
-**Make:** `forge_muse_quality-numbers-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 10
-
-**Done when:** 10 rows read against their sources today (or every one there is).
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:**
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-## 3. FOR-MUS-06 · Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries
-
-**Due:** 2026-12-19 · **State:** delivered 2026-12-12, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
 **Why:** Carbon builds from these briefs; two pillars claiming the same gesture, or a brief that breaks a boundary (private data in a preview, a protected pillar), should be caught before code.
 
@@ -101,6 +64,7 @@ Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github
 **Do this:**
 1. Read all 21 briefs. List every pair whose one interaction or layout would feel the same to Joseph, and every brief that needs data, storage or a service the commission rules out.
 2. For each: the two brief names (or one), the sentence that collides, and the smallest change that resolves it.
+3. Round 2: only what is new or changed since your FOR-MUS-06 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
 
 **Make:** `forge_muse_briefs-collisions_{YYYYMMDD-HHMM}.md`
 
@@ -114,6 +78,44 @@ Updated 2026-12-12 07:21 UTC · 3 open · Rules for every pillar: https://github
 **How many:** 8
 
 **Done when:** 8 rows read against their sources today (or every one there is).
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:**
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+## 3. FOR-MUS-09 · Forge: the Quality tab's numbers checked by hand against the scorecard (10 numbers, three AIs) (round 2: 12 to 19 Dec)
+
+**Due:** 2026-12-19 · **State:** now
+
+**Why:** Gemini built the Forge's Quality tab (score trend, sent-back and on-time rates); your 11 Dec read found no rows to check. The numbers are now live.
+
+**What it unlocks:** Claude fixes or removes every row you show is wrong, and the review names you as the second reader.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/forge/ (Quality tab)
+- https://github.com/jpavia10/prometheus-hub/blob/main/collaborators/CONTRIBUTOR_SCORES.md
+
+**Do this:**
+1. Pick 10 numbers on the Quality tab across Gemini, Grok and ChatGPT (an average score, a sent-back rate, an on-time rate).
+2. Recompute each from CONTRIBUTOR_SCORES.md and the queues by hand; write agree or differs with your figure and how you got it.
+3. Round 2: only what is new or changed since your FOR-MUS-05 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+
+**Make:** `forge_muse_quality-numbers-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 10
+
+**Done when:** 10 rows read against their sources today (or every one there is).
 
 **How Claude checks it:**
 - Claude re-opens three of your rows, every 'changed' first.

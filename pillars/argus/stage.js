@@ -7,8 +7,16 @@
   function load(api) { if (tried) return; tried = true;
     fetch(TITAN + "data/index.json").then((r) => r.ok ? r.json() : null).then((ix) => { if (!ix) return; const list = (ix.flips || []).filter((f) => f.thumb && f.status !== "Removed"); titan = list.length;
       for (const f of list.slice(0, 48)) add(TITAN + f.thumb, `${f.country || ""} ${f.year || ""}`.trim()); api && api.refresh(); }).catch(() => {});
+    readLocal(api); }
+  /* this device's photos: read at load and again whenever the album changes (Muse's phone walks, 12 Dec 2026: "Added on this device"
+     stayed at 0 while the album below showed the new photos) */
+  let localPics = [];
+  function readLocal(api) {
     try { const r = indexedDB.open("prometheus-argus", 1); r.onupgradeneeded = () => r.result.createObjectStore("photos", { keyPath: "id" });
-      r.onsuccess = () => { try { const q = r.result.transaction("photos").objectStore("photos").getAll(); q.onsuccess = () => { const all = q.result || []; local = all.length; for (const p of all.slice(0, 24)) if (p.blob) add(URL.createObjectURL(p.blob), p.pillar || ""); api && api.refresh(); }; } catch (e) { /* empty */ } }; } catch (e) { /* no storage */ } }
+      r.onsuccess = () => { try { const q = r.result.transaction("photos").objectStore("photos").getAll(); q.onsuccess = () => { const all = q.result || []; local = all.length;
+        pics = pics.filter((x) => !localPics.includes(x)); localPics.forEach((x) => { try { URL.revokeObjectURL(x.im.src); } catch (e) { /* fine */ } }); const before = pics.length;
+        for (const p of all.slice(0, 24)) if (p.blob) add(URL.createObjectURL(p.blob), p.pillar || ""); localPics = pics.slice(before); api && api.refresh(); }; } catch (e) { /* empty */ } }; } catch (e) { /* no storage */ } }
+  window.addEventListener("argus:changed", () => readLocal(api));
   const api = PK.stage({
     label: "Every picture the pillars hold, on one turning ring",
     data() { return { n: pics.length, local, titan }; },

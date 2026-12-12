@@ -2,7 +2,7 @@
    window.MYTHOS = { ARCS, KINDS, data } */
 (function () {
   "use strict";
-  const { $, h, day, toast, store, download, pickFile } = PK;
+  const { $, h, day, toast, need, store, download, pickFile } = PK;
   const S = store("mythos"), app = $("#app");
 
   const ARCS = ["Spark", "Threshold", "Ordeal", "Revelation", "Return"];
@@ -221,7 +221,7 @@
           h("p.my-body", null, ...rich(e.body)),
           h("div.my-actions", null,
             h("button.btn.quiet.small", { type: "button", onclick: () => download(`${e.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.md`, `# ${e.title}\n_${e.kind} · ${e.updated || day()}_\n\n${e.body}\n`) }, ".md"),
-            h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("entries", e.id); paint(); emitStore(); } }, "Delete")))));
+            h("button.btn.quiet.small", { type: "button", onclick: () => gone("entries", e, `“${e.title}” deleted`) }, "Delete")))));
     }
     $("#my-entries").replaceChildren(...wallKids);
 
@@ -233,8 +233,8 @@
         h("b.my-beat-t", null, b.title),
         b.summary ? h("p.my-beat-s", null, ...rich(b.summary)) : null,
         h("span.my-beat-a", null,
-          h("button.btn.quiet.small", { type: "button", disabled: b.arc >= ARCS.length - 1, onclick: () => { S.update("beats", b.id, { arc: b.arc + 1 }); paint(); emitStore(); } }, "Next Act →"),
-          h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("beats", b.id); paint(); emitStore(); } }, "Remove"))))
+          ai < ARCS.length - 1 ? h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("beats", b.id, { arc: ai + 1 }); paint(); emitStore(); } }, "Next Act →") : null,   // none on the last act (Muse, 12 Dec 2026)
+          h("button.btn.quiet.small", { type: "button", onclick: () => gone("beats", b, `Beat “${b.title}” removed`) }, "Remove"))))
         : [h("p.my-act-empty", null, "No beats yet")]))));
     const dotsG = document.getElementById("my-arc-dots");
     if (dotsG) {
@@ -253,14 +253,22 @@
     $("#my-motifs").replaceChildren(...(D.motifs.length ? [...D.motifs].reverse().map((m) => h("div.my-motif", null,
       h("b.my-motif-k", null, m.key),
       h("p.my-motif-n", null, m.note),
-      h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("motifs", m.id); paint(); emitStore(); } }, "Remove")
+      h("button.btn.quiet.small", { type: "button", onclick: () => gone("motifs", m, "Motif removed") }, "Remove")
     )) : [h("p.empty", null, "No guitar tunings, lyrics or motifs captured yet.")]));
   }
 
+  /* One tap deleted canon for good (Muse's phone walks, 12 Dec 2026): every delete and remove now offers Undo for six seconds */
+  function gone(coll, item, msg) {
+    const all = S.list(coll), at = all.findIndex((x) => x.id === item.id);
+    S.remove(coll, item.id); paint(); emitStore();
+    toast(msg, 6000, () => { const now = S.list(coll); if (!now.some((x) => x.id === item.id)) { now.splice(Math.min(at, now.length), 0, item); S.set(coll, now); paint(); emitStore(); } });
+  }
   $("#my-eform").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target;
     const title = f.title.value.trim();
+    if (!title) return need(f.title, "Give the entry a title");
+    if (S.list("entries").some((x) => x.title === title && x.body === f.body.value.trim())) return need(f.title, "That entry is already on the wall");
     S.add("entries", { kind: f.kind.value, title, tag: f.tag.value.trim(), body: f.body.value.trim(), updated: day() });
     if (window.PB && PB.events) PB.events.publish({ type: "mythos.updated", pillar: "mythos", title });
     f.reset();
@@ -273,6 +281,7 @@
     e.preventDefault();
     const f = e.target;
     const title = f.title.value.trim();
+    if (!title) return need(f.title, "Name the beat first");
     S.add("beats", { arc: +f.arc.value || 0, title, summary: f.summary.value.trim() });
     if (window.PB && PB.events) PB.events.publish({ type: "mythos.updated", pillar: "mythos", title: "Beat: " + title });
     f.reset();
@@ -285,6 +294,7 @@
     e.preventDefault();
     const f = e.target;
     const key = f.key.value.trim();
+    if (!key) return need(f.key, "Write the motif first");
     S.add("motifs", { key, note: f.note.value.trim() });
     if (window.PB && PB.events) PB.events.publish({ type: "mythos.updated", pillar: "mythos", title: "Motif: " + key });
     f.reset();

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 07:21 UTC",
+ "updated": "2026-12-12 07:47 UTC",
  "pillars": [
   {
    "id": "hub",
@@ -25,7 +25,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/kairos/",
    "open": {
     "grok": 2,
-    "gemini": 3,
+    "gemini": 4,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
@@ -75,7 +75,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/hearth/",
    "open": {
     "grok": 2,
-    "gemini": 4,
+    "gemini": 5,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
@@ -92,7 +92,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/garage/",
    "open": {
     "grok": 2,
-    "gemini": 3,
+    "gemini": 4,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 1,
@@ -133,7 +133,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/selling/",
    "open": {
     "grok": 2,
-    "gemini": 3,
+    "gemini": 4,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
@@ -218,7 +218,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/bastion/",
    "open": {
     "grok": 2,
-    "gemini": 3,
+    "gemini": 4,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
@@ -235,7 +235,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/",
    "open": {
     "grok": 2,
-    "gemini": 3,
+    "gemini": 4,
     "muse": 3,
     "chatgpt": 3,
     "carbon": 0,
@@ -269,7 +269,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/privacy/",
    "open": {
     "grok": 2,
-    "gemini": 3,
+    "gemini": 4,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
@@ -412,7 +412,7 @@
    "live": "https://jpavia10.github.io/prometheus-hub/pillars/polis/",
    "open": {
     "grok": 2,
-    "gemini": 3,
+    "gemini": 4,
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,

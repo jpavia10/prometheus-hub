@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - POL-GRK-06 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,11 +18,13 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 4 open in this pillar.
 
 
 - POL-GEM-12 · Polis: the Kern County Board of Supervisors' 2027 meetings and how to speak at one · due 2026-12-13
     make: polis_gemini_board-2027_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows from the county's pages.
+- POL-GEM-17 · Polis: the certified November 2026 results for the 14 rows of the r11 panel (statewide and Kern County), from the Statement of Vote · due 2026-12-17
+    make: polis_gemini_nov-2026-certified_{YYYYMMDD-HHMM}.json · how many: 14 · done when: 14 rows, each from the page that publishes it (fewer true rows beat filler).
 - POL-GEM-16 · Polis: the Kern County Board of Supervisors' 2027 meeting calendar and how to comment · due 2026-12-18
     make: polis_gemini_bos-2027_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from the page that publishes it (fewer true rows beat filler).
 - POL-GEM-11 · Polis: Kern County Board of Supervisors items from Dec 2026 to Jan 2027 that touch the mountain communities · due 2027-01-20
@@ -30,19 +32,19 @@ Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 07:21 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 3 open in this pillar.
 
 
-- POL-MUS-07 · Polis: Audit 'California's consumer laws on auto-renewals, junk fees and cancelling online (AG, statutes)' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: polis_muse_r11-junk-fees-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- POL-MUS-08 · Polis: Audit 'The certified November 2026 results for Kern County and the state measures' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
-    make: polis_muse_r11-nov-results-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
-- POL-MUS-09 · Polis: Audit '2026 Planning Commission decisions on the mountain' against today's pages · due 2026-12-19 · DELIVERED 2026-12-12, waiting for its check (do not redo)
+- POL-MUS-10 · Polis on a phone: a walk through every section, 8 findings · due 2026-12-19
+    make: polis_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
+- POL-MUS-11 · Polis: Audit '2026 Planning Commission decisions on the mountain' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
     make: polis_muse_r6-planning-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- POL-MUS-12 · Polis: Audit 'The certified November 2026 results for Kern County and the state measures' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
+    make: polis_muse_r11-nov-results-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 2 open in this pillar.
 
 
 - POL-GPT-01 · Polis · Civic & Legal Watch: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +54,14 @@ Updated 2026-12-12 07:21 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Polis · Civic & Legal Watch right now.
 
 ## Astra
 
-Updated 2026-12-12 07:21 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:47 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Polis · Civic & Legal Watch right now.

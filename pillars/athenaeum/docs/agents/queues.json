@@ -2376,6 +2376,80 @@
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
      ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "ATH-GEM-27",
+     "title": "Athenaeum: the 1917 Mexican Constitution entry re-cited, and day-level sources for the Coloma gold find and the Treaty of Guadalupe Hidalgo",
+     "due": "2026-12-17",
+     "why": "Muse's audit (12 Dec): the SCJN page loops on itself; the two 1848 entries now show only the year because their pages give no day.",
+     "unlocks": "The rows go back into the panel once Claude's quote check and a second reader have checked them.",
+     "inputs": [
+      "https://www.inah.gob.mx/",
+      "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+      "https://www.parks.ca.gov/"
+     ],
+     "steps": [
+      "An official page for the 5 February 1917 promulgation, word for word.",
+      "Official pages that give 24 January 1848 (Coloma) and 2 February 1848 (the treaty), word for word."
+     ],
+     "deliver": {
+      "file": "athenaeum_gemini_history-recite_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 3,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "3 rows, each from the page that publishes it (fewer true rows beat filler).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote.",
+      "Muse second-reads the file before anything is built on it."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
     }
    ]
   },
@@ -3274,6 +3348,126 @@
     {
      "id": "ATH-MUS-05",
      "title": "Athenaeum on a phone: a walk through every section, 8 findings",
+     "state": "done",
+     "added": "2026-12-12",
+     "due": "2026-12-19",
+     "why": "Muse's 11 Dec phone walk of three workflows found 11 real defects; Athenaeum's own sections have not been walked on a phone by anyone but Claude's proofs.",
+     "unlocks": "Claude reproduces each finding on main and fixes every one that holds, with a test.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "At 390 px, open Athenaeum and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.",
+      "Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.",
+      "Report as PHONE-WALK.md says."
+     ],
+     "deliver": {
+      "file": "athenaeum_muse_phone-walk_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array as in PHONE-WALK.md"
+     },
+     "count": 8,
+     "self_check": [
+      "Each finding seen twice.",
+      "Made-up data only."
+     ],
+     "done_when": "8 findings, 4 of them reproduced by Claude.",
+     "checks": [
+      "Claude repeats 4 at random at 390 px."
+     ],
+     "rejected_if": [
+      "fewer than 3 of the 4 reproduce",
+      "taste or wording",
+      "real personal data",
+      "files saved anywhere but the folder named here"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 9, row 623): 8 findings on a 390 px phone: 4 fixed, 2 partly fixed, 1 held, carried, 1 did not hold. Did not hold: Back returns to the Library. Ledger: docs/agents/reviews/muse-phone-walks-20261212.md."
+    },
+    {
+     "state": "done",
+     "added": "2026-12-12",
+     "id": "ATH-MUS-07",
+     "title": "Athenaeum: second reader on the 30 world-history entries added on 11 Dec (Gemini's r11 history files)",
+     "due": "2026-12-19",
+     "why": "30 entries joined the chronicle in d184 on Claude's quote check alone; every history entry gets a second reader from another family.",
+     "unlocks": "Claude fixes or removes every row you show is wrong, and the review names you as the second reader.",
+     "inputs": [
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json (entries added 2026-12-11)",
+      "https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/"
+     ],
+     "steps": [
+      "Take every entry added on 11 Dec. Open its source today.",
+      "Is the date right, and does the page say what the entry says? Write agree, differs (with the page's words) or gone."
+     ],
+     "deliver": {
+      "file": "athenaeum_muse_history-r11-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list"
+     },
+     "count": 30,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "30 rows read against their sources today (or every one there is).",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 622): 24 agree; 5 entries said more than their pages: two day-dates cut to the year, three sentences cut to what the page carries (applied); the Mexico 1917 page loops and goes to a re-cite."
+    },
+    {
+     "id": "ATH-MUS-08",
+     "title": "Athenaeum on a phone: a walk through every section, 8 findings",
+     "state": "done",
+     "added": "2026-12-12",
+     "due": "2026-12-19",
+     "why": "Muse's 11 Dec phone walk of three workflows found 11 real defects; Athenaeum's own sections have not been walked on a phone by anyone but Claude's proofs.",
+     "unlocks": "Claude reproduces each finding on main and fixes every one that holds, with a test.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "At 390 px, open Athenaeum and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.",
+      "Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.",
+      "Report as PHONE-WALK.md says."
+     ],
+     "deliver": {
+      "file": "athenaeum_muse_phone-walk_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array as in PHONE-WALK.md"
+     },
+     "count": 8,
+     "self_check": [
+      "Each finding seen twice.",
+      "Made-up data only."
+     ],
+     "done_when": "8 findings, 4 of them reproduced by Claude.",
+     "checks": [
+      "Claude repeats 4 at random at 390 px."
+     ],
+     "rejected_if": [
+      "fewer than 3 of the 4 reproduce",
+      "taste or wording",
+      "real personal data",
+      "files saved anywhere but the folder named here"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 624): 8 findings on a 390 px phone: 4 fixed, 1 partly fixed, 3 held, carried. Ledger: docs/agents/reviews/muse-phone-walks-20261212.md."
+    },
+    {
+     "id": "ATH-MUS-09",
+     "title": "Athenaeum on a phone: a walk through every section, 8 findings",
      "state": "now",
      "added": "2026-12-12",
      "due": "2026-12-19",
@@ -3313,44 +3507,96 @@
     {
      "state": "now",
      "added": "2026-12-12",
-     "id": "ATH-MUS-07",
-     "title": "Athenaeum: second reader on the 30 world-history entries added on 11 Dec (Gemini's r11 history files)",
-     "due": "2026-12-19",
-     "why": "30 entries joined the chronicle in d184 on Claude's quote check alone; every history entry gets a second reader from another family.",
-     "unlocks": "Claude fixes or removes every row you show is wrong, and the review names you as the second reader.",
+     "why": "Every history batch Gemini delivers gets an independent reader before it reaches Kin and Athenaeum.",
+     "unlocks": "The history behind every record in the tree, and Athenaeum's own timeline.",
      "inputs": [
-      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json (entries added 2026-12-11)",
-      "https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/"
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json (the format; do not repeat an entry that is there)",
+      "https://jpavia10.github.io/prometheus-hub/pillars/kin/lineage/data.js (the family's people and places)"
      ],
      "steps": [
-      "Take every entry added on 11 Dec. Open its source today.",
-      "Is the date right, and does the page say what the entry says? Write agree, differs (with the page's words) or gone."
+      "For each batch as it lands: pick every fifth row, open each source yourself, and say whether the quote is on the page, whether the date and claim match, and whether a better source exists.",
+      "Round 2: only what is new or changed since your ATH-MUS-02 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
      ],
      "deliver": {
-      "file": "athenaeum_muse_history-r11-check_{YYYYMMDD-HHMM}.md",
-      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
-      "shape": "markdown table: row | what the pillar says | what the source says today | URL | agree / differs / gone, then a short list"
+      "file": "athenaeum_muse_history-second-read_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/",
+      "shape": "JSON array, one object per entry, exactly the fields below"
      },
-     "count": 30,
+     "count": 0,
      "fields": [
       {
-       "name": "verdict",
-       "type": "agree, changed or gone",
-       "rule": "changed and gone need the page's current words and URL"
+       "name": "id",
+       "type": "text",
+       "rule": "his-<region>-<YYYY>-<word>, e.g. his-malta-1919-settegiugno; unique"
+      },
+      {
+       "name": "date",
+       "type": "text",
+       "rule": "YYYY-MM-DD when the day is known, else YYYY"
+      },
+      {
+       "name": "end",
+       "type": "text",
+       "rule": "the last year for a span (YYYY), else null"
+      },
+      {
+       "name": "precision",
+       "type": "text",
+       "rule": "day, month, year, decade or century: how exactly the date is known"
+      },
+      {
+       "name": "title",
+       "type": "text",
+       "rule": "the event in under 8 words"
+      },
+      {
+       "name": "text",
+       "type": "text",
+       "rule": "what happened and why it mattered to ordinary people there, in your own words, 25-70 words, plain and neutral"
+      },
+      {
+       "name": "regions",
+       "type": "list",
+       "rule": "from: world, europe, united-states, american-colonies, lithuania, russian-empire, poland, malta, italy, michigan, detroit, new-york, massachusetts, tennessee, north-carolina, south-carolina, virginia, pennsylvania, georgia, ohio, california, england, scotland, ireland, canada, ontario, france, germany, cherokee-nation, philippines (and the older ones in the file)"
+      },
+      {
+       "name": "themes",
+       "type": "list",
+       "rule": "from: war, disease, economy, politics, climate, technology, migration, law, labor, religion, society, industry, culture"
+      },
+      {
+       "name": "place",
+       "type": "object",
+       "rule": "{ name, lat, lon } of where it happened, or null for a country-wide change"
+      },
+      {
+       "name": "sources",
+       "type": "list",
+       "rule": "1-3 of { cite, url, quote }: an authoritative page (national archive, government, museum, university, Britannica or a scholarly encyclopedia; Wikipedia only to find a source, never as one), the quote word for word from that page, under 300 characters, showing the date and the claim"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read the sources, YYYY-MM-DD"
       }
      ],
-     "done_when": "30 rows read against their sources today (or every one there is).",
+     "done_when": "Every batch read.",
      "checks": [
-      "Claude re-opens three of your rows, every 'changed' first."
+      "Claude compares your reading with his own on the same rows."
      ],
      "rejected_if": [
-      "a verdict without the page it came from",
-      "a row marked agree whose quote is not on the page today",
-      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+      "a quote that is not on the page",
+      "a date the source does not give",
+      "Wikipedia, a blog, a forum or an AI summary as the source",
+      "an entry already in the dataset",
+      "rows missing to reach the count"
+     ],
+     "id": "ATH-MUS-10",
+     "title": "History: second read of a fifth of each history batch (ATH-GEM-08 to 15) (round 2: 12 to 19 Dec)",
+     "due": "2026-12-19"
     },
     {
-     "id": "ATH-MUS-08",
+     "id": "ATH-MUS-11",
      "title": "Athenaeum on a phone: a walk through every section, 8 findings",
      "state": "now",
      "added": "2026-12-12",

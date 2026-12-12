@@ -1,7 +1,7 @@
 /* Kairos Meridian v2: unified calendar + 20 cited focus methods + NL event quick-add + Deadline Collision & Holiday Overlap Risk radar. */
 (function () {
   "use strict";
-  const { $, h, day, toast, store, download, pickFile, tabs, field, G } = PK;
+  const { $, h, day, toast, need, store, download, pickFile, tabs, field, G } = PK;
   const S = store("kairos");
   const app = $("#app");
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -169,7 +169,7 @@
         }
       }
     }
-    return { title: text.replace(/\s+/g, " ").trim() || raw.trim(), date, time, kind };
+    return { title: text.replace(/\s+/g, " ").trim() || raw.trim(), date, time, kind, found: date !== t || /\btoday\b|\btonight\b/i.test(raw) || !!iso };
   }
 
   function paintMethodInfo() {
@@ -218,7 +218,8 @@
           r.needs ? h("small.trail-src", null, `Needs: ${r.needs}`) : null,
           r.penalty ? h("small.trail-pen", null, `Penalty: ${r.penalty} · `, h("a", { href: r.url, target: "_blank", rel: "noopener" }, r.agency || "agency source")) : null),
         r.fixed && r.repeats ? h("button.btn.quiet.small", { type: "button", onclick: () => completeCycle(r.ref) }, "Complete cycle")
-          : r.fixed ? h("span.stat-s", null, "ref") : h("button.btn.quiet.small", { type: "button", onclick: () => { if (window.PB && r.id) PB.deadlines.setDone(r.id, true); toast("Marked done"); paint(); } }, "Done")
+          : r.fixed ? h("span.stat-s", null, "ref") : h("button.btn.quiet.small", { type: "button", onclick: () => { if (window.PB && r.id) PB.deadlines.setDone(r.id, true); paint();
+            toast("Marked done", 6000, () => { if (window.PB && r.id) PB.deadlines.setDone(r.id, false); paint(); }); } }, "Done")   // Undo for a mis-tap (Muse, 12 Dec 2026)
       ));
     });
     box.append(rail);
@@ -292,8 +293,11 @@
   $("#f-stop").onclick = () => { fEnd = 0; S.set("focus_end", 0); paintMethodInfo(); toast("Timer cleared"); };
 
   $("#k-nl-form").addEventListener("submit", (e) => {
-    e.preventDefault(); const raw = $("#k-nl").value.trim(); if (!raw) return;
+    e.preventDefault(); const raw = $("#k-nl").value.trim(); if (!raw) return need($("#k-nl"), "Type what and when, e.g. dentist in 4 days 2pm");
     const p = parseNL(raw);
+    /* no day in it, or a day already gone: say so, never file it on today or years back (Muse's phone walk, 12 Dec 2026) */
+    if (!p.found) return need($("#k-nl"), "No day found in that: add one, like tomorrow, fri, in 3 days, 2027-01-15, or today");
+    if (p.date < addDays(day(), -1)) return need($("#k-nl"), `${p.date} is already past: check the year`);
     const ev = S.add("events", { title: p.title, date: p.date, time: p.time, pillar: p.kind });
     if (window.PB) {
       PB.deadlines.publish({ title: p.title, date: p.date, time: p.time || null, source: "kairos", kind: p.kind, ref: ev.id });
@@ -304,6 +308,8 @@
 
   $("#k-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
+    if (!f.title.value.trim()) return need(f.title, "What is it?");
+    if (f.date.value && f.date.value < addDays(day(), -1)) return need(f.date, `${f.date.value} is already past: check the year`);
     const ev = S.add("events", { title: f.title.value.trim(), date: f.date.value, time: f.time.value || "", pillar: f.pillar.value.trim() });
     if (window.PB) {
       PB.deadlines.publish({ title: ev.title, date: ev.date, time: ev.time || null, source: "kairos", kind: "event", ref: ev.id });
