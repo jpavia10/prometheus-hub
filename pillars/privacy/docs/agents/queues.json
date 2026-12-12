@@ -1658,6 +1658,7 @@
      "id": "PRI-GEM-23",
      "title": "Privacy: two rows re-cited on pages that carry them (ChexSystems' freeze phone number; Meta's 'Activity from other businesses' settings path)",
      "due": "2026-12-17",
+     "class": "E",
      "why": "Muse's audit (12 Dec): the ChexSystems number and the Meta settings path are not on the pages cited.",
      "unlocks": "The rows go back into the panel once Claude's quote check and a second reader have checked them.",
      "inputs": [

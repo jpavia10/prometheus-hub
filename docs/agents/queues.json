@@ -2610,6 +2610,7 @@
      "id": "HUB-GEM-30",
      "title": "Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each)",
      "due": "2026-12-14",
+     "class": "F",
      "why": "The desk shows one line per pillar; several are jargon (\"Zero-knowledge encrypted\", \"multi-condition\").",
      "unlocks": "Prometheus Hub shows it as a sourced panel once Claude and a second reader have checked it.",
      "inputs": [
@@ -2867,6 +2868,7 @@
      "state": "now",
      "added": "2026-12-11",
      "due": "2026-12-16",
+     "class": "E",
      "why": "Your 11 Dec run scored 9-10 almost everywhere; these 19 rows are what kept a few files from 10.",
      "unlocks": "Each fixed row joins its panel or Athenaeum's history.",
      "inputs": [
@@ -3599,6 +3601,7 @@
      "id": "HUB-MUS-14",
      "title": "Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park (round 2: 12 to 19 Dec)",
      "due": "2026-12-19",
+     "class": "F",
      "why": "Grok's three reads on 11 Dec (HUB-GRK-07) found the chip's high 4-10 F above the NWS forecast all day, and its day row saying Fog under a Clear face.",
      "unlocks": "Claude fixes the chip's source or its rounding, or labels it as a model forecast, from what you find.",
      "inputs": [
@@ -4058,6 +4061,7 @@
      "state": "now",
      "added": "2026-12-11",
      "due": "2026-12-20",
+     "class": "E",
      "why": "Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.",
      "unlocks": "The live check after every deploy finishes in minutes instead of nearly timing out.",
      "inputs": [
@@ -4437,6 +4441,7 @@
      "state": "now",
      "added": "2026-12-11",
      "due": "2026-12-22",
+     "class": "X",
      "why": "Joseph, 11 Dec 2026: he runs Gemini 4 Carbon in Antigravity; peak season, full effort. The evolution commission, sections XVIII and XIX.",
      "unlocks": "A decision, with measurements, on one engine for light, particles, weather and depth across the pillars.",
      "inputs": [

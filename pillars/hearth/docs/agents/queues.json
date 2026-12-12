@@ -2507,6 +2507,7 @@
      "id": "HEA-GEM-41",
      "title": "Hearth 3D, round 3 on main d154: labels that never overlap, furniture for the 5 empty rooms, 30 fps budget",
      "due": "2026-12-19",
+     "class": "X",
      "why": "Your v19 look is merged (d154) with every position in the config. Still open from step 2: room labels overlap in the Dollhouse view, names are cut off in narrow rooms in the 2D plan, and five rooms are empty (mudroom, deck1, deck2, master-deck, attic).",
      "unlocks": "A Dollhouse view where every room name can be read and tapped, and a house that looks lived in from every side, at a size a phone can draw.",
      "inputs": [
@@ -2568,6 +2569,7 @@
      "id": "HEA-GEM-42",
      "title": "Hearth: remake the three floor cutaways so they match the house (and each other)",
      "due": "2026-12-13",
+     "class": "X",
      "why": "Run 9 (HEA-GEM-38): the exterior picture is right, but the ground floor shows three garage doors and olive siding, the first floor dark siding and stone. The house has one garage door, white board-and-batten siding and maroon trim, decks on the front.",
      "unlocks": "Hearth's dollhouse can use the AI pictures with the live layers on top.",
      "inputs": [

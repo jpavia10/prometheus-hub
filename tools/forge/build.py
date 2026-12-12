@@ -33,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 RAW_TITAN = "https://raw.githubusercontent.com/jpavia10/titan-reliquary/main/"
 RAW_MIDAS = "https://raw.githubusercontent.com/jpavia10/midas-ledger/main/"
 AIS = ["Gemini", "Grok", "Muse", "ChatGPT", "Carbon", "Astra", "Gemini API", "Argon", "Hydrogen", "Claude"]   # Carbon and Astra: Joseph, 11 Dec 2026
-FLOOR = {"Gemini": 0, "Grok": 0, "Muse": 0, "ChatGPT": 0, "Carbon": 0, "Astra": 0, "Gemini API": 1, "Argon": 0, "Hydrogen": 1}   # since 2026-12-07 the active AIs' floors are pillars.json ais[].min x the pillars that take homework (main() fills them); owner, 2026-11-16; Gemini 50 from 2026-11-21 to 2026-12-07; 2026-11-23 "Rely on gemini mostly ... Muse can do a modest amount ... Im planning to cancel grok in 1 month": Grok 0 (no new work, only the Midas book until it goes), Muse 3, ChatGPT 0 (parked)
+FLOOR = {"Gemini": 0, "Grok": 0, "Muse": 0, "ChatGPT": 0, "Carbon": 0, "Astra": 0, "Gemini API": 0, "Argon": 0, "Hydrogen": 0}   # 2026-12-12 design first: no floors (Gemini API and Hydrogen were 1)   # since 2026-12-07 the active AIs' floors are pillars.json ais[].min x the pillars that take homework (main() fills them); owner, 2026-11-16; Gemini 50 from 2026-11-21 to 2026-12-07; 2026-11-23 "Rely on gemini mostly ... Muse can do a modest amount ... Im planning to cancel grok in 1 month": Grok 0 (no new work, only the Midas book until it goes), Muse 3, ChatGPT 0 (parked)
 OPEN = {"now"}; LATER = {"next", "later", "always"}; CLOSED = {"done"}; GONE = {"withdrawn", "parked", "dropped", "cancelled"}
 SUSPENDED = {"suspended"}   # owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): set aside, not deleted, never counted as open or late
 KIND = {"cite": "Cite catalogue facts", "catno": "Settle catalogue numbers", "verify": "Verify facts others wrote", "read-mint": "Read mint marks from photos",
@@ -127,7 +127,9 @@ def queue_tasks(q, where, pid, src, led, page):
         for t in a.get("tasks", []):
             st, e = status_of(t.get("state"), t.get("id"), None, t.get("reopened", ""), led)
             dl = t.get("deliver") or {}
+            brief = next((u.split("/assignments/")[1].split(" ")[0] for u in (t.get("inputs") or []) if isinstance(u, str) and "/assignments/" in u), "")
             out.append({"ai": who, "src": src, "where": where, "pid": pid, "id": t.get("id"), "title": t.get("title", ""), "status": st, "due": t.get("due", ""),
+                        "class": t.get("class", ""), "brief": brief,   # 2026-12-12 design first: X, F or E (docs/strategy/DESIGN-FIRST.md) and the commission's brief
                         "items": t.get("count") or 0, "closed": t.get("closed", ""), "review": t.get("review", ""),
                         "reopened": (t.get("reopened", "") if st == "todo" else ""),   # 2026-11-20: a sent-back task is marked as such on the Forge
                         "delivered": ({"what": e.get("what", ""), "by": e.get("by", ""), "ts": e.get("ts", "")} if e else None),

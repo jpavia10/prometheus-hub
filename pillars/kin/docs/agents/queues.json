@@ -5744,6 +5744,7 @@
      "id": "KIN-GEM-61",
      "title": "Kin album: the pictures the blog did not match by file name, searched by surname",
      "due": "2026-12-13",
+     "class": "F",
      "why": "Run 9 (KIN-GEM-45) matched 49 pictures to the Interwoven Family blog by the blog's own file names; 134 had no match. Many of those are on posts under the family's surnames.",
      "unlocks": "More of the album shows the family's own words.",
      "inputs": [

@@ -2404,6 +2404,7 @@
      "id": "ATH-GEM-27",
      "title": "Athenaeum: the 1917 Mexican Constitution entry re-cited, and day-level sources for the Coloma gold find and the Treaty of Guadalupe Hidalgo",
      "due": "2026-12-17",
+     "class": "E",
      "why": "Muse's audit (12 Dec): the SCJN page loops on itself; the two 1848 entries now show only the year because their pages give no day.",
      "unlocks": "The rows go back into the panel once Claude's quote check and a second reader have checked them.",
      "inputs": [
@@ -3891,6 +3892,7 @@
      "state": "now",
      "added": "2026-12-11",
      "due": "2026-12-20",
+     "class": "E",
      "why": "Joseph, 11 Dec 2026: ChatGPT is live and can do a lot more than we use; challenge it. The evolution commission's open workflows and production prerequisites.",
      "unlocks": "The security review the owner requires before a private transcript is ever imported, and the gate every import passes.",
      "inputs": [

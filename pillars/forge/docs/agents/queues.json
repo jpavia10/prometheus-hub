@@ -1942,6 +1942,7 @@
      "id": "FOR-MUS-08",
      "title": "Forge: the 21 signature briefs read together: which ones collide with each other or with the commission's boundaries (round 2: 12 to 19 Dec)",
      "due": "2026-12-19",
+     "class": "F",
      "why": "Carbon builds from these briefs; two pillars claiming the same gesture, or a brief that breaks a boundary (private data in a preview, a protected pillar), should be caught before code.",
      "unlocks": "Claude fixes or removes every row you show is wrong, and the review names you as the second reader.",
      "inputs": [

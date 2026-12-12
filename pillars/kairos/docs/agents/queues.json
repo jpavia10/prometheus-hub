@@ -1342,6 +1342,7 @@
      "id": "KAI-GEM-23",
      "title": "Kairos: the UPS year-end delivery-time extension row re-cited on a page that loads (the PDF now returns blank)",
      "due": "2026-12-17",
+     "class": "E",
      "why": "Muse's audit (12 Dec): the cited UPS PDF is a 30-byte blank; UPS's holiday page renders by script.",
      "unlocks": "The rows go back into the panel once Claude's quote check and a second reader have checked them.",
      "inputs": [

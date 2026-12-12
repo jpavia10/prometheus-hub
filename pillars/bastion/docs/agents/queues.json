@@ -1699,6 +1699,7 @@
      "id": "BAS-GEM-24",
      "title": "Bastion: six road-closure and fuel-code rows re-cited (Kern press release and Ventura Board letter for two closures; ICC Chapter 61 section pages for four fuel rows)",
      "due": "2026-12-17",
+     "class": "E",
      "why": "Muse's audits (12 Dec): two closure pages changed or refuse readers, and ICC's chapter page renders empty; no fact was wrong.",
      "unlocks": "The rows go back into the panel once Claude's quote check and a second reader have checked them.",
      "inputs": [
