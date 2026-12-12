@@ -1,0 +1,306 @@
+{
+ "label": "884975ce38b6abe74e134aafbec63a32a21ecaa9",
+ "commit": "884975ce38b6abe74e134aafbec63a32a21ecaa9",
+ "taken": "2026-12-12T20:32:32Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "aeth-agora",
+   "title": "Aetherium: Agora night (hub), controls shown",
+   "path": "lab/aetherium/?preset=agora&still=1&t=14",
+   "device": "desktop",
+   "file": "aeth-agora-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-hearth",
+   "title": "Aetherium: Snow by the fire (Hearth)",
+   "path": "lab/aetherium/?preset=hearth&still=1&ui=0&t=14",
+   "device": "desktop",
+   "file": "aeth-hearth-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-kin",
+   "title": "Aetherium: Lanterns (Kin)",
+   "path": "lab/aetherium/?preset=kin&still=1&ui=0&t=14",
+   "device": "desktop",
+   "file": "aeth-kin-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-athenaeum",
+   "title": "Aetherium: Athenaeum",
+   "path": "lab/aetherium/?preset=athenaeum&still=1&ui=0&t=14",
+   "device": "desktop",
+   "file": "aeth-athenaeum-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-odyssey",
+   "title": "Aetherium: Storm with lightning (Odyssey)",
+   "path": "lab/aetherium/?preset=odyssey&still=1&ui=0&flash=1&t=14",
+   "device": "desktop",
+   "file": "aeth-odyssey-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-observatory",
+   "title": "Aetherium: Aurora (Observatory)",
+   "path": "lab/aetherium/?preset=observatory&still=1&ui=0&t=14",
+   "device": "desktop",
+   "file": "aeth-observatory-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-mythos",
+   "title": "Aetherium: Portal (Mythos)",
+   "path": "lab/aetherium/?preset=mythos&still=1&ui=0&t=14",
+   "device": "desktop",
+   "file": "aeth-mythos-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-garage",
+   "title": "Aetherium: Neon rain (Garage)",
+   "path": "lab/aetherium/?preset=garage&still=1&ui=0&t=14",
+   "device": "desktop",
+   "file": "aeth-garage-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-elysium",
+   "title": "Aetherium: Cosmic garden (Elysium)",
+   "path": "lab/aetherium/?preset=elysium&still=1&ui=0&t=14",
+   "device": "desktop",
+   "file": "aeth-elysium-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-dream",
+   "title": "Aetherium: Psychedelic dream",
+   "path": "lab/aetherium/?preset=dream&still=1&ui=0&t=14",
+   "device": "desktop",
+   "file": "aeth-dream-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-festival",
+   "title": "Aetherium: Festival fireworks and a fictional explosion",
+   "path": "lab/aetherium/?preset=festival&still=1&ui=0&boom=.6&t=14",
+   "device": "desktop",
+   "file": "aeth-festival-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-max-fireworks",
+   "title": "Throw everything, act 3: fireworks over aurora",
+   "path": "lab/aetherium/?maximal=1&act=2&still=1&ui=0",
+   "device": "desktop",
+   "file": "aeth-max-fireworks-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-max-portal",
+   "title": "Throw everything, act 5: through the portal",
+   "path": "lab/aetherium/?maximal=1&act=4&still=1&ui=0",
+   "device": "desktop",
+   "file": "aeth-max-portal-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-max-all",
+   "title": "Throw everything, act 6: everything at once (controls shown)",
+   "path": "lab/aetherium/?maximal=1&act=5&still=1",
+   "device": "desktop",
+   "file": "aeth-max-all-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-editor",
+   "title": "Aetherium: sky editor open",
+   "path": "lab/aetherium/?preset=observatory&still=1&edit=1&t=14",
+   "device": "desktop",
+   "file": "aeth-editor-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-live-tap",
+   "title": "Live: Fireworks, Boom, then a tap on the sky (interaction test)",
+   "path": "lab/aetherium/?preset=festival",
+   "device": "desktop",
+   "file": "aeth-live-tap-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-agora",
+   "title": "Aetherium: Agora night (hub), controls shown",
+   "path": "lab/aetherium/?preset=agora&still=1&t=14",
+   "device": "phone",
+   "file": "aeth-agora-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-hearth",
+   "title": "Aetherium: Snow by the fire (Hearth)",
+   "path": "lab/aetherium/?preset=hearth&still=1&ui=0&t=14",
+   "device": "phone",
+   "file": "aeth-hearth-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-kin",
+   "title": "Aetherium: Lanterns (Kin)",
+   "path": "lab/aetherium/?preset=kin&still=1&ui=0&t=14",
+   "device": "phone",
+   "file": "aeth-kin-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-athenaeum",
+   "title": "Aetherium: Athenaeum",
+   "path": "lab/aetherium/?preset=athenaeum&still=1&ui=0&t=14",
+   "device": "phone",
+   "file": "aeth-athenaeum-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-odyssey",
+   "title": "Aetherium: Storm with lightning (Odyssey)",
+   "path": "lab/aetherium/?preset=odyssey&still=1&ui=0&flash=1&t=14",
+   "device": "phone",
+   "file": "aeth-odyssey-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-observatory",
+   "title": "Aetherium: Aurora (Observatory)",
+   "path": "lab/aetherium/?preset=observatory&still=1&ui=0&t=14",
+   "device": "phone",
+   "file": "aeth-observatory-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-mythos",
+   "title": "Aetherium: Portal (Mythos)",
+   "path": "lab/aetherium/?preset=mythos&still=1&ui=0&t=14",
+   "device": "phone",
+   "file": "aeth-mythos-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-garage",
+   "title": "Aetherium: Neon rain (Garage)",
+   "path": "lab/aetherium/?preset=garage&still=1&ui=0&t=14",
+   "device": "phone",
+   "file": "aeth-garage-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-elysium",
+   "title": "Aetherium: Cosmic garden (Elysium)",
+   "path": "lab/aetherium/?preset=elysium&still=1&ui=0&t=14",
+   "device": "phone",
+   "file": "aeth-elysium-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-dream",
+   "title": "Aetherium: Psychedelic dream",
+   "path": "lab/aetherium/?preset=dream&still=1&ui=0&t=14",
+   "device": "phone",
+   "file": "aeth-dream-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-festival",
+   "title": "Aetherium: Festival fireworks and a fictional explosion",
+   "path": "lab/aetherium/?preset=festival&still=1&ui=0&boom=.6&t=14",
+   "device": "phone",
+   "file": "aeth-festival-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-max-fireworks",
+   "title": "Throw everything, act 3: fireworks over aurora",
+   "path": "lab/aetherium/?maximal=1&act=2&still=1&ui=0",
+   "device": "phone",
+   "file": "aeth-max-fireworks-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-max-portal",
+   "title": "Throw everything, act 5: through the portal",
+   "path": "lab/aetherium/?maximal=1&act=4&still=1&ui=0",
+   "device": "phone",
+   "file": "aeth-max-portal-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-max-all",
+   "title": "Throw everything, act 6: everything at once (controls shown)",
+   "path": "lab/aetherium/?maximal=1&act=5&still=1",
+   "device": "phone",
+   "file": "aeth-max-all-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-editor",
+   "title": "Aetherium: sky editor open",
+   "path": "lab/aetherium/?preset=observatory&still=1&edit=1&t=14",
+   "device": "phone",
+   "file": "aeth-editor-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "aeth-live-tap",
+   "title": "Live: Fireworks, Boom, then a tap on the sky (interaction test)",
+   "path": "lab/aetherium/?preset=festival",
+   "device": "phone",
+   "file": "aeth-live-tap-phone.png",
+   "ready": true,
+   "errors": []
+  }
+ ]
+}
