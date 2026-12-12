@@ -40,8 +40,10 @@ vec3 rayDir(vec2 uv){ vec2 p = (uv - .5) * vec2(uRes.x / uRes.y, 1.); return nor
 vec3 sky(vec3 rd){
   float up = clamp(rd.y, 0., 1.);
   vec3 c = mix(uHor, uTop, pow(up, .55));
-  float sd = max(dot(rd, normalize(uSun)), 0.);
-  c += uSunCol * (pow(sd, 6.) * .25 + pow(sd, 64.) * .6 + pow(sd, 900.) * 6.);
+  vec3 sn = normalize(uSun);
+  float sd = max(dot(rd, sn), 0.);
+  float risen = smoothstep(-.01, .03, sn.y) * smoothstep(-.02, .02, rd.y);   // no disc once the sun is under the horizon
+  c += uSunCol * (pow(sd, 6.) * .25 * smoothstep(-.3, 0., sn.y) + (pow(sd, 64.) * .6 + pow(sd, 900.) * 6.) * risen);
   c += uHor * .25 * exp(-abs(rd.y) * 9.);     // horizon haze
   return c;
 }
