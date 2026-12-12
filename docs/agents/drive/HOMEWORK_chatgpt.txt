@@ -1,6 +1,6 @@
 HOMEWORK — ChatGPT (every pillar)
 
-Updated 2026-12-12 15:51 UTC. 8 to do across 4 pillars.
+Updated 2026-12-12 16:23 UTC. 9 to do across 4 pillars.
 
 When Joseph asks 'do you have any homework for the Prometheus Hub project?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next, and keep going until every task you can do in this session is done. Then give Joseph a summary: for each task you worked, its id, done or not, the file (or branch) you saved and where, and what stopped you if it is not done; then how many are left. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -18,13 +18,56 @@ EVERY TASK BELOW IS SENT BACK IF:
 - a file saved anywhere but the folder named here, or under another name
 
 IN THIS ORDER:
-1. [Midas Ledger] MID-GPT-02 · Midas Ledger: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
-2. [Prometheus Hub] HUB-GPT-18 · Design critic: the six flagships judged against exceptional products, then every review-page submission · due 2026-12-19
-3. [Prometheus Hub] HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed · due 2026-12-20
-4. [Athenaeum · Idea Vault] ATH-GPT-03 · Athenaeum: before any transcript import, the threat model and the import gate (15 tests) · due 2026-12-20
+1. [Prometheus Hub] HUB-GPT-19 · Decide the final pillar list before the town is redesigned (you have full authority to add pillars), with Joseph's entertainment, videos and music ideas · due 2026-12-16
+2. [Midas Ledger] MID-GPT-02 · Midas Ledger: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
+3. [Prometheus Hub] HUB-GPT-18 · Design critic: the six flagships judged against exceptional products, then every review-page submission · due 2026-12-19
+4. [Prometheus Hub] HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed · due 2026-12-20
+5. [Athenaeum · Idea Vault] ATH-GPT-03 · Athenaeum: before any transcript import, the threat model and the import gate (15 tests) · due 2026-12-20
 
-==================== 1. MIDAS LEDGER ====================
-## 1. MID-GPT-02 · Midas Ledger: find real defects in its code, each one proven (6 confirmed)
+==================== 1. PROMETHEUS HUB ====================
+## 1. HUB-GPT-19 · Decide the final pillar list before the town is redesigned (you have full authority to add pillars), with Joseph's entertainment, videos and music ideas
+
+**Due:** 2026-12-16 · **State:** now
+
+**What it unlocks:** The town is laid out once for the final list instead of being rebuilt every time a pillar is added.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C1: the whole commission)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars.json (the current 27)
+
+**Do this:**
+1. Read HUB-CAMPAIGN-2026-12-12.md section C1 and DESIGN-FIRST.md whole before starting.
+2. Meet every point of the section and say in a short note how you checked each.
+
+**Make:** `hub_chatgpt_pillar-list_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `as HUB-CAMPAIGN-2026-12-12.md section C1 says`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every point in section C1 is met.
+- [ ] No real personal data.
+- [ ] No API key or token anywhere in what you deliver.
+- [ ] Nothing outside what the brief allows is changed.
+
+**How many:** 1
+
+**Done when:** Claude checks it against section C1 and DESIGN-FIRST.md section 7, and it holds.
+
+**How Claude checks it:**
+- Claude reviews it; visual work goes on the review page with before/after screenshots from tools/review/shoot.py.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a point in section C1 is not met
+- visual work without real screenshots (concept art is not evidence)
+- real personal data
+- an API key or token in any file
+- delivered anywhere but the place named here
+
+==================== 2. MIDAS LEDGER ====================
+## 2. MID-GPT-02 · Midas Ledger: find real defects in its code, each one proven (6 confirmed)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -81,8 +124,8 @@ IN THIS ORDER:
 - real personal data, or any real figure
 - files saved anywhere but the folder named here
 
-==================== 2. PROMETHEUS HUB ====================
-## 2. HUB-GPT-18 · Design critic: the six flagships judged against exceptional products, then every review-page submission
+==================== 3. PROMETHEUS HUB ====================
+## 3. HUB-GPT-18 · Design critic: the six flagships judged against exceptional products, then every review-page submission
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -120,8 +163,8 @@ IN THIS ORDER:
 - real personal data
 - delivered anywhere but the place named here
 
-==================== 3. PROMETHEUS HUB ====================
-## 3. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
+==================== 4. PROMETHEUS HUB ====================
+## 4. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
 
 **Due:** 2026-12-20 · **State:** now
 
@@ -160,8 +203,8 @@ IN THIS ORDER:
 - real personal data
 - delivered anywhere but the place named here
 
-==================== 4. ATHENAEUM · IDEA VAULT ====================
-## 4. ATH-GPT-03 · Athenaeum: before any transcript import, the threat model and the import gate (15 tests)
+==================== 5. ATHENAEUM · IDEA VAULT ====================
+## 5. ATH-GPT-03 · Athenaeum: before any transcript import, the threat model and the import gate (15 tests)
 
 **Due:** 2026-12-20 · **State:** now
 

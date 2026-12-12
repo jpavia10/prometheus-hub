@@ -4,11 +4,54 @@
 
 **DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. Architecture, critical review, usability evaluation and challenging design decisions (docs/architecture/assignments/DESIGN-CRITIC-chatgpt.md); less repeated fact-checking.**
 
-Updated 2026-12-12 15:51 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_chatgpt.txt.
+Updated 2026-12-12 16:23 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/ChatGPT/HOMEWORK — ChatGPT (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_chatgpt.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HUB-GPT-18 · Design critic: the six flagships judged against exceptional products, then every review-page submission
+## 1. HUB-GPT-19 · Decide the final pillar list before the town is redesigned (you have full authority to add pillars), with Joseph's entertainment, videos and music ideas
+
+**Due:** 2026-12-16 · **State:** now
+
+**Why:** Joseph, 12 Dec call: "we need an entertainment pillar... one maybe for like videos... one specifically just for music" and "ChatGPT has full authority to add pillars."
+
+**What it unlocks:** The town is laid out once for the final list instead of being rebuilt every time a pillar is added.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C1: the whole commission)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars.json (the current 27)
+
+**Do this:**
+1. Read HUB-CAMPAIGN-2026-12-12.md section C1 and DESIGN-FIRST.md whole before starting.
+2. Meet every point of the section and say in a short note how you checked each.
+
+**Make:** `hub_chatgpt_pillar-list_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `as HUB-CAMPAIGN-2026-12-12.md section C1 says`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every point in section C1 is met.
+- [ ] No real personal data.
+- [ ] No API key or token anywhere in what you deliver.
+- [ ] Nothing outside what the brief allows is changed.
+
+**How many:** 1
+
+**Done when:** Claude checks it against section C1 and DESIGN-FIRST.md section 7, and it holds.
+
+**How Claude checks it:**
+- Claude reviews it; visual work goes on the review page with before/after screenshots from tools/review/shoot.py.
+
+**Not done (sent back) if:**
+- a point in section C1 is not met
+- visual work without real screenshots (concept art is not evidence)
+- real personal data
+- an API key or token in any file
+- delivered anywhere but the place named here
+
+## 2. HUB-GPT-18 · Design critic: the six flagships judged against exceptional products, then every review-page submission
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -48,7 +91,7 @@ Updated 2026-12-12 15:51 UTC · 2 open · Rules for every pillar: https://github
 - real personal data
 - delivered anywhere but the place named here
 
-## 2. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
+## 3. HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed
 
 **Due:** 2026-12-20 · **State:** now
 

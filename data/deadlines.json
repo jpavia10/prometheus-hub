@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 15:51 UTC",
+ "updated": "2026-12-12 16:23 UTC",
  "tasks": [
   {
    "due": "2026-11-09",
@@ -77,6 +77,17 @@
    "title": "Re-source the rows of your 11 Dec run that did not hold (19 single rows, plus Piano's composer dates and Polis's effective dates)",
    "state": "now",
    "count": 21
+  },
+  {
+   "due": "2026-12-16",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "chatgpt",
+   "ai_name": "ChatGPT",
+   "id": "HUB-GPT-19",
+   "title": "Decide the final pillar list before the town is redesigned (you have full authority to add pillars), with Joseph's entertainment, videos and music ideas",
+   "state": "now",
+   "count": 1
   },
   {
    "due": "2026-12-16",
@@ -258,10 +269,32 @@
    "due": "2026-12-22",
    "pillar": "hub",
    "pillar_name": "Prometheus Hub",
+   "ai": "astra",
+   "ai_name": "Astra",
+   "id": "HUB-AST-03",
+   "title": "Click-in transitions at full fidelity, and a new sound palette for the Hub (branch astra/transitions)",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-22",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
    "ai": "carbon",
    "ai_name": "Carbon",
    "id": "HUB-CAR-01",
-   "title": "An optional shared atmosphere engine: the study, a prototype on two pillars, the numbers (branch carbon/HUB-CAR-01)",
+   "title": "The universal ambient atmosphere generator: Titan's optional atmosphere for every pillar, presets per page plus a 'throw everything' mode (branch carbon/HUB-CAR-01)",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-22",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "gemini",
+   "ai_name": "Gemini",
+   "id": "HUB-GEM-34",
+   "title": "Neon: the transition films and the atmosphere presets' imagery, made with the existing Gemini tooling only (branch neon/transitions)",
    "state": "now",
    "count": 1
   },
@@ -274,6 +307,39 @@
    "id": "HEA-GEM-50",
    "title": "Hearth: the arrival, the home as a place you walk up to and into (a lab page on the same 3D scene, after 42 and 41)",
    "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-26",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "astra",
+   "ai_name": "Astra",
+   "id": "HUB-AST-02",
+   "title": "The town: more life, more depth, laid out for the final pillar list (branch astra/town-depth)",
+   "state": "next",
+   "count": 1
+  },
+  {
+   "due": "2026-12-29",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "carbon",
+   "ai_name": "Carbon",
+   "id": "HUB-CAR-02",
+   "title": "Mythos becomes a playable LLM table modelled on Joseph's Epsilon game: a vertical slice (branch carbon/mythos-table)",
+   "state": "now",
+   "count": 1
+  },
+  {
+   "due": "2026-12-30",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "astra",
+   "ai_name": "Astra",
+   "id": "HUB-AST-04",
+   "title": "Odyssey, Kin and Athenaeum refined and visually stimulating, one at a time (branches astra/odyssey, astra/kin, astra/athenaeum)",
+   "state": "next",
    "count": 1
   }
  ]

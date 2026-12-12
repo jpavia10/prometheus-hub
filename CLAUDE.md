@@ -5,6 +5,8 @@
 
 > **DESIGN FIRST (Joseph, 12 Dec 2026), read before anything else:** `docs/strategy/DESIGN-FIRST.md` is the authority on what gets built. No homework floors, no refilling to a number; suspend low-value work, never delete it; effort goes 45% visual design and immersion, 30% interaction, 15% cohesion, 10% essential engineering, 0% research without purpose; visual work needs real screenshots, before/after, phone and desktop (review page `/review/`). Where anything below disagrees, DESIGN-FIRST.md wins.
 
+> **12 Dec additions (Joseph):** ChatGPT has full authority to add pillars and settles the final list before the town is redesigned. Every Gemini Neon submission is independently reviewed (our own screenshots matched to its code) before integration. Odyssey, Kin and Athenaeum get the most attention after the Hub city. Commissions: `docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md`.
+
 **New here? Read `AGENTS.md` and `docs/HANDOVER.md` first:** state, the owner's direction in his words, and what to do next.
 
 The desk: every pillar opens from here. Part of Prometheus (`jpavia10/prometheus-hub`, `pillars.json`). Live: https://jpavia10.github.io/prometheus-hub/.

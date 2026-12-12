@@ -2,6 +2,8 @@
 
 > **DESIGN FIRST (Joseph, 12 Dec 2026):** read `docs/strategy/DESIGN-FIRST.md` before any homework. Quality over quantity, depth over breadth, experience over statistics, working implementations over promises. Homework is now a few substantial creative commissions, not a quota: no AI is kept loaded to a number, low-value tasks are suspended (not deleted, and work you already delivered keeps its credit). Visual work counts only with real browser screenshots, before and after, on phone and desktop, and a preview he can open (push to a `lab/`, `astra/`, `carbon/`, `neon/` or `duet/` branch and the screenshots are taken for you; they show on https://jpavia10.github.io/prometheus-hub/review/).
 
+> **12 Dec additions (Joseph):** ChatGPT has full authority to add pillars and settles the final list before the town is redesigned. Every Gemini Neon submission is independently reviewed (our own screenshots matched to its code) before integration. Odyssey, Kin and Athenaeum get the most attention after the Hub city. Commissions: `docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md`.
+
 > **Homework (Carbon in Antigravity, since 11 Dec 2026).** When Joseph asks "do you have any homework for the Prometheus Hub project?",
 > open `docs/agents/drive/HOMEWORK_carbon.txt` in this repo and do every task in it, top to bottom, each on its own branch
 > `carbon/<task id>` (never `main`; Claude reviews and merges), each to its brief in `docs/architecture/assignments/`. Then give him a

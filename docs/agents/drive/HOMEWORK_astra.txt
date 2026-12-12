@@ -1,6 +1,6 @@
 HOMEWORK — Astra (every pillar)
 
-Updated 2026-12-12 15:51 UTC. 0 to do across 0 pillars.
+Updated 2026-12-12 16:23 UTC. 3 to do across 1 pillars.
 
 When Joseph asks 'do you have any homework for the Prometheus Hub project?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next, and keep going until every task you can do in this session is done. Then give Joseph a summary: for each task you worked, its id, done or not, the file (or branch) you saved and where, and what stopped you if it is not done; then how many are left. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -16,3 +16,129 @@ EVERY TASK BELOW IS SENT BACK IF:
 - a file saved anywhere but the folder named here, or under another name
 
 IN THIS ORDER:
+1. [Prometheus Hub] HUB-AST-03 · Click-in transitions at full fidelity, and a new sound palette for the Hub (branch astra/transitions) · due 2026-12-22
+2. [Prometheus Hub] HUB-AST-02 · The town: more life, more depth, laid out for the final pillar list (branch astra/town-depth) · due 2026-12-26 · waits for its input file
+3. [Prometheus Hub] HUB-AST-04 · Odyssey, Kin and Athenaeum refined and visually stimulating, one at a time (branches astra/odyssey, astra/kin, astra/athenaeum) · due 2026-12-30 · waits for its input file
+
+==================== 1. PROMETHEUS HUB ====================
+## 1. HUB-AST-03 · Click-in transitions at full fidelity, and a new sound palette for the Hub (branch astra/transitions)
+
+**Due:** 2026-12-22 · **State:** now
+
+**What it unlocks:** Entering a pillar becomes an event worth seeing and hearing, and the 8-bit sounds are gone.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C3 and C4: the whole commission)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)
+
+**Do this:**
+1. Read HUB-CAMPAIGN-2026-12-12.md section C3 and C4 and DESIGN-FIRST.md whole before starting.
+2. Meet every point of the section and say in a short note how you checked each.
+
+**Make:** `hub_astra_transitions_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `as HUB-CAMPAIGN-2026-12-12.md section C3 and C4 says`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every point in section C3 and C4 is met.
+- [ ] No real personal data.
+- [ ] No API key or token anywhere in what you deliver.
+- [ ] Nothing outside what the brief allows is changed.
+
+**How many:** 1
+
+**Done when:** Claude checks it against section C3 and C4 and DESIGN-FIRST.md section 7, and it holds.
+
+**How Claude checks it:**
+- Claude reviews it; visual work goes on the review page with before/after screenshots from tools/review/shoot.py.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a point in section C3 and C4 is not met
+- visual work without real screenshots (concept art is not evidence)
+- real personal data
+- an API key or token in any file
+- delivered anywhere but the place named here
+
+==================== 2. PROMETHEUS HUB ====================
+## 2. HUB-AST-02 · The town: more life, more depth, laid out for the final pillar list (branch astra/town-depth)
+
+**Due:** 2026-12-26 · **State:** next (starts when the file it checks is in the folder)
+
+**What it unlocks:** A town that feels alive and deep, built once for every pillar.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C2: the whole commission)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)
+
+**Do this:**
+1. Read HUB-CAMPAIGN-2026-12-12.md section C2 and DESIGN-FIRST.md whole before starting.
+2. Meet every point of the section and say in a short note how you checked each.
+
+**Make:** `hub_astra_town-depth_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `as HUB-CAMPAIGN-2026-12-12.md section C2 says`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every point in section C2 is met.
+- [ ] No real personal data.
+- [ ] No API key or token anywhere in what you deliver.
+- [ ] Nothing outside what the brief allows is changed.
+
+**How many:** 1
+
+**Done when:** Claude checks it against section C2 and DESIGN-FIRST.md section 7, and it holds.
+
+**How Claude checks it:**
+- Claude reviews it; visual work goes on the review page with before/after screenshots from tools/review/shoot.py.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a point in section C2 is not met
+- visual work without real screenshots (concept art is not evidence)
+- real personal data
+- an API key or token in any file
+- delivered anywhere but the place named here
+
+==================== 3. PROMETHEUS HUB ====================
+## 3. HUB-AST-04 · Odyssey, Kin and Athenaeum refined and visually stimulating, one at a time (branches astra/odyssey, astra/kin, astra/athenaeum)
+
+**Due:** 2026-12-30 · **State:** next (starts when the file it checks is in the folder)
+
+**What it unlocks:** The three pillars he uses most feel like places in the same universe as the town.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C6: the whole commission)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)
+
+**Do this:**
+1. Read HUB-CAMPAIGN-2026-12-12.md section C6 and DESIGN-FIRST.md whole before starting.
+2. Meet every point of the section and say in a short note how you checked each.
+
+**Make:** `hub_astra_three-pillars_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `as HUB-CAMPAIGN-2026-12-12.md section C6 says`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every point in section C6 is met.
+- [ ] No real personal data.
+- [ ] No API key or token anywhere in what you deliver.
+- [ ] Nothing outside what the brief allows is changed.
+
+**How many:** 1
+
+**Done when:** Claude checks it against section C6 and DESIGN-FIRST.md section 7, and it holds.
+
+**How Claude checks it:**
+- Claude reviews it; visual work goes on the review page with before/after screenshots from tools/review/shoot.py.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a point in section C6 is not met
+- visual work without real screenshots (concept art is not evidence)
+- real personal data
+- an API key or token in any file
+- delivered anywhere but the place named here

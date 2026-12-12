@@ -8,24 +8,26 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 15:51 UTC · 0 open in this pillar.
+Updated 2026-12-12 16:23 UTC · 0 open in this pillar.
 
 
 No homework for Grok in Prometheus Hub right now.
 
 ## Gemini
 
-Updated 2026-12-12 15:51 UTC · 2 open in this pillar.
+Updated 2026-12-12 16:23 UTC · 3 open in this pillar.
 
 
 - HUB-GEM-30 · Prometheus Hub: the 28 pillar one-liners rewritten in plain English (under 70 characters each) · due 2026-12-14
     make: hub_gemini_pillar-lines_{YYYYMMDD-HHMM}.json · how many: 28 · done when: 28 rows, each from the page that publishes it.
 - HUB-GEM-33 · Re-source the rows of your 11 Dec run that did not hold (19 single rows, plus Piano's composer dates and Polis's effective dates) · due 2026-12-16
     make: {original slug}-fix_{YYYYMMDD-HHMM}.json · how many: 21 · done when: All 30 answered and saved.
+- HUB-GEM-34 · Neon: the transition films and the atmosphere presets' imagery, made with the existing Gemini tooling only (branch neon/transitions) · due 2026-12-22
+    make: hub_gemini_transitions_{YYYYMMDD-HHMM}.md · how many: 1 · done when: Claude checks it against section C3 and C5 and DESIGN-FIRST.md section 7, and it holds.
 
 ## Muse
 
-Updated 2026-12-12 15:51 UTC · 2 open in this pillar.
+Updated 2026-12-12 16:23 UTC · 2 open in this pillar.
 
 
 - HUB-MUS-16 · The hub's first ten seconds: walk it, the three frictions, the exact refinements, your verdict · due 2026-12-17
@@ -35,9 +37,11 @@ Updated 2026-12-12 15:51 UTC · 2 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 15:51 UTC · 2 open in this pillar.
+Updated 2026-12-12 16:23 UTC · 3 open in this pillar.
 
 
+- HUB-GPT-19 · Decide the final pillar list before the town is redesigned (you have full authority to add pillars), with Joseph's entertainment, videos and music ideas · due 2026-12-16
+    make: hub_chatgpt_pillar-list_{YYYYMMDD-HHMM}.md · how many: 1 · done when: Claude checks it against section C1 and DESIGN-FIRST.md section 7, and it holds.
 - HUB-GPT-18 · Design critic: the six flagships judged against exceptional products, then every review-page submission · due 2026-12-19
     make: hub_chatgpt_critique_{YYYYMMDD-HHMM}.md · how many: 1 · done when: Claude checks it against DESIGN-CRITIC-chatgpt.md and DESIGN-FIRST.md section 7, and it holds.
 - HUB-GPT-13 · The live proof suite in parallel shards, under 10 minutes, no proof changed · due 2026-12-20
@@ -45,15 +49,22 @@ Updated 2026-12-12 15:51 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 15:51 UTC · 1 open in this pillar.
+Updated 2026-12-12 16:23 UTC · 2 open in this pillar.
 
 
-- HUB-CAR-01 · An optional shared atmosphere engine: the study, a prototype on two pillars, the numbers (branch carbon/HUB-CAR-01) · due 2026-12-22
+- HUB-CAR-01 · The universal ambient atmosphere generator: Titan's optional atmosphere for every pillar, presets per page plus a 'throw everything' mode (branch carbon/HUB-CAR-01) · due 2026-12-22
     make: branch carbon/HUB-CAR-01 · how many: 1 · done when: Claude checks every acceptance point in ATMOSPHERE-carbon.md and they hold.
+- HUB-CAR-02 · Mythos becomes a playable LLM table modelled on Joseph's Epsilon game: a vertical slice (branch carbon/mythos-table) · due 2026-12-29
+    make: hub_carbon_mythos-table_{YYYYMMDD-HHMM}.md · how many: 1 · done when: Claude checks it against section C7 and DESIGN-FIRST.md section 7, and it holds.
 
 ## Astra
 
-Updated 2026-12-12 15:51 UTC · 0 open in this pillar.
+Updated 2026-12-12 16:23 UTC · 3 open in this pillar.
 
 
-No homework for Astra in Prometheus Hub right now.
+- HUB-AST-03 · Click-in transitions at full fidelity, and a new sound palette for the Hub (branch astra/transitions) · due 2026-12-22
+    make: hub_astra_transitions_{YYYYMMDD-HHMM}.md · how many: 1 · done when: Claude checks it against section C3 and C4 and DESIGN-FIRST.md section 7, and it holds.
+- HUB-AST-02 · The town: more life, more depth, laid out for the final pillar list (branch astra/town-depth) · due 2026-12-26 · waits for its input file
+    make: hub_astra_town-depth_{YYYYMMDD-HHMM}.md · how many: 1 · done when: Claude checks it against section C2 and DESIGN-FIRST.md section 7, and it holds.
+- HUB-AST-04 · Odyssey, Kin and Athenaeum refined and visually stimulating, one at a time (branches astra/odyssey, astra/kin, astra/athenaeum) · due 2026-12-30 · waits for its input file
+    make: hub_astra_three-pillars_{YYYYMMDD-HHMM}.md · how many: 1 · done when: Claude checks it against section C6 and DESIGN-FIRST.md section 7, and it holds.

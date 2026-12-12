@@ -4,11 +4,11 @@
 
 **DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. BUILDER (Gemini 4 Carbon in Antigravity): substantial implementation, the shared atmosphere and design system, graphics performance, each on a branch carbon/<task id> in jpavia10/prometheus-hub, never main. Claude reviews and merges. Read AGENTS.md and the task's brief in docs/architecture/assignments/ first.**
 
-Updated 2026-12-12 15:51 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Carbon/HOMEWORK — Carbon (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_carbon.txt.
+Updated 2026-12-12 16:23 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Carbon/HOMEWORK — Carbon (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_carbon.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HUB-CAR-01 · An optional shared atmosphere engine: the study, a prototype on two pillars, the numbers (branch carbon/HUB-CAR-01)
+## 1. HUB-CAR-01 · The universal ambient atmosphere generator: Titan's optional atmosphere for every pillar, presets per page plus a 'throw everything' mode (branch carbon/HUB-CAR-01)
 
 **Due:** 2026-12-22 · **State:** now
 
@@ -17,6 +17,7 @@ Updated 2026-12-12 15:51 UTC · 1 open · Rules for every pillar: https://github
 **What it unlocks:** A decision, with measurements, on one engine for light, particles, weather and depth across the pillars.
 
 **Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C5: Joseph's 12 Dec ask, a universal ambient atmosphere generator with per-page presets and a 'throw everything' mode; this task now carries it)
 - https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/ATMOSPHERE-carbon.md (the whole assignment: baseline, interface, acceptance)
 - https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
 - https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
@@ -47,4 +48,47 @@ Updated 2026-12-12 15:51 UTC · 1 open · Rules for every pillar: https://github
 - an acceptance point in ATMOSPHERE-carbon.md fails
 - a change outside the files the assignment allows
 - real personal data
+- delivered anywhere but the place named here
+
+## 2. HUB-CAR-02 · Mythos becomes a playable LLM table modelled on Joseph's Epsilon game: a vertical slice (branch carbon/mythos-table)
+
+**Due:** 2026-12-29 · **State:** now
+
+**Why:** Joseph, 12 Dec call: expand Mythos "significantly" with "a functioning app" like his Godot game Epsilon: interactive D&D, custom dashboards, swappable characters and worlds, all dynamic through an LLM.
+
+**What it unlocks:** A playable Mythos table: pick a world, pick a party, play ten turns, local-first, his own key kept only on his device.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C7: the whole commission)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)
+
+**Do this:**
+1. Read HUB-CAMPAIGN-2026-12-12.md section C7 and DESIGN-FIRST.md whole before starting.
+2. Meet every point of the section and say in a short note how you checked each.
+
+**Make:** `hub_carbon_mythos-table_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `as HUB-CAMPAIGN-2026-12-12.md section C7 says`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every point in section C7 is met.
+- [ ] No real personal data.
+- [ ] No API key or token anywhere in what you deliver.
+- [ ] Nothing outside what the brief allows is changed.
+
+**How many:** 1
+
+**Done when:** Claude checks it against section C7 and DESIGN-FIRST.md section 7, and it holds.
+
+**How Claude checks it:**
+- Claude reviews it with screenshots from tools/review/shoot.py; ChatGPT reviews the design before round two.
+- grep the branch for keys and tokens: none.
+
+**Not done (sent back) if:**
+- a point in section C7 is not met
+- visual work without real screenshots (concept art is not evidence)
+- real personal data
+- an API key or token in any file
 - delivered anywhere but the place named here

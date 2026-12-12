@@ -2932,6 +2932,48 @@
       "not the shape PROMPT.md asks for"
      ],
      "closed": "2026-11-23"
+    },
+    {
+     "id": "HUB-GEM-34",
+     "title": "Neon: the transition films and the atmosphere presets' imagery, made with the existing Gemini tooling only (branch neon/transitions)",
+     "state": "now",
+     "added": "2026-12-12",
+     "due": "2026-12-22",
+     "class": "X",
+     "why": "Joseph, 12 Dec call: full-fidelity transitions made with an image or video model; a universal atmosphere with presets.",
+     "unlocks": "Assets Astra and Carbon can wire in once they pass review.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C3 and C5: the whole commission)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)"
+     ],
+     "steps": [
+      "Read HUB-CAMPAIGN-2026-12-12.md section C3 and C5 and DESIGN-FIRST.md whole before starting.",
+      "Meet every point of the section and say in a short note how you checked each."
+     ],
+     "deliver": {
+      "file": "hub_gemini_transitions_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "as HUB-CAMPAIGN-2026-12-12.md section C3 and C5 says"
+     },
+     "count": 1,
+     "self_check": [
+      "Every point in section C3 and C5 is met.",
+      "No real personal data.",
+      "No API key or token anywhere in what you deliver.",
+      "Nothing outside what the brief allows is changed."
+     ],
+     "done_when": "Claude checks it against section C3 and C5 and DESIGN-FIRST.md section 7, and it holds.",
+     "checks": [
+      "Independent review first (Joseph: Neon \"should go under review first\"): Claude shoots Neon's branch with tools/review/shoot.py and matches the shots to the code; Neon's own previews and renders are not evidence.",
+      "Nothing is integrated until that review holds."
+     ],
+     "rejected_if": [
+      "a point in section C3 and C5 is not met",
+      "visual work without real screenshots (concept art is not evidence)",
+      "real personal data",
+      "an API key or token in any file",
+      "delivered anywhere but the place named here"
+     ]
     }
    ]
   },
@@ -4392,6 +4434,48 @@
       "why": "repetitive research verification",
       "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
      }
+    },
+    {
+     "id": "HUB-GPT-19",
+     "title": "Decide the final pillar list before the town is redesigned (you have full authority to add pillars), with Joseph's entertainment, videos and music ideas",
+     "state": "now",
+     "added": "2026-12-12",
+     "due": "2026-12-16",
+     "class": "X",
+     "why": "Joseph, 12 Dec call: \"we need an entertainment pillar... one maybe for like videos... one specifically just for music\" and \"ChatGPT has full authority to add pillars.\"",
+     "unlocks": "The town is laid out once for the final list instead of being rebuilt every time a pillar is added.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C1: the whole commission)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/pillars.json (the current 27)"
+     ],
+     "steps": [
+      "Read HUB-CAMPAIGN-2026-12-12.md section C1 and DESIGN-FIRST.md whole before starting.",
+      "Meet every point of the section and say in a short note how you checked each."
+     ],
+     "deliver": {
+      "file": "hub_chatgpt_pillar-list_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "as HUB-CAMPAIGN-2026-12-12.md section C1 says"
+     },
+     "count": 1,
+     "self_check": [
+      "Every point in section C1 is met.",
+      "No real personal data.",
+      "No API key or token anywhere in what you deliver.",
+      "Nothing outside what the brief allows is changed."
+     ],
+     "done_when": "Claude checks it against section C1 and DESIGN-FIRST.md section 7, and it holds.",
+     "checks": [
+      "Claude reviews it; visual work goes on the review page with before/after screenshots from tools/review/shoot.py."
+     ],
+     "rejected_if": [
+      "a point in section C1 is not met",
+      "visual work without real screenshots (concept art is not evidence)",
+      "real personal data",
+      "an API key or token in any file",
+      "delivered anywhere but the place named here"
+     ]
     }
    ]
   },
@@ -4437,7 +4521,7 @@
    "tasks": [
     {
      "id": "HUB-CAR-01",
-     "title": "An optional shared atmosphere engine: the study, a prototype on two pillars, the numbers (branch carbon/HUB-CAR-01)",
+     "title": "The universal ambient atmosphere generator: Titan's optional atmosphere for every pillar, presets per page plus a 'throw everything' mode (branch carbon/HUB-CAR-01)",
      "state": "now",
      "added": "2026-12-11",
      "due": "2026-12-22",
@@ -4445,6 +4529,7 @@
      "why": "Joseph, 11 Dec 2026: he runs Gemini 4 Carbon in Antigravity; peak season, full effort. The evolution commission, sections XVIII and XIX.",
      "unlocks": "A decision, with measurements, on one engine for light, particles, weather and depth across the pillars.",
      "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C5: Joseph's 12 Dec ask, a universal ambient atmosphere generator with per-page presets and a 'throw everything' mode; this task now carries it)",
       "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/ATMOSPHERE-carbon.md (the whole assignment: baseline, interface, acceptance)",
       "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md",
       "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
@@ -4472,6 +4557,48 @@
       "an acceptance point in ATMOSPHERE-carbon.md fails",
       "a change outside the files the assignment allows",
       "real personal data",
+      "delivered anywhere but the place named here"
+     ]
+    },
+    {
+     "id": "HUB-CAR-02",
+     "title": "Mythos becomes a playable LLM table modelled on Joseph's Epsilon game: a vertical slice (branch carbon/mythos-table)",
+     "state": "now",
+     "added": "2026-12-12",
+     "due": "2026-12-29",
+     "class": "X",
+     "why": "Joseph, 12 Dec call: expand Mythos \"significantly\" with \"a functioning app\" like his Godot game Epsilon: interactive D&D, custom dashboards, swappable characters and worlds, all dynamic through an LLM.",
+     "unlocks": "A playable Mythos table: pick a world, pick a party, play ten turns, local-first, his own key kept only on his device.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C7: the whole commission)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)"
+     ],
+     "steps": [
+      "Read HUB-CAMPAIGN-2026-12-12.md section C7 and DESIGN-FIRST.md whole before starting.",
+      "Meet every point of the section and say in a short note how you checked each."
+     ],
+     "deliver": {
+      "file": "hub_carbon_mythos-table_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "as HUB-CAMPAIGN-2026-12-12.md section C7 says"
+     },
+     "count": 1,
+     "self_check": [
+      "Every point in section C7 is met.",
+      "No real personal data.",
+      "No API key or token anywhere in what you deliver.",
+      "Nothing outside what the brief allows is changed."
+     ],
+     "done_when": "Claude checks it against section C7 and DESIGN-FIRST.md section 7, and it holds.",
+     "checks": [
+      "Claude reviews it with screenshots from tools/review/shoot.py; ChatGPT reviews the design before round two.",
+      "grep the branch for keys and tokens: none."
+     ],
+     "rejected_if": [
+      "a point in section C7 is not met",
+      "visual work without real screenshots (concept art is not evidence)",
+      "real personal data",
+      "an API key or token in any file",
       "delivered anywhere but the place named here"
      ]
     }
@@ -4524,6 +4651,129 @@
       "why": "useful, but Astra is on his flagship commission; reassign to an implementation agent later",
       "by": "owner directive 2026-12-12 (docs/strategy/DESIGN-FIRST.md): suspended, not deleted; any delivery already made still counts"
      }
+    },
+    {
+     "id": "HUB-AST-02",
+     "title": "The town: more life, more depth, laid out for the final pillar list (branch astra/town-depth)",
+     "state": "next",
+     "added": "2026-12-12",
+     "due": "2026-12-26",
+     "class": "X",
+     "why": "Joseph, 12 Dec call: he likes the city with the pillars; \"more of like a animated effect, like more depth, and better.\" Waits for HUB-GPT-19.",
+     "unlocks": "A town that feels alive and deep, built once for every pillar.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C2: the whole commission)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)"
+     ],
+     "steps": [
+      "Read HUB-CAMPAIGN-2026-12-12.md section C2 and DESIGN-FIRST.md whole before starting.",
+      "Meet every point of the section and say in a short note how you checked each."
+     ],
+     "deliver": {
+      "file": "hub_astra_town-depth_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "as HUB-CAMPAIGN-2026-12-12.md section C2 says"
+     },
+     "count": 1,
+     "self_check": [
+      "Every point in section C2 is met.",
+      "No real personal data.",
+      "No API key or token anywhere in what you deliver.",
+      "Nothing outside what the brief allows is changed."
+     ],
+     "done_when": "Claude checks it against section C2 and DESIGN-FIRST.md section 7, and it holds.",
+     "checks": [
+      "Claude reviews it; visual work goes on the review page with before/after screenshots from tools/review/shoot.py."
+     ],
+     "rejected_if": [
+      "a point in section C2 is not met",
+      "visual work without real screenshots (concept art is not evidence)",
+      "real personal data",
+      "an API key or token in any file",
+      "delivered anywhere but the place named here"
+     ]
+    },
+    {
+     "id": "HUB-AST-03",
+     "title": "Click-in transitions at full fidelity, and a new sound palette for the Hub (branch astra/transitions)",
+     "state": "now",
+     "added": "2026-12-12",
+     "due": "2026-12-22",
+     "class": "X",
+     "why": "Joseph, 12 Dec call: the current click-in is \"super cheesy\"; he wants \"whimsical, psychedelic, over the top\" transitions and better audio.",
+     "unlocks": "Entering a pillar becomes an event worth seeing and hearing, and the 8-bit sounds are gone.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C3 and C4: the whole commission)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)"
+     ],
+     "steps": [
+      "Read HUB-CAMPAIGN-2026-12-12.md section C3 and C4 and DESIGN-FIRST.md whole before starting.",
+      "Meet every point of the section and say in a short note how you checked each."
+     ],
+     "deliver": {
+      "file": "hub_astra_transitions_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "as HUB-CAMPAIGN-2026-12-12.md section C3 and C4 says"
+     },
+     "count": 1,
+     "self_check": [
+      "Every point in section C3 and C4 is met.",
+      "No real personal data.",
+      "No API key or token anywhere in what you deliver.",
+      "Nothing outside what the brief allows is changed."
+     ],
+     "done_when": "Claude checks it against section C3 and C4 and DESIGN-FIRST.md section 7, and it holds.",
+     "checks": [
+      "Claude reviews it; visual work goes on the review page with before/after screenshots from tools/review/shoot.py."
+     ],
+     "rejected_if": [
+      "a point in section C3 and C4 is not met",
+      "visual work without real screenshots (concept art is not evidence)",
+      "real personal data",
+      "an API key or token in any file",
+      "delivered anywhere but the place named here"
+     ]
+    },
+    {
+     "id": "HUB-AST-04",
+     "title": "Odyssey, Kin and Athenaeum refined and visually stimulating, one at a time (branches astra/odyssey, astra/kin, astra/athenaeum)",
+     "state": "next",
+     "added": "2026-12-12",
+     "due": "2026-12-30",
+     "class": "X",
+     "why": "Joseph, 12 Dec call: \"a lot, a lot, a lot of attention on the Odyssey and the Kin and the Athenium. Those are the three that I seem to go to.\"",
+     "unlocks": "The three pillars he uses most feel like places in the same universe as the town.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C6: the whole commission)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)"
+     ],
+     "steps": [
+      "Read HUB-CAMPAIGN-2026-12-12.md section C6 and DESIGN-FIRST.md whole before starting.",
+      "Meet every point of the section and say in a short note how you checked each."
+     ],
+     "deliver": {
+      "file": "hub_astra_three-pillars_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "as HUB-CAMPAIGN-2026-12-12.md section C6 says"
+     },
+     "count": 1,
+     "self_check": [
+      "Every point in section C6 is met.",
+      "No real personal data.",
+      "No API key or token anywhere in what you deliver.",
+      "Nothing outside what the brief allows is changed."
+     ],
+     "done_when": "Claude checks it against section C6 and DESIGN-FIRST.md section 7, and it holds.",
+     "checks": [
+      "Claude reviews it; visual work goes on the review page with before/after screenshots from tools/review/shoot.py."
+     ],
+     "rejected_if": [
+      "a point in section C6 is not met",
+      "visual work without real screenshots (concept art is not evidence)",
+      "real personal data",
+      "an API key or token in any file",
+      "delivered anywhere but the place named here"
+     ]
     }
    ]
   }

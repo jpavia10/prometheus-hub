@@ -1,6 +1,6 @@
 {
- "built": "2026-12-12T15:51:42Z",
- "checked": "2026-12-12T15:51:42Z",
+ "built": "2026-12-12T16:23:18Z",
+ "checked": "2026-12-12T16:23:18Z",
  "version": 2,
  "today": "2026-12-12",
  "sources": {
@@ -23,17 +23,17 @@
   "pending_scores": 3
  },
  "totals": {
-  "todo": 49,
+  "todo": 53,
   "late": 2,
-  "due7": 37,
+  "due7": 38,
   "delivered": 3,
-  "queued": 5,
+  "queued": 7,
   "withdrawn": 174,
   "suspended": 278
  },
  "per": {
   "Gemini": {
-   "todo": 24,
+   "todo": 25,
    "late": 0,
    "due7": 23,
    "delivered": 0,
@@ -41,10 +41,10 @@
    "done7": 71,
    "withdrawn": 67,
    "suspended": 86,
-   "items": 147,
+   "items": 148,
    "floor": 0,
    "by": {
-    "hub": 11,
+    "hub": 12,
     "titan": 12,
     "tproj": 1,
     "board": 0
@@ -141,18 +141,18 @@
    }
   },
   "ChatGPT": {
-   "todo": 8,
+   "todo": 9,
    "late": 0,
-   "due7": 5,
+   "due7": 6,
    "delivered": 0,
    "queued": 0,
    "done7": 0,
    "withdrawn": 2,
    "suspended": 56,
-   "items": 31,
+   "items": 32,
    "floor": 0,
    "by": {
-    "hub": 4,
+    "hub": 5,
     "titan": 2,
     "tproj": 2,
     "board": 0
@@ -177,7 +177,7 @@
    }
   },
   "Carbon": {
-   "todo": 2,
+   "todo": 3,
    "late": 0,
    "due7": 0,
    "delivered": 0,
@@ -185,10 +185,10 @@
    "done7": 0,
    "withdrawn": 0,
    "suspended": 1,
-   "items": 2,
+   "items": 3,
    "floor": 0,
    "by": {
-    "hub": 2,
+    "hub": 3,
     "titan": 0,
     "tproj": 0,
     "board": 0
@@ -202,18 +202,18 @@
    }
   },
   "Astra": {
-   "todo": 0,
+   "todo": 1,
    "late": 0,
    "due7": 0,
    "delivered": 0,
-   "queued": 0,
+   "queued": 2,
    "done7": 0,
    "withdrawn": 0,
    "suspended": 1,
-   "items": 0,
+   "items": 1,
    "floor": 0,
    "by": {
-    "hub": 0,
+    "hub": 1,
     "titan": 0,
     "tproj": 0,
     "board": 0
@@ -361,13 +361,14 @@
  },
  "places": {
   "Prometheus Hub": {
-   "todo": 7,
+   "todo": 11,
    "delivered": 0,
    "by": {
-    "Gemini": 2,
+    "Gemini": 3,
     "Muse": 2,
-    "ChatGPT": 2,
-    "Carbon": 1
+    "ChatGPT": 3,
+    "Carbon": 2,
+    "Astra": 1
    }
   },
   "Kairos Meridian": {
@@ -2086,6 +2087,40 @@
    "late": false
   },
   {
+   "ai": "Gemini",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-GEM-34",
+   "title": "Neon: the transition films and the atmosphere presets' imagery, made with the existing Gemini tooling only (branch neon/transitions)",
+   "status": "todo",
+   "due": "2026-12-22",
+   "class": "X",
+   "brief": "HUB-CAMPAIGN-2026-12-12.md",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 12 Dec call: full-fidelity transitions made with an image or video model; a universal atmosphere with presets.",
+    "steps": [
+     "Read HUB-CAMPAIGN-2026-12-12.md section C3 and C5 and DESIGN-FIRST.md whole before starting.",
+     "Meet every point of the section and say in a short note how you checked each."
+    ],
+    "make": "hub_gemini_transitions_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as HUB-CAMPAIGN-2026-12-12.md section C3 and C5 says",
+    "done": "Claude checks it against section C3 and C5 and DESIGN-FIRST.md section 7, and it holds.",
+    "checks": [
+     "Independent review first (Joseph: Neon \"should go under review first\"): Claude shoots Neon's branch with tools/review/shoot.py and matches the shots to the code; Neon's own previews and renders are not evidence.",
+     "Nothing is integrated until that review holds."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Muse",
    "src": "hub",
    "where": "Prometheus Hub",
@@ -3037,6 +3072,39 @@
    "late": false
   },
   {
+   "ai": "ChatGPT",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-GPT-19",
+   "title": "Decide the final pillar list before the town is redesigned (you have full authority to add pillars), with Joseph's entertainment, videos and music ideas",
+   "status": "todo",
+   "due": "2026-12-16",
+   "class": "X",
+   "brief": "HUB-CAMPAIGN-2026-12-12.md",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 12 Dec call: \"we need an entertainment pillar... one maybe for like videos... one specifically just for music\" and \"ChatGPT has full authority to add pillars.\"",
+    "steps": [
+     "Read HUB-CAMPAIGN-2026-12-12.md section C1 and DESIGN-FIRST.md whole before starting.",
+     "Meet every point of the section and say in a short note how you checked each."
+    ],
+    "make": "hub_chatgpt_pillar-list_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as HUB-CAMPAIGN-2026-12-12.md section C1 says",
+    "done": "Claude checks it against section C1 and DESIGN-FIRST.md section 7, and it holds.",
+    "checks": [
+     "Claude reviews it; visual work goes on the review page with before/after screenshots from tools/review/shoot.py."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_chatgpt.md"
+   },
+   "late": false
+  },
+  {
    "ai": "Claude",
    "src": "hub",
    "where": "Prometheus Hub",
@@ -3076,11 +3144,11 @@
    "where": "Prometheus Hub",
    "pid": "hub",
    "id": "HUB-CAR-01",
-   "title": "An optional shared atmosphere engine: the study, a prototype on two pillars, the numbers (branch carbon/HUB-CAR-01)",
+   "title": "The universal ambient atmosphere generator: Titan's optional atmosphere for every pillar, presets per page plus a 'throw everything' mode (branch carbon/HUB-CAR-01)",
    "status": "todo",
    "due": "2026-12-22",
    "class": "X",
-   "brief": "ATMOSPHERE-carbon.md",
+   "brief": "HUB-CAMPAIGN-2026-12-12.md",
    "items": 1,
    "closed": "",
    "review": "",
@@ -3098,6 +3166,40 @@
     "done": "Claude checks every acceptance point in ATMOSPHERE-carbon.md and they hold.",
     "checks": [
      "Claude runs it against ATMOSPHERE-carbon.md's acceptance list on the baseline."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_carbon.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Carbon",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-CAR-02",
+   "title": "Mythos becomes a playable LLM table modelled on Joseph's Epsilon game: a vertical slice (branch carbon/mythos-table)",
+   "status": "todo",
+   "due": "2026-12-29",
+   "class": "X",
+   "brief": "HUB-CAMPAIGN-2026-12-12.md",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 12 Dec call: expand Mythos \"significantly\" with \"a functioning app\" like his Godot game Epsilon: interactive D&D, custom dashboards, swappable characters and worlds, all dynamic through an LLM.",
+    "steps": [
+     "Read HUB-CAMPAIGN-2026-12-12.md section C7 and DESIGN-FIRST.md whole before starting.",
+     "Meet every point of the section and say in a short note how you checked each."
+    ],
+    "make": "hub_carbon_mythos-table_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as HUB-CAMPAIGN-2026-12-12.md section C7 says",
+    "done": "Claude checks it against section C7 and DESIGN-FIRST.md section 7, and it holds.",
+    "checks": [
+     "Claude reviews it with screenshots from tools/review/shoot.py; ChatGPT reviews the design before round two.",
+     "grep the branch for keys and tokens: none."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_carbon.md"
    },
@@ -3132,6 +3234,105 @@
     "done": "All four pillars mark the linked record; your check passes on the baseline you name and on current main; the 262 unit tests and Claude's browser proofs still pass.",
     "checks": [
      "Claude runs your check and the full browser proofs on current main, and opens one record per pillar by hand at 390 px."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_astra.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Astra",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-AST-02",
+   "title": "The town: more life, more depth, laid out for the final pillar list (branch astra/town-depth)",
+   "status": "queued",
+   "due": "2026-12-26",
+   "class": "X",
+   "brief": "HUB-CAMPAIGN-2026-12-12.md",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 12 Dec call: he likes the city with the pillars; \"more of like a animated effect, like more depth, and better.\" Waits for HUB-GPT-19.",
+    "steps": [
+     "Read HUB-CAMPAIGN-2026-12-12.md section C2 and DESIGN-FIRST.md whole before starting.",
+     "Meet every point of the section and say in a short note how you checked each."
+    ],
+    "make": "hub_astra_town-depth_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as HUB-CAMPAIGN-2026-12-12.md section C2 says",
+    "done": "Claude checks it against section C2 and DESIGN-FIRST.md section 7, and it holds.",
+    "checks": [
+     "Claude reviews it; visual work goes on the review page with before/after screenshots from tools/review/shoot.py."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_astra.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Astra",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-AST-03",
+   "title": "Click-in transitions at full fidelity, and a new sound palette for the Hub (branch astra/transitions)",
+   "status": "todo",
+   "due": "2026-12-22",
+   "class": "X",
+   "brief": "HUB-CAMPAIGN-2026-12-12.md",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 12 Dec call: the current click-in is \"super cheesy\"; he wants \"whimsical, psychedelic, over the top\" transitions and better audio.",
+    "steps": [
+     "Read HUB-CAMPAIGN-2026-12-12.md section C3 and C4 and DESIGN-FIRST.md whole before starting.",
+     "Meet every point of the section and say in a short note how you checked each."
+    ],
+    "make": "hub_astra_transitions_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as HUB-CAMPAIGN-2026-12-12.md section C3 and C4 says",
+    "done": "Claude checks it against section C3 and C4 and DESIGN-FIRST.md section 7, and it holds.",
+    "checks": [
+     "Claude reviews it; visual work goes on the review page with before/after screenshots from tools/review/shoot.py."
+    ],
+    "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_astra.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Astra",
+   "src": "hub",
+   "where": "Prometheus Hub",
+   "pid": "hub",
+   "id": "HUB-AST-04",
+   "title": "Odyssey, Kin and Athenaeum refined and visually stimulating, one at a time (branches astra/odyssey, astra/kin, astra/athenaeum)",
+   "status": "queued",
+   "due": "2026-12-30",
+   "class": "X",
+   "brief": "HUB-CAMPAIGN-2026-12-12.md",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "reopened": "",
+   "delivered": null,
+   "detail": {
+    "why": "Joseph, 12 Dec call: \"a lot, a lot, a lot of attention on the Odyssey and the Kin and the Athenium. Those are the three that I seem to go to.\"",
+    "steps": [
+     "Read HUB-CAMPAIGN-2026-12-12.md section C6 and DESIGN-FIRST.md whole before starting.",
+     "Meet every point of the section and say in a short note how you checked each."
+    ],
+    "make": "hub_astra_three-pillars_{YYYYMMDD-HHMM}.md",
+    "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+    "shape": "as HUB-CAMPAIGN-2026-12-12.md section C6 says",
+    "done": "Claude checks it against section C6 and DESIGN-FIRST.md section 7, and it holds.",
+    "checks": [
+     "Claude reviews it; visual work goes on the review page with before/after screenshots from tools/review/shoot.py."
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/QUEUE_astra.md"
    },

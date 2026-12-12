@@ -56,10 +56,16 @@ News, prices and errands nobody acts on (his example: gas prices in Tehachapi, a
   redesign now"). Authorized, owner-directed creative work. Nobody redirects Astra to technical tasks or gives it chores. Claude
   plans around it, never in parallel with it, and judges it as a creative director on the review page.
 - **Gemini 4 Neon (Gemini):** visual experiences, atmosphere, assets, architectural visualization. Hearth's digital home first.
-  Each round must be visibly better than the last.
+  Each round must be visibly better than the last. **Reviewed first (Joseph, 12 Dec: "Neon should go under review first... I don't
+  trust it as much"):** every Neon submission gets an independent review before integration: our own screenshots from
+  `tools/review/shoot.py` on Neon's branch, matched against its code. Neon's own previews, renders and claims are not evidence.
+  Neon never merges its own work.
 - **Gemini 4 Carbon, Argon and other implementation agents:** substantial implementation, integration, graphics performance and
   the shared design system, each with one clear owner of each interface.
 - **ChatGPT:** architecture, critical review, usability evaluation, challenging design decisions. Less repeated fact-checking.
+  **Has full authority to add pillars** (Joseph, 12 Dec: "ChatGPT has full authority to add pillars. It's very smart."). It
+  settles the final pillar list (including his entertainment, videos and music ideas) before the town is redesigned. Retiring a
+  pillar stays Joseph's call.
 - **Muse:** integration, refinement, interaction quality, independent evaluation.
 - **Claude Duet:** bounded implementation commissions in Titan or Prometheus. Its Titan queue (DUET-*) is provisionally
   authorized. Classic Titan is preserved. Its budget is not spent on audits.
@@ -69,7 +75,8 @@ News, prices and errands nobody acts on (his example: gas prices in Tehachapi, a
 
 ## 4. The flagships
 
-Depth before breadth. No new pillars without a compelling reason.
+Depth before breadth. New pillars are ChatGPT's decision (HUB-GPT-19, see the campaign page), settled once before the town is
+redesigned. After the Hub city, the most attention goes to **Odyssey, Kin and Athenaeum**, the three Joseph uses most.
 
 1. **Prometheus Hub** (the desk, the orrery, the entry to everything)
 2. **Hephaestus Hearth** (the digital home)
@@ -97,6 +104,15 @@ on a phone, with reduced motion.
 | The first ten seconds | Muse | Hub | `docs/architecture/assignments/FIRST-TEN-SECONDS-muse.md` (HUB-MUS-16) |
 | Titan's new front: Study and Lab | Claude Duet | Titan | `titan-reliquary/docs/agents/assignments/DUET-QUEUE.md` (DUET-4) |
 | Midas's signature experience brief | Muse | Midas | MID-MUS-07 |
+| The final pillar list (first; the town waits for it) | ChatGPT | Hub | `HUB-CAMPAIGN-2026-12-12.md` C1 (HUB-GPT-19) |
+| The town: more life and depth | Astra 6.3 | Hub | C2 (HUB-AST-02), after HUB-GPT-19 |
+| Click-in transitions, full fidelity; sound | Astra 6.3, Neon assets | Hub | C3, C4 (HUB-AST-03, HUB-GEM-34) |
+| Universal ambient atmosphere generator | Gemini 4 Carbon | all | C5 (extends HUB-CAR-01) |
+| Odyssey, Kin, Athenaeum refined | Astra 6.3 | Odyssey, Kin, Athenaeum | C6 (HUB-AST-04) |
+| Mythos: a playable LLM table (from Epsilon) | Gemini 4 Carbon; ChatGPT design review | Mythos | C7 (HUB-CAR-02) |
+| Garage: vehicles up front | Claude (step 1 done), then Astra or Carbon | Garage | C8 |
+
+All of the rows from "The final pillar list" down are in `docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md`.
 
 Experiment aggressively, but in isolation: branches (`lab/*`, `astra/*`, `carbon/*`, `neon/*`, `duet/*`), lab pages and previews.
 No experiment replaces an interface Joseph has not approved. Nothing deletes authoritative data, weakens privacy, adds a second

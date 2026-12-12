@@ -1,6 +1,6 @@
 HOMEWORK — Gemini (every pillar)
 
-Updated 2026-12-12 15:51 UTC. 26 to do across 9 pillars.
+Updated 2026-12-12 16:23 UTC. 27 to do across 9 pillars.
 
 When Joseph asks 'do you have any homework for the Prometheus Hub project?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next, and keep going until every task you can do in this session is done. Then give Joseph a summary: for each task you worked, its id, done or not, the file (or branch) you saved and where, and what stopped you if it is not done; then how many are left. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -28,7 +28,8 @@ IN THIS ORDER:
 8. [Athenaeum · Idea Vault] ATH-GEM-27 · Athenaeum: the 1917 Mexican Constitution entry re-cited, and day-level sources for the Coloma gold find and the Treaty of Guadalupe Hidalgo · due 2026-12-17
 9. [Privacy · CA DROP] PRI-GEM-23 · Privacy: two rows re-cited on pages that carry them (ChexSystems' freeze phone number; Meta's 'Activity from other businesses' settings path) · due 2026-12-17
 10. [Hephaestus Hearth] HEA-GEM-41 · Hearth 3D, round 3 on main d154: labels that never overlap, furniture for the 5 empty rooms, 30 fps budget · due 2026-12-19
-11. [Hephaestus Hearth] HEA-GEM-50 · Hearth: the arrival, the home as a place you walk up to and into (a lab page on the same 3D scene, after 42 and 41) · due 2026-12-23
+11. [Prometheus Hub] HUB-GEM-34 · Neon: the transition films and the atmosphere presets' imagery, made with the existing Gemini tooling only (branch neon/transitions) · due 2026-12-22
+12. [Hephaestus Hearth] HEA-GEM-50 · Hearth: the arrival, the home as a place you walk up to and into (a lab page on the same 3D scene, after 42 and 41) · due 2026-12-23
 
 ==================== 1. HEPHAESTUS HEARTH ====================
 ## 1. HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other)
@@ -527,8 +528,50 @@ IN THIS ORDER:
 - an index.html, app.js or app.css in the zip
 - a criterion marked pass without a number
 
-==================== 11. HEPHAESTUS HEARTH ====================
-## 11. HEA-GEM-50 · Hearth: the arrival, the home as a place you walk up to and into (a lab page on the same 3D scene, after 42 and 41)
+==================== 11. PROMETHEUS HUB ====================
+## 11. HUB-GEM-34 · Neon: the transition films and the atmosphere presets' imagery, made with the existing Gemini tooling only (branch neon/transitions)
+
+**Due:** 2026-12-22 · **State:** now
+
+**What it unlocks:** Assets Astra and Carbon can wire in once they pass review.
+
+**Read first:**
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C3 and C5: the whole commission)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)
+
+**Do this:**
+1. Read HUB-CAMPAIGN-2026-12-12.md section C3 and C5 and DESIGN-FIRST.md whole before starting.
+2. Meet every point of the section and say in a short note how you checked each.
+
+**Make:** `hub_gemini_transitions_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `as HUB-CAMPAIGN-2026-12-12.md section C3 and C5 says`
+
+**Before you save, check every one of these yourself:**
+- [ ] Every point in section C3 and C5 is met.
+- [ ] No real personal data.
+- [ ] No API key or token anywhere in what you deliver.
+- [ ] Nothing outside what the brief allows is changed.
+
+**How many:** 1
+
+**Done when:** Claude checks it against section C3 and C5 and DESIGN-FIRST.md section 7, and it holds.
+
+**How Claude checks it:**
+- Independent review first (Joseph: Neon "should go under review first"): Claude shoots Neon's branch with tools/review/shoot.py and matches the shots to the code; Neon's own previews and renders are not evidence.
+- Nothing is integrated until that review holds.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a point in section C3 and C5 is not met
+- visual work without real screenshots (concept art is not evidence)
+- real personal data
+- an API key or token in any file
+- delivered anywhere but the place named here
+
+==================== 12. HEPHAESTUS HEARTH ====================
+## 12. HEA-GEM-50 · Hearth: the arrival, the home as a place you walk up to and into (a lab page on the same 3D scene, after 42 and 41)
 
 **Due:** 2026-12-23 · **State:** now
 

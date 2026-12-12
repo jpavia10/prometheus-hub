@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 15:51 UTC",
+ "updated": "2026-12-12 16:23 UTC",
  "pillars": [
   {
    "id": "hub",
@@ -8,11 +8,11 @@
    "live": "https://jpavia10.github.io/prometheus-hub/",
    "open": {
     "grok": 0,
-    "gemini": 2,
+    "gemini": 3,
     "muse": 2,
-    "chatgpt": 2,
-    "carbon": 1,
-    "astra": 0,
+    "chatgpt": 3,
+    "carbon": 2,
+    "astra": 3,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
