@@ -1,6 +1,6 @@
 {
- "built": "2026-12-12T20:06:25Z",
- "checked": "2026-12-12T20:06:25Z",
+ "built": "2026-12-12T20:19:49Z",
+ "checked": "2026-12-12T20:19:49Z",
  "version": 2,
  "today": "2026-12-12",
  "sources": {
@@ -19,7 +19,7 @@
    "synced": "2026-12-12T20:06:25Z"
   },
   "titan_scores": 203,
-  "hub_scores": 703,
+  "hub_scores": 709,
   "pending_scores": 3
  },
  "totals": {
@@ -51,20 +51,20 @@
    },
    "probation": false,
    "scores": {
-    "n": 442,
-    "avg": 8.71,
-    "last10": 9.8,
+    "n": 446,
+    "avg": 8.7,
+    "last10": 9.0,
     "last": {
      "ai": "Gemini",
-     "n": 522,
+     "n": 695,
      "date": "2026-12-12",
-     "what": "kin_gemini_research-log_20261211-1815.json",
-     "task": "KIN-GEM-66",
+     "what": "Cinematic transitions, 6 keyframes + player (Neon zip)",
+     "task": "HUB-GEM-34",
      "where": "Prometheus Hub",
-     "accepted": 2,
+     "accepted": 1,
      "sent_back": false,
-     "score": 10.0,
-     "pillar": "Kin"
+     "score": 6.0,
+     "pillar": "Prometheus Hub"
     }
    }
   },
@@ -87,19 +87,19 @@
    },
    "probation": true,
    "scores": {
-    "n": 188,
+    "n": 189,
     "avg": 9.53,
-    "last10": 10.0,
+    "last10": 9.9,
     "last": {
      "ai": "Grok",
-     "n": 605,
+     "n": 696,
      "date": "2026-12-12",
-     "what": "grok_browser-recheck-addendum_20261211-1945.md",
-     "task": "(notes)",
+     "what": "hub_grok_cinematic-system_20261212.md + hub_grok_provenance-manifest_20261212.json + 11 stills, 6 clips",
+     "task": "HUB C3",
      "where": "Prometheus Hub",
      "accepted": 2,
      "sent_back": false,
-     "score": 10.0,
+     "score": 9.0,
      "pillar": "Prometheus Hub"
     }
    }
@@ -123,20 +123,20 @@
    },
    "probation": false,
    "scores": {
-    "n": 246,
-    "avg": 9.53,
-    "last10": 10.0,
+    "n": 247,
+    "avg": 9.52,
+    "last10": 9.8,
     "last": {
      "ai": "Muse",
-     "n": 689,
+     "n": 697,
      "date": "2026-12-12",
-     "what": "selling_muse_r10-usps-coins-check_20261212-0354.md",
-     "task": "SEL-MUS-08",
+     "what": "hub_muse_return-ledger-prototype_20261212.html (SHA-256 306b7966...) + README, navigation contract, supplements",
+     "task": "HUB C1 supplement",
      "where": "Prometheus Hub",
-     "accepted": 2,
+     "accepted": 1,
      "sent_back": false,
-     "score": 10.0,
-     "pillar": "Agora"
+     "score": 8.0,
+     "pillar": "Prometheus Hub"
     }
    }
   },
@@ -2090,7 +2090,7 @@
    "brief": "HUB-CAMPAIGN-2026-12-12.md",
    "items": 1,
    "closed": "",
-   "review": "",
+   "review": "Reviewed by Claude 2026-12-12 (docs/review/NEON-REVIEW-2026-12-12.md): first Neon drop shot and played on branch neon/review-20261212 (91cffcc). Portal kept as a reference (9), studio not adopted (8), rotunda manifest kept, art not (8), transitions 6: state the real resolution, deliver or drop the Veo clip, paint in the town's style from docs/town/town-contract.v1.json, hide panels on phones. Still open.",
    "reopened": "",
    "delivered": null,
    "detail": {
@@ -57096,6 +57096,78 @@
   },
   {
    "ai": "Gemini",
+   "n": 692,
+   "date": "2026-12-12",
+   "what": "Atmosphere studio \"Living Sky & Spectacle\" (Neon zip, SHA-256 in review/neon-20261212/SOURCE.md)",
+   "task": "HUB-GEM-34",
+   "where": "Prometheus Hub",
+   "accepted": 1,
+   "sent_back": false,
+   "score": 8.0,
+   "pillar": "Prometheus Hub"
+  },
+  {
+   "ai": "Gemini",
+   "n": 693,
+   "date": "2026-12-12",
+   "what": "Chromatic portal \"Aether-Loom\" (Neon zip)",
+   "task": "HUB-GEM-34",
+   "where": "Prometheus Hub",
+   "accepted": 2,
+   "sent_back": false,
+   "score": 9.0,
+   "pillar": "Prometheus Hub"
+  },
+  {
+   "ai": "Gemini",
+   "n": 694,
+   "date": "2026-12-12",
+   "what": "Reusable rotunda, three.js (Neon zip)",
+   "task": "HUB-GEM-34",
+   "where": "Prometheus Hub",
+   "accepted": 1,
+   "sent_back": false,
+   "score": 8.0,
+   "pillar": "Prometheus Hub"
+  },
+  {
+   "ai": "Gemini",
+   "n": 695,
+   "date": "2026-12-12",
+   "what": "Cinematic transitions, 6 keyframes + player (Neon zip)",
+   "task": "HUB-GEM-34",
+   "where": "Prometheus Hub",
+   "accepted": 1,
+   "sent_back": false,
+   "score": 6.0,
+   "pillar": "Prometheus Hub"
+  },
+  {
+   "ai": "Grok",
+   "n": 696,
+   "date": "2026-12-12",
+   "what": "hub_grok_cinematic-system_20261212.md + hub_grok_provenance-manifest_20261212.json + 11 stills, 6 clips",
+   "task": "HUB C3",
+   "where": "Prometheus Hub",
+   "accepted": 2,
+   "sent_back": false,
+   "score": 9.0,
+   "pillar": "Prometheus Hub"
+  },
+  {
+   "ai": "Muse",
+   "n": 697,
+   "date": "2026-12-12",
+   "what": "hub_muse_return-ledger-prototype_20261212.html (SHA-256 306b7966...) + README, navigation contract, supplements",
+   "task": "HUB C1 supplement",
+   "where": "Prometheus Hub",
+   "accepted": 1,
+   "sent_back": false,
+   "score": 8.0,
+   "pillar": "Prometheus Hub"
+  },
+  {
+   "ai": "Gemini",
    "n": 1,
    "date": "2026-11-20",
    "what": "midas_gemini_flex-terms_20261116-2040.json",
@@ -57312,57 +57384,9 @@
  ],
  "quality": {
   "totals": {
-   "scores_n": 906,
-   "avg": 9.1,
+   "scores_n": 912,
+   "avg": 9.09,
    "last10": [
-    {
-     "date": "2026-12-12",
-     "score": 10.0,
-     "pillar": "Quartermaster",
-     "sent_back": false,
-     "task": "QMR-MUS-04",
-     "what": "quartermaster_muse_r11-ship-supplies-check_20261212-0356.md"
-    },
-    {
-     "date": "2026-12-12",
-     "score": 10.0,
-     "pillar": "Quartermaster",
-     "sent_back": false,
-     "task": "QMR-MUS-05",
-     "what": "quartermaster_muse_r11-staples-check_20261212-0356.md"
-    },
-    {
-     "date": "2026-12-12",
-     "score": 10.0,
-     "pillar": "Records",
-     "sent_back": false,
-     "task": "REC-MUS-09",
-     "what": "records_muse_r10-kern-recorder-check_20261212-0355.md"
-    },
-    {
-     "date": "2026-12-12",
-     "score": 10.0,
-     "pillar": "Records",
-     "sent_back": false,
-     "task": "REC-MUS-07",
-     "what": "records_muse_r10-real-id-check_20261212-0355.md"
-    },
-    {
-     "date": "2026-12-12",
-     "score": 10.0,
-     "pillar": "Records",
-     "sent_back": false,
-     "task": "REC-MUS-08",
-     "what": "records_muse_r10-ssa-check_20261212-0355.md"
-    },
-    {
-     "date": "2026-12-12",
-     "score": 10.0,
-     "pillar": "Agora",
-     "sent_back": false,
-     "task": "SEL-MUS-09",
-     "what": "selling_muse_r10-buyback-check_20261212-0355.md"
-    },
     {
      "date": "2026-12-12",
      "score": 10.0,
@@ -57394,52 +57418,68 @@
      "sent_back": false,
      "task": "HUB C2-C5",
      "what": "hub_chatgpt_foundation_20261212.zip (SHA-256 verified)"
+    },
+    {
+     "date": "2026-12-12",
+     "score": 8.0,
+     "pillar": "Prometheus Hub",
+     "sent_back": false,
+     "task": "HUB-GEM-34",
+     "what": "Atmosphere studio \"Living Sky & Spectacle\" (Neon zip, SHA-256 in review/neon-202"
+    },
+    {
+     "date": "2026-12-12",
+     "score": 9.0,
+     "pillar": "Prometheus Hub",
+     "sent_back": false,
+     "task": "HUB-GEM-34",
+     "what": "Chromatic portal \"Aether-Loom\" (Neon zip)"
+    },
+    {
+     "date": "2026-12-12",
+     "score": 8.0,
+     "pillar": "Prometheus Hub",
+     "sent_back": false,
+     "task": "HUB-GEM-34",
+     "what": "Reusable rotunda, three.js (Neon zip)"
+    },
+    {
+     "date": "2026-12-12",
+     "score": 6.0,
+     "pillar": "Prometheus Hub",
+     "sent_back": false,
+     "task": "HUB-GEM-34",
+     "what": "Cinematic transitions, 6 keyframes + player (Neon zip)"
+    },
+    {
+     "date": "2026-12-12",
+     "score": 9.0,
+     "pillar": "Prometheus Hub",
+     "sent_back": false,
+     "task": "HUB C3",
+     "what": "hub_grok_cinematic-system_20261212.md + hub_grok_provenance-manifest_20261212.js"
+    },
+    {
+     "date": "2026-12-12",
+     "score": 8.0,
+     "pillar": "Prometheus Hub",
+     "sent_back": false,
+     "task": "HUB C1 supplement",
+     "what": "hub_muse_return-ledger-prototype_20261212.html (SHA-256 306b7966...) + README, n"
     }
    ],
-   "last10_avg": 9.7,
+   "last10_avg": 8.5,
    "sent_back": 46,
-   "sent_back_rate": 0.0508,
+   "sent_back_rate": 0.0504,
    "on_time": 728,
    "on_time_of": 735,
    "on_time_rate": 0.9905
   },
   "by_ai": {
    "Gemini": {
-    "scores_n": 442,
-    "avg": 8.71,
+    "scores_n": 446,
+    "avg": 8.7,
     "last10": [
-     {
-      "date": "2026-12-11",
-      "score": 9.0,
-      "pillar": "Quartermaster",
-      "sent_back": false,
-      "task": "QMR-GEM-02",
-      "what": "quartermaster_gemini_run-cost_20261211-1830.json"
-     },
-     {
-      "date": "2026-12-11",
-      "score": 10.0,
-      "pillar": "Quartermaster",
-      "sent_back": false,
-      "task": "QMR-GEM-03",
-      "what": "quartermaster_gemini_ship-supplies_20261211-1830.json"
-     },
-     {
-      "date": "2026-12-11",
-      "score": 10.0,
-      "pillar": "Quartermaster",
-      "sent_back": false,
-      "task": "QMR-GEM-01",
-      "what": "quartermaster_gemini_staples_20261211-1830.json"
-     },
-     {
-      "date": "2026-12-11",
-      "score": 10.0,
-      "pillar": "Records",
-      "sent_back": false,
-      "task": "REC-GEM-16",
-      "what": "records_gemini_passport_20261211-1800.json"
-     },
      {
       "date": "2026-12-11",
       "score": 10.0,
@@ -57487,27 +57527,51 @@
       "sent_back": false,
       "task": "KIN-GEM-66",
       "what": "kin_gemini_research-log_20261211-1815.json"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 8.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB-GEM-34",
+      "what": "Atmosphere studio \"Living Sky & Spectacle\" (Neon zip, SHA-256 in review/neon-202"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 9.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB-GEM-34",
+      "what": "Chromatic portal \"Aether-Loom\" (Neon zip)"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 8.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB-GEM-34",
+      "what": "Reusable rotunda, three.js (Neon zip)"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 6.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB-GEM-34",
+      "what": "Cinematic transitions, 6 keyframes + player (Neon zip)"
      }
     ],
-    "last10_avg": 9.8,
+    "last10_avg": 9.0,
     "sent_back": 36,
-    "sent_back_rate": 0.0814,
+    "sent_back_rate": 0.0807,
     "on_time": 398,
     "on_time_of": 399,
     "on_time_rate": 0.9975
    },
    "Grok": {
-    "scores_n": 188,
+    "scores_n": 189,
     "avg": 9.53,
     "last10": [
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Odyssey",
-      "sent_back": false,
-      "task": "ODY-GRK-08",
-      "what": "odyssey_grok_r11-mexico-entry-check_20261211-1931.md"
-     },
      {
       "date": "2026-12-12",
       "score": 10.0,
@@ -57579,9 +57643,17 @@
       "sent_back": false,
       "task": "(notes)",
       "what": "grok_browser-recheck-addendum_20261211-1945.md"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 9.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB C3",
+      "what": "hub_grok_cinematic-system_20261212.md + hub_grok_provenance-manifest_20261212.js"
      }
     ],
-    "last10_avg": 10.0,
+    "last10_avg": 9.9,
     "sent_back": 1,
     "sent_back_rate": 0.0053,
     "on_time": 139,
@@ -57589,17 +57661,9 @@
     "on_time_rate": 0.9929
    },
    "Muse": {
-    "scores_n": 246,
-    "avg": 9.53,
+    "scores_n": 247,
+    "avg": 9.52,
     "last10": [
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Privacy",
-      "sent_back": false,
-      "task": "PRI-MUS-12",
-      "what": "privacy_muse_r7-amazon-check_20261212-0356.md"
-     },
      {
       "date": "2026-12-12",
       "score": 10.0,
@@ -57671,11 +57735,19 @@
       "sent_back": false,
       "task": "SEL-MUS-08",
       "what": "selling_muse_r10-usps-coins-check_20261212-0354.md"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 8.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB C1 supplement",
+      "what": "hub_muse_return-ledger-prototype_20261212.html (SHA-256 306b7966...) + README, n"
      }
     ],
-    "last10_avg": 10.0,
+    "last10_avg": 9.8,
     "sent_back": 8,
-    "sent_back_rate": 0.0325,
+    "sent_back_rate": 0.0324,
     "on_time": 180,
     "on_time_of": 185,
     "on_time_rate": 0.973
@@ -60231,57 +60303,9 @@
     "on_time_rate": 1.0
    },
    "Prometheus Hub": {
-    "scores_n": 51,
-    "avg": 9.18,
+    "scores_n": 57,
+    "avg": 9.05,
     "last10": [
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Prometheus Hub",
-      "sent_back": false,
-      "task": "HUB-GRK-07",
-      "what": "hub_grok_weather-chip_20261211-1720.json"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Prometheus Hub",
-      "sent_back": false,
-      "task": "HUB-GRK-09",
-      "what": "hub_grok_links_20261211-1945.json"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Prometheus Hub",
-      "sent_back": false,
-      "task": "(notes)",
-      "what": "grok_browser-recheck-addendum_20261211-1945.md"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Prometheus Hub",
-      "sent_back": false,
-      "task": "DUET-3",
-      "what": "hub_duet_redteam_20261211-2018.zip (5 failing tests + helpers + notes)"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Prometheus Hub",
-      "sent_back": false,
-      "task": "HUB-GPT-15",
-      "what": "hub_chatgpt_redteam-r2_20261212-0359.zip (SHA-256 verified)"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Prometheus Hub",
-      "sent_back": false,
-      "task": "HUB-GPT-11",
-      "what": "hub_chatgpt_work-trace_20261212-0356.zip + verification note (SHA-256 verified)"
-     },
      {
       "date": "2026-12-12",
       "score": 10.0,
@@ -60313,11 +60337,59 @@
       "sent_back": false,
       "task": "HUB C2-C5",
       "what": "hub_chatgpt_foundation_20261212.zip (SHA-256 verified)"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 8.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB-GEM-34",
+      "what": "Atmosphere studio \"Living Sky & Spectacle\" (Neon zip, SHA-256 in review/neon-202"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 9.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB-GEM-34",
+      "what": "Chromatic portal \"Aether-Loom\" (Neon zip)"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 8.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB-GEM-34",
+      "what": "Reusable rotunda, three.js (Neon zip)"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 6.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB-GEM-34",
+      "what": "Cinematic transitions, 6 keyframes + player (Neon zip)"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 9.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB C3",
+      "what": "hub_grok_cinematic-system_20261212.md + hub_grok_provenance-manifest_20261212.js"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 8.0,
+      "pillar": "Prometheus Hub",
+      "sent_back": false,
+      "task": "HUB C1 supplement",
+      "what": "hub_muse_return-ledger-prototype_20261212.html (SHA-256 306b7966...) + README, n"
      }
     ],
-    "last10_avg": 9.6,
+    "last10_avg": 8.4,
     "sent_back": 1,
-    "sent_back_rate": 0.0196,
+    "sent_back_rate": 0.0175,
     "on_time": 35,
     "on_time_of": 38,
     "on_time_rate": 0.9211
@@ -62782,41 +62854,9 @@
      "on_time_rate": 1.0
     },
     "Prometheus Hub": {
-     "scores_n": 23,
-     "avg": 8.78,
+     "scores_n": 27,
+     "avg": 8.63,
      "last10": [
-      {
-       "date": "2026-11-24",
-       "score": 10.0,
-       "pillar": "Prometheus Hub",
-       "sent_back": false,
-       "task": "Claude (reproduced)",
-       "what": "Run 7 checker audit: hub_gemini_supp-run7-checker-audit_20261124-0016, -part2_20"
-      },
-      {
-       "date": "2026-11-24",
-       "score": 8.0,
-       "pillar": "Prometheus Hub",
-       "sent_back": false,
-       "task": "HUB-GEM-19 to 21, FOR-GEM-07",
-       "what": "Run 7 hub audits: hub_gemini_{a11y-recheck-2,realm-labels,painting-focus-2}_2026"
-      },
-      {
-       "date": "2026-11-24",
-       "score": 9.0,
-       "pillar": "Prometheus Hub",
-       "sent_back": false,
-       "task": "HEA-GEM-29 to 31, MON-GEM-07, ICA-GEM-14, OBS-GEM-07, KAI-GEM-15, BAS-GEM-13/14, AET-GEM-16/17, REC-GEM-10/11, KIN-GEM-06, CON-GEM-09/10, PRI-GEM-14, GAR-GEM-16, GAM-GEM-08, HER-GEM-13/14, MYT-GEM-05, ARG-GEM-13, FDY-GEM-07, APO-GEM-13/14, ATH-GEM-06",
-       "what": "Run 7 other pillars (27 files): Hearth deck permit, finish and members; Money is"
-      },
-      {
-       "date": "2026-11-25",
-       "score": 10.0,
-       "pillar": "Prometheus Hub",
-       "sent_back": false,
-       "task": "HUB-GEM-22 to 24",
-       "what": "Run 8 hub: hub_gemini_home-audit_20261124-2031, hub_gemini_weather-scenes_202611"
-      },
       {
        "date": "2026-11-25",
        "score": 9.0,
@@ -62864,11 +62904,43 @@
        "sent_back": false,
        "task": "HUB-GEM-32",
        "what": "hub_gemini_run8-fixes_20261208-0158.json"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 8.0,
+       "pillar": "Prometheus Hub",
+       "sent_back": false,
+       "task": "HUB-GEM-34",
+       "what": "Atmosphere studio \"Living Sky & Spectacle\" (Neon zip, SHA-256 in review/neon-202"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 9.0,
+       "pillar": "Prometheus Hub",
+       "sent_back": false,
+       "task": "HUB-GEM-34",
+       "what": "Chromatic portal \"Aether-Loom\" (Neon zip)"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 8.0,
+       "pillar": "Prometheus Hub",
+       "sent_back": false,
+       "task": "HUB-GEM-34",
+       "what": "Reusable rotunda, three.js (Neon zip)"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 6.0,
+       "pillar": "Prometheus Hub",
+       "sent_back": false,
+       "task": "HUB-GEM-34",
+       "what": "Cinematic transitions, 6 keyframes + player (Neon zip)"
       }
      ],
-     "last10_avg": 8.5,
+     "last10_avg": 7.9,
      "sent_back": 1,
-     "sent_back_rate": 0.0435,
+     "sent_back_rate": 0.037,
      "on_time": 16,
      "on_time_of": 17,
      "on_time_rate": 0.9412
@@ -64376,8 +64448,8 @@
      "on_time_rate": 1.0
     },
     "Prometheus Hub": {
-     "scores_n": 8,
-     "avg": 9.62,
+     "scores_n": 9,
+     "avg": 9.56,
      "last10": [
       {
        "date": "2026-11-16",
@@ -64442,9 +64514,17 @@
        "sent_back": false,
        "task": "(notes)",
        "what": "grok_browser-recheck-addendum_20261211-1945.md"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 9.0,
+       "pillar": "Prometheus Hub",
+       "sent_back": false,
+       "task": "HUB C3",
+       "what": "hub_grok_cinematic-system_20261212.md + hub_grok_provenance-manifest_20261212.js"
       }
      ],
-     "last10_avg": 9.62,
+     "last10_avg": 9.56,
      "sent_back": 0,
      "sent_back_rate": 0.0,
      "on_time": 5,
@@ -66222,8 +66302,8 @@
      "on_time_rate": 1.0
     },
     "Prometheus Hub": {
-     "scores_n": 9,
-     "avg": 9.56,
+     "scores_n": 10,
+     "avg": 9.4,
      "last10": [
       {
        "date": "2026-11-25",
@@ -66296,9 +66376,17 @@
        "sent_back": false,
        "task": "HUB-MUS-12",
        "what": "hub_muse_workflows-phone_20261212-0432.json"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 8.0,
+       "pillar": "Prometheus Hub",
+       "sent_back": false,
+       "task": "HUB C1 supplement",
+       "what": "hub_muse_return-ledger-prototype_20261212.html (SHA-256 306b7966...) + README, n"
       }
      ],
-     "last10_avg": 9.56,
+     "last10_avg": 9.4,
      "sent_back": 0,
      "sent_back_rate": 0.0,
      "on_time": 7,
