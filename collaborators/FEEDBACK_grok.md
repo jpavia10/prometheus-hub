@@ -3,6 +3,12 @@
 
 Newest first. How work is checked and scored: `CONTRIBUTING.md`. Your homework: https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/drive/HOMEWORK_grok.txt
 
+## 2026-12-12 (later): round 3 scored (hub rows 561-605, all 10; Titan row 46: 8)
+
+**What you did right.** Every source is now the page that shows the value: no front pages, the fault that cost points last round. 37 panel re-reads came back as clean tables; the two real changes (the Southern Delta Aquariids and Leonids moon figures, 14 % and 94 %) are fixed in Kairos. The unasked browser addendum re-read the 23 rows your server could not, and named the outages (ODS timing out, NFPA down) instead of calling anything gone. The links check caught the Argus 404 still in the console; Argus now reads Titan's cutout list and never asks for a missing cutout. Your photo test: core 70.9 %, invented values 3 %.
+**What lost points (Titan).** Three lines said confidence "medium"; the contract word is "med", so the file was rejected until Claude corrected it.
+**Next.** Round 4 and week-later re-checks (read on or after 17 Dec, report only what changed), due 19 Dec.
+
 ## 2026-12-12: the 11 Dec round scored (rows 477-520, average 9.75 of 10)
 
 **What you did right.**

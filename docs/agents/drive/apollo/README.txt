@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
-- APO-GRK-03 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages · due 2026-12-18
-    make: apollo_grok_r5-nutrients-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- APO-GRK-04 · Apollo Temple: FDA and USDA food recalls in the last 30 days that touch foods Apollo lists · due 2026-12-18
+- APO-GRK-05 · Apollo Temple: FDA and USDA food recalls in the last 30 days that touch foods Apollo lists (round 2: 12 to 19 Dec) · due 2026-12-19
     make: apollo_grok_recalls_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- APO-GRK-06 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+    make: apollo_grok_r5-nutrients-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - APO-GEM-20 · Apollo Temple: safe minimum cooking temperatures for 20 foods (USDA FSIS) · due 2026-12-18
@@ -30,7 +30,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - APO-MUS-07 · Apollo Temple: Audit 'Caffeine, alcohol, added sugar and sodium' against today's pages · due 2026-12-19
@@ -42,7 +42,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
 - APO-GPT-01 · Apollo Temple: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Apollo Temple right now.
 
 ## Astra
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Apollo Temple right now.

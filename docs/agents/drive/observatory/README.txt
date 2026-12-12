@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
-- OBS-GRK-09 · Observatory: What changed in 'Five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon' against today's pages · due 2026-12-19
-    make: observatory_grok_r11-accounts-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- OBS-GRK-10 · Observatory: What changed in 'Each subject's scheduled 2027 events (conferences, launches, data releases)' against today's pages · due 2026-12-19
+- OBS-GRK-11 · Observatory: What changed in 'Each subject's scheduled 2027 events (conferences, launches, data releases)' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
     make: observatory_grok_r11-events-2027-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- OBS-GRK-12 · Observatory: What changed in 'Five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+    make: observatory_grok_r11-accounts-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - OBS-GEM-13 · Observatory: NASA and ESA mission milestones scheduled for 2027 (launches, flybys, landings) · due 2026-12-18
@@ -30,7 +30,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - OBS-MUS-06 · Observatory: Audit '40 terms across the 8 subjects with their official definitions' against today's pages · due 2026-12-19
@@ -42,7 +42,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
 - OBS-GPT-01 · Observatory: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Observatory right now.
 
 ## Astra
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Observatory right now.

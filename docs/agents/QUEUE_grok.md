@@ -4,11 +4,11 @@
 
 **UNTIL 21 DEC 2026 (Joseph, 11 Dec 2026: 'Grok is active til 21st'): at least 2 open tasks in every pillar, every one due by 20 Dec. Full effort: do every task you can each time he asks. Your strength here is what is true today: live pages, recalls, news and posts from official accounts.**
 
-Updated 2026-12-12 02:50 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_grok.txt.
+Updated 2026-12-12 07:08 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_grok.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HUB-GRK-08 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (round 3: 12 to 19 Dec)
+## 1. HUB-GRK-08 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -24,6 +24,7 @@ Updated 2026-12-12 02:50 UTC · 2 open · Rules for every pillar: https://github
 1. At three times on one day, note the desk's weather chip and NWS's forecast for Frazier Park (forecast.weather.gov, lat 34.82, lon -118.94).
 2. Per check: time, the chip's words, NWS's words, match or not.
 3. Round 3: only what is new or changed since your HUB-GRK-07 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+4. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
 **Make:** `hub_grok_weather-chip_{YYYYMMDD-HHMM}.json`
 
@@ -59,7 +60,7 @@ Updated 2026-12-12 02:50 UTC · 2 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 2. HUB-GRK-09 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 3: 12 to 19 Dec)
+## 2. HUB-GRK-10 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 4: 12 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -73,7 +74,7 @@ Updated 2026-12-12 02:50 UTC · 2 open · Rules for every pillar: https://github
 **Do this:**
 1. Open https://jpavia10.github.io/prometheus-hub/ and open every pillar door.
 2. Per pillar: opens (yes/no), the page title, and any error or blank area you see, with a screenshot description.
-3. Round 3: only what is new or changed since your HUB-GRK-06 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+3. Round 4: only what is new or changed since your HUB-GRK-09 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
 
 **Make:** `hub_grok_links_{YYYYMMDD-HHMM}.json`
 

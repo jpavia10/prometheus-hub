@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
-- KIN-GRK-06 · Kin: What changed in 'Ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107)' against today's pages · due 2026-12-19
-    make: kin_grok_r11-bonus-packet-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- KIN-GRK-07 · Kin: What changed in 'Family pictures for the Pavia, Sanders and Termenas albums' against today's pages · due 2026-12-19
+    make: kin_grok_r9-albumfam-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 - KIN-GRK-04 · Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65) · due 2026-12-18 · waits for its input file
     make: kin_grok_graves-check_{YYYYMMDD-HHMM}.md · how many: None · done when: 10 rows read against their pages.
 
 ## Gemini
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - KIN-GEM-61 · Kin album: the pictures the blog did not match by file name, searched by surname · due 2026-12-13
@@ -30,7 +30,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - KIN-MUS-10 · Kin: second reader on the 8 finds in Gemini's research log that Claude's reader could not open (L57, L59, L61, L63) · due 2026-12-19
@@ -42,7 +42,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
 - KIN-GPT-01 · Kin: phone walk-through, 10 findings with exact steps · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Kin right now.
 
 ## Astra
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Kin right now.

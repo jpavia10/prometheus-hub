@@ -4,15 +4,15 @@
 
 **UNTIL 21 DEC 2026 (Joseph, 11 Dec 2026: 'Grok is active til 21st'): at least 2 open tasks in every pillar, every one due by 20 Dec. Full effort: do every task you can each time he asks. Your strength here is what is true today: live pages, recalls, news and posts from official accounts.**
 
-Updated 2026-12-12 02:50 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_grok.txt.
+Updated 2026-12-12 07:08 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_grok.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. FDY-GRK-08 · Foundry: What changed in 'For each of the 11 inventions, the closest product on sale today, its price and what it lacks' against today's pages
+## 1. FDY-GRK-10 · Foundry: What changed in 'Price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun)' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
-**Why:** 'For each of the 11 inventions, the closest product on sale today, its price and what it lacks' is live in Foundry. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+**Why:** 'Price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun)' is live in Foundry. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
@@ -24,8 +24,10 @@ Updated 2026-12-12 02:50 UTC · 2 open · Rules for every pillar: https://github
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your FDY-GRK-09 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
-**Make:** `foundry_grok_r11-closest-product-check_{YYYYMMDD-HHMM}.md`
+**Make:** `foundry_grok_r11-parts-stock-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -46,11 +48,11 @@ Updated 2026-12-12 02:50 UTC · 2 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 2. FDY-GRK-09 · Foundry: What changed in 'Price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun)' against today's pages
+## 2. FDY-GRK-11 · Foundry: What changed in 'For each of the 11 inventions, the closest product on sale today, its price and what it lacks' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
-**Why:** 'Price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun)' is live in Foundry. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+**Why:** 'For each of the 11 inventions, the closest product on sale today, its price and what it lacks' is live in Foundry. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
@@ -62,8 +64,10 @@ Updated 2026-12-12 02:50 UTC · 2 open · Rules for every pillar: https://github
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your FDY-GRK-08 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
-**Make:** `foundry_grok_r11-parts-stock-check_{YYYYMMDD-HHMM}.md`
+**Make:** `foundry_grok_r11-closest-product-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 

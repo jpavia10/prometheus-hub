@@ -22,6 +22,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-12] Claude: deck d187: 03:46 intake: Grok's round 3, Astra's trip preparation, Argus asks for no missing photo
+- Grok (rows 561-605, all 10): 37 panel re-reads, 7 data files and an unasked browser addendum; sources are now the pages themselves (no front pages). Fixed from it: Kairos's Southern Delta Aquariids and Leonids moon figures (14 % and 94 %, confirmed on AMS); Argus reads Titan's cutout list so C263's reverse is shown from the plain photo with no failed request.
+- Astra (row 606): trip preparation as a lab page (`pillars/odyssey/lab/trip-prep/`), its check and 262 unit tests pass; it found that Bastion, Quartermaster, Odyssey and Kairos do not mark a record opened by link: now Astra's HUB-AST-01. Refill: Grok round 4 and week-later re-checks (24 read on or after 17 Dec).
+
 ### [2026-12-12] Claude: deck d186: homework check: 36 of Muse's 7 Dec files found unscored and taken in, panels fixed, Muse's floors refilled
 - Found 36 Muse files of 7 Dec (and 5 Titan change files) that every intake since 8 Dec had missed: the Forge showed them as delivered, but intakes searched Drive by time window. Scored rows 525-559 (one Grok row, 560); 35 tasks closed. The Forge build now names any delivery left unchecked for over a day.
 - Fixed from them (each confirmed on the page today): Bastion's SCE alert sign-up re-cited and CAL FIRE's incident texts flagged as reported retired; PayPal's and CDTFA's reworded lines; the Zion permit quote; Piano keys whose pages no longer state them; Atlas's final-pay citation (Labor Code 201 and 227.3). 9 of Muse's 23 history corrections applied (the 14 others wait on pages that refuse scripts); 17 of its Kin lineage searches added to the research log (L64-L80); the Kin intake checker now accepts conflict and hypothesis ids. Refill: 30 Muse tasks (panel audits, nine pillar phone walks, the weather chip's warm bias).

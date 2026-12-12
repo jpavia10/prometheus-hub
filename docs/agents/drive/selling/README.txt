@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
 - SEL-GRK-06 · Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027 (round 2: 8 to 18 Dec) · due 2026-12-18
     make: selling_grok_fee-changes_{YYYYMMDD-HHMM}.json · how many: 10 · done when: 10 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- SEL-GRK-08 · Agora: What changed in 'When an occasional seller in California needs a seller's permit, and what marketplaces collect for you (CDTFA)' against today's pages · due 2026-12-19
-    make: selling_grok_r11-sales-tax-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- SEL-GRK-09 · Agora: What changed in 'eBay's 2026 final value fees for coins and bullion' against today's pages · due 2026-12-19
+    make: selling_grok_r6-ebay-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - SEL-GEM-11 · Agora: the Form 1099-K thresholds for 2026 and 2027 · due 2026-12-13
@@ -30,7 +30,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - SEL-MUS-07 · Agora: Audit 'Grading fees: PCGS and NGC' against today's pages · due 2026-12-19
@@ -42,7 +42,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
 - SEL-GPT-01 · Agora: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Agora right now.
 
 ## Astra
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Agora right now.

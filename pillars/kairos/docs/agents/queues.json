@@ -2062,7 +2062,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-12",
      "id": "KAI-GRK-08",
      "title": "Kairos Meridian: What changed in 'Sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)' against today's pages",
@@ -2100,11 +2100,12 @@
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
-     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
-     "closed": "2026-12-10"
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12. Reviewed by Claude 2026-12-12 (score 10, row 589): Every row re-read against today's page: all agree, the rest marked unverified where a page refused a reader.",
+     "closed": "2026-12-10",
+     "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-12",
      "id": "KAI-GRK-09",
      "title": "Kairos Meridian: What changed in 'The sky in 2027' against today's pages",
@@ -2142,7 +2143,93 @@
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
-     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12. Reviewed by Claude 2026-12-12 (score 10, row 588): 10 agree; the Southern Delta Aquariids and Leonids moon figures had moved on AMS's calendar (14 % and 94 %): confirmed and fixed in Kairos.",
+     "closed": "2026-12-10",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "KAI-GRK-10",
+     "title": "Kairos Meridian: What changed in 'The sky in 2027' against today's pages (round 2: 12 to 19 Dec)",
+     "due": "2026-12-19",
+     "why": "'The sky in 2027' is live in Kairos Meridian. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/kairos/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kairos/research-r10.js"
+     ],
+     "steps": [
+      "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+      "Round 2: only what is new or changed since your KAI-GRK-09 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "kairos_grok_r10-sky-2027-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "12 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "closed": "2026-12-10"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "KAI-GRK-11",
+     "title": "Kairos Meridian: What changed in 'Sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)' against today's pages (a week later: 17 to 19 Dec)",
+     "due": "2026-12-19",
+     "why": "'Sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)' is live in Kairos Meridian. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/kairos/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kairos/research-r11.js"
+     ],
+     "steps": [
+      "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.",
+      "Round 2: only what is new or changed since your KAI-GRK-08 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.",
+      "Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer."
+     ],
+     "deliver": {
+      "file": "kairos_grok_r11-sun-2027-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "12 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
      "closed": "2026-12-10"
     }
    ]

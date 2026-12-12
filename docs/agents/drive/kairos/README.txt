@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
-- KAI-GRK-08 · Kairos Meridian: What changed in 'Sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)' against today's pages · due 2026-12-19
-    make: kairos_grok_r11-sun-2027-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- KAI-GRK-09 · Kairos Meridian: What changed in 'The sky in 2027' against today's pages · due 2026-12-19
+- KAI-GRK-10 · Kairos Meridian: What changed in 'The sky in 2027' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
     make: kairos_grok_r10-sky-2027-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- KAI-GRK-11 · Kairos Meridian: What changed in 'Sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+    make: kairos_grok_r11-sun-2027-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - KAI-GEM-22 · Kairos: Social Security and SSI payment dates in 2027 (SSA's own schedule) · due 2026-12-18
@@ -30,7 +30,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - KAI-MUS-07 · Kairos Meridian: Audit 'Mail and parcel holidays, 2027' against today's pages · due 2026-12-19
@@ -42,7 +42,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
 - KAI-GPT-01 · Kairos Meridian: phone walk-through, 10 findings with exact steps · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Kairos Meridian right now.
 
 ## Astra
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Kairos Meridian right now.

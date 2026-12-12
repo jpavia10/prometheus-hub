@@ -1,6 +1,6 @@
 HOMEWORK — Grok (every pillar)
 
-Updated 2026-12-12 02:50 UTC. 61 to do across 29 pillars.
+Updated 2026-12-12 07:08 UTC. 58 to do across 29 pillars.
 
 When Joseph asks 'do you have any homework for the Prometheus Hub project?', this page is the answer. Read it top to bottom and start on number 1 without asking. When one is done, start the next, and keep going until every task you can do in this session is done. Then give Joseph a summary: for each task you worked, its id, done or not, the file (or branch) you saved and where, and what stopped you if it is not done; then how many are left. Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md (read it once per session). Save every file in the pillar's Drive folder 'incoming (AI drop files)' under the exact name given; never in the chat, never for Joseph to copy.
 
@@ -8,7 +8,7 @@ WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE
 
 UNTIL 21 DEC 2026 (Joseph, 11 Dec 2026: 'Grok is active til 21st'): at least 2 open tasks in every pillar, every one due by 20 Dec. Full effort: do every task you can each time he asks. Your strength here is what is true today: live pages, recalls, news and posts from official accounts.
 
-TITAN RELIQUARY (its own loop, the exception): 5 homework sheets + 0 projects. Open the Drive doc 'Titan Reliquary/WORK QUEUE for Grok' (newest: https://raw.githubusercontent.com/jpavia10/titan-reliquary/main/docs/agents/QUEUE_grok.md) and follow its own order. Do Titan's sheets that are due first, then the list below by due date.
+TITAN RELIQUARY (its own loop, the exception): 2 homework sheets + 0 projects. Open the Drive doc 'Titan Reliquary/WORK QUEUE for Grok' (newest: https://raw.githubusercontent.com/jpavia10/titan-reliquary/main/docs/agents/QUEUE_grok.md) and follow its own order. Do Titan's sheets that are due first, then the list below by due date.
 
 EVERY TASK BELOW IS SENT BACK IF:
 - fewer rows than the count, or a row missing a field of the shape
@@ -21,58 +21,58 @@ IN THIS ORDER:
 1. [Midas Ledger] MID-GRK-01 · Give every debt in the book its APR, minimum, due day, limit and promo end · due 2026-11-09
 2. [Midas Ledger] MID-GRK-02 · A fresh book every Monday by noon PT · due 2026-11-09
 3. [Hephaestus Hearth] HEA-GRK-08 · Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators (round 2: 8 to 18 Dec) · due 2026-12-18
-4. [Apollo Temple] APO-GRK-03 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages · due 2026-12-18
-5. [Apollo Temple] APO-GRK-04 · Apollo Temple: FDA and USDA food recalls in the last 30 days that touch foods Apollo lists · due 2026-12-18
-6. [Agora] SEL-GRK-06 · Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027 (round 2: 8 to 18 Dec) · due 2026-12-18
-7. [Privacy · CA DROP] PRI-GRK-07 · Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers (round 2: 8 to 18 Dec) · due 2026-12-18
-8. [Ludus Arcade] GAM-GRK-05 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 (round 2: 8 to 18 Dec) · due 2026-12-18
-9. [Polis · Civic & Legal Watch] POL-GRK-06 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities (round 2: 8 to 18 Dec) · due 2026-12-18
-10. [Atlas · Work & Pay] ATL-GRK-03 · Atlas: EDD and IRS announcements in the last 30 days that change 2027 payroll numbers (round 2: 8 to 18 Dec) · due 2026-12-18
-11. [Aegis · Insurance & Cover] AEG-GRK-03 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy (round 2: 8 to 18 Dec) · due 2026-12-18
-12. [Quartermaster · Supply & Valley Runs] QMR-GRK-03 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums (round 2: 8 to 18 Dec) · due 2026-12-18
-13. [Prometheus Hub] HUB-GRK-08 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (round 3: 12 to 19 Dec) · due 2026-12-19
-14. [Prometheus Hub] HUB-GRK-09 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 3: 12 to 19 Dec) · due 2026-12-19
-15. [Kairos Meridian] KAI-GRK-08 · Kairos Meridian: What changed in 'Sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)' against today's pages · due 2026-12-19
-16. [Kairos Meridian] KAI-GRK-09 · Kairos Meridian: What changed in 'The sky in 2027' against today's pages · due 2026-12-19
-17. [Hephaestus Hearth] HEA-GRK-09 · Hephaestus Hearth: What changed in 'How often each part of the house needs care' against today's pages · due 2026-12-19
-18. [Garage] GAR-GRK-09 · Garage: What changed in 'Tires and chains for the 2025 Sorento Hybrid' against today's pages · due 2026-12-19
-19. [Garage] GAR-GRK-10 · Garage: What changed in 'Car seats: California law and the Sorento's anchors' against today's pages · due 2026-12-19
-20. [Agora] SEL-GRK-08 · Agora: What changed in 'When an occasional seller in California needs a seller's permit, and what marketplaces collect for you (CDTFA)' against today's pages · due 2026-12-19
-21. [Records · Paper Killer] REC-GRK-08 · Records: What changed in 'Kern County property tax for a homeowner' against today's pages · due 2026-12-19
-22. [Records · Paper Killer] REC-GRK-09 · Records: What changed in 'Smog check and registration for the 2025 Sorento Hybrid and the 2021 MT-07 (DMV and BAR)' against today's pages · due 2026-12-19
-23. [Icarus Stake] ICA-GRK-08 · Icarus Stake: What changed in '2027 capital gains brackets, the NIIT threshold and the wash-sale rule (IRS)' against today's pages · due 2026-12-19
-24. [Icarus Stake] ICA-GRK-09 · Icarus Stake: What changed in 'The announced Q4 2026 report dates for the 20 largest US companies (their own IR pages)' against today's pages · due 2026-12-19
-25. [Hermes Post] HER-GRK-08 · Hermes Post: What changed in 'Reporting spam texts and calls' against today's pages · due 2026-12-19
-26. [Hermes Post] HER-GRK-09 · Hermes Post: What changed in '30 package and delivery scam texts and each company's own 'how we contact you' statement (USPS, UPS, FedEx, Amazon)' against today's pages · due 2026-12-19
-27. [Bossa Piano Studio] PIA-GRK-07 · Bossa Piano Studio: What changed in 'Connecting a digital piano to an Android phone (USB-OTG and Bluetooth MIDI), from Android's and the makers' docs' against today's pages · due 2026-12-19
-28. [Bossa Piano Studio] PIA-GRK-08 · Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages) (round 3: 12 to 19 Dec) · due 2026-12-19
-29. [Bastion · Mountain Prep] BAS-GRK-09 · Bastion: What changed in 'Generator safety' against today's pages · due 2026-12-19
-30. [Bastion · Mountain Prep] BAS-GRK-10 · Bastion: What changed in 'Pets in an evacuation' against today's pages · due 2026-12-19
-31. [Athenaeum · Idea Vault] ATH-GRK-07 · Athenaeum: check 20 chronicle entries' dates against their sources today (round 3: 12 to 19 Dec) · due 2026-12-19
-32. [Athenaeum · Idea Vault] ATH-GRK-08 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 3: 12 to 19 Dec) · due 2026-12-19
-33. [Odyssey · Trips & Away Mode] ODY-GRK-07 · Odyssey: What changed in 'Away mode' against today's pages · due 2026-12-19
-34. [Odyssey · Trips & Away Mode] ODY-GRK-08 · Odyssey: What changed in 'Entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits)' against today's pages · due 2026-12-19
-35. [Privacy · CA DROP] PRI-GRK-09 · Privacy: What changed in 'Californians' privacy rights under the CCPA and the Delete Act, and how to use each (CPPA, AG)' against today's pages · due 2026-12-19
-36. [Argus Album] ARG-GRK-08 · Argus Album: What changed in 'Archiving photos' against today's pages · due 2026-12-19
-37. [Argus Album] ARG-GRK-09 · Argus Album: What changed in 'AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes)' against today's pages · due 2026-12-19
-38. [Ludus Arcade] GAM-GRK-07 · Ludus Arcade: What changed in 'PlayStation Plus Essential, Extra and Premium additions for December 2026 and January 2027' against today's pages · due 2026-12-19
-39. [Forge] FOR-GRK-07 · Forge: check 25 Forge rows against their queue files (state, due, owner) (round 3: 12 to 19 Dec) · due 2026-12-19
-40. [Forge] FOR-GRK-08 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (round 3: 12 to 19 Dec) · due 2026-12-19
-41. [Foundry] FDY-GRK-08 · Foundry: What changed in 'For each of the 11 inventions, the closest product on sale today, its price and what it lacks' against today's pages · due 2026-12-19
-42. [Foundry] FDY-GRK-09 · Foundry: What changed in 'Price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun)' against today's pages · due 2026-12-19
-43. [Observatory] OBS-GRK-09 · Observatory: What changed in 'Five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon' against today's pages · due 2026-12-19
-44. [Observatory] OBS-GRK-10 · Observatory: What changed in 'Each subject's scheduled 2027 events (conferences, launches, data releases)' against today's pages · due 2026-12-19
-45. [Kin] KIN-GRK-06 · Kin: What changed in 'Ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107)' against today's pages · due 2026-12-19
-46. [Aether · Atmospheric & Field Lab] AET-GRK-08 · Aether: What changed in 'The air-quality stations nearest Frazier Park and their 2025-26 days over AQI 100 (EPA AirData)' against today's pages · due 2026-12-19
-47. [Aether · Atmospheric & Field Lab] AET-GRK-09 · Aether: What changed in 'NOAA's January and February 2027 outlooks for the Kern mountains, once issued' against today's pages · due 2026-12-19
-48. [Polis · Civic & Legal Watch] POL-GRK-08 · Polis: What changed in 'California laws signed in September 2026' against today's pages · due 2026-12-19
-49. [Mythos · Creative & Lore Studio] MYT-GRK-07 · Mythos: What changed in '15 sources of fonts and art safe for a book cover, with their exact licence terms' against today's pages · due 2026-12-19
-50. [Mythos · Creative & Lore Studio] MYT-GRK-08 · Mythos: What changed in '15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions' against today's pages · due 2026-12-19
-51. [Continuity · Sovereign Vault] CON-GRK-09 · Continuity: What changed in 'Finding lost life insurance, pensions and unclaimed property (NAIC locator, the State Controller, PBGC)' against today's pages · due 2026-12-19
-52. [Continuity · Sovereign Vault] CON-GRK-10 · Continuity: What changed in 'Emergency access in password managers' against today's pages · due 2026-12-19
-53. [Atlas · Work & Pay] ATL-GRK-05 · Atlas: What changed in 'California SDI and Paid Family Leave in 2027' against today's pages · due 2026-12-19
-54. [Aegis · Insurance & Cover] AEG-GRK-05 · Aegis: What changed in 'Covered California 2027' against today's pages · due 2026-12-19
-55. [Quartermaster · Supply & Valley Runs] QMR-GRK-05 · Quartermaster: What changed in 'The cost of a valley run' against today's pages · due 2026-12-19
+4. [Agora] SEL-GRK-06 · Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027 (round 2: 8 to 18 Dec) · due 2026-12-18
+5. [Privacy · CA DROP] PRI-GRK-07 · Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers (round 2: 8 to 18 Dec) · due 2026-12-18
+6. [Ludus Arcade] GAM-GRK-05 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 (round 2: 8 to 18 Dec) · due 2026-12-18
+7. [Polis · Civic & Legal Watch] POL-GRK-06 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities (round 2: 8 to 18 Dec) · due 2026-12-18
+8. [Atlas · Work & Pay] ATL-GRK-03 · Atlas: EDD and IRS announcements in the last 30 days that change 2027 payroll numbers (round 2: 8 to 18 Dec) · due 2026-12-18
+9. [Aegis · Insurance & Cover] AEG-GRK-03 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy (round 2: 8 to 18 Dec) · due 2026-12-18
+10. [Quartermaster · Supply & Valley Runs] QMR-GRK-03 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums (round 2: 8 to 18 Dec) · due 2026-12-18
+11. [Prometheus Hub] HUB-GRK-08 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (a week later: 17 to 19 Dec) · due 2026-12-19
+12. [Prometheus Hub] HUB-GRK-10 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 4: 12 to 19 Dec) · due 2026-12-19
+13. [Kairos Meridian] KAI-GRK-10 · Kairos Meridian: What changed in 'The sky in 2027' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
+14. [Kairos Meridian] KAI-GRK-11 · Kairos Meridian: What changed in 'Sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+15. [Hephaestus Hearth] HEA-GRK-10 · Hephaestus Hearth: What changed in 'The deck's code basis for a 2026 permit' against today's pages · due 2026-12-19
+16. [Garage] GAR-GRK-11 · Garage: What changed in 'Car seats: California law and the Sorento's anchors' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+17. [Garage] GAR-GRK-12 · Garage: What changed in 'Tires and chains for the 2025 Sorento Hybrid' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+18. [Apollo Temple] APO-GRK-05 · Apollo Temple: FDA and USDA food recalls in the last 30 days that touch foods Apollo lists (round 2: 12 to 19 Dec) · due 2026-12-19
+19. [Apollo Temple] APO-GRK-06 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+20. [Agora] SEL-GRK-09 · Agora: What changed in 'eBay's 2026 final value fees for coins and bullion' against today's pages · due 2026-12-19
+21. [Records · Paper Killer] REC-GRK-10 · Records: What changed in 'Kern County property tax, bill by bill' against today's pages · due 2026-12-19
+22. [Records · Paper Killer] REC-GRK-11 · Records: What changed in 'Moving from Texas to California: every record' against today's pages · due 2026-12-19
+23. [Icarus Stake] ICA-GRK-10 · Icarus Stake: What changed in 'The announced Q4 2026 report dates for the 20 largest US companies (their own IR pages)' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+24. [Icarus Stake] ICA-GRK-11 · Icarus Stake: What changed in '2027 capital gains brackets, the NIIT threshold and the wash-sale rule (IRS)' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+25. [Hermes Post] HER-GRK-10 · Hermes Post: What changed in '30 package and delivery scam texts and each company's own 'how we contact you' statement (USPS, UPS, FedEx, Amazon)' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+26. [Hermes Post] HER-GRK-11 · Hermes Post: What changed in 'Reporting spam texts and calls' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+27. [Bossa Piano Studio] PIA-GRK-09 · Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages) (round 4: 12 to 19 Dec) · due 2026-12-19
+28. [Bossa Piano Studio] PIA-GRK-10 · Bossa Piano Studio: What changed in 'Connecting a digital piano to an Android phone (USB-OTG and Bluetooth MIDI), from Android's and the makers' docs' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+29. [Bastion · Mountain Prep] BAS-GRK-11 · Bastion: What changed in 'The kit for four, item by item' against today's pages · due 2026-12-19
+30. [Bastion · Mountain Prep] BAS-GRK-12 · Bastion: What changed in 'The official checklists, item by item' against today's pages · due 2026-12-19
+31. [Athenaeum · Idea Vault] ATH-GRK-09 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 4: 12 to 19 Dec) · due 2026-12-19
+32. [Athenaeum · Idea Vault] ATH-GRK-10 · Athenaeum: check 20 chronicle entries' dates against their sources today (a week later: 17 to 19 Dec) · due 2026-12-19
+33. [Odyssey · Trips & Away Mode] ODY-GRK-09 · Odyssey: What changed in 'More landmarks to name on the journeys' against today's pages · due 2026-12-19
+34. [Odyssey · Trips & Away Mode] ODY-GRK-10 · Odyssey: What changed in 'Philippines: Siargao and Boracay against El Nido' against today's pages · due 2026-12-19
+35. [Privacy · CA DROP] PRI-GRK-10 · Privacy: What changed in 'Chrome and Samsung Internet: the privacy settings' against today's pages · due 2026-12-19
+36. [Argus Album] ARG-GRK-10 · Argus Album: What changed in 'AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes)' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+37. [Argus Album] ARG-GRK-11 · Argus Album: What changed in 'Archiving photos' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
+38. [Ludus Arcade] GAM-GRK-08 · Ludus Arcade: What changed in 'PlayStation Plus Essential, Extra and Premium additions for December 2026 and January 2027' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+39. [Forge] FOR-GRK-09 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (a week later: 17 to 19 Dec) · due 2026-12-19
+40. [Forge] FOR-GRK-10 · Forge: check 25 Forge rows against their queue files (state, due, owner) (round 4: 12 to 19 Dec) · due 2026-12-19
+41. [Foundry] FDY-GRK-10 · Foundry: What changed in 'Price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun)' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+42. [Foundry] FDY-GRK-11 · Foundry: What changed in 'For each of the 11 inventions, the closest product on sale today, its price and what it lacks' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+43. [Observatory] OBS-GRK-11 · Observatory: What changed in 'Each subject's scheduled 2027 events (conferences, launches, data releases)' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+44. [Observatory] OBS-GRK-12 · Observatory: What changed in 'Five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+45. [Kin] KIN-GRK-07 · Kin: What changed in 'Family pictures for the Pavia, Sanders and Termenas albums' against today's pages · due 2026-12-19
+46. [Aether · Atmospheric & Field Lab] AET-GRK-10 · Aether: What changed in 'Grapevine closures on the record' against today's pages · due 2026-12-19
+47. [Aether · Atmospheric & Field Lab] AET-GRK-11 · Aether: What changed in 'Power shutoffs this fall, circuit by circuit' against today's pages · due 2026-12-19
+48. [Polis · Civic & Legal Watch] POL-GRK-09 · Polis: What changed in 'California laws signed in September 2026' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+49. [Mythos · Creative & Lore Studio] MYT-GRK-09 · Mythos: What changed in '15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+50. [Mythos · Creative & Lore Studio] MYT-GRK-10 · Mythos: What changed in '15 sources of fonts and art safe for a book cover, with their exact licence terms' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+51. [Continuity · Sovereign Vault] CON-GRK-11 · Continuity: What changed in 'Emergency access in password managers' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+52. [Continuity · Sovereign Vault] CON-GRK-12 · Continuity: What changed in 'Finding lost life insurance, pensions and unclaimed property (NAIC locator, the State Controller, PBGC)' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+53. [Atlas · Work & Pay] ATL-GRK-06 · Atlas: What changed in 'An employee's 2027 tax calendar' against today's pages · due 2026-12-19
+54. [Aegis · Insurance & Cover] AEG-GRK-06 · Aegis: What changed in 'California auto insurance minimums (since 1 Jan 2025)' against today's pages · due 2026-12-19
+55. [Quartermaster · Supply & Valley Runs] QMR-GRK-06 · Quartermaster: What changed in 'The cost of a valley run' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
 56. [Kin] KIN-GRK-04 · Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65) · due 2026-12-18 · waits for its input file
 
 ==================== 1. MIDAS LEDGER ====================
@@ -184,93 +184,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 4. APOLLO TEMPLE ====================
-## 4. APO-GRK-03 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages
-
-**Due:** 2026-12-18 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/apollo/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/apollo/research-r7.js
-
-**Do this:**
-1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `apollo_grok_r5-nutrients-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Apollo Temple/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 12
-
-**Done when:** 12 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 5. APOLLO TEMPLE ====================
-## 5. APO-GRK-04 · Apollo Temple: FDA and USDA food recalls in the last 30 days that touch foods Apollo lists
-
-**Due:** 2026-12-18 · **State:** now
-
-**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
-
-**Read first:**
-- https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts
-- https://www.fsis.usda.gov/recalls
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/apollo/foods.js
-
-**Do this:**
-1. From fda.gov/safety/recalls and fsis.usda.gov/recalls: every recall in the last 30 days for a food in Apollo's list (pillars/apollo/foods.js).
-
-**Make:** `apollo_grok_recalls_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Apollo Temple/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 15
-
-**Done when:** 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 6. AGORA ====================
-## 6. SEL-GRK-06 · Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027 (round 2: 8 to 18 Dec)
+==================== 4. AGORA ====================
+## 4. SEL-GRK-06 · Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027 (round 2: 8 to 18 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -317,8 +232,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 7. PRIVACY · CA DROP ====================
-## 7. PRI-GRK-07 · Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers (round 2: 8 to 18 Dec)
+==================== 5. PRIVACY · CA DROP ====================
+## 5. PRI-GRK-07 · Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers (round 2: 8 to 18 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -365,8 +280,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 8. LUDUS ARCADE ====================
-## 8. GAM-GRK-05 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 (round 2: 8 to 18 Dec)
+==================== 6. LUDUS ARCADE ====================
+## 6. GAM-GRK-05 · Ludus Arcade: official patch notes in the last 30 days for GTA VI, Anno 117 and the library's top 10 (round 2: 8 to 18 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -413,8 +328,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 9. POLIS · CIVIC & LEGAL WATCH ====================
-## 9. POL-GRK-06 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities (round 2: 8 to 18 Dec)
+==================== 7. POLIS · CIVIC & LEGAL WATCH ====================
+## 7. POL-GRK-06 · Polis: Board of Supervisors and Planning Commission items posted in the last 30 days that touch the mountain communities (round 2: 8 to 18 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -460,8 +375,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 10. ATLAS · WORK & PAY ====================
-## 10. ATL-GRK-03 · Atlas: EDD and IRS announcements in the last 30 days that change 2027 payroll numbers (round 2: 8 to 18 Dec)
+==================== 8. ATLAS · WORK & PAY ====================
+## 8. ATL-GRK-03 · Atlas: EDD and IRS announcements in the last 30 days that change 2027 payroll numbers (round 2: 8 to 18 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -508,8 +423,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 11. AEGIS · INSURANCE & COVER ====================
-## 11. AEG-GRK-03 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy (round 2: 8 to 18 Dec)
+==================== 9. AEGIS · INSURANCE & COVER ====================
+## 9. AEG-GRK-03 · Aegis: California Department of Insurance news in the last 30 days: rate filings, FAIR Plan and the Sustainable Insurance Strategy (round 2: 8 to 18 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -555,8 +470,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 12. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 12. QMR-GRK-03 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums (round 2: 8 to 18 Dec)
+==================== 10. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
+## 10. QMR-GRK-03 · Quartermaster: which grocery and warehouse services deliver to Frazier Park (93225) today, with fees and minimums (round 2: 8 to 18 Dec)
 
 **Due:** 2026-12-18 · **State:** now
 
@@ -603,8 +518,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 13. PROMETHEUS HUB ====================
-## 13. HUB-GRK-08 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (round 3: 12 to 19 Dec)
+==================== 11. PROMETHEUS HUB ====================
+## 11. HUB-GRK-08 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -618,6 +533,7 @@ IN THIS ORDER:
 1. At three times on one day, note the desk's weather chip and NWS's forecast for Frazier Park (forecast.weather.gov, lat 34.82, lon -118.94).
 2. Per check: time, the chip's words, NWS's words, match or not.
 3. Round 3: only what is new or changed since your HUB-GRK-07 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+4. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
 **Make:** `hub_grok_weather-chip_{YYYYMMDD-HHMM}.json`
 
@@ -652,8 +568,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 14. PROMETHEUS HUB ====================
-## 14. HUB-GRK-09 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 3: 12 to 19 Dec)
+==================== 12. PROMETHEUS HUB ====================
+## 12. HUB-GRK-10 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 4: 12 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -665,7 +581,7 @@ IN THIS ORDER:
 **Do this:**
 1. Open https://jpavia10.github.io/prometheus-hub/ and open every pillar door.
 2. Per pillar: opens (yes/no), the page title, and any error or blank area you see, with a screenshot description.
-3. Round 3: only what is new or changed since your HUB-GRK-06 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+3. Round 4: only what is new or changed since your HUB-GRK-09 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
 
 **Make:** `hub_grok_links_{YYYYMMDD-HHMM}.json`
 
@@ -700,45 +616,8 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 15. KAIROS MERIDIAN ====================
-## 15. KAI-GRK-08 · Kairos Meridian: What changed in 'Sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)' against today's pages
-
-**Due:** 2026-12-19 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/kairos/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kairos/research-r11.js
-
-**Do this:**
-1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `kairos_grok_r11-sun-2027-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 12
-
-**Done when:** 12 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 16. KAIROS MERIDIAN ====================
-## 16. KAI-GRK-09 · Kairos Meridian: What changed in 'The sky in 2027' against today's pages
+==================== 13. KAIROS MERIDIAN ====================
+## 13. KAI-GRK-10 · Kairos Meridian: What changed in 'The sky in 2027' against today's pages (round 2: 12 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -752,6 +631,7 @@ IN THIS ORDER:
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your KAI-GRK-09 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
 
 **Make:** `kairos_grok_r10-sky-2027-check_{YYYYMMDD-HHMM}.md`
 
@@ -774,8 +654,47 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 17. HEPHAESTUS HEARTH ====================
-## 17. HEA-GRK-09 · Hephaestus Hearth: What changed in 'How often each part of the house needs care' against today's pages
+==================== 14. KAIROS MERIDIAN ====================
+## 14. KAI-GRK-11 · Kairos Meridian: What changed in 'Sunrise and sunset in Frazier Park, 2027, on the 1st and 15th of each month (USNO)' against today's pages (a week later: 17 to 19 Dec)
+
+**Due:** 2026-12-19 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/kairos/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kairos/research-r11.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your KAI-GRK-08 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
+
+**Make:** `kairos_grok_r11-sun-2027-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 15. HEPHAESTUS HEARTH ====================
+## 15. HEA-GRK-10 · Hephaestus Hearth: What changed in 'The deck's code basis for a 2026 permit' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -783,14 +702,14 @@ IN THIS ORDER:
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/hearth/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r9.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `hearth_grok_r11-maintenance-intervals-check_{YYYYMMDD-HHMM}.md`
+**Make:** `hearth_grok_r9-deckbasis-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -811,45 +730,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 18. GARAGE ====================
-## 18. GAR-GRK-09 · Garage: What changed in 'Tires and chains for the 2025 Sorento Hybrid' against today's pages
-
-**Due:** 2026-12-19 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/garage/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/garage/research-r11.js
-
-**Do this:**
-1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `garage_grok_r11-tires-chains-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 12
-
-**Done when:** 12 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 19. GARAGE ====================
-## 19. GAR-GRK-10 · Garage: What changed in 'Car seats: California law and the Sorento's anchors' against today's pages
+==================== 16. GARAGE ====================
+## 16. GAR-GRK-11 · Garage: What changed in 'Car seats: California law and the Sorento's anchors' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -863,6 +745,8 @@ IN THIS ORDER:
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your GAR-GRK-10 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
 **Make:** `garage_grok_r10-car-seats-check_{YYYYMMDD-HHMM}.md`
 
@@ -885,8 +769,135 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
+==================== 17. GARAGE ====================
+## 17. GAR-GRK-12 · Garage: What changed in 'Tires and chains for the 2025 Sorento Hybrid' against today's pages (a week later: 17 to 19 Dec)
+
+**Due:** 2026-12-19 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/garage/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/garage/research-r11.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your GAR-GRK-09 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
+
+**Make:** `garage_grok_r11-tires-chains-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+==================== 18. APOLLO TEMPLE ====================
+## 18. APO-GRK-05 · Apollo Temple: FDA and USDA food recalls in the last 30 days that touch foods Apollo lists (round 2: 12 to 19 Dec)
+
+**Due:** 2026-12-19 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts
+- https://www.fsis.usda.gov/recalls
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/apollo/foods.js
+
+**Do this:**
+1. From fda.gov/safety/recalls and fsis.usda.gov/recalls: every recall in the last 30 days for a food in Apollo's list (pillars/apollo/foods.js).
+2. Round 2: only what is new or changed since your APO-GRK-04 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+
+**Make:** `apollo_grok_recalls_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Apollo Temple/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 15
+
+**Done when:** 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
+==================== 19. APOLLO TEMPLE ====================
+## 19. APO-GRK-06 · Apollo Temple: What changed in 'Daily targets and upper limits for a man' against today's pages (a week later: 17 to 19 Dec)
+
+**Due:** 2026-12-19 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/apollo/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/apollo/research-r7.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your APO-GRK-03 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
+
+**Make:** `apollo_grok_r5-nutrients-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Apollo Temple/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
 ==================== 20. AGORA ====================
-## 20. SEL-GRK-08 · Agora: What changed in 'When an occasional seller in California needs a seller's permit, and what marketplaces collect for you (CDTFA)' against today's pages
+## 20. SEL-GRK-09 · Agora: What changed in 'eBay's 2026 final value fees for coins and bullion' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -894,14 +905,14 @@ IN THIS ORDER:
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/selling/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/selling/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/selling/research-r6.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `selling_grok_r11-sales-tax-check_{YYYYMMDD-HHMM}.md`
+**Make:** `selling_grok_r6-ebay-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -923,7 +934,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 21. RECORDS · PAPER KILLER ====================
-## 21. REC-GRK-08 · Records: What changed in 'Kern County property tax for a homeowner' against today's pages
+## 21. REC-GRK-10 · Records: What changed in 'Kern County property tax, bill by bill' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -931,14 +942,14 @@ IN THIS ORDER:
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/records/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/research-r7.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `records_grok_r11-property-tax-check_{YYYYMMDD-HHMM}.md`
+**Make:** `records_grok_r7-kerntax-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -960,7 +971,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 22. RECORDS · PAPER KILLER ====================
-## 22. REC-GRK-09 · Records: What changed in 'Smog check and registration for the 2025 Sorento Hybrid and the 2021 MT-07 (DMV and BAR)' against today's pages
+## 22. REC-GRK-11 · Records: What changed in 'Moving from Texas to California: every record' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -968,14 +979,14 @@ IN THIS ORDER:
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/records/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/records/research-r7.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `records_grok_r11-smog-registration-check_{YYYYMMDD-HHMM}.md`
+**Make:** `records_grok_r5-txca-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -997,7 +1008,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 23. ICARUS STAKE ====================
-## 23. ICA-GRK-08 · Icarus Stake: What changed in '2027 capital gains brackets, the NIIT threshold and the wash-sale rule (IRS)' against today's pages
+## 23. ICA-GRK-10 · Icarus Stake: What changed in 'The announced Q4 2026 report dates for the 20 largest US companies (their own IR pages)' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1011,43 +1022,8 @@ IN THIS ORDER:
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `icarus_grok_r11-cap-gains-2027-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 12
-
-**Done when:** 12 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 24. ICARUS STAKE ====================
-## 24. ICA-GRK-09 · Icarus Stake: What changed in 'The announced Q4 2026 report dates for the 20 largest US companies (their own IR pages)' against today's pages
-
-**Due:** 2026-12-19 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/icarus/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/icarus/research-r11.js
-
-**Do this:**
-1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your ICA-GRK-09 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
 **Make:** `icarus_grok_r11-earnings-q4-check_{YYYYMMDD-HHMM}.md`
 
@@ -1070,23 +1046,25 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 25. HERMES POST ====================
-## 25. HER-GRK-08 · Hermes Post: What changed in 'Reporting spam texts and calls' against today's pages
+==================== 24. ICARUS STAKE ====================
+## 24. ICA-GRK-11 · Icarus Stake: What changed in '2027 capital gains brackets, the NIIT threshold and the wash-sale rule (IRS)' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/hermes/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hermes/research-r11.js
+- https://jpavia10.github.io/prometheus-hub/pillars/icarus/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/icarus/research-r11.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your ICA-GRK-08 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
-**Make:** `hermes_grok_r11-carrier-spam-check_{YYYYMMDD-HHMM}.md`
+**Make:** `icarus_grok_r11-cap-gains-2027-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -1107,8 +1085,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 26. HERMES POST ====================
-## 26. HER-GRK-09 · Hermes Post: What changed in '30 package and delivery scam texts and each company's own 'how we contact you' statement (USPS, UPS, FedEx, Amazon)' against today's pages
+==================== 25. HERMES POST ====================
+## 25. HER-GRK-10 · Hermes Post: What changed in '30 package and delivery scam texts and each company's own 'how we contact you' statement (USPS, UPS, FedEx, Amazon)' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1122,6 +1100,8 @@ IN THIS ORDER:
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your HER-GRK-09 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
 **Make:** `hermes_grok_r11-delivery-scams-check_{YYYYMMDD-HHMM}.md`
 
@@ -1144,23 +1124,25 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 27. BOSSA PIANO STUDIO ====================
-## 27. PIA-GRK-07 · Bossa Piano Studio: What changed in 'Connecting a digital piano to an Android phone (USB-OTG and Bluetooth MIDI), from Android's and the makers' docs' against today's pages
+==================== 26. HERMES POST ====================
+## 26. HER-GRK-11 · Hermes Post: What changed in 'Reporting spam texts and calls' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/piano/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/piano/research-r11.js
+- https://jpavia10.github.io/prometheus-hub/pillars/hermes/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hermes/research-r11.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your HER-GRK-08 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
-**Make:** `piano_grok_r11-midi-phone-check_{YYYYMMDD-HHMM}.md`
+**Make:** `hermes_grok_r11-carrier-spam-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -1181,8 +1163,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 28. BOSSA PIANO STUDIO ====================
-## 28. PIA-GRK-08 · Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages) (round 3: 12 to 19 Dec)
+==================== 27. BOSSA PIANO STUDIO ====================
+## 27. PIA-GRK-09 · Bossa Piano Studio: the price and availability today of every songbook Piano cites (the publishers' own pages) (round 4: 12 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1193,7 +1175,7 @@ IN THIS ORDER:
 
 **Do this:**
 1. For each book in pillars/piano/sources.js: the publisher's page today, in print or not, list price, ISBN.
-2. Round 3: only what is new or changed since your PIA-GRK-06 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+2. Round 4: only what is new or changed since your PIA-GRK-08 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
 
 **Make:** `piano_grok_songbooks_{YYYYMMDD-HHMM}.json`
 
@@ -1228,8 +1210,47 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
+==================== 28. BOSSA PIANO STUDIO ====================
+## 28. PIA-GRK-10 · Bossa Piano Studio: What changed in 'Connecting a digital piano to an Android phone (USB-OTG and Bluetooth MIDI), from Android's and the makers' docs' against today's pages (a week later: 17 to 19 Dec)
+
+**Due:** 2026-12-19 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/piano/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/piano/research-r11.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your PIA-GRK-07 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
+
+**Make:** `piano_grok_r11-midi-phone-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
 ==================== 29. BASTION · MOUNTAIN PREP ====================
-## 29. BAS-GRK-09 · Bastion: What changed in 'Generator safety' against today's pages
+## 29. BAS-GRK-11 · Bastion: What changed in 'The kit for four, item by item' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1237,14 +1258,14 @@ IN THIS ORDER:
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/bastion/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/bastion/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/bastion/research-r7.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `bastion_grok_r11-generator-check_{YYYYMMDD-HHMM}.md`
+**Make:** `bastion_grok_r5-kit-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -1266,7 +1287,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 30. BASTION · MOUNTAIN PREP ====================
-## 30. BAS-GRK-10 · Bastion: What changed in 'Pets in an evacuation' against today's pages
+## 30. BAS-GRK-12 · Bastion: What changed in 'The official checklists, item by item' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1274,14 +1295,14 @@ IN THIS ORDER:
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/bastion/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/bastion/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/bastion/research-r6.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `bastion_grok_r11-pets-check_{YYYYMMDD-HHMM}.md`
+**Make:** `bastion_grok_r4-checklists-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -1303,54 +1324,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 31. ATHENAEUM · IDEA VAULT ====================
-## 31. ATH-GRK-07 · Athenaeum: check 20 chronicle entries' dates against their sources today (round 3: 12 to 19 Dec)
-
-**Due:** 2026-12-19 · **State:** now
-
-**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
-
-**Read first:**
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json
-
-**Do this:**
-1. Take 20 entries at random from pillars/athenaeum/data/world-history.json. Open each entry's source: does the date and the quote hold?
-2. Round 3: only what is new or changed since your ATH-GRK-06 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
-
-**Make:** `athenaeum_grok_verify-20_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 20
-
-**Done when:** 20 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 32. ATHENAEUM · IDEA VAULT ====================
-## 32. ATH-GRK-08 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 3: 12 to 19 Dec)
+## 31. ATH-GRK-09 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 4: 12 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1361,7 +1335,7 @@ IN THIS ORDER:
 
 **Do this:**
 1. From the chronicle's entries dated 1777, 1827, 1877, 1902, 1927, 1952 and 1977: any official 2027 commemoration (agency, museum, government page).
-2. Round 3: only what is new or changed since your ATH-GRK-05 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+2. Round 4: only what is new or changed since your ATH-GRK-08 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
 
 **Make:** `athenaeum_grok_anniversaries-2027_{YYYYMMDD-HHMM}.json`
 
@@ -1396,8 +1370,56 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
+==================== 32. ATHENAEUM · IDEA VAULT ====================
+## 32. ATH-GRK-10 · Athenaeum: check 20 chronicle entries' dates against their sources today (a week later: 17 to 19 Dec)
+
+**Due:** 2026-12-19 · **State:** now
+
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json
+
+**Do this:**
+1. Take 20 entries at random from pillars/athenaeum/data/world-history.json. Open each entry's source: does the date and the quote hold?
+2. Round 4: only what is new or changed since your ATH-GRK-07 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+3. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
+
+**Make:** `athenaeum_grok_verify-20_{YYYYMMDD-HHMM}.json`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `JSON array, one object per row, exactly the fields below`
+
+**Every field, exactly:**
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
+
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
+
+**How many:** 20
+
+**Done when:** 20 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+
+**How Claude checks it:**
+- Claude opens three rows' pages and finds each quote.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
+
 ==================== 33. ODYSSEY · TRIPS & AWAY MODE ====================
-## 33. ODY-GRK-07 · Odyssey: What changed in 'Away mode' against today's pages
+## 33. ODY-GRK-09 · Odyssey: What changed in 'More landmarks to name on the journeys' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1405,14 +1427,14 @@ IN THIS ORDER:
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/odyssey/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/research-r7.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `odyssey_grok_r11-away-mail-check_{YYYYMMDD-HHMM}.md`
+**Make:** `odyssey_grok_r7-landmarks-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -1434,7 +1456,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 34. ODYSSEY · TRIPS & AWAY MODE ====================
-## 34. ODY-GRK-08 · Odyssey: What changed in 'Entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits)' against today's pages
+## 34. ODY-GRK-10 · Odyssey: What changed in 'Philippines: Siargao and Boracay against El Nido' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1442,14 +1464,14 @@ IN THIS ORDER:
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/odyssey/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/research-r7.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `odyssey_grok_r11-mexico-entry-check_{YYYYMMDD-HHMM}.md`
+**Make:** `odyssey_grok_r7-phopts-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -1471,7 +1493,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 35. PRIVACY · CA DROP ====================
-## 35. PRI-GRK-09 · Privacy: What changed in 'Californians' privacy rights under the CCPA and the Delete Act, and how to use each (CPPA, AG)' against today's pages
+## 35. PRI-GRK-10 · Privacy: What changed in 'Chrome and Samsung Internet: the privacy settings' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1479,14 +1501,14 @@ IN THIS ORDER:
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/privacy/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/privacy/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/privacy/research-r6.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `privacy_grok_r11-ccpa-rights-check_{YYYYMMDD-HHMM}.md`
+**Make:** `privacy_grok_r6-browsers-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -1508,7 +1530,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 36. ARGUS ALBUM ====================
-## 36. ARG-GRK-08 · Argus Album: What changed in 'Archiving photos' against today's pages
+## 36. ARG-GRK-10 · Argus Album: What changed in 'AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes)' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1522,43 +1544,8 @@ IN THIS ORDER:
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `argus_grok_r11-archival-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 12
-
-**Done when:** 12 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 37. ARGUS ALBUM ====================
-## 37. ARG-GRK-09 · Argus Album: What changed in 'AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes)' against today's pages
-
-**Due:** 2026-12-19 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/argus/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/argus/research-r11.js
-
-**Do this:**
-1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your ARG-GRK-09 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
 **Make:** `argus_grok_r11-avif-jxl-check_{YYYYMMDD-HHMM}.md`
 
@@ -1581,8 +1568,46 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
+==================== 37. ARGUS ALBUM ====================
+## 37. ARG-GRK-11 · Argus Album: What changed in 'Archiving photos' against today's pages (round 2: 12 to 19 Dec)
+
+**Due:** 2026-12-19 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/argus/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/argus/research-r11.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your ARG-GRK-08 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+
+**Make:** `argus_grok_r11-archival-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
 ==================== 38. LUDUS ARCADE ====================
-## 38. GAM-GRK-07 · Ludus Arcade: What changed in 'PlayStation Plus Essential, Extra and Premium additions for December 2026 and January 2027' against today's pages
+## 38. GAM-GRK-08 · Ludus Arcade: What changed in 'PlayStation Plus Essential, Extra and Premium additions for December 2026 and January 2027' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1596,6 +1621,8 @@ IN THIS ORDER:
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your GAM-GRK-07 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
 **Make:** `games_grok_r11-ps-plus-check_{YYYYMMDD-HHMM}.md`
 
@@ -1619,55 +1646,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 39. FORGE ====================
-## 39. FOR-GRK-07 · Forge: check 25 Forge rows against their queue files (state, due, owner) (round 3: 12 to 19 Dec)
-
-**Due:** 2026-12-19 · **State:** now
-
-**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/forge/
-- https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/forge.json
-
-**Do this:**
-1. Open the Forge and pick 25 tasks across pillars. For each, open the pillar's queues.json on GitHub: do state, due and AI match?
-2. Round 3: only what is new or changed since your FOR-GRK-06 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
-
-**Make:** `forge_grok_forge-audit_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below`
-
-**Every field, exactly:**
-- `n` (number): row
-- `item` (text): what the row is about
-- `value` (text): as printed on the page
-- `source_url` (url): the page that shows the value
-- `quote` (text): under 300 characters, word for word
-- `checked` (date): the day you read it, YYYY-MM-DD
-
-**Before you save, check every one of these yourself:**
-- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
-- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
-- [ ] The file is valid JSON and is named exactly as asked.
-
-**How many:** 25
-
-**Done when:** 25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-
-**How Claude checks it:**
-- Claude opens three rows' pages and finds each quote.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a value without a source URL that shows it
-- a quote you cannot find with Ctrl+F on the cited page as served today
-- a row whose subject differs from the task's subject
-- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
-- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
-
-==================== 40. FORGE ====================
-## 40. FOR-GRK-08 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (round 3: 12 to 19 Dec)
+## 39. FOR-GRK-09 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1681,7 +1660,8 @@ IN THIS ORDER:
 
 **Do this:**
 1. From each company's pricing page: the plan Joseph is on (ask nothing; list each paid tier), message or usage limits, and the price.
-2. Round 3: only what is new or changed since your FOR-GRK-05 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+2. Round 4: only what is new or changed since your FOR-GRK-08 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+3. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
 **Make:** `forge_grok_ai-plans_{YYYYMMDD-HHMM}.json`
 
@@ -1716,45 +1696,56 @@ IN THIS ORDER:
 - a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 41. FOUNDRY ====================
-## 41. FDY-GRK-08 · Foundry: What changed in 'For each of the 11 inventions, the closest product on sale today, its price and what it lacks' against today's pages
+==================== 40. FORGE ====================
+## 40. FOR-GRK-10 · Forge: check 25 Forge rows against their queue files (state, due, owner) (round 4: 12 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+**What it unlocks:** Claude updates the pillar from what you find, after checking three rows.
 
 **Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/foundry/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/foundry/research-r11.js
+- https://jpavia10.github.io/prometheus-hub/pillars/forge/
+- https://github.com/jpavia10/prometheus-hub/blob/main/docs/agents/forge.json
 
 **Do this:**
-1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+1. Open the Forge and pick 25 tasks across pillars. For each, open the pillar's queues.json on GitHub: do state, due and AI match?
+2. Round 4: only what is new or changed since your FOR-GRK-07 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
 
-**Make:** `foundry_grok_r11-closest-product-check_{YYYYMMDD-HHMM}.md`
+**Make:** `forge_grok_forge-audit_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
 
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+**Shape:** `JSON array, one object per row, exactly the fields below`
 
 **Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+- `n` (number): row
+- `item` (text): what the row is about
+- `value` (text): as printed on the page
+- `source_url` (url): the page that shows the value
+- `quote` (text): under 300 characters, word for word
+- `checked` (date): the day you read it, YYYY-MM-DD
 
-**How many:** 12
+**Before you save, check every one of these yourself:**
+- [ ] Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.
+- [ ] Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.
+- [ ] The file is valid JSON and is named exactly as asked.
 
-**Done when:** 12 rows read against their pages today.
+**How many:** 25
+
+**Done when:** 25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 **How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
+- Claude opens three rows' pages and finds each quote.
 
 **Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+- a value without a source URL that shows it
+- a quote you cannot find with Ctrl+F on the cited page as served today
+- a row whose subject differs from the task's subject
+- a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists
+- rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 
-==================== 42. FOUNDRY ====================
-## 42. FDY-GRK-09 · Foundry: What changed in 'Price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun)' against today's pages
+==================== 41. FOUNDRY ====================
+## 41. FDY-GRK-10 · Foundry: What changed in 'Price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun)' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1768,6 +1759,8 @@ IN THIS ORDER:
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your FDY-GRK-09 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
 **Make:** `foundry_grok_r11-parts-stock-check_{YYYYMMDD-HHMM}.md`
 
@@ -1790,23 +1783,25 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 43. OBSERVATORY ====================
-## 43. OBS-GRK-09 · Observatory: What changed in 'Five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon' against today's pages
+==================== 42. FOUNDRY ====================
+## 42. FDY-GRK-11 · Foundry: What changed in 'For each of the 11 inventions, the closest product on sale today, its price and what it lacks' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/observatory/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/research-r11.js
+- https://jpavia10.github.io/prometheus-hub/pillars/foundry/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/foundry/research-r11.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your FDY-GRK-08 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
-**Make:** `observatory_grok_r11-accounts-check_{YYYYMMDD-HHMM}.md`
+**Make:** `foundry_grok_r11-closest-product-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -1827,8 +1822,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 44. OBSERVATORY ====================
-## 44. OBS-GRK-10 · Observatory: What changed in 'Each subject's scheduled 2027 events (conferences, launches, data releases)' against today's pages
+==================== 43. OBSERVATORY ====================
+## 43. OBS-GRK-11 · Observatory: What changed in 'Each subject's scheduled 2027 events (conferences, launches, data releases)' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1842,6 +1837,8 @@ IN THIS ORDER:
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your OBS-GRK-10 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
 **Make:** `observatory_grok_r11-events-2027-check_{YYYYMMDD-HHMM}.md`
 
@@ -1864,8 +1861,47 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
+==================== 44. OBSERVATORY ====================
+## 44. OBS-GRK-12 · Observatory: What changed in 'Five official accounts per subject (agencies, labs) on X, Bluesky or Mastodon' against today's pages (a week later: 17 to 19 Dec)
+
+**Due:** 2026-12-19 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/observatory/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/observatory/research-r11.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your OBS-GRK-09 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
+
+**Make:** `observatory_grok_r11-accounts-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
 ==================== 45. KIN ====================
-## 45. KIN-GRK-06 · Kin: What changed in 'Ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107)' against today's pages
+## 45. KIN-GRK-07 · Kin: What changed in 'Family pictures for the Pavia, Sanders and Termenas albums' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1873,14 +1909,14 @@ IN THIS ORDER:
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/kin/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/research-r9.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `kin_grok_r11-bonus-packet-check_{YYYYMMDD-HHMM}.md`
+**Make:** `kin_grok_r9-albumfam-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -1902,7 +1938,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 46. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 46. AET-GRK-08 · Aether: What changed in 'The air-quality stations nearest Frazier Park and their 2025-26 days over AQI 100 (EPA AirData)' against today's pages
+## 46. AET-GRK-10 · Aether: What changed in 'Grapevine closures on the record' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1910,14 +1946,14 @@ IN THIS ORDER:
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/aether/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r7.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `aether_grok_r11-aqi-check_{YYYYMMDD-HHMM}.md`
+**Make:** `aether_grok_r7-grapevine-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -1939,7 +1975,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 47. AETHER · ATMOSPHERIC & FIELD LAB ====================
-## 47. AET-GRK-09 · Aether: What changed in 'NOAA's January and February 2027 outlooks for the Kern mountains, once issued' against today's pages
+## 47. AET-GRK-11 · Aether: What changed in 'Power shutoffs this fall, circuit by circuit' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1947,14 +1983,14 @@ IN THIS ORDER:
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/aether/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aether/research-r7.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `aether_grok_r11-outlook-jan-feb-check_{YYYYMMDD-HHMM}.md`
+**Make:** `aether_grok_r5-psps-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -1976,7 +2012,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 48. POLIS · CIVIC & LEGAL WATCH ====================
-## 48. POL-GRK-08 · Polis: What changed in 'California laws signed in September 2026' against today's pages
+## 48. POL-GRK-09 · Polis: What changed in 'California laws signed in September 2026' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -1990,6 +2026,8 @@ IN THIS ORDER:
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your POL-GRK-08 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
 **Make:** `polis_grok_r11-ca-laws-2027-check_{YYYYMMDD-HHMM}.md`
 
@@ -2013,7 +2051,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 49. MYTHOS · CREATIVE & LORE STUDIO ====================
-## 49. MYT-GRK-07 · Mythos: What changed in '15 sources of fonts and art safe for a book cover, with their exact licence terms' against today's pages
+## 49. MYT-GRK-09 · Mythos: What changed in '15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -2027,43 +2065,8 @@ IN THIS ORDER:
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `mythos_grok_r11-cover-licences-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 12
-
-**Done when:** 12 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:** (and the rules at the top)
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-==================== 50. MYTHOS · CREATIVE & LORE STUDIO ====================
-## 50. MYT-GRK-08 · Mythos: What changed in '15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions' against today's pages
-
-**Due:** 2026-12-19 · **State:** now
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/mythos/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/research-r11.js
-
-**Do this:**
-1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your MYT-GRK-08 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
 **Make:** `mythos_grok_r11-craft-texts-check_{YYYYMMDD-HHMM}.md`
 
@@ -2086,23 +2089,25 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 51. CONTINUITY · SOVEREIGN VAULT ====================
-## 51. CON-GRK-09 · Continuity: What changed in 'Finding lost life insurance, pensions and unclaimed property (NAIC locator, the State Controller, PBGC)' against today's pages
+==================== 50. MYTHOS · CREATIVE & LORE STUDIO ====================
+## 50. MYT-GRK-10 · Mythos: What changed in '15 sources of fonts and art safe for a book cover, with their exact licence terms' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/continuity/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/continuity/research-r11.js
+- https://jpavia10.github.io/prometheus-hub/pillars/mythos/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/mythos/research-r11.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your MYT-GRK-07 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
-**Make:** `continuity_grok_r11-lost-money-check_{YYYYMMDD-HHMM}.md`
+**Make:** `mythos_grok_r11-cover-licences-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -2123,8 +2128,8 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-==================== 52. CONTINUITY · SOVEREIGN VAULT ====================
-## 52. CON-GRK-10 · Continuity: What changed in 'Emergency access in password managers' against today's pages
+==================== 51. CONTINUITY · SOVEREIGN VAULT ====================
+## 51. CON-GRK-11 · Continuity: What changed in 'Emergency access in password managers' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -2138,6 +2143,8 @@ IN THIS ORDER:
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your CON-GRK-10 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
 **Make:** `continuity_grok_r11-password-emergency-check_{YYYYMMDD-HHMM}.md`
 
@@ -2160,8 +2167,47 @@ IN THIS ORDER:
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
+==================== 52. CONTINUITY · SOVEREIGN VAULT ====================
+## 52. CON-GRK-12 · Continuity: What changed in 'Finding lost life insurance, pensions and unclaimed property (NAIC locator, the State Controller, PBGC)' against today's pages (a week later: 17 to 19 Dec)
+
+**Due:** 2026-12-19 · **State:** now
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/continuity/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/continuity/research-r11.js
+
+**Do this:**
+1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your CON-GRK-09 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
+
+**Make:** `continuity_grok_r11-lost-money-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 12
+
+**Done when:** 12 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:** (and the rules at the top)
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
 ==================== 53. ATLAS · WORK & PAY ====================
-## 53. ATL-GRK-05 · Atlas: What changed in 'California SDI and Paid Family Leave in 2027' against today's pages
+## 53. ATL-GRK-06 · Atlas: What changed in 'An employee's 2027 tax calendar' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -2169,14 +2215,14 @@ IN THIS ORDER:
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/atlas/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/atlas/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/atlas/research-r9.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `atlas_grok_r11-pfl-sdi-2027-check_{YYYYMMDD-HHMM}.md`
+**Make:** `atlas_grok_r9-taxcal-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -2198,7 +2244,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 54. AEGIS · INSURANCE & COVER ====================
-## 54. AEG-GRK-05 · Aegis: What changed in 'Covered California 2027' against today's pages
+## 54. AEG-GRK-06 · Aegis: What changed in 'California auto insurance minimums (since 1 Jan 2025)' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -2206,14 +2252,14 @@ IN THIS ORDER:
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/aegis/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aegis/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aegis/research-r9.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `aegis_grok_r11-covered-ca-check_{YYYYMMDD-HHMM}.md`
+**Make:** `aegis_grok_r9-auto-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -2235,7 +2281,7 @@ IN THIS ORDER:
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
 ==================== 55. QUARTERMASTER · SUPPLY & VALLEY RUNS ====================
-## 55. QMR-GRK-05 · Quartermaster: What changed in 'The cost of a valley run' against today's pages
+## 55. QMR-GRK-06 · Quartermaster: What changed in 'The cost of a valley run' against today's pages (a week later: 17 to 19 Dec)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -2249,6 +2295,8 @@ IN THIS ORDER:
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+4. Round 2: only what is new or changed since your QMR-GRK-05 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
+5. Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer.
 
 **Make:** `quartermaster_grok_r11-run-cost-check_{YYYYMMDD-HHMM}.md`
 

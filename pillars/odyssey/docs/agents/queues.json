@@ -3479,7 +3479,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-12",
      "id": "ODY-GRK-07",
      "title": "Odyssey: What changed in 'Away mode' against today's pages",
@@ -3517,11 +3517,12 @@
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ],
-     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
-     "closed": "2026-12-10"
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12. Reviewed by Claude 2026-12-12 (score 10, row 595): Every row re-read against today's page: all agree, the rest marked unverified where a page refused a reader.",
+     "closed": "2026-12-10",
+     "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-12",
      "id": "ODY-GRK-08",
      "title": "Odyssey: What changed in 'Entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits)' against today's pages",
@@ -3539,6 +3540,91 @@
      ],
      "deliver": {
       "file": "odyssey_grok_r11-mexico-entry-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "12 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12. Reviewed by Claude 2026-12-12 (score 10, row 596): Every row re-read against today's page: all agree, the rest marked unverified where a page refused a reader.",
+     "closed": "2026-12-10",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "ODY-GRK-09",
+     "title": "Odyssey: What changed in 'More landmarks to name on the journeys' against today's pages",
+     "due": "2026-12-19",
+     "why": "'More landmarks to name on the journeys' is live in Odyssey. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/odyssey/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/research-r7.js"
+     ],
+     "steps": [
+      "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "odyssey_grok_r7-landmarks-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "12 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Scored (Claude, 10 Dec 2026), 10/10: Second read: agree 12.",
+     "closed": "2026-12-10"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "ODY-GRK-10",
+     "title": "Odyssey: What changed in 'Philippines: Siargao and Boracay against El Nido' against today's pages",
+     "due": "2026-12-19",
+     "why": "'Philippines: Siargao and Boracay against El Nido' is live in Odyssey. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/odyssey/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/research-r7.js"
+     ],
+     "steps": [
+      "Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "odyssey_grok_r7-phopts-check_{YYYYMMDD-HHMM}.md",
       "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
       "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
      },
@@ -4118,7 +4204,7 @@
     {
      "id": "ODY-AST-01",
      "title": "Odyssey: the trip-preparation panel, a lab page on kit/travel-prep.mjs (Workflow E)",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-11",
      "due": "2026-12-23",
      "why": "ChatGPT built Workflow E's pure module (travelPrep, 17 tests, in deck d184): one call joins a trip to its Kairos obligations, the car's due service, Bastion gear, Quartermaster stock and away mode, by reference. Nothing shows it yet.",
@@ -4155,7 +4241,9 @@
       "a change outside the files the assignment allows",
       "real personal data",
       "delivered anywhere but the place named here"
-     ]
+     ],
+     "done": "2026-12-12",
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 606): Trip preparation as a lab page on kit/travel-prep.mjs: five kinds, each linking to its record, read-only, no network; its Playwright check and all 262 unit tests pass on d186. Caught that the task pointed at the Athenaeum brief, and that Bastion, Quartermaster, Odyssey and Kairos do not mark a record opened by link (sent as HUB-AST-01). Integrated in pillars/odyssey/lab/trip-prep/."
     }
    ]
   }

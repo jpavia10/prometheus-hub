@@ -4,7 +4,7 @@
 
 **UNTIL 21 DEC 2026 (Joseph, 11 Dec 2026: 'Grok is active til 21st'): at least 2 open tasks in every pillar, every one due by 20 Dec. Full effort: do every task you can each time he asks. Your strength here is what is true today: live pages, recalls, news and posts from official accounts.**
 
-Updated 2026-12-12 02:50 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_grok.txt.
+Updated 2026-12-12 07:08 UTC · 2 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Grok/HOMEWORK — Grok (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_grok.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -58,24 +58,24 @@ Updated 2026-12-12 02:50 UTC · 2 open · Rules for every pillar: https://github
 - rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)
 - a file saved anywhere but the folder named here, or under another name
 
-## 2. ATL-GRK-05 · Atlas: What changed in 'California SDI and Paid Family Leave in 2027' against today's pages
+## 2. ATL-GRK-06 · Atlas: What changed in 'An employee's 2027 tax calendar' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
-**Why:** 'California SDI and Paid Family Leave in 2027' is live in Atlas. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+**Why:** 'An employee's 2027 tax calendar' is live in Atlas. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/atlas/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/atlas/research-r11.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/atlas/research-r9.js
 
 **Do this:**
 1. Take 12 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match today (fees, dates, rates, numbers)? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `atlas_grok_r11-pfl-sdi-2027-check_{YYYYMMDD-HHMM}.md`
+**Make:** `atlas_grok_r9-taxcal-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 

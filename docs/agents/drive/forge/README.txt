@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
-- FOR-GRK-07 · Forge: check 25 Forge rows against their queue files (state, due, owner) (round 3: 12 to 19 Dec) · due 2026-12-19
-    make: forge_grok_forge-audit_{YYYYMMDD-HHMM}.json · how many: 25 · done when: 25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- FOR-GRK-08 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (round 3: 12 to 19 Dec) · due 2026-12-19
+- FOR-GRK-09 · Forge: today's plan limits for the Gemini app, Grok, ChatGPT and Claude (their own pricing pages) (a week later: 17 to 19 Dec) · due 2026-12-19
     make: forge_grok_ai-plans_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- FOR-GRK-10 · Forge: check 25 Forge rows against their queue files (state, due, owner) (round 4: 12 to 19 Dec) · due 2026-12-19
+    make: forge_grok_forge-audit_{YYYYMMDD-HHMM}.json · how many: 25 · done when: 25 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - FOR-GEM-12 · Forge: ChatGPT plan limits in December 2026 (messages, files, deep research), from OpenAI's help center · due 2026-12-18
@@ -30,7 +30,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - FOR-MUS-04 · Forge on a phone: a walk through every section, 8 findings · due 2026-12-19
@@ -42,7 +42,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
 - FOR-GPT-01 · Forge: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Forge right now.
 
 ## Astra
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Forge right now.

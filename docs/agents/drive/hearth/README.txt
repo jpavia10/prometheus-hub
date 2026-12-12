@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
 - HEA-GRK-08 · Hephaestus Hearth: CPSC recalls in the last 60 days for smoke and CO alarms, water heaters, space heaters and generators (round 2: 8 to 18 Dec) · due 2026-12-18
     make: hearth_grok_recalls_{YYYYMMDD-HHMM}.json · how many: 15 · done when: 15 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- HEA-GRK-09 · Hephaestus Hearth: What changed in 'How often each part of the house needs care' against today's pages · due 2026-12-19
-    make: hearth_grok_r11-maintenance-intervals-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- HEA-GRK-10 · Hephaestus Hearth: What changed in 'The deck's code basis for a 2026 permit' against today's pages · due 2026-12-19
+    make: hearth_grok_r9-deckbasis-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-12 02:50 UTC · 4 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 4 open in this pillar.
 
 
 - HEA-GEM-42 · Hearth: remake the three floor cutaways so they match the house (and each other) · due 2026-12-13
@@ -32,7 +32,7 @@ Updated 2026-12-12 02:50 UTC · 4 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - HEA-MUS-09 · Hephaestus Hearth: Audit 'Freezing pipes at 4,600 ft' against today's pages · due 2026-12-19
@@ -44,7 +44,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
 - HEA-GPT-01 · Hephaestus Hearth: phone walk-through, 10 findings with exact steps · due 2026-12-18
@@ -54,14 +54,14 @@ Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Hephaestus Hearth right now.
 
 ## Astra
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Hephaestus Hearth right now.

@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
-- ATH-GRK-07 · Athenaeum: check 20 chronicle entries' dates against their sources today (round 3: 12 to 19 Dec) · due 2026-12-19
-    make: athenaeum_grok_verify-20_{YYYYMMDD-HHMM}.json · how many: 20 · done when: 20 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- ATH-GRK-08 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 3: 12 to 19 Dec) · due 2026-12-19
+- ATH-GRK-09 · Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 4: 12 to 19 Dec) · due 2026-12-19
     make: athenaeum_grok_anniversaries-2027_{YYYYMMDD-HHMM}.json · how many: 12 · done when: 12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
+- ATH-GRK-10 · Athenaeum: check 20 chronicle entries' dates against their sources today (a week later: 17 to 19 Dec) · due 2026-12-19
+    make: athenaeum_grok_verify-20_{YYYYMMDD-HHMM}.json · how many: 20 · done when: 20 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - ATH-GEM-24 · Athenaeum: History: Italy, 1848-1948, from the Risorgimento to the Republic (25 entries) · due 2026-12-18
@@ -30,7 +30,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - ATH-MUS-05 · Athenaeum on a phone: a walk through every section, 8 findings · due 2026-12-19
@@ -42,7 +42,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - ATH-GPT-01 · Athenaeum · Idea Vault: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -54,14 +54,14 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Athenaeum · Idea Vault right now.
 
 ## Astra
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Athenaeum · Idea Vault right now.

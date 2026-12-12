@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
-- ARG-GRK-08 · Argus Album: What changed in 'Archiving photos' against today's pages · due 2026-12-19
-    make: argus_grok_r11-archival-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- ARG-GRK-09 · Argus Album: What changed in 'AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes)' against today's pages · due 2026-12-19
+- ARG-GRK-10 · Argus Album: What changed in 'AVIF and JPEG XL support today in Chrome, Samsung Internet, Firefox and Safari (release notes)' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
     make: argus_grok_r11-avif-jxl-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- ARG-GRK-11 · Argus Album: What changed in 'Archiving photos' against today's pages (round 2: 12 to 19 Dec) · due 2026-12-19
+    make: argus_grok_r11-archival-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - ARG-GEM-18 · Argus Album: RAW on a Samsung phone: Expert RAW and Pro mode, what each saves and the file sizes · due 2026-12-18
@@ -30,7 +30,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - ARG-MUS-08 · Argus Album: Audit 'Google Photos' against today's pages · due 2026-12-19
@@ -42,7 +42,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
 - ARG-GPT-01 · Argus Album: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Argus Album right now.
 
 ## Astra
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Argus Album right now.

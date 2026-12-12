@@ -2758,7 +2758,7 @@
      "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-12",
      "id": "ATH-GRK-07",
      "title": "Athenaeum: check 20 chronicle entries' dates against their sources today (round 3: 12 to 19 Dec)",
@@ -2826,10 +2826,12 @@
       "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
-     ]
+     ],
+     "done": "2026-12-12",
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 569): 20 chronicle dates: no mismatch; 19 quotes found."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-12",
      "id": "ATH-GRK-08",
      "title": "Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 3: 12 to 19 Dec)",
@@ -2887,6 +2889,151 @@
       "The file is valid JSON and is named exactly as asked."
      ],
      "done_when": "12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ],
+     "done": "2026-12-12",
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 568): 12 rows, 9 quotes found; caught the State Department retiring its Milestones pages."
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "ATH-GRK-09",
+     "title": "Athenaeum: 2027 anniversaries (50th to 250th) of events in the chronicle, with official commemorations (round 4: 12 to 19 Dec)",
+     "due": "2026-12-19",
+     "why": "Athenaeum could mark the year's anniversaries.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json"
+     ],
+     "steps": [
+      "From the chronicle's entries dated 1777, 1827, 1877, 1902, 1927, 1952 and 1977: any official 2027 commemoration (agency, museum, government page).",
+      "Round 4: only what is new or changed since your ATH-GRK-08 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "athenaeum_grok_anniversaries-2027_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 12,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "12 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
+     "checks": [
+      "Claude opens three rows' pages and finds each quote."
+     ],
+     "rejected_if": [
+      "a value without a source URL that shows it",
+      "a quote you cannot find with Ctrl+F on the cited page as served today",
+      "a row whose subject differs from the task's subject",
+      "a source that is a blog, forum, law-firm marketing page, reseller or AI summary where an official page exists",
+      "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
+      "a file saved anywhere but the folder named here, or under another name"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "ATH-GRK-10",
+     "title": "Athenaeum: check 20 chronicle entries' dates against their sources today (a week later: 17 to 19 Dec)",
+     "due": "2026-12-19",
+     "why": "Every entry carries a date and a source; a wrong date breaks the timeline.",
+     "unlocks": "Claude updates the pillar from what you find, after checking three rows.",
+     "inputs": [
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json"
+     ],
+     "steps": [
+      "Take 20 entries at random from pillars/athenaeum/data/world-history.json. Open each entry's source: does the date and the quote hold?",
+      "Round 4: only what is new or changed since your ATH-GRK-07 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.",
+      "Week-later re-check: read it on or after 17 Dec (your last read was 11 Dec) and report only what changed since then; 'no change' row by row is a full answer."
+     ],
+     "deliver": {
+      "file": "athenaeum_grok_verify-20_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array, one object per row, exactly the fields below"
+     },
+     "count": 20,
+     "fields": [
+      {
+       "name": "n",
+       "type": "number",
+       "rule": "row"
+      },
+      {
+       "name": "item",
+       "type": "text",
+       "rule": "what the row is about"
+      },
+      {
+       "name": "value",
+       "type": "text",
+       "rule": "as printed on the page"
+      },
+      {
+       "name": "source_url",
+       "type": "url",
+       "rule": "the page that shows the value"
+      },
+      {
+       "name": "quote",
+       "type": "text",
+       "rule": "under 300 characters, word for word"
+      },
+      {
+       "name": "checked",
+       "type": "date",
+       "rule": "the day you read it, YYYY-MM-DD"
+      }
+     ],
+     "self_check": [
+      "Every row has a URL you opened yourself today, on the agency's, maker's or archive's own site.",
+      "Every quote is found with Ctrl+F on that page, word for word, and is under 300 characters.",
+      "The file is valid JSON and is named exactly as asked."
+     ],
+     "done_when": "20 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).",
      "checks": [
       "Claude opens three rows' pages and finds each quote."
      ],

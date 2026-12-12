@@ -4,50 +4,8 @@
 
 **CREATIVE BUILDER (Joseph, 11 Dec 2026: he runs you at work): Athenaeum's creative experience on its knowledge API. Read docs/architecture/assignments/ATH-ASTRA-1.md first.**
 
-Updated 2026-12-12 02:50 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Astra/HOMEWORK — Astra (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_astra.txt.
+Updated 2026-12-12 07:08 UTC · 0 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Astra/HOMEWORK — Astra (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_astra.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. ODY-AST-01 · Odyssey: the trip-preparation panel, a lab page on kit/travel-prep.mjs (Workflow E)
-
-**Due:** 2026-12-23 · **State:** now
-
-**Why:** ChatGPT built Workflow E's pure module (travelPrep, 17 tests, in deck d184): one call joins a trip to its Kairos obligations, the car's due service, Bastion gear, Quartermaster stock and away mode, by reference. Nothing shows it yet.
-
-**What it unlocks:** The panel Joseph sees on a trip page, once he has tried the lab on his phone.
-
-**Read first:**
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/kit/travel-prep.mjs
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/proofs/unit/travel-prep.test.mjs
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/WORKFLOW-E-chatgpt.md
-- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
-- https://jpavia10.github.io/prometheus-hub/pillars/odyssey/
-
-**Do this:**
-1. Build pillars/odyssey/lab/trip-prep/index.html (+ its module): pick a trip, show travelPrep's items grouped by kind, each opening its own record in its pillar (PK.open or the record's address). Use only travelPrep with read = localStorage and resolve = PRec.resolve; write nothing.
-2. Phone first (390 px, touch, back works), reduced motion, no network. Show 'nothing to prepare' honestly when the list is empty.
-3. A Playwright check like your verify.py: seed synthetic records only in the test browser, never real data.
-
-**Make:** `branch astra/ODY-AST-01, or odyssey_astra_trip-prep_{YYYYMMDD-HHMM}.zip + .sha256.txt`
-
-**Save in:** a branch in jpavia10/prometheus-hub (never main), or as a ZIP: Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `one lab directory and its check`
-
-**Before you save, check every one of these yourself:**
-- [ ] Every acceptance point in ATH-ASTRA-1.md holds on the baseline you name.
-- [ ] Nothing outside the files it allows is changed.
-- [ ] No real personal data.
-
-**How many:** 1
-
-**Done when:** Claude checks every acceptance point in ATH-ASTRA-1.md and they hold.
-
-**How Claude checks it:**
-- Claude runs it against ATH-ASTRA-1.md's acceptance list on the baseline.
-
-**Not done (sent back) if:**
-- an acceptance point in ATH-ASTRA-1.md fails
-- a change outside the files the assignment allows
-- real personal data
-- delivered anywhere but the place named here
+No homework for Astra in Odyssey · Trips & Away Mode right now. Check your HOMEWORK doc for the other pillars.

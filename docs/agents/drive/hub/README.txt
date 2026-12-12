@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
-- HUB-GRK-08 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (round 3: 12 to 19 Dec) · due 2026-12-19
+- HUB-GRK-08 · Prometheus Hub: the desk's weather chip against NWS for Frazier Park, three times in one day (a week later: 17 to 19 Dec) · due 2026-12-19
     make: hub_grok_weather-chip_{YYYYMMDD-HHMM}.json · how many: 3 · done when: 3 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
-- HUB-GRK-09 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 3: 12 to 19 Dec) · due 2026-12-19
+- HUB-GRK-10 · Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 4: 12 to 19 Dec) · due 2026-12-19
     make: hub_grok_links_{YYYYMMDD-HHMM}.json · how many: 28 · done when: 28 rows, each from a page or an official account you opened today (or fewer, with 'none found' and where you looked).
 
 ## Gemini
 
-Updated 2026-12-12 02:50 UTC · 5 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 5 open in this pillar.
 
 
 - HUB-GEM-28 · Hub: Kairos, Midas, Icarus and Money measured on a phone (with the screenshots this time) · due 2026-12-13
@@ -34,7 +34,7 @@ Updated 2026-12-12 02:50 UTC · 5 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - HUB-MUS-12 · Workflows B, C and D on a phone: walk each end to end, 12 findings (round 2: 12 to 19 Dec) · due 2026-12-19
@@ -46,7 +46,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 02:50 UTC · 6 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 6 open in this pillar.
 
 
 - HUB-GPT-11 · Workflow A: an idea traced to everything built from it, rejected results included (a pure module + 12 tests) · due 2026-12-18
@@ -64,7 +64,7 @@ Updated 2026-12-12 02:50 UTC · 6 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 02:50 UTC · 1 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 1 open in this pillar.
 
 
 - HUB-CAR-01 · An optional shared atmosphere engine: the study, a prototype on two pillars, the numbers (branch carbon/HUB-CAR-01) · due 2026-12-22
@@ -72,7 +72,8 @@ Updated 2026-12-12 02:50 UTC · 1 open in this pillar.
 
 ## Astra
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 1 open in this pillar.
 
 
-No homework for Astra in Prometheus Hub right now.
+- HUB-AST-01 · Bastion, Quartermaster, Odyssey and Kairos: open the record a link points at (#rec=), as Garage and Hearth do · due 2026-12-19
+    make: hub_astra_rec-reveal_{YYYYMMDD-HHMM}.zip (+ .sha256.txt) · how many: 4 · done when: All four pillars mark the linked record; your check passes on the baseline you name and on current main; the 262 unit tests and Claude's browser proofs still pass.

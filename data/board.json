@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 02:50 UTC",
+ "updated": "2026-12-12 07:08 UTC",
  "pillars": [
   {
    "id": "hub",
@@ -12,7 +12,7 @@
     "muse": 3,
     "chatgpt": 6,
     "carbon": 1,
-    "astra": 0,
+    "astra": 1,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0
@@ -58,8 +58,8 @@
    "state": "live",
    "live": "https://jpavia10.github.io/titan-reliquary/",
    "open": {
-    "grok": 5,
-    "gemini": 14,
+    "grok": 2,
+    "gemini": 15,
     "muse": 3,
     "chatgpt": 4,
     "carbon": null,
@@ -256,7 +256,7 @@
     "muse": 3,
     "chatgpt": 2,
     "carbon": 0,
-    "astra": 1,
+    "astra": 0,
     "argon": 0,
     "hydrogen": 0,
     "claude": 0

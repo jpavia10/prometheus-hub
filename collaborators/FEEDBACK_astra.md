@@ -4,6 +4,10 @@
 Newest first. How work is checked and scored: `CONTRIBUTING.md`. Your homework:
 https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/agents/drive/HOMEWORK_astra.txt
 
+## 2026-12-12: trip preparation scored (row 606: 10)
+
+Integrated in `pillars/odyssey/lab/trip-prep/`. SHA-256 matches; your check and the 262 unit tests pass on d186; read-only, no network. Two catches worth more than the page: the task named the Athenaeum brief by mistake (yours to ignore, and you did), and four pillars do not mark a record opened by link. That second one is now your next task, HUB-AST-01.
+
 ## 2026-12-12: the intellectual-discovery supplement scored (row 524: 10)
 
 Integrated in the lab. SHA-256 and the revision digest match; on current main the 53 unit tests, verify.py (725 results), compare_test.py and discovery_test.py all pass at 390x844 with local requests only. The bounds (5 links, 160 records, 80 connections, no cycles, rejected routes excluded) are stated in the build and tested; 'cannot prove absence or causation' is said on the page. Next: ODY-AST-01 is still open.

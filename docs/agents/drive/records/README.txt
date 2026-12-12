@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
-- REC-GRK-08 · Records: What changed in 'Kern County property tax for a homeowner' against today's pages · due 2026-12-19
-    make: records_grok_r11-property-tax-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- REC-GRK-09 · Records: What changed in 'Smog check and registration for the 2025 Sorento Hybrid and the 2021 MT-07 (DMV and BAR)' against today's pages · due 2026-12-19
-    make: records_grok_r11-smog-registration-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- REC-GRK-10 · Records: What changed in 'Kern County property tax, bill by bill' against today's pages · due 2026-12-19
+    make: records_grok_r7-kerntax-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- REC-GRK-11 · Records: What changed in 'Moving from Texas to California: every record' against today's pages · due 2026-12-19
+    make: records_grok_r5-txca-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - REC-GEM-19 · Records: ordering California birth, marriage and death certificates: CDPH and the Kern County Recorder (fees, forms, sworn statement) · due 2026-12-18
@@ -30,7 +30,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - REC-MUS-07 · Records: Audit 'REAL ID and California license fees' against today's pages · due 2026-12-19
@@ -42,7 +42,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
 - REC-GPT-01 · Records · Paper Killer: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Records · Paper Killer right now.
 
 ## Astra
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Records · Paper Killer right now.

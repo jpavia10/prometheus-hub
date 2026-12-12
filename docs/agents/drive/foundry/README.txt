@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
-- FDY-GRK-08 · Foundry: What changed in 'For each of the 11 inventions, the closest product on sale today, its price and what it lacks' against today's pages · due 2026-12-19
-    make: foundry_grok_r11-closest-product-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- FDY-GRK-09 · Foundry: What changed in 'Price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun)' against today's pages · due 2026-12-19
+- FDY-GRK-10 · Foundry: What changed in 'Price and stock today for every stage-1 part (Digi-Key, Mouser, Adafruit, SparkFun)' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
     make: foundry_grok_r11-parts-stock-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- FDY-GRK-11 · Foundry: What changed in 'For each of the 11 inventions, the closest product on sale today, its price and what it lacks' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+    make: foundry_grok_r11-closest-product-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - FDY-GEM-12 · Foundry: USPTO patent fees for 2027 (Federal Register final rule), for a micro entity · due 2026-12-18
@@ -30,7 +30,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - FDY-MUS-06 · Foundry: Audit 'A US provisional patent application' against today's pages · due 2026-12-19
@@ -42,7 +42,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
 - FDY-GPT-01 · Foundry: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,7 +52,7 @@ Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 02:50 UTC · 1 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 1 open in this pillar.
 
 
 - FDY-CAR-01 · Foundry: the experimental lab and its first original experiment (branch carbon/FDY-CAR-01) · due 2026-12-20
@@ -60,7 +60,7 @@ Updated 2026-12-12 02:50 UTC · 1 open in this pillar.
 
 ## Astra
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Foundry right now.

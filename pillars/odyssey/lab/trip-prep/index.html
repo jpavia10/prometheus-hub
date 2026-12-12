@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'"
+    />
+    <title>Trip preparation · Odyssey</title>
+    <link rel="stylesheet" href="./prep.css" />
+    <script defer src="../../../../kit/records.js"></script>
+    <script type="module" src="./prep.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../../">‹ Odyssey</a><span>On this device · Read only</span>
+      </header>
+      <h1>Trip preparation</h1>
+      <label for="trip">Choose a trip</label>
+      <select id="trip" aria-describedby="summary"></select>
+      <p role="status" id="summary">Reading trip files…</p>
+      <div id="groups"></div>
+    </main>
+  </body>
+</html>

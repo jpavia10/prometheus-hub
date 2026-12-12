@@ -4,8 +4,45 @@
 
 **CREATIVE BUILDER (Joseph, 11 Dec 2026: he runs you at work): Athenaeum's creative experience on its knowledge API. Read docs/architecture/assignments/ATH-ASTRA-1.md first.**
 
-Updated 2026-12-12 02:50 UTC · 0 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Astra/HOMEWORK — Astra (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_astra.txt.
+Updated 2026-12-12 07:08 UTC · 1 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Astra/HOMEWORK — Astra (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_astra.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-No homework for Astra in Prometheus Hub right now. Check your HOMEWORK doc for the other pillars.
+## 1. HUB-AST-01 · Bastion, Quartermaster, Odyssey and Kairos: open the record a link points at (#rec=), as Garage and Hearth do
+
+**Due:** 2026-12-19 · **State:** now
+
+**Why:** Your ODY-AST-01 check found it: a #rec= link into Garage marks the record, but Bastion, Quartermaster, Odyssey and Kairos open the pillar and stop. Every cross-pillar hand-off and the trip-prep panel depend on landing on the record.
+
+**What it unlocks:** Claude integrates it when every point holds; the trip-prep panel and the desk's links land on the record in all four.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/garage/app.js (openRec: data-rec on each row, then PK.reveal on load and on hashchange)
+- https://github.com/jpavia10/prometheus-hub/blob/main/kit/kit.js (PK.reveal)
+- https://github.com/jpavia10/prometheus-hub/blob/main/kit/records.js (PRec.parse, PRec.ref and each pillar's collections)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md
+- pillars/odyssey/lab/trip-prep/verify.py (your own check, extended)
+
+**Do this:**
+1. In each of the four pillars, give every row of a registered collection a data-rec attribute with its PRec reference, and on load and hashchange read #rec=, switch to the right tab or view, and call PK.reveal on the row (a toast when the record is not on this device).
+2. Touch only those four pillars' app.js (and their css only if a row needs a visible mark); no change to kit/ or to how records are stored.
+3. Extend your trip-prep verify.py (or a new verify script) so each of the four is opened at a seeded record and the .pk-hit mark is found on it, at 390 px with touch.
+
+**Make:** `hub_astra_rec-reveal_{YYYYMMDD-HHMM}.zip (+ .sha256.txt)`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `ZIP of changed files at repository paths, with NOTES.md: baseline commit, what changed, each check with its command and result`
+
+**How many:** 4
+
+**Done when:** All four pillars mark the linked record; your check passes on the baseline you name and on current main; the 262 unit tests and Claude's browser proofs still pass.
+
+**How Claude checks it:**
+- Claude runs your check and the full browser proofs on current main, and opens one record per pillar by hand at 390 px.
+
+**Not done (sent back) if:**
+- a change outside the four pillars' app.js and css
+- a stored record changed or a new storage key
+- real personal data in a test
+- delivered anywhere but the folder named here

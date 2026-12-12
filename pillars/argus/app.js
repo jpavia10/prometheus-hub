@@ -447,9 +447,12 @@
 
   tabs(app, () => requestAnimationFrame(render));
   allLocal().then((r) => { local = r; syncIdbMirror(local); render(); });
-  fetch(TITAN + "data/index.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => {
+  // Titan's cutout list says which photos have a usable cutout (ok: false = use the original); without it, try the cutout and fall back.
+  const cuts = fetch(TITAN + "photos/cut/manifest.json").then((r) => (r.ok ? r.json() : null)).then((m) => (m && m.photos) || null).catch(() => null);
+  Promise.all([fetch(TITAN + "data/index.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status))), cuts]).then(([d, cut]) => {
+    const hasCut = (thumb) => { const k = (thumb.split("/").pop() || "").replace(/\.\w+$/, ""); return !cut || !!(cut[k] && cut[k].ok); };
     titan = (d.flips || []).filter((c) => c.thumb).map((c) => ({
-      src: TITAN + c.thumb.replace("photos/p1/", "photos/cut/"), fallback: TITAN + c.thumb, pillar: "Titan",   // Grok ARG-GRK-06: a coin with no cutout yet (C263 reverse) shows its plain photo
+      src: TITAN + (hasCut(c.thumb) ? c.thumb.replace("photos/p1/", "photos/cut/") : c.thumb), fallback: TITAN + c.thumb, pillar: "Titan",   // Grok ARG-GRK-06/08: a coin with no cutout yet (C263 reverse) shows its plain photo, with no failed request
       title: c.label || `${c.country} ${c.year}`, sub: c.id || "", group: c.country || "Coin", id: c.id || "",
       link: `${TITAN}#flips`, grade: null,
     }));

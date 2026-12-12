@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
-- MYT-GRK-07 · Mythos: What changed in '15 sources of fonts and art safe for a book cover, with their exact licence terms' against today's pages · due 2026-12-19
-    make: mythos_grok_r11-cover-licences-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- MYT-GRK-08 · Mythos: What changed in '15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions' against today's pages · due 2026-12-19
+- MYT-GRK-09 · Mythos: What changed in '15 public-domain texts on story craft (Aristotle's Poetics to Freytag), with exact free editions' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
     make: mythos_grok_r11-craft-texts-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- MYT-GRK-10 · Mythos: What changed in '15 sources of fonts and art safe for a book cover, with their exact licence terms' against today's pages (a week later: 17 to 19 Dec) · due 2026-12-19
+    make: mythos_grok_r11-cover-licences-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - MYT-GEM-10 · Mythos: registering a book's copyright: US Copyright Office fees, forms and deposit (2027) · due 2026-12-18
@@ -30,7 +30,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - MYT-MUS-04 · Mythos: Audit 'Self-publishing terms in 2027' against today's pages · due 2026-12-19
@@ -42,7 +42,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
 - MYT-GPT-01 · Mythos · Creative & Lore Studio: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Mythos · Creative & Lore Studio right now.
 
 ## Astra
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Mythos · Creative & Lore Studio right now.

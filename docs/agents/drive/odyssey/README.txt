@@ -8,17 +8,17 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
-- ODY-GRK-07 · Odyssey: What changed in 'Away mode' against today's pages · due 2026-12-19
-    make: odyssey_grok_r11-away-mail-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
-- ODY-GRK-08 · Odyssey: What changed in 'Entering Mexico by air on a US passport in 2027 (FMM, customs, duty-free limits)' against today's pages · due 2026-12-19
-    make: odyssey_grok_r11-mexico-entry-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- ODY-GRK-09 · Odyssey: What changed in 'More landmarks to name on the journeys' against today's pages · due 2026-12-19
+    make: odyssey_grok_r7-landmarks-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
+- ODY-GRK-10 · Odyssey: What changed in 'Philippines: Siargao and Boracay against El Nido' against today's pages · due 2026-12-19
+    make: odyssey_grok_r7-phopts-check_{YYYYMMDD-HHMM}.md · how many: 12 · done when: 12 rows read against their pages today.
 
 ## Gemini
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - ODY-GEM-32 · Odyssey: entering the Philippines on a US passport in 2027 · due 2026-12-13
@@ -30,7 +30,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 3 open in this pillar.
 
 
 - ODY-MUS-07 · Odyssey: Audit 'The 10 California State Parks nearest Frazier Park' against today's pages · due 2026-12-19
@@ -42,7 +42,7 @@ Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 ## ChatGPT
 
-Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 2 open in this pillar.
 
 
 - ODY-GPT-01 · Odyssey · Trips & Away Mode: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,15 +52,14 @@ Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Odyssey · Trips & Away Mode right now.
 
 ## Astra
 
-Updated 2026-12-12 02:50 UTC · 1 open in this pillar.
+Updated 2026-12-12 07:08 UTC · 0 open in this pillar.
 
 
-- ODY-AST-01 · Odyssey: the trip-preparation panel, a lab page on kit/travel-prep.mjs (Workflow E) · due 2026-12-23
-    make: branch astra/ODY-AST-01, or odyssey_astra_trip-prep_{YYYYMMDD-HHMM}.zip + .sha256.txt · how many: 1 · done when: Claude checks every acceptance point in ATH-ASTRA-1.md and they hold.
+No homework for Astra in Odyssey · Trips & Away Mode right now.
