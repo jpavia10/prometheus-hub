@@ -22,6 +22,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-12] Claude: replan from Joseph's call (Hub campaign, homework rewritten, Titan comparison)
+- Hub campaign `docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md`: pillar list first (ChatGPT, full authority to add pillars), then town, transitions and sound, atmosphere generator, Odyssey/Kin/Athenaeum, Mythos table from Epsilon. Garage: HYBRID outline gone, 3D first. Neon is reviewed first. Roles: Astra is Joseph's lead builder; ChatGPT 6.2 (high) reviews and writes his prompts.
+- Homework rewritten on top of Astra's: queues and Drive HOMEWORK headers agree; 37 open, 278 suspended, nothing deleted; HUB-GPT-20 added; old Antigravity workboard marked historical. Titan comparison: titan-reliquary `docs/design/CLASSIC-VS-NEW.md`. Joseph's State Board artifact carries the replan.
+
 ### [2026-12-12] Claude: the Forge as commissions (lab) and the first visual review
 - Baseline screenshots of the hub and four flagships (review-shots set baseline-2026-12-12-20261212-1546) and the first before/after set (lab-forge-commissions-20261212-1557), both from the Visual review workflow. Page: /review/.
 - Forge stage: a commissions view (one anvil per class X commission, heat = how far along) behind `?lab=commissions`; the crucibles stay the default. Branch lab/forge-commissions keeps it on by default for its shots. Forge FLOOR all 0; task rows carry `class` and `brief`.
