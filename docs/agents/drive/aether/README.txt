@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 
 - AET-GRK-08 · Aether: What changed in 'The air-quality stations nearest Frazier Park and their 2025-26 days over AQI 100 (EPA AirData)' against today's pages · due 2026-12-19
@@ -18,7 +18,7 @@ Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 
 - AET-GEM-22 · Aether: snow at Frazier Park by month (NOAA normals and records) · due 2026-12-13
@@ -30,19 +30,19 @@ Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 
-- AET-MUS-05 · Aether: Audit 'Snow at the nearest stations, winter by winter' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
-    make: aether_muse_r7-snow-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - AET-MUS-08 · Aether: Audit 'Earthquakes near Frazier Park' against today's pages · due 2026-12-19
     make: aether_muse_r11-quakes-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - AET-MUS-09 · Aether: Audit 'Wind at Tejon Pass' against today's pages · due 2026-12-19
     make: aether_muse_r11-wind-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- AET-MUS-10 · Aether: Audit 'NOAA winter outlook for the Kern mountains, Dec 2026 to Feb 2027' against today's pages · due 2026-12-19
+    make: aether_muse_r9-outlook-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 
 - AET-GPT-01 · Aether · Atmospheric & Field Lab: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Aether · Atmospheric & Field Lab right now.
 
 ## Astra
 
-Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Aether · Atmospheric & Field Lab right now.

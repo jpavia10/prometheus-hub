@@ -418,7 +418,7 @@
       "rows padded to reach the count (fewer true rows beat filler; write 'not published as of {date}' where nothing is out yet)",
       "a file saved anywhere but the folder named here, or under another name"
      ],
-     "review": "Reviewed by Claude 2026-12-12 (score 9, row 508): 2 of the 3 reads in one day; found the chip's high runs 4-6 F above NWS and the day row says Fog while the face says Clear (a task to check the chip's source goes out).",
+     "review": "Reviewed by Claude 2026-12-12 (score 9, row 508): 2 of the 3 reads in one day; found the chip's high runs 4-6 F above NWS and the day row says Fog while the face says Clear (a task to check the chip's source goes out). Reviewed by Claude 2026-12-12 (score 10, row 560): The third read completes the day: the chip's high ran 4-10 F above NWS at all three times, and the chip's day row said Fog under a Clear face (a Dense Fog Advisory was up by evening).",
      "done": "2026-12-12"
     },
     {
@@ -3199,7 +3199,7 @@
      "review": "Done 2026-12-07 (Claude): 22 of 22 trashed; checked in Drive (the d13-d17 build zips and the Argon runbook show trashed). Four days late. Score 9/10 (#270)."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-06",
      "id": "HUB-MUS-08",
      "title": "Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan)",
@@ -3232,7 +3232,9 @@
      "rejected_if": [
       "a branch deleted without its archive/ tag",
       "a branch deleted that is not on the list"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, 10, row 558, 559): Executed with Joseph present: 78 branches deleted (24 hub, 54 Titan), protected branches intact, three closed PRs named; said plainly the archive tags were never pushed.",
+     "done": "2026-12-12"
     },
     {
      "state": "next",
@@ -3272,7 +3274,7 @@
      ]
     },
     {
-     "state": "next",
+     "state": "done",
      "added": "2026-12-07",
      "id": "HUB-MUS-10",
      "title": "Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30)",
@@ -3306,7 +3308,9 @@
      "rejected_if": [
       "a verdict without the page it came from",
       "a row Gemini missed that has no URL and quote of its own"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 541): 6 agree, 4 differ: Gemini's lines for Piano, Observatory, Polis and Atlas claim things the pages do not carry; none of the four was adopted.",
+     "done": "2026-12-12"
     },
     {
      "id": "HUB-MUS-11",
@@ -3349,6 +3353,87 @@
      ],
      "review": "Reviewed by Claude 2026-12-12 (score 9, row 451): 12 findings on 4c3098c with steps, expected and seen; 11 held and are fixed with the proof PHONE-WALK-M (future/duplicate service, Quartermaster intake x3, Kairos overdue link, wrapping, 44px targets, install category, Kin empty answer, Time back). F5 did not hold: Hearth's run marker is on the Materials tab row.",
      "done": "2026-12-12"
+    },
+    {
+     "id": "HUB-MUS-12",
+     "title": "Workflows B, C and D on a phone: walk each end to end, 12 findings (round 2: 12 to 19 Dec)",
+     "state": "now",
+     "added": "2026-12-12",
+     "due": "2026-12-19",
+     "why": "Joseph, 11 Dec 2026: Muse full effort. Three cross-pillar workflows shipped this week (d175-d178); none has been used by anyone but Claude's proofs.",
+     "unlocks": "Fixes for every finding, before the next workflows are built on the same hand-offs.",
+     "inputs": [
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md (section 6: each workflow step by step)",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md",
+      "https://jpavia10.github.io/prometheus-hub/",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "At 390 px, do each workflow exactly as RECORDS.md section 6 describes it, with made-up data: B (a renovation from materials to a documented, covered asset), C (a vehicle service from due date to filed receipt), D (a relative's answer and a logged search in Kin).",
+      "At every hand-off between pillars, check you land on the right record, the way back works, and nothing you typed is lost.",
+      "Report as PHONE-WALK.md says, adding the workflow letter to 'where'.",
+      "Round 2: only what is new or changed since your HUB-MUS-11 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer."
+     ],
+     "deliver": {
+      "file": "hub_muse_workflows-phone_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array as in PHONE-WALK.md, 'where' starting with B, C or D"
+     },
+     "count": 12,
+     "self_check": [
+      "Each finding seen twice.",
+      "Made-up data only."
+     ],
+     "done_when": "12 findings, 6 of them reproduced by Claude.",
+     "checks": [
+      "Claude repeats 6 at random at 390 px."
+     ],
+     "rejected_if": [
+      "fewer than 4 of the 6 reproduce",
+      "taste or wording",
+      "real personal data",
+      "files saved anywhere but the folder named here"
+     ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "HUB-MUS-13",
+     "title": "Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park",
+     "due": "2026-12-19",
+     "why": "Grok's three reads on 11 Dec (HUB-GRK-07) found the chip's high 4-10 F above the NWS forecast all day, and its day row saying Fog under a Clear face.",
+     "unlocks": "Claude fixes the chip's source or its rounding, or labels it as a model forecast, from what you find.",
+     "inputs": [
+      "https://github.com/jpavia10/prometheus-hub/blob/main/deck/views/wxchip.js",
+      "https://jpavia10.github.io/prometheus-hub/",
+      "https://forecast.weather.gov/MapClick.php?textField1=34.8131&textField2=-118.9445",
+      "hub_grok_weather-chip_20261211-0955/1320/1720.json in the hub drop folder"
+     ],
+     "steps": [
+      "Read wxchip.js: which service and which point (latitude, longitude, elevation) the chip asks for, and which fields it shows as the high, the low and the condition.",
+      "On three days, at morning, midday and evening, write the chip's numbers beside NWS's for the same hours, and the source service's raw numbers for that point.",
+      "Say which of these explains the gap: a different point or elevation, a model difference, a unit or rounding error, the day row reading a different hour than the face. Quote the code line for any bug."
+     ],
+     "deliver": {
+      "file": "hub_muse_weather-chip-why_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown: the table of nine reads, then the cause with the code line"
+     },
+     "count": 9,
+     "done_when": "Nine paired reads and a named cause Claude can reproduce.",
+     "checks": [
+      "Claude repeats three of the nine reads against NWS and the chip's source service, and reproduces the cause from the code line you name."
+     ],
+     "rejected_if": [
+      "a read without its time and both numbers",
+      "a cause with no code line or no source data behind it",
+      "taste or wording",
+      "files saved anywhere but the folder named here"
+     ],
+     "self_check": [
+      "Each read has the time, the chip's numbers, NWS's numbers and the source service's raw numbers.",
+      "The cause names the line in wxchip.js or the data that explains it."
+     ]
     }
    ]
   },

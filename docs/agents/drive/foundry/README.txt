@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 
 - FDY-GRK-08 · Foundry: What changed in 'For each of the 11 inventions, the closest product on sale today, its price and what it lacks' against today's pages · due 2026-12-19
@@ -18,7 +18,7 @@ Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 
 - FDY-GEM-12 · Foundry: USPTO patent fees for 2027 (Federal Register final rule), for a micro entity · due 2026-12-18
@@ -30,19 +30,19 @@ Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 
-- FDY-MUS-03 · Foundry: Audit 'The power budget for each stage-1 build' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
-    make: foundry_muse_r6-power-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - FDY-MUS-06 · Foundry: Audit 'A US provisional patent application' against today's pages · due 2026-12-19
     make: foundry_muse_r11-provisional-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - FDY-MUS-07 · Foundry on a phone: a walk through every section, 8 findings · due 2026-12-19
     make: foundry_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
+- FDY-MUS-08 · Foundry on a phone: a walk through every section, 8 findings · due 2026-12-19
+    make: foundry_muse_phone-walk_{YYYYMMDD-HHMM}.json · how many: 8 · done when: 8 findings, 4 of them reproduced by Claude.
 
 ## ChatGPT
 
-Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 
 - FDY-GPT-01 · Foundry: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,7 +52,7 @@ Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 01:13 UTC · 1 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 1 open in this pillar.
 
 
 - FDY-CAR-01 · Foundry: the experimental lab and its first original experiment (branch carbon/FDY-CAR-01) · due 2026-12-20
@@ -60,7 +60,7 @@ Updated 2026-12-12 01:13 UTC · 1 open in this pillar.
 
 ## Astra
 
-Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Foundry right now.

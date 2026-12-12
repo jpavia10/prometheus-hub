@@ -8,7 +8,7 @@ Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_
 
 ## Grok
 
-Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 
 - PRI-GRK-07 · Privacy: CPPA enforcement and DROP news in the last 30 days, and newly registered data brokers (round 2: 8 to 18 Dec) · due 2026-12-18
@@ -18,7 +18,7 @@ Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 ## Gemini
 
-Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 
 - PRI-GEM-17 · Privacy: what One UI 7 added for privacy on the Galaxy S24 · due 2026-12-13
@@ -30,19 +30,19 @@ Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
 
 ## Muse
 
-Updated 2026-12-12 01:13 UTC · 3 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 3 open in this pillar.
 
 
-- PRI-MUS-07 · Privacy: Audit 'More people-search sites to opt out of' against today's pages · due 2026-12-14 · DELIVERED 2026-12-08, waiting for its check (do not redo)
-    make: privacy_muse_r5-optouts-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - PRI-MUS-10 · Privacy: Audit 'Credit freezes' against today's pages · due 2026-12-19
     make: privacy_muse_r11-freezes-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 - PRI-MUS-11 · Privacy: Audit 'A Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition)' against today's pages · due 2026-12-19
     make: privacy_muse_r11-meta-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
+- PRI-MUS-12 · Privacy: Audit 'Amazon: the settings that hold the most about you' against today's pages · due 2026-12-19
+    make: privacy_muse_r7-amazon-check_{YYYYMMDD-HHMM}.md · how many: 15 · done when: 15 rows read against their pages today.
 
 ## ChatGPT
 
-Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 2 open in this pillar.
 
 
 - PRI-GPT-01 · Privacy · CA DROP: find real defects in its code, each one proven (6 confirmed) · due 2026-12-18
@@ -52,14 +52,14 @@ Updated 2026-12-12 01:13 UTC · 2 open in this pillar.
 
 ## Carbon
 
-Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
 
 
 No homework for Carbon in Privacy · CA DROP right now.
 
 ## Astra
 
-Updated 2026-12-12 01:13 UTC · 0 open in this pillar.
+Updated 2026-12-12 02:50 UTC · 0 open in this pillar.
 
 
 No homework for Astra in Privacy · CA DROP right now.

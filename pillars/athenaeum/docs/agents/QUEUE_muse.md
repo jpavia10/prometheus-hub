@@ -4,7 +4,7 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-12 01:13 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 02:50 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -86,48 +86,43 @@ Updated 2026-12-12 01:13 UTC · 3 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 3. ATH-MUS-02 · History: second read of a fifth of each history batch (ATH-GEM-08 to 15)
+## 3. ATH-MUS-08 · Athenaeum on a phone: a walk through every section, 8 findings
 
-**Due:** 2026-12-10 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** Every history batch Gemini delivers gets an independent reader before it reaches Kin and Athenaeum.
+**Why:** Muse's 11 Dec phone walk of three workflows found 11 real defects; Athenaeum's own sections have not been walked on a phone by anyone but Claude's proofs.
 
-**What it unlocks:** The history behind every record in the tree, and Athenaeum's own timeline.
+**What it unlocks:** Claude reproduces each finding on main and fixes every one that holds, with a test.
 
 **Read first:**
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/athenaeum/data/world-history.json (the format; do not repeat an entry that is there)
-- https://jpavia10.github.io/prometheus-hub/pillars/kin/lineage/data.js (the family's people and places)
+- https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
 
 **Do this:**
-1. For each batch as it lands: pick every fifth row, open each source yourself, and say whether the quote is on the page, whether the date and claim match, and whether a better source exists.
+1. At 390 px, open Athenaeum and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.
+2. Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.
+3. Report as PHONE-WALK.md says.
 
-**Make:** `athenaeum_muse_history-second-read_{YYYYMMDD-HHMM}.json`
+**Make:** `athenaeum_muse_phone-walk_{YYYYMMDD-HHMM}.json`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
-**Shape:** `JSON array, one object per entry, exactly the fields below`
+**Shape:** `JSON array as in PHONE-WALK.md`
 
-**Every field, exactly:**
-- `id` (text): his-<region>-<YYYY>-<word>, e.g. his-malta-1919-settegiugno; unique
-- `date` (text): YYYY-MM-DD when the day is known, else YYYY
-- `end` (text): the last year for a span (YYYY), else null
-- `precision` (text): day, month, year, decade or century: how exactly the date is known
-- `title` (text): the event in under 8 words
-- `text` (text): what happened and why it mattered to ordinary people there, in your own words, 25-70 words, plain and neutral
-- `regions` (list): from: world, europe, united-states, american-colonies, lithuania, russian-empire, poland, malta, italy, michigan, detroit, new-york, massachusetts, tennessee, north-carolina, south-carolina, virginia, pennsylvania, georgia, ohio, california, england, scotland, ireland, canada, ontario, france, germany, cherokee-nation, philippines (and the older ones in the file)
-- `themes` (list): from: war, disease, economy, politics, climate, technology, migration, law, labor, religion, society, industry, culture
-- `place` (object): { name, lat, lon } of where it happened, or null for a country-wide change
-- `sources` (list): 1-3 of { cite, url, quote }: an authoritative page (national archive, government, museum, university, Britannica or a scholarly encyclopedia; Wikipedia only to find a source, never as one), the quote word for word from that page, under 300 characters, showing the date and the claim
-- `checked` (date): the day you read the sources, YYYY-MM-DD
+**Before you save, check every one of these yourself:**
+- [ ] Each finding seen twice.
+- [ ] Made-up data only.
 
-**Done when:** Every batch read.
+**How many:** 8
+
+**Done when:** 8 findings, 4 of them reproduced by Claude.
 
 **How Claude checks it:**
-- Claude compares your reading with his own on the same rows.
+- Claude repeats 4 at random at 390 px.
 
 **Not done (sent back) if:**
-- a quote that is not on the page
-- a date the source does not give
-- Wikipedia, a blog, a forum or an AI summary as the source
-- an entry already in the dataset
-- rows missing to reach the count
+- fewer than 3 of the 4 reproduce
+- taste or wording
+- real personal data
+- files saved anywhere but the folder named here

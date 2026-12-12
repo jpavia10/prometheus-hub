@@ -3680,7 +3680,7 @@
      "review": "Withdrawn 2026-11-23 (Claude): Joseph keeps Muse to a modest load. The files that matter most are in HUB-MUS-05 (one pass, 3 rows each); this one stays with Claude's own check."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "ODY-MUS-04",
      "title": "Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages",
@@ -3717,7 +3717,9 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 9, row 547): 14 agree, no 2027 price change; row 9 was marked gone, but the $6 permit note is still on the NPS page with one word changed ('a permit'), now quoted.",
+     "done": "2026-12-12"
     },
     {
      "state": "done",
@@ -3883,6 +3885,48 @@
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "ODY-MUS-09",
+     "title": "Odyssey: Audit 'Parks you have been to: the gaps filled' against today's pages",
+     "due": "2026-12-19",
+     "why": "'Parks you have been to: the gaps filled' is live in Odyssey. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/odyssey/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/odyssey/research-r7.js"
+     ],
+     "steps": [
+      "Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "odyssey_muse_r7-parksgaps-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "15 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 526): 6 agree; 9 CEA rows marked gone because the whole CEA site returned 404 that day (it is back); no figure changed. Noted in the panel.",
+     "done": "2026-12-12"
     }
    ]
   },

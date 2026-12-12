@@ -2955,7 +2955,7 @@
      "review": "Withdrawn 2026-11-23 (Claude): Joseph keeps Muse to a modest load. The files that matter most are in HUB-MUS-05 (one pass, 3 rows each); this one stays with Claude's own check."
     },
     {
-     "state": "next",
+     "state": "done",
      "added": "2026-11-24",
      "why": "Every history batch Gemini delivers gets an independent reader before it reaches Kin and Athenaeum.",
      "unlocks": "The history behind every record in the tree, and Athenaeum's own timeline.",
@@ -3042,7 +3042,9 @@
      ],
      "id": "ATH-MUS-02",
      "title": "History: second read of a fifth of each history batch (ATH-GEM-08 to 15)",
-     "due": "2026-12-10"
+     "due": "2026-12-10",
+     "review": "Reviewed by Claude 2026-12-12 (score 9, row 553): 55 entries re-read, 23 corrected. 9 corrections applied (their new sources hold on the page, incl. Lithuanian emigration from 1863); 13 wait because their pages refuse scripts; 1 new quote (Polk County 1839) is not on its page.",
+     "done": "2026-12-12"
     },
     {
      "state": "done",
@@ -3198,6 +3200,45 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ]
+    },
+    {
+     "id": "ATH-MUS-08",
+     "title": "Athenaeum on a phone: a walk through every section, 8 findings",
+     "state": "now",
+     "added": "2026-12-12",
+     "due": "2026-12-19",
+     "why": "Muse's 11 Dec phone walk of three workflows found 11 real defects; Athenaeum's own sections have not been walked on a phone by anyone but Claude's proofs.",
+     "unlocks": "Claude reproduces each finding on main and fixes every one that holds, with a test.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/athenaeum/",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "At 390 px, open Athenaeum and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.",
+      "Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.",
+      "Report as PHONE-WALK.md says."
+     ],
+     "deliver": {
+      "file": "athenaeum_muse_phone-walk_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array as in PHONE-WALK.md"
+     },
+     "count": 8,
+     "self_check": [
+      "Each finding seen twice.",
+      "Made-up data only."
+     ],
+     "done_when": "8 findings, 4 of them reproduced by Claude.",
+     "checks": [
+      "Claude repeats 4 at random at 390 px."
+     ],
+     "rejected_if": [
+      "fewer than 3 of the 4 reproduce",
+      "taste or wording",
+      "real personal data",
+      "files saved anywhere but the folder named here"
      ]
     }
    ]

@@ -4,49 +4,11 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-12 01:13 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 02:50 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. AEG-MUS-02 · Aegis: Audit 'Earthquake insurance (CEA)' against today's pages
-
-**Due:** 2026-12-14 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** 'Earthquake insurance (CEA)' is live in Aegis. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/aegis/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aegis/research-r9.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `aegis_muse_r9-quake-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:**
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-## 2. AEG-MUS-04 · Aegis: Audit 'Life insurance in California' against today's pages
+## 1. AEG-MUS-04 · Aegis: Audit 'Life insurance in California' against today's pages
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -84,35 +46,78 @@ Updated 2026-12-12 01:13 UTC · 3 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 3. AEG-MUS-01 · Aegis: second reader on Gemini's California homeowners insurance facts
+## 2. AEG-MUS-05 · Aegis: Audit 'Umbrella insurance in California' against today's pages
 
-**Due:** 2026-12-12 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** Nothing Gemini delivers is built on until a second reader has checked it.
+**Why:** 'Umbrella insurance in California' is live in Aegis. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
-**What it unlocks:** Claude builds from the file only after this check.
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
-- Gemini's file aegis_gemini_ca-homeowners_*.json in the folder below (AEG-GEM-01)
+- https://jpavia10.github.io/prometheus-hub/pillars/aegis/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aegis/research-r11.js
 
 **Do this:**
-1. Open Gemini's file. Pick 12 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape.
+1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `aegis_muse_ca-homeowners-check_{YYYYMMDD-HHMM}.md`
+**Make:** `aegis_muse_r11-umbrella-check_{YYYYMMDD-HHMM}.md`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the list of what is missing`
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
 
 **Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
 
-**Done when:** 12 rows read against their pages.
+**How many:** 15
+
+**Done when:** 15 rows read against their pages today.
 
 **How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
+- Claude re-opens three of your rows, every 'changed' first.
 
 **Not done (sent back) if:**
 - a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+## 3. AEG-MUS-06 · Aegis: Audit 'Homeowners insurance, as the regulator explains it' against today's pages
+
+**Due:** 2026-12-19 · **State:** now
+
+**Why:** 'Homeowners insurance, as the regulator explains it' is live in Aegis. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/aegis/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/aegis/research-r9.js
+
+**Do this:**
+1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `aegis_muse_r9-homeowners-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 15
+
+**Done when:** 15 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:**
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)

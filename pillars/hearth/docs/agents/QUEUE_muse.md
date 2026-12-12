@@ -4,28 +4,28 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-12 01:13 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 02:50 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HEA-MUS-07 · Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages
+## 1. HEA-MUS-09 · Hephaestus Hearth: Audit 'Freezing pipes at 4,600 ft' against today's pages
 
-**Due:** 2026-12-14 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** 'Smoke and CO alarms, room by room' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+**Why:** 'Freezing pipes at 4,600 ft' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
 **What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
 - https://jpavia10.github.io/prometheus-hub/pillars/hearth/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r9.js
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r10.js
 
 **Do this:**
 1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
 2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
 3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `hearth_muse_r9-alarms-check_{YYYYMMDD-HHMM}.md`
+**Make:** `hearth_muse_r10-winterize-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
@@ -46,82 +46,78 @@ Updated 2026-12-12 01:13 UTC · 3 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 2. HEA-MUS-05 · Hearth: second reader on Gemini's deck code basis (HEA-GEM-39)
+## 2. HEA-MUS-10 · Hephaestus Hearth: Audit 'Kern County permits for work on the house' against today's pages
 
-**Due:** 2026-12-18 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** Safety numbers for the deck are not built on until a second reader has checked them; Claude's container cannot open these pages.
+**Why:** 'Kern County permits for work on the house' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
-**What it unlocks:** Hearth marks the deck's code basis confirmed.
-
-**Read first:**
-- Gemini's file hearth_gemini_deck-code-basis_*.json (HEA-GEM-39)
-
-**Do this:**
-1. Open Gemini's file. Check every row (there are about 8): open its URL and compare the value and quote with the page.
-2. Say agree, or what the page says instead, with the line.
-
-**Make:** `hearth_muse_deck-code-basis-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
-
-**Shape:** `markdown table: n | Gemini says | what I found | URL | agree/differ`
-
-**Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
-
-**Before you save, check every one of these yourself:**
-- [ ] Every differ line says where you looked.
-- [ ] You did not change Gemini's file.
-
-**How many:** 8
-
-**Done when:** Every row checked with where you looked.
-
-**How Claude checks it:**
-- Claude re-checks your differ lines.
-
-**Not done (sent back) if:**
-- a row not checked
-- a differ without where you looked
-- a file saved anywhere but the folder named here, or under another name
-
-## 3. HEA-MUS-06 · Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38)
-
-**Due:** 2026-12-18 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** A picture with a room in the wrong place or the wrong finish would teach the owner the wrong house; a second eye catches it before it goes on the page.
-
-**What it unlocks:** Claude puts the pictures in Hearth's Dollhouse view.
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
-- Gemini's hearth_gemini_cutaway_*.png and .json (HEA-GEM-38)
-- https://github.com/jpavia10/prometheus-hub/tree/main/pillars/hearth/media/stills
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/data/house-config.json
+- https://jpavia10.github.io/prometheus-hub/pillars/hearth/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r10.js
 
 **Do this:**
-1. For each of the 4 pictures: every room present, on the right side, about the right size; finishes match the latest photo of that room.
-2. List each problem with the room and what is wrong.
+1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `hearth_muse_cutaway-check_{YYYYMMDD-HHMM}.md`
+**Make:** `hearth_muse_r10-kern-permits-check_{YYYYMMDD-HHMM}.md`
 
-**Save in:** Prometheus Hub/Pillars/Hephaestus Hearth/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
-**Shape:** `markdown table: picture | room | what is right or wrong | photo or config line used`
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
 
 **Every field, exactly:**
-- `verdict` (text): right, or what is wrong
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
 
-**Before you save, check every one of these yourself:**
-- [ ] Every room of each floor has a line.
+**How many:** 15
 
-**How many:** 4
-
-**Done when:** Every room of the 4 pictures checked.
+**Done when:** 15 rows read against their pages today.
 
 **How Claude checks it:**
-- Claude compares 3 of your lines with the pictures.
+- Claude re-opens three of your rows, every 'changed' first.
 
 **Not done (sent back) if:**
-- a room not checked
-- a file saved anywhere but the folder named here, or under another name
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
+
+## 3. HEA-MUS-11 · Hephaestus Hearth: Audit 'Wood stoves and burn days' against today's pages
+
+**Due:** 2026-12-19 · **State:** now
+
+**Why:** 'Wood stoves and burn days' is live in Hephaestus Hearth. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
+
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
+
+**Read first:**
+- https://jpavia10.github.io/prometheus-hub/pillars/hearth/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/research-r10.js
+
+**Do this:**
+1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
+
+**Make:** `hearth_muse_r10-woodstove-check_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
+
+**Every field, exactly:**
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
+
+**How many:** 15
+
+**Done when:** 15 rows read against their pages today.
+
+**How Claude checks it:**
+- Claude re-opens three of your rows, every 'changed' first.
+
+**Not done (sent back) if:**
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)

@@ -1811,7 +1811,7 @@
      "review": "Withdrawn 2026-11-23 (Claude): Joseph keeps Muse to a modest load. The files that matter most are in HUB-MUS-05 (one pass, 3 rows each); this one stays with Claude's own check."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "ICA-MUS-03",
      "title": "Icarus Stake: Audit '2027 release dates from the BLS' against today's pages",
@@ -1848,7 +1848,9 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 542): 15 of 15 agree.",
+     "done": "2026-12-12"
     },
     {
      "state": "done",
@@ -2013,6 +2015,45 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ]
+    },
+    {
+     "id": "ICA-MUS-08",
+     "title": "Icarus Stake on a phone: a walk through every section, 8 findings",
+     "state": "now",
+     "added": "2026-12-12",
+     "due": "2026-12-19",
+     "why": "Muse's 11 Dec phone walk of three workflows found 11 real defects; Icarus Stake's own sections have not been walked on a phone by anyone but Claude's proofs.",
+     "unlocks": "Claude reproduces each finding on main and fixes every one that holds, with a test.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/icarus/",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md",
+      "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md"
+     ],
+     "steps": [
+      "At 390 px, open Icarus Stake and use every section and tab with made-up data: add, edit, delete, undo, search, and the hand-offs to other pillars.",
+      "Look for what a phone user hits: buttons under 44 px, text that overflows, a tap that does nothing, a value accepted that should not be, a way back that loses your place.",
+      "Report as PHONE-WALK.md says."
+     ],
+     "deliver": {
+      "file": "icarus_muse_phone-walk_{YYYYMMDD-HHMM}.json",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "JSON array as in PHONE-WALK.md"
+     },
+     "count": 8,
+     "self_check": [
+      "Each finding seen twice.",
+      "Made-up data only."
+     ],
+     "done_when": "8 findings, 4 of them reproduced by Claude.",
+     "checks": [
+      "Claude repeats 4 at random at 390 px."
+     ],
+     "rejected_if": [
+      "fewer than 3 of the 4 reproduce",
+      "taste or wording",
+      "real personal data",
+      "files saved anywhere but the folder named here"
      ]
     }
    ]

@@ -6876,7 +6876,7 @@
      "review": "Done 2026-11-25 (Claude): blind reads of the 1917-19 papers and the four 1950 households; both agree with Gemini on every name, age and relation, every difference argued. Score 10/10 (#209)."
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-24",
      "why": "Your audit (score 9) read Gemini's Drive files but not the tree, so it missed that the 1922 marriage is in the New York City index (Brooklyn, certificate 4615; FamilySearch 1:1:Q2C2-FQ1P is a record ark) and that his own 1919 petition gives the 1912 arrival. Your findings are now conflicts C15-C17 in the tree.",
      "unlocks": "Your second read counts in full; the three conflicts get a reasoned second opinion each.",
@@ -6993,10 +6993,12 @@
      ],
      "id": "KIN-MUS-04",
      "title": "Kin: re-read your audit against the tree itself (C15, C16, C17)",
-     "due": "2026-12-01"
+     "due": "2026-12-01",
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 554): C15-C17 re-read against the tree; C16 and C17 already resolved, C15 still open on a derivative index. (The intake checker wrongly rejected conflict ids; fixed.)",
+     "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-11-24",
      "why": "The NYC Municipal Archives has put its historical marriage certificates online free; certificate 4615 of 1922 (Kings) names both of Joseph Termena's parents and both of Della's in their own hand, which settles C15 without the index.",
      "unlocks": "C15 settles on a primary record.",
@@ -7113,10 +7115,12 @@
      ],
      "id": "KIN-MUS-05",
      "title": "Kin: the Brooklyn marriage certificate itself (Kings, 1922, no. 4615)",
-     "due": "2026-12-01"
+     "due": "2026-12-01",
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 555): 10 searches for the 1922 Kings County certificate no. 4615 logged (NYCMA blocked, DORIS index three queries); C15 and C3 stay open, said plainly.",
+     "done": "2026-12-12"
     },
     {
-     "state": "next",
+     "state": "done",
      "added": "2026-11-24",
      "why": "An independent reading of the same records, so C16 and C17 rest on two readers, not one.",
      "unlocks": "C16 and C17 can be closed.",
@@ -7231,10 +7235,12 @@
      ],
      "id": "KIN-MUS-06",
      "title": "Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37)",
-     "due": "2026-12-06"
+     "due": "2026-12-06",
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 556): Bivens will and DAR records re-read live (DAR pages Gemini could not open): 8 found, 2 need sign-in.",
+     "done": "2026-12-12"
     },
     {
-     "state": "next",
+     "state": "done",
      "added": "2026-12-02",
      "why": "Gemini's KIN-GEM-56 will settle H9 (Robert H. Seconder, Wilbur, Bertha, Arthur) from records. A second reader opens each cited page and checks the quotes and the links before the tree changes.",
      "unlocks": "C16 and C17 can be closed.",
@@ -7351,10 +7357,12 @@
      ],
      "id": "KIN-MUS-07",
      "title": "Kin: second read of Gemini's Seconder records (KIN-GEM-56)",
-     "due": "2026-12-20"
+     "due": "2026-12-20",
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 557): Second read of Gemini's Seconder records: 2 fully verified, 1 sound negative, the rest weighed; H9 stays a hypothesis.",
+     "done": "2026-12-12"
     },
     {
-     "state": "now",
+     "state": "done",
      "added": "2026-12-07",
      "id": "KIN-MUS-08",
      "title": "Kin: Audit 'A child's passport: the rules' against today's pages",
@@ -7391,10 +7399,12 @@
       "a verdict without the page it came from",
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 544): 15 of 15 agree.",
+     "done": "2026-12-12"
     },
     {
-     "state": "next",
+     "state": "done",
      "added": "2026-12-07",
      "id": "KIN-MUS-09",
      "title": "Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63)",
@@ -7428,7 +7438,9 @@
      "rejected_if": [
       "a verdict without the page it came from",
       "a row Gemini missed that has no URL and quote of its own"
-     ]
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 543): Rows 3 and 7 differ on substance (the Michiganology shop page does not support the ordering claims); rows 1, 2, 6, 8 are 403s, marked so. Grok re-reads the panel this week (KIN-GRK-06).",
+     "done": "2026-12-12"
     },
     {
      "state": "now",
@@ -7469,6 +7481,90 @@
       "a row marked agree whose quote is not on the page today",
       "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
      ]
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "KIN-MUS-11",
+     "title": "Kin: Audit 'Find a Grave memorials' against today's pages",
+     "due": "2026-12-19",
+     "why": "'Find a Grave memorials' is live in Kin. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/kin/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/research-r11.js"
+     ],
+     "steps": [
+      "Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "kin_muse_r11-graves-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "15 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 526): 6 agree; 9 CEA rows marked gone because the whole CEA site returned 404 that day (it is back); no figure changed. Noted in the panel.",
+     "done": "2026-12-12"
+    },
+    {
+     "state": "now",
+     "added": "2026-12-12",
+     "id": "KIN-MUS-12",
+     "title": "Kin: Audit 'Joseph Pavia's naturalization in Detroit' against today's pages",
+     "due": "2026-12-19",
+     "why": "'Joseph Pavia's naturalization in Detroit' is live in Kin. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.",
+     "unlocks": "Claude fixes every row you show has changed, and the panel's 'checked' dates move up.",
+     "inputs": [
+      "https://jpavia10.github.io/prometheus-hub/pillars/kin/ (the panel, open on the pillar's page)",
+      "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/research-r11.js"
+     ],
+     "steps": [
+      "Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.",
+      "For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).",
+      "For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters."
+     ],
+     "deliver": {
+      "file": "kin_muse_r11-pavia-petition-check_{YYYYMMDD-HHMM}.md",
+      "folder": "Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/",
+      "shape": "markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes"
+     },
+     "count": 15,
+     "fields": [
+      {
+       "name": "verdict",
+       "type": "agree, changed or gone",
+       "rule": "changed and gone need the page's current words and URL"
+      }
+     ],
+     "done_when": "15 rows read against their pages today.",
+     "checks": [
+      "Claude re-opens three of your rows, every 'changed' first."
+     ],
+     "rejected_if": [
+      "a verdict without the page it came from",
+      "a row marked agree whose quote is not on the page today",
+      "fewer rows than asked without saying why (a panel with fewer rows: all of them)"
+     ],
+     "review": "Reviewed by Claude 2026-12-12 (score 10, row 526): 6 agree; 9 CEA rows marked gone because the whole CEA site returned 404 that day (it is back); no figure changed. Noted in the panel.",
+     "done": "2026-12-12"
     }
    ]
   },

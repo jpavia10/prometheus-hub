@@ -56,8 +56,8 @@ def check(rows, task, questions):
         if k == "summary": continue
         if r.get("result") not in RESULTS: probs.append(f"row {i}: result '{r.get('result')}' is not one of {sorted(RESULTS)}")
         q = str(r.get("question") or "")
-        for qid in re.findall(r"Q\d+", q) or [q]:
-            if qid not in questions: probs.append(f"row {i}: question '{qid}' is not one the seed asks")
+        for qid in re.findall(r"\b[QCH]\d+\b", q) or [q]:     # a second read may name a conflict (C..) or hypothesis (H..) the seed holds
+            if qid not in questions: probs.append(f"row {i}: question '{qid}' is not a question, conflict or hypothesis the seed holds")
         if k == "record":
             for f in ("reference", "citation", "transcription", "identity"):
                 if not str(r.get(f) or "").strip(): probs.append(f"row {i}: a record without its {f}")
@@ -94,7 +94,7 @@ def main(argv):
     try: rows = json.load(open(path, encoding="utf-8"))
     except Exception as e: print(f"REJECT {name}: not valid JSON ({e})"); return 1
     L = seed(); task = task_for(name, json.load(open(QUEUE, encoding="utf-8")))
-    probs, warns = check(rows, task, {q["id"] for q in L["questions"]})
+    probs, warns = check(rows, task, {q["id"] for q in L["questions"]} | {c["id"] for c in L.get("conflicts", [])} | {h["id"] for h in L.get("hypotheses", [])})
     if not task: probs.insert(0, "the file name matches no Kin task's deliver.file")
     for w in warns: print("warn  " + w)
     for p in probs: print("FAIL  " + p)

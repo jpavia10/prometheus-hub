@@ -441,6 +441,11 @@ def main(argv):
     t = body["totals"]
     print(f"forge: {t['todo']} to do ({t['late']} late), {t['delivered']} delivered awaiting a check, {t['queued']} queued, {t['withdrawn']} withdrawn; "
           f"queues {q_ok}/{q_all}, Titan loop {tl_ok}/5, {len(ts)} Titan scores, {len(hs)} hub scores, {len(WARN)} warnings")
+    # 12 Dec 2026: 36 of Muse's 7 Dec files sat "delivered" for five days because each intake searched Drive by time window. A delivery
+    # the ledger knows about but nobody has checked for over a day is named here, so the next intake starts from it.
+    cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)).strftime("%Y-%m-%dT%H:%M")
+    old_d = [x for x in tasks if x["status"] == "delivered" and (x.get("delivered") or {}).get("ts", "")[:16] < cut and x.get("pid") != "midas"]
+    if old_d: print(f"UNCHECKED over a day: {len(old_d)}: " + ", ".join(f"{x['id']} ({(x.get('delivered') or {}).get('what', '').split(' ')[0]})" for x in old_d[:12]))
     print("changed" if changed or stale else "unchanged")
 
 

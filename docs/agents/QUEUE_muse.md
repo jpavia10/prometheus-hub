@@ -4,48 +4,96 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-12 01:13 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 02:50 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. HUB-MUS-08 · Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan)
+## 1. HUB-MUS-12 · Workflows B, C and D on a phone: walk each end to end, 12 findings (round 2: 12 to 19 Dec)
 
-**Due:** 2026-12-20 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** Claude checked every branch not merged by ancestry (docs/agents/review/branch-cleanup-20261206.md): none holds wanted work missing from main. Claude does not delete branches; Muse or Joseph does.
+**Why:** Joseph, 11 Dec 2026: Muse full effort. Three cross-pillar workflows shipped this week (d175-d178); none has been used by anyone but Claude's proofs.
 
-**What it unlocks:** Clean branch lists on both repositories; Titan's repository gets lighter once its old media is reachable only from tags.
+**What it unlocks:** Fixes for every finding, before the next workflows are built on the same hand-offs.
 
 **Read first:**
-- docs/agents/review/branch-cleanup-20261206.md
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/RECORDS.md (section 6: each workflow step by step)
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/PHONE-WALK.md
+- https://jpavia10.github.io/prometheus-hub/
+- https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/AI_START_HERE.md
 
 **Do this:**
-1. Before deleting anything, spot-check three branches from the list with your own eyes (git log main..branch) and say if you disagree.
-2. For each listed branch: push a tag archive/<branch name> at its last commit, then delete the branch.
-3. Leave main, claude/titan-reliquary-7nkug7 and claude/hearth-v19 alone.
+1. At 390 px, do each workflow exactly as RECORDS.md section 6 describes it, with made-up data: B (a renovation from materials to a documented, covered asset), C (a vehicle service from due date to filed receipt), D (a relative's answer and a logged search in Kin).
+2. At every hand-off between pillars, check you land on the right record, the way back works, and nothing you typed is lost.
+3. Report as PHONE-WALK.md says, adding the workflow letter to 'where'.
+4. Round 2: only what is new or changed since your HUB-MUS-11 file of 11 Dec (12 to 19 Dec 2026); 'none found' with where you looked is a full answer.
 
-**Make:** `hub_muse_branch-cleanup_{YYYYMMDD-HHMM}.md`
+**Make:** `hub_muse_workflows-phone_{YYYYMMDD-HHMM}.json`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
-**Shape:** `Markdown: the three spot checks, then each branch with tagged yes/no and deleted yes/no`
+**Shape:** `JSON array as in PHONE-WALK.md, 'where' starting with B, C or D`
 
 **Before you save, check every one of these yourself:**
-- [ ] Every deleted branch has its archive/ tag on the same commit.
-- [ ] No branch outside the list was touched.
+- [ ] Each finding seen twice.
+- [ ] Made-up data only.
 
-**How many:** 78
+**How many:** 12
 
-**Done when:** Every listed branch tagged and deleted, or a reason given.
+**Done when:** 12 findings, 6 of them reproduced by Claude.
 
 **How Claude checks it:**
-- Claude lists the branches and tags afterwards.
+- Claude repeats 6 at random at 390 px.
 
 **Not done (sent back) if:**
-- a branch deleted without its archive/ tag
-- a branch deleted that is not on the list
+- fewer than 4 of the 6 reproduce
+- taste or wording
+- real personal data
+- files saved anywhere but the folder named here
 
-## 2. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)
+## 2. HUB-MUS-13 · Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park
+
+**Due:** 2026-12-19 · **State:** now
+
+**Why:** Grok's three reads on 11 Dec (HUB-GRK-07) found the chip's high 4-10 F above the NWS forecast all day, and its day row saying Fog under a Clear face.
+
+**What it unlocks:** Claude fixes the chip's source or its rounding, or labels it as a model forecast, from what you find.
+
+**Read first:**
+- https://github.com/jpavia10/prometheus-hub/blob/main/deck/views/wxchip.js
+- https://jpavia10.github.io/prometheus-hub/
+- https://forecast.weather.gov/MapClick.php?textField1=34.8131&textField2=-118.9445
+- hub_grok_weather-chip_20261211-0955/1320/1720.json in the hub drop folder
+
+**Do this:**
+1. Read wxchip.js: which service and which point (latitude, longitude, elevation) the chip asks for, and which fields it shows as the high, the low and the condition.
+2. On three days, at morning, midday and evening, write the chip's numbers beside NWS's for the same hours, and the source service's raw numbers for that point.
+3. Say which of these explains the gap: a different point or elevation, a model difference, a unit or rounding error, the day row reading a different hour than the face. Quote the code line for any bug.
+
+**Make:** `hub_muse_weather-chip-why_{YYYYMMDD-HHMM}.md`
+
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
+
+**Shape:** `markdown: the table of nine reads, then the cause with the code line`
+
+**Before you save, check every one of these yourself:**
+- [ ] Each read has the time, the chip's numbers, NWS's numbers and the source service's raw numbers.
+- [ ] The cause names the line in wxchip.js or the data that explains it.
+
+**How many:** 9
+
+**Done when:** Nine paired reads and a named cause Claude can reproduce.
+
+**How Claude checks it:**
+- Claude repeats three of the nine reads against NWS and the chip's source service, and reproduces the cause from the code line you name.
+
+**Not done (sent back) if:**
+- a read without its time and both numbers
+- a cause with no code line or no source data behind it
+- taste or wording
+- files saved anywhere but the folder named here
+
+## 3. HUB-MUS-09 · Prometheus Hub: second reader on Gemini's the Forge on a phone after the minimum matrix (build d160): 15 findings (HUB-GEM-29)
 
 **Due:** 2026-12-18 · **State:** next (starts when the file it checks is in the folder)
 
@@ -62,40 +110,6 @@ Updated 2026-12-12 01:13 UTC · 3 open · Rules for every pillar: https://github
 3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
 
 **Make:** `hub_muse_forge-phone-audit-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
-
-**Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
-
-**Done when:** 10 rows read against their pages.
-
-**How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
-
-**Not done (sent back) if:**
-- a verdict without the page it came from
-- a row Gemini missed that has no URL and quote of its own
-
-## 3. HUB-MUS-10 · Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30)
-
-**Due:** 2026-12-18 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** Nothing Gemini delivers is built on until a second reader has checked it.
-
-**What it unlocks:** Claude builds the panel from the file only after this check.
-
-**Read first:**
-- Gemini's file hub_gemini_pillar-lines_*.json in the folder below (HUB-GEM-30), once it is there
-
-**Do this:**
-1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
-
-**Make:** `hub_muse_pillar-lines-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
 

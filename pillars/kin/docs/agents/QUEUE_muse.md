@@ -4,161 +4,11 @@
 
 **Joseph, 11 Dec 2026: Muse is idle with plenty of tokens; full effort in peak season: at least 3 open tasks in every pillar. Second reads and audits of sourced data the app shows (open every page you cite, today), and each pillar's signature-experience brief (docs/architecture/assignments/SIGNATURE-BRIEFS.md).**
 
-Updated 2026-12-12 01:13 UTC · 7 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
+Updated 2026-12-12 02:50 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Sebastian/HOMEWORK — Muse (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_muse.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
-## 1. KIN-MUS-04 · Kin: re-read your audit against the tree itself (C15, C16, C17)
-
-**Due:** 2026-12-01 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** Your audit (score 9) read Gemini's Drive files but not the tree, so it missed that the 1922 marriage is in the New York City index (Brooklyn, certificate 4615; FamilySearch 1:1:Q2C2-FQ1P is a record ark) and that his own 1919 petition gives the 1912 arrival. Your findings are now conflicts C15-C17 in the tree.
-
-**What it unlocks:** Your second read counts in full; the three conflicts get a reasoned second opinion each.
-
-**Read first:**
-- The seed, read first: https://jpavia10.github.io/prometheus-hub/pillars/kin/lineage/data.js (every person, source, conflict, the certainty of each link in L.certainty, the research log). The method: https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/LINEAGE_METHOD.md. The tree to see it: https://jpavia10.github.io/prometheus-hub/pillars/kin/tree/.
-- Your Ancestry.com trial on Joseph's 'Pavia Family Tree' (tree 192482486), signed in; FamilySearch (free account, signed in); WikiTree; the DAR Genealogical Research System (services.dar.org); the Statue of Liberty-Ellis Island Foundation passenger search; the NYC Municipal Archives' Historical Vital Records site (a.nycma.lib / nycma.lunaimaging.com).
-
-**Do this:**
-1. Read the tree's data.js (sources, events, conflicts C9, C15, C16, C17 and the certainty basis of each link).
-2. For each of C15, C16 and C17: one row giving your reading against the tree's own sources, what you would conclude and at what certainty, and the one record that would settle it.
-3. Correct any line of your audit that the tree's sources already answer, and say so.
-
-**Make:** `kin_muse_lineage-recheck-c15-c17_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below; the last row is kind 'summary'`
-
-**Every field, exactly:**
-- `n` (number): 1, 2, 3 ...
-- `kind` (text): search (one search you ran, found or not), record (a record you read), lead (something to request or visit), or summary (the last row: what is settled, what is not, the next searches)
-- `question` (text): the seed's question id (Q1, Q2 ...) this row answers
-- `search` (text): for a search: the database or index, the exact terms and filters, and how many results, so anyone can repeat it
-- `result` (text): found, not found, candidate, needs sign-in, or paid
-- `record` (text): the record's title as the repository names it
-- `repository` (text): who holds the original (NARA, LVIA, NYC Municipal Archives, ...)
-- `reference` (text): enough to find the same image again: collection, film or roll, volume, page, line, certificate or image number
-- `url` (url): the page you opened (the image page itself where there is one)
-- `transcription` (text): the whole entry, word for word, with the original spelling, abbreviations and [sic]; [illegible] where you cannot read; a translation after it if it is not in English. Never shortened, never modernized
-- `source_class` (text): original, derivative (an index, an abstract, a transcript) or authored (a compiled tree, a history)
-- `info_class` (text): primary (the informant saw it), secondary (heard it) or undetermined, for the fact this row answers
-- `evidence` (text): direct, indirect or negative, for the question
-- `identity` (text): for a record: why it is (or is not) our Joseph or Della, comparing at least three identifiers with the proven facts; 'no match' with the reason
-- `citation` (text): a full first-reference note in Evidence Explained style: record, repository, reference, image, accessed date
-- `conflicts` (text): the seed's conflict ids (C1-C9) this row supports or contradicts, and how; 'none'
-
-**Done when:** Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.
-
-**How Claude checks it:**
-- Claude opens every 'found' row's reference and reads the image against the transcription.
-- Claude repeats three searches at random.
-
-**Not done (sent back) if:**
-- a record presented as the person's without at least three identifiers compared
-- a transcription shortened, paraphrased or 'cleaned'
-- a hint accepted or a tree edit made without the identity argument
-- a percentage without the records that justify it
-- a portrait used as someone's likeness without saying who labelled it and why it is them
-- addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
-- searches that found nothing left out
-
-## 2. KIN-MUS-05 · Kin: the Brooklyn marriage certificate itself (Kings, 1922, no. 4615)
-
-**Due:** 2026-12-01 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** The NYC Municipal Archives has put its historical marriage certificates online free; certificate 4615 of 1922 (Kings) names both of Joseph Termena's parents and both of Della's in their own hand, which settles C15 without the index.
-
-**What it unlocks:** C15 settles on a primary record.
-
-**Read first:**
-- The seed, read first: https://jpavia10.github.io/prometheus-hub/pillars/kin/lineage/data.js (every person, source, conflict, the certainty of each link in L.certainty, the research log). The method: https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/LINEAGE_METHOD.md. The tree to see it: https://jpavia10.github.io/prometheus-hub/pillars/kin/tree/.
-- Your Ancestry.com trial on Joseph's 'Pavia Family Tree' (tree 192482486), signed in; FamilySearch (free account, signed in); WikiTree; the DAR Genealogical Research System (services.dar.org); the Statue of Liberty-Ellis Island Foundation passenger search; the NYC Municipal Archives' Historical Vital Records site (a.nycma.lib / nycma.lunaimaging.com).
-
-**Do this:**
-1. Find certificate 4615, Kings County, 1922 (Joseph M. Termens and Della Malkitus, 25 April 1922) on the NYC Municipal Archives' Historical Vital Records site; give the record's exact address.
-2. Transcribe the certificate whole, every field, the parents' names letter by letter; save the image to the Kin folder.
-3. If it is not online, give the exact ordering route (form, fee) and say so.
-
-**Make:** `kin_muse_lineage-brooklyn-certificate_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below; the last row is kind 'summary'`
-
-**Every field, exactly:**
-- `n` (number): 1, 2, 3 ...
-- `kind` (text): search (one search you ran, found or not), record (a record you read), lead (something to request or visit), or summary (the last row: what is settled, what is not, the next searches)
-- `question` (text): the seed's question id (Q1, Q2 ...) this row answers
-- `search` (text): for a search: the database or index, the exact terms and filters, and how many results, so anyone can repeat it
-- `result` (text): found, not found, candidate, needs sign-in, or paid
-- `record` (text): the record's title as the repository names it
-- `repository` (text): who holds the original (NARA, LVIA, NYC Municipal Archives, ...)
-- `reference` (text): enough to find the same image again: collection, film or roll, volume, page, line, certificate or image number
-- `url` (url): the page you opened (the image page itself where there is one)
-- `transcription` (text): the whole entry, word for word, with the original spelling, abbreviations and [sic]; [illegible] where you cannot read; a translation after it if it is not in English. Never shortened, never modernized
-- `source_class` (text): original, derivative (an index, an abstract, a transcript) or authored (a compiled tree, a history)
-- `info_class` (text): primary (the informant saw it), secondary (heard it) or undetermined, for the fact this row answers
-- `evidence` (text): direct, indirect or negative, for the question
-- `identity` (text): for a record: why it is (or is not) our Joseph or Della, comparing at least three identifiers with the proven facts; 'no match' with the reason
-- `citation` (text): a full first-reference note in Evidence Explained style: record, repository, reference, image, accessed date
-- `conflicts` (text): the seed's conflict ids (C1-C9) this row supports or contradicts, and how; 'none'
-
-**Done when:** Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.
-
-**How Claude checks it:**
-- Claude opens every 'found' row's reference and reads the image against the transcription.
-- Claude repeats three searches at random.
-
-**Not done (sent back) if:**
-- a record presented as the person's without at least three identifiers compared
-- a transcription shortened, paraphrased or 'cleaned'
-- a hint accepted or a tree edit made without the identity argument
-- a percentage without the records that justify it
-- a portrait used as someone's likeness without saying who labelled it and why it is them
-- addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
-- searches that found nothing left out
-
-## 3. KIN-MUS-08 · Kin: Audit 'A child's passport: the rules' against today's pages
-
-**Due:** 2026-12-14 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** 'A child's passport: the rules' is live in Kin. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
-
-**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
-
-**Read first:**
-- https://jpavia10.github.io/prometheus-hub/pillars/kin/ (the panel, open on the pillar's page)
-- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/research-r7.js
-
-**Do this:**
-1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
-2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
-3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
-
-**Make:** `kin_muse_r7-passport-check_{YYYYMMDD-HHMM}.md`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
-
-**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
-
-**Every field, exactly:**
-- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
-
-**How many:** 15
-
-**Done when:** 15 rows read against their pages today.
-
-**How Claude checks it:**
-- Claude re-opens three of your rows, every 'changed' first.
-
-**Not done (sent back) if:**
-- a verdict without the page it came from
-- a row marked agree whose quote is not on the page today
-- fewer rows than asked without saying why (a panel with fewer rows: all of them)
-
-## 4. KIN-MUS-10 · Kin: second reader on the 8 finds in Gemini's research log that Claude's reader could not open (L57, L59, L61, L63)
+## 1. KIN-MUS-10 · Kin: second reader on the 8 finds in Gemini's research log that Claude's reader could not open (L57, L59, L61, L63)
 
 **Due:** 2026-12-19 · **State:** now
 
@@ -196,146 +46,78 @@ Updated 2026-12-12 01:13 UTC · 7 open · Rules for every pillar: https://github
 - a row marked agree whose quote is not on the page today
 - fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 5. KIN-MUS-06 · Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37)
+## 2. KIN-MUS-11 · Kin: Audit 'Find a Grave memorials' against today's pages
 
-**Due:** 2026-12-06 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** An independent reading of the same records, so C16 and C17 rest on two readers, not one.
+**Why:** 'Find a Grave memorials' is live in Kin. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
-**What it unlocks:** C16 and C17 can be closed.
-
-**Read first:**
-- The seed, read first: https://jpavia10.github.io/prometheus-hub/pillars/kin/lineage/data.js (every person, source, conflict, the certainty of each link in L.certainty, the research log). The method: https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/LINEAGE_METHOD.md. The tree to see it: https://jpavia10.github.io/prometheus-hub/pillars/kin/tree/.
-- Your Ancestry.com trial on Joseph's 'Pavia Family Tree' (tree 192482486), signed in; FamilySearch (free account, signed in); WikiTree; the DAR Genealogical Research System (services.dar.org); the Statue of Liberty-Ellis Island Foundation passenger search; the NYC Municipal Archives' Historical Vital Records site (a.nycma.lib / nycma.lunaimaging.com).
-
-**Do this:**
-1. When KIN-GEM-36 and 37 land, read the same WikiTree and DAR pages yourself and compare field by field; every difference is a row.
-
-**Make:** `kin_muse_lineage-second-read-bivens-dar_{YYYYMMDD-HHMM}.json`
-
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
-
-**Shape:** `JSON array, one object per row, exactly the fields below; the last row is kind 'summary'`
-
-**Every field, exactly:**
-- `n` (number): 1, 2, 3 ...
-- `kind` (text): search (one search you ran, found or not), record (a record you read), lead (something to request or visit), or summary (the last row: what is settled, what is not, the next searches)
-- `question` (text): the seed's question id (Q1, Q2 ...) this row answers
-- `search` (text): for a search: the database or index, the exact terms and filters, and how many results, so anyone can repeat it
-- `result` (text): found, not found, candidate, needs sign-in, or paid
-- `record` (text): the record's title as the repository names it
-- `repository` (text): who holds the original (NARA, LVIA, NYC Municipal Archives, ...)
-- `reference` (text): enough to find the same image again: collection, film or roll, volume, page, line, certificate or image number
-- `url` (url): the page you opened (the image page itself where there is one)
-- `transcription` (text): the whole entry, word for word, with the original spelling, abbreviations and [sic]; [illegible] where you cannot read; a translation after it if it is not in English. Never shortened, never modernized
-- `source_class` (text): original, derivative (an index, an abstract, a transcript) or authored (a compiled tree, a history)
-- `info_class` (text): primary (the informant saw it), secondary (heard it) or undetermined, for the fact this row answers
-- `evidence` (text): direct, indirect or negative, for the question
-- `identity` (text): for a record: why it is (or is not) our Joseph or Della, comparing at least three identifiers with the proven facts; 'no match' with the reason
-- `citation` (text): a full first-reference note in Evidence Explained style: record, repository, reference, image, accessed date
-- `conflicts` (text): the seed's conflict ids (C1-C9) this row supports or contradicts, and how; 'none'
-
-**Done when:** Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.
-
-**How Claude checks it:**
-- Claude opens every 'found' row's reference and reads the image against the transcription.
-- Claude repeats three searches at random.
-
-**Not done (sent back) if:**
-- a record presented as the person's without at least three identifiers compared
-- a transcription shortened, paraphrased or 'cleaned'
-- a hint accepted or a tree edit made without the identity argument
-- a percentage without the records that justify it
-- a portrait used as someone's likeness without saying who labelled it and why it is them
-- addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
-- searches that found nothing left out
-
-## 6. KIN-MUS-09 · Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63)
-
-**Due:** 2026-12-18 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
-
-**Why:** Nothing Gemini delivers is built on until a second reader has checked it.
-
-**What it unlocks:** Claude builds the panel from the file only after this check.
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
-- Gemini's file kin_gemini_bonus-packet_*.json in the folder below (KIN-GEM-63), once it is there
+- https://jpavia10.github.io/prometheus-hub/pillars/kin/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/research-r11.js
 
 **Do this:**
-1. Open Gemini's file. Pick 10 rows at random (every row if fewer).
-2. For each, open its source URL and compare every field with the page: agree, or what the page says instead.
-3. Add up to 5 rows Gemini missed, in Gemini's exact shape, each with its own URL and quote.
+1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `kin_muse_bonus-packet-check_{YYYYMMDD-HHMM}.md`
+**Make:** `kin_muse_r11-graves-check_{YYYYMMDD-HHMM}.md`
 
 **Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
-**Shape:** `markdown table: row | Gemini says | what I found | URL | agree/differ, then the rows Gemini missed`
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
 
 **Every field, exactly:**
-- `agree/differ` (agree or differ): differ needs what you found and where
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
 
-**Done when:** 10 rows read against their pages.
+**How many:** 15
+
+**Done when:** 15 rows read against their pages today.
 
 **How Claude checks it:**
-- Claude re-reads three of your 'differ' rows against the page.
+- Claude re-opens three of your rows, every 'changed' first.
 
 **Not done (sent back) if:**
 - a verdict without the page it came from
-- a row Gemini missed that has no URL and quote of its own
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)
 
-## 7. KIN-MUS-07 · Kin: second read of Gemini's Seconder records (KIN-GEM-56)
+## 3. KIN-MUS-12 · Kin: Audit 'Joseph Pavia's naturalization in Detroit' against today's pages
 
-**Due:** 2026-12-20 · **State:** delivered 2026-12-08, waiting for its check: do not redo it unless a review reopens it
+**Due:** 2026-12-19 · **State:** now
 
-**Why:** Gemini's KIN-GEM-56 will settle H9 (Robert H. Seconder, Wilbur, Bertha, Arthur) from records. A second reader opens each cited page and checks the quotes and the links before the tree changes.
+**Why:** 'Joseph Pavia's naturalization in Detroit' is live in Kin. Sourced rows go stale: a fee changes, a page moves, a rule is amended. Nobody has re-read these since they were checked.
 
-**What it unlocks:** C16 and C17 can be closed.
+**What it unlocks:** Claude fixes every row you show has changed, and the panel's 'checked' dates move up.
 
 **Read first:**
-- The seed, read first: https://jpavia10.github.io/prometheus-hub/pillars/kin/lineage/data.js (every person, source, conflict, the certainty of each link in L.certainty, the research log). The method: https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/LINEAGE_METHOD.md. The tree to see it: https://jpavia10.github.io/prometheus-hub/pillars/kin/tree/.
-- Your Ancestry.com trial on Joseph's 'Pavia Family Tree' (tree 192482486), signed in; FamilySearch (free account, signed in); WikiTree; the DAR Genealogical Research System (services.dar.org); the Statue of Liberty-Ellis Island Foundation passenger search; the NYC Municipal Archives' Historical Vital Records site (a.nycma.lib / nycma.lunaimaging.com).
+- https://jpavia10.github.io/prometheus-hub/pillars/kin/ (the panel, open on the pillar's page)
+- https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/research-r11.js
 
 **Do this:**
-1. When KIN-GEM-56 is delivered, open every URL it cites and check each quote with Ctrl+F.
-2. For each link it claims (Robert to Wilbur, Wilbur to Bertha and Arthur), say whether the record really shows it.
-3. Report agreements and disagreements row by row.
+1. Take 15 rows of the panel at random (every row if it has fewer). For each, open its source URL today.
+2. For each row: does the value still match its page? Is the quote still on the page, word for word? Write agree, changed (with the page's new words) or gone (the page no longer says it or does not open).
+3. For every 'changed' or 'gone', give the page that says it now, with a quote under 300 characters.
 
-**Make:** `kin_muse_kin-mus-07_{YYYYMMDD-HHMM}.json`
+**Make:** `kin_muse_r11-pavia-petition-check_{YYYYMMDD-HHMM}.md`
 
-**Save in:** Prometheus Hub/Pillars/Prometheus Hub/incoming (AI drop files)/
+**Save in:** Prometheus Hub/Pillars/Prometheus Hub (the desk)/incoming (AI drop files)/
 
-**Shape:** `JSON array, one object per row, exactly the fields below; the last row is kind 'summary'`
+**Shape:** `markdown table: row n | the panel says | what the page says today | URL | agree / changed / gone, then a short list of the changes`
 
 **Every field, exactly:**
-- `n` (number): 1, 2, 3 ...
-- `kind` (text): search (one search you ran, found or not), record (a record you read), lead (something to request or visit), or summary (the last row: what is settled, what is not, the next searches)
-- `question` (text): the seed's question id (Q1, Q2 ...) this row answers
-- `search` (text): for a search: the database or index, the exact terms and filters, and how many results, so anyone can repeat it
-- `result` (text): found, not found, candidate, needs sign-in, or paid
-- `record` (text): the record's title as the repository names it
-- `repository` (text): who holds the original (NARA, LVIA, NYC Municipal Archives, ...)
-- `reference` (text): enough to find the same image again: collection, film or roll, volume, page, line, certificate or image number
-- `url` (url): the page you opened (the image page itself where there is one)
-- `transcription` (text): the whole entry, word for word, with the original spelling, abbreviations and [sic]; [illegible] where you cannot read; a translation after it if it is not in English. Never shortened, never modernized
-- `source_class` (text): original, derivative (an index, an abstract, a transcript) or authored (a compiled tree, a history)
-- `info_class` (text): primary (the informant saw it), secondary (heard it) or undetermined, for the fact this row answers
-- `evidence` (text): direct, indirect or negative, for the question
-- `identity` (text): for a record: why it is (or is not) our Joseph or Della, comparing at least three identifiers with the proven facts; 'no match' with the reason
-- `citation` (text): a full first-reference note in Evidence Explained style: record, repository, reference, image, accessed date
-- `conflicts` (text): the seed's conflict ids (C1-C9) this row supports or contradicts, and how; 'none'
+- `verdict` (agree, changed or gone): changed and gone need the page's current words and URL
 
-**Done when:** Grace's full name and parents, and Joseph's birthplace and parents, found with records, or every source searched listed.
+**How many:** 15
+
+**Done when:** 15 rows read against their pages today.
 
 **How Claude checks it:**
-- Claude opens every 'found' row's reference and reads the image against the transcription.
-- Claude repeats three searches at random.
+- Claude re-opens three of your rows, every 'changed' first.
 
 **Not done (sent back) if:**
-- a record presented as the person's without at least three identifiers compared
-- a transcription shortened, paraphrased or 'cleaned'
-- a hint accepted or a tree edit made without the identity argument
-- a percentage without the records that justify it
-- a portrait used as someone's likeness without saying who labelled it and why it is them
-- addresses of living people, phone numbers or people-search sites (Whitepages, FastBackgroundCheck): leave them out
-- searches that found nothing left out
+- a verdict without the page it came from
+- a row marked agree whose quote is not on the page today
+- fewer rows than asked without saying why (a panel with fewer rows: all of them)

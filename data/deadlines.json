@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 01:13 UTC",
+ "updated": "2026-12-12 02:50 UTC",
  "tasks": [
   {
    "due": "2026-11-09",
@@ -24,39 +24,6 @@
    "count": 1
   },
   {
-   "due": "2026-12-01",
-   "pillar": "kin",
-   "pillar_name": "Kin",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "KIN-MUS-04",
-   "title": "Kin: re-read your audit against the tree itself (C15, C16, C17)",
-   "state": "now",
-   "count": 0
-  },
-  {
-   "due": "2026-12-01",
-   "pillar": "kin",
-   "pillar_name": "Kin",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "KIN-MUS-05",
-   "title": "Kin: the Brooklyn marriage certificate itself (Kings, 1922, no. 4615)",
-   "state": "now",
-   "count": 0
-  },
-  {
-   "due": "2026-12-06",
-   "pillar": "kin",
-   "pillar_name": "Kin",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "KIN-MUS-06",
-   "title": "Kin: second read of Gemini's Bivens will and DAR transcriptions (KIN-GEM-36, 37)",
-   "state": "next",
-   "count": 0
-  },
-  {
    "due": "2026-12-06",
    "pillar": "midas",
    "pillar_name": "Midas Ledger",
@@ -66,39 +33,6 @@
    "title": "Midas: 30 minimum-payment and payment-due lines from issuers' sample statements",
    "state": "now",
    "count": 30
-  },
-  {
-   "due": "2026-12-10",
-   "pillar": "athenaeum",
-   "pillar_name": "Athenaeum · Idea Vault",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "ATH-MUS-02",
-   "title": "History: second read of a fifth of each history batch (ATH-GEM-08 to 15)",
-   "state": "next",
-   "count": 0
-  },
-  {
-   "due": "2026-12-12",
-   "pillar": "aegis",
-   "pillar_name": "Aegis · Insurance & Cover",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "AEG-MUS-01",
-   "title": "Aegis: second reader on Gemini's California homeowners insurance facts",
-   "state": "next",
-   "count": null
-  },
-  {
-   "due": "2026-12-12",
-   "pillar": "atlas",
-   "pillar_name": "Atlas · Work & Pay",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "ATL-MUS-01",
-   "title": "Atlas: second reader on Gemini's California pay rules",
-   "state": "next",
-   "count": null
   },
   {
    "due": "2026-12-12",
@@ -311,138 +245,6 @@
   },
   {
    "due": "2026-12-14",
-   "pillar": "aegis",
-   "pillar_name": "Aegis · Insurance & Cover",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "AEG-MUS-02",
-   "title": "Aegis: Audit 'Earthquake insurance (CEA)' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "aether",
-   "pillar_name": "Aether · Atmospheric & Field Lab",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "AET-MUS-05",
-   "title": "Aether: Audit 'Snow at the nearest stations, winter by winter' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "apollo",
-   "pillar_name": "Apollo Temple",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "APO-MUS-04",
-   "title": "Apollo Temple: Audit 'The five richest common foods for each nutrient' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "argus",
-   "pillar_name": "Argus Album",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "ARG-MUS-05",
-   "title": "Argus Album: Audit 'Google Takeout: what a photo's sidecar keeps' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "atlas",
-   "pillar_name": "Atlas · Work & Pay",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "ATL-MUS-02",
-   "title": "Atlas: Audit 'Payroll numbers for 2026 and 2027' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "bastion",
-   "pillar_name": "Bastion · Mountain Prep",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "BAS-MUS-05",
-   "title": "Bastion: Audit 'Every official alert channel, and how to sign up' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "continuity",
-   "pillar_name": "Continuity · Sovereign Vault",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "CON-MUS-04",
-   "title": "Continuity: Audit 'Beneficiary designations, account by account' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "foundry",
-   "pillar_name": "Foundry",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "FDY-MUS-03",
-   "title": "Foundry: Audit 'The power budget for each stage-1 build' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "games",
-   "pillar_name": "Ludus Arcade",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "GAM-MUS-02",
-   "title": "Ludus Arcade: Audit 'Anno 117: the DLC and the season pass' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "garage",
-   "pillar_name": "Garage",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "GAR-MUS-06",
-   "title": "Garage: Audit 'Cold weather and winter: the Sorento Hybrid' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "hearth",
-   "pillar_name": "Hephaestus Hearth",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "HEA-MUS-07",
-   "title": "Hephaestus Hearth: Audit 'Smoke and CO alarms, room by room' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "hermes",
-   "pillar_name": "Hermes Post",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "HER-MUS-03",
-   "title": "Hermes Post: Audit 'Where to report each kind of lure' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
    "pillar": "hub",
    "pillar_name": "Prometheus Hub",
    "ai": "gemini",
@@ -476,28 +278,6 @@
   },
   {
    "due": "2026-12-14",
-   "pillar": "icarus",
-   "pillar_name": "Icarus Stake",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "ICA-MUS-03",
-   "title": "Icarus Stake: Audit '2027 release dates from the BLS' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "kin",
-   "pillar_name": "Kin",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "KIN-MUS-08",
-   "title": "Kin: Audit 'A child's passport: the rules' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
    "pillar": "midas",
    "pillar_name": "Midas Ledger",
    "ai": "gemini",
@@ -506,94 +286,6 @@
    "title": "Midas: 12 more rows for the library's rules tab: Regulation Z on promotional and deferred-interest balances, late fees and penalty rates, from the regulation text",
    "state": "now",
    "count": 12
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "mythos",
-   "pillar_name": "Mythos · Creative & Lore Studio",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "MYT-MUS-01",
-   "title": "Mythos: Audit 'The public-domain texts behind the canon' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "observatory",
-   "pillar_name": "Observatory",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "OBS-MUS-03",
-   "title": "Observatory: Audit 'Each feed's terms' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "odyssey",
-   "pillar_name": "Odyssey · Trips & Away Mode",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "ODY-MUS-04",
-   "title": "Odyssey: Audit 'National parks in 2027: passes and reservations' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "piano",
-   "pillar_name": "Bossa Piano Studio",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "PIA-MUS-03",
-   "title": "Bossa Piano Studio: Audit 'The published key of each bossa tune' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "polis",
-   "pillar_name": "Polis · Civic & Legal Watch",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "POL-MUS-04",
-   "title": "Polis: Audit '2027 election dates for Kern County voters' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "privacy",
-   "pillar_name": "Privacy · CA DROP",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "PRI-MUS-07",
-   "title": "Privacy: Audit 'More people-search sites to opt out of' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "records",
-   "pillar_name": "Records · Paper Killer",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "REC-MUS-04",
-   "title": "Records: Audit 'Passport renewal rules' against today's pages",
-   "state": "now",
-   "count": 15
-  },
-  {
-   "due": "2026-12-14",
-   "pillar": "selling",
-   "pillar_name": "Agora",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "SEL-MUS-04",
-   "title": "Agora: Audit 'California sales tax for a seller' against today's pages",
-   "state": "now",
-   "count": 15
   },
   {
    "due": "2026-12-16",
@@ -1290,28 +982,6 @@
   },
   {
    "due": "2026-12-18",
-   "pillar": "hearth",
-   "pillar_name": "Hephaestus Hearth",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "HEA-MUS-05",
-   "title": "Hearth: second reader on Gemini's deck code basis (HEA-GEM-39)",
-   "state": "now",
-   "count": 8
-  },
-  {
-   "due": "2026-12-18",
-   "pillar": "hearth",
-   "pillar_name": "Hephaestus Hearth",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "HEA-MUS-06",
-   "title": "Hearth: check Gemini's cutaway pictures of the house against the photos (HEA-GEM-38)",
-   "state": "now",
-   "count": 4
-  },
-  {
-   "due": "2026-12-18",
    "pillar": "hermes",
    "pillar_name": "Hermes Post",
    "ai": "gemini",
@@ -1433,17 +1103,6 @@
   },
   {
    "due": "2026-12-18",
-   "pillar": "hub",
-   "pillar_name": "Prometheus Hub",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "HUB-MUS-10",
-   "title": "Prometheus Hub: second reader on Gemini's the 28 pillar one-liners rewritten in plain English (under 70 characters each) (HUB-GEM-30)",
-   "state": "next",
-   "count": null
-  },
-  {
-   "due": "2026-12-18",
    "pillar": "icarus",
    "pillar_name": "Icarus Stake",
    "ai": "gemini",
@@ -1549,17 +1208,6 @@
    "ai_name": "Grok",
    "id": "KIN-GRK-04",
    "title": "Kin: second reader on Gemini's Find a Grave memorials: Termens/Termenas at Mt. Olivet (Detroit) and Rimsha/Holgate at St. Hedwig (Dearborn Heights) (KIN-GEM-65)",
-   "state": "next",
-   "count": null
-  },
-  {
-   "due": "2026-12-18",
-   "pillar": "kin",
-   "pillar_name": "Kin",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "KIN-MUS-09",
-   "title": "Kin: second reader on Gemini's ordering Joseph Termenas's WWI bonus application packet from the Archives of Michigan (RG 84-107) (KIN-GEM-63)",
    "state": "next",
    "count": null
   },
@@ -2082,6 +1730,28 @@
   },
   {
    "due": "2026-12-19",
+   "pillar": "aegis",
+   "pillar_name": "Aegis · Insurance & Cover",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "AEG-MUS-05",
+   "title": "Aegis: Audit 'Umbrella insurance in California' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "aegis",
+   "pillar_name": "Aegis · Insurance & Cover",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "AEG-MUS-06",
+   "title": "Aegis: Audit 'Homeowners insurance, as the regulator explains it' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
    "pillar": "aether",
    "pillar_name": "Aether · Atmospheric & Field Lab",
    "ai": "grok",
@@ -2126,6 +1796,17 @@
   },
   {
    "due": "2026-12-19",
+   "pillar": "aether",
+   "pillar_name": "Aether · Atmospheric & Field Lab",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "AET-MUS-10",
+   "title": "Aether: Audit 'NOAA winter outlook for the Kern mountains, Dec 2026 to Feb 2027' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
    "pillar": "apollo",
    "pillar_name": "Apollo Temple",
    "ai": "muse",
@@ -2143,6 +1824,17 @@
    "ai_name": "Muse",
    "id": "APO-MUS-08",
    "title": "Apollo Temple: Audit 'Sleep' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "apollo",
+   "pillar_name": "Apollo Temple",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "APO-MUS-09",
+   "title": "Apollo Temple: Audit 'The national guidelines, week by week' against today's pages",
    "state": "now",
    "count": 15
   },
@@ -2186,6 +1878,17 @@
    "ai": "muse",
    "ai_name": "Muse",
    "id": "ARG-MUS-09",
+   "title": "Argus Album on a phone: a walk through every section, 8 findings",
+   "state": "now",
+   "count": 8
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "argus",
+   "pillar_name": "Argus Album",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "ARG-MUS-10",
    "title": "Argus Album on a phone: a walk through every section, 8 findings",
    "state": "now",
    "count": 8
@@ -2236,6 +1939,17 @@
   },
   {
    "due": "2026-12-19",
+   "pillar": "athenaeum",
+   "pillar_name": "Athenaeum · Idea Vault",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "ATH-MUS-08",
+   "title": "Athenaeum on a phone: a walk through every section, 8 findings",
+   "state": "now",
+   "count": 8
+  },
+  {
+   "due": "2026-12-19",
    "pillar": "atlas",
    "pillar_name": "Atlas · Work & Pay",
    "ai": "grok",
@@ -2253,6 +1967,28 @@
    "ai_name": "Muse",
    "id": "ATL-MUS-04",
    "title": "Atlas: Audit '2027 401(k), 403(b) and IRA limits and catch-ups (IRS)' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "atlas",
+   "pillar_name": "Atlas · Work & Pay",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "ATL-MUS-05",
+   "title": "Atlas: Audit 'California unemployment insurance in 2027' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "atlas",
+   "pillar_name": "Atlas · Work & Pay",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "ATL-MUS-06",
+   "title": "Atlas: Audit 'The 2027 withholding numbers (EDD DE 44 and IRS Pub 15-T)' against today's pages",
    "state": "now",
    "count": 15
   },
@@ -2302,6 +2038,17 @@
   },
   {
    "due": "2026-12-19",
+   "pillar": "bastion",
+   "pillar_name": "Bastion · Mountain Prep",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "BAS-MUS-10",
+   "title": "Bastion: Audit 'Storing generator fuel: the fire code's limits' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
    "pillar": "continuity",
    "pillar_name": "Continuity · Sovereign Vault",
    "ai": "grok",
@@ -2343,6 +2090,17 @@
    "title": "Continuity: Audit 'Recording a transfer-on-death deed in Kern' against today's pages",
    "state": "now",
    "count": 15
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "continuity",
+   "pillar_name": "Continuity · Sovereign Vault",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "CON-MUS-09",
+   "title": "Continuity on a phone: a walk through every section, 8 findings",
+   "state": "now",
+   "count": 8
   },
   {
    "due": "2026-12-19",
@@ -2456,6 +2214,17 @@
   },
   {
    "due": "2026-12-19",
+   "pillar": "foundry",
+   "pillar_name": "Foundry",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "FDY-MUS-08",
+   "title": "Foundry on a phone: a walk through every section, 8 findings",
+   "state": "now",
+   "count": 8
+  },
+  {
+   "due": "2026-12-19",
    "pillar": "games",
    "pillar_name": "Ludus Arcade",
    "ai": "grok",
@@ -2484,6 +2253,17 @@
    "ai_name": "Muse",
    "id": "GAM-MUS-06",
    "title": "Ludus Arcade: Audit 'The winter sales' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "games",
+   "pillar_name": "Ludus Arcade",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "GAM-MUS-07",
+   "title": "Ludus Arcade: Audit 'GTA VI: the first week, from Rockstar's own pages' against today's pages",
    "state": "now",
    "count": 15
   },
@@ -2533,6 +2313,17 @@
   },
   {
    "due": "2026-12-19",
+   "pillar": "garage",
+   "pillar_name": "Garage",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "GAR-MUS-11",
+   "title": "Garage: Audit 'Fluids and capacities: the gaps filled' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
    "pillar": "hearth",
    "pillar_name": "Hephaestus Hearth",
    "ai": "gemini",
@@ -2552,6 +2343,39 @@
    "title": "Hephaestus Hearth: What changed in 'How often each part of the house needs care' against today's pages",
    "state": "now",
    "count": 12
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "hearth",
+   "pillar_name": "Hephaestus Hearth",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "HEA-MUS-09",
+   "title": "Hephaestus Hearth: Audit 'Freezing pipes at 4,600 ft' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "hearth",
+   "pillar_name": "Hephaestus Hearth",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "HEA-MUS-10",
+   "title": "Hephaestus Hearth: Audit 'Kern County permits for work on the house' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "hearth",
+   "pillar_name": "Hephaestus Hearth",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "HEA-MUS-11",
+   "title": "Hephaestus Hearth: Audit 'Wood stoves and burn days' against today's pages",
+   "state": "now",
+   "count": 15
   },
   {
    "due": "2026-12-19",
@@ -2599,6 +2423,17 @@
   },
   {
    "due": "2026-12-19",
+   "pillar": "hermes",
+   "pillar_name": "Hermes Post",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "HER-MUS-08",
+   "title": "Hermes Post on a phone: a walk through every section, 8 findings",
+   "state": "now",
+   "count": 8
+  },
+  {
+   "due": "2026-12-19",
    "pillar": "hub",
    "pillar_name": "Prometheus Hub",
    "ai": "grok",
@@ -2618,6 +2453,28 @@
    "title": "Prometheus Hub: every door on the live desk opens (28 pillars), checked today (round 3: 12 to 19 Dec)",
    "state": "now",
    "count": 28
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "HUB-MUS-12",
+   "title": "Workflows B, C and D on a phone: walk each end to end, 12 findings (round 2: 12 to 19 Dec)",
+   "state": "now",
+   "count": 12
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "hub",
+   "pillar_name": "Prometheus Hub",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "HUB-MUS-13",
+   "title": "Prometheus Hub: why the desk's weather chip runs 4-10 F warm against NWS for Frazier Park",
+   "state": "now",
+   "count": 9
   },
   {
    "due": "2026-12-19",
@@ -2662,6 +2519,17 @@
    "title": "Icarus Stake: Audit '2027: BEA releases and Treasury's refunding dates' against today's pages",
    "state": "now",
    "count": 15
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "icarus",
+   "pillar_name": "Icarus Stake",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "ICA-MUS-08",
+   "title": "Icarus Stake on a phone: a walk through every section, 8 findings",
+   "state": "now",
+   "count": 8
   },
   {
    "due": "2026-12-19",
@@ -2753,6 +2621,28 @@
   },
   {
    "due": "2026-12-19",
+   "pillar": "kin",
+   "pillar_name": "Kin",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "KIN-MUS-11",
+   "title": "Kin: Audit 'Find a Grave memorials' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "kin",
+   "pillar_name": "Kin",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "KIN-MUS-12",
+   "title": "Kin: Audit 'Joseph Pavia's naturalization in Detroit' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
    "pillar": "mythos",
    "pillar_name": "Mythos · Creative & Lore Studio",
    "ai": "grok",
@@ -2791,6 +2681,17 @@
    "ai": "muse",
    "ai_name": "Muse",
    "id": "MYT-MUS-05",
+   "title": "Mythos on a phone: a walk through every section, 8 findings",
+   "state": "now",
+   "count": 8
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "mythos",
+   "pillar_name": "Mythos · Creative & Lore Studio",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "MYT-MUS-06",
    "title": "Mythos on a phone: a walk through every section, 8 findings",
    "state": "now",
    "count": 8
@@ -2841,6 +2742,17 @@
   },
   {
    "due": "2026-12-19",
+   "pillar": "observatory",
+   "pillar_name": "Observatory",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "OBS-MUS-08",
+   "title": "Observatory: Audit 'Official data endpoints that need no key' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
    "pillar": "odyssey",
    "pillar_name": "Odyssey · Trips & Away Mode",
    "ai": "grok",
@@ -2880,6 +2792,17 @@
    "ai_name": "Muse",
    "id": "ODY-MUS-08",
    "title": "Odyssey: Audit 'Weekends from the top of the Grapevine' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "odyssey",
+   "pillar_name": "Odyssey · Trips & Away Mode",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "ODY-MUS-09",
+   "title": "Odyssey: Audit 'Parks you have been to: the gaps filled' against today's pages",
    "state": "now",
    "count": 15
   },
@@ -2929,6 +2852,17 @@
   },
   {
    "due": "2026-12-19",
+   "pillar": "piano",
+   "pillar_name": "Bossa Piano Studio",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "PIA-MUS-08",
+   "title": "Bossa Piano Studio on a phone: a walk through every section, 8 findings",
+   "state": "now",
+   "count": 8
+  },
+  {
+   "due": "2026-12-19",
    "pillar": "polis",
    "pillar_name": "Polis · Civic & Legal Watch",
    "ai": "grok",
@@ -2962,6 +2896,17 @@
   },
   {
    "due": "2026-12-19",
+   "pillar": "polis",
+   "pillar_name": "Polis · Civic & Legal Watch",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "POL-MUS-09",
+   "title": "Polis: Audit '2026 Planning Commission decisions on the mountain' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
    "pillar": "privacy",
    "pillar_name": "Privacy · CA DROP",
    "ai": "grok",
@@ -2990,6 +2935,17 @@
    "ai_name": "Muse",
    "id": "PRI-MUS-11",
    "title": "Privacy: Audit 'A Facebook and Instagram account, setting by setting (ads, off-Meta activity, location, face recognition)' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "privacy",
+   "pillar_name": "Privacy · CA DROP",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "PRI-MUS-12",
+   "title": "Privacy: Audit 'Amazon: the settings that hold the most about you' against today's pages",
    "state": "now",
    "count": 15
   },
@@ -3083,6 +3039,17 @@
   },
   {
    "due": "2026-12-19",
+   "pillar": "records",
+   "pillar_name": "Records · Paper Killer",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "REC-MUS-09",
+   "title": "Records: Audit 'Kern County Recorder: deeds and copies' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
    "pillar": "selling",
    "pillar_name": "Agora",
    "ai": "grok",
@@ -3111,6 +3078,17 @@
    "ai_name": "Muse",
    "id": "SEL-MUS-08",
    "title": "Agora: Audit 'Mailing coins: Registered and insured mail' against today's pages",
+   "state": "now",
+   "count": 15
+  },
+  {
+   "due": "2026-12-19",
+   "pillar": "selling",
+   "pillar_name": "Agora",
+   "ai": "muse",
+   "ai_name": "Muse",
+   "id": "SEL-MUS-09",
+   "title": "Agora: Audit 'Selling bullion back: APMEX, JM Bullion, SD Bullion' against today's pages",
    "state": "now",
    "count": 15
   },
@@ -3146,28 +3124,6 @@
    "title": "The live proof suite in parallel shards, under 10 minutes, no proof changed",
    "state": "now",
    "count": 1
-  },
-  {
-   "due": "2026-12-20",
-   "pillar": "hub",
-   "pillar_name": "Prometheus Hub",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "HUB-MUS-08",
-   "title": "Branch clean-up: tag and delete 78 old branches (24 on the hub, 54 on Titan)",
-   "state": "now",
-   "count": 78
-  },
-  {
-   "due": "2026-12-20",
-   "pillar": "kin",
-   "pillar_name": "Kin",
-   "ai": "muse",
-   "ai_name": "Muse",
-   "id": "KIN-MUS-07",
-   "title": "Kin: second read of Gemini's Seconder records (KIN-GEM-56)",
-   "state": "next",
-   "count": 0
   },
   {
    "due": "2026-12-22",

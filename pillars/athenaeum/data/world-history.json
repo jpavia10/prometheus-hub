@@ -2041,8 +2041,8 @@
    "end": null,
    "precision": "day",
    "written": null,
-   "title": "The United States enters the Second World War",
-   "text": "The United States enters the Second World War.",
+   "title": "United States enters World War II",
+   "text": "On December 8, 1941, one day after the Japanese attack on Pearl Harbor, the United States declared war on Japan following President Franklin Roosevelt's address to Congress. Germany and Italy declared war on the United States three days later, mobilizing the entire American economy and population.",
    "regions": [
     "united-states",
     "world"
@@ -2056,12 +2056,13 @@
    "sources": [
     {
      "cite": "U.S. National Archives and Records Administration, Day of Infamy Address",
-     "url": "https://www.archives.gov/legislative/features/day-of-infamy",
-     "quote": "On December 8, 1941, the United States declared war against Japan; on December 11 Germany and Italy declared war against the United States."
+     "quote": "On December 8, 1941, the United States declared war against Japan; on December 11 Germany and Italy declared war against the United States.",
+     "url": "https://www.archives.gov/legislative/features/day-of-infamy"
     }
    ],
    "by": "Claude (the Kin seed, 22 Nov); sources Gemini (ATH-GEM-08, 25 Nov)",
-   "check": "sourced by Gemini (ATH-GEM-08, run 8), second read pending (ATH-MUS-02)"
+   "check": "sourced by Gemini (ATH-GEM-08, run 8), second read pending (ATH-MUS-02)",
+   "checked": "2026-12-07"
   },
   {
    "id": "ath036",
@@ -3577,13 +3578,14 @@
    },
    "sources": [
     {
-     "cite": "Encyclopaedia Britannica, \"Pennsylvania: History\"",
-     "url": "https://www.britannica.com/place/Pennsylvania-state/History",
-     "quote": "Pennsylvania became a U.S. state on December 12, 1787, when it ratified the U.S. Constitution . It was the second state, after Delaware , to join."
+     "cite": "National Archives, \"Observing Constitution Day\"",
+     "url": "https://www.archives.gov/education/lessons/constitution-day/activities.html",
+     "quote": "Pennsylvania | December 12, 1787 | 2 | 46 | 23"
     }
    ],
    "by": "Gemini (ATH-GEM-13, run 8, 25 Nov 2026)",
-   "check": "sourced by Gemini, second read pending (ATH-MUS-02)"
+   "check": "sourced by Gemini, second read pending (ATH-MUS-02)",
+   "checked": "2026-12-07"
   },
   {
    "id": "his-detroit-1893-potatopatches",
@@ -4080,11 +4082,12 @@
     {
      "cite": "University of Michigan Center for the History of Medicine, American Influenza Epidemic of 1918-1919: Detroit",
      "url": "https://www.influenzaarchive.org/cities/city-detroit.html",
-     "quote": "October 18, 1918 Governor Albert E. Sleeper: “I hereby direct that all churches, theaters, moving picture shows, poolrooms, billiard rooms, lodge rooms and dance halls shall be and remain closed"
+     "quote": "Later that day, the state Board of Health and Governor Albert Sleeper issued a sweeping order closing all places of public amusement and congregation – with the exception of the schools – effective midnight of Saturday, October 19."
     }
    ],
    "by": "Gemini (ATH-GEM-11, run 8, 25 Nov 2026)",
-   "check": "sourced by Gemini, second read pending (ATH-MUS-02)"
+   "check": "sourced by Gemini, second read pending (ATH-MUS-02)",
+   "checked": "2026-12-07"
   },
   {
    "id": "his-detroit-1925-ossiansweet",
@@ -4239,13 +4242,14 @@
    },
    "sources": [
     {
-     "cite": "Walter P. Reuther Library, Wayne State University: UAW — Flint Sit-Down Strike",
-     "url": "https://reuther.wayne.edu/image/tid/2",
-     "quote": "From December 30, 1936 until February 11, 1937, members of the fledgling UAW sat down in General Motors-owned plants in Flint, Michigan, refusing to work or to leave."
+     "cite": "Library of Congress, \"The Flint, Michigan, Sit-Down Strike — This Month in Business History\"",
+     "url": "https://guides.loc.gov/this-month-in-business-history/february/flint-michigan-sit-down-strike",
+     "quote": "On December 30, 1936, General Motors workers started their sit down strike, which at the time was legal, gaining control of the Body Plant Number One in Flint."
     }
    ],
    "by": "Gemini (ATH-GEM-11, run 8, 25 Nov 2026)",
-   "check": "sourced by Gemini, second read pending (ATH-MUS-02)"
+   "check": "sourced by Gemini, second read pending (ATH-MUS-02)",
+   "checked": "2026-12-07"
   },
   {
    "id": "his-detroit-1937-overpass",
@@ -4729,7 +4733,7 @@
    "end": "1980",
    "precision": "day",
    "title": "Chrysler seeks federal $1.5 billion loan guarantee",
-   "text": "Facing insolvency amid the 1979 oil shock and foreign competition, Chrysler petitioned the federal government on September 7, 1979 for $1.5 billion in loan guarantees, which Congress approved in December. The rescue saved hundreds of thousands of auto and supplier jobs before Chrysler repaid the loans early in 1983.",
+   "text": "Facing insolvency amid the 1979 oil shock and foreign competition, Chrysler petitioned the federal government on September 7, 1979 for $1.5 billion in loan guarantees, which Congress approved in December.",
    "regions": [
     "detroit",
     "michigan",
@@ -4748,12 +4752,13 @@
    "sources": [
     {
      "cite": "Detroit Historical Society, Encyclopedia of Detroit: Chrysler Corporation",
-     "url": "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/chrysler-corporation",
-     "quote": "After a tough decade, on September 7, 1979, Chrysler petitioned the U.S. government for $1.5 billion in loan guarantees in order to avoid bankruptcy. On December 21 of that year, Congress reluctantly approved the loan"
+     "quote": "After a tough decade, on September 7, 1979, Chrysler petitioned the U.S. government for $1.5 billion in loan guarantees in order to avoid bankruptcy. On December 21 of that year, Congress reluctantly approved the loan",
+     "url": "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/chrysler-corporation"
     }
    ],
    "by": "Gemini (ATH-GEM-11, run 8, 25 Nov 2026)",
-   "check": "sourced by Gemini, second read pending (ATH-MUS-02)"
+   "check": "sourced by Gemini, second read pending (ATH-MUS-02)",
+   "checked": "2026-12-07"
   },
   {
    "id": "his-detroit-1981-poletown",
@@ -5679,13 +5684,8 @@
    "sources": [
     {
      "cite": "Thomas G. Chase, The Story of Lithuania, Ch. 22 (University of Chicago)",
-     "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Lithuania/_Topics/history/_Texts/CHASOL/22*.html",
-     "quote": "on February 19, 1861, the Manifesto, abolishing serfdom under private landlords ⁠ 1 throughout the Russian Empire, was issued."
-    },
-    {
-     "cite": "Gemini ATH-GEM-07, family eras (25 Nov 2026)",
-     "url": "https://www.britannica.com/event/Emancipation-Manifesto",
-     "quote": null
+     "quote": "on February 19, 1861, the Manifesto, abolishing serfdom under private landlords ⁠ 1 throughout the Russian Empire, was issued.",
+     "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Lithuania/_Topics/history/_Texts/CHASOL/22*.html"
     }
    ],
    "by": "Gemini (ATH-GEM-09, run 8, 25 Nov 2026)",
@@ -5701,7 +5701,8 @@
     "P-kostantina",
     "P-michael-m",
     "P-rozys"
-   ]
+   ],
+   "checked": "2026-12-07"
   },
   {
    "id": "his-lithuania-1863-samogitia-uprising",
@@ -5818,11 +5819,11 @@
   },
   {
    "id": "his-lithuania-1867-emigration",
-   "date": "1867",
-   "end": "1914",
+   "date": "1863",
+   "end": null,
    "precision": "year",
-   "title": "Landless peasants fuel Lithuanian mass emigration",
-   "text": "Because post-1861 land reforms left many Lithuanian peasants without enough land to support their families, thousands emigrated overseas between the late 1860s and 1914. Young men and women left rural parishes for coal mines, mills, and factories in the United States.",
+   "title": "Landless peasants begin emigrating from Lithuania",
+   "text": "After the 1863 uprising, land reforms in Russian-ruled Lithuania left many peasants landless. With too little land to support their families, many emigrated to other countries in search of work, the start of a long era of Lithuanian emigration.",
    "regions": [
     "lithuania",
     "russian-empire",
@@ -5835,12 +5836,13 @@
    "sources": [
     {
      "cite": "Thomas G. Chase, The Story of Lithuania, Ch. 23 (University of Chicago)",
-     "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Lithuania/_Topics/history/_Texts/CHASOL/23*.html",
-     "quote": "Many remained landless and therefore emigrated to other countries."
+     "quote": "Many remained landless and therefore emigrated to other countries.",
+     "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Lithuania/_Topics/history/_Texts/CHASOL/23*.html"
     }
    ],
    "by": "Gemini (ATH-GEM-09, run 8, 25 Nov 2026)",
-   "check": "sourced by Gemini, second read pending (ATH-MUS-02)"
+   "check": "sourced by Gemini, second read pending (ATH-MUS-02)",
+   "checked": "2026-12-07"
   },
   {
    "id": "his-lithuania-1870-book-smugglers",
@@ -8360,13 +8362,14 @@
    },
    "sources": [
     {
-     "cite": "Encyclopaedia Britannica, \"Cherokee language\"",
-     "url": "https://www.britannica.com/topic/Cherokee-language",
-     "quote": "The Cherokee Phoenix ( Tsalagi Tsulehisanvhi ), the Cherokee Nation’s first official newspaper , appeared on February 21, 1828."
+     "cite": "Library of Congress, \"Native American Newspapers\" (Research Guide)",
+     "url": "https://guides.loc.gov/native-american-newspapers/introduction",
+     "quote": "The first newspaper published by a Native American Tribe was the Cherokee Phoenix, first issued on February 21, 1828. The paper was published in New Echota, Georgia, by the Cherokee Nation."
     }
    ],
    "by": "Gemini (ATH-GEM-12, run 8, 25 Nov 2026)",
-   "check": "sourced by Gemini, second read pending (ATH-MUS-02)"
+   "check": "sourced by Gemini, second read pending (ATH-MUS-02)",
+   "checked": "2026-12-07"
   },
   {
    "id": "his-cherokee-1830-removalact",
@@ -8840,13 +8843,14 @@
    },
    "sources": [
     {
-     "cite": "National Park Service, \"Preserving Mining History\"",
-     "url": "https://www.nps.gov/cuga/learn/news/preserving-mining-history.htm",
-     "quote": "He will share the story of the Coal Creek War of 1891-92, during which miners fought the Tennessee Militia to abolish the use of convict miners, as well as the tragic history of the mining disasters at Fraterville in 1902 and Cross Mountain in 1911."
+     "cite": "Tennessee Encyclopedia (Tennessee Historical Society), \"Convict Lease Wars\" (Labor archive)",
+     "url": "https://tennesseeencyclopedia.net/ecms/labor/",
+     "quote": "From 1866 to 1896 Tennessee state government adopted the widely used convict lease system to make prisons self-supporting and provide revenue to fund the state debt."
     }
    ],
    "by": "Gemini (ATH-GEM-12, run 8, 25 Nov 2026)",
-   "check": "sourced by Gemini, second read pending (ATH-MUS-02)"
+   "check": "sourced by Gemini, second read pending (ATH-MUS-02)",
+   "checked": "2026-12-07"
   },
   {
    "id": "his-japan-1600-sekigahara",
