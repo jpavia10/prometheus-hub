@@ -46,8 +46,7 @@ legend { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-s
 .saved li span { flex: 1; }
 @media (max-width: 600px) {
   .row button { padding: 7px 9px; }
-  #fw, #boom { display: none; }
-  .dock.open #fw, .dock.open #boom { display: inline-block; }
+  #full { display: none; }  /* phones: Fireworks and Boom matter more than full screen, which iPhones refuse anyway */
   .sheet { left: 10px; right: 10px; width: auto; top: auto; height: 62vh; }
 }
 @media (prefers-reduced-motion: reduce) { .dock, .top { transition: none; } }

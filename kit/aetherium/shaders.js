@@ -75,30 +75,40 @@ vec3 aurora(vec3 rd){
   }
   return acc * smoothstep(.02, .25, rd.y);
 }
-// volumetric cloud slab, marched along the view ray, lit from the sun with one shadow sample
+// clouds: two layers projected on the sky dome (a soft cumulus deck and high cirrus), domain-warped so they billow
+// instead of following the noise lattice, self-shadowed by stepping toward the sun, with a silver lining on the sun side
+float cloudD(vec2 p, float cover){
+  vec2 w = vec2(fbm2(p * .55 + uT * .004), fbm2(p * .55 + 7.3 - uT * .003));
+  float n = fbm2(p + w * 1.7 + vec2(uT * .02 * (1. + uWind), 0.));
+  n = n * .72 + fbm2(p * 2.9 - w * 1.3 + uT * .012) * .28 * (.6 + .4 * uQ);
+  float th = mix(.66, .36, cover);
+  return smoothstep(th, th + .24, n);
+}
 vec4 clouds(vec3 rd, float cover){
-  if (rd.y < .01) return vec4(0);
-  float t0 = 1.0 / rd.y, t1 = 1.9 / rd.y;
-  int steps = int(mix(6., 14., uQ));
-  float dt = (t1 - t0) / float(steps), T = 1.; vec3 L = vec3(0);
+  if (rd.y < .004) return vec4(0);
   vec3 sun = normalize(uSun);
-  for (int i = 0; i < 14; i++){
-    if (i >= steps) break;
-    vec3 p = rd * (t0 + (float(i) + h2(gl_FragCoord.xy + uT) * .9) * dt);
-    vec3 q = p * .55 + vec3(uT * .03 * (1. + uWind), 0., uT * .01);
-    float d = fbm3(q) - (1. - cover) * .62 - .22;
-    d *= smoothstep(1.0, 1.25, p.y) * smoothstep(1.9, 1.55, p.y);
-    if (d > .0){
-      float sh = fbm3(q + sun * .35) - (1. - cover) * .62 - .22;
-      float lit = exp(-max(sh, 0.) * 6.) ;
-      vec3 c = mix(uHor * .55 + uTop * .25, uSunCol * 1.4, lit) * (.65 + .35 * (1. - d));
-      c += vec3(.75, .8, 1.) * uFlash * 6. * exp(-length(p.xz - vec2(uBoltX.x * 6. - 3., 2.)) * .6);  // lightning inside the cloud
-      float a = 1. - exp(-d * 9. * dt);
-      L += T * a * c; T *= 1. - a;
-      if (T < .03) break;
-    }
+  float sd = max(dot(rd, sun), 0.);
+  // high cirrus first, behind the deck
+  vec2 pc = rd.xz / (rd.y + .03) * .32 + vec2(uT * .006, 0.);
+  float ci = pow(fbm2(vec2(pc.x * .7, pc.y * 3.4) + fbm2(pc * 1.3) * .8), 2.6) * smoothstep(.02, .3, rd.y) * cover;
+  vec3 cc = mix(uTop * .6 + uHor * .3, uSunCol * 1.1, .35 + .65 * pow(sd, 3.));
+  vec4 o = vec4(cc * ci * .7, ci * .55);
+  // the main deck
+  vec2 p = rd.xz / (rd.y + .07) * .85 + vec2(uSeed * .37, 0.);
+  float d = cloudD(p, cover);
+  if (d > .002){
+    vec2 sdir = normalize(sun.xz + vec2(1e-4)) * .16;
+    float s1 = cloudD(p + sdir, cover), s2 = cloudD(p + sdir * 2.4, cover);
+    float lit = exp(-(s1 * 1.1 + s2 * .7) * 1.5);
+    vec3 shade = uHor * .32 + uTop * .3;
+    vec3 c = mix(shade, uSunCol * 1.15 + uHor * .35, lit);
+    c *= .78 + .22 * smoothstep(.0, .7, d);                       // denser cores read thicker
+    c += uSunCol * (pow(sd, 10.) * (1. - d) * 2.8 + pow(sd, 3.) * .25);   // silver lining
+    c += vec3(.75, .8, 1.) * uFlash * 3.5 * d * exp(-length(p - vec2(uBoltX.x * 6. - 3., 2.)) * .35);  // lightning inside
+    float a = d * smoothstep(.0, .14, rd.y) * .96;
+    o = vec4(o.rgb * (1. - a) + c * a, 1. - (1. - o.a) * (1. - a));
   }
-  return vec4(L, 1. - T);
+  return o;
 }
 vec3 land(vec2 uv, vec3 col, float w){
   float x = uv.x * (uRes.x / uRes.y);
@@ -117,8 +127,10 @@ vec3 fractalLayer(vec2 uv){
   vec2 c = vec2(-.72 + .08 * sin(uT * .07), -.44 + .06 * cos(uT * .05));
   float trap = 9., acc = 0.;
   for (int i = 0; i < 14; i++){ p = abs(p) / dot(p, p) + c; trap = min(trap, abs(p.y)); acc += exp(-length(p) * .7); }
-  vec3 col = cosPal(acc * .06 + uT * .02, uAccA, uAccB) * (.25 + 1.2 * exp(-trap * 7.));
-  return col * .9;
+  // dark between the filaments, so it glows like stained glass at night instead of washing the sky white
+  float k = acc / 14., glow = exp(-trap * 6.);
+  vec3 tint = mix(uAccA, uAccB, .5 + .5 * sin(k * 7. + uT * .15));
+  return tint * (pow(glow, 1.6) * 1.4 + pow(k, 3.) * .3);
 }
 vec3 portal(vec2 uv){
   vec2 c = mix(vec2(.5, .55), uPtr.xy, .35 * uPtr.z);

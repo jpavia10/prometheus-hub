@@ -14,5 +14,5 @@
  {"id": "aeth-max-portal", "path": "lab/aetherium/?maximal=1&act=4&still=1&ui=0", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Throw everything, act 5: through the portal"},
  {"id": "aeth-max-all", "path": "lab/aetherium/?maximal=1&act=5&still=1", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Throw everything, act 6: everything at once (controls shown)"},
  {"id": "aeth-editor", "path": "lab/aetherium/?preset=observatory&still=1&edit=1&t=14", "wait": "body[data-aeth-ready]", "settle": 2500, "title": "Aetherium: sky editor open"},
- {"id": "aeth-live-tap", "path": "lab/aetherium/?preset=festival", "wait": "body[data-aeth-ready]", "settle": 3000, "title": "Live: Fireworks, Boom, then a tap on the sky (interaction test)", "steps": [{"click": "#fw", "wait": 700}, {"click": "#boom", "wait": 500}, {"click": "#hide", "wait": 300}, {"tap": [0.5, 0.45], "wait": 900}]}
+ {"id": "aeth-live-tap", "path": "lab/aetherium/?preset=festival", "wait": "body[data-aeth-ready]", "settle": 3000, "title": "Live: Fireworks, Boom, then a tap on the sky (interaction test)", "steps": [{"click": "#fw", "wait": 900, "timeout": 20000}, {"click": "#boom", "wait": 600, "timeout": 20000}, {"tap": [0.5, 0.45], "wait": 300}, {"key": "h", "wait": 900}]}
 ]

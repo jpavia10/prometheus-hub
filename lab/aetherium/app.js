@@ -120,7 +120,7 @@ function tick() {
   requestAnimationFrame(tick);
 }
 if (still) {
-  A.stillFrame(Number(q.get("t") || 14), { flash: q.get("flash") === "1", boom: q.has("boom") ? Number(q.get("boom")) : 0 });
+  A.stillFrame(q.has("act") ? A.time() : Number(q.get("t") || 14), { flash: q.get("flash") === "1", boom: q.has("boom") ? Number(q.get("boom")) : 0 });
   if (A.maximalOn) $("#actname").textContent = A.act().name;
 } else {
   if (q.has("t")) A.time(Number(q.get("t")));
