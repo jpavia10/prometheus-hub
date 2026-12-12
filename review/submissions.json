@@ -1,5 +1,22 @@
 {
  "about": "The visual review board (owner directive 2026-12-12, section 8). One entry per significant visual submission, newest first. Claude keeps it: an entry goes up only with real screenshots from the submitted code (a set in the review-shots branch, made by .github/workflows/visual-review.yml), the exact commit and its base, and a working preview link. Concept art may sit beside it, labelled as concept, never as evidence. Scores: collaborators/CREATIVE_SCORES.md (design) and collaborators/CONTRIBUTOR_SCORES.md (engineering) are separate.",
  "updated": "2026-12-12",
- "entries": []
+ "entries": [
+  {
+   "pillar": "Forge",
+   "agent": "Claude",
+   "title": "The Forge as commissions: one anvil per piece of work that matters",
+   "status": "lab (not live by default)",
+   "summary": "The crucibles fill up with how much homework each AI holds, which rewards volume. This view shows the eight commissions instead, each on its own anvil, as hot as the work is far along, with who is making it, for which flagship and when. On a phone it becomes one line per commission. The crucibles stay the default until Joseph says otherwise.",
+   "preview": "https://jpavia10.github.io/prometheus-hub/pillars/forge/?lab=commissions",
+   "code": "https://github.com/jpavia10/prometheus-hub/compare/main...lab/forge-commissions",
+   "set": "lab-forge-commissions-20261212-1557",
+   "routes": [
+    "forge"
+   ],
+   "design": 57,
+   "engineering": null,
+   "verdict": "Claude's view: competent, clearer than the crucibles, not yet exceptional (interaction is only a tap to the AI's card)"
+  }
+ ]
 }

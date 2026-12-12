@@ -24,6 +24,7 @@ architectural-visualization work, the best operating systems), not against our o
 
 | # | Date | Who made it | What (revision and baseline) | Review set | Scored by | Or | Cr | Co | At | Em | In | Fu | Ec | Mo | Pe | Mean | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-12 | Claude | Forge stage as commissions (lab/forge-commissions b-shots 1557; base main) | lab-forge-commissions-20261212-1557 | Claude | 6 | 5 | 6 | 6 | 5 | 4 | 6 | 6 | 6 | 7 | 5.7 | Lab, behind ?lab=commissions. Clearer than the crucibles; interaction thin; awaits Joseph |
 
 The first rows will be the baseline of the live flagships, scored from the screenshots on
 https://jpavia10.github.io/prometheus-hub/review/ (Claude's view, then ChatGPT's under HUB-GPT-18), so every later submission has
