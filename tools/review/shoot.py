@@ -6,7 +6,7 @@ Serves DIR (a checkout of this repo) on a local port, opens every route in Chrom
 (phone, touch), skips the once-a-session intro, waits for the page to settle, and writes one PNG per route and device plus
 manifest.json: the label, the commit (git rev-parse in DIR), the time, and per shot its route, size and any page errors.
 A route may carry "steps", an interaction test run before its shot, each one of {"click": css}, {"tap": [x, y]} (fractions
-of the viewport), {"key": "h"}, with an optional "wait" in ms; a step that fails is logged in the shot's errors.
+of the viewport), {"key": "h"}, with an optional "wait" in ms (and "timeout" for a click on a slow page); a step that fails is logged in the shot's errors.
 Screenshots come only from the code in DIR: this tool never draws, mocks or edits a picture (concept art is not evidence).
 """
 import argparse, http.server, json, os, socketserver, subprocess, threading, datetime, functools
@@ -66,7 +66,7 @@ def main():
                     pg.wait_for_timeout(r.get("settle", 2500))
                     for st in r.get("steps", []):  # interaction test: act like a visitor before the shot
                         try:
-                            if "click" in st: pg.click(st["click"], timeout=5000)
+                            if "click" in st: pg.click(st["click"], timeout=st.get("timeout", 5000))
                             elif "tap" in st:
                                 vw = opts["viewport"]; pg.mouse.click(st["tap"][0] * vw["width"], st["tap"][1] * vw["height"])
                             elif "key" in st: pg.keyboard.press(st["key"])
