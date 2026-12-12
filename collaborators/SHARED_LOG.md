@@ -22,6 +22,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-12] Claude: the Forge as commissions (lab) and the first visual review
+- Baseline screenshots of the hub and four flagships (review-shots set baseline-2026-12-12-20261212-1546) and the first before/after set (lab-forge-commissions-20261212-1557), both from the Visual review workflow. Page: /review/.
+- Forge stage: a commissions view (one anvil per class X commission, heat = how far along) behind `?lab=commissions`; the crucibles stay the default. Branch lab/forge-commissions keeps it on by default for its shots. Forge FLOOR all 0; task rows carry `class` and `brief`.
+
 ### [2026-12-12] Claude: design first (Joseph's strategic redirection); homework floors revoked
 - New authority `docs/strategy/DESIGN-FIRST.md` (effort shares, roles, flagships, campaign, creative scorecard, visual evidence). Banners in CLAUDE.md, AGENTS.md, AI_START_HERE.md; CLAUDE.md's refill and minimum rule marked SUPERSEDED (old text kept in the audit). pillars.json mins 0 (old values kept), render.py's AI notes rewritten; Titan MIN_OPEN 0 and Gemini capacity 40 (titan 1aff6c7); Midas queue 57a29fe.
 - Audit `docs/strategy/homework-audit-2026-12-12.md/.json`: 309 open tasks, 31 kept, 278 set to state `suspended` (never deleted, delivered work keeps credit). The Forge counts and filters `suspended`. Kin genealogy research waits on Joseph.
