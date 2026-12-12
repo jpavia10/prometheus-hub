@@ -22,6 +22,11 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-12] Claude: town ready for Astra, decision log (d192)
+- Every live pillar must now have a spot in the town painting (the check fails otherwise) and one without a spot waits on the near shore instead of the spire.
+- Town brief for Astra: docs/town/ASTRA-TOWN-BRIEF.md. Decisions of the day: docs/architecture/DECISIONS-2026-12-12.md. 
+- HUB-GPT-19 closed (accepted with corrections). Aetherium is on branch lab/aetherium only.
+
 ### [2026-12-12] Claude: C1 accepted, no more fixed counts, experience and media registries (d191)
 - ChatGPT's C1 and foundation verified (28/28 tests, preflight holds on main). All 12 pillars accepted with corrected hues (12 of 12 clashed), Iris Atelier added; `docs/pillars/proposed.json`, `docs/pillars/C1-DECISIONS.md`. Town geography for all 42 places: `docs/town/town-contract.v1.json`.
 - Validator: fixed 29/27/2 counts replaced by a reviewed baseline (`tools/registry/baseline.json`) that pins protections and needs Joseph's approval for any retirement; proposals and the town are checked too. Town's 40-place cap removed. New `kit/experience/` and `kit/media/` with tests (325 unit tests pass).

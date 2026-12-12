@@ -4439,7 +4439,7 @@
     {
      "id": "HUB-GPT-19",
      "title": "Decide the final pillar list before the town is redesigned (you have full authority to add pillars), with Joseph's entertainment, videos and music ideas",
-     "state": "now",
+     "state": "done",
      "added": "2026-12-12",
      "due": "2026-12-16",
      "class": "X",
@@ -4476,7 +4476,9 @@
       "real personal data",
       "an API key or token in any file",
       "delivered anywhere but the place named here"
-     ]
+     ],
+     "closed": "2026-12-12",
+     "review": "Reviewed by Claude 2026-12-12 (score 9, row 690; foundation row 691): all six files checked by SHA-256, preflight 11/11 and foundation 17/17 tests pass and the list holds (29 + 12 = 41, 7 districts). Accepted with corrections, not as delivered: 18 hue clashes (every proposal touched), build.py regenerates the old list with every protection 'standard', Kin and Hermes missing from the town's protected list, Odyssey placed in the homestead. Corrected list in docs/pillars/proposed.json (plus Iris Atelier), reasons in docs/pillars/C1-DECISIONS.md, town in docs/town/town-contract.v1.json."
     },
     {
      "id": "HUB-GPT-20",
@@ -4695,10 +4697,10 @@
      "added": "2026-12-12",
      "due": "2026-12-26",
      "class": "X",
-     "why": "Joseph, 12 Dec call: he likes the city with the pillars; \"more of like a animated effect, like more depth, and better.\" Waits for HUB-GPT-19.",
+     "why": "Joseph, 12 Dec call: he likes the city with the pillars; \"more of like a animated effect, like more depth, and better.\" HUB-GPT-19 landed 12 Dec; the layout is in the town contract.",
      "unlocks": "A town that feels alive and deep, built once for every pillar.",
      "inputs": [
-      "The final pillar list from ChatGPT (HUB-GPT-19, due 16 Dec): lay the town out for that list, not today's 28.",
+      "The pillar list is settled for layout (Claude, 12 Dec): https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/town/town-contract.v1.json gives 7 districts, 42 places (13 still proposed: paint them as buildings under construction), reserved plots and expansion zones. Read https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/town/ASTRA-TOWN-BRIEF.md first: what is ready and what still blocks you.",
       "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C2: the whole commission)",
       "https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)"
      ],

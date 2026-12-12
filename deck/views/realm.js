@@ -256,7 +256,11 @@ export function realm(ctx) {
   const big = gl && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192 && (devicePixelRatio || 1) >= 1.5;
   const ready = Promise.all([fetch(ART("places.json")).then((r) => (r.ok ? r.json() : null)).catch(() => null), gl ? img(ART("realm_4k.webp")) : null, gl ? img(ART("realm_depth.webp")) : null, gl ? img(ART("realm_lights.webp")) : null])
     .then(([pj, im, dp, lt]) => {
-      if (pj) { places.forEach((pl) => { const xy = pj.places[pl.p.id]; if (xy) { pl.x = xy[0]; pl.y = xy[1]; } }); if (pj.core) coreXY = pj.core; }
+      if (pj) { places.forEach((pl) => { const xy = pj.places[pl.p.id]; if (xy) { pl.x = xy[0]; pl.y = xy[1]; } }); if (pj.core) coreXY = pj.core;
+        /* 12 Dec 2026: a pillar the painting has no spot for yet (a new one before the town is repainted) waits on the near shore in a
+           row, in its own spot, instead of sitting on the spire; the registry check (tools/registry/validate.mjs) flags it too */
+        const lost = places.filter((pl) => !pj.places[pl.p.id]);
+        lost.forEach((pl, i) => { pl.x = 0.2 + 0.6 * (i + 0.5) / lost.length; pl.y = 0.9; }); }
       if (gl && im) { IRW = im.naturalWidth; IRH = im.naturalHeight; upload(0, im, true); if (dp) upload(1, dp, true); if (lt) upload(2, lt, true); has = 1; }
       /* 2026-11-25 (c9, the phone pass): the town opens on the 4k painting (328 KB) and a sharp screen gets the 6k one (537 KB) once the
          opening is over and nobody is touching it, so the first sight no longer waits on the bigger file (the upload can hitch a frame) */

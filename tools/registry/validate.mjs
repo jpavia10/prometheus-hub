@@ -276,6 +276,18 @@ export function validateRegistry({ rootDir = DEFAULT_ROOT } = {}) {
   }
   if ((reg.capabilities || []).length !== capIds.size) errors.push("pillars.json capabilities contains duplicate IDs");
 
+  // the painted town (deck/views/realm.js) puts a pillar it has no spot for on the spire itself: every live destination needs a place
+  const townRel = "art/realm/places.json";
+  if (exists(townRel)) {
+    let town = null;
+    try { town = JSON.parse(fs.readFileSync(path.join(rootDir, townRel), "utf8")); } catch (e) { errors.push(`${townRel}: invalid JSON (${e.message})`); }
+    if (town) {
+      const spots = town.places || {};
+      for (const r of active) if (!Array.isArray(spots[r.id])) errors.push(`${townRel}: live destination '${r.id}' has no place in the town painting (give it a spot, or a reserved plot until the town is repainted)`);
+      for (const [id, xy] of Object.entries(spots)) if (!Array.isArray(xy) || xy.length !== 2 || xy.some((v) => typeof v !== "number" || v < 0 || v > 1)) errors.push(`${townRel}: '${id}' must be [x, y] fractions of the painting`);
+    }
+  }
+
   errors.push(...validateProposals({ rootDir, registry: reg }));
 
   return {

@@ -4,7 +4,7 @@
 
 **DESIGN FIRST (Joseph, 12 Dec 2026; docs/strategy/DESIGN-FIRST.md): no quota and no floor; a few substantial commissions instead. Work you already delivered keeps its credit. CREATIVE BUILDER: you are on Joseph's own commission, the redesigned flagship Prometheus experience. Nothing here competes with it.**
 
-Updated 2026-12-12 16:28 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Astra/HOMEWORK — Astra (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_astra.txt.
+Updated 2026-12-12 19:33 UTC · 3 open · Rules for every pillar: https://github.com/jpavia10/prometheus-hub/blob/main/AI_START_HERE.md. Your homework in every pillar on one page: Drive doc 'Prometheus Hub/Astra/HOMEWORK — Astra (every pillar)', or the same text at https://jpavia10.github.io/prometheus-hub/docs/agents/drive/HOMEWORK_astra.txt.
 
 **WHEN A TASK IS DONE (this is what makes the Forge show it as done): open the ONE file forge-completions.json (Drive folder Sebastian, https://drive.google.com/file/d/1QEaQylVPtfbAczGDBkt4GAwIVGyY372W/view) and EDIT THAT FILE: add one entry to its "done" list, {"key": "<task id>", "by": "<your name>", "what": "<file name> in <folder>", "ts": "<now, UTC, ISO 8601>"}, set "updated", save. Never upload a new file named forge-completions.json: a second copy is invisible to the Forge until the twice-daily fold; the original reaches it at the next automatic sync (a few times a day).**
 
@@ -54,12 +54,12 @@ Updated 2026-12-12 16:28 UTC · 3 open · Rules for every pillar: https://github
 
 **Due:** 2026-12-26 · **State:** next (starts when the file it checks is in the folder)
 
-**Why:** Joseph, 12 Dec call: he likes the city with the pillars; "more of like a animated effect, like more depth, and better." Waits for HUB-GPT-19.
+**Why:** Joseph, 12 Dec call: he likes the city with the pillars; "more of like a animated effect, like more depth, and better." HUB-GPT-19 landed 12 Dec; the layout is in the town contract.
 
 **What it unlocks:** A town that feels alive and deep, built once for every pillar.
 
 **Read first:**
-- The final pillar list from ChatGPT (HUB-GPT-19, due 16 Dec): lay the town out for that list, not today's 28.
+- The pillar list is settled for layout (Claude, 12 Dec): https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/town/town-contract.v1.json gives 7 districts, 42 places (13 still proposed: paint them as buildings under construction), reserved plots and expansion zones. Read https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/town/ASTRA-TOWN-BRIEF.md first: what is ready and what still blocks you.
 - https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/architecture/assignments/HUB-CAMPAIGN-2026-12-12.md (section C2: the whole commission)
 - https://raw.githubusercontent.com/jpavia10/prometheus-hub/main/docs/strategy/DESIGN-FIRST.md (the rules: sections 3, 5 to 7)
 

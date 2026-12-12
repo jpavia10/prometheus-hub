@@ -213,3 +213,19 @@ test("registry validator detects malformed manifest or missing stage visual", ()
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test("every live destination needs a place in the town painting, or it would sit on the spire", () => {
+  const tmp = makeSandboxCopy();
+  try {
+    fs.mkdirSync(path.join(tmp, "art/realm"), { recursive: true });
+    const town = JSON.parse(fs.readFileSync(path.join(ROOT, "art/realm/places.json"), "utf8"));
+    writeJson(tmp, "art/realm/places.json", town);
+    assert.equal(validateRegistry({ rootDir: tmp }).ok, true);
+    delete town.places.games; town.places.kin = [1.4, 0.2];
+    writeJson(tmp, "art/realm/places.json", town);
+    const res = validateRegistry({ rootDir: tmp });
+    assert.equal(res.ok, false);
+    assert.ok(res.errors.some((e) => e.includes("'games' has no place in the town")), res.errors.join("\n"));
+    assert.ok(res.errors.some((e) => e.includes("'kin' must be [x, y]")), res.errors.join("\n"));
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
