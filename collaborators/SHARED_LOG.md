@@ -22,6 +22,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-13] Claude: deck d194: a failed read never saves over a stored record (correction to DUET-3)
+- Correction: d188 did not fully fix DUET-3. ChatGPT's independent review found that when localStorage's read throws, load() left raw null, so the slice was not kept and a later working write put empty data over the real record; an empty-string record also counted as absent.
+- deck/core/store.js now keeps such a slice, retries the read before saving, resumes only once storage confirms no record (otherwise asks for a reload), treats "" as damage, guards pristine() and import; the deck shows a refused save once per reason. proofs/unit/hub-store-failed-read.test.mjs: 7 proofs, 5 fail on d193 and pass here; unit suite 342/0.
+
 ### [2026-12-13] Claude: privacy tiers and Midas fold-in proposed (doc only, nothing moved)
 - docs/architecture/PRIVACY-TIERS-PROPOSAL.md: four audience tiers (only me, family, guests, public), a password per tier and a master passphrase plus fingerprint over all, recovery code off Drive; Midas folds into the Hub as an only-me pillar; Titan stays separate until after DUET-4b. Open decision for Joseph; ChatGPT reviews before Astra.
 

@@ -19,7 +19,7 @@ import { soundOn, setSound, tick, blip } from "./core/fx.js";
 import { CONTEXT_MODES, getSavedContextMode, setSavedContextMode, resolveContextMode } from "./core/intel.js";
 const MIDAS = "../midas-ledger/";   /* Midas Ledger: the money pillar, same origin (jpavia10.github.io), its book encrypted */
 
-export const BUILD = "d193";
+export const BUILD = "d194";
 const params = new URLSearchParams(location.search);
 if (params.get("now")) clock.set(params.get("now"));
 for (const sl of SLICES) store.define(sl.id, sl.model.slice);
@@ -71,7 +71,9 @@ async function render(same, rebuild) {
   const moving = !same && prev && prev.cap !== r.cap;
   if (moving && document.startViewTransition && !reduced()) { document.documentElement.classList.add("vt-inpage"); const vt = document.startViewTransition(swap); const done = () => document.documentElement.classList.remove("vt-inpage"); vt.finished.then(done, done); vt.ready.catch(() => {}); vt.finished.catch(() => {}); vt.updateCallbackDone.catch(() => {}); } else swap();   // a newer change may skip an older transition: that is fine
 }
+let shownStoreError = null;                                                        // Duet 13 Dec: a refused save is told to the person once per reason
 store.on(() => {                                                                  // any change: mirror to pillars, then redraw unless typing
+  if (store.lastError && store.lastError !== shownStoreError) { shownStoreError = store.lastError; toast(store.lastError, { tone: "warn" }); }
   mirrorDeckToPillars(store);
   const a = document.activeElement; const typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && $("#view").contains(a);
   if (sheetOpen() || typing) { state.dirty = true; return; }

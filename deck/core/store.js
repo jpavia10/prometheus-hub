@@ -25,15 +25,31 @@ const emit = (slice) => { for (const f of subs) { try { f(slice); } catch (e) { 
    gets an empty copy to show, but no save may write over the stored one until a file is imported over it or the device is wiped. */
 const kept = new Set();
 const KEPT = "Part of this deck was saved by a newer version or is damaged, so it was kept as it was and nothing was saved over it. Reload to get the newer deck, or restore a backup.";
+/* Claude Duet, 13 Dec 2026 (ChatGPT's independent review): a read that throws is not proof that nothing is stored. Such a slice is kept
+   like a damaged one, so a later write that happens to work never puts fresh empty data over the real record. Once a read works again,
+   saving resumes only if storage confirms there is no record; if there is one, the person is asked to reload so it loads. An empty
+   string is damage, not absence. */
+const unread = new Set();
+const UNREAD = "This browser would not let the deck read part of its saved data, so your changes there are not saved and nothing was saved over it. Reload the page to try again.";
+const RELOAD = "This browser can read the saved data again. Reload the page to load it; changes made since the failed read are not saved.";
+function readRaw(k) { try { return { ok: true, raw: rawGet(k) }; } catch (e) { return { ok: false, raw: null }; } }
 function load(slice) {
   const def = defs.get(slice); if (!def) throw new Error("unknown slice " + slice);
-  let data = null, raw = null;
-  try { raw = rawGet(NS + slice); if (raw) { const o = JSON.parse(raw); data = o.schema === def.schema ? o.data : def.migrate ? def.migrate(o.data, o.schema) : null; } } catch (e) { data = null; }
-  if (data == null) { if (raw) { kept.add(slice); store.lastError = KEPT; } data = def.init(); }
+  let data = null;
+  const r = readRaw(NS + slice), raw = r.raw;
+  if (!r.ok) { kept.add(slice); unread.add(slice); store.lastError = UNREAD; data = def.init(); cache.set(slice, data); return data; }
+  try { if (raw != null && raw !== "") { const o = JSON.parse(raw); data = o.schema === def.schema ? o.data : def.migrate ? def.migrate(o.data, o.schema) : null; } } catch (e) { data = null; }
+  if (data == null) { if (raw != null) { kept.add(slice); store.lastError = KEPT; } data = def.init(); }
   cache.set(slice, data); return data;
 }
 function save(slice) {
   const def = defs.get(slice);
+  if (unread.has(slice)) {
+    const r = readRaw(NS + slice);
+    if (!r.ok) { store.lastError = UNREAD; return false; }
+    if (r.raw != null) { store.lastError = RELOAD; return false; }
+    unread.delete(slice); kept.delete(slice);   // storage now confirms there is no record, so nothing can be lost by saving
+  }
   if (kept.has(slice)) { store.lastError = KEPT; return false; }
   const ok = rawSet(NS + slice, JSON.stringify({ schema: def.schema, saved: new Date().toISOString(), data: cache.get(slice) }));
   if (!ok) store.lastError = "This browser would not save (storage full or blocked). Export a backup now.";
@@ -50,7 +66,7 @@ export const store = {
   on(fn) { subs.add(fn); return () => subs.delete(fn); },
   uid: (p = "") => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
   /** True when no slice has ever been saved on this device (first run). */
-  pristine() { return !defs.size || [...defs.keys()].every((s) => rawGet(NS + s) == null); },
+  pristine() { return !defs.size || [...defs.keys()].every((s) => { const r = readRaw(NS + s); return r.ok && r.raw == null; }); },
 
   exportSlice(slice) { const def = defs.get(slice); return { app: APP, format: FORMAT, kind: "capability", capability: slice, schema: def.schema, exported: new Date().toISOString(), data: store.get(slice) }; },
   exportDeck() {
@@ -76,9 +92,10 @@ export const store = {
       const def = defs.get(slice); if (!def || !part || part.data == null) continue;
       const data = part.schema === def.schema ? part.data : def.migrate ? def.migrate(part.data, part.schema) : null;
       if (data == null) continue;
-      const raw = rawGet(NS + slice), had = cache.has(slice), prev = cache.get(slice), wasKept = kept.delete(slice);   // a file loaded on purpose may replace a kept slice
+      const r = readRaw(NS + slice); if (!r.ok) { store.lastError = UNREAD; continue; }   // the earlier record must be readable to keep its undo
+      const raw = r.raw, had = cache.has(slice), prev = cache.get(slice), wasKept = kept.delete(slice), wasUnread = unread.delete(slice);   // a file loaded on purpose may replace a kept slice
       cache.set(slice, JSON.parse(JSON.stringify(data)));
-      if (!save(slice)) { if (had) cache.set(slice, prev); else cache.delete(slice); if (wasKept) kept.add(slice); continue; }
+      if (!save(slice)) { if (had) cache.set(slice, prev); else cache.delete(slice); if (wasKept) kept.add(slice); if (wasUnread) unread.add(slice); continue; }
       before[slice] = raw; done.push(slice);
     }
     if (done.length) undo = { before, at: Date.now() };
@@ -99,9 +116,9 @@ export const store = {
     undo = null; for (const x of back) emit(x); return true;
   },
   /** Forget everything on this device (after the caller has confirmed). */
-  wipe() { for (const s of defs.keys()) { rawDel(NS + s); cache.delete(s); } undo = null; kept.clear(); for (const s of defs.keys()) emit(s); },
+  wipe() { for (const s of defs.keys()) { rawDel(NS + s); cache.delete(s); } undo = null; kept.clear(); unread.clear(); for (const s of defs.keys()) emit(s); },
 };
 
 if (typeof window !== "undefined") {
-  window.addEventListener("storage", (e) => { if (e.key && e.key.startsWith(NS)) { const s = e.key.slice(NS.length); if (defs.has(s)) { cache.delete(s); kept.delete(s); emit(s); } } });
+  window.addEventListener("storage", (e) => { if (e.key && e.key.startsWith(NS)) { const s = e.key.slice(NS.length); if (defs.has(s)) { cache.delete(s); kept.delete(s); unread.delete(s); emit(s); } } });
 }
