@@ -5,7 +5,7 @@ python3 tools/review/city_camera.py https://jpavia10.github.io/prometheus-hub/
 import json,sys
 from playwright.sync_api import sync_playwright
 
-MONITOR = """() => {
+MONITOR = """(() => {
   const m=window.__cameraProof={frames:0,transitionFrames:0,errors:[],introFrames:0,introErrors:[]};
   const add=(a,x)=>{if(a.length<8)a.push(x)};
   const orig=CanvasRenderingContext2D.prototype.drawImage;
@@ -40,7 +40,7 @@ MONITOR = """() => {
   window.__sampleCamera=sample;
   function frame(){if(!m.paused)sample();requestAnimationFrame(frame)}
   requestAnimationFrame(frame);
-}"""
+})()"""
 def verify(browser,url):
     url=url.rstrip('/')+'/'
     summary=[]
