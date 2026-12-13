@@ -39,6 +39,66 @@
      "url": "https://jpavia10.github.io/prometheus-media-transitions/a/34a44acea25cc298ce7e6f74d5107e445dc0813405ffda0cfcb709d8df4abb28.webp"
     }
    ]
+  },
+  {
+   "id": "transitions/continuity-descent-portrait@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in video tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok, 12 Dec 2026, scene PX.ENT.continuity.SHAFT-IRIS v1 9x16 (prompt and inputs in hub_grok_provenance-manifest_20261212.json); 720p review copy by Muse; accepted by Claude Duet 13 Dec 2026; used as a SHAFT-to-IRIS connector",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "67862d65f3c7188c184e27959e3a266db582ed9396467beac9f10c75c4d7085c",
+     "bytes": 4685338,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/67862d65f3c7188c184e27959e3a266db582ed9396467beac9f10c75c4d7085c.mp4"
+    }
+   ]
+  },
+  {
+   "id": "transitions/continuity-descent-landscape@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in video tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok, 12 Dec 2026, scene PX.ENT.continuity.SHAFT-IRIS v1 16x9 (prompt and inputs in hub_grok_provenance-manifest_20261212.json); 720p review copy by Muse; accepted by Claude Duet 13 Dec 2026; used as a SHAFT-to-IRIS connector",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "49f2614678ea0dd198bb42debaa2651289859f26d1ccc51f6dc2c6b16525c51c",
+     "bytes": 5237710,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/49f2614678ea0dd198bb42debaa2651289859f26d1ccc51f6dc2c6b16525c51c.mp4"
+    }
+   ]
+  },
+  {
+   "id": "transitions/titan-coin-dive@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in video tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok, 12 Dec 2026, scene PX.BES.titan~cabinet.KEY-KEY v1 16x9 (prompt and inputs in hub_grok_provenance-manifest_20261212.json); generic coin, not from Titan's collection; 720p copy by Muse; accepted by Claude Duet 13 Dec 2026",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "0459c6bb3abda17255e72f0e6b6530fae7f806ff8319026553355165cebd899e",
+     "bytes": 5308094,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/0459c6bb3abda17255e72f0e6b6530fae7f806ff8319026553355165cebd899e.mp4"
+    }
+   ]
+  },
+  {
+   "id": "transitions/athenaeum-arrival-portrait@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in video tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok, 12 Dec 2026, scene PX.ENT.athenaeum.IRIS-WORLD v1 9x16 (prompt and inputs in hub_grok_provenance-manifest_20261212.json); original 720p, audio stream removed without re-encoding; accepted by Claude Duet 13 Dec 2026",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "3918ecaf1964432e925b25fcbd6c82dd22bc338b743533cd216d86a7440b43ea",
+     "bytes": 5076628,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/3918ecaf1964432e925b25fcbd6c82dd22bc338b743533cd216d86a7440b43ea.mp4"
+    }
+   ]
   }
  ],
  "transitions": [],

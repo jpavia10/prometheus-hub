@@ -30,11 +30,11 @@ const base = `${PAGES}/${repoName}/`;
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const buf = fs.readFileSync(files[0]);
 const ext = path.extname(files[0]).toLowerCase().replace(/[^.a-z0-9]/g, "") || ".bin";
-fs.mkdirSync(path.join(repoDir, "a"), { recursive: true });
+const writes = []; // nothing touches disk until the manifest validates
 const whole = sha(buf);
 const variant = { quality: opt.quality, sha256: whole, bytes: buf.length };
 if (buf.length <= SEGMENT_MAX) {
-  fs.writeFileSync(path.join(repoDir, "a", `${whole}${ext}`), buf);
+  writes.push([path.join(repoDir, "a", `${whole}${ext}`), buf]);
   variant.url = `${base}a/${whole}${ext}`;
 } else {
   variant.url = `${base}a/${whole}${ext}`; // the whole file is never stored; clients fetch the parts below
@@ -42,7 +42,7 @@ if (buf.length <= SEGMENT_MAX) {
   for (let off = 0; off < buf.length; off += SEGMENT_MAX) {
     const part = buf.subarray(off, Math.min(off + SEGMENT_MAX, buf.length));
     const ps = sha(part);
-    fs.writeFileSync(path.join(repoDir, "a", `${ps}.part`), part);
+    writes.push([path.join(repoDir, "a", `${ps}.part`), part]);
     variant.segments.push({ sha256: ps, bytes: part.length, url: `${base}a/${ps}.part` });
   }
 }
@@ -60,14 +60,15 @@ function upsert(list, r) {
 
 const packFile = path.join(repoDir, "pack.json");
 const pack = JSON.parse(fs.readFileSync(packFile, "utf8"));
-upsert(pack.assets, structuredClone(row));
-pack.updated = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(packFile, JSON.stringify(pack, null, 1) + "\n");
-
 const manFile = path.join(ROOT, "kit/media/manifest.json");
 const man = JSON.parse(fs.readFileSync(manFile, "utf8"));
-upsert(man.assets, structuredClone(row));
+try { upsert(pack.assets, structuredClone(row)); upsert(man.assets, structuredClone(row)); }
+catch (e) { console.error(e.message); process.exit(1); }
 const errors = validateManifest(man);
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
+fs.mkdirSync(path.join(repoDir, "a"), { recursive: true });
+for (const [file, bytes] of writes) fs.writeFileSync(file, bytes);
+pack.updated = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(packFile, JSON.stringify(pack, null, 1) + "\n");
 fs.writeFileSync(manFile, JSON.stringify(man, null, 1) + "\n");
 console.log(`published ${id} (${variant.quality}, ${buf.length} bytes${variant.segments ? `, ${variant.segments.length} parts` : ""}) to ${repoName}`);

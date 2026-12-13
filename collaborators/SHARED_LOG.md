@@ -22,6 +22,10 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-13] Claude: four of Grok's clips accepted and published; publish tool fixed (no deploy)
+- docs/review/GROK-CLIPS-2026-12-13.md: four clips accepted and published to prometheus-media-transitions (720p, no audio); kaleido portal sent back as "everything at once"; aurora rejected as a connector.
+- tools/media/publish.mjs now validates before it writes anything (a refused publish used to leave a stray file).
+
 ### [2026-12-12] Claude: media now lives in three free public repos (no deploy)
 - Joseph approved public repos: jpavia10/prometheus-media-transitions, -worlds and -audio, served from the Hub's own origin. kit/media/manifest.json points at them; the validator refuses any file outside its pack's own repo.
 - Publish with tools/media/publish.mjs (content-addressed a/<sha256>.<ext>, parts over 32 MB). Public rules: nothing personal, no Kin/Titan/Midas data, no keys, licence and source on every file. First asset: a CC0 test card.
