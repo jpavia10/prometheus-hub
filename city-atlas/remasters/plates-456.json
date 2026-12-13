@@ -1,0 +1,469 @@
+{
+  "edition": "First Fire • restoration 01",
+  "logicalSize": [
+    1774,
+    887
+  ],
+  "method": "Registered new close-up studies over the inherited landscape and transferred detail from those studies, eight surface materials and local matching patches. The 8192 × 4096 composites retain the original wide field. Local material and ornament differences are intentional. 4096 × 2048 WebP / JPEG derivatives are loaded on demand. No changes to click geometry.",
+  "records": [
+    {
+      "id": "hearth-district",
+      "path": "city-atlas/scenes/hearth-district.jpg",
+      "sourceSha256": "fea2ae251f0998a946bb02374fada5b33a566e745920080ba5a40173bb79be06",
+      "masterSha256": "690953a4ee9da90cff0dad76ee49421d3ff00f5e3975426fc5806a05fe35eea6",
+      "webSha256": "bf32cabca9a06901f3db68b4c8b75768211dd54691d8380c7d267d2b69c0e7a2",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        775,
+        362
+      ],
+      "registration": [
+        [
+          601,
+          188,
+          348
+        ]
+      ],
+      "bytes": 2542566
+    },
+    {
+      "id": "hearth",
+      "path": "city-atlas/exteriors/hearth.webp",
+      "sourceSha256": "51ace902f882eba97764a62808ecfc28cd926dd5120ff2ca0fe40851fc38dd46",
+      "masterSha256": "5b73dbca1e70e2a2963f0a8a6b97af6932d5fd6416921d08a4735d94455b81dc",
+      "webSha256": "99225ceadb13f0e590fa7e88b73bdc1bd3165d0bf8a91efbaafe9a6622fc82f3",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        906,
+        565
+      ],
+      "registration": [
+        [
+          719,
+          378,
+          374
+        ]
+      ],
+      "bytes": 2450112
+    },
+    {
+      "id": "garage",
+      "path": "city-atlas/exteriors/garage.webp",
+      "sourceSha256": "6533daa9c96af81374074af39ade41db5602f1c2a0e6f42012f1f4c83215fa0f",
+      "masterSha256": "04b05ec8338ac56c7910c5978704b514f49a45ffcad114093ab8374c12e98538",
+      "webSha256": "62b593a82574c1ffb548664043a374c5feb205ec5f4341694bf2ad94150a4f8e",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        916,
+        448
+      ],
+      "registration": [
+        [
+          750,
+          282,
+          332
+        ]
+      ],
+      "bytes": 2411138
+    },
+    {
+      "id": "bastion",
+      "path": "city-atlas/exteriors/bastion.webp",
+      "sourceSha256": "9c31a89e15cfe1344f3187556a8aa5fb9db00759e3759b3d2a9233f3760e42a1",
+      "masterSha256": "1541852bb504486477c34eec6935c77a822e47cc8aff55c555c5a433fb52b021",
+      "webSha256": "b5b660598d3556df1b9cb6b4c6efdd497b36f9f8779a84f4f5ca9870b3046f2f",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        971,
+        422
+      ],
+      "registration": [
+        [
+          807,
+          258,
+          328
+        ]
+      ],
+      "bytes": 2474544
+    },
+    {
+      "id": "demeter",
+      "path": "city-atlas/exteriors/demeter.webp",
+      "sourceSha256": "bdaf98a9a7f01f556d525240ac84681affdb258557414d33dd81add98c882991",
+      "masterSha256": "229cd485845a07df0602ae8a8c6c692feb516e865f1ff868760d5ae5f85b736b",
+      "webSha256": "3c9bf0734b5c27f9205a647a8c5bff3682c52f2b3d109f2a867c9f2edfadaa58",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        1114,
+        526
+      ],
+      "registration": [
+        [
+          924,
+          336,
+          380
+        ]
+      ],
+      "bytes": 2629322
+    },
+    {
+      "id": "ambrosia",
+      "path": "city-atlas/exteriors/ambrosia.webp",
+      "sourceSha256": "9fe08f33c76122a32a93f2130236b49e52310faa11e216a9b6c86d9bdc00ac4c",
+      "masterSha256": "796c725ce81e4d7a794ad28989f26b34385d67ab38b3b4bcd8c2cea0c70357b1",
+      "webSha256": "c4bcabd60421fc2f093cebb2232ce7893f10f3a90f5e016a7d4b886824ec562f",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        744,
+        595
+      ],
+      "registration": [
+        [
+          554,
+          405,
+          380
+        ]
+      ],
+      "bytes": 2249068
+    },
+    {
+      "id": "artemis",
+      "path": "city-atlas/exteriors/artemis.webp",
+      "sourceSha256": "4215290576bf43efb53644ba9206c1d6a1e674b8795a02e470aa81a5d1b819d0",
+      "masterSha256": "af6d3416fd30207d1822975c48d786d34e9e5fdd50fd817673c09c14f4f58584",
+      "webSha256": "ddf2f37a6950b19078069194c45b25863c9609c4ea89052df86b8f83e212e667",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        962,
+        611
+      ],
+      "registration": [
+        [
+          780,
+          429,
+          364
+        ]
+      ],
+      "bytes": 2554184
+    },
+    {
+      "id": "agora",
+      "path": "city-atlas/scenes/agora.jpg",
+      "sourceSha256": "567cfc6366eb83b3a7de10d066eaae56ac9c769e07f0da9d70d571850b4a106e",
+      "masterSha256": "a6edaa0b2c9e7e086396534eab701da53bec3d1b18da8a369679d7eb0f654adc",
+      "webSha256": "d2d384618dc8787e70d998b4aa1c10d163402f2dffb6db36dbe694f446b74f57",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        903,
+        221
+      ],
+      "registration": [
+        [
+          729,
+          47,
+          348
+        ]
+      ],
+      "bytes": 2453363
+    },
+    {
+      "id": "kairos",
+      "path": "city-atlas/exteriors/kairos.webp",
+      "sourceSha256": "a7761c6086e410c6bc192f9fa6f424844dbdd3a1729c57ebab107b4053549ec8",
+      "masterSha256": "470d1f8989fb93ab4b3e5d14dd58707da1c8448a4bbc1a6970e321d9ab937b5a",
+      "webSha256": "107a6269d7457cf4e4e1460acde89b9551b6c41fbbb5accc78a02fcec087cc31",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        887,
+        575
+      ],
+      "registration": [
+        [
+          697,
+          385,
+          380
+        ]
+      ],
+      "bytes": 2503910
+    },
+    {
+      "id": "hermes",
+      "path": "city-atlas/exteriors/hermes.webp",
+      "sourceSha256": "5790f41af8dda902997e0d026151666f216ea62b114bbb10a0c44b90e897b68e",
+      "masterSha256": "363034a699434a769ad333bb3bbb9dc69b38a9c3b69b1b6d3002230214c9e726",
+      "webSha256": "60cde91ec85b78fc78a20ea8123e01959857b0519ffb00694f3ead706e953c90",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        906,
+        536
+      ],
+      "registration": [
+        [
+          762,
+          392,
+          288
+        ]
+      ],
+      "bytes": 2311860
+    },
+    {
+      "id": "presence",
+      "path": "city-atlas/exteriors/presence.webp",
+      "sourceSha256": "79daab4ea0bce0154ac8a3116e855882dfe87631ef0c3b3263adc2e984346ba4",
+      "masterSha256": "ab9213b7911055f42df894a3116e2a03b66a3eb923aec71c4be702c390b93bbd",
+      "webSha256": "e5b1eb870899c48a3b604e7245f015e65c5f0b3df1646b036e64f354e55d01e4",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        744,
+        331
+      ],
+      "registration": [
+        [
+          590,
+          177,
+          308
+        ]
+      ],
+      "bytes": 2216710
+    },
+    {
+      "id": "selling",
+      "path": "city-atlas/exteriors/selling.webp",
+      "sourceSha256": "b0519640e1e8336cc305a4a320f2f3d30c4e383ef88e2d42c3fc8566d2f61790",
+      "masterSha256": "94ddb961017f6b91b85ca6c3f38d5dae2a9a81d2301878046d90cbaead0d8fb8",
+      "webSha256": "60209774059eea691a8a5150e76cf65717dea060bd74ef9754c253f5a7160683",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        942,
+        500
+      ],
+      "registration": [
+        [
+          752,
+          310,
+          380
+        ]
+      ],
+      "bytes": 2256660
+    },
+    {
+      "id": "old-town",
+      "path": "city-atlas/scenes/old-town.jpg",
+      "sourceSha256": "a7835ab9b64022c197b52e59c5bd9fe748a1a8e8edce663ecae2bb0f322df52a",
+      "masterSha256": "b8c8962eb2e6279d487cd9fecb1c1ba7abac60196b471a506f08b20a5abc304c",
+      "webSha256": "a3a06b901a0439e7aca8dce273f4268cd4f86db05e5a48e44f780b9ead0f3e01",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        599,
+        280
+      ],
+      "registration": [
+        [
+          425,
+          106,
+          348
+        ]
+      ],
+      "bytes": 2590497
+    },
+    {
+      "id": "kin",
+      "path": "city-atlas/exteriors/kin.webp",
+      "sourceSha256": "7c956c932229d6da6c9e49c746adc054e5cf33c56f212470faf0123959014fac",
+      "masterSha256": "245d1b7ef71cab29cf54779cb3bbf8af4f2be3bcd8d26a74349b54bc20357ba4",
+      "webSha256": "f87391420ef086e5fc73158e14acfc542769a58c4f79d190afc269b3745d8efc",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        322,
+        484
+      ],
+      "registration": [
+        [
+          132,
+          294,
+          380
+        ]
+      ],
+      "bytes": 2640224
+    },
+    {
+      "id": "chronicle",
+      "path": "city-atlas/exteriors/chronicle.webp",
+      "sourceSha256": "2aab02e71a0d53faf239edf0dc98026bd4c97fbced3f8583a8077c8b8b80baa0",
+      "masterSha256": "036a9376d9c71fd57b329228df92b30160cd525a60426a911f45e519e81b5cf4",
+      "webSha256": "0569d9ffdb19d76e51575dec08d7aed3f521913b80b72fe7d557c653ac1e07be",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        903,
+        513
+      ],
+      "registration": [
+        [
+          737,
+          347,
+          332
+        ]
+      ],
+      "bytes": 2355452
+    },
+    {
+      "id": "apollo",
+      "path": "city-atlas/exteriors/apollo.webp",
+      "sourceSha256": "4ca8f2ededa890c1a2f51567ad0e516d754627ca0ff6f6dc90b2c66294992bab",
+      "masterSha256": "19a16f13e58b7bc69399b155aec6d7f102d3fbd1c3cf7f87b65f754faca0c04e",
+      "webSha256": "2c9c1546865e6980f21765b19ceb042707c1ff2f0e68342ae14a3e426645945d",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        1066,
+        416
+      ],
+      "registration": [
+        [
+          925,
+          275,
+          282
+        ]
+      ],
+      "bytes": 2423906
+    },
+    {
+      "id": "argus",
+      "path": "city-atlas/exteriors/argus.webp",
+      "sourceSha256": "3c8af9c1c52669e1b118d5c2c584a6d95ee5e552323901ed5763b09350235451",
+      "masterSha256": "5d93f2937a78f9a0a9bf282052384b769944f51dd7e4bf70c0537e464bafd637",
+      "webSha256": "345054c896d514f4e70ee1d7968270de4215d88e545e40148ef09350876ba51e",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        773,
+        491
+      ],
+      "registration": [
+        [
+          583,
+          301,
+          380
+        ]
+      ],
+      "bytes": 2446736
+    }
+  ]
+}

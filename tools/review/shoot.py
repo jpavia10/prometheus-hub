@@ -52,6 +52,13 @@ def main():
         b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
         for dev, opts in DEVICES.items():
             ctx = b.new_context(**opts, timezone_id="America/Los_Angeles", locale="en-US", reduced_motion="no-preference")
+            ref = os.getenv("GITHUB_REF_NAME", "")
+            numbers = ref.removeprefix("astra/plates-")
+            if not a.routes and not a.first_fire and ref.startswith("astra/plates-") and numbers and all(c in "123456789" for c in numbers):
+                from plates import capture as capture_plates
+                capture_plates(ctx, dev, port, a, shots, numbers)
+                ctx.close()
+                continue
             ctx.add_init_script(SKIP_INTRO)
             if a.first_fire or (not a.routes and os.getenv("GITHUB_REF_NAME") == "astra/first-fire"):
                 from first_fire import capture
