@@ -34,6 +34,17 @@ dialog{padding:0;background:#0c151dfc;position:fixed;top:0;bottom:0;right:0;left
 #atlas-boot::before{content:'';display:block;width:6px;height:9px;background:#ffdfa7;border-radius:55% 25% 55% 45%;box-shadow:0 0 16px 4px #ea89358a,0 0 60px 18px #cc5a1433;margin:0 0 18px}
 #atlas-boot span{font:500 12px/1.5 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase}
 #atlas-boot a{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:13px;color:#dbc298;font:13px/1.4 system-ui,sans-serif;text-decoration:none}
+/* Keep the painted wordmark, the center seal and the classic exit clear at arrival. */
+@media (max-width:680px), (orientation:portrait) {
+  body:not(.inside) #head{padding-top:env(safe-area-inset-top);padding-inline:8px}
+  body:not(.inside) #head button {
+    min-height:44px;border-color:transparent;background:transparent!important;
+    color:#ffebb9;filter:drop-shadow(0 1px 2px #030608) drop-shadow(0 0 5px #081323)
+  }
+  body:not(.inside) #head button:focus-visible{outline-offset:-3px}
+  body:not(.inside) #legacy-link{bottom:max(10px,env(safe-area-inset-bottom));min-height:44px;display:flex;align-items:center}
+  body:not(.inside) #hint{bottom:max(82px,10.5svh,calc(58px + env(safe-area-inset-bottom)))}
+}
 </style>
 <link rel="stylesheet" href="city-atlas/first-fire/arrival.css">
 <meta name="theme-color" content="#081019"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">

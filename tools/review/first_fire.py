@@ -47,6 +47,13 @@ def capture(ctx, dev, port, a, shots):
         shot("doors", "The First Fire · Crossing the threshold")
         if live:
             city()
+            if dev == "phone":
+                expect("""() => {
+                    const rect = id => document.getElementById(id).getBoundingClientRect();
+                    return rect('hint').bottom < rect('legacy-link').top &&
+                           rect('back').bottom < innerHeight * .056 &&
+                           rect('catalog').bottom < innerHeight * .056;
+                }""", "A control overlaps the arrival hint or painted wordmark")
             expect("document.activeElement.id==='world'", "Focus lost after settlement")
             expect("localStorage.getItem('"+seen+"')==='1'", "Completion not recorded")
         else:
