@@ -30,7 +30,7 @@ export const PRESETS = Object.freeze({
     layers: L({ sky: 1, clouds: .5, rain: 1, fog: .4, energy: .2, land: .9, lightning: .3 }), fx: { ...base, bloom: 1.2, aberration: .7 }, motion: { speed: 1.1, wind: .6 }, sound: "rain" },
   elysium: { name: "Cosmic garden", for: "elysium", palette: ["#0a0420", "#2a1650", "#ff7ad9", "#5ef2ff", "#fff1c1"], sun: [-6, 160],
     layers: L({ sky: 1, stars: 1, nebula: 1, aurora: .5, fractal: .25, meteors: .4, godrays: .2 }), fx: { ...base, bloom: 1.3 }, motion: { speed: .6, wind: .1 }, sound: "cosmic" },
-  dream: { name: "Psychedelic dream", for: "elysium", palette: ["#14001f", "#3c0d5a", "#ff6b00", "#00f5d4", "#fef9ef"], sun: [-5, 180],
+  dream: { name: "Psychedelic dream", for: "elysium", alt: true, palette: ["#14001f", "#3c0d5a", "#ff6b00", "#00f5d4", "#fef9ef"], sun: [-5, 180],
     layers: L({ sky: .6, fractal: 1, nebula: .5, energy: .4, portal: .25 }), fx: { ...base, bloom: 1.3, aberration: 1.2, grain: .05 }, motion: { speed: .9, wind: .3 }, sound: "dream" },
   dawn: { name: "Clear dawn over the hills", for: "demeter", palette: ["#2e5a9a", "#f3a37a", "#ffd59e", "#ff9ab0", "#ffe7c2"], sun: [4, 100],
     layers: L({ sky: 1, clouds: .5, fog: .4, godrays: 1, land: 1 }), fx: { ...base, exposure: .95, bloom: .9 }, motion: { speed: .7, wind: .3 }, sound: "dawn" },
@@ -38,7 +38,8 @@ export const PRESETS = Object.freeze({
     layers: L({ sky: 1, stars: .6, fireworks: 1, land: 1, fog: .2, clouds: .2 }), fx: { ...base, bloom: 1.25 }, motion: { speed: 1, wind: .2 }, sound: "festival" },
 });
 
-export const PRESET_FOR_PILLAR = Object.freeze(Object.fromEntries(Object.entries(PRESETS).map(([id, p]) => [p.for, id])));
+// One explicit default per pillar; presets marked alt (e.g. dream for Elysium) are opt-in alternates, never the silent default.
+export const PRESET_FOR_PILLAR = Object.freeze(Object.fromEntries(Object.entries(PRESETS).filter(([, p]) => !p.alt).map(([id, p]) => [p.for, id])));
 
 /** Maximal mode, "throw everything": six acts that build to a crescendo and loop. Art direction, not just more layers:
     each act leads with one idea, the others support it, and exposure comes down as layers pile up so nothing turns white. */

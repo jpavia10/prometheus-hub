@@ -56,3 +56,10 @@ test("saved skies stay on the device, newest first, capped, and survive a round 
   assert.deepEqual(back.map((c) => c.preset), ["festival", "observatory"]);
   assert.throws(() => importJson("x".repeat(200_001)));
 });
+
+test("each pillar has one explicit default preset; alternates never win silently", async () => {
+  const { PRESETS, PRESET_FOR_PILLAR } = await import("../../kit/aetherium/presets.js");
+  const owners = {};
+  for (const [id, p] of Object.entries(PRESETS)) if (!p.alt) { assert.ok(!owners[p.for], `${p.for} has two defaults: ${owners[p.for]} and ${id}`); owners[p.for] = id; }
+  assert.equal(PRESET_FOR_PILLAR.elysium, "elysium");
+});
