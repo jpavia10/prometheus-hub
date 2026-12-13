@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-plates-456-20261213-2317",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49177540405",
+   "before": {
+    "ref": "main",
+    "commit": "150b6cbe05f3585bca36433f7fcfdb9143628b9c"
+   },
+   "after": {
+    "ref": "astra/plates-456",
+    "commit": "107e28d221006b820061cf2686598c45bc9e24aa"
+   },
+   "taken": "2026-12-13T23:18:33Z"
+  },
+  {
    "label": "astra-plates-23-20261213-2314",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49177496906",

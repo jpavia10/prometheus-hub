@@ -1,0 +1,460 @@
+{
+ "label": "astra/plates-456",
+ "commit": "107e28d221006b820061cf2686598c45bc9e24aa",
+ "taken": "2026-12-13T23:18:33Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "atlas-hearth-district",
+   "title": "Hearth District",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-hearth-district-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-hearth",
+   "title": "Hearth",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-hearth-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-garage",
+   "title": "Garage",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-garage-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-bastion",
+   "title": "Bastion",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-bastion-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-demeter",
+   "title": "Garden",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-demeter-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-ambrosia",
+   "title": "Kitchen",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-ambrosia-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-artemis",
+   "title": "Animals",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-artemis-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-agora",
+   "title": "Agora",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-agora-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-kairos",
+   "title": "Kairos",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-kairos-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-hermes",
+   "title": "Hermes",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-hermes-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-presence",
+   "title": "Sylade",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-presence-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-selling",
+   "title": "Marketplace",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-selling-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-old-town",
+   "title": "Old Town",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-old-town-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-kin",
+   "title": "Kin",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-kin-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-chronicle",
+   "title": "Life story",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-chronicle-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-apollo",
+   "title": "Apollo",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-apollo-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-argus",
+   "title": "Argus",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-argus-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-hearth-district",
+   "title": "Hearth District",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-hearth-district-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-hearth",
+   "title": "Hearth",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-hearth-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-garage",
+   "title": "Garage",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-garage-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-bastion",
+   "title": "Bastion",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-bastion-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-demeter",
+   "title": "Garden",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-demeter-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-ambrosia",
+   "title": "Kitchen",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-ambrosia-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-artemis",
+   "title": "Animals",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-artemis-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-agora",
+   "title": "Agora",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-agora-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-kairos",
+   "title": "Kairos",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-kairos-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-hermes",
+   "title": "Hermes",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-hermes-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-presence",
+   "title": "Sylade",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-presence-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-selling",
+   "title": "Marketplace",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-selling-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-old-town",
+   "title": "Old Town",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-old-town-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-kin",
+   "title": "Kin",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-kin-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-chronicle",
+   "title": "Life story",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-chronicle-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-apollo",
+   "title": "Apollo",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-apollo-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-argus",
+   "title": "Argus",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-argus-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  }
+ ]
+}
