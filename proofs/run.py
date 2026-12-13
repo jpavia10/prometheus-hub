@@ -32,6 +32,14 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text + " @ " + ((m.location or {}).get("url") or "?")) if m.type == "error" and "ERR_" not in m.text and not third_party_limit(m) else None)
     if MOCK:
         pg.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); pg.route("https://api.weather.gov/**", lambda route, request: route.abort()); pg.route("**/titan-reliquary/**", lambda route, request: route.abort())   # a local server has no Titan next door
+    # Real atlas regression: full-motion coverage, touch pan/pinch, orientation and high-DPI splash.
+    try:
+        sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/"tools"/"review"))
+        from city_camera import verify as verify_camera
+        camera_result=verify_camera(b,URL)
+        proof("ATLAS-CAMERA-1","City, district and exterior plates cover the viewport through zoom, pan and full-motion navigation; high-DPI splash covers its canvas",True,json.dumps(camera_result))
+    except Exception as e:
+        proof("ATLAS-CAMERA-1","Full-bleed atlas and splash camera",False,str(e)[:1400])
     # CORE: the hub as it opens on a clean device: every pillar, no sample data
     c2 = b.new_context(viewport={"width": 384, "height": 832}, timezone_id="America/Los_Angeles", locale="en-US"); p2 = c2.new_page(); p2.on("pageerror", lambda e: errs.append("core: " + str(e)))
     if MOCK:
