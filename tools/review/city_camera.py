@@ -34,7 +34,7 @@ MONITOR = """(() => {
     const rect=world.getBoundingClientRect(),W=rect.width,H=rect.height;
     if(!W||!H)return;
     m.frames++;
-    if(world.classList.contains('depart'))m.transitionFrames++;
+    if(world.classList.contains('depart')){m.transitionFrames++;if([...document.querySelectorAll('#plates .plane')].filter(el=>Number(getComputedStyle(el).opacity)>.02).length===2)m.overlapFrames=(m.overlapFrames||0)+1}
     for(const el of document.querySelectorAll('#plates .plane')){
       const style=getComputedStyle(el);
       if(Number(style.opacity)<.02||!el.naturalWidth)continue;
@@ -49,6 +49,7 @@ MONITOR = """(() => {
   window.__sampleCamera=sample;
   function frame(){if(!m.paused)sample();requestAnimationFrame(frame)}
   requestAnimationFrame(frame);
+  new MutationObserver(records=>{if(!m.paused&&records.some(r=>r.target instanceof Element&&r.target.matches('#plates .plane')))sample()}).observe(document,{subtree:true,attributes:true,attributeFilter:['style']});
 })()"""
 def verify(browser,url):
     url=url.rstrip('/')+'/'
@@ -60,6 +61,7 @@ def verify(browser,url):
         pg.on('response',lambda r:errors.append(f'{r.status} {r.url}') if r.status>=400 and '/city-atlas/' in r.url else None)
         pg.add_init_script(MONITOR)
         try:
+            pg.bring_to_front()
             pg.goto(url+'?arrival=skip',wait_until='load')
             pg.locator('#atlas-shell:not([inert])').wait_for(timeout=20000)
             def state(place,pillar=None):
@@ -118,7 +120,7 @@ def verify(browser,url):
                 pg.set_viewport_size({'width':w,'height':h});pg.wait_for_timeout(400)
                 pg.evaluate('window.__cameraProof.paused=false;window.__sampleCamera()')
             m=pg.evaluate('window.__cameraProof')
-            assert m['transitionFrames']>12 and not m['errors'] and not errors,(m,errors)
+            assert m['transitionFrames']>12 and m.get('overlapFrames',0)>0 and not m['errors'] and not errors,({'viewport':[w,h],'monitor':m},errors)
             summary.append({'viewport':[w,h],'full_motion_frames':m['transitionFrames'],'districts':len(districts),'coverage_failures':0})
             # Fresh high-DPI intro, real city frames must cover canvas at every instant.
             if w<h:
@@ -135,5 +137,5 @@ def verify(browser,url):
 if __name__=='__main__':
     with sync_playwright() as p:
         b=p.chromium.launch()
-        try:print(json.dumps(verify(b,sys.argv[1]),indent=2))
+        try:print(json.dumps(verify(b,sys.argv[1]),indent=2),flush=True)
         finally:b.close()

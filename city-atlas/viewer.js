@@ -82,7 +82,17 @@ function update(){
  }
  makePins();position();draw(frame,view);$('backdrop').style.backgroundImage='url("'+bgUrl(active||place)+'")';
 }
-function tween(duration,step){return new Promise(resolve=>{let t0=performance.now();function run(t){let s=motion?1:Math.min(1,(t-t0)/duration);step(Math.max(0,s));if(s<1)requestAnimationFrame(run);else resolve()}requestAnimationFrame(run)})}
+function tween(duration,step){return new Promise(resolve=>{
+ let last=null,elapsed=0;
+ function run(t){
+   if(last!==null)elapsed+=Math.min(Math.max(0,t-last),120);
+   last=t;
+   const s=motion||document.hidden?1:Math.min(1,elapsed/duration);
+   step(s);
+   if(s<1)requestAnimationFrame(run);else resolve()
+ }
+ requestAnimationFrame(run)
+})}
 const mixView=(a,b,t)=>({x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),s:Math.exp(lerp(Math.log(a.s),Math.log(b.s),t))});
 async function travel(next){
  if(busy||next===place)return;
