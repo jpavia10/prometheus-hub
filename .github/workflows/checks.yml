@@ -60,6 +60,17 @@ jobs:
             echo "Pre-2026-11-20 history (commit ace7ed2) is back in this branch. Rebase onto the current main; do not merge an old clone."
             exit 1
           fi
+  browser-proofs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Browser
         run: |
           pip install --quiet playwright pillow
@@ -81,3 +92,24 @@ jobs:
           done
           curl -sf -o /dev/null http://127.0.0.1:8377/ || { echo "server did not start"; cat /tmp/http-server.log; exit 1; }
           python3 proofs/run.py http://prometheus.test:8377/ --mock-weather --out proofs-ci.json
+  atlas-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Browser
+        run: |
+          pip install --quiet playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Full-motion city and splash camera
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8378 --bind 127.0.0.1 >/tmp/atlas-server.log 2>&1 &
+          for _ in $(seq 1 50); do
+            curl -sf -o /dev/null http://127.0.0.1:8378/ && break
+            sleep 0.2
+          done
+          python3 -u tools/review/city_camera.py http://127.0.0.1:8378/

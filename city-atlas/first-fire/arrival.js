@@ -93,7 +93,7 @@
         if(slow>=6 && factor>.62) {factor*=.78;slow=0;}
         last=now;
         resize();
-        canvas.style.opacity=String(renderer.paint(t,camera()));
+        canvas.style.opacity=String(renderer.paint(t,{...camera(),cssW:Math.max(1,canvas.clientWidth||innerWidth),cssH:Math.max(1,canvas.clientHeight||innerHeight)}));
         dialog.dataset.phase=still?'still':'playing';
         if (!still) raf=requestAnimationFrame(tick);
       } catch { finish(false); }
