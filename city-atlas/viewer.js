@@ -123,7 +123,9 @@ function drawRows(){
  const rows=$('rows');rows.replaceChildren();const q=query.value.trim().toLowerCase();
  function add(name,g,tail,f,sub=''){const b=document.createElement('button');b.className=sub;b.innerHTML=icon(g)+'<span>'+name+'</span><b>'+tail+'</b>';b.onclick=f;rows.append(b)}
  function toggle(label,value,cb){const l=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=value;box.onchange=()=>cb(box.checked);l.append(box,document.createTextNode(label));rows.append(l)}
- if(!q){add('Open classic deck','home','↗',()=>location.assign('legacy.html'));if(place!=='city')add('Return to city','home','↗',()=>go('city'));
+ const utilities=[['Classic deck','home','legacy.html'],['Calendar, deadlines & focus','list','legacy.html#/time'],['Money console','adjust','legacy.html#/money'],['System, backup, privacy & settings','adjust','legacy.html#/system']];
+ for(const [name,g,href] of utilities)if(!q||name.toLowerCase().includes(q))add(name,g,'↗',()=>location.assign(href));
+ if(!q){if(place!=='city')add('Return to city','home','↗',()=>go('city'));
  add('Recenter view','target','0',async()=>{drawer.close();if(active)await leavePillar();await glide(reset(place))});
  toggle('Show emblems',visible,v=>{visible=v;update()});
  if(drawerMode==='settings'){
