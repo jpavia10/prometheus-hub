@@ -53,7 +53,7 @@ def main():
         for dev, opts in DEVICES.items():
             ctx = b.new_context(**opts, timezone_id="America/Los_Angeles", locale="en-US", reduced_motion="no-preference")
             ctx.add_init_script(SKIP_INTRO)
-            if a.first_fire or (not a.routes and os.getenv("GITHUB_REF_NAME") == "astra/first-fire"):
+            if a.first_fire or (not a.routes and os.getenv("GITHUB_REF_NAME") in ("astra/first-fire", "astra/first-fire-cosmos")):
                 from first_fire import capture
                 capture(ctx, dev, port, a, shots)
             for r in routes:

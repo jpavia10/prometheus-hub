@@ -7,7 +7,7 @@ import { runInNewContext } from 'node:vm';
 
 const read = file => readFileSync(file,'utf8');
 const dir = 'city-atlas/first-fire/';
-const key = 'prometheus.atlas.firstFire.v1';
+const key = 'prometheus.atlas.firstFire.v2';
 const arrival = read(dir+'arrival.js');
 
 function harness({reduce=false,seen=false,fail=false,deny=false,save=false,search='',legacy=false}={}) {
@@ -33,7 +33,7 @@ function harness({reduce=false,seen=false,fail=false,deny=false,save=false,searc
   document.getElementById=()=>world;
   const window=new Target();
   window.__prometheusLegacyRoute=legacy;
-  window.FirstFireScene={ duration:10.8, create(c,images){
+  window.FirstFireScene={ duration:18,still:11.51, create(c,images){
     assert.equal(images.city.naturalWidth,2896);
     return {paint(t,v){calls.push([t,c.width,c.height,v.x]);return .7;},dispose(){calls.push('dispose');}};
   }};
@@ -70,11 +70,11 @@ test('city must be decoded, the lock owns boot, legacy shortcuts still bypass th
 
 test('first visit tracks the clock and current view, disposes, and replays on demand',async()=>{
   const h=harness();h.api.prepare(null);assert.ok(h.play());await flush();
-  assert.equal(h.count(),4);assert.equal(h.play(),false);assert.equal(h.api.active,true);
+  assert.equal(h.count(),7);assert.equal(h.play(),false);assert.equal(h.api.active,true);
   h.tick(15);h.tick(4015);assert.deepEqual(h.calls[1],[4,1053,2279,1448]);
   h.context.innerWidth=3440;h.context.innerHeight=1440;h.context.devicePixelRatio=1;h.tick(6415);
   assert.deepEqual(h.calls[2],[6.4,3440,1440,1448]);
-  h.tick(10816); assert.equal(h.api.active,false);assert.equal(h.timers.size,0);
+  h.tick(11215);assert.ok(h.api.active);h.tick(18016); assert.equal(h.api.active,false);assert.equal(h.timers.size,0);
   assert.deepEqual(h.calls.slice(-2),['dispose','focus']);assert.equal(h.storage.get(key),'1');
   assert.equal(h.play(),false);assert.equal(h.play({manual:true}),true);
   h.state.modal.querySelector('.ff-leave').fire('click');await flush();
@@ -101,7 +101,7 @@ test('no automatic sequence on reduced motion, save-data, legacy, skip, saved di
   const h=harness({reduce:true,search:'?arrival=play'});assert.equal(h.play(),false);
   h.api.prepare({prometheusAtlas:1,place:'sanctum'});assert.equal(h.count(),0);
   assert.ok(h.play({manual:true}));await flush();h.tick(400);h.tick(900);
-  assert.equal(h.calls.length,1);assert.equal(h.calls[0][0],4.31);
+  assert.equal(h.calls.length,1);assert.equal(h.calls[0][0],11.51);assert.equal(h.count(),4);
   assert.equal(h.state.modal.dataset.phase,'still');
   h.state.modal.querySelector('.ff-leave').fire('click');assert.equal(h.api.active,false);
   const d=harness();d.context.history.state={prometheusAtlas:1,place:'harbor'};
@@ -119,9 +119,20 @@ test('a missing or stalled layer releases the city and does not mark the sequenc
 
 test('every required file exists locally and the offline shell includes the silent version',()=>{
   const sw=read('sw.js');
-  for(const name of ['bronze.webp','gate.webp','title.webp','glints.webp','arrival.js','arrival.css','scene.js','first-fire.m4a']){
+  for(const name of ['bronze.webp','gate.webp','title.webp','glints.webp','arrival.js','arrival.css','scene.js','origin.webp','titan.webp','world.webp','cosmos.m4a']){
     assert.ok(existsSync(dir+name));
     if(!name.endsWith('m4a'))assert.ok(sw.includes('./'+dir+name));
   }
   assert.ok(!/https?:|fetch\(|sendBeacon/.test(arrival+read(dir+'scene.js')));
+});
+
+test('the new performance has one independent local bit and an 18 second clock',async()=>{
+  const h=harness();h.storage.set('prometheus.atlas.firstFire.v1','1');
+  assert.ok(h.play());await flush();h.tick(50);
+  assert.ok([...h.timers.values()].some(([,ms])=>ms===22000));
+  h.tick(18050);assert.equal(h.storage.get(key),'1');
+  assert.equal(h.storage.get('prometheus.atlas.firstFire.v1'),'1');
+  const scope={};runInNewContext(read(dir+'scene.js'),scope);
+  assert.equal(scope.FirstFireScene.duration,18);
+  assert.equal(scope.FirstFireScene.still,11.51);
 });

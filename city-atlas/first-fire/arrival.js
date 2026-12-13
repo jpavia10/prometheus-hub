@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const src = 'city-atlas/first-fire/';
-  const seenKey = 'prometheus.atlas.firstFire.v1';
+  const seenKey = 'prometheus.atlas.firstFire.v2';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const ask = new URLSearchParams(location.search).get('arrival');
   const bundle = window.FirstFireBundle || {};
@@ -13,8 +13,10 @@
     if (state?.prometheusAtlas && state.place !== 'city') return false;
     return ask==='play' || (!read(seenKey) && !navigator.connection?.saveData);
   }
-  function artwork() {
-    return Promise.all(['bronze','gate','glints','title'].map(async name => {
+  function artwork(still=false) {
+    const layers=['bronze','gate','glints','title'];
+    if (!still) layers.push('origin','titan','world');
+    return Promise.all(layers.map(async name => {
       const image = new Image();
       image.decoding = 'async';
       image.src = bundle[name] || src+name+'.webp';
@@ -69,7 +71,7 @@
       const seek=()=>{ if(!done && start!=null) track.currentTime=Math.max(0,(performance.now()-start)/1000); };
       const mute=()=>{if(!done) voice.setAttribute('aria-pressed','false');};
       try {
-        if(!track.getAttribute('src')) track.src=bundle.score || src+'first-fire.m4a';
+        if(!track.getAttribute('src')) track.src=bundle.score || src+'cosmos.m4a';
         if(track.readyState) seek();
         else track.addEventListener('loadedmetadata',seek,{once:true,signal:life.signal});
         track.play().then(()=>{if(!done && !track.paused) voice.setAttribute('aria-pressed','true');}).catch(mute);
@@ -87,7 +89,7 @@
       if(done) return;
       try {
         if(start==null) {start=now;last=now;if(sound&&!still) syncAudio();}
-        const t=still ? 4.31 : Math.max(0,(now-start)/1000);
+        const t=still ? window.FirstFireScene.still : Math.max(0,(now-start)/1000);
         if(t>=window.FirstFireScene.duration) return finish();
         if(now-last>52) slow++; else slow=Math.max(0,slow-1);
         if(slow>=6 && factor>.62) {factor*=.78;slow=0;}
@@ -117,14 +119,14 @@
       watch(motion,'change',e=>{if(e.matches)finish();});
       watch(window,'resize',()=>{if(still&&renderer)tick(performance.now());});
       timeout=setTimeout(()=>finish(false),4600);
-      const ready=initial || artwork(); initial=null;
+      const ready=initial || artwork(still); initial=null;
       ready.then(assets=>{
         if(done) return;
         if(!assets) return finish(false);
         renderer=window.FirstFireScene.create(canvas,{...assets,city});
         clearTimeout(timeout);
         if(!still) {
-          timeout=setTimeout(()=>finish(false),14500);
+          timeout=setTimeout(()=>finish(false),(window.FirstFireScene.duration+4)*1000);
           if (typeof Audio!=='undefined') {
             track=new Audio();
             track.preload='none';

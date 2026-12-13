@@ -1,1 +1,1 @@
-deck d194 atlas3-camera1 2026-12-13 portrait full-bleed pan, covered transitions and DPR-correct First Fire handoff
+deck d194 atlas3-camera1-cosmos1 2026-12-13 First Fire · Cosmos, full-bleed camera and DPR-correct handoff
