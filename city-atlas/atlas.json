@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "city": {
     "id": "city",
     "name": "Prometheus",
@@ -8,9 +8,13 @@
       2896,
       1448
     ],
+    "labelOverlay": null,
     "detailImage": null,
     "detailSize": null,
-    "labelOverlay": null
+    "logicalSize": [
+      2896,
+      1448
+    ]
   },
   "coordinates": "Pixel origin is the upper left. Coordinates refer to each scene at its native size. Normalized values span 0 to 1.",
   "roll": "Peak clockwise degrees during handoff. Both endpoints are level.",
@@ -61,6 +65,10 @@
         "observatory",
         "aether",
         "elysium"
+      ],
+      "logicalSize": [
+        1774,
+        887
       ]
     },
     {
@@ -110,6 +118,10 @@
         "academia",
         "archimedes",
         "aesthetica"
+      ],
+      "logicalSize": [
+        1774,
+        887
       ]
     },
     {
@@ -160,6 +172,10 @@
         "privacy",
         "continuity",
         "aegis"
+      ],
+      "logicalSize": [
+        1774,
+        887
       ]
     },
     {
@@ -211,6 +227,10 @@
         "demeter",
         "ambrosia",
         "artemis"
+      ],
+      "logicalSize": [
+        1774,
+        887
       ]
     },
     {
@@ -260,6 +280,10 @@
         "hermes",
         "presence",
         "selling"
+      ],
+      "logicalSize": [
+        1774,
+        887
       ]
     },
     {
@@ -309,6 +333,10 @@
         "chronicle",
         "apollo",
         "argus"
+      ],
+      "logicalSize": [
+        1774,
+        887
       ]
     },
     {
@@ -360,6 +388,10 @@
         "games",
         "mythos",
         "piano"
+      ],
+      "logicalSize": [
+        1774,
+        887
       ]
     },
     {
@@ -410,6 +442,10 @@
         "daedalus",
         "atlas",
         "iris"
+      ],
+      "logicalSize": [
+        1774,
+        887
       ]
     },
     {
@@ -460,6 +496,10 @@
         "icarus",
         "odyssey",
         "quartermaster"
+      ],
+      "logicalSize": [
+        1774,
+        887
       ]
     }
   ],
@@ -493,11 +533,46 @@
       "nextShot": "Climb the west steps to the bronze doorway. Keep the ribbed dome and telescope in the upper frame.",
       "exterior": {
         "id": "exterior/observatory",
-        "image": null,
+        "image": "city-atlas/exteriors/observatory.webp",
         "entry": "The split bronze doors below the dome",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          702,
+          634
+        ],
+        "focusUV": [
+          0.395716,
+          0.714769
+        ],
+        "match": [
+          708,
+          621
+        ],
+        "matchUV": [
+          0.399098,
+          0.700113
+        ],
+        "ratio": 3.3,
+        "rollDegrees": -0.5,
+        "hitRect": [
+          600,
+          544,
+          205,
+          180
+        ],
+        "title": "Bronze celestial doors",
+        "sourceSha256": "b3ac1c640dcd2905694c4f66a92bc416059b79b9e9e94ae7b0d7b5c12eb4b817",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/observatory",
@@ -537,11 +612,46 @@
       "nextShot": "Approach the graduated brass rings from the wind rose. Frame the wind vane and snow line behind.",
       "exterior": {
         "id": "exterior/aether",
-        "image": null,
+        "image": "city-atlas/exteriors/aether.webp",
         "entry": "The instrument case under the armillary sphere",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          770,
+          699
+        ],
+        "focusUV": [
+          0.434047,
+          0.78805
+        ],
+        "match": [
+          666,
+          270
+        ],
+        "matchUV": [
+          0.375423,
+          0.304397
+        ],
+        "ratio": 3,
+        "rollDegrees": 0.35,
+        "hitRect": [
+          668,
+          609,
+          205,
+          180
+        ],
+        "title": "Instrument cabinet",
+        "sourceSha256": "2090c213c59b9a7452a285b2e47039305f85656e05672230d4720f8898a09a4c",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/aether",
@@ -581,11 +691,46 @@
       "nextShot": "Cross beside the reflecting pool. Enter between the ivory columns toward the doors.",
       "exterior": {
         "id": "exterior/elysium",
-        "image": null,
+        "image": "city-atlas/exteriors/elysium.webp",
         "entry": "The poolside temple doors",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          1072,
+          491
+        ],
+        "focusUV": [
+          0.604284,
+          0.553551
+        ],
+        "match": [
+          1072,
+          481
+        ],
+        "matchUV": [
+          0.604284,
+          0.542277
+        ],
+        "ratio": 3.65,
+        "rollDegrees": 0.5,
+        "hitRect": [
+          970,
+          401,
+          205,
+          180
+        ],
+        "title": "Retreat doors",
+        "sourceSha256": "46438271753c45df2e6ba63ea30e95d6e6d86bb078aeb8332bd622a5d1ae7024",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/elysium",
@@ -625,11 +770,46 @@
       "nextShot": "Ascend the marble steps, keeping the bronze studs and shelves on either side of the doors.",
       "exterior": {
         "id": "exterior/athenaeum",
-        "image": null,
+        "image": "city-atlas/exteriors/athenaeum.webp",
         "entry": "The studded bronze doors",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          1014,
+          403
+        ],
+        "focusUV": [
+          0.57159,
+          0.45434
+        ],
+        "match": [
+          1014,
+          413
+        ],
+        "matchUV": [
+          0.57159,
+          0.465614
+        ],
+        "ratio": 3.9,
+        "rollDegrees": -0.35,
+        "hitRect": [
+          912,
+          313,
+          205,
+          180
+        ],
+        "title": "Library doors",
+        "sourceSha256": "00b78be88c354ffd322b34c61e996669c2eab63c70b6cb325bba26bf1f08296b",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/athenaeum",
@@ -669,11 +849,46 @@
       "nextShot": "Step down among the curved seats toward the teaching floor and open loggia.",
       "exterior": {
         "id": "exterior/academia",
-        "image": null,
+        "image": "city-atlas/exteriors/academia.webp",
         "entry": "The door at the rear of the lecture steps",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          975,
+          250
+        ],
+        "focusUV": [
+          0.549605,
+          0.281849
+        ],
+        "match": [
+          861,
+          614
+        ],
+        "matchUV": [
+          0.485344,
+          0.692221
+        ],
+        "ratio": 3,
+        "rollDegrees": 0.55,
+        "hitRect": [
+          873,
+          160,
+          205,
+          180
+        ],
+        "title": "Passage behind the lecture court",
+        "sourceSha256": "7a198f5b82b12fca8a936ef5efeda49047d95491da02668310be7e9813f37511",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/academia",
@@ -713,11 +928,46 @@
       "nextShot": "Follow the water channel upstream to the wood wheel beneath the round roof.",
       "exterior": {
         "id": "exterior/archimedes",
-        "image": null,
+        "image": "city-atlas/exteriors/archimedes.webp",
         "entry": "The waterwheel service door",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          432,
+          426
+        ],
+        "focusUV": [
+          0.243517,
+          0.480271
+        ],
+        "match": [
+          1209,
+          422
+        ],
+        "matchUV": [
+          0.681511,
+          0.475761
+        ],
+        "ratio": 3.7,
+        "rollDegrees": -0.55,
+        "hitRect": [
+          330,
+          336,
+          205,
+          180
+        ],
+        "title": "Workshop door",
+        "sourceSha256": "75e3ad6eea96941d8a2fba6a32fc78c1d898730a7ec6b85f1e2530e5321952a2",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/archimedes",
@@ -757,11 +1007,46 @@
       "nextShot": "Follow the patterned floor between the amphorae and gallery tables.",
       "exterior": {
         "id": "exterior/aesthetica",
-        "image": null,
+        "image": "city-atlas/exteriors/aesthetica.webp",
         "entry": "The mosaic threshold beside the urn display",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          1179,
+          695
+        ],
+        "focusUV": [
+          0.6646,
+          0.78354
+        ],
+        "match": [
+          1010,
+          387
+        ],
+        "matchUV": [
+          0.569335,
+          0.436302
+        ],
+        "ratio": 2.9,
+        "rollDegrees": 0.55,
+        "hitRect": [
+          1077,
+          605,
+          205,
+          180
+        ],
+        "title": "Mosaic threshold",
+        "sourceSha256": "5872594817ba187aaf1126e2cd16bcac0c12f656a703b1df4ea1067f9ca1461f",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/aesthetica",
@@ -801,11 +1086,46 @@
       "nextShot": "Walk between the paired standards toward the central double doors.",
       "exterior": {
         "id": "exterior/polis",
-        "image": null,
+        "image": "city-atlas/exteriors/polis.webp",
         "entry": "The doors between the standards",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          1017,
+          364
+        ],
+        "focusUV": [
+          0.573281,
+          0.410372
+        ],
+        "match": [
+          978,
+          367
+        ],
+        "matchUV": [
+          0.551297,
+          0.413754
+        ],
+        "ratio": 4.5,
+        "rollDegrees": 0.3,
+        "hitRect": [
+          862,
+          177,
+          310,
+          375
+        ],
+        "title": "Council threshold",
+        "sourceSha256": "4394190f596cca6a432593a59414114fc335503e9ecba6716e5b0fd4f4db27d6",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/polis",
@@ -845,11 +1165,46 @@
       "nextShot": "Enter beside the clerks under the ochre arcade, framing the shelves behind them.",
       "exterior": {
         "id": "exterior/records",
-        "image": null,
+        "image": "city-atlas/exteriors/records.webp",
         "entry": "The arch behind the nearest clerk",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          923,
+          474
+        ],
+        "focusUV": [
+          0.520293,
+          0.534386
+        ],
+        "match": [
+          845,
+          461
+        ],
+        "matchUV": [
+          0.476325,
+          0.519729
+        ],
+        "ratio": 2.9,
+        "rollDegrees": -0.65,
+        "hitRect": [
+          788,
+          326,
+          270,
+          296
+        ],
+        "title": "Passage into the archive",
+        "sourceSha256": "acc5c88b91f1e37ba18ea3b7219a1d8bce0ac32a46ece2d90c7c78083057c21e",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/records",
@@ -889,11 +1244,46 @@
       "nextShot": "Follow the narrow stair to the blue door below the pediment.",
       "exterior": {
         "id": "exterior/privacy",
-        "image": null,
+        "image": "city-atlas/exteriors/privacy.webp",
         "entry": "The blue door in the courtyard wall",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          916,
+          445
+        ],
+        "focusUV": [
+          0.516347,
+          0.501691
+        ],
+        "match": [
+          890,
+          432
+        ],
+        "matchUV": [
+          0.501691,
+          0.487035
+        ],
+        "ratio": 5.7,
+        "rollDegrees": 0.25,
+        "hitRect": [
+          830,
+          271,
+          173,
+          348
+        ],
+        "title": "Blue gate",
+        "sourceSha256": "c51154891864e01422404b26874e71edb8626c6d3fb497b368976ead9a182ea8",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/privacy",
@@ -933,11 +1323,46 @@
       "nextShot": "Match the lanterns at the base of the tower. Pass into the sheltered stair.",
       "exterior": {
         "id": "exterior/continuity",
-        "image": null,
+        "image": "city-atlas/exteriors/continuity.webp",
         "entry": "The lantern-lit arch under the bells",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          897,
+          598
+        ],
+        "focusUV": [
+          0.505637,
+          0.674183
+        ],
+        "match": [
+          926,
+          458
+        ],
+        "matchUV": [
+          0.521984,
+          0.516347
+        ],
+        "ratio": 4.7,
+        "rollDegrees": -0.35,
+        "hitRect": [
+          786,
+          483,
+          223,
+          230
+        ],
+        "title": "Bell stair",
+        "sourceSha256": "327b2926cd50aa3a23a2327e71877a1ccf69d22622f4ab1b11a9f1f7262223f0",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/continuity",
@@ -977,11 +1402,46 @@
       "nextShot": "Approach the embossed disk below the small triangular pediment.",
       "exterior": {
         "id": "exterior/aegis",
-        "image": null,
+        "image": "city-atlas/exteriors/aegis.webp",
         "entry": "The round relief on the bronze vault",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          861,
+          393
+        ],
+        "focusUV": [
+          0.485344,
+          0.443067
+        ],
+        "match": [
+          858,
+          465
+        ],
+        "matchUV": [
+          0.483653,
+          0.524239
+        ],
+        "ratio": 3.5,
+        "rollDegrees": 0.4,
+        "hitRect": [
+          759,
+          303,
+          205,
+          180
+        ],
+        "title": "Sun medallion",
+        "sourceSha256": "10b1d39da6ba2a35fc1bd31902275ddadad72914c11116a50fe91c3814c170e5",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/aegis",
@@ -1021,11 +1481,46 @@
       "nextShot": "Pass the red maple and blue hydrangeas. Match the balcony directly above the open door.",
       "exterior": {
         "id": "exterior/hearth",
-        "image": null,
+        "image": "city-atlas/exteriors/hearth.webp",
         "entry": "The doorway directly under the balcony",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          906,
+          565
+        ],
+        "focusUV": [
+          0.51071,
+          0.636979
+        ],
+        "match": [
+          939,
+          578
+        ],
+        "matchUV": [
+          0.529312,
+          0.651635
+        ],
+        "ratio": 3.1,
+        "rollDegrees": -0.3,
+        "hitRect": [
+          819,
+          426,
+          174,
+          279
+        ],
+        "title": "Front door",
+        "sourceSha256": "51ace902f882eba97764a62808ecfc28cd926dd5120ff2ca0fe40851fc38dd46",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/hearth",
@@ -1065,11 +1560,46 @@
       "nextShot": "Enter between the green shutters beside the waiting cart.",
       "exterior": {
         "id": "exterior/garage",
-        "image": null,
+        "image": "city-atlas/exteriors/garage.webp",
         "entry": "The carriage opening inside the shutters",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          916,
+          448
+        ],
+        "focusUV": [
+          0.516347,
+          0.505073
+        ],
+        "match": [
+          738,
+          426
+        ],
+        "matchUV": [
+          0.416009,
+          0.480271
+        ],
+        "ratio": 3.7,
+        "rollDegrees": 0.7,
+        "hitRect": [
+          807,
+          324,
+          219,
+          248
+        ],
+        "title": "Carriage workshop",
+        "sourceSha256": "6533daa9c96af81374074af39ade41db5602f1c2a0e6f42012f1f4c83215fa0f",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/garage",
@@ -1109,11 +1639,46 @@
       "nextShot": "Climb the shaded lane to the single door in the crenellated wall.",
       "exterior": {
         "id": "exterior/bastion",
-        "image": null,
+        "image": "city-atlas/exteriors/bastion.webp",
         "entry": "The round-topped oak door",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          971,
+          422
+        ],
+        "focusUV": [
+          0.547351,
+          0.475761
+        ],
+        "match": [
+          984,
+          409
+        ],
+        "matchUV": [
+          0.554679,
+          0.461105
+        ],
+        "ratio": 5.4,
+        "rollDegrees": 0.22,
+        "hitRect": [
+          916,
+          300,
+          110,
+          245
+        ],
+        "title": "Oak door",
+        "sourceSha256": "9c31a89e15cfe1344f3187556a8aa5fb9db00759e3759b3d2a9233f3760e42a1",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/bastion",
@@ -1153,11 +1718,46 @@
       "nextShot": "Approach the beds over the dark gate, aligning the pergola and citrus tree.",
       "exterior": {
         "id": "exterior/demeter",
-        "image": null,
+        "image": "city-atlas/exteriors/demeter.webp",
         "entry": "The arched gate below the garden",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          1114,
+          526
+        ],
+        "focusUV": [
+          0.627959,
+          0.59301
+        ],
+        "match": [
+          686,
+          322
+        ],
+        "matchUV": [
+          0.386697,
+          0.363021
+        ],
+        "ratio": 2.9,
+        "rollDegrees": 0.4,
+        "hitRect": [
+          984,
+          346,
+          260,
+          360
+        ],
+        "title": "Garden gate",
+        "sourceSha256": "bdaf98a9a7f01f556d525240ac84681affdb258557414d33dd81add98c882991",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/demeter",
@@ -1197,11 +1797,46 @@
       "nextShot": "Move past the flour table to the round oven mouth beneath the terracotta eave.",
       "exterior": {
         "id": "exterior/ambrosia",
-        "image": null,
+        "image": "city-atlas/exteriors/ambrosia.webp",
         "entry": "The work counter beside the brick oven",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          744,
+          595
+        ],
+        "focusUV": [
+          0.419391,
+          0.6708
+        ],
+        "match": [
+          1345,
+          390
+        ],
+        "matchUV": [
+          0.758174,
+          0.439684
+        ],
+        "ratio": 3.2,
+        "rollDegrees": -0.6,
+        "hitRect": [
+          562,
+          528,
+          365,
+          134
+        ],
+        "title": "Baker’s table",
+        "sourceSha256": "9fe08f33c76122a32a93f2130236b49e52310faa11e216a9b6c86d9bdc00ac4c",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/ambrosia",
@@ -1241,11 +1876,46 @@
       "nextShot": "Cross the fence beside the sheep to the stable opening under the truss.",
       "exterior": {
         "id": "exterior/artemis",
-        "image": null,
+        "image": "city-atlas/exteriors/artemis.webp",
         "entry": "The gate beside the stable post",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          962,
+          611
+        ],
+        "focusUV": [
+          0.542277,
+          0.688839
+        ],
+        "match": [
+          923,
+          474
+        ],
+        "matchUV": [
+          0.520293,
+          0.534386
+        ],
+        "ratio": 2.8,
+        "rollDegrees": 0.6,
+        "hitRect": [
+          826,
+          513,
+          272,
+          197
+        ],
+        "title": "Stable gate",
+        "sourceSha256": "4215290576bf43efb53644ba9206c1d6a1e674b8795a02e470aa81a5d1b819d0",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/artemis",
@@ -1285,11 +1955,46 @@
       "nextShot": "Hold the brass dial steady while closing on the blue doors beneath it.",
       "exterior": {
         "id": "exterior/kairos",
-        "image": null,
+        "image": "city-atlas/exteriors/kairos.webp",
         "entry": "The double door under the clock",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          887,
+          575
+        ],
+        "focusUV": [
+          0.5,
+          0.648253
+        ],
+        "match": [
+          887,
+          166
+        ],
+        "matchUV": [
+          0.5,
+          0.187148
+        ],
+        "ratio": 2.8,
+        "rollDegrees": -0.28,
+        "hitRect": [
+          796,
+          429,
+          182,
+          293
+        ],
+        "title": "Clock tower doors",
+        "sourceSha256": "a7761c6086e410c6bc192f9fa6f424844dbdd3a1729c57ebab107b4053549ec8",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/kairos",
@@ -1329,11 +2034,46 @@
       "nextShot": "Follow the packhorse to the desks beneath the pigeon loft.",
       "exterior": {
         "id": "exterior/hermes",
-        "image": null,
+        "image": "city-atlas/exteriors/hermes.webp",
         "entry": "The desk behind the loaded packhorse",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          906,
+          536
+        ],
+        "focusUV": [
+          0.51071,
+          0.604284
+        ],
+        "match": [
+          877,
+          474
+        ],
+        "matchUV": [
+          0.494363,
+          0.534386
+        ],
+        "ratio": 3.4,
+        "rollDegrees": 0.7,
+        "hitRect": [
+          799,
+          481,
+          215,
+          110
+        ],
+        "title": "Dispatch desk",
+        "sourceSha256": "5790f41af8dda902997e0d026151666f216ea62b114bbb10a0c44b90e897b68e",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/hermes",
@@ -1373,11 +2113,46 @@
       "nextShot": "Approach the speaker between the wreath banners. Frame the lectern at the top of the steps.",
       "exterior": {
         "id": "exterior/presence",
-        "image": null,
+        "image": "city-atlas/exteriors/presence.webp",
         "entry": "The entrance behind the speaker",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          744,
+          331
+        ],
+        "focusUV": [
+          0.419391,
+          0.373168
+        ],
+        "match": [
+          1033,
+          445
+        ],
+        "matchUV": [
+          0.5823,
+          0.501691
+        ],
+        "ratio": 3.5,
+        "rollDegrees": -0.5,
+        "hitRect": [
+          679,
+          216,
+          130,
+          230
+        ],
+        "title": "Rostrum passage",
+        "sourceSha256": "79daab4ea0bce0154ac8a3116e855882dfe87631ef0c3b3263adc2e984346ba4",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/presence",
@@ -1417,11 +2192,46 @@
       "nextShot": "Pass under striped linen toward the brass balance, with produce and textiles in front.",
       "exterior": {
         "id": "exterior/selling",
-        "image": null,
+        "image": "city-atlas/exteriors/selling.webp",
         "entry": "The balance on the counter",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          942,
+          500
+        ],
+        "focusUV": [
+          0.531003,
+          0.563698
+        ],
+        "match": [
+          952,
+          413
+        ],
+        "matchUV": [
+          0.53664,
+          0.465614
+        ],
+        "ratio": 2.4,
+        "rollDegrees": -0.4,
+        "hitRect": [
+          768,
+          398,
+          348,
+          205
+        ],
+        "title": "Merchant’s balance",
+        "sourceSha256": "b0519640e1e8336cc305a4a320f2f3d30c4e383ef88e2d42c3fc8566d2f61790",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/selling",
@@ -1461,11 +2271,46 @@
       "nextShot": "Enter the shaded arcade beneath the jacaranda. Preserve the table and bicycle.",
       "exterior": {
         "id": "exterior/kin",
-        "image": null,
+        "image": "city-atlas/exteriors/kin.webp",
         "entry": "The arcade behind the family table",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          322,
+          484
+        ],
+        "focusUV": [
+          0.181511,
+          0.54566
+        ],
+        "match": [
+          994,
+          536
+        ],
+        "matchUV": [
+          0.560316,
+          0.604284
+        ],
+        "ratio": 2.9,
+        "rollDegrees": 0.42,
+        "hitRect": [
+          233,
+          324,
+          178,
+          320
+        ],
+        "title": "Courtyard arch",
+        "sourceSha256": "7c956c932229d6da6c9e49c746adc054e5cf33c56f212470faf0123959014fac",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/kin",
@@ -1505,11 +2350,46 @@
       "nextShot": "Climb to the tree relief and oak door in the old red facade.",
       "exterior": {
         "id": "exterior/chronicle",
-        "image": null,
+        "image": "city-atlas/exteriors/chronicle.webp",
         "entry": "The door below the tree relief",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          903,
+          513
+        ],
+        "focusUV": [
+          0.509019,
+          0.578354
+        ],
+        "match": [
+          903,
+          510
+        ],
+        "matchUV": [
+          0.509019,
+          0.574972
+        ],
+        "ratio": 5.4,
+        "rollDegrees": -0.45,
+        "hitRect": [
+          817,
+          389,
+          172,
+          248
+        ],
+        "title": "Door under the tree carving",
+        "sourceSha256": "2aab02e71a0d53faf239edf0dc98026bd4c97fbced3f8583a8077c8b8b80baa0",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/chronicle",
@@ -1549,11 +2429,46 @@
       "nextShot": "Approach along the turquoise pool edge toward the domed portico.",
       "exterior": {
         "id": "exterior/apollo",
-        "image": null,
+        "image": "city-atlas/exteriors/apollo.webp",
         "entry": "The entrance beside the pool",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          1066,
+          416
+        ],
+        "focusUV": [
+          0.600902,
+          0.468997
+        ],
+        "match": [
+          1069,
+          435
+        ],
+        "matchUV": [
+          0.602593,
+          0.490417
+        ],
+        "ratio": 2.9,
+        "rollDegrees": 0.65,
+        "hitRect": [
+          1006,
+          314,
+          121,
+          204
+        ],
+        "title": "Bathhouse entrance",
+        "sourceSha256": "4ca8f2ededa890c1a2f51567ad0e516d754627ca0ff6f6dc90b2c66294992bab",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/apollo",
@@ -1593,11 +2508,46 @@
       "nextShot": "Move beneath the indigo canopy past the easels toward the light in the studio.",
       "exterior": {
         "id": "exterior/argus",
-        "image": null,
+        "image": "city-atlas/exteriors/argus.webp",
         "entry": "The studio opening behind the portrait easels",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          773,
+          491
+        ],
+        "focusUV": [
+          0.435738,
+          0.553551
+        ],
+        "match": [
+          699,
+          409
+        ],
+        "matchUV": [
+          0.394025,
+          0.461105
+        ],
+        "ratio": 3,
+        "rollDegrees": -0.25,
+        "hitRect": [
+          660,
+          347,
+          226,
+          288
+        ],
+        "title": "Portrait studio",
+        "sourceSha256": "3c8af9c1c52669e1b118d5c2c584a6d95ee5e552323901ed5763b09350235451",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/argus",
@@ -1637,11 +2587,46 @@
       "nextShot": "Cross the orchestra floor to the stage between the red flame standards. Hold the side lamps and proscenium.",
       "exterior": {
         "id": "exterior/dionysia",
-        "image": null,
+        "image": "city-atlas/exteriors/dionysia.webp",
         "entry": "The opening between the red banners",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          864,
+          474
+        ],
+        "focusUV": [
+          0.487035,
+          0.534386
+        ],
+        "match": [
+          864,
+          461
+        ],
+        "matchUV": [
+          0.487035,
+          0.519729
+        ],
+        "ratio": 3.6,
+        "rollDegrees": 0.46,
+        "hitRect": [
+          808,
+          379,
+          112,
+          191
+        ],
+        "title": "Stage door",
+        "sourceSha256": "37303ec97dfca67b2d36b78ddd9f61e79bfc4252dd7c70b8cc9ca3d8abdf3e35",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/dionysia",
@@ -1681,11 +2666,46 @@
       "nextShot": "Look up from the stone seats to the harp and ensemble beneath the russet awning.",
       "exterior": {
         "id": "exterior/orpheus",
-        "image": null,
+        "image": "city-atlas/exteriors/orpheus.webp",
         "entry": "The curtain beside the harp",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          751,
+          393
+        ],
+        "focusUV": [
+          0.423337,
+          0.443067
+        ],
+        "match": [
+          572,
+          435
+        ],
+        "matchUV": [
+          0.322435,
+          0.490417
+        ],
+        "ratio": 3.7,
+        "rollDegrees": -0.5,
+        "hitRect": [
+          707,
+          307,
+          88,
+          172
+        ],
+        "title": "Curtain by the harp",
+        "sourceSha256": "67cb36a3c51797fa1effa9eefb935f2fff4ce9b4d076b949beb047c7c3072341",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/orpheus",
@@ -1725,11 +2745,46 @@
       "nextShot": "Follow the canal rail to the readers at their table beneath the middle arch.",
       "exterior": {
         "id": "exterior/calliope",
-        "image": null,
+        "image": "city-atlas/exteriors/calliope.webp",
         "entry": "The bookcase arch facing the canal",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          955,
+          452
+        ],
+        "focusUV": [
+          0.538331,
+          0.509583
+        ],
+        "match": [
+          864,
+          370
+        ],
+        "matchUV": [
+          0.487035,
+          0.417136
+        ],
+        "ratio": 3.2,
+        "rollDegrees": 0.35,
+        "hitRect": [
+          865,
+          379,
+          180,
+          146
+        ],
+        "title": "Reading stand",
+        "sourceSha256": "e46262383b7f3c07e8709f3eb73616afb83955576c21b2a6d128f621cac78319",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/calliope",
@@ -1769,11 +2824,46 @@
       "nextShot": "Move to the near corner of the board and face the seated players along a file.",
       "exterior": {
         "id": "exterior/games",
-        "image": null,
+        "image": "city-atlas/exteriors/games.webp",
         "entry": "The corner of the mosaic board",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          991,
+          686
+        ],
+        "focusUV": [
+          0.558625,
+          0.773393
+        ],
+        "match": [
+          955,
+          591
+        ],
+        "matchUV": [
+          0.538331,
+          0.666291
+        ],
+        "ratio": 2.9,
+        "rollDegrees": -0.54,
+        "hitRect": [
+          763,
+          613,
+          457,
+          147
+        ],
+        "title": "Chess mosaic",
+        "sourceSha256": "5f1913b31b0dc1483c43ae6929474bca8d09ad3c86394f6096c213bf796c13ec",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/games",
@@ -1813,11 +2903,46 @@
       "nextShot": "Climb the narrow stair behind the audience. Keep the gold stars on indigo above the arched entrance.",
       "exterior": {
         "id": "exterior/mythos",
-        "image": null,
+        "image": "city-atlas/exteriors/mythos.webp",
         "entry": "The opening below the star cloth",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          604,
+          448
+        ],
+        "focusUV": [
+          0.340474,
+          0.505073
+        ],
+        "match": [
+          721,
+          315
+        ],
+        "matchUV": [
+          0.406426,
+          0.35513
+        ],
+        "ratio": 4,
+        "rollDegrees": 0.6,
+        "hitRect": [
+          504,
+          307,
+          200,
+          282
+        ],
+        "title": "Storyteller’s arch",
+        "sourceSha256": "143631cb97783710a1d5da9a40109afe800e5e79ed4be5753bcc03b0ecddfbe5",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/mythos",
@@ -1857,11 +2982,46 @@
       "nextShot": "Move under the eave beside the open harpsichord and keep the hanging instruments at left.",
       "exterior": {
         "id": "exterior/piano",
-        "image": null,
+        "image": "city-atlas/exteriors/piano.webp",
         "entry": "The open keyboard case",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          809,
+          591
+        ],
+        "focusUV": [
+          0.456032,
+          0.666291
+        ],
+        "match": [
+          858,
+          487
+        ],
+        "matchUV": [
+          0.483653,
+          0.549042
+        ],
+        "ratio": 3.1,
+        "rollDegrees": -0.5,
+        "hitRect": [
+          638,
+          537,
+          342,
+          108
+        ],
+        "title": "Harpsichord",
+        "sourceSha256": "7c602b8ba5819dc57984ae4b5529c31637c2159871c77b3b9b95b970e3695185",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/piano",
@@ -1901,11 +3061,46 @@
       "nextShot": "Walk the plank ramp toward the new hull between the brick piers of the largest arch.",
       "exterior": {
         "id": "exterior/foundry",
-        "image": null,
+        "image": "city-atlas/exteriors/foundry.webp",
         "entry": "The central gangplank",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          887,
+          682
+        ],
+        "focusUV": [
+          0.5,
+          0.768884
+        ],
+        "match": [
+          874,
+          400
+        ],
+        "matchUV": [
+          0.492672,
+          0.450958
+        ],
+        "ratio": 2.45,
+        "rollDegrees": 0.42,
+        "hitRect": [
+          782,
+          589,
+          210,
+          186
+        ],
+        "title": "Shipwright’s ramp",
+        "sourceSha256": "0c8c7d593e10c23178590305fa945a36a965132245e5c18bb4f20f125367c9a6",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/foundry",
@@ -1945,11 +3140,46 @@
       "nextShot": "Enter the left arch. Hold the furnace at left and anvil to the right.",
       "exterior": {
         "id": "exterior/forge",
-        "image": null,
+        "image": "city-atlas/exteriors/forge.webp",
         "entry": "The workbench in the left bay",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          1004,
+          455
+        ],
+        "focusUV": [
+          0.565953,
+          0.512965
+        ],
+        "match": [
+          877,
+          448
+        ],
+        "matchUV": [
+          0.494363,
+          0.505073
+        ],
+        "ratio": 3.4,
+        "rollDegrees": -0.38,
+        "hitRect": [
+          865,
+          372,
+          278,
+          166
+        ],
+        "title": "Smith’s bench",
+        "sourceSha256": "809b572f823162d354fe3968dc41f13e66b65297039956db46f840dd2b3d3021",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/forge",
@@ -1989,11 +3219,46 @@
       "nextShot": "Follow the ramp of the right arch toward the wooden gear and brass bench work.",
       "exterior": {
         "id": "exterior/daedalus",
-        "image": null,
+        "image": "city-atlas/exteriors/daedalus.webp",
         "entry": "The bench beneath the large wheel",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          1368,
+          517
+        ],
+        "focusUV": [
+          0.771139,
+          0.582864
+        ],
+        "match": [
+          773,
+          361
+        ],
+        "matchUV": [
+          0.435738,
+          0.40699
+        ],
+        "ratio": 3.1,
+        "rollDegrees": 0.45,
+        "hitRect": [
+          1231,
+          419,
+          274,
+          197
+        ],
+        "title": "Mechanism table",
+        "sourceSha256": "44c945425e9eeb3f66a1bd6776ad1204b64267e9d543033139263727fc729276",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/daedalus",
@@ -2033,11 +3298,46 @@
       "nextShot": "Approach the shaded desk beneath the small awning beside the exterior staircase.",
       "exterior": {
         "id": "exterior/atlas",
-        "image": null,
+        "image": "city-atlas/exteriors/atlas.webp",
         "entry": "The desk below the canvas shade",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          692,
+          500
+        ],
+        "focusUV": [
+          0.390079,
+          0.563698
+        ],
+        "match": [
+          682,
+          432
+        ],
+        "matchUV": [
+          0.384442,
+          0.487035
+        ],
+        "ratio": 3.6,
+        "rollDegrees": 0.35,
+        "hitRect": [
+          534,
+          430,
+          316,
+          140
+        ],
+        "title": "Paymaster’s counter",
+        "sourceSha256": "81953481135450ac3555b75b2c5e1777d577db8fd8af4280399072b79681312b",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/atlas",
@@ -2077,11 +3377,46 @@
       "nextShot": "Rise above the crane block and approach the easel from along the glazed balcony.",
       "exterior": {
         "id": "exterior/iris",
-        "image": null,
+        "image": "city-atlas/exteriors/iris.webp",
         "entry": "The balcony door beside the easel",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          897,
+          478
+        ],
+        "focusUV": [
+          0.505637,
+          0.538895
+        ],
+        "match": [
+          926,
+          432
+        ],
+        "matchUV": [
+          0.521984,
+          0.487035
+        ],
+        "ratio": 3.1,
+        "rollDegrees": -0.6,
+        "hitRect": [
+          768,
+          268,
+          258,
+          420
+        ],
+        "title": "Studio balcony",
+        "sourceSha256": "cc42a1b5e70f26b6d2ea636fb732d51bb9ce53ec935925f1f393e41d9e7d8681",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/iris",
@@ -2121,11 +3456,46 @@
       "nextShot": "Climb the steps to the bronze doors directly below the relief coin.",
       "exterior": {
         "id": "exterior/titan",
-        "image": null,
+        "image": "city-atlas/exteriors/titan.webp",
         "entry": "The door beneath the relief coin",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          861,
+          517
+        ],
+        "focusUV": [
+          0.485344,
+          0.582864
+        ],
+        "match": [
+          861,
+          510
+        ],
+        "matchUV": [
+          0.485344,
+          0.574972
+        ],
+        "ratio": 3.9,
+        "rollDegrees": 0.35,
+        "hitRect": [
+          759,
+          368,
+          204,
+          298
+        ],
+        "title": "Mint doors",
+        "sourceSha256": "b673231362eec8feb5ca4766f6581f0f28670d65c74755eae384e42c5138fee1",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/titan",
@@ -2165,11 +3535,46 @@
       "nextShot": "Approach between the standards, lowering from the triple loggia to the door at the stair.",
       "exterior": {
         "id": "exterior/midas",
-        "image": null,
+        "image": "city-atlas/exteriors/midas.webp",
         "entry": "The entrance below the three arches",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          851,
+          572
+        ],
+        "focusUV": [
+          0.479707,
+          0.64487
+        ],
+        "match": [
+          855,
+          533
+        ],
+        "matchUV": [
+          0.481962,
+          0.600902
+        ],
+        "ratio": 4.2,
+        "rollDegrees": -0.6,
+        "hitRect": [
+          782,
+          445,
+          139,
+          255
+        ],
+        "title": "Counting house door",
+        "sourceSha256": "0f79eb726b53b6b26c867062c6d0db378f2473b6353293935541c787067cf2a7",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/midas",
@@ -2209,11 +3614,46 @@
       "nextShot": "Approach along the quay toward the flag lines and the open lookout.",
       "exterior": {
         "id": "exterior/icarus",
-        "image": null,
+        "image": "city-atlas/exteriors/icarus.webp",
         "entry": "The watch stair at the base of the signal tower",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          747,
+          565
+        ],
+        "focusUV": [
+          0.421082,
+          0.636979
+        ],
+        "match": [
+          809,
+          361
+        ],
+        "matchUV": [
+          0.456032,
+          0.40699
+        ],
+        "ratio": 3.3,
+        "rollDegrees": 0.6,
+        "hitRect": [
+          680,
+          459,
+          135,
+          212
+        ],
+        "title": "Signal stair",
+        "sourceSha256": "207abdc432bea9fe89631cba9f70b2f1cb4fa0f4ef4266ba689f325be40551e8",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/icarus",
@@ -2253,11 +3693,46 @@
       "nextShot": "Cross the water toward the black and gold rail below the flame sail. Keep the lighthouse on the starboard horizon.",
       "exterior": {
         "id": "exterior/odyssey",
-        "image": null,
+        "image": "city-atlas/exteriors/odyssey.webp",
         "entry": "The gangway at the gilded rail",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          903,
+          377
+        ],
+        "focusUV": [
+          0.509019,
+          0.425028
+        ],
+        "match": [
+          932,
+          283
+        ],
+        "matchUV": [
+          0.525366,
+          0.319053
+        ],
+        "ratio": 2.7,
+        "rollDegrees": -0.3,
+        "hitRect": [
+          786,
+          252,
+          235,
+          250
+        ],
+        "title": "Boarding stair",
+        "sourceSha256": "b298c232acc1d64e0d33e832ad97b2097b47eecf9362c5170d875306e94adc9c",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/odyssey",
@@ -2297,11 +3772,46 @@
       "nextShot": "Pass the hoist and bales into the lantern-lit central bay.",
       "exterior": {
         "id": "exterior/quartermaster",
-        "image": null,
+        "image": "city-atlas/exteriors/quartermaster.webp",
         "entry": "The warehouse arch behind the bales",
+        "size": [
+          1774,
+          887
+        ],
+        "focus": [
+          637,
+          507
+        ],
+        "focusUV": [
+          0.359076,
+          0.57159
+        ],
+        "match": [
+          614,
+          478
+        ],
+        "matchUV": [
+          0.34611,
+          0.538895
+        ],
+        "ratio": 3.5,
+        "rollDegrees": 0.35,
+        "hitRect": [
+          465,
+          373,
+          344,
+          269
+        ],
+        "title": "Warehouse bay",
+        "sourceSha256": "4840cd17c95ccf527a7460e431f07e57b7f30f9a323249a5f23259d92dabba32",
         "review": {
-          "status": "pending"
-        }
+          "status": "candidate",
+          "note": "Navigation and integrity checked; visual continuity and owner acceptance remain open."
+        },
+        "logicalSize": [
+          1774,
+          887
+        ]
       },
       "interior": {
         "id": "interior/quartermaster",
@@ -2319,6 +3829,24 @@
     "pillarExteriors": 42,
     "pillarInteriors": 42,
     "totalPlanned": 94,
-    "uniqueImagesInAtlas": 10
+    "uniqueImagesInAtlas": 52,
+    "exteriorsRendered": 42,
+    "interiorsRendered": 0
+  },
+  "coordinateContract": {
+    "city": [
+      2896,
+      1448
+    ],
+    "district": [
+      1774,
+      887
+    ],
+    "exterior": [
+      1774,
+      887
+    ],
+    "aspectRatio": "2:1",
+    "note": "Coordinates and spans are logical units; physical image size can change without moving landmarks. Keep image framing and aspect ratio fixed."
   }
 }

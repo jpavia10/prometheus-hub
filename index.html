@@ -28,8 +28,15 @@ dialog{padding:0;background:#0c151dfc;position:fixed;top:0;bottom:0;right:0;left
 @media(max-height:540px) and (min-width:641px){#info.right{left:auto;right:14px}#info{max-width:44vw}}
 @media(max-height:540px) and (max-width:640px){#info{bottom:8px;width:95%;left:2.5%;max-height:39vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#atlas-boot{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:#081019;z-index:7;color:#e7c386;font-family:Georgia,serif}#atlas-boot a{font:14px system-ui,sans-serif;text-decoration:underline}#legacy-link{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:14px;z-index:4;background:#0b131bc9;border:1px solid #cba56577;border-radius:4px;padding:8px 12px;font:12px system-ui,sans-serif;color:#f7d697}body.inside #legacy-link{display:none}#atlas-boot[hidden]{display:none}#atlas-shell[inert]{visibility:hidden}
-
+.entryway{cursor:pointer}
+#rail button.portal{border-radius:25px;background:#101921ee;max-width:94vw;white-space:normal;line-height:1.2;padding:10px 18px;color:#f4d297;box-shadow:0 4px 17px #0007}
+.marker.entryway span{display:none}
+.entryway i{background:radial-gradient(ellipse at top,#252932dd,#0b1018ed);outline:1px solid #25221dd9;outline-offset:2px}
+body.approach #glass{opacity:.64}
+body.approach.clear #glass{opacity:0}
+#info .muted{display:block;font-size:12px;color:#e8d7b6}
+@media (min-width:641px) and (max-height:540px){#info .actions button{font-size:11px;padding:6px 7px}}
+#atlas-boot{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:#081019;z-index:7;color:#e7c386}#atlas-boot a{font:14px system-ui,sans-serif;text-decoration:underline}#atlas-boot[hidden]{display:none}#atlas-shell{position:fixed;inset:0}#atlas-shell[inert]{visibility:hidden}#legacy-link{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:14px;z-index:4;background:#0b131bc9;border:1px solid #cba56577;border-radius:4px;padding:8px 12px;font:12px system-ui,sans-serif;color:#f7d697}body.inside #legacy-link{display:none}
 #atlas-boot{background:radial-gradient(ellipse at 50% 46%,#18110d 0%,#07080a 50%,#040508 90%);align-content:center;justify-items:center}
 #atlas-boot::before{content:'';display:block;width:6px;height:9px;background:#ffdfa7;border-radius:55% 25% 55% 45%;box-shadow:0 0 16px 4px #ea89358a,0 0 60px 18px #cc5a1433;margin:0 0 18px}
 #atlas-boot span{font:500 12px/1.5 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase}
@@ -45,9 +52,8 @@ dialog{padding:0;background:#0c151dfc;position:fixed;top:0;bottom:0;right:0;left
   body:not(.inside) #legacy-link{bottom:max(10px,env(safe-area-inset-bottom));min-height:44px;display:flex;align-items:center}
   body:not(.inside) #hint{bottom:max(82px,10.5svh,calc(58px + env(safe-area-inset-bottom)))}
 }
-</style>
-<link rel="stylesheet" href="city-atlas/first-fire/arrival.css">
-<meta name="theme-color" content="#081019"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+</style><meta name="theme-color" content="#081019"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="city-atlas/first-fire/arrival.css">
 <script src="city-atlas/route.js"></script><script src="deck/lock.js?v=d141"></script><script defer src="city-atlas/first-fire/scene.js"></script><script defer src="city-atlas/first-fire/arrival.js"></script><script defer src="city-atlas/viewer.js"></script></head><body><div id="atlas-shell" inert>
 <main id="world" aria-label="Explore Prometheus" tabindex="-1"><div id="backdrop"></div><div id="plates"></div><div id="glass"></div><div id="pins"></div></main>
 <nav id="head" hidden aria-label="Navigation"><button id="back" title="Back"></button><div id="tourname"></div><div class="tools"><button id="labels" title="Toggle emblems" aria-label="Toggle emblems"></button><button id="catalog" title="Directory" aria-label="Directory"></button></div></nav>

@@ -1,1 +1,1 @@
-deck d193 2026-12-12 pre-Astra R1: the Ctrl+K finder in every pillar no longer offers the paused Money pillar and now finds Midas and Titan (CI checks it against the registry); town contract: all 14 reserved plots moved off their neighbours (one sat 0.01 from Privacy), Atlas and Foundry off the river, spacing rules in CI
+deck d194 2026-12-13 interim production release: First Fire splash + interactive city atlas (9 districts, 42 exteriors) becomes the entry experience; classic dashboard preserved as legacy fallback
