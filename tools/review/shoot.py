@@ -39,6 +39,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", required=True); ap.add_argument("--out", required=True); ap.add_argument("--label", required=True)
     ap.add_argument("--routes"); ap.add_argument("--now", default="2026-12-12T16:30")
+    ap.add_argument("--first-fire", action="store_true", help="Include the city entrance and its interaction checks")
     a = ap.parse_args()
     routes = json.load(open(a.routes)) if a.routes else DEFAULT_ROUTES
     try: sha = subprocess.check_output(["git", "-C", a.site, "rev-parse", "HEAD"], text=True).strip()
@@ -52,6 +53,9 @@ def main():
         for dev, opts in DEVICES.items():
             ctx = b.new_context(**opts, timezone_id="America/Los_Angeles", locale="en-US", reduced_motion="no-preference")
             ctx.add_init_script(SKIP_INTRO)
+            if a.first_fire or (not a.routes and os.getenv("GITHUB_REF_NAME") == "astra/first-fire"):
+                from first_fire import capture
+                capture(ctx, dev, port, a, shots)
             for r in routes:
                 pg = ctx.new_page(); errs = []
                 pg.on("pageerror", lambda e, errs=errs: errs.append(str(e)[:200]))

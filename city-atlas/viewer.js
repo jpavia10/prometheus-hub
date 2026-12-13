@@ -3,6 +3,7 @@
 if(window.__prometheusLegacyRoute)return;
 let started=false;
 const start=async()=>{if(started)return;started=true;try{
+window.FirstFire?.prepare(history.state);
 const get=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path+' unavailable');return r.json()};
 const [atlas,seals]=await Promise.all([get('city-atlas/atlas.json'),get('city-atlas/seals.json')]);
 const images=Object.fromEntries([atlas.city,...atlas.districts].map(d=>[d.id,d.image]));
@@ -123,6 +124,12 @@ function drawRows(){
  const rows=$('rows');rows.replaceChildren();const q=query.value.trim().toLowerCase();
  function add(name,g,tail,f,sub=''){const b=document.createElement('button');b.className=sub;b.innerHTML=icon(g)+'<span>'+name+'</span><b>'+tail+'</b>';b.onclick=f;rows.append(b)}
  function toggle(label,value,cb){const l=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=value;box.onchange=()=>cb(box.checked);l.append(box,document.createTextNode(label));rows.append(l)}
+ if(place==='city' && window.FirstFire && window.FirstFireScene && 'replay the first fire'.includes(q)){
+   add('Replay The First Fire','M4 10a8.2 8.2 0 1 1 1 6M4 4v6h6M10 8l6 4-6 4Z',motion?'Still':'',()=>{
+     drawer.close();
+     if(!window.FirstFire.play({city:frame,camera:()=>view,manual:true,reduced:motion}))message('Intro unavailable');
+   });
+ }
  const utilities=[['Classic deck','home','legacy.html'],['Calendar, deadlines & focus','list','legacy.html#/time'],['Money console','adjust','legacy.html#/money'],['System, backup, privacy & settings','adjust','legacy.html#/system']];
  for(const [name,g,href] of utilities)if(!q||name.toLowerCase().includes(q))add(name,g,'↗',()=>location.assign(href));
  if(!q){if(place!=='city')add('Return to city','home','↗',()=>go('city'));
@@ -146,7 +153,7 @@ function drawRows(){
  n++;add(d.name,d,d.pillars.length+'  ›',()=>go(d.id),'section');
  if(drawerMode!=='menu'||q)for(let id of hit){let p=P[id];add(p.name,p,p.route?'›':'Planned',()=>go(d.id,id),'sub')}
  }
- if(!n)rows.textContent='No matching places. Try another name.'
+ if(!n&&!rows.children.length)rows.textContent='No matching places. Try another name.'
 }
 function openDirectory(kind='menu'){
  if(busy)return;drawerMode=kind;query.value='';query.hidden=kind==='settings';$('heading').textContent=kind==='settings'?'View settings':kind==='menu'?'The nine districts':'Pillar directory';
@@ -210,7 +217,6 @@ let resizeTimer;function adapt(){if(busy){resizeTimer=setTimeout(adapt,100);retu
  let r=view.s/base(place);W=innerWidth;H=innerHeight;cityView=undefined;prior=undefined;view=active?pillarView(P[active]):constrain({...view,s:base(place)*r});update()}
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(adapt,90)});
 frame=load(place);plates.append(frame);view=reset(place);update();
-if(mobile())message('Drag to explore · Tap a district');
 await frame.decode();
 document.getElementById('atlas-shell').inert=false;
 document.getElementById('atlas-boot').hidden=true;
@@ -223,6 +229,10 @@ async function restoreHistory(s){if(busy||routing){pendingHistory=s;return}resto
 window.addEventListener('popstate',e=>{restoreHistory(e.state)});
 setInterval(()=>{if(pendingHistory&&!busy&&!routing){let s=pendingHistory;pendingHistory=null;restoreHistory(s)}},100);
 if(saved?.prometheusAtlas&&D[saved.place]){await restoreHistory(saved);history.replaceState(historyState(),'')}
+else {
+const welcome=()=>{if(mobile()&&place==='city')message('Drag to explore · Tap a district');};
+if(!window.FirstFire?.play({city:frame,camera:()=>view,reduced:motion,onExit:welcome}))welcome();
+}
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 

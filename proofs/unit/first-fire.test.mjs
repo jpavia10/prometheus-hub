@@ -1,0 +1,127 @@
+/* Deterministic lifecycle and routing tests. Real pixels and native dialog
+   behaviour are checked by tools/review/first_fire.py in Chromium. */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+const read = file => readFileSync(file,'utf8');
+const dir = 'city-atlas/first-fire/';
+const key = 'prometheus.atlas.firstFire.v1';
+const arrival = read(dir+'arrival.js');
+
+function harness({reduce=false,seen=false,fail=false,deny=false,save=false,search='',legacy=false}={}) {
+  const storage = new Map(), frames = [], timers = new Map(), calls = [], state={};
+  let id = 0, count = 0;
+  if(seen) storage.set(key,'1');
+  class Target {
+    constructor() { this.handlers = {}; this.style={}; this.dataset={}; this.children={}; }
+    setAttribute(k,v) {this[k]=v;}
+    getAttribute(k) {return this[k];}
+    addEventListener(name,f,{signal}={}) {this.handlers[name]=(...a)=>{if(!signal?.aborted)f(...a);};}
+    fire(name,extra={}) {this.handlers[name]?.({preventDefault(){},stopImmediatePropagation(){},...extra});}
+    querySelector(name) {return this.children[name]??=new Target();}
+    showModal(){this.open=true;}
+    close(){this.open=false;}
+    remove(){this.removed=true;}
+    focus(){calls.push('focus');}
+  }
+  const media=new Target(), world=new Target(),document=new Target();
+  media.matches=reduce;
+  document.body={append(d){state.modal=d;}};
+  document.createElement=()=>new Target();
+  document.getElementById=()=>world;
+  const window=new Target();
+  window.__prometheusLegacyRoute=legacy;
+  window.FirstFireScene={ duration:10.8, create(c,images){
+    assert.equal(images.city.naturalWidth,2896);
+    return {paint(t,v){calls.push([t,c.width,c.height,v.x]);return .7;},dispose(){calls.push('dispose');}};
+  }};
+  const context = {
+    URLSearchParams,AbortController,window,document,navigator:{connection:{saveData:save}},
+    matchMedia:()=>media,location:{search,hash:''},history:{state:null},performance:{now:()=>0},
+    innerWidth:390,innerHeight:844,devicePixelRatio:3,localStorage:{
+      getItem(k){if(deny)throw Error();return storage.get(k);},
+      setItem(k,v){if(deny)throw Error();storage.set(k,v);}
+    },
+    Image:class {async decode(){count++;if(fail)throw Error('test');}},
+    requestAnimationFrame(fn){frames.push(fn);return frames.length;},cancelAnimationFrame(){},
+    setTimeout(fn,n){timers.set(++id,[fn,n]);return id;},clearTimeout(id){timers.delete(id);}
+  };
+  runInNewContext(arrival,context);
+  return {api:window.FirstFire,storage,media,document,state,timers,calls,context,window,
+    count:()=>count,tick:t=>frames.shift()?.(t),
+    play:(args={})=>window.FirstFire.play({city:{naturalWidth:2896},camera:()=>({x:1448}),...args})};
+}
+const flush=()=>new Promise(resolve=>setImmediate(resolve));
+
+test('city must be decoded, the lock owns boot, legacy shortcuts still bypass the city',()=>{
+  const viewer=read('city-atlas/viewer.js');
+  assert.ok(viewer.indexOf('await frame.decode()')<viewer.indexOf('FirstFire?.play'));
+  assert.match(viewer,/addEventListener\('pk:lock',start/);
+  const h=harness();assert.equal(h.play({city:{}}),false);
+  for (const [search,hash] of [['?home=reactor','#/'],['?now=2026',''],['?legacy',''],['','#/money'],['?arrival=play','#/system']]) {
+    let result;
+    const location={search,hash,replace:s=>{result=s;}};
+    runInNewContext(read('city-atlas/route.js'),{window:{},URLSearchParams,location});
+    assert.equal(result,'legacy.html'+search+hash);
+  }
+});
+
+test('first visit tracks the clock and current view, disposes, and replays on demand',async()=>{
+  const h=harness();h.api.prepare(null);assert.ok(h.play());await flush();
+  assert.equal(h.count(),4);assert.equal(h.play(),false);assert.equal(h.api.active,true);
+  h.tick(15);h.tick(4015);assert.deepEqual(h.calls[1],[4,1053,2279,1448]);
+  h.context.innerWidth=3440;h.context.innerHeight=1440;h.context.devicePixelRatio=1;h.tick(6415);
+  assert.deepEqual(h.calls[2],[6.4,3440,1440,1448]);
+  h.tick(10816); assert.equal(h.api.active,false);assert.equal(h.timers.size,0);
+  assert.deepEqual(h.calls.slice(-2),['dispose','focus']);assert.equal(h.storage.get(key),'1');
+  assert.equal(h.play(),false);assert.equal(h.play({manual:true}),true);
+  h.state.modal.querySelector('.ff-leave').fire('click');await flush();
+  assert.equal(h.api.active,false);assert.equal(h.timers.size,0);
+});
+
+test('skip works during decode, through Escape, Space and popstate, even with blocked storage',async()=>{
+  for(const exit of ['Escape',' ','skip','back','motion']){
+    let h=harness({deny:true}),done=0;
+    assert.ok(h.play({onExit:()=>done++}));
+    if(exit==='skip')h.state.modal.querySelector('.ff-leave').fire('click');
+    else if(exit==='back')h.window.fire('popstate');
+    else if(exit==='motion')h.media.fire('change',{matches:true});
+    else h.document.fire('keydown',{key:exit});
+    await flush();h.tick(1);
+    assert.equal(done,1);assert.ok(h.state.modal.removed);assert.equal(h.api.active,false);
+  }
+});
+
+test('no automatic sequence on reduced motion, save-data, legacy, skip, saved district, or second visit',async()=>{
+  for (const opts of [{reduce:true},{save:true},{legacy:true},{search:'?arrival=skip'},{seen:true}]){
+    const h=harness(opts); h.api.prepare(null);assert.equal(h.play(),false);assert.equal(h.count(),0);
+  }
+  const h=harness({reduce:true,search:'?arrival=play'});assert.equal(h.play(),false);
+  h.api.prepare({prometheusAtlas:1,place:'sanctum'});assert.equal(h.count(),0);
+  assert.ok(h.play({manual:true}));await flush();h.tick(400);h.tick(900);
+  assert.equal(h.calls.length,1);assert.equal(h.calls[0][0],4.31);
+  assert.equal(h.state.modal.dataset.phase,'still');
+  h.state.modal.querySelector('.ff-leave').fire('click');assert.equal(h.api.active,false);
+  const d=harness();d.context.history.state={prometheusAtlas:1,place:'harbor'};
+  d.api.prepare(d.context.history.state);assert.equal(d.play(),false);assert.equal(d.count(),0);
+});
+
+test('a missing or stalled layer releases the city and does not mark the sequence complete',async()=>{
+  for (const fail of [true,false]){
+    const h=harness({fail});assert.ok(h.play());
+    if(!fail)[...h.timers.values()][0][0]();
+    await flush();assert.equal(h.api.active,false);assert.equal(h.storage.has(key),false);
+    assert.equal(h.timers.size,0);
+  }
+});
+
+test('every required file exists locally and the offline shell includes the silent version',()=>{
+  const sw=read('sw.js');
+  for(const name of ['bronze.webp','gate.webp','title.webp','glints.webp','arrival.js','arrival.css','scene.js','first-fire.m4a']){
+    assert.ok(existsSync(dir+name));
+    if(!name.endsWith('m4a'))assert.ok(sw.includes('./'+dir+name));
+  }
+  assert.ok(!/https?:|fetch\(|sendBeacon/.test(arrival+read(dir+'scene.js')));
+});

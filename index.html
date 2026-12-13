@@ -29,9 +29,15 @@ dialog{padding:0;background:#0c151dfc;position:fixed;top:0;bottom:0;right:0;left
 @media(max-height:540px) and (max-width:640px){#info{bottom:8px;width:95%;left:2.5%;max-height:39vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #atlas-boot{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:#081019;z-index:7;color:#e7c386;font-family:Georgia,serif}#atlas-boot a{font:14px system-ui,sans-serif;text-decoration:underline}#legacy-link{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:14px;z-index:4;background:#0b131bc9;border:1px solid #cba56577;border-radius:4px;padding:8px 12px;font:12px system-ui,sans-serif;color:#f7d697}body.inside #legacy-link{display:none}#atlas-boot[hidden]{display:none}#atlas-shell[inert]{visibility:hidden}
+
+#atlas-boot{background:radial-gradient(ellipse at 50% 46%,#18110d 0%,#07080a 50%,#040508 90%);align-content:center;justify-items:center}
+#atlas-boot::before{content:'';display:block;width:6px;height:9px;background:#ffdfa7;border-radius:55% 25% 55% 45%;box-shadow:0 0 16px 4px #ea89358a,0 0 60px 18px #cc5a1433;margin:0 0 18px}
+#atlas-boot span{font:500 12px/1.5 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+#atlas-boot a{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:13px;color:#dbc298;font:13px/1.4 system-ui,sans-serif;text-decoration:none}
 </style>
+<link rel="stylesheet" href="city-atlas/first-fire/arrival.css">
 <meta name="theme-color" content="#081019"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="city-atlas/route.js"></script><script src="deck/lock.js?v=d141"></script><script defer src="city-atlas/viewer.js"></script></head><body><div id="atlas-shell" inert>
+<script src="city-atlas/route.js"></script><script src="deck/lock.js?v=d141"></script><script defer src="city-atlas/first-fire/scene.js"></script><script defer src="city-atlas/first-fire/arrival.js"></script><script defer src="city-atlas/viewer.js"></script></head><body><div id="atlas-shell" inert>
 <main id="world" aria-label="Explore Prometheus" tabindex="-1"><div id="backdrop"></div><div id="plates"></div><div id="glass"></div><div id="pins"></div></main>
 <nav id="head" hidden aria-label="Navigation"><button id="back" title="Back"></button><div id="tourname"></div><div class="tools"><button id="labels" title="Toggle emblems" aria-label="Toggle emblems"></button><button id="catalog" title="Directory" aria-label="Directory"></button></div></nav>
 <nav id="rail" hidden aria-label="Explore this district"></nav><section id="info" aria-live="polite" hidden></section>

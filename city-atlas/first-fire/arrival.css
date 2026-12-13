@@ -1,0 +1,30 @@
+/* The First Fire. The live atlas stays mounted beneath a native modal. */
+#first-fire {
+  position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none;
+  padding: 0; margin: 0; border: 0; color: #fff2ce; background: #050507;
+  box-shadow: none; overflow: hidden; touch-action: manipulation; isolation: isolate;
+}
+#first-fire::backdrop { background: transparent; backdrop-filter: none }
+#first-fire[data-phase="playing"], #first-fire[data-phase="still"] { background: transparent }
+#first-fire canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+#first-fire button {
+  position: absolute; top: calc(12px + env(safe-area-inset-top));
+  display: inline-flex; gap: 9px; align-items: center; justify-content: center;
+  color: #ffebbf; min-height: 46px; min-width: 46px;
+  border-radius: 25px; background: #09090687; padding: 0 16px;
+  border: 1px solid #d9ba784a; font: 500 11px/1.25 system-ui, sans-serif;
+  letter-spacing: .17em; text-transform: uppercase; text-shadow: 0 1px 6px #090708;
+}
+#first-fire button:hover, #first-fire button:focus-visible { background: #190f09cf; color: #fff6df; border-color: #e2cc9c }
+#first-fire .ff-leave { right: calc(16px + env(safe-area-inset-right)) }
+#first-fire .ff-audio { left: calc(16px + env(safe-area-inset-left)); padding: 0 12px }
+#first-fire .ff-audio[aria-pressed="true"] .muted-mark, #first-fire .ff-audio[aria-pressed="false"] .wave-mark { display: none }
+#first-fire .ff-wick {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:6px; height:8px; border-radius:55% 25% 55% 45%; background:#ffdeb0;
+  box-shadow:0 0 14px 4px #e08137aa, 0 0 48px 12px #d368224f;
+}
+#first-fire[data-phase] .ff-wick {display:none}
+#first-fire svg {display:block; width:18px; height:18px; flex-shrink:0}
+#first-fire .ff-leave svg {width:20px}
+@media (max-height:480px) { #first-fire button {top:calc(5px + env(safe-area-inset-top))} }
