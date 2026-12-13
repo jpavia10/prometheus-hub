@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-first-fire-20261213-1637",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49135252415",
+   "before": {
+    "ref": "main",
+    "commit": "2aef5bebeef8d4ae45a9959a0162c4a0232232d9"
+   },
+   "after": {
+    "ref": "astra/first-fire",
+    "commit": "8814970b4f23650aafe86171ae39b9b3b2de7668"
+   },
+   "taken": "2026-12-13T16:44:05Z"
+  },
+  {
    "label": "lab-aetherium-20261213-0116",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49050155108",
