@@ -48,3 +48,10 @@ Read this, the current repository, and the live application before resuming crea
 - 42 interiors follow after splash; entrance cards are intentional temporary elements until then.
 - Physical S24 Ultra / ultrawide OLED and installed-PWA migration from cached dashboard not yet verified on device; do not instruct Joseph to clear app data.
 - Labels on city plate are decorative at phone size; finder/directory carries wayfinding (home lit-window treatment proposed separately).
+
+## Owner review: portrait camera polish (candidate; verify deployed head before Astra work)
+- Owner rejects shrinking a panoramic scene into a small rectangular island in portrait. All normal cameras use viewport-cover minimum zoom and pan horizontally/vertically where necessary. No forced whole-image fit. 
+- `city-atlas/camera.js` owns coverage and logical-to-canvas projection, including rotated transition safety and high-DPI intro handoff. Do not replace it with pixel-coordinate or fit-to-width logic. 
+- Temporary First Fire now uses a tighter full-height portrait gate and logical camera projection. This is a technical repair, not the final psychedelic splash commission.
+- Next order: finish the over-the-top splash FIRST, then remaster all nine districts and 42 exteriors at 8192 × 4096; then stop for owner review before 42 interiors. Preserve 2:1 framing, stable IDs, navigable landmarks and all current app routes. 
+- Source dimensions are independent of logical dimensions. Production art may be tiled or served in responsive variants; preserve exact 8K masters. 

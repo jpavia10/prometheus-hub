@@ -1,4 +1,4 @@
-/* Stage 2 candidate: Astra exterior navigation, existing Hub lock and legacy routes retained. */
+/* Prometheus city navigation; logical camera fills the viewport at every zoom. */
 (async function boot(){if(window.__prometheusLegacyRoute)return;let started=false;
 const start=async()=>{if(started)return;started=true;try{
 
@@ -12,17 +12,17 @@ const D=Object.fromEntries(atlas.districts.map(d=>[d.id,d])),P=atlas.pillars;
 const glyphs={back:'M20 12H4m7-7-7 7 7 7',list:'M2 5h20M2 12h20M2 19h20',layers:'M2 8l10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5',home:'M4 20h16M6 16h12M7 16V9m5 7V9m5 7V9M2 8h20L12 2Z',adjust:'M2 5h20M2 12h20M2 19h20M7 3v4m9 3v4m-8 3v4',target:'M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4m11-4a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',arrow:'M5 19 19 5M8 5h11v11'};
 function icon(d){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+(glyphs[d]||d.path||d)+'"/></svg>'}
 const clamp=(v,a,b)=>Math.max(a,Math.min(v,b)),lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>(t=clamp(t,0,1),t*t*(3-2*t));
-let W=innerWidth,H=innerHeight,mobile=()=>W/H<1.35,busy=false,place='city',active=null,view,cityView,prior,frame,hold,motion=matchMedia('(prefers-reduced-motion: reduce)').matches,rotation=true,visible=true,zoomLabels=true,firstVisit=true,drawerMode='map',msgTimer,controls=[];
+let W=innerWidth,H=innerHeight,mobile=()=>W/H<1.35,busy=false,place='city',active=null,view,cityView,prior,frame,hold,motion=matchMedia('(prefers-reduced-motion: reduce)').matches,rotation=false,visible=true,zoomLabels=true,firstVisit=true,drawerMode='map',msgTimer,controls=[];
 // Coordinates are fixed logical scene units, independent of native image dimensions.
-const size=k=>k==='city'?[2896,1448]:[1774,887],fit=k=>Math.min(W/size(k)[0],H/size(k)[1]),base=k=>mobile()?H/size(k)[1]:fit(k);
+const camera=window.AtlasCamera;
+const size=k=>k==='city'?[2896,1448]:[1774,887],base=k=>camera.cover(...size(k),W,H),maxZoom=k=>Math.max(base(k)*4,2.5);
 let art={},bgUrl=k=>images[k];
 function load(k){if(!art[k]){const im=new Image();im.className='plane';im.alt=k==='city'?'Prometheus · City of the First Fire':(D[k]||P[k]).name;im.width=size(k)[0];im.height=size(k)[1];im.style.width=im.width+'px';im.style.height=im.height+'px';im.src=bgUrl(k);art[k]=im}return art[k]}
-function constrain(v,k=place){let [w,h]=size(k),s=clamp(v.s,fit(k),Math.max(base(k)*4,2.5)),rx=Math.max(0,(w-W/s)/2),ry=Math.max(0,(h-H/s)/2);
-return {s,x:w/2+clamp(v.x-w/2,-rx,rx),y:h/2+clamp(v.y-h/2,-ry,ry)}}
+function constrain(v,k=place){return camera.constrain(v,...size(k),W,H,0,maxZoom(k))}
 function reset(k){let [w,h]=size(k);return constrain({s:base(k),x:(k!=='city'&&mobile()?D[k].match.district[0]:w/2),y:h/2},k)}
 const screen=(v,x,y)=>[W/2+(x-v.x)*v.s,H/2+(y-v.y)*v.s];
-function draw(im,v,angle=0){im.style.transform='translate('+W/2+'px,'+H/2+'px) rotate('+angle+'deg) scale('+v.s+') translate('+(-v.x)+'px,'+(-v.y)+'px)'}
-function here(){return place==='city'&&Math.abs(view.s-fit(place))<.0001&&W>=870&&H>435}
+function draw(im,v,angle=0){const p=camera.constrain(v,im.width,im.height,W,H,angle);im.style.transform='translate('+W/2+'px,'+H/2+'px) rotate('+angle+'deg) scale('+p.s+') translate('+(-p.x)+'px,'+(-p.y)+'px)'}
+function here(){return place==='city'&&Math.abs(view.s-base(place))<.0001&&Math.abs(W/H-2)<.015&&W>=870&&H>435}
 function message(msg){clearTimeout(msgTimer);$('hint').textContent=msg;$('hint').classList.add('on');msgTimer=setTimeout(()=>$('hint').classList.remove('on'),3000)}
 function button(kind,name,action,x,y,html,k){let b=document.createElement('button');b.className=kind;b.setAttribute('aria-label',name);b.title=name;b.dataset.go=action;b.innerHTML=html;controls.push({b,x,y,k});pins.append(b);return b}
 function makePins(){
@@ -30,7 +30,8 @@ function makePins(){
  if(place==='city'){
  atlas.districts.forEach((d,i)=>{
  let [x,y]=d.labelCenter;
- let svg='<img alt="" draggable="false" style="display:block;width:100%;pointer-events:none" src="data:image/svg+xml;base64,'+btoa(seals[i])+'">';
+ const seal=seals[i].replace(/<ellipse[^>]*fill="url\(#veil\)"[^>]*\/>/g,'');
+ let svg='<img alt="" draggable="false" style="display:block;width:100%;pointer-events:none" src="data:image/svg+xml;base64,'+btoa(seal)+'">';
  let b=button('seal',d.name,'go/'+d.id,x,y,svg,d);b.setAttribute('data-district',d.id);
  });
  for(const [x,y,cmd,title] of [[70,49,'menu','District directory'],[2528,46,'search','Search'],[2627,46,'layers','Toggle emblems'],[2728,46,'book','Pillar directory'],[2819,46,'settings','View settings'],[1446,1377,'home','Center the city']])button('command',title,cmd,x,y,'',null);
@@ -44,7 +45,7 @@ function makePins(){
  }
 }
 function position(){
- const city=place==='city',stem=clamp(264*view.s,137,360),ss=stem/264;
+ const city=place==='city',stem=clamp(264*view.s,mobile()?112:137,mobile()?Math.min(240,W*.55):360),ss=stem/264;
  pins.classList.toggle('named',!city&&zoomLabels&&view.s>.77&&W>=640);
  for(let {b,x,y,k} of controls){let [u,v]=screen(view,x,y),c=b.classList.contains('command');let side=Math.max(44,75*view.s);
  if(city&&!c){
@@ -89,10 +90,11 @@ async function travel(next){
  if(entering)cityView={...view};const c=entering?view:constrain(cityView||reset('city'),'city'),dst=entering?reset(next):view;
  let ci=load('city'),di=load(district);try{await di.decode()}catch(e){if(!di.naturalWidth){delete art[district];busy=false;message('Scene unavailable · try again');return}}
  world.classList.add('depart');head.hidden=true;rail.hidden=true;info.hidden=true;$('hint').classList.remove('on');
- const [sx,sy]=screen(dst,...m.district),ratio=m.districtSpan/m.citySpan;
+ const [ux,uy]=screen(dst,...m.district),sx=clamp(ux,W*.18,W*.82),sy=clamp(uy,H*.18,H*.82),ratio=m.districtSpan/m.citySpan;
  const q0=dst.s*ratio;
- const minScale=Math.max(sx/m.city[0],sy/m.city[1],(W-sx)/(2896-m.city[0]),(H-sy)/(1448-m.city[1]));
- const q=Math.max(q0,minScale*1.03);
+ const cityMin=camera.requiredAt(...m.city,sx,sy,2896,1448,W,H);
+ const districtMin=camera.requiredAt(...m.district,sx,sy,1774,887,W,H)*ratio;
+ const q=Math.max(q0,cityMin*1.035,districtMin*1.035);
  const incoming={s:q/ratio,x:m.district[0]-(sx-W/2)*ratio/q,y:m.district[1]-(sy-H/2)*ratio/q};
  const match={s:q,x:m.city[0]-(sx-W/2)/q,y:m.city[1]-(sy-H/2)/q};
  plates.replaceChildren(ci,di);
@@ -188,7 +190,7 @@ function drawRows(){
  toggle('Show names when space allows',zoomLabels,v=>{zoomLabels=v;position()});
  toggle('Slight camera rotation',rotation,v=>rotation=v);
  toggle('Reduce motion',motion,v=>motion=v);
- add('Fit whole panorama','layers','',async()=>{drawer.close();if(entryMode)await closeEntry();await glide({x:size(place)[0]/2,y:size(place)[1]/2,s:fit(place)})});
+ add('Fit screen · pan to explore','layers','',async()=>{drawer.close();if(entryMode)await closeEntry();await glide(active?hero(active):reset(place))});
  const msg=document.createElement('p');msg.className='copy';msg.textContent='Drag to pan. Pinch or scroll to zoom. Select a district, then a landmark, then the emblem at the entrance. Escape takes you back. D opens the directory. L toggles emblems. The arrow keys move the view.';rows.append(msg);
  add('Browse the city','list','9 districts',()=>openDirectory('menu'));return;
  }
@@ -212,7 +214,7 @@ query.oninput=drawRows;$('close').onclick=()=>drawer.close();drawer.addEventList
 $('back').onclick=back;$('catalog').onclick=()=>openDirectory('menu');$('labels').onclick=()=>action('layers');
 function refocus(x,y,s,orig=view){
  const px=orig.x+(x-W/2)/orig.s,py=orig.y+(y-H/2)/orig.s;
- s=clamp(s,fit(place),Math.max(base(place)*4,2.5));
+ s=clamp(s,base(place),maxZoom(place));
  paint({s,x:px-(x-W/2)/s,y:py-(y-H/2)/s})
 }
 function paint(p){view=constrain(p);draw(frame,view);position()}
@@ -245,7 +247,7 @@ world.addEventListener('pointermove',e=>{
  if(busy||!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  let p=[...pointers.values()],a=p[0],b=p[1]||a,x=(a.x+b.x)/2,y=(a.y+b.y)/2,o=pan.orig;
  if(!moved&&Math.hypot(x-pan.x,y-pan.y)<6)return;moved=true;world.classList.add('drag');
- let s=clamp(pan.d?o.s*Math.hypot(a.x-b.x,a.y-b.y)/pan.d:o.s,fit(place),Math.max(base(place)*4,2.5));
+ let s=clamp(pan.d?o.s*Math.hypot(a.x-b.x,a.y-b.y)/pan.d:o.s,base(place),maxZoom(place));
  paint({s,x:o.x+(pan.x-W/2)/o.s-(x-W/2)/s,y:o.y+(pan.y-H/2)/o.s-(y-H/2)/s})
 });
 function release(e){
@@ -264,7 +266,9 @@ document.addEventListener('keydown',e=>{
  else if(k.startsWith('arrow')){e.preventDefault();let h=88/view.s;paint({...view,x:view.x+(k==='arrowright'?h:k==='arrowleft'?-h:0),y:view.y+(k==='arrowdown'?h:k==='arrowup'?-h:0)})}
 });
 let resizeTimer;function adapt(){if(busy){resizeTimer=setTimeout(adapt,100);return}
- let r=view.s/base(place);W=innerWidth;H=innerHeight;cityView=undefined;prior=active?reset(place):undefined;under=null;view=active?(entryMode?pillarView(P[active]):hero(active)):constrain({...view,s:base(place)*r});update()}
+ const oldW=W,oldH=H;W=innerWidth;H=innerHeight;
+ const adaptView=(p,k)=>p?camera.resize(p,...size(k),oldW,oldH,W,H,maxZoom(k)):p;
+ view=adaptView(view,place);cityView=adaptView(cityView,'city');prior=adaptView(prior,place);under=adaptView(under,place);update()}
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(adapt,90)});
 let routing=false,restoring=false,pendingHistory=null;
 function historyState(){return {prometheusAtlas:2,place,pillar:active,entry:entryMode}}
@@ -286,7 +290,7 @@ history.replaceState(historyState(),'');window.addEventListener('popstate',e=>re
 setInterval(()=>{if(pendingHistory!==null&&!busy&&!routing){const s=pendingHistory;pendingHistory=null;restoreHistory(s)}},100);
 $('atlas-shell').inert=false;$('atlas-boot').hidden=true;
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-const welcome=()=>{if(mobile()&&place==='city')message('Drag to explore · Tap a district')};
+const welcome=()=>{if(mobile()&&place==='city')message('Swipe sideways to explore · Tap a district')};
 if(place!=='city'||!window.FirstFire?.play({city:frame,camera:()=>view,reduced:motion,onExit:welcome}))welcome();
 
 }catch(e){document.getElementById('atlas-status').textContent='City unavailable. Use the classic deck.';console.error('Atlas startup',e)}};

@@ -253,10 +253,10 @@
     function paint(t, target) {
       const w=canvas.width,h=canvas.height, aspect=w/h;
       const portrait=aspect<1;
-      const fit=aspect>=1.47 ? min(w/1660,h/877) : min(h/880,w/795);
+      const fit=portrait ? max(w/1774,h/887) : (aspect>=1.47 ? min(w/1660,h/877) : min(h/880,w/795));
       const pull=sweep(.0,4.77,t);
       const through=sweep(5.85,10.64,t);
-      const start=portrait ? 2.21 : 2.62;
+      const start=portrait ? 1.32 : 2.62;
       const zoom=1/((1/start)+(1-1/start)*pull-.916*through);
       const scale=zoom*fit;
       const frameY=h*(.5-.058*clamp((1.11-aspect)/.71)*pull*(1-through));
@@ -268,17 +268,18 @@
       if(t>4.83) {
         // Use the live atlas image. Ease to its real, current CSS camera, even on replay.
         const srcW=city.naturalWidth||city.width, srcH=city.naturalHeight||city.height;
-        const startS=max(w/srcW,h/srcH)*1.24;
+        const cssW=target?.cssW||canvas.clientWidth||w,cssH=target?.cssH||canvas.clientHeight||h;
+        const cam=root.AtlasCamera;
+        const floor=cam.cover(2896,1448,cssW,cssH);
+        const startS=floor*1.24;
         const k=sweep(7.09,10.7,t);
-        const end=target||{s:aspect<1.35?h/1448:min(w/2896,h/1448),x:1448,y:724};
-        const endS=end.s*2896/srcW;
-        const s=startS*pow(endS/startS,k);
-        const x=(.5+(end.x/2896-.5)*k)*srcW;
-        const y=(.518+(end.y/1448-.518)*k)*srcH;
+        const end=target||{s:floor,x:1448,y:724};
+        const s=startS*pow(max(floor,end.s)/startS,k);
         const pan=sweep(6.44,9.28+.98*clamp(1.46-aspect),t);
-        const lookX=min(.842,1-(min(cx,hinge*scale)+5)/(s*srcW));
-        const approach=max(0,(lookX-.5))*srcW*(1-pan);
-        ctx.drawImage(city,cx-x*s-approach*s,h/2-y*s,srcW*s,srcH*s);
+        const approach=2896*.15*(1-pan);
+        const p=cam.constrain({s,x:1448+(end.x-1448)*k+approach,y:750.064+(end.y-750.064)*k},2896,1448,cssW,cssH);
+        const r=cam.canvasCity(p,srcW,srcH,w,h,cssW,cssH);
+        ctx.drawImage(city,r.x,r.y,r.w,r.h);
         wash(ctx,0,0,w,h,'#f7dba9',.052*(1-k));
       }
       if (threshold<1) {
