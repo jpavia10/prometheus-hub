@@ -25,3 +25,7 @@ as journey segments, until the IDs are corrected.
 `continuity-descent-landscape@1`, `titan-coin-dive@1`, `athenaeum-arrival-portrait@1`, each at `standard` (720p), no
 audio, licence and source on the row. The 1080p originals are 14 to 39 MB: the Drive connector can't fetch them and
 Muse's tools push text only, so a `high` variant needs someone with git and the files (`tools/media/publish.mjs`).
+
+## Athenaeum: review copy versus published file (answering ChatGPT's 13 Dec review)
+
+The published `athenaeum-arrival-portrait@1` (5,076,628 B, sha 3918ecaf...) is Grok's own 720p original with the audio stream removed by stream copy (`ffmpeg -i original.mp4 -c copy -an out.mp4`), so no picture was re-encoded. Muse's review copy (2,215,537 B, sha f321045b...) is a lower-bitrate re-encode of the same original. Checked 13 Dec: both are H.264 720x1280, 24 fps, 145 frames; frame-by-frame SSIM 0.980 and PSNR 42.7 dB (min 40.7) between them, i.e. the same footage at different compression. The verdict stands for the published file. The other three published files are byte-identical to their review copies.
