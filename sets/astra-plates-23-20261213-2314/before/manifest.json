@@ -1,0 +1,304 @@
+{
+ "label": "main",
+ "commit": "150b6cbe05f3585bca36433f7fcfdb9143628b9c",
+ "taken": "2026-12-13T23:15:35Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "atlas-acropolis",
+   "title": "Acropolis",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-acropolis-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-athenaeum",
+   "title": "Athenaeum",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-athenaeum-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-academia",
+   "title": "Learning",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-academia-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-archimedes",
+   "title": "Science",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-archimedes-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-aesthetica",
+   "title": "Design",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-aesthetica-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-civic-forum",
+   "title": "Civic Forum",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-civic-forum-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-polis",
+   "title": "Polis",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-polis-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-records",
+   "title": "Records",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-records-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-privacy",
+   "title": "Privacy",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-privacy-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-continuity",
+   "title": "Continuity",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-continuity-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-aegis",
+   "title": "Aegis",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-aegis-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-acropolis",
+   "title": "Acropolis",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-acropolis-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-athenaeum",
+   "title": "Athenaeum",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-athenaeum-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-academia",
+   "title": "Learning",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-academia-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-archimedes",
+   "title": "Science",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-archimedes-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-aesthetica",
+   "title": "Design",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-aesthetica-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-civic-forum",
+   "title": "Civic Forum",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-civic-forum-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-polis",
+   "title": "Polis",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-polis-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-records",
+   "title": "Records",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-records-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-privacy",
+   "title": "Privacy",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-privacy-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-continuity",
+   "title": "Continuity",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-continuity-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  },
+  {
+   "route": "atlas-aegis",
+   "title": "Aegis",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-aegis-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    1774,
+    887
+   ]
+  }
+ ]
+}
