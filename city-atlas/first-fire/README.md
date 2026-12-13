@@ -40,3 +40,6 @@ Run `node --test proofs/unit/first-fire.test.mjs proofs/unit/city-atlas.test.mjs
 - `scene.js` draws the time-dependent scene. `arrival.js` controls playback, audio, fallback and focus. `arrival.css` isolates the dialog.
 - `bronze.webp` and `gate.webp` are original generated material and architectural plates. `glints.webp` isolates reflective metal. `title.webp` uses Cormorant Garamond in a fixed lockup. `first-fire.m4a` is the original score.
 - `proofs/unit/first-fire.test.mjs`, `tools/review/first_fire.py` and the opt-in hook in `tools/review/shoot.py` provide review coverage.
+
+## Camera contract (portrait polish)
+The shell loads `city-atlas/camera.js` before `scene.js`. `FirstFire.play` still receives the live city image and a getter for the CSS logical camera. Arrival adds `cssW` / `cssH` to the per-frame target; `AtlasCamera.canvasCity` maps that camera into canvas backing pixels at the actual render scale, independently of the native artwork resolution. Settle the camera before fading the intro over the atlas. The final portion of the temporary intro uses exactly the same framed city as the interactive viewer. The owner requests a future grand replacement; preserve the contract, not these particular gate assets.

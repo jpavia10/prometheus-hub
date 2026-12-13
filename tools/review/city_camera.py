@@ -6,15 +6,24 @@ import json,sys
 from playwright.sync_api import sync_playwright
 
 MONITOR = """(() => {
-  const m=window.__cameraProof={frames:0,transitionFrames:0,errors:[],introFrames:0,introErrors:[]};
+  const m=window.__cameraProof={frames:0,transitionFrames:0,errors:[],introFrames:0,introErrors:[],handoffFrames:0,handoffErrors:[]};
   const add=(a,x)=>{if(a.length<8)a.push(x)};
   const orig=CanvasRenderingContext2D.prototype.drawImage;
   CanvasRenderingContext2D.prototype.drawImage=function(im,...args){
     if(this.canvas.closest('#first-fire')&&im instanceof HTMLImageElement&&
-       /\/city-atlas\/scenes\/city\.jpg(?:\?|$)/.test(im.src)&&args.length===4){
+       im.classList.contains('plane')&&args.length===4){
       m.introFrames++;
       const [x,y,w,h]=args,W=this.canvas.width,H=this.canvas.height;
       if(x>1||y>1||x+w<W-1||y+h<H-1)add(m.introErrors,{x,y,w,h,W,H});
+      const alpha=Number.parseFloat(this.canvas.style.opacity);
+      if(alpha>.03&&alpha<.40){
+        m.handoffFrames++;
+        const live=im.getBoundingClientRect(),screen=this.canvas.getBoundingClientRect();
+        const sx=W/screen.width,sy=H/screen.height;
+        const expected=[(live.left-screen.left)*sx,(live.top-screen.top)*sy,live.width*sx,live.height*sy];
+        const actual=[x,y,w,h];
+        if(actual.some((n,i)=>Math.abs(n-expected[i])>3))add(m.handoffErrors,{actual,expected,alpha});
+      }
     }
     return orig.call(this,im,...args);
   };
@@ -117,8 +126,9 @@ def verify(browser,url):
                 pg.locator('#first-fire[data-phase=playing]').wait_for(timeout=20000)
                 pg.locator('#first-fire').wait_for(state='detached',timeout=25000)
                 m=pg.evaluate('window.__cameraProof')
-                assert m['introFrames']>3 and not m['introErrors'] and not errors,(m,errors)
+                assert m['introFrames']>3 and m['handoffFrames']>0 and not m['introErrors'] and not m['handoffErrors'] and not errors,(m,errors)
                 summary[-1]['intro_frames']=m['introFrames']
+                summary[-1]['aligned_handoff_frames']=m['handoffFrames']
         finally:ctx.close()
     return summary
 

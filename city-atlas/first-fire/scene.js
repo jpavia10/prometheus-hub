@@ -272,10 +272,11 @@
         const cam=root.AtlasCamera;
         const floor=cam.cover(2896,1448,cssW,cssH);
         const startS=floor*1.24;
-        const k=sweep(7.09,10.7,t);
+        // Finish the camera motion before the final transparent handoff begins.
+        const k=sweep(7.09,9.67,t);
         const end=target||{s:floor,x:1448,y:724};
         const s=startS*pow(max(floor,end.s)/startS,k);
-        const pan=sweep(6.44,9.28+.98*clamp(1.46-aspect),t);
+        const pan=sweep(6.44,9.10+.45*clamp(1.46-aspect),t);
         const approach=2896*.15*(1-pan);
         const p=cam.constrain({s,x:1448+(end.x-1448)*k+approach,y:750.064+(end.y-750.064)*k},2896,1448,cssW,cssH);
         const r=cam.canvasCity(p,srcW,srcH,w,h,cssW,cssH);

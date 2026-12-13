@@ -55,3 +55,5 @@ Read this, the current repository, and the live application before resuming crea
 - Temporary First Fire now uses a tighter full-height portrait gate and logical camera projection. This is a technical repair, not the final psychedelic splash commission.
 - Next order: finish the over-the-top splash FIRST, then remaster all nine districts and 42 exteriors at 8192 × 4096; then stop for owner review before 42 interiors. Preserve 2:1 framing, stable IDs, navigable landmarks and all current app routes. 
 - Source dimensions are independent of logical dimensions. Production art may be tiled or served in responsive variants; preserve exact 8K masters. 
+
+- Before fading the intro canvas, finish all camera motion and match its viewport projection to the live plate. The full-motion proof monitors both coverage and the final handoff, not merely whether the modal disappears. 
