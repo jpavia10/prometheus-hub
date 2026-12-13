@@ -6,7 +6,7 @@ Read this, the current repository, and the live application before resuming crea
 
 - Live URL: https://jpavia10.github.io/prometheus-hub/
 - Release branch: `muse/interim-production-release` (from `astra/first-fire` 034e1b97, main merged in, package applied)
-- Deployed commit: PENDING — fill in after merge to main. Do not treat this checkpoint as deployed until this line carries a SHA verified live.
+- Deployed commit: dd2432cd0a1c93d258189c1f2a1d609c0bcdb4c1 (merge of PR #33, 2026-12-13). Live URL: https://jpavia10.github.io/prometheus-hub/ — verify stamp d194 before creative work.
 - Entry experience: temporary First Fire splash (skip/replay/reduced-motion) → interactive city → 9 districts → 42 exteriors with entrance cards. Classic deck preserved at `legacy.html` as fallback. Passcode gate, storage keys, pillar routes, backup/restore unchanged.
 
 ## Canonical asset paths
