@@ -1,0 +1,122 @@
+{
+ "label": "astra/plates-1",
+ "commit": "cbd7cdbb8fd65d18dcba3121c342b535315e3f94",
+ "taken": "2026-12-13T23:13:34Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "atlas-sanctum",
+   "title": "Sanctum",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-sanctum-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-observatory",
+   "title": "Observatory",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-observatory-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-aether",
+   "title": "Aether",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-aether-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-elysium",
+   "title": "Retreat",
+   "path": "index.html?arrival=skip",
+   "device": "desktop",
+   "file": "atlas-elysium-desktop.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-sanctum",
+   "title": "Sanctum",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-sanctum-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-observatory",
+   "title": "Observatory",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-observatory-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-aether",
+   "title": "Aether",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-aether-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  },
+  {
+   "route": "atlas-elysium",
+   "title": "Retreat",
+   "path": "index.html?arrival=skip",
+   "device": "phone",
+   "file": "atlas-elysium-phone.png",
+   "ready": true,
+   "errors": [],
+   "nativeSize": [
+    4096,
+    2048
+   ]
+  }
+ ]
+}
