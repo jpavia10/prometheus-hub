@@ -1,0 +1,2324 @@
+{
+  "schemaVersion": 3,
+  "city": {
+    "id": "city",
+    "name": "Prometheus",
+    "image": "city-atlas/scenes/city.jpg",
+    "size": [
+      2896,
+      1448
+    ],
+    "detailImage": null,
+    "detailSize": null,
+    "labelOverlay": null
+  },
+  "coordinates": "Pixel origin is the upper left. Coordinates refer to each scene at its native size. Normalized values span 0 to 1.",
+  "roll": "Peak clockwise degrees during handoff. Both endpoints are level.",
+  "districts": [
+    {
+      "id": "sanctum",
+      "name": "Sanctum",
+      "image": "city-atlas/scenes/sanctum.jpg",
+      "size": [
+        1774,
+        887
+      ],
+      "emblem": "Emblems/district-sanctum.svg",
+      "emblemName": "dome",
+      "path": "M2 21h20M4 18h16M5 17v-5h14v5M3 11h18M5 10a7 7 0 0 1 14 0M12 3V1M12 4c-2 2-2 4-2 6M9 13v4M15 13v4",
+      "labelCenter": [
+        750,
+        299
+      ],
+      "emblemUV": [
+        0.258978,
+        0.206492
+      ],
+      "match": {
+        "landmark": "The copper dome",
+        "city": [
+          457,
+          248
+        ],
+        "district": [
+          397,
+          230
+        ],
+        "cityUV": [
+          0.157804,
+          0.171271
+        ],
+        "districtUV": [
+          0.223788,
+          0.259301
+        ],
+        "citySpan": 86,
+        "districtSpan": 386,
+        "rollDegrees": -1.15,
+        "approach": "Rise over the olives. Keep the aperture and telescope on the left and follow the arcade to the retreat."
+      },
+      "pillars": [
+        "observatory",
+        "aether",
+        "elysium"
+      ]
+    },
+    {
+      "id": "acropolis",
+      "name": "Acropolis",
+      "image": "city-atlas/scenes/acropolis.jpg",
+      "size": [
+        1774,
+        887
+      ],
+      "emblem": "Emblems/district-acropolis.svg",
+      "emblemName": "temple",
+      "path": "M2 9h20L12 3 2 9ZM3 18h18M1 21h22M5 10v7m5-7v7m4-7v7m5-7v7",
+      "labelCenter": [
+        1637,
+        244
+      ],
+      "emblemUV": [
+        0.565262,
+        0.168508
+      ],
+      "match": {
+        "landmark": "The library pediment",
+        "city": [
+          1613,
+          309
+        ],
+        "district": [
+          1017,
+          188
+        ],
+        "cityUV": [
+          0.556975,
+          0.213398
+        ],
+        "districtUV": [
+          0.573281,
+          0.21195
+        ],
+        "citySpan": 206,
+        "districtSpan": 685,
+        "rollDegrees": 0.5,
+        "approach": "Rise past the cliff, aligning the library cornice. Reveal the lecture steps to the left and waterwheel to the right."
+      },
+      "pillars": [
+        "athenaeum",
+        "academia",
+        "archimedes",
+        "aesthetica"
+      ]
+    },
+    {
+      "id": "civic-forum",
+      "name": "Civic Forum",
+      "image": "city-atlas/scenes/civic-forum.jpg",
+      "size": [
+        1774,
+        887
+      ],
+      "emblem": "Emblems/district-civic-forum.svg",
+      "emblemName": "scales",
+      "path": "M12 2v18M7 21h10M3 7q3 0 9-2 6 2 9 2M5 7l-4 8h8L5 7ZM1 15q4 6 8 0M19 7l-4 8h8l-4-8Zm-4 8q4 6 8 0",
+      "labelCenter": [
+        2209,
+        388
+      ],
+      "emblemUV": [
+        0.762776,
+        0.267956
+      ],
+      "match": {
+        "landmark": "The council portico",
+        "city": [
+          2234,
+          474
+        ],
+        "district": [
+          840,
+          255
+        ],
+        "cityUV": [
+          0.771409,
+          0.327348
+        ],
+        "districtUV": [
+          0.473506,
+          0.287486
+        ],
+        "citySpan": 206,
+        "districtSpan": 470,
+        "rollDegrees": -0.85,
+        "approach": "Approach along the steps. Hold the bell tower on the right and sea beyond the colonnade."
+      },
+      "pillars": [
+        "polis",
+        "records",
+        "privacy",
+        "continuity",
+        "aegis"
+      ]
+    },
+    {
+      "id": "hearth-district",
+      "name": "Hearth District",
+      "image": "city-atlas/scenes/hearth-district.jpg",
+      "size": [
+        1774,
+        887
+      ],
+      "emblem": "Emblems/district-hearth-district.svg",
+      "emblemName": "hearth",
+      "path": "M2 11 12 3l10 8M5 9v12h14V9M17 6V3h2v5M12 18c-5-1 0-5 0-8 1 3 6 7 0 8Z",
+      "labelCenter": [
+        551,
+        534
+      ],
+      "emblemUV": [
+        0.190262,
+        0.368785
+      ],
+      "match": {
+        "landmark": "The hillside house",
+        "city": [
+          433,
+          581
+        ],
+        "district": [
+          775,
+          362
+        ],
+        "cityUV": [
+          0.149517,
+          0.401243
+        ],
+        "districtUV": [
+          0.436866,
+          0.408117
+        ],
+        "citySpan": 140,
+        "districtSpan": 580,
+        "rollDegrees": 1,
+        "approach": "Turn inland from the canal and rise over the lower tiled roofs to the maple and household courtyard."
+      },
+      "pillars": [
+        "hearth",
+        "garage",
+        "bastion",
+        "demeter",
+        "ambrosia",
+        "artemis"
+      ]
+    },
+    {
+      "id": "agora",
+      "name": "Agora",
+      "image": "city-atlas/scenes/agora.jpg",
+      "size": [
+        1774,
+        887
+      ],
+      "emblem": "Emblems/district-agora.svg",
+      "emblemName": "awning",
+      "path": "M5 4h14l3 6H2ZM2 10a3 3 0 0 0 5 2 4 4 0 0 0 5 0 4 4 0 0 0 5 0 3 3 0 0 0 5-2M4 14v6h16v-6M8 20v-4h4v4M9 4l-2 6m8-6 2 6",
+      "labelCenter": [
+        1409,
+        534
+      ],
+      "emblemUV": [
+        0.486533,
+        0.368785
+      ],
+      "match": {
+        "landmark": "The market portico",
+        "city": [
+          1326,
+          563
+        ],
+        "district": [
+          903,
+          221
+        ],
+        "cityUV": [
+          0.457873,
+          0.388812
+        ],
+        "districtUV": [
+          0.509019,
+          0.249154
+        ],
+        "citySpan": 133,
+        "districtSpan": 355,
+        "rollDegrees": -0.45,
+        "approach": "Pass below the cliff. Follow the steps to the speaker and keep the umbrella pine to the right."
+      },
+      "pillars": [
+        "kairos",
+        "hermes",
+        "presence",
+        "selling"
+      ]
+    },
+    {
+      "id": "old-town",
+      "name": "Old Town",
+      "image": "city-atlas/scenes/old-town.jpg",
+      "size": [
+        1774,
+        887
+      ],
+      "emblem": "Emblems/district-old-town.svg",
+      "emblemName": "gate",
+      "path": "M2 21h20M4 21V4l4-2 4 2 4-2 4 2v17M4 8h16M9 21v-7a3 3 0 0 1 6 0v7M8 5h.1m8 0h.1",
+      "labelCenter": [
+        2227,
+        648
+      ],
+      "emblemUV": [
+        0.768992,
+        0.447514
+      ],
+      "match": {
+        "landmark": "The flowering courtyard",
+        "city": [
+          2146,
+          732
+        ],
+        "district": [
+          599,
+          280
+        ],
+        "cityUV": [
+          0.741022,
+          0.505525
+        ],
+        "districtUV": [
+          0.337655,
+          0.315671
+        ],
+        "citySpan": 132,
+        "districtSpan": 443,
+        "rollDegrees": 0.8,
+        "approach": "Leave the work quay below, crossing the lower roofs toward the purple canopy and the stepped lane."
+      },
+      "pillars": [
+        "kin",
+        "chronicle",
+        "apollo",
+        "argus"
+      ]
+    },
+    {
+      "id": "theatre",
+      "name": "Theatre District",
+      "image": "city-atlas/scenes/theatre.jpg",
+      "size": [
+        1774,
+        887
+      ],
+      "emblem": "Emblems/district-theatre.svg",
+      "emblemName": "lyre",
+      "path": "M6 2C2 3 3 7 5 10S3 18 12 19Q21 18 19 10C20 7 22 3 18 2M5 7h14M9 7v9m3-9v12m3-12v9M7 22h10",
+      "labelCenter": [
+        723,
+        714
+      ],
+      "emblemUV": [
+        0.249655,
+        0.493094
+      ],
+      "match": {
+        "landmark": "The stage pediment",
+        "city": [
+          811,
+          848
+        ],
+        "district": [
+          805,
+          336
+        ],
+        "cityUV": [
+          0.280041,
+          0.585635
+        ],
+        "districtUV": [
+          0.453777,
+          0.378805
+        ],
+        "citySpan": 175,
+        "districtSpan": 367,
+        "rollDegrees": -1.1,
+        "approach": "Arc over the outer seating, matching the red banners. Keep the audience facing the stage and the canal to the right."
+      },
+      "pillars": [
+        "dionysia",
+        "orpheus",
+        "calliope",
+        "games",
+        "mythos",
+        "piano"
+      ]
+    },
+    {
+      "id": "foundry-quarter",
+      "name": "Foundry Quarter",
+      "image": "city-atlas/scenes/foundry-quarter.jpg",
+      "size": [
+        1774,
+        887
+      ],
+      "emblem": "Emblems/district-foundry-quarter.svg",
+      "emblemName": "anvil",
+      "path": "M1 7h9V5h12v5h-4c-4 2-4 5 0 7l2 2v1H6v-1l3-2q3-3 0-5C6 12 2 10 1 7ZM10 10h8",
+      "labelCenter": [
+        1645,
+        799
+      ],
+      "emblemUV": [
+        0.568025,
+        0.551796
+      ],
+      "match": {
+        "landmark": "The middle slipway",
+        "city": [
+          1705,
+          943
+        ],
+        "district": [
+          948,
+          426
+        ],
+        "cityUV": [
+          0.588743,
+          0.651243
+        ],
+        "districtUV": [
+          0.534386,
+          0.480271
+        ],
+        "citySpan": 185,
+        "districtSpan": 340,
+        "rollDegrees": 0.75,
+        "approach": "Approach the wooden ribs on axis. Keep the chimneys to the left and the crane to the right."
+      },
+      "pillars": [
+        "foundry",
+        "forge",
+        "daedalus",
+        "atlas",
+        "iris"
+      ]
+    },
+    {
+      "id": "harbor",
+      "name": "Harbor",
+      "image": "city-atlas/scenes/harbor.jpg",
+      "size": [
+        1774,
+        887
+      ],
+      "emblem": "Emblems/district-harbor.svg",
+      "emblemName": "anchor",
+      "path": "M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM12 8v14M7 10h10M2 14c1 4 5 6 10 8 5-2 9-4 10-8M2 18v-4l4 1m12 0 4-1v4",
+      "labelCenter": [
+        2391,
+        882
+      ],
+      "emblemUV": [
+        0.825622,
+        0.609116
+      ],
+      "match": {
+        "landmark": "The flagship",
+        "city": [
+          2200,
+          1064
+        ],
+        "district": [
+          1407,
+          310
+        ],
+        "cityUV": [
+          0.759669,
+          0.734807
+        ],
+        "districtUV": [
+          0.793123,
+          0.349493
+        ],
+        "citySpan": 438,
+        "districtSpan": 460,
+        "rollDegrees": -0.95,
+        "approach": "Move toward the mainmast, then turn inland until the merchant quay opens at the left edge. Keep the lighthouse on the right."
+      },
+      "pillars": [
+        "titan",
+        "midas",
+        "icarus",
+        "odyssey",
+        "quartermaster"
+      ]
+    }
+  ],
+  "pillars": {
+    "observatory": {
+      "id": "observatory",
+      "name": "Observatory",
+      "registryName": "Observatory",
+      "district": "sanctum",
+      "formerDistrict": "Acropolis",
+      "description": "Follow selected subjects and the sources behind each update.",
+      "route": "pillars/observatory/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-observatory.svg",
+      "path": "M3 11 17 3l4 7-14 5ZM5 13 2 15m8-7 3 5m-1 1L6 22m6-8 6 8m-6-8v7",
+      "landmark": "Observatory door",
+      "focus": [
+        345,
+        426
+      ],
+      "focusUV": [
+        0.194476,
+        0.480271
+      ],
+      "hitRect": [
+        254,
+        319.5,
+        182,
+        213
+      ],
+      "nextShot": "Climb the west steps to the bronze doorway. Keep the ribbed dome and telescope in the upper frame.",
+      "exterior": {
+        "id": "exterior/observatory",
+        "image": null,
+        "entry": "The split bronze doors below the dome",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/observatory",
+        "image": null,
+        "firstAction": "Turn the brass telescope toward a subject and open its sources.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "aether": {
+      "id": "aether",
+      "name": "Aether",
+      "registryName": "Aether",
+      "district": "sanctum",
+      "formerDistrict": "Hearth Hills",
+      "description": "Compare mountain weather, air quality, fire conditions and the night sky.",
+      "route": "pillars/aether/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-aether.svg",
+      "path": "M6 17a4 4 0 1 1 1-8 6 6 0 0 1 12 2 3 3 0 0 1 0 6H6ZM8 20l-1 2m6-2-1 2m6-2-1 2M4 5 2 3m7 0V1",
+      "landmark": "Armillary sphere",
+      "focus": [
+        638,
+        523
+      ],
+      "focusUV": [
+        0.359639,
+        0.589628
+      ],
+      "hitRect": [
+        567,
+        433.5,
+        142,
+        179
+      ],
+      "nextShot": "Approach the graduated brass rings from the wind rose. Frame the wind vane and snow line behind.",
+      "exterior": {
+        "id": "exterior/aether",
+        "image": null,
+        "entry": "The instrument case under the armillary sphere",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/aether",
+        "image": null,
+        "firstAction": "Inspect the wind, sky and air-quality instruments.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "elysium": {
+      "id": "elysium",
+      "name": "Retreat",
+      "registryName": "Retreat",
+      "district": "sanctum",
+      "formerDistrict": "Riverside Theatre Quarter",
+      "description": "Enjoy beautiful environments without obligations or scores.",
+      "route": null,
+      "routeSource": "unassigned",
+      "emblem": "Emblems/pillar-elysium.svg",
+      "path": "M12 17C6 13 10 5 12 3c2 2 6 10 0 14ZM10 17C5 17 2 13 2 8q4 0 6 3m6 6c5 0 8-4 8-9q-4 0-6 3M5 20h14",
+      "landmark": "Retreat portico",
+      "focus": [
+        1224,
+        350
+      ],
+      "focusUV": [
+        0.689966,
+        0.394589
+      ],
+      "hitRect": [
+        1079.5,
+        227.5,
+        289,
+        245
+      ],
+      "nextShot": "Cross beside the reflecting pool. Enter between the ivory columns toward the doors.",
+      "exterior": {
+        "id": "exterior/elysium",
+        "image": null,
+        "entry": "The poolside temple doors",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/elysium",
+        "image": null,
+        "firstAction": "Choose a quiet view from the colonnade.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "athenaeum": {
+      "id": "athenaeum",
+      "name": "Athenaeum",
+      "registryName": "Athenaeum",
+      "district": "acropolis",
+      "formerDistrict": "Acropolis",
+      "description": "Ideas and history, kept and connected.",
+      "route": "pillars/athenaeum/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-athenaeum.svg",
+      "path": "M12 7q-4-4-10-3v15q6-1 10 2 4-3 10-2V4q-6-1-10 3v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1",
+      "landmark": "Library doors",
+      "focus": [
+        1037,
+        255
+      ],
+      "focusUV": [
+        0.584555,
+        0.287486
+      ],
+      "hitRect": [
+        907.5,
+        134,
+        259,
+        242
+      ],
+      "nextShot": "Ascend the marble steps, keeping the bronze studs and shelves on either side of the doors.",
+      "exterior": {
+        "id": "exterior/athenaeum",
+        "image": null,
+        "entry": "The studded bronze doors",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/athenaeum",
+        "image": null,
+        "firstAction": "Choose a subject shelf to follow its linked ideas.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "academia": {
+      "id": "academia",
+      "name": "Learning",
+      "registryName": "Learning",
+      "district": "acropolis",
+      "formerDistrict": "Acropolis",
+      "description": "Learn and practice structured skills.",
+      "route": null,
+      "routeSource": "unassigned",
+      "emblem": "Emblems/pillar-academia.svg",
+      "path": "M1 9 12 3l11 6-11 6ZM5 12v5q7 6 14 0v-5m3-2v8",
+      "landmark": "Lecture steps",
+      "focus": [
+        378,
+        380
+      ],
+      "focusUV": [
+        0.213078,
+        0.42841
+      ],
+      "hitRect": [
+        207,
+        292.5,
+        342,
+        175
+      ],
+      "nextShot": "Step down among the curved seats toward the teaching floor and open loggia.",
+      "exterior": {
+        "id": "exterior/academia",
+        "image": null,
+        "entry": "The door at the rear of the lecture steps",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/academia",
+        "image": null,
+        "firstAction": "Open a lesson on the teaching desk.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "archimedes": {
+      "id": "archimedes",
+      "name": "Science",
+      "registryName": "Science",
+      "district": "acropolis",
+      "formerDistrict": "Acropolis",
+      "description": "Experiment with interactive scientific and mathematical models.",
+      "route": null,
+      "routeSource": "unassigned",
+      "emblem": "Emblems/pillar-archimedes.svg",
+      "path": "M6 18a9 9 0 1 1 12 0M12 3v4M9 5h6M3 22l9-15 9 15M6 18q6 3 12 0",
+      "landmark": "Hydraulic rotunda",
+      "focus": [
+        1542,
+        331
+      ],
+      "focusUV": [
+        0.869222,
+        0.373168
+      ],
+      "hitRect": [
+        1433,
+        243,
+        218,
+        176
+      ],
+      "nextShot": "Follow the water channel upstream to the wood wheel beneath the round roof.",
+      "exterior": {
+        "id": "exterior/archimedes",
+        "image": null,
+        "entry": "The waterwheel service door",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/archimedes",
+        "image": null,
+        "firstAction": "Choose a physical model on the experiment table.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "aesthetica": {
+      "id": "aesthetica",
+      "name": "Design",
+      "registryName": "Design",
+      "district": "acropolis",
+      "formerDistrict": "Riverside Theatre Quarter",
+      "description": "Explore and curate aesthetic ideas and exhibitions.",
+      "route": null,
+      "routeSource": "unassigned",
+      "emblem": "Emblems/pillar-aesthetica.svg",
+      "path": "M12 2 22 9l-10 13L2 9ZM2 9h20M12 2 8 9l4 13 4-13-4-7Z",
+      "landmark": "Mosaic gallery",
+      "focus": [
+        1285,
+        666
+      ],
+      "focusUV": [
+        0.724352,
+        0.750846
+      ],
+      "hitRect": [
+        1126,
+        571,
+        318,
+        190
+      ],
+      "nextShot": "Follow the patterned floor between the amphorae and gallery tables.",
+      "exterior": {
+        "id": "exterior/aesthetica",
+        "image": null,
+        "entry": "The mosaic threshold beside the urn display",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/aesthetica",
+        "image": null,
+        "firstAction": "Select a panel to enter a design collection.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "polis": {
+      "id": "polis",
+      "name": "Polis",
+      "registryName": "Polis",
+      "district": "civic-forum",
+      "formerDistrict": "Forum",
+      "description": "Follow public policy, ballot measures, permits and consumer protections.",
+      "route": "pillars/polis/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-polis.svg",
+      "path": "M4 21h16M6 18h12M8 18V8m8 10V8M5 8V5h14v3ZM12 5V2m-1 8h2v5h-2Z",
+      "landmark": "Council hall",
+      "focus": [
+        836,
+        328
+      ],
+      "focusUV": [
+        0.471251,
+        0.369786
+      ],
+      "hitRect": [
+        676,
+        180,
+        320,
+        296
+      ],
+      "nextShot": "Walk between the paired standards toward the central double doors.",
+      "exterior": {
+        "id": "exterior/polis",
+        "image": null,
+        "entry": "The doors between the standards",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/polis",
+        "image": null,
+        "firstAction": "Open a measure on the council table.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "records": {
+      "id": "records",
+      "name": "Records",
+      "registryName": "Records",
+      "district": "civic-forum",
+      "formerDistrict": "Forum",
+      "description": "Paper turned into findable records.",
+      "route": "pillars/records/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-records.svg",
+      "path": "M3 4q0-2 2-2h13q-2 0-2 3v13q0 4-4 4H4q4 0 4-4H2q0 4 3 4M3 4v11m13-8h6q0-5-4-5M7 8h5m-5 4h5",
+      "landmark": "Archive arcade",
+      "focus": [
+        339,
+        423
+      ],
+      "focusUV": [
+        0.191094,
+        0.476888
+      ],
+      "hitRect": [
+        217.5,
+        345.5,
+        243,
+        155
+      ],
+      "nextShot": "Enter beside the clerks under the ochre arcade, framing the shelves behind them.",
+      "exterior": {
+        "id": "exterior/records",
+        "image": null,
+        "entry": "The arch behind the nearest clerk",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/records",
+        "image": null,
+        "firstAction": "Choose a catalog drawer and find its documents.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "privacy": {
+      "id": "privacy",
+      "name": "Privacy",
+      "registryName": "Privacy",
+      "district": "civic-forum",
+      "formerDistrict": "Forum",
+      "description": "Review and reduce public exposure.",
+      "route": "pillars/privacy/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-privacy.svg",
+      "path": "M6 10V8a6 6 0 1 1 12 0v2M4 10h16v11H4ZM12 14a1 1 0 1 0 .1 0v4",
+      "landmark": "Blue garden gate",
+      "focus": [
+        1435,
+        463
+      ],
+      "focusUV": [
+        0.808906,
+        0.521984
+      ],
+      "hitRect": [
+        1377.5,
+        387.5,
+        115,
+        151
+      ],
+      "nextShot": "Follow the narrow stair to the blue door below the pediment.",
+      "exterior": {
+        "id": "exterior/privacy",
+        "image": null,
+        "entry": "The blue door in the courtyard wall",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/privacy",
+        "image": null,
+        "firstAction": "Open a review of public accounts and visibility.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "continuity": {
+      "id": "continuity",
+      "name": "Continuity",
+      "registryName": "Continuity",
+      "district": "civic-forum",
+      "formerDistrict": "Forum",
+      "description": "Plan emergency access and digital inheritance.",
+      "route": "pillars/continuity/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-continuity.svg",
+      "path": "M5 2h14M5 22h14M7 2v4q0 3 5 6 5-3 5-6V2M7 22v-4q0-3 5-6 5 3 5 6v4M8 19l4-3 4 3",
+      "landmark": "Bell tower",
+      "focus": [
+        1195,
+        428
+      ],
+      "focusUV": [
+        0.673619,
+        0.482525
+      ],
+      "hitRect": [
+        1118,
+        324.5,
+        154,
+        207
+      ],
+      "nextShot": "Match the lanterns at the base of the tower. Pass into the sheltered stair.",
+      "exterior": {
+        "id": "exterior/continuity",
+        "image": null,
+        "entry": "The lantern-lit arch under the bells",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/continuity",
+        "image": null,
+        "firstAction": "Select an emergency binder and unlock its protected contents separately.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "aegis": {
+      "id": "aegis",
+      "name": "Aegis",
+      "registryName": "Aegis",
+      "district": "civic-forum",
+      "formerDistrict": "Hearth Hills",
+      "description": "Review policies, renewals, claims and warranties.",
+      "route": "pillars/aegis/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-aegis.svg",
+      "path": "M12 2q-3 3-9 3 0 13 9 17 9-4 9-17-6 0-9-3ZM7 11l4 4 6-7",
+      "landmark": "Bronze medallion vault",
+      "focus": [
+        231,
+        620
+      ],
+      "focusUV": [
+        0.130214,
+        0.698985
+      ],
+      "hitRect": [
+        125.5,
+        517.5,
+        211,
+        205
+      ],
+      "nextShot": "Approach the embossed disk below the small triangular pediment.",
+      "exterior": {
+        "id": "exterior/aegis",
+        "image": null,
+        "entry": "The round relief on the bronze vault",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/aegis",
+        "image": null,
+        "firstAction": "Choose the policy or warranty ledger.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "hearth": {
+      "id": "hearth",
+      "name": "Hearth",
+      "registryName": "Hearth",
+      "district": "hearth-district",
+      "formerDistrict": "Hearth Hills",
+      "description": "Explore rooms, renovation progress and household contents.",
+      "route": "pillars/hearth/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-hearth.svg",
+      "path": "M2 12 12 2l10 10M5 10v11h14V10M10 21v-7h4v7M16 6V3h3v6",
+      "landmark": "Family house",
+      "focus": [
+        779,
+        459
+      ],
+      "focusUV": [
+        0.439121,
+        0.517475
+      ],
+      "hitRect": [
+        647,
+        339.5,
+        264,
+        239
+      ],
+      "nextShot": "Pass the red maple and blue hydrangeas. Match the balcony directly above the open door.",
+      "exterior": {
+        "id": "exterior/hearth",
+        "image": null,
+        "entry": "The doorway directly under the balcony",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/hearth",
+        "image": null,
+        "firstAction": "Choose a room in the house model.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "garage": {
+      "id": "garage",
+      "name": "Garage",
+      "registryName": "Garage",
+      "district": "hearth-district",
+      "formerDistrict": "Hearth Hills",
+      "description": "Track vehicle service, fuel and paperwork.",
+      "route": "pillars/garage/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-garage.svg",
+      "path": "M3 16a3 3 0 1 0 6 0 3 3 0 1 0-6 0Zm12 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0ZM9 16h6M3 13l3-8h12l3 8M5 10h14",
+      "landmark": "Carriage house",
+      "focus": [
+        246,
+        591
+      ],
+      "focusUV": [
+        0.13867,
+        0.666291
+      ],
+      "hitRect": [
+        101.5,
+        467.5,
+        289,
+        247
+      ],
+      "nextShot": "Enter between the green shutters beside the waiting cart.",
+      "exterior": {
+        "id": "exterior/garage",
+        "image": null,
+        "entry": "The carriage opening inside the shutters",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/garage",
+        "image": null,
+        "firstAction": "Select a vehicle to see its records.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "bastion": {
+      "id": "bastion",
+      "name": "Bastion",
+      "registryName": "Bastion",
+      "district": "hearth-district",
+      "formerDistrict": "Hearth Hills",
+      "description": "Check household supplies and mountain readiness.",
+      "route": "pillars/bastion/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-bastion.svg",
+      "path": "M4 21 6 9 3 7V2h4v3h3V2h4v3h3V2h4v5l-3 2 2 12ZM6 9h12M10 21v-5a2 2 0 0 1 4 0v5",
+      "landmark": "Watch house",
+      "focus": [
+        333,
+        214
+      ],
+      "focusUV": [
+        0.187711,
+        0.241263
+      ],
+      "hitRect": [
+        227.5,
+        112.5,
+        211,
+        203
+      ],
+      "nextShot": "Climb the shaded lane to the single door in the crenellated wall.",
+      "exterior": {
+        "id": "exterior/bastion",
+        "image": null,
+        "entry": "The round-topped oak door",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/bastion",
+        "image": null,
+        "firstAction": "Open the readiness chest for supplies and checks.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "demeter": {
+      "id": "demeter",
+      "name": "Garden",
+      "registryName": "Garden",
+      "district": "hearth-district",
+      "formerDistrict": "Hearth Hills",
+      "description": "Plan and enjoy the living landscape.",
+      "route": null,
+      "routeSource": "unassigned",
+      "emblem": "Emblems/pillar-demeter.svg",
+      "path": "M4 21Q17 21 20 3 1 4 5 19M3 22 15 9m-6 6v-5m2 3h4",
+      "landmark": "Terraced garden",
+      "focus": [
+        1296,
+        293
+      ],
+      "focusUV": [
+        0.730552,
+        0.330327
+      ],
+      "hitRect": [
+        1165,
+        209,
+        262,
+        168
+      ],
+      "nextShot": "Approach the beds over the dark gate, aligning the pergola and citrus tree.",
+      "exterior": {
+        "id": "exterior/demeter",
+        "image": null,
+        "entry": "The arched gate below the garden",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/demeter",
+        "image": null,
+        "firstAction": "Choose a planted bed to inspect its history and care.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "ambrosia": {
+      "id": "ambrosia",
+      "name": "Kitchen",
+      "registryName": "Kitchen",
+      "district": "hearth-district",
+      "formerDistrict": "Hearth Hills",
+      "description": "Cook, discover and preserve recipes.",
+      "route": null,
+      "routeSource": "unassigned",
+      "emblem": "Emblems/pillar-ambrosia.svg",
+      "path": "M2 11h20q0 8-10 9-10-1-10-9ZM8 22h8M7 8q-3-2 0-5m5 5q-3-3 0-6m5 6q-3-2 0-5",
+      "landmark": "Bread oven",
+      "focus": [
+        1158,
+        678
+      ],
+      "focusUV": [
+        0.652762,
+        0.764374
+      ],
+      "hitRect": [
+        1043,
+        594,
+        230,
+        168
+      ],
+      "nextShot": "Move past the flour table to the round oven mouth beneath the terracotta eave.",
+      "exterior": {
+        "id": "exterior/ambrosia",
+        "image": null,
+        "entry": "The work counter beside the brick oven",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/ambrosia",
+        "image": null,
+        "firstAction": "Open the recipe book to the current collection.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "artemis": {
+      "id": "artemis",
+      "name": "Animals",
+      "registryName": "Animals",
+      "district": "hearth-district",
+      "formerDistrict": "Hearth Hills",
+      "description": "Care for and remember animal companions.",
+      "route": null,
+      "routeSource": "unassigned",
+      "emblem": "Emblems/pillar-artemis.svg",
+      "path": "M12 11C9 11 2 18 6 21c2 1 4-1 6-1s4 2 6 1c4-3-3-10-6-10ZM2 10a1.5 2.5 0 1 1 3 0 1.5 2.5 0 1 1-3 0Zm5-5a1.5 2.5 0 1 1 3 0 1.5 2.5 0 1 1-3 0Zm7 0a1.5 2.5 0 1 1 3 0 1.5 2.5 0 1 1-3 0Zm5 5a1.5 2.5 0 1 1 3 0 1.5 2.5 0 1 1-3 0Z",
+      "landmark": "Stable yard",
+      "focus": [
+        1544,
+        518
+      ],
+      "focusUV": [
+        0.870349,
+        0.583991
+      ],
+      "hitRect": [
+        1407.5,
+        422,
+        273,
+        192
+      ],
+      "nextShot": "Cross the fence beside the sheep to the stable opening under the truss.",
+      "exterior": {
+        "id": "exterior/artemis",
+        "image": null,
+        "entry": "The gate beside the stable post",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/artemis",
+        "image": null,
+        "firstAction": "Choose an animal by its stall plaque.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "kairos": {
+      "id": "kairos",
+      "name": "Kairos",
+      "registryName": "Kairos",
+      "district": "agora",
+      "formerDistrict": "Old Town",
+      "description": "See the calendar, deadlines and the day ahead.",
+      "route": "pillars/kairos/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-kairos.svg",
+      "path": "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l5 3M12 2v1m9 9h1M2 12h1m9 9v1",
+      "landmark": "Clock tower",
+      "focus": [
+        306,
+        281
+      ],
+      "focusUV": [
+        0.172492,
+        0.316798
+      ],
+      "hitRect": [
+        199,
+        133.5,
+        214,
+        295
+      ],
+      "nextShot": "Hold the brass dial steady while closing on the blue doors beneath it.",
+      "exterior": {
+        "id": "exterior/kairos",
+        "image": null,
+        "entry": "The double door under the clock",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/kairos",
+        "image": null,
+        "firstAction": "Open the day book to a date.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "hermes": {
+      "id": "hermes",
+      "name": "Hermes",
+      "registryName": "Hermes",
+      "district": "agora",
+      "formerDistrict": "Old Town",
+      "description": "Review mail and messages that need a reply.",
+      "route": "pillars/hermes/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-hermes.svg",
+      "path": "M2 5h20v14H2ZM2 5l10 9L22 5M2 19l7-7m13 7-7-7",
+      "landmark": "Courier loggia",
+      "focus": [
+        606,
+        480
+      ],
+      "focusUV": [
+        0.341601,
+        0.54115
+      ],
+      "hitRect": [
+        476,
+        382,
+        260,
+        196
+      ],
+      "nextShot": "Follow the packhorse to the desks beneath the pigeon loft.",
+      "exterior": {
+        "id": "exterior/hermes",
+        "image": null,
+        "entry": "The desk behind the loaded packhorse",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/hermes",
+        "image": null,
+        "firstAction": "Select a mail tray to review correspondence.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "presence": {
+      "id": "presence",
+      "name": "Sylade",
+      "registryName": "Sylade",
+      "district": "agora",
+      "formerDistrict": "Foundry Works",
+      "description": "Preview Sylade, the public profile.",
+      "route": "pillars/sylade/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-presence.svg",
+      "path": "M5 13V8q7 0 15-5v16q-8-6-15-6ZM5 8H2v5h3m3 1 1 7h4l-2-6m5-9v10",
+      "landmark": "Public rostrum",
+      "focus": [
+        929,
+        280
+      ],
+      "focusUV": [
+        0.523675,
+        0.315671
+      ],
+      "hitRect": [
+        796,
+        190,
+        266,
+        180
+      ],
+      "nextShot": "Approach the speaker between the wreath banners. Frame the lectern at the top of the steps.",
+      "exterior": {
+        "id": "exterior/presence",
+        "image": null,
+        "entry": "The entrance behind the speaker",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/presence",
+        "image": null,
+        "firstAction": "Preview the public profile from the rostrum.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "selling": {
+      "id": "selling",
+      "name": "Marketplace",
+      "registryName": "Agora",
+      "district": "agora",
+      "formerDistrict": "Harbor Market",
+      "description": "Follow an item from its first listing to shipment.",
+      "route": "pillars/selling/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-selling.svg",
+      "path": "M4 10h16l-2 11H6ZM2 10h20M6 10l5-7m7 7-5-7M9 14v4m6-4v4",
+      "landmark": "Market stall",
+      "focus": [
+        1367,
+        614
+      ],
+      "focusUV": [
+        0.770575,
+        0.692221
+      ],
+      "hitRect": [
+        1172,
+        503.5,
+        390,
+        221
+      ],
+      "nextShot": "Pass under striped linen toward the brass balance, with produce and textiles in front.",
+      "exterior": {
+        "id": "exterior/selling",
+        "image": null,
+        "entry": "The balance on the counter",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/selling",
+        "image": null,
+        "firstAction": "Choose an item to review its listing and shipping state.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "kin": {
+      "id": "kin",
+      "name": "Kin",
+      "registryName": "Kin",
+      "district": "old-town",
+      "formerDistrict": "Old Town",
+      "description": "Organize family schedules, school paperwork and shared plans.",
+      "route": "pillars/kin/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-kin.svg",
+      "path": "M12 21v-8M6 21h12M12 3a5 5 0 0 0-5 5 4.5 4.5 0 1 0 4 7h2a4.5 4.5 0 1 0 4-7 5 5 0 0 0-5-5ZM9 10l3 3 3-3",
+      "landmark": "Family courtyard",
+      "focus": [
+        539,
+        360
+      ],
+      "focusUV": [
+        0.303833,
+        0.405862
+      ],
+      "hitRect": [
+        399,
+        276.5,
+        280,
+        167
+      ],
+      "nextShot": "Enter the shaded arcade beneath the jacaranda. Preserve the table and bicycle.",
+      "exterior": {
+        "id": "exterior/kin",
+        "image": null,
+        "entry": "The arcade behind the family table",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/kin",
+        "image": null,
+        "firstAction": "Open a protected family workspace from the table.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "chronicle": {
+      "id": "chronicle",
+      "name": "Life story",
+      "registryName": "Life story",
+      "district": "old-town",
+      "formerDistrict": "Old Town",
+      "description": "Curate a private autobiographical record and aspirations.",
+      "route": null,
+      "routeSource": "unassigned",
+      "emblem": "Emblems/pillar-chronicle.svg",
+      "path": "M3 21 17 7M6 18C2 9 13 1 22 2c0 3-1 7-3 9l-5 1 2 1q-3 5-10 5ZM12 21h10",
+      "landmark": "House of stories",
+      "focus": [
+        1062,
+        328
+      ],
+      "focusUV": [
+        0.598647,
+        0.369786
+      ],
+      "hitRect": [
+        966.5,
+        232.5,
+        191,
+        191
+      ],
+      "nextShot": "Climb to the tree relief and oak door in the old red facade.",
+      "exterior": {
+        "id": "exterior/chronicle",
+        "image": null,
+        "entry": "The door below the tree relief",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/chronicle",
+        "image": null,
+        "firstAction": "Choose a volume by period or event.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "apollo": {
+      "id": "apollo",
+      "name": "Apollo",
+      "registryName": "Apollo",
+      "district": "old-town",
+      "formerDistrict": "Old Town",
+      "description": "Review health, fitness and nutrition.",
+      "route": "pillars/apollo/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-apollo.svg",
+      "path": "M12 2v20M8 5q1-3 7-1c8 2 2 6-4 7s-4 5 1 6 5 3 1 4M8 9C5 9 3 7 2 4l5 1",
+      "landmark": "Bath colonnade",
+      "focus": [
+        1517,
+        550
+      ],
+      "focusUV": [
+        0.85513,
+        0.620068
+      ],
+      "hitRect": [
+        1380,
+        448.5,
+        274,
+        203
+      ],
+      "nextShot": "Approach along the turquoise pool edge toward the domed portico.",
+      "exterior": {
+        "id": "exterior/apollo",
+        "image": null,
+        "entry": "The entrance beside the pool",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/apollo",
+        "image": null,
+        "firstAction": "Select an activity or health record after unlocking the private view.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "argus": {
+      "id": "argus",
+      "name": "Argus",
+      "registryName": "Argus",
+      "district": "old-town",
+      "formerDistrict": "Old Town",
+      "description": "Browse a shared gallery of images from across the pillars.",
+      "route": "pillars/argus/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-argus.svg",
+      "path": "M1 12q11-17 22 0-11 17-22 0Zm15 0a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z",
+      "landmark": "Portrait arcade",
+      "focus": [
+        398,
+        679
+      ],
+      "focusUV": [
+        0.224352,
+        0.765502
+      ],
+      "hitRect": [
+        222,
+        575,
+        352,
+        208
+      ],
+      "nextShot": "Move beneath the indigo canopy past the easels toward the light in the studio.",
+      "exterior": {
+        "id": "exterior/argus",
+        "image": null,
+        "entry": "The studio opening behind the portrait easels",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/argus",
+        "image": null,
+        "firstAction": "Select an album from the gallery.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "dionysia": {
+      "id": "dionysia",
+      "name": "Cinema",
+      "registryName": "Cinema",
+      "district": "theatre",
+      "formerDistrict": "Riverside Theatre Quarter",
+      "description": "Watch, discover and curate moving-image entertainment.",
+      "route": null,
+      "routeSource": "unassigned",
+      "emblem": "Emblems/pillar-dionysia.svg",
+      "path": "M3 4h18v16H3ZM3 8h18M3 16h18M8 4v4m8-4v4M8 16v4m8-4v4M11 10l3 2-3 2Z",
+      "landmark": "Red-bannered stage",
+      "focus": [
+        813,
+        392
+      ],
+      "focusUV": [
+        0.458286,
+        0.441939
+      ],
+      "hitRect": [
+        654,
+        270.5,
+        318,
+        243
+      ],
+      "nextShot": "Cross the orchestra floor to the stage between the red flame standards. Hold the side lamps and proscenium.",
+      "exterior": {
+        "id": "exterior/dionysia",
+        "image": null,
+        "entry": "The opening between the red banners",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/dionysia",
+        "image": null,
+        "firstAction": "Choose a screening from the theatre program.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "orpheus": {
+      "id": "orpheus",
+      "name": "Music",
+      "registryName": "Music",
+      "district": "theatre",
+      "formerDistrict": "Riverside Theatre Quarter",
+      "description": "Discover music and curate listening experiences.",
+      "route": null,
+      "routeSource": "unassigned",
+      "emblem": "Emblems/pillar-orpheus.svg",
+      "path": "M8 17V6l12-3v11M8 10l12-3M8 17a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0Zm12-3a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0Z",
+      "landmark": "Harp terrace",
+      "focus": [
+        244,
+        219
+      ],
+      "focusUV": [
+        0.137542,
+        0.2469
+      ],
+      "hitRect": [
+        144.5,
+        154,
+        199,
+        130
+      ],
+      "nextShot": "Look up from the stone seats to the harp and ensemble beneath the russet awning.",
+      "exterior": {
+        "id": "exterior/orpheus",
+        "image": null,
+        "entry": "The curtain beside the harp",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/orpheus",
+        "image": null,
+        "firstAction": "Select a recording from the music stand.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "calliope": {
+      "id": "calliope",
+      "name": "Reading",
+      "registryName": "Reading",
+      "district": "theatre",
+      "formerDistrict": "Riverside Theatre Quarter",
+      "description": "Experience books, audiobooks and narrated stories.",
+      "route": null,
+      "routeSource": "unassigned",
+      "emblem": "Emblems/pillar-calliope.svg",
+      "path": "M6 2h14v19H6a2 2 0 0 1 0-4h14M4 19V4a2 2 0 0 1 2-2m5 0v10l3-2 3 2V2",
+      "landmark": "Reading loggia",
+      "focus": [
+        1184,
+        386
+      ],
+      "focusUV": [
+        0.667418,
+        0.435175
+      ],
+      "hitRect": [
+        1067.5,
+        311,
+        233,
+        150
+      ],
+      "nextShot": "Follow the canal rail to the readers at their table beneath the middle arch.",
+      "exterior": {
+        "id": "exterior/calliope",
+        "image": null,
+        "entry": "The bookcase arch facing the canal",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/calliope",
+        "image": null,
+        "firstAction": "Choose a book or narrated story from the lectern.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "games": {
+      "id": "games",
+      "name": "Games",
+      "registryName": "Games",
+      "district": "theatre",
+      "formerDistrict": "Riverside Theatre Quarter",
+      "description": "Explore the game collection and choose the next session.",
+      "route": "pillars/games/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-games.svg",
+      "path": "M4 16c1-11 8-8 5-13q9 1 9 10l-3 4H7v-5M7 12l-4 2V9l5-4M9 8h.1M5 17h13l2 4H3Z",
+      "landmark": "Chess mosaic",
+      "focus": [
+        1413,
+        742
+      ],
+      "focusUV": [
+        0.796505,
+        0.836528
+      ],
+      "hitRect": [
+        1262,
+        675.5,
+        302,
+        133
+      ],
+      "nextShot": "Move to the near corner of the board and face the seated players along a file.",
+      "exterior": {
+        "id": "exterior/games",
+        "image": null,
+        "entry": "The corner of the mosaic board",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/games",
+        "image": null,
+        "firstAction": "Select a title or resume a session at the table.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "mythos": {
+      "id": "mythos",
+      "name": "Mythos",
+      "registryName": "Mythos",
+      "district": "theatre",
+      "formerDistrict": "Riverside Theatre Quarter",
+      "description": "Create fictional worlds and follow their stories. Keep drafts, essays and inspiration together.",
+      "route": "pillars/mythos/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-mythos.svg",
+      "path": "M3 6q9-5 18 0-1 14-9 16Q4 20 3 6Zm4 4 3 1m4 0 3-1m-8 6q3 3 6 0M12 1v3",
+      "landmark": "Storytelling tower",
+      "focus": [
+        583,
+        131
+      ],
+      "focusUV": [
+        0.328636,
+        0.147689
+      ],
+      "hitRect": [
+        495.5,
+        51.5,
+        175,
+        159
+      ],
+      "nextShot": "Climb the narrow stair behind the audience. Keep the gold stars on indigo above the arched entrance.",
+      "exterior": {
+        "id": "exterior/mythos",
+        "image": null,
+        "entry": "The opening below the star cloth",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/mythos",
+        "image": null,
+        "firstAction": "Open a world from the story table. Keep its state independent of the scene.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "piano": {
+      "id": "piano",
+      "name": "Piano",
+      "registryName": "Piano",
+      "district": "theatre",
+      "formerDistrict": "Riverside Theatre Quarter",
+      "description": "Practice, streaks and the bossa nova path.",
+      "route": "pillars/piano/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-piano.svg",
+      "path": "M2 4h20v16H2ZM7 4v16m5-16v16m5-16v16M6 4v9h2V4m8 0v9h2V4",
+      "landmark": "Instrument workshop",
+      "focus": [
+        255,
+        728
+      ],
+      "focusUV": [
+        0.143743,
+        0.820744
+      ],
+      "hitRect": [
+        134,
+        638,
+        242,
+        180
+      ],
+      "nextShot": "Move under the eave beside the open harpsichord and keep the hanging instruments at left.",
+      "exterior": {
+        "id": "exterior/piano",
+        "image": null,
+        "entry": "The open keyboard case",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/piano",
+        "image": null,
+        "firstAction": "Select a piece from the practice stand.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "foundry": {
+      "id": "foundry",
+      "name": "Foundry",
+      "registryName": "Foundry",
+      "district": "foundry-quarter",
+      "formerDistrict": "Foundry Works",
+      "description": "Track an invention from its first idea through each build.",
+      "route": "pillars/foundry/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-foundry.svg",
+      "path": "M2 13q10 3 20 0l-4 6H6ZM12 3v12M4 11l6-7v8ZM15 5l5 6h-5ZM3 22q3-2 6 0 3-2 6 0 3-2 6 0",
+      "landmark": "Shipwright slipway",
+      "focus": [
+        941,
+        421
+      ],
+      "focusUV": [
+        0.53044,
+        0.474634
+      ],
+      "hitRect": [
+        795.5,
+        292,
+        291,
+        258
+      ],
+      "nextShot": "Walk the plank ramp toward the new hull between the brick piers of the largest arch.",
+      "exterior": {
+        "id": "exterior/foundry",
+        "image": null,
+        "entry": "The central gangplank",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/foundry",
+        "image": null,
+        "firstAction": "Choose a build from the lofting floor.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "forge": {
+      "id": "forge",
+      "name": "Forge",
+      "registryName": "Forge",
+      "district": "foundry-quarter",
+      "formerDistrict": "Foundry Works",
+      "description": "Coordinate AI assignments and review results.",
+      "route": "pillars/forge/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-forge.svg",
+      "path": "M12 2C16 9 9 9 14 14l4-7c8 12-2 15-6 15C2 22 2 11 7 7q0 4 2 4 4-4 3-9Zm-2 19q-3-3 1-6l3 6",
+      "landmark": "Blacksmith bay",
+      "focus": [
+        599,
+        511
+      ],
+      "focusUV": [
+        0.337655,
+        0.576099
+      ],
+      "hitRect": [
+        487,
+        428,
+        224,
+        166
+      ],
+      "nextShot": "Enter the left arch. Hold the furnace at left and anvil to the right.",
+      "exterior": {
+        "id": "exterior/forge",
+        "image": null,
+        "entry": "The workbench in the left bay",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/forge",
+        "image": null,
+        "firstAction": "Open an agent assignment from the work ledger.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "daedalus": {
+      "id": "daedalus",
+      "name": "Technology",
+      "registryName": "Technology",
+      "district": "foundry-quarter",
+      "formerDistrict": "Foundry Works",
+      "description": "Maintain and explore personal computing and electronics.",
+      "route": null,
+      "routeSource": "unassigned",
+      "emblem": "Emblems/pillar-daedalus.svg",
+      "path": "M10 2h4l1 4 4-1 2 3-3 4 3 4-2 3-4-1-1 4h-4l-1-4-4 1-2-3 3-4-3-4 2-3 4 1Zm6 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z",
+      "landmark": "Mechanism workshop",
+      "focus": [
+        1258,
+        433
+      ],
+      "focusUV": [
+        0.709132,
+        0.488162
+      ],
+      "hitRect": [
+        1154,
+        344.5,
+        208,
+        177
+      ],
+      "nextShot": "Follow the ramp of the right arch toward the wooden gear and brass bench work.",
+      "exterior": {
+        "id": "exterior/daedalus",
+        "image": null,
+        "entry": "The bench beneath the large wheel",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/daedalus",
+        "image": null,
+        "firstAction": "Choose a device or system from the bench.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "atlas": {
+      "id": "atlas",
+      "name": "Atlas",
+      "registryName": "Atlas",
+      "district": "foundry-quarter",
+      "formerDistrict": "Foundry Works",
+      "description": "Review pay periods, time off and workplace dates.",
+      "route": "pillars/atlas/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-atlas.svg",
+      "path": "M3 7h18v13H3ZM8 7V4h8v3M3 11q9 5 18 0m-9 1v4",
+      "landmark": "Paymaster’s desk",
+      "focus": [
+        130,
+        549
+      ],
+      "focusUV": [
+        0.073281,
+        0.61894
+      ],
+      "hitRect": [
+        49.5,
+        472,
+        161,
+        154
+      ],
+      "nextShot": "Approach the shaded desk beneath the small awning beside the exterior staircase.",
+      "exterior": {
+        "id": "exterior/atlas",
+        "image": null,
+        "entry": "The desk below the canvas shade",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/atlas",
+        "image": null,
+        "firstAction": "Open the protected calendar or pay ledger.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "iris": {
+      "id": "iris",
+      "name": "Atelier",
+      "registryName": "Atelier",
+      "district": "foundry-quarter",
+      "formerDistrict": "Riverside Theatre Quarter",
+      "description": "Compare art, video and audio versions and track their origins.",
+      "route": null,
+      "routeSource": "unassigned",
+      "emblem": "Emblems/pillar-iris.svg",
+      "path": "M12 2C5 2 2 8 2 12c0 8 9 12 12 8s-5-6 4-6c7 0 4-12-6-12ZM7 10v1m4-5v1m5 0v1M7 15v1",
+      "landmark": "Painter’s loft",
+      "focus": [
+        1546,
+        133
+      ],
+      "focusUV": [
+        0.871477,
+        0.149944
+      ],
+      "hitRect": [
+        1452,
+        60.5,
+        188,
+        145
+      ],
+      "nextShot": "Rise above the crane block and approach the easel from along the glazed balcony.",
+      "exterior": {
+        "id": "exterior/iris",
+        "image": null,
+        "entry": "The balcony door beside the easel",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/iris",
+        "image": null,
+        "firstAction": "Select an asset on the easel to compare versions and provenance.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "titan": {
+      "id": "titan",
+      "name": "Titan",
+      "registryName": "Titan",
+      "district": "harbor",
+      "formerDistrict": "Harbor Market",
+      "description": "Explore coins, precious metals and collection history.",
+      "route": "https://jpavia10.github.io/titan-reliquary/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-titan.svg",
+      "path": "M20 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM9 7h6m-3 0v7M4 15q1 7 8 7t8-7",
+      "landmark": "Mint vault",
+      "focus": [
+        225,
+        268
+      ],
+      "focusUV": [
+        0.126832,
+        0.302142
+      ],
+      "hitRect": [
+        136.5,
+        167,
+        177,
+        202
+      ],
+      "nextShot": "Climb the steps to the bronze doors directly below the relief coin.",
+      "exterior": {
+        "id": "exterior/titan",
+        "image": null,
+        "entry": "The door beneath the relief coin",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/titan",
+        "image": null,
+        "firstAction": "Select a collection tray or provenance register.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "midas": {
+      "id": "midas",
+      "name": "Midas",
+      "registryName": "Midas",
+      "district": "harbor",
+      "formerDistrict": "Harbor Market",
+      "description": "Review cash, debt and financial plans.",
+      "route": "https://jpavia10.github.io/midas-ledger/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-midas.svg",
+      "path": "M3 8q9-6 18 0-9 6-18 0Zm0 0v10q9 6 18 0V8M3 13q9 6 18 0",
+      "landmark": "Counting house",
+      "focus": [
+        608,
+        351
+      ],
+      "focusUV": [
+        0.342728,
+        0.395716
+      ],
+      "hitRect": [
+        501,
+        250,
+        214,
+        202
+      ],
+      "nextShot": "Approach between the standards, lowering from the triple loggia to the door at the stair.",
+      "exterior": {
+        "id": "exterior/midas",
+        "image": null,
+        "entry": "The entrance below the three arches",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/midas",
+        "image": null,
+        "firstAction": "Open a financial workspace behind its own access check.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "icarus": {
+      "id": "icarus",
+      "name": "Icarus",
+      "registryName": "Icarus",
+      "district": "harbor",
+      "formerDistrict": "Harbor Market",
+      "description": "Keep a trading journal with no trading controls.",
+      "route": "pillars/icarus/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-icarus.svg",
+      "path": "M2 17Q5 3 10 3l2 9 2-9q5 0 8 14l-6-6 1 6-5-4-5 4 1-6ZM12 13v9",
+      "landmark": "Signal tower",
+      "focus": [
+        1087,
+        206
+      ],
+      "focusUV": [
+        0.61274,
+        0.232244
+      ],
+      "hitRect": [
+        1027.5,
+        97,
+        119,
+        218
+      ],
+      "nextShot": "Approach along the quay toward the flag lines and the open lookout.",
+      "exterior": {
+        "id": "exterior/icarus",
+        "image": null,
+        "entry": "The watch stair at the base of the signal tower",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/icarus",
+        "image": null,
+        "firstAction": "Choose a journal entry from the watch desk. Keep this view read-only.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "odyssey": {
+      "id": "odyssey",
+      "name": "Odyssey",
+      "registryName": "Odyssey",
+      "district": "harbor",
+      "formerDistrict": "Harbor Market",
+      "description": "Trips, and what the house needs while away.",
+      "route": "pillars/odyssey/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-odyssey.svg",
+      "path": "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM17 7l-3 7-7 3 3-7ZM10 10l4 4",
+      "landmark": "Flagship",
+      "focus": [
+        1394,
+        351
+      ],
+      "focusUV": [
+        0.785795,
+        0.395716
+      ],
+      "hitRect": [
+        1238,
+        212,
+        312,
+        278
+      ],
+      "nextShot": "Cross the water toward the black and gold rail below the flame sail. Keep the lighthouse on the starboard horizon.",
+      "exterior": {
+        "id": "exterior/odyssey",
+        "image": null,
+        "entry": "The gangway at the gilded rail",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/odyssey",
+        "image": null,
+        "firstAction": "Choose a trip from the captain’s chart.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    "quartermaster": {
+      "id": "quartermaster",
+      "name": "Quartermaster",
+      "registryName": "Quartermaster",
+      "district": "harbor",
+      "formerDistrict": "Hearth Hills",
+      "description": "Track stock levels, shipping supplies, deliveries and supply runs.",
+      "route": "pillars/quartermaster/",
+      "routeSource": "R2 concept link",
+      "emblem": "Emblems/pillar-quartermaster.svg",
+      "path": "M2 7l10-5 10 5v11l-10 5-10-5ZM2 7l10 5 10-5M12 12v11M7 5l10 5v5",
+      "landmark": "Bonded warehouse",
+      "focus": [
+        305,
+        617
+      ],
+      "focusUV": [
+        0.171928,
+        0.695603
+      ],
+      "hitRect": [
+        170.5,
+        511,
+        269,
+        212
+      ],
+      "nextShot": "Pass the hoist and bales into the lantern-lit central bay.",
+      "exterior": {
+        "id": "exterior/quartermaster",
+        "image": null,
+        "entry": "The warehouse arch behind the bales",
+        "review": {
+          "status": "pending"
+        }
+      },
+      "interior": {
+        "id": "interior/quartermaster",
+        "image": null,
+        "firstAction": "Select a bin or order from the inventory register.",
+        "review": {
+          "status": "pending"
+        }
+      }
+    }
+  },
+  "counts": {
+    "city": 1,
+    "districts": 9,
+    "pillarExteriors": 42,
+    "pillarInteriors": 42,
+    "totalPlanned": 94,
+    "uniqueImagesInAtlas": 10
+  }
+}

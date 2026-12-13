@@ -1,0 +1,10 @@
+# City atlas integration (stage 1)
+
+Source: Astra's 13 December 2026 Prometheus-Atlas package, schema 3. The ten JPEG plates are byte-identical to the embedded Explore.html presentation assets. Native PNG source and the resampled 8192 export remain archived in the owner's source package; no artificial detail is claimed. The city uses the clean district-label underlay. Runtime labels/emblems are separate.
+
+The root now uses the atlas; legacy.html is the previous root file unchanged. Old hash routes, test/demo parameters and PWA shortcuts route to legacy.html with their query/hash intact. The existing passcode gate is used before boot. No pillar data, storage, authentication, route or privacy contract was modified. 29 recorded app links are retained (27 local, two external); 13 planned destinations are visibly unlinked. This is a matched-landmark 2D camera transition, not true continuous 3D perspective. Each district's original match, span and roll retained. The city image and shell are precached; visited district imagery uses the existing media cache.
+
+## Exterior/intake gate
+42 exterior and 42 interior image slots remain pending. Do not activate an asset simply because a file exists. Require a clean unlabelled plate and separate SVG/UI title, native dimensions, source district landmark anchor/width, destination anchor/width, entry hotspot and route, and owner/independent visual acceptance. Compare architectural topology, scale, realistic material texture, restrained color, sun direction and geography against the approved district; reject arbitrary redesigns, false lettering, cartoon saturation and impossible doors. Keep annotated renders as review references only. Record rejection reasons and regeneration prompt per pillar. Preserve stable IDs. Do not modify authoritative registry or pillar internals. 
+
+Stage 1 tests: node --test proofs/unit/city-atlas.test.mjs. Existing repository checks and browser testing must pass before merge; physical S24 and ultrawide performance still require owner verification.
