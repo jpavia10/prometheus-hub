@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-12T19:51:29Z",
+ "updated": "2026-12-13T19:33:58Z",
  "about": "Forge completions ledger. When ANY fleet AI finishes a task, it appends one entry here: {key, by, what, ts}. key = the task id exactly as Forge shows it (hub/Midas task id like KAI-GEM-10 or MID-MUS-03; Titan homework id like HW-muse-verify-20261113-1; Titan project key T-<ai>-<n> like T-muse-12). Forge (Prometheus Hub, pillars/forge) reads this file live and shows a listed task as 'delivered' even before the integrator flips the queue in its repo. An entry means DELIVERED (the file is in the named Drive folder), not accepted: the integrator's check still decides acceptance, and the queue flip in the repo remains the permanent record. If you cannot edit this file, save DONE_<key>.json with the same fields into the same Drive folder as your deliverable and say so in your report; Sebastian folds those in.",
  "done": [
   {
@@ -2360,7 +2360,13 @@
    "by": "muse",
    "what": "hub_muse_return-ledger-prototype_20261212.html + evidence zip + README in desk incoming",
    "ts": "2026-12-12T19:51:29Z"
+  },
+  {
+   "key": "HUB-MUS-interim-release-20261213",
+   "by": "muse",
+   "what": "Prometheus interim production release merged PR #33 (dd2432c) and deployed live d194 city experience; verified live markers/exterior/legacy/SW",
+   "ts": "2026-12-13T19:33:58Z"
   }
  ],
- "synced": "2026-12-12T20:06:25Z"
+ "synced": "2026-12-13T23:30:34Z"
 }
