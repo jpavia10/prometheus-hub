@@ -22,6 +22,9 @@
 
 Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entry after a change.
 
+### [2026-12-13] Claude: privacy tiers and Midas fold-in proposed (doc only, nothing moved)
+- docs/architecture/PRIVACY-TIERS-PROPOSAL.md: four audience tiers (only me, family, guests, public), a password per tier and a master passphrase plus fingerprint over all, recovery code off Drive; Midas folds into the Hub as an only-me pillar; Titan stays separate until after DUET-4b. Open decision for Joseph; ChatGPT reviews before Astra.
+
 ### [2026-12-13] Claude: four of Grok's clips accepted and published; publish tool fixed (no deploy)
 - docs/review/GROK-CLIPS-2026-12-13.md: four clips accepted and published to prometheus-media-transitions (720p, no audio); kaleido portal sent back as "everything at once"; aurora rejected as a connector.
 - tools/media/publish.mjs now validates before it writes anything (a refused publish used to leave a stray file).
