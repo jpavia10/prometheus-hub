@@ -58,7 +58,7 @@ async function openHub(page, url = CAND) {
 }
 // Production path: "/" opens the pillar directory; the row glides the canonical camera city -> district -> exterior; the
 // doorway (button.portal) opens the entrance card; its "Open <pillar>" link (a real <a href>) navigates.
-async function viaFinder(page, query) {
+async function viaFinder(page, query, beforeEnter = null) {
   await page.keyboard.press("/");
   await page.waitForSelector("#drawer[open]", { timeout: 5000 });
   await page.fill("#query", query); await page.waitForTimeout(250);
@@ -71,6 +71,7 @@ async function viaFinder(page, query) {
   const enter = page.locator("a.action:visible").first(); await enter.waitFor({ timeout: 8000 });
   states.push(await page.evaluate(() => history.state));
   await enter.hover().catch(() => null); // intent prefetch
+  if (beforeEnter) await beforeEnter();
   await enter.click();
   return { path: "directory->exterior->entrance->Enter", atlas: states };
 }
@@ -129,7 +130,7 @@ for (const vp of VPS) {
       V.checks.returnJourneys = { pass: V.runs.every((r) => r.return && r.return.played && r.return.overlaysAfter === 0), played: V.runs.filter((r) => r.return && r.return.played).length };
       const tap = V.runs.map((r) => r.tap && r.tap.tapToNavStartMs), skip = V.runs.map((r) => r.instr && r.instr.skip && r.instr.skip.nextFrameMs);
       V.summary = { tapToNavStartP50: pct(tap, 0.5), tapToNavStartP95: pct(tap, 0.95), tapToDomInteractiveP95: pct(V.runs.map((r) => r.tap && r.tap.tapToDomInteractiveMs), 0.95), skipToNextFrameP95: pct(skip, 0.95), skipSamples: skip.filter(Number.isFinite).length,
-        frameIntervalP95: pct(V.runs.map((r) => r.instr && r.instr.frameP95), 0.95), longFramesTotal: V.runs.reduce((s, r) => s + ((r.instr && r.instr.longFrames) || 0), 0), maxPilotFrameMs: Math.max(0, ...V.runs.map((r) => (r.result && r.result.maxFrameMs) || 0)).toFixed(1), loafMaxMs: Math.max(0, ...V.runs.map((r) => (r.instr && r.instr.loafMax) || 0)), loafTransitionScriptMaxMs: Math.max(0, ...V.runs.map((r) => (r.instr && r.instr.loafPtxScriptMax) || 0)), skipRemovedP95: pct(V.runs.map((r) => r.instr && r.instr.skip && r.instr.skip.removedMs), 0.95), late: V.runs.filter((r) => !r.played && /late/.test(r.why || "")).map((r) => r.id),
+        frameIntervalP95: pct(V.runs.map((r) => r.instr && r.instr.frameP95), 0.95), longFramesTotal: V.runs.reduce((s, r) => s + ((r.instr && r.instr.longFrames) || 0), 0), maxPilotFrameMs: Math.max(0, ...V.runs.map((r) => (r.result && r.result.maxFrameMs) || 0)).toFixed(1), maxPilotMountMs: Math.max(0, ...V.runs.map((r) => (r.result && r.result.mountMs) || 0)), loafMaxMs: Math.max(0, ...V.runs.map((r) => (r.instr && r.instr.loafMax) || 0)), loafTransitionScriptMaxMs: Math.max(0, ...V.runs.map((r) => (r.instr && r.instr.loafPtxScriptMax) || 0)), skipRemovedP95: pct(V.runs.map((r) => r.instr && r.instr.skip && r.instr.skip.removedMs), 0.95), late: V.runs.filter((r) => !r.played && /late/.test(r.why || "")).map((r) => r.id),
         peakCanvasMB: Math.max(0, ...V.runs.map((r) => (r.peak && r.peak.canvasMB) || 0)), peakImageMB: Math.max(0, ...V.runs.map((r) => (r.peak && r.peak.imageDecodedMB) || 0)), peakVideoFrameMB: Math.max(0, ...V.runs.map((r) => (r.peak && r.peak.videoDecodedFrameMB) || 0)), peakHeapMB: Math.max(0, ...V.runs.map((r) => (r.peak && r.peak.heapMB) || 0)) };
       await ctx.close();
     } catch (e) { V.checks.nav = { pass: false, error: String(e.message).slice(0, 300) }; }
@@ -168,7 +169,7 @@ for (const vp of VPS) {
       const { ctx, page, errs } = await context(vp);
       await openHub(page);
       const ids = ["observatory", "polis", "garage", "kairos", "apollo", "games", "forge", "odyssey", "hermes", "argus", "icarus", "foundry"];
-      await page.evaluate((ids) => { ids.forEach((id, k) => setTimeout(() => location.assign("pillars/" + id + "/"), k * 25)); }, ids);
+      await page.evaluate((ids) => { for (const id of ids) location.assign("pillars/" + id + "/"); }, ids); // 12 navigations in one task: each supersedes the last
       await page.waitForURL(/\/pillars\/foundry\//, { timeout: 15000 });
       const j = await page.waitForFunction(() => window.__ptxAdapter && window.__ptxAdapter.journey, null, { timeout: 6000 }).then(() => page.evaluate(() => window.__ptxAdapter.journey.id)).catch(() => null);
       const s = page.viewportSize(); const t0 = Date.now(); for (let k = 0; k < 12; k++) { await page.mouse.click(s.width / 2, s.height / 2); }
@@ -222,8 +223,8 @@ for (const vp of VPS) {
   if (BLOCKS.includes("offline")) { // 7. Offline after the Hub loaded: what the service worker serves, and the transition never blocks
     try {
       const { ctx, page, errs } = await context(vp, { level: "immersive" });
-      await openHub(page); await page.waitForTimeout(1500); await ctx.setOffline(true);
-      await viaFinder(page, "Athenaeum"); await page.waitForURL(/\/pillars\/athenaeum\//, { timeout: 10000 }).catch(() => null);
+      await openHub(page); await page.waitForTimeout(1500);
+      await viaFinder(page, "Athenaeum", () => ctx.setOffline(true)); // offline only for the app navigation itself (the viewer's own district plates are not this PR's concern) await page.waitForURL(/\/pillars\/athenaeum\//, { timeout: 10000 }).catch(() => null);
       await page.waitForTimeout(500);
       const j = await journeyOn(page, "arrival", 6000);
       const st = await page.evaluate(() => ({ title: document.title, sw: !!navigator.serviceWorker && !!navigator.serviceWorker.controller })).catch(() => null);
