@@ -176,7 +176,7 @@
     const m = /^(.+?)\s+remembers?\s*:\s*(.+)$/i.exec(String(clause || "").trim());
     if (!m) return null;
     const who = memOwner(w, m[1]);
-    if (!who) return /^fact\s*[:\-–—]|\b(?:then|else|vs|check|roll|choose)\b/i.test(m[1]) ? null : { error: `There's no place or person called "${m[1].trim()}" to remember that.` };
+    if (!who) return /^fact\s*[:\-–—]|\b(?:then|else|vs|check|roll|choose)\b|[.!?:"“”]/i.test(m[1]) ? null : { error: `There's no place or person called "${m[1].trim()}" to remember that.` };
     const what = m[2].trim().replace(/[.!]$/, "");
     const fact = `${who.name} remembers: ${what}`;
     if (!what || !okText(fact, LIMITS.fact)) return { error: `A memory is limited to ${LIMITS.fact} plain characters.` };
@@ -185,7 +185,7 @@
   /** memoriesOf(state, name) -> what a place or person remembers, oldest first. */
   function memoriesOf(st, name) {
     const head = lower(name) + " remembers: ";
-    return (st.facts || []).filter((f) => lower(f).startsWith(head)).map((f) => f.slice(head.length));
+    return ((st && st.facts) || []).filter((f) => typeof f === "string" && lower(f).startsWith(head)).map((f) => f.slice(head.length));
   }
   /* Who or where holds an item: "" is the party's pack, a character's id, or a place's id (it lies there). */
   function holderValue(w, raw) {
@@ -1724,12 +1724,14 @@
     const effects = Array.isArray(sug.effects) ? sug.effects.filter((x) => typeof x === "string").map((x) => x.replace(/[\n\r]+/g, " ").trim()).filter(Boolean).slice(0, 12) : [];
     const facts = Array.isArray(sug.facts) ? sug.facts.filter((x) => typeof x === "string").map((x) => x.replace(/[;\n\r]+/g, ", ").trim()).filter(Boolean).slice(0, 4) : [];
     if (narration) {
-      const clause = narration.replace(/[.!]$/, "").trim(), e = readEffect(world, clause);
+      const clause = narration.replace(/[.!]$/, "").trim(), e = readEffect(world, clause) || readMemory(world, clause);
       if (e || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
     }
     for (const e of effects) {
       if (/;/.test(e)) { errors.push(`"${e}" holds more than one change.`); continue; }
       if (/^(roll|check|choose)\b/i.test(e) || /^fact\s*[:\-–—]/i.test(e)) continue;
+      const mem = readMemory(world, e);
+      if (mem) { if (mem.error) errors.push(mem.error); continue; }
       const r = readEffect(world, e);
       if (!r) errors.push(`"${e}" isn't a change this world can read.`);
       else if (r.error) errors.push(r.error);

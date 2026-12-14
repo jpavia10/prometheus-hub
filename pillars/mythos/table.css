@@ -577,3 +577,11 @@ textarea.lt-g-in { resize: vertical; }
 .lt-spark.on { border-color: var(--lt-amber, #f0c98a); color: #fff1d8; }
 .lt-s-sky { color: #cfe3ff; }
 @media (prefers-reduced-motion: reduce) { .lt-bannering, .lt-focusing i, .lt-rippling, .lt-quaking { animation: none !important; } .lt-scenery { transition: none; } }
+
+/* ---------- memories: what a place or a person remembers ---------- */
+.lt-mem { grid-column: 2; font-size: 12px; color: var(--lt-ink2); font-style: italic; overflow-wrap: anywhere; }
+.lt-remembers { margin: 10px 0 0; padding: 8px 12px; border-left: 2px solid color-mix(in srgb, var(--lt-gold, #c9a24a) 70%, transparent); max-width: 68ch; }
+.lt-remembers small { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--lt-ink2); }
+.lt-remembers ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.lt-remembers li { font-style: italic; line-height: 1.45; }
+.lt-remembers li + li { margin-top: 2px; }

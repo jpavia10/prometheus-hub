@@ -401,7 +401,7 @@
     d({ op: "addQuest", item: { title: "Make landfall", goal: "at Ember Isle", text: "Find solid ground past the reef." } });
     d({ op: "addQuest", item: { title: "Relight the lighthouse", goal: "Lamp lit", text: "Climb the drowned stair and wake the lamp." } });
     d({ op: "addEvent", item: { title: "Squall", text: "Black clouds roll in over the reef.", chance: 70, when: "at Glass Reef",
-      choices: [{ label: "Reef the sails", check: "Wits vs 12", then: "fact: The sails held", else: "Hull -3" }, { label: "Run before the wind", then: "Mara and Ilo Trust +1; Food -1" }] } });
+      choices: [{ label: "Reef the sails", check: "Wits vs 12", then: "fact: The sails held", else: "Hull -3" }, { label: "Run before the wind", then: "Mara and Ilo Trust +1; Food -1; Glass Reef remembers: a ship that ran from its storm" }] } });
     d({ op: "addEvent", item: { title: "The keeper's stair", text: "Water pours down the steps. The lamp room waits above.", chance: 100, when: "at The Drowned Lighthouse",
       choices: [{ label: "Climb the stair", check: "Grit vs 11", then: "Lamp lit = yes", else: "Hull -1; Mara and Ilo Trust -1" }, { label: "Leave it dark", then: "fact: The lighthouse stays dark" }] } });
     d({ op: "addEvent", item: { title: "Driftwood", text: "A crate of salt fish bobs past the bow.", chance: 20, then: "Food +2" } });
@@ -495,6 +495,8 @@
         el("p", { class: "lt-kicker", text: here ? "The party is at" : "The party is nowhere yet" }),
         el("h3", { class: "lt-place-name", text: here ? here.name : "Choose where to begin" }),
         here && here.text ? el("p", { class: "lt-place-text", text: here.text }) : null,
+        here && E.memoriesOf(world, here.name).length ? el("div", { class: "lt-remembers" }, el("small", { text: "This place remembers" }),
+          el("ul", null, ...E.memoriesOf(world, here.name).slice(-3).map((m) => el("li", { text: m })))) : null,
         paths.length ? el("div", { class: "lt-paths", role: "group", "aria-label": "Paths from here" },
           ...paths.map((s) => el("button", { class: "lt-path", type: "button", "data-go": s.action, disabled: marks.pending ? true : null }, el("span", { "aria-hidden": "true", text: "➝" }), s.label.replace(/^Go to /, "")))) :
           el("p", { class: "lt-fine", text: marks.pending ? `Answer “${(eventOf(marks.pending) || { title: "the event" }).title}” before moving on.` : "No paths lead on from here." })));
@@ -508,7 +510,8 @@
           el("i", { class: "lt-sigil", "aria-hidden": "true", text: c.name.trim().charAt(0).toUpperCase() }),
           el("b", { text: c.name }),
           (world.charFields || []).length ? el("span", { class: "lt-stats" }, ...(world.charFields || []).map((f) => el("span", null, el("small", { text: f.label }), show(c.stats[f.id])))) : null,
-          carries.length ? el("span", { class: "lt-carries" }, "Carries ", carries.map((x) => x.name + (x.qty > 1 ? ` ×${x.qty}` : "")).join(", ")) : null);
+          carries.length ? el("span", { class: "lt-carries" }, "Carries ", carries.map((x) => x.name + (x.qty > 1 ? ` ×${x.qty}` : "")).join(", ")) : null,
+          E.memoriesOf(world, c.name).length ? el("span", { class: "lt-mem", title: E.memoriesOf(world, c.name).join("\n") }, "Remembers ", E.memoriesOf(world, c.name).slice(-1)[0]) : null);
       })),
       rels.length ? el("ul", { class: "lt-bonds", "aria-label": "Bonds" }, ...rels.map((r) => {
         const lo = typeof r.min === "number" ? r.min : -10, hi = typeof r.max === "number" ? r.max : 10, pct = hi === lo ? 50 : Math.round(((r.value - lo) / (hi - lo)) * 100);

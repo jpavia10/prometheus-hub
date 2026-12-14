@@ -57,6 +57,8 @@
     return null;
   }
   /** The scene as the storyteller sees it: who acts, where, with whom, and what the world can spend or gain. */
+  /* names inside a check's branches: commas and semicolons would split the clause, so they become spaces */
+  const plainName = (n) => String(n || "").replace(/[,;]+/g, " ").replace(/\s+/g, " ").trim();
   function read(world, intent) {
     const marks = world.marks || {};
     const here = marks.at ? (world.places || []).find((p) => p.id === marks.at) : null;
@@ -76,6 +78,10 @@
     if (!stat && stats.length && actor) stat = stats.slice().sort((a, b) => statOf(actor, b) - statOf(actor, a))[0];
     const partner = named.find((c) => !actor || c.id !== actor.id) || null;
     const bond = partner && actor ? (world.relations || []).find((r) => (r.a === actor.id && r.b === partner.id) || (r.a === partner.id && r.b === actor.id)) : null;
+    /* what the partner remembers of the actor: a grudge makes it harder, trust makes it easier */
+    const held = partner && actor && E.memoriesOf ? E.memoriesOf(world, partner.name).filter((m) => mentions(m, actor.name)) : [];
+    const grudge = held.filter((m) => /\blet (?:them|him|her) down\b/i.test(m)).pop() || null;
+    const trust = held.filter((m) => /\bstood by (?:them|him|her)\b/i.test(m)).pop() || null;
     const travel = (E.suggestActions(world, 40) || []).filter((s) => s.kind === "travel");
     const goTo = travel.find((s) => mentions(intent, s.label.replace(/^Go to /, "")));
     const ints = world.fields.filter((f) => f.type === "int");
@@ -91,7 +97,7 @@
     const item = items.filter((x) => mentions(intent, x.name)).sort((x, y) => lower(intent).indexOf(lower(x.name)) - lower(intent).indexOf(lower(y.name)))[0] || null;
     const lying = here ? items.filter((x) => x.holder === here.id) : [];
     const carried = item && (!item.holder || !isPlace(item.holder)) ? item : null;
-    return { here, actor, item, carried, lying, itemHere: item && here && item.holder === here.id ? item : null, partner, bond, stat, kind, goTo, costs, gains, toggles, memory, quest, statOf, pending: marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null };
+    return { here, actor, item, carried, lying, itemHere: item && here && item.holder === here.id ? item : null, partner, bond, grudge, trust, stat, kind, goTo, costs, gains, toggles, memory, quest, statOf, pending: marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null };
   }
 
   /* ---------- the offline storyteller ---------- */
@@ -150,7 +156,9 @@
     const scene = s.here ? firstSentence(s.here.text) : "";
     if (scene && rnd(2) === 0) parts.push(scene);
     parts.push(told, pickOf(rnd, MOOD[s.kind || "none"]).replace("{a}", a));
-    if (s.memory) parts.push(`${a} remembers: ${s.memory.replace(/[.!]$/, "")}.`);
+    if (s.memory && !(s.grudge || s.trust)) parts.push(/\sremembers:\s/.test(s.memory) ? `${s.memory.replace(/[.!]$/, "")}.` : `${a} remembers: ${s.memory.replace(/[.!]$/, "")}.`);
+    if (s.grudge) parts.push(`${s.partner.name} hasn't forgotten: ${s.grudge.replace(/[.!]$/, "")}.`);
+    else if (s.trust) parts.push(`${s.partner.name} remembers: ${s.trust.replace(/[.!]$/, "")}.`);
     if (s.bond) parts.push(s.bond.value < 0 ? `${s.partner.name} keeps a careful distance.` : s.bond.value >= 3 ? `${s.partner.name} is right there with them.` : `${s.partner.name} watches to see how it goes.`);
     const success = [], failure = [];
     const consumes = s.carried && /\b(?:drink|drinks|eat|eats|burn|burns|throw|throws|spend|spends|use up|uses up|break|breaks)\b/i.test(intent);
@@ -166,12 +174,21 @@
       success.push(`${s.actor.name} and ${s.partner.name} ${s.bond.label} +1`); failure.push(`${s.actor.name} and ${s.partner.name} ${s.bond.label} -1`);
       why.push(`${s.partner.name} is part of it, so their ${s.bond.label} with ${a} moves either way.`);
     }
+    /* the people involved remember how it went, wherever they go next */
+    if (s.partner && s.actor && (s.kind === "heart" || s.bond)) {
+      const where = s.here ? ` at ${plainName(s.here.name)}` : "";
+      success.push(`${plainName(s.partner.name)} remembers: ${plainName(s.actor.name)} stood by them${where}`);
+      failure.push(`${plainName(s.partner.name)} remembers: ${plainName(s.actor.name)} let them down${where}`);
+      why.push(`${s.partner.name} will remember how this went, and that changes how the next thing between them goes.`);
+    }
     if (!success.length && s.actor && s.stat) {
       // nothing to gain: a success teaches the actor something instead
       success.push(`${s.actor.name} ${s.stat.label} +1`);
       why.push(`Nothing here is worth taking, so success sharpens ${a}'s ${s.stat.label}.`);
     }
-    const vs = 10 + rnd(5) - (s.carried ? 2 : 0);
+    const vs = 10 + rnd(5) - (s.carried ? 2 : 0) + (s.grudge ? 2 : s.trust ? -1 : 0);
+    if (s.grudge) why.push(`${s.partner.name} remembers being let down by ${a}, so the bar is 2 higher.`);
+    else if (s.trust) why.push(`${s.partner.name} remembers ${a} standing by them, so the bar is 1 lower.`);
     if (s.carried) why.push(`The ${s.carried.name} helps, so the bar is 2 lower.`);
     const branch = (success.length ? ` then ${success.join(", ")}` : "") + (failure.length ? ` else ${failure.join(", ")}` : "");
     const r2 = ["places", "charFields", "relations", "rules", "events", "quests", "items"].some((k) => Array.isArray(world[k]) && world[k].length);
