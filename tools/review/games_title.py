@@ -39,6 +39,20 @@ with sync_playwright() as p:
         assert d.locator("#gd-title").inner_text()=="World of Warcraft"
         assert d.locator("#gd-notes").get_by_text("Original one").is_visible()
         assert d.locator("#gd-notes").get_by_text("Original two").count()==0
+        # Switching a deep link while a modal is open must switch the exact title,
+        # or preserve unsaved text and restore the prior URL on cancellation.
+        d.locator("#gd-notes textarea").fill("Unsubmitted note")
+        pg.once("dialog",lambda dialog:dialog.dismiss())
+        pg.evaluate("location.hash='game=anno117'")
+        pg.wait_for_function("location.hash==='#game=wow'")
+        assert d.locator("#gd-title").inner_text()=="World of Warcraft"
+        assert d.locator("#gd-notes textarea").input_value()=="Unsubmitted note"
+        pg.once("dialog",lambda dialog:dialog.accept())
+        pg.evaluate("location.hash='game=anno117'")
+        pg.wait_for_function("document.querySelector('#gd-title').textContent==='Anno 117: Pax Romana'")
+        assert d.is_visible()
+        assert d.locator("#gd-notes textarea").input_value()=="Build next harbor — manual note"
+        assert pg.evaluate("JSON.stringify(JSON.parse(localStorage.getItem('prometheus.games.backlog'))[0])")==original
         assert not errors,errors
         print(f"PASS {w}x{h}: exact title deep link, two-note fixture, manual progress persisted, unrelated note unchanged, honest launch unavailable")
         c.close()
