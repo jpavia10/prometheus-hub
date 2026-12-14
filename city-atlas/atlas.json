@@ -739,7 +739,8 @@
         "review": {
           "status": "pending"
         }
-      }
+      },
+      "placeholderRoute": "pillars/elysium/"
     },
     "athenaeum": {
       "id": "athenaeum",
@@ -897,7 +898,8 @@
         "review": {
           "status": "pending"
         }
-      }
+      },
+      "placeholderRoute": "pillars/academia/"
     },
     "archimedes": {
       "id": "archimedes",
@@ -976,7 +978,8 @@
         "review": {
           "status": "pending"
         }
-      }
+      },
+      "placeholderRoute": "pillars/archimedes/"
     },
     "aesthetica": {
       "id": "aesthetica",
@@ -1055,7 +1058,8 @@
         "review": {
           "status": "pending"
         }
-      }
+      },
+      "placeholderRoute": "pillars/aesthetica/"
     },
     "polis": {
       "id": "polis",
@@ -1766,7 +1770,8 @@
         "review": {
           "status": "pending"
         }
-      }
+      },
+      "placeholderRoute": "pillars/demeter/"
     },
     "ambrosia": {
       "id": "ambrosia",
@@ -1845,7 +1850,8 @@
         "review": {
           "status": "pending"
         }
-      }
+      },
+      "placeholderRoute": "pillars/ambrosia/"
     },
     "artemis": {
       "id": "artemis",
@@ -1924,7 +1930,8 @@
         "review": {
           "status": "pending"
         }
-      }
+      },
+      "placeholderRoute": "pillars/artemis/"
     },
     "kairos": {
       "id": "kairos",
@@ -2398,7 +2405,8 @@
         "review": {
           "status": "pending"
         }
-      }
+      },
+      "placeholderRoute": "pillars/chronicle/"
     },
     "apollo": {
       "id": "apollo",
@@ -2635,7 +2643,8 @@
         "review": {
           "status": "pending"
         }
-      }
+      },
+      "placeholderRoute": "pillars/dionysia/"
     },
     "orpheus": {
       "id": "orpheus",
@@ -2714,7 +2723,8 @@
         "review": {
           "status": "pending"
         }
-      }
+      },
+      "placeholderRoute": "pillars/orpheus/"
     },
     "calliope": {
       "id": "calliope",
@@ -2793,7 +2803,8 @@
         "review": {
           "status": "pending"
         }
-      }
+      },
+      "placeholderRoute": "pillars/calliope/"
     },
     "games": {
       "id": "games",
@@ -3267,7 +3278,8 @@
         "review": {
           "status": "pending"
         }
-      }
+      },
+      "placeholderRoute": "pillars/daedalus/"
     },
     "atlas": {
       "id": "atlas",
@@ -3425,7 +3437,8 @@
         "review": {
           "status": "pending"
         }
-      }
+      },
+      "placeholderRoute": "pillars/iris/"
     },
     "titan": {
       "id": "titan",

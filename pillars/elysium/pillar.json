@@ -1,0 +1,17 @@
+{
+  "manifest": 1,
+  "id": "elysium",
+  "name": "Elysium Retreat",
+  "state": "proposed",
+  "implementationStatus": "placeholder",
+  "route": "pillars/elysium/",
+  "mission": "Enjoy beautiful environments without obligations or scores.",
+  "signature": "Reserved: A quiet colonnade",
+  "owns": [],
+  "reads": [],
+  "publishes": [],
+  "search": [],
+  "commands": [],
+  "records": [],
+  "events": []
+}

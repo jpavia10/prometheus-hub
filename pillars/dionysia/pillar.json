@@ -1,0 +1,17 @@
+{
+  "manifest": 1,
+  "id": "dionysia",
+  "name": "Dionysia Cinema",
+  "state": "proposed",
+  "implementationStatus": "placeholder",
+  "route": "pillars/dionysia/",
+  "mission": "Watch, discover and curate moving-image entertainment.",
+  "signature": "Reserved: The screening room",
+  "owns": [],
+  "reads": [],
+  "publishes": [],
+  "search": [],
+  "commands": [],
+  "records": [],
+  "events": []
+}

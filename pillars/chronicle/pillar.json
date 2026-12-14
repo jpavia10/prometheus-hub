@@ -1,0 +1,17 @@
+{
+  "manifest": 1,
+  "id": "chronicle",
+  "name": "Chronicle · Life Story",
+  "state": "proposed",
+  "implementationStatus": "placeholder",
+  "route": "pillars/chronicle/",
+  "mission": "Curate a private autobiographical record and aspirations.",
+  "signature": "Reserved: The archive",
+  "owns": [],
+  "reads": [],
+  "publishes": [],
+  "search": [],
+  "commands": [],
+  "records": [],
+  "events": []
+}

@@ -1,0 +1,17 @@
+{
+  "manifest": 1,
+  "id": "daedalus",
+  "name": "Daedalus Workshop",
+  "state": "proposed",
+  "implementationStatus": "placeholder",
+  "route": "pillars/daedalus/",
+  "mission": "Maintain and explore personal computing and electronics.",
+  "signature": "Reserved: The workbench",
+  "owns": [],
+  "reads": [],
+  "publishes": [],
+  "search": [],
+  "commands": [],
+  "records": [],
+  "events": []
+}

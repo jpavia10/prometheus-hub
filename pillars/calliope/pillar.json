@@ -1,0 +1,17 @@
+{
+  "manifest": 1,
+  "id": "calliope",
+  "name": "Calliope Reading Room",
+  "state": "proposed",
+  "implementationStatus": "placeholder",
+  "route": "pillars/calliope/",
+  "mission": "Experience books, audiobooks and narrated stories.",
+  "signature": "Reserved: The reading desk",
+  "owns": [],
+  "reads": [],
+  "publishes": [],
+  "search": [],
+  "commands": [],
+  "records": [],
+  "events": []
+}

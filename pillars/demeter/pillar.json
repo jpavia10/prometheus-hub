@@ -1,0 +1,17 @@
+{
+  "manifest": 1,
+  "id": "demeter",
+  "name": "Demeter Conservatory",
+  "state": "proposed",
+  "implementationStatus": "placeholder",
+  "route": "pillars/demeter/",
+  "mission": "Plan and enjoy the living landscape.",
+  "signature": "Reserved: The planted beds",
+  "owns": [],
+  "reads": [],
+  "publishes": [],
+  "search": [],
+  "commands": [],
+  "records": [],
+  "events": []
+}
