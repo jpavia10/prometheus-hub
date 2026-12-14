@@ -13,6 +13,8 @@ const PILOTS = {
   titan: () => import("./pilots/titan.mjs"),
   athenaeum: () => import("./pilots/athenaeum.mjs"),
   foundry: () => import("./pilots/foundry.mjs"),
+  hearth: () => import("./pilots/hearth.mjs"),
+  mythos: () => import("./pilots/mythos.mjs"),
   generic: () => import("./pilots/generic.mjs"),
 };
 const ADDR = "https://jpavia10.github.io/prometheus-media-transitions/";

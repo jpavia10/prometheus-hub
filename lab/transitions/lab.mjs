@@ -35,7 +35,7 @@ function show(id) {
 // Descriptor JSON is tiny and fetched on intent (hover/focus/touchstart) and at idle; navigation never waits for it.
 const resolved = {};
 const fetchDesc = (key) => descriptor(key).then((d) => (resolved[key] = d)).catch(() => null);
-(window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => ["titan", "athenaeum", "foundry", "generic-kairos"].forEach(fetchDesc));
+(window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => ["titan", "athenaeum", "foundry", "hearth", "mythos", "generic-kairos"].forEach(fetchDesc));
 document.querySelectorAll("[data-tx]").forEach((a) => {
   const key = a.dataset.tx;
   const warm = () => fetchDesc(key).then((d) => d && player.prefetch(d));

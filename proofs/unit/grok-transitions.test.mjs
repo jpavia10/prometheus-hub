@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { validateDescriptor, planTransition, aspectClass, effectiveLevel, PILLARS } from "../../lab/transitions/plan.mjs";
 const load = (k) => JSON.parse(fs.readFileSync(new URL("../../lab/transitions/descriptors/" + k + ".json", import.meta.url), "utf8"));
-const ALL = ["titan", "athenaeum", "foundry", "generic-kairos"];
+const ALL = ["titan", "athenaeum", "foundry", "hearth", "mythos", "generic-kairos"];
 test("42 stable ids", () => assert.equal(PILLARS.length, 42));
 test("descriptors valid", () => { for (const k of ALL) assert.deepEqual(validateDescriptor(load(k)), [], k); });
 test("navigation is never blocked", () => { for (const k of ALL) for (const requested of ["direct", "expressive", "immersive"]) for (const [w, h] of [[390, 844], [844, 390], [3440, 1440]]) { const p = planTransition(load(k), { width: w, height: h, requested }); assert.equal(p.navigate, "now"); assert.equal(p.blocksNavigationMs, 0); } });
@@ -15,3 +15,4 @@ test("save-data downgrades immersive", () => assert.equal(effectiveLevel({ reque
 test("sound off by default", () => { for (const k of ALL) assert.equal(planTransition(load(k), { requested: "immersive" }).sound, false); });
 test("titan protected gateway rules", () => { const d = load("titan"); d.resources.readsDestinationData = true; assert.ok(validateDescriptor(d).length > 0); const e = load("titan"); e.destination.routeKind = "hub-page"; assert.ok(validateDescriptor(e).length > 0); });
 test("invalid descriptor falls back to instant", () => assert.equal(planTransition({ descriptor: "x" }).mode, "instant"));
+test("hearth and mythos read no destination data and stay hub pages", () => { for (const k of ["hearth", "mythos"]) { const d = load(k); assert.equal(d.resources.readsDestinationData, false); assert.equal(d.destination.routeKind, "hub-page"); assert.equal(d.destination.route, "../../pillars/" + k + "/"); } });

@@ -21,6 +21,8 @@ main { padding: 18px; }
 .door-titan .glyph { background: radial-gradient(circle at 50% 40%, #c9a467 0 18%, #6d4f22 19% 21%, transparent 22%), radial-gradient(circle at 50% 40%, rgba(217,184,120,.25), transparent 55%); }
 .door-athenaeum .glyph { background: repeating-linear-gradient(90deg, transparent 0 14%, rgba(233,236,243,.22) 14% 18%), linear-gradient(90deg, transparent 47%, rgba(255,214,150,.6) 50%, transparent 53%); mask: linear-gradient(180deg, #000 70%, transparent); }
 .door-foundry .glyph { background: radial-gradient(circle at 40% 42%, transparent 0 11%, rgba(206,160,92,.7) 12% 16%, transparent 17%), radial-gradient(circle at 62% 46%, transparent 0 7%, rgba(206,160,92,.6) 8% 11%, transparent 12%), linear-gradient(180deg, transparent 52%, rgba(255,140,40,.55) 54%, transparent 57%); }
+.door-hearth .glyph { background: linear-gradient(180deg, transparent 30%, rgba(255,190,110,.6) 31% 45%, transparent 46%), radial-gradient(circle at 50% 80%, rgba(255,200,130,.55), transparent 40%); }
+.door-mythos .glyph { background: radial-gradient(circle at 40% 40%, rgba(120,140,190,.6), transparent 30%), radial-gradient(circle at 62% 60%, rgba(233,236,243,.35) 0 6%, transparent 7%); }
 .door-generic .glyph { background: radial-gradient(circle at 50% 42%, transparent 0 16%, rgba(244,236,222,.5) 17% 18%, transparent 19%); }
 .dest { max-width: 760px; padding: 8vh 0; } .dest h1 { font-weight: 300; font-size: clamp(34px, 6vw, 64px); letter-spacing: .03em; margin: 0 0 12px; } .dest p { color: var(--pearl-dim); line-height: 1.5; }
 .go, .back { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; margin: 18px 12px 0 0; border-radius: 999px; font: 500 16px/1 "Outfit", system-ui, sans-serif; text-decoration: none; cursor: pointer; }

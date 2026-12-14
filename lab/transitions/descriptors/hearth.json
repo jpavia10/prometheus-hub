@@ -1,0 +1,97 @@
+{
+ "$schema": "../schema/transition-descriptor.v1.schema.json",
+ "descriptor": "prometheus.transition",
+ "version": 1,
+ "id": "tx.city~hearth.lit-window.v1",
+ "origin": {
+  "scene": "city",
+  "anchor": "WORLD"
+ },
+ "destination": {
+  "pillar": "hearth",
+  "scene": "exterior:hearth",
+  "route": "../../pillars/hearth/",
+  "routeKind": "hub-page",
+  "note": "Threshold gesture only; shows no Hearth data and does not touch the Hearth app or its 3D house."
+ },
+ "style": {
+  "signature": "lit-window",
+  "family": "home-threshold",
+  "grammar": [
+   "approach",
+   "landmark-match",
+   "threshold",
+   "arrival"
+  ],
+  "motif": "windows light one by one, the front door swings in perspective, warm spill becomes the room; shows no real occupancy or home data"
+ },
+ "anchors": {
+  "entry": "WORLD",
+  "exit": "VEIL"
+ },
+ "levels": {
+  "direct": {
+   "durationMs": 0
+  },
+  "expressive": {
+   "durationMs": 1300,
+   "layers": [
+    "procedural:hearth.lit-window"
+   ]
+  },
+  "immersive": {
+   "durationMs": 3200,
+   "layers": [
+    "plate",
+    "procedural:hearth.lit-window"
+   ]
+  }
+ },
+ "variants": {
+  "portrait": {
+   "plate": "worlds/remaster-hearth@1",
+   "fit": "cover-focal",
+   "focal": {
+    "x": 0.51,
+    "y": 0.64
+   }
+  },
+  "landscape": {
+   "plate": "worlds/remaster-hearth@1",
+   "fit": "cover-focal",
+   "focal": {
+    "x": 0.51,
+    "y": 0.64
+   }
+  },
+  "ultrawide": {
+   "inherit": "landscape",
+   "fit": "contain-with-wings"
+  }
+ },
+ "accessibility": {
+  "reducedMotion": "fade",
+  "reducedMotionMs": 220,
+  "flashSafe": true,
+  "announce": "Opening the Hearth"
+ },
+ "audio": {
+  "default": "off",
+  "source": "none"
+ },
+ "resources": {
+  "maxBytes": 900000,
+  "requiresWebGL": false,
+  "prefetch": "on-intent",
+  "readsDestinationData": false
+ },
+ "fallback": {
+  "order": [
+   "procedural",
+   "instant"
+  ],
+  "assetTimeoutMs": 900,
+  "hardCapMs": 4200,
+  "offline": "procedural"
+ }
+}
