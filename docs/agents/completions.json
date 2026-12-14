@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-14T18:19:15Z",
+ "updated": "2026-12-14T17:34:53Z",
  "about": "Forge completions ledger. When ANY fleet AI finishes a task, it appends one entry here: {key, by, what, ts}. key = the task id exactly as Forge shows it (hub/Midas task id like KAI-GEM-10 or MID-MUS-03; Titan homework id like HW-muse-verify-20261113-1; Titan project key T-<ai>-<n> like T-muse-12). Forge (Prometheus Hub, pillars/forge) reads this file live and shows a listed task as 'delivered' even before the integrator flips the queue in its repo. An entry means DELIVERED (the file is in the named Drive folder), not accepted: the integrator's check still decides acceptance, and the queue flip in the repo remains the permanent record. If you cannot edit this file, save DONE_<key>.json with the same fields into the same Drive folder as your deliverable and say so in your report; Sebastian folds those in.",
  "done": [
   {
@@ -2390,19 +2390,7 @@
    "by": "muse",
    "what": "V4.1 round 2 Forge/ledger: FX-20261214-PLACEHOLDER-PROOF accepted+delivered (13/13 placeholders verified main 662e90db, unit 23/23, browser 390x844+3440x1440 26/26) and FX-20261214-ASTRA-8K-MASTERS offered muse->astra (9 archives/51 PNGs 8192x4096, SHA-256==pack.json masterSha256, deposit Sebastian/Prometheus 8K masters/) via PR #58 head e5cbbdc8 (open, unmerged; branch offer not dispatched, no A…",
    "ts": "2026-12-14T17:34:53Z"
-  },
-  {
-   "key": "V41-R3-MUSE-QA",
-   "by": "muse",
-   "what": "V4.1 round3: browser QE 3 viewports; corrective PRs #57 Finder ranking retargeted 42/42, #60 Kairos, #61 skip-seen, #62 backup bridge, #63 stamp/SW, #64 Worlds label, #65 a11y; Grok/Carbon/Mythos/Astra/fleet audit reports desk incoming",
-   "ts": "2026-12-14T18:10:00Z"
-  },
-  {
-   "key": "V41-R4-MUSE-ASTRA-ARBITRATION",
-   "by": "muse",
-   "what": "V4.1 round4 Track D: PR #58 open/unmerged merge-tree clean vs main cf13b2f5, Astra 8K offer undispatched, no Drive deposit (0 Prometheus-8K files); arbitration evidence close #38-41 superseded-by-#48/media-worlds and #37 Cosmos superseded-by-live-Parallax (branches kept, Muse closed/merged nothing); acceptance ledger r4 (14 records, Finder regressed-flag cleared 42/42 at cf13b2f5, Mythos 25/25 at…",
-   "ts": "2026-12-14T18:19:15Z"
   }
  ],
- "synced": "2026-12-14T19:37:08Z"
+ "synced": "2026-12-14T17:42:26Z"
 }

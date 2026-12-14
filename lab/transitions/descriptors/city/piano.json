@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~piano.curtain-stage.v1",
+  "origin": {
+    "scene": "exterior:piano",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "piano",
+    "scene": "exterior:piano",
+    "route": "../../pillars/piano/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Piano data. Landmark: The open keyboard case."
+  },
+  "style": {
+    "signature": "curtain-stage",
+    "family": "curtain-stage",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The camera slides across the fallboard and drops into the case; felt hammers rise one by one like a theatre audience standing, and the key under the visitor's finger is the doorway.",
+    "pilot": "district",
+    "params": {
+      "family": "curtain-stage",
+      "accent": "#A3917B",
+      "focal": {
+        "x": 0.144,
+        "y": 0.821
+      },
+      "emblem": "M2 4h20v16H2ZM7 4v16m5-16v16m5-16v16M6 4v9h2V4m8 0v9h2V4",
+      "seed": 4505,
+      "scene": "piano",
+      "name": "Piano",
+      "interior": "planned"
+    },
+    "interaction": "press (pointer or tilt steers pilots/scenes.mjs#piano; never required; tap/key skips)"
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "VEIL"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.curtain-stage"
+      ]
+    },
+    "immersive": {
+      "durationMs": 3400,
+      "layers": [
+        "plate",
+        "procedural:district.curtain-stage"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-piano@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.144,
+        "y": 0.821
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-piano@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.144,
+        "y": 0.821
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Piano"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 4900,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
+}
