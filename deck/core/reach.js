@@ -154,11 +154,10 @@ export function eventsSince(iso, n = 8) {
 
 /* Unified whole-device backup across localStorage AND Argus IndexedDB photo blobs.
    External origins (Titan Reliquary, Midas Ledger) maintain separate backups and are explicitly excluded. */
-/* What a device backup carries (Claude, 2026-12-05): every hub pillar, Kin's own keys (kin.*: the asked questions, tree view, relationship tool),
-   and Titan's on-device settings and unsent answers (titan.*, tr_*), so a new phone gets them back. Midas stays out: its book is encrypted
-   and has its own export. */
-const OURS = (k) => /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.|titan\.|tr_)/.test(k);
-export const EXCLUDED_EXTERNAL = ["midas"];
+/* V4.1: protected gateways retain their own backup/restore. Legacy protected keys are skipped before device reads and never written by this adapter. This is a cooperating-script boundary, not browser-origin isolation. */
+const OURS = (k) => /^(?!(?:prometheus(?:-hub)?\.|prom\.deck\.)(?:titan|midas)(?:[._:-]|$))(?:prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/.test(k);
+const PROTECTED = (k) => /^(?:(?:prometheus(?:-hub)?\.|prom\.deck\.)?(?:titan|midas)(?:[._:-]|$)|tr_)/.test(k);
+export const EXCLUDED_EXTERNAL = ["titan", "midas"];
 let idbCache = null;
 
 function stableChecksum(keys, idb) {
@@ -308,7 +307,8 @@ export function backupAll(photoSnapshot, photoStatus) {
       if (k && OURS(k)) keys[k] = s.getItem(k);
     }
   }
-  const idb = photoSnapshot ?? readIdbSnapshotSync(keys);
+  const rawIdb = photoSnapshot ?? readIdbSnapshotSync(keys);
+  const idb = Array.isArray(rawIdb["prometheus-argus/photos"]) ? {"prometheus-argus/photos":rawIdb["prometheus-argus/photos"]} : {};
   /* the live read carries every photo: drop the local mirror of the same rows so the file does not hold them twice */
   if (photoSnapshot && keys["prometheus.argus.idbSnapshot"] === JSON.stringify(photoSnapshot["prometheus-argus/photos"])) delete keys["prometheus.argus.idbSnapshot"];
   const inventory = {};
@@ -360,7 +360,8 @@ export function previewRestore(file) {
     change,
     same,
     idbCount: idbRows.length,
-    excludedExternal: Array.isArray(file.excludedExternal) ? file.excludedExternal : [...EXCLUDED_EXTERNAL],
+    excludedExternal: [...EXCLUDED_EXTERNAL],
+    protectedSkipped: Object.keys(file.keys).filter(PROTECTED).length,
     pillars: [...new Set([...add, ...change].map((k) => k.startsWith("prom.deck.") ? "hub" : k.startsWith("hearth.") ? "hearth" : (k.split(".")[1] || "hub")))],
   };
 }
@@ -449,5 +450,5 @@ export function rollbackRestore() {
     if (OURS(k)) s.setItem(k, v);
   }
   for (const k of Array.isArray(snap.added) ? snap.added : []) if (OURS(k) && !(k in snap.keys)) s.removeItem(k);
-  return Object.keys(snap.keys).length;
+  return Object.keys(snap.keys).filter(OURS).length;
 }

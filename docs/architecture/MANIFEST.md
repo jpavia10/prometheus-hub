@@ -33,3 +33,6 @@ Rows saved before that envelope existed are migrated in place the next time `kit
 ## 4. Whole-Device Backup & Restore (`deck/core/reach.js` + `kit/bus.js`)
 - Covers all `prometheus.*`, `prometheus-hub.*`, `prom.deck.*`, and `hearth.*` `localStorage` keys **plus** Argus IndexedDB photo payloads (`prometheus-argus/photos`, preserved with `blobDataUrl` and metadata).
 - Computes an integrity checksum (`integrity`), records a session rollback snapshot (`prometheus.backup.rollback`) before writing, never deletes keys absent from the backup file, and explicitly lists external protected sites in `excludedExternal: ["titan", "midas"]`.
+
+### V4.1 protected backup boundary
+Both `deck/core/reach.js` and `kit/bus.js` exclude `titan.*`, `tr_*`, `midas.*` and known protected aliases under `prometheus.*`, `prometheus-hub.*`, and `prom.deck.*`. Export enumerates keys but does not read their values. Old imports and rollback snapshots skip these keys and show a protected skip count. Original files are not modified. The shared backup retains ordinary Hub and Kin state and Argus photos. This is a policy guard, not origin isolation. Decrypted vault-state, all historical aliases, direct cross-store readers and other consumers require separate audits.
