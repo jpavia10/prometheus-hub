@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "carbon-v41-world-state-20261214-1803",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49350907506",
+   "before": {
+    "ref": "main",
+    "commit": "45ecfb6c4b86b0a3699f5fefb828f178fd91fd5e"
+   },
+   "after": {
+    "ref": "carbon/v41-world-state",
+    "commit": "1a774942b70748c3ebdea7cc573ab784e6a57527"
+   },
+   "taken": "2026-12-14T18:08:09Z"
+  },
+  {
    "label": "duet-mythos-r1-20261214-1743",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49349296523",
