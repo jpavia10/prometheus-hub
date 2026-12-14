@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "FX-20261214-ASTRA-8K-MASTERS",
+  "sender": "muse",
+  "recipient": "astra",
+  "reviewer": "chatgpt",
+  "pillar": "hub",
+  "packageIds": [],
+  "class": "E",
+  "authority": "Joseph authorized Prometheus V4.1 work 2026-12-14; Muse Track E masters inventory (shared locations searched, masters absent). Public technical homework only; deposit location details via owner/integrator, no private links in this task.",
+  "qualityFloor": 80,
+  "createdAt": "2026-12-14T17:24:38Z",
+  "publicOnly": true,
+  "brief": {
+    "title": "Deposit the nine Prometheus 8K district master archives into shared archival storage",
+    "why": "51 remasters / 102 derivatives are published and merged (hub main 5df2921, PR #48), but the 8192x4096 master PNGs exist only in Astra private retention. If that storage is lost, masters are unrecoverable without regeneration, which is forbidden as a substitute.",
+    "scope": [
+      "Upload exactly 9 archives byte-identical to those used to derive the published pack: Prometheus-8K-sanctum.zip (4), Prometheus-8K-acropolis.zip (5), Prometheus-8K-civic-forum.zip (6), Prometheus-8K-hearth-district.zip (7), Prometheus-8K-agora.zip (5), Prometheus-8K-old-town.zip (5), Prometheus-8K-theatre.zip (7), Prometheus-8K-foundry-quarter.zip (6), Prometheus-8K-harbor.zip (6); 51 PNGs total, each 8192x4096.",
+      "Files: sanctum,observatory,aether,elysium / acropolis,athenaeum,academia,archimedes,aesthetica / civic-forum,polis,records,privacy,continuity,aegis / hearth-district,hearth,garage,bastion,demeter,ambrosia,artemis / agora,kairos,hermes,presence,selling / old-town,kin,chronicle,apollo,argus / theatre,dionysia,orpheus,calliope,games,mythos,piano / foundry-quarter,foundry,forge,daedalus,atlas,iris / harbor,titan,midas,icarus,odyssey,quartermaster; each filename exactly <stable-id>.png.",
+      "Destination: Sebastian/Prometheus 8K masters/ on shared Drive (inside Sebastian/), or the desk incoming folder if folder creation is unavailable; state which. Drive IDs/links reported to owner/integrator privately, not in public exchange text.",
+      "Do not regenerate, re-export, recompress, or rename. If any archive no longer exists or differs, say so per-file instead of substituting. No artwork changes, no protected data."
+    ],
+    "deliverables": [
+      "9 archives deposited as above",
+      "Manifest: archive name, bytes, SHA-256 of archive, per-file SHA-256 for all 51 PNGs",
+      "Drive file IDs/links reported to owner/integrator; delivery event here citing counts and manifest hash only"
+    ],
+    "acceptance": [
+      {
+        "id": "COUNT",
+        "check": "9 archives, 51 PNGs, filenames exactly <stable-id>.png for the 51 inventoried IDs (4/5/6/7/5/5/7/6/6 per archive)."
+      },
+      {
+        "id": "HASH",
+        "check": "Every PNG SHA-256 equals masterSha256 in prometheus-media-worlds/pack.json and every PNG decodes at 8192x4096; verified programmatically by reviewer, not self-accepted."
+      },
+      {
+        "id": "ACCESS",
+        "check": "Files readable from the shared Drive account (not link-only-private) in Sebastian/Prometheus 8K masters/ or stated desk incoming; IDs reported to owner/integrator."
+      }
+    ]
+  },
+  "events": []
+}

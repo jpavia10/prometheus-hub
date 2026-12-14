@@ -6,6 +6,53 @@
   const app = $("#app");
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+  // V4.1 daybook pure contracts; kept in the existing app for offline parity.
+  /* DAYBOOK_CONTRACT_START */
+function civilDate(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+"T12:00:00Z");return Number.isFinite(+d)&&d.toISOString().slice(0,10)===s;}
+function civilAdd(s,n){if(!civilDate(s)||!Number.isInteger(n))throw Error("Invalid civil date");const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function projectDay(events,deadlines,date){
+ if(!civilDate(date))return [];
+ const rows=[], own=new Set(), seen=new Set();
+ for(const e of events){if(!e||typeof e.id!=="string"||!e.id)continue;own.add(e.id);if(e.date!==date||seen.has("kairos:"+e.id))continue;seen.add("kairos:"+e.id);rows.push({id:e.id,ref:e.id,source:"kairos",title:String(e.title||"Untitled event"),date:e.date,time:typeof e.time==="string"?e.time:"",type:"event",kind:e.pillar||"event"});}
+ for(const d of deadlines){if(!d||d.done||d.date!==date||d.source==="kairos"&&own.has(d.ref))continue;const id=d.ref||d.id;if(!id)continue;const key=JSON.stringify([d.source,id]);if(seen.has(key))continue;seen.add(key);rows.push({...d,title:String(d.title||"Untitled obligation"),type:d.fixed?"reference":"obligation"});}
+ return rows.sort((a,b)=>(a.time||"").localeCompare(b.time||"")||a.title.localeCompare(b.title));
+}
+function ownerHref(row,records){
+ if(!row||row.source==="kairos"||row.source==="kairos-fixed")return "";
+ const ref=String(row.ref||"");
+ const parsed=records?.parse(ref);
+ if(parsed&&/^[a-z0-9-]+$/.test(parsed.pillar)&&records.collection?.(parsed.pillar,parsed.collection))return "../"+parsed.pillar+"/#rec="+encodeURIComponent(ref);
+ const source=String(row.source||"").split(/[-:./ ]/)[0];
+ return /^[a-z0-9-]+$/.test(source)&&records?.visibility&&records?.collection&&["garage","hearth","records","kin","odyssey","aegis","hermes","bastion","selling","quartermaster","atlas","privacy","apollo","foundry","forge","argus","polis","aether","mythos","piano","games","observatory","athenaeum","continuity","icarus"].includes(source)?"../"+source+"/":"";
+}
+function validateDraft(d){
+ if(!d||typeof d.title!=="string"||!d.title.trim()||d.title.trim().length>100)return "Enter a title (1–100 characters).";
+ if(!civilDate(d.date))return "Choose a real calendar date.";
+ if(!d.time)return "";
+ if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(d.time))return "Choose a valid 24-hour time.";
+ const [y,m,day]=d.date.split("-").map(Number),[hh,mm]=d.time.split(":").map(Number);
+ const local=new Date(y,m-1,day,hh,mm,0,0);
+ const same=x=>x.getFullYear()===y&&x.getMonth()===m-1&&x.getDate()===day&&x.getHours()===hh&&x.getMinutes()===mm;
+ if(!same(local))return "That local time does not exist (clock change). Choose another time.";
+ // Date constructor selects the earlier side of a fold. Detect alternative instants, including half-hour offsets.
+ for(let i=15;i<=180;i+=15){if(same(new Date(+local+i*60000))||same(new Date(+local-i*60000)))return "That local time repeats during a clock change. Choose an unambiguous time; explicit offsets are a later calendar-exchange feature.";}
+ return "";
+}
+function parseCapture(raw,today){
+ const input=String(raw||"").trim();
+ let title=input,kind="event",date="",time="",problem="";
+ const prefix=title.match(/^(school|deadline|due|appt)\s*:\s*/i);if(prefix){kind=prefix[1].toLowerCase()==="due"?"deadline":prefix[1].toLowerCase();title=title.slice(prefix[0].length);}
+ const tokens=[...title.matchAll(/\b(?:\d{4}-\d{2}-\d{2}|tomorrow|today|tonight|in\s+\d{1,3}\s+days?|(?:next\s+)?(?:mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?))\b/gi)];
+ if(tokens.length!==1)problem=tokens.length?"Multiple dates: choose one in the editor.":"No date found: choose a date in the editor.";
+ else{const token=tokens[0][0].toLowerCase();if(/^\d{4}-/.test(token))date=token;else if(token==="tomorrow")date=civilAdd(today,1);else if(token==="today")date=today;else if(token==="tonight"){date=today;problem="Tonight is not an exact time. Confirm a time or leave it all-day.";}else if(token.startsWith("in "))date=civilAdd(today,Number(token.match(/\d+/)[0]));else problem="Weekday wording can be ambiguous. Choose the intended date.";title=title.replace(tokens[0][0]," ");}
+ const times=[...title.matchAll(/\b(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)|\d{1,2}:\d{2})\b/gi)];
+ if(times.length>1)problem="Multiple times: choose one in the editor.";
+ if(times.length===1){const t=times[0][0].match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);let hour=+t[1],minute=+(t[2]||0);if((t[3]&&(hour<1||hour>12))||(!t[3]&&hour>23)||minute>59)problem="Invalid time: correct it before saving.";else{if(t[3])hour=hour%12+(t[3].toLowerCase()==="pm"?12:0);time=String(hour).padStart(2,"0")+":"+String(minute).padStart(2,"0");}title=title.replace(times[0][0]," ");}
+ return {title:title.replace(/\s+/g," ").trim(),date,time,kind,problem};
+}
+  /* DAYBOOK_CONTRACT_END */
+  const daybookPreview=new URLSearchParams(location.search).get("daybook")==="preview";
+  if(daybookPreview)document.body.classList.add("k-daybook");
   field({ count: 950, at: [0.76, 0.3], scale: 0.24, glyph: (n) => [...G.ring(Math.round(n * 0.72), 0.78), ...G.line(Math.round(n * 0.14), 0, 0, 0, -0.62), ...G.line(Math.round(n * 0.14), 0, 0, 0.45, 0.18)] });
 
   const METHODS = window.KAIROS_METHODS || [{ id: "pomodoro", name: "Pomodoro (25/5)", work: 25, short: 5, source: "Cirillo (2006)", quote: "25 min work + 5 min rest" }];
@@ -68,6 +115,7 @@
     </div>
 
     <section id="p-now" role="tabpanel" class="grid">
+      <section id="k-daybook" class="span-12" hidden aria-label="Selected day"></section>
       <div class="glass lit span-12 chrono">
         <div class="chrono-now">
           <p class="chrono-eyebrow">Now · <span id="k-hero-dow"></span></p>
@@ -76,15 +124,16 @@
         </div>
         <div class="chrono-next" id="k-hero-next"></div>
       </div>
-      <div class="glass span-12">
+      <div id="k-capture-panel" class="glass span-12">
         <h2>Natural-Language Quick Add</h2>
         <form class="form" id="k-nl-form">
           <label class="f wide">Type naturally<input id="k-nl" required maxlength="140" placeholder="school: TK packet tomorrow · dentist in 4 days 2pm · DMV renew 2026-11-20"></label>
-          <button class="btn" type="submit">Parse &amp; Schedule</button>
+          <button class="btn" type="submit" id="k-parse">Review event</button>
         </form>
+        <form id="k-draft" class="form" hidden aria-label="Confirm interpreted event"><p id="k-draft-message" class="sub wide" role="status"></p><label class="f wide">Title<input name="title" maxlength="100" required></label><label class="f">Date<input name="date" type="date" required></label><label class="f">Time (optional)<input name="time" type="time"></label><p id="k-draft-zone" class="sub wide"></p><button type="submit" class="btn">Confirm event</button><button type="button" class="btn quiet" id="k-draft-cancel">Cancel</button></form>
       </div>
-      <div class="glass lit span-6"><h2>Today · <span id="k-today-label"></span></h2><div id="k-today"></div></div>
-      <div class="glass span-6"><h2>Focus Clock · 20 Cited Methods</h2>
+      <div id="k-legacy-today" class="glass lit span-6"><h2>Today · <span id="k-today-label"></span></h2><div id="k-today"></div></div>
+      <div id="k-focus-panel" class="glass span-6"><h2>Focus Clock · 20 Cited Methods</h2>
         <label class="f" style="margin-bottom:8px">Protocol<select id="k-method">${METHODS.map((m) => `<option value="${m.id}">${esc(m.name)}</option>`).join("")}</select></label>
         <div id="k-method-cite" class="stat-s" style="margin-bottom:8px"></div>
         <div class="clock-ring" id="k-ring"><div class="stat-v big" id="k-clock">25:00</div></div>
@@ -119,7 +168,7 @@
         <button class="btn" type="submit">Add to calendar</button>
       </form></div></section>`;
 
-  const addDays = (ds, n) => { const d = new Date(ds + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+  const addDays = civilAdd;
   /* Display only: whole days from a to b, noon-anchored like the engine's own date math. Never feeds a deadline decision. */
   const diffDays = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
   const readCrossList = (fullKey) => {
@@ -127,7 +176,11 @@
   };
   const allDeadlines = () => {
     const t = day();
-    const bus = (window.PB ? PB.deadlines.list() : []).filter((b) => !b.done && b.source !== "kairos-fixed" && !(b.source === "kairos" && b.date < t));
+    const published = window.PB ? PB.deadlines.list() : [];
+    const owned = new Map(S.list("events").filter(e=>e&&typeof e.id==="string").map(e=>[e.id,e]));
+    const bus = published.filter((b) => !b.done && b.source !== "kairos-fixed" && !(b.source === "kairos" && b.date < t)).map(b=>{const e=b.source==="kairos"&&owned.get(b.ref);return e?{...b,title:e.title,date:e.date,time:e.time}:b;});
+    const projected = new Set(published.filter(b=>b.source==="kairos").map(b=>b.ref));
+    for(const e of owned.values())if(!projected.has(e.id)&&civilDate(e.date)&&e.date>=t)bus.push({id:e.id,ref:e.id,source:"kairos",title:e.title,date:e.date,time:e.time,kind:"event",localOnly:true});
     const haveRefs = new Set(bus.map((b) => `${b.source}:${b.ref || b.title}`));
     const trips = readCrossList("prometheus.odyssey.trips")
       .filter((tr) => tr && tr.start && tr.start >= t && !haveRefs.has(`odyssey:${tr.id}`) && !haveRefs.has(`odyssey:${tr.name}`))
@@ -139,39 +192,6 @@
     return [...bus, ...trips, ...kinItems, ...fixed].sort((a, b) => a.date.localeCompare(b.date));
   };
 
-  function parseNL(raw) {
-    const t = day(); let text = raw.trim(), kind = "event", date = t, time = "";
-    const km = text.match(/^(school|deadline|due|appt)\s*:\s*(.+)$/i);
-    if (km) { kind = km[1].toLowerCase() === "due" ? "deadline" : km[1].toLowerCase(); text = km[2].trim(); }
-    const tm = text.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i);
-    if (tm) {
-      let hh = +tm[1]; const mm = +(tm[2] || 0);
-      if (tm[3].toLowerCase() === "pm" && hh < 12) hh += 12;
-      if (tm[3].toLowerCase() === "am" && hh === 12) hh = 0;
-      time = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
-      text = text.replace(tm[0], "").trim();
-    }
-    const iso = text.match(/\b(202\d-\d{2}-\d{2})\b/);
-    if (iso) { date = iso[1]; text = text.replace(iso[0], "").trim(); }
-    else if (/\btomorrow\b/i.test(text)) { date = addDays(t, 1); text = text.replace(/\btomorrow\b/i, "").trim(); }
-    else if (/\btoday\b|\btonight\b/i.test(text)) { date = t; text = text.replace(/\btoday\b|\btonight\b/i, "").trim(); }
-    else {
-      const inM = text.match(/\bin\s+(\d{1,3})\s+days?\b/i);
-      if (inM) { date = addDays(t, +inM[1]); text = text.replace(inM[0], "").trim(); }
-      else {
-        const wds = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-        const wM = text.match(/\b(?:next\s+)?(sun|mon|tue|wed|thu|fri|sat)(?:day|nesday|rsday|urday)?\b/i);
-        if (wM) {
-          const target = wds.indexOf(wM[1].toLowerCase().slice(0, 3));
-          const cur = new Date(t + "T12:00:00").getDay();
-          let diff = (target - cur + 7) % 7; if (diff === 0) diff = 7;
-          date = addDays(t, diff); text = text.replace(wM[0], "").trim();
-        }
-      }
-    }
-    return { title: text.replace(/\s+/g, " ").trim() || raw.trim(), date, time, kind, found: date !== t || /\btoday\b|\btonight\b/i.test(raw) || !!iso };
-  }
-
   function paintMethodInfo() {
     const m = METHODS.find((x) => x.id === $("#k-method").value) || METHODS[0];
     const cyc = Math.round((m.work / (m.work + m.short)) * 100);
@@ -179,8 +199,10 @@
     if (!fEnd) { $("#k-clock").textContent = `${String(m.work).padStart(2, "0")}:00`; $("#k-clock-s").textContent = m.name; const ring = $("#k-ring"); if (ring) ring.style.setProperty("--p", 1); }
   }
 
+  let selectedDay=day();
   function paint() {
     const t = day(), rows = allDeadlines();
+    if(daybookPreview)paintDaybook(rows);
     $("#k-today-label").textContent = t;
     const todayRows = rows.filter((r) => r.date === t);
     $("#k-today").innerHTML = todayRows.map((r) => `<div class="kv trow"><span><b>${esc(r.title)}</b> <small class="stat-s">[${r.fixed ? r.kind : r.source}${r.time ? " · " + r.time : ""}]</small></span><b class="today-chip">TODAY</b></div>`).join("")
@@ -218,8 +240,8 @@
           r.needs ? h("small.trail-src", null, `Needs: ${r.needs}`) : null,
           r.penalty ? h("small.trail-pen", null, `Penalty: ${r.penalty} · `, h("a", { href: r.url, target: "_blank", rel: "noopener" }, r.agency || "agency source")) : null),
         r.fixed && r.repeats ? h("button.btn.quiet.small", { type: "button", onclick: () => completeCycle(r.ref) }, "Complete cycle")
-          : r.fixed ? h("span.stat-s", null, "ref") : h("button.btn.quiet.small", { type: "button", onclick: () => { if (window.PB && r.id) PB.deadlines.setDone(r.id, true); paint();
-            toast("Marked done", 6000, () => { if (window.PB && r.id) PB.deadlines.setDone(r.id, false); paint(); }); } }, "Done")   // Undo for a mis-tap (Muse, 12 Dec 2026)
+          : r.fixed ? h("span.stat-s", null, "ref") : r.source!=="kairos" ? (ownerHref(r,window.PRec)?h("a.btn.quiet.small",{href:ownerHref(r,window.PRec)},"Open owner"):h("span.stat-s",null,"Owner completes")) : h("button.btn.quiet.small", { type: "button", onclick: () => { if (window.PB && r.id) PB.deadlines.setDone(r.id, true); paint();
+            toast("Marked done", 6000, () => { if (window.PB && r.id) PB.deadlines.setDone(r.id, false); paint(); }); } }, "Done")
       ));
     });
     box.append(rail);
@@ -236,7 +258,7 @@
     const mine = rows.filter((r) => !r.fixed);
     const byDate = {}; mine.forEach((r) => { byDate[r.date] = (byDate[r.date] || []); byDate[r.date].push(r); });
     const riskCards = [];
-    const overdue = window.PB ? PB.deadlines.overdue(t) : [];
+    const overdue = (window.PB ? PB.deadlines.overdue(t) : []).filter(o=>o.source!=="kairos-fixed"||!/(holiday|dst)/i.test(o.kind||""));
     /* Muse phone walk F7 (2026-12-11): an overdue row opens the record it came from, like the trail rows above. */
     const overdueHref = (o) => {
       const pr = o.ref && window.PRec ? PRec.parse(String(o.ref)) : null;
@@ -268,6 +290,25 @@
     $("#k-focus-stats").textContent = `Logged today: ${todayM} min · All sessions: ${fs.length}`;
   }
 
+  function paintDaybook(rows){
+    const box=$("#k-daybook");box.hidden=false;
+    const active=document.activeElement?.dataset?.daybookDate;
+    const y=selectedDay, t=day(), dates=Array.from({length:7},(_,i)=>civilAdd(y,i-3));
+    const mine=S.list("events"), dayRows=projectDay(mine,rows,y);
+    const readable=d=>new Date(d+"T12:00:00").toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+    function choose(d){selectedDay=d;paint();}
+    const buttons=h("nav.k-date-rail",{"aria-label":"Seven day navigator"},...dates.map(d=>h("button",{type:"button","data-daybook-date":d,"aria-pressed":String(d===y),"aria-label":readable(d),onclick:()=>choose(d)},h("span",null,new Date(d+"T12:00:00").toLocaleDateString(undefined,{weekday:"short"})),h("b",null,String(Number(d.slice(-2)))),h("small",null,String(projectDay(mine,rows,d).length)+" entries"))));
+    const list=h("div.k-agenda",null,...dayRows.map(r=>{
+      const url=ownerHref(r,window.PRec);
+      return h("article.k-agenda-row",{"data-kind":r.type},h("div.k-time",null,r.time||"All day"),h("div.k-agenda-main",null,h("b",null,r.title),h("small",null,r.type==="event"?"Your calendar":r.type==="reference"?"Reference · "+r.kind:r.source+" · owner-managed")),url?h("a.k-owner",{href:url},"Open owner"):null);
+    }));
+    const next=rows.find(r=>r.date>=t&&r.source!=="kairos-fixed");
+    const capture=h("button.btn",{type:"button",onclick:()=>{$("#k-nl").focus();$("#k-nl").scrollIntoView({block:"center"});}},"＋ Capture");
+    const focus=h("button.btn.quiet",{type:"button",onclick:()=>{$("#k-focus-panel").classList.toggle("k-focus-open");if($("#k-focus-panel").classList.contains("k-focus-open"))$("#k-method").focus();}},"Focus");
+    box.replaceChildren(h("div.k-daybook-top",null,h("div",null,h("p.k-kicker",null,"KAIROS / DAYBOOK · PREVIEW"),h("h2",null,new Date(y+"T12:00:00").toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})),h("p",null,Intl.DateTimeFormat().resolvedOptions().timeZone+" · civil calendar")),h("div.k-actions",null,capture,focus)),h("div.k-daybook-layout",null,h("div.k-daybook-main",null,h("div.k-date-head",null,h("button.btn.quiet",{type:"button",onclick:()=>choose(civilAdd(y,-1)),"aria-label":"Previous day"},"‹"),h("button.btn.quiet",{type:"button",onclick:()=>choose(t)},"Today"),h("button.btn.quiet",{type:"button",onclick:()=>choose(civilAdd(y,1)),"aria-label":"Next day"},"›")),buttons,h("h3",null,"Day agenda"),dayRows.length?list:h("p.k-empty",null,"Nothing scheduled for this day.")),h("aside.k-daybook-context",null,h("p.k-kicker",null,"AT A GLANCE"),h("strong",null,String(dayRows.length)),h("p",null,"Entries on selected date"),h("h3",null,"Next obligation"),h("p",null,next?next.date+" · "+next.title:"No open obligation ahead"),h("button.btn.quiet",{type:"button",onclick:()=>$("#t-risk").click()},"Inspect collisions"),h("button.btn.quiet",{type:"button",onclick:()=>$("#t-due").click()},"Every deadline"))));
+    if(active){const target=[...box.querySelectorAll("[data-daybook-date]")].find(b=>b.dataset.daybookDate===active)||box.querySelector('[aria-pressed="true"]');target?.focus({preventScroll:true});}
+  }
+
   let fEnd = S.get("focus_end", 0), fLen = S.get("focus_len", 25);
   function focusTick() {
     if (!fEnd) { paintMethodInfo(); return; }
@@ -292,35 +333,42 @@
   app.querySelectorAll("[data-min]").forEach((b) => (b.onclick = () => startFocus(+b.dataset.min)));
   $("#f-stop").onclick = () => { fEnd = 0; S.set("focus_end", 0); paintMethodInfo(); toast("Timer cleared"); };
 
-  $("#k-nl-form").addEventListener("submit", (e) => {
-    e.preventDefault(); const raw = $("#k-nl").value.trim(); if (!raw) return need($("#k-nl"), "Type what and when, e.g. dentist in 4 days 2pm");
-    const p = parseNL(raw);
-    /* no day in it, or a day already gone: say so, never file it on today or years back (Muse's phone walk, 12 Dec 2026) */
-    if (!p.found) return need($("#k-nl"), "No day found in that: add one, like tomorrow, fri, in 3 days, 2027-01-15, or today");
-    if (p.date < addDays(day(), -1)) return need($("#k-nl"), `${p.date} is already past: check the year`);
-    const ev = S.add("events", { title: p.title, date: p.date, time: p.time, pillar: p.kind });
-    if (window.PB) {
-      PB.deadlines.publish({ title: p.title, date: p.date, time: p.time || null, source: "kairos", kind: p.kind, ref: ev.id });
-      if (PB.events) PB.events.publish({ type: "time.event", pillar: "kairos", ref: ev.id, title: `${p.title} (${p.date})` });
-    }
-    $("#k-nl").value = ""; toast(`Scheduled: ${p.title} on ${p.date}`); paint();
+  const draftForm=$("#k-draft");
+  let draftKind="event";
+  function saveEvent(p,field){
+    const err=validateDraft(p);if(err)return need(field,err);
+    if(p.date<civilAdd(day(),-1))return need(field,"That date is already past: check the year.");
+    let existing;
+    try {const raw=localStorage.getItem("prometheus.kairos.events");existing=raw===null?[]:JSON.parse(raw);if(!Array.isArray(existing))throw Error();}catch{return need(field,"Existing calendar data cannot be read. Nothing was overwritten; export or recover first.");}
+    const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+    const ev={id,at:new Date().toISOString(),title:p.title.trim(),date:p.date,time:p.time||"",pillar:p.kind||"event",zone:Intl.DateTimeFormat().resolvedOptions().timeZone,visibility:"private-local"};
+    if(!S.set("events",[...existing,ev]))return need(field,"Not saved. Your draft remains open.");
+    // Neutral pointer only; the title stays with Kairos. Existing owner events untouched.
+    if(window.PB){PB.deadlines.publish({title:"Calendar event",date:ev.date,time:ev.time||null,source:"kairos",kind:"event",ref:ev.id});if(PB.events)PB.events.publish({type:"time.event",pillar:"kairos",ref:ev.id,title:"Calendar event"});}
+    selectedDay=ev.date;toast("Event saved in Kairos");paint();return true;
+  }
+  $("#k-nl-form").addEventListener("submit",e=>{
+    e.preventDefault();const p=parseCapture($("#k-nl").value,day());draftKind=p.kind;
+    draftForm.elements.title.value=p.title;draftForm.elements.date.value=p.date;draftForm.elements.time.value=p.time;
+    $("#k-draft-message").textContent=p.problem||"Review the interpreted values before saving.";
+    $("#k-draft-zone").textContent="Device civil time · "+Intl.DateTimeFormat().resolvedOptions().timeZone+" · blank time means all-day";
+    draftForm.hidden=false;draftForm.elements.title.focus();
   });
-
-  $("#k-form").addEventListener("submit", (e) => {
-    e.preventDefault(); const f = e.target;
-    if (!f.title.value.trim()) return need(f.title, "What is it?");
-    if (f.date.value && f.date.value < addDays(day(), -1)) return need(f.date, `${f.date.value} is already past: check the year`);
-    const ev = S.add("events", { title: f.title.value.trim(), date: f.date.value, time: f.time.value || "", pillar: f.pillar.value.trim() });
-    if (window.PB) {
-      PB.deadlines.publish({ title: ev.title, date: ev.date, time: ev.time || null, source: "kairos", kind: "event", ref: ev.id });
-      if (PB.events) PB.events.publish({ type: "time.event", pillar: "kairos", ref: ev.id, title: `${ev.title} (${ev.date})` });
+  $("#k-draft-cancel").onclick=()=>{draftForm.hidden=true;draftForm.reset();$("#k-nl").focus();};
+  draftForm.addEventListener("submit",e=>{
+    e.preventDefault();const f=draftForm.elements;
+    if(saveEvent({title:f.title.value,date:f.date.value,time:f.time.value,kind:draftKind},f.date)){
+      draftForm.hidden=true;draftForm.reset();$("#k-nl").value="";
     }
-    f.reset(); toast("Added to calendar"); paint();
   });
-
+  $("#k-form").addEventListener("submit",e=>{
+    e.preventDefault();const f=e.target;
+    if(saveEvent({title:f.title.value,date:f.date.value,time:f.time.value,kind:f.pillar.value.trim()||"event"},f.date))f.reset();
+  });
   $("#export").onclick = () => download(`kairos_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (e) { toast(e.message); } };
 
   tabs(app, () => paint());
+  if(daybookPreview&&!location.hash&&$("#t-now").getAttribute("aria-selected")!=="true")$("#t-now").click();
   paintMethodInfo(); paint(); focusTick();
 })();
