@@ -42,3 +42,21 @@ test("damaged duplicate identities and missing lock refuse without writing",asyn
  assert.equal((await f.w.apply(f.raw,{kind:"import",rows:[]})).ok,false);assert.equal(f.writes,0);
  assert.equal((await N.writer(f.storage,null).apply(f.raw,{})).code,"lock-unavailable");
 });
+
+test("malformed imported optional fields cannot enter or modify the existing backlog",async()=>{
+ const f=fixture(),raw=f.raw;
+ for(const patch of [{progressAt:42},{progressAt:"not a date"},{gameRef:"unknown"},{progress:{}},{archived:"yes"},{note:[]}]) {
+  const r=await f.w.apply(raw,{kind:"import",rows:[{id:"bad",title:"Imported",...patch}]});
+  assert.equal(r.ok,false);assert.equal(f.raw,raw);assert.equal(f.writes,0);
+ }
+});
+test("uncertain write holds the same writer, including already queued operations",async()=>{
+ const raw=JSON.stringify(rows);let writes=0,tail=Promise.resolve();
+ const storage={getItem:()=>raw,setItem(){writes++;}};
+ const locks={request(name,opt,fn){const p=tail.then(fn);tail=p.catch(()=>{});return p;}};
+ const w=N.writer(storage,locks);
+ const cmd={kind:"progress",id:"n2",gameRef:"anno117",expectedRow:JSON.stringify(rows[1]),progress:"Changed",at};
+ const rs=await Promise.all([w.apply(raw,cmd),w.apply(raw,cmd)]);
+ assert.deepEqual(rs.map(r=>r.code),["uncertain","uncertain"]);assert.equal(writes,1);
+ assert.equal((await w.apply(raw,cmd)).code,"uncertain");assert.equal(writes,1);
+});
