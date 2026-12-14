@@ -61,6 +61,16 @@
   const MEND = /hull|armou?r|integrity|sails?|walls?|shields?|gear|ship|boat|cart|wagon|roof|fort|barricade/i;
   const FORAGE = /food|ration|suppl|water|provision|forage/i;
   const RUSH = /\b(?:rush|rushes|rushing|hurry|hurries|hurrying|race|races|racing|push on|pushes on|press on|presses on|cut corners|cuts corners|without stopping|run before|runs before)\b/i;
+  /* deeds with consequences of their own: a lie can work now and come out later; harm done to a place is remembered
+     there; rest mends people at the cost of supplies */
+  const DECEIT = /\b(?:lie|lies|lying|lied)\s+to\b|\bbetray|\bdeceiv|\btricks?\b|\btricking\b|\bswindl|\bcheats?\b|\bcheating\b|\bsteals?\s+from\b|\bblames?\b|\bblaming\b/i;
+  const HARM = [[/\b(?:smash|smashes|smashing)\b/i, "smashed things"], [/\b(?:wreck|wrecks|wrecking)\b/i, "wrecked things"],
+    [/\b(?:burn|burns|burning)\s+(?:it\s+)?down\b|\bsets?\s+fire\b|\bsetting\s+fire\b/i, "set fires"], [/\b(?:tear|tears|tearing)\s+(?:it\s+)?down\b/i, "tore things down"],
+    [/\b(?:loot|loots|looting|plunder|plunders|plundering|ransack|ransacks|ransacking)\b/i, "looted it"], [/\bdesecrat\w*/i, "desecrated it"], [/\bvandali[sz]\w*/i, "vandalised it"]];
+  const HARMED = /\b(?:smashed things|wrecked things|set fires|tore things down|looted it|desecrated it|vandalised it)\b/i;
+  const GRUDGE = /\b(?:let (?:them|him|her) down|deceived (?:them|him|her))\b/i;
+  const REST = /^(?:\S+\s+)?(?:rests?(?!\s+(?:her|his|their|its|my|our|a|an|the)\b)|camps?|sleeps?|makes?\s+camp|takes?\s+a\s+rest|beds?\s+down)\b|^(?:the party|the crew|we|everyone)\s+(?:rests?|camps?|sleeps?|makes?\s+camp)\b/i;
+  const RESTORE = /health|\bhp\b|stamina|morale|hope|sanity|spirit|vigou?r|life|energy|fatigue|rest/i;
   const plainName = (n) => String(n || "").replace(/[,;]+/g, " ").replace(/\s+/g, " ").trim();
   function read(world, intent) {
     const marks = world.marks || {};
@@ -83,7 +93,7 @@
     const bond = partner && actor ? (world.relations || []).find((r) => (r.a === actor.id && r.b === partner.id) || (r.a === partner.id && r.b === actor.id)) : null;
     /* what the partner remembers of the actor: a grudge makes it harder, trust makes it easier */
     const held = partner && actor && E.memoriesOf ? E.memoriesOf(world, partner.name).filter((m) => mentions(m, actor.name)) : [];
-    const grudge = held.filter((m) => /\blet (?:them|him|her) down\b/i.test(m)).pop() || null;
+    const grudge = held.filter((m) => GRUDGE.test(m)).pop() || null;
     const trust = held.filter((m) => /\bstood by (?:them|him|her)\b/i.test(m)).pop() || null;
     const travel = (E.suggestActions(world, 40) || []).filter((s) => s.kind === "travel");
     const goTo = travel.find((s) => mentions(intent, s.label.replace(/^Go to /, "")));
@@ -100,7 +110,8 @@
     const item = items.filter((x) => mentions(intent, x.name)).sort((x, y) => lower(intent).indexOf(lower(x.name)) - lower(intent).indexOf(lower(y.name)))[0] || null;
     const lying = here ? items.filter((x) => x.holder === here.id) : [];
     const carried = item && (!item.holder || !isPlace(item.holder)) ? item : null;
-    return { here, actor, item, carried, lying, itemHere: item && here && item.holder === here.id ? item : null, partner, bond, grudge, trust, stat, kind, goTo, costs, gains, toggles, memory, quest, statOf, pending: marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null };
+    const scarred = here && actor && E.memoriesOf ? E.memoriesOf(world, here.name).filter((m) => mentions(m, actor.name) && HARMED.test(m)).pop() || null : null;
+    return { scarred, here, actor, item, carried, lying, itemHere: item && here && item.holder === here.id ? item : null, partner, bond, grudge, trust, stat, kind, goTo, costs, gains, toggles, memory, quest, statOf, pending: marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null };
   }
 
   /* ---------- the offline storyteller ---------- */
@@ -154,6 +165,8 @@
       why.push(`Handing over the ${s.carried.name} needs no luck, so it simply happens.`);
       return { narration: `${a} hands the ${s.carried.name} to ${giveTo.name}.`, effects, facts, cues: [], why, source: "loom" };
     }
+    // rest: time passes, people mend, supplies are spent; no luck involved
+    if (REST.test(intent)) return rest(world, s, a, why);
     // a test of the actor, with consequences drawn from what this world can spend and gain
     const parts = [];
     const scene = s.here ? firstSentence(s.here.text) : "";
@@ -162,6 +175,7 @@
     if (s.memory && !(s.grudge || s.trust)) parts.push(/\sremembers:\s/.test(s.memory) ? `${s.memory.replace(/[.!]$/, "")}.` : `${a} remembers: ${s.memory.replace(/[.!]$/, "")}.`);
     if (s.grudge) parts.push(`${s.partner.name} hasn't forgotten: ${s.grudge.replace(/[.!]$/, "")}.`);
     else if (s.trust) parts.push(`${s.partner.name} remembers: ${s.trust.replace(/[.!]$/, "")}.`);
+    if (s.scarred) parts.push(`${s.here.name} remembers: ${s.scarred.replace(/[.!]$/, "")}.`);
     if (s.bond) parts.push(s.bond.value < 0 ? `${s.partner.name} keeps a careful distance.` : s.bond.value >= 3 ? `${s.partner.name} is right there with them.` : `${s.partner.name} watches to see how it goes.`);
     const success = [], failure = [];
     const consumes = s.carried && /\b(?:drink|drinks|eat|eats|burn|burns|throw|throws|spend|spends|use up|uses up|break|breaks)\b/i.test(intent);
@@ -176,23 +190,38 @@
     const rushed = cost && RUSH.test(intent);
     if (rushed) { failure.push(`in 2 turns: ${cost.label} -2`); why.push(`Rushing hides the cost: if it goes wrong, ${cost.label} -2 comes due in 2 turns.`); }
     else if (cost) { failure.push(`${cost.label} -1`); why.push(`${cost.label} is what a failure here costs.`); }
-    if (s.bond) {
+    const lie = s.partner && s.actor && DECEIT.test(intent);
+    if (lie) {
+      const b = plainName(s.partner.name), x = plainName(s.actor.name);
+      /* it works for now, but it comes out: the harm is foretold, one change each, and can't be hidden later */
+      success.push(`in 3 turns: ${b} remembers: ${x} deceived them`);
+      if (s.bond) success.push(`in 3 turns: ${x} and ${b} ${s.bond.label} -2`);
+      failure.push(`${b} remembers: ${x} deceived them`);
+      if (s.bond) failure.push(`${x} and ${b} ${s.bond.label} -2`);
+      why.push(`A lie can work now and still come out: if it works, ${s.partner.name} learns of it in 3 turns${s.bond ? ` and their ${s.bond.label} falls by 2` : ""}; if it fails, at once.`);
+    } else if (s.bond) {
       success.push(`${s.actor.name} and ${s.partner.name} ${s.bond.label} +1`); failure.push(`${s.actor.name} and ${s.partner.name} ${s.bond.label} -1`);
       why.push(`${s.partner.name} is part of it, so their ${s.bond.label} with ${a} moves either way.`);
     }
     /* the people involved remember how it went, wherever they go next */
-    if (s.partner && s.actor && (s.kind === "heart" || s.bond)) {
+    if (!lie && s.partner && s.actor && (s.kind === "heart" || s.bond)) {
       const where = s.here ? ` at ${plainName(s.here.name)}` : "";
       success.push(`${plainName(s.partner.name)} remembers: ${plainName(s.actor.name)} stood by them${where}`);
       failure.push(`${plainName(s.partner.name)} remembers: ${plainName(s.actor.name)} let them down${where}`);
       why.push(`${s.partner.name} will remember how this went, and that changes how the next thing between them goes.`);
+    }
+    const harm = s.here && s.actor && !consumes ? HARM.find(([re]) => re.test(intent)) : null;
+    if (harm) {
+      success.push(`${plainName(s.here.name)} remembers: ${plainName(s.actor.name)} ${harm[1]}`);
+      why.push(`${s.here.name} will remember what ${a} did here, and it will be harder for ${a} here from now on.`);
     }
     if (!success.length && s.actor && s.stat) {
       // nothing to gain: a success teaches the actor something instead
       success.push(`${s.actor.name} ${s.stat.label} +1`);
       why.push(`Nothing here is worth taking, so success sharpens ${a}'s ${s.stat.label}.`);
     }
-    const vs = 10 + rnd(5) - (s.carried ? 2 : 0) + (s.grudge ? 2 : s.trust ? -1 : 0);
+    const vs = 10 + rnd(5) - (s.carried ? 2 : 0) + (s.grudge ? 2 : s.trust ? -1 : 0) + (s.scarred ? 1 : 0);
+    if (s.scarred) why.push(`${s.here.name} remembers what ${a} did here, so the bar is 1 higher.`);
     if (s.grudge) why.push(`${s.partner.name} remembers being let down by ${a}, so the bar is 2 higher.`);
     else if (s.trust) why.push(`${s.partner.name} remembers ${a} standing by them, so the bar is 1 lower.`);
     if (s.carried) why.push(`The ${s.carried.name} helps, so the bar is 2 lower.`);
@@ -206,6 +235,26 @@
       why.unshift(`Chance decides it: a d20 against ${vs}.`);
     } else why.unshift("Nothing in this world is at stake here, so it is told as story only.");
     return { narration: clean(parts.join(" "), 600), effects, facts, cues: [], why, source: "loom" };
+  }
+
+  /* rest: the most worn thing a rest restores comes back by up to 2, and one supply is spent if this world keeps any */
+  function rest(world, s, a, why) {
+    const ints = world.fields.filter((f) => f.type === "int");
+    const v = (f) => world.values[f.id];
+    const worn = ints.filter((f) => RESTORE.test(f.label) && Number.isFinite(f.max) && v(f) < f.max)
+      .sort((x, y) => (v(x) - x.max) / Math.max(1, x.max - (Number.isFinite(x.min) ? x.min : 0)) - (v(y) - y.max) / Math.max(1, y.max - (Number.isFinite(y.min) ? y.min : 0)))[0] || null;
+    const food = ints.find((f) => FORAGE.test(f.label) && (!Number.isFinite(f.min) || v(f) > f.min)) || null;
+    const effects = [];
+    const where = s.here ? ` at ${s.here.name}` : "";
+    if (!worn) {
+      why.push("No one here needs the rest, so it passes as story only.");
+      return { narration: `${a} calls a halt${where}, but no one is tired enough to need it.`, effects, facts: [], cues: [], why, source: "loom" };
+    }
+    effects.push(`${worn.label} +${Math.min(2, worn.max - v(worn))}`);
+    why.push(`Rest restores ${worn.label}, the most worn thing a rest can mend.`);
+    if (food) { effects.push(`${food.label} -1`); why.push(`Resting eats into ${food.label}.`); }
+    else why.push("This world keeps no supplies, so the rest costs nothing.");
+    return { narration: `${a} calls a halt${where}, and the party rests while time goes by.`, effects, facts: [], cues: [], why, source: "loom" };
   }
 
   /* ---------- what a person in the scene could do: a few told intents built from the world as it stands ----------
@@ -227,7 +276,7 @@
     for (const { r, other } of bonds.slice(0, 2)) {
       const b = plainName(other.name);
       const held = E.memoriesOf ? E.memoriesOf(world, other.name).filter((m) => mentions(m, me.name)) : [];
-      if (held.some((m) => /\blet (?:them|him|her) down\b/i.test(m))) add(`Make amends with ${b}`, `${a} apologizes to ${b}`, "heart", `${b} remembers being let down.`);
+      if (held.some((m) => GRUDGE.test(m))) add(`Make amends with ${b}`, `${a} apologizes to ${b}`, "heart", `${b} remembers being let down.`);
       else if (r.value < 0) add(`Talk it out with ${b}`, `${a} talks with ${b}`, "heart", `Their ${r.label} is low.`);
       else add(`Comfort ${b}`, `${a} comforts ${b}`, "heart", `${b} is close by.`);
     }
@@ -240,6 +289,8 @@
       if (MEND.test(worn.label)) add(`Mend the ${n}`, `${a} repairs the ${n}`, "body", `${worn.label} is below its best.`);
       else add(`Forage for ${n}`, `${a} forages for ${lower(n)}`, "body", `${worn.label} is running low.`);
     }
+    const tired = world.fields.find((f) => f.type === "int" && RESTORE.test(f.label) && Number.isFinite(f.max) && world.values[f.id] <= f.max / 2);
+    if (tired) add("Make camp", `${a} makes camp`, "rest", `${tired.label} is low.`);
     if (!here && has("mind")) add("Look around", `${a} looks around`, "mind", "");
     return out.slice(0, max);
   }
