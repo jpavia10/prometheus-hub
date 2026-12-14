@@ -32,7 +32,7 @@ with sync_playwright() as p:
         page.locator('.r-reader input[type=file]').set_input_files({'name':'synthetic.txt','mimeType':'text/plain','buffer':b'different'})
         page.locator('.r-reader-status').get_by_text('File does not match',exact=False).wait_for()
         # A matching fingerprint does not guarantee that the subsequent preview read succeeds.
-        page.evaluate("window.__originalFileText = File.prototype.text; File.prototype.text = function(){return Promise.reject(new Error('synthetic read failure'))}")
+        page.evaluate("() => { window.__originalFileText = File.prototype.text; File.prototype.text = function(){return Promise.reject(new Error('synthetic read failure'))}; }")
         page.locator('.r-reader input[type=file]').set_input_files({'name':'synthetic.txt','mimeType':'text/plain','buffer':b'<script>window.__recordsExecuted=true</script>'})
         page.locator('.r-reader-status').get_by_text('preview could not be read',exact=False).wait_for()
         assert page.locator('.r-reader-preview pre').count()==0
