@@ -253,6 +253,7 @@
               "type": "object",
               "required": [
                 "primitives",
+                "axes",
                 "description"
               ],
               "properties": {
@@ -276,6 +277,28 @@
                 },
                 "description": {
                   "$ref": "#/$defs/text"
+                },
+                "axes": {
+                  "type": "object",
+                  "required": [
+                    "trigger",
+                    "medium",
+                    "reveal"
+                  ],
+                  "properties": {
+                    "trigger": {
+                      "type": "string",
+                      "pattern": "^[a-z]+$"
+                    },
+                    "medium": {
+                      "type": "string",
+                      "pattern": "^[a-z]+$"
+                    },
+                    "reveal": {
+                      "type": "string",
+                      "pattern": "^[a-z]+$"
+                    }
+                  }
                 }
               }
             },

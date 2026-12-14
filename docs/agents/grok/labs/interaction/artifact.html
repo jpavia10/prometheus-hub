@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Examine: raking light on a fictional medallion (Grok interaction lab)</title>
+<meta name="description" content="Isolated demo of the artifact-examination primitive. Procedural, self-contained, no external assets, no real object.">
+<style>
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:local("Outfit"),url("../../../../../kit/fonts/outfit-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url("../../../../../kit/fonts/outfit-latin-500-normal.woff2") format("woff2")}
+:root{--ink:#10161C;--deep:#0A0F14;--slate:#19232A;--pearl:#EAE5D9;--mute:#B4C0C6;--accent:#BF9964;--focus:#EAE5D9;font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:radial-gradient(120% 90% at 50% 30%,#18222B 0%,var(--ink) 55%,var(--deep) 100%);color:var(--pearl)}
+body{display:flex;flex-direction:column;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{padding:12px 16px 4px;max-width:1900px;width:100%;margin:0 auto}
+h1{font-size:clamp(18px,2.2vw,28px);font-weight:500;margin:0 0 2px;letter-spacing:.01em}
+.sub{margin:0;color:var(--mute);font-size:14px;line-height:1.45;max-width:72ch}
+main{flex:1;display:grid;gap:12px;padding:8px 16px 16px;max-width:1900px;width:100%;margin:0 auto;grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start}
+.stagewrap{display:grid;place-items:center;min-height:0}
+.stage{position:relative;width:min(100%,calc(100dvh - 330px),1100px);aspect-ratio:1;min-width:260px;border-radius:50%;touch-action:none;cursor:grab;outline-offset:6px}
+.stage:active{cursor:grabbing}
+.stage:focus-visible{outline:2px solid var(--focus)}
+canvas{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 30px 80px #000a,0 0 0 1px #ffffff12}
+.puck{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;border:1px solid #eae5d9aa;background:radial-gradient(circle,#eae5d955 0,#eae5d900 70%);box-shadow:0 0 18px #eae5d933}
+.panel{background:linear-gradient(180deg,#19232Acc,#141c22cc);border:1px solid #ffffff14;border-radius:14px;padding:14px 16px;display:grid;gap:12px;align-content:start}
+.row{display:grid;gap:4px}
+label,.lab{font-size:14px;color:var(--mute);display:flex;justify-content:space-between}
+output{color:var(--pearl);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:48px;accent-color:var(--accent);background:transparent}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:48px;min-width:48px;padding:0 16px;border-radius:12px;border:1px solid #ffffff22;background:var(--slate);color:var(--pearl);font:inherit;font-size:15px;cursor:pointer}
+button:hover{background:#22303a}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.note{font-size:14px;line-height:1.5;color:var(--mute)}
+.find{min-height:3.2em;font-size:15px;line-height:1.5;color:var(--pearl);border-left:2px solid var(--accent);padding:2px 0 2px 12px;opacity:.0;transition:opacity .6s}
+.find.on{opacity:1}
+details{font-size:14px;color:var(--mute);line-height:1.5}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--pearl)}
+.tag{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:none;color:var(--mute);border:1px solid #ffffff22;border-radius:99px;padding:2px 10px}
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+  main{grid-template-columns:minmax(0,1fr) minmax(320px,440px);grid-template-rows:1fr;align-items:center}
+  .stage{width:min(100%,calc(100dvh - 150px),1250px)}
+}
+@media (max-height:480px) and (orientation:landscape){
+  header{padding-top:6px}.sub{display:none}
+  main{grid-template-columns:minmax(0,1fr) minmax(280px,380px);grid-template-rows:1fr;padding-top:2px;overflow:hidden}
+  .stage{width:min(100%,calc(100dvh - 70px))}
+  .panel{max-height:calc(100dvh - 70px);overflow:auto;padding:8px 12px;gap:6px}
+  input[type=range]{height:44px}
+}
+@media (prefers-reduced-motion:reduce){.find{transition:none}}
+.rm .find{transition:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Examine: raking light on a fictional medallion</h1>
+  <p class="sub">Drag across the medallion to move the light. A low light across the surface shows relief that flat light hides. This object is invented for the demo and is generated in your browser; it is not a real coin and uses no collection data.</p>
+</header>
+<main>
+  <div class="stagewrap">
+    <div class="stage" id="stage" tabindex="0" role="group" aria-label="Medallion viewer. Arrow keys move the light, brackets rotate, plus and minus zoom.">
+      <canvas id="cv" width="640" height="640" role="img" aria-label="A bronze medallion with a sunburst, a ring of glyph marks and a beaded rim, lit from a movable low light."></canvas>
+      <div class="puck" id="puck" aria-hidden="true"></div>
+    </div>
+  </div>
+  <section class="panel" aria-label="Examination controls">
+    <div class="row"><label for="az">Light direction <output id="azv">215°</output></label><input id="az" type="range" min="0" max="359" step="1" value="215"></div>
+    <div class="row"><label for="el">Light height <output id="elv">24°</output></label><input id="el" type="range" min="8" max="85" step="1" value="24"></div>
+    <div class="row"><label for="rot">Turn the medallion <output id="rotv">0°</output></label><input id="rot" type="range" min="0" max="359" step="1" value="0"></div>
+    <div class="row"><label for="zm">Magnify <output id="zmv">1.0×</output></label><input id="zm" type="range" min="10" max="40" step="1" value="10"></div>
+    <div class="btns">
+      <button id="flat" type="button">Flat light</button>
+      <button id="rake" type="button">Raking light</button>
+      <button id="hint" type="button">Show where to look</button>
+      <button id="rm" type="button" aria-pressed="false">Reduce motion</button>
+    </div>
+    <div class="find" id="find" role="status" aria-live="polite"></div>
+    <details>
+      <summary>Curator's note (fictional)</summary>
+      <p>The Ember Iris Medallion is an invented object. Its sunburst, bead ring and glyph band are procedurally generated; the glyphs are not a real script and carry no meaning. Nothing here describes a real artifact, mint or collection.</p>
+    </details>
+    <p class="note"><span class="tag">demo</span> <span class="tag">interactive: lit per pixel from a height map, not prerecorded</span> <span class="tag">no external assets</span></p>
+  </section>
+</main>
+<script>
+(function(){
+"use strict";
+var N=768, TAU=Math.PI*2;
+var H=new Float32Array(N*N), NX=new Float32Array(N*N), NY=new Float32Array(N*N), MASK=new Uint8Array(N*N);
+function hash(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+function vnoise(x,y){var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;var a=hash(xi*57+yi*131),b=hash((xi+1)*57+yi*131),c=hash(xi*57+(yi+1)*131),d=hash((xi+1)*57+(yi+1)*131);var u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
+function sm(a,b,x){var t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);}
+function bump(x){return x<=-1||x>=1?0:Math.pow(Math.cos(x*Math.PI/2),2);}
+// the maker's mark: a tiny leaf with a stem, struck very shallow (the discovery)
+var MARK={u:-0.43,v:0.2,s:0.085};
+function markHeight(u,v){
+  var x=(u-MARK.u)/MARK.s, y=(v-MARK.v)/MARK.s; var h=0;
+  // leaf outline: two arcs, an ellipse ridge
+  var e=Math.sqrt(x*x/0.55+y*y/1.5);
+  h+=0.9*bump((e-1)/0.16);
+  // midrib and stem
+  if(Math.abs(x)<0.1&&y>-1.6&&y<1.1) h+=0.8*bump(x/0.1);
+  return h;
+}
+function build(){
+  for(var j=0;j<N;j++){for(var i=0;i<N;i++){
+    var u=(i+0.5)/N*2-1, v=(j+0.5)/N*2-1, r=Math.sqrt(u*u+v*v), th=Math.atan2(v,u); if(th<0)th+=TAU;
+    var k=j*N+i; if(r>1){H[k]=0;MASK[k]=0;continue;} MASK[k]=1;
+    var h=0;
+    // rim and bead ring
+    h+=0.62*bump((r-0.945)/0.045);
+    var bead=Math.pow(Math.max(0,Math.cos(th*52)),2); h+=0.5*bead*bump((r-0.835)/0.05);
+    h+=0.18*bump((r-0.885)/0.012);
+    // glyph band: 36 sectors, five stroke styles, invented marks
+    if(r>0.655&&r<0.78){
+      var s=th/TAU*36, sk=Math.floor(s), t=s-sk, st=Math.floor(hash(sk+9.3)*5), rn=(r-0.655)/0.125, g=0;
+      if(st===0) g=bump((t-0.5)/0.1)*sm(0.05,0.2,rn)*(1-sm(0.8,0.95,rn));
+      else if(st===1) g=bump((Math.abs(t-0.5)-rn*0.32+0.1)/0.07)*0.95;
+      else if(st===2) g=bump(Math.sqrt((t-0.5)*(t-0.5)*4+(rn-0.5)*(rn-0.5))/0.2)*1.0;
+      else if(st===3) g=Math.max(bump((t-0.28)/0.07),bump((t-0.72)/0.07))*sm(0.1,0.3,rn)*(1-sm(0.7,0.9,rn));
+      else g=bump((rn-0.5)/0.1)*sm(0.15,0.3,Math.abs(t-0.5)*2>0.8?0:1)*(Math.abs(t-0.5)<0.34?1:0);
+      h+=0.36*g;
+    }
+    h+=0.16*bump((r-0.645)/0.012)+0.16*bump((r-0.79)/0.012);
+    // sunburst: 24 rays, alternating long and short, tapering
+    if(r<0.63&&r>0.17){
+      var ray=Math.cos(th*24), ri=Math.floor(th/TAU*24+0.5)%2, ext=ri?0.47:0.62;
+      var taper=1-sm(ext-0.14,ext,r), ww=Math.pow(Math.max(0,ray),3);
+      h+=0.33*ww*taper*sm(0.17,0.24,r);
+    }
+    // centre dome with grooves
+    if(r<0.19){var q=r/0.19; h+=0.78*Math.sqrt(Math.max(0,1-q*q));}
+    h+=0.2*bump((r-0.205)/0.014)+0.12*bump((r-0.235)/0.01);
+    // wear: pits and grain
+    h+=0.05*(vnoise(u*9,v*9)-0.5)+0.022*(vnoise(u*46,v*46)-0.5)+0.01*(vnoise(u*140,v*140)-0.5);
+    // the shallow mark (about 1/9 of the relief depth, visible only under a low light)
+    h+=0.07*markHeight(u,v);
+    H[k]=h;
+  }}
+  var K=26;
+  for(var y=0;y<N;y++){for(var x=0;x<N;x++){
+    var kk=y*N+x; if(!MASK[kk]){NX[kk]=0;NY[kk]=0;continue;}
+    var xl=x>0?H[kk-1]:H[kk], xr=x<N-1?H[kk+1]:H[kk], yu=y>0?H[kk-N]:H[kk], yd=y<N-1?H[kk+N]:H[kk];
+    var gx=(xr-xl)*0.5*K, gy=(yd-yu)*0.5*K, inv=1/Math.sqrt(gx*gx+gy*gy+1);
+    NX[kk]=-gx*inv; NY[kk]=-gy*inv; // z = inv
+  }}
+}
+build();
+var cv=document.getElementById("cv"), ctx=cv.getContext("2d",{alpha:true});
+var stage=document.getElementById("stage"), puck=document.getElementById("puck");
+var az=document.getElementById("az"), el=document.getElementById("el"), rot=document.getElementById("rot"), zm=document.getElementById("zm");
+var azv=document.getElementById("azv"), elv=document.getElementById("elv"), rotv=document.getElementById("rotv"), zmv=document.getElementById("zmv");
+var find=document.getElementById("find");
+var S={az:215,el:24,rot:0,zoom:1,px:0,py:0,found:false,user:false,interacting:false};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var lat=window.__lat=[]; function probe(e){var t0=e.timeStamp;requestAnimationFrame(function(){var mc=new MessageChannel();mc.port1.onmessage=function(){lat.push({type:e.type,ms:performance.now()-t0});if(lat.length>600)lat.shift();};mc.port2.postMessage(0);});}
+["pointerdown","pointermove","keydown","input","click"].forEach(function(t){document.addEventListener(t,probe,{capture:true,passive:true});});
+["pointerdown","keydown","input","click"].forEach(function(t){document.addEventListener(t,function(){S.user=true;},{capture:true,passive:true});});
+var dirty=true,hiRes=false,hiTimer=0,raf=0;
+function render(){
+  raf=0; var R=S.interacting?(window.innerWidth<700?288:416):640; if(cv.width!==R){cv.width=R;cv.height=R;}
+  var img=ctx.createImageData(R,R), d=img.data, c=R/2, rad=S.rot*Math.PI/180, cr=Math.cos(rad), sr=Math.sin(rad);
+  var azr=S.az*Math.PI/180, elr=S.el*Math.PI/180, ce=Math.cos(elr), se=Math.sin(elr);
+  var lx=ce*Math.cos(azr), ly=ce*Math.sin(azr), lz=se;
+  var hx=lx, hy=ly, hz=lz+1, hl=1/Math.sqrt(hx*hx+hy*hy+hz*hz); hx*=hl; hy*=hl; hz*=hl;
+  var exp=0.86+0.85*(1-se), z=S.zoom, inv=1/z, amb=0.12;
+  var ar=0.66,ag=0.52,ab=0.34, sr_=0.95,sg=0.9,sb=0.78;
+  for(var y=0;y<R;y++){for(var x=0;x<R;x++){
+    var X=((x+0.5)/c-1), Y=((y+0.5)/c-1), rr=X*X+Y*Y, o=(y*R+x)*4;
+    if(rr>1){d[o+3]=0;continue;}
+    var ux=X*inv+S.px, uy=Y*inv+S.py;
+    // rotate sample position into object space
+    var ox=ux*cr+uy*sr, oy=-ux*sr+uy*cr;
+    var ix=((ox+1)*0.5*N)|0, iy=((oy+1)*0.5*N)|0;
+    if(ix<0||iy<0||ix>=N||iy>=N){d[o]=18;d[o+1]=22;d[o+2]=28;d[o+3]=255;continue;}
+    var k=iy*N+ix;
+    if(!MASK[k]){d[o]=14;d[o+1]=19;d[o+2]=24;d[o+3]=255;continue;}
+    var nx0=NX[k], ny0=NY[k], nz=Math.sqrt(Math.max(0,1-nx0*nx0-ny0*ny0));
+    // rotate the normal back to screen space
+    var nx=nx0*cr-ny0*sr, ny=nx0*sr+ny0*cr;
+    var dif=nx*lx+ny*ly+nz*lz; if(dif<0)dif=0;
+    var sp=nx*hx+ny*hy+nz*hz; sp=sp>0?Math.pow(sp,36):0;
+    var edge=1-Math.min(1,Math.max(0,(Math.sqrt(rr)-0.985)/0.015));
+    var cv_=(amb+dif*0.95)*exp, sv=sp*0.55*exp;
+    var cavity=0.9+0.1*nz;
+    d[o]=Math.min(255,(ar*cv_*cavity+sr_*sv)*255);
+    d[o+1]=Math.min(255,(ag*cv_*cavity+sg*sv)*255);
+    d[o+2]=Math.min(255,(ab*cv_*cavity+sb*sv)*255);
+    d[o+3]=255*edge;
+  }}
+  ctx.putImageData(img,0,0);
+}
+function schedule(){dirty=true;if(!raf)raf=requestAnimationFrame(render);}
+function settle(){clearTimeout(hiTimer);hiTimer=setTimeout(function(){S.interacting=false;schedule();},160);}
+function sync(from){
+  azv.textContent=Math.round(S.az)+"°";elv.textContent=Math.round(S.el)+"°";rotv.textContent=Math.round(S.rot)+"°";zmv.textContent=S.zoom.toFixed(1)+"×";
+  if(from!=="az")az.value=Math.round(S.az);if(from!=="el")el.value=Math.round(S.el);if(from!=="rot")rot.value=Math.round(S.rot);if(from!=="zm")zm.value=Math.round(S.zoom*10);
+  var rho=(85-S.el)/77, a=S.az*Math.PI/180, w=stage.clientWidth/2;
+  puck.style.left=(w+Math.cos(a)*rho*w*0.92)+"px";puck.style.top=(w+Math.sin(a)*rho*w*0.92)+"px";
+  window.__demo.state={az:S.az,el:S.el,rot:S.rot,zoom:S.zoom,found:S.found};
+  S.interacting=true;settle();schedule();checkFind();
+}
+var lowSince=0;
+function checkFind(){
+  if(S.found||!S.user)return;
+  var now=performance.now();
+  if(S.el<=22&&S.zoom>=1.0){ if(!lowSince)lowSince=now; if(now-lowSince>500)discover(); } else lowSince=0;
+  if(!S.found&&S.el<=22) setTimeout(checkFind,200);
+}
+function discover(){
+  if(S.found)return; S.found=true;
+  find.textContent="Under a low light the surface gives something up: a maker's mark, a tiny leaf with a stem, struck far shallower than the rest of the relief. Lift the light and it disappears. (Invented for this demo; it marks no real mint.)";
+  find.classList.add("on"); window.__demo.state.found=true;
+}
+az.addEventListener("input",function(){S.az=+az.value;sync("az");});
+el.addEventListener("input",function(){S.el=+el.value;sync("el");});
+rot.addEventListener("input",function(){S.rot=+rot.value;sync("rot");});
+zm.addEventListener("input",function(){S.zoom=+zm.value/10;sync("zm");});
+function lightFromPointer(e){
+  var b=stage.getBoundingClientRect(), x=(e.clientX-b.left)/b.width*2-1, y=(e.clientY-b.top)/b.height*2-1, rho=Math.min(1,Math.sqrt(x*x+y*y));
+  var a=Math.atan2(y,x); if(a<0)a+=TAU; S.az=a*180/Math.PI; S.el=Math.max(8,85-rho*77); sync();
+}
+var pts=new Map(), pinch=null;
+stage.addEventListener("pointerdown",function(e){stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);if(pts.size===1)lightFromPointer(e);if(pts.size===2){var a=Array.from(pts.values());pinch={d:Math.hypot(a[0].clientX-a[1].clientX,a[0].clientY-a[1].clientY),z:S.zoom,ang:Math.atan2(a[1].clientY-a[0].clientY,a[1].clientX-a[0].clientX),rot:S.rot};}});
+stage.addEventListener("pointermove",function(e){
+  if(!pts.has(e.pointerId))return; pts.set(e.pointerId,e);
+  if(pts.size===1)lightFromPointer(e);
+  else if(pts.size===2&&pinch){var a=Array.from(pts.values());var d=Math.hypot(a[0].clientX-a[1].clientX,a[0].clientY-a[1].clientY);S.zoom=Math.min(4,Math.max(1,pinch.z*d/pinch.d));var ang=Math.atan2(a[1].clientY-a[0].clientY,a[1].clientX-a[0].clientX);S.rot=((pinch.rot+(ang-pinch.ang)*180/Math.PI)%360+360)%360;sync();}
+});
+function up(e){pts.delete(e.pointerId);pinch=null;}
+stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+stage.addEventListener("wheel",function(e){e.preventDefault();S.zoom=Math.min(4,Math.max(1,S.zoom*(e.deltaY<0?1.08:0.925)));sync();},{passive:false});
+stage.addEventListener("keydown",function(e){
+  var k=e.key, used=true;
+  if(k==="ArrowLeft")S.az=(S.az+354)%360;else if(k==="ArrowRight")S.az=(S.az+6)%360;
+  else if(k==="ArrowUp")S.el=Math.min(85,S.el+3);else if(k==="ArrowDown")S.el=Math.max(8,S.el-3);
+  else if(k==="[")S.rot=(S.rot+346)%360;else if(k==="]")S.rot=(S.rot+14)%360;
+  else if(k==="+"||k==="=")S.zoom=Math.min(4,S.zoom+0.2);else if(k==="-")S.zoom=Math.max(1,S.zoom-0.2);
+  else used=false;
+  if(used){e.preventDefault();sync();}
+});
+document.getElementById("flat").addEventListener("click",function(){S.el=82;sync();});
+document.getElementById("rake").addEventListener("click",function(){S.el=14;sync();});
+document.getElementById("hint").addEventListener("click",function(){
+  // bring the mark into view for anyone who cannot or prefers not to hunt for it
+  S.zoom=3.2;S.px=MARK.u;S.py=MARK.v;S.rot=0;S.el=13;S.az=300;sync();
+  find.textContent="Zoomed to the left field between two rays, with a very low light. Look for a small leaf shape.";find.classList.add("on");
+});
+var rmBtn=document.getElementById("rm");
+function setRM(v){reduce=v;document.documentElement.classList.toggle("rm",v);rmBtn.setAttribute("aria-pressed",String(v));}
+rmBtn.addEventListener("click",function(){setRM(!reduce);});
+if(reduce)setRM(true);
+window.__demo={name:"artifact-examination",ready:true,state:S};
+sync();
+// a single slow sweep teaches the idea; never under reduced motion, cancelled by any input
+if(!reduce){var t0=performance.now(),stop=false;
+  var cancel=function(){stop=true;};document.addEventListener("pointerdown",cancel,{once:true});document.addEventListener("keydown",cancel,{once:true});
+  (function sweep(){if(stop||reduce)return;var t=(performance.now()-t0)/5200;if(t>1){S.az=215;S.el=24;sync();return;}S.az=215+Math.sin(t*Math.PI)*70;S.el=24-Math.sin(t*Math.PI)*8;sync();requestAnimationFrame(sweep);})();
+}
+})();
+</script>
+</body>
+</html>

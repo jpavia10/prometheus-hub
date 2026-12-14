@@ -94,10 +94,16 @@ for (const id of ids) { const k = cat.destinations[id].journey.environmentalInte
 for (const [k, v] of seen) if (v.length > 5) err('primitive combination ' + k + ' used by ' + v.length + ' destinations (cap 5)');
 const used = new Set(ids.flatMap((id) => cat.destinations[id].journey.environmentalInteraction.primitives));
 for (const p of cat.primitives) if (!used.has(p)) err('primitive never used: ' + p);
+// interaction axes: the anti-sameness rule. No two destinations may share the full (trigger, medium, reveal) triple,
+// and no single axis value may dominate (cap 7 of 42), so pillars cannot quietly converge on one gesture.
+const triples = new Map(); const axisCount = { trigger: {}, medium: {}, reveal: {} };
+for (const id of ids) { const a = cat.destinations[id].journey.environmentalInteraction.axes; const k = a.trigger + '/' + a.medium + '/' + a.reveal; triples.set(k, (triples.get(k) || []).concat(id)); for (const ax of Object.keys(axisCount)) axisCount[ax][a[ax]] = (axisCount[ax][a[ax]] || 0) + 1; }
+for (const [k, v] of triples) if (v.length > 1) err('duplicate interaction triple ' + k + ': ' + v.join(', '));
+for (const [ax, m] of Object.entries(axisCount)) for (const [val, n] of Object.entries(m)) if (n > 7) err('axis ' + ax + '=' + val + ' used ' + n + ' times (cap 7)');
 const palettes = new Set(ids.map((id) => cat.destinations[id].palette.accent.toLowerCase()));
 if (palettes.size < 36) err('accent palette too repetitive (' + palettes.size + ' distinct of 42)');
 
 const minWords = Math.min(...ids.flatMap((id) => creative(cat.destinations[id]).map((t) => t.split(/\s+/).length)));
-console.log('destinations:', ids.length, '| districts:', cat.districts.length, '| min words per field:', minWords, '| max pairwise similarity:', maxSim.toFixed(2), '(' + maxPair + ')', '| distinct accents:', palettes.size, '| primitive combos:', seen.size);
+console.log('destinations:', ids.length, '| districts:', cat.districts.length, '| min words per field:', minWords, '| max pairwise similarity:', maxSim.toFixed(2), '(' + maxPair + ')', '| distinct accents:', palettes.size, '| primitive combos:', seen.size, '| distinct interaction triples:', triples.size);
 if (errs.length) { console.error('FAIL (' + errs.length + ')'); for (const e of errs) console.error(' - ' + e); process.exit(1); }
 console.log('OK: catalogue valid');

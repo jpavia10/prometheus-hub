@@ -28,10 +28,10 @@ for (const [k, v] of Object.entries(c.styleFamilies)) o += '| ' + k + ' | ' + v.
 o += '\n## The 42 destinations at a glance\n\nEach row is the headline only; the JSON holds all nine fields (emotional character, architectural threshold, entry transition, signature visual, signature sound, environmental interaction, application transition, return experience, reduced-motion alternative) plus boundaries.\n';
 for (const d of c.districts) {
   o += '\n### ' + d.name + ' (' + d.id + ', family: ' + d.styleFamily + ')\n\n';
-  o += '| # | ID | Class | Emotional character | Signature visual | Interaction primitives |\n|---|---|---|---|---|---|\n';
+  o += '| # | ID | Class | Emotional character | Signature visual | Interaction primitives (trigger / medium / reveal) |\n|---|---|---|---|---|---|\n';
   for (const id of d.pillarIds) {
     const e = c.destinations[id];
-    o += '| ' + String(e.v41.ordinal).padStart(2, '0') + ' | `' + id + '` ' + cell(e.name) + ' | ' + e.v41.tier + ' / ' + e.v41.privacyClass + ' | ' + cell(first(e.identity.emotionalCharacter)) + ' | ' + cell(first(e.identity.signatureVisual)) + ' | ' + e.journey.environmentalInteraction.primitives.join(', ') + ' |\n';
+    o += '| ' + String(e.v41.ordinal).padStart(2, '0') + ' | `' + id + '` ' + cell(e.name) + ' | ' + e.v41.tier + ' / ' + e.v41.privacyClass + ' | ' + cell(first(e.identity.emotionalCharacter)) + ' | ' + cell(first(e.identity.signatureVisual)) + ' | ' + e.journey.environmentalInteraction.primitives.join(', ') + ' (' + e.journey.environmentalInteraction.axes.trigger + ' / ' + e.journey.environmentalInteraction.axes.medium + ' / ' + e.journey.environmentalInteraction.axes.reveal + ') |\n';
   }
 }
 o += '\n## Worked example: all nine fields for one destination\n\n';

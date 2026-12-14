@@ -329,6 +329,11 @@
             "mechanism",
             "discovery"
           ],
+          "axes": {
+            "trigger": "crank",
+            "medium": "brass",
+            "reveal": "iris"
+          },
           "description": "Turn a hand crank at the base to rotate the dome slit. When the slit aligns with a faint star, a pearl constellation line resolves and its label (from a public star catalogue, cited in the caption) appears; the crank is also a keyboard-operable slider."
         },
         "applicationTransition": "The aperture widens to the full viewport and the app header develops out of it like a photographic plate coming up in the tray.",
@@ -383,6 +388,11 @@
             "inspect-object",
             "discovery"
           ],
+          "axes": {
+            "trigger": "tilt",
+            "medium": "glass",
+            "reveal": "lift"
+          },
           "description": "Drag any ring to tilt it; when all rings are nearly coplanar the case lid unlatches. A tilted ring casts a long shadow arc across the case that doubles as a sundial reading for the scene's own clock."
         },
         "applicationTransition": "The glass strata slide sideways off the lens one at a time and the instrument panel settles behind the last pane as if mounted in the case.",
@@ -437,6 +447,11 @@
             "poi",
             "reward-visual"
           ],
+          "axes": {
+            "trigger": "dwell",
+            "medium": "water",
+            "reveal": "dissolve"
+          },
           "description": "Rest a finger or cursor on the water and the ripple rings spread; where rings cross, the sky refraction briefly shows a different hour of the day. No goal, no counter, nothing to finish."
         },
         "applicationTransition": "The reflected temple rights itself as the visitor surfaces, and the app emerges as if lit from beneath the water.",
@@ -492,6 +507,11 @@
             "secret-passage",
             "narrative"
           ],
+          "axes": {
+            "trigger": "nudge",
+            "medium": "paper",
+            "reveal": "swing"
+          },
           "description": "Tilt a displayed folio under raking light to reveal a watermark and a pen-flourish. One bookcase in the lobby leans slightly out of true; nudging it swings it open to a short lit passage that holds a single captioned object with a sourced note, clearly labelled."
         },
         "applicationTransition": "The vault ribs dissolve to the app's ruled-page layout; the first corridor's nearest book spine becomes the app's first entry.",
@@ -547,6 +567,11 @@
             "poi",
             "narrative"
           ],
+          "axes": {
+            "trigger": "tap",
+            "medium": "chalk",
+            "reveal": "draw"
+          },
           "description": "Tap a step to see its ghost diagram with a one-line caption (the construction's public source cited). Climbing is optional because the door is also reachable from a visible list."
         },
         "applicationTransition": "The chalk door frame fills with slate and the app's first lesson card is chalked into place like a lecture heading.",
@@ -600,6 +625,11 @@
           "primitives": [
             "mechanism"
           ],
+          "axes": {
+            "trigger": "lift",
+            "medium": "water",
+            "reveal": "slide"
+          },
           "description": "Lift the sluice (drag, key or tap): water speed sets wheel speed, and a pearl dye bead shows the flow path. When the wheel reaches a steady turn a cam knocks the door's latch free."
         },
         "applicationTransition": "The water line in the glass tubes climbs to the app's top edge, and the gear train collapses to a single diagram that becomes the app's first experiment panel.",
@@ -655,6 +685,11 @@
             "discovery",
             "reward-visual"
           ],
+          "axes": {
+            "trigger": "align",
+            "medium": "ceramic",
+            "reveal": "fold"
+          },
           "description": "Rotate the display urn under raking light to read its painted frieze (generated, labelled as such). Tiles near the door shimmer when the pointer passes over the symmetry axis; align both axes and the tessellation folds open."
         },
         "applicationTransition": "The tessellation scales up until a single tile fills the viewport, then that tile becomes the app's gallery canvas.",
@@ -709,6 +744,11 @@
             "poi",
             "narrative"
           ],
+          "axes": {
+            "trigger": "tap",
+            "medium": "fabric",
+            "reveal": "part"
+          },
           "description": "Read the frieze panel by panel; each panel's caption is a clearly fictional civic maxim (labelled fictional). Tapping the standards ruffles them to show what they hide: a carved lintel with no text."
         },
         "applicationTransition": "The floor light rises to a plane and becomes the app's neutral reading surface; no scene is shown behind private civic documents.",
@@ -763,6 +803,11 @@
             "mechanism",
             "poi"
           ],
+          "axes": {
+            "trigger": "pull",
+            "medium": "paper",
+            "reveal": "slide"
+          },
           "description": "Pull a drawer: its label flips to show a fictional index heading (labelled fictional) and the canister overhead descends to the clerk's table. The drawer that holds the keystone card opens the arch."
         },
         "applicationTransition": "The index card enlarges until its ruled lines become the app's list rows.",
@@ -816,6 +861,11 @@
           "primitives": [
             "door"
           ],
+          "axes": {
+            "trigger": "hold",
+            "medium": "glass",
+            "reveal": "clear"
+          },
           "description": "The garden gate requires a deliberate press-and-hold (about 700 ms) or the Enter key held, with a list equivalent, so entering is always intentional and never accidental."
         },
         "applicationTransition": "The frosted pane clears fully and fades to the app's neutral settled surface; the scene is never visible behind private information.",
@@ -869,6 +919,11 @@
           "primitives": [
             "mechanism"
           ],
+          "axes": {
+            "trigger": "pull",
+            "medium": "rope",
+            "reveal": "lift"
+          },
           "description": "Pull the bell rope (drag, tap or keyboard) to ring it once; the vault door grille lifts as the sound dies away. The vault lock still owns boot: no preview of anything beyond."
         },
         "applicationTransition": "The unlit lantern ignites when the vault is unlocked and its light becomes the only light of the app's landing; locked state shows nothing but the arch.",
@@ -924,6 +979,11 @@
             "mechanism",
             "reward-visual"
           ],
+          "axes": {
+            "trigger": "turn",
+            "medium": "bronze",
+            "reveal": "swing"
+          },
           "description": "Turn the outer ring by drag, arrows or tap; each ring clicks into place when aligned with the tracery, and the final one unlocks the door."
         },
         "applicationTransition": "The bore of the medallion widens into the app's frame; the ring tracery persists as a faint border line.",
@@ -978,6 +1038,11 @@
             "poi",
             "door"
           ],
+          "axes": {
+            "trigger": "tap",
+            "medium": "light",
+            "reveal": "spill"
+          },
           "description": "Tap a lit window to see a short, fictional glimpse of its room. The door is opened with a plain handle that responds to the pointer; windows have list equivalents."
         },
         "applicationTransition": "The doorway light fills the screen and settles to the app's neutral warm surface.",
@@ -1032,6 +1097,11 @@
             "inspect-object",
             "poi"
           ],
+          "axes": {
+            "trigger": "pull",
+            "medium": "fabric",
+            "reveal": "unveil"
+          },
           "description": "Pull the cloth to reveal an unspecified fictional machine; rotate the turntable and inspect it under raking light to find a small cutaway through the engine cover."
         },
         "applicationTransition": "The light stripe widens into the app's working surface and the tool board outlines become the app's tool icons for a moment.",
@@ -1086,6 +1156,11 @@
             "mechanism",
             "poi"
           ],
+          "axes": {
+            "trigger": "lift",
+            "medium": "oak",
+            "reveal": "swing"
+          },
           "description": "Lift the oak bar by dragging it up on its pivot; spin the weathervane to see which way the scene wind blows (artistic). The bar is a plain toggle button for keyboard use."
         },
         "applicationTransition": "The brazier light grows to a calm amber wash that becomes the app's backdrop; shelves become the app's list grid.",
@@ -1140,6 +1215,11 @@
             "discovery",
             "reward-visual"
           ],
+          "axes": {
+            "trigger": "dwell",
+            "medium": "leaf",
+            "reveal": "bloom"
+          },
           "description": "Linger near a bud for about four seconds and it opens into a detailed bloom; leaving lets it fold again. No count of blooms, no collection log."
         },
         "applicationTransition": "The garden's soil texture becomes the app's background grain and the opened bloom becomes the app's header ornament.",
@@ -1194,6 +1274,11 @@
             "inspect-object",
             "mechanism"
           ],
+          "axes": {
+            "trigger": "rotate",
+            "medium": "bread",
+            "reveal": "steam"
+          },
           "description": "Rotate a loaf on the counter under raking light to read its scoring; open the oven door with a drag to reveal the rest of the row. The scoring pattern always belongs to a fictional bakery stamp."
         },
         "applicationTransition": "Steam rises from the counter to cover the scene and resolves to the app's recipe card layout.",
@@ -1248,6 +1333,11 @@
             "poi",
             "narrative"
           ],
+          "axes": {
+            "trigger": "tap",
+            "medium": "lantern",
+            "reveal": "dissolve"
+          },
           "description": "Tap a lantern to see it sway and show a stall plate's one-line fictional story (clearly labelled fictional). No animals appear in close-up; the scene is about the place."
         },
         "applicationTransition": "Mist clears from the lens and the app's care cards appear on the stable door as if painted.",
@@ -1302,6 +1392,11 @@
             "mechanism",
             "reward-visual"
           ],
+          "axes": {
+            "trigger": "nudge",
+            "medium": "brass",
+            "reveal": "part"
+          },
           "description": "Nudge the pendulum to swing it; when the weight catches the exact beat of the escapement, a thin pearl light sweeps across the doors and they open."
         },
         "applicationTransition": "The clock face expands to fill the viewport and the hour marks become the app's day-grid lines.",
@@ -1356,6 +1451,11 @@
             "door",
             "poi"
           ],
+          "axes": {
+            "trigger": "unbuckle",
+            "medium": "leather",
+            "reveal": "fan"
+          },
           "description": "Unbuckle a satchel to watch folders fan open; they are always blank pearl paper with a seal. The packhorse's tail swishes to hint at the hidden door beside it."
         },
         "applicationTransition": "Seals break one by one and the paper's blank surface becomes the app's reading pane.",
@@ -1410,6 +1510,11 @@
             "narrative",
             "poi"
           ],
+          "axes": {
+            "trigger": "step",
+            "medium": "light",
+            "reveal": "turn"
+          },
           "description": "Step to the rostrum to change the viewpoint to the speaker's; the empty hall reveals what the public sees. Only the public-allowlist content may be previewed in the scene."
         },
         "applicationTransition": "The pool of light grows to cover the viewport and the app opens as the public preview.",
@@ -1464,6 +1569,11 @@
             "mechanism",
             "secret-passage"
           ],
+          "axes": {
+            "trigger": "level",
+            "medium": "brass",
+            "reveal": "drop"
+          },
           "description": "Place weights on the pans until they level; when level, a brass catch trips and the cellar hatch opens. No money or listings are shown; weights are generic."
         },
         "applicationTransition": "The level balance becomes the app's header bar and the awning's canvas fades to a plain surface.",
@@ -1518,6 +1628,11 @@
             "poi",
             "discovery"
           ],
+          "axes": {
+            "trigger": "brush",
+            "medium": "shadow",
+            "reveal": "part"
+          },
           "description": "Brush the dappled shadows on the wall with the pointer to move them; held still on one point they open into a doorway-shaped light. No person, name, photo, date or relationship is ever depicted."
         },
         "applicationTransition": "The tree shadow darkens and spreads across the viewport; the app opens inside it like stepping beneath leaves.",
@@ -1573,6 +1688,11 @@
             "examine",
             "secret-passage"
           ],
+          "axes": {
+            "trigger": "rub",
+            "medium": "wood",
+            "reveal": "open"
+          },
           "description": "Rub the relief with the pointer to read the ring pattern as relief carving under raking light; a particular ring's crack catches light and opens a small hidden niche."
         },
         "applicationTransition": "The ring centre dilates until the whole view is a warm wood grain that becomes the app's writing surface.",
@@ -1627,6 +1747,11 @@
             "discovery",
             "reward-visual"
           ],
+          "axes": {
+            "trigger": "wipe",
+            "medium": "steam",
+            "reveal": "clear"
+          },
           "description": "Wipe the steam with the pointer or finger to reveal the mosaic below; steam returns slowly. Nothing about health, fitness or nutrition influences the scene."
         },
         "applicationTransition": "Steam closes over the view and the app opens as clear glass, as if wiped clean.",
@@ -1681,6 +1806,11 @@
             "examine",
             "secret-passage"
           ],
+          "axes": {
+            "trigger": "tilt",
+            "medium": "paint",
+            "reveal": "iris"
+          },
           "description": "Tilt a canvas with the pointer to see its eye shift as a parallax effect; the last canvas's eye is a hidden door handle. Painted gazes never track the viewer's actual face or camera."
         },
         "applicationTransition": "The iris opens until its pearl dispersion fills the viewport and resolves into the app's gallery grid.",
@@ -1735,6 +1865,11 @@
             "mechanism",
             "discovery"
           ],
+          "axes": {
+            "trigger": "lever",
+            "medium": "velvet",
+            "reveal": "rise"
+          },
           "description": "Pull a lever to raise either banner; hold hands or fingers in the beam to cast puppet shadows on the back wall that the scene's silhouettes answer."
         },
         "applicationTransition": "The beam narrows to a single frame that expands to fill the viewport as the app's player bay.",
@@ -1790,6 +1925,11 @@
             "examine",
             "mechanism"
           ],
+          "axes": {
+            "trigger": "pluck",
+            "medium": "string",
+            "reveal": "part"
+          },
           "description": "Pluck strings by drag or tap; each plays a different note of a fixed mode and sends its ray ripple over the curtain; the sixth string in sequence parts the curtain."
         },
         "applicationTransition": "The rays converge to a point and spread as the app's waveform and playback surface.",
@@ -1844,6 +1984,11 @@
             "secret-passage",
             "poi"
           ],
+          "axes": {
+            "trigger": "pull",
+            "medium": "book",
+            "reveal": "swing"
+          },
           "description": "Find the one book whose spine catches the light and pull it to swing the bookcase; the glint is also described in text for keyboard and screen reader users."
         },
         "applicationTransition": "The canal's reflections slow and settle into the app's soft reading surface.",
@@ -1898,6 +2043,11 @@
             "mechanism",
             "discovery"
           ],
+          "axes": {
+            "trigger": "slide",
+            "medium": "stone",
+            "reveal": "fold"
+          },
           "description": "Slide the carved piece to the highlighted square to fold the staircase open. The puzzle has no win state, timer, counter or penalty and offers a one-tap 'Open' alternative."
         },
         "applicationTransition": "The board's checker pattern expands to the viewport and becomes the app's menu tiles.",
@@ -1952,6 +2102,11 @@
             "narrative",
             "discovery"
           ],
+          "axes": {
+            "trigger": "tug",
+            "medium": "fabric",
+            "reveal": "lift"
+          },
           "description": "Tug a star cloth to make a constellation lift off as a story seed card (clearly labelled fictional) that can be dismissed. Mythos R1's world engine owns canon; this scene only offers decorative seeds."
         },
         "applicationTransition": "The cloth drops across the viewport and its stitched stars become the app's blank canvas dots.",
@@ -2007,6 +2162,11 @@
             "inspect-object",
             "mechanism"
           ],
+          "axes": {
+            "trigger": "press",
+            "medium": "felt",
+            "reveal": "rise"
+          },
           "description": "Rotate the action under raking light; press a key to see its hammer travel. The press is a plain visual-sound pairing without any measurement of ability."
         },
         "applicationTransition": "The lifted hammers settle into the five lines of the app staff, and the string shadows become its ledger lines.",
@@ -2061,6 +2221,11 @@
             "mechanism",
             "poi"
           ],
+          "axes": {
+            "trigger": "knock",
+            "medium": "timber",
+            "reveal": "rise"
+          },
           "description": "Knock out a wedge to slide a rib into place; each seated rib draws the next in pearl line. Nothing is graded and the hull can be left unfinished."
         },
         "applicationTransition": "The hull's keel line becomes the app's baseline and the ribs are the first project column.",
@@ -2115,6 +2280,11 @@
             "examine",
             "reward-visual"
           ],
+          "axes": {
+            "trigger": "strike",
+            "medium": "steel",
+            "reveal": "flash"
+          },
           "description": "Tilt the blade under raking light to read its pattern and temper line; strike the anvil once for a spark shower no larger than a handful."
         },
         "applicationTransition": "The heated-air doorway cools to the app's reading surface, and the anvil's strike becomes the app's save sound.",
@@ -2169,6 +2339,11 @@
             "mechanism",
             "discovery"
           ],
+          "axes": {
+            "trigger": "align",
+            "medium": "brass",
+            "reveal": "unfold"
+          },
           "description": "Align a linkage by dragging a pin between two gear tracks until the automata move in unison. Pins snap magnetically; nothing is scored."
         },
         "applicationTransition": "The gear train collapses to a single diagram that becomes the app's inventory schematic.",
@@ -2223,6 +2398,11 @@
             "poi",
             "discovery"
           ],
+          "axes": {
+            "trigger": "pull",
+            "medium": "canvas",
+            "reveal": "lift"
+          },
           "description": "Let the wind lift the canvas by pulling its cord; the calendar behind is empty and decorative. A pen on the desk can be tipped to roll toward the door."
         },
         "applicationTransition": "The calendar's grid lines straighten into the app's period table and the canvas texture fades.",
@@ -2277,6 +2457,11 @@
             "examine",
             "reward-visual"
           ],
+          "axes": {
+            "trigger": "sweep",
+            "medium": "glass",
+            "reveal": "wipe"
+          },
           "description": "Sweep the light band across two canvases to reveal their differences like a before-and-after wipe; both canvases are synthetic."
         },
         "applicationTransition": "The spectrum collapses to a single line that becomes the app's compare divider.",
@@ -2331,6 +2516,11 @@
             "examine",
             "discovery"
           ],
+          "axes": {
+            "trigger": "rotate",
+            "medium": "metal",
+            "reveal": "roll"
+          },
           "description": "Rotate the neutral coin relief under raking light to read its relief and rim. The coin is fictional and generic; the interaction ends at the exterior, nothing is read from the real collection."
         },
         "applicationTransition": "The edge-on coin grows to fill the viewport and becomes the exact gateway button's frame to the protected Titan route.",
@@ -2386,6 +2576,11 @@
             "poi",
             "door"
           ],
+          "axes": {
+            "trigger": "tilt",
+            "medium": "stone",
+            "reveal": "align"
+          },
           "description": "Tilt the light angle by dragging the pointer; at the alignment a fourth shadow forms a doorway. The alignment never encodes any value."
         },
         "applicationTransition": "The three shadows converge to a single line that becomes the gateway's header rule.",
@@ -2441,6 +2636,11 @@
             "mechanism",
             "reward-visual"
           ],
+          "axes": {
+            "trigger": "crank",
+            "medium": "brass",
+            "reveal": "fan"
+          },
           "description": "Work the shutter handle to steer the fan of light across the harbor; the signals are decorative and never encode market data. The feather spins to rest when the fan crosses it."
         },
         "applicationTransition": "The lantern's fan narrows to a single beam and the app's journal opens in its light.",
@@ -2495,6 +2695,11 @@
             "narrative",
             "discovery"
           ],
+          "axes": {
+            "trigger": "cast",
+            "medium": "rope",
+            "reveal": "unfurl"
+          },
           "description": "Cast off the stern line to feel the deck sway; open the chart table to unroll an invented chart that draws a route as you trace it. No real location or trip is shown."
         },
         "applicationTransition": "The chart expands to the viewport and its inked lines become the app's itinerary rails.",
@@ -2549,6 +2754,11 @@
             "mechanism",
             "secret-passage"
           ],
+          "axes": {
+            "trigger": "haul",
+            "medium": "rope",
+            "reveal": "swing"
+          },
           "description": "Haul the rope to lift the crate and swing it clear; the arch behind it is the entry. Counts and marks are generic, not stock."
         },
         "applicationTransition": "The crate's stencilled mark enlarges to the app's header and the bales become its list rows.",
