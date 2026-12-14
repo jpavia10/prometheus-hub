@@ -5,7 +5,7 @@ const string=(v,n)=>typeof v==="string"?v.slice(0,n):"";
 const dim=v=>Number.isFinite(v)&&v>0?v:null;
 export const supportedRaster=blob=>typeof Blob!=="undefined"&&blob instanceof Blob&&/^image\/(?:png|jpeg|webp|gif|avif|bmp|x-ms-bmp)$/i.test(blob.type);
 export function metadata(row){
- if(!row||!["string","number"].includes(typeof row.id)||String(row.id)==="")return null;
+ if(!row||!["string","number"].includes(typeof row.id)||(typeof row.id==="number"&&!Number.isFinite(row.id))||!String(row.id)||String(row.id).length>512)return null;
  return {id:String(row.id),key:row.id,caption:string(row.caption,500)||"Untitled photo",pillar:string(row.pillar,100)||"Unknown source",pairId:string(row.pairId,200),role:string(row.pairRole,100),at:string(row.at,64),width:dim(row.width),height:dim(row.height),grade:typeof row.grade==="number"&&Number.isFinite(row.grade)?row.grade:null,hash:string(row.dhash,32),tags:Array.isArray(row.tags)?row.tags.filter(x=>typeof x==="string").slice(0,30).map(x=>x.slice(0,100)):[],hasBlob:typeof Blob!=="undefined"&&row.blob instanceof Blob,bytes:typeof Blob!=="undefined"&&row.blob instanceof Blob?row.blob.size:null};
 }
 export function photoRef(id){return "argus/photo/"+encodeURIComponent(String(id));}
@@ -23,11 +23,11 @@ export function openArchive(factory=globalThis.indexedDB){
  return new Promise((resolve,reject)=>{
   if(!factory)return reject(Error("Local photo storage is unavailable."));
   const req=factory.open("prometheus-argus");
-  let absent=false;
+  let absent=false,settled=false;
   req.onupgradeneeded=()=>{absent=true;req.transaction.abort();};
-  req.onerror=()=>absent?resolve(null):reject(Error("Local archive could not be opened."));
-  req.onblocked=()=>reject(Error("Archive is busy. Close other upgrading tabs and retry."));
-  req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains("photos")){db.close();return resolve(null);}db.onversionchange=()=>db.close();resolve(db);};
+  req.onerror=()=>{if(settled)return;settled=true;absent?resolve(null):reject(Error("Local archive could not be opened."));};
+  req.onblocked=()=>{if(settled)return;settled=true;reject(Error("Archive is busy. Close other upgrading tabs and retry."));};
+  req.onsuccess=()=>{const db=req.result;if(settled){db.close();return;}settled=true;if(!db.objectStoreNames.contains("photos")){db.close();return resolve(null);}db.onversionchange=()=>db.close();resolve(db);};
  });
 }
 export function scanIndex(db,limit=MAX_INDEX){
@@ -49,12 +49,19 @@ export function readPhoto(db,key){
   tx.onerror=tx.onabort=()=>reject(Error("Photo is unavailable."));
  });
 }
-export async function exactPhoto(db,id){
- if(!db)return null;
- const a=await readPhoto(db,id);
- const b=/^(?:0|-?[1-9]\d*)(?:\.\d+)?$/.test(id)&&Number.isFinite(Number(id))&&String(Number(id))===id?await readPhoto(db,Number(id)):null;
- if(a&&b)throw Error("Conflicting stored photo identities. No image selected.");
- const row=a||b;return row&&String(row.id)===id?row:null;
+export function exactPhoto(db,id){
+ if(!db)return Promise.resolve(null);
+ if(typeof id!=="string"||!id||id.length>512)return Promise.reject(Error("Invalid photo identity."));
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("photos","readonly"),store=tx.objectStore("photos");
+  const a=store.get(id);
+  const b=Number.isFinite(Number(id))&&String(Number(id))===id?store.get(Number(id)):null;
+  tx.oncomplete=()=>{
+   if(a.result&&b?.result)return reject(Error("Conflicting stored photo identities. No image selected."));
+   const row=a.result||b?.result;resolve(row&&String(row.id)===id?row:null);
+  };
+  tx.onerror=tx.onabort=()=>reject(Error("Photo is unavailable."));
+ });
 }
 export async function thumbnail(row){
  const m=metadata(row);if(!m||!m.hasBlob||!supportedRaster(row.blob)||!m.width||!m.height||m.width*m.height>MAX_PREVIEW_PIXELS||m.bytes>32*1024*1024)return null;
