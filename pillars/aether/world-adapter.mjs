@@ -8,7 +8,9 @@ const codes=Object.freeze({0:"clear",1:"clear",2:"cloudy",3:"cloudy",45:"fog",48
 const finite=(n,min,max)=>typeof n==="number"&&Number.isFinite(n)&&n>=min&&n<=max;
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 const rounded=n=>Math.round(n*1000)/1000;
-const fallback=reason=>Object.freeze({version:1,source:"fallback",confidence:"none",weather:"unknown",observedAtMs:null,freshnessMs:null,reason,observation:null});
+const qualifiedResults=new WeakSet();
+function result(fields){const r=Object.freeze(fields);qualifiedResults.add(r);return r;}
+const fallback=reason=>result({version:1,source:"fallback",confidence:"none",weather:"unknown",observedAtMs:null,freshnessMs:null,reason,observation:null});
 export function providerObservationMs(local,offset){
  if(typeof local!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(local)||local.startsWith("0000")||!Number.isInteger(offset)||Math.abs(offset)>14*3600||offset%60!==0)return null;
  const canonical=local.length===16?local+":00":local;
@@ -39,7 +41,7 @@ export function qualifyWeather(cache,place,now=Date.now()){
  // Cache rain is inches, snowfall/depth have distinct semantics. Do not
  // manufacture physical intensity or visibility from unknown values.
  Object.freeze(observation);
- return Object.freeze({version:1,source:stale?"stale":"actual",confidence:stale?"limited":"provider-sample",weather,observedAtMs,freshnessMs:age,reason:stale?"observation-not-current":"provider-timestamp-qualified",observation});
+ return result({version:1,source:stale?"stale":"actual",confidence:stale?"limited":"provider-sample",weather,observedAtMs,freshnessMs:age,reason:stale?"observation-not-current":"provider-timestamp-qualified",observation});
 }
 export function readQualifiedWeather(storage,place,now=Date.now()){
  try{return qualifyWeather(JSON.parse(storage.getItem(CACHE_KEY)||"null"),place,now);}
@@ -48,6 +50,6 @@ export function readQualifiedWeather(storage,place,now=Date.now()){
 export function applyWeather(controller,qualified){
  if(!controller||typeof controller.setWeatherObservation!=="function")return {ok:false,reason:"director-unavailable"};
  // Never pass private cache or infer preferences; null produces Carbon fallback.
- try{return {ok:true,snapshot:controller.setWeatherObservation(qualified?.observation??null)};}
+ try{return {ok:true,snapshot:controller.setWeatherObservation(qualifiedResults.has(qualified)?qualified.observation:null)};}
  catch{return {ok:false,reason:"director-rejected"};}
 }
