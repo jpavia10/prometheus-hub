@@ -138,3 +138,42 @@ test("backupAll retains Kin keys and skips Titan and Midas before reading protec
   assert.deepEqual(archive.excludedExternal, ["titan", "midas"]);
   assert.deepEqual(EXCLUDED_EXTERNAL, ["titan", "midas"]);
 });
+
+test("bridge aliases and alias variants stay out of both adapters, unread and unrestorable", async () => {
+  const protectedKeys = ["prometheus.bridge.titan","prometheus.bridge.midas","prometheus.bridge.titan.cache","prometheus.MIDAS.summary","prometheus.Titan.cache","hearth.titan.x","kin.midas.x","prometheus.tr_foo","prometheus.tr.foo","prometheus..titan.x","prometheus.continuity.vault","prometheus.vault.state"];
+  installMockStorage(Object.fromEntries([...protectedKeys.map(k=>[k,"CANARY-"+k]),["prometheus.bridge.hearth","ordinary"],["prometheus.kairos.events","[]"],["kin.asked","[]"]]));
+  const device=globalThis.localStorage, get=device.getItem.bind(device);
+  device.getItem=k=>{assert.ok(!protectedKeys.includes(k),"protected read "+k);return get(k);};
+  const archive=backupAll();
+  for(const k of protectedKeys) assert.equal(archive.keys[k],undefined,k);
+  assert.equal(archive.keys["prometheus.bridge.hearth"],"ordinary");
+  await import("../../kit/bus.js?bridge=1");
+  const dump=globalThis.PB.dumpAll();
+  for(const k of protectedKeys) assert.equal(dump.keys[k],undefined,k+" bus");
+  assert.equal(dump.keys["prometheus.bridge.hearth"],"ordinary");
+  const legacy={format:"prometheus-device",keys:Object.fromEntries([...protectedKeys.map(k=>[k,"overwrite"]),["kin.asked","[]"],["unrelated.pref","x"]])};
+  const pv=previewRestore(legacy);
+  assert.equal(pv.protectedSkipped,protectedKeys.length+1,"honest skipped count incl unrelated");
+  assert.equal(globalThis.PB.verifyBackup(legacy).protectedSkipped,protectedKeys.length+1);
+  restoreAll(legacy); globalThis.PB.loadAll(legacy);
+  for(const k of protectedKeys) assert.equal(get(k),"CANARY-"+k,k+" not overwritten");
+});
+test("embedded bridge envelopes and protected-source bus titles are scrubbed on export and restore", async () => {
+  const envelope=JSON.stringify({schema:"prometheus-bridge",source:"midas",summary:{spendable:12345}});
+  installMockStorage({
+    "prometheus.aegis.state":JSON.stringify({summary:JSON.parse(envelope),note:"keep"}),
+    "prometheus.bus.events":JSON.stringify([{source:"midas",title:"MIDAS-TITLE-CANARY"},{source:"garage",title:"Service"}]),
+    "prometheus.kairos.events":"[]",
+  });
+  const archive=backupAll();
+  assert.ok(!JSON.stringify(archive).includes("12345"),"bridge summary scrubbed");
+  assert.ok(!JSON.stringify(archive).includes("MIDAS-TITLE-CANARY"),"protected bus title neutralized");
+  assert.ok(JSON.stringify(archive).includes("keep")&&JSON.stringify(archive).includes("Service"));
+  await import("../../kit/bus.js?bridge=2");
+  const dump=globalThis.PB.dumpAll();
+  assert.ok(!JSON.stringify(dump).includes("12345")&&!JSON.stringify(dump).includes("MIDAS-TITLE-CANARY"));
+  const legacy={format:"prometheus-device",keys:{"prometheus.aegis.state":JSON.stringify({summary:JSON.parse(envelope)}),"prometheus.bus.events":JSON.stringify([{source:"titan",title:"TITAN-TITLE-CANARY"}])}};
+  restoreAll(legacy);
+  assert.ok(!globalThis.localStorage.getItem("prometheus.aegis.state").includes("12345"));
+  assert.ok(!globalThis.localStorage.getItem("prometheus.bus.events").includes("TITAN-TITLE-CANARY"));
+});
