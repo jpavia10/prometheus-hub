@@ -1,0 +1,37 @@
+{
+ "worlds": "d0c0358806f3b7d8e56cd8ea98d302653364cb7d",
+ "testing": false,
+ "observations": [
+  {
+   "device": "phone",
+   "mode": "reference",
+   "trial": "reference",
+   "source": "interim",
+   "width": 1774,
+   "height": 887,
+   "anchor": [
+    194.99999181151793,
+    665.1138669673055
+   ],
+   "onScreen": true,
+   "full": true,
+   "mirror": []
+  },
+  {
+   "device": "ultrawide",
+   "mode": "reference",
+   "trial": "reference",
+   "source": "interim",
+   "width": 1774,
+   "height": 887,
+   "anchor": [
+    1493.1228861330328,
+    1215.445321307779
+   ],
+   "onScreen": true,
+   "full": true,
+   "mirror": []
+  }
+ ],
+ "errors": []
+}

@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-v41-arrival-lab-20261214-1357",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49302875414",
+   "before": {
+    "ref": "main",
+    "commit": "87259fa509363855f0dcbb2a8f2ffa818e9275f7"
+   },
+   "after": {
+    "ref": "astra/v41-arrival-lab",
+    "commit": "dfff79d4ffeb563258bb5cabcd45824cf8c43e93"
+   },
+   "taken": "2026-12-14T14:03:37Z"
+  },
+  {
    "label": "astra-v41-arrival-lab-20261214-1350",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49301482831",

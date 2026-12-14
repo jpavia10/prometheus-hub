@@ -1,0 +1,120 @@
+{
+ "worlds": "d0c0358806f3b7d8e56cd8ea98d302653364cb7d",
+ "testing": true,
+ "observations": [
+  {
+   "device": "phone",
+   "mode": "study",
+   "trial": "ready",
+   "source": "worlds",
+   "width": 2048,
+   "height": 1024,
+   "anchor": [
+    194.99999181151793,
+    665.1138669673055
+   ],
+   "onScreen": true,
+   "full": true,
+   "mirror": [
+    [
+     "/__prompacks/worlds/pack.json",
+     2796
+    ],
+    [
+     "/__prompacks/worlds/a/1ba12ee29206a170ce63592e0b37f5f1c68156180bd51cf492326488e42058a3.webp",
+     1069770
+    ]
+   ]
+  },
+  {
+   "device": "phone",
+   "mode": "tamper",
+   "trial": "fallback",
+   "source": "interim",
+   "width": 1774,
+   "height": 887,
+   "anchor": [
+    194.99999181151793,
+    665.1138669673055
+   ],
+   "onScreen": true,
+   "full": true,
+   "mirror": [
+    [
+     "/__prompacks/worlds/pack.json",
+     2796
+    ],
+    [
+     "/__prompacks/worlds/a/1ba12ee29206a170ce63592e0b37f5f1c68156180bd51cf492326488e42058a3.webp",
+     1069770
+    ]
+   ]
+  },
+  {
+   "device": "ultrawide",
+   "mode": "study",
+   "trial": "ready",
+   "source": "worlds",
+   "width": 4096,
+   "height": 2048,
+   "anchor": [
+    1493.1228861330328,
+    1215.445321307779
+   ],
+   "onScreen": true,
+   "full": true,
+   "mirror": [
+    [
+     "/__prompacks/worlds/pack.json",
+     2796
+    ],
+    [
+     "/__prompacks/worlds/a/f9381dd7f1a26ea1a55c818587bf84cb249bd8bcbcf8222a5a2d5f0e7b913df6.webp",
+     3101908
+    ]
+   ]
+  },
+  {
+   "device": "ultrawide",
+   "mode": "missing",
+   "trial": "fallback",
+   "source": "interim",
+   "width": 1774,
+   "height": 887,
+   "anchor": [
+    1493.1228861330328,
+    1215.445321307779
+   ],
+   "onScreen": true,
+   "full": true,
+   "mirror": [
+    [
+     "/__prompacks/worlds/pack.json",
+     635
+    ]
+   ]
+  }
+ ],
+ "errors": [
+  "phone grade discontinuity {'latest': {'canvas': 1.23674e-06, 'grade': 1}, 'opacity': 1, 'elapsedMs': 17300.100000000006}",
+  "ultrawide grade discontinuity {'latest': {'canvas': 1.30115e-06, 'grade': 1}, 'opacity': 1, 'elapsedMs': 17427}"
+ ],
+ "handoff": {
+  "phone": {
+   "latest": {
+    "canvas": 1.23674e-06,
+    "grade": 1
+   },
+   "opacity": 1,
+   "elapsedMs": 17300.100000000006
+  },
+  "ultrawide": {
+   "latest": {
+    "canvas": 1.30115e-06,
+    "grade": 1
+   },
+   "opacity": 1,
+   "elapsedMs": 17427
+  }
+ }
+}
