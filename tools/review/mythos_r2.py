@@ -27,7 +27,7 @@ STATE_JS = """(() => { const w = window.MYTHOS_TABLE.world; if (!w) return null;
   return { name: w.name, rev: w.rev, turns: w.turns, at: at ? at.name : null, pending: ev ? ev.title : null, values: w.values,
     quests: (w.quests || []).map((q) => [q.title, (w.marks.done || []).includes(q.id)]), digest: window.MYTHOS_WORLD.digest(w),
     cues: (document.querySelector('.lt').dataset.cues || '').split(' ').filter(Boolean), mood: document.querySelector('.lt').dataset.mood || '',
-    worlds: JSON.parse(localStorage.getItem('prometheus.mythos.worlds')).worlds.length }; })()"""
+    origin: w.origin ? w.origin.rev : null, worlds: JSON.parse(localStorage.getItem('prometheus.mythos.worlds')).worlds.length }; })()"""
 
 
 def run(base, out):
@@ -126,7 +126,9 @@ def run(base, out):
             p.screenshot(path=f"{out}/{name}-4-map.png")
             rows = p.locator(".lt-rev:not([disabled])")
             r["timeline_rows"] = {"enabled": rows.count(), "all": p.locator(".lt-rev").count()}
-            target = rows.nth(1); target_rev = int(target.get_attribute("data-rev"))
+            r["all_reachable"] = r["timeline_rows"]["enabled"] == r["timeline_rows"]["all"]   # definition changes keep what they replaced
+            target_rev = journey[1]["rev"] if len(journey) > 1 else int(rows.nth(1).get_attribute("data-rev"))
+            target = p.locator(f'.lt-rev[data-rev="{target_rev}"]')
             target.click(); p.wait_for_selector(".lt-past:not([hidden])", timeout=5000); p.wait_for_timeout(250)
             past = p.inner_text(".lt-past")
             r["inspect_shows_past"] = f"Revision {target_rev}" in past and p.locator(".lt-then .lt-diff").count() >= 1 and S()["rev"] == sj["rev"]
@@ -160,7 +162,7 @@ def run(base, out):
             changed = sorted(k for k in set(pre) | set(post) if k not in OWN and pre.get(k) != post.get(k))
             r["outside_writes"], r["network_during_play"], r["errors"] = changed, during, errors
             checks = ["example_opens", "sky_drawn", "reached_lighthouse", "answered_a_card", "landfall_quest_done", "cues_varied", "map_ok",
-                      "inspect_shows_past", "branched", "reload_keeps_branch", "original_back", "undo_new_revision"]
+                      "all_reachable", "inspect_shows_past", "branched", "reload_keeps_branch", "original_back", "undo_new_revision"]
             checks += ["atlas_sheet_in_view"] if name == "phone" else ["atlas_column_ok"]
             clip = [x for k in ("card_clipped", "play_clipped", "inspect_clipped") if k in r for x in r[k]["bad"]]
             side = any(r[k].get("sideways") for k in ("card_clipped", "play_clipped", "inspect_clipped") if k in r)
