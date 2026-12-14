@@ -12,23 +12,67 @@ const FRAG = "precision mediump float;uniform vec2 R;uniform float T;uniform flo
   "void main(){vec2 uv=gl_FragCoord.xy/R;float d=abs(uv.y-Y)*R.y/R.x*8.;float f=fbm(vec2(uv.x*6.-T*.9,uv.y*14.+T*.3));" +
   "float core=exp(-d*d*90./(.4+f))*A;vec3 c=mix(vec3(.75,.22,.03),vec3(1.,.86,.55),clamp(core*1.4,0.,1.));gl_FragColor=vec4(c*core,clamp(core,0.,1.));}";
 
+/* The molten seam never blocks the first frame (or any frame): the pilot starts on the 2D gradient seam and switches to the
+   WebGL seam only once it is ready. Preferred path: an OffscreenCanvas in a worker (foundry-seam-worker.js), so context
+   creation and compile/link run off the main thread entirely. Otherwise: main-thread WebGL set up after first paint, in an
+   idle callback, with KHR_parallel_shader_compile polled when the browser has it. Measured cost being avoided (emulated):
+   getContext("webgl") 200-670 ms on the integration page; shader compile/link ~2-3 ms. State is on overlay.dataset.ptxGl. */
 function moltenGL(overlay) {
   const c = document.createElement("canvas");
-  c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;z-index:3;mix-blend-mode:screen;pointer-events:none";
-  const gl = c.getContext("webgl", { premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
-  if (!gl) return null;
-  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
-  const vs = sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}"), fs = sh(gl.FRAGMENT_SHADER, FRAG);
-  if (!vs || !fs) return null;
-  const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
-  gl.useProgram(pr);
-  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = (k) => gl.getUniformLocation(pr, k), uR = U("R"), uT = U("T"), uA = U("A"), uY = U("Y");
-  overlay.append(c);
-  return { draw(W, H, t, a, y) { const s = 0.5; if (c.width !== (W * s | 0)) { c.width = W * s | 0; c.height = H * s | 0; } gl.viewport(0, 0, c.width, c.height); gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, t); gl.uniform1f(uA, a); gl.uniform1f(uY, y); gl.drawArrays(gl.TRIANGLES, 0, 3); },
-    dispose() { const x = gl.getExtension("WEBGL_lose_context"); x && x.loseContext(); c.remove(); } };
+  c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;z-index:3;mix-blend-mode:screen;pointer-events:none;opacity:0";
+  const st = { ready: false, dead: false }, timers = [];
+  const mark = (v) => { try { overlay.dataset.ptxGl = v; } catch {} };
+  let worker = null, gl = null, U = null;
+  const later = (fn) => { const id = requestAnimationFrame(() => timers.push(typeof requestIdleCallback === "function" ? -requestIdleCallback(fn, { timeout: 300 }) : setTimeout(fn, 0))); timers.push("r" + id); };
+  mark("pending");
+  if (typeof OffscreenCanvas !== "undefined" && typeof Worker === "function" && c.transferControlToOffscreen) {
+    later(() => {
+      if (st.dead) return;
+      try {
+        const off = c.transferControlToOffscreen();
+        worker = new Worker(new URL("./foundry-seam-worker.js", import.meta.url));
+        worker.onmessage = (e) => { if (st.dead) return; if (e.data === "ready") { st.ready = true; c.style.opacity = "1"; mark("worker"); } else { mark("fallback-2d"); worker.terminate(); worker = null; } };
+        worker.onerror = () => { mark("fallback-2d"); worker && worker.terminate(); worker = null; };
+        worker.postMessage({ init: true, canvas: off, frag: FRAG }, [off]);
+        overlay.append(c);
+      } catch { mark("fallback-2d"); worker && worker.terminate(); worker = null; }
+    });
+  } else {
+    later(() => {
+      if (st.dead) return;
+      gl = c.getContext("webgl", { premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
+      if (!gl) { mark("fallback-2d"); return; }
+      const ext = gl.getExtension("KHR_parallel_shader_compile");
+      const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}")); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr);
+      const finish = () => {
+        if (st.dead) return;
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { mark("fallback-2d"); return; }
+        gl.useProgram(pr);
+        const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        const u = (k) => gl.getUniformLocation(pr, k); U = { R: u("R"), T: u("T"), A: u("A"), Y: u("Y") };
+        overlay.append(c); c.style.opacity = "1"; st.ready = true; mark("main-idle");
+      };
+      if (ext) { const poll = () => { if (st.dead) return; gl.getProgramParameter(pr, ext.COMPLETION_STATUS_KHR) ? finish() : timers.push(setTimeout(poll, 8)); }; poll(); } else later(finish);
+    });
+  }
+  return {
+    get ready() { return st.ready; },
+    draw(W, H, t, a, y) {
+      if (!st.ready) return false;
+      if (worker) { worker.postMessage({ W, H, t, a, y }); return true; }
+      const s = 0.5; if (c.width !== (W * s | 0)) { c.width = W * s | 0; c.height = H * s | 0; }
+      gl.viewport(0, 0, c.width, c.height); gl.uniform2f(U.R, c.width, c.height); gl.uniform1f(U.T, t); gl.uniform1f(U.A, a); gl.uniform1f(U.Y, y); gl.drawArrays(gl.TRIANGLES, 0, 3); return true;
+    },
+    dispose() {
+      st.dead = true; st.ready = false;
+      for (const id of timers) { if (typeof id === "string") cancelAnimationFrame(+id.slice(1)); else if (id < 0) { try { cancelIdleCallback(-id); } catch {} } else clearTimeout(id); }
+      if (worker) { worker.terminate(); worker = null; }
+      if (gl) { const x = gl.getExtension("WEBGL_lose_context"); x && x.loseContext(); }
+      c.remove();
+    },
+  };
 }
 
 export function mount(env) {
@@ -99,7 +143,7 @@ export function mount(env) {
         ctx.restore();
       }
       // molten seam along the split line
-      if (molten) molten.draw(W, H, tMs / 1000, ignite * (1 - split * 0.6), 0.5);
+      if (molten && molten.draw(W, H, tMs / 1000, ignite * (1 - split * 0.6), 0.5)) { /* WebGL seam (worker or idle-compiled) */ }
       else if (ignite > 0) { const lg = ctx.createLinearGradient(0, H / 2 - 24 * env.dpr, 0, H / 2 + 24 * env.dpr); lg.addColorStop(0, "rgba(255,120,20,0)"); lg.addColorStop(0.5, "rgba(255,214,150," + ignite + ")"); lg.addColorStop(1, "rgba(255,120,20,0)"); ctx.fillStyle = lg; ctx.fillRect(0, H / 2 - 24 * env.dpr, W, 48 * env.dpr); }
       // sparse sparks rising from the seam
       ctx.save(); ctx.globalCompositeOperation = "lighter";
