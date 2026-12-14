@@ -159,8 +159,11 @@ def run(base, out, before_base=None):
             r["stale_other_tab"] = wa["rev"] == other["rev"] and p.locator(".lt-confirm").count() == 0 and "another tab" in p.inner_text(".lt-alert").lower() and wa["values"]["torches"] == w10["values"]["torches"]
             # stale (b): a save this tab never heard about (written underneath it), then Confirm: refused as stale, nothing of this tab's written
             p.fill("#lt-action", "Torches -1"); p.get_by_role("button", name="Preview", exact=True).click(); p.wait_for_selector(".lt-confirm")
-            p.evaluate("""() => { const E = window.MYTHOS_WORLD, S = E.createStore(localStorage), w = S.load(window.MYTHOS_TABLE.world.id).world;
-              const c = E.commit(w, w.rev, E.step(w, 'fact: Written underneath')); S.save(c.world, w.rev); }""")
+            # written through the save ledger, as another tab would: a plain save() outside the ledger reads as a restored
+            # backup, which the table refuses until a page load adopts it (and so would refuse the undo below too)
+            wrote = p.evaluate("""async () => { const E = window.MYTHOS_WORLD, S = E.createStore(localStorage), w = S.load(window.MYTHOS_TABLE.world.id).world;
+              const c = E.commit(w, w.rev, E.step(w, 'fact: Written underneath')); const s = await S.saveSerial(c.world, w.rev); return s.ok ? "ok" : (s.code + ": " + s.error); }""")
+            if wrote != "ok": print(f"underneath write refused: {wrote}", file=sys.stderr)
             under = p.evaluate("JSON.parse(localStorage.getItem('prometheus.mythos.worlds')).worlds[0].rev")
             p.click(".lt-confirm")
             p.wait_for_function("(() => { const a = document.querySelector('.lt-alert'); return !!a && /another tab/i.test(a.innerText) && !document.querySelector('.lt[aria-busy=true]'); })()", timeout=10000)
