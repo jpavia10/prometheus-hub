@@ -403,11 +403,21 @@
     }
     return { test: (s) => CMP[op](sl.get(s), v) };
   }
-  /** A rule's "when": "every turn", "every 3 turns", "while <condition>" (each turn it holds) or "<condition>" (the turn it becomes true). */
+  /** A journey is a turn on which the party goes from one place to another. "every journey", "on a journey", "the party
+      travels" and "on the road" all mean it, as a rule's when (the rule runs on each journey) or as an event's when (the
+      event can only be drawn on the road). Arriving at the first place, from nowhere, is not a journey. */
+  const JOURNEY = /^(?:(?:on|each|every)\s+(?:a\s+)?journey|(?:(?:when(?:ever)?|each time|every time)\s+)?(?:the party|the crew|anyone|someone|we)\s+(?:travels?|sets?\s+out)|on the road)$/i;
+  function isJourney(when) { return JOURNEY.test(String(when == null ? "" : when).trim()); }
+  /** What each journey costs in this world: the changes its journey rules make, in their own words, or "" if none. */
+  function journeyCost(w) {
+    return (w && w.rules || []).filter((r) => isJourney(r.when) && !(r.once && ((w.marks && w.marks.spent) || []).includes(r.id))).map((r) => String(r.then).trim()).filter(Boolean).join("; ");
+  }
+  /** A rule's "when": "every turn", "every 3 turns", "every journey", "while <condition>" (each turn it holds) or "<condition>" (the turn it becomes true). */
   function readTrigger(w, when) {
     const t = String(when == null ? "" : when).trim();
     let m;
     if (/^every turn$/i.test(t)) return { kind: "every", n: 1 };
+    if (isJourney(t)) return { kind: "journey" };
     if ((m = /^every\s+(\d{1,3})\s+turns$/i.exec(t))) return Number(m[1]) >= 1 ? { kind: "every", n: Number(m[1]) } : { error: "Every 1 turn or more." };
     if ((m = /^while\s+(.+)$/i.exec(t))) { const c = readCond(w, m[1]); return c.error ? c : { kind: "while", cond: c }; }
     const c = readCond(w, t);
@@ -602,7 +612,7 @@
       if (!l.error && !l.list.length) errs.push(`Rule "${r.name}" does nothing.`);
     }
     for (const e of w.events || []) {
-      if (has(e, "when")) add(`Event "${e.title}"`, readCond(w, e.when));
+      if (has(e, "when") && !isJourney(e.when)) add(`Event "${e.title}"`, readCond(w, e.when));
       if (has(e, "then")) add(`Event "${e.title}"`, readList(w, e.then));
       for (const c of e.choices || []) {
         if (has(c, "check")) add(`Event "${e.title}", "${c.label}"`, readCheck(w, c.check));
@@ -1232,6 +1242,8 @@
     if (!errors.length) react();
     function react() {
       const at = slot(world, "at");
+      /* a journey: the party was somewhere and is now somewhere else */
+      const moved = !!(at && at.get(world) && at.get(st) && at.get(st) !== at.get(world));
       if (at && at.get(st) !== at.get(world) && at.get(st)) {
         const p = placeOf(world, at.get(st));
         beat("place", p.text ? `${p.name}. ${p.text}` : `${p.name}.`);
@@ -1248,7 +1260,7 @@
       for (const r of world.rules || []) {
         if (r.once && slot(world, "rule." + r.id).get(st)) continue;
         const t = readTrigger(world, r.when);
-        const fires = t.kind === "every" ? turnNo % t.n === 0 : t.kind === "while" ? t.cond.test(st) : !t.cond.test(world) && t.cond.test(st);
+        const fires = t.kind === "every" ? turnNo % t.n === 0 : t.kind === "journey" ? moved : t.kind === "while" ? t.cond.test(st) : !t.cond.test(world) && t.cond.test(st);
         if (!fires) continue;
         runList(r.then, { clamp: true, forced: true });
         if (r.once) { const sl = slot(world, "rule." + r.id); touch(sl); sl.set(st, true); }
@@ -1261,7 +1273,7 @@
         beat("quest", `Quest complete: ${q.title}.`);
       }
       if (chose || (st.marks && st.marks.pending) || !some(world.events)) return;
-      const open = world.events.filter((e) => !e.when || readCond(world, e.when).test(st));
+      const open = world.events.filter((e) => !e.when || (isJourney(e.when) ? moved : readCond(world, e.when).test(st)));
       if (!open.length) return;
       if (!roomForRoll()) return;
       const d = 1 + Math.floor(nextRoll()() * 100);
@@ -1790,7 +1802,8 @@
     const here = world.marks && world.marks.at ? placeOf(world, world.marks.at) : null;
     if (some(world.places)) {
       const st = work(world);
-      for (const p of world.places) if (!here || (p.id !== here.id && !reachable(world, st, p.id))) out.push({ label: `Go to ${p.name}`, action: `go to ${p.name}`, kind: "travel" });
+      const cost = here ? journeyCost(world) : "";
+      for (const p of world.places) if (!here || (p.id !== here.id && !reachable(world, st, p.id))) out.push({ label: `Go to ${p.name}`, action: `go to ${p.name}`, kind: "travel", ...(cost ? { cost } : {}) });
     }
     if (here) for (const it of world.items || []) if (it.qty > 0 && it.holder === here.id) out.push({ label: `Pick up the ${it.name}`, action: `get the ${it.name}`, kind: "item" });
     for (const q of world.quests || []) if (!(world.marks && (world.marks.done || []).includes(q.id))) out.push({ label: q.title, action: "", kind: "quest", hint: q.text || q.goal });
@@ -1807,7 +1820,7 @@
       values: world.fields.map((f) => ({ name: f.label, type: f.type, value: world.values[f.id], min: f.min, max: f.max, options: f.options })),
       characters: world.characters.map((c) => ({ name: c.name, facts: c.facts, stats: c.stats ? Object.fromEntries((world.charFields || []).map((f) => [f.label, c.stats[f.id]])) : undefined })),
       relations: (world.relations || []).map((r) => ({ between: [nameOf(world, r.a), nameOf(world, r.b)], label: r.label, value: r.value })),
-      place: here ? { name: here.name, text: here.text, paths: (world.places || []).filter((p) => p.id !== here.id && !reachable(world, work(world), p.id)).map((p) => p.name) } : null,
+      place: here ? { name: here.name, text: here.text, paths: (world.places || []).filter((p) => p.id !== here.id && !reachable(world, work(world), p.id)).map((p) => p.name), ...(journeyCost(world) ? { road: journeyCost(world) } : {}) } : null,
       quests: (world.quests || []).map((q) => ({ title: q.title, done: (marks.done || []).includes(q.id) })),
       items: (world.items || []).map((x) => ({ name: x.name, count: x.qty, with: whereIs(world, x), text: x.text })),
       memories: [...(world.places || []), ...world.characters].map((o) => ({ who: o.name, remembers: memoriesOf(world, o.name).slice(-6) })).filter((x) => x.remembers.length),
@@ -2139,5 +2152,5 @@
 
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
-    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap };
+    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, isJourney, journeyCost };
 });

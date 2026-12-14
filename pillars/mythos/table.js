@@ -532,7 +532,8 @@
         foretoldStrip(),
         paths.length ? el("div", { class: "lt-paths", role: "group", "aria-label": "Paths from here" },
           ...paths.map((s) => el("button", { class: "lt-path", type: "button", "data-go": s.action, disabled: marks.pending ? true : null }, el("span", { "aria-hidden": "true", text: "➝" }), s.label.replace(/^Go to /, "")))) :
-          el("p", { class: "lt-fine", text: marks.pending ? `Answer “${(eventOf(marks.pending) || { title: "the event" }).title}” before moving on.` : "No paths lead on from here." })));
+          el("p", { class: "lt-fine", text: marks.pending ? `Answer “${(eventOf(marks.pending) || { title: "the event" }).title}” before moving on.` : "No paths lead on from here." }),
+        paths.length && paths[0].cost ? el("p", { class: "lt-fine lt-road", text: `Each journey: ${paths[0].cost}` }) : null));
     }
     const held = (world.items || []).filter((x) => x.qty > 0);
     if (world.characters.length) {
@@ -711,7 +712,7 @@
     items(".lt-quests", "quests", "Quest", (q) => [el("b", { text: q.title + ((marks.done || []).includes(q.id) ? " · done" : "") }), el("small", { text: "Done when " + q.goal }), q.text ? el("span", { text: q.text }) : null]);
     items(".lt-rules", "rules", "Rule", (r) => [el("b", { text: r.name + (r.once ? ((marks.spent || []).includes(r.id) ? " · once, spent" : " · once") : "") }), el("small", { text: `When ${r.when}: ${r.then}` }), r.text ? el("span", { text: r.text }) : null]);
     items(".lt-events", "events", "Event", (e) => [el("b", { text: e.title + (marks.pending === e.id ? " · waiting" : "") }),
-      el("small", { text: `${e.chance} in 100 each turn` + (e.when ? ` while ${e.when}` : "") + (e.then ? ` · then ${e.then}` : "") }),
+      el("small", { text: `${e.chance} in 100 each turn` + (e.when ? (E.isJourney && E.isJourney(e.when) ? " on the road" : ` while ${e.when}`) : "") + (e.then ? ` · then ${e.then}` : "") }),
       e.text ? el("span", { text: e.text }) : null, (e.choices || []).length ? el("small", { text: "Choices: " + e.choices.map((c) => c.label + (c.check ? ` (${c.check})` : "")).join(" · ") }) : null]);
     if ((world.rules || []).length || (world.events || []).length) $(".lt-sec-rules").hidden = false;
     renderDefs();
@@ -763,13 +764,13 @@
       { k: "a", label: "Between", chars: true }, { k: "b", label: "and", chars: true },
       { k: "label", label: "Called", max: 40, ph: "Trust" }, { k: "value", label: "Starts at", ph: "0", num: true },
       { k: "min", label: "Lowest", ph: "-10", num: true }, { k: "max", label: "Highest", ph: "10", num: true }] },
-    { kind: "Rule", title: "Add a rule", note: "Rules run after every turn, in order. When: every turn, every 3 turns, while Food <= 0, Food <= 0 (the turn it becomes true), at Ember Isle, Lantern, fact: The seal broke.", fields: [
+    { kind: "Rule", title: "Add a rule", note: "Rules run after every turn, in order. When: every turn, every 3 turns, every journey, while Food <= 0, Food <= 0 (the turn it becomes true), at Ember Isle, Lantern, fact: The seal broke.", fields: [
       { k: "name", label: "Name", max: 80, ph: "Hunger" },
       { k: "when", label: "When", max: 200, ph: "every turn" },
       { k: "then", label: "Then", max: 500, wide: true, ph: "Food -1; Mara and Ilo Trust -1" },
       { k: "text", label: "What the story says (optional)", area: true, max: 500, wide: true, ph: "The crew goes hungry." },
       { k: "once", label: "Only once", check: true }] },
-    { kind: "Event", title: "Add an event", note: "Each turn without a waiting event, fate rolls d100 against the chances of the events that can happen. Choices may roll a check.", fields: [
+    { kind: "Event", title: "Add an event", note: "Each turn without a waiting event, fate rolls d100 against the chances of the events that can happen. Only while “on a journey” keeps an event to the road. Choices may roll a check.", fields: [
       { k: "title", label: "Title", max: 80, ph: "Squall" },
       { k: "chance", label: "Chance in 100", num: true, ph: "20" },
       { k: "text", label: "What happens", area: true, max: 500, wide: true, ph: "Black clouds roll in." },

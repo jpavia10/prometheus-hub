@@ -19,6 +19,8 @@ Plays the invented example world "The Glass Drift" through the storyteller, only
     and a weather from the capability registry) shows on the table at once and stays with the new world;
   - last time: reopening a played world shows a short recap of its last kept turns, and Continue puts it away
     without changing anything.
+  - journeys: a rule added as "every journey" shows under the paths as what each journey costs, and taking a path
+    pays it once, on top of the world's every-turn law.
 It also checks that no control is clipped or covered, the page never scrolls sideways, nothing leaves the browser,
 every localStorage key outside Mythos's own two is byte-identical afterwards, and there are no script errors.
 
@@ -328,6 +330,22 @@ def run(base, out):
             st2 = S(); r["genesis_told"] = st2["turns"] == 1 and st2["values"]["light"] <= 5
             p.evaluate("scrollTo(0, 0)"); p.wait_for_timeout(250); p.screenshot(path=f"{out}/{name}-8-genesis-first-turn.png")
 
+            # journeys: the world says what the road costs; the paths show it, and only a journey pays it
+            p.evaluate("""(() => { const f = document.querySelector('form.lt-defform[data-kind=Rule]'); const d = f.closest('details'); if (d) d.open = true;
+              const set = (n, v) => { const i = f.querySelector('[name=' + n + ']'); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); };
+              set('name', 'The road'); set('when', 'every journey'); set('then', 'Light -1'); f.requestSubmit(); })()""")
+            p.wait_for_function("(window.MYTHOS_TABLE.world.rules || []).some((x) => x.when === 'every journey')", timeout=10000); p.wait_for_timeout(300)
+            sj = S()
+            road = p.evaluate("(document.querySelector('.lt-road') || {}).textContent || ''")
+            way = p.locator(".lt-path", has_text="The Salt Steps").first
+            way.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(200)
+            p.screenshot(path=f"{out}/{name}-9-road.png")
+            way.click(); p.wait_for_selector(".lt-confirm", timeout=5000); p.click(".lt-confirm"); settle(sj["rev"])
+            sk = S()
+            r["road"] = {"shown": road, "light": [sj["values"]["light"], sk["values"]["light"]], "at": sk["at"]}
+            # the first law takes 1 Light every turn and the road takes 1 more
+            r["road_ok"] = road == "Each journey: Light -1" and sk["at"] == "The Salt Steps" and sk["values"]["light"] == max(0, sj["values"]["light"] - 2)
+
             r["play_clipped"] = p.evaluate(CLIP_JS, ".lt")
             playing["on"] = False
             post = snap()
@@ -335,7 +353,7 @@ def run(base, out):
             r["outside_writes"], r["network_during_play"], r["errors"] = changed, during, errors
             checks = ["teller_offered", "no_device_model_offered", "offline_ok", "nothing_saved_before_confirm", "deterministic", "six_told_turns",
                       "brief_copied", "malformed_refused_ok", "pasted_turn_ok", "interrupted_kept", "two_tabs_ok", "damaged_save_kept",
-                      "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "recap_ok", "genesis_ok", "genesis_told"]
+                      "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "recap_ok", "genesis_ok", "genesis_told", "road_ok"]
             clip = [x for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped") for x in r[k]["bad"]]
             side = any(r[k].get("sideways") for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped"))
             failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \

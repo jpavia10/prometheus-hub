@@ -183,6 +183,7 @@
     }
     const pl = a && a.place && trim(a.place.name);
     if (pl) when.push(`at ${pl}`);
+    if (pl && trim(a.place.next)) when.splice(2, 0, "every journey");
     then.push("fact: The world remembers");
     return { when: [...new Set(when)].slice(0, 6), then: [...new Set(then)].slice(0, 6) };
   }

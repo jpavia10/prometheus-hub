@@ -620,3 +620,6 @@ textarea.lt-g-in { resize: vertical; }
 @media (max-width: 420px) { .lt-recap-facts { grid-template-columns: 1fr; gap: 0; } .lt-recap-facts dd { margin-bottom: 6px; } }
 @media (prefers-reduced-motion: no-preference) { .lt-recap:not([hidden]) { animation: lt-recap-in .45s ease-out both; } }
 @keyframes lt-recap-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+/* journeys: what the road costs, under the paths (duet/mythos-r12-journeys) */
+.lt-road { margin: 6px 0 0; color: var(--lt-ink2); }
+.lt-road::before { content: "⟿ "; color: var(--lt-amber); }
