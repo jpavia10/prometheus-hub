@@ -16,11 +16,11 @@
 /* ---------- atmosphere ---------- */
 .lt-backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; border-radius: inherit; }
 .lt-backdrop i { position: absolute; inset: 0; }
-.lt-art { background: url("../../art/worlds/world_mythos.webp") center 38% / cover no-repeat; opacity: .5; filter: saturate(.9) contrast(1.05); transform: scale(1.06); }
+.lt-art { background: url("../../art/worlds/world_mythos.webp") center 38% / cover no-repeat; opacity: .62; filter: saturate(.9) contrast(1.05); transform: scale(1.06); }
 .lt-glow { background:
   radial-gradient(60% 45% at 50% 0%, rgba(240, 201, 138, .16), transparent 70%),
   radial-gradient(90% 70% at 50% 110%, rgba(5, 7, 14, .9), transparent 70%),
-  linear-gradient(180deg, rgba(5, 7, 14, .55), rgba(5, 7, 14, .86) 38%, rgba(5, 7, 14, .94)); }
+  linear-gradient(180deg, rgba(5, 7, 14, .38), rgba(5, 7, 14, .74) 34%, rgba(5, 7, 14, .9)); }
 .lt-mist { background: radial-gradient(40% 30% at 20% 30%, rgba(201, 184, 234, .09), transparent 70%), radial-gradient(35% 26% at 80% 60%, rgba(159, 212, 230, .08), transparent 70%);
   animation: lt-drift 26s ease-in-out infinite alternate; }
 @keyframes lt-drift { to { transform: translate3d(3%, -2%, 0) scale(1.08); } }
@@ -163,7 +163,8 @@ details.lt-sec[open] > summary { margin-bottom: 10px; }
 .lt-addform .btn { align-self: flex-start; }
 
 /* ---------- phone: the world as a bottom sheet ---------- */
-body.my-table #app { animation: none; }   /* a filling transform animation would make the fixed sheet follow #app, not the screen */
+body.my-table #app { animation: none; }
+body.my-table .pk-stage { display: none; }   /* the table is the instrument while it is open; the canon stage returns with the other tabs */   /* a filling transform animation would make the fixed sheet follow #app, not the screen */
 .lt-scrim { position: fixed; inset: 0; z-index: 60; background: rgba(2, 4, 10, .62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 @media (max-width: 899px) {
   .lt-inspect { position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; max-height: min(86vh, 760px); overflow-y: auto; overscroll-behavior: contain;
@@ -173,9 +174,12 @@ body.my-table #app { animation: none; }   /* a filling transform animation would
   .lt-sheet .lt-inspect::before { content: ""; display: block; width: 44px; height: 4px; margin: -4px auto 6px; border-radius: 4px; background: var(--line-strong); }
   .lt-close { display: inline-flex !important; }
   .lt-fv { max-width: 48vw; }
-  body.my-table .pk-stage { display: none; }
   body.lt-sheet-open .pk-dock { visibility: hidden; }
   .lt[data-mode=create] .lt-world-btn { display: none; }
+  .lt-form { flex-wrap: wrap; }
+  .lt-input { flex: 1 1 100%; }
+  .lt-form .lt-acts { flex: 1 1 100%; justify-content: space-between; }
+  .lt-go { flex: 1; max-width: 220px; }
 }
 @media (max-width: 420px) {
   .lt { margin-inline: -8px; padding-inline: 10px; }
@@ -203,12 +207,23 @@ body.my-table #app { animation: none; }   /* a filling transform animation would
 }
 /* past the 1280px shell, the table takes the room: up to 2400px, centred, prose kept to a reading measure */
 @media (min-width: 1500px) {
-  body.my-table .lt { width: min(calc(100vw - 96px), 2400px); margin-inline: calc((100% - min(calc(100vw - 96px), 2400px)) / 2); }
-  .lt { grid-template-columns: minmax(280px, 340px) minmax(0, 1fr) minmax(360px, 460px); gap: 28px; padding: 28px 32px; }
-  .lt-story > * { width: 100%; max-width: 860px; margin-inline: auto; }
-  .lt-story > .lt-compose { margin-top: auto; }
+  body.my-table .lt { width: min(calc(100vw - 96px), 1960px); margin-inline: calc((100% - min(calc(100vw - 96px), 1960px)) / 2); }
+  .lt { grid-template-columns: minmax(280px, 340px) minmax(0, 920px) minmax(360px, 460px); justify-content: center; gap: 32px; padding: 32px 36px; }
   .lt-prose { font-size: 18px; }
   .lt-title { font-size: 46px; }
+}
+/* ultrawide: a little larger type, so the table reads from a desk chair */
+@media (min-width: 2400px) {
+  .lt { grid-template-columns: 360px minmax(0, 960px) 480px; }
+  .lt-prose { font-size: 20px; }
+  .lt-title { font-size: 54px; }
+  .lt-premise, .lt-lede { font-size: 17px; }
+  .lt-chg, .lt-fact, .lt-roll, .lt-facts li, .lt-help { font-size: 15px; }
+  .lt-chip, .lt-wbtn, .lt-fl { font-size: 15px; }
+  .lt-fv { font-size: 21px; }
+  .lt-input { font-size: 18px; min-height: 52px; }
+  .lt-die { min-width: 36px; height: 36px; font-size: 16px; }
+  .lt-kicker, .lt-tk, .lt-h, .lt-h3 { font-size: 12.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -58,7 +58,7 @@
         <p class="lt-premise"></p>
         <div class="lt-meta">
           <span class="lt-save" role="status" aria-live="polite"></span>
-          <button class="lt-world-btn" type="button" data-act="sheet" aria-haspopup="dialog" aria-expanded="false">World</button>
+          <button class="lt-world-btn" type="button" data-act="sheet" aria-haspopup="dialog" aria-expanded="false">Fields &amp; cast</button>
         </div>
       </header>
       <div class="lt-alert" role="alert" hidden></div>
@@ -187,7 +187,7 @@
       ...(e.rolls || []).map(diceView),
       e.changes && e.changes.length ? el("ul", { class: "lt-chgs", "aria-label": "Changes" }, ...e.changes.map((c) => changeChip(c))) : null,
       ...(e.factsAdded || []).map((f) => el("p", { class: "lt-fact" }, el("span", { text: "New truth" }), f)),
-    ];
+    ].filter(Boolean);
   }
   function renderChronicle() {
     chron.replaceChildren();

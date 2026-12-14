@@ -147,7 +147,7 @@
     if ((next === "table") !== (location.hash === "#table")) history.replaceState(null, "", next === "table" ? "#table" : location.pathname + location.search);
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-  if (location.hash === "#table") switchTab("table");
+  if (location.hash === "#table") { switchTab("table"); requestAnimationFrame(() => { const t = $(".tabs"); if (t) t.scrollIntoView({ block: "start" }); }); }
   window.addEventListener("hashchange", () => { if (location.hash === "#table" && tab !== "table") switchTab("table"); });
 
   function emitStore() {

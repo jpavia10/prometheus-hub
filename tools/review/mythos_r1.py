@@ -112,7 +112,7 @@ def run(base, out, before_base=None):
                 if mx: row.locator("[name=max]").fill(mx)
             p.fill(".lt-newworld [name=cname]", "Ione"); p.fill(".lt-newworld [name=cfacts]", "The last ferryman")
             c = p.evaluate(CLIP_JS, ".lt"); r["create_clipped"] = c
-            p.locator(".lt-newworld").scroll_into_view_if_needed(); p.evaluate("scrollTo(0, 0)")
+            p.evaluate("document.querySelector('.tabs').scrollIntoView({ block: 'start' })"); p.wait_for_timeout(200)
             p.screenshot(path=f"{out}/{name}-1-create.png", full_page=name == "phone")
             p.get_by_role("button", name="Create world", exact=True).click(); p.wait_for_timeout(300)
             W = lambda pg=p: pg.evaluate("(() => { const w = window.MYTHOS_TABLE.world; return w && { rev: w.rev, turns: w.turns, values: w.values, facts: w.facts.length, digest: window.MYTHOS_WORLD.digest(w), log: w.log.length }; })()")
@@ -179,7 +179,7 @@ def run(base, out, before_base=None):
 
             # phone: the world sheet; desk: the inspector beside the story
             if name == "phone":
-                p.evaluate("scrollTo(0, 0)"); p.get_by_role("button", name="World", exact=True).click(); p.wait_for_timeout(450)
+                p.evaluate("scrollTo(0, 0)"); p.get_by_role("button", name="Fields & cast", exact=True).click(); p.wait_for_timeout(450)
                 r["sheet_open"] = p.evaluate("(() => { const s = document.querySelector('.lt-inspect').getBoundingClientRect(); return s.top >= 0 && s.bottom <= innerHeight + 1 && s.left >= 0 && s.right <= innerWidth + 1; })()")
                 p.screenshot(path=f"{out}/{name}-5-world-sheet.png")
                 r["sheet_clipped"] = p.evaluate("""(() => { const s = document.querySelector('.lt-inspect'); const bad = []; let n = 0;
@@ -191,7 +191,7 @@ def run(base, out, before_base=None):
                 r["side_by_side"] = p.evaluate("""(() => { const s = document.querySelector('.lt-story').getBoundingClientRect(), i = document.querySelector('.lt-inspect').getBoundingClientRect(), n = document.querySelector('.lt-nav').getBoundingClientRect(), pr = document.querySelector('.lt-prose').getBoundingClientRect();
                   return { story: Math.round(s.width), inspector: Math.round(i.width), nav: Math.round(n.width), prose: Math.round(pr.width), table: Math.round(document.querySelector('.lt').getBoundingClientRect().width) }; })()""")
                 sb = r["side_by_side"]; r["wide_layout_ok"] = sb["nav"] >= 240 and sb["inspector"] >= 320 and sb["prose"] <= 880 and sb["table"] > 1600
-                p.evaluate("scrollTo(0, 0)"); p.wait_for_timeout(200); p.screenshot(path=f"{out}/{name}-5-desk.png")
+                p.evaluate("document.querySelector('.lt-chron').lastElementChild.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(300); p.screenshot(path=f"{out}/{name}-5-desk.png")
 
             playing["on"] = False
             post = snap()
