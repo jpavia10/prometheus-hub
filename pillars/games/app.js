@@ -141,7 +141,7 @@
   const nIn=h("input",{type:"text",placeholder:"Note (optional)",maxlength:"200","aria-label":"Note (optional)"});
   app.append(h("form.g-add",{onsubmit:async e=>{e.preventDefault();const title=tIn.value.trim();if(!title)return;const snapshot=backlogState();if(!snapshot.ok)return toast(snapshot.error);if(await updateBacklog(snapshot,{kind:"add",id:freshId(),title,note:nIn.value.trim(),at:new Date().toISOString(),gameRef:null})){tIn.value="";nIn.value="";}}},tIn,nIn,h("button.btn.small",{type:"submit",disabled:!navigator.locks},"Add")));
   if(!navigator.locks)app.append(h("p.g-meta",null,"This browser cannot serialize backlog writes; notes remain read-only."));
-  window.LudusTitleDesk?.connect(paintNext);
+  window.LudusTitleDesk?.connect(paintNext,backlogWriter);
 
   /* ---- provenance ---- */
   if (D.meta) app.append(h("p.g-meta", null, `Dataset built ${D.meta.built} — ${D.meta.source}`));
