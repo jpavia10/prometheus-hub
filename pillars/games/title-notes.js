@@ -55,6 +55,7 @@ function writer(storage,locks){
   if(held)return fail("uncertain","Previous write could not be verified. Reload and inspect before retrying.");
   if(!locks||typeof locks.request!=="function")return fail("lock-unavailable","This browser cannot serialize backlog writes. Read-only mode.");
   try{return await locks.request(LOCK,{mode:"exclusive"},()=>{
+   if(held)return fail("uncertain","Previous write could not be verified. Reload and inspect before retrying.");
    const prior=read(storage);if(!prior.ok)return prior;
    if(prior.raw!==expectedRaw)return fail("stale","Backlog changed. Reopen before editing.");
    let next;
