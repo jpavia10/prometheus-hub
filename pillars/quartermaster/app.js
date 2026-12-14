@@ -52,7 +52,7 @@
     if(stockBusy)return false;
     if(!stockWriter||stockWriterError){toast(stockWriterError||"Stock engine is loading.");return false;}
     stockBusy=true;
-    try{const r=await stockWriter.transaction(intent);toast(r.ok?(r.replayed?"Already recorded.":"Inventory change saved.") : r.error);return r.ok;}
+    try{const r=await stockWriter.transaction(intent);if(r.code==="uncertain")stockWriterError="Last write could not be verified. Reload and inspect before another stock change.";toast(r.ok?(r.replayed?"Already recorded.":"Inventory change saved.") : r.error);return r.ok;}
     catch(_){toast("Inventory write failed. Reopen before retrying.");return false;}
     finally{stockBusy=false;paint();notify();}
   }
@@ -607,7 +607,34 @@
   });
 
   $("#export").onclick = () => download(`quartermaster_${day()}.json`, S.dump());
-  $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); notify(); } catch (err) { toast(err.message); } };
+  $("#import").onclick=async()=>{
+    if(stockBusy)return;
+    const file=await pickFile();if(!file||stockBusy)return;
+    try{
+      const obj=JSON.parse(await file.text());
+      if(!obj||obj.pillar!=="quartermaster"||!obj.data||typeof obj.data!=="object"||Array.isArray(obj.data))throw Error("Not a Quartermaster export.");
+      const snapshot=stockSnapshot();
+      const {stock,...other}=obj.data;
+      const hasStock=Object.hasOwn(obj.data,"stock");
+      const changed=hasStock&&JSON.stringify(stock)!==snapshot.raw;
+      if(changed){
+        if(!snapshot.ok)throw Error(snapshot.error);
+        if(!stockWriter||stockWriterError)throw Error(stockWriterError||"Stock engine unavailable.");
+        if(!Array.isArray(stock))throw Error("Imported stock must be a list.");
+        if(!confirm("Replace the recorded stock list ("+snapshot.rows.length+" current items → "+stock.length+" imported items)? Existing observations may differ. Export the current list first if needed."))return;
+      }
+      stockBusy=true;
+      try{
+        if(changed){
+          const result=await stockWriter.replaceLegacy(snapshot.raw,stock);
+          if(!result.ok){if(result.code==="uncertain")stockWriterError="Import readback uncertain. Reload and inspect before another stock change.";throw Error(result.error);}
+        }
+        S.load({...obj,data:other});
+        const mismatched=Object.entries(other).filter(([k,v])=>localStorage.getItem("prometheus.quartermaster."+k)!==JSON.stringify(v));
+        toast(mismatched.length?"Some non-stock import fields could not be verified; inspect before retrying.":"Imported and readback verified.");
+      }finally{stockBusy=false;paint();notify();}
+    }catch(err){toast(err.message);}
+  };
 
   window.QUARTERMASTER = {
     onChange(fn) { listeners.add(fn); },
