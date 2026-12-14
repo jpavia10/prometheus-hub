@@ -67,13 +67,15 @@ export function mount(env) {
     ctx.fillStyle = "#2b231c"; ctx.fillRect(fx - fw / 2 - fw * 0.12, fy - fh - fw * 0.06, fw * 1.24, fh + fw * 0.06 + u * 0.06);
     ctx.fillStyle = "#3a2f25"; ctx.fillRect(fx - fw / 2 - fw * 0.18, fy - fh - fw * 0.1, fw * 1.36, fw * 0.06);
     ctx.fillStyle = "#070504"; ctx.beginPath(); ctx.moveTo(fx - fw / 2, fy + u * 0.06); ctx.lineTo(fx - fw / 2, fy - fh * 0.6); ctx.quadraticCurveTo(fx, fy - fh * 1.05, fx + fw / 2, fy - fh * 0.6); ctx.lineTo(fx + fw / 2, fy + u * 0.06); ctx.fill();
-    // the fire: soft tongues, slow flicker (< 3 Hz, flash-safe)
-    for (let i = 0; i < 7; i++) { const x = fx + (i - 3) * fw * 0.08, h = fh * (0.35 + 0.18 * Math.sin(t / 260 + i * 1.7)) * (0.7 + 0.3 * easeOut(c)); ctx.fillStyle = "rgba(255," + (120 + i * 12) + ",60,0.55)"; ctx.beginPath(); ctx.moveTo(x - fw * 0.06, fy + u * 0.03); ctx.quadraticCurveTo(x + Math.sin(t / 300 + i) * fw * 0.05, fy - h * 0.6, x + s.x * fw * 0.05, fy - h); ctx.quadraticCurveTo(x + fw * 0.03, fy - h * 0.4, x + fw * 0.06, fy + u * 0.03); ctx.fill(); }
+    // the fire: soft layered tongues and glow, slow flicker (< 3 Hz, flash-safe)
+    for (let i = 0; i < 9; i++) { const x = fx + (i - 4) * fw * 0.055, h = fh * (0.3 + 0.16 * Math.sin(t / 290 + i * 1.7)) * (0.7 + 0.3 * easeOut(c)); for (let j = 0; j < 4; j++) glow(ctx, j < 2 ? "255,140,60" : "255,200,120", x + Math.sin(t / 330 + i + j) * fw * 0.015 + s.x * fw * 0.02 * j, fy - h * j / 4, fw * (0.09 - j * 0.015), 0.55); }
+    for (let i = 0; i < 5; i++) { const x = fx + (i - 2) * fw * 0.09, h = fh * (0.4 + 0.15 * Math.sin(t / 260 + i * 2.3)); ctx.fillStyle = "rgba(255,190,110,0.35)"; ctx.beginPath(); ctx.moveTo(x - fw * 0.05, fy + u * 0.02); ctx.bezierCurveTo(x - fw * 0.04, fy - h * 0.5, x + Math.sin(t / 300 + i) * fw * 0.04, fy - h * 0.7, x + s.x * fw * 0.04, fy - h); ctx.bezierCurveTo(x + fw * 0.02, fy - h * 0.6, x + fw * 0.05, fy - h * 0.3, x + fw * 0.05, fy + u * 0.02); ctx.fill(); }
+    ctx.fillStyle = "#1a120c"; for (let i = 0; i < 3; i++) { ctx.save(); ctx.translate(fx + (i - 1) * fw * 0.12, fy + u * 0.025); ctx.rotate((i - 1) * 0.25); ctx.fillRect(-fw * 0.11, -u * 0.012, fw * 0.22, u * 0.024); ctx.restore(); }
     glow(ctx, "255,220,160", fx, fy, fw * 0.35, 0.7);
     // embers drift up and lean the way you move
     for (const e of embers) { e.y -= e.v * dt * 0.00018; if (e.y < 0) { e.y = 1; e.x = rand(); } e.x += s.x * dt * 0.00006 * e.v; const x = fx + (e.x - 0.5) * fw * 1.6 + Math.sin(t / 400 + e.s * 9) * u * 0.01, y = fy - (1 - e.y) * H * 0.75; ctx.fillStyle = "rgba(255,180,90," + e.y * 0.8 * a + ")"; ctx.fillRect(x, y, 2 * env.dpr, 2 * env.dpr); }
     // an armchair silhouette and a night window: a room, not a scene of anyone's home
-    ctx.fillStyle = "#0b0807"; ctx.fillRect(W * 0.08, H * 0.6, u * 0.22, H * 0.4); ctx.fillRect(W * 0.06, H * 0.5, u * 0.05, H * 0.5);
+    if (W > H) { ctx.fillStyle = "#0b0807"; ctx.fillRect(W * 0.08, H * 0.6, u * 0.22, H * 0.4); ctx.fillRect(W * 0.06, H * 0.5, u * 0.05, H * 0.5); }
     ctx.fillStyle = "#0b1426"; ctx.fillRect(W - u * 0.3, H * 0.18, u * 0.18, u * 0.26); ctx.strokeStyle = "rgba(" + PEARL + ",0.15)"; ctx.strokeRect(W - u * 0.3, H * 0.18, u * 0.18, u * 0.26);
     ctx.restore();
     return { fx, fy: fy - fh * 0.3 };

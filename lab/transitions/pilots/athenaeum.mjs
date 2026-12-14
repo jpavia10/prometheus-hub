@@ -77,6 +77,9 @@ export function mount(env) {
     ctx.strokeStyle = "rgba(" + PEARL + ",0.12)"; ctx.lineWidth = Math.max(1, R * 0.004);
     for (let i = 0; i < 24; i++) { const t = i / 24 * Math.PI * 2 + c * 0.25; ctx.beginPath(); ctx.moveTo(cx + Math.cos(t) * oc, cy + Math.sin(t) * oc); ctx.lineTo(cx + Math.cos(t) * R, cy + Math.sin(t) * R); ctx.stroke(); }
     for (let j = 1; j < 6; j++) { ctx.beginPath(); ctx.arc(cx, cy, lerp(oc, R, Math.pow(j / 6, 1.3)), 0, 7); ctx.stroke(); }
+    // coffers catch warm light falling from the oculus
+    for (let j = 1; j < 5; j++) for (let i = 0; i < 24; i++) { const t = (i + 0.5) / 24 * Math.PI * 2 + c * 0.25, r = lerp(oc, R, Math.pow((j + 0.5) / 6, 1.3)); glow(ctx, GOLD, cx + Math.cos(t) * r, cy + Math.sin(t) * r, R * 0.035 * (1 - j * 0.12), 0.16 + 0.1 * Math.cos(t + 1)); }
+    glow(ctx, "255,236,200", cx, cy, oc * 2.2, 0.5);
     const lx = cx + lamp.x * W * 0.5, ly = cy + lamp.y * H * 0.5, form = easeOut(seg(c, 0.05, 0.75));
     const P = (s) => [cx + Math.cos(s.a + c * 0.3) * (oc + s.r * (R * 0.8 - oc)), cy + Math.sin(s.a + c * 0.3) * (oc + s.r * (R * 0.8 - oc))];
     ctx.globalCompositeOperation = "lighter";
@@ -85,7 +88,7 @@ export function mount(env) {
     // your lantern: the three nearest stars reach for it
     const near = stars.map((s, i) => { const [x, y] = P(s); return [i, Math.hypot(x - lx, y - ly), x, y]; }).sort((m, n) => m[1] - n[1]).slice(0, 3);
     ctx.strokeStyle = "rgba(" + PEARL + "," + 0.5 * form + ")"; ctx.beginPath(); for (const [, , x, y] of near) { ctx.moveTo(x, y); ctx.lineTo(lx, ly); } ctx.stroke();
-    for (const s of stars) { const [x, y] = P(s), k = seg(form, s.b * 0.5, s.b * 0.5 + 0.3); glow(ctx, GOLD, x, y, (3 + 5 * s.z) * env.dpr * 2, k); }
+    const sr = Math.min(W, H) * 0.012; for (const s of stars) { const [x, y] = P(s), k = 0.3 + 0.7 * seg(form, s.b * 0.5, s.b * 0.5 + 0.3); glow(ctx, GOLD, x, y, sr * (1.5 + 2.5 * s.z), k); glow(ctx, "255,248,230", x, y, sr * 0.5, k); }
     glow(ctx, PEARL, lx, ly, Math.min(W, H) * 0.05, 0.5 * form);
     ctx.globalCompositeOperation = "source-over";
     // the oculus: a pearl ring that will open onto the destination

@@ -43,7 +43,8 @@ export function mount(env) {
     // the weave: fine warp and weft threads
     ctx.strokeStyle = "rgba(" + LAV + ",0.06)"; ctx.lineWidth = 1; ctx.beginPath(); const st = m * 0.018;
     for (let x = 0; x < W; x += st) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } for (let y = 0; y < H; y += st) { ctx.moveTo(0, y); ctx.lineTo(W, y); } ctx.stroke();
-    for (const c of cloth) glow(ctx, PEARL, c.x * W, c.y * H, (1 + c.z * 3) * env.dpr * 2, 0.25 + 0.3 * c.z);
+    for (const c of cloth) glow(ctx, PEARL, c.x * W, c.y * H, m * (0.004 + 0.01 * c.z), 0.3 + 0.4 * c.z);
+    glow(ctx, LAV, W * 0.3, H * 0.4, m * 0.6, 0.12); glow(ctx, CYAN, W * 0.7, H * 0.6, m * 0.5, 0.1);
     // the shuttle: crosses back and forth; its row follows your pointer (tug the thread)
     const passes = 4.5, q = b * passes, dir = Math.floor(q) % 2 ? -1 : 1, f = q % 1, sx = dir > 0 ? lerp(-0.05, 1.05, f) * W : lerp(1.05, -0.05, f) * W, sy = H * (0.5 + s.y * 0.32);
     ctx.strokeStyle = "rgba(" + AMBER + ",0.6)"; ctx.lineWidth = Math.max(1, env.dpr * 1.2); ctx.beginPath(); ctx.moveTo(dir > 0 ? 0 : W, sy); ctx.lineTo(sx, sy); ctx.stroke();
@@ -54,7 +55,7 @@ export function mount(env) {
     ctx.globalCompositeOperation = "lighter";
     ctx.strokeStyle = "rgba(" + AMBER + ",0.5)"; ctx.setLineDash([m * 0.008, m * 0.006]); ctx.beginPath();
     for (let i = 0; i < done; i++) { const p = stitched[i], x = p.x * W, y = p.y * H; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); ctx.setLineDash([]);
-    for (let i = 0; i < done; i++) glow(ctx, AMBER, stitched[i].x * W, stitched[i].y * H, m * 0.03, 0.9);
+    for (let i = 0; i < done; i++) { glow(ctx, AMBER, stitched[i].x * W, stitched[i].y * H, m * 0.05, 0.9); glow(ctx, "255,244,220", stitched[i].x * W, stitched[i].y * H, m * 0.012, 1); }
     ctx.restore();
   }
   function mapRoom(W, H, c, s, a, t) {
@@ -77,7 +78,7 @@ export function mount(env) {
     frame(p, tms) {
       const t = tms || performance.now(); lastT = t;
       const W = env.w(), H = env.h(), m = Math.min(W, H), s = inp.update(t), { a, b, c, o } = acts(p, A);
-      ctx.clearRect(0, 0, W, H);
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = "#05070e"; ctx.fillRect(0, 0, W, H); // opaque base: crossfades never let the page show through early
       if (b < 1) page(W, H, a, s, t);
       if (env.plate && a < 1) { ctx.save(); ctx.globalAlpha = 0.12 * (1 - b); drawCover(ctx, env.plate, W, H, { x: 0.5, y: 0.5 }, 1.04); ctx.restore(); }
       if (b > 0 && c < 1) starCloth(W, H, b, s, seg(b, 0, 0.25) * (1 - seg(c, 0, 0.3)), t);

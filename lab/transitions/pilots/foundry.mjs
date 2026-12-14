@@ -23,13 +23,13 @@ export function mount(env) {
   const stations = 11;
   const station = (k, sgn) => { // body-plan curve for station k (0..1): a round-bilged section, wider amidships
     const beam = Math.sin(Math.PI * (0.08 + k * 0.84)), pts = [];
-    for (let i = 0; i <= 16; i++) { const t = i / 16, x = sgn * beam * Math.sin(t * Math.PI / 2) * (0.9 + 0.1 * t), y = 1 - Math.pow(t, 1.6) * (0.4 + 0.6 * beam) ; pts.push([x, -y]); }
+    for (let i = 0; i <= 16; i++) { const t = i / 16, x = sgn * beam * Math.sin(t * Math.PI / 2) * (0.85 + 0.15 * t), y = t * (0.55 + 0.25 * beam); pts.push([x, -y]); } // keel (t=0) to sheer (t=1)
     return pts;
   };
   const curves = Array.from({ length: stations }, (_, i) => [station(i / (stations - 1), -1), station(i / (stations - 1), 1)]);
 
   function blueprint(W, H, a, stand, aimX, aimY) {
-    const u = Math.min(W, H), cx = W / 2, cy = H * 0.62, S = u * 0.34;
+    const u = Math.min(W, H), cx = W / 2, cy = H * 0.66, S = u * (W > H ? 0.46 : 0.4);
     ctx.save(); ctx.globalAlpha = 1;
     ctx.fillStyle = "#08122a"; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = "rgba(" + PEARL + ",0.06)"; ctx.lineWidth = 1; ctx.beginPath();
