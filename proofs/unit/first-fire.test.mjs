@@ -7,7 +7,7 @@ import { runInNewContext } from 'node:vm';
 
 const read = file => readFileSync(file,'utf8');
 const dir = 'city-atlas/first-fire/';
-const key = 'prometheus.atlas.firstFire.v1';
+const key = 'prometheus.atlas.firstFire.v2';
 const arrival = read(dir+'arrival.js');
 
 function harness({reduce=false,seen=false,fail=false,deny=false,save=false,search='',legacy=false}={}) {
@@ -33,7 +33,7 @@ function harness({reduce=false,seen=false,fail=false,deny=false,save=false,searc
   document.getElementById=()=>world;
   const window=new Target();
   window.__prometheusLegacyRoute=legacy;
-  window.FirstFireScene={ duration:10.8, create(c,images){
+  window.FirstFireScene={ duration:18,still:12.08, create(c,images){
     assert.equal(images.city.naturalWidth,2896);
     return {paint(t,v){calls.push([t,c.width,c.height,v.x]);return .7;},dispose(){calls.push('dispose');}};
   }};
@@ -70,11 +70,11 @@ test('city must be decoded, the lock owns boot, legacy shortcuts still bypass th
 
 test('first visit tracks the clock and current view, disposes, and replays on demand',async()=>{
   const h=harness();h.api.prepare(null);assert.ok(h.play());await flush();
-  assert.equal(h.count(),4);assert.equal(h.play(),false);assert.equal(h.api.active,true);
+  assert.equal(h.count(),9);assert.equal(h.play(),false);assert.equal(h.api.active,true);
   h.tick(15);h.tick(4015);assert.deepEqual(h.calls[1],[4,1053,2279,1448]);
   h.context.innerWidth=3440;h.context.innerHeight=1440;h.context.devicePixelRatio=1;h.tick(6415);
   assert.deepEqual(h.calls[2],[6.4,3440,1440,1448]);
-  h.tick(10816); assert.equal(h.api.active,false);assert.equal(h.timers.size,0);
+  h.tick(11215);assert.ok(h.api.active);h.tick(18016); assert.equal(h.api.active,false);assert.equal(h.timers.size,0);
   assert.deepEqual(h.calls.slice(-2),['dispose','focus']);assert.equal(h.storage.get(key),'1');
   assert.equal(h.play(),false);assert.equal(h.play({manual:true}),true);
   h.state.modal.querySelector('.ff-leave').fire('click');await flush();
@@ -101,7 +101,7 @@ test('no automatic sequence on reduced motion, save-data, legacy, skip, saved di
   const h=harness({reduce:true,search:'?arrival=play'});assert.equal(h.play(),false);
   h.api.prepare({prometheusAtlas:1,place:'sanctum'});assert.equal(h.count(),0);
   assert.ok(h.play({manual:true}));await flush();h.tick(400);h.tick(900);
-  assert.equal(h.calls.length,1);assert.equal(h.calls[0][0],4.31);
+  assert.equal(h.calls.length,1);assert.equal(h.calls[0][0],12.08);assert.equal(h.count(),4);
   assert.equal(h.state.modal.dataset.phase,'still');
   h.state.modal.querySelector('.ff-leave').fire('click');assert.equal(h.api.active,false);
   const d=harness();d.context.history.state={prometheusAtlas:1,place:'harbor'};
@@ -119,9 +119,75 @@ test('a missing or stalled layer releases the city and does not mark the sequenc
 
 test('every required file exists locally and the offline shell includes the silent version',()=>{
   const sw=read('sw.js');
-  for(const name of ['bronze.webp','gate.webp','title.webp','glints.webp','arrival.js','arrival.css','scene.js','first-fire.m4a']){
+  for(const name of ['bronze.webp','gate.webp','title.webp','glints.webp','arrival.js','arrival.css','scene.js','origin.webp','titan.webp','world.webp','opal.webp','arcade.webp','score.js']){
     assert.ok(existsSync(dir+name));
-    if(!name.endsWith('m4a'))assert.ok(sw.includes('./'+dir+name));
+    assert.ok(sw.includes('./'+dir+name));
   }
   assert.ok(!/https?:|fetch\(|sendBeacon/.test(arrival+read(dir+'scene.js')));
+});
+
+test('the new performance has one independent local bit and an 18 second clock',async()=>{
+  const h=harness();h.storage.set('prometheus.atlas.firstFire.v1','1');
+  assert.ok(h.play());await flush();h.tick(50);
+  assert.ok([...h.timers.values()].some(([,ms])=>ms===22000));
+  h.tick(18050);assert.equal(h.storage.get(key),'1');
+  assert.equal(h.storage.get('prometheus.atlas.firstFire.v1'),'1');
+  const scope={};runInNewContext(read(dir+'scene.js'),scope);
+  assert.equal(scope.FirstFireScene.duration,18);
+  assert.equal(scope.FirstFireScene.still,12.08);
+});
+
+test('Data Saver caps even an explicit arrival link and manual replay is a still',async()=>{
+  const h=harness({save:true,search:'?arrival=play'});
+  h.api.prepare(null);assert.equal(h.play(),false);assert.equal(h.count(),0);
+  h.play({manual:true});await flush();h.tick(0);
+  assert.equal(h.count(),4);assert.equal(h.state.modal.dataset.phase,'still');
+  h.state.modal.querySelector('.ff-leave').fire('click');
+});
+test('skip in each act, including alignment, drops the frame and the timer',async()=>{
+  for(const t of [450,4620,5860,7650,10350,12350,15650,17600]){
+    const h=harness();h.play();await flush();h.tick(0);h.tick(t);
+    h.state.modal.querySelector('.ff-leave').fire('click');
+    assert.equal(h.api.active,false);assert.equal(h.timers.size,0);
+    assert.deepEqual(h.calls.slice(-2),['dispose','focus']);
+  }
+});
+test('late sound opt-in, mute, resume on picture time and cancellation',async()=>{
+  const h=harness(),events=[];let synth;
+  h.context.Worker=class {constructor(){synth=this;}postMessage(){}terminate(){events.push('terminated');}};
+  h.context.AudioContext=class {
+    state='running';
+    createGain(){return {connect(){},gain:{setValueAtTime(){},linearRampToValueAtTime(){}}};}
+    createBuffer(){return {duration:18,copyToChannel(){}};}
+    createBufferSource(){return {start(_,offset){events.push(offset);},connect(){},disconnect(){},stop(){events.push('stop');}};}
+    async resume(){} async suspend(){} async close(){events.push('closed');}
+  };
+  let now=100;h.context.performance.now=()=>now;
+  h.play();await flush();h.tick(100);assert.equal(synth,undefined);
+  const mute=h.state.modal.querySelector('.ff-audio');
+  mute.fire('click');await flush();now=4800;
+  synth.onmessage({data:{mix:[[],[]],rate:32000}});
+  mute.fire('click');now=10500;mute.fire('click');await flush();
+  h.state.modal.querySelector('.ff-leave').fire('click');
+  assert.deepEqual(events,['terminated',4.7,'stop',10.4,'stop','closed']);
+});
+test('stereo stems are 18 seconds and the master retains headroom',()=>{
+  const scope={module:{}};runInNewContext(read(dir+'score.js'),scope);
+  const {rate,music,fx,mix}=scope.module.exports(true);
+  for(const pair of [music,fx,mix]){
+    assert.equal(pair[0].length,18*rate);assert.notDeepEqual(pair[0],pair[1]);
+    for(const a of pair)assert.ok(a.every(x=>x<.9&&x>-.9));
+  }
+});
+
+test('the real reduced-motion renderer uses the four decoded gate layers only',()=>{
+  const scope={};runInNewContext(read(dir+'scene.js'),scope);
+  const gradient={addColorStop(){}};
+  const ctx=new Proxy({drawImage(im){assert.ok(im,'static replay attempted a missing layer');}},
+    {get(o,k){return o[k]||(()=>gradient);}});
+  const make=(w,h)=>({width:w,height:h,getContext:()=>ctx});
+  const assets={gate:{},bronze:{},glints:{},title:{},city:{}};
+  const scene=scope.FirstFireScene.create(make(390,844),assets,make);
+  assert.equal(scene.paint(scope.FirstFireScene.still),1);
+  scene.dispose();
 });
