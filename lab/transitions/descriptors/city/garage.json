@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~garage.warm-house-light.v1",
+  "origin": {
+    "scene": "exterior:garage",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "garage",
+    "scene": "exterior:garage",
+    "route": "../../pillars/garage/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Garage data. Landmark: The carriage opening inside the shutters."
+  },
+  "style": {
+    "signature": "warm-house-light",
+    "family": "warm-house-light",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "Shutters fold back with a clatter and raking light crosses the floor, picking out a turntable under a dust cloth; the camera tracks down the lit stripe into the bay.",
+    "pilot": "district",
+    "params": {
+      "family": "warm-house-light",
+      "accent": "#8C8F94",
+      "focal": {
+        "x": 0.139,
+        "y": 0.666
+      },
+      "emblem": "M3 16a3 3 0 1 0 6 0 3 3 0 1 0-6 0Zm12 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0ZM9 16h6M3 13l3-8h12l3 8M5 10h14",
+      "seed": 6852
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "VEIL"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.warm-house-light"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.warm-house-light"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-garage@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.139,
+        "y": 0.666
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-garage@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.139,
+        "y": 0.666
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Garage"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

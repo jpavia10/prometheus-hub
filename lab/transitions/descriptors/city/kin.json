@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~kin.stone-arch.v1",
+  "origin": {
+    "scene": "exterior:kin",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "kin",
+    "scene": "exterior:kin",
+    "route": "../../pillars/kin/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Kin data. Landmark: The arcade behind the family table."
+  },
+  "style": {
+    "signature": "stone-arch",
+    "family": "stone-arch",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The camera walks the length of the long table past empty place settings; dappled light through a tree shifts across the stones until the shadows part to make a dark archway behind the last chair.",
+    "pilot": "district",
+    "params": {
+      "family": "stone-arch",
+      "accent": "#B8997F",
+      "focal": {
+        "x": 0.304,
+        "y": 0.406
+      },
+      "emblem": "M12 21v-8M6 21h12M12 3a5 5 0 0 0-5 5 4.5 4.5 0 1 0 4 7h2a4.5 4.5 0 1 0 4-7 5 5 0 0 0-5-5ZM9 10l3 3 3-3",
+      "seed": 5566
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "SHAFT"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.stone-arch"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.stone-arch"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-kin@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.304,
+        "y": 0.406
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-kin@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.304,
+        "y": 0.406
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Kin"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~archimedes.library-portico.v1",
+  "origin": {
+    "scene": "exterior:archimedes",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "archimedes",
+    "scene": "exterior:archimedes",
+    "route": "../../pillars/archimedes/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Science data. The atlas lists no route yet, so this is a lab/threshold descriptor until the app exists. Landmark: The waterwheel service door."
+  },
+  "style": {
+    "signature": "library-portico",
+    "family": "library-portico",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The camera follows a channel of water along the rotunda wall; the sluice is lifted, the great wheel starts, and its turning gear train rolls the service door open like a gate on a track.",
+    "pilot": "district",
+    "params": {
+      "family": "library-portico",
+      "accent": "#7FA69A",
+      "focal": {
+        "x": 0.869,
+        "y": 0.373
+      },
+      "emblem": "M6 18a9 9 0 1 1 12 0M12 3v4M9 5h6M3 22l9-15 9 15M6 18q6 3 12 0",
+      "seed": 3075
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "HORIZON"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.library-portico"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.library-portico"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-archimedes@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.869,
+        "y": 0.373
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-archimedes@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.869,
+        "y": 0.373
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Science"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

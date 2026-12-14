@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~games.curtain-stage.v1",
+  "origin": {
+    "scene": "exterior:games",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "games",
+    "scene": "exterior:games",
+    "route": "../../pillars/games/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Games data. Landmark: The corner of the mosaic board."
+  },
+  "style": {
+    "signature": "curtain-stage",
+    "family": "curtain-stage",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The camera rises above the mosaic board to a top-down view; a single piece slides across the squares and the square it vacates folds down into a staircase that leads into the pavilion.",
+    "pilot": "district",
+    "params": {
+      "family": "curtain-stage",
+      "accent": "#8F8F9C",
+      "focal": {
+        "x": 0.797,
+        "y": 0.837
+      },
+      "emblem": "M4 16c1-11 8-8 5-13q9 1 9 10l-3 4H7v-5M7 12l-4 2V9l5-4M9 8h.1M5 17h13l2 4H3Z",
+      "seed": 2633
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "VEIL"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.curtain-stage"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.curtain-stage"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-games@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.797,
+        "y": 0.837
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-games@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.797,
+        "y": 0.837
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Games"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

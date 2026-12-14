@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~icarus.water-gangway.v1",
+  "origin": {
+    "scene": "exterior:icarus",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "icarus",
+    "scene": "exterior:icarus",
+    "route": "../../pillars/icarus/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Icarus data. Landmark: The watch stair at the base of the signal tower."
+  },
+  "style": {
+    "signature": "water-gangway",
+    "family": "water-gangway",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "A signal lantern atop the tower opens its shutters in a decorative code and the camera climbs the watch stair spiral toward it; at the top a single feather drifts past the lens.",
+    "pilot": "district",
+    "params": {
+      "family": "water-gangway",
+      "accent": "#A0A4A8",
+      "focal": {
+        "x": 0.613,
+        "y": 0.232
+      },
+      "emblem": "M2 17Q5 3 10 3l2 9 2-9q5 0 8 14l-6-6 1 6-5-4-5 4 1-6ZM12 13v9",
+      "seed": 1240
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "HORIZON"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.water-gangway"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.water-gangway"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-icarus@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.613,
+        "y": 0.232
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-icarus@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.613,
+        "y": 0.232
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Icarus"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

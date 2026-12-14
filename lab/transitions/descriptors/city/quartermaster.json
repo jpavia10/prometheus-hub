@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~quartermaster.water-gangway.v1",
+  "origin": {
+    "scene": "exterior:quartermaster",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "quartermaster",
+    "scene": "exterior:quartermaster",
+    "route": "../../pillars/quartermaster/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Quartermaster data. Landmark: The warehouse arch behind the bales."
+  },
+  "style": {
+    "signature": "water-gangway",
+    "family": "water-gangway",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "A block-and-tackle lifts a crate overhead and swings it clear to reveal the arch behind it as the camera slides along the stacked bales and passes beneath the hanging crate.",
+    "pilot": "district",
+    "params": {
+      "family": "water-gangway",
+      "accent": "#9C8E78",
+      "focal": {
+        "x": 0.172,
+        "y": 0.696
+      },
+      "emblem": "M2 7l10-5 10 5v11l-10 5-10-5ZM2 7l10 5 10-5M12 12v11M7 5l10 5v5",
+      "seed": 8794
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "HORIZON"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.water-gangway"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.water-gangway"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-quartermaster@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.172,
+        "y": 0.696
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-quartermaster@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.172,
+        "y": 0.696
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Quartermaster"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

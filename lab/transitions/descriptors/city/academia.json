@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~academia.library-portico.v1",
+  "origin": {
+    "scene": "exterior:academia",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "academia",
+    "scene": "exterior:academia",
+    "route": "../../pillars/academia/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Learning data. The atlas lists no route yet, so this is a lab/threshold descriptor until the app exists. Landmark: The door at the rear of the lecture steps."
+  },
+  "style": {
+    "signature": "library-portico",
+    "family": "library-portico",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "Each step the camera climbs lights a chalk diagram on its riser; at the top the diagrams assemble into one proof sketched in chalk stroke by stroke, and its last stroke draws the door frame.",
+    "pilot": "district",
+    "params": {
+      "family": "library-portico",
+      "accent": "#A9A28C",
+      "focal": {
+        "x": 0.213,
+        "y": 0.428
+      },
+      "emblem": "M1 9 12 3l11 6-11 6ZM5 12v5q7 6 14 0v-5m3-2v8",
+      "seed": 4651
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "HORIZON"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.library-portico"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.library-portico"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-academia@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.213,
+        "y": 0.428
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-academia@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.213,
+        "y": 0.428
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Learning"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

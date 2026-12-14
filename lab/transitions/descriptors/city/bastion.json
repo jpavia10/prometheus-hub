@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~bastion.warm-house-light.v1",
+  "origin": {
+    "scene": "exterior:bastion",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "bastion",
+    "scene": "exterior:bastion",
+    "route": "../../pillars/bastion/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Bastion data. Landmark: The round-topped oak door."
+  },
+  "style": {
+    "signature": "warm-house-light",
+    "family": "warm-house-light",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "A weathervane swings to face the camera; the oak bar lifts on its own pivot with a long wooden groan and the door opens onto a brazier-lit room of stacked provisions.",
+    "pilot": "district",
+    "params": {
+      "family": "warm-house-light",
+      "accent": "#9A7F63",
+      "focal": {
+        "x": 0.188,
+        "y": 0.241
+      },
+      "emblem": "M4 21 6 9 3 7V2h4v3h3V2h4v3h3V2h4v5l-3 2 2 12ZM6 9h12M10 21v-5a2 2 0 0 1 4 0v5",
+      "seed": 1464
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "VEIL"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.warm-house-light"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.warm-house-light"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-bastion@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.188,
+        "y": 0.241
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-bastion@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.188,
+        "y": 0.241
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Bastion"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

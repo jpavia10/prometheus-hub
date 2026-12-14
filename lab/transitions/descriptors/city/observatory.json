@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~observatory.celestial-lens.v1",
+  "origin": {
+    "scene": "exterior:observatory",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "observatory",
+    "scene": "exterior:observatory",
+    "route": "../../pillars/observatory/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Observatory data. Landmark: The split bronze doors below the dome."
+  },
+  "style": {
+    "signature": "celestial-lens",
+    "family": "celestial-lens",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "Camera climbs the west steps while the dome rotates until its slit sits exactly over the door seam; the doors then iris apart like a telescope shutter and the viewport is taken through the aperture.",
+    "pilot": "district",
+    "params": {
+      "family": "celestial-lens",
+      "accent": "#B98F5B",
+      "focal": {
+        "x": 0.194,
+        "y": 0.48
+      },
+      "emblem": "M3 11 17 3l4 7-14 5ZM5 13 2 15m8-7 3 5m-1 1L6 22m6-8 6 8m-6-8v7",
+      "seed": 7909
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "IRIS"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.celestial-lens"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.celestial-lens"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-observatory@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.194,
+        "y": 0.48
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-observatory@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.194,
+        "y": 0.48
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Observatory"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

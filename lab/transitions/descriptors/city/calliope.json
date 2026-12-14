@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~calliope.curtain-stage.v1",
+  "origin": {
+    "scene": "exterior:calliope",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "calliope",
+    "scene": "exterior:calliope",
+    "route": "../../pillars/calliope/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Reading data. The atlas lists no route yet, so this is a lab/threshold descriptor until the app exists. Landmark: The bookcase arch facing the canal."
+  },
+  "style": {
+    "signature": "curtain-stage",
+    "family": "curtain-stage",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The canal light dances across a coffered ceiling as the camera drifts; one volume's spine catches the reflected glint and, as it is pulled, the bookcase swings into the loggia wall.",
+    "pilot": "district",
+    "params": {
+      "family": "curtain-stage",
+      "accent": "#8A9BA0",
+      "focal": {
+        "x": 0.667,
+        "y": 0.435
+      },
+      "emblem": "M6 2h14v19H6a2 2 0 0 1 0-4h14M4 19V4a2 2 0 0 1 2-2m5 0v10l3-2 3 2V2",
+      "seed": 7064
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "VEIL"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.curtain-stage"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.curtain-stage"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-calliope@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.667,
+        "y": 0.435
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-calliope@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.667,
+        "y": 0.435
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Reading"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

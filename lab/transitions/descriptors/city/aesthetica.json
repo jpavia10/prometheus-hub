@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~aesthetica.library-portico.v1",
+  "origin": {
+    "scene": "exterior:aesthetica",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "aesthetica",
+    "scene": "exterior:aesthetica",
+    "route": "../../pillars/aesthetica/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Design data. The atlas lists no route yet, so this is a lab/threshold descriptor until the app exists. Landmark: The mosaic threshold beside the urn display."
+  },
+  "style": {
+    "signature": "library-portico",
+    "family": "library-portico",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The tesserae of the floor re-sort themselves into a kaleidoscopic tessellation that unfolds across the walls and carries the camera forward through its symmetric folds, ending on a doorway made of the last pattern's centre tile.",
+    "pilot": "district",
+    "params": {
+      "family": "library-portico",
+      "accent": "#B7968C",
+      "focal": {
+        "x": 0.724,
+        "y": 0.751
+      },
+      "emblem": "M12 2 22 9l-10 13L2 9ZM2 9h20M12 2 8 9l4 13 4-13-4-7Z",
+      "seed": 6775
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "HORIZON"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.library-portico"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.library-portico"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-aesthetica@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.724,
+        "y": 0.751
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-aesthetica@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.724,
+        "y": 0.751
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Design"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

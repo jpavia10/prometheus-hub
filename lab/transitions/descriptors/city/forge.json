@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~forge.forge-workbench.v1",
+  "origin": {
+    "scene": "exterior:forge",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "forge",
+    "scene": "exterior:forge",
+    "route": "../../pillars/forge/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Forge data. Landmark: The workbench in the left bay."
+  },
+  "style": {
+    "signature": "forge-workbench",
+    "family": "forge-workbench",
+    "grammar": [
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "A single hammer stroke on an anvil flashes the whole frame in warm amber, then the camera advances along the bench; the strike's shockwave ripples a doorway of heated air in front of the left bay.",
+    "pilot": "district",
+    "params": {
+      "family": "forge-workbench",
+      "accent": "#B07A4F",
+      "focal": {
+        "x": 0.338,
+        "y": 0.576
+      },
+      "emblem": "M12 2C16 9 9 9 14 14l4-7c8 12-2 15-6 15C2 22 2 11 7 7q0 4 2 4 4-4 3-9Zm-2 19q-3-3 1-6l3 6",
+      "seed": 9662
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "SHAFT"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.forge-workbench"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.forge-workbench"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-forge@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.338,
+        "y": 0.576
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-forge@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.338,
+        "y": 0.576
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Forge"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

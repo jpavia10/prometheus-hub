@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~apollo.stone-arch.v1",
+  "origin": {
+    "scene": "exterior:apollo",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "apollo",
+    "scene": "exterior:apollo",
+    "route": "../../pillars/apollo/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Apollo data. Landmark: The entrance beside the pool."
+  },
+  "style": {
+    "signature": "stone-arch",
+    "family": "stone-arch",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "Steam rolls across the colonnade and fills the lens; as it clears, the sun-disc mosaic under the water is revealed and the camera glides over it towards the doors.",
+    "pilot": "district",
+    "params": {
+      "family": "stone-arch",
+      "accent": "#B7A27F",
+      "focal": {
+        "x": 0.855,
+        "y": 0.62
+      },
+      "emblem": "M12 2v20M8 5q1-3 7-1c8 2 2 6-4 7s-4 5 1 6 5 3 1 4M8 9C5 9 3 7 2 4l5 1",
+      "seed": 8363
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "SHAFT"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.stone-arch"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.stone-arch"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-apollo@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.855,
+        "y": 0.62
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-apollo@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.855,
+        "y": 0.62
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Apollo"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

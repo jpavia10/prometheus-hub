@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~iris.forge-workbench.v1",
+  "origin": {
+    "scene": "exterior:iris",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "iris",
+    "scene": "exterior:iris",
+    "route": "../../pillars/iris/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Atelier data. The atlas lists no route yet, so this is a lab/threshold descriptor until the app exists. Landmark: The balcony door beside the easel."
+  },
+  "style": {
+    "signature": "forge-workbench",
+    "family": "forge-workbench",
+    "grammar": [
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "A prism on the sill splits the window light into a muted spectrum that sweeps across the loft; the camera follows the band to the balcony door as the spectrum folds into its frame.",
+    "pilot": "district",
+    "params": {
+      "family": "forge-workbench",
+      "accent": "#8F9AAE",
+      "focal": {
+        "x": 0.871,
+        "y": 0.15
+      },
+      "emblem": "M12 2C5 2 2 8 2 12c0 8 9 12 12 8s-5-6 4-6c7 0 4-12-6-12ZM7 10v1m4-5v1m5 0v1M7 15v1",
+      "seed": 1897
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "SHAFT"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.forge-workbench"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.forge-workbench"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-iris@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.871,
+        "y": 0.15
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-iris@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.871,
+        "y": 0.15
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Atelier"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

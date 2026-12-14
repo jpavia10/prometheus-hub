@@ -4,7 +4,7 @@
    Usage: node lab/transitions/tools/gen-descriptors.mjs <catalogue.v1.json>      writes lab/transitions/descriptors/city/<id>.json
    Titan and Midas get threshold-only descriptors: external-gateway routes, no destination reads (V4.1 protected gateways). */
 import fs from "node:fs";
-const HERE = new URL("../", import.meta.url), ROOT = new URL("../../../", HERE);
+const HERE = new URL("../", import.meta.url), ROOT = new URL("../../", HERE);
 const cat = JSON.parse(fs.readFileSync(process.argv[2] || new URL("docs/agents/grok/destination-catalogue/destination-catalogue.v1.json", ROOT), "utf8"));
 const atlas = JSON.parse(fs.readFileSync(new URL("city-atlas/atlas.json", ROOT), "utf8"));
 const manifest = JSON.parse(fs.readFileSync(new URL("kit/media/manifest.json", ROOT), "utf8"));

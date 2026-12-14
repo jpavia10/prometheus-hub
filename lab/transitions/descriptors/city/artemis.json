@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~artemis.warm-house-light.v1",
+  "origin": {
+    "scene": "exterior:artemis",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "artemis",
+    "scene": "exterior:artemis",
+    "route": "../../pillars/artemis/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Animals data. The atlas lists no route yet, so this is a lab/threshold descriptor until the app exists. Landmark: The gate beside the stable post."
+  },
+  "style": {
+    "signature": "warm-house-light",
+    "family": "warm-house-light",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "Breath-mist drifts across the lens as the camera passes through the gate; hay motes catch the low sun and the stable door opens at the sound of a bucket handle.",
+    "pilot": "district",
+    "params": {
+      "family": "warm-house-light",
+      "accent": "#8F8A73",
+      "focal": {
+        "x": 0.87,
+        "y": 0.584
+      },
+      "emblem": "M12 11C9 11 2 18 6 21c2 1 4-1 6-1s4 2 6 1c4-3-3-10-6-10ZM2 10a1.5 2.5 0 1 1 3 0 1.5 2.5 0 1 1-3 0Zm5-5a1.5 2.5 0 1 1 3 0 1.5 2.5 0 1 1-3 0Zm7 0a1.5 2.5 0 1 1 3 0 1.5 2.5 0 1 1-3 0Zm5 5a1.5 2.5 0 1 1 3 0 1.5 2.5 0 1 1-3 0Z",
+      "seed": 9835
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "VEIL"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.warm-house-light"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.warm-house-light"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-artemis@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.87,
+        "y": 0.584
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-artemis@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.87,
+        "y": 0.584
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Animals"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

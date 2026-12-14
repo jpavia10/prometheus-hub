@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~hermes.clock-courier.v1",
+  "origin": {
+    "scene": "exterior:hermes",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "hermes",
+    "scene": "exterior:hermes",
+    "route": "../../pillars/hermes/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Hermes data. Landmark: The desk behind the loaded packhorse."
+  },
+  "style": {
+    "signature": "clock-courier",
+    "family": "clock-courier",
+    "grammar": [
+      "approach",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "Hoofbeats on cobbles draw the camera along a line of sealed satchels; the packhorse steps aside to reveal the desk and the visitor passes through the gap as if cleared by the courier.",
+    "pilot": "district",
+    "params": {
+      "family": "clock-courier",
+      "accent": "#8EA1A3",
+      "focal": {
+        "x": 0.342,
+        "y": 0.541
+      },
+      "emblem": "M2 5h20v14H2ZM2 5l10 9L22 5M2 19l7-7m13 7-7-7",
+      "seed": 9105
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "HORIZON"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.clock-courier"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.clock-courier"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-hermes@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.342,
+        "y": 0.541
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-hermes@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.342,
+        "y": 0.541
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Hermes"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

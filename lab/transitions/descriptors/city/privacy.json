@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~privacy.council-threshold.v1",
+  "origin": {
+    "scene": "exterior:privacy",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "privacy",
+    "scene": "exterior:privacy",
+    "route": "../../pillars/privacy/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Privacy data. Landmark: The blue door in the courtyard wall."
+  },
+  "style": {
+    "signature": "council-threshold",
+    "family": "council-threshold",
+    "grammar": [
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The gate swings only after a deliberate hold; the camera enters the garden and the world's sounds drop away behind it, as if a heavy curtain fell; the blue door's frame fills the view and opens inward on a hush.",
+    "pilot": "district",
+    "params": {
+      "family": "council-threshold",
+      "accent": "#6F8FB0",
+      "focal": {
+        "x": 0.809,
+        "y": 0.522
+      },
+      "emblem": "M6 10V8a6 6 0 1 1 12 0v2M4 10h16v11H4ZM12 14a1 1 0 1 0 .1 0v4",
+      "seed": 817
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "VEIL"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.council-threshold"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.council-threshold"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-privacy@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.809,
+        "y": 0.522
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-privacy@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.809,
+        "y": 0.522
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Privacy"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~demeter.warm-house-light.v1",
+  "origin": {
+    "scene": "exterior:demeter",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "demeter",
+    "scene": "exterior:demeter",
+    "route": "../../pillars/demeter/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Garden data. The atlas lists no route yet, so this is a lab/threshold descriptor until the app exists. Landmark: The arched gate below the garden."
+  },
+  "style": {
+    "signature": "warm-house-light",
+    "family": "warm-house-light",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The camera climbs the terraces as the seasons turn faster than real time, bud to bloom to seed, until the gate arch is a living frame of climbing vine opening onto the first bed.",
+    "pilot": "district",
+    "params": {
+      "family": "warm-house-light",
+      "accent": "#7E9A72",
+      "focal": {
+        "x": 0.731,
+        "y": 0.33
+      },
+      "emblem": "M4 21Q17 21 20 3 1 4 5 19M3 22 15 9m-6 6v-5m2 3h4",
+      "seed": 1943
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "VEIL"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.warm-house-light"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.warm-house-light"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-demeter@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.731,
+        "y": 0.33
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-demeter@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.731,
+        "y": 0.33
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Garden"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~records.council-threshold.v1",
+  "origin": {
+    "scene": "exterior:records",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "records",
+    "scene": "exterior:records",
+    "route": "../../pillars/records/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Records data. Landmark: The arch behind the nearest clerk."
+  },
+  "style": {
+    "signature": "council-threshold",
+    "family": "council-threshold",
+    "grammar": [
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The camera runs along the drawer-lined arcade; brass drawer labels flip like a departure board and align into one index card, which slides out and becomes the arch's keystone as the archway opens.",
+    "pilot": "district",
+    "params": {
+      "family": "council-threshold",
+      "accent": "#A09A8C",
+      "focal": {
+        "x": 0.191,
+        "y": 0.477
+      },
+      "emblem": "M3 4q0-2 2-2h13q-2 0-2 3v13q0 4-4 4H4q4 0 4-4H2q0 4 3 4M3 4v11m13-8h6q0-5-4-5M7 8h5m-5 4h5",
+      "seed": 3175
+    }
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "VEIL"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.council-threshold"
+      ]
+    },
+    "immersive": {
+      "durationMs": 2400,
+      "layers": [
+        "plate",
+        "procedural:district.council-threshold"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-records@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.191,
+        "y": 0.477
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-records@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.191,
+        "y": 0.477
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Records"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 3600,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+}
