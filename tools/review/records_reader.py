@@ -44,4 +44,22 @@ with sync_playwright() as p:
         assert page.evaluate("JSON.parse(localStorage.getItem('prometheus.records.docs')).length===2")
         print(f'PASS {w}x{h}: ranked catalogue, verified text shown inert, reload missing source, mismatched file rejected')
         c.close()
+    # The broad browser gate uses http://prometheus.test rather than loopback:
+    # randomUUID and SubtleCrypto are not exposed there. Metadata-only handoffs
+    # must still work; emulate that capability boundary on the local test host.
+    c=b.new_context(viewport={"width":390,"height":844})
+    page=c.new_page()
+    page.add_init_script("Object.defineProperty(crypto,'randomUUID',{value:undefined}); Object.defineProperty(crypto,'subtle',{value:undefined});")
+    page.goto(base)
+    page.get_by_role('tab',name='New Entry',exact=True).click()
+    page.locator('#r-form [name=title]').fill('Synthetic metadata-only vehicle receipt')
+    page.locator('#r-form [name=category]').select_option('vehicle')
+    page.locator('#r-form button[type=submit]').click()
+    page.wait_for_function("JSON.parse(localStorage.getItem('prometheus.records.docs')||'[]').some(r=>r.title==='Synthetic metadata-only vehicle receipt')")
+    assert page.evaluate("JSON.parse(localStorage.getItem('prometheus.records.docs')).find(r=>r.title==='Synthetic metadata-only vehicle receipt').id.length===32")
+    page.locator('#r-source-file').set_input_files({'name':'synthetic.txt','mimeType':'text/plain','buffer':b'test'})
+    page.locator('#r-file-state').get_by_text('secure browser origin',exact=False).wait_for()
+    assert page.evaluate("JSON.parse(localStorage.getItem('prometheus.records.docs')).length===1")
+    print('PASS metadata-only registration without secure-origin APIs; fingerprinting refuses honestly')
+    c.close()
     b.close()
