@@ -185,7 +185,9 @@ export function createTransitionPlayer(opts = {}) {
         canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;z-index:2";
         ov.prepend(canvas);
         // Resolution budget: at most ~1.6 MP of canvas to start; the frame governor below lowers it further if frames run long.
-        let dpr = Math.min(devicePixelRatio || 1, plan.level === "immersive" ? 1.5 : 1.25, Math.sqrt(1.6e6 / (innerWidth * innerHeight)));
+        // Ultrawide gets a smaller pixel budget (1.0 MP): at 3440x1440 the overlay is ~5 MP of compositing, and the canvas is upscaled smoothly anyway.
+        const budget = plan.aspect === "ultrawide" ? 1.0e6 : 1.6e6;
+        let dpr = Math.min(devicePixelRatio || 1, plan.level === "immersive" ? 1.5 : 1.25, Math.sqrt(budget / (innerWidth * innerHeight)));
         const sizeCanvas = () => { canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr); layerEnv && (layerEnv.dpr = dpr); };
         let layerEnv = null;
         sizeCanvas();
@@ -239,6 +241,8 @@ export function createTransitionPlayer(opts = {}) {
           // Frame governor: a draw over 10 ms shrinks the canvas, then halves the frame rate, so no frame becomes a long task
           // that delays a tap, a key or the next navigation. Defers to the host's governor tier when one is provided.
           if (skipNext) { skipNext = false; raf = requestAnimationFrame(frame); return; }
+          // Yield on input: if a tap, key or click is waiting, skip drawing this frame so the input (usually a skip) is handled first.
+          try { const sch = navigator.scheduling; if (sch && sch.isInputPending && sch.isInputPending({ includeContinuous: false })) { raf = requestAnimationFrame(frame); return; } } catch {}
           const f0 = performance.now();
           try { mounted.frame(Math.min(1, t / T), t); } catch (e) { log("pilot-error", { message: String(e) }); return end("error"); }
           const cost = performance.now() - f0;

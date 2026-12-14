@@ -4,7 +4,7 @@
    landmark focal point (from city-atlas/atlas.json), its own accent, and its own emblem drawn as the threshold seal, so no two of the 42 look alike.
    Interactive canvas compositing over the destination's exterior still (when available); it reads no destination data. */
 import { seg, easeInOut, easeOut, easeIn, rng, stage, drawCover, clamp, MIDNIGHT, input, caption } from "./kit.mjs";
-import { SCENES } from "./scenes.mjs";
+import { SCENES, JOURNEYS } from "./scenes.mjs";
 const lerp = (a, b, t) => a + (b - a) * t;
 const poly = (pts) => { const p = new Path2D(); pts.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y))); p.closePath(); return p; };
 const rgba = (hex, a) => { const n = parseInt(String(hex || "#f4ecde").slice(1), 16) || 0xf4ecde; return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")"; };
@@ -49,13 +49,32 @@ export function mount(env) {
   const scene = SCENES[S.scene] || null, inp = scene ? input(env) : null;
   const cap = S.interior ? caption(env, (S.name || "Destination") + (S.interior === "completed" ? " interior · completed" : " interior · planned placeholder (not built yet)")) : null;
   const T = scene ? (immersive ? { in: [0, 0.12], match: [0.04, 0.66], open: [0.66, 1] } : { in: [0, 0.1], match: [0.04, 0.5], open: [0.5, 1] }) : immersive ? { in: [0, 0.18], match: [0.1, 0.5], open: [0.5, 1] } : { in: [0, 0.12], match: [0.05, 0.42], open: [0.42, 1] };
+  // Full journey (threshold, passage, interior preview, then the district's opening) where pilots/scenes.mjs has one; Immersive only.
+  const J = immersive && scene ? JOURNEYS[S.scene] || null : null;
+  let frames = 0;
   return {
     frame(p, tms) {
-      const W = env.w(), H = env.h(), u = Math.min(W, H), uw = env.aspect === "ultrawide";
-      const g = { W, H, u, cx: uw ? W / 2 : W * fx, cy: H * fy, acc: S.accent || "#f4ecde", lw: Math.max(1, u * 0.004), dpr: env.dpr };
+      frames++;
+      const W = env.w(), H = env.h(), uw = env.aspect === "ultrawide", por = env.aspect === "portrait";
+      // Compose for the device: scenes scale with the short side, a little larger on landscape and ultrawide so they hold the frame.
+      const u = Math.min(W, H) * (uw ? 1.22 : por ? 1 : 1.1);
+      const g = { W, H, u, cx: uw || (scene && por) ? W / 2 : W * fx, cy: H * (scene ? Math.min(fy, 0.5) : fy), acc: S.accent || "#f4ecde", lw: Math.max(1, Math.min(W, H) * 0.004), dpr: env.dpr };
+      if (J) {
+        const s = inp.update(tms || performance.now()), a = seg(p, 0, 0.3), b = seg(p, 0.26, 0.6), c = seg(p, 0.56, 0.88), q = seg(p, 0.86, 1);
+        ctx.clearRect(0, 0, W, H); ctx.fillStyle = MIDNIGHT; ctx.fillRect(0, 0, W, H);
+        if (b < 1) {
+          if (env.plate && frames > 2) { ctx.save(); ctx.globalAlpha = 0.16 + 0.3 * easeInOut(a); drawCover(ctx, env.plate, W, H, { x: g.cx / W, y: 0.5 }, 1.04 + 0.06 * a); ctx.restore(); ctx.fillStyle = "rgba(6,10,20,0.5)"; ctx.fillRect(0, 0, W, H); }
+          scene(ctx, g, easeInOut(a), easeOut(seg(a, 0, 0.3)), s, tms || 0);
+        }
+        if (b > 0 && c < 1) { ctx.save(); ctx.globalAlpha = seg(b, 0, 0.25); J.passage(ctx, g, b, 1, s, tms || 0); ctx.restore(); }
+        if (c > 0) { ctx.save(); ctx.globalAlpha = seg(c, 0, 0.25); J.interior(ctx, g, c, 1, s, tms || 0); ctx.restore(); }
+        if (cap) cap.show(c > 0.15 && q < 0.5 ? 1 : 0);
+        if (q > 0) { const ap = aperture(fam, g, q); ctx.save(); ctx.globalCompositeOperation = "destination-out"; ctx.fill(ap); ctx.restore(); if (q < 0.97) { ctx.strokeStyle = rgba(g.acc, 0.8 * (1 - q)); ctx.lineWidth = g.lw * 2; ctx.stroke(ap); } }
+        return;
+      }
       const k = easeOut(seg(p, ...T.in)), m = easeInOut(seg(p, ...T.match)), q = seg(p, ...T.open);
       ctx.clearRect(0, 0, W, H); ctx.fillStyle = MIDNIGHT; ctx.fillRect(0, 0, W, H);
-      if (env.plate && immersive) { ctx.save(); ctx.globalAlpha = 0.16 + 0.34 * m; drawCover(ctx, env.plate, W, H, { x: g.cx / W, y: 0.5 }, 1.04 + 0.06 * p); ctx.restore(); ctx.fillStyle = "rgba(6,10,20,0.5)"; ctx.fillRect(0, 0, W, H); }
+      if (env.plate && immersive && frames > 2) { ctx.save(); ctx.globalAlpha = 0.16 + 0.34 * m; drawCover(ctx, env.plate, W, H, { x: g.cx / W, y: 0.5 }, 1.04 + 0.06 * p); ctx.restore(); ctx.fillStyle = "rgba(6,10,20,0.5)"; ctx.fillRect(0, 0, W, H); }
       if (scene) scene(ctx, g, m, k * (1 - 0.7 * q), inp.update(tms || performance.now()), tms || 0);
       else { const r2 = rng(S.seed || 5); ART[fam](ctx, g, m, k * (1 - 0.6 * q), r2); }
       if (cap) cap.show(q > 0.02 && q < 0.6 ? 1 : 0);

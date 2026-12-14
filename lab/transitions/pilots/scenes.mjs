@@ -299,3 +299,70 @@ export const SCENES = {
   },
 };
 export const SCENE_IDS = Object.freeze(Object.keys(SCENES));
+
+/* ---- Full journeys (Immersive): passage and interior preview after the threshold scene above. ----
+   Same signature as the scenes. Each paints its own opaque background (the district pilot crossfades acts over midnight).
+   Interiors are PLANNED placeholders; the pilot labels them on screen. */
+const persp = (g, d) => { const vx = g.W / 2, vy = g.H * 0.5; return { vx, vy, x: (x) => vx + (x - vx) * d, y: (y) => vy + (y - vy) * d }; };
+export const JOURNEYS = {
+  elysium: {
+    passage(c, g, t, k, s, T) { // a colonnade along the black pool; every column is doubled in the water; petals gather where you rest
+      const { W, H, u } = g, hz = H * 0.56;
+      c.fillStyle = "#070a14"; c.fillRect(0, 0, W, hz); c.fillStyle = "#020308"; c.fillRect(0, hz, W, H - hz);
+      glow(c, "200,210,235", W / 2, hz, u * 0.5, 0.35);
+      for (let i = 9; i >= 0; i--) { const z = ((i / 10) + t * 1.4) % 1, d = 0.05 + Math.pow(z, 2) * 1.6, a = Math.min(1, z * 4) * (z > 0.9 ? (1 - z) * 10 : 1);
+        for (const sd of [-1, 1]) { const x = W / 2 + sd * W * 0.32 * d, w = u * 0.05 * d, h = H * 0.42 * d;
+          c.fillStyle = "rgba(205,210,220," + 0.7 * a + ")"; c.fillRect(x - w / 2, hz - h, w, h);
+          c.fillStyle = "rgba(205,210,220," + 0.16 * a + ")"; for (let r = 0; r < 6; r++) c.fillRect(x - w / 2 + Math.sin(T / 500 + r + i) * w * 0.15, hz + r * h / 6, w, h / 7); } }
+      c.strokeStyle = "rgba(" + P + ",0.25)"; lw(c, g); line(c, 0, hz, W, hz);
+      const mx = px(g, s); for (let i = 0; i < 14; i++) { const x = lerp(W * h(i), mx, clamp(s.dwell / 2500) * 0.7), y = hz + (0.08 + h(i + 3) * 0.35) * (H - hz) + Math.sin(T / 900 + i) * u * 0.01; c.fillStyle = "rgba(240,210,215,0.85)"; c.beginPath(); c.ellipse(x, y, u * 0.01, u * 0.005, T / 1200 + i, 0, TAU); c.fill(); }
+    },
+    interior(c, g, t, k, s, T) { // the still cella: a moon oculus over a circular pool; linger and your own ripple spreads (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.62, R = Math.min(W * 0.42, u * 0.5);
+      c.fillStyle = "#06080f"; c.fillRect(0, 0, W, H);
+      glow(c, "210,220,240", cx, H * 0.08, u * 0.35, 0.6); c.fillStyle = "rgba(10,14,24,1)"; c.fillRect(cx - R * 1.3, H * 0.12, R * 0.12, H); c.fillRect(cx + R * 1.18, H * 0.12, R * 0.12, H);
+      c.fillStyle = "rgba(2,3,7,1)"; c.beginPath(); c.ellipse(cx, cy, R, R * 0.32, 0, 0, TAU); c.fill();
+      glow(c, "210,220,240", cx, cy - R * 0.05, R * 0.25, 0.5); c.strokeStyle = "rgba(" + P + ",0.35)"; lw(c, g); c.beginPath(); c.ellipse(cx, cy, R, R * 0.32, 0, 0, TAU); c.stroke();
+      const rx = cx + s.x * R * 0.7, ry = cy + s.y * R * 0.2, n = s.dwell > 400 ? 4 : 2;
+      for (let i = 0; i < n; i++) { const q = ((T / 2600) + i / n) % 1; c.strokeStyle = "rgba(" + P + "," + (1 - q) * 0.45 + ")"; c.beginPath(); c.ellipse(rx, ry, R * 0.5 * q, R * 0.16 * q, 0, 0, TAU); c.stroke(); }
+    },
+  },
+  bastion: {
+    passage(c, g, t, k, s, T) { // up the tower stair: landings spiral past, arrow slits hold a steady amber; lift your pointer to carry the lantern higher
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.5, D = Math.hypot(W, H) * 0.6, lift = clamp(0.5 - s.y * 0.5);
+      c.fillStyle = "#0c0f17"; c.fillRect(0, 0, W, H);
+      for (let i = 11; i >= 0; i--) { const z = ((i / 12) + t * 1.6) % 1, r = Math.pow(z, 2.2) * D + 2, rot = i * 0.5 - t * 4;
+        c.strokeStyle = "rgba(60,66,80," + Math.min(1, z * 3) + ")"; c.lineWidth = 2 + r * 0.06; c.beginPath(); c.arc(cx, cy, r, rot, rot + Math.PI * 1.4); c.stroke();
+        glow(c, AMB, cx + Math.cos(rot + 1.6) * r, cy + Math.sin(rot + 1.6) * r, 4 + r * 0.05, Math.min(1, z * 3) * 0.7); }
+      glow(c, AMB, cx + s.x * u * 0.2, cy - lift * u * 0.25, u * (0.08 + 0.1 * lift), 0.8); glow(c, "255,236,200", cx + s.x * u * 0.2, cy - lift * u * 0.25, u * 0.02, 1);
+    },
+    interior(c, g, t, k, s, T) { // the storeroom under the beacon: plain labelled shelves (no contents named), a roof hatch and the brazier you raise (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, lift = Math.max(clamp(0.5 - s.y * 0.6), seg(t, 0.6, 1) * 0.6);
+      c.fillStyle = "#10131b"; c.fillRect(0, 0, W, H);
+      const sw = Math.min(W * 0.8, u * 1.4), x0 = cx - sw / 2;
+      for (let r = 0; r < 4; r++) { const y = H * (0.42 + r * 0.13); c.fillStyle = "#2a2219"; c.fillRect(x0, y, sw, u * 0.015);
+        for (let i = 0; i < 9; i++) { const bx = x0 + (i + 0.15) * sw / 9, bh = u * (0.05 + 0.03 * h(i + r * 9)); c.fillStyle = "rgba(" + (70 + 30 * h(i * 3 + r) | 0) + ",60,48,1)"; c.fillRect(bx, y - bh, sw / 9 * 0.7, bh); c.fillStyle = "rgba(220,210,190,0.5)"; c.fillRect(bx + sw / 9 * 0.2, y - bh * 0.6, sw / 9 * 0.3, bh * 0.15); } }
+      c.fillStyle = "#05070c"; c.fillRect(cx - u * 0.12, 0, u * 0.24, H * 0.2); glow(c, AMB, cx, H * 0.1, u * (0.15 + 0.25 * lift), 0.4 + 0.5 * lift); glow(c, "255,236,200", cx, H * 0.12, u * 0.03, 0.6 + 0.4 * lift);
+      c.fillStyle = "rgba(" + AMB + "," + 0.06 * (1 + lift) + ")"; c.beginPath(); c.moveTo(cx - u * 0.12, H * 0.2); c.lineTo(cx + u * 0.12, H * 0.2); c.lineTo(cx + sw * 0.4, H); c.lineTo(cx - sw * 0.4, H); c.fill();
+    },
+  },
+  continuity: {
+    passage(c, g, t, k, s, T) { // walking the arcade: the lit relay runs ahead of you, arch to arch; move and it runs faster
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.52;
+      c.fillStyle = "#0b0e16"; c.fillRect(0, 0, W, H); c.fillStyle = "#07090f"; c.beginPath(); c.moveTo(0, H); c.lineTo(vx, vy); c.lineTo(W, H); c.fill();
+      const run = t * 1.4 + s.speed * 0.05;
+      for (let i = 11; i >= 0; i--) { const z = ((i / 12) + t * 1.2) % 1, d = 0.04 + Math.pow(z, 2) * 1.5, a = Math.min(1, z * 4) * (z > 0.9 ? (1 - z) * 10 : 1), w = W * 0.7 * d, hh = H * 0.8 * d;
+        c.strokeStyle = "rgba(" + P + "," + 0.3 * a + ")"; c.lineWidth = 1 + d * 5; c.beginPath(); c.moveTo(vx - w / 2, vy + hh * 0.5); c.lineTo(vx - w / 2, vy - hh * 0.1); c.arc(vx, vy - hh * 0.1, w / 2, Math.PI, 0); c.lineTo(vx + w / 2, vy + hh * 0.5); c.stroke();
+        const lit = ((i / 12) - (run % 1) + 1) % 1 < 0.25 ? 1 : 0.15; for (const sd of [-1, 1]) glow(c, AMB, vx + sd * w / 2, vy - hh * 0.05, u * 0.05 * d + 2, lit * a); }
+    },
+    interior(c, g, t, k, s, T) { // where the relay ends: one unlit lantern on a plinth, left for the next person. Bring your pointer to it and it takes the flame (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.55, mx = px(g, s), my = py(g, s), near = clamp(1 - Math.hypot(mx - cx, my - cy) / (u * 0.25)), lit = Math.max(near, seg(t, 0.75, 1));
+      c.fillStyle = "#0a0d15"; c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 7; i++) { const x = cx + (i - 3) * Math.min(W, u * 1.5) * 0.15; c.strokeStyle = "rgba(" + P + ",0.12)"; lw(c, g); c.beginPath(); c.arc(x, H * 0.3, Math.min(W, u * 1.5) * 0.07, Math.PI, 0); c.stroke(); glow(c, AMB, x, H * 0.33, u * 0.04, i === 3 ? 0 : 0.35); }
+      c.fillStyle = "#1c2230"; c.fillRect(cx - u * 0.06, cy, u * 0.12, H - cy); c.fillStyle = "#2a3142"; c.fillRect(cx - u * 0.08, cy - u * 0.015, u * 0.16, u * 0.02);
+      c.fillStyle = lit > 0.5 ? "rgba(255,210,140,1)" : "rgba(60,66,80,1)"; c.fillRect(cx - u * 0.025, cy - u * 0.09, u * 0.05, u * 0.07); c.strokeStyle = "rgba(200,170,110,0.8)"; c.strokeRect(cx - u * 0.025, cy - u * 0.09, u * 0.05, u * 0.07);
+      glow(c, AMB, cx, cy - u * 0.055, u * (0.05 + 0.25 * lit), lit); glow(c, AMB, mx, my, u * 0.06, 0.5 * (1 - lit));
+    },
+  },
+};
+export const JOURNEY_IDS = Object.freeze(Object.keys(JOURNEYS));

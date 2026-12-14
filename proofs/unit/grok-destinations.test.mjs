@@ -55,3 +55,16 @@ test("all pilots (5 three-act flagships, district with scenes, expressive thresh
     }
   }
 });
+
+test("district journeys: passage and interior preview run at every aspect inside a draw budget; their descriptors run 6 s and stay planned", async () => {
+  const { JOURNEYS, JOURNEY_IDS, SCENES } = await import("../../lab/transitions/pilots/scenes.mjs");
+  assert.ok(JOURNEY_IDS.length >= 3);
+  for (const id of JOURNEY_IDS) {
+    assert.equal(typeof SCENES[id], "function", id);
+    const d = loadAny(id); assert.equal(d.levels.immersive.durationMs, 6000, id); assert.ok(d.fallback.hardCapMs >= 6000, id); assert.equal(d.interior.status, "planned", id); assert.deepEqual(validateDescriptor(d), [], id);
+    for (const part of ["passage", "interior"]) for (const [W, H] of [[390, 844], [844, 390], [1440, 900], [3440, 1440]]) for (const t of [0, 0.5, 1]) {
+      const u = Math.min(W, H); calls = 0; JOURNEYS[id][part](ctx2d, { W, H, u, cx: W / 2, cy: H * 0.45, acc: "#c8a060", lw: u * 0.004, dpr: 1 }, t, 1, { x: 0.3, y: -0.4, crank: 1, speed: 1, dwell: 900, active: true }, t * 2000);
+      assert.ok(calls < 2500, id + " " + part + " " + calls);
+    }
+  }
+});
