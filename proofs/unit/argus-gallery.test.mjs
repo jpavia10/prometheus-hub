@@ -53,3 +53,16 @@ test("late open after a blocked archive request closes the unclaimed database",a
  req.result={close(){closes++;}};req.onsuccess();
  assert.equal(closes,1);
 });
+
+test("explicit protected legacy labels are not exposed in the gallery or exact lookup",async()=>{
+ const policy=globalThis.ArgusPhotoPolicy;
+ const protectedRow={id:"hidden",pillar:"Titan Reliquary",caption:"SYNTHETIC PROTECTED",blob:new Blob(["fixture"],{type:"image/png"})};
+ assert.equal(metadata(protectedRow),null);
+ assert.equal(metadata({id:"hidden2",pillar:" MIDAS ",caption:"SYNTHETIC PROTECTED"}),null);
+ assert.equal(policy.allowPhoto({id:"ordinary",pillar:"Hearth"}),true);
+ const original={title:"Argus",titan:{example:"synthetic"},midas:{example:"synthetic"}},before=JSON.stringify(original);
+ assert.deepEqual(policy.publicCorpus(original),{title:"Argus"});
+ assert.equal(JSON.stringify(original),before);
+ const db={transaction(){const tx={objectStore:()=>({get:key=>({result:key==="hidden"?protectedRow:undefined})})};queueMicrotask(()=>tx.oncomplete());return tx;}};
+ assert.equal(await exactPhoto(db,"hidden"),null);
+});
