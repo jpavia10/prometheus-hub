@@ -54,7 +54,7 @@
         <textarea class="ta" id="b-paste" aria-label="Paste an inventory list, one item per line" placeholder="2x Water filter&#10;Headlamp&#10;MRE — 4"></textarea>
         <div class="row-actions" style="margin-top:8px"><button class="btn" id="b-import-list" type="button">Import lines</button></div>
       </div>
-      <div class="glass span-12"><h2>Readiness Checklists (Auto-Cross-Checked with Gear)</h2><div id="b-scen"></div></div>
+      <div class="glass span-12"><h2>Scenario checklists · manual review</h2><p class="stat-s">A name match is only a suggestion. Check actual quantities, condition, expiry and availability before relying on a supply. Checkbox totals are not a safety assessment.</p><div id="b-scen"></div></div>
       <div class="glass span-12"><h2>NWS alert types</h2><div id="b-alerts"></div></div>
     </section>`;
 
@@ -115,7 +115,7 @@
         h("div.board-head", null,
           h("h3", null, name),
           h("span.board-meta", null,
-            h("span.board-state", null, state),
+            h("span.board-state", null, done === entries.length ? "all checked" : done ? "review in progress" : "not checked"),
             h("span.board-count", null, `${done} / ${entries.length} checked`),
             h("span.board-pct", null, `${pct}%`))
         )
@@ -134,7 +134,7 @@
             },
           }),
           " ", e, " ",
-          matched ? h("span.pill", { style: "margin-left:4px" }, "packed in inventory") : null,
+          matched ? h("span.pill", { style: "margin-left:4px" }, "possible inventory match · verify") : null,
           seasonal ? h("span.pill.soon", { style: "margin-left:4px" }, season + " priority") : null
         ));
       }
@@ -192,13 +192,13 @@
   function stormCheck(periods, alerts) {
     const hits = periods.filter((p) => STORM_WORDS.test(`${p.shortForecast || ""} ${p.detailedForecast || ""}`));
     const warn = alerts.map((a) => a.properties.event).filter((e) => STORM_ALERTS.test(e || ""));
-    if (!hits.length && !warn.length) return `<div class="kv" style="margin-top:8px"><span>Storm check</span><b>No snow or storm in the next 3 days</b></div>`;
+    if (!hits.length && !warn.length) return `<div class="kv" style="margin-top:8px"><span>Storm check</span><b>No matching storm terms in the displayed forecast or alerts</b></div>`;
     const why = warn.length ? warn.join(", ") : hits.map((p) => `${p.name}: ${p.shortForecast}`).slice(0, 2).join("; ");
     const checks = S.get("checks", {}), rows = [];
     for (const name of ["House shelter-in", "Car kit", "72-hour bag"]) for (const e of SCENARIOS[name] || []) if (PREP.test(e)) rows.push({ what: e, where: name, ok: !!(checks[name] || {})[e] });
     const gear = S.list("items").filter((it) => ["warmth", "light", "power"].includes(it.category));
     const open = rows.filter((r) => !r.ok).length;
-    return `<div class="board ${open ? "partial" : "ready"}" style="margin-top:10px"><div class="board-head"><h3>Storm check</h3><span class="board-meta"><span class="board-count">${rows.length - open} / ${rows.length} ready</span></span></div>
+    return `<div class="board ${open ? "partial" : "ready"}" style="margin-top:10px"><div class="board-head"><h3>Storm check</h3><span class="board-meta"><span class="board-count">${rows.length - open} / ${rows.length} manually checked</span></span></div>
       <p class="stat-s">${esc(why)}</p>
       ${rows.map((r) => `<div class="kv"><span>${r.ok ? "✓" : "○"} ${esc(r.what)}</span><b class="stat-s">${esc(r.where)}</b></div>`).join("")}
       ${gear.length ? `<p class="stat-s" style="margin-top:6px">Your warmth, light and power gear: ${gear.map((it) => esc(it.name + (it.location ? " (" + it.location + ")" : ""))).join(", ")}</p>` : ""}</div>`;
