@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Prometheus V4.1 · Living World Workbench (Wave 2)</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="lw-top">
+    <div class="lw-brand">
+      <strong>Prometheus · Living World V4.1 (Wave 2)</strong>
+      <span class="lw-sub">20 Pixel-Verified Scenes · All 9 Districts · 42 Destinations · Grok Portal Bridge · Mythos Registry</span>
+    </div>
+    <div class="lw-links">
+      <a class="lw-link" href="../../index.html?arrival=skip&hearth-light=dusk">Open Live City + Finder ↗</a>
+      <a class="lw-link" href="../../index.html?arrival=skip&worlds=preview&hearth-light=dusk">Live City + 4K Remasters ↗</a>
+    </div>
+  </header>
+
+  <main class="lw-shell">
+    <section class="lw-stage-wrap" aria-label="Interactive atmospheric scene preview">
+      <div id="lw-stage" class="lw-stage">
+        <img id="lw-plate" class="lw-plate" alt="Selected Prometheus living-world scene" />
+        <div id="lw-field" class="lw-field" aria-hidden="true">
+          <div class="hl-multiply">
+            <div class="hl-old"></div>
+            <div class="hl-now"></div>
+          </div>
+          <canvas class="hl-windows"></canvas>
+          <canvas class="hl-wind"></canvas>
+        </div>
+        <canvas id="lw-portal" class="lw-portal" aria-hidden="true" hidden></canvas>
+        <div id="lw-home-badge" class="lw-home-badge" hidden>Home · Hearth</div>
+        <div id="lw-scene-badge" class="lw-scene-badge">Bespoke Pilot</div>
+        <div id="lw-fallback" class="lw-fallback" hidden>
+          <strong>Static / Neutral Threshold</strong>
+          <p id="lw-fallback-msg">Atmosphere disabled or neutral private threshold. Direct navigation and controls remain active.</p>
+        </div>
+      </div>
+
+      <div class="lw-pillbar" role="toolbar" aria-label="Quick atmospheric state">
+        <button type="button" data-variant="dawn">Dawn</button>
+        <button type="button" data-variant="day">Day</button>
+        <button type="button" data-variant="dusk" aria-pressed="true">Dusk</button>
+        <button type="button" data-variant="night">Night</button>
+        <button type="button" data-variant="rain">Rain</button>
+        <button type="button" data-variant="snow">Snow</button>
+      </div>
+    </section>
+
+    <aside class="lw-controls" aria-label="Atmosphere, transition & Mythos controls">
+      <div class="lw-card">
+        <h2>Environment (All 9 Districts &amp; 42 Destinations)</h2>
+        <label class="lw-field-row">
+          <span>Scene</span>
+          <select id="lw-scene"></select>
+        </label>
+        <label class="lw-field-row">
+          <span>Clock Source</span>
+          <select id="lw-clock">
+            <option value="preview">Artistic Preview</option>
+            <option value="real">Live Local Clock</option>
+            <option value="stale-sim">Simulated Stale Weather (120m)</option>
+          </select>
+        </label>
+        <label class="lw-field-row">
+          <span>Season</span>
+          <select id="lw-season">
+            <option value="">Auto (Civil Date)</option>
+            <option value="spring">Spring</option>
+            <option value="summer">Summer</option>
+            <option value="autumn">Autumn</option>
+            <option value="winter">Winter</option>
+          </select>
+        </label>
+        <label class="lw-field-row">
+          <span>Camera Pan Parallax &amp; Spatial Stereo <output id="lw-pan-out">0%</output></span>
+          <input id="lw-pan" type="range" min="-100" max="100" value="0" />
+        </label>
+      </div>
+
+      <div class="lw-card">
+        <h2>Precedence &amp; Spatial Audio</h2>
+        <label class="lw-field-row">
+          <span>User Mode</span>
+          <select id="lw-mode">
+            <option value="explore">Explore (full)</option>
+            <option value="work">Work (calm ≤35%, 0 actors)</option>
+            <option value="rest">Rest</option>
+            <option value="scene-free">Scene-free (neutral)</option>
+          </select>
+        </label>
+        <label class="lw-field-row">
+          <span>Intensity <output id="lw-int-out">84%</output></span>
+          <input id="lw-intensity" type="range" min="0" max="84" value="84" />
+        </label>
+        <div class="lw-btn-row">
+          <button type="button" id="lw-audio-btn" class="lw-action" aria-pressed="false">Audio · Muted</button>
+          <button type="button" id="lw-duck-btn" class="lw-action" aria-pressed="false">Test Piano -18dB Duck</button>
+        </div>
+      </div>
+
+      <div class="lw-card">
+        <h2>Grok Transition Bridge Preview</h2>
+        <label class="lw-field-row">
+          <span>Destination Scene</span>
+          <select id="lw-trans-to">
+            <option value="hearth">Hearth Exterior (Amber Lantern)</option>
+            <option value="harbor">Harbor District (Sea Mist Beacon)</option>
+            <option value="observatory">Observatory (Starlight Brass Iris)</option>
+            <option value="foundry-quarter">Foundry Quarter (Forge Ember Veil)</option>
+            <option value="acropolis">Acropolis (Limestone Sunbeam)</option>
+            <option value="theatre">Theatre (Star Curtain Brazier)</option>
+            <option value="titan">Titan (Neutral Private Threshold)</option>
+          </select>
+        </label>
+        <div class="lw-btn-row">
+          <button type="button" id="lw-trans-play" class="lw-action">Play Procedural Portal</button>
+          <button type="button" id="lw-trans-skip" class="lw-action">Skip (0ms Block)</button>
+        </div>
+        <p id="lw-trans-out" class="lw-note" aria-live="polite">Ready · maxBlockMs: 0 · AudioFocus cinematic duck</p>
+      </div>
+
+      <div class="lw-card">
+        <h2>Mythos Dynamic Scene Composer</h2>
+        <label class="lw-field-row">
+          <span>Story Beat Preset (Registry v1 · 16 Capabilities)</span>
+          <select id="lw-mythos-preset">
+            <option value="lantern-loggia">Mythos Night: Lanterns + Brazier + Stars</option>
+            <option value="harbor-tempest">Harbor Storm: Rain + Fog + Lighthouse</option>
+            <option value="unsupported-dragon">Adversarial: Fire + "volcanic-eruption" (Fallback)</option>
+            <option value="private-shield">Safety: Protected Titan Threshold</option>
+          </select>
+        </label>
+        <div class="lw-btn-row">
+          <button type="button" id="lw-mythos-apply" class="lw-action">Compose &amp; Preview Scene</button>
+        </div>
+        <p id="lw-mythos-out" class="lw-note" aria-live="polite">Fictional-scoped · mutatesDomainRecords: false</p>
+      </div>
+
+      <div class="lw-card">
+        <h2>Runtime Telemetry &amp; Stress</h2>
+        <dl class="lw-dl" id="lw-telemetry">
+          <div><dt>Provenance</dt><dd id="t-prov">Artistic preview</dd></div>
+          <div><dt>Home Signal v1</dt><dd id="t-signal">pulse: gentle · mood: warm</dd></div>
+          <div><dt>Tier / Actors</dt><dd id="t-tier">high · motion on</dd></div>
+          <div><dt>Frame Cost</dt><dd id="t-frame">—</dd></div>
+          <div><dt>Spatial Audio</dt><dd id="t-audio">muted (0 AudioContexts)</dd></div>
+          <div><dt>Catalog &amp; Registry</dt><dd id="t-cat">94 scenes · 16 capabilities</dd></div>
+        </dl>
+        <div class="lw-btn-row">
+          <button type="button" id="lw-cycle-btn" class="lw-action">Run 20× Mount/Dispose</button>
+          <button type="button" id="lw-loss-btn" class="lw-action">Test Context Loss</button>
+        </div>
+        <p id="lw-stress-out" class="lw-note" aria-live="polite"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

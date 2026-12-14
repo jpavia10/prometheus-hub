@@ -1,0 +1,676 @@
+/* Prometheus Renaissance V4.1 — Machine-Readable Environmental Capabilities Registry (§4.1, §7, §8.2)
+ * Exposes a deterministic, frozen schema of every environmental visual, atmospheric, living-life,
+ * and spatial-audio capability supported by the Living World runtime so Mythos and future
+ * intelligent experiences can dynamically compose supported scenes without touching internals.
+ *
+ * Guarantees:
+ *   1. Exact structural parity with `kit/atmosphere-capabilities.json` (verified in unit tests).
+ *   2. Enforces V4.1 §4.2 precedence: Accessibility > User Mode > Per-Pillar > Global > Scene Default.
+ *   3. Enforces tier cost budgets (`still: 6`, `low: 12`, `high: 24`) and V4.1 §4.1 actor caps.
+ *   4. Rejects arbitrary code, URLs, prototype pollution, and private/real-record payloads.
+ *   5. Implements DES-31-MYTHOS-04 deterministic prose fallback whenever an unsupported capability
+ *      is requested, never crashing and never mutating real WorldDirector or domain records.
+ */
+
+import { WORLD_VARIANTS, WORLD_SEASONS } from "./world-director.mjs";
+import { getSceneProfile } from "../city-atlas/atmosphere/catalog.mjs";
+import { DISTRICT_PALETTES, LIGHTING_ROLES, resolveSceneGrade } from "../city-atlas/atmosphere/grades.mjs";
+
+function deepFreeze(value) {
+  if (value && typeof value === "object" && !Object.isFrozen(value)) {
+    Object.values(value).forEach(deepFreeze);
+    Object.freeze(value);
+  }
+  return value;
+}
+
+const CAPABILITY_LIST = [
+  {
+    id: "color-grading",
+    category: "lighting",
+    label: "District Physical Color Grading",
+    cost: 1,
+    workModeSafe: true,
+    reducedMotionSafe: true,
+    description: "Sky-segmented and architectural color-temperature grading for dawn, day, dusk, night, rain, and snow.",
+    params: {
+      intensity: { type: "number", min: 0, max: 1, default: 0.78 },
+      season: { type: "enum", values: ["neutral", "spring", "summer", "autumn", "winter"], default: "neutral" },
+    },
+  },
+  {
+    id: "aerial-depth",
+    category: "depth",
+    label: "Three-Plane Atmospheric Perspective",
+    cost: 2,
+    workModeSafe: true,
+    reducedMotionSafe: true,
+    description: "Far-horizon Rayleigh haze, midground depth separation, and camera-coupled micro-parallax keeping windows locked 1.000x.",
+    params: {
+      strength: { type: "number", min: 0, max: 1, default: 0.65 },
+      parallax: { type: "boolean", default: true },
+    },
+  },
+  {
+    id: "emissive-windows",
+    category: "lighting",
+    label: "Texture-Modulated Emissive Architecture",
+    cost: 2,
+    workModeSafe: true,
+    reducedMotionSafe: true,
+    description: "Warm interior window apertures, lanterns, doors, and ground light spill preserving architectural mullions and brushwork.",
+    params: {
+      role: {
+        type: "enum",
+        values: ["hearth-amber", "scholarly-gold", "furnace-ember", "astronomical-brass", "harbor-beacon"],
+        default: "hearth-amber",
+      },
+      intensity: { type: "number", min: 0, max: 1, default: 0.85 },
+      spill: { type: "boolean", default: true },
+    },
+  },
+  {
+    id: "directional-rim",
+    category: "lighting",
+    label: "Solar & Lunar Directional Rim",
+    cost: 1,
+    workModeSafe: true,
+    reducedMotionSafe: true,
+    description: "Directional warm golden-hour rim or cool lunar edge illumination honoring each district's solar azimuth.",
+    params: {
+      azimuthDeg: { type: "number", min: 0, max: 360, default: 248 },
+      intensity: { type: "number", min: 0, max: 1, default: 0.6 },
+    },
+  },
+  {
+    id: "crepuscular-shafts",
+    category: "lighting",
+    label: "Crepuscular Light Shafts",
+    cost: 3,
+    workModeSafe: false,
+    reducedMotionSafe: false,
+    description: "Subtle angled sunbeams or lunar shafts drifting softly through high-altitude air at dawn, dusk, or clear haze.",
+    params: {
+      intensity: { type: "number", min: 0, max: 1, default: 0.45 },
+      spread: { type: "number", min: 0.2, max: 1, default: 0.55 },
+    },
+  },
+  {
+    id: "cloud-shadows",
+    category: "atmosphere",
+    label: "Drifting Cloud Shadows",
+    cost: 3,
+    workModeSafe: false,
+    reducedMotionSafe: false,
+    description: "Slow, large-scale cloud shadow bands gliding gently across rooftops and hillsides in daylight and dusk.",
+    params: {
+      coverage: { type: "number", min: 0, max: 1, default: 0.35 },
+      speed: { type: "number", min: 0.1, max: 2, default: 0.6 },
+    },
+  },
+  {
+    id: "depth-fog",
+    category: "atmosphere",
+    label: "Depth-Aware Valley & Harbor Mist",
+    cost: 2,
+    workModeSafe: true,
+    reducedMotionSafe: true,
+    description: "Layered valley, canal, and harbor fog bands respecting scene elevation and atmospheric visibility.",
+    params: {
+      density: { type: "number", min: 0, max: 1, default: 0.45 },
+      drift: { type: "boolean", default: true },
+    },
+  },
+  {
+    id: "precipitation-rain",
+    category: "weather",
+    label: "Wind-Angled Rain & Wet Reflections",
+    cost: 4,
+    workModeSafe: false,
+    reducedMotionSafe: false,
+    description: "Dual-depth wind-angled rain sheets paired with darkened stone response and elongated specular courtyard reflections.",
+    params: {
+      intensity: { type: "number", min: 0.1, max: 1, default: 0.7 },
+      windSpeed: { type: "number", min: 0, max: 30, default: 8 },
+      wetReflections: { type: "boolean", default: true },
+    },
+  },
+  {
+    id: "precipitation-snow",
+    category: "weather",
+    label: "Drifting Snow & Eave Frost",
+    cost: 4,
+    workModeSafe: false,
+    reducedMotionSafe: false,
+    description: "Dual-depth drifting snowflakes combined with selective horizontal frost lines along measured roofs, eaves, and steps.",
+    params: {
+      intensity: { type: "number", min: 0.1, max: 1, default: 0.65 },
+      frostAccumulation: { type: "number", min: 0, max: 1, default: 0.75 },
+    },
+  },
+  {
+    id: "astronomical-sky",
+    category: "atmosphere",
+    label: "Clear-Sky Starfield & Meteor Glint",
+    cost: 2,
+    workModeSafe: true,
+    reducedMotionSafe: true,
+    description: "Sky-polygon-clipped starfield with subtle astronomical clarity and rare deterministic high-altitude meteor glints.",
+    params: {
+      clarity: { type: "number", min: 0, max: 1, default: 0.85 },
+      meteorGlint: { type: "boolean", default: true },
+    },
+  },
+  {
+    id: "water-shimmer",
+    category: "surface",
+    label: "Segmented Water Reflections & Ripples",
+    cost: 3,
+    workModeSafe: false,
+    reducedMotionSafe: false,
+    description: "Perspective-bounded ripple highlights and lantern reflection streaks clipped to harbor, canal, pool, and fountain polygons.",
+    params: {
+      chop: { type: "number", min: 0, max: 1, default: 0.55 },
+      specularIntensity: { type: "number", min: 0, max: 1, default: 0.7 },
+    },
+  },
+  {
+    id: "foliage-breeze",
+    category: "life",
+    label: "Wind-Responsive Canopy Shimmer",
+    cost: 2,
+    workModeSafe: false,
+    reducedMotionSafe: false,
+    description: "Subtle breeze rustle highlights and seasonal tinting over verified maple, olive, jacaranda, cypress, and garden canopies.",
+    params: {
+      windSpeed: { type: "number", min: 0, max: 30, default: 6 },
+      seasonalTint: { type: "boolean", default: true },
+    },
+  },
+  {
+    id: "smoke-steam",
+    category: "atmosphere",
+    label: "Chimney Smoke & Thermal Steam Plumes",
+    cost: 3,
+    workModeSafe: false,
+    reducedMotionSafe: false,
+    description: "Deterministic rising smoke and thermal bathhouse steam wisps anchored to measured chimneys, forges, and hot springs.",
+    params: {
+      density: { type: "number", min: 0.1, max: 1, default: 0.6 },
+      windSpeed: { type: "number", min: 0, max: 30, default: 5 },
+    },
+  },
+  {
+    id: "fire-flicker",
+    category: "life",
+    label: "Hearth & Brazier Fire Flicker",
+    cost: 3,
+    workModeSafe: false,
+    reducedMotionSafe: false,
+    description: "Organic warm-flame luminosity modulation and optional cooling foundry micro-embers anchored to real fire cavities.",
+    params: {
+      intensity: { type: "number", min: 0.1, max: 1, default: 0.75 },
+      embers: { type: "boolean", default: false },
+    },
+  },
+  {
+    id: "landmark-life",
+    category: "life",
+    label: "Believable Landmark Signs of Life",
+    cost: 4,
+    workModeSafe: false,
+    reducedMotionSafe: false,
+    description: "Bounded architectural life: Harbor Fresnel lighthouse sweep, Acropolis waterfall spray, and distant gliding silhouettes.",
+    params: {
+      lighthouseSweep: { type: "boolean", default: true },
+      waterfallSpray: { type: "boolean", default: true },
+      distantBirds: { type: "boolean", default: true },
+    },
+  },
+  {
+    id: "spatial-ambience",
+    category: "audio",
+    label: "Camera-Coupled Spatial Ambience",
+    cost: 2,
+    workModeSafe: true,
+    reducedMotionSafe: true,
+    description: "Optional gesture-gated spatial stereo soundscape blending procedural beds with CC0/OpenAIR stems and AudioFocus ducking.",
+    params: {
+      profile: {
+        type: "enum",
+        values: [
+          "city-overview",
+          "hearth-home",
+          "sanctum-hilltop",
+          "harbor-waterfront",
+          "foundry-workshop",
+          "acropolis-courtyard",
+          "civic-stone",
+          "agora-plaza",
+          "oldtown-courtyard",
+          "theatre-loggia",
+        ],
+        default: "theatre-loggia",
+      },
+      intensity: { type: "number", min: 0, max: 1, default: 0.45 },
+      spatialPan: { type: "boolean", default: true },
+    },
+  },
+];
+
+export const CAPABILITIES_REGISTRY = deepFreeze({
+  schemaVersion: 1,
+  registryId: "prometheus.atmosphere.capabilities.v1",
+  engineVersion: "v4.1-wave2",
+  precedence: ["accessibility", "user-mode", "per-pillar", "global-atmosphere", "scene-default"],
+  tierBudgets: {
+    still: 6,
+    low: 12,
+    high: 24,
+  },
+  actorCaps: {
+    still: 0,
+    low: 4,
+    high: 12,
+  },
+  variants: [...WORLD_VARIANTS],
+  seasons: [...WORLD_SEASONS],
+  palettes: Object.keys(DISTRICT_PALETTES),
+  lightingRoles: Object.keys(LIGHTING_ROLES),
+  districtMotifs: {
+    sanctum: "starlight-brass-veil",
+    acropolis: "limestone-sunbeam-veil",
+    "civic-forum": "marble-colonade-veil",
+    "hearth-district": "amber-lantern-veil",
+    agora: "saffron-awning-veil",
+    "old-town": "terracotta-jacaranda-veil",
+    theatre: "star-curtain-brazier-veil",
+    "foundry-quarter": "forge-ember-smoke-veil",
+    harbor: "sea-mist-beacon-veil",
+  },
+  audioProfiles: [
+    "city-overview",
+    "hearth-home",
+    "sanctum-hilltop",
+    "harbor-waterfront",
+    "foundry-workshop",
+    "acropolis-courtyard",
+    "civic-stone",
+    "agora-plaza",
+    "oldtown-courtyard",
+    "theatre-loggia",
+  ],
+  safety: {
+    allowArbitraryCode: false,
+    allowExternalUrls: false,
+    allowPrivateRecords: false,
+    mutatesDomainRecords: false,
+    maxEffectsPerScene: 8,
+    fallbackPolicy: "DES-31-MYTHOS-04-deterministic-text-fallback",
+  },
+  capabilities: CAPABILITY_LIST,
+});
+
+const CAPABILITY_BY_ID = new Map(CAPABILITIES_REGISTRY.capabilities.map((c) => [c.id, c]));
+
+const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype", "toString", "valueOf"]);
+const PRIVATE_RECORD_KEYS = new Set([
+  "household",
+  "ledger",
+  "vault",
+  "records",
+  "kindata",
+  "private",
+  "ssn",
+  "email",
+  "password",
+  "token",
+  "apikey",
+  "coordinates",
+  "address",
+  "bankaccount",
+]);
+const CODE_OR_URL_RE = /(?:<script\b|javascript:|data:|https?:\/\/|\beval\s*\(|\bfunction\s*\(|=>|\bimport\s*\(|\bnew\s+Function\b)/i;
+
+function inspectSafety(value, path = "$", depth = 0, errors = []) {
+  if (depth > 6) {
+    errors.push(`${path}: nesting depth exceeds safety limit`);
+    return errors;
+  }
+  if (typeof value === "string") {
+    if (value.length > 400) errors.push(`${path}: string exceeds 400 char safety limit`);
+    if (CODE_OR_URL_RE.test(value)) errors.push(`${path}: arbitrary code or external URL rejected`);
+    return errors;
+  }
+  if (typeof value === "function" || typeof value === "symbol") {
+    errors.push(`${path}: executable functions and symbols are rejected`);
+    return errors;
+  }
+  if (!value || typeof value !== "object") return errors;
+  if (Array.isArray(value)) {
+    if (value.length > 24) errors.push(`${path}: array exceeds 24 item safety limit`);
+    value.forEach((item, i) => inspectSafety(item, `${path}[${i}]`, depth + 1, errors));
+    return errors;
+  }
+  for (const key of Object.keys(value)) {
+    if (UNSAFE_KEYS.has(key)) {
+      errors.push(`${path}.${key}: prototype key rejected`);
+      continue;
+    }
+    if (PRIVATE_RECORD_KEYS.has(key.toLowerCase())) {
+      errors.push(`${path}.${key}: private or real-record key rejected`);
+      continue;
+    }
+    inspectSafety(value[key], `${path}.${key}`, depth + 1, errors);
+  }
+  return errors;
+}
+
+function clampParam(spec, raw) {
+  if (spec.type === "number") {
+    const n = Number(raw);
+    if (!Number.isFinite(n)) return spec.default;
+    return Math.max(spec.min, Math.min(spec.max, n));
+  }
+  if (spec.type === "boolean") {
+    return typeof raw === "boolean" ? raw : spec.default;
+  }
+  if (spec.type === "enum") {
+    return spec.values.includes(raw) ? raw : spec.default;
+  }
+  return spec.default;
+}
+
+/** Return the frozen machine-readable registry object. */
+export function getCapabilitiesRegistry() {
+  return CAPABILITIES_REGISTRY;
+}
+
+/** Query capabilities by category, mode safety, or reduced-motion safety. */
+export function listCapabilities({ category = null, workModeSafe = null, reducedMotionSafe = null } = {}) {
+  return deepFreeze(
+    CAPABILITIES_REGISTRY.capabilities.filter((cap) => {
+      if (category && cap.category !== category) return false;
+      if (typeof workModeSafe === "boolean" && cap.workModeSafe !== workModeSafe) return false;
+      if (typeof reducedMotionSafe === "boolean" && cap.reducedMotionSafe !== reducedMotionSafe) return false;
+      return true;
+    })
+  );
+}
+
+/** Compact deterministic summary string suitable for Mythos / AI tool-use prompts. */
+export function describeCapabilitiesForPrompt({ perfTier = "high", mode = "explore" } = {}) {
+  const tier = CAPABILITIES_REGISTRY.tierBudgets[perfTier] ? perfTier : "high";
+  const budget = CAPABILITIES_REGISTRY.tierBudgets[tier];
+  const filtered = CAPABILITIES_REGISTRY.capabilities.filter((c) => (mode === "work" ? c.workModeSafe : true));
+  const lines = [
+    `Registry: ${CAPABILITIES_REGISTRY.registryId} (${CAPABILITIES_REGISTRY.engineVersion})`,
+    `Mode: ${mode} | Tier: ${tier} (cost budget <= ${budget}, max effects <= ${CAPABILITIES_REGISTRY.safety.maxEffectsPerScene})`,
+    `Variants: ${CAPABILITIES_REGISTRY.variants.join(", ")} | Seasons: ${CAPABILITIES_REGISTRY.seasons.join(", ")}`,
+    "Supported capabilities:",
+    ...filtered.map((c) => `- ${c.id} [${c.category}, cost=${c.cost}, workSafe=${c.workModeSafe}, rmSafe=${c.reducedMotionSafe}]: ${c.description}`),
+  ];
+  return lines.join("\n");
+}
+
+/** Validate a scene composition request before rendering; returns { ok, errors, warnings, unsupportedCapabilities }. */
+export function validateSceneCompositionRequest(request) {
+  const errors = [];
+  const warnings = [];
+  const unsupportedCapabilities = [];
+
+  if (!request || typeof request !== "object" || Array.isArray(request)) {
+    return deepFreeze({ ok: false, errors: ["Request must be a plain object"], warnings, unsupportedCapabilities });
+  }
+
+  inspectSafety(request, "$", 0, errors);
+
+  if (request.variant != null && !WORLD_VARIANTS.includes(request.variant)) {
+    errors.push(`Unsupported variant '${request.variant}'`);
+  }
+  if (request.season != null && !WORLD_SEASONS.includes(request.season)) {
+    errors.push(`Unsupported season '${request.season}'`);
+  }
+  if (request.palette != null && !CAPABILITIES_REGISTRY.palettes.includes(request.palette)) {
+    errors.push(`Unsupported palette '${request.palette}'`);
+  }
+
+  const rawEffects = Array.isArray(request.effects) ? request.effects : [];
+  if (rawEffects.length > CAPABILITIES_REGISTRY.safety.maxEffectsPerScene) {
+    warnings.push(`Requested ${rawEffects.length} effects; capped at ${CAPABILITIES_REGISTRY.safety.maxEffectsPerScene}`);
+  }
+
+  for (const item of rawEffects) {
+    const id = typeof item === "string" ? item : item && typeof item.id === "string" ? item.id : null;
+    if (!id) {
+      errors.push("Each effect entry must be a capability ID string or { id, params } object");
+      continue;
+    }
+    if (!CAPABILITY_BY_ID.has(id)) {
+      unsupportedCapabilities.push(id);
+      warnings.push(`Unsupported capability '${id}' will degrade to DES-31-MYTHOS-04 deterministic text fallback`);
+    }
+  }
+
+  return deepFreeze({
+    ok: errors.length === 0,
+    errors,
+    warnings,
+    unsupportedCapabilities,
+  });
+}
+
+function buildDeterministicTextFallback({ sceneId, variant, season, unsupported, strippedByMode, trimmedByBudget }) {
+  const parts = [];
+  if (unsupported.length) {
+    const formatted = unsupported.map((id) => String(id).replace(/[^a-z0-9_-]/gi, " ").replace(/[-_]+/g, " ").trim()).join(", ");
+    parts.push(`Narrated atmospheric cue (${sceneId}, ${variant}/${season}): ${formatted} rendered as scene prose rather than unsupported runtime shader.`);
+  }
+  if (strippedByMode.length) {
+    parts.push(`Calmed for accessibility/work mode: ${strippedByMode.join(", ")} held still.`);
+  }
+  if (trimmedByBudget.length) {
+    parts.push(`Trimmed to stay within device performance budget: ${trimmedByBudget.join(", ")}.`);
+  }
+  return parts.join(" ");
+}
+
+/**
+ * Compose a safe, bounded, render-ready dynamic scene plan from a Mythos / AI request
+ * and the current read-only WorldSnapshotV1.
+ * Never mutates WorldDirector, preferences, or real domain records.
+ */
+export function composeDynamicScene(request, worldSnapshot = null, options = {}) {
+  const validation = validateSceneCompositionRequest(request);
+  const sceneId = typeof request?.sceneId === "string" && getSceneProfile(request.sceneId) ? request.sceneId : "mythos";
+  const profile = getSceneProfile(sceneId);
+  const fictional = request?.fictional !== false;
+
+  if (!validation.ok) {
+    return deepFreeze({
+      ok: false,
+      fictional,
+      mutatesWorldState: false,
+      mutatesDomainRecords: false,
+      sceneId,
+      errors: validation.errors,
+      warnings: validation.warnings,
+      unsupportedCapabilities: validation.unsupportedCapabilities,
+      effects: [],
+      grade: null,
+      textFallback: `Scene composition rejected safely (${validation.errors[0]}). Falling back to calm static prose.`,
+    });
+  }
+
+  // Protected private thresholds stay neutral unconditionally
+  if (profile && profile.privacy === "neutral-private-threshold") {
+    return deepFreeze({
+      ok: true,
+      fictional,
+      mutatesWorldState: false,
+      mutatesDomainRecords: false,
+      sceneId,
+      privacy: profile.privacy,
+      effectiveTier: "still",
+      effectiveMode: "work",
+      animated: false,
+      budgetUsed: 0,
+      budgetLimit: 0,
+      maxActors: 0,
+      effects: [],
+      unsupportedCapabilities: validation.unsupportedCapabilities,
+      strippedEffects: [],
+      trimmedEffects: [],
+      warnings: ["Protected private threshold remains neutral-private-threshold"],
+      grade: null,
+      worldOverride: null,
+      textFallback: "Protected private threshold remains visually calm and neutral.",
+    });
+  }
+
+  // Normative V4.1 precedence: Accessibility > User Mode > Per-Pillar > Global > Scene Default
+  const reducedMotion = Boolean(worldSnapshot?.reducedMotion || options.reducedMotion);
+  const ambienceOff = worldSnapshot?.ambience === "off" || options.ambience === "off";
+  const userMode = worldSnapshot?.mode === "work" || options.mode === "work" ? "work" : "explore";
+  const requestedTier = options.perfTier || worldSnapshot?.perfTier || "high";
+  const effectiveTier = reducedMotion || ambienceOff ? "still" : CAPABILITIES_REGISTRY.tierBudgets[requestedTier] ? requestedTier : "high";
+  const budgetLimit = ambienceOff ? 0 : CAPABILITIES_REGISTRY.tierBudgets[effectiveTier];
+  const maxActors = reducedMotion || ambienceOff || userMode === "work" ? 0 : CAPABILITIES_REGISTRY.actorCaps[effectiveTier];
+  const intensityCap = ambienceOff ? 0 : userMode === "work" ? 0.35 : 0.92;
+
+  const variant = request.variant || worldSnapshot?.variant || "dusk";
+  const phase = request.phase || (variant === "rain" ? "dusk" : variant === "snow" ? "day" : variant);
+  const season = request.season || worldSnapshot?.season || "neutral";
+  const paletteId = request.palette || profile?.paletteId || "theatre";
+  const grade = resolveSceneGrade(paletteId, variant, phase, season);
+
+  const rawEffects = Array.isArray(request.effects) && request.effects.length
+    ? request.effects.slice(0, CAPABILITIES_REGISTRY.safety.maxEffectsPerScene)
+    : ["color-grading", "aerial-depth", "emissive-windows"];
+
+  const accepted = [];
+  const unsupported = [];
+  const strippedByMode = [];
+  const trimmedByBudget = [];
+  const seen = new Set();
+  let budgetUsed = 0;
+
+  for (const item of rawEffects) {
+    const id = typeof item === "string" ? item : item.id;
+    const rawParams = typeof item === "object" && item && item.params && typeof item.params === "object" ? item.params : {};
+    if (seen.has(id)) continue;
+    seen.add(id);
+
+    const cap = CAPABILITY_BY_ID.get(id);
+    if (!cap) {
+      unsupported.push(id);
+      continue;
+    }
+    if (ambienceOff) {
+      strippedByMode.push(id);
+      continue;
+    }
+    if (reducedMotion && !cap.reducedMotionSafe) {
+      strippedByMode.push(id);
+      continue;
+    }
+    if (userMode === "work" && !cap.workModeSafe) {
+      strippedByMode.push(id);
+      continue;
+    }
+    if (budgetUsed + cap.cost > budgetLimit) {
+      trimmedByBudget.push(id);
+      continue;
+    }
+
+    const sanitizedParams = {};
+    for (const [pk, spec] of Object.entries(cap.params)) {
+      let val = clampParam(spec, rawParams[pk]);
+      if (pk === "intensity" && typeof val === "number") {
+        val = Math.min(val, intensityCap);
+      }
+      sanitizedParams[pk] = val;
+    }
+
+    budgetUsed += cap.cost;
+    accepted.push({
+      id: cap.id,
+      category: cap.category,
+      cost: cap.cost,
+      params: sanitizedParams,
+    });
+  }
+
+  const hasEffect = (id) => accepted.some((e) => e.id === id);
+  const paramOf = (id, key, fallback) => accepted.find((e) => e.id === id)?.params?.[key] ?? fallback;
+
+  const animated = !reducedMotion && !ambienceOff && effectiveTier !== "still" && userMode !== "work";
+
+  // Build an isolated read-only WorldSnapshot-compatible render override scoped to this scene
+  const worldOverride = {
+    schemaVersion: 1,
+    fictional,
+    variant,
+    phase,
+    season,
+    mode: userMode,
+    ambience: ambienceOff ? "off" : userMode === "work" ? "quiet" : "immersive",
+    reducedMotion,
+    perfTier: effectiveTier,
+    intensity: Math.min(intensityCap, paramOf("color-grading", "intensity", 0.78)),
+    wind: {
+      speedKt: paramOf("precipitation-rain", "windSpeed", paramOf("foliage-breeze", "windSpeed", paramOf("smoke-steam", "windSpeed", 6))),
+      directionDeg: paramOf("directional-rim", "azimuthDeg", 248),
+    },
+    cloudCoverage: hasEffect("cloud-shadows") ? paramOf("cloud-shadows", "coverage", 0.4) : variant === "rain" ? 0.85 : 0.25,
+    visibilityKm: hasEffect("depth-fog") ? Math.max(1.5, 14 * (1 - paramOf("depth-fog", "density", 0.45))) : 14,
+    precipitation: {
+      kind: hasEffect("precipitation-snow") || variant === "snow" ? "snow" : hasEffect("precipitation-rain") || variant === "rain" ? "rain" : "none",
+      intensity: hasEffect("precipitation-snow")
+        ? paramOf("precipitation-snow", "intensity", 0.65)
+        : hasEffect("precipitation-rain")
+          ? paramOf("precipitation-rain", "intensity", 0.7)
+          : variant === "rain" || variant === "snow"
+            ? 0.55
+            : 0,
+    },
+    weather: { provenance: "fallback", label: fictional ? "Mythos Story Scene" : "Composed Scene" },
+    enabledCapabilities: accepted.map((e) => e.id),
+    maxActors,
+  };
+
+  const textFallback = buildDeterministicTextFallback({
+    sceneId,
+    variant,
+    season,
+    unsupported,
+    strippedByMode,
+    trimmedByBudget,
+  });
+
+  return deepFreeze({
+    ok: true,
+    fictional,
+    mutatesWorldState: false,
+    mutatesDomainRecords: false,
+    sceneId,
+    paletteId,
+    variant,
+    phase,
+    season,
+    effectiveTier,
+    effectiveMode: userMode,
+    animated,
+    budgetUsed,
+    budgetLimit,
+    maxActors,
+    effects: accepted,
+    unsupportedCapabilities: unsupported,
+    strippedEffects: strippedByMode,
+    trimmedEffects: trimmedByBudget,
+    warnings: validation.warnings,
+    grade,
+    worldOverride,
+    textFallback: textFallback || null,
+  });
+}
