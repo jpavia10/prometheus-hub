@@ -99,6 +99,2986 @@
      "url": "https://jpavia10.github.io/prometheus-media-transitions/a/3918ecaf1964432e925b25fcbd6c82dd22bc338b743533cd216d86a7440b43ea.mp4"
     }
    ]
+  },
+  {
+   "id": "worlds/atlas-exterior-observatory@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Byte-identical pilot of the public interim city atlas exterior, original repository commit ad949c33e6cf6261c40150488cd96453a220be55",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "8885fb63f081c64ff317f1b270a873b6919d9e8879a1e279bb966118f9a41865",
+     "bytes": 751748,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/8885fb63f081c64ff317f1b270a873b6919d9e8879a1e279bb966118f9a41865.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/remaster-acropolis@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub e51c16c584e36282f26ccd2295acc81c99a59763 · city-atlas/remasters/plates-23.json • acropolis. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "958b9a7bb304dd290fb555b03ffa88d607d5376c5f08c2f3050fe625aa7c9eed",
+     "bytes": 714532,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/958b9a7bb304dd290fb555b03ffa88d607d5376c5f08c2f3050fe625aa7c9eed.jpg"
+    },
+    {
+     "quality": "high",
+     "sha256": "651dca187f989bfe07940d18409bf34d88f76b5ca58d1ca42644c7b74ad193b8",
+     "bytes": 2568073,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/651dca187f989bfe07940d18409bf34d88f76b5ca58d1ca42644c7b74ad193b8.jpg"
+    }
+   ],
+   "atlas": {
+    "id": "acropolis",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     1017,
+     188
+    ],
+    "anchorUV": [
+     0.57328072,
+     0.21195039
+    ],
+    "registration": [
+     [
+      843,
+      14,
+      348
+     ]
+    ],
+    "sourceSha256": "e2626498074fcc245dfa3bb971be61fa2fd912c2afe95a929edc6a97206562e5",
+    "fallbackSha256": "fbe2b934562a725cbd7f66da0464592eeea09865fa7ae07df3009e05992e29d2",
+    "masterSha256": "fb84c97a42418a6c4caffc11ba681297ca2e0172a249071d05a1167768a3e72c",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-acropolis.zip",
+    "masterFile": "acropolis.png",
+    "desktopRef": "e51c16c584e36282f26ccd2295acc81c99a59763",
+    "desktopPath": "city-atlas/scenes/acropolis.jpg"
+   }
+  },
+  {
+   "id": "worlds/remaster-athenaeum@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub e51c16c584e36282f26ccd2295acc81c99a59763 · city-atlas/remasters/plates-23.json • athenaeum. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "76d6c00bcbe2e83f0ba990f98ab83e182e46a0aff6729ccbff2cdb24df992416",
+     "bytes": 565938,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/76d6c00bcbe2e83f0ba990f98ab83e182e46a0aff6729ccbff2cdb24df992416.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "5ca47feef7b5abbb5ebdda2a0d2ac3f123490731b01d629c75093a899ddc1f73",
+     "bytes": 2245764,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/5ca47feef7b5abbb5ebdda2a0d2ac3f123490731b01d629c75093a899ddc1f73.webp"
+    }
+   ],
+   "atlas": {
+    "id": "athenaeum",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     1014,
+     403
+    ],
+    "anchorUV": [
+     0.57158963,
+     0.45434047
+    ],
+    "registration": [
+     [
+      873,
+      262,
+      282
+     ]
+    ],
+    "sourceSha256": "00b78be88c354ffd322b34c61e996669c2eab63c70b6cb325bba26bf1f08296b",
+    "fallbackSha256": "46f403db98f659b16cb91c6654bd6f2fc58484d672cd1d0b947a8565fe9c2a83",
+    "masterSha256": "33723dbe1509c48f3c9d7353df715891ef993778a5507342d9f7491ab9d180fd",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-acropolis.zip",
+    "masterFile": "athenaeum.png",
+    "desktopRef": "e51c16c584e36282f26ccd2295acc81c99a59763",
+    "desktopPath": "city-atlas/exteriors/athenaeum.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-academia@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub e51c16c584e36282f26ccd2295acc81c99a59763 · city-atlas/remasters/plates-23.json • academia. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "c28b6c587976ec2ac7c553e4c4a42c1ccfc966ec0b89545f8fdd26e4683b5cdc",
+     "bytes": 604900,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/c28b6c587976ec2ac7c553e4c4a42c1ccfc966ec0b89545f8fdd26e4683b5cdc.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "307660be1955c44a29ede5fdeeb0852cf59577a8d427c080ca4c49b1a5584c8d",
+     "bytes": 2356038,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/307660be1955c44a29ede5fdeeb0852cf59577a8d427c080ca4c49b1a5584c8d.webp"
+    }
+   ],
+   "atlas": {
+    "id": "academia",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     975,
+     250
+    ],
+    "anchorUV": [
+     0.54960541,
+     0.28184893
+    ],
+    "registration": [
+     [
+      834,
+      109,
+      282
+     ]
+    ],
+    "sourceSha256": "7a198f5b82b12fca8a936ef5efeda49047d95491da02668310be7e9813f37511",
+    "fallbackSha256": "2dc6e052d424b51a6a84dfa95bfb2965ee26b1a3cef637f2550eab75adda9492",
+    "masterSha256": "ca8410d9b029dd8d1a1e2f71bf552e1dad03324dd3a68406a4c754d43cca13f6",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-acropolis.zip",
+    "masterFile": "academia.png",
+    "desktopRef": "e51c16c584e36282f26ccd2295acc81c99a59763",
+    "desktopPath": "city-atlas/exteriors/academia.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-archimedes@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub e51c16c584e36282f26ccd2295acc81c99a59763 · city-atlas/remasters/plates-23.json • archimedes. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "5bae83590624138af4b5cdb42da7a5e32e470acf9f13cfec9875b22131befbbf",
+     "bytes": 579404,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/5bae83590624138af4b5cdb42da7a5e32e470acf9f13cfec9875b22131befbbf.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "ee0736b2db547c3e5ce50b370f083619b3679a8a486401ce794617b5698eb0ed",
+     "bytes": 2265744,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ee0736b2db547c3e5ce50b370f083619b3679a8a486401ce794617b5698eb0ed.webp"
+    }
+   ],
+   "atlas": {
+    "id": "archimedes",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     432,
+     426
+    ],
+    "anchorUV": [
+     0.24351747,
+     0.48027057
+    ],
+    "registration": [
+     [
+      291,
+      285,
+      282
+     ]
+    ],
+    "sourceSha256": "75e3ad6eea96941d8a2fba6a32fc78c1d898730a7ec6b85f1e2530e5321952a2",
+    "fallbackSha256": "17600021a2d027c624c264a2b3884eae86c94f3210db1a004f4c1f6cab754ab6",
+    "masterSha256": "062054385c3edfae1dba3bcc981471eca5c67b7a615206cf2cdcdba2b64a244b",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-acropolis.zip",
+    "masterFile": "archimedes.png",
+    "desktopRef": "e51c16c584e36282f26ccd2295acc81c99a59763",
+    "desktopPath": "city-atlas/exteriors/archimedes.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-aesthetica@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub e51c16c584e36282f26ccd2295acc81c99a59763 · city-atlas/remasters/plates-23.json • aesthetica. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "43a1653c958fbef5dbd18c7cabe1eb534dbe2ff19d1a0bf51f67c38dd6a7e458",
+     "bytes": 688588,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/43a1653c958fbef5dbd18c7cabe1eb534dbe2ff19d1a0bf51f67c38dd6a7e458.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "0787b72c9eec024f8c0e7964f2e61fadf77fa16aaeaa5d6ec246ba45cb7e8998",
+     "bytes": 2640230,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/0787b72c9eec024f8c0e7964f2e61fadf77fa16aaeaa5d6ec246ba45cb7e8998.webp"
+    }
+   ],
+   "atlas": {
+    "id": "aesthetica",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     1179,
+     695
+    ],
+    "anchorUV": [
+     0.66459977,
+     0.78354002
+    ],
+    "registration": [
+     [
+      1038,
+      554,
+      282
+     ]
+    ],
+    "sourceSha256": "5872594817ba187aaf1126e2cd16bcac0c12f656a703b1df4ea1067f9ca1461f",
+    "fallbackSha256": "a30c6058cc2ffb0183b481b8f54f2b7a2fc1c89bcc49ca1d07aee72d8600358e",
+    "masterSha256": "6e425fb4164b107a499ffcc22dbb8b0c0029f5cae552e5f4187e4438d866b669",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-acropolis.zip",
+    "masterFile": "aesthetica.png",
+    "desktopRef": "e51c16c584e36282f26ccd2295acc81c99a59763",
+    "desktopPath": "city-atlas/exteriors/aesthetica.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-agora@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • agora. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "d723a1dc8b4c860ef9e385a261015284a58790741595cb7d40b76727102f3a25",
+     "bytes": 689854,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d723a1dc8b4c860ef9e385a261015284a58790741595cb7d40b76727102f3a25.jpg"
+    },
+    {
+     "quality": "high",
+     "sha256": "d2d384618dc8787e70d998b4aa1c10d163402f2dffb6db36dbe694f446b74f57",
+     "bytes": 2453363,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d2d384618dc8787e70d998b4aa1c10d163402f2dffb6db36dbe694f446b74f57.jpg"
+    }
+   ],
+   "atlas": {
+    "id": "agora",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     903,
+     221
+    ],
+    "anchorUV": [
+     0.50901917,
+     0.24915445
+    ],
+    "registration": [
+     [
+      729,
+      47,
+      348
+     ]
+    ],
+    "sourceSha256": "567cfc6366eb83b3a7de10d066eaae56ac9c769e07f0da9d70d571850b4a106e",
+    "fallbackSha256": "1b9b5b02671de457f153783a8397cc8e9b87d8327b11f7700c89b451642cae97",
+    "masterSha256": "a6edaa0b2c9e7e086396534eab701da53bec3d1b18da8a369679d7eb0f654adc",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-agora.zip",
+    "masterFile": "agora.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/scenes/agora.jpg"
+   }
+  },
+  {
+   "id": "worlds/remaster-kairos@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • kairos. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "890205e046a0b00dd9be605ef77507acc8a56a80f5147af5f294fd422e2463a1",
+     "bytes": 651454,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/890205e046a0b00dd9be605ef77507acc8a56a80f5147af5f294fd422e2463a1.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "107a6269d7457cf4e4e1460acde89b9551b6c41fbbb5accc78a02fcec087cc31",
+     "bytes": 2503910,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/107a6269d7457cf4e4e1460acde89b9551b6c41fbbb5accc78a02fcec087cc31.webp"
+    }
+   ],
+   "atlas": {
+    "id": "kairos",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     887,
+     575
+    ],
+    "anchorUV": [
+     0.5,
+     0.64825254
+    ],
+    "registration": [
+     [
+      697,
+      385,
+      380
+     ]
+    ],
+    "sourceSha256": "a7761c6086e410c6bc192f9fa6f424844dbdd3a1729c57ebab107b4053549ec8",
+    "fallbackSha256": "b4bb0b9c96092bf9a243ffc5ba2f05f7b8ed60e58a2cd802886b3303027812f6",
+    "masterSha256": "470d1f8989fb93ab4b3e5d14dd58707da1c8448a4bbc1a6970e321d9ab937b5a",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-agora.zip",
+    "masterFile": "kairos.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/exteriors/kairos.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-hermes@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • hermes. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "7d23e977ce08c61e911ee307c81ddec920116b17074956f4e87feb9dc43e6fe7",
+     "bytes": 614278,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/7d23e977ce08c61e911ee307c81ddec920116b17074956f4e87feb9dc43e6fe7.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "60cde91ec85b78fc78a20ea8123e01959857b0519ffb00694f3ead706e953c90",
+     "bytes": 2311860,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/60cde91ec85b78fc78a20ea8123e01959857b0519ffb00694f3ead706e953c90.webp"
+    }
+   ],
+   "atlas": {
+    "id": "hermes",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     906,
+     536
+    ],
+    "anchorUV": [
+     0.51071026,
+     0.6042841
+    ],
+    "registration": [
+     [
+      762,
+      392,
+      288
+     ]
+    ],
+    "sourceSha256": "5790f41af8dda902997e0d026151666f216ea62b114bbb10a0c44b90e897b68e",
+    "fallbackSha256": "b07d08622f224809bf708d75cda217cf7c23bc2ed99d124efaa396eced230a79",
+    "masterSha256": "363034a699434a769ad333bb3bbb9dc69b38a9c3b69b1b6d3002230214c9e726",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-agora.zip",
+    "masterFile": "hermes.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/exteriors/hermes.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-presence@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • presence. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "a4a20a503e9e1ac0a5bbf6b92df9955221401c6f550fc7d4e83e24da9053cf38",
+     "bytes": 562634,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/a4a20a503e9e1ac0a5bbf6b92df9955221401c6f550fc7d4e83e24da9053cf38.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "e5b1eb870899c48a3b604e7245f015e65c5f0b3df1646b036e64f354e55d01e4",
+     "bytes": 2216710,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/e5b1eb870899c48a3b604e7245f015e65c5f0b3df1646b036e64f354e55d01e4.webp"
+    }
+   ],
+   "atlas": {
+    "id": "presence",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     744,
+     331
+    ],
+    "anchorUV": [
+     0.41939121,
+     0.37316798
+    ],
+    "registration": [
+     [
+      590,
+      177,
+      308
+     ]
+    ],
+    "sourceSha256": "79daab4ea0bce0154ac8a3116e855882dfe87631ef0c3b3263adc2e984346ba4",
+    "fallbackSha256": "645399390abcda4d78e314906029b42aff0e1869e26e792dc6d886200a1e7963",
+    "masterSha256": "ab9213b7911055f42df894a3116e2a03b66a3eb923aec71c4be702c390b93bbd",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-agora.zip",
+    "masterFile": "presence.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/exteriors/presence.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-selling@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • selling. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "4b26ee85e8c00cf29d0f390add08ae0deb38485933c1eea1fc3b979ff31f6710",
+     "bytes": 577692,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/4b26ee85e8c00cf29d0f390add08ae0deb38485933c1eea1fc3b979ff31f6710.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "60209774059eea691a8a5150e76cf65717dea060bd74ef9754c253f5a7160683",
+     "bytes": 2256660,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/60209774059eea691a8a5150e76cf65717dea060bd74ef9754c253f5a7160683.webp"
+    }
+   ],
+   "atlas": {
+    "id": "selling",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     942,
+     500
+    ],
+    "anchorUV": [
+     0.53100338,
+     0.56369786
+    ],
+    "registration": [
+     [
+      752,
+      310,
+      380
+     ]
+    ],
+    "sourceSha256": "b0519640e1e8336cc305a4a320f2f3d30c4e383ef88e2d42c3fc8566d2f61790",
+    "fallbackSha256": "7a0d8e965c7db4bac4ce7a593ee4b041507445a48a0575faf9af3eedaf9871ca",
+    "masterSha256": "94ddb961017f6b91b85ca6c3f38d5dae2a9a81d2301878046d90cbaead0d8fb8",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-agora.zip",
+    "masterFile": "selling.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/exteriors/selling.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-civic-forum@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub e51c16c584e36282f26ccd2295acc81c99a59763 · city-atlas/remasters/plates-23.json • civic-forum. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "d41d888b777526397a5cb51ec669db57745a0198e7b30cda628bb0b8c1900f57",
+     "bytes": 627293,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d41d888b777526397a5cb51ec669db57745a0198e7b30cda628bb0b8c1900f57.jpg"
+    },
+    {
+     "quality": "high",
+     "sha256": "e2cab49c4331fdf4d6f5e6de8ff30000195a076daafd7c7dd57f340d11530a8c",
+     "bytes": 2301840,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/e2cab49c4331fdf4d6f5e6de8ff30000195a076daafd7c7dd57f340d11530a8c.jpg"
+    }
+   ],
+   "atlas": {
+    "id": "civic-forum",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     840,
+     255
+    ],
+    "anchorUV": [
+     0.4735062,
+     0.28748591
+    ],
+    "registration": [
+     [
+      666,
+      81,
+      348
+     ]
+    ],
+    "sourceSha256": "21f754d9e141f8ea5c3ac05897c6c0e6078d640d76537cafc7735dd82fc690e1",
+    "fallbackSha256": "dcf9e8a839a993143ddc9ef0e1583bb29f9eece53eb1ffada5193b2889d638ba",
+    "masterSha256": "5bf5c306f034614fba1495976dab8f470081a95315f697fdc665f49673339a50",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-civic-forum.zip",
+    "masterFile": "civic-forum.png",
+    "desktopRef": "e51c16c584e36282f26ccd2295acc81c99a59763",
+    "desktopPath": "city-atlas/scenes/civic-forum.jpg"
+   }
+  },
+  {
+   "id": "worlds/remaster-polis@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub e51c16c584e36282f26ccd2295acc81c99a59763 · city-atlas/remasters/plates-23.json • polis. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "3753964d7aa8c25c449cebffa6ac71f7d7e230c8be6fb9a2000ecc9f3a1471a4",
+     "bytes": 596012,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/3753964d7aa8c25c449cebffa6ac71f7d7e230c8be6fb9a2000ecc9f3a1471a4.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "f7eac4f73c046ab9c173cbc1cc5d2dd019c28b177d190cecc2df2b9a0c28e0ec",
+     "bytes": 2462286,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/f7eac4f73c046ab9c173cbc1cc5d2dd019c28b177d190cecc2df2b9a0c28e0ec.webp"
+    }
+   ],
+   "atlas": {
+    "id": "polis",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     1017,
+     364
+    ],
+    "anchorUV": [
+     0.57328072,
+     0.41037204
+    ],
+    "registration": [
+     [
+      827,
+      174,
+      380
+     ]
+    ],
+    "sourceSha256": "4394190f596cca6a432593a59414114fc335503e9ecba6716e5b0fd4f4db27d6",
+    "fallbackSha256": "c9c3b3ba4f9a20784ef73ca44aed083faed6788ce53e8d4562b551f60a57104c",
+    "masterSha256": "a326545aa7cfac3817c6f0cfe6bfdf1681c5f1d36c760068850d75f34f1351a4",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-civic-forum.zip",
+    "masterFile": "polis.png",
+    "desktopRef": "e51c16c584e36282f26ccd2295acc81c99a59763",
+    "desktopPath": "city-atlas/exteriors/polis.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-records@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub e51c16c584e36282f26ccd2295acc81c99a59763 · city-atlas/remasters/plates-23.json • records. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "0ab5bed5114839e780f644724eed9b5b1916bdfd2591817d71e0ff2d34aa2384",
+     "bytes": 601726,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/0ab5bed5114839e780f644724eed9b5b1916bdfd2591817d71e0ff2d34aa2384.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "1e832de460bb6775d340ae74e699f4e0616fde30247e14e9f5d2a6999375d1fe",
+     "bytes": 2324158,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/1e832de460bb6775d340ae74e699f4e0616fde30247e14e9f5d2a6999375d1fe.webp"
+    }
+   ],
+   "atlas": {
+    "id": "records",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     923,
+     474
+    ],
+    "anchorUV": [
+     0.52029312,
+     0.53438557
+    ],
+    "registration": [
+     [
+      733,
+      284,
+      380
+     ]
+    ],
+    "sourceSha256": "acc5c88b91f1e37ba18ea3b7219a1d8bce0ac32a46ece2d90c7c78083057c21e",
+    "fallbackSha256": "86198baaf9e13c242a142fda70f9d4a0359024e126031029f00feefd1b6c3552",
+    "masterSha256": "918331c09a9d4e924557d19ec3475b6c98a3298fe6cafbc7c6cfbb68bca61b3f",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-civic-forum.zip",
+    "masterFile": "records.png",
+    "desktopRef": "e51c16c584e36282f26ccd2295acc81c99a59763",
+    "desktopPath": "city-atlas/exteriors/records.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-privacy@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub e51c16c584e36282f26ccd2295acc81c99a59763 · city-atlas/remasters/plates-23.json • privacy. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "67e94dfff6fe20f89581680b2a805af91867fb786a39edf14b6c1bec93df51d3",
+     "bytes": 609944,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/67e94dfff6fe20f89581680b2a805af91867fb786a39edf14b6c1bec93df51d3.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "7886f3f737f5a06ae7e23558903c07a562495b3ad61a86c7d2ed7ea0e947b867",
+     "bytes": 2288232,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/7886f3f737f5a06ae7e23558903c07a562495b3ad61a86c7d2ed7ea0e947b867.webp"
+    }
+   ],
+   "atlas": {
+    "id": "privacy",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     916,
+     445
+    ],
+    "anchorUV": [
+     0.51634724,
+     0.50169109
+    ],
+    "registration": [
+     [
+      726,
+      255,
+      380
+     ]
+    ],
+    "sourceSha256": "c51154891864e01422404b26874e71edb8626c6d3fb497b368976ead9a182ea8",
+    "fallbackSha256": "189fb01de5552d9486e50ab6e8dad0aafa24d3ded98d65345d34ba8ae56a8426",
+    "masterSha256": "1594bb489215ed03eb94043534767d6184b9f2ff58e6f368b8cae37e8286e9f9",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-civic-forum.zip",
+    "masterFile": "privacy.png",
+    "desktopRef": "e51c16c584e36282f26ccd2295acc81c99a59763",
+    "desktopPath": "city-atlas/exteriors/privacy.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-continuity@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub e51c16c584e36282f26ccd2295acc81c99a59763 · city-atlas/remasters/plates-23.json • continuity. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "1e6966694d7fa040a3c509f8631f2b96896de6109e8ac2ddcefd4d40e0aa61ba",
+     "bytes": 567714,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/1e6966694d7fa040a3c509f8631f2b96896de6109e8ac2ddcefd4d40e0aa61ba.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "53e85087bb2ba17c40b5be22f297d1e0bed5d9914e26506b8fceb157d00d632d",
+     "bytes": 2181858,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/53e85087bb2ba17c40b5be22f297d1e0bed5d9914e26506b8fceb157d00d632d.webp"
+    }
+   ],
+   "atlas": {
+    "id": "continuity",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     897,
+     598
+    ],
+    "anchorUV": [
+     0.50563698,
+     0.67418264
+    ],
+    "registration": [
+     [
+      743,
+      444,
+      308
+     ]
+    ],
+    "sourceSha256": "327b2926cd50aa3a23a2327e71877a1ccf69d22622f4ab1b11a9f1f7262223f0",
+    "fallbackSha256": "4ea20e957ef67182715f8818bd83e211aba9ea0143c819cee81dd3b7f9c93e84",
+    "masterSha256": "d8c5aa13187cba1e6d25f9e41016250242d096f344d24edb696fa150a89fc462",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-civic-forum.zip",
+    "masterFile": "continuity.png",
+    "desktopRef": "e51c16c584e36282f26ccd2295acc81c99a59763",
+    "desktopPath": "city-atlas/exteriors/continuity.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-aegis@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub e51c16c584e36282f26ccd2295acc81c99a59763 · city-atlas/remasters/plates-23.json • aegis. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "490a1cf3743c9356e58914612b4ae41b434a730b5ebf082f63c6345a3bad4dbb",
+     "bytes": 645726,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/490a1cf3743c9356e58914612b4ae41b434a730b5ebf082f63c6345a3bad4dbb.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "f068217062e0981c7e252b04493e0d62745daa2d170e6ef4130eed081fc1f143",
+     "bytes": 2488176,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/f068217062e0981c7e252b04493e0d62745daa2d170e6ef4130eed081fc1f143.webp"
+    }
+   ],
+   "atlas": {
+    "id": "aegis",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     861,
+     393
+    ],
+    "anchorUV": [
+     0.48534386,
+     0.44306652
+    ],
+    "registration": [
+     [
+      720,
+      252,
+      282
+     ]
+    ],
+    "sourceSha256": "10b1d39da6ba2a35fc1bd31902275ddadad72914c11116a50fe91c3814c170e5",
+    "fallbackSha256": "a3a5d22503612c84013298d34fd576067fc0276591a614e732f2cb3127a9ae97",
+    "masterSha256": "3e769aeb8dc11ead89ac4bdef48d674993fe524c19e438cd4ce2756175127ca6",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-civic-forum.zip",
+    "masterFile": "aegis.png",
+    "desktopRef": "e51c16c584e36282f26ccd2295acc81c99a59763",
+    "desktopPath": "city-atlas/exteriors/aegis.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-foundry-quarter@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • foundry-quarter. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "d5c1476f74ffe37bfc671f049ea6399f952bb5744359528ba30b41aea3a1c4ff",
+     "bytes": 653656,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d5c1476f74ffe37bfc671f049ea6399f952bb5744359528ba30b41aea3a1c4ff.jpg"
+    },
+    {
+     "quality": "high",
+     "sha256": "52ee6ac25f92f098abb25a75528b32d9bd1a4928774afbb3c7e0bf0da18cd286",
+     "bytes": 2364992,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/52ee6ac25f92f098abb25a75528b32d9bd1a4928774afbb3c7e0bf0da18cd286.jpg"
+    }
+   ],
+   "atlas": {
+    "id": "foundry-quarter",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     948,
+     426
+    ],
+    "anchorUV": [
+     0.53438557,
+     0.48027057
+    ],
+    "registration": [
+     [
+      774,
+      252,
+      348
+     ]
+    ],
+    "sourceSha256": "8631d917a3ad9f1efdc97ca2d78e589e62242ad160fcc2dd9b94dc8bc5eeb556",
+    "fallbackSha256": "bbead6786f0a6b8164eac22db140765d7af6f416e2ed5914670642d655f69043",
+    "masterSha256": "5d5ce7b16b3580e1ddf0bd4d17c216dccb7021be0b169027a35d2b6f60a33256",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-foundry-quarter.zip",
+    "masterFile": "foundry-quarter.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/scenes/foundry-quarter.jpg"
+   }
+  },
+  {
+   "id": "worlds/remaster-foundry@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • foundry. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "5e406891558d29179ef40e09f27f0ab79e330b7e37dd1d88bee5b45c63316506",
+     "bytes": 582542,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/5e406891558d29179ef40e09f27f0ab79e330b7e37dd1d88bee5b45c63316506.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "d4ae82cd0b4cfdcb5f40e8c82c5d1e5bbd26695de93ff9a57e8dec6052ef8cce",
+     "bytes": 2297800,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d4ae82cd0b4cfdcb5f40e8c82c5d1e5bbd26695de93ff9a57e8dec6052ef8cce.webp"
+    }
+   ],
+   "atlas": {
+    "id": "foundry",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     887,
+     682
+    ],
+    "anchorUV": [
+     0.5,
+     0.76888388
+    ],
+    "registration": [
+     [
+      746,
+      541,
+      282
+     ]
+    ],
+    "sourceSha256": "0c8c7d593e10c23178590305fa945a36a965132245e5c18bb4f20f125367c9a6",
+    "fallbackSha256": "8308e249fca8cfd840d41ff8c91d0e583b1d2740e7abc6740bcf55d6893d29b1",
+    "masterSha256": "e22e4418d78fbb70c1e87380d270bf8c596e097ec91be0e04c6bb3b1c7e43c86",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-foundry-quarter.zip",
+    "masterFile": "foundry.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/foundry.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-forge@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • forge. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "12f99d7fb576e715562bc9d00ad3d0a9bd38989d5469ef9b16804defe2733954",
+     "bytes": 561534,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/12f99d7fb576e715562bc9d00ad3d0a9bd38989d5469ef9b16804defe2733954.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "c7465a8346c1856e2050ccbeda8755325b9b75f492f759356a95845ba1fd38b9",
+     "bytes": 2113594,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/c7465a8346c1856e2050ccbeda8755325b9b75f492f759356a95845ba1fd38b9.webp"
+    }
+   ],
+   "atlas": {
+    "id": "forge",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     1004,
+     455
+    ],
+    "anchorUV": [
+     0.56595265,
+     0.51296505
+    ],
+    "registration": [
+     [
+      818,
+      269,
+      373
+     ]
+    ],
+    "sourceSha256": "809b572f823162d354fe3968dc41f13e66b65297039956db46f840dd2b3d3021",
+    "fallbackSha256": "64f5e2545b8c241437b001e3a5be3f2ac3d16442ecd29bed0beeba647a47320b",
+    "masterSha256": "ab81f0ef84ee2fbf9da1c17b11e0ca1e74608ef09c9380b4ed2ae34928f4bdbe",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-foundry-quarter.zip",
+    "masterFile": "forge.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/forge.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-daedalus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • daedalus. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "083886081a8781a5d7b01ac2372e651f741703356263eca22e04fed9151ff4c3",
+     "bytes": 556418,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/083886081a8781a5d7b01ac2372e651f741703356263eca22e04fed9151ff4c3.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "5885aa8d1ee8f9acd81a834d46a72aac68adf7e2583e44e50e1bb513c94ea899",
+     "bytes": 2128040,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/5885aa8d1ee8f9acd81a834d46a72aac68adf7e2583e44e50e1bb513c94ea899.webp"
+    }
+   ],
+   "atlas": {
+    "id": "daedalus",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     1368,
+     517
+    ],
+    "anchorUV": [
+     0.77113867,
+     0.58286359
+    ],
+    "registration": [
+     [
+      1185,
+      334,
+      367
+     ]
+    ],
+    "sourceSha256": "44c945425e9eeb3f66a1bd6776ad1204b64267e9d543033139263727fc729276",
+    "fallbackSha256": "d4d4471d3cc7f9c8bddab841942c56d0728bcaa12e136d8979bc470e163401df",
+    "masterSha256": "ca6933b38a224a351c65fb6cf0010e67aff10d2407f4c6b0c4db331e4577d507",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-foundry-quarter.zip",
+    "masterFile": "daedalus.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/daedalus.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-atlas@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • atlas. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "1fad864ccc769c18cf0e6e9cc0c1f0adcd6b7fec652dd66c4304f3eccf1b362a",
+     "bytes": 577380,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/1fad864ccc769c18cf0e6e9cc0c1f0adcd6b7fec652dd66c4304f3eccf1b362a.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "12bc57b1e628b807753e843894322df3841ee029495428061b51c7cdb1a331d3",
+     "bytes": 2271824,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/12bc57b1e628b807753e843894322df3841ee029495428061b51c7cdb1a331d3.webp"
+    }
+   ],
+   "atlas": {
+    "id": "atlas",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     692,
+     500
+    ],
+    "anchorUV": [
+     0.39007892,
+     0.56369786
+    ],
+    "registration": [
+     [
+      502,
+      310,
+      380
+     ]
+    ],
+    "sourceSha256": "81953481135450ac3555b75b2c5e1777d577db8fd8af4280399072b79681312b",
+    "fallbackSha256": "51fa67591d4e0eb6cc90c2701c7db886fb6dd05fc529b37c85f90cd0f46b5c7f",
+    "masterSha256": "6b9f4483c3625c1fefaf137f6b41323d7b065edd3e3490b8965008a6fc9479a0",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-foundry-quarter.zip",
+    "masterFile": "atlas.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/atlas.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-iris@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • iris. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "72b16f09864357bbc18be97a050a94a8e7ff3c06d3a1a16118da558085848136",
+     "bytes": 604910,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/72b16f09864357bbc18be97a050a94a8e7ff3c06d3a1a16118da558085848136.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "64be4950a559ff821373f7d92005dd8a25d52001d3db6e9d7fb87b314df956d7",
+     "bytes": 2361678,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/64be4950a559ff821373f7d92005dd8a25d52001d3db6e9d7fb87b314df956d7.webp"
+    }
+   ],
+   "atlas": {
+    "id": "iris",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     897,
+     478
+    ],
+    "anchorUV": [
+     0.50563698,
+     0.53889515
+    ],
+    "registration": [
+     [
+      707,
+      288,
+      380
+     ]
+    ],
+    "sourceSha256": "cc42a1b5e70f26b6d2ea636fb732d51bb9ce53ec935925f1f393e41d9e7d8681",
+    "fallbackSha256": "4cdfbd2200f0e59d3cb734540b48f04b05b091cff71d2472d27bed1396384d54",
+    "masterSha256": "adef29ddb51cb2304c9aa6bca22b9b3ac0cd16a42a06fbed15246ad63b026fab",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-foundry-quarter.zip",
+    "masterFile": "iris.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/iris.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-harbor@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • harbor. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "332c7ffd567734a1db00879c2f450270bab80bbc849e6589d798f375d09dc473",
+     "bytes": 663208,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/332c7ffd567734a1db00879c2f450270bab80bbc849e6589d798f375d09dc473.jpg"
+    },
+    {
+     "quality": "high",
+     "sha256": "f6b7a50ad3b5421ddb18b7f0afaf5f90beafac6a4d50f73a7a6678c19e4f0c9f",
+     "bytes": 2395645,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/f6b7a50ad3b5421ddb18b7f0afaf5f90beafac6a4d50f73a7a6678c19e4f0c9f.jpg"
+    }
+   ],
+   "atlas": {
+    "id": "harbor",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     1407,
+     310
+    ],
+    "anchorUV": [
+     0.79312289,
+     0.34949267
+    ],
+    "registration": [
+     [
+      1233,
+      136,
+      348
+     ]
+    ],
+    "sourceSha256": "233c154aaf44befdf2f8b4fb6c2612a3e66b9a367857c770fbf6836926297082",
+    "fallbackSha256": "b9e69243f168e96bb1bfd47fe7458fb42a23ad069cad1c173c6d97e470c61fe5",
+    "masterSha256": "e895af967dd3f53526f4e56850d84b80ce12f3350124a70e8752d052b4e74edb",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-harbor.zip",
+    "masterFile": "harbor.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/scenes/harbor.jpg"
+   }
+  },
+  {
+   "id": "worlds/remaster-titan@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • titan. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "dcf22f100c3a007db21d10e0a8e6e8a48127533a44eb2bdf44e2b0824fab3524",
+     "bytes": 616012,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/dcf22f100c3a007db21d10e0a8e6e8a48127533a44eb2bdf44e2b0824fab3524.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "bf00e62689137ae8f1d40cb9298e6f47294550ac3e1215e982cb824e6dc0c6b3",
+     "bytes": 2415540,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/bf00e62689137ae8f1d40cb9298e6f47294550ac3e1215e982cb824e6dc0c6b3.webp"
+    }
+   ],
+   "atlas": {
+    "id": "titan",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     861,
+     517
+    ],
+    "anchorUV": [
+     0.48534386,
+     0.58286359
+    ],
+    "registration": [
+     [
+      671,
+      327,
+      380
+     ]
+    ],
+    "sourceSha256": "b673231362eec8feb5ca4766f6581f0f28670d65c74755eae384e42c5138fee1",
+    "fallbackSha256": "9968e885f13d055a8793e4e314089f31664ba2db9dfd0014798ff7eda3ef0102",
+    "masterSha256": "42b0a870200a53ca3f1f1ed1a088d510b744534c1f613f9613eea96f94be39f8",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-harbor.zip",
+    "masterFile": "titan.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/titan.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-midas@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • midas. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "98f23c884491695153d547e4f316822ab77542010f7c7f30953eb28daed7e424",
+     "bytes": 693302,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/98f23c884491695153d547e4f316822ab77542010f7c7f30953eb28daed7e424.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "2796442fcaf4c8c2d127974e13c5b2bb99f7d1d39d92f972185168c26b92149c",
+     "bytes": 2728196,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/2796442fcaf4c8c2d127974e13c5b2bb99f7d1d39d92f972185168c26b92149c.webp"
+    }
+   ],
+   "atlas": {
+    "id": "midas",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     851,
+     572
+    ],
+    "anchorUV": [
+     0.47970688,
+     0.64487035
+    ],
+    "registration": [
+     [
+      680,
+      401,
+      342
+     ]
+    ],
+    "sourceSha256": "0f79eb726b53b6b26c867062c6d0db378f2473b6353293935541c787067cf2a7",
+    "fallbackSha256": "fb7c786fb6d247dcc7332e08177e7e9cc23b318518a5c12b06052ddc1fc1e27d",
+    "masterSha256": "f36312a5187a1870f02b1bdefe616c4a8603c411b462c8691cbf9457ab9b8f06",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-harbor.zip",
+    "masterFile": "midas.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/midas.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-icarus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • icarus. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "ec5d43bef45cdb1b1825a8e37a45834bccf9de4cfc26a435d4632f66e0890575",
+     "bytes": 528078,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ec5d43bef45cdb1b1825a8e37a45834bccf9de4cfc26a435d4632f66e0890575.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "133821282a7bf93bc0b5fb3fe67ecbcb357c9847d875a53025a1353d767cb26b",
+     "bytes": 1992962,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/133821282a7bf93bc0b5fb3fe67ecbcb357c9847d875a53025a1353d767cb26b.webp"
+    }
+   ],
+   "atlas": {
+    "id": "icarus",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     747,
+     565
+    ],
+    "anchorUV": [
+     0.4210823,
+     0.63697858
+    ],
+    "registration": [
+     [
+      605,
+      423,
+      284
+     ]
+    ],
+    "sourceSha256": "207abdc432bea9fe89631cba9f70b2f1cb4fa0f4ef4266ba689f325be40551e8",
+    "fallbackSha256": "4862981480d2c458e308c62884d4e74020b4be28ea4d23e64fa2e3e2cf878dcc",
+    "masterSha256": "9cc51f34d8fe378a1ee6d87241a02c1ccf1ffd6e984335ba9c1e295e3e28aaf1",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-harbor.zip",
+    "masterFile": "icarus.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/icarus.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-odyssey@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • odyssey. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "13f4b5c89bdd1bf7c9a50dc91d6efd8e4280446a23571d486abbeabc5c1f5317",
+     "bytes": 629922,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/13f4b5c89bdd1bf7c9a50dc91d6efd8e4280446a23571d486abbeabc5c1f5317.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "2137f3e8f72a69781539ea45686875d50923ec87a59c24db9e460d4688c7ed8a",
+     "bytes": 2372266,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/2137f3e8f72a69781539ea45686875d50923ec87a59c24db9e460d4688c7ed8a.webp"
+    }
+   ],
+   "atlas": {
+    "id": "odyssey",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     903,
+     377
+    ],
+    "anchorUV": [
+     0.50901917,
+     0.42502818
+    ],
+    "registration": [
+     [
+      736,
+      210,
+      335
+     ]
+    ],
+    "sourceSha256": "b298c232acc1d64e0d33e832ad97b2097b47eecf9362c5170d875306e94adc9c",
+    "fallbackSha256": "0911a5f868fd12915399f56ae7d0d75f0f378b244bcb7c4f1995b1f8b7539a0c",
+    "masterSha256": "a3814944a7dc8ad9bcf8f43ccf3ea3a1b36cb0c0618116f08e7d28310bb51d5f",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-harbor.zip",
+    "masterFile": "odyssey.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/odyssey.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-quartermaster@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • quartermaster. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "e13c91edc822bfb23b322be52305abee49acf29411596259763d66bd4b6d1c6e",
+     "bytes": 590690,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/e13c91edc822bfb23b322be52305abee49acf29411596259763d66bd4b6d1c6e.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "471c88b605c8e5ccc0d569183e37f0c057e4d696fda0616017d7c6863fd02358",
+     "bytes": 2219030,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/471c88b605c8e5ccc0d569183e37f0c057e4d696fda0616017d7c6863fd02358.webp"
+    }
+   ],
+   "atlas": {
+    "id": "quartermaster",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     637,
+     507
+    ],
+    "anchorUV": [
+     0.35907554,
+     0.57158963
+    ],
+    "registration": [
+     [
+      447,
+      317,
+      380
+     ]
+    ],
+    "sourceSha256": "4840cd17c95ccf527a7460e431f07e57b7f30f9a323249a5f23259d92dabba32",
+    "fallbackSha256": "a800dd0a4bb3f65be619188f2fe53d5ddc25080e43043a27047894869d1163f9",
+    "masterSha256": "5d1512291364cee3a79a25c0d2c89f6fab5aae31f5330d85f03ebd725adc3657",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-harbor.zip",
+    "masterFile": "quartermaster.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/quartermaster.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-hearth-district@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • hearth-district. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "99a06223ebd8a33d72914b68c8d27ec28a753e627477760a183f11d5b43c9572",
+     "bytes": 717097,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/99a06223ebd8a33d72914b68c8d27ec28a753e627477760a183f11d5b43c9572.jpg"
+    },
+    {
+     "quality": "high",
+     "sha256": "bf32cabca9a06901f3db68b4c8b75768211dd54691d8380c7d267d2b69c0e7a2",
+     "bytes": 2542566,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/bf32cabca9a06901f3db68b4c8b75768211dd54691d8380c7d267d2b69c0e7a2.jpg"
+    }
+   ],
+   "atlas": {
+    "id": "hearth-district",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     775,
+     362
+    ],
+    "anchorUV": [
+     0.43686584,
+     0.40811725
+    ],
+    "registration": [
+     [
+      601,
+      188,
+      348
+     ]
+    ],
+    "sourceSha256": "fea2ae251f0998a946bb02374fada5b33a566e745920080ba5a40173bb79be06",
+    "fallbackSha256": "06a398e4a0f08193ade082e39e19dd2252b41a4a78618a96e46d1a2e342e7c8d",
+    "masterSha256": "690953a4ee9da90cff0dad76ee49421d3ff00f5e3975426fc5806a05fe35eea6",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-hearth-district.zip",
+    "masterFile": "hearth-district.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/scenes/hearth-district.jpg"
+   }
+  },
+  {
+   "id": "worlds/remaster-hearth@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • hearth. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "008d7234af7faf8dbf1be10fff6b59ec917546ecf8460ef404769fd352782e7a",
+     "bytes": 649786,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/008d7234af7faf8dbf1be10fff6b59ec917546ecf8460ef404769fd352782e7a.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "99225ceadb13f0e590fa7e88b73bdc1bd3165d0bf8a91efbaafe9a6622fc82f3",
+     "bytes": 2450112,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/99225ceadb13f0e590fa7e88b73bdc1bd3165d0bf8a91efbaafe9a6622fc82f3.webp"
+    }
+   ],
+   "atlas": {
+    "id": "hearth",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     906,
+     565
+    ],
+    "anchorUV": [
+     0.51071026,
+     0.63697858
+    ],
+    "registration": [
+     [
+      719,
+      378,
+      374
+     ]
+    ],
+    "sourceSha256": "51ace902f882eba97764a62808ecfc28cd926dd5120ff2ca0fe40851fc38dd46",
+    "fallbackSha256": "9d8a76772939af69dc05f01d40e70f14624161c7a85573352d533747deebbb87",
+    "masterSha256": "5b73dbca1e70e2a2963f0a8a6b97af6932d5fd6416921d08a4735d94455b81dc",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-hearth-district.zip",
+    "masterFile": "hearth.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/exteriors/hearth.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-garage@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • garage. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "55ddbfe44d6de5a1f34f0940f23ddfdcb653edfc0b2fd6fcb1beeaa12ec9e0ff",
+     "bytes": 631138,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/55ddbfe44d6de5a1f34f0940f23ddfdcb653edfc0b2fd6fcb1beeaa12ec9e0ff.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "62b593a82574c1ffb548664043a374c5feb205ec5f4341694bf2ad94150a4f8e",
+     "bytes": 2411138,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/62b593a82574c1ffb548664043a374c5feb205ec5f4341694bf2ad94150a4f8e.webp"
+    }
+   ],
+   "atlas": {
+    "id": "garage",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     916,
+     448
+    ],
+    "anchorUV": [
+     0.51634724,
+     0.50507328
+    ],
+    "registration": [
+     [
+      750,
+      282,
+      332
+     ]
+    ],
+    "sourceSha256": "6533daa9c96af81374074af39ade41db5602f1c2a0e6f42012f1f4c83215fa0f",
+    "fallbackSha256": "ddab4f0fae17927b8857aa53e10c4f03f6d7483bc45c81547311d19c2a5a523f",
+    "masterSha256": "04b05ec8338ac56c7910c5978704b514f49a45ffcad114093ab8374c12e98538",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-hearth-district.zip",
+    "masterFile": "garage.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/exteriors/garage.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-bastion@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • bastion. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "f3eb2ef1efef76a19d1fec889ba6e9d144116575dceb08a689dcb438531b8d51",
+     "bytes": 678256,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/f3eb2ef1efef76a19d1fec889ba6e9d144116575dceb08a689dcb438531b8d51.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "b5b660598d3556df1b9cb6b4c6efdd497b36f9f8779a84f4f5ca9870b3046f2f",
+     "bytes": 2474544,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/b5b660598d3556df1b9cb6b4c6efdd497b36f9f8779a84f4f5ca9870b3046f2f.webp"
+    }
+   ],
+   "atlas": {
+    "id": "bastion",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     971,
+     422
+    ],
+    "anchorUV": [
+     0.54735062,
+     0.47576099
+    ],
+    "registration": [
+     [
+      807,
+      258,
+      328
+     ]
+    ],
+    "sourceSha256": "9c31a89e15cfe1344f3187556a8aa5fb9db00759e3759b3d2a9233f3760e42a1",
+    "fallbackSha256": "611ace4b83fce0518cf5a6b14b4cd9169c6896ace1530ce45bd553ba2aca68e1",
+    "masterSha256": "1541852bb504486477c34eec6935c77a822e47cc8aff55c555c5a433fb52b021",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-hearth-district.zip",
+    "masterFile": "bastion.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/exteriors/bastion.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-demeter@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • demeter. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "03e4f65868558186ce42c9e344966b03cd38ff008e7cd7d1978bffbdec8d99cb",
+     "bytes": 697100,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/03e4f65868558186ce42c9e344966b03cd38ff008e7cd7d1978bffbdec8d99cb.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "3c9bf0734b5c27f9205a647a8c5bff3682c52f2b3d109f2a867c9f2edfadaa58",
+     "bytes": 2629322,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/3c9bf0734b5c27f9205a647a8c5bff3682c52f2b3d109f2a867c9f2edfadaa58.webp"
+    }
+   ],
+   "atlas": {
+    "id": "demeter",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     1114,
+     526
+    ],
+    "anchorUV": [
+     0.62795941,
+     0.59301015
+    ],
+    "registration": [
+     [
+      924,
+      336,
+      380
+     ]
+    ],
+    "sourceSha256": "bdaf98a9a7f01f556d525240ac84681affdb258557414d33dd81add98c882991",
+    "fallbackSha256": "b7465d28af4f8fcab0f4d2a649fb23948c63014ecb8162ff592369e9b76c3f68",
+    "masterSha256": "229cd485845a07df0602ae8a8c6c692feb516e865f1ff868760d5ae5f85b736b",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-hearth-district.zip",
+    "masterFile": "demeter.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/exteriors/demeter.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-ambrosia@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • ambrosia. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "ccded41e49f57257a6c3153e8db55a10f8eb48eba4759666820359f343a8cdde",
+     "bytes": 591460,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ccded41e49f57257a6c3153e8db55a10f8eb48eba4759666820359f343a8cdde.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "c4bcabd60421fc2f093cebb2232ce7893f10f3a90f5e016a7d4b886824ec562f",
+     "bytes": 2249068,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/c4bcabd60421fc2f093cebb2232ce7893f10f3a90f5e016a7d4b886824ec562f.webp"
+    }
+   ],
+   "atlas": {
+    "id": "ambrosia",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     744,
+     595
+    ],
+    "anchorUV": [
+     0.41939121,
+     0.67080045
+    ],
+    "registration": [
+     [
+      554,
+      405,
+      380
+     ]
+    ],
+    "sourceSha256": "9fe08f33c76122a32a93f2130236b49e52310faa11e216a9b6c86d9bdc00ac4c",
+    "fallbackSha256": "7e45db2114d9a39c75f8b64e108246b30c020f2555650bd47f416886151ce907",
+    "masterSha256": "796c725ce81e4d7a794ad28989f26b34385d67ab38b3b4bcd8c2cea0c70357b1",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-hearth-district.zip",
+    "masterFile": "ambrosia.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/exteriors/ambrosia.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-artemis@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • artemis. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "b77f961f97c03488bd708cea8c264245e1fd95254b3853d8cd81592984cbb13a",
+     "bytes": 662294,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/b77f961f97c03488bd708cea8c264245e1fd95254b3853d8cd81592984cbb13a.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "ddf2f37a6950b19078069194c45b25863c9609c4ea89052df86b8f83e212e667",
+     "bytes": 2554184,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ddf2f37a6950b19078069194c45b25863c9609c4ea89052df86b8f83e212e667.webp"
+    }
+   ],
+   "atlas": {
+    "id": "artemis",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     962,
+     611
+    ],
+    "anchorUV": [
+     0.54227734,
+     0.68883878
+    ],
+    "registration": [
+     [
+      780,
+      429,
+      364
+     ]
+    ],
+    "sourceSha256": "4215290576bf43efb53644ba9206c1d6a1e674b8795a02e470aa81a5d1b819d0",
+    "fallbackSha256": "06fcf8ca74877af1943d1aaccd839eaf45faf24329e3b4482a7c28fd548ce6e7",
+    "masterSha256": "af6d3416fd30207d1822975c48d786d34e9e5fdd50fd817673c09c14f4f58584",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-hearth-district.zip",
+    "masterFile": "artemis.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/exteriors/artemis.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-old-town@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • old-town. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "83b1c2bdaf62510139140d83edf93f78638b40843b88ec0c6ab2313ff437de04",
+     "bytes": 725053,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/83b1c2bdaf62510139140d83edf93f78638b40843b88ec0c6ab2313ff437de04.jpg"
+    },
+    {
+     "quality": "high",
+     "sha256": "a3a06b901a0439e7aca8dce273f4268cd4f86db05e5a48e44f780b9ead0f3e01",
+     "bytes": 2590497,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/a3a06b901a0439e7aca8dce273f4268cd4f86db05e5a48e44f780b9ead0f3e01.jpg"
+    }
+   ],
+   "atlas": {
+    "id": "old-town",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     599,
+     280
+    ],
+    "anchorUV": [
+     0.33765502,
+     0.3156708
+    ],
+    "registration": [
+     [
+      425,
+      106,
+      348
+     ]
+    ],
+    "sourceSha256": "a7835ab9b64022c197b52e59c5bd9fe748a1a8e8edce663ecae2bb0f322df52a",
+    "fallbackSha256": "11300c855e2a71ad8d671a340731f424707477353db308d659fec242cc2df965",
+    "masterSha256": "b8c8962eb2e6279d487cd9fecb1c1ba7abac60196b471a506f08b20a5abc304c",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-old-town.zip",
+    "masterFile": "old-town.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/scenes/old-town.jpg"
+   }
+  },
+  {
+   "id": "worlds/remaster-kin@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • kin. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "81ab3299063c7c477d3fea56e54a80a72ae897a8d18788be17735c8d58c395f5",
+     "bytes": 706244,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/81ab3299063c7c477d3fea56e54a80a72ae897a8d18788be17735c8d58c395f5.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "f87391420ef086e5fc73158e14acfc542769a58c4f79d190afc269b3745d8efc",
+     "bytes": 2640224,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/f87391420ef086e5fc73158e14acfc542769a58c4f79d190afc269b3745d8efc.webp"
+    }
+   ],
+   "atlas": {
+    "id": "kin",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     322,
+     484
+    ],
+    "anchorUV": [
+     0.18151071,
+     0.54565953
+    ],
+    "registration": [
+     [
+      132,
+      294,
+      380
+     ]
+    ],
+    "sourceSha256": "7c956c932229d6da6c9e49c746adc054e5cf33c56f212470faf0123959014fac",
+    "fallbackSha256": "f0aa17cabd63fcf16d486058598fd9796c305a342e2b9efdf736f8344739623b",
+    "masterSha256": "245d1b7ef71cab29cf54779cb3bbf8af4f2be3bcd8d26a74349b54bc20357ba4",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-old-town.zip",
+    "masterFile": "kin.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/exteriors/kin.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-chronicle@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • chronicle. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "9df440eaa9d49842b6dbee2019cb84ea24e3123e88d9e0e00ea9df3fe26b7113",
+     "bytes": 636730,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/9df440eaa9d49842b6dbee2019cb84ea24e3123e88d9e0e00ea9df3fe26b7113.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "0569d9ffdb19d76e51575dec08d7aed3f521913b80b72fe7d557c653ac1e07be",
+     "bytes": 2355452,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/0569d9ffdb19d76e51575dec08d7aed3f521913b80b72fe7d557c653ac1e07be.webp"
+    }
+   ],
+   "atlas": {
+    "id": "chronicle",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     903,
+     513
+    ],
+    "anchorUV": [
+     0.50901917,
+     0.578354
+    ],
+    "registration": [
+     [
+      737,
+      347,
+      332
+     ]
+    ],
+    "sourceSha256": "2aab02e71a0d53faf239edf0dc98026bd4c97fbced3f8583a8077c8b8b80baa0",
+    "fallbackSha256": "8e29fde85a1c93607ac15a2735b51be4399db1f442370f37bb26c5fb5c709e14",
+    "masterSha256": "036a9376d9c71fd57b329228df92b30160cd525a60426a911f45e519e81b5cf4",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-old-town.zip",
+    "masterFile": "chronicle.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/exteriors/chronicle.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-apollo@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • apollo. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "f564b1ffda2b965c81bd872ae6477fa4b23f9b41308bbd01427a8ad8930e89e1",
+     "bytes": 613058,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/f564b1ffda2b965c81bd872ae6477fa4b23f9b41308bbd01427a8ad8930e89e1.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "2c9c1546865e6980f21765b19ceb042707c1ff2f0e68342ae14a3e426645945d",
+     "bytes": 2423906,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/2c9c1546865e6980f21765b19ceb042707c1ff2f0e68342ae14a3e426645945d.webp"
+    }
+   ],
+   "atlas": {
+    "id": "apollo",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     1066,
+     416
+    ],
+    "anchorUV": [
+     0.60090192,
+     0.46899662
+    ],
+    "registration": [
+     [
+      925,
+      275,
+      282
+     ]
+    ],
+    "sourceSha256": "4ca8f2ededa890c1a2f51567ad0e516d754627ca0ff6f6dc90b2c66294992bab",
+    "fallbackSha256": "64ceaa79262692076350ac6e0fc6e69f2592068f3b6ea72fc067d4ea2be4f6ba",
+    "masterSha256": "19a16f13e58b7bc69399b155aec6d7f102d3fbd1c3cf7f87b65f754faca0c04e",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-old-town.zip",
+    "masterFile": "apollo.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/exteriors/apollo.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-argus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 107e28d221006b820061cf2686598c45bc9e24aa · city-atlas/remasters/plates-456.json • argus. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "d4c1c336689e32c964654f05d14eb9b9eec22b2dd4ba19f17fd762c62e882417",
+     "bytes": 650030,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d4c1c336689e32c964654f05d14eb9b9eec22b2dd4ba19f17fd762c62e882417.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "345054c896d514f4e70ee1d7968270de4215d88e545e40148ef09350876ba51e",
+     "bytes": 2446736,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/345054c896d514f4e70ee1d7968270de4215d88e545e40148ef09350876ba51e.webp"
+    }
+   ],
+   "atlas": {
+    "id": "argus",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     773,
+     491
+    ],
+    "anchorUV": [
+     0.43573844,
+     0.5535513
+    ],
+    "registration": [
+     [
+      583,
+      301,
+      380
+     ]
+    ],
+    "sourceSha256": "3c8af9c1c52669e1b118d5c2c584a6d95ee5e552323901ed5763b09350235451",
+    "fallbackSha256": "a4f94721099424c137660a4bc856d595e7d71b94b5475fe764ec349bdb2e9a36",
+    "masterSha256": "5d93f2937a78f9a0a9bf282052384b769944f51dd7e4bf70c0537e464bafd637",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-old-town.zip",
+    "masterFile": "argus.png",
+    "desktopRef": "107e28d221006b820061cf2686598c45bc9e24aa",
+    "desktopPath": "city-atlas/exteriors/argus.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-sanctum@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub cbd7cdbb8fd65d18dcba3121c342b535315e3f94 · city-atlas/remasters/plates-1.json • sanctum. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "70a195a984fe8087630f06018870a1423638053d698ee7801d361b4bb09bcf72",
+     "bytes": 697366,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/70a195a984fe8087630f06018870a1423638053d698ee7801d361b4bb09bcf72.jpg"
+    },
+    {
+     "quality": "high",
+     "sha256": "bb4272c5c3458df8a3f9c2fc28acead59dbcbcddbc20e11529845bc317bf7285",
+     "bytes": 2486280,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/bb4272c5c3458df8a3f9c2fc28acead59dbcbcddbc20e11529845bc317bf7285.jpg"
+    }
+   ],
+   "atlas": {
+    "id": "sanctum",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     397,
+     230
+    ],
+    "anchorUV": [
+     0.22378805,
+     0.25930101
+    ],
+    "registration": [
+     [
+      223,
+      56,
+      348
+     ],
+     [
+      1033,
+      121,
+      384
+     ]
+    ],
+    "sourceSha256": "21ff6f334ac9acc529c19f1ae826e248a1e5e070236cb82e5314a4ccc7e1145e",
+    "fallbackSha256": "142b55801fb3c323735ea78359232062d7764bb2df0dd4b0e6669b2dcd79dddd",
+    "masterSha256": "9700d476bf4461dd239e74f08e8a99eed7bdc3fee6313e0528e2017a85c9391b",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-sanctum.zip",
+    "masterFile": "sanctum.png",
+    "desktopRef": "cbd7cdbb8fd65d18dcba3121c342b535315e3f94",
+    "desktopPath": "city-atlas/scenes/sanctum.jpg"
+   }
+  },
+  {
+   "id": "worlds/remaster-observatory@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub cbd7cdbb8fd65d18dcba3121c342b535315e3f94 · city-atlas/remasters/plates-1.json • observatory. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "3d9c9cd1f642f86d794255f8f37495dab20a9b5df2cf3c099b2e0dfd50ffafa5",
+     "bytes": 654518,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/3d9c9cd1f642f86d794255f8f37495dab20a9b5df2cf3c099b2e0dfd50ffafa5.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "220d66c35c8b8df104b2f197dd128bcd6d95c8d2e79347362d42fb6609582963",
+     "bytes": 2435500,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/220d66c35c8b8df104b2f197dd128bcd6d95c8d2e79347362d42fb6609582963.webp"
+    }
+   ],
+   "atlas": {
+    "id": "observatory",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     702,
+     634
+    ],
+    "anchorUV": [
+     0.3957159,
+     0.71476888
+    ],
+    "registration": [
+     [
+      561,
+      493,
+      282
+     ]
+    ],
+    "sourceSha256": "b3ac1c640dcd2905694c4f66a92bc416059b79b9e9e94ae7b0d7b5c12eb4b817",
+    "fallbackSha256": "8885fb63f081c64ff317f1b270a873b6919d9e8879a1e279bb966118f9a41865",
+    "masterSha256": "f99f0e02bc43293b66c30e56238fdc0181764bcc7d241991f9201e2e86b55dcb",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-sanctum.zip",
+    "masterFile": "observatory.png",
+    "desktopRef": "cbd7cdbb8fd65d18dcba3121c342b535315e3f94",
+    "desktopPath": "city-atlas/exteriors/observatory.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-aether@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub cbd7cdbb8fd65d18dcba3121c342b535315e3f94 · city-atlas/remasters/plates-1.json • aether. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "7f74f3fd508110e7ed7665ff965183a65667a528f1fd40c3fb1157197cee9353",
+     "bytes": 653450,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/7f74f3fd508110e7ed7665ff965183a65667a528f1fd40c3fb1157197cee9353.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "d3c1b3893f1090c5e8e385d648e52fc1400182bcbf46fa82c83a8ed522d84f4f",
+     "bytes": 2497050,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d3c1b3893f1090c5e8e385d648e52fc1400182bcbf46fa82c83a8ed522d84f4f.webp"
+    }
+   ],
+   "atlas": {
+    "id": "aether",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     770,
+     699
+    ],
+    "anchorUV": [
+     0.43404735,
+     0.78804961
+    ],
+    "registration": [
+     [
+      629,
+      558,
+      282
+     ]
+    ],
+    "sourceSha256": "2090c213c59b9a7452a285b2e47039305f85656e05672230d4720f8898a09a4c",
+    "fallbackSha256": "fee9c48ff5bbb1a85e6fdcc4bc3d300553cff87c1d5f66ef42d2da268a198c39",
+    "masterSha256": "e80ef7acec1eb5e62e8999e077b94f2928d7b3635e01959c406397c57299f3d3",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-sanctum.zip",
+    "masterFile": "aether.png",
+    "desktopRef": "cbd7cdbb8fd65d18dcba3121c342b535315e3f94",
+    "desktopPath": "city-atlas/exteriors/aether.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-elysium@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub cbd7cdbb8fd65d18dcba3121c342b535315e3f94 · city-atlas/remasters/plates-1.json • elysium. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "3a4269d39183e35e65c610212754a9dd1ccb66b368134186c77320aef1be4a90",
+     "bytes": 609332,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/3a4269d39183e35e65c610212754a9dd1ccb66b368134186c77320aef1be4a90.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "cff83269cd9bd6524bb4ce8e72d3d54fb3f3705fb26f37bbb8cdb9b470a82bfe",
+     "bytes": 2377380,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/cff83269cd9bd6524bb4ce8e72d3d54fb3f3705fb26f37bbb8cdb9b470a82bfe.webp"
+    }
+   ],
+   "atlas": {
+    "id": "elysium",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     1072,
+     491
+    ],
+    "anchorUV": [
+     0.6042841,
+     0.5535513
+    ],
+    "registration": [
+     [
+      931,
+      350,
+      282
+     ]
+    ],
+    "sourceSha256": "46438271753c45df2e6ba63ea30e95d6e6d86bb078aeb8332bd622a5d1ae7024",
+    "fallbackSha256": "b04c3dcd7f07874b563c972a510320c87b635590def7b5280e7beb41384157df",
+    "masterSha256": "a668b8f0d6fc53fd48d7e1b17e39776bdb512296d5f6a9e1a66970bbe370d581",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-sanctum.zip",
+    "masterFile": "elysium.png",
+    "desktopRef": "cbd7cdbb8fd65d18dcba3121c342b535315e3f94",
+    "desktopPath": "city-atlas/exteriors/elysium.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-theatre@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • theatre. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "d6e5a7876ac13c27e9cbf859a6198e6290281f9dac26c6dc332fb59f5088152f",
+     "bytes": 716596,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d6e5a7876ac13c27e9cbf859a6198e6290281f9dac26c6dc332fb59f5088152f.jpg"
+    },
+    {
+     "quality": "high",
+     "sha256": "ed5743dceb44664f7fac9bc76bf97d3a65e466f861c7d858725239fb33ce5867",
+     "bytes": 2538712,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ed5743dceb44664f7fac9bc76bf97d3a65e466f861c7d858725239fb33ce5867.jpg"
+    }
+   ],
+   "atlas": {
+    "id": "theatre",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     805,
+     336
+    ],
+    "anchorUV": [
+     0.45377678,
+     0.37880496
+    ],
+    "registration": [
+     [
+      631,
+      162,
+      348
+     ]
+    ],
+    "sourceSha256": "f111b0f7f283c20fa1fac0a7c388da2405a621dea2c2508ac3d911fcac0c7931",
+    "fallbackSha256": "70ec28b1f29555b7fb9c5f7a74569849640dce74200ad4850dfc00146f33032a",
+    "masterSha256": "905e15ada487fa88a8c40393d26e9c9c768dcba5b3b04e2f6aa2deb75e8944f1",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-theatre.zip",
+    "masterFile": "theatre.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/scenes/theatre.jpg"
+   }
+  },
+  {
+   "id": "worlds/remaster-dionysia@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • dionysia. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "bc273d7b6664fb7b848a593a24f7772689ef3d5e0b77727ca5d7edb34c88a926",
+     "bytes": 666266,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/bc273d7b6664fb7b848a593a24f7772689ef3d5e0b77727ca5d7edb34c88a926.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "e995451598cd2950ec59327151063996b57955c08877a451acfec18c432a35a8",
+     "bytes": 2637674,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/e995451598cd2950ec59327151063996b57955c08877a451acfec18c432a35a8.webp"
+    }
+   ],
+   "atlas": {
+    "id": "dionysia",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     864,
+     474
+    ],
+    "anchorUV": [
+     0.48703495,
+     0.53438557
+    ],
+    "registration": [
+     [
+      723,
+      333,
+      282
+     ]
+    ],
+    "sourceSha256": "37303ec97dfca67b2d36b78ddd9f61e79bfc4252dd7c70b8cc9ca3d8abdf3e35",
+    "fallbackSha256": "7d1b4855b202729eeaeb2aa9e75a31521b62da691edab815568a6f001480f37d",
+    "masterSha256": "e828356fc00bb92ddc0455b3dfd7027b8de2862ef8ebaf27331db28dfe734c33",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-theatre.zip",
+    "masterFile": "dionysia.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/dionysia.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-orpheus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • orpheus. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "5dc3ed8642c35995736d57a3cc0c236d64d5d1b9081df7bee2c908213e2782b2",
+     "bytes": 597600,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/5dc3ed8642c35995736d57a3cc0c236d64d5d1b9081df7bee2c908213e2782b2.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "2517f40e056293b533363bd7ae7377d521888262ed62b9d02d02f40bd5d43862",
+     "bytes": 2255312,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/2517f40e056293b533363bd7ae7377d521888262ed62b9d02d02f40bd5d43862.webp"
+    }
+   ],
+   "atlas": {
+    "id": "orpheus",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     751,
+     393
+    ],
+    "anchorUV": [
+     0.42333709,
+     0.44306652
+    ],
+    "registration": [
+     [
+      610,
+      252,
+      282
+     ]
+    ],
+    "sourceSha256": "67cb36a3c51797fa1effa9eefb935f2fff4ce9b4d076b949beb047c7c3072341",
+    "fallbackSha256": "94712b7c38c68240bf8e6cb0dd90ac4efbddd9ba4b4b03ed16240c6efe3604d7",
+    "masterSha256": "52e273b74b140b926c3df924c3f18405201625bb3d0e6a55b1897efcb4eadf1a",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-theatre.zip",
+    "masterFile": "orpheus.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/orpheus.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-calliope@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • calliope. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "d3e63178513cd410cdec6e20f1730de028ff3e12b839469c7edb35f16360a822",
+     "bytes": 606384,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d3e63178513cd410cdec6e20f1730de028ff3e12b839469c7edb35f16360a822.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "870abf3c87772d71ae2bce65c2d6672f5595278d49f5b0215f3d8d5b1f0cb478",
+     "bytes": 2289668,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/870abf3c87772d71ae2bce65c2d6672f5595278d49f5b0215f3d8d5b1f0cb478.webp"
+    }
+   ],
+   "atlas": {
+    "id": "calliope",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     955,
+     452
+    ],
+    "anchorUV": [
+     0.53833145,
+     0.50958286
+    ],
+    "registration": [
+     [
+      814,
+      311,
+      282
+     ]
+    ],
+    "sourceSha256": "e46262383b7f3c07e8709f3eb73616afb83955576c21b2a6d128f621cac78319",
+    "fallbackSha256": "614f36438e774b5851a4993da22a2ece0dfe612eed9dabbd958a5b4c56ddff77",
+    "masterSha256": "8005b72e8b27663023be6afc28005695dbaaa90324fb385f05a6408aabcf7fcb",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-theatre.zip",
+    "masterFile": "calliope.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/calliope.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-games@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • games. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "a0e022d629fae07b6b5b5f978e66f8c60947c15e2160e675f20edc04bca0e31e",
+     "bytes": 596754,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/a0e022d629fae07b6b5b5f978e66f8c60947c15e2160e675f20edc04bca0e31e.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "c721c75a5897b9a10b9f8d83c4296627259b993647a035a093762ef7fa9ffdb3",
+     "bytes": 2231058,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/c721c75a5897b9a10b9f8d83c4296627259b993647a035a093762ef7fa9ffdb3.webp"
+    }
+   ],
+   "atlas": {
+    "id": "games",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     991,
+     686
+    ],
+    "anchorUV": [
+     0.55862458,
+     0.77339346
+    ],
+    "registration": [
+     [
+      801,
+      496,
+      380
+     ]
+    ],
+    "sourceSha256": "5f1913b31b0dc1483c43ae6929474bca8d09ad3c86394f6096c213bf796c13ec",
+    "fallbackSha256": "264ec77ac70d8aa44d2e00e6d6e34999b6ca82fc8ab6300a95b888a7609cffa4",
+    "masterSha256": "bed18972d2366cb102f6ed975ea30141ea6bb171446a148fbbb5fbd6ee5f7f5a",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-theatre.zip",
+    "masterFile": "games.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/games.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-mythos@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • mythos. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "4ba16653511414c692208db942b649ac5ba18ca1d1c81b4ed7ec048a99ce75c6",
+     "bytes": 566494,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/4ba16653511414c692208db942b649ac5ba18ca1d1c81b4ed7ec048a99ce75c6.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "9fe1a73b6d0378849b4b643aae72bb77f1dd8a7979f91477e1350992ca2c8553",
+     "bytes": 2095228,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/9fe1a73b6d0378849b4b643aae72bb77f1dd8a7979f91477e1350992ca2c8553.webp"
+    }
+   ],
+   "atlas": {
+    "id": "mythos",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     604,
+     448
+    ],
+    "anchorUV": [
+     0.34047351,
+     0.50507328
+    ],
+    "registration": [
+     [
+      415,
+      259,
+      378
+     ]
+    ],
+    "sourceSha256": "143631cb97783710a1d5da9a40109afe800e5e79ed4be5753bcc03b0ecddfbe5",
+    "fallbackSha256": "02a5bc8b6baf8d9e1f5bdaa69af9ad5d16acc2a3e4cbf017e0547c764a681786",
+    "masterSha256": "e0f55a59ab2dce86b8e606e7a9b1ef8102a45c46054dd1fe578740c7d91e49fb",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-theatre.zip",
+    "masterFile": "mythos.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/mythos.webp"
+   }
+  },
+  {
+   "id": "worlds/remaster-piano@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Prometheus Hub 91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8 · city-atlas/remasters/plates-789.json • piano. Registered composite from a 1774x887 source and close studies. Public artwork candidate, owner review pending.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "c54172263e871200e40e52784aba3921fc0212ebfa7a4d191197527e765fef91",
+     "bytes": 555024,
+     "width": 2048,
+     "height": 1024,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/c54172263e871200e40e52784aba3921fc0212ebfa7a4d191197527e765fef91.webp"
+    },
+    {
+     "quality": "high",
+     "sha256": "81f704b23dc719d8ef4d049460a8a9c021c59724cb31c264ea8a35a1978b2766",
+     "bytes": 2114964,
+     "width": 4096,
+     "height": 2048,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/81f704b23dc719d8ef4d049460a8a9c021c59724cb31c264ea8a35a1978b2766.webp"
+    }
+   ],
+   "atlas": {
+    "id": "piano",
+    "logicalSize": [
+     1774,
+     887
+    ],
+    "anchor": [
+     809,
+     591
+    ],
+    "anchorUV": [
+     0.45603157,
+     0.66629087
+    ],
+    "registration": [
+     [
+      619,
+      401,
+      380
+     ]
+    ],
+    "sourceSha256": "7c602b8ba5819dc57984ae4b5529c31637c2159871c77b3b9b95b970e3695185",
+    "fallbackSha256": "7e226d2b69e108d9b3e5e22343a2eb21ab9fbe6d86dddab34f10303ed8856c1a",
+    "masterSha256": "3de2572dba853a73a01eb9454d1b9bd3797c54daa2f6a9707c0bcc51e7998263",
+    "masterDimensions": [
+     8192,
+     4096
+    ],
+    "masterArchive": "Prometheus-8K-theatre.zip",
+    "masterFile": "piano.png",
+    "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
+    "desktopPath": "city-atlas/exteriors/piano.webp"
+   }
   }
  ],
  "transitions": [],

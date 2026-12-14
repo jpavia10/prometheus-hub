@@ -171,6 +171,8 @@ self.addEventListener("fetch", function (event) {
   var request = event.request; if (request.method !== "GET") return;
   var url = new URL(request.url); if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf(new URL(self.registration.scope).pathname) !== 0) return;
+  /* Local root previews can include a sibling Worlds mirror. Only validated bytes belong in its cache. */
+  if (url.pathname.indexOf("/prometheus-media-worlds/") === 0) return;
   /* the intro films (art/intro/*.mp4, 7-9 MB, 2026-12-07) are never cached here: the browser streams them with range requests */
   if (/\/art\/intro\/[^/]+\.(mp4|webm)$/i.test(url.pathname)) return;
   if (MEDIA_RE.test(url.pathname) && !request.headers.has("range")) {

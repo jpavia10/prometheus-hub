@@ -17,7 +17,9 @@ def run(root):
                 page.on('pageerror',lambda e:errors.append(str(e)))
                 page.goto(url+'?arrival=skip');page.locator('#atlas-shell:not([inert])').wait_for(timeout=15000)
                 def state(place,pillar=None,entry=False):
-                    page.wait_for_function('s=>{const h=history.state;return h?.place===s.place&&h?.pillar===s.pillar&&Boolean(h?.entry)===s.entry}',arg={'place':place,'pillar':pillar,'entry':entry},timeout=15000)
+                    # Some Playwright bindings omit a None object property in wait_for_function.
+                    # The actual history entry must still contain an explicit null at the city.
+                    page.wait_for_function('s=>{const h=history.state;return h?.place===s.place&&h?.pillar===(s.pillar??null)&&Boolean(h?.entry)===s.entry}',arg={'place':place,'pillar':pillar,'entry':entry},timeout=15000)
                 state('city')
                 for id,pillar in atlas['pillars'].items():
                     page.keyboard.press('/');page.locator('#query').fill(id)
