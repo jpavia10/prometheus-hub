@@ -365,4 +365,99 @@ export const JOURNEYS = {
     },
   },
 };
+
+
+/* ---- Journeys, batch 2: Sanctum and Acropolis ---- */
+const recede = (t, i, n, sp = 1.3) => { const z = ((i / n) + t * sp) % 1; return { z, d: 0.04 + Math.pow(z, 2) * 1.6, a: Math.min(1, z * 4) * (z > 0.9 ? (1 - z) * 10 : 1) }; };
+Object.assign(JOURNEYS, {
+  observatory: {
+    passage(c, g, t, k, s, T) { // the meridian corridor: ribbed half-domes recede, a pearl meridian runs ahead; crank and the ribs turn
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.5;
+      c.fillStyle = "#080c18"; c.fillRect(0, 0, W, H);
+      for (let i = 11; i >= 0; i--) { const { d, a } = recede(t, i, 12), r = Math.hypot(W, H) * 0.45 * d, rot = s.crank * 0.2 + i * 0.1;
+        c.strokeStyle = rgbaHex("#b8875a", 0.55 * a); c.lineWidth = 1 + d * 6; c.beginPath(); c.arc(vx, vy, r, Math.PI + rot * 0.1, Math.PI * 2 + rot * 0.1); c.stroke();
+        c.strokeStyle = "rgba(" + P + "," + 0.12 * a + ")"; c.lineWidth = 1; for (let j = 1; j < 6; j++) { const q = Math.PI + j / 6 * Math.PI + rot * 0.3; line(c, vx + Math.cos(q) * r * 0.9, vy + Math.sin(q) * r * 0.9, vx + Math.cos(q) * r, vy + Math.sin(q) * r); } }
+      c.strokeStyle = "rgba(" + P + ",0.85)"; lw(c, g, 0.8); line(c, vx, H, vx, vy); glow(c, P, vx, vy, u * 0.08, 0.8);
+    },
+    interior(c, g, t, k, s, T) { // under the dome: the slit follows your crank; aim the telescope at the faint star and a constellation resolves
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.95, R = Math.min(W * 0.48, H * 0.9), slit = -Math.PI / 2 + s.x * 0.9, star = -Math.PI / 2 + 0.35;
+      c.fillStyle = "#0a0f1c"; c.fillRect(0, 0, W, H);
+      c.strokeStyle = rgbaHex("#b8875a", 0.35); lw(c, g); for (let i = 1; i < 12; i++) { const q = Math.PI + i / 12 * Math.PI; line(c, cx, cy, cx + Math.cos(q) * R, cy + Math.sin(q) * R); } for (let j = 1; j < 4; j++) ring(c, cx, cy, R * j / 4, Math.PI, TAU);
+      c.save(); c.translate(cx, cy); c.rotate(slit + Math.PI / 2); c.fillStyle = "#03050a"; c.fillRect(-R * 0.05, -R, R * 0.1, R * 0.8); c.restore();
+      const al = 1 - clamp(Math.abs(slit - star) / 0.15), sx = cx + Math.cos(slit) * R * 0.92, sy = cy + Math.sin(slit) * R * 0.92;
+      glow(c, P, cx + Math.cos(star) * R * 0.92, cy + Math.sin(star) * R * 0.92, u * 0.02, 0.3 + 0.7 * al);
+      c.strokeStyle = rgbaHex("#c8a060", 0.9); lw(c, g, 5); line(c, cx, cy - R * 0.15, lerp(cx, sx, 0.55), lerp(cy - R * 0.15, sy, 0.55));
+      if (al > 0.2) { c.strokeStyle = "rgba(" + P + "," + al + ")"; lw(c, g, 0.8); c.beginPath(); for (let i = 0; i < 5; i++) { const q = star + (h(i) - 0.5) * 0.5, rr = R * (0.6 + h(i + 2) * 0.3); i ? c.lineTo(cx + Math.cos(q) * rr, cy + Math.sin(q) * rr) : c.moveTo(cx + Math.cos(q) * rr, cy + Math.sin(q) * rr); } c.stroke(); }
+    },
+  },
+  aether: {
+    passage(c, g, t, k, s, T) { // rising through the glass layers: cloud bands fall past and each glass ring widens as you pass it; tilt leans the air
+      const { W, H, u } = g, cx = W / 2 + s.x * W * 0.05, cy = H * 0.5;
+      const sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#0d1a2e"); sky.addColorStop(1, "#1c2a3c"); c.fillStyle = sky; c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 10; i++) { const y = ((h(i) + t * 1.2) % 1) * H * 1.2 - H * 0.1; glow(c, "200,215,230", (h(i + 5) * W + s.x * W * 0.1 * h(i)), y, u * (0.2 + 0.2 * h(i + 1)), 0.25); }
+      for (let i = 5; i >= 0; i--) { const { d, a } = recede(t, i, 6, 0.9); c.strokeStyle = "rgba(" + (i % 2 ? "180,210,230" : P) + "," + 0.5 * a + ")"; c.lineWidth = 1 + d * 3; c.beginPath(); c.ellipse(cx, cy, W * 0.5 * d, H * 0.18 * d * (1 + s.y * 0.3), s.x * 0.2, 0, TAU); c.stroke(); }
+    },
+    interior(c, g, t, k, s, T) { // the weather-glass hall: tall glass columns whose haze, wind lines and drift lean the way you tilt (fictional air, no live data)
+      const { W, H, u } = g, n = W > H ? 7 : 4, sp = Math.min(W * 0.86, u * 1.6) / n;
+      c.fillStyle = "#0b1322"; c.fillRect(0, 0, W, H);
+      for (let i = 0; i < n; i++) { const x = W / 2 + (i - (n - 1) / 2) * sp, y0 = H * 0.18, hh = H * 0.64, lvl = 0.3 + 0.4 * h(i) + s.y * 0.15;
+        c.strokeStyle = "rgba(" + P + ",0.35)"; lw(c, g); c.strokeRect(x - sp * 0.3, y0, sp * 0.6, hh);
+        c.fillStyle = "rgba(170,200,225,0.16)"; c.fillRect(x - sp * 0.3, y0 + hh * (1 - lvl), sp * 0.6, hh * lvl);
+        c.strokeStyle = "rgba(220,230,240,0.35)"; for (let j = 0; j < 4; j++) { const y = y0 + hh * (0.2 + j * 0.2); c.beginPath(); for (let x2 = -sp * 0.28; x2 < sp * 0.28; x2 += sp * 0.04) c.lineTo(x + x2, y + Math.sin(x2 / sp * 12 + T / 600 + j + i) * sp * 0.03 + s.x * x2 * 0.2); c.stroke(); } }
+      glow(c, "200,225,240", W / 2, H * 0.1, u * 0.4, 0.3);
+    },
+  },
+  academia: {
+    passage(c, g, t, k, s, T) { // a corridor of slate boards; chalk constructions slide past, and your pointer leaves its own chalk line
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.5;
+      c.fillStyle = "#101418"; c.fillRect(0, 0, W, H);
+      for (let i = 9; i >= 0; i--) { const { d, a } = recede(t, i, 10); for (const sd of [-1, 1]) { const x = vx + sd * W * 0.34 * d, w = W * 0.12 * d, hh = H * 0.3 * d;
+        c.fillStyle = "rgba(30,40,44," + a + ")"; c.fillRect(x - w / 2, vy - hh / 2, w, hh); c.strokeStyle = "rgba(" + P + "," + 0.6 * a + ")"; c.lineWidth = 1; ring(c, x, vy, hh * 0.25 * (0.5 + h(i)), 0, TAU * (0.4 + 0.6 * h(i + sd))); line(c, x - w * 0.3, vy + hh * 0.3, x + w * 0.3, vy + hh * 0.3 - hh * 0.2 * h(i + 7)); } }
+      // the trail lives on the input state (the geometry object is rebuilt every frame)
+      s.trail = s.trail || []; if (s.speed > 0.02) { s.trail.push([px(g, s), py(g, s)]); if (s.trail.length > 30) s.trail.shift(); }
+      c.strokeStyle = "rgba(" + P + ",0.8)"; lw(c, g, 1.2); c.setLineDash([u * 0.01, u * 0.004]); c.beginPath(); s.trail.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); c.setLineDash([]);
+    },
+    interior(c, g, t, k, s, T) { // the lecture theatre: tiers of benches face a great slate where a pentagon-in-circle constructs itself; your chalk joins it
+      const { W, H, u } = g, cx = W / 2, by = H * 0.38, R = Math.min(W * 0.18, H * 0.2), f = seg(t, 0.05, 0.85);
+      c.fillStyle = "#0e1216"; c.fillRect(0, 0, W, H); c.fillStyle = "#1c2629"; c.fillRect(cx - R * 2.2, by - R * 1.4, R * 4.4, R * 2.8);
+      c.strokeStyle = "rgba(" + P + ",0.85)"; lw(c, g, 1.1); ring(c, cx, by, R, -Math.PI / 2, -Math.PI / 2 + TAU * Math.min(1, f * 2));
+      const pts = Array.from({ length: 5 }, (_, i) => [cx + Math.cos(-Math.PI / 2 + i * TAU / 5) * R, by + Math.sin(-Math.PI / 2 + i * TAU / 5) * R]), m = Math.floor(clamp((f - 0.5) * 2) * 5);
+      c.beginPath(); for (let i = 0; i <= m; i++) { const [x, y] = pts[i % 5]; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
+      const [lx, ly] = pts[m % 5]; c.setLineDash([u * 0.01, u * 0.006]); line(c, lx, ly, px(g, s), py(g, s)); c.setLineDash([]); glow(c, P, px(g, s), py(g, s), u * 0.03, 0.6);
+      for (let r = 0; r < 5; r++) { c.strokeStyle = "rgba(120,96,64," + (0.8 - r * 0.1) + ")"; lw(c, g, 3); c.beginPath(); c.ellipse(cx, H * 1.05, W * (0.3 + r * 0.1), H * (0.2 + r * 0.06), 0, Math.PI, TAU); c.stroke(); }
+    },
+  },
+  archimedes: {
+    passage(c, g, t, k, s, T) { // inside the screw: the helix turns around you and water climbs the flights; lift your pointer to raise it
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.5, lvl = clamp(0.5 - s.y * 0.45);
+      c.fillStyle = "#0a1218"; c.fillRect(0, 0, W, H);
+      for (let i = 13; i >= 0; i--) { const { d, a } = recede(t, i, 14, 1.1), r = Math.hypot(W, H) * 0.45 * d, rot = T / 700 + i * 0.45;
+        c.strokeStyle = rgbaHex(g.acc, 0.6 * a); c.lineWidth = 1 + d * 5; c.beginPath(); c.arc(cx, cy, r, rot, rot + Math.PI * 1.2); c.stroke();
+        c.strokeStyle = "rgba(120,170,200," + 0.5 * a + ")"; c.beginPath(); c.arc(cx, cy, r * 0.97, Math.PI * (0.5 - lvl * 0.5), Math.PI * (0.5 + lvl * 0.5)); c.stroke(); }
+    },
+    interior(c, g, t, k, s, T) { // the waterworks: a paddle wheel under a sluice; lift the gate and the wheel speeds with the water
+      const { W, H, u } = g, cx = W * 0.55, cy = H * 0.58, R = Math.min(W, H) * 0.3, gate = clamp(0.5 - s.y * 0.5), rot = T / 1000 * (0.4 + 2 * gate);
+      c.fillStyle = "#0b1218"; c.fillRect(0, 0, W, H);
+      c.fillStyle = "rgba(120,170,200,0.35)"; c.fillRect(0, cy - R * 1.05, cx - R * 0.2, R * 0.12 * (0.2 + gate)); c.fillRect(cx - R * 0.3, cy - R * 1.05, R * 0.12 * (0.2 + gate) + 2, R * 1.2);
+      c.fillStyle = "#2a2218"; c.fillRect(cx - R * 0.45, cy - R * 1.2 - gate * R * 0.3, R * 0.06, R * 0.3);
+      c.strokeStyle = rgbaHex(g.acc, 0.8); lw(c, g, 3); ring(c, cx, cy, R); ring(c, cx, cy, R * 0.15); for (let i = 0; i < 12; i++) { const a = rot + i / 12 * TAU; line(c, cx, cy, cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.fillStyle = "rgba(90,70,50,1)"; c.save(); c.translate(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.rotate(a); c.fillRect(-R * 0.02, -R * 0.08, R * 0.12, R * 0.16); c.restore(); }
+      c.fillStyle = "rgba(60,100,130,0.5)"; c.fillRect(0, cy + R * 0.85, W, H);
+    },
+  },
+  aesthetica: {
+    passage(c, g, t, k, s, T) { // a mosaic gallery: both walls are tesserae whose nacre sheen follows your viewing angle
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.5, ang = Math.atan2(s.y, s.x);
+      c.fillStyle = "#14131a"; c.fillRect(0, 0, W, H);
+      for (let i = 13; i >= 0; i--) { const { d, a } = recede(t, i, 14, 1.1); for (const sd of [-1, 1]) for (let j = 0; j < 6; j++) { const x = vx + sd * W * 0.4 * d, y = vy + (j - 2.5) * H * 0.12 * d, sz = H * 0.1 * d, sh = 0.5 + 0.5 * Math.cos(ang * 2 + i * 0.6 + j);
+        c.fillStyle = "rgba(" + (200 + 40 * sh | 0) + "," + (192 + 30 * sh | 0) + "," + (186 + 46 * (1 - sh) | 0) + "," + 0.7 * a + ")"; c.fillRect(x - sz / 2, y - sz / 2, sz * 0.92, sz * 0.92); } }
+    },
+    interior(c, g, t, k, s, T) { // the apse rosette: scattered tiles fall into a pattern where you bring your pointer (align)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.48, R = Math.min(W, H) * 0.42, mx = px(g, s), my = py(g, s);
+      c.fillStyle = "#121118"; c.fillRect(0, 0, W, H); glow(c, "240,230,220", cx, cy, R * 1.2, 0.18);
+      for (let r = 1; r <= 6; r++) for (let i = 0; i < r * 8; i++) { const a = i / (r * 8) * TAU, rr = R * r / 6.5, x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr, near = Math.max(clamp(1 - Math.hypot(x - mx, y - my) / (R * 0.5)), seg(t, 0.7, 1)), j = (1 - near) * R * 0.08;
+        const sh = 0.5 + 0.5 * Math.cos(a * 3 + r + T / 1500); c.fillStyle = "rgba(" + (205 + 35 * sh | 0) + "," + (194 + 30 * sh | 0) + "," + (188 + 40 * (1 - sh) | 0) + "," + (0.4 + 0.5 * near) + ")";
+        c.save(); c.translate(x + (h(i * r) - 0.5) * j, y + (h(i + r * 3) - 0.5) * j); c.rotate(a + (1 - near) * (h(i + r) - 0.5) * 2); c.fillRect(-R * 0.025, -R * 0.025, R * 0.05, R * 0.05); c.restore(); }
+    },
+  },
+});
 export const JOURNEY_IDS = Object.freeze(Object.keys(JOURNEYS));
