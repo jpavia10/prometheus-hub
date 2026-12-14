@@ -1,0 +1,39 @@
+name: Independent Carbon runtime proof
+on:
+  push:
+    branches: ['chatgpt/carbon-runtime-proof']
+    paths:
+      - 'tools/review/carbon_runtime.py'
+      - '.github/workflows/carbon-runtime-proof.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact source scope
+        run: |
+          git fetch --no-tags --depth=1 origin 486e37dde417424b76ce487724668295ced95407
+          git diff --exit-code 486e37dde417424b76ce487724668295ced95407 HEAD -- kit city-atlas review/living-world proofs/unit
+      - run: node --test proofs/unit/v41-world-director.test.mjs proofs/unit/v41-audio-focus.test.mjs proofs/unit/v41-pilot-catalog.test.mjs proofs/unit/v41-scene-compositor.test.mjs
+      - run: pip install --quiet playwright && python -m playwright install --with-deps chromium
+      - name: Four viewport CDP
+        run: |
+          python3 -m http.server 8382 --bind 127.0.0.1 >/tmp/carbon-runtime.log 2>&1 &
+          for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8382/ >/dev/null && break; sleep 0.2; done
+          python3 tools/review/carbon_runtime.py http://127.0.0.1:8382/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carbon-independent-four-viewports
+          path: carbon-runtime-proof/
+          if-no-files-found: warn
+          retention-days: 14
