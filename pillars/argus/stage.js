@@ -1,26 +1,41 @@
-/* Argus signature: the hundred eyes. Every picture the pillars hold turning on one ring in depth (Titan's coin photographs as they are
-   published, plus what you added here); the nearest one comes forward. With nothing yet, the eye itself, following your finger. */
+/* Argus signature: an orbit of explicitly local, allowed photographs.
+   External protected applications remain link-only. */
 (function () {
-  const I = PK.ink, TITAN = new URLSearchParams(location.search).get("titan") || "https://jpavia10.github.io/titan-reliquary/";
-  let pics = [], local = 0, titan = 0, tried = false;
-  const add = (src, label) => { const im = new Image(); im.decoding = "async"; im.src = src; pics.push({ im, label }); };
-  function load(api) { if (tried) return; tried = true;
-    fetch(TITAN + "data/index.json").then((r) => r.ok ? r.json() : null).then((ix) => { if (!ix) return; const list = (ix.flips || []).filter((f) => f.thumb && f.status !== "Removed"); titan = list.length;
-      for (const f of list.slice(0, 48)) add(TITAN + f.thumb, `${f.country || ""} ${f.year || ""}`.trim()); api && api.refresh(); }).catch(() => {});
-    readLocal(api); }
-  /* this device's photos: read at load and again whenever the album changes (Muse's phone walks, 12 Dec 2026: "Added on this device"
-     stayed at 0 while the album below showed the new photos) */
-  let localPics = [];
-  function readLocal(api) {
-    try { const r = indexedDB.open("prometheus-argus", 1); r.onupgradeneeded = () => r.result.createObjectStore("photos", { keyPath: "id" });
-      r.onsuccess = () => { try { const q = r.result.transaction("photos").objectStore("photos").getAll(); q.onsuccess = () => { const all = q.result || []; local = all.length;
-        pics = pics.filter((x) => !localPics.includes(x)); localPics.forEach((x) => { try { URL.revokeObjectURL(x.im.src); } catch (e) { /* fine */ } }); const before = pics.length;
-        for (const p of all.slice(0, 24)) if (p.blob) add(URL.createObjectURL(p.blob), p.pillar || ""); localPics = pics.slice(before); api && api.refresh(); }; } catch (e) { /* empty */ } }; } catch (e) { /* no storage */ } }
-  window.addEventListener("argus:changed", () => readLocal(api));
-  const api = PK.stage({
-    label: "Every picture the pillars hold, on one turning ring",
-    data() { return { n: pics.length, local, titan }; },
-    readouts(D) { return [{ v: D.titan || "—", k: "Titan coin photos" }, { v: D.local, k: "Added on this device" }, { v: D.n, k: "On the ring now" }]; },
+  const I=PK.ink,policy=window.ArgusPhotoPolicy;
+  let pics=[],local=0,tried=false,epoch=0,ended=false;
+  const release=()=>{for(const x of pics)URL.revokeObjectURL(x.im.src);pics=[];};
+  function readLocal(api){
+    if(ended)return;
+    const token=++epoch;tried=true;
+    try {
+      const req=indexedDB.open("prometheus-argus");
+      req.onupgradeneeded=()=>req.transaction.abort();
+      req.onsuccess=()=>{
+        const db=req.result;
+        if(ended||token!==epoch||!db.objectStoreNames.contains("photos")){db.close();return;}
+        try{
+          const tx=db.transaction("photos","readonly"),q=tx.objectStore("photos").getAll();
+          q.onsuccess=()=>{
+            if(ended||token!==epoch)return;
+            const allowed=(q.result||[]).filter(policy.allowPhoto);
+            local=allowed.length;release();
+            for(const p of allowed.slice(0,24))if(p.blob instanceof Blob&&/^image\/(png|jpeg|webp|gif|avif|bmp|x-ms-bmp)$/i.test(p.blob.type)){
+              const im=new Image();im.decoding="async";im.src=URL.createObjectURL(p.blob);pics.push({im,label:p.pillar||""});
+            }
+            api?.refresh();
+          };
+          tx.oncomplete=tx.onerror=tx.onabort=()=>db.close();
+        }catch{db.close();}
+      };
+    }catch{}
+  }
+  window.addEventListener("argus:changed",()=>readLocal(api));
+  window.addEventListener("pagehide",()=>{ended=true;epoch++;release();});
+  window.addEventListener("pageshow",e=>{if(e.persisted){ended=false;readLocal(api);}});
+  const api=PK.stage({
+    label:"Local photos on a turning ring",
+    data(){return {n:pics.length,local};},
+    readouts(D){return [{v:D.local,k:"Local album photos"},{v:D.n,k:"On the ring now"}];},
     draw(g, S, I) {
       const w = S.w, h = S.h, cx = w / 2, cy = h / 2, A = S.accent, B = S.accent2, ready = pics.filter((p) => p.im.complete && p.im.naturalWidth);
       if (!ready.length) {                                                                 // the eye
@@ -40,5 +55,5 @@
         if (front) { I.glow(g, A, 20); I.arc(g, it.x, y, size / 2 + 3, 0, Math.PI * 2, A, 2, 0.95); I.noGlow(g); I.text(g, I.fit(g, it.p.label, w - 40, 12, 500), cx, h - 16, { size: 12, align: "center" }); } });
     },
   });
-  load(api);
+  readLocal(api);
 })();
