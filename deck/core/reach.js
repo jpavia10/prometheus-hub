@@ -29,13 +29,32 @@ const field = (rec, path) => {
   return Array.isArray(v) ? v.join(", ") : v == null ? "" : String(v);
 };
 
-/** Records in any pillar that match, title matches first. Each result names its pillar and carries the address of the record itself. */
+/* V4.1 G0: manifest ownership is not permission to publish. No shared read without a public-class destination, an explicitly approved public declaration/field and a public row. Legacy missing visibility fails closed. Owner-local search remains in the owning app. */
+function publicSearchDeclaration(m,s){
+ const namespaces={sylade:"prometheus.sylade.",presence:"prometheus.presence.",elysium:"prometheus.elysium."};
+ if(!m||!s||!Object.hasOwn(namespaces,m.id)||m.state!=="live"||m.visibility!=="public"||s.visibility!=="public")return null;
+ if(m.route!==(m.id==="elysium"?"pillars/elysium/":"pillars/sylade/")||typeof s.key!=="string"||!s.key.startsWith(namespaces[m.id])||!Array.isArray(m.owns)||!m.owns.includes(s.key))return null;
+ const d=Array.isArray(m.records)&&m.records.find(x=>x&&x.key===s.key&&x.visibility==="public"&&(!x.storage||x.storage==="localStorage"));
+ if(!d||typeof d.collection!=="string"||!Array.isArray(d.publicFields)||!Array.isArray(s.text||[]))return null;
+ const fields=[s.title,...(s.text||[])];if(!fields.every(f=>typeof f==="string"&&/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(f)&&d.publicFields.includes(f)))return null;
+ return d;
+}
+function publicSearchRow(m,d,r){
+ if(!r||typeof r!=="object"||Array.isArray(r)||r.visibility!=="public"||typeof r.id!=="string"||!r.id||r.encrypted===true||r.protected===true)return false;
+ const p=globalThis.PRec;if(p?.visibility){try{if(!["standard","public"].includes(p.visibility(p.ref(m.id,d.collection,r.id))))return false;}catch{return false;}}
+ return true;
+}
+
+/** Search only approved public records; commands and routes remain independent. */
 export function searchRecords(q, limit = 8) {
   q = String(q || "").trim().toLowerCase();
   if (q.length < 2) return [];
   const out = [];
-  for (const m of loaded) for (const s of m.search || []) for (const rec of read(s.key)) {
-    if (!rec || (s.skip && rec[s.skip])) continue;
+  for (const m of loaded) for (const s of m.search || []) {
+    const decl = publicSearchDeclaration(m, s);
+    if (!decl) continue; // before any storage read
+    for (const rec of read(s.key)) {
+      if (!publicSearchRow(m, decl, rec) || (s.skip && rec[s.skip])) continue;
     const title = field(rec, s.title);
     let rank = title.toLowerCase().includes(q) ? 0 : -1, found = "";
     if (rank < 0) for (const f of s.text || []) {
@@ -47,6 +66,7 @@ export function searchRecords(q, limit = 8) {
       }
     }
     if (rank >= 0) out.push({ pillar: m.id, title, sub: `${m.name} · ${s.kind || "record"}${found ? " · " + found : ""}`, href: m.route + String(s.open || "").replace("{id}", encodeURIComponent(rec.id || "")), rank });
+  }
   }
   return out.sort((a, b) => a.rank - b.rank).slice(0, limit);
 }

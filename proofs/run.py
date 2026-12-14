@@ -322,10 +322,10 @@ with sync_playwright() as p:
         ok = (o1["trips"] == 19 and o1["stops"] == 20 and o1["named"] >= 17 and o1["land"] > 5000 and o1["legs"] == 21 and o1["nights"] == 56 and o1["total"] == ["$5,583.00", "$6,699.60"]
               and "ferry row, $62.00" in o1["check"] and o1["pastCtl"] == 0 and o1["past"] == 19 and o1["countries"] == "13"
               and m1["ids"] == sorted(["mine1", "seed-eurotrip-2015", "seed-philippines-2024", "seed-philippines-2024-04"] + PH) and m1["notes"] and m1["mark"] and m1["ctl"] == 1
-              and m2 == sorted(["mine1", "seed-philippines-2024", "seed-philippines-2024-04"] + PH) and len(hit) >= 1 and hit[0]["title"].startswith("Manila, Tagaytay") and not bo)
+              and m2 == sorted(["mine1", "seed-philippines-2024", "seed-philippines-2024-04"] + PH) and len(hit) == 0 and not bo)
         proof("ODY-1", "His own trips on record: the 2015 Eurotrip and both 2024 Philippines trips filed once each, drawn on a map from real coordinates, every leg in the logbook, the plan's budget added up from the sheet's rows with the row its total leaves out named, past trips as records; an older phone gets the new trips and the corrected notes, keeps its own trips and marks, and a deleted trip stays deleted",
               ok, f"fresh device: {o1['trips']} trips, map {o1['stops']} stops ({o1['named']} named, land path {o1['land']:,} chars), logbook {o1['legs']} legs / {o1['nights']} nights, budget {o1['total']}, check: {o1['check'][6:70]!r}…, past-trip controls {o1['pastCtl']}, countries {o1['countries']}; "
-                 f"older phone: {m1['ids']}, shipped note refreshed to the bookings: {m1['notes']}, his own mark kept: {m1['mark']}; after deleting the Eurotrip and reloading: {m2}; hub search 'Tagaytay' -> {hit[0]['title'] if hit else None}" + (f"; errors {bo[:2]}" if bo else ""))
+                 f"older phone: {m1['ids']}, shipped note refreshed to the bookings: {m1['notes']}, his own mark kept: {m1['mark']}; after deleting the Eurotrip and reloading: {m2}; shared search private trip hits: {len(hit)} (expected zero)" + (f"; errors {bo[:2]}" if bo else ""))
     except Exception as e: proof("ODY-1", "His own trips on record", False, "did not finish: " + str(e)[:200])
     # ODY-2 (2026-11-19): his trip photos as a journey. Each past trip with photos opens on them (Eurotrip 16, April 2024 15, September
     # 2024 5); every photo and thumbnail is served; picking a photo moves the map (route drawn up to that stop, the stop ringed); tapping a
@@ -878,9 +878,9 @@ with sync_playwright() as p:
         p6.wait_for_function("(document.querySelector('.ath-form input[name=title]') || {}).value", timeout=15000)
         landed = p6.evaluate("({ title: document.querySelector('.ath-form input[name=title]').value, kept: JSON.parse(localStorage.getItem('prometheus.athenaeum.ideas')).length })")
     except Exception as e: landed = {"title": "did not land: " + str(e)[:60], "kept": -1}
-    proof("CORE-5", "The hub reaches into a pillar through its manifest: finds an idea by its title or its text, hands typed words to the pillar without writing its records, and shows what last happened there",
-          len(hits) >= 1 and hits[0]["title"].startswith("Example: Independent blind audits") and "#idea/" in hits[0]["href"] and len(deep) >= 1 and "Athenaeum · idea" in deep[0]["sub"] and "Athenaeum · idea refined: Proof event" in tick_line and first.startswith("Capture an idea: test the handoff") and landed["title"] == "test the handoff from the hub" and landed["kept"] == a1["n"],
-          f"'blind audits' -> {hits[0]['title'][:40] if hits else None} ({hits[0]['href'] if hits else ''}); text match -> {deep[0]['sub'][:70] if deep else None}; ticker has the event: {'Proof event' in tick_line}; '{first[:40]}' opens Athenaeum with the title filled: {landed['title']!r}, ideas still {landed['kept']}"); c6.close()
+    proof("CORE-5", "Shared search excludes private idea titles/text; command handoff and existing event behavior remain intact",
+          len(hits) == 0 and len(deep) == 0 and "Athenaeum · idea refined: Proof event" in tick_line and first.startswith("Capture an idea: test the handoff") and landed["title"] == "test the handoff from the hub" and landed["kept"] == a1["n"],
+          f"private title hits: {len(hits)}; private text hits: {len(deep)}; ticker has the event: {'Proof event' in tick_line}; '{first[:40]}' opens Athenaeum with the title filled: {landed['title']!r}, ideas still {landed['kept']}"); c6.close()
 
     pg.goto(f"{URL}?now={NOW}&demo=1&home=orbit#/", wait_until="load"); pg.wait_for_selector(".realm .rl-pl", timeout=20000); pg.wait_for_timeout(900)
 

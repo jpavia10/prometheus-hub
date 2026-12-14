@@ -13,7 +13,7 @@ Architecture Stage 2 of `docs/CHARTER.md`. Active across every local pillar (`MA
 Run `node tools/registry/validate.mjs` to fail CI/checks on duplicate IDs, route collisions, missing HTML/manifest/stage files, active `fleet` leaks, or external pillar boundary violations.
 
 ## 2. Pillar Manifests (`pillars/<id>/pillar.json`)
-Every local pillar ships a manifest (`manifest: 1`, `id`, `name`, `state`, `route`, `mission`, `signature`, `owns`, `publishes`, `search`, `commands`) read by `deck/core/reach.js`. The Hub reads declared `localStorage` keys strictly read-only without importing pillar code; every search result opens the authoritative record inside its own pillar.
+Every local pillar ships a manifest (`manifest: 1`, `id`, `name`, `state`, `route`, `mission`, `signature`, `owns`, `publishes`, `search`, `commands`) read by `deck/core/reach.js`. V4.1: shared Reach search permits only public-class destinations (Sylade/presence and Elysium), manifest/search/collection/row `visibility:"public"`, an owned local key in that destination's namespace, and fields in the collection's explicit `publicFields` allowlist. Missing/unknown/private/encrypted/protected classifications fail closed before title or snippet inspection. No current public collection is promoted. Owner-local record search and route/command navigation remain available. Other event, graph and backup surfaces require their separate audit.
 
 Each local manifest also declares three arrays. A pillar is complete only when all three are present and well formed:
 
