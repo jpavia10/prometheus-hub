@@ -431,3 +431,22 @@ body.my-table .pk-stage { display: none; }   /* the table is the instrument whil
   .lt-mist, .lt-fresh, .lt-candle .lt-flame, .lt-node.lt-here i, .lt-dealing, .lt-tumble .lt-die, .lt-sealing, .lt-pulsing, .lt-rewinding, .lt-fading .lt-art, .lt-atlas-open .lt-atlas { animation: none !important; }
   .lt-inspect, .lt-meter i { transition: none !important; }
 }
+
+/* ---------- the storyteller (duet/mythos-r3-teller) ---------- */
+.lt-teller { display: grid; gap: 8px; }
+.lt-tellbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lt-tellname { font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--lt-amber); margin-right: 4px; }
+.lt-tpick { min-height: 34px; padding: 4px 12px; font-size: 13px; }
+.lt-tellwork { display: grid; gap: 8px; padding: 12px; border-radius: 14px; border: 1px dashed rgba(240, 201, 138, .32); background: var(--lt-card); }
+.lt-tellwork .lt-acts { justify-content: flex-start; }
+.lt-answer, .lt-brief { width: 100%; min-height: 84px; resize: vertical; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.lt-asking { margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--lt-ink2); }
+.lt-asking::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--lt-amber); animation: lt-breathe 1.6s ease-in-out infinite; }
+@keyframes lt-breathe { 50% { opacity: .25; transform: scale(.7); } }
+.lt-by { margin-left: 8px; font-style: normal; font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--lt-amber); }
+.lt-tale { display: grid; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(240, 201, 138, .16); }
+.lt-why summary { cursor: pointer; font: 500 13px var(--sans); color: var(--lt-amber); min-height: 32px; display: flex; align-items: center; }
+.lt-why ul, .lt-aside { margin: 4px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.45; color: var(--lt-ink2); }
+.lt-aside li { color: var(--faint); }
+.lt-waiting .lt-tellbar { opacity: .55; }
+@media (prefers-reduced-motion: reduce) { .lt-asking::before { animation: none; } }

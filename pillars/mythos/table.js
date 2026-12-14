@@ -32,7 +32,10 @@
 
   /* ---------- state: `world` is always the last saved revision ---------- */
   let world = null, proposal = null, creating = false, failed = null, sheet = false, atlas = false, busy = false, pastRev = null;
-  const REG = window.MYTHOS_CAPABILITIES || null, ST = window.MYTHOS_STAGE || null;
+  /* the storyteller: tale is what it said about the proposal on show (source, why, notes, its own cues); telling is a
+     model answer still on its way, which Stop, Cancel, a new world or a new turn all set aside */
+  let tale = null, teller = "loom", telling = null, devStatus = "absent";
+  const REG = window.MYTHOS_CAPABILITIES || null, ST = window.MYTHOS_STAGE || null, TL = window.MYTHOS_TELLER || null;
   let cues = { cues: [], dropped: [] };
 
   /* ---------- skeleton (no user data in these strings) ---------- */
@@ -83,11 +86,16 @@
         <div class="lt-event" role="group" hidden></div>
         <div class="lt-proposal" hidden></div>
         <div class="lt-chips" role="group" aria-label="Quick changes"></div>
+        <div class="lt-teller" hidden>
+          <div class="lt-tellbar" role="group" aria-label="Storyteller"><span class="lt-tellname">Storyteller</span></div>
+          <div class="lt-tellwork" hidden></div>
+        </div>
         <form class="lt-form" novalidate>
           <label class="lt-sr" for="lt-action">What happens next?</label>
           <textarea id="lt-action" class="lt-input" rows="1" maxlength="1000" placeholder="What happens next?" autocomplete="off" enterkeyhint="go"></textarea>
           <div class="lt-acts">
             <button class="btn quiet small lt-undo" type="button" data-act="undo">Undo</button>
+            <button class="btn quiet lt-tell" type="button" data-act="tell" hidden>Tell it</button>
             <button class="btn lt-go" type="submit">Preview</button>
           </div>
         </form>
@@ -839,15 +847,17 @@
     if (!proposal) return;
     const p = proposal;
     if (!p.ok) {
-      prop.append(el("p", { class: "lt-tk", text: "That turn can't happen yet" }),
+      prop.append(el("p", { class: "lt-tk", text: tale ? `${tellerName(tale.source)} suggested something this world can't do` : "That turn can't happen yet" }),
         el("ul", { class: "lt-errs" }, ...p.errors.map((x) => el("li", { text: x }))),
-        el("div", { class: "lt-acts" }, el("button", { class: "btn quiet small", type: "button", onclick: () => { proposal = null; renderProposal(); input.focus(); } }, "Change it")));
+        tale && tale.action ? el("p", { class: "lt-fine" }, "It said: ", el("code", { text: tale.action })) : null,
+        el("div", { class: "lt-acts" }, el("button", { class: "btn quiet small", type: "button", onclick: () => { proposal = null; tale = null; renderProposal(); input.focus(); } }, "Change it")));
       return;
     }
     const none = !p.changes.length && !p.rolls.length && !p.factsAdded.length && !(p.story || []).length;
     const reacts = (p.story || []).some((b) => ["rule", "quest", "event"].includes(b.kind));
-    prop.append(...[el("p", { class: "lt-tk", text: `Preview · turn ${world.turns + 1}` }),
+    prop.append(...[el("p", { class: "lt-tk", text: `Preview · turn ${world.turns + 1}` }, tale ? el("em", { class: "lt-by", text: tellerName(tale.source) }) : null),
       ...turnBody(p),
+      tale ? taleView(tale) : null,
       none ? el("p", { class: "lt-fine", text: "Story only. No field changes." }) : null,
       reacts ? el("p", { class: "lt-fine", text: "Includes how the world answers: its rules, quests and events. Nothing is saved until you confirm." }) : null,
       el("div", { class: "lt-acts" },
@@ -858,6 +868,8 @@
     if (!world) return;
     const text = input.value.trim();
     if (!text) { input.focus(); return; }
+    halt();
+    tale = null;
     proposal = E.step(world, text);
     renderProposal();
     const b = prop.querySelector(".lt-confirm") || prop.querySelector("button");
@@ -910,11 +922,12 @@
     const n = world.turns + 1;
     apply(proposal).then((r) => {
       if (!r) return;
-      proposal = null; input.value = ""; grow();
+      const told = tale;
+      proposal = null; tale = null; input.value = ""; grow();
       render();
       const last = chron.lastElementChild;
       if (last) { last.classList.add("lt-fresh"); last.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" }); }
-      stage(r.entry, last);
+      stage(r.entry, last, told ? told.cues : null);
       const waits = world.marks && world.marks.pending ? eventOf(world.marks.pending) : null;
       say(`Turn ${n} saved.` + (waits ? ` ${waits.title}: choose an answer.` : ""));
       const first = waits && evBox.querySelector(".lt-choice");
@@ -936,10 +949,124 @@
     });
   }
 
+  /* ---------- the storyteller ----------
+     A storyteller only ever proposes. Its answer is read by the engine (fromSuggestion), previewed like any other
+     turn with its reasons and anything set aside, and saved only when the player confirms. */
+  const tellWork = $(".lt-tellwork");
+  function tellerName(id) { return id === "device" ? "The model on this device" : id === "paste" ? "Your AI" : "The storyteller"; }
+  function taleView(t) {
+    const bits = [];
+    if (t.why && t.why.length) bits.push(el("details", { class: "lt-why" }, el("summary", { text: "Why this" }), el("ul", null, ...t.why.map((w) => el("li", { text: w })))));
+    const aside = [...(t.notes || []), ...(t.dropped || []).map((d) => `"${String(d.id).slice(0, 40)}" was left out: ${d.why}.`)];
+    if (aside.length) bits.push(el("ul", { class: "lt-aside", "aria-label": "Set aside" }, ...aside.map((n) => el("li", { text: n }))));
+    if (t.cues && t.cues.length) bits.push(el("p", { class: "lt-fine", text: "With this turn: " + t.cues.map((c) => c.id).join(", ") + ". Look only, never saved." }));
+    return bits.length ? el("div", { class: "lt-tale" }, ...bits) : null;
+  }
+  function renderTeller() {
+    const box = $(".lt-teller"), tbtn = $(".lt-tell");
+    const on = !!(TL && world && REG);
+    box.hidden = !on; tbtn.hidden = !on;
+    if (!on) return;
+    const bar = $(".lt-tellbar");
+    bar.replaceChildren(el("span", { class: "lt-tellname", text: "Storyteller" }),
+      ...TL.PROVIDERS.filter((p) => p.id !== "device" || devStatus === "available").map((p) =>
+        el("button", { class: "lt-pill lt-tpick", type: "button", "data-act": "teller", "data-teller": p.id, "aria-pressed": teller === p.id ? "true" : "false", title: p.detail },
+          p.id === "loom" ? "Offline" : p.id === "device" ? "On this device" : "Another AI")));
+    tbtn.disabled = !!(world.marks && world.marks.pending) || !!telling;
+    tbtn.title = world.marks && world.marks.pending ? "Answer the event first." : "Write what you want to happen, or leave it blank, and the storyteller proposes the turn.";
+    if (teller !== "paste" && !telling) { tellWork.hidden = true; tellWork.replaceChildren(); }
+  }
+  function pickTeller(id) {
+    if (!TL || !TL.PROVIDERS.some((p) => p.id === id)) return;
+    halt(); teller = id; renderTeller();
+    if (id === "paste") showPaste();
+    say(`${tellerName(id)} will tell the next turn.`);
+  }
+  function showTale(r, base) {
+    if (world !== base || world.rev !== base.rev) { say("The world moved on while the storyteller was answering, so that answer was set aside."); return; }
+    proposal = r.proposal || { ok: false, errors: r.errors || ["The storyteller's answer couldn't be used."], changes: [], rolls: [], factsAdded: [] };
+    if (!r.proposal) proposal.ok = false;
+    tale = { source: r.source, why: r.why || [], notes: r.notes || [], cues: r.cues || [], dropped: r.dropped || [], action: r.action || "" };
+    renderProposal();
+    const b = prop.querySelector(".lt-confirm") || prop.querySelector("button");
+    if (b) b.focus({ preventScroll: true });
+    prop.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" });
+    say(proposal.ok ? `${tellerName(r.source)} proposes turn ${world.turns + 1}. Confirm it or cancel.` : `${tellerName(r.source)}'s suggestion can't happen yet.`);
+  }
+  function failTale(source, error, notes) {
+    proposal = { ok: false, errors: [error], changes: [], rolls: [], factsAdded: [] };
+    tale = { source, why: [], notes: notes || [], cues: [], dropped: [] };
+    renderProposal();
+  }
+  function tell() {
+    if (!TL || !world || busy || telling) return;
+    if (world.marks && world.marks.pending) { say("Answer the event first."); return; }
+    const intent = input.value.trim(), base = world;
+    closeSheet();
+    if (teller === "paste") { showPaste(); return; }
+    if (teller === "device") {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 90000);
+      telling = { ctl, base };
+      tellWork.hidden = false;
+      tellWork.replaceChildren(el("p", { class: "lt-asking", role: "status" }, "Asking the model on this device. It can take a while. ", el("button", { class: "btn quiet small", type: "button", "data-act": "stop" }, "Stop")));
+      renderTeller();
+      TL.device(world, REG, intent, { signal: ctl.signal, providers: ST ? ST.providers() : [] }).then((a) => {
+        clearTimeout(timer);
+        if (!telling || telling.ctl !== ctl) return;   // stopped, or replaced by something newer
+        telling = null; tellWork.hidden = true; tellWork.replaceChildren(); renderTeller();
+        if (world !== base) return;
+        if (!a.ok) { failTale("device", a.error === "Stopped." ? "The model took too long, so it was stopped. Nothing was changed." : a.error, a.notes); return; }
+        const r = TL.tell(world, REG, a.suggestion, { providers: ST ? ST.providers() : [] });
+        showTale({ ...r, notes: a.notes }, base);
+      });
+      return;
+    }
+    const s = TL.loom(world, intent);
+    if (s.error) { failTale("loom", s.error); return; }
+    showTale(TL.tell(world, REG, s, { providers: ST ? ST.providers() : [] }), base);
+  }
+  function halt(msg) {
+    if (!telling) return;
+    try { telling.ctl.abort(); } catch (_) { /* already stopped */ }
+    telling = null; tellWork.hidden = true; tellWork.replaceChildren(); renderTeller();
+    if (msg) say(msg);
+  }
+  function showPaste() {
+    if (!world) return;
+    tellWork.hidden = false;
+    tellWork.replaceChildren(
+      el("p", { class: "lt-fine", text: "Copy the brief into any AI you choose, then paste its answer here. Nothing is sent from this page, and nothing is saved until you confirm the turn." }),
+      el("div", { class: "lt-acts" }, el("button", { class: "btn quiet small", type: "button", "data-act": "copybrief" }, "Copy the brief")),
+      el("label", { class: "lt-sr", for: "lt-answer", text: "The AI's answer" }),
+      el("textarea", { id: "lt-answer", class: "lt-input lt-answer", rows: "3", maxlength: String(TL.MAX_ANSWER), placeholder: "Paste the AI's answer", autocomplete: "off" }),
+      el("div", { class: "lt-acts" }, el("button", { class: "btn small", type: "button", "data-act": "readanswer" }, "Read the answer")));
+  }
+  function copyBrief(btn) {
+    if (!world || !TL) return;
+    const text = TL.prompt(world, REG, input.value.trim(), { providers: ST ? ST.providers() : [] });
+    const done = (ok) => { btn.textContent = ok ? "Copied" : "Couldn't copy"; say(ok ? "The brief is copied. Paste it into your AI." : "The browser didn't allow copying. Select the brief below and copy it."); if (!ok) showBrief(text); setTimeout(() => { btn.textContent = "Copy the brief"; }, 2500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
+    else done(false);
+  }
+  function showBrief(text) {
+    if (tellWork.querySelector(".lt-brief")) return;
+    tellWork.insertBefore(el("textarea", { class: "lt-input lt-brief", rows: "4", readonly: "readonly", "aria-label": "The brief" }, text), tellWork.children[2] || null);
+  }
+  function readAnswer() {
+    if (!world || !TL) return;
+    const box = $("#lt-answer"), base = world;
+    const a = TL.parse(box ? box.value : "");
+    if (!a.ok) { failTale("paste", a.error, a.notes); return; }
+    showTale({ ...TL.tell(world, REG, { ...a.suggestion, source: "paste" }, { providers: ST ? ST.providers() : [] }), notes: a.notes }, base);
+  }
+  if (TL) TL.deviceStatus().then((s) => { devStatus = s; if (world) renderTeller(); });
+
   /* ---------- presentation: only cues present() picks from the registry ---------- */
-  function stage(entry, node) {
+  function stage(entry, node, extra) {
     if (!world || !REG) { cues = { cues: [], dropped: [] }; if (ST) ST.play([], {}); return; }
     cues = E.present(world, entry || null, REG, { providers: ST ? ST.providers() : [] });
+    /* a storyteller's cues are presentation only: they play once with the turn they came with and are never saved */
+    for (const c of extra || []) if (!cues.cues.some((x) => x.id === c.id)) cues.cues.push({ ...c, source: "storyteller" });
     root.dataset.cues = cues.cues.map((c) => c.id).join(" ");
     if (ST) ST.play(cues.cues, { fresh: !!entry, node });
   }
@@ -988,7 +1115,7 @@
     $(".lt-create").hidden = mode !== "create";
     for (const s of [".lt-head", ".lt-chron", ".lt-compose"]) $(s).hidden = mode !== "play";
     if (mode === "create") renderCreate();
-    renderHead(); renderScene(); renderChronicle(); renderInspector(); renderWorlds(); renderEvent(); renderChips(); renderProposal();
+    renderHead(); renderScene(); renderChronicle(); renderInspector(); renderWorlds(); renderEvent(); renderChips(); renderTeller(); renderProposal();
     renderMap(); renderTimeline(); inspectRev(pastRev);
     root.classList.toggle("lt-has-world", !!world);
   }
@@ -997,6 +1124,7 @@
   function open(id) {
     const r = store.load(id);
     if (!r.ok) { alertMsg(r.error); return; }
+    halt(); tale = null;
     world = r.world; proposal = null; failed = null; creating = false; pastRev = null; alertMsg(null);
     store.setActive(world.id);
     closeSheet(); render(); stage(null);
@@ -1005,7 +1133,7 @@
     if (!world || !store) return;
     const r = store.load(world.id);
     if (r.ok) { world = r.world; } else { world = null; }
-    proposal = null; pastRev = null;
+    halt(); proposal = null; tale = null; pastRev = null;
     render(); stage(null);
     if (note) alertMsg(note);
   }
@@ -1066,7 +1194,8 @@
   pane.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (sheet || atlas) { e.preventDefault(); closeSheet(); }
-    else if (proposal) { e.preventDefault(); proposal = null; renderProposal(); input.focus(); }
+    else if (telling) { e.preventDefault(); halt("Stopped. Nothing was changed."); }
+    else if (proposal) { e.preventDefault(); proposal = null; tale = null; renderProposal(); input.focus(); }
   });
   pane.addEventListener("click", (e) => {
     const g = e.target.closest("[data-go]");
@@ -1079,7 +1208,12 @@
     if (!b || !pane.contains(b)) return;
     const act = b.dataset.act;
     if (act === "confirm") confirmTurn();
-    else if (act === "cancel") { proposal = null; renderProposal(); input.focus(); }
+    else if (act === "cancel") { halt(); proposal = null; tale = null; renderProposal(); input.focus(); }
+    else if (act === "tell") tell();
+    else if (act === "teller") pickTeller(b.dataset.teller);
+    else if (act === "stop") { halt("Stopped. Nothing was changed."); }
+    else if (act === "copybrief") copyBrief(b);
+    else if (act === "readanswer") readAnswer();
     else if (act === "undo") doUndo();
     else if (act === "sheet") openSheet();
     else if (act === "atlas") openAtlas();

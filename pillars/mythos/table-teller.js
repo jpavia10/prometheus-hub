@@ -1,0 +1,280 @@
+/* Mythos storyteller (Duet, flagship increment on top of V4.1 31-MYTHOS-01/02/08).
+
+   The storytelling architecture keeps three things apart:
+     1. the authoritative world state, which only the engine changes, one confirmed revision at a time;
+     2. the story, which a storyteller proposes as { narration, effects, facts, cues } and which the engine reads back
+        through fromSuggestion(): effects in the table's own grammar, cues only from the capability registry;
+     3. the presentation, which the stage plays from registered cues and never feeds back into the state.
+
+   Storytellers (all optional except the first, none needs an account, a paid service or a network call):
+     - "loom":   the offline storyteller. Deterministic: the same world, revision and intent always give the same
+                 proposal. It reads the scene, the cast, their stats and bonds, the world's resources and its facts,
+                 and proposes a check with consequences the player can read before confirming.
+     - "device": a model the browser already runs on this device (the Prompt API's LanguageModel), used only when the
+                 browser reports it "available". This file never starts a model download.
+     - "paste":  any other AI the owner chooses. The table copies a self-contained brief; the owner pastes the answer
+                 back. Malformed answers are read as far as they safely can be, and everything set aside is named.
+   Whatever a storyteller says, nothing is saved until the player confirms the previewed turn. */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./table-engine.js"));
+  else root.MYTHOS_TELLER = factory(root.MYTHOS_WORLD);
+})(typeof self !== "undefined" ? self : this, function (E) {
+  "use strict";
+  const lower = (s) => String(s == null ? "" : s).toLowerCase();
+  const plain = (o) => !!o && typeof o === "object" && !Array.isArray(o) && Object.getPrototypeOf(o) === Object.prototype;
+  const clean = (s, n) => String(s == null ? "" : s).replace(/[;\n\r]+/g, ", ").replace(/\s+/g, " ").trim().slice(0, n);
+  const MAX_ANSWER = 20000;
+
+  /* ---------- a seeded choice: same world, revision and intent, same story ---------- */
+  function seeded(world, intent) {
+    const h = E.sha256(`${world.id}|${world.rev}|${world.seed}|${lower(intent).trim()}`);
+    let i = 0;
+    return (n) => { const v = parseInt(h.slice((i * 6) % 54, (i * 6) % 54 + 6), 16); i++; return n > 0 ? v % n : 0; };
+  }
+  const pickOf = (rnd, list) => list[rnd(list.length)];
+
+  /* ---------- reading an intent against the world ---------- */
+  const KINDS = {
+    mind: { words: /\b(search|look|read|study|find|listen|notice|think|navigate|plan|solve|decipher|remember|map|track|examine|inspect|scout|watch|learn|translate|investigate|chart|steer|spot)\w*/i,
+      stat: /wit|mind|int|reason|lore|sense|wis|percep|know|insight|clever/i },
+    body: { words: /\b(climb|fight|push|lift|swim|run|break|force|endure|carry|haul|repair|mend|row|jump|chase|hold|brace|dig|bail|patch|wrestle|sprint|hunt|forage|fish)\w*/i,
+      stat: /grit|str|body|might|brawn|tough|endur|con|dex|agil|vigor|power/i },
+    heart: { words: /\b(talk|persuade|comfort|sing|calm|convince|charm|ask|plead|bargain|lie|trust|promise|pray|console|reassure|tell|befriend|apolog|hum|soothe|negotiate|beg)\w*/i,
+      stat: /heart|charm|cha|will|spirit|presence|soul|empath|nerve|faith|kind/i },
+  };
+  const COST = /health|\bhp\b|hull|food|suppl|stamina|sanity|light|torch|oil|water|morale|time|fuel|ammo|life|ration|hope|strength|integrity|armou?r/i;
+  const GAIN = /gold|credit|coin|treasure|\bxp\b|clue|lore|reputation|favou?r|renown|secret|silver|score|insight|salvage|loot|relic|knowledge|evidence|charts?|maps?/i;
+  const words = (s) => lower(s).split(/[^a-z0-9']+/).filter((w) => w.length > 2);
+  const mentions = (text, name) => {
+    const t = lower(text), n = lower(name);
+    if (n && new RegExp(`(^|[^a-z0-9])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(t)) return true;
+    const w = words(name).filter((x) => !["the", "and", "of"].includes(x));
+    return w.length > 0 && w.every((x) => t.includes(x));
+  };
+
+  function kindOf(intent) {
+    for (const k of ["body", "heart", "mind"]) if (KINDS[k].words.test(intent)) return k;
+    return null;
+  }
+  /** The scene as the storyteller sees it: who acts, where, with whom, and what the world can spend or gain. */
+  function read(world, intent) {
+    const marks = world.marks || {};
+    const here = marks.at ? (world.places || []).find((p) => p.id === marks.at) : null;
+    const cast = world.characters || [];
+    const at = (c) => { const i = lower(intent).indexOf(lower(c.name)); return i < 0 ? 1e6 : i; };
+    const named = cast.filter((c) => mentions(intent, c.name)).sort((x, y) => at(x) - at(y));
+    const stats = (world.charFields || []).filter((f) => f.type === "int");
+    const kind = kindOf(intent);
+    let stat = null;
+    if (stats.length) stat = (kind && stats.find((f) => KINDS[kind].stat.test(f.label))) || null;
+    const statOf = (c, f) => (c && c.stats && Number.isSafeInteger(c.stats[f.id]) ? c.stats[f.id] : 0);
+    let actor = named[0] || null;
+    if (!actor && cast.length) {
+      const by = stat || stats[0];
+      actor = by ? cast.slice().sort((a, b) => statOf(b, by) - statOf(a, by))[0] : cast[0];
+    }
+    if (!stat && stats.length && actor) stat = stats.slice().sort((a, b) => statOf(actor, b) - statOf(actor, a))[0];
+    const partner = named.find((c) => !actor || c.id !== actor.id) || null;
+    const bond = partner && actor ? (world.relations || []).find((r) => (r.a === actor.id && r.b === partner.id) || (r.a === partner.id && r.b === actor.id)) : null;
+    const travel = (E.suggestActions(world, 40) || []).filter((s) => s.kind === "travel");
+    const goTo = travel.find((s) => mentions(intent, s.label.replace(/^Go to /, "")));
+    const ints = world.fields.filter((f) => f.type === "int");
+    const room = (f, d) => { const v = world.values[f.id]; return d > 0 ? !Number.isFinite(f.max) || v < f.max : !Number.isFinite(f.min) || v > f.min; };
+    const costs = ints.filter((f) => COST.test(f.label) && room(f, -1));
+    const gains = ints.filter((f) => GAIN.test(f.label) && room(f, +1));
+    const toggles = world.fields.filter((f) => f.type === "boolean" && world.values[f.id] !== true && words(f.label).some((w) => lower(intent).includes(w.replace(/(ed|s)$/, ""))));
+    const memory = (world.facts || []).slice().reverse().find((f) => (here && mentions(f, here.name)) || (actor && mentions(f, actor.name))) || null;
+    const quest = (world.quests || []).find((q) => !(marks.done || []).includes(q.id)) || null;
+    return { here, actor, partner, bond, stat, kind, goTo, costs, gains, toggles, memory, quest, statOf, pending: marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null };
+  }
+
+  /* ---------- the offline storyteller ---------- */
+  const MOOD = {
+    mind: ["{a} goes quiet and reads the signs one at a time.", "{a} looks closer than anyone else would.", "{a} takes it slowly, piece by piece."],
+    body: ["{a} sets their shoulders to it.", "{a} goes at it with both hands.", "{a} braces and pushes on."],
+    heart: ["{a} chooses gentle words.", "{a} speaks plainly, then waits.", "{a} lowers their voice and tries."],
+    none: ["{a} decides not to wait.", "{a} steps forward.", "{a} takes the moment."],
+  };
+  const firstSentence = (t) => { const m = /^(.{12,220}?[.!?])(\s|$)/.exec(String(t || "").trim()); return m ? m[1] : ""; };
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  /** "Mara searches the planks" stays as written; "light the lamp" becomes "Mara sets out to light the lamp". */
+  function deed(intent, actor, all) {
+    if (all.some((c) => new RegExp(`^${esc(lower(c.name))}\\b`).test(lower(intent)))) return cap(intent) + ".";
+    if (/^(we|i|they|the party|everyone)\b/i.test(intent)) return cap(intent) + ".";
+    return `${actor} sets out to ${intent.charAt(0).toLowerCase() + intent.slice(1)}.`;
+  }
+
+  /** loom(world, intent) -> a suggestion { narration, effects, facts, cues, why } or { error }. Deterministic. */
+  function loom(world, intent) {
+    intent = clean(intent, 300).replace(/[.!?]+$/, "");
+    const s = read(world, intent);
+    if (s.pending) return { error: `"${s.pending.title}" is waiting for an answer first. Pick one of its choices.` };
+    const rnd = seeded(world, intent);
+    const why = [], effects = [], facts = [];
+    const a = s.actor ? s.actor.name : "The party";
+    const cast = world.characters || [];
+    let told;
+    if (!intent) {
+      told = s.quest ? `${a} turns to the task at hand: ${s.quest.title.charAt(0).toLowerCase() + s.quest.title.slice(1)}.` : s.here ? `${a} looks around ${s.here.name} for what it is hiding.` : `${a} takes stock.`;
+      why.push(s.quest ? `Nothing was asked, so ${a} turns to the open quest "${s.quest.title}".` : `Nothing was asked, so ${a} takes stock.`);
+    } else told = deed(intent, a, cast);
+    // travel is a plain move; the world's own rules and events answer it
+    if (s.goTo) {
+      const where = s.goTo.label.replace(/^Go to /, "");
+      effects.push(s.goTo.action);
+      why.push(`${where} is a path from here, so the party goes, and the world's own rules and events meet them there.`);
+      const narration = s.here ? `${a} leads the way out of ${s.here.name}, toward ${where}.` : `${a} leads the way toward ${where}.`;
+      return { narration, effects, facts, cues: [], why, source: "loom" };
+    }
+    // a test of the actor, with consequences drawn from what this world can spend and gain
+    const parts = [];
+    const scene = s.here ? firstSentence(s.here.text) : "";
+    if (scene && rnd(2) === 0) parts.push(scene);
+    parts.push(told, pickOf(rnd, MOOD[s.kind || "none"]).replace("{a}", a));
+    if (s.memory) parts.push(`${a} remembers: ${s.memory.replace(/[.!]$/, "")}.`);
+    if (s.bond) parts.push(s.bond.value < 0 ? `${s.partner.name} keeps a careful distance.` : s.bond.value >= 3 ? `${s.partner.name} is right there with them.` : `${s.partner.name} watches to see how it goes.`);
+    const success = [], failure = [];
+    const gain = s.toggles[0] ? null : s.gains.length ? s.gains[rnd(s.gains.length)] : null;
+    const cost = s.costs.length ? s.costs[rnd(s.costs.length)] : null;
+    if (s.toggles[0]) { success.push(`${s.toggles[0].label} = yes`); why.push(`You named "${s.toggles[0].label}", so success makes it so.`); }
+    else if (gain) { success.push(`${gain.label} +${1 + rnd(2)}`); why.push(`${gain.label} is something this world lets you gain.`); }
+    if (cost) { failure.push(`${cost.label} -1`); why.push(`${cost.label} is what a failure here costs.`); }
+    if (s.bond) {
+      success.push(`${s.actor.name} and ${s.partner.name} ${s.bond.label} +1`); failure.push(`${s.actor.name} and ${s.partner.name} ${s.bond.label} -1`);
+      why.push(`${s.partner.name} is part of it, so their ${s.bond.label} with ${a} moves either way.`);
+    }
+    if (!success.length && s.actor && s.stat) {
+      // nothing to gain: a success teaches the actor something instead
+      success.push(`${s.actor.name} ${s.stat.label} +1`);
+      why.push(`Nothing here is worth taking, so success sharpens ${a}'s ${s.stat.label}.`);
+    }
+    const vs = 10 + rnd(5);
+    const branch = (success.length ? ` then ${success.join(", ")}` : "") + (failure.length ? ` else ${failure.join(", ")}` : "");
+    const r2 = ["places", "charFields", "relations", "rules", "events", "quests"].some((k) => Array.isArray(world[k]) && world[k].length);
+    if (s.stat && s.actor && r2) {
+      effects.push(`check ${s.stat.label} vs ${vs} with ${s.actor.name}${branch}`);
+      why.unshift(s.kind && KINDS[s.kind].stat.test(s.stat.label) ? `This is a test of ${s.stat.label}, so ${a} rolls it against ${vs}.` : `${a}'s strongest stat is ${s.stat.label}, so that is what's tested, against ${vs}.`);
+    } else if (branch) {
+      effects.push(`roll d20 vs ${vs}${branch}`);
+      why.unshift(`Chance decides it: a d20 against ${vs}.`);
+    } else why.unshift("Nothing in this world is at stake here, so it is told as story only.");
+    return { narration: clean(parts.join(" "), 600), effects, facts, cues: [], why, source: "loom" };
+  }
+
+  /* ---------- the brief for any other storyteller ---------- */
+  const SCHEMA = {
+    type: "object", additionalProperties: false, required: ["narration", "effects"],
+    properties: {
+      narration: { type: "string", maxLength: 600 },
+      effects: { type: "array", maxItems: 8, items: { type: "string", maxLength: 300 } },
+      facts: { type: "array", maxItems: 4, items: { type: "string", maxLength: 240 } },
+      cues: { type: "array", maxItems: 6, items: { type: "object", properties: { cue: { type: "string" }, params: { type: "object" } }, required: ["cue"] } },
+    },
+  };
+  function prompt(world, registry, intent, opts = {}) {
+    const brief = E.modelBrief(world, registry, opts);
+    return [
+      "You are the storyteller for an invented world that a player is running on their own device.",
+      "Tell what happens next in a few vivid sentences, and propose its consequences in the world's own grammar.",
+      "Rules:",
+      "- Answer with one JSON object only, shaped like the \"answer\" field of the brief. No other text.",
+      "- \"narration\" is story only. It must not itself change anything.",
+      "- Every item of \"effects\" is one change, written exactly in one of the \"grammar\" forms, using only names that appear in the brief.",
+      "- Use \"cues\" only with ids listed in the brief's \"cues\". Leave out anything else.",
+      "- Respect each value's min and max. Don't invent fields, people, places or stats.",
+      brief.waiting ? `- An event is waiting: "${brief.waiting.event}". The only allowed effect is "choose N" for one of its choices.` : null,
+      "",
+      `The player's intent: ${clean(intent, 300) || "(none, so choose what happens next)"}`,
+      "",
+      "The brief:",
+      JSON.stringify(brief, null, 1),
+    ].filter((x) => x !== null).join("\n");
+  }
+
+  /* ---------- reading an answer safely ---------- */
+  function firstObject(t) {
+    const start = t.indexOf("{");
+    if (start < 0) return null;
+    let depth = 0, str = false, esc = false;
+    for (let i = start; i < t.length; i++) {
+      const c = t[i];
+      if (str) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') str = false; continue; }
+      if (c === '"') str = true;
+      else if (c === "{") depth++;
+      else if (c === "}" && --depth === 0) return t.slice(start, i + 1);
+    }
+    return null;
+  }
+  /** parse(text) -> { ok, suggestion, notes } | { ok:false, error }. Never throws; never trusts the shape it's given. */
+  function parse(text) {
+    if (typeof text !== "string" || !text.trim()) return { ok: false, error: "The answer is empty." };
+    if (text.length > MAX_ANSWER) return { ok: false, error: `The answer is over ${MAX_ANSWER} characters, so it wasn't read.` };
+    const notes = [];
+    let t = text.trim().replace(/^```[a-z]*\s*/i, "").replace(/```\s*$/, "");
+    let raw = firstObject(t), obj = null;
+    if (!raw) return { ok: false, error: "There's no JSON object in the answer." };
+    try { obj = JSON.parse(raw); } catch (_) {
+      const fixed = raw.replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/,\s*([}\]])/g, "$1");
+      try { obj = JSON.parse(fixed); notes.push("The answer's JSON was slightly malformed (curly quotes or trailing commas) and was repaired."); }
+      catch (e) { return { ok: false, error: "The answer's JSON couldn't be read: " + String(e.message || e).slice(0, 120) }; }
+    }
+    if (raw.length < t.length - 4) notes.push("Text around the JSON object was ignored.");
+    if (!plain(obj)) return { ok: false, error: "The answer isn't a JSON object." };
+    const out = {};
+    for (const k of Object.keys(obj)) if (!["narration", "effects", "facts", "cues"].includes(k)) notes.push(`"${clean(k, 40)}" isn't part of the answer, so it was set aside.`);
+    if (obj.narration !== undefined) { if (typeof obj.narration === "string") out.narration = obj.narration; else notes.push("The narration wasn't text, so it was set aside."); }
+    for (const k of ["effects", "facts"]) {
+      if (obj[k] === undefined) continue;
+      const list = typeof obj[k] === "string" ? [obj[k]] : Array.isArray(obj[k]) ? obj[k] : null;
+      if (!list) { notes.push(`"${k}" wasn't a list, so it was set aside.`); continue; }
+      const ok = list.filter((x) => typeof x === "string" && x.trim());
+      if (ok.length < list.length) notes.push(`${list.length - ok.length} of the ${k} weren't text and were set aside.`);
+      out[k] = ok.slice(0, k === "effects" ? 8 : 4);
+      if (ok.length > out[k].length) notes.push(`Only the first ${out[k].length} ${k} were kept.`);
+    }
+    if (obj.cues !== undefined) {
+      if (!Array.isArray(obj.cues)) notes.push("\"cues\" wasn't a list, so it was set aside.");
+      else out.cues = obj.cues.filter((c) => plain(c) && typeof c.cue === "string").slice(0, 6).map((c) => ({ cue: c.cue, params: plain(c.params) ? c.params : {} }));
+    }
+    if (!out.narration && !(out.effects || []).length && !(out.facts || []).length) return { ok: false, error: "The answer has no narration, effects or facts to use.", notes };
+    return { ok: true, suggestion: out, notes };
+  }
+
+  /* ---------- storytellers ---------- */
+  function deviceModel() { const g = typeof globalThis !== "undefined" ? globalThis : {}; return g.LanguageModel && typeof g.LanguageModel.availability === "function" ? g.LanguageModel : null; }
+  /** "available" | "downloadable" | "downloading" | "unavailable" | "absent". Never starts a download. */
+  async function deviceStatus() {
+    const LM = deviceModel();
+    if (!LM) return "absent";
+    try { const s = await LM.availability({ expectedInputs: [{ type: "text", languages: ["en"] }], expectedOutputs: [{ type: "text", languages: ["en"] }] }); return typeof s === "string" ? s : "unavailable"; }
+    catch (_) { return "unavailable"; }
+  }
+  /** Asks the on-device model, only when the browser says it's ready. Resolves to parse()'s shape; never throws. */
+  async function device(world, registry, intent, opts = {}) {
+    if ((await deviceStatus()) !== "available") return { ok: false, error: "No on-device model is ready in this browser." };
+    const LM = deviceModel();
+    let session = null;
+    try {
+      session = await LM.create({ signal: opts.signal, initialPrompts: [{ role: "system", content: "You tell stories for an invented tabletop world and answer only with the JSON the user asks for." }] });
+      const out = await session.prompt(prompt(world, registry, intent, opts), { responseConstraint: SCHEMA, signal: opts.signal });
+      const r = parse(String(out));
+      return r.ok ? { ...r, suggestion: { ...r.suggestion, source: "device" } } : r;
+    } catch (e) {
+      return { ok: false, error: e && e.name === "AbortError" ? "Stopped." : "The on-device model didn't answer: " + String((e && e.message) || e).slice(0, 120) };
+    } finally { try { if (session && session.destroy) session.destroy(); } catch (_) { /* nothing to free */ } }
+  }
+
+  /** tell(world, registry, suggestion) -> the engine's reading of a suggestion, plus everything set aside. */
+  function tell(world, registry, sug, opts = {}) {
+    const r = E.fromSuggestion(world, sug, registry, opts);
+    return { ...r, why: Array.isArray(sug.why) ? sug.why.slice(0, 8) : [], source: sug.source || opts.source || "paste" };
+  }
+
+  const PROVIDERS = [
+    { id: "loom", name: "Offline storyteller", detail: "Built in. Same world and intent, same story." },
+    { id: "device", name: "On-device model", detail: "A model your browser already runs locally, when it offers one." },
+    { id: "paste", name: "Another AI", detail: "Copy a brief to any AI you choose and paste its answer back." },
+  ];
+  return { PROVIDERS, SCHEMA, loom, read, prompt, parse, deviceStatus, device, tell, MAX_ANSWER };
+});

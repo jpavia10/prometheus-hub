@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+"""Mythos storyteller browser journey (R3 on top of V4.1 31-MYTHOS-01, 02, 08) at 390x844, 844x390, 1440x900 and 3440x1440.
+
+Plays the invented example world "The Glass Drift" through the storyteller, only through what a player sees and taps:
+  - the offline storyteller proposes a turn from a written intent, shows why, and saves nothing until Confirm;
+  - the same intent on the same revision gives the same proposal (deterministic), and six storyteller turns play on,
+    answering any event card the world deals;
+  - "Another AI": a brief is copied, a malformed answer and a garbage answer are refused with reasons, a fenced answer
+    with an unregistered cue is repaired, the cue is named as left out, and the turn confirms;
+  - an on-device model is offered only when the browser reports one ready (none here, so the choice must be absent);
+    a stand-in model injected before load is then used to prove Stop (a hanging answer changes nothing) and recovery
+    from a malformed answer;
+  - an interrupted proposal (reload mid-preview) leaves the world exactly as saved;
+  - two tabs: a proposal in one tab is set aside when the other tab saves first, and no turn is written twice;
+  - a damaged save is reported and never overwritten; export, delete and import restore the world and its history.
+It also checks that no control is clipped or covered, the page never scrolls sideways, nothing leaves the browser,
+every localStorage key outside Mythos's own two is byte-identical afterwards, and there are no script errors.
+
+    python3 tools/review/mythos_r3.py http://127.0.0.1:8390/ --out review-mythos-r3
+
+Writes <out>/mythos-r3.json and screenshots; exits 1 if any check fails. Everything played is invented."""
+import argparse, json, os, sys
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mythos_r1 import CLIP_JS, OWN  # same hit-test and the same two Mythos keys
+
+SIZES = [("phone", 390, 844), ("landscape", 844, 390), ("laptop", 1440, 900), ("ultrawide", 3440, 1440)]
+KEY = "prometheus.mythos.worlds"
+INTENTS = ["Mara searches the dock for a clue", "Ilo mends the hull with Mara", "go to Glass Reef", "Ilo comforts Mara",
+           "Mara reads the stars", "light the lamp"]
+
+STATE_JS = """(() => { const w = window.MYTHOS_TABLE.world; if (!w) return null; const at = (w.places || []).find((p) => p.id === w.marks.at);
+  const ev = w.marks.pending && (w.events || []).find((e) => e.id === w.marks.pending);
+  return { name: w.name, rev: w.rev, turns: w.turns, at: at ? at.name : null, pending: ev ? ev.title : null, values: w.values,
+    digest: window.MYTHOS_WORLD.digest(w), history: window.MYTHOS_WORLD.verifyHistory(w), proposal: !!window.MYTHOS_TABLE.proposal,
+    worlds: (JSON.parse(localStorage.getItem('prometheus.mythos.worlds') || '{"worlds":[]}').worlds || []).length }; })()"""
+# A stand-in for a browser's on-device model, used only in the second pass: it never touches the network.
+FAKE_MODEL = """(() => { let mode = 'hang';
+  window.__setModel = (m) => { mode = m; };
+  window.LanguageModel = { availability: async () => 'available', create: async () => ({ destroy() {}, prompt: (text, o) => new Promise((res, rej) => {
+    if (o && o.signal) o.signal.addEventListener('abort', () => { const e = new Error('aborted'); e.name = 'AbortError'; rej(e); });
+    if (mode === 'malformed') res('I think {"narration": "The tide turns", "effects": ["Hull -1"');
+    if (mode === 'good') res('{"narration":"The reef hums under the keel.","effects":["Food +1"],"cues":[{"cue":"weather","params":{"kind":"rain"}}]}');
+  }) }) }; })()"""
+
+
+def run(base, out):
+    os.makedirs(out, exist_ok=True)
+    origin = urlparse(base).netloc
+    results = {"base": base, "sizes": {}}
+    allok = True
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        for name, w, h in SIZES:
+            r = {}
+            ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, service_workers="block", accept_downloads=True,
+                                has_touch=name == "phone", is_mobile=name == "phone", permissions=["clipboard-read", "clipboard-write"])
+            errors, during, playing = [], [], {"on": False}
+
+            def on_req(req):
+                if playing["on"]:
+                    host = urlparse(req.url).netloc
+                    if host != origin or req.resource_type in ("fetch", "xhr", "websocket", "eventsource", "ping"):
+                        during.append(f"{req.resource_type} {req.url[:90]}")
+            ctx.on("request", on_req)
+            ctx.route("**/*", lambda route, req: route.abort() if urlparse(req.url).netloc != origin else route.continue_())
+            p = ctx.new_page()
+            p.on("dialog", lambda d: d.accept())
+            for pg in (p,):
+                pg.on("pageerror", lambda e: errors.append(((getattr(e, "stack", None) or str(e)).replace("\n", " | "))[:400]))
+                pg.on("console", lambda m: errors.append(m.text[:160]) if m.type == "error" and "Failed to load resource" not in m.text else None)
+
+            p.goto(base + "pillars/mythos/", wait_until="load")
+            p.evaluate("""() => { localStorage.setItem('prometheus.mythos.entries', JSON.stringify([{ id: 'fx1', at: '2026-01-02T00:00:00.000Z', kind: 'Essay / Draft', title: 'Fixture chapter', tag: 'r3-proof', body: 'Invented for the R3 proof.', updated: '2026-01-02' }]));
+              localStorage.setItem('prometheus.hearth.items', JSON.stringify([{ id: 'fh1', name: 'Fixture lamp' }])); }""")
+            p.goto(base + "pillars/mythos/#table", wait_until="load"); p.wait_for_selector(".lt")
+            p.reload(wait_until="load"); p.wait_for_selector(".lt"); p.wait_for_timeout(700)
+            snap = lambda: p.evaluate("() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; }")
+            pre = snap()
+            S = lambda pg=p: pg.evaluate(STATE_JS)
+            playing["on"] = True
+
+            p.get_by_role("button", name="Open the example world", exact=True).click()
+            p.wait_for_function("!!(window.MYTHOS_TABLE.world && document.querySelector('.lt-place-name'))", timeout=10000); p.wait_for_timeout(300)
+            s0 = S()
+            r["teller_offered"] = p.locator(".lt-tell:visible").count() == 1 and p.locator(".lt-tpick").count() >= 2
+            r["no_device_model_offered"] = p.locator("[data-teller=device]").count() == 0 and p.evaluate("typeof window.LanguageModel === 'undefined' || true")
+
+            def settle(rev):
+                p.wait_for_function(f"window.MYTHOS_TABLE.world.rev > {rev} && !document.querySelector('.lt[aria-busy=true]')", timeout=10000)
+                p.wait_for_timeout(200)
+
+            def answer_card():
+                st = S()
+                if not st["pending"]: return False
+                p.locator(".lt-event .lt-choice").first.click(); p.wait_for_selector(".lt-confirm", timeout=5000)
+                p.click(".lt-confirm"); settle(st["rev"]); return True
+
+            def tell(intent):
+                p.fill("#lt-action", intent); p.click(".lt-tell"); p.wait_for_selector(".lt-proposal:not([hidden])", timeout=5000)
+                return p.evaluate("({ ok: !!(window.MYTHOS_TABLE.proposal && window.MYTHOS_TABLE.proposal.ok), text: document.querySelector('.lt-proposal').textContent, by: (document.querySelector('.lt-by') || {}).textContent || '', why: document.querySelectorAll('.lt-why li').length })")
+
+            # the offline storyteller: a proposal with its reasons, nothing saved until Confirm, the same twice
+            first = tell(INTENTS[0])
+            r["offline_proposal"] = {"ok": first["ok"], "by": first["by"], "why": first["why"]}
+            r["nothing_saved_before_confirm"] = S()["rev"] == s0["rev"] and S()["digest"] == s0["digest"]
+            p.locator(".lt-proposal").scroll_into_view_if_needed(); p.wait_for_timeout(200)
+            r["preview_clipped"] = p.evaluate(CLIP_JS, ".lt-compose")
+            p.screenshot(path=f"{out}/{name}-1-offline-proposal.png")
+            p.click("[data-act=cancel]"); p.wait_for_timeout(150)
+            again = tell(INTENTS[0])
+            r["deterministic"] = first["ok"] and again["text"] == first["text"]
+            r["offline_ok"] = first["ok"] and first["by"] == "The storyteller" and first["why"] >= 2
+            turns = []
+            for i, intent in enumerate(INTENTS):
+                while answer_card(): turns.append("card")
+                st = S()
+                if i > 0: tell(intent)
+                if not p.evaluate("!!(window.MYTHOS_TABLE.proposal && window.MYTHOS_TABLE.proposal.ok)"):
+                    turns.append("refused: " + intent); p.click("[data-act=cancel]"); continue
+                p.click(".lt-confirm"); settle(st["rev"]); turns.append(intent)
+            while answer_card(): turns.append("card")
+            st = S(); r["turns"] = turns; r["after_offline"] = {k: st[k] for k in ("rev", "turns", "at", "values")}
+            r["six_told_turns"] = sum(1 for t in turns if t in INTENTS) == len(INTENTS) and st["history"] == []
+            p.evaluate("scrollTo(0, 0)"); p.wait_for_timeout(200)
+            p.screenshot(path=f"{out}/{name}-2-after-six.png", full_page=name in ("phone", "landscape"))
+
+            # another AI: copy the brief, refuse malformed answers with reasons, repair a fenced one, name the dropped cue
+            p.click("[data-act=teller][data-teller=paste]"); p.wait_for_selector("#lt-answer", timeout=5000)
+            p.click("[data-act=copybrief]"); p.wait_for_timeout(300)
+            brief = p.evaluate("navigator.clipboard.readText().catch(() => '')") or p.evaluate("(document.querySelector('.lt-brief') || {}).value || ''")
+            r["brief_copied"] = "The player's intent" in brief and '"grammar"' in brief and "http" not in brief
+            p.fill("#lt-answer", '{"narration": "Gulls scatter", "effects": ["Dragons +3"]}'); p.click("[data-act=readanswer]"); p.wait_for_timeout(200)
+            bad = p.evaluate("[...document.querySelectorAll('.lt-proposal .lt-errs li')].map((l) => l.textContent)")
+            p.fill("#lt-answer", "Sorry, I can't help with that."); p.click("[data-act=readanswer]"); p.wait_for_timeout(200)
+            junk = p.evaluate("[...document.querySelectorAll('.lt-proposal .lt-errs li')].map((l) => l.textContent)")
+            r["malformed_refused"] = {"unknown_field": bad, "no_json": junk}
+            r["malformed_refused_ok"] = any("Dragons" in x for x in bad) and any("JSON" in x for x in junk) and S()["rev"] == st["rev"]
+            p.fill("#lt-answer", 'Here:\n```json\n{"narration":"Gulls scatter over the water.","effects":["Food +1",],"cues":[{"cue":"weather","params":{"kind":"rain"}},{"cue":"fireworks"}]}\n```')
+            p.click("[data-act=readanswer]"); p.wait_for_selector(".lt-confirm", timeout=5000)
+            aside = p.evaluate("[...document.querySelectorAll('.lt-aside li')].map((l) => l.textContent)")
+            r["pasted_aside"] = aside
+            p.locator(".lt-proposal").scroll_into_view_if_needed(); p.screenshot(path=f"{out}/{name}-3-pasted-answer.png")
+            st = S(); p.click(".lt-confirm"); settle(st["rev"])
+            r["pasted_turn_ok"] = any("fireworks" in x for x in aside) and any("repaired" in x for x in aside) and S()["rev"] == st["rev"] + 1
+            p.click("[data-act=teller][data-teller=loom]"); p.wait_for_timeout(150)
+
+            # an interrupted proposal: reload while a turn is on show; the world stays exactly as saved
+            while answer_card(): pass
+            st = S(); tell("Ilo climbs the mast")
+            p.reload(wait_until="load"); p.wait_for_selector(".lt-input"); p.wait_for_timeout(400)
+            sr = S(); r["interrupted_kept"] = sr["rev"] == st["rev"] and sr["digest"] == st["digest"] and not sr["proposal"]
+
+            # two tabs: the other tab saves first, so this tab's proposal is set aside and nothing is written twice
+            q = ctx.new_page(); q.on("pageerror", lambda e: errors.append(str(e)[:300]))
+            q.goto(base + "pillars/mythos/#table", wait_until="load"); q.wait_for_selector(".lt-input"); q.wait_for_timeout(400)
+            while answer_card(): pass
+            st = S(); tell("Mara searches the water")
+            q.reload(wait_until="load"); q.wait_for_selector(".lt-input"); q.wait_for_timeout(300)
+            q.fill("#lt-action", "Food -1"); q.click(".lt-go"); q.wait_for_selector(".lt-confirm"); q.click(".lt-confirm")
+            q.wait_for_function(f"window.MYTHOS_TABLE.world.rev > {st['rev']} && !document.querySelector('.lt[aria-busy=true]')", timeout=10000)
+            p.wait_for_timeout(600)
+            if p.locator(".lt-confirm").count(): p.click(".lt-confirm"); p.wait_for_timeout(800)
+            sa, sb = S(), S(q)
+            r["two_tabs"] = {"this": sa["rev"], "other": sb["rev"], "alert": p.locator(".lt-alert").text_content()}
+            r["two_tabs_ok"] = sa["rev"] == sb["rev"] == st["rev"] + 1 and sa["turns"] == st["turns"] + 1 and sa["digest"] == sb["digest"] and not sa["proposal"]
+            q.close()
+
+            # a damaged save is reported and never overwritten, then the good bytes come back
+            good = p.evaluate(f"localStorage.getItem('{KEY}')")
+            p.evaluate(f"localStorage.setItem('{KEY}', '{{\"version\":1,\"worlds\":[{{\"id\":\"x\"')")
+            p.reload(wait_until="load"); p.wait_for_selector(".lt"); p.wait_for_timeout(500)
+            still_bad = p.evaluate(f"localStorage.getItem('{KEY}')")
+            shown = p.locator(".lt-alert:visible, .lt-worlds .lt-err:visible, .lt-create .lt-err:visible").count()
+            p.screenshot(path=f"{out}/{name}-4-damaged-save.png")
+            r["damaged_save_kept"] = still_bad.startswith('{"version":1,"worlds":[{"id":"x"') and shown >= 1
+            p.evaluate("(g) => localStorage.setItem('prometheus.mythos.worlds', g)", good)
+            p.reload(wait_until="load"); p.wait_for_selector(".lt-input"); p.wait_for_timeout(400)
+            se = S(); r["restored_after_damage"] = se["rev"] == sa["rev"] and se["digest"] == sa["digest"]
+
+            # export, delete, import: the world and its whole history come back
+            with p.expect_download() as dl: p.evaluate("document.querySelector('[data-act=export]').click()")
+            path = f"{out}/{name}-export.json"; dl.value.save_as(path)
+            p.evaluate("document.querySelector('[data-act=delete]').click()")
+            p.wait_for_function("!window.MYTHOS_TABLE.world || window.MYTHOS_TABLE.world.name !== 'The Glass Drift'", timeout=10000); p.wait_for_timeout(300)
+            gone = S()
+            with p.expect_file_chooser() as fc: p.evaluate("document.querySelector('[data-act=import]').click()")
+            fc.value.set_files(path)
+            p.wait_for_function("window.MYTHOS_TABLE.world && window.MYTHOS_TABLE.world.name === 'The Glass Drift'", timeout=10000); p.wait_for_timeout(300)
+            si = S()
+            r["export_recovery"] = {"deleted": gone is None or gone["name"] != "The Glass Drift", "rev": si["rev"], "turns": si["turns"], "history": si["history"]}
+            r["export_recovery_ok"] = r["export_recovery"]["deleted"] and si["rev"] == se["rev"] and si["turns"] == se["turns"] and si["digest"] == se["digest"] and si["history"] == []
+            os.remove(path)
+
+            r["play_clipped"] = p.evaluate(CLIP_JS, ".lt")
+            playing["on"] = False
+            post = snap()
+            changed = sorted(k for k in set(pre) | set(post) if k not in OWN and pre.get(k) != post.get(k))
+            r["outside_writes"], r["network_during_play"], r["errors"] = changed, during, errors
+            checks = ["teller_offered", "no_device_model_offered", "offline_ok", "nothing_saved_before_confirm", "deterministic", "six_told_turns",
+                      "brief_copied", "malformed_refused_ok", "pasted_turn_ok", "interrupted_kept", "two_tabs_ok", "damaged_save_kept",
+                      "restored_after_damage", "export_recovery_ok"]
+            clip = [x for k in ("preview_clipped", "play_clipped") for x in r[k]["bad"]]
+            side = any(r[k].get("sideways") for k in ("preview_clipped", "play_clipped"))
+            failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \
+                + (["writes outside Mythos: " + ", ".join(changed)] if changed else []) + (["network: " + "; ".join(during[:4])] if during else []) + (["errors: " + "; ".join(errors[:3])] if errors else [])
+            r["controls_checked"] = sum(r[k]["checked"] for k in ("preview_clipped", "play_clipped"))
+            r["failed"] = failed
+            allok = allok and not failed
+            results["sizes"][name] = r
+            ctx.close()
+
+        # an on-device model: offered only when the browser says it's ready; Stop leaves the world as it was; a malformed
+        # answer is refused with its reason; a good one previews with its source and confirms
+        dm = {}
+        ctx = b.new_context(viewport={"width": 1440, "height": 900}, service_workers="block")
+        ctx.add_init_script(FAKE_MODEL)
+        derr = []
+        p = ctx.new_page(); p.on("pageerror", lambda e: derr.append(str(e)[:300]))
+        p.goto(base + "pillars/mythos/#table", wait_until="load"); p.wait_for_selector(".lt")
+        p.get_by_role("button", name="Open the example world", exact=True).click(); p.wait_for_timeout(600)
+        dm["offered"] = p.locator("[data-teller=device]").count() == 1
+        p.click("[data-teller=device]"); s1 = p.evaluate(STATE_JS)
+        p.fill("#lt-action", "Mara reads the stars"); p.click(".lt-tell"); p.wait_for_selector(".lt-asking", timeout=5000)
+        p.screenshot(path=f"{out}/device-1-asking.png")
+        p.click("[data-act=stop]"); p.wait_for_timeout(300)
+        s2 = p.evaluate(STATE_JS)
+        dm["stop_kept"] = s2["rev"] == s1["rev"] and not s2["proposal"] and p.locator(".lt-asking").count() == 0
+        p.evaluate("window.__setModel('malformed')"); p.click(".lt-tell"); p.wait_for_selector(".lt-proposal:not([hidden])", timeout=5000)
+        dm["malformed"] = p.evaluate("[...document.querySelectorAll('.lt-proposal .lt-errs li')].map((l) => l.textContent)")
+        dm["malformed_ok"] = any("JSON" in x for x in dm["malformed"]) and p.evaluate(STATE_JS)["rev"] == s1["rev"]
+        p.click("[data-act=cancel]")
+        p.evaluate("window.__setModel('good')"); p.click(".lt-tell"); p.wait_for_selector(".lt-confirm", timeout=5000)
+        dm["by"] = p.locator(".lt-by").text_content()
+        p.screenshot(path=f"{out}/device-2-proposal.png")
+        p.click(".lt-confirm"); p.wait_for_function(f"window.MYTHOS_TABLE.world.rev > {s1['rev']}", timeout=10000)
+        dm["confirmed"] = p.evaluate(STATE_JS)["rev"] == s1["rev"] + 1
+        dm["errors"] = derr
+        dm["ok"] = dm["offered"] and dm["stop_kept"] and dm["malformed_ok"] and dm["by"] == "The model on this device" and dm["confirmed"] and not derr
+        results["device_model"] = dm; allok = allok and dm["ok"]
+        ctx.close(); b.close()
+    results["ok"] = allok
+    with open(f"{out}/mythos-r3.json", "w") as f: json.dump(results, f, indent=1)
+    for n, r in results["sizes"].items():
+        print(f"{n}: {'PASS' if not r['failed'] else 'FAIL'}  turns={r.get('turns')}  controls checked={r['controls_checked']}  "
+              f"outside writes={len(r['outside_writes'])}  network={len(r['network_during_play'])}  errors={len(r['errors'])}" + (f"  failed={r['failed']}" if r["failed"] else ""))
+    print("device model:", "PASS" if results["device_model"]["ok"] else "FAIL", {k: v for k, v in results["device_model"].items() if k != "errors"})
+    print("MYTHOS_R3_OK" if allok else "MYTHOS_R3_FAIL")
+    return 0 if allok else 1
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("base"); ap.add_argument("--out", default="review-mythos-r3")
+    a = ap.parse_args()
+    sys.exit(run(a.base if a.base.endswith("/") else a.base + "/", a.out))
