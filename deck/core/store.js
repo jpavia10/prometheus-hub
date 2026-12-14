@@ -12,7 +12,7 @@
 const NS = "prom.deck.";
 const APP = "prometheus-deck";
 const FORMAT = 1;
-const defs = new Map(), cache = new Map(), subs = new Set(), mem = new Map();
+const defs = new Map(), cache = new Map(), subs = new Set(), mem = new Map(), baseline = new Map();
 let undo = null;
 
 const ls = (() => { try { const k = NS + "__t"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
@@ -37,6 +37,7 @@ function load(slice) {
   const def = defs.get(slice); if (!def) throw new Error("unknown slice " + slice);
   let data = null;
   const r = readRaw(NS + slice), raw = r.raw;
+  if (r.ok) baseline.set(slice, raw); else baseline.delete(slice);
   if (!r.ok) { kept.add(slice); unread.add(slice); store.lastError = UNREAD; data = def.init(); cache.set(slice, data); return data; }
   try { if (raw != null && raw !== "") { const o = JSON.parse(raw); data = o.schema === def.schema ? o.data : def.migrate ? def.migrate(o.data, o.schema) : null; } } catch (e) { data = null; }
   if (data == null) { if (raw != null) { kept.add(slice); store.lastError = KEPT; } data = def.init(); }
@@ -48,21 +49,29 @@ function save(slice) {
     const r = readRaw(NS + slice);
     if (!r.ok) { store.lastError = UNREAD; return false; }
     if (r.raw != null) { store.lastError = RELOAD; return false; }
-    unread.delete(slice); kept.delete(slice);   // storage now confirms there is no record, so nothing can be lost by saving
+    unread.delete(slice); kept.delete(slice); baseline.set(slice, null);   // storage now confirms there is no record
   }
   if (kept.has(slice)) { store.lastError = KEPT; return false; }
-  const ok = rawSet(NS + slice, JSON.stringify({ schema: def.schema, saved: new Date().toISOString(), data: cache.get(slice) }));
+  // A tab may be stale even if its original load succeeded. Read again before every ordinary write.
+  const current = readRaw(NS + slice);
+  if (!current.ok) { kept.add(slice); unread.add(slice); store.lastError = UNREAD; return false; }
+  if (!baseline.has(slice) || current.raw !== baseline.get(slice)) {
+    kept.add(slice); store.lastError = RELOAD; return false;
+  }
+  const next = JSON.stringify({ schema: def.schema, saved: new Date().toISOString(), data: cache.get(slice) });
+  const ok = rawSet(NS + slice, next);
   if (!ok) store.lastError = "This browser would not save (storage full or blocked). Export a backup now.";
+  else baseline.set(slice, next);
   return ok;
 }
 
 export const store = {
   lastError: null,
-  define(slice, def) { defs.set(slice, { schema: 1, ...def }); cache.delete(slice); },
+  define(slice, def) { defs.set(slice, { schema: 1, ...def }); cache.delete(slice); baseline.delete(slice); kept.delete(slice); unread.delete(slice); },
   slices: () => [...defs.keys()],
   get(slice) { return cache.has(slice) ? cache.get(slice) : load(slice); },
   update(slice, fn) { const d = store.get(slice); fn(d); save(slice); emit(slice); return d; },
-  replace(slice, data) { cache.set(slice, data); save(slice); emit(slice); },
+  replace(slice, data) { store.get(slice); cache.set(slice, data); const ok = save(slice); emit(slice); return ok; },
   on(fn) { subs.add(fn); return () => subs.delete(fn); },
   uid: (p = "") => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
   /** True when no slice has ever been saved on this device (first run). */
@@ -93,9 +102,10 @@ export const store = {
       const data = part.schema === def.schema ? part.data : def.migrate ? def.migrate(part.data, part.schema) : null;
       if (data == null) continue;
       const r = readRaw(NS + slice); if (!r.ok) { store.lastError = UNREAD; continue; }   // the earlier record must be readable to keep its undo
-      const raw = r.raw, had = cache.has(slice), prev = cache.get(slice), wasKept = kept.delete(slice), wasUnread = unread.delete(slice);   // a file loaded on purpose may replace a kept slice
+      const raw = r.raw, had = cache.has(slice), prev = cache.get(slice), wasKept = kept.delete(slice), wasUnread = unread.delete(slice), hadBaseline = baseline.has(slice), prevBaseline = baseline.get(slice);   // a file loaded on purpose may replace a kept slice
+      baseline.set(slice, raw); // Explicit import may replace a readable prior record, with undo.
       cache.set(slice, JSON.parse(JSON.stringify(data)));
-      if (!save(slice)) { if (had) cache.set(slice, prev); else cache.delete(slice); if (wasKept) kept.add(slice); if (wasUnread) unread.add(slice); continue; }
+      if (!save(slice)) { if (had) cache.set(slice, prev); else cache.delete(slice); if (hadBaseline) baseline.set(slice, prevBaseline); else baseline.delete(slice); if (wasKept) kept.add(slice); if (wasUnread) unread.add(slice); continue; }
       before[slice] = raw; done.push(slice);
     }
     if (done.length) undo = { before, at: Date.now() };
@@ -109,16 +119,16 @@ export const store = {
     const back = [], failed = [];
     for (const [slice, raw] of Object.entries(undo.before)) {
       let ok = true; if (raw == null) { try { rawDel(NS + slice); } catch (e) { ok = false; } } else ok = rawSet(NS + slice, raw);
-      if (ok) { cache.delete(slice); back.push(slice); } else failed.push(slice);
+      if (ok) { cache.delete(slice); baseline.delete(slice); kept.delete(slice); unread.delete(slice); back.push(slice); } else failed.push(slice);
     }
     for (const s of back) delete undo.before[s];
     if (failed.length) { store.lastError = "This browser would not put the earlier data back (storage full or blocked). Free some space and press Undo again."; for (const x of back) emit(x); return false; }
     undo = null; for (const x of back) emit(x); return true;
   },
   /** Forget everything on this device (after the caller has confirmed). */
-  wipe() { for (const s of defs.keys()) { rawDel(NS + s); cache.delete(s); } undo = null; kept.clear(); unread.clear(); for (const s of defs.keys()) emit(s); },
+  wipe() { for (const s of defs.keys()) { rawDel(NS + s); cache.delete(s); } undo = null; kept.clear(); unread.clear(); baseline.clear(); for (const s of defs.keys()) emit(s); },
 };
 
 if (typeof window !== "undefined") {
-  window.addEventListener("storage", (e) => { if (e.key && e.key.startsWith(NS)) { const s = e.key.slice(NS.length); if (defs.has(s)) { cache.delete(s); kept.delete(s); unread.delete(s); emit(s); } } });
+  window.addEventListener("storage", (e) => { if (e.key && e.key.startsWith(NS)) { const s = e.key.slice(NS.length); if (defs.has(s)) { cache.delete(s); baseline.delete(s); kept.delete(s); unread.delete(s); emit(s); } } });
 }
