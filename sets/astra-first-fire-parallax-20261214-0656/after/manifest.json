@@ -1,0 +1,672 @@
+{
+ "label": "astra/first-fire-parallax",
+ "commit": "5da1867398793a499781b85f3e6660d504379cab",
+ "taken": "2026-12-14T07:03:53Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  },
+  "ultrawide": {
+   "width": 3440,
+   "height": 1440
+  }
+ },
+ "shots": [
+  {
+   "route": "first-fire-origin",
+   "title": "First Fire \u00b7 2.73 s before capture",
+   "path": "index.html",
+   "device": "desktop",
+   "file": "first-fire-origin-desktop.png",
+   "lastRenderBeforeCapture": 2.734,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-witness",
+   "title": "First Fire \u00b7 5.83 s before capture",
+   "path": "index.html",
+   "device": "desktop",
+   "file": "first-fire-witness-desktop.png",
+   "lastRenderBeforeCapture": 5.825,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-world",
+   "title": "First Fire \u00b7 8.20 s before capture",
+   "path": "index.html",
+   "device": "desktop",
+   "file": "first-fire-world-desktop.png",
+   "lastRenderBeforeCapture": 8.203,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-glass",
+   "title": "First Fire \u00b7 10.78 s before capture",
+   "path": "index.html",
+   "device": "desktop",
+   "file": "first-fire-glass-desktop.png",
+   "lastRenderBeforeCapture": 10.781,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-seal",
+   "title": "First Fire \u00b7 11.78 s before capture",
+   "path": "index.html",
+   "device": "desktop",
+   "file": "first-fire-seal-desktop.png",
+   "lastRenderBeforeCapture": 11.782,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-doors",
+   "title": "First Fire \u00b7 14.55 s before capture",
+   "path": "index.html",
+   "device": "desktop",
+   "file": "first-fire-doors-desktop.png",
+   "lastRenderBeforeCapture": 14.546,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-city",
+   "title": "The First Fire \u00b7 Arrival",
+   "path": "index.html",
+   "device": "desktop",
+   "file": "first-fire-city-desktop.png",
+   "lastRenderBeforeCapture": 17.998,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk",
+   "title": "The desk (town home)",
+   "path": "index.html#/",
+   "device": "desktop",
+   "file": "desk-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk-orrery",
+   "title": "The desk (orrery; ?home=reactor; 'orbit' is the town, Astra caught this)",
+   "path": "index.html?home=reactor#/",
+   "device": "desktop",
+   "file": "desk-orrery-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "hearth",
+   "title": "Hephaestus Hearth",
+   "path": "pillars/hearth/",
+   "device": "desktop",
+   "file": "hearth-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "athenaeum",
+   "title": "Athenaeum",
+   "path": "pillars/athenaeum/",
+   "device": "desktop",
+   "file": "athenaeum-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "foundry",
+   "title": "Foundry",
+   "path": "pillars/foundry/",
+   "device": "desktop",
+   "file": "foundry-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "forge",
+   "title": "Forge",
+   "path": "pillars/forge/",
+   "device": "desktop",
+   "file": "forge-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "garage",
+   "title": "Garage",
+   "path": "pillars/garage/",
+   "device": "desktop",
+   "file": "garage-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "odyssey",
+   "title": "Odyssey",
+   "path": "pillars/odyssey/",
+   "device": "desktop",
+   "file": "odyssey-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "kin",
+   "title": "Kin",
+   "path": "pillars/kin/",
+   "device": "desktop",
+   "file": "kin-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "mythos",
+   "title": "Mythos",
+   "path": "pillars/mythos/",
+   "device": "desktop",
+   "file": "mythos-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-origin",
+   "title": "First Fire \u00b7 2.70 s before capture",
+   "path": "index.html",
+   "device": "phone",
+   "file": "first-fire-origin-phone.png",
+   "lastRenderBeforeCapture": 2.696,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-witness",
+   "title": "First Fire \u00b7 5.78 s before capture",
+   "path": "index.html",
+   "device": "phone",
+   "file": "first-fire-witness-phone.png",
+   "lastRenderBeforeCapture": 5.781,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-world",
+   "title": "First Fire \u00b7 8.17 s before capture",
+   "path": "index.html",
+   "device": "phone",
+   "file": "first-fire-world-phone.png",
+   "lastRenderBeforeCapture": 8.174,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-glass",
+   "title": "First Fire \u00b7 10.71 s before capture",
+   "path": "index.html",
+   "device": "phone",
+   "file": "first-fire-glass-phone.png",
+   "lastRenderBeforeCapture": 10.708,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-seal",
+   "title": "First Fire \u00b7 11.75 s before capture",
+   "path": "index.html",
+   "device": "phone",
+   "file": "first-fire-seal-phone.png",
+   "lastRenderBeforeCapture": 11.751,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-doors",
+   "title": "First Fire \u00b7 14.49 s before capture",
+   "path": "index.html",
+   "device": "phone",
+   "file": "first-fire-doors-phone.png",
+   "lastRenderBeforeCapture": 14.488,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-city",
+   "title": "The First Fire \u00b7 Arrival",
+   "path": "index.html",
+   "device": "phone",
+   "file": "first-fire-city-phone.png",
+   "lastRenderBeforeCapture": 17.989,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk",
+   "title": "The desk (town home)",
+   "path": "index.html#/",
+   "device": "phone",
+   "file": "desk-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk-orrery",
+   "title": "The desk (orrery; ?home=reactor; 'orbit' is the town, Astra caught this)",
+   "path": "index.html?home=reactor#/",
+   "device": "phone",
+   "file": "desk-orrery-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "hearth",
+   "title": "Hephaestus Hearth",
+   "path": "pillars/hearth/",
+   "device": "phone",
+   "file": "hearth-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "athenaeum",
+   "title": "Athenaeum",
+   "path": "pillars/athenaeum/",
+   "device": "phone",
+   "file": "athenaeum-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "foundry",
+   "title": "Foundry",
+   "path": "pillars/foundry/",
+   "device": "phone",
+   "file": "foundry-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "forge",
+   "title": "Forge",
+   "path": "pillars/forge/",
+   "device": "phone",
+   "file": "forge-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "garage",
+   "title": "Garage",
+   "path": "pillars/garage/",
+   "device": "phone",
+   "file": "garage-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "odyssey",
+   "title": "Odyssey",
+   "path": "pillars/odyssey/",
+   "device": "phone",
+   "file": "odyssey-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "kin",
+   "title": "Kin",
+   "path": "pillars/kin/",
+   "device": "phone",
+   "file": "kin-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "mythos",
+   "title": "Mythos",
+   "path": "pillars/mythos/",
+   "device": "phone",
+   "file": "mythos-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-origin",
+   "title": "First Fire \u00b7 2.24 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-00-phone.jpg",
+   "requestSeconds": 2.24,
+   "renderSeconds": 2.24,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-opening",
+   "title": "First Fire \u00b7 4.94 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-01-phone.jpg",
+   "requestSeconds": 4.94,
+   "renderSeconds": 4.94,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-opal",
+   "title": "First Fire \u00b7 5.61 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-02-phone.jpg",
+   "requestSeconds": 5.61,
+   "renderSeconds": 5.61,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-threshold",
+   "title": "First Fire \u00b7 5.93 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-03-phone.jpg",
+   "requestSeconds": 5.93,
+   "renderSeconds": 5.93,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-city-in-glass",
+   "title": "First Fire \u00b7 6.55 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-04-phone.jpg",
+   "requestSeconds": 6.55,
+   "renderSeconds": 6.55,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-fold",
+   "title": "First Fire \u00b7 7.74 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-05-phone.jpg",
+   "requestSeconds": 7.74,
+   "renderSeconds": 7.74,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-inversion",
+   "title": "First Fire \u00b7 8.44 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-06-phone.jpg",
+   "requestSeconds": 8.44,
+   "renderSeconds": 8.44,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-return",
+   "title": "First Fire \u00b7 9.46 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-07-phone.jpg",
+   "requestSeconds": 9.46,
+   "renderSeconds": 9.46,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-cleavage",
+   "title": "First Fire \u00b7 9.98 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-08-phone.jpg",
+   "requestSeconds": 9.98,
+   "renderSeconds": 9.98,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-separation",
+   "title": "First Fire \u00b7 10.29 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-09-phone.jpg",
+   "requestSeconds": 10.29,
+   "renderSeconds": 10.29,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-fall",
+   "title": "First Fire \u00b7 10.56 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-10-phone.jpg",
+   "requestSeconds": 10.56,
+   "renderSeconds": 10.56,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-bronze",
+   "title": "First Fire \u00b7 11.06 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-11-phone.jpg",
+   "requestSeconds": 11.06,
+   "renderSeconds": 11.06,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-gate",
+   "title": "First Fire \u00b7 13.61 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-12-phone.jpg",
+   "requestSeconds": 13.61,
+   "renderSeconds": 13.61,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-landing",
+   "title": "First Fire \u00b7 16.95 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-13-phone.jpg",
+   "requestSeconds": 16.95,
+   "renderSeconds": 16.95,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-alignment",
+   "title": "First Fire \u00b7 17.7 s",
+   "device": "phone",
+   "path": "index.html",
+   "file": "parallax-14-phone.jpg",
+   "requestSeconds": 17.7,
+   "renderSeconds": 17.7,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-origin",
+   "title": "First Fire \u00b7 2.24 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-00-ultrawide.jpg",
+   "requestSeconds": 2.24,
+   "renderSeconds": 2.24,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-opening",
+   "title": "First Fire \u00b7 4.94 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-01-ultrawide.jpg",
+   "requestSeconds": 4.94,
+   "renderSeconds": 4.94,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-opal",
+   "title": "First Fire \u00b7 5.61 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-02-ultrawide.jpg",
+   "requestSeconds": 5.61,
+   "renderSeconds": 5.61,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-threshold",
+   "title": "First Fire \u00b7 5.93 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-03-ultrawide.jpg",
+   "requestSeconds": 5.93,
+   "renderSeconds": 5.93,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-city-in-glass",
+   "title": "First Fire \u00b7 6.55 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-04-ultrawide.jpg",
+   "requestSeconds": 6.55,
+   "renderSeconds": 6.55,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-fold",
+   "title": "First Fire \u00b7 7.74 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-05-ultrawide.jpg",
+   "requestSeconds": 7.74,
+   "renderSeconds": 7.74,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-inversion",
+   "title": "First Fire \u00b7 8.44 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-06-ultrawide.jpg",
+   "requestSeconds": 8.44,
+   "renderSeconds": 8.44,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-return",
+   "title": "First Fire \u00b7 9.46 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-07-ultrawide.jpg",
+   "requestSeconds": 9.46,
+   "renderSeconds": 9.46,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-cleavage",
+   "title": "First Fire \u00b7 9.98 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-08-ultrawide.jpg",
+   "requestSeconds": 9.98,
+   "renderSeconds": 9.98,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-separation",
+   "title": "First Fire \u00b7 10.29 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-09-ultrawide.jpg",
+   "requestSeconds": 10.29,
+   "renderSeconds": 10.29,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-fall",
+   "title": "First Fire \u00b7 10.56 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-10-ultrawide.jpg",
+   "requestSeconds": 10.56,
+   "renderSeconds": 10.56,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-bronze",
+   "title": "First Fire \u00b7 11.06 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-11-ultrawide.jpg",
+   "requestSeconds": 11.06,
+   "renderSeconds": 11.06,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-gate",
+   "title": "First Fire \u00b7 13.61 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-12-ultrawide.jpg",
+   "requestSeconds": 13.61,
+   "renderSeconds": 13.61,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-landing",
+   "title": "First Fire \u00b7 16.95 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-13-ultrawide.jpg",
+   "requestSeconds": 16.95,
+   "renderSeconds": 16.95,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "parallax-alignment",
+   "title": "First Fire \u00b7 17.7 s",
+   "device": "ultrawide",
+   "path": "index.html",
+   "file": "parallax-14-ultrawide.jpg",
+   "requestSeconds": 17.7,
+   "renderSeconds": 17.7,
+   "ready": true,
+   "errors": []
+  }
+ ]
+}
