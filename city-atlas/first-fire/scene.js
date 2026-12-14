@@ -25,7 +25,7 @@
     return c;
   }) {
     const { gate, bronze, glints, title, city } = images;
-    const ctx = canvas.getContext('2d',{alpha:false});
+    let ctx = canvas.getContext('2d',{alpha:false});
     if (!ctx) throw Error('No 2D context');
     const metal = make(1,1), leaf = metal.getContext('2d', {alpha:false});
     const light = make(1,1), lit = light.getContext('2d');
@@ -549,15 +549,64 @@
       [new Path2D('M1 7h9V5h12v5h-4c-4 2-4 5 0 7l2 2v1H6v-1l3-2q3-3 0-5C6 12 2 10 1 7ZM10 10h8'),'#ffa958'], // foundry-quarter
       [new Path2D('M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM12 8v14M7 10h10M2 14c1 4 5 6 10 8 5-2 9-4 10-8M2 18v-4l4 1m12 0 4-1v4'),'#80cbff'], // harbor
     ] : [];
+    // A small beaten-brass insert in the spandrel, painted once per district.
+    // Its two screen axes follow the stone. At grazing angles we see an edge,
+    // never an upright badge hovering in the middle of an open arch.
+    const dies=[];
+    function die(id){
+      if(dies[id])return dies[id];
+      const [mark,tint]=badges[id],stamp=make(128,128),d=stamp.getContext('2d');
+      d.translate(64,64);
+      const rim=d.createLinearGradient(-48,-56,20,57);
+      for(const [t,c] of [[0,'#ffe0a8'],[.16,'#452331'],[.36,'#ffda92'],[.68,'#80422e'],[.95,'#2d1521'],[1,'#ffdc83']])rim.addColorStop(t,c);
+      d.beginPath();d.arc(0,0,61,0,tau);d.fillStyle=rim;d.fill();
+      const face=d.createRadialGradient(-18,29,5,0,0,56);
+      face.addColorStop(0,'#a26038');face.addColorStop(.71,'#492129');face.addColorStop(.93,'#211520');face.addColorStop(1,'#f1b66c');
+      d.beginPath();d.arc(0,0,53,0,tau);d.fillStyle=face;d.fill();
+      d.scale(3.45,3.45);d.translate(-12,-12);
+      d.lineCap=d.lineJoin='round';d.lineWidth=2.45;d.strokeStyle='#291321';d.stroke(mark);
+      d.translate(-.22,-.55);d.strokeStyle='#e8b074';d.lineWidth=1.82;d.stroke(mark);
+      d.translate(-.04,-.21);d.strokeStyle=tint;d.lineWidth=.73;d.stroke(mark);
+      return dies[id]=stamp;
+    }
+    function inlay(id,a,b,c,d,heat,sunlight,alpha){
+      const ux=b.x-a.x,uy=b.y-a.y,vx=(c.x+d.x-a.x-b.x)*.5,vy=(c.y+d.y-a.y-b.y)*.5;
+      const area=Math.abs(ux*vy-uy*vx);
+      if(area<520)return;
+      const x=(a.x+b.x)*.5+vx*.141,y=(a.y+b.y)*.5+vy*.141;
+      ctx.save();
+      ctx.transform(ux*.073,uy*.073,vx*.099,vy*.099,x,y);
+      ctx.globalAlpha=alpha*(.42+.49*sunlight);
+      ctx.drawImage(die(id),-1,-1,2,2);
+      ctx.globalCompositeOperation='lighter';
+      pulse(gold,0,-.27,3.25,alpha*(.06+.58*heat),1.7);
+      ctx.restore();
+    }
     // The aperture in the stone is a registered, feathered second exposure.
     // 903,402 is the pupil centre in the 1774x887 source, not the eye centre.
-    let eye,cut,night,glimpse,mirror;
+    let eye,cut,night,glimpse,mirror,crop,disposed=false;
+    // Give the decoder the independent harbour crop during the opening.
+    // Release either result even when Skip precedes bitmap completion.
+    const focus=city?.naturalWidth/2896;
+    let cropWork;
+    if(origin&&focus&&typeof root.createImageBitmap==='function'&&root.requestIdleCallback){
+      cropWork=root.requestIdleCallback(()=>{
+        if(disposed||glimpse)return;
+        root.createImageBitmap(city,Math.round(897*focus),Math.round(173*focus),
+          Math.round(1200*focus),Math.round(1200*focus),
+          {resizeWidth:768,resizeHeight:768,resizeQuality:'medium'}).then(result=>{
+            if(disposed||glimpse)result.close();else crop=result;
+          }).catch(()=>{ /* Synchronous crop remains available. */ });
+      },{timeout:2200});
+    }
     // Feather the surface reflection independently from the opening pupil.
     // The smaller real harbour appears again inside the last rotating ring.
     function reflection(source,landfall) {
       const plate=make(landfall?768:320,landfall?768:160);
       const c=plate.getContext('2d'),w=plate.width,h=plate.height;
-      if(landfall) {
+      if(landfall&&crop){
+        c.drawImage(crop,0,0,w,h);crop.close();crop=null;
+      }else if(landfall) {
         const k=source.naturalWidth/2896;
         c.drawImage(source,897*k,173*k,1200*k,1200*k,0,0,w,h);
       }
@@ -738,11 +787,19 @@
           ctx.globalAlpha=alpha*sunlight;
           facet(cut,a,b,c,false);facet(cut,d,c,b,true);
         }
-        // Tie the bases together with a solid bronze course. The largest
-        // surfaces remain visible when a tier turns edge-on.
+        // The springing line is stone edged with copper, seen in the
+        // plane of the pier feet. Narrow the highlight on a receding face.
+        const dx=d.x-c.x,dy=d.y-c.y;
+        const vx=(a.x+b.x-c.x-d.x)*.5,vy=(a.y+b.y-c.y-d.y)*.5;
+        const thickness=Math.abs(dx*vy-dy*vx)/max(1,Math.hypot(dx,dy));
+        if(thickness>24){
+          ctx.save();ctx.transform(dx,dy,.046*vx,.046*vy,c.x,c.y);
+          ctx.globalAlpha=alpha;
+          ctx.drawImage(sunlight>.49?cut:night,47,62,684,16,0,-.23,1,.99);ctx.restore();
+        }
         ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(d.x,d.y);
-        litPath('#201526',max(1,.024*a.k),alpha);
-        litPath(z>0?'#ffd899':'#c09ab1',max(.55,.007*a.k),alpha*(.42+.54*sunlight));
+        litPath('#321e2c',max(.68,.012*thickness),alpha);
+        litPath(z>0?'#ffcc83':'#a78896',max(.42,.004*thickness),alpha*(.29+.41*sunlight+.25*heat));
         if(heat>.025){
           ctx.globalCompositeOperation='lighter';
           const w=Math.hypot(a.x-b.x,a.y-b.y);
@@ -751,20 +808,7 @@
         }
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
         litPath(z>0?'#c0ffff':'#ffa184',max(.75,.003*a.k),alpha*.86);
-        if(id>=0&&z>-.3){
-          const x=(a.x+b.x)*.412+(c.x+d.x)*.088,y=(a.y+b.y)*.412+(c.y+d.y)*.088;
-          const unit=min(m*.053,Math.hypot(a.x-b.x,a.y-b.y)*.10);
-          if(unit<3)continue;
-          const [symbol,color]=badges[id];
-          ctx.save();ctx.translate(x,y);ctx.scale(unit,unit);
-          ctx.fillStyle='#1f1122';ctx.beginPath();ctx.arc(0,0,1,0,tau);ctx.fill();
-          litPath(color,.095,.95);ctx.scale(1/16,1/16);ctx.translate(-12,-12);
-          ctx.strokeStyle=color;ctx.lineWidth=1.7;ctx.lineJoin='round';ctx.stroke(symbol);
-          ctx.restore();
-          ctx.globalCompositeOperation='lighter';
-          pulse(id%2?ice:gold,x,y,unit*4,.18+.73*heat);
-          ctx.globalCompositeOperation='source-over';
-        }
+        if(id>=0)inlay(id,a,b,c,d,heat,sunlight,alpha);
       }
       ctx.globalAlpha=1;
     }
@@ -835,11 +879,19 @@
       const r=Math.hypot(w,h)*.63;
       const u=t-9.70;
       if(!glass||glass.width!==w||glass.height!==h) {
-        const frame=make(w,h);well(9.70,w,h,m);
-        frame.getContext('2d').drawImage(canvas,0,0);
-        glass=frame;
+        // Paint the exposure directly onto the shard texture. Reading back
+        // the entire display canvas here forced a stall on the impact beat.
+        const frame=make(w,h),live=ctx;
+        try{
+          ctx=frame.getContext('2d',{alpha:false});
+          ctx.fillStyle='#07020d';ctx.fillRect(0,0,w,h);
+          well(9.70,w,h,m);glass=frame;
+        }finally{ctx=live;}
       }
-      gatePaint(t-offset);
+      // Before the first gap opens one full exposure suffices. The bronze
+      // drawing underneath and the 42 separate crops would all be invisible.
+      const bonded=u<=.12;
+      if(bonded)ctx.drawImage(glass,0,0);else gatePaint(t-offset);
       ctx.save();ctx.translate(w/2,h/2);
       const point=(i,j)=>{
         if(!j)return [0,0];
@@ -866,6 +918,7 @@
         ctx.beginPath();ctx.moveTo(...pts[0]);for(let v=1;v<4;v++)ctx.lineTo(...pts[v]);ctx.closePath();
         litPath('#130726',m*(.002+.014*p),edge);
         litPath(i%2?'#269bbb':'#e8732c',m*(.001+.007*p),edge);
+        if(bonded){ctx.restore();continue;}
         ctx.save();ctx.clip();ctx.globalAlpha=1-ease(.64,.98,p);
         ctx.drawImage(glass,l+w/2-1,top+h/2-1,rw+2,rh+2,l-1,top-1,rw+2,rh+2);
         wash(ctx,l,top,rw,rh,i%3?'#140b32':'#06427c',.35*flare(p-.39,.16));
@@ -916,7 +969,7 @@
       return 1;
     }
 
-    return {paint, dispose(){for(const buffer of [metal,light,glass,eye,cut,night,upper,catchLight,mirror,glimpse])if(buffer)buffer.width=buffer.height=1;}};
+    return {paint, dispose(){disposed=true;if(cropWork)root.cancelIdleCallback(cropWork);crop?.close();crop=null;for(const buffer of [...dies,metal,light,glass,eye,cut,night,upper,catchLight,mirror,glimpse])if(buffer)buffer.width=buffer.height=1;}};
   }
   root.FirstFireScene = {create,duration,still:12.08};
 })(typeof window==='undefined' ? globalThis : window);

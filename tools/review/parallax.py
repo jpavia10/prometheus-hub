@@ -90,7 +90,7 @@ def capture(browser, port, args, shots, init):
             result["errors"].append(str(exc)[:340])
         finally:
             ctx.close()
-            video.path().rename(target/f'{device}-clock.webm')
+            Path(video.path()).replace(target/f'{device}-clock.webm')
             (target/f'{device}-clock.json').write_text(json.dumps(result))
             print("Parallax",device,result.get('intervalMs'),result['errors'],flush=True)
 

@@ -15,28 +15,45 @@
   }
   function artwork(still=false) {
     const layers=['bronze','gate','glints','title'];
-    if (!still) layers.push('origin','titan','world','opal','arcade');
-    return Promise.all(layers.map(async name => {
-      const image = new Image();
-      image.decoding = 'async';image.fetchPriority='low';
-      image.src = bundle[name] || src+name+'.webp';
-      await image.decode();
-      return [name,image];
-    })).then(Object.fromEntries).catch(()=>null);
+    const assets={},decoded=new Set();
+    const cancelled=()=>Object.values(assets).forEach(im=>{if(!im.complete)im.removeAttribute?.('src');});
+    function request(name,priority='low'){
+      const image=assets[name]=new Image();
+      image.decoding='async';image.fetchPriority=priority;
+      image.src=bundle[name] || src+name+'.webp';
+      return image.decode().then(()=>decoded.add(name));
+    }
+    // The opening uses the palm and the tiny world inside the sun. Buffer later acts
+    // while it plays. Never draw an undecoded layer or suspend picture time.
+    const ticket={stop(){ticket.cancelled=true;cancelled();}};
+    if(still){
+      ticket.ready=Promise.all(layers.map(n=>request(n))).then(()=>({assets})).catch(()=>null);
+      return ticket;
+    }
+    ticket.ready=Promise.all([request('origin','high'),request('world','high')]).then(()=>{
+      if(ticket.cancelled)return null;
+      const tail=['titan','opal','arcade',...layers].map((n,i)=>request(n,i<2?'high':'low'));
+      const complete=Promise.all(tail).then(()=>true,()=>false);
+      const playable=t=> (t<=3.21||decoded.has('titan')) &&
+        (t<=4.08||decoded.has('opal')) &&
+        (t<=5.52||decoded.has('arcade')) && (t<9.7||decoded.size===9);
+      return {assets,playable,complete};
+    }).catch(()=>null);
+    return ticket;
   }
-  // Called only by the existing atlas unlock path. Start transfers alongside the city.
+  // Only called by the unlocked viewer after the city itself has decoded.
   function prepare(state) {
-    if (shouldPlay(state) && window.FirstFireScene) initial = artwork();
+    if (!initial && shouldPlay(state) && window.FirstFireScene) initial = artwork();
   }
   const svg = paths => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
   function play({city,camera,manual=false,reduced=false,onExit=()=>{}}) {
     if (active || !window.FirstFireScene || !city?.naturalWidth || document.hidden ||
         (!manual && (reduced || !shouldPlay(history.state)))) {
-      initial=null;
+      initial?.stop();initial=null;
       return false;
     }
     const dialog=document.createElement('dialog');
-    if (!dialog.showModal) return false;
+    if (!dialog.showModal){initial?.stop();initial=null;return false;}
     const still = reduced || motion.matches || !!navigator.connection?.saveData;
     dialog.id='first-fire';
     dialog.setAttribute('aria-label','Prometheus · The First Fire');
@@ -49,13 +66,13 @@
     const voice=dialog.querySelector('.ff-audio');
     const life=new AbortController();
     const watch=(node,type,fn,capture=false)=>node.addEventListener(type,fn,{capture,signal:life.signal});
-    let raf, timeout, renderer, track, start, last, slow=0, factor=1, done=false;
+    let raf, timeout, ticket, playable, renderer, track, start, last, slow=0, factor=1, done=false;
     function finish(remember=true) {
       if(done) return;
       done=true;
       active=null;
       clearTimeout(timeout); cancelAnimationFrame(raf);
-      life.abort();
+      life.abort();ticket?.stop();
       releaseAudio();
       if(dialog.open) dialog.close();
       dialog.remove();
@@ -131,6 +148,7 @@
       try {
         if(start==null) {start=now;last=now;rescore();}
         const t=still ? window.FirstFireScene.still : Math.max(0,(now-start)/1000);
+        if(playable&&!playable(t))return finish(false);
         if(t>=window.FirstFireScene.duration) return finish();
         // A single shader/decoder stall is not sustained load. React early to
         // consecutive missed frames, without changing the film or audio clock.
@@ -170,10 +188,16 @@
         watch(navigator.connection,'change',()=>{if(!still&&navigator.connection.saveData)finish(false);});
       watch(window,'resize',()=>{if(still&&renderer)tick(performance.now());});
       timeout=setTimeout(()=>finish(false),2750);
-      const ready=initial || artwork(still); initial=null;
-      ready.then(assets=>{
+      if(still)initial?.stop();
+      ticket=(!still&&initial)||artwork(still);initial=null;
+      ticket.ready.then(batch=>{
         if(done) return;
-        if(!assets) return finish(false);
+        if(!batch) return finish(false);
+        const {assets,complete}=batch;
+        playable=batch.playable;
+        complete?.then(ok=>{
+          if(!done){if(!ok)finish(false);else dialog.dataset.buffered='yes';}
+        });
         renderer=window.FirstFireScene.create(canvas,{...assets,city});
         clearTimeout(timeout);
         if(!still) {

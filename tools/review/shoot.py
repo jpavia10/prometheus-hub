@@ -50,7 +50,7 @@ def main():
     shots = []
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
-        if not a.routes and os.getenv("GITHUB_REF_NAME")=="astra/hearth-light-proof":
+        if not a.routes and os.getenv("GITHUB_REF_NAME") in ("astra/hearth-light-proof", "astra/v41-arrival-lab"):
             from lantern import capture as light_proof
             light_proof(b,port,a,shots,SKIP_INTRO)
         if not a.routes and os.getenv("GITHUB_REF_NAME")=="astra/v41-arrival-lab":
@@ -59,7 +59,7 @@ def main():
         for dev, opts in DEVICES.items():
             ctx = b.new_context(**opts, timezone_id="America/Los_Angeles", locale="en-US", reduced_motion="no-preference")
             ctx.add_init_script(SKIP_INTRO)
-            if a.first_fire or (not a.routes and os.getenv("GITHUB_REF_NAME") in ("astra/first-fire", "astra/first-fire-cosmos", "astra/first-fire-parallax")):
+            if a.first_fire or (not a.routes and os.getenv("GITHUB_REF_NAME") in ("astra/first-fire", "astra/first-fire-cosmos", "astra/first-fire-parallax", "astra/v41-arrival-lab")):
                 from first_fire import capture
                 capture(ctx, dev, port, a, shots)
             for r in routes:
@@ -90,7 +90,7 @@ def main():
                 shots.append({"route": r["id"], "title": r.get("title", r["id"]), "path": r["path"], "device": dev, "file": f, "ready": ok, "errors": errs})
                 pg.close()
             ctx.close()
-        if (a.first_fire or (not a.routes and os.getenv("GITHUB_REF_NAME")=="astra/first-fire-parallax")) and os.path.exists(os.path.join(a.site,"city-atlas/first-fire/opal.webp")):
+        if (a.first_fire or (not a.routes and os.getenv("GITHUB_REF_NAME") in ("astra/first-fire-parallax", "astra/v41-arrival-lab"))) and os.path.exists(os.path.join(a.site,"city-atlas/first-fire/opal.webp")):
             from parallax import capture as motion_proof
             motion_proof(b,port,a,shots,SKIP_INTRO)
         b.close()

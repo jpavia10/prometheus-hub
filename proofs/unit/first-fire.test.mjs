@@ -222,3 +222,32 @@ test('the full renderer paints each cut, late seek and rotation without undefine
   }
   scene.dispose();
 });
+
+test('the city owns the cold connection and a missing later shot falls through cleanly',async()=>{
+  const viewer=read('city-atlas/viewer.js');
+  assert.ok(viewer.indexOf('await frame.decode()')<viewer.indexOf('FirstFire?.prepare('));
+  const h=harness();
+  const requested=[];
+  h.context.Image=class {
+    decode(){requested.push(this.src);return this.src.endsWith('titan.webp')?new Promise(()=>{}):Promise.resolve();}
+  };
+  h.api.prepare(null);
+  assert.deepEqual(requested.map(url=>url.split('/').pop()),['origin.webp','world.webp']);
+  h.play();await flush();h.tick(0);h.tick(1800);
+  assert.ok(h.api.active);h.tick(3300);
+  assert.equal(h.api.active,false);
+  assert.equal(h.storage.has(key),false);
+  assert.equal(h.calls.at(-1),'focus');
+});
+
+test('Skip before the opening finishes stops the remaining seven requests',async()=>{
+  const h=harness(),started=[],cancelled=[];
+  h.context.Image=class {
+    decode(){started.push(this.src);return Promise.resolve();}
+    removeAttribute(){cancelled.push(this.src);}
+  };
+  h.play();h.state.modal.querySelector('.ff-leave').fire('click');await flush();
+  assert.equal(started.length,2);
+  assert.deepEqual(cancelled,started);
+  assert.equal(h.api.active,false);
+});

@@ -2,7 +2,9 @@
 (async function boot(){if(window.__prometheusLegacyRoute)return;let started=false;
 const start=async()=>{if(started)return;started=true;try{
 
-window.FirstFire?.prepare(history.state);
+// After unlock, reserve the cold connection for the actual map. The
+// optional score and pictures must never get ahead of the way out.
+const cityPrime=new Image();cityPrime.fetchPriority='high';cityPrime.src='city-atlas/scenes/city.jpg';
 const get=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path+' unavailable');return r.json()};
 const [atlas,seals]=await Promise.all([get('city-atlas/atlas.json'),get('city-atlas/seals.json')]);
 const images=Object.fromEntries([atlas.city,...atlas.districts].map(d=>[d.id,d.image]));
@@ -39,7 +41,7 @@ function stopStudy(){
  studyURL=null;delete document.documentElement.dataset.aetherStudy;
 }
 let art={},bgUrl=k=>k==='aether'&&studyURL?studyURL:images[k];
-function load(k){if(!art[k]){const im=new Image();im.className='plane';im.alt=k==='city'?'Prometheus · City of the First Fire':(D[k]||P[k]).name;im.width=size(k)[0];im.height=size(k)[1];im.style.width=im.width+'px';im.style.height=im.height+'px';im.src=bgUrl(k);art[k]=im}return art[k]}
+function load(k){if(!art[k]){const im=k==='city'?cityPrime:new Image();im.className='plane';im.alt=k==='city'?'Prometheus · City of the First Fire':(D[k]||P[k]).name;im.width=size(k)[0];im.height=size(k)[1];im.style.width=im.width+'px';im.style.height=im.height+'px';if(im.getAttribute('src')!==bgUrl(k))im.src=bgUrl(k);art[k]=im}return art[k]}
 function constrain(v,k=place){return camera.constrain(v,...size(k),W,H,0,maxZoom(k))}
 function reset(k){let [w,h]=size(k);return constrain({s:base(k),x:(k!=='city'&&mobile()?D[k].match.district[0]:w/2),y:h/2},k)}
 const screen=(v,x,y)=>[W/2+(x-v.x)*v.s,H/2+(y-v.y)*v.s];
@@ -342,7 +344,12 @@ if(saved?.prometheusAtlas&&D[saved.place])await restoreHistory(saved);
 history.replaceState(historyState(),'');window.addEventListener('popstate',e=>restoreHistory(e.state));
 setInterval(()=>{if(pendingHistory!==null&&!busy&&!routing){const s=pendingHistory;pendingHistory=null;restoreHistory(s)}},100);
 $('atlas-shell').inert=false;$('atlas-boot').hidden=true;
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.FirstFire?.prepare(saved);
+// A first install schedules hundreds of shell requests. Keep it clear of
+// the film's buffer. An existing worker continues to serve its normal scope.
+function installShell(){
+ if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 // The optional image is a second decoded layer at the same logical transform.
 // The original image stays available. The same transform drives both.
 if(!courtyardReview&&new URLSearchParams(location.search).get('worlds')==='preview'){
@@ -370,7 +377,7 @@ if(artVariant!==null)import('./lantern/preview.mjs').then(({preview})=>{
    readView:()=>({id:active||place,plate:plates.querySelector('[data-restored]')||frame,view,w:W,h:H,show:visible&&!entryMode,reduced:motion}),
    home:()=>go('hearth-district','hearth'),openApp:()=>{if(!busy&&!routing&&P.hearth.route)location.assign(P.hearth.route)}});
 }).catch(()=>{/* The original map, directory and pins are sufficient without this trial. */});
-const welcome=()=>{if(mobile()&&place==='city')message('Swipe sideways to explore · Tap a district')};
+const welcome=()=>{installShell();if(mobile()&&place==='city')message('Swipe sideways to explore · Tap a district')};
 if(place!=='city'||!window.FirstFire?.play({city:frame,camera:()=>view,reduced:motion,onExit:welcome}))welcome();
 
 }catch(e){document.getElementById('atlas-status').textContent='City unavailable. Use the classic deck.';console.error('Atlas startup',e)}};
