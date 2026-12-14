@@ -1,0 +1,28 @@
+name: Quartermaster workshop proof
+on:
+  pull_request:
+    paths:
+      - 'pillars/quartermaster/**'
+      - 'proofs/unit/quartermaster-*.test.mjs'
+      - 'tools/review/quartermaster_workshop.py'
+      - '.github/workflows/quartermaster-workshop.yml'
+permissions:
+  contents: read
+jobs:
+  workshop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test proofs/unit/quartermaster-receipt.test.mjs proofs/unit/quartermaster-stock-writer.test.mjs
+      - run: pip install --quiet playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8379 --bind 127.0.0.1 >/tmp/quartermaster-workshop.log 2>&1 &
+          for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8379/ >/dev/null && break; sleep 0.2; done
+          python3 tools/review/quartermaster_workshop.py http://127.0.0.1:8379/
