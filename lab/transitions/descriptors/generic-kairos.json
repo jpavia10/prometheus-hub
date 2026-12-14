@@ -1,0 +1,83 @@
+{
+ "$schema": "../schema/transition-descriptor.v1.schema.json",
+ "descriptor": "prometheus.transition",
+ "version": 1,
+ "id": "tx.*~kairos.ember-iris.v1",
+ "origin": {
+  "scene": "*",
+  "anchor": "WORLD"
+ },
+ "destination": {
+  "pillar": "kairos",
+  "scene": "exterior:kairos",
+  "route": "../../pillars/kairos/",
+  "routeKind": "hub-page",
+  "note": "Example of the generic Ember Iris fallback any of the 42 IDs can use before it has a pilot."
+ },
+ "style": {
+  "signature": "ember-iris",
+  "family": "generic",
+  "grammar": [
+   "threshold",
+   "arrival"
+  ]
+ },
+ "anchors": {
+  "entry": "WORLD",
+  "exit": "IRIS"
+ },
+ "levels": {
+  "direct": {
+   "durationMs": 0
+  },
+  "expressive": {
+   "durationMs": 900,
+   "layers": [
+    "procedural:generic.iris"
+   ]
+  },
+  "immersive": {
+   "durationMs": 1400,
+   "layers": [
+    "procedural:generic.iris"
+   ]
+  }
+ },
+ "variants": {
+  "portrait": {
+   "fit": "cover-focal"
+  },
+  "landscape": {
+   "fit": "cover-focal"
+  },
+  "ultrawide": {
+   "inherit": "landscape",
+   "fit": "contain-with-wings"
+  }
+ },
+ "accessibility": {
+  "reducedMotion": "fade",
+  "reducedMotionMs": 200,
+  "flashSafe": true,
+  "announce": "Opening Kairos"
+ },
+ "audio": {
+  "default": "off",
+  "source": "none"
+ },
+ "resources": {
+  "maxBytes": 0,
+  "requiresWebGL": false,
+  "prefetch": "none",
+  "readsDestinationData": false
+ },
+ "fallback": {
+  "order": [
+   "procedural",
+   "instant"
+  ],
+  "assetTimeoutMs": 300,
+  "hardCapMs": 2500,
+  "offline": "procedural"
+ }
+}

@@ -1,0 +1,213 @@
+/* Prometheus transition player (Grok, 14 Dec 2026) - isolated, composable, zero dependencies.
+   Contract:
+   1. navigate() is called synchronously inside go(), before any overlay, import, fetch or decode. A missing, slow or broken
+      cinematic can therefore never delay or block the destination.
+   2. The overlay sits above the already-visible destination. Tap, click, Esc or any key removes it in the same frame.
+   3. Every asset has a timeout; the whole overlay has a hard cap; any exception tears it down.
+   4. Pilot code and media load lazily, per destination, only when that transition is requested (or on intent prefetch).
+   5. Sound is off unless the person turned it on; it is synthesized live (Web Audio), never a recording.
+   It reads no destination data. For protected gateways (Titan, Midas) it only knows the public URL. */
+import { planTransition, qualityFor } from "./plan.mjs";
+
+const PILOTS = {
+  titan: () => import("./pilots/titan.mjs"),
+  athenaeum: () => import("./pilots/athenaeum.mjs"),
+  foundry: () => import("./pilots/foundry.mjs"),
+  generic: () => import("./pilots/generic.mjs"),
+};
+const ADDR = "https://jpavia10.github.io/prometheus-media-transitions/";
+let manifestP = null;
+
+function mediaEnv() {
+  const c = (typeof navigator !== "undefined" && navigator.connection) || {};
+  const mem = (typeof navigator !== "undefined" && navigator.deviceMemory) || 8;
+  const cores = (typeof navigator !== "undefined" && navigator.hardwareConcurrency) || 8;
+  return { saveData: !!c.saveData, effectiveType: c.effectiveType || "4g", lowPower: mem < 2 || cores < 3, offline: typeof navigator !== "undefined" && navigator.onLine === false };
+}
+
+export function createTransitionPlayer(opts = {}) {
+  const o = {
+    manifestUrl: new URL("../../kit/media/manifest.json", import.meta.url).href,
+    mediaBase: null,          // rewrite the media origin (local tests, branch preview); null = manifest URLs as published
+    level: "expressive",
+    sound: false,
+    reducedMotion: null,      // null = follow prefers-reduced-motion
+    root: typeof document !== "undefined" ? document.body : null,
+    onEvent: () => {},
+    ...opts,
+  };
+  let current = null;
+  const log = (type, data) => { try { o.onEvent({ type, t: performance.now(), ...data }); } catch {} };
+
+  async function manifest() {
+    if (!manifestP) manifestP = fetch(o.manifestUrl, { cache: "force-cache" }).then((r) => r.ok ? r.json() : null).catch(() => null);
+    return manifestP;
+  }
+  async function urlFor(assetId, quality) {
+    const m = await manifest();
+    const a = m && (m.assets || []).find((x) => x.id === assetId);
+    if (!a) return null;
+    const rank = ["low", "standard", "high"];
+    const usable = (a.variants || []).filter((v) => rank.includes(v.quality) && !v.segments);
+    const want = rank.indexOf(quality);
+    const pick = usable.filter((v) => rank.indexOf(v.quality) <= want).sort((x, y) => rank.indexOf(y.quality) - rank.indexOf(x.quality))[0] || usable.sort((x, y) => rank.indexOf(x.quality) - rank.indexOf(y.quality))[0];
+    if (!pick) return null;
+    return o.mediaBase ? pick.url.replace(ADDR, o.mediaBase) : pick.url;
+  }
+  const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
+
+  function loadImage(src, ms) {
+    return withTimeout(new Promise((res, rej) => { const i = new Image(); i.decoding = "async"; i.onload = () => res(i); i.onerror = () => rej(new Error("image")); i.src = src; }), ms);
+  }
+
+  /** Warm a destination on hover/focus: imports its pilot code only (no media), so the first frame is ready. */
+  function prefetch(d) { const k = PILOTS[d.destination.pillar] ? d.destination.pillar : "generic"; PILOTS[k]().catch(() => {}); }
+
+  function skip(reason = "skip") { if (current) current.end(reason); }
+
+  /** Navigate now; then play the cinematic over the destination if the plan allows. Resolves with timing stats. */
+  function go(d, { navigate, event = null, level = o.level, sound = o.sound, reducedMotion = null, offline = false } = {}) {
+    const t0 = event && event.timeStamp ? event.timeStamp : performance.now();
+    if (current) current.end("interrupted");
+    const w = innerWidth, h = innerHeight;
+    const env = mediaEnv();
+    if (offline) env.offline = true;
+    const rm = reducedMotion != null ? reducedMotion : o.reducedMotion == null ? matchMedia("(prefers-reduced-motion: reduce)").matches : o.reducedMotion;
+    const plan = planTransition(d, { width: w, height: h, requested: level, reducedMotion: rm, sound, ...env });
+    // 1. Navigation first, unconditionally.
+    let navError = null;
+    try { navigate && navigate(); } catch (e) { navError = e; }
+    const tNav = performance.now();
+    log("navigate", { id: d && d.id, ms: tNav - t0, plan: plan.mode, level: plan.level });
+    if (navError) log("navigate-error", { message: String(navError) });
+    if (plan.mode === "instant" || !o.root) return Promise.resolve({ plan, navMs: tNav - t0, ended: "instant" });
+    return play(d, plan, t0, tNav);
+  }
+
+  function play(d, plan, t0, tNav) {
+    const ov = document.createElement("div");
+    ov.className = "ptx-overlay ptx-" + d.destination.pillar + " ptx-" + plan.aspect;
+    ov.setAttribute("aria-hidden", "true");
+    ov.style.cssText = "position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#060a14;contain:strict;cursor:pointer;opacity:1;transition:opacity 260ms ease";
+    const live = document.createElement("div");
+    live.setAttribute("role", "status");
+    live.style.cssText = "position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);";
+    live.textContent = plan.announce || "";
+    const hint = document.createElement("button");
+    hint.type = "button"; hint.className = "ptx-skip"; hint.textContent = "Skip";
+    hint.setAttribute("aria-label", "Skip transition");
+    hint.style.cssText = "position:absolute;z-index:5;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));font:500 14px/1 Outfit,system-ui,sans-serif;letter-spacing:.08em;color:#e8ecf4;background:rgba(10,16,30,.55);border:1px solid rgba(232,236,244,.35);border-radius:999px;padding:12px 18px;min-width:44px;min-height:44px;backdrop-filter:blur(6px)";
+    ov.append(hint);
+    o.root.append(ov, live);
+
+    let ended = false, raf = 0, cap = 0, mounted = null, video = null, audio = null;
+    const started = performance.now();
+    const stats = { plan, navMs: tNav - t0, firstFrameMs: null, video: "none", ended: null };
+    let resolve; const done = new Promise((r) => (resolve = r));
+
+    const onKey = (e) => { if (e.key === "Escape") e.preventDefault(); end("key"); };
+    const onPtr = (e) => { e.preventDefault(); e.stopPropagation(); end("tap"); };
+    ov.addEventListener("pointerdown", onPtr, { capture: true });
+    addEventListener("keydown", onKey, { capture: true });
+    addEventListener("pagehide", () => end("pagehide"), { once: true });
+
+    function end(reason) {
+      if (ended) return; ended = true;
+      cancelAnimationFrame(raf); clearTimeout(cap);
+      removeEventListener("keydown", onKey, { capture: true });
+      ov.removeEventListener("pointerdown", onPtr, { capture: true });
+      try { mounted && mounted.dispose(); } catch {}
+      try { audio && audio.stop(); } catch {}
+      if (video) { try { video.pause(); video.removeAttribute("src"); video.load(); } catch {} }
+      const quick = reason !== "complete";
+      // Skips vanish at once (pointer-events off immediately); natural ends dissolve.
+      ov.style.pointerEvents = "none";
+      if (quick) { ov.remove(); live.remove(); }
+      else { ov.style.opacity = "0"; setTimeout(() => { ov.remove(); live.remove(); }, 280); }
+      stats.ended = reason; stats.playedMs = performance.now() - started;
+      log("end", { id: d.id, reason, playedMs: stats.playedMs });
+      if (current && current.ov === ov) current = null;
+      resolve(stats);
+    }
+    current = { end, ov };
+    cap = setTimeout(() => end("hard-cap"), plan.hardCapMs || 3000);
+
+    (async () => {
+      try {
+        const q = qualityFor({ width: innerWidth, height: innerHeight, dpr: devicePixelRatio, ...mediaEnv() });
+        const v = plan.variant || {};
+        // Reduced motion: a still poster that dissolves, or a plain fade. No movement.
+        if (plan.mode === "poster" || plan.mode === "fade") {
+          if (plan.mode === "poster") {
+            const src = await urlFor(v.poster || v.plate, "standard").catch(() => null);
+            const img = src && await loadImage(src, plan.assetTimeoutMs).catch(() => null);
+            if (img && !ended) { img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:" + focal(v); ov.prepend(img); }
+          }
+          stats.firstFrameMs = performance.now() - t0;
+          setTimeout(() => end("complete"), Math.max(0, plan.durationMs - 260));
+          return;
+        }
+        const key = PILOTS[d.destination.pillar] ? d.destination.pillar : "generic";
+        const mod = await withTimeout(PILOTS[key](), 600).catch(() => withTimeout(PILOTS.generic(), 400));
+        if (ended) return;
+        const canvas = document.createElement("canvas");
+        canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;z-index:2";
+        ov.prepend(canvas);
+        // Resolution budget: never more than ~3.7 MP of canvas (a 3440x1440 monitor at 0.75x, a phone at 2x).
+        const dpr = Math.min(devicePixelRatio || 1, plan.level === "immersive" ? 2 : 1.5, Math.sqrt(3.7e6 / (innerWidth * innerHeight)));
+        const sizeCanvas = () => { canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr); };
+        sizeCanvas();
+        const layerEnv = { canvas, overlay: ov, dpr, plan, aspect: plan.aspect, level: plan.level, variant: v, plate: null, video: null, w: () => canvas.width, h: () => canvas.height };
+        // Plate (still) and video load in parallel, each with its own timeout; failure removes only that layer.
+        if (plan.layers.includes("plate") && v.plate) {
+          urlFor(v.plate, "standard").then((src) => src && loadImage(src, plan.assetTimeoutMs)).then((img) => { if (img && !ended) { layerEnv.plate = img; mounted && mounted.onPlate && mounted.onPlate(img); } }).catch(() => log("asset-fail", { layer: "plate" }));
+        }
+        if (plan.layers.includes("video") && v.video) {
+          urlFor(v.video, q).then((src) => {
+            if (!src || ended) return;
+            video = document.createElement("video");
+            Object.assign(video, { muted: true, playsInline: true, preload: "auto", src });
+            video.setAttribute("muted", ""); video.setAttribute("playsinline", "");
+            video.style.cssText = "position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;object-fit:" + (v.fit === "cover-focal" ? "cover" : "contain") + ";object-position:" + focal(v);
+            ov.prepend(video);
+            const ok = new Promise((res, rej) => { video.addEventListener("playing", res, { once: true }); video.addEventListener("error", () => rej(new Error("video")), { once: true }); });
+            video.play().catch(() => {});
+            return withTimeout(ok, plan.assetTimeoutMs).then(() => {
+              if (ended) return;
+              stats.video = "playing"; layerEnv.video = video;
+              mounted && mounted.onVideo && mounted.onVideo(video);
+            });
+          }).catch((e) => { stats.video = "fallback:" + e.message; log("asset-fail", { layer: "video", message: e.message }); if (video) { video.remove(); video = null; } });
+        }
+        if (plan.sound) {
+          import("./audio.mjs").then((m) => { if (!ended) audio = m.play(plan.sound, plan.durationMs); }).catch(() => {});
+        }
+        mounted = mod.mount(layerEnv);
+        const T = plan.durationMs;
+        const frame = (now) => {
+          if (ended) return;
+          const t = now - started;
+          if (stats.firstFrameMs == null) stats.firstFrameMs = performance.now() - t0;
+          if (canvas.width !== Math.round(innerWidth * dpr)) sizeCanvas();
+          try { mounted.frame(Math.min(1, t / T), t); } catch (e) { log("pilot-error", { message: String(e) }); return end("error"); }
+          if (t >= T) return end("complete");
+          raf = requestAnimationFrame(frame);
+        };
+        raf = requestAnimationFrame(frame);
+      } catch (e) { log("player-error", { message: String(e) }); end("error"); }
+    })();
+    return done;
+  }
+
+  return { go, skip, prefetch, get active() { return !!current; }, set level(l) { o.level = l; }, get level() { return o.level; }, set sound(s) { o.sound = !!s; }, get sound() { return o.sound; } };
+}
+
+function focal(v) { const f = v.focal || { x: 0.5, y: 0.5 }; return (f.x * 100).toFixed(1) + "% " + (f.y * 100).toFixed(1) + "%"; }
+
+/** Destination-side helper for multi-page navigation: the origin navigates at once with #ptx=<id>; the destination page,
+    already loaded and interactive, calls this to play the entrance over itself. Not wired into any Hub page (integration
+    belongs to ChatGPT's navigation layer). */
+export function arrivalFromHash(hash = typeof location !== "undefined" ? location.hash : "") {
+  const m = /[#&]ptx=([a-z0-9.~*-]+)/.exec(hash || "");
+  return m ? m[1] : null;
+}

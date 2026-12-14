@@ -1,0 +1,29 @@
+@font-face { font-family: "Outfit"; font-weight: 100 900; font-display: swap; src: url("../../deck/fonts/outfit-latin-wght-normal.woff2") format("woff2"); }
+:root { --midnight: #070b16; --deep: #0c1324; --pearl: #e9ecf3; --pearl-dim: #aab2c4; --gold: #d9b878; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: radial-gradient(120% 90% at 50% 0%, #131c33 0%, var(--midnight) 60%); color: var(--pearl); font-family: "Outfit", "Avenir Next", system-ui, sans-serif; }
+.bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; padding: max(10px, env(safe-area-inset-top)) 18px 10px; background: rgba(7, 11, 22, .82); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(233, 236, 243, .08); }
+.brand { font-weight: 500; letter-spacing: .06em; } .brand span { font-weight: 300; color: var(--pearl-dim); font-size: .8em; margin-left: .5em; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; }
+.seg { display: inline-flex; border: 1px solid rgba(233,236,243,.25); border-radius: 999px; overflow: hidden; }
+.seg button { font: inherit; color: var(--pearl-dim); background: transparent; border: 0; padding: 10px 14px; min-height: 44px; cursor: pointer; }
+.seg button[aria-checked="true"] { color: var(--midnight); background: var(--pearl); }
+.tog { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; color: var(--pearl-dim); }
+main { padding: 18px; }
+.view { display: none; } .view.on { display: block; }
+.lede { max-width: 60ch; color: var(--pearl-dim); line-height: 1.5; }
+.fine { color: #7d869a; font-size: 13px; max-width: 70ch; }
+.row { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 22px 0; }
+.door { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; min-height: 260px; padding: 18px; border-radius: 18px; color: var(--pearl); text-decoration: none; overflow: hidden; border: 1px solid rgba(233,236,243,.12); background: linear-gradient(180deg, #111a30, #0a1020); transition: transform .2s ease, border-color .2s ease; }
+.door:hover, .door:focus-visible { transform: translateY(-2px); border-color: rgba(233,236,243,.4); outline: none; }
+.door b { font-weight: 500; font-size: 20px; letter-spacing: .02em; } .door small { color: var(--pearl-dim); font-weight: 300; }
+.glyph { position: absolute; inset: 0; opacity: .9; }
+.door-titan .glyph { background: radial-gradient(circle at 50% 40%, #c9a467 0 18%, #6d4f22 19% 21%, transparent 22%), radial-gradient(circle at 50% 40%, rgba(217,184,120,.25), transparent 55%); }
+.door-athenaeum .glyph { background: repeating-linear-gradient(90deg, transparent 0 14%, rgba(233,236,243,.22) 14% 18%), linear-gradient(90deg, transparent 47%, rgba(255,214,150,.6) 50%, transparent 53%); mask: linear-gradient(180deg, #000 70%, transparent); }
+.door-foundry .glyph { background: radial-gradient(circle at 40% 42%, transparent 0 11%, rgba(206,160,92,.7) 12% 16%, transparent 17%), radial-gradient(circle at 62% 46%, transparent 0 7%, rgba(206,160,92,.6) 8% 11%, transparent 12%), linear-gradient(180deg, transparent 52%, rgba(255,140,40,.55) 54%, transparent 57%); }
+.door-generic .glyph { background: radial-gradient(circle at 50% 42%, transparent 0 16%, rgba(244,236,222,.5) 17% 18%, transparent 19%); }
+.dest { max-width: 760px; padding: 8vh 0; } .dest h1 { font-weight: 300; font-size: clamp(34px, 6vw, 64px); letter-spacing: .03em; margin: 0 0 12px; } .dest p { color: var(--pearl-dim); line-height: 1.5; }
+.go, .back { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; margin: 18px 12px 0 0; border-radius: 999px; font: 500 16px/1 "Outfit", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.go { background: var(--pearl); color: var(--midnight); border: 0; } .back { background: transparent; color: var(--pearl); border: 1px solid rgba(233,236,243,.35); }
+#pressure { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; } body.stress #pressure { opacity: .35; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr 1fr; } .door { min-height: 200px; } .bar { justify-content: flex-start; } }

@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { validateDescriptor, planTransition, aspectClass, effectiveLevel, PILLARS } from "../../lab/transitions/plan.mjs";
+const load = (k) => JSON.parse(fs.readFileSync(new URL("../../lab/transitions/descriptors/" + k + ".json", import.meta.url), "utf8"));
+const ALL = ["titan", "athenaeum", "foundry", "generic-kairos"];
+test("42 stable ids", () => assert.equal(PILLARS.length, 42));
+test("descriptors valid", () => { for (const k of ALL) assert.deepEqual(validateDescriptor(load(k)), [], k); });
+test("navigation is never blocked", () => { for (const k of ALL) for (const requested of ["direct", "expressive", "immersive"]) for (const [w, h] of [[390, 844], [844, 390], [3440, 1440]]) { const p = planTransition(load(k), { width: w, height: h, requested }); assert.equal(p.navigate, "now"); assert.equal(p.blocksNavigationMs, 0); } });
+test("aspect classes", () => { assert.equal(aspectClass(390, 844), "portrait"); assert.equal(aspectClass(844, 390), "ultrawide"); assert.equal(aspectClass(1440, 900), "landscape"); assert.equal(aspectClass(3440, 1440), "ultrawide"); });
+test("direct is instant", () => assert.equal(planTransition(load("titan"), { requested: "direct" }).mode, "instant"));
+test("reduced motion has no movement", () => { const p = planTransition(load("titan"), { requested: "immersive", reducedMotion: true }); assert.ok(["poster", "fade"].includes(p.mode)); assert.ok(p.durationMs <= 400); });
+test("offline drops media layers", () => { const p = planTransition(load("foundry"), { requested: "immersive", offline: true }); assert.ok(p.layers.every((l) => l.startsWith("procedural:"))); });
+test("save-data downgrades immersive", () => assert.equal(effectiveLevel({ requested: "immersive", saveData: true }).level, "expressive"));
+test("sound off by default", () => { for (const k of ALL) assert.equal(planTransition(load(k), { requested: "immersive" }).sound, false); });
+test("titan protected gateway rules", () => { const d = load("titan"); d.resources.readsDestinationData = true; assert.ok(validateDescriptor(d).length > 0); const e = load("titan"); e.destination.routeKind = "hub-page"; assert.ok(validateDescriptor(e).length > 0); });
+test("invalid descriptor falls back to instant", () => assert.equal(planTransition({ descriptor: "x" }).mode, "instant"));

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Transition lab - Prometheus (Grok, review build)</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">Transition lab <span>review build, not production</span></div>
+  <div class="controls" role="group" aria-label="Transition settings">
+    <div class="seg" role="radiogroup" aria-label="Experience level">
+      <button role="radio" data-level="direct" aria-checked="false">Direct</button>
+      <button role="radio" data-level="expressive" aria-checked="true">Expressive</button>
+      <button role="radio" data-level="immersive" aria-checked="false">Immersive</button>
+    </div>
+    <label class="tog"><input type="checkbox" id="sound"> Sound</label>
+    <label class="tog"><input type="checkbox" id="rm"> Reduced motion</label>
+    <label class="tog"><input type="checkbox" id="offline"> Offline</label>
+    <label class="tog"><input type="checkbox" id="stress"> Pressure</label>
+  </div>
+</header>
+
+<main>
+  <section id="city" class="view on" aria-label="City (lab stand-in)">
+    <p class="lede">Three thresholds. Choose a level, then enter. Navigation happens the instant you tap; the cinematic plays over the destination and any tap or key skips it.</p>
+    <div class="row">
+      <a class="door door-titan" href="#titan" data-tx="titan"><span class="glyph" aria-hidden="true"></span><b>Titan Reliquary</b><small>Relief and Descent</small></a>
+      <a class="door door-athenaeum" href="#athenaeum" data-tx="athenaeum"><span class="glyph" aria-hidden="true"></span><b>Athenaeum</b><small>Portico and Constellation</small></a>
+      <a class="door door-foundry" href="#foundry" data-tx="foundry"><span class="glyph" aria-hidden="true"></span><b>Foundry</b><small>Molten Mechanism</small></a>
+      <a class="door door-generic" href="#kairos" data-tx="generic-kairos"><span class="glyph" aria-hidden="true"></span><b>Any other pillar</b><small>Ember Iris fallback</small></a>
+    </div>
+    <p class="fine">Lab stand-in for the city. Real integration (city-atlas, Finder, history) belongs to ChatGPT's navigation layer; this page touches none of it.</p>
+  </section>
+
+  <section id="titan" class="view dest" aria-label="Titan Reliquary threshold" tabindex="-1">
+    <h1>Titan Reliquary</h1>
+    <p>Protected gateway. The Hub knows only the public address; it reads nothing from Titan.</p>
+    <a class="go" id="go-titan" href="https://jpavia10.github.io/titan-reliquary/" rel="noopener">Open Titan Reliquary</a>
+    <button class="back" type="button">Back to the city</button>
+  </section>
+  <section id="athenaeum" class="view dest" aria-label="Athenaeum threshold" tabindex="-1">
+    <h1>Athenaeum</h1>
+    <p>Threshold language only. The interior is not built or approved here.</p>
+    <a class="go" id="go-athenaeum" href="../../pillars/athenaeum/">Open the Athenaeum</a>
+    <button class="back" type="button">Back to the city</button>
+  </section>
+  <section id="foundry" class="view dest" aria-label="Foundry threshold" tabindex="-1">
+    <h1>Foundry</h1>
+    <p>Threshold only. The Foundry Quarter's identity stays with Carbon and Neon.</p>
+    <a class="go" id="go-foundry" href="../../pillars/foundry/">Open the Foundry</a>
+    <button class="back" type="button">Back to the city</button>
+  </section>
+  <section id="kairos" class="view dest" aria-label="Kairos threshold" tabindex="-1">
+    <h1>Kairos</h1>
+    <p>Example of the generic fallback any of the 42 destinations gets before it has a pilot.</p>
+    <a class="go" href="../../pillars/kairos/">Open Kairos</a>
+    <button class="back" type="button">Back to the city</button>
+  </section>
+</main>
+<canvas id="pressure" aria-hidden="true"></canvas>
+<script type="module" src="lab.mjs"></script>
+</body>
+</html>

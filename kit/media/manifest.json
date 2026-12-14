@@ -3079,6 +3079,773 @@
     "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
     "desktopPath": "city-atlas/exteriors/piano.webp"
    }
+  },
+  {
+   "id": "transitions/titan-coin-dive-poster-first@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026: first frame of px_bes_titan_coin-dive-history_16x9_720p.mp4 (Drive 122T1QzMXK0gw6gpAI_6xFn67zzLIJtWk, scene PX.BES.titan~cabinet.KEY-KEY v1 16x9), extracted with ffmpeg to WebP q82 at native size; used as reduced-motion poster and join plate",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "446f4b97ae123098dccd66644f1ba427058b8893839ebb9c8b0e0b499e29852e",
+     "bytes": 188270,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/446f4b97ae123098dccd66644f1ba427058b8893839ebb9c8b0e0b499e29852e.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/titan-coin-dive-poster-last@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026: last frame of px_bes_titan_coin-dive-history_16x9_720p.mp4 (Drive 122T1QzMXK0gw6gpAI_6xFn67zzLIJtWk, scene PX.BES.titan~cabinet.KEY-KEY v1 16x9), extracted with ffmpeg to WebP q82 at native size; used as reduced-motion poster and join plate",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "dcad48c8462207f63a25ac996636c11257cda1c723c7c6d4ae70b89b1acf6387",
+     "bytes": 137246,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/dcad48c8462207f63a25ac996636c11257cda1c723c7c6d4ae70b89b1acf6387.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/titan-coin-dive-master@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok, 12 Dec 2026, scene PX.BES.titan~cabinet.KEY-KEY v1 16x9 (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_)); original generator file Drive 122T1QzMXK0gw6gpAI_6xFn67zzLIJtWk; this master is the generator's H.264 stream copied bit-for-bit with the AAC audio and MJPEG cover-art streams removed (ffmpeg -c copy -an), no re-encode, native size kept (1920x1088 rows include 8 encoder padding rows; crop in derivatives)",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "cf44014637beae0bea74133ae63f1386bfc8df49058fb112a615a4814505e846",
+     "bytes": 14006283,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/cf44014637beae0bea74133ae63f1386bfc8df49058fb112a615a4814505e846.mp4"
+    }
+   ],
+   "poster": "transitions/titan-coin-dive-poster-last@1"
+  },
+  {
+   "id": "transitions/athenaeum-arrival-portrait-poster-first@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026: first frame of px_ent_athenaeum_iris-to-library_9x16_720p.mp4 (Drive 1QK8MrVNOoAzIr862OSIfYepZBoZalS-m, scene PX.ENT.athenaeum.IRIS-WORLD v1 9x16), extracted with ffmpeg to WebP q82 at native size; used as reduced-motion poster and join plate",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "2ee2215d8aec0aa68fd92417b0967873f7be5e6da28905f9bf2e2ecf6a975d93",
+     "bytes": 73782,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/2ee2215d8aec0aa68fd92417b0967873f7be5e6da28905f9bf2e2ecf6a975d93.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/athenaeum-arrival-portrait-poster-last@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026: last frame of px_ent_athenaeum_iris-to-library_9x16_720p.mp4 (Drive 1QK8MrVNOoAzIr862OSIfYepZBoZalS-m, scene PX.ENT.athenaeum.IRIS-WORLD v1 9x16), extracted with ffmpeg to WebP q82 at native size; used as reduced-motion poster and join plate",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "04347b42a61635194893a66d66be797d949f68b4aca9758803e7b230432822aa",
+     "bytes": 59912,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/04347b42a61635194893a66d66be797d949f68b4aca9758803e7b230432822aa.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/continuity-descent-landscape-poster-first@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026: first frame of px_ent_continuity_hypogeum-descent_16x9_1080p.mp4 (Drive 1NeQGZAPOUV2B61UVz-a2WvtaJQzb7Imn, scene PX.ENT.continuity.SHAFT-IRIS v1 16x9), extracted with ffmpeg to WebP q82 at native size; used as reduced-motion poster and join plate",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "ea95ab6029ebdb59a9a646d628cbdf2cb23e59f71168d0128e6f6813547f0359",
+     "bytes": 276348,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/ea95ab6029ebdb59a9a646d628cbdf2cb23e59f71168d0128e6f6813547f0359.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/continuity-descent-landscape-poster-last@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026: last frame of px_ent_continuity_hypogeum-descent_16x9_1080p.mp4 (Drive 1NeQGZAPOUV2B61UVz-a2WvtaJQzb7Imn, scene PX.ENT.continuity.SHAFT-IRIS v1 16x9), extracted with ffmpeg to WebP q82 at native size; used as reduced-motion poster and join plate",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "f491861bfbb825c4da8f85ba7bd74c103f6adda78a66582f9c6fde28ba95a50f",
+     "bytes": 406620,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/f491861bfbb825c4da8f85ba7bd74c103f6adda78a66582f9c6fde28ba95a50f.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/continuity-descent-landscape-master@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok, 12 Dec 2026, scene PX.ENT.continuity.SHAFT-IRIS v1 16x9 (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_)); original generator file Drive 1NeQGZAPOUV2B61UVz-a2WvtaJQzb7Imn; this master is the generator's H.264 stream copied bit-for-bit with the AAC audio and MJPEG cover-art streams removed (ffmpeg -c copy -an), no re-encode, native size kept (1920x1088 rows include 8 encoder padding rows; crop in derivatives)",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "15b68c5054e251d5934833b363682fbde827900535ea3b05ecef94bd16e426ef",
+     "bytes": 27858956,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/15b68c5054e251d5934833b363682fbde827900535ea3b05ecef94bd16e426ef.mp4"
+    }
+   ],
+   "poster": "transitions/continuity-descent-landscape-poster-last@1"
+  },
+  {
+   "id": "transitions/continuity-descent-portrait-poster-first@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026: first frame of px_ent_continuity_hypogeum-descent_9x16_1080p.mp4 (Drive 1mHY3aVNaAjmDW16lHSTx8mmoap7X_YPx, scene PX.ENT.continuity.SHAFT-IRIS v1 9x16), extracted with ffmpeg to WebP q82 at native size; used as reduced-motion poster and join plate",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "58d2fd29b68645094ffab80c9ee528d1ca52093938731adc6b879d56208faa72",
+     "bytes": 296128,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/58d2fd29b68645094ffab80c9ee528d1ca52093938731adc6b879d56208faa72.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/continuity-descent-portrait-poster-last@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026: last frame of px_ent_continuity_hypogeum-descent_9x16_1080p.mp4 (Drive 1mHY3aVNaAjmDW16lHSTx8mmoap7X_YPx, scene PX.ENT.continuity.SHAFT-IRIS v1 9x16), extracted with ffmpeg to WebP q82 at native size; used as reduced-motion poster and join plate",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "86e874a87c00ddb9cde24e46536e7176652643fb20877c9661d0a0e7e9cd0ac2",
+     "bytes": 61540,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/86e874a87c00ddb9cde24e46536e7176652643fb20877c9661d0a0e7e9cd0ac2.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/continuity-descent-portrait-master@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok, 12 Dec 2026, scene PX.ENT.continuity.SHAFT-IRIS v1 9x16 (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_)); original generator file Drive 1mHY3aVNaAjmDW16lHSTx8mmoap7X_YPx; this master is the generator's H.264 stream copied bit-for-bit with the AAC audio and MJPEG cover-art streams removed (ffmpeg -c copy -an), no re-encode, native size kept (1920x1088 rows include 8 encoder padding rows; crop in derivatives)",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "454c3ab3e31b87883b7539133b991bf0b287d315b8ab72a486d3b4be472166ac",
+     "bytes": 23498030,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/454c3ab3e31b87883b7539133b991bf0b287d315b8ab72a486d3b4be472166ac.mp4"
+    }
+   ],
+   "poster": "transitions/continuity-descent-portrait-poster-last@1"
+  },
+  {
+   "id": "transitions/homestead-aurora-snowfall-poster-first@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026: first frame of px_con_homestead_aurora-snowfall_16x9_1080p.mp4 (Drive 17VpMXP24wOmouyu-PAG-5BOuwNpafHmi, scene PX.CON.homestead aurora-snowfall v1 16x9), extracted with ffmpeg to WebP q82 at native size; used as reduced-motion poster and join plate",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "f0e0d2c7d17a3f0a3b641618c640873dfd21dacc73184bad9eafa18a614c25ab",
+     "bytes": 287420,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/f0e0d2c7d17a3f0a3b641618c640873dfd21dacc73184bad9eafa18a614c25ab.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/homestead-aurora-snowfall-poster-last@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026: last frame of px_con_homestead_aurora-snowfall_16x9_1080p.mp4 (Drive 17VpMXP24wOmouyu-PAG-5BOuwNpafHmi, scene PX.CON.homestead aurora-snowfall v1 16x9), extracted with ffmpeg to WebP q82 at native size; used as reduced-motion poster and join plate",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "57078d41241086e5ec25f6060c63390b8071396b5db09df2a659b82cb9e71085",
+     "bytes": 468576,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/57078d41241086e5ec25f6060c63390b8071396b5db09df2a659b82cb9e71085.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/homestead-aurora-snowfall-master@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok, 12 Dec 2026, scene PX.CON.homestead aurora-snowfall v1 16x9 (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_)); original generator file Drive 17VpMXP24wOmouyu-PAG-5BOuwNpafHmi; this master is the generator's H.264 stream copied bit-for-bit with the AAC audio and MJPEG cover-art streams removed (ffmpeg -c copy -an), no re-encode, native size kept (1920x1088 rows include 8 encoder padding rows; crop in derivatives)",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "008ce11d1a289b2ea163d7e08a018bb13def38a3b6728f6fe2423dfd9b83ae91",
+     "bytes": 29318328,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/008ce11d1a289b2ea163d7e08a018bb13def38a3b6728f6fe2423dfd9b83ae91.mp4"
+    }
+   ],
+   "poster": "transitions/homestead-aurora-snowfall-poster-last@1"
+  },
+  {
+   "id": "transitions/aetherium-kaleido-portal-poster-first@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026: first frame of px_spc_aetherium_kaleido-portal_16x9_1080p.mp4 (Drive 19wERvUGjJ0o_tPODs0MFAafnwfoQDkaq, scene PX.SPC.aetherium kaleido-portal v1 16x9), extracted with ffmpeg to WebP q82 at native size; used as reduced-motion poster and join plate",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "0b8b716bd6a81767fac0ee5a9ce79abd84306a41321cef6c10b53d1c7d289b7e",
+     "bytes": 510488,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/0b8b716bd6a81767fac0ee5a9ce79abd84306a41321cef6c10b53d1c7d289b7e.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/aetherium-kaleido-portal-poster-last@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026: last frame of px_spc_aetherium_kaleido-portal_16x9_1080p.mp4 (Drive 19wERvUGjJ0o_tPODs0MFAafnwfoQDkaq, scene PX.SPC.aetherium kaleido-portal v1 16x9), extracted with ffmpeg to WebP q82 at native size; used as reduced-motion poster and join plate",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "72766cd4c8611635f29f68f89b440cfaacd04bdf28709660f73a13960edb7ca2",
+     "bytes": 431698,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/72766cd4c8611635f29f68f89b440cfaacd04bdf28709660f73a13960edb7ca2.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/aetherium-kaleido-portal-master@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok, 12 Dec 2026, scene PX.SPC.aetherium kaleido-portal v1 16x9 (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_)); original generator file Drive 19wERvUGjJ0o_tPODs0MFAafnwfoQDkaq; this master is the generator's H.264 stream copied bit-for-bit with the AAC audio and MJPEG cover-art streams removed (ffmpeg -c copy -an), no re-encode, native size kept (1920x1088 rows include 8 encoder padding rows; crop in derivatives)",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "18ad3efb2f657ff9de5758cd1a7d413f91d8e446d5b465f0dd35099ab8f3d56a",
+     "bytes": 38241563,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/18ad3efb2f657ff9de5758cd1a7d413f91d8e446d5b465f0dd35099ab8f3d56a.mp4",
+     "segments": [
+      {
+       "sha256": "6474b1aae5b396e31904e36f03797d87c73992fe98b916d1b967a4e3d0732538",
+       "bytes": 33554432,
+       "url": "https://jpavia10.github.io/prometheus-media-transitions/a/6474b1aae5b396e31904e36f03797d87c73992fe98b916d1b967a4e3d0732538.part"
+      },
+      {
+       "sha256": "b2aefdc3c32f42daaa6100e13ce75275b6c1f1b723c4632c3e516a97369bdb1d",
+       "bytes": 4687131,
+       "url": "https://jpavia10.github.io/prometheus-media-transitions/a/b2aefdc3c32f42daaa6100e13ce75275b6c1f1b723c4632c3e516a97369bdb1d.part"
+      }
+     ]
+    }
+   ],
+   "poster": "transitions/aetherium-kaleido-portal-poster-last@1"
+  },
+  {
+   "id": "transitions/continuity-descent-landscape@2",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026 from transitions/continuity-descent-landscape-master@1 (scene PX.ENT.continuity.SHAFT-IRIS v1 16x9; Drive 1NeQGZAPOUV2B61UVz-a2WvtaJQzb7Imn): 4 px padding cropped each side to a true 1920x1080 frame, then libx264 slow CRF 20, no audio, faststart. Supersedes @1 (1270-wide Muse review copy, retained). Native generator resolution is 1080p-class; nothing here is upscaled",
+   "variants": [
+    {
+     "quality": "high",
+     "sha256": "c9c63b1fdc6d8b80a8592f95879938250114b9ab961c7ec1964b54a2b2f9503b",
+     "bytes": 26674410,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/c9c63b1fdc6d8b80a8592f95879938250114b9ab961c7ec1964b54a2b2f9503b.mp4"
+    },
+    {
+     "quality": "standard",
+     "sha256": "0054793d8a6180a0c7a3633519c13aa0837fb4124c2fa43ade03347e8123c310",
+     "bytes": 6690532,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/0054793d8a6180a0c7a3633519c13aa0837fb4124c2fa43ade03347e8123c310.mp4"
+    },
+    {
+     "quality": "low",
+     "sha256": "a65d343839c7c99a7aec4b4b00568b2e6b0f255658a22e63788ac3d09d37feae",
+     "bytes": 934819,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/a65d343839c7c99a7aec4b4b00568b2e6b0f255658a22e63788ac3d09d37feae.mp4"
+    }
+   ],
+   "poster": "transitions/continuity-descent-landscape-poster-last@1"
+  },
+  {
+   "id": "transitions/continuity-descent-portrait@2",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026 from transitions/continuity-descent-portrait-master@1 (scene PX.ENT.continuity.SHAFT-IRIS v1 9x16; Drive 1mHY3aVNaAjmDW16lHSTx8mmoap7X_YPx): 4 px padding cropped each side to a true 1080x1920 frame, then libx264 slow CRF 20, no audio, faststart. Supersedes @1 (1270-wide Muse review copy, retained). Native generator resolution is 1080p-class; nothing here is upscaled",
+   "variants": [
+    {
+     "quality": "high",
+     "sha256": "3afcd1840c50482036a5df1cc3a4798794d2b946f1b193277e4d8a23d98a02b7",
+     "bytes": 15875054,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/3afcd1840c50482036a5df1cc3a4798794d2b946f1b193277e4d8a23d98a02b7.mp4"
+    },
+    {
+     "quality": "standard",
+     "sha256": "c60588f422715125fa0b4e22d22514b266d5a614382f5194fa3f7954a1d8f0c7",
+     "bytes": 5356333,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/c60588f422715125fa0b4e22d22514b266d5a614382f5194fa3f7954a1d8f0c7.mp4"
+    },
+    {
+     "quality": "low",
+     "sha256": "326545dadebc0d743f2e4ddaf79ba898fc24a43024793314850a7ca05d832908",
+     "bytes": 1327943,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/326545dadebc0d743f2e4ddaf79ba898fc24a43024793314850a7ca05d832908.mp4"
+    }
+   ],
+   "poster": "transitions/continuity-descent-portrait-poster-last@1"
+  },
+  {
+   "id": "transitions/aetherium-kaleido-portal@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in generation tools; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok recovery 14 Dec 2026 from transitions/aetherium-kaleido-portal-master@1 (scene PX.SPC.aetherium kaleido-portal v1): 1080-row crop then Lanczos downscale to 1280x720, libx264 slow CRF 22, no audio. Aetherium spectacle material for Carbon's atmosphere director to evaluate, not a navigation transition",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "c58bf08b7ace846257468088d99d70dadd5b2b4c9b3d7f73fd44c2639b758224",
+     "bytes": 14901433,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/c58bf08b7ace846257468088d99d70dadd5b2b4c9b3d7f73fd44c2639b758224.mp4"
+    },
+    {
+     "quality": "low",
+     "sha256": "c6139615db81dcca85df71f22fe2f738623d5388b826e4d8863f9c55411ec350",
+     "bytes": 2912837,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/c6139615db81dcca85df71f22fe2f738623d5388b826e4d8863f9c55411ec350.mp4"
+    }
+   ],
+   "poster": "transitions/aetherium-kaleido-portal-poster-last@1"
+  },
+  {
+   "id": "transitions/still-anc-iris-ember-16x9@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated still with Grok's built-in image tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok, 12 Dec 2026, generated still px_anc_iris_ember_16x9.jpg (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_); Drive 1_xEywX2cYlBrOb505NUMf6-NwjLZefA2); original bytes, native 1280x720 / 720x1280 generator output, not upscaled",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "4016511f3897aa51d70cb57f60b5804469b6d67da2cc2c8f8663aa108ca89ef4",
+     "bytes": 254293,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/4016511f3897aa51d70cb57f60b5804469b6d67da2cc2c8f8663aa108ca89ef4.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/still-anc-iris-ember-9x16@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated still with Grok's built-in image tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok, 12 Dec 2026, generated still px_anc_iris_ember_9x16.jpg (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_); Drive 19rtMIB0O_r14qVVcqXVyeLt5SRbDE4q7); original bytes, native 1280x720 / 720x1280 generator output, not upscaled",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "75ae5e187a0317698c92be68af591aa3719821af18f24498fc11c37b2d957019",
+     "bytes": 315989,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/75ae5e187a0317698c92be68af591aa3719821af18f24498fc11c37b2d957019.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/still-key-aetherium-throw-everything-16x9@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated still with Grok's built-in image tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok, 12 Dec 2026, generated still px_key_aetherium_throw-everything_16x9.jpg (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_); Drive 17ClwaWnVXgRYZKt_EJBEvoZfE3gnXMRU); original bytes, native 1280x720 / 720x1280 generator output, not upscaled",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "907393e69ac6300edbfbfca588ed6b72c556edb6a41b5643a85986f74c6a78d0",
+     "bytes": 445949,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/907393e69ac6300edbfbfca588ed6b72c556edb6a41b5643a85986f74c6a78d0.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/still-key-aurora-town-16x9@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated still with Grok's built-in image tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok, 12 Dec 2026, generated still px_key_aurora_town_16x9.jpg (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_); Drive 1xUwatmSi_aHUnCO0R7E3LKePHlXMozPq); original bytes, native 1280x720 / 720x1280 generator output, not upscaled",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "1e4002f0e1102506b1680fe998eb7030500eca009e8a15f247b3ef0159662427",
+     "bytes": 394618,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/1e4002f0e1102506b1680fe998eb7030500eca009e8a15f247b3ef0159662427.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/still-key-coin-city-16x9@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated still with Grok's built-in image tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok, 12 Dec 2026, generated still px_key_coin_city_16x9.jpg (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_); Drive 1ZzwsTOeCqvVhSUJKuqnCIEr8evlBONoq); original bytes, native 1280x720 / 720x1280 generator output, not upscaled",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "4aba62b10651884d58f15c1a315a7d7a8fc6003417f49ff17a9a25ade373c3f3",
+     "bytes": 406730,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/4aba62b10651884d58f15c1a315a7d7a8fc6003417f49ff17a9a25ade373c3f3.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/still-key-coin-macro-16x9@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated still with Grok's built-in image tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok, 12 Dec 2026, generated still px_key_coin_macro_16x9.jpg (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_); Drive 1ihRBG_3IgNMAqAZvJIiV1hzLdLakAe1x); original bytes, native 1280x720 / 720x1280 generator output, not upscaled",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "81517875290bad544db294ad89365cc4a9b0c9746be540f2ef82aea98f0b4689",
+     "bytes": 471880,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/81517875290bad544db294ad89365cc4a9b0c9746be540f2ef82aea98f0b4689.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/still-key-hypogeum-descent-16x9@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated still with Grok's built-in image tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok, 12 Dec 2026, generated still px_key_hypogeum_descent_16x9.jpg (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_); Drive 1inVSKC8Fqio_5iOHY1MV_yN4MmPHjiv4); original bytes, native 1280x720 / 720x1280 generator output, not upscaled",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "ce020482252bece0ce2855825bdfe4605a6901c4569760626c2fe1ce2d5ebbb2",
+     "bytes": 369118,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/ce020482252bece0ce2855825bdfe4605a6901c4569760626c2fe1ce2d5ebbb2.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/still-key-hypogeum-descent-9x16@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated still with Grok's built-in image tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok, 12 Dec 2026, generated still px_key_hypogeum_descent_9x16.jpg (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_); Drive 1rRIeSRidGpa8prz1LmT8j1aBfSrYC5Jg); original bytes, native 1280x720 / 720x1280 generator output, not upscaled",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "20770750cf5db2db78a5fd69179c7a5890151f755700f44abb8b663d4f35fe12",
+     "bytes": 387576,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/20770750cf5db2db78a5fd69179c7a5890151f755700f44abb8b663d4f35fe12.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/still-key-oneiros-dream-cinema-16x9@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated still with Grok's built-in image tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok, 12 Dec 2026, generated still px_key_oneiros_dream-cinema_16x9.jpg (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_); Drive 1Ar4nx_O24dgPhhMSx0TIw3Nm0g5gIynh); original bytes, native 1280x720 / 720x1280 generator output, not upscaled",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "09919a5748837d755643e82678b850791ca7a88e3a040db8d73452d455aef352",
+     "bytes": 420003,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/09919a5748837d755643e82678b850791ca7a88e3a040db8d73452d455aef352.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/still-key-portal-kaleido-16x9@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated still with Grok's built-in image tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok, 12 Dec 2026, generated still px_key_portal_kaleido_16x9.jpg (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_); Drive 1Vz1BP7rYFlLaUfPVbuhsoLpoHwZNBo_4); original bytes, native 1280x720 / 720x1280 generator output, not upscaled",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "b035b1ed6fc45e945b69ac05ea5d338f9cfdc4beaca65e0d7b9b8cc110c675fb",
+     "bytes": 617307,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/b035b1ed6fc45e945b69ac05ea5d338f9cfdc4beaca65e0d7b9b8cc110c675fb.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/still-key-speculum-mirror-town-16x9@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated still with Grok's built-in image tool; usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok, 12 Dec 2026, generated still px_key_speculum_mirror-town_16x9.jpg (prompt and inputs in hub_grok_provenance-manifest_20261212.json (Drive 1H65RujD3jLfv3sq0Plegj1RtyspsJW9_); Drive 1LP3EaCQHx8ZelFjGeBg5oTusIzYqQyST); original bytes, native 1280x720 / 720x1280 generator output, not upscaled",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "73f396c7109d5101a4eb7083c70d9c3612add75c9c91a6e1115585ef39eca85f",
+     "bytes": 450262,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/73f396c7109d5101a4eb7083c70d9c3612add75c9c91a6e1115585ef39eca85f.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/plate-foundry-workshop-16x9@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated with Grok's built-in generation tools (14 Dec 2026, commissioned by Joseph Pavia in Renaissance V4.1 Grok commission); usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok GenerateImage, 14 Dec 2026: Foundry pilot plate, wide. Native generator output 1280x720 or 720x1280, original bytes, not upscaled. Prompt recorded in hub lab/transitions/PROVENANCE.md (grok/transition-system)",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "0968838c9e870fc7a37f0bda4b9b8d1eddc5860a6765c931c564a25c9d328f07",
+     "bytes": 349152,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/0968838c9e870fc7a37f0bda4b9b8d1eddc5860a6765c931c564a25c9d328f07.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/plate-foundry-workshop-9x16@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated with Grok's built-in generation tools (14 Dec 2026, commissioned by Joseph Pavia in Renaissance V4.1 Grok commission); usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok GenerateImage, 14 Dec 2026: Foundry pilot plate, portrait. Native generator output 1280x720 or 720x1280, original bytes, not upscaled. Prompt recorded in hub lab/transitions/PROVENANCE.md (grok/transition-system)",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "4cd6a881890ca9b254c353c4f47dfbc07b37eb98d1e0bd022ea5264cacf26b02",
+     "bytes": 364101,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/4cd6a881890ca9b254c353c4f47dfbc07b37eb98d1e0bd022ea5264cacf26b02.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/plate-athenaeum-portico-16x9@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated with Grok's built-in generation tools (14 Dec 2026, commissioned by Joseph Pavia in Renaissance V4.1 Grok commission); usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok GenerateImage, 14 Dec 2026: Athenaeum pilot plate, wide. Native generator output 1280x720 or 720x1280, original bytes, not upscaled. Prompt recorded in hub lab/transitions/PROVENANCE.md (grok/transition-system)",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "4aba654eaa70baa6402653d4f0198532b9a3d6e27b8dfe24f8ba813ec2bc5f02",
+     "bytes": 383488,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/4aba654eaa70baa6402653d4f0198532b9a3d6e27b8dfe24f8ba813ec2bc5f02.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/plate-titan-vault-16x9@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated with Grok's built-in generation tools (14 Dec 2026, commissioned by Joseph Pavia in Renaissance V4.1 Grok commission); usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok GenerateImage, 14 Dec 2026: Titan pilot plate, wide (invented generic vault; no collection content). Native generator output 1280x720 or 720x1280, original bytes, not upscaled. Prompt recorded in hub lab/transitions/PROVENANCE.md (grok/transition-system)",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "11f8a2218cfa4318a49a9feadcda7fc84eea145980689706f7057cb103deeebb",
+     "bytes": 352933,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/11f8a2218cfa4318a49a9feadcda7fc84eea145980689706f7057cb103deeebb.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/plate-titan-vault-9x16@1",
+   "access": "public",
+   "mime": "image/jpeg",
+   "license": "AI-generated with Grok's built-in generation tools (14 Dec 2026, commissioned by Joseph Pavia in Renaissance V4.1 Grok commission); usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested",
+   "source": "Grok GenerateImage, 14 Dec 2026: Titan pilot plate, portrait (invented generic vault; no collection content). Native generator output 1280x720 or 720x1280, original bytes, not upscaled. Prompt recorded in hub lab/transitions/PROVENANCE.md (grok/transition-system)",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "bc91854f0f389c647f253f882ed4be107466c40eb1531262ccfdee486dc327a3",
+     "bytes": 386301,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/bc91854f0f389c647f253f882ed4be107466c40eb1531262ccfdee486dc327a3.jpg"
+    }
+   ]
+  },
+  {
+   "id": "transitions/foundry-emerge-wide-poster-last@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools (14 Dec 2026, commissioned by Joseph Pavia in Renaissance V4.1 Grok commission); usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok 14 Dec 2026: last frame of foundry-emerge-wide@1 high, 2/3 size WebP q80; reduced-motion poster",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "0e7ebc217e03e9ecbdc0657912c168a8d9ff54eb2e785a48f1405f8806af5dae",
+     "bytes": 167624,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/0e7ebc217e03e9ecbdc0657912c168a8d9ff54eb2e785a48f1405f8806af5dae.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/foundry-emerge-wide-master@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in generation tools (14 Dec 2026, commissioned by Joseph Pavia in Renaissance V4.1 Grok commission); usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok GenerateVideo, 14 Dec 2026, image-to-video from plate-foundry-workshop-16x9@1, 6 s, 1080p mode; generator H.264 stream copied bit-for-bit, AAC audio and cover art removed, native 1088-row frame kept. Prompt in hub lab/transitions/PROVENANCE.md",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "b5283bbb4d5da93e3442ae4dcaa31983ef09c578688a8f0f73dba3fa7c5399b2",
+     "bytes": 17923157,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/b5283bbb4d5da93e3442ae4dcaa31983ef09c578688a8f0f73dba3fa7c5399b2.mp4"
+    }
+   ],
+   "poster": "transitions/foundry-emerge-wide-poster-last@1"
+  },
+  {
+   "id": "transitions/foundry-emerge-wide@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in generation tools (14 Dec 2026, commissioned by Joseph Pavia in Renaissance V4.1 Grok commission); usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok 14 Dec 2026 from transitions/foundry-emerge-wide-master@1: 4 px padding cropped to a true 1080 frame, libx264 slow CRF 20, silent. Native 1080p-class generation; nothing upscaled",
+   "variants": [
+    {
+     "quality": "high",
+     "sha256": "ea8790c2f2eea4d46d88e5213361a140ade1bb9c65569021a5ecb644b7132703",
+     "bytes": 16420062,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/ea8790c2f2eea4d46d88e5213361a140ade1bb9c65569021a5ecb644b7132703.mp4"
+    },
+    {
+     "quality": "standard",
+     "sha256": "de2343ec540d4a18e84bda746f8689f4fd3b1d24dc81e8e95db6ec994cb69aaf",
+     "bytes": 4221419,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/de2343ec540d4a18e84bda746f8689f4fd3b1d24dc81e8e95db6ec994cb69aaf.mp4"
+    },
+    {
+     "quality": "low",
+     "sha256": "95425561f1951580de44babb26c4b60899939859f0c6853de1f6bddc377eb07f",
+     "bytes": 631834,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/95425561f1951580de44babb26c4b60899939859f0c6853de1f6bddc377eb07f.mp4"
+    }
+   ],
+   "poster": "transitions/foundry-emerge-wide-poster-last@1"
+  },
+  {
+   "id": "transitions/athenaeum-portico-wide-poster-last@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools (14 Dec 2026, commissioned by Joseph Pavia in Renaissance V4.1 Grok commission); usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok 14 Dec 2026: last frame of athenaeum-portico-wide@1 high, 2/3 size WebP q80; reduced-motion poster",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "a05a5231a557b66c11522807456d17a1bb5f64dfba0d7cc096e176dd4331389f",
+     "bytes": 186944,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/a05a5231a557b66c11522807456d17a1bb5f64dfba0d7cc096e176dd4331389f.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/athenaeum-portico-wide-master@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in generation tools (14 Dec 2026, commissioned by Joseph Pavia in Renaissance V4.1 Grok commission); usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok GenerateVideo, 14 Dec 2026, image-to-video from plate-athenaeum-portico-16x9@1, 6 s, 1080p mode; generator H.264 stream copied bit-for-bit, AAC audio and cover art removed, native 1088-row frame kept. Prompt in hub lab/transitions/PROVENANCE.md",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "40a0a91b452b262079072c4b60cdd5ab6e748a5a73f31daee14dd5dd5a184208",
+     "bytes": 17528946,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/40a0a91b452b262079072c4b60cdd5ab6e748a5a73f31daee14dd5dd5a184208.mp4"
+    }
+   ],
+   "poster": "transitions/athenaeum-portico-wide-poster-last@1"
+  },
+  {
+   "id": "transitions/athenaeum-portico-wide@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in generation tools (14 Dec 2026, commissioned by Joseph Pavia in Renaissance V4.1 Grok commission); usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok 14 Dec 2026 from transitions/athenaeum-portico-wide-master@1: 4 px padding cropped to a true 1080 frame, libx264 slow CRF 20, silent. Native 1080p-class generation; nothing upscaled",
+   "variants": [
+    {
+     "quality": "high",
+     "sha256": "63fb988c4b8f6b2dfd3e4cb88ae456bd55d7c99d650e0126346c5f9eb181b917",
+     "bytes": 15590085,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/63fb988c4b8f6b2dfd3e4cb88ae456bd55d7c99d650e0126346c5f9eb181b917.mp4"
+    },
+    {
+     "quality": "standard",
+     "sha256": "e58fc9ffe30325935f607074db94e168876b9c67cf01bcfbf244f602696777af",
+     "bytes": 4917476,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/e58fc9ffe30325935f607074db94e168876b9c67cf01bcfbf244f602696777af.mp4"
+    },
+    {
+     "quality": "low",
+     "sha256": "c4fa6d16d453ce9af443bf30bd78f573d9f776de3d6b034f8a60ee4dfc1bc23d",
+     "bytes": 881639,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/c4fa6d16d453ce9af443bf30bd78f573d9f776de3d6b034f8a60ee4dfc1bc23d.mp4"
+    }
+   ],
+   "poster": "transitions/athenaeum-portico-wide-poster-last@1"
+  },
+  {
+   "id": "transitions/titan-vault-descent-portrait-poster-last@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "AI-generated with Grok's built-in generation tools (14 Dec 2026, commissioned by Joseph Pavia in Renaissance V4.1 Grok commission); usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok 14 Dec 2026: last frame of titan-vault-descent-portrait@1 high, 2/3 size WebP q80; reduced-motion poster",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "fae4f074aa1ce81360ddaf8fd39b2a03d45c12099ef762d4f97df78e5c3d90b7",
+     "bytes": 229500,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/fae4f074aa1ce81360ddaf8fd39b2a03d45c12099ef762d4f97df78e5c3d90b7.webp"
+    }
+   ]
+  },
+  {
+   "id": "transitions/titan-vault-descent-portrait-master@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in generation tools (14 Dec 2026, commissioned by Joseph Pavia in Renaissance V4.1 Grok commission); usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok GenerateVideo, 14 Dec 2026, image-to-video from plate-titan-vault-9x16@1, 6 s, 1080p mode; the door ornament is invented glyph-like decoration, not a real inscription or coin design; generator H.264 stream copied bit-for-bit, AAC audio and cover art removed, native 1088-row frame kept. Prompt in hub lab/transitions/PROVENANCE.md",
+   "variants": [
+    {
+     "quality": "ultra",
+     "sha256": "19c67dc71d6728cf2cc75e4152338a5012109e2e0af6968b3375c702ac91bfd5",
+     "bytes": 21818778,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/19c67dc71d6728cf2cc75e4152338a5012109e2e0af6968b3375c702ac91bfd5.mp4"
+    }
+   ],
+   "poster": "transitions/titan-vault-descent-portrait-poster-last@1"
+  },
+  {
+   "id": "transitions/titan-vault-descent-portrait@1",
+   "access": "public",
+   "mime": "video/mp4",
+   "license": "AI-generated with Grok's built-in generation tools (14 Dec 2026, commissioned by Joseph Pavia in Renaissance V4.1 Grok commission); usage rights follow the provider's terms at generation time; no third-party marks, artworks, coin designs or likenesses requested; generator audio removed",
+   "source": "Grok 14 Dec 2026 from transitions/titan-vault-descent-portrait-master@1: 4 px padding cropped to a true 1080 frame, libx264 slow CRF 20, silent. Native 1080p-class generation; nothing upscaled",
+   "variants": [
+    {
+     "quality": "high",
+     "sha256": "8c683b2208167f9ca31a9b1e6221cd06c0c8e6eb706111c666921f60a8c07862",
+     "bytes": 19995751,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/8c683b2208167f9ca31a9b1e6221cd06c0c8e6eb706111c666921f60a8c07862.mp4"
+    },
+    {
+     "quality": "standard",
+     "sha256": "d5812dbf324d74bc2d6b2708dd74f8581a89f64edbda6a7be331098ef3070714",
+     "bytes": 6488309,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/d5812dbf324d74bc2d6b2708dd74f8581a89f64edbda6a7be331098ef3070714.mp4"
+    },
+    {
+     "quality": "low",
+     "sha256": "8faed71edb2f63a19f71708fc988bd00a8c95102c7ca09f26e59cbcb8448abb8",
+     "bytes": 1088111,
+     "url": "https://jpavia10.github.io/prometheus-media-transitions/a/8faed71edb2f63a19f71708fc988bd00a8c95102c7ca09f26e59cbcb8448abb8.mp4"
+    }
+   ],
+   "poster": "transitions/titan-vault-descent-portrait-poster-last@1"
   }
  ],
  "transitions": [],
