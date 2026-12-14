@@ -7,7 +7,7 @@ const URLB = process.argv[2] || "http://127.0.0.1:8787/prometheus-hub/lab/transi
 const OUT = process.argv[3] || "latency.json";
 const N = +(process.argv[4] || 32);
 const exe = process.env.CHROME || "/usr/bin/google-chrome";
-const VP = { "390x844": { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }, "844x390": { viewport: { width: 844, height: 390 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }, "3440x1440": { viewport: { width: 3440, height: 1440 }, deviceScaleFactor: 1 } };
+const VP = { "390x844": { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }, "844x390": { viewport: { width: 844, height: 390 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }, "1440x900": { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }, "3440x1440": { viewport: { width: 3440, height: 1440 }, deviceScaleFactor: 1 } };
 const p95 = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return +s[Math.min(s.length - 1, Math.ceil(0.95 * s.length) - 1)].toFixed(1); };
 const med = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return +s[Math.floor(s.length / 2)].toFixed(1); };
 const browser = await chromium.launch({ executablePath: exe, args: ["--autoplay-policy=no-user-gesture-required", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
