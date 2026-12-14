@@ -6,7 +6,8 @@ const known=x=>typeof x==="number"&&Number.isFinite(x)&&x>=0&&x<=100000000?x:nul
 function validateAudit(row){
  if(!Object.hasOwn(row,"stockAudit"))return [];
  const a=row.stockAudit;
- if(!Array.isArray(a)||a.length>500||a.some(e=>!e||!str(e.id,96)||!str(e.at,64)||!str(e.reason,300)||!count(e.before)||!count(e.after))||new Set(a.map(e=>e.id)).size!==a.length)throw Error("Stock observation history is damaged.");
+ if(!Array.isArray(a)||a.length>500||a.some(e=>!e||!str(e.id,96)||!str(e.at,64)||!str(e.reason,300)||!count(e.before)||!count(e.after)||(e.unit!==null&&!str(e.unit,60)))||new Set(a.map(e=>e.id)).size!==a.length)throw Error("Stock observation history is damaged.");
+ if(a.length&&!Object.hasOwn(row,"procurement")&&(row.onHand!==a[a.length-1].after||row.unit!==a[a.length-1].unit))throw Error("Observed stock changed outside its adjustment history. Review before editing.");
  return a;
 }
 function registerStock(rows,input){
