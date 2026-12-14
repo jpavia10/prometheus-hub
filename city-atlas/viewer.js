@@ -9,6 +9,9 @@ const images=Object.fromEntries([atlas.city,...atlas.districts].map(d=>[d.id,d.i
 for(const p of Object.values(atlas.pillars))images[p.id]=p.exterior.image;
 const $=s=>document.getElementById(s),world=$('world'),plates=$('plates'),pins=$('pins'),drawer=$('drawer'),rail=$('rail'),info=$('info'),head=$('head'),query=$('query');
 const D=Object.fromEntries(atlas.districts.map(d=>[d.id,d])),P=atlas.pillars;
+const finderPreview=new URLSearchParams(location.search).get('finder')==='preview'&&!!window.AtlasFinder;
+const finder=window.AtlasFinder;let finderReturn=null,finderNavigating=false;
+const finderButton=$('finder-launch');
 const glyphs={back:'M20 12H4m7-7-7 7 7 7',list:'M2 5h20M2 12h20M2 19h20',layers:'M2 8l10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5',home:'M4 20h16M6 16h12M7 16V9m5 7V9m5 7V9M2 8h20L12 2Z',adjust:'M2 5h20M2 12h20M2 19h20M7 3v4m9 3v4m-8 3v4',target:'M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4m11-4a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',arrow:'M5 19 19 5M8 5h11v11'};
 function icon(d){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+(glyphs[d]||d.path||d)+'"/></svg>'}
 const clamp=(v,a,b)=>Math.max(a,Math.min(v,b)),lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>(t=clamp(t,0,1),t*t*(3-2*t));
@@ -68,7 +71,8 @@ function position(){
  b.style.left=u+'px';b.style.top=v+'px';
  b.hidden=(c&&!here()&&y<90)||(!visible&&!c)||(active&&!city&&active!==k.id)||u<-90||u>W+90||v<-40||v>H+40;
  }
- head.hidden=here()&&!active; 
+ head.hidden=here()&&!active;
+ if(finderButton)finderButton.hidden=!(finderPreview&&head.hidden); 
  if(!city&&active&&entryMode){const node=pins.querySelector('.on');if(node){let r=node.getBoundingClientRect(),f=info.getBoundingClientRect();if(r.bottom>f.top&&r.left<f.right&&r.right>f.left)node.hidden=true}}
 }
 function update(){
@@ -92,6 +96,7 @@ function update(){
  let p=P[active],link=p.route?'<a class="action" href="'+p.route+'">Open '+p.name+' '+icon('arrow')+'</a>':p.placeholderRoute?'<a class="action" href="'+p.placeholderRoute+'">Open placeholder '+icon('arrow')+'</a><span class="muted">Planned · application not built</span>':'<span class="muted">Planned interior · No app link yet</span>';
  info.innerHTML='<div class="eyebrow">'+d.name+' &nbsp; / &nbsp; '+p.exterior.title+'</div><div class="title">'+icon(p)+p.name+'</div><p>'+p.description+'</p><div class="actions">'+link+'<button id="out">Return to entrance</button></div>';
  $('out').onclick=closeEntry;
+ if(finderPreview){const launchLink=info.querySelector('a.action');if(launchLink&&finder.route(p).href===launchLink.getAttribute('href'))launchLink.addEventListener('click',()=>rememberLaunch(p.id));}
  }
  makePins();position();draw(frame,view);restoration?.consider();$('backdrop').style.backgroundImage='url("'+bgUrl(active||place)+'")';
 }
@@ -200,9 +205,33 @@ async function action(cmd){
  if(cmd==='entry')return openEntry();if(cmd.startsWith('see/'))return focusPillar(cmd.slice(4));
  if(cmd==='layers'){if(entryMode)await closeEntry();visible=!visible;update();if(!visible)message('Press L or use the directory to show emblems');return}
  if(cmd==='home'){if(here()&&visible){message('Select a district to enter');return}return back()}
- openDirectory(cmd)
+ openDirectory(cmd==='search'&&finderPreview?'finder':cmd)
+}
+function rememberLaunch(id){if(!finderPreview)return;const state=finder.launch(finder.read(localStorage,atlas),id,atlas);if(!finder.write(localStorage,state,atlas))message('Launch history could not be saved');}
+function openDestination(id){const p=P[id],r=finder.route(p);if(!r.href)return;rememberLaunch(id);finderNavigating=true;drawer.close();location.assign(r.href);}
+function drawFinder(){
+ const rows=$('rows');rows.replaceChildren();const state=finder.read(localStorage,atlas),q=query.value.trim();
+ function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x;}
+ function group(label,ids){if(!ids.length)return;rows.append(el('h2','finder-group',label));for(const id of ids){const p=P[id],r=finder.route(p);const wrap=el('div','finder-row');wrap.dataset.destination=id;const b=el('button','finder-primary');b.type='button';b.dataset.finderResult=id;
+ const title=el('span','finder-name',p.name),meta=el('small','finder-kind',r.kind==='protected'?'Protected · external':r.kind==='placeholder'?'Placeholder · not built':r.kind==='app'?'Open application':'Planned · entrance only');
+ const text=el('span','finder-label');text.append(title,meta);b.innerHTML=icon(p);b.append(text);b.onclick=()=>{if(r.href)openDestination(id);else{finderNavigating=true;go(p.district,id,true);}};wrap.append(b);
+ const explore=el('button','finder-side','Explore');explore.type='button';explore.setAttribute('aria-label','Explore '+p.name+' entrance');explore.onclick=()=>{finderNavigating=true;go(p.district,id,true);};wrap.append(explore);
+ if(r.href){const pinned=state.pins.includes(id),pin=el('button','finder-side finder-pin',pinned?'★':'☆');pin.type='button';pin.setAttribute('aria-pressed',String(pinned));pin.setAttribute('aria-label',(pinned?'Unpin ':'Pin ')+p.name);pin.onclick=()=>{const n=finder.togglePin(finder.read(localStorage,atlas),id,atlas);if(!n.ok){$('finder-status').textContent=n.error;return;}if(!finder.write(localStorage,n.state,atlas)){$('finder-status').textContent='Pin could not be saved.';return;}drawFinder();const next=[...rows.querySelectorAll('.finder-row')].find(x=>x.dataset.destination===id)?.querySelector('.finder-pin');next?.focus();};wrap.append(pin);}
+ rows.append(wrap);}}
+ if(!q){
+  const intro=el('div','finder-intro');intro.append(el('p','eyebrow','YOUR WAY INTO THE CITY'),el('p','copy','Find an application directly, or explore its entrance. Pins and recent launches stay on this device.'));
+  const home=el('button','finder-home','Home · Hearth');home.type='button';home.onclick=()=>{finderNavigating=true;go('hearth-district','hearth',true);};intro.append(home);
+  intro.append(el('h2','finder-group','Continue'),el('p','copy','No verified unfinished task is connected yet. Recent launches do not imply unfinished work.'));rows.append(intro);
+  group('Pinned · '+state.pins.length+'/3',state.pins);group('Recent launches',state.recents.slice(0,5).map(x=>x.destinationId));
+ }
+ const matches=finder.search(atlas,q);for(const d of matches)group(d.name,d.ids);
+ if(!matches.length)rows.append(el('p','copy','No matching destinations. Try a name or district.'));
+ const utils=[['Classic deck','legacy.html'],['Calendar & focus','legacy.html#/time'],['System, backup & settings','legacy.html#/system']].filter(([name])=>!q||name.toLowerCase().includes(q.toLowerCase()));
+ if(utils.length){rows.append(el('h2','finder-group','Utilities'));for(const [name,url] of utils){const b=el('button','finder-primary',name);b.type='button';b.dataset.finderResult='utility';b.onclick=()=>{finderNavigating=true;drawer.close();location.assign(url);};rows.append(b);}}
+ $('finder-status').textContent=q?matches.reduce((n,d)=>n+d.ids.length,0)+' destinations':'42 destinations · route-only preview';
 }
 function drawRows(){
+ if(drawerMode==='finder'){drawFinder();return;}
  const rows=$('rows');rows.replaceChildren();const q=query.value.trim().toLowerCase();
  function add(name,g,tail,f,sub=''){const b=document.createElement('button');b.className=sub;b.innerHTML=icon(g)+'<span>'+name+'</span><b>'+tail+'</b>';b.onclick=f;rows.append(b)}
  function toggle(label,value,cb){const l=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=value;box.onchange=()=>cb(box.checked);l.append(box,document.createTextNode(label));rows.append(l)}
@@ -236,11 +265,17 @@ function drawRows(){
  if(!n&&!rows.children.length)rows.textContent='No matching places. Try another name.'
 }
 function openDirectory(kind='menu'){
- if(busy)return;drawerMode=kind;query.value='';query.hidden=kind==='settings';$('heading').textContent=kind==='settings'?'View settings':kind==='menu'?'The nine districts':'Pillar directory';
- drawRows();if(!drawer.open)drawer.showModal();drawer.scrollTop=0;if(kind==='search')query.focus();else $('close').focus()
+ if(busy||routing||window.FirstFire?.active||$('atlas-shell').inert||document.getElementById('pk-lock'))return;
+ if(kind==='finder'&&!finderPreview)kind='search';
+ if(!drawer.open){finderReturn=document.activeElement;finderNavigating=false;}
+ drawerMode=kind;drawer.classList.toggle('finder-mode',kind==='finder');query.value='';query.hidden=kind==='settings';$('finder-status').hidden=kind!=='finder';$('heading').textContent=kind==='finder'?'City Finder':kind==='settings'?'View settings':kind==='menu'?'The nine districts':'Pillar directory';
+ drawRows();if(!drawer.open)drawer.showModal();drawer.scrollTop=0;if(kind==='search'||kind==='finder')query.focus();else $('close').focus()
 }
 query.oninput=drawRows;$('close').onclick=()=>drawer.close();drawer.addEventListener('click',e=>{if(e.clientX<drawer.getBoundingClientRect().left)drawer.close()});
-$('back').onclick=back;$('catalog').onclick=()=>openDirectory('menu');$('labels').onclick=()=>action('layers');
+$('back').onclick=back;$('catalog').onclick=()=>openDirectory(finderPreview?'finder':'menu');$('labels').onclick=()=>action('layers');
+if(finderPreview){$('catalog').title='City Finder';$('catalog').setAttribute('aria-label','City Finder');finderButton.onclick=()=>openDirectory('finder');}
+drawer.addEventListener('close',()=>{if(drawerMode==='finder'&&!finderNavigating){const target=finderReturn;if(target?.isConnected&&target.getClientRects().length)target.focus({preventScroll:true});else world.focus({preventScroll:true});}finderReturn=null;});
+drawer.addEventListener('keydown',e=>{if(drawerMode!=='finder')return;if(e.key==='Escape'){e.preventDefault();drawer.close();return;}const list=[...$('rows').querySelectorAll('[data-finder-result]')];const index=list.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const i=index<0?(e.key==='ArrowDown'?0:list.length-1):Math.max(0,Math.min(list.length-1,index+(e.key==='ArrowDown'?1:-1)));list[i]?.focus();}else if(e.key==='Enter'&&document.activeElement===query){e.preventDefault();list[0]?.click();}});
 function refocus(x,y,s,orig=view){
  const px=orig.x+(x-W/2)/orig.s,py=orig.y+(y-H/2)/orig.s;
  s=clamp(s,base(place),maxZoom(place));
@@ -288,9 +323,11 @@ world.addEventListener('pointerup',release);world.addEventListener('pointercance
 world.addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('[data-go]');if(b)action(b.dataset.go)}});
 world.addEventListener('wheel',e=>{e.preventDefault();if(busy)return;refocus(e.clientX,e.clientY,view.s*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)))},{passive:false});
 document.addEventListener('keydown',e=>{
- if(drawer.open||busy||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(drawer.open||busy||routing||window.FirstFire?.active||$('atlas-shell').inert||document.getElementById('pk-lock')||e.target?.matches?.('input,textarea,select,[contenteditable=true]'))return;
  let k=e.key.toLowerCase();
- if(k==='escape')back();else if(k==='d')openDirectory();else if(k==='/'){e.preventDefault();openDirectory('search')}
+ if(finderPreview&&(e.ctrlKey||e.metaKey)&&!e.altKey&&k==='k'){e.preventDefault();openDirectory('finder');return;}
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(k==='escape')back();else if(k==='d')openDirectory();else if(k==='/'){e.preventDefault();openDirectory(finderPreview?'finder':'search')}
  else if(k==='l')action('layers');else if(k==='0')glide(active?hero(active):reset(place));else if(k==='+'||k==='='||k==='-')refocus(W/2,H/2,view.s*(k==='-'?.8:1.25));
  else if(k.startsWith('arrow')){e.preventDefault();let h=88/view.s;paint({...view,x:view.x+(k==='arrowright'?h:k==='arrowleft'?-h:0),y:view.y+(k==='arrowdown'?h:k==='arrowup'?-h:0)})}
 });

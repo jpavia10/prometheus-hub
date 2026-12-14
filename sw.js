@@ -3,7 +3,7 @@
    Pictures, fonts, sounds and models (2026-11-25, c9, the phone pass): from their own cache at once, refreshed behind for next time.
    That cache outlives builds (its name does not start "prometheus-hub-"), so a new build no longer re-downloads every painting, and on a
    phone a page no longer waits on the network for its font and its painting (the late font was reflowing the text). */
-var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1";
+var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1";
 var MEDIA = "prometheus-media-v1", MEDIA_RE = /\.(webp|png|jpe?g|gif|svg|woff2?|webm|m4a|mp3|glb)$/i;
 var PILLAR_IDS = [
   "kairos", "hearth", "garage", "apollo", "selling", "records", "icarus", "hermes",
@@ -17,7 +17,7 @@ var SHELL = [
   "./city-atlas/first-fire/opal.webp", "./city-atlas/first-fire/arcade.webp", "./city-atlas/first-fire/score.js",
   "./city-atlas/first-fire/origin.webp", "./city-atlas/first-fire/titan.webp", "./city-atlas/first-fire/world.webp",
   "./city-atlas/first-fire/bronze.webp", "./city-atlas/first-fire/glints.webp", "./city-atlas/first-fire/gate.webp", "./city-atlas/first-fire/title.webp",
-  "./", "./index.html", "./legacy.html", "./city-atlas/route.js", "./city-atlas/camera.js", "./city-atlas/viewer.js", "./city-atlas/atlas.json", "./city-atlas/seals.json", "./city-atlas/scenes/city.jpg", "./manifest.webmanifest", "./pillars.json",
+  "./", "./index.html", "./legacy.html", "./city-atlas/route.js", "./city-atlas/camera.js", "./city-atlas/viewer.js", "./city-atlas/finder.js", "./city-atlas/atlas.json", "./city-atlas/seals.json", "./city-atlas/scenes/city.jpg", "./manifest.webmanifest", "./pillars.json",
   "./pillars/kairos/methods.js", "./pillars/kairos/fixed-dates.js", "./deck/core/deadlines.js",
   "./deck/deck.css", "./deck/lock.js", "./deck/app.js", "./deck/caps.js", "./deck/pillars.js",
   "./deck/core/legacy.js", "./deck/core/fx.js", "./deck/core/reach.js", "./deck/core/graph.js", "./kit/record-graph.mjs", "./deck/core/intel.js", "./deck/core/town-plates.js", "./deck/data/titan-bridge.json",
