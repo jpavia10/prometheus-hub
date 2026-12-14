@@ -66,6 +66,19 @@
     }
     try {
       await navigator.locks.request("prometheus:quartermaster:stops:v1", {mode:"exclusive"}, () => {
+        const source = PRec.resolve(req.sourceRef);
+        if (!source.found) throw Error("Source no longer exists. Reopen intake.");
+        if (req.source === "hearth") {
+          const m = readExternalList("prometheus.hearth.materials").find(x => x && String(x.id) === String(source.id));
+          const phase = m && readExternalList("prometheus.hearth.phases").find(x => x && String(x.id) === String(m.phase));
+          const qty = m && typeof m.qty === "number" && Number.isFinite(m.qty) && m.qty > 0 ? m.qty : null;
+          const unit = m && typeof m.unit === "string" && m.unit.trim() ? m.unit : null;
+          const label = m ? `Hearth Phase ${m.phase}: ${m.name}${m.qty ? ` (${m.qty} ${m.unit || ""})` : ""}`.trim() : "";
+          if (!m || ["purchased","installed","on-site"].includes(m.status) || phase?.status === "completed" || qty !== req.qty || unit !== req.unit || label !== req.item) throw Error("Hearth request changed. Review the current requirement.");
+        } else if (req.source === "garage") {
+          const due = window.PB && PB.deadlines && PB.deadlines.list().find(x => x && x.source === "garage" && x.kind === "service" && x.ref === req.sourceRef && x.date === req.occurrence && !x.done);
+          if (!due || !due.needs || `${due.title}: ${due.needs}` !== req.item) throw Error("Garage requirement changed. Review the current service.");
+        }
         const raw = localStorage.getItem(key);
         const rows = raw === null ? [] : JSON.parse(raw);
         if (!Array.isArray(rows)) throw Error("Stop ledger is unreadable.");
@@ -356,7 +369,8 @@
       h("p.stat-s", null, dueG.length ? "What each service takes, as the owner's manual states it. Part numbers are not on file, so match the filter at the counter." : "No Garage service falls due in the next 60 days on this device."));
     for (const r of dueG.slice(0, 6)) {
       const label = `${r.title}: ${r.needs || ""}`;
-      const garageRef = typeof r.ref === "string" && r.ref.startsWith("garage/schedule/") ? r.ref : null;
+      const parsedGarage = window.PRec && PRec.parse(r.ref);
+      const garageRef = parsedGarage && parsedGarage.pillar === "garage" && parsedGarage.collection === "schedule" && typeof r.date === "string" ? r.ref : null;
       const related = garageRef && window.PLinks ? PLinks.about(garageRef, "supplies-for").filter(l => l.peer && l.peer.found) : [];
       const queued = !!(garageRef && window.QM_INBOX && S.list("stops").some(x => x && !x.done && related.some(l => l.peer.id === x.id) && (x.requestKey === QM_INBOX.sourceKey(garageRef, r.date) || !x.requestKey)));
       garageCard.append(h("div.kv", { "data-due": r.ref || "" },
