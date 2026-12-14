@@ -1,0 +1,664 @@
+/* Mythos R1 · the world engine for the Living Table (V4.1 packages 31-MYTHOS-01 and 31-MYTHOS-02).
+   Pure and offline: no DOM, no network, no model. The page loads it as window.MYTHOS_WORLD; Node tests require() it.
+
+   A world is one versioned envelope:
+     { id, schemaVersion: 1, rev, createdAt, updatedAt, visibility: "private-local", name, premise, seed,
+       fields: [{ id, label, type, default, min?, max?, options? }], values: { fieldId: value },
+       facts: [text], characters: [{ id, name, facts: [text] }], turns, log: [entry] }
+   Every change is a proposal first (step / proposeEdit), then commit(world, expectedRev, proposal) checks the base
+   revision and returns the next world. Undo never erases history: it appends a new revision that puts back the
+   previous validated values and facts. The digest is SHA-256 over the canonical fictional state (no timestamps).
+   createStore(storage) is the verified owner write for localStorage: it re-reads before writing, refuses a stale or
+   unreadable save, reads the bytes back and restores the previous bytes when anything fails.
+   Fictional state only: nothing here reads or writes another pillar's records. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.MYTHOS_WORLD = api;
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  const SCHEMA = 1;
+  const KEY = "prometheus.mythos.worlds";
+  const ACTIVE_KEY = "prometheus.mythos.activeWorld";
+  const TYPES = ["string", "int", "number", "boolean", "enum"];
+  const LIMITS = { fields: 24, options: 24, characters: 12, facts: 200, charFacts: 24, fact: 280, text: 500, action: 1000,
+    premise: 2000, name: 160, label: 40, log: 500, worlds: 24, rolls: 6, dice: 20, sides: 1000, mod: 1000 };
+  const RESERVED_IDS = ["constructor", "prototype", "__proto__", "tostring", "valueof", "hasownproperty", "fact", "roll"];
+  const RESERVED_LABELS = ["fact", "roll", "set", "toggle", "go", "travel", "move"];
+  const has = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
+  const plain = (v) => v != null && typeof v === "object" && !Array.isArray(v) && Object.getPrototypeOf(v) === Object.prototype;
+  const clone = (v) => JSON.parse(JSON.stringify(v));
+  const ctrl = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
+  const okText = (s, max) => typeof s === "string" && s.length <= max && !ctrl.test(s);
+  const nowIso = () => new Date().toISOString();
+
+  /* ---------- digest: SHA-256 over canonical JSON (sorted keys), synchronous so Node and the page agree ---------- */
+  function canonical(v) {
+    if (Array.isArray(v)) return "[" + v.map(canonical).join(",") + "]";
+    if (v && typeof v === "object") return "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + canonical(v[k])).join(",") + "}";
+    return JSON.stringify(v);
+  }
+  const K = new Uint32Array([0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
+    0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+    0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb,
+    0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f,
+    0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+  function utf8(s) {
+    const out = [];
+    for (const ch of s) {
+      let c = ch.codePointAt(0);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c < 0x10000) out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      else out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return out;
+  }
+  function sha256(str) {
+    const bytes = utf8(str), bits = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    const hi = Math.floor(bits / 0x100000000), lo = bits >>> 0;
+    bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255, (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+    const W = new Uint32Array(64);
+    const r = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let i = 0; i < bytes.length; i += 64) {
+      for (let t = 0; t < 16; t++) W[t] = (bytes[i + 4 * t] << 24) | (bytes[i + 4 * t + 1] << 16) | (bytes[i + 4 * t + 2] << 8) | bytes[i + 4 * t + 3];
+      for (let t = 16; t < 64; t++) {
+        const s0 = r(W[t - 15], 7) ^ r(W[t - 15], 18) ^ (W[t - 15] >>> 3), s1 = r(W[t - 2], 17) ^ r(W[t - 2], 19) ^ (W[t - 2] >>> 10);
+        W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let t = 0; t < 64; t++) {
+        const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + W[t]) >>> 0;
+        const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+    }
+    return Array.from(H, (x) => x.toString(16).padStart(8, "0")).join("");
+  }
+  function stateOf(w) { return { schemaVersion: w.schemaVersion, fields: w.fields, values: w.values, facts: w.facts, characters: w.characters }; }
+  function digest(w) { return sha256(canonical(stateOf(w))); }
+
+  /* ---------- seeded dice (mulberry32); the seed mixes the world seed, the base revision and the roll's ordinal ---------- */
+  function mix(...parts) {
+    let x = 0x811c9dc5;
+    for (const p of parts) for (const ch of String(p)) { x ^= ch.codePointAt(0); x = Math.imul(x, 0x01000193) >>> 0; }
+    return x >>> 0;
+  }
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function newId(prefix) {
+    let s = "";
+    try { const b = new Uint8Array(9); (globalThis.crypto || {}).getRandomValues(b); s = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join(""); }
+    catch (_) { s = Date.now().toString(16) + Math.floor(Math.random() * 1e9).toString(16); }
+    return prefix + "-" + s;
+  }
+
+  /* ---------- field definitions and typed values ---------- */
+  function parseValue(field, raw) {
+    const s = typeof raw === "string" ? raw.trim().replace(/^["“”'‘’](.*)["“”'‘’]$/s, "$1").trim() : raw;
+    switch (field.type) {
+      case "int": {
+        const n = typeof s === "number" ? s : (/^[-+]?\d+$/.test(String(s).replace(/[−–]/, "-")) ? Number(String(s).replace(/[−–]/, "-")) : NaN);
+        if (!Number.isSafeInteger(n)) return { error: `${field.label} takes a whole number.` };
+        return bounded(field, n);
+      }
+      case "number": {
+        const t = String(s).replace(/[−–]/, "-");
+        const n = typeof s === "number" ? s : (/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN);
+        if (!Number.isFinite(n)) return { error: `${field.label} takes a number.` };
+        return bounded(field, n);
+      }
+      case "boolean": {
+        if (typeof s === "boolean") return { value: s };
+        const t = String(s).toLowerCase();
+        if (["true", "yes", "on", "lit", "open"].includes(t)) return { value: true };
+        if (["false", "no", "off", "out", "closed"].includes(t)) return { value: false };
+        return { error: `${field.label} is yes or no.` };
+      }
+      case "enum": {
+        const hit = (field.options || []).find((o) => o.toLowerCase() === String(s).toLowerCase());
+        return hit === undefined ? { error: `${field.label} can be ${(field.options || []).join(", ")}.` } : { value: hit };
+      }
+      case "string": {
+        if (typeof s !== "string" || !s) return { error: `${field.label} needs some text.` };
+        if (!okText(s, LIMITS.text)) return { error: `${field.label} is limited to ${LIMITS.text} plain characters.` };
+        return { value: s };
+      }
+    }
+    return { error: "Unknown field type." };
+  }
+  function bounded(f, n) {
+    if (typeof f.min === "number" && n < f.min) return { error: `${f.label} can't go below ${f.min} (it would be ${n}).` };
+    if (typeof f.max === "number" && n > f.max) return { error: `${f.label} can't go above ${f.max} (it would be ${n}).` };
+    return { value: n };
+  }
+  function checkField(f, others) {
+    const errs = [];
+    if (!plain(f)) return ["A field must be an object."];
+    for (const k of Object.keys(f)) if (!["id", "label", "type", "default", "min", "max", "options"].includes(k)) errs.push(`Field ${f.id}: unknown property ${k}.`);
+    if (typeof f.id !== "string" || !/^[a-z][a-z0-9_]{0,31}$/.test(f.id) || RESERVED_IDS.includes(f.id.toLowerCase())) errs.push(`Field ID "${f.id}" must start with a letter and use a-z, 0-9 or _ (up to 32).`);
+    if (!okText(f.label, LIMITS.label) || !f.label.trim() || /[;\n]/.test(f.label) || f.label !== f.label.trim()) errs.push(`Field ${f.id}: the label needs 1 to ${LIMITS.label} characters, no semicolons.`);
+    else if (RESERVED_LABELS.includes(f.label.toLowerCase())) errs.push(`"${f.label}" is a command word; pick another label.`);
+    if (!TYPES.includes(f.type)) errs.push(`Field ${f.id}: type must be one of ${TYPES.join(", ")}.`);
+    if (others) for (const o of others) {
+      if (o.id === f.id) errs.push(`Field ID "${f.id}" is already used.`);
+      if (typeof o.label === "string" && typeof f.label === "string" && o.label.toLowerCase() === f.label.toLowerCase()) errs.push(`The label "${f.label}" is already used.`);
+    }
+    const numeric = f.type === "int" || f.type === "number";
+    for (const b of ["min", "max"]) if (has(f, b) && f[b] !== undefined) {
+      if (!numeric) errs.push(`Field ${f.id}: only number fields take ${b}.`);
+      else if (!Number.isFinite(f[b]) || (f.type === "int" && !Number.isSafeInteger(f[b]))) errs.push(`Field ${f.id}: ${b} must be a ${f.type === "int" ? "whole " : ""}number.`);
+    }
+    if (numeric && Number.isFinite(f.min) && Number.isFinite(f.max) && f.min > f.max) errs.push(`Field ${f.id}: min is above max.`);
+    if (f.type === "enum") {
+      const o = f.options;
+      if (!Array.isArray(o) || o.length < 2 || o.length > LIMITS.options || !o.every((x) => okText(x, LIMITS.label) && x.trim() && x === x.trim() && !/[;,]/.test(x))) errs.push(`Field ${f.id}: a choice field needs 2 to ${LIMITS.options} options of up to ${LIMITS.label} characters, no commas.`);
+      else if (new Set(o.map((x) => x.toLowerCase())).size !== o.length) errs.push(`Field ${f.id}: options repeat.`);
+    } else if (has(f, "options") && f.options !== undefined) errs.push(`Field ${f.id}: only choice fields take options.`);
+    if (!errs.length) {
+      const v = parseValue(f, f.default);
+      if (v.error || v.value !== f.default) errs.push(`Field ${f.id}: the starting value doesn't fit. ${v.error || ""}`.trim());
+    }
+    return errs;
+  }
+  /** Turns loose form input into a field definition (or errors). Strings from inputs are parsed by type. */
+  function makeField(input, others = []) {
+    const f = { id: String(input.id || "").trim(), label: String(input.label || "").trim(), type: input.type };
+    const numeric = f.type === "int" || f.type === "number";
+    if (numeric) for (const b of ["min", "max"]) {
+      const raw = input[b];
+      if (raw !== undefined && raw !== null && String(raw).trim() !== "") f[b] = Number(String(raw).trim().replace(/[−–]/, "-"));
+    }
+    if (f.type === "enum") f.options = Array.isArray(input.options) ? input.options.map((x) => String(x).trim()).filter(Boolean)
+      : String(input.options || "").split(/[,\n]/).map((x) => x.trim()).filter(Boolean);
+    let d = input.default;
+    if (d === undefined || d === null || String(d).trim() === "") {
+      d = f.type === "boolean" ? false : f.type === "enum" ? (f.options || [])[0] : numeric ? (Number.isFinite(f.min) ? f.min : 0) : undefined;
+    }
+    if (TYPES.includes(f.type) && f.label) {
+      const v = parseValue({ ...f, min: undefined, max: undefined, label: f.label }, d);
+      f.default = v.error ? d : v.value;
+    } else f.default = d;
+    if (!f.id && f.label) {
+      const stem = f.label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^[^a-z]+|_+$/g, "").slice(0, 28) || "field";
+      f.id = RESERVED_IDS.includes(stem) ? stem + "_1" : stem;
+      for (let n = 2; others.some((o) => o.id === f.id); n++) f.id = stem + "_" + n;
+    }
+    const errors = checkField(f, others);
+    return errors.length ? { errors } : { field: f };
+  }
+  function checkCharacter(c) {
+    const errs = [];
+    if (!plain(c) || typeof c.id !== "string" || !/^[a-z0-9-]{1,64}$/.test(c.id)) return ["A character needs an id."];
+    if (!okText(c.name, 80) || !c.name.trim()) errs.push("A character needs a name of up to 80 characters.");
+    if (!Array.isArray(c.facts) || c.facts.length > LIMITS.charFacts || !c.facts.every((x) => okText(x, LIMITS.fact) && x.trim())) errs.push(`${c.name || "A character"}: up to ${LIMITS.charFacts} facts of ${LIMITS.fact} characters.`);
+    for (const k of Object.keys(c)) if (!["id", "name", "facts"].includes(k)) errs.push(`Character: unknown property ${k}.`);
+    return errs;
+  }
+
+  /* ---------- whole-world validation ---------- */
+  function validateWorld(w) {
+    const errors = [];
+    if (!plain(w)) return { ok: false, errors: ["Not a world."] };
+    if (w.schemaVersion !== SCHEMA) return { ok: false, errors: [`World schema ${w.schemaVersion} is not supported here (this table reads ${SCHEMA}).`] };
+    if (typeof w.id !== "string" || !/^[a-z0-9-]{1,128}$/.test(w.id)) errors.push("The world needs an id.");
+    if (!Number.isSafeInteger(w.rev) || w.rev < 1) errors.push("The world revision must be a whole number from 1.");
+    if (w.visibility !== "private-local") errors.push("A world stays private-local.");
+    if (!okText(w.name, LIMITS.name) || !w.name.trim()) errors.push(`The world needs a name of up to ${LIMITS.name} characters.`);
+    if (!okText(w.premise, LIMITS.premise)) errors.push(`The premise is limited to ${LIMITS.premise} characters.`);
+    if (!Number.isSafeInteger(w.seed) || w.seed < 0 || w.seed > 0xffffffff) errors.push("The world seed must be a 32-bit whole number.");
+    for (const t of ["createdAt", "updatedAt"]) if (typeof w[t] !== "string" || Number.isNaN(Date.parse(w[t]))) errors.push(`${t} must be a time.`);
+    if (!Array.isArray(w.fields) || w.fields.length > LIMITS.fields) errors.push(`A world has up to ${LIMITS.fields} fields.`);
+    else w.fields.forEach((f, i) => errors.push(...checkField(f, w.fields.slice(0, i))));
+    if (!plain(w.values)) errors.push("Values must be an object.");
+    else if (Array.isArray(w.fields)) {
+      for (const k of Object.keys(w.values)) if (!w.fields.some((f) => f.id === k)) errors.push(`Value for unknown field ${k}.`);
+      for (const f of w.fields) {
+        if (!has(w.values, f.id)) { errors.push(`${f.label} has no value.`); continue; }
+        const v = plain(f) && TYPES.includes(f.type) ? parseValue(f, w.values[f.id]) : { error: "bad field" };
+        if (v.error || v.value !== w.values[f.id]) errors.push(`${f.label || f.id}: saved value doesn't fit. ${v.error || ""}`.trim());
+      }
+    }
+    if (!Array.isArray(w.facts) || w.facts.length > LIMITS.facts || !w.facts.every((x) => okText(x, LIMITS.fact) && x.trim())) errors.push(`Up to ${LIMITS.facts} facts of ${LIMITS.fact} characters.`);
+    if (!Array.isArray(w.characters) || w.characters.length > LIMITS.characters) errors.push(`Up to ${LIMITS.characters} characters.`);
+    else { w.characters.forEach((c) => errors.push(...checkCharacter(c))); if (new Set(w.characters.map((c) => c && c.id)).size !== w.characters.length) errors.push("Character ids repeat."); }
+    if (!Number.isSafeInteger(w.turns) || w.turns < 0) errors.push("The turn count must be a whole number.");
+    if (!Array.isArray(w.log) || w.log.length > LIMITS.log) errors.push(`The log keeps up to ${LIMITS.log} entries.`);
+    else {
+      let last = 0;
+      for (const e of w.log) {
+        if (!plain(e) || !Number.isSafeInteger(e.rev) || e.rev <= last || !["define", "turn", "edit", "undo"].includes(e.kind)) { errors.push("The log is out of order or damaged."); break; }
+        last = e.rev;
+      }
+      if (w.log.length && last !== w.rev) errors.push("The log does not end at the current revision.");
+      if (w.log.length && w.log[w.log.length - 1].digestAfter && w.log[w.log.length - 1].digestAfter !== digest(w)) errors.push("The saved state doesn't match its last digest.");
+    }
+    for (const k of Object.keys(w)) if (!["id", "schemaVersion", "rev", "createdAt", "updatedAt", "visibility", "name", "premise", "seed", "fields", "values", "facts", "characters", "turns", "log"].includes(k)) errors.push(`Unknown world property ${k}.`);
+    return { ok: errors.length === 0, errors };
+  }
+
+  /* ---------- creating a world (MYTHOS-01) ---------- */
+  function createWorld(opts = {}) {
+    const at = opts.now || nowIso();
+    const errors = [];
+    const name = String(opts.name || "").trim();
+    if (!name) errors.push("Give the world a name.");
+    const fields = [];
+    for (const raw of opts.fields || []) {
+      const r = makeField(raw, fields);
+      if (r.errors) errors.push(...r.errors); else fields.push(r.field);
+    }
+    const characters = [];
+    for (const raw of opts.characters || []) {
+      const nm = String(raw.name || "").trim();
+      if (!nm) continue;
+      const facts = (Array.isArray(raw.facts) ? raw.facts : String(raw.facts || "").split("\n")).map((x) => String(x).trim()).filter(Boolean);
+      characters.push({ id: raw.id || newId("c"), name: nm, facts });
+    }
+    const values = {};
+    for (const f of fields) values[f.id] = f.default;
+    const w = {
+      id: opts.id || newId("w"), schemaVersion: SCHEMA, rev: 1, createdAt: at, updatedAt: at, visibility: "private-local",
+      name, premise: String(opts.premise || "").trim(), seed: Number.isSafeInteger(opts.seed) ? opts.seed >>> 0 : mix(at, Math.random()),
+      fields, values, facts: [], characters, turns: 0, log: [],
+    };
+    if (errors.length) return { ok: false, errors };
+    w.log.push({ rev: 1, kind: "define", at, note: "World created", digestAfter: digest(w) });
+    const v = validateWorld(w);
+    return v.ok ? { ok: true, world: w } : { ok: false, errors: v.errors };
+  }
+
+  /* ---------- reading an action (MYTHOS-02) ---------- */
+  const NUM = "([-+−–]?\\d+(?:\\.\\d+)?)";
+  function findField(world, text) {
+    const t = text.toLowerCase();
+    let best = null;
+    for (const f of world.fields) for (const name of [f.label, f.id]) {
+      const n = name.toLowerCase();
+      if ((t === n || t.startsWith(n + " ") || t.startsWith(n + ":") || t.startsWith(n + "=") || t.startsWith(n + "+") || t.startsWith(n + "-") || t.startsWith(n + "−") || t.startsWith(n + "→"))
+        && (!best || n.length > best.len)) best = { field: f, len: n.length };
+    }
+    return best;
+  }
+  function fieldByName(world, name) {
+    const n = name.trim().toLowerCase();
+    return world.fields.find((f) => f.label.toLowerCase() === n || f.id === n) || null;
+  }
+  function placeField(world) {
+    const named = world.fields.filter((f) => (f.type === "string" || f.type === "enum") && /\b(place|location|where|region|room|scene)\b/i.test(f.label + " " + f.id.replace(/_/g, " ")));
+    return named.length === 1 ? named[0] : null;
+  }
+  /** One effect clause -> {op} | {error} | null (not an effect, so it is narration). */
+  function readEffect(world, clause) {
+    let m;
+    if ((m = /^(?:set)\s+(.+?)\s+(?:to|=)\s+(.+)$/i.exec(clause))) {
+      const f = fieldByName(world, m[1]);
+      return f ? { op: { kind: "set", field: f, raw: m[2] } } : { error: `There's no field called "${m[1]}".` };
+    }
+    if ((m = /^toggle\s+(.+)$/i.exec(clause))) {
+      const f = fieldByName(world, m[1]);
+      if (!f) return { error: `There's no field called "${m[1]}".` };
+      return f.type === "boolean" ? { op: { kind: "toggle", field: f } } : { error: `${f.label} isn't a yes or no field.` };
+    }
+    if ((m = new RegExp("^(gain|add|get|find|earn|lose|spend|use|take|drop|pay)\\s+" + NUM + "\\s+(.+)$", "i").exec(clause))) {
+      const f = fieldByName(world, m[3]);
+      if (!f) return { error: `There's no field called "${m[3]}".` };
+      const sign = /^(lose|spend|use|take|drop|pay)$/i.test(m[1]) ? -1 : 1;
+      return { op: { kind: "delta", field: f, by: sign * Number(m[2].replace(/[−–]/, "-")) } };
+    }
+    if ((m = /^(?:go|travel|move|walk|sail|ride|fly|head|return)\s+(?:back\s+)?(?:to|into|toward|towards)\s+(.+)$/i.exec(clause))) {
+      const f = placeField(world);
+      return f ? { op: { kind: "set", field: f, raw: m[1] } } : null;
+    }
+    const hit = findField(world, clause);
+    if (!hit) {
+      const looks = /^([^\s=:+\-−→]{1,40}(?:\s[^\s=:+\-−→]{1,40}){0,3})\s*(?:[-+−–]\s*\d+(?:\.\d+)?|=\s*\S|→\s*\S|->\s*\S)\s*$/.exec(clause) || /^(.{1,40}?)\s*(?:=|→|->)\s*\S/.exec(clause);
+      return looks ? { error: `There's no field called "${looks[1].trim()}". Add it in World first.` } : null;
+    }
+    const rest = clause.slice(hit.len).trim();
+    if ((m = new RegExp("^([-+−–])\\s*(\\d+(?:\\.\\d+)?)$").exec(rest))) {
+      return { op: { kind: "delta", field: hit.field, by: (m[1] === "+" ? 1 : -1) * Number(m[2]) } };
+    }
+    if ((m = /^(?:=|:|→|->|becomes|is now)\s*(.+)$/i.exec(rest))) return { op: { kind: "set", field: hit.field, raw: m[1] } };
+    if (!rest) return { error: `Say what happens to ${hit.field.label}: "${hit.field.label} +1", "${hit.field.label} = …".` };
+    return null; /* "Gold glints in the dark" is narration that happens to start with a field name */
+  }
+  function apply(op, values) {
+    const f = op.field, cur = values[f.id];
+    if (op.kind === "toggle") return { value: !cur };
+    if (op.kind === "delta") {
+      if (f.type !== "int" && f.type !== "number") return { error: `${f.label} isn't a number, so it can't go up or down.` };
+      if (f.type === "int" && !Number.isInteger(op.by)) return { error: `${f.label} moves in whole numbers.` };
+      const next = f.type === "number" ? Math.round((cur + op.by) * 1e9) / 1e9 : cur + op.by;
+      return bounded(f, next);
+    }
+    return parseValue(f, op.raw);
+  }
+
+  /** step(world, action, seed) -> a proposal. Pure: the same world, action and seed always give the same proposal. */
+  function step(world, action, seed) {
+    const base = { kind: "turn", worldId: world && world.id, baseRev: world && world.rev, action: typeof action === "string" ? action.trim() : "", narration: "", changes: [], factsAdded: [], rolls: [], errors: [] };
+    const v = validateWorld(world);
+    if (!v.ok) return { ...base, ok: false, errors: ["This world can't be played until it's repaired: " + v.errors[0]] };
+    const text = base.action;
+    if (!text) return { ...base, ok: false, errors: ["Write what happens next."] };
+    if (!okText(text, LIMITS.action)) return { ...base, ok: false, errors: [`An action is limited to ${LIMITS.action} plain characters.`] };
+    const s = Number.isSafeInteger(seed) ? seed >>> 0 : world.seed;
+    const values = clone(world.values), touched = new Map(), narration = [], errors = [], rolls = [], facts = [];
+    const touch = (f) => { if (!touched.has(f.id)) touched.set(f.id, world.values[f.id]); };
+    const runEffects = (list, where) => {
+      for (const c of list) {
+        const e = readEffect(world, c);
+        if (!e) { errors.push(`"${c}" isn't a change I can read${where ? " " + where : ""}.`); continue; }
+        if (e.error) { errors.push(e.error); continue; }
+        const r = apply(e.op, values);
+        if (r.error) errors.push(r.error); else { touch(e.op.field); values[e.op.field.id] = r.value; }
+      }
+    };
+    const clauses = text.split(/\s*(?:;|\n)\s*/).map((c) => c.trim().replace(/[.!]$/, "").trim()).filter(Boolean);
+    for (const clause of clauses) {
+      let m;
+      if ((m = /^fact\s*[:\-–—]\s*(.+)$/i.exec(clause))) {
+        const fact = m[1].trim();
+        if (!okText(fact, LIMITS.fact)) errors.push(`A fact is limited to ${LIMITS.fact} plain characters.`);
+        else if (world.facts.length + facts.length >= LIMITS.facts) errors.push(`This world already holds ${LIMITS.facts} facts.`);
+        else facts.push(fact);
+        continue;
+      }
+      if ((m = /^roll\s+(\d{0,2})d(\d{1,4})\s*(?:([+\-−])\s*(\d{1,4}))?(?:\s+(?:vs\.?|against|dc)\s*(\d{1,5}))?(?:\s+then\s+(.+?))?(?:\s+else\s+(.+))?$/i.exec(clause))) {
+        const count = m[1] ? Number(m[1]) : 1, sides = Number(m[2]), mod = m[4] ? (m[3] === "+" ? 1 : -1) * Number(m[4]) : 0;
+        if (count < 1 || count > LIMITS.dice || sides < 2 || sides > LIMITS.sides || Math.abs(mod) > LIMITS.mod) { errors.push("Dice go from 1d2 to 20d1000, with a bonus up to 1000."); continue; }
+        if (rolls.length >= LIMITS.rolls) { errors.push(`Up to ${LIMITS.rolls} rolls in one turn.`); continue; }
+        if ((m[6] || m[7]) && !m[5]) { errors.push("A roll with then or else needs a target: roll d20 vs 12 then …"); continue; }
+        const next = rng(mix(s, world.id, world.rev, rolls.length));
+        const dice = Array.from({ length: count }, () => 1 + Math.floor(next() * sides));
+        const total = dice.reduce((a, b) => a + b, 0) + mod;
+        const roll = { expr: `${count}d${sides}${mod ? (mod > 0 ? "+" : "−") + Math.abs(mod) : ""}`, dice, mod, total };
+        if (m[5]) { roll.vs = Number(m[5]); roll.outcome = total >= roll.vs ? "success" : "failure"; }
+        rolls.push(roll);
+        const branch = roll.outcome === "success" ? m[6] : roll.outcome === "failure" ? m[7] : null;
+        if (branch) runEffects(branch.split(/\s*,\s*|\s+and\s+/i).map((x) => x.trim()).filter(Boolean), `after the roll`);
+        continue;
+      }
+      const e = readEffect(world, clause);
+      if (e && e.error) { errors.push(e.error); continue; }
+      if (e) {
+        const r = apply(e.op, values);
+        if (r.error) errors.push(r.error); else { touch(e.op.field); values[e.op.field.id] = r.value; }
+        continue;
+      }
+      narration.push(clause);
+    }
+    const changes = [];
+    for (const [id, from] of touched) {
+      const f = world.fields.find((x) => x.id === id);
+      if (values[id] !== from) changes.push({ field: id, label: f.label, from, to: values[id] });
+    }
+    const p = { ...base, narration: narration.join(". "), changes, factsAdded: facts, rolls, errors };
+    p.digestBefore = digest(world);
+    p.digestAfter = digest({ ...world, values, facts: world.facts.concat(facts) });
+    p.id = "p-" + sha256(canonical([world.id, world.rev, text, s])).slice(0, 24);
+    p.ok = errors.length === 0;
+    return p;
+  }
+
+  /** An author's direct edit of one value from the field list, as a proposal (undoable like a turn). */
+  function proposeEdit(world, fieldId, raw) {
+    const f = world && Array.isArray(world.fields) ? world.fields.find((x) => x.id === fieldId) : null;
+    const base = { kind: "edit", worldId: world && world.id, baseRev: world && world.rev, action: "", narration: "", changes: [], factsAdded: [], rolls: [], errors: [] };
+    if (!f) return { ...base, ok: false, errors: ["That field isn't in this world."] };
+    const r = parseValue(f, raw);
+    if (r.error) return { ...base, action: `${f.label} = ${raw}`, ok: false, errors: [r.error] };
+    const values = { ...world.values, [f.id]: r.value };
+    const p = { ...base, action: `${f.label} = ${typeof r.value === "boolean" ? (r.value ? "yes" : "no") : r.value}`, changes: r.value === world.values[f.id] ? [] : [{ field: f.id, label: f.label, from: world.values[f.id], to: r.value }] };
+    if (!p.changes.length) return { ...p, ok: false, errors: [`${f.label} is already ${world.values[f.id]}.`] };
+    p.digestBefore = digest(world);
+    p.digestAfter = digest({ ...world, values });
+    p.id = "e-" + sha256(canonical([world.id, world.rev, f.id, r.value])).slice(0, 24);
+    p.ok = true;
+    return p;
+  }
+
+  function bump(world, entry, at) {
+    const log = world.log.concat([entry]);
+    return { ...world, rev: entry.rev, updatedAt: at, log: log.length > LIMITS.log ? log.slice(log.length - LIMITS.log) : log };
+  }
+
+  /** commit(world, expectedRev, proposal, opts) -> { ok, world } | { ok:false, error }. Never mutates its inputs. */
+  function commit(world, expectedRev, proposal, opts = {}) {
+    const v = validateWorld(world);
+    if (!v.ok) return { ok: false, error: "This world can't take changes until it's repaired." };
+    if (!plain(proposal) || !["turn", "edit"].includes(proposal.kind)) return { ok: false, error: "Not a proposal." };
+    if (world.log.some((e) => e.proposalId && e.proposalId === proposal.id)) return { ok: false, code: "duplicate", error: "That turn is already on the table." };
+    if (proposal.worldId !== world.id) return { ok: false, code: "world", error: "That change belongs to another world." };
+    if (expectedRev !== world.rev || proposal.baseRev !== world.rev) return { ok: false, code: "stale", error: `The world moved on (now revision ${world.rev}). Preview the action again.` };
+    if (!proposal.ok) return { ok: false, code: "invalid", error: proposal.errors[0] || "That change isn't valid." };
+    /* recompute from the world itself: a stored or edited proposal can't smuggle in values */
+    const again = proposal.kind === "turn" ? step(world, proposal.action, opts.seed) : proposeEdit(world, proposal.changes[0] && proposal.changes[0].field, proposal.changes[0] && proposal.changes[0].to);
+    if (!again.ok || again.id !== proposal.id || again.digestAfter !== proposal.digestAfter) return { ok: false, code: "mismatch", error: "That preview no longer matches the world. Preview it again." };
+    const values = { ...world.values };
+    for (const c of again.changes) values[c.field] = c.to;
+    const at = opts.now || nowIso();
+    let next = { ...world, values, facts: world.facts.concat(again.factsAdded), turns: world.turns + (again.kind === "turn" ? 1 : 0) };
+    const entry = { rev: world.rev + 1, kind: again.kind, at, proposalId: again.id, action: again.action, narration: again.narration,
+      changes: again.changes, factsAdded: again.factsAdded, rolls: again.rolls, digestBefore: again.digestBefore, digestAfter: again.digestAfter };
+    if (again.kind === "turn") entry.turn = next.turns;
+    next = bump(next, entry, at);
+    if (digest(next) !== entry.digestAfter) return { ok: false, code: "digest", error: "The result didn't check out, so nothing changed." };
+    return { ok: true, world: next, entry };
+  }
+
+  /** What undo would reverse now, or why it can't. Undo walks back turns and edits; it stops at a change to the fields. */
+  function undoTarget(world) {
+    const undone = new Set(world.log.filter((e) => e.kind === "undo").map((e) => e.undoes));
+    for (let i = world.log.length - 1; i >= 0; i--) {
+      const e = world.log[i];
+      if (e.kind === "undo" || undone.has(e.rev)) continue;
+      if (e.kind === "define") return { error: e.note === "World created" ? "Nothing to undo yet." : "The world's fields changed after that, so undo stops here." };
+      return { entry: e };
+    }
+    return { error: "Nothing to undo in the kept log." };
+  }
+  /** undo(world, expectedRev) appends a new revision that restores the values and facts from before the latest turn or edit. */
+  function undo(world, expectedRev, opts = {}) {
+    const v = validateWorld(world);
+    if (!v.ok) return { ok: false, error: "This world can't take changes until it's repaired." };
+    if (expectedRev !== world.rev) return { ok: false, code: "stale", error: `The world moved on (now revision ${world.rev}). Reload before undoing.` };
+    const t = undoTarget(world);
+    if (t.error) return { ok: false, code: "none", error: t.error };
+    const e = t.entry, values = { ...world.values };
+    for (const c of e.changes) values[c.field] = c.from;
+    const facts = world.facts.slice(0, world.facts.length - e.factsAdded.length);
+    const at = opts.now || nowIso();
+    let next = { ...world, values, facts };
+    const after = digest(next);
+    if (after !== e.digestBefore) return { ok: false, code: "digest", error: "The earlier state couldn't be rebuilt exactly, so nothing changed." };
+    const entry = { rev: world.rev + 1, kind: "undo", at, undoes: e.rev, action: e.action, changes: e.changes.map((c) => ({ field: c.field, label: c.label, from: c.to, to: c.from })),
+      factsRemoved: e.factsAdded.slice(), digestBefore: digest(world), digestAfter: after };
+    next = bump(next, entry, at);
+    return { ok: true, world: next, entry };
+  }
+
+  /** Author changes to the world's definition (MYTHOS-01): fields, characters, name. Each is a new revision; values stay valid. */
+  function define(world, expectedRev, change, opts = {}) {
+    const v = validateWorld(world);
+    if (!v.ok) return { ok: false, error: "This world can't take changes until it's repaired." };
+    if (expectedRev !== world.rev) return { ok: false, code: "stale", error: `The world moved on (now revision ${world.rev}). Reload first.` };
+    const next = clone(world);
+    let note;
+    switch (change && change.op) {
+      case "addField": {
+        if (next.fields.length >= LIMITS.fields) return { ok: false, error: `A world has up to ${LIMITS.fields} fields.` };
+        const r = makeField(change.field || {}, next.fields);
+        if (r.errors) return { ok: false, code: "invalid", error: r.errors[0], errors: r.errors };
+        next.fields.push(r.field); next.values[r.field.id] = r.field.default; note = `Added the field ${r.field.label}`;
+        break;
+      }
+      case "updateField": {
+        const i = next.fields.findIndex((f) => f.id === change.id);
+        if (i < 0) return { ok: false, error: "That field isn't in this world." };
+        const old = next.fields[i];
+        const input = { ...old, ...change.patch, id: old.id, type: old.type };
+        if (old.type === "enum" && change.patch && change.patch.options !== undefined) input.options = change.patch.options;
+        const r = makeField(input, next.fields.filter((_, j) => j !== i));
+        if (r.errors) return { ok: false, code: "invalid", error: r.errors[0], errors: r.errors };
+        const cur = parseValue(r.field, next.values[old.id]);
+        if (cur.error) return { ok: false, code: "invalid", error: `The current value doesn't fit the new rule: ${cur.error}` };
+        next.fields[i] = r.field; note = `Changed the field ${r.field.label}`;
+        break;
+      }
+      case "removeField": {
+        const i = next.fields.findIndex((f) => f.id === change.id);
+        if (i < 0) return { ok: false, error: "That field isn't in this world." };
+        note = `Removed the field ${next.fields[i].label}`;
+        delete next.values[change.id]; next.fields.splice(i, 1);
+        break;
+      }
+      case "addCharacter": case "updateCharacter": {
+        const facts = (Array.isArray(change.facts) ? change.facts : String(change.facts || "").split("\n")).map((x) => String(x).trim()).filter(Boolean);
+        const c = { id: change.op === "addCharacter" ? (change.id || newId("c")) : change.id, name: String(change.name || "").trim(), facts };
+        const errs = checkCharacter(c);
+        if (errs.length) return { ok: false, code: "invalid", error: errs[0] };
+        if (change.op === "addCharacter") {
+          if (next.characters.length >= LIMITS.characters) return { ok: false, error: `Up to ${LIMITS.characters} characters.` };
+          next.characters.push(c); note = `Added ${c.name}`;
+        } else {
+          const i = next.characters.findIndex((x) => x.id === c.id);
+          if (i < 0) return { ok: false, error: "That character isn't in this world." };
+          next.characters[i] = c; note = `Changed ${c.name}`;
+        }
+        break;
+      }
+      case "removeCharacter": {
+        const i = next.characters.findIndex((x) => x.id === change.id);
+        if (i < 0) return { ok: false, error: "That character isn't in this world." };
+        note = `Removed ${next.characters[i].name}`; next.characters.splice(i, 1);
+        break;
+      }
+      case "rename": {
+        const name = String(change.name || "").trim(), premise = String(change.premise == null ? world.premise : change.premise).trim();
+        if (!okText(name, LIMITS.name) || !name) return { ok: false, code: "invalid", error: `The world needs a name of up to ${LIMITS.name} characters.` };
+        if (!okText(premise, LIMITS.premise)) return { ok: false, code: "invalid", error: `The premise is limited to ${LIMITS.premise} characters.` };
+        next.name = name; next.premise = premise; note = "Renamed the world";
+        break;
+      }
+      default: return { ok: false, error: "Unknown change." };
+    }
+    const at = opts.now || nowIso();
+    const entry = { rev: world.rev + 1, kind: "define", at, note, digestBefore: digest(world), digestAfter: digest(next) };
+    const out = bump(next, entry, at);
+    const chk = validateWorld(out);
+    return chk.ok ? { ok: true, world: out, entry } : { ok: false, code: "invalid", error: chk.errors[0] };
+  }
+
+  /** replay(checkpoint, entries) -> { ok, world, digests }: re-runs logged turns, edits and undos from a checkpoint
+      (for example the freshly created world) and checks every digest, proving the table is deterministic. */
+  function replay(checkpoint, entries, opts = {}) {
+    let w = checkpoint;
+    const digests = [];
+    for (const e of entries || []) {
+      if (e.rev <= w.rev) continue;
+      let r;
+      if (e.kind === "turn") { const p = step(w, e.action, opts.seed); r = commit(w, w.rev, p, { now: e.at, seed: opts.seed }); }
+      else if (e.kind === "edit") { const c = e.changes[0] || {}; r = commit(w, w.rev, proposeEdit(w, c.field, c.to), { now: e.at }); }
+      else if (e.kind === "undo") r = undo(w, w.rev, { now: e.at });
+      else return { ok: false, world: w, digests, error: `Revision ${e.rev} changed the fields, so replay stops there.` };
+      if (!r.ok) return { ok: false, world: w, digests, error: `Revision ${e.rev}: ${r.error}` };
+      if (r.entry.digestAfter !== e.digestAfter) return { ok: false, world: w, digests, error: `Revision ${e.rev} replayed to a different state.` };
+      w = r.world; digests.push(r.entry.digestAfter);
+    }
+    return { ok: true, world: w, digests };
+  }
+
+  /* ---------- the verified owner write (localStorage or any Storage-like object) ---------- */
+  function createStore(storage, keys = {}) {
+    const key = keys.key || KEY, activeKey = keys.activeKey || ACTIVE_KEY;
+    let lastError = null;
+    function readDoc() {
+      let raw;
+      try { raw = storage.getItem(key); } catch (e) { return { ok: false, error: "This browser wouldn't read the saved worlds." }; }
+      if (raw == null) return { ok: true, raw: null, doc: { schemaVersion: SCHEMA, worlds: [] } };
+      let doc;
+      try { doc = JSON.parse(raw); } catch (_) { return { ok: false, raw, error: "The saved worlds are damaged, so nothing will be written over them. Export them first." }; }
+      if (!plain(doc) || doc.schemaVersion !== SCHEMA || !Array.isArray(doc.worlds)) return { ok: false, raw, error: "The saved worlds are from another version, so nothing will be written over them." };
+      return { ok: true, raw, doc };
+    }
+    function list() {
+      const r = readDoc();
+      if (!r.ok) return { ok: false, error: r.error, worlds: [] };
+      const worlds = [], damaged = [];
+      for (const w of r.doc.worlds) { const v = validateWorld(w); if (v.ok) worlds.push(w); else damaged.push({ id: w && w.id, name: w && w.name, error: v.errors[0] }); }
+      return { ok: true, worlds, damaged };
+    }
+    function load(id) {
+      const l = list();
+      if (!l.ok) return { ok: false, error: l.error };
+      const w = l.worlds.find((x) => x.id === id);
+      if (w) return { ok: true, world: w };
+      const d = l.damaged.find((x) => x.id === id);
+      return { ok: false, error: d ? "That world's save is damaged: " + d.error : "That world isn't saved on this device." };
+    }
+    /** save(world, expectedRev): expectedRev is the revision this world had when it was read (0 for a new world). */
+    function save(world, expectedRev) {
+      lastError = null;
+      const fail = (error, code) => { lastError = error; return { ok: false, error, code }; };
+      const v = validateWorld(world);
+      if (!v.ok) return fail("Not saved: " + v.errors[0], "invalid");
+      const r = readDoc();
+      if (!r.ok) return fail(r.error, "unreadable");
+      const i = r.doc.worlds.findIndex((w) => w && w.id === world.id);
+      if (i < 0 && expectedRev !== 0) return fail("This world isn't saved here any more (another tab may have removed it). Nothing was written.", "stale");
+      if (i >= 0 && !(r.doc.worlds[i] && r.doc.worlds[i].rev === expectedRev)) return fail(`Another tab or window saved this world (revision ${r.doc.worlds[i] && r.doc.worlds[i].rev}). Reload it before playing on.`, "stale");
+      if (i >= 0 && world.rev <= expectedRev) return fail("Nothing new to save.", "noop");
+      if (i < 0 && r.doc.worlds.length >= LIMITS.worlds) return fail(`This device keeps up to ${LIMITS.worlds} worlds. Export and remove one first.`, "full");
+      const worlds = r.doc.worlds.slice();
+      if (i < 0) worlds.push(world); else worlds[i] = world;
+      const text = JSON.stringify({ schemaVersion: SCHEMA, worlds });
+      try {
+        storage.setItem(key, text);
+        if (storage.getItem(key) !== text) throw new Error("readback");
+      } catch (e) {
+        try { if (r.raw == null) storage.removeItem(key); else storage.setItem(key, r.raw); } catch (_) { /* nothing more can be done */ }
+        return fail(/quota|full|exceeded/i.test(String(e && (e.name + e.message))) ? "This browser's storage is full, so the turn wasn't saved. The last saved turn is kept." : "This browser didn't keep the save, so the last saved turn is kept.", "write");
+      }
+      return { ok: true, world };
+    }
+    function remove(id, expectedRev) {
+      const r = readDoc();
+      if (!r.ok) return { ok: false, error: r.error };
+      const i = r.doc.worlds.findIndex((w) => w && w.id === id);
+      if (i < 0) return { ok: false, error: "That world isn't saved here." };
+      if (r.doc.worlds[i].rev !== expectedRev) return { ok: false, error: "Another tab changed this world. Reload first." };
+      const text = JSON.stringify({ schemaVersion: SCHEMA, worlds: r.doc.worlds.filter((_, j) => j !== i) });
+      try { storage.setItem(key, text); if (storage.getItem(key) !== text) throw new Error("readback"); }
+      catch (_) { try { storage.setItem(key, r.raw); } catch (__) {} return { ok: false, error: "This browser didn't keep the change." }; }
+      return { ok: true };
+    }
+    function active() { try { return storage.getItem(activeKey); } catch (_) { return null; } }
+    function setActive(id) { try { storage.setItem(activeKey, id); return true; } catch (_) { return false; } }
+    return { list, load, save, remove, active, setActive, readDoc, get lastError() { return lastError; }, key, activeKey };
+  }
+
+  /** load(raw) for an imported world document (one world). Returns a new world id so it never merges into another. */
+  function importWorld(text, opts = {}) {
+    let w;
+    try { w = typeof text === "string" ? JSON.parse(text) : clone(text); } catch (_) { return { ok: false, error: "That file isn't a world." }; }
+    if (plain(w) && w.format === "prometheus.mythos.world" && plain(w.world)) w = w.world;
+    const v = validateWorld(w);
+    if (!v.ok) return { ok: false, error: "That world doesn't check out: " + v.errors[0] };
+    return { ok: true, world: { ...w, id: opts.id || newId("w") } };
+  }
+  function exportWorld(w) { return { format: "prometheus.mythos.world", exported: nowIso(), world: w }; }
+
+  return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
+    replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField };
+});
