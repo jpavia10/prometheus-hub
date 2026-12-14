@@ -26,7 +26,13 @@ ICS_JS = """async () => { const m = await import(new URL('deck/core/ics.js', doc
   return { bytes: text.length, events: a.events.length, back: b.events.length, problems: a.problems.length, bad }; }"""
 
 with sync_playwright() as p:
-    b = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+    args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+    # CI's isolated local alias preserves sibling-repo routes. Give that exact
+    # synthetic test origin the same secure-context API availability as Pages.
+    # Do not apply this flag to arbitrary remote URLs or production browsers.
+    if URL.startswith("http://prometheus.test:8377/"):
+        args.append("--unsafely-treat-insecure-origin-as-secure=http://prometheus.test:8377")
+    b = p.chromium.launch(args=args)
     ctx = b.new_context(viewport={"width": 384, "height": 832}, timezone_id="America/Los_Angeles", locale="en-US")
     pg = ctx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text + " @ " + ((m.location or {}).get("url") or "?")) if m.type == "error" and "ERR_" not in m.text and not third_party_limit(m) else None)
