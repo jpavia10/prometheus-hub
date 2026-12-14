@@ -1109,7 +1109,11 @@ with sync_playwright() as p:
     card = pw7.evaluate("""(ref) => { const row = document.querySelector('#qm-garage-due [data-due="' + ref + '"]'); return row ? row.textContent : null; }""", ref)
     wr["qm_row"] = card
     pw7.evaluate("""(ref) => { const row = document.querySelector('#qm-garage-due [data-due="' + ref + '"]'); row.querySelector('button').click(); }""", ref)
-    pw7.wait_for_timeout(300)
+    # Queue is asynchronous (exclusive Web Lock + verified write/link).
+    # Wait for the original success predicate; still fail if it never holds.
+    try: pw7.wait_for_function("""ref => JSON.parse(localStorage.getItem('prometheus.bus.links') || '[]').some(x=>x.kind==='supplies-for' && [x.toPillar,x.toCollection,x.toId].join('/')===ref)""",arg=ref,timeout=8000)
+    except Exception: pass
+    wr["qm_diag"] = pw7.evaluate("""()=>({secure:isSecureContext,locks:!!navigator.locks,uuid:typeof crypto.randomUUID,toast:[...document.querySelectorAll('.toast')].map(t=>t.textContent).slice(-3)})""")
     wr["qm"] = pw7.evaluate("""(ref) => { const st = JSON.parse(localStorage.getItem('prometheus.quartermaster.stops') || '[]').filter((x) => x.source === 'garage');
         const l = JSON.parse(localStorage.getItem('prometheus.bus.links') || '[]').find((x) => x.kind === 'supplies-for');
         const btn = document.querySelector('#qm-garage-due [data-due="' + ref + '"] button');
@@ -1152,7 +1156,7 @@ with sync_playwright() as p:
       and not wr["errors"])
     proof("WORKFLOW-C", "Vehicle maintenance end to end: due date with the manual's supplies, opened from the hub and Kairos at the exact item, kept through a rename, supplies queued in Quartermaster, logged, receipt filed in Records and linked both ways",
           wok, f"due {wr['due']['dl'] and wr['due']['dl']['date']} needs {bool(wr['due']['dl'] and wr['due']['dl'].get('needs'))}; bare refs {wr['due']['bare']}; rename keeps last {wr['renamed_keeps_last']}; hub {wr['hub_go']}; kairos {wr['kairos_link']}; "
-          f"opened at the row {wr['deep']}; quartermaster {wr['qm']['link'] and wr['qm']['link']['basis']} {wr['qm']['button']}; logged next {wr['logged']['next']} done {wr['logged']['done']}; "
+          f"opened at the row {wr['deep']}; quartermaster {wr['qm']['link'] and wr['qm']['link']['basis']} {wr['qm']['button']} diagnostic {wr.get('qm_diag')}; logged next {wr['logged']['next']} done {wr['logged']['done']}; "
           f"receipt link {wr['receipt']['link']}; garage shows {bool(wr['garage_receipt'])}; factory schedule reloaded {wr['reloaded']}; errors {wr['errors'] or 'none'}")
 
     # WORKFLOW-B (2026-12-10; evolution commission Phase 2, docs/architecture/RECORDS.md section 6): a renovation from decision to
@@ -1178,7 +1182,9 @@ with sync_playwright() as p:
     # 1. materials: Quartermaster queues one for the deck (phase 1, in progress), and Hearth's row shows it
     pw8.goto(URL + "pillars/quartermaster/", wait_until="load"); pw8.wait_for_timeout(900)
     mat = pw8.evaluate("() => { const r = document.querySelector('#qm-hearth-mats [data-mat]'); if (!r) return null; const id = r.dataset.mat; r.querySelector('button').click(); return id; }")
-    pw8.wait_for_timeout(300)
+    try: pw8.wait_for_function("""id => JSON.parse(localStorage.getItem('prometheus.bus.links') || '[]').some(x=>x.kind==='supplies-for' && x.toPillar==='hearth' && x.toId===id)""",arg=mat,timeout=8000)
+    except Exception: pass
+    wb["qm_diag"] = pw8.evaluate("""()=>({secure:isSecureContext,locks:!!navigator.locks,uuid:typeof crypto.randomUUID,toast:[...document.querySelectorAll('.toast')].map(t=>t.textContent).slice(-3)})""")
     wb["qm"] = pw8.evaluate("""(id) => { const l = JSON.parse(localStorage.getItem('prometheus.bus.links') || '[]').find((x) => x.kind === 'supplies-for' && x.toId === id);
         const st = JSON.parse(localStorage.getItem('prometheus.quartermaster.stops') || '[]').find((x) => x.source === 'hearth');
         const btn = document.querySelector('#qm-hearth-mats [data-mat="' + id + '"] button'); return { mat: id, link: l && (l.fromCollection + '->' + l.toCollection + ' ' + l.basis), stop: st && st.item, button: btn && btn.textContent }; }""", mat)
@@ -1249,7 +1255,7 @@ with sync_playwright() as p:
           and wb["asset_final"]["deadline"] and "maintenance" in wb["asset_final"]["deadline"]
           and wb["hub_go"] and "pillars/hearth/#rec=hearth%2Fasset%2F" in wb["hub_go"] and wb["deep"] and wb["deep"]["hit"] and wb["deep"]["visible"] and not wb["errors"])
     proof("WORKFLOW-B", "Renovation to documented asset: materials on the valley run, after photos in Argus, the installed item linked to its project, its document in Records, its cover in Aegis, its upkeep in Kairos and the hub, each hand-off back again",
-          bok, f"quartermaster {wb['qm']['link']} {wb['qm']['button']}; argus {wb['argus_link']}; phase shows {wb['phase_photos']}; installed {wb['installed']['link']}; records note {bool(wb['records_form']['note'])}; "
+          bok, f"quartermaster {wb['qm']['link']} {wb['qm']['button']} diagnostic {wb.get('qm_diag')}; argus {wb['argus_link']}; phase shows {wb['phase_photos']}; installed {wb['installed']['link']}; records note {bool(wb['records_form']['note'])}; "
           f"aegis {wb['aegis_policy']}; item {wb['asset_final']['trail']}; upkeep {wb['asset_final']['deadline']}; hub {wb['hub_go']}; opened {wb['deep']}; errors {wb['errors'] or 'none'}")
 
     # ATH-KNOW-1 (2026-12-10; Knowledge Foundation v6 reviewed and integrated, docs/architecture/ATHENAEUM-KNOWLEDGE.md): the library's
@@ -1365,7 +1371,10 @@ with sync_playwright() as p:
         mw["tap"] = pm.evaluate("() => { const b = document.querySelector('.btn.small'); return b ? parseFloat(getComputedStyle(b).minHeight) : 0; }")
         pm.goto(P + "quartermaster/?still=1", wait_until="load"); pm.wait_for_timeout(900)
         mw["qm_all"] = pm.evaluate("() => { const n = JSON.parse(localStorage.getItem('prometheus.hearth.materials') || '[]').filter((m) => !/purchased|installed|on-site/.test(m.status || '')).length; return [n, document.querySelectorAll('#qm-hearth-mats [data-mat]').length]; }")
-        pm.evaluate("() => document.querySelector('#qm-hearth-mats [data-mat] button').click()"); pm.wait_for_timeout(300)
+        queued_mat = pm.evaluate("() => { const row=document.querySelector('#qm-hearth-mats [data-mat]'); row.querySelector('button').click(); return row.dataset.mat; }")
+        try: pm.wait_for_function("""id=>JSON.parse(localStorage.getItem('prometheus.bus.links')||'[]').some(x=>x.kind==='supplies-for'&&x.toPillar==='hearth'&&x.toId===id)""",arg=queued_mat,timeout=8000)
+        except Exception: pass
+        mw["qm_diag"] = pm.evaluate("""()=>({secure:isSecureContext,locks:!!navigator.locks,uuid:typeof crypto.randomUUID,toast:[...document.querySelectorAll('.toast')].map(t=>t.textContent).slice(-3)})""")
         pm.evaluate("() => { const k = 'prometheus.quartermaster.stops'; const a = JSON.parse(localStorage.getItem(k) || '[]'); a.forEach((x) => { if (x.ref || x.from || /hearth/i.test(JSON.stringify(x))) x.done = true; }); localStorage.setItem(k, JSON.stringify(a)); }")
         pm.reload(wait_until="load"); pm.wait_for_timeout(900)
         mw["qm_bought"] = pm.evaluate("() => (document.querySelector('#qm-hearth-mats .pill') || {}).textContent || ''")
