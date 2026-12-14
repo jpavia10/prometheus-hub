@@ -273,6 +273,7 @@
           m.due ? `by ${m.due} (${when(n)})` : "")
       ),
       h("span.acts", null,
+        h("button.btn.quiet.small", {type:"button",onclick:()=>{if(!window.HermesReplyDesk)return toast("Reply desk unavailable.");HermesReplyDesk.open(m.id,()=>HermesReplyCore.readRows(localStorage));}}, "Prepare reply"),
         m.kind === "pay" && m.amount > 0 ? h("button.btn.quiet.small", { type: "button", title: "Mark done & record payment on bus", onclick: () => sendPaidToBus(m) }, "Pay") : null,
         h("button.btn.quiet.small", { type: "button", title: "Queue sender into Privacy opt-outs", onclick: () => queuePrivacyOptOut(m) }, "Opt-out"),
         h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("mail", m.id, { done: day() }); paint(); } }, "Done"),
@@ -339,7 +340,7 @@
     const done = all.filter((m) => m.done).sort((a, b) => String(b.done).localeCompare(String(a.done)));
     const dl = $("#l-done"); dl.innerHTML = "";
     if (!done.length) dl.append(h("li.empty", null, "Nothing archived yet."));
-    done.slice(0, 100).forEach((m) => dl.append(h("li", null, stampEl(m.done), h("span.dmain", null, `${m.from} · ${m.about}`), h("span.meta", null, `done ${m.done}`))));
+    done.slice(0, 100).forEach((m) => dl.append(h("li", null, stampEl(m.done), h("span.dmain", null, `${m.from} · ${m.about}`), h("span.meta", null, `done ${m.done}`),h("button.btn.quiet.small",{type:"button",onclick:()=>{if(window.HermesReplyDesk)HermesReplyDesk.open(m.id,()=>HermesReplyCore.readRows(localStorage));}},"Prepare reply"))));
   }
 
   $("#m-form").addEventListener("submit", (e) => {
