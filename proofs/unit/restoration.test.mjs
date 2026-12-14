@@ -39,3 +39,30 @@ test('DPR does not promote rotated phones, slow and metered connections stay wit
   }
   assert.equal(selection(row,{width:3440,height:1440,dpr:1}).quality,'high');
 });
+
+test('preview status chip labels city, constrained and fallback states (D4)',async()=>{
+  const {attach}=await import('../../city-atlas/restoration.mjs');
+  const chip={id:'',textContent:'',hidden:true,style:{},setAttribute(){},remove(){this.removed=true;}};
+  const prior=globalThis.document;
+  globalThis.innerWidth=390;globalThis.innerHeight=844;globalThis.devicePixelRatio=2;
+  globalThis.matchMedia=()=>({matches:true});
+  globalThis.document={documentElement:{dataset:{}},body:{append(el){this.chip=el;}},
+    createElement:()=>chip,getElementById:id=>id==='worlds-preview-status'?chip:null};
+  try{
+    let place={id:'city',base:{},moving:false};
+    const api=attach({current:()=>place,present(){}});
+    api.consider();
+    assert.equal(chip.hidden,false);
+    assert.match(chip.textContent,/Worlds preview · enter a district/);
+    // Constrained district: save-data device via navigator stub is not
+    // available in Node, so exercise fallback through a missing catalog:
+    // a district frame with no fetchable manifest ends in fallback label.
+    place={id:'hearth-district',base:{},moving:false};
+    api.consider();
+    await new Promise(r=>setTimeout(r,600));
+    assert.equal(globalThis.document.documentElement.dataset.restoration,'fallback');
+    assert.match(chip.textContent,/Remaster unavailable — original plate/);
+    api.release();
+    assert.equal(chip.hidden,true);
+  }finally{globalThis.document=prior;}
+});
