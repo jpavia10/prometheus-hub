@@ -198,13 +198,17 @@ def run(base, out):
             while answer_card(): pass
             st = S(); tell("Mara searches the water")
             q.reload(wait_until="load"); q.wait_for_selector(".lt-input"); q.wait_for_timeout(300)
-            q.fill("#lt-action", "Food -1"); q.click(".lt-go"); q.wait_for_selector(".lt-confirm"); q.click(".lt-confirm")
-            q.wait_for_function(f"window.MYTHOS_TABLE.world.rev > {st['rev']} && !document.querySelector('.lt[aria-busy=true]')", timeout=10000)
+            q.fill("#lt-action", "fact: The other tab wrote first"); q.click(".lt-go"); q.wait_for_selector(".lt-proposal:not([hidden])", timeout=10000)
+            qp = q.evaluate("({ ok: !!(window.MYTHOS_TABLE.proposal && window.MYTHOS_TABLE.proposal.ok), errors: (window.MYTHOS_TABLE.proposal || {}).errors || [], rev: window.MYTHOS_TABLE.world && window.MYTHOS_TABLE.world.rev, alert: (document.querySelector('.lt-alert') || {}).textContent || '' })")
+            r["two_tabs_other_preview"] = qp
+            if qp["ok"]:
+                q.click(".lt-confirm")
+                q.wait_for_function(f"window.MYTHOS_TABLE.world.rev > {st['rev']} && !document.querySelector('.lt[aria-busy=true]')", timeout=10000)
             p.wait_for_timeout(600)
             if p.locator(".lt-confirm").count(): p.click(".lt-confirm"); p.wait_for_timeout(800)
             sa, sb = S(), S(q)
             r["two_tabs"] = {"this": sa["rev"], "other": sb["rev"], "alert": p.locator(".lt-alert").text_content()}
-            r["two_tabs_ok"] = sa["rev"] == sb["rev"] == st["rev"] + 1 and sa["turns"] == st["turns"] + 1 and sa["digest"] == sb["digest"] and not sa["proposal"]
+            r["two_tabs_ok"] = qp["ok"] and sa["rev"] == sb["rev"] == st["rev"] + 1 and sa["turns"] == st["turns"] + 1 and sa["digest"] == sb["digest"] and not sa["proposal"]
             q.close()
 
             # a damaged save is reported and never overwritten, then the good bytes come back
