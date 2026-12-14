@@ -291,15 +291,15 @@ export function paintArchitecturalLights(c, profile, mask, grade, gain = 1.0) {
     c.restore();
   }
 
-  // Secondary architectural windows & arches (two-pass feathered fill, zero software ctx.filter blur for SwiftShader speed)
+  // Secondary architectural windows & arches (subtle soft fill + radial candles prevent hard box edges with zero blur cost)
   if (paths) {
     for (const pane of paths.windows) {
       c.save();
       c.clip(pane);
-      c.globalAlpha = gain * 0.16;
+      c.globalAlpha = gain * 0.07;
       c.fillStyle = role.mid;
       c.fill(pane);
-      c.globalAlpha = gain * 0.18;
+      c.globalAlpha = gain * 0.09;
       c.fillStyle = grad;
       c.fill(pane);
       c.restore();
