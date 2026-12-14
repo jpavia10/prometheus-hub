@@ -112,7 +112,7 @@ export function createTransitionPlayer(opts = {}) {
     const hint = document.createElement("button");
     hint.type = "button"; hint.className = "ptx-skip"; hint.textContent = "Skip";
     hint.setAttribute("aria-label", "Skip transition"); hint.tabIndex = -1; // any key already skips, so focus never needs to enter (or be trapped in) the overlay
-    hint.style.cssText = "position:absolute;z-index:5;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));font:500 14px/1 Outfit,system-ui,sans-serif;letter-spacing:.08em;color:#e8ecf4;background:rgba(10,16,30,.55);border:1px solid rgba(232,236,244,.35);border-radius:999px;padding:12px 18px;min-width:44px;min-height:44px;backdrop-filter:blur(6px)";
+    hint.style.cssText = "position:absolute;z-index:5;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));font:500 14px/1 Outfit,system-ui,sans-serif;letter-spacing:.08em;color:#e8ecf4;background:rgba(10,16,30,.82);border:1px solid rgba(232,236,244,.35);border-radius:999px;padding:12px 18px;min-width:44px;min-height:44px"; // no backdrop-filter: a blur pass over the overlay costs the first paint on large screens
     ov.append(hint);
     o.root.append(ov, live);
 
