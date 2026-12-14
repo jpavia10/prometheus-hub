@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Prometheus V4.1 · Living World &amp; Atmosphere Pilots</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="lw-top">
+    <div class="lw-brand">
+      <strong>Prometheus · Living World V4.1</strong>
+      <span class="lw-sub">Carbon &amp; Neon Pilot Workbench · 11 Pixel-Verified Pilots · 94-Scene Catalog</span>
+    </div>
+    <div class="lw-links">
+      <a class="lw-link" href="../../index.html?arrival=skip&hearth-light=dusk">Open Live City (Dusk) ↗</a>
+      <a class="lw-link" href="../../index.html?arrival=skip&worlds=preview&hearth-light=dusk">Live City + 4K Remasters ↗</a>
+    </div>
+  </header>
+
+  <main class="lw-shell">
+    <section class="lw-stage-wrap" aria-label="Interactive atmospheric scene preview">
+      <div id="lw-stage" class="lw-stage">
+        <img id="lw-plate" class="lw-plate" alt="Selected Prometheus pilot scene" />
+        <div id="lw-field" class="lw-field" aria-hidden="true">
+          <div class="hl-multiply">
+            <div class="hl-old"></div>
+            <div class="hl-now"></div>
+          </div>
+          <canvas class="hl-windows"></canvas>
+          <canvas class="hl-wind"></canvas>
+        </div>
+        <div id="lw-home-badge" class="lw-home-badge" hidden>Home · Hearth</div>
+        <div id="lw-fallback" class="lw-fallback" hidden>
+          <strong>Static Scene Fallback</strong>
+          <p>Atmosphere disabled or unavailable. Direct navigation and scene controls remain fully active.</p>
+        </div>
+      </div>
+
+      <div class="lw-pillbar" role="toolbar" aria-label="Quick atmospheric state">
+        <button type="button" data-variant="dawn">Dawn</button>
+        <button type="button" data-variant="day">Day</button>
+        <button type="button" data-variant="dusk" aria-pressed="true">Dusk</button>
+        <button type="button" data-variant="night">Night</button>
+        <button type="button" data-variant="rain">Rain</button>
+        <button type="button" data-variant="snow">Snow</button>
+      </div>
+    </section>
+
+    <aside class="lw-controls" aria-label="Atmosphere & diagnostic controls">
+      <div class="lw-card">
+        <h2>Pilot Environment</h2>
+        <label class="lw-field-row">
+          <span>Scene</span>
+          <select id="lw-scene"></select>
+        </label>
+        <label class="lw-field-row">
+          <span>Clock Source</span>
+          <select id="lw-clock">
+            <option value="preview">Artistic Preview</option>
+            <option value="real">Live Local Clock</option>
+            <option value="stale-sim">Simulated Stale Weather (120m)</option>
+          </select>
+        </label>
+        <label class="lw-field-row">
+          <span>Season</span>
+          <select id="lw-season">
+            <option value="">Auto (Civil Date)</option>
+            <option value="spring">Spring</option>
+            <option value="summer">Summer</option>
+            <option value="autumn">Autumn</option>
+            <option value="winter">Winter</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="lw-card">
+        <h2>Precedence &amp; Controls</h2>
+        <label class="lw-field-row">
+          <span>User Mode</span>
+          <select id="lw-mode">
+            <option value="explore">Explore (full)</option>
+            <option value="work">Work (calm ≤35%)</option>
+            <option value="rest">Rest</option>
+            <option value="scene-free">Scene-free (neutral)</option>
+          </select>
+        </label>
+        <label class="lw-field-row">
+          <span>Intensity <output id="lw-int-out">84%</output></span>
+          <input id="lw-intensity" type="range" min="0" max="84" value="84" />
+        </label>
+        <div class="lw-btn-row">
+          <button type="button" id="lw-audio-btn" class="lw-action" aria-pressed="false">Audio · Muted</button>
+          <button type="button" id="lw-duck-btn" class="lw-action" aria-pressed="false">Test Piano -18dB Duck</button>
+        </div>
+      </div>
+
+      <div class="lw-card">
+        <h2>Runtime Telemetry &amp; Stress</h2>
+        <dl class="lw-dl" id="lw-telemetry">
+          <div><dt>Provenance</dt><dd id="t-prov">Artistic preview</dd></div>
+          <div><dt>Home Signal v1</dt><dd id="t-signal">pulse: gentle · mood: warm</dd></div>
+          <div><dt>Tier / Motion</dt><dd id="t-tier">high · motion on</dd></div>
+          <div><dt>Frame Cost</dt><dd id="t-frame">—</dd></div>
+          <div><dt>Audio Focus</dt><dd id="t-audio">muted (0 AudioContexts)</dd></div>
+          <div><dt>Catalog Valid</dt><dd id="t-cat">94 scenes · 564 states</dd></div>
+        </dl>
+        <div class="lw-btn-row">
+          <button type="button" id="lw-cycle-btn" class="lw-action">Run 20× Mount/Dispose</button>
+          <button type="button" id="lw-loss-btn" class="lw-action">Test Context Loss</button>
+        </div>
+        <p id="lw-stress-out" class="lw-note" aria-live="polite"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
