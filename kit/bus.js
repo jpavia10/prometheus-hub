@@ -111,7 +111,8 @@
   };
   migrateEvents();
 
-  const BACKUP_RE = /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.|titan\.|tr_)/;   // Titan's settings too (2026-12-05); Midas stays out
+  const BACKUP_RE = /^(?!(?:prometheus(?:-hub)?\.|prom\.deck\.)(?:titan|midas)(?:[._:-]|$))(?:prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/; // V4.1: protected gateways are outside both backup adapters
+  const PROTECTED_RE = /^(?:(?:prometheus(?:-hub)?\.|prom\.deck\.)?(?:titan|midas)(?:[._:-]|$)|tr_)/;
   function checksumKeys(keysObj) {
     const sorted = Object.keys(keysObj || {}).sort();
     let h = 0x811c9dc5;
@@ -136,7 +137,7 @@
     } catch (_) {}
     const checksum = checksumKeys(keys);
     const argusBinaryWarning = Boolean(idb["prometheus-argus/photos"]);
-    return { format: "prometheus-device", schema: "prometheus-backup", v: 2, version: 2, exported: new Date().toISOString(), count: Object.keys(keys).length, checksum, argusBinaryWarning, excludedExternal: ["midas"], keys, idb };
+    return { format: "prometheus-device", schema: "prometheus-backup", v: 2, version: 2, exported: new Date().toISOString(), count: Object.keys(keys).length, checksum, argusBinaryWarning, excludedExternal: ["titan", "midas"], keys, idb };
   }
   function verifyBackup(obj) {
     if (!obj || (obj.schema !== "prometheus-backup" && obj.format !== "prometheus-device") || !obj.keys || typeof obj.keys !== "object") {
@@ -148,7 +149,7 @@
     const expected = checksumKeys(obj.keys);
     const checksumMatch = obj.checksum ? obj.checksum === expected : true;
     const argusBinaryWarning = Boolean((obj.idb && obj.idb["prometheus-argus/photos"]) || obj.keys["prometheus.argus.idbMeta"]);
-    return { valid: checksumMatch, checksumMatch, expectedChecksum: expected, wouldRestore, wouldSkip, argusBinaryWarning };
+    return { valid: checksumMatch, checksumMatch, expectedChecksum: expected, wouldRestore, wouldSkip, protectedSkipped: entries.filter(([k])=>PROTECTED_RE.test(k)).length, argusBinaryWarning };
   }
   function loadAll(obj) {
     if (!obj || (obj.schema !== "prometheus-backup" && obj.format !== "prometheus-device") || !obj.keys) throw new Error("not a prometheus-backup file");

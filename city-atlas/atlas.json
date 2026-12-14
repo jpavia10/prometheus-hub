@@ -2173,7 +2173,7 @@
     "selling": {
       "id": "selling",
       "name": "Marketplace",
-      "registryName": "Agora",
+      "registryName": "Marketplace",
       "district": "agora",
       "formerDistrict": "Harbor Market",
       "description": "Follow an item from its first listing to shipment.",

@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~aether.celestial-lens.v1",
+  "origin": {
+    "scene": "exterior:aether",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "aether",
+    "scene": "exterior:aether",
+    "route": "../../pillars/aether/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Aether data. Landmark: The instrument case under the armillary sphere."
+  },
+  "style": {
+    "signature": "celestial-lens",
+    "family": "celestial-lens",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The armillary rings slow and tilt into a single flat plane, forming a circular frame; the camera passes through the frame as the case lid lifts, with each ring peeling away as a layer of glass in front of the lens.",
+    "pilot": "district",
+    "params": {
+      "family": "celestial-lens",
+      "accent": "#7E9FA3",
+      "focal": {
+        "x": 0.36,
+        "y": 0.59
+      },
+      "emblem": "M6 17a4 4 0 1 1 1-8 6 6 0 0 1 12 2 3 3 0 0 1 0 6H6ZM8 20l-1 2m6-2-1 2m6-2-1 2M4 5 2 3m7 0V1",
+      "seed": 7421,
+      "scene": "aether",
+      "name": "Aether",
+      "interior": "planned"
+    },
+    "interaction": "tilt (pointer or tilt steers pilots/scenes.mjs#aether; never required; tap/key skips)"
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "IRIS"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.celestial-lens"
+      ]
+    },
+    "immersive": {
+      "durationMs": 3400,
+      "layers": [
+        "plate",
+        "procedural:district.celestial-lens"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-aether@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.36,
+        "y": 0.59
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-aether@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.36,
+        "y": 0.59
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Aether"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 4900,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
+}

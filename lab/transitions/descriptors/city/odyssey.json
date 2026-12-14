@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~odyssey.water-gangway.v1",
+  "origin": {
+    "scene": "exterior:odyssey",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "odyssey",
+    "scene": "exterior:odyssey",
+    "route": "../../pillars/odyssey/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Odyssey data. Landmark: The gangway at the gilded rail."
+  },
+  "style": {
+    "signature": "water-gangway",
+    "family": "water-gangway",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "Sea fog parts as the camera crosses the gangway; the gangway lifts behind it and the deck's chart table unrolls a sea chart that the camera dives into like a window.",
+    "pilot": "district",
+    "params": {
+      "family": "water-gangway",
+      "accent": "#8BA3A8",
+      "focal": {
+        "x": 0.786,
+        "y": 0.396
+      },
+      "emblem": "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM17 7l-3 7-7 3 3-7ZM10 10l4 4",
+      "seed": 5283,
+      "scene": "odyssey",
+      "name": "Odyssey",
+      "interior": "planned"
+    },
+    "interaction": "cast (pointer or tilt steers pilots/scenes.mjs#odyssey; never required; tap/key skips)"
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "HORIZON"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.water-gangway"
+      ]
+    },
+    "immersive": {
+      "durationMs": 3400,
+      "layers": [
+        "plate",
+        "procedural:district.water-gangway"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-odyssey@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.786,
+        "y": 0.396
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-odyssey@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.786,
+        "y": 0.396
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Odyssey"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 4900,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
+}

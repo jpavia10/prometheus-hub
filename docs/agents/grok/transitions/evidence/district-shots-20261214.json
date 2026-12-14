@@ -1,0 +1,295 @@
+{
+ "emulated": true,
+ "note": "headless Chrome, SwiftShader, emulated viewports",
+ "results": [
+  {
+   "id": "observatory",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    12
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2409
+   ],
+   "pass": true
+  },
+  {
+   "id": "academia",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    13
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2422
+   ],
+   "pass": true
+  },
+  {
+   "id": "polis",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    13
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2422
+   ],
+   "pass": true
+  },
+  {
+   "id": "garage",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2430
+   ],
+   "pass": true
+  },
+  {
+   "id": "kairos",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2420
+   ],
+   "pass": true
+  },
+  {
+   "id": "apollo",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2411
+   ],
+   "pass": true
+  },
+  {
+   "id": "dionysia",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2416
+   ],
+   "pass": true
+  },
+  {
+   "id": "forge",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2419
+   ],
+   "pass": true
+  },
+  {
+   "id": "odyssey",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2434
+   ],
+   "pass": true
+  },
+  {
+   "id": "observatory",
+   "vp": "uw",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    72
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2412
+   ],
+   "pass": true
+  },
+  {
+   "id": "academia",
+   "vp": "uw",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2434
+   ],
+   "pass": true
+  },
+  {
+   "id": "polis",
+   "vp": "uw",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    16
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2450
+   ],
+   "pass": true
+  },
+  {
+   "id": "garage",
+   "vp": "uw",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    17
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2527
+   ],
+   "pass": true
+  },
+  {
+   "id": "kairos",
+   "vp": "uw",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    16
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2480
+   ],
+   "pass": true
+  },
+  {
+   "id": "apollo",
+   "vp": "uw",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    17
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2479
+   ],
+   "pass": true
+  },
+  {
+   "id": "dionysia",
+   "vp": "uw",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2452
+   ],
+   "pass": true
+  },
+  {
+   "id": "forge",
+   "vp": "uw",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    17
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2470
+   ],
+   "pass": true
+  },
+  {
+   "id": "odyssey",
+   "vp": "uw",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    16
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    2420
+   ],
+   "pass": true
+  }
+ ],
+ "errors": []
+}

@@ -4,7 +4,7 @@
   "name": "Aegis · Insurance & Cover",
   "state": "live",
   "route": "pillars/aegis/",
-  "mission": "Insurance and cover: every policy with its premium, deductible, limits and renewal; claims from filed to paid; the warranties Hearth and Records hold; and checks of the cover against the other pillars (the house's contents against the personal-property limit, the largest deductible against Midas's cash floor).",
+  "mission": "Insurance and cover: every policy with its premium, deductible, limits and renewal; claims from filed to paid; the warranties Hearth and Records hold; and checks of the cover against the other pillars (the house's contents against the personal-property limit, with the largest deductible shown separately and cash floor unknown).",
   "signature": "The shield: each policy a band across it, lit toward its renewal, and the house's contents against the cover beneath.",
   "owns": [
     "prometheus.aegis.policies",
@@ -14,8 +14,7 @@
   "reads": [
     "prometheus.hearth.summary",
     "prometheus.hearth.assets",
-    "prometheus.records.docs",
-    "prometheus.midas.summary"
+    "prometheus.records.docs"
   ],
   "publishes": [
     "deadline:aegis"

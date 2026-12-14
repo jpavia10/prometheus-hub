@@ -13,7 +13,7 @@ Architecture Stage 2 of `docs/CHARTER.md`. Active across every local pillar (`MA
 Run `node tools/registry/validate.mjs` to fail CI/checks on duplicate IDs, route collisions, missing HTML/manifest/stage files, active `fleet` leaks, or external pillar boundary violations.
 
 ## 2. Pillar Manifests (`pillars/<id>/pillar.json`)
-Every local pillar ships a manifest (`manifest: 1`, `id`, `name`, `state`, `route`, `mission`, `signature`, `owns`, `publishes`, `search`, `commands`) read by `deck/core/reach.js`. The Hub reads declared `localStorage` keys strictly read-only without importing pillar code; every search result opens the authoritative record inside its own pillar.
+Every local pillar ships a manifest (`manifest: 1`, `id`, `name`, `state`, `route`, `mission`, `signature`, `owns`, `publishes`, `search`, `commands`) read by `deck/core/reach.js`. V4.1: shared Reach search permits only public-class destinations (Sylade/presence and Elysium), manifest/search/collection/row `visibility:"public"`, an owned local key in that destination's namespace, and fields in the collection's explicit `publicFields` allowlist. Missing/unknown/private/encrypted/protected classifications fail closed before title or snippet inspection. No current public collection is promoted. Owner-local record search and route/command navigation remain available. Other event, graph and backup surfaces require their separate audit.
 
 Each local manifest also declares three arrays. A pillar is complete only when all three are present and well formed:
 
@@ -33,3 +33,6 @@ Rows saved before that envelope existed are migrated in place the next time `kit
 ## 4. Whole-Device Backup & Restore (`deck/core/reach.js` + `kit/bus.js`)
 - Covers all `prometheus.*`, `prometheus-hub.*`, `prom.deck.*`, and `hearth.*` `localStorage` keys **plus** Argus IndexedDB photo payloads (`prometheus-argus/photos`, preserved with `blobDataUrl` and metadata).
 - Computes an integrity checksum (`integrity`), records a session rollback snapshot (`prometheus.backup.rollback`) before writing, never deletes keys absent from the backup file, and explicitly lists external protected sites in `excludedExternal: ["titan", "midas"]`.
+
+### V4.1 protected backup boundary
+Both `deck/core/reach.js` and `kit/bus.js` exclude `titan.*`, `tr_*`, `midas.*` and known protected aliases under `prometheus.*`, `prometheus-hub.*`, and `prom.deck.*`. Export enumerates keys but does not read their values. Old imports and rollback snapshots skip these keys and show a protected skip count. Original files are not modified. The shared backup retains ordinary Hub and Kin state and Argus photos. This is a policy guard, not origin isolation. Decrypted vault-state, all historical aliases, direct cross-store readers and other consumers require separate audits.
