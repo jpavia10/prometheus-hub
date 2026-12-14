@@ -6,6 +6,7 @@ on:
       - 'proofs/unit/quartermaster-*.test.mjs'
       - 'tools/review/quartermaster_workshop.py'
       - 'tools/review/quartermaster_inbox.py'
+      - 'tools/review/quartermaster_stock.py'
       - '.github/workflows/quartermaster-workshop.yml'
 permissions:
   contents: read
@@ -21,10 +22,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --test proofs/unit/quartermaster-receipt.test.mjs proofs/unit/quartermaster-stock-writer.test.mjs proofs/unit/quartermaster-request-inbox.test.mjs
+      - run: node --test proofs/unit/quartermaster-receipt.test.mjs proofs/unit/quartermaster-stock-writer.test.mjs proofs/unit/quartermaster-request-inbox.test.mjs proofs/unit/quartermaster-stock-register.test.mjs proofs/unit/quartermaster.test.mjs
       - run: pip install --quiet playwright && python -m playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8379 --bind 127.0.0.1 >/tmp/quartermaster-workshop.log 2>&1 &
           for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8379/ >/dev/null && break; sleep 0.2; done
           python3 tools/review/quartermaster_workshop.py http://127.0.0.1:8379/
           python3 tools/review/quartermaster_inbox.py http://127.0.0.1:8379/
+          python3 tools/review/quartermaster_stock.py http://127.0.0.1:8379/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quartermaster-browser-proof
+          path: quartermaster-proof/
+          if-no-files-found: ignore
+          retention-days: 7
