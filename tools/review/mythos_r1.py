@@ -79,9 +79,10 @@ def run(base, out, before_base=None):
             p.on("pageerror", lambda e: errors.append(str(e)[:160]))
             p.on("console", lambda m: errors.append(m.text[:160]) if m.type == "error" and "Failed to load resource" not in m.text else None)
 
-            if before_base:
-                pb = ctx.new_page(); pb.goto(before_base + "pillars/mythos/", wait_until="load"); pb.wait_for_timeout(900)
-                pb.screenshot(path=f"{out}/{name}-0-before-main.png"); pb.close()
+            if before_base:   # main, in a context of its own (the play context only lets its own origin through)
+                bc = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, service_workers="block", has_touch=name == "phone", is_mobile=name == "phone")
+                pb = bc.new_page(); pb.goto(before_base + "pillars/mythos/", wait_until="load"); pb.wait_for_timeout(900)
+                pb.screenshot(path=f"{out}/{name}-0-before-main.png"); bc.close()
 
             # invented canon from an earlier session, plus another pillar's record: both must come through untouched
             p.goto(base + "pillars/mythos/", wait_until="load")
