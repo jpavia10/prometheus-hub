@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-first-fire-parallax-20261214-0645",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49229539779",
+   "before": {
+    "ref": "main",
+    "commit": "463571ce4e98519dc880b5c830373ded5779dbd9"
+   },
+   "after": {
+    "ref": "astra/first-fire-parallax",
+    "commit": "d6f9ba3b076b8da7ca686cbc763d0336e9201a66"
+   },
+   "taken": "2026-12-14T06:52:27Z"
+  },
+  {
    "label": "astra-plates-789-20261213-2319",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49177774279",
