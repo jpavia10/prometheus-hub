@@ -173,7 +173,7 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
     journey = st;
     log(kind, { id, descriptor: dd.id, descriptorMs });
     const done = player.go(dd, { navigate: null });
-    st.done = done.then((s) => { win.removeEventListener("pagehide", onHide); st.result = { ended: s && s.ended, plan: s && s.plan && s.plan.mode, level: s && s.plan && s.plan.level, playedMs: s && s.playedMs, firstFrameMs: s && s.firstFrameMs, maxFrameMs: s && s.maxFrameMs, governor: s && s.governor || null }; log("end", { id, kind, ...st.result }); return st.result; });
+    st.done = done.then((s) => { win.removeEventListener("pagehide", onHide); st.result = { ended: s && s.ended, plan: s && s.plan && s.plan.mode, level: s && s.plan && s.plan.level, playedMs: s && s.playedMs, firstFrameMs: s && s.firstFrameMs, maxFrameMs: s && s.maxFrameMs, mountMs: s && s.mountMs, governor: s && s.governor || null }; log("end", { id, kind, ...st.result }); return st.result; });
     return st;
   }
   function navType() { try { const n = win.performance.getEntriesByType("navigation")[0]; return n ? n.type : "navigate"; } catch { return "navigate"; } }

@@ -126,12 +126,14 @@ export function createTransitionPlayer(opts = {}) {
     const onPtr = (e) => { e.preventDefault(); e.stopPropagation(); end("tap"); };
     ov.addEventListener("pointerdown", onPtr, { capture: true });
     addEventListener("keydown", onKey, { capture: true });
-    addEventListener("pagehide", () => end("pagehide"), { once: true });
+    const onHide = () => end("pagehide");
+    addEventListener("pagehide", onHide, { once: true });
 
     function end(reason) {
       if (ended) return; ended = true;
       cancelAnimationFrame(raf); clearTimeout(cap);
       removeEventListener("keydown", onKey, { capture: true });
+      removeEventListener("pagehide", onHide); // without this every finished journey stayed reachable from window (found by the integration leak test)
       ov.removeEventListener("pointerdown", onPtr, { capture: true });
       ov.style.pointerEvents = "none";
       // Skips vanish at once and the heavy teardown waits one task, so the uncovered destination paints first.
@@ -217,7 +219,9 @@ export function createTransitionPlayer(opts = {}) {
             if (af && af.acquire) { try { lease = af.acquire({ ownerId: "grok-transition", focusClass: "cinematic", gestureMs: Date.now(), onUpdate: (dir) => { if (!audio) return; if (dir && (dir.status === "muted" || dir.status === "suspended")) audio.setGain(0); else if (dir && Number.isFinite(dir.gainMultiplier)) audio.setGain(dir.gainMultiplier); } }); } catch { lease = null; } }
           }).catch(() => {});
         }
+        const m0 = performance.now();
         mounted = mod.mount(layerEnv);
+        stats.mountMs = +(performance.now() - m0).toFixed(1); // pilot setup (shader compile, textures) runs once, outside frame()
         const T = plan.durationMs;
         let skipNext = false, halfRate = o.hooks && o.hooks.tier && o.hooks.tier() === "low", slow = 0;
         const frame = (now) => {
