@@ -1,0 +1,72 @@
+/* Ludus title identity & owner backlog. No provider, launcher, telemetry or new store.
+   The shipped catalogue has no IDs; this reviewed explicit mapping is frozen rather
+   than deriving identity from display title/array position on every load. */
+(function(root){
+"use strict";
+const KEY="prometheus.games.backlog",LOCK="prometheus:games:backlog:v1";
+const TITLES=Object.freeze({
+ "wow":"World of Warcraft","anno117":"Anno 117: Pax Romana","anno1602":"Anno 1602 A.D.","fortnite":"Fortnite",
+ "cities2":"Cities: Skylines II","runescape":"RuneScape","dragonwilds":"RuneScape: Dragonwilds","gta6":"GTA VI","gta5":"GTA V",
+ "cities1":"Cities: Skylines","planet-coaster":"Planet Coaster","ai-dungeon":"AI Dungeon","rdr3":"Red Dead Redemption 3",
+ "watch-dogs":"Watch Dogs","assassins-creed":"Assassin's Creed","story-engine":"The Story Engine — his own AI fiction"
+});
+const validRef=ref=>typeof ref==="string"&&Object.hasOwn(TITLES,ref);
+const refFor=title=>Object.keys(TITLES).find(k=>TITLES[k]===title)||null;
+const str=(v,max)=>typeof v==="string"&&v.length<=max;
+const fail=(code,error)=>({ok:false,code,error});
+function read(storage){
+ try{
+  const raw=storage.getItem(KEY),rows=raw===null?[]:JSON.parse(raw);
+  if(!Array.isArray(rows)||rows.length>10000||rows.some(r=>!r||typeof r!=="object"||Array.isArray(r)||!str(r.id,512)||!r.id||!str(r.title,1000))||new Set(rows.map(r=>r.id)).size!==rows.length)return fail("damaged","Backlog has invalid or duplicate identities. Export and review before editing.");
+  return {ok:true,raw,rows};
+ }catch{return fail("damaged","Backlog could not be read. Original bytes preserved.");}
+}
+function propose(rows,cmd){
+ try{
+  if(!cmd||!str(cmd.id,512)||!cmd.id)throw Error("Missing exact note identity.");
+  const i=rows.findIndex(r=>r.id===cmd.id),existing=rows[i];
+  if(cmd.kind==="add"){
+   if(i>=0)throw Error("Note ID already exists.");
+   if(!str(cmd.title,120)||!cmd.title.trim()||!str(cmd.note,200)||!str(cmd.at,64))throw Error("Enter a title and valid note.");
+   if(cmd.gameRef!==null&&(!validRef(cmd.gameRef)||TITLES[cmd.gameRef]!==cmd.title))throw Error("Title reference mismatch.");
+   return {ok:true,rows:[...rows,{id:cmd.id,title:cmd.title.trim(),note:cmd.note,at:cmd.at,...(cmd.gameRef?{gameRef:cmd.gameRef}:{} )}]};
+  }
+  if(!existing||JSON.stringify(existing)!==cmd.expectedRow)throw Error("Note changed or was removed. Reopen before editing.");
+  let next;
+  if(cmd.kind==="attach"){
+   if(!validRef(cmd.gameRef)||existing.gameRef)throw Error("Only an unlinked note may be explicitly attached.");
+   next={...existing,gameRef:cmd.gameRef};
+  }else if(cmd.kind==="progress"){
+   if(!validRef(cmd.gameRef)||existing.gameRef!==cmd.gameRef||!str(cmd.progress,1200)||!str(cmd.at,64))throw Error("Exact title reference and manual progress required.");
+   next={...existing,progress:cmd.progress,progressAt:cmd.at};
+  }else if(cmd.kind==="archive"||cmd.kind==="restore"){
+   next={...existing,archived:cmd.kind==="archive"};
+  }else throw Error("Unknown note action.");
+  const out=rows.slice();out[i]=next;return {ok:true,rows:out};
+ }catch(e){return fail("invalid",e.message);}
+}
+function writer(storage,locks){
+ async function apply(expectedRaw,cmd){
+  if(!locks||typeof locks.request!=="function")return fail("lock-unavailable","This browser cannot serialize backlog writes. Read-only mode.");
+  try{return await locks.request(LOCK,{mode:"exclusive"},()=>{
+   const prior=read(storage);if(!prior.ok)return prior;
+   if(prior.raw!==expectedRaw)return fail("stale","Backlog changed. Reopen before editing.");
+   let next;
+   if(cmd.kind==="import"){
+    const candidate=read({getItem:()=>JSON.stringify(cmd.rows)});if(!candidate.ok)return candidate;
+    // A legacy import may add records, but never replace an existing identity silently.
+    const map=new Map(prior.rows.map(r=>[r.id,r]));
+    for(const row of candidate.rows){if(map.has(row.id)&&JSON.stringify(map.get(row.id))!==JSON.stringify(row))return fail("conflict","Imported note conflicts with an existing identity; no notes changed.");if(!map.has(row.id))map.set(row.id,row);}
+    next={ok:true,rows:[...map.values()]};
+   }else next=propose(prior.rows,cmd);
+   if(!next.ok)return next;
+   const out=JSON.stringify(next.rows);
+   try{if(storage.getItem(KEY)!==prior.raw)return fail("stale","Backlog changed before writing.");storage.setItem(KEY,out);if(storage.getItem(KEY)!==out)return fail("uncertain","Write could not be verified. Reopen before retrying.");}
+   catch{return fail("uncertain","Write could not be verified. Reopen before retrying.");}
+   return {ok:true,rows:next.rows};
+  });}catch{return fail("lock-failed","Backlog write failed. Reopen before retrying.");}
+ }
+ return Object.freeze({read:()=>read(storage),apply});
+}
+root.LudusNotes=Object.freeze({KEY,TITLES,validRef,refFor,read,propose,writer});
+})(globalThis);
