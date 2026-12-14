@@ -1,7 +1,7 @@
 {
   "manifest": 1,
   "id": "selling",
-  "name": "Agora",
+  "name": "Marketplace",
   "state": "live",
   "route": "pillars/selling/",
   "mission": "Shipping-only marketplace sales pipeline from staged inventory to verified payout on the money bus.",
@@ -11,9 +11,7 @@
     "prometheus.selling.pipelineSeedV1",
     "prometheus.selling.supplies"
   ],
-  "reads": [
-    "prometheus.argus.photos"
-  ],
+  "reads": [],
   "publishes": [
     "deadline:selling",
     "money:sale"

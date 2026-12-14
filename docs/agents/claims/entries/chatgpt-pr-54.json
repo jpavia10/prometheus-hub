@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "chatgpt-pr-54",
+  "worker": "chatgpt-integrator",
+  "branch": "chatgpt/v41-records-reader",
+  "base": "43dc1cccfef436d64858b235763b5a94ad653ed4",
+  "packageIds": [
+    "09-RECORDS-01",
+    "09-RECORDS-02",
+    "09-RECORDS-03"
+  ],
+  "paths": [
+    ".github/workflows/records-reader.yml",
+    "docs/architecture/V41-RECORDS-READER.md",
+    "pillars/records/app.css",
+    "pillars/records/app.js",
+    "pillars/records/calc.js",
+    "pillars/records/index.html",
+    "proofs/unit/records-reader.test.mjs",
+    "tools/review/records_reader.py"
+  ],
+  "createdAt": "2026-12-14T17:12:10Z",
+  "reviewBy": "2026-12-15T17:12:10Z",
+  "status": "active",
+  "release": null
+}

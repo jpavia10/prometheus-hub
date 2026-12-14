@@ -322,10 +322,10 @@ with sync_playwright() as p:
         ok = (o1["trips"] == 19 and o1["stops"] == 20 and o1["named"] >= 17 and o1["land"] > 5000 and o1["legs"] == 21 and o1["nights"] == 56 and o1["total"] == ["$5,583.00", "$6,699.60"]
               and "ferry row, $62.00" in o1["check"] and o1["pastCtl"] == 0 and o1["past"] == 19 and o1["countries"] == "13"
               and m1["ids"] == sorted(["mine1", "seed-eurotrip-2015", "seed-philippines-2024", "seed-philippines-2024-04"] + PH) and m1["notes"] and m1["mark"] and m1["ctl"] == 1
-              and m2 == sorted(["mine1", "seed-philippines-2024", "seed-philippines-2024-04"] + PH) and len(hit) >= 1 and hit[0]["title"].startswith("Manila, Tagaytay") and not bo)
+              and m2 == sorted(["mine1", "seed-philippines-2024", "seed-philippines-2024-04"] + PH) and len(hit) == 0 and not bo)
         proof("ODY-1", "His own trips on record: the 2015 Eurotrip and both 2024 Philippines trips filed once each, drawn on a map from real coordinates, every leg in the logbook, the plan's budget added up from the sheet's rows with the row its total leaves out named, past trips as records; an older phone gets the new trips and the corrected notes, keeps its own trips and marks, and a deleted trip stays deleted",
               ok, f"fresh device: {o1['trips']} trips, map {o1['stops']} stops ({o1['named']} named, land path {o1['land']:,} chars), logbook {o1['legs']} legs / {o1['nights']} nights, budget {o1['total']}, check: {o1['check'][6:70]!r}…, past-trip controls {o1['pastCtl']}, countries {o1['countries']}; "
-                 f"older phone: {m1['ids']}, shipped note refreshed to the bookings: {m1['notes']}, his own mark kept: {m1['mark']}; after deleting the Eurotrip and reloading: {m2}; hub search 'Tagaytay' -> {hit[0]['title'] if hit else None}" + (f"; errors {bo[:2]}" if bo else ""))
+                 f"older phone: {m1['ids']}, shipped note refreshed to the bookings: {m1['notes']}, his own mark kept: {m1['mark']}; after deleting the Eurotrip and reloading: {m2}; shared search private trip hits: {len(hit)} (expected zero)" + (f"; errors {bo[:2]}" if bo else ""))
     except Exception as e: proof("ODY-1", "His own trips on record", False, "did not finish: " + str(e)[:200])
     # ODY-2 (2026-11-19): his trip photos as a journey. Each past trip with photos opens on them (Eurotrip 16, April 2024 15, September
     # 2024 5); every photo and thumbnail is served; picking a photo moves the map (route drawn up to that stop, the stop ringed); tapping a
@@ -697,7 +697,7 @@ with sync_playwright() as p:
     # ATLAS-1 / AEGIS-1 (2026-11-25, owner: "Are there any additional pillars you recommend to add? If yes just do it"): the two new pillars
     # share what the others need. Atlas: a two-week payday that falls on New Year's Day 2027 is paid Dec 31, and that next pay is what it
     # publishes for Midas (prometheus.atlas.summary) and the calendar. Aegis: Hearth's contents ($3,600) against a $3,000 personal-property
-    # limit is a $600 gap it says out loud; the renewal rolls a term forward; the largest deductible is checked against Midas's floor.
+    # limit is a $600 gap it says out loud; the renewal rolls a term forward; cash floor unknown despite the protected fixture.
     try:
         c8 = b.new_context(viewport={"width": 384, "height": 832}); p8 = c8.new_page(); e8 = []; p8.on("pageerror", lambda e: e8.append(str(e)[:120]))
         p8.goto(f"{URL}pillars/atlas/?today=2026-12-28&still=1", wait_until="load")
@@ -716,10 +716,10 @@ with sync_playwright() as p:
           localStorage.setItem('prometheus.midas.summary', JSON.stringify({ v: 1, floor: 2000 })); }""")
         p8.reload(wait_until="load"); p8.wait_for_timeout(600)
         g1 = p8.evaluate("""() => { const s = JSON.parse(localStorage.getItem('prometheus.aegis.summary') || 'null'), d = JSON.parse(localStorage.getItem('prometheus.bus.deadlines') || '[]').filter((x) => x.source === 'aegis').map((x) => x.date).sort();
-          return { sum: s && { monthly: s.monthly, renewal: s.renewal, cover: s.contentsCoverage, gap: s.gap, ded: s.maxDeductible }, cal: d, bad: [...document.querySelectorAll('#g-cover .g-bad')].map((x) => x.textContent.slice(0, 60)), reads: document.querySelectorAll('.pk-stage .pk-read').length }; }""")
-        okG = (g1["sum"] == {"monthly": 218.5, "renewal": "2027-03-15", "cover": 3000, "gap": 600, "ded": 2500} and g1["cal"] == ["2027-03-15", "2027-05-02"] and len(g1["bad"]) == 2
+          return { sum: s && { monthly: s.monthly, renewal: s.renewal, cover: s.contentsCoverage, gap: s.gap, ded: s.maxDeductible }, cal: d, bad: [...document.querySelectorAll('#g-cover .g-bad')].map((x) => x.textContent.slice(0, 60)), unknown: document.querySelector('#g-cover').textContent.includes('Cash floor unknown'), floor: window.AEGIS.data().R.deductible.floor, reads: document.querySelectorAll('.pk-stage .pk-read').length }; }""")
+        okG = (g1["sum"] == {"monthly": 218.5, "renewal": "2027-03-15", "cover": 3000, "gap": 600, "ded": 2500} and g1["cal"] == ["2027-03-15", "2027-05-02"] and len(g1["bad"]) == 1 and g1["unknown"] and g1["floor"] is None
                and "$600" in g1["bad"][0] and g1["reads"] >= 3 and not e8)
-        proof("AEGIS-1", "Aegis checks the cover against Hearth's contents and Midas's floor, rolls renewals forward and shares the totals", okG, json.dumps(g1) + (f"; errors {e8[:2]}" if e8 else ""))
+        proof("AEGIS-1", "Aegis checks Hearth contents, keeps cash floor unknown despite the protected fixture, rolls renewals forward and shares the totals", okG, json.dumps(g1) + (f"; errors {e8[:2]}" if e8 else ""))
         c8.close()
     except Exception as e: proof("ATLAS-1", "Atlas and Aegis share what the other pillars need", False, "did not finish: " + str(e)[:200])
 
@@ -804,7 +804,7 @@ with sync_playwright() as p:
     p9.evaluate("localStorage.setItem('prometheus.kin.people', JSON.stringify([{ id: 'p1', name: 'Proof kid', role: 'kid' }])); localStorage.setItem('hearth.deck.stages.v1', JSON.stringify({ 'paint-left': { done: true } }))")
     bk = p9.evaluate("async () => { const m = await import(new URL('deck/core/reach.js', document.baseURI).href); const before = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); before[k] = localStorage.getItem(k); } const file = m.backupAll(); const keys = Object.keys(file.keys);" +
       " for (const k of keys) localStorage.removeItem(k); localStorage.setItem('unrelated.key', 'stays'); const pv = m.previewRestore(JSON.parse(JSON.stringify(file))); m.restoreAll(file); let same = true; for (const k of keys) if (localStorage.getItem(k) !== before[k]) same = false;" +
-      " let bad = ''; try { m.previewRestore({ format: 'other' }); } catch (e) { bad = e.message; } const covered = (k) => /^(prometheus\\.|prometheus-hub\\.|prom\\.deck\\.|hearth\\.)/.test(k);" +
+      " let bad = ''; try { m.previewRestore({ format: 'other' }); } catch (e) { bad = e.message; } const covered = (k) => /^(?!(?:prometheus(?:-hub)?\\.|prom\\.deck\\.)(?:titan|midas)(?:[._:-]|$))(?:prometheus\\.|prometheus-hub\\.|prom\\.deck\\.|hearth\\.|kin\\.)/.test(k);" +
       " const want = ['prometheus.kin.people', 'hearth.deck.stages.v1', 'prometheus.bus.events']; const present = Object.keys(before).filter(covered);" +
       " const missed = present.filter((k) => !keys.includes(k)); const absent = want.filter((k) => !keys.includes(k));" +
       " return { count: file.count, add: pv.add.length, change: pv.change.length, same, kept: localStorage.getItem('unrelated.key') === 'stays', bad, has: absent.length === 0, absent, missed, keys }; }")
@@ -878,9 +878,9 @@ with sync_playwright() as p:
         p6.wait_for_function("(document.querySelector('.ath-form input[name=title]') || {}).value", timeout=15000)
         landed = p6.evaluate("({ title: document.querySelector('.ath-form input[name=title]').value, kept: JSON.parse(localStorage.getItem('prometheus.athenaeum.ideas')).length })")
     except Exception as e: landed = {"title": "did not land: " + str(e)[:60], "kept": -1}
-    proof("CORE-5", "The hub reaches into a pillar through its manifest: finds an idea by its title or its text, hands typed words to the pillar without writing its records, and shows what last happened there",
-          len(hits) >= 1 and hits[0]["title"].startswith("Example: Independent blind audits") and "#idea/" in hits[0]["href"] and len(deep) >= 1 and "Athenaeum · idea" in deep[0]["sub"] and "Athenaeum · idea refined: Proof event" in tick_line and first.startswith("Capture an idea: test the handoff") and landed["title"] == "test the handoff from the hub" and landed["kept"] == a1["n"],
-          f"'blind audits' -> {hits[0]['title'][:40] if hits else None} ({hits[0]['href'] if hits else ''}); text match -> {deep[0]['sub'][:70] if deep else None}; ticker has the event: {'Proof event' in tick_line}; '{first[:40]}' opens Athenaeum with the title filled: {landed['title']!r}, ideas still {landed['kept']}"); c6.close()
+    proof("CORE-5", "Shared search excludes private idea titles/text; command handoff and existing event behavior remain intact",
+          len(hits) == 0 and len(deep) == 0 and "Athenaeum · idea refined: Proof event" in tick_line and first.startswith("Capture an idea: test the handoff") and landed["title"] == "test the handoff from the hub" and landed["kept"] == a1["n"],
+          f"private title hits: {len(hits)}; private text hits: {len(deep)}; ticker has the event: {'Proof event' in tick_line}; '{first[:40]}' opens Athenaeum with the title filled: {landed['title']!r}, ideas still {landed['kept']}"); c6.close()
 
     pg.goto(f"{URL}?now={NOW}&demo=1&home=orbit#/", wait_until="load"); pg.wait_for_selector(".realm .rl-pl", timeout=20000); pg.wait_for_timeout(900)
 

@@ -1576,20 +1576,29 @@
        Mythos writer across tabs of this origin. Without locks the checks above still hold, but two tabs writing in the
        same instant can only be detected afterwards, not prevented; exclusive() reports { locked:false } then.
      - Browsers cache localStorage per tab and pass other tabs' writes along a moment later, so a lock alone can't
-       prove the bytes this tab reads are current. saveSerial/removeSerial therefore also claim the revision in a
-       ledger (an IndexedDB compare-and-set, whose transactions the browser does serialize across tabs) before writing:
-       of two tabs saving from the same revision exactly one claim succeeds, and the other is told it's stale.
-       A claim older than CLAIM_TTL that never reached localStorage (a closed tab, a restored backup) is taken over. */
-  const CLAIM_TTL = 15000;
-  /** A revision ledger on IndexedDB: claim(id, expectedRev, nextRev) succeeds for one writer per revision. */
+       prove the bytes this tab reads are current. saveSerial/removeSerial (the only path the table uses) therefore
+       claim the whole document in a ledger (an IndexedDB compare-and-set, whose transactions the browser serializes
+       across tabs) before writing. All worlds share one stored value, so the claim is per document, not per world:
+       two tabs saving different worlds take turns, and the second writes on top of the first's bytes or not at all.
+     - Fail closed: with no ledger (no IndexedDB, or it errors) nothing is written ("unguarded"); a tab that reads an
+       older document than the last ledgered write waits briefly for its copy to catch up, then refuses ("stale");
+       a claim held by a tab mid-save is waited on, then refused ("contended"); a claim that never reached storage
+       lapses after CLAIM_TTL; a tab that stalls after claiming writes nothing ("slow"); a document changed outside
+       the ledger (a restored backup) is refused until a fresh page load adopts it ("diverged", adopt()).
+     - save()/remove() without the ledger stay for single-writer use (tests, imports into an empty store). */
+  const CLAIM_TTL = 15000, SETTLE = 10000, WAIT = 2500;
+  /** The save ledger on IndexedDB. It guards the one stored document, not single worlds: every world lives in the same
+      localStorage value, so two tabs saving different worlds still write the same bytes. One record per document:
+      { id, seq, tag, pending, at, prevSeq, prevTag, prevAt }. tag is the random mark of the last write; a tab may only
+      write when the document it reads carries that mark, so a tab whose cached copy is behind can never write over it. */
   function idbLedger(idb, name = "prometheus-mythos-ledger") {
     if (!idb || typeof idb.open !== "function") return null;
     let dbp = null;
     function db() {
       if (!dbp) {
         dbp = new Promise((res, rej) => {
-          const r = idb.open(name, 1);
-          r.onupgradeneeded = () => r.result.createObjectStore("claims", { keyPath: "id" });
+          const r = idb.open(name, 2);
+          r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames || !d.objectStoreNames.contains || !d.objectStoreNames.contains("claims")) d.createObjectStore("claims", { keyPath: "id" }); };
           r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); r.onblocked = () => rej(new Error("blocked"));
         });
         dbp.catch(() => { dbp = null; });
@@ -1605,45 +1614,91 @@
         t.oncomplete = () => res(out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error("aborted"));
       }));
     }
+    const mark = (x) => (x && typeof x.tag === "string" ? x.tag : null);
     return {
-      claim: (id, expectedRev, nextRev, now) => rw(id, (rec) => (rec && rec.rev > expectedRev && now - rec.at < CLAIM_TTL)
-        ? { out: { ok: false, rev: rec.rev } } : { out: { ok: true }, put: { id, rev: nextRev, at: now } }),
-      release: (id, claimedRev, backTo, now) => rw(id, (rec) => (rec && rec.rev === claimedRev)
-        ? { out: true, put: { id, rev: backTo, at: now - CLAIM_TTL } } : { out: false }),
+      /** claim(id, seen, next, now): seen = { seq, tag } of the document this tab read; next = { seq, tag } it will write. */
+      claim: (id, seen, next, now) => rw(id, (rec) => {
+        const take = { out: { ok: true }, put: { id, seq: next.seq, tag: next.tag, pending: true, at: now, prevSeq: seen.seq, prevTag: mark(seen), prevAt: rec ? rec.at : 0 } };
+        if (!rec) return take;
+        if (mark(seen) === mark(rec)) return take;                    // this tab sees the last write (landed, committed or not)
+        if (rec.pending) {
+          if (now - rec.at < CLAIM_TTL) return { out: { ok: false, why: "busy", at: rec.at } };
+          if (seen.seq === rec.prevSeq && mark(seen) === rec.prevTag) return take;   // that write never reached storage: lapsed
+        }
+        return { out: { ok: false, why: "behind", at: rec.pending ? rec.prevAt : rec.at } };
+      }),
+      /** commit(id, tag, now): the write with this mark is in storage. */
+      commit: (id, tag, now) => rw(id, (rec) => (rec && rec.pending && rec.tag === tag)
+        ? { out: true, put: { id, seq: rec.seq, tag, pending: false, at: now } } : { out: false }),
+      /** release(id, tag): the write with this mark never reached storage; hand the document back at once. */
+      release: (id, tag) => rw(id, (rec) => (rec && rec.pending && rec.tag === tag)
+        ? { out: true, put: { id, seq: rec.prevSeq, tag: rec.prevTag, pending: false, at: rec.prevAt } } : { out: false }),
+      /** adopt(id, seen, now): take the stored document as current after it was changed outside the ledger (a restored
+          backup, an older Mythos). Refused while another tab is mid-save or wrote within SETTLE, when a lagging cache is
+          the likelier reason for the difference. */
+      adopt: (id, seen, now) => rw(id, (rec) => {
+        if (rec && mark(rec) === mark(seen)) return { out: { ok: true, same: true } };
+        if (rec && rec.pending && now - rec.at < CLAIM_TTL) return { out: { ok: false, why: "busy" } };
+        if (rec && !rec.pending && now - rec.at < SETTLE) return { out: { ok: false, why: "settling" } };
+        return { out: { ok: true }, put: { id, seq: seen.seq, tag: mark(seen), pending: false, at: now } };
+      }),
+      peek: (id) => rw(id, (rec) => ({ out: rec })),
     };
   }
   function createStore(storage, keys = {}) {
     const key = keys.key || KEY, activeKey = keys.activeKey || ACTIVE_KEY;
     let lastError = null;
+    const clock = typeof keys.now === "function" ? keys.now : () => Date.now();
     let ledgerCache;
     function ledger() {
       if (keys.ledger !== undefined) return keys.ledger;
       if (ledgerCache === undefined) { try { ledgerCache = idbLedger(typeof indexedDB !== "undefined" ? indexedDB : null); } catch (_) { ledgerCache = null; } }
       return ledgerCache;
     }
-    /* Run one write under the lock and the ledger claim. The result says how well the race was guarded. */
-    function serial(id, expectedRev, nextRev, write) {
+    /* Run one write under the lock and the document claim, or refuse. Every refusal is decided before a byte is written,
+       except "uncertain", which says the write may or may not have landed and leaves the claim to settle it. */
+    const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+    function serial(write) {
+      const lg = ledger();
+      const refuse = (code, error, extra = {}) => { lastError = error; return { ok: false, code, error, ...extra }; };
+      if (!lg) return Promise.resolve(refuse("unguarded", "This browser can't stop two tabs from saving over each other here, so nothing was written. Export the world to keep this turn.", { locked: !!lockManager(), ledgered: false }));
       return exclusive(async ({ locked }) => {
-        const lg = ledger();
-        let claimed = false, ledgered = false;
-        if (lg) {
-          try {
-            const c = await lg.claim(id, expectedRev, nextRev, Date.now());
-            ledgered = true;
-            if (!c.ok) { lastError = "Another tab saved this world just now, so nothing was written. Reload it before playing on."; return { ok: false, code: "stale", error: lastError, locked, ledgered }; }
-            claimed = true;
-          } catch (_) { ledgered = false; }
+        const extra = { locked, ledgered: true }, start = clock(), wait = Number.isFinite(keys.wait) ? keys.wait : WAIT;
+        for (;;) {
+          const r = readDoc();
+          if (!r.ok) return refuse(r.code, r.error, extra);
+          const seen = { seq: r.doc.seq || 0, tag: typeof r.doc.tag === "string" ? r.doc.tag : null };
+          const next = { seq: seen.seq + 1, tag: newId("save") };
+          const now = clock();
+          let c;
+          try { c = await lg.claim(key, seen, next, now); }
+          catch (_) { return refuse("unguarded", "This browser wouldn't let this tab check for other tabs saving, so nothing was written. Reload and try again.", { ...extra, ledgered: false }); }
+          if (c && c.ok) {
+            if (clock() - now > CLAIM_TTL / 3) {                      // this tab stalled after claiming; its claim may lapse
+              try { await lg.release(key, next.tag); } catch (_) { /* it lapses after CLAIM_TTL */ }
+              return refuse("slow", "This tab was paused while saving, so nothing was written. Try again.", extra);
+            }
+            const res = write({ seen, next });
+            if (res.ok) { try { await lg.commit(key, next.tag, clock()); } catch (_) { /* the next claim sees the mark */ } }
+            else if (res.code !== "uncertain") { try { await lg.release(key, next.tag); } catch (_) { /* it lapses */ } }
+            return { ...res, ...extra };
+          }
+          const why = c && c.why;
+          if (clock() - start < wait) { await sleep(why === "busy" ? 60 : 120); continue; }
+          if (why === "behind" && clock() - (c.at || 0) >= SETTLE)
+            return refuse("diverged", "The saved worlds were changed outside this table (a restored backup or an older copy of Mythos), so nothing was written. Reload the page to pick them up.", extra);
+          if (why === "behind") return refuse("stale", "Another tab saved just now, so nothing was written. Reload it before playing on.", extra);
+          return refuse("contended", "Another tab is saving at this moment, so nothing was written. Try again in a moment.", extra);
         }
-        const r = write();
-        if (claimed && !r.ok) { try { await lg.release(id, nextRev, expectedRev, Date.now()); } catch (_) { /* the claim lapses after CLAIM_TTL */ } }
-        return { ...r, locked, ledgered };
       });
     }
-    function saveSerial(world, expectedRev) {
-      return serial(plain(world) ? world.id : "", expectedRev, plain(world) ? world.rev : 0, () => save(world, expectedRev));
-    }
-    function removeSerial(id, expectedRev, expectedDigest) {
-      return serial(id, expectedRev, Number.MAX_SAFE_INTEGER, () => remove(id, expectedRev, expectedDigest));
+    function saveSerial(world, expectedRev) { return serial((g) => save(world, expectedRev, g)); }
+    function removeSerial(id, expectedRev, expectedDigest) { return serial((g) => remove(id, expectedRev, expectedDigest, g)); }
+    /** adopt(): after a page load, take the stored document as current if it was changed outside the ledger. */
+    async function adopt() {
+      const lg = ledger(), r = readDoc();
+      if (!lg || !r.ok) return { ok: false };
+      try { return await lg.adopt(key, { seq: r.doc.seq || 0, tag: typeof r.doc.tag === "string" ? r.doc.tag : null }, clock()); } catch (_) { return { ok: false }; }
     }
     function lockManager() {
       if (keys.locks !== undefined) return keys.locks;
@@ -1663,6 +1718,8 @@
       let doc;
       try { doc = JSON.parse(raw); } catch (_) { return { ok: false, code: "unreadable", raw, error: "The saved worlds are damaged, so nothing will be written over them. Export them first." }; }
       if (!plain(doc) || doc.schemaVersion !== SCHEMA || !Array.isArray(doc.worlds)) return { ok: false, code: "unreadable", raw, error: "The saved worlds are from another version, so nothing will be written over them." };
+      if ((doc.seq !== undefined && !(Number.isSafeInteger(doc.seq) && doc.seq >= 0)) || (doc.tag !== undefined && !(typeof doc.tag === "string" && /^[\w-]{1,64}$/.test(doc.tag))))
+        return { ok: false, code: "unreadable", raw, error: "The saved worlds' save record is damaged, so nothing will be written over them. Export them first." };
       const seen = new Set(), duplicates = new Set();
       for (const w of doc.worlds) if (plain(w) && typeof w.id === "string") { if (seen.has(w.id)) duplicates.add(w.id); seen.add(w.id); }
       return { ok: true, raw, doc, duplicates: [...duplicates] };
@@ -1688,9 +1745,11 @@
       return { ok: false, error: d ? "That world's save is damaged: " + d.error : "That world isn't saved on this device." };
     }
     /* Common guard for every mutation: returns { r, i, cur } or a refusal. */
-    function guard(id, expectedRev, fail) {
+    function guard(id, expectedRev, fail, g) {
       const r = readDoc();
       if (!r.ok) return { refused: fail(r.error, r.code) };
+      if (g && ((r.doc.seq || 0) !== g.seen.seq || (typeof r.doc.tag === "string" ? r.doc.tag : null) !== g.seen.tag))
+        return { refused: fail("Another tab saved just now, so nothing was written. Reload to see its change.", "stale") };
       if (r.duplicates.length) return { refused: fail("Two saved worlds share an id, so nothing will be written until one is exported and removed.", "conflict") };
       const i = r.doc.worlds.findIndex((w) => plain(w) && w.id === id);
       const cur = i >= 0 ? r.doc.worlds[i] : null;
@@ -1718,14 +1777,16 @@
       return fail("Another tab wrote at the same moment, so this change may not have been saved. Reload to see what was kept.", "uncertain");
     }
     /** save(world, expectedRev): expectedRev is the revision this world had when it was read (0 for a new world). */
-    function save(world, expectedRev) {
+    /* The next document: every write moves seq on by one and carries a fresh tag (see idbLedger). */
+    const stamp = (r, g, worlds) => JSON.stringify({ schemaVersion: SCHEMA, seq: g ? g.next.seq : (r.doc.seq || 0) + 1, tag: g ? g.next.tag : newId("save"), worlds });
+    function save(world, expectedRev, g) {
       lastError = null;
       const fail = (error, code) => { lastError = error; return { ok: false, error, code }; };
       const v = validateWorld(world);
       if (!v.ok) return fail("Not saved: " + v.errors[0], "invalid");
-      const g = guard(world.id, expectedRev, fail);
-      if (g.refused) return g.refused;
-      const { r, i, cur } = g;
+      const gd = guard(world.id, expectedRev, fail, g);
+      if (gd.refused) return gd.refused;
+      const { r, i, cur } = gd;
       if (!cur && expectedRev !== 0) return fail("This world isn't saved here any more (another tab may have removed it). Nothing was written.", "stale");
       if (world.rev <= expectedRev) return fail("Nothing new to save.", "noop");
       if (cur) {
@@ -1736,24 +1797,24 @@
       if (!cur && r.doc.worlds.length >= LIMITS.worlds) return fail(`This device keeps up to ${LIMITS.worlds} worlds. Export and remove one first.`, "full");
       const worlds = r.doc.worlds.slice();
       if (!cur) worlds.push(world); else worlds[i] = world;
-      const bad = put(r, JSON.stringify({ schemaVersion: SCHEMA, worlds }), fail);
+      const bad = put(r, stamp(r, g, worlds), fail);
       return bad || { ok: true, world };
     }
     /** remove(id, expectedRev, expectedDigest): only the exact copy that was shown is removed. */
-    function remove(id, expectedRev, expectedDigest) {
+    function remove(id, expectedRev, expectedDigest, g) {
       lastError = null;
       const fail = (error, code) => { lastError = error; return { ok: false, error, code }; };
-      const g = guard(id, expectedRev, fail);
-      if (g.refused) return g.refused;
-      if (!g.cur) return fail("That world isn't saved here.", "missing");
-      if (expectedDigest !== undefined && digest(g.cur) !== expectedDigest) return fail("The saved copy of this world isn't the one shown here, so it wasn't removed. Reload first.", "lineage");
-      const bad = put(g.r, JSON.stringify({ schemaVersion: SCHEMA, worlds: g.r.doc.worlds.filter((_, j) => j !== g.i) }), fail);
+      const gd = guard(id, expectedRev, fail, g);
+      if (gd.refused) return gd.refused;
+      if (!gd.cur) return fail("That world isn't saved here.", "missing");
+      if (expectedDigest !== undefined && digest(gd.cur) !== expectedDigest) return fail("The saved copy of this world isn't the one shown here, so it wasn't removed. Reload first.", "lineage");
+      const bad = put(gd.r, stamp(gd.r, g, gd.r.doc.worlds.filter((_, j) => j !== gd.i)), fail);
       return bad || { ok: true };
     }
     /* Stored as JSON so Mythos's own Export/Import (PK.store dump/load, which JSON-parses every prometheus.mythos.* key) round-trips it. */
     function active() { try { const raw = storage.getItem(activeKey); if (raw == null) return null; try { const v = JSON.parse(raw); return typeof v === "string" ? v : null; } catch (_) { return raw; } } catch (_) { return null; } }
     function setActive(id) { try { storage.setItem(activeKey, JSON.stringify(String(id))); return true; } catch (_) { return false; } }
-    return { list, load, save, remove, saveSerial, removeSerial, active, setActive, readDoc, exclusive,
+    return { list, load, save, remove, saveSerial, removeSerial, adopt, active, setActive, readDoc, exclusive,
       get hasLocks() { return !!lockManager(); }, get hasLedger() { return !!ledger(); }, get lastError() { return lastError; }, key, activeKey };
   }
 
@@ -1769,6 +1830,6 @@
   function exportWorld(w) { return { format: "prometheus.mythos.world", exported: nowIso(), world: w }; }
 
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
-    replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL,
+    replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
     stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS };
 });

@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~ambrosia.warm-house-light.v1",
+  "origin": {
+    "scene": "exterior:ambrosia",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "ambrosia",
+    "scene": "exterior:ambrosia",
+    "route": "../../pillars/ambrosia/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Kitchen data. The atlas lists no route yet, so this is a lab/threshold descriptor until the app exists. Landmark: The work counter beside the brick oven."
+  },
+  "style": {
+    "signature": "warm-house-light",
+    "family": "warm-house-light",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The camera is pulled in by the oven's warm glow; the oven door swings and a rising column of pearl steam covers the screen then clears, and the visitor is standing behind the counter with flour-dusted light.",
+    "pilot": "district",
+    "params": {
+      "family": "warm-house-light",
+      "accent": "#B28A66",
+      "focal": {
+        "x": 0.653,
+        "y": 0.764
+      },
+      "emblem": "M2 11h20q0 8-10 9-10-1-10-9ZM8 22h8M7 8q-3-2 0-5m5 5q-3-3 0-6m5 6q-3-2 0-5",
+      "seed": 4185,
+      "scene": "ambrosia",
+      "name": "Kitchen",
+      "interior": "planned"
+    },
+    "interaction": "rotate (pointer or tilt steers pilots/scenes.mjs#ambrosia; never required; tap/key skips)"
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "VEIL"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.warm-house-light"
+      ]
+    },
+    "immersive": {
+      "durationMs": 3400,
+      "layers": [
+        "plate",
+        "procedural:district.warm-house-light"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-ambrosia@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.653,
+        "y": 0.764
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-ambrosia@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.653,
+        "y": 0.764
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Kitchen"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 4900,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
+}

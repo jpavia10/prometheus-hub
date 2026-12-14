@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~daedalus.forge-workbench.v1",
+  "origin": {
+    "scene": "exterior:daedalus",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "daedalus",
+    "scene": "exterior:daedalus",
+    "route": "../../pillars/daedalus/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Technology data. The atlas lists no route yet, so this is a lab/threshold descriptor until the app exists. Landmark: The bench beneath the large wheel."
+  },
+  "style": {
+    "signature": "forge-workbench",
+    "family": "forge-workbench",
+    "grammar": [
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The camera is drawn to a great wheel whose spokes turn into clockwork gear teeth; the gear train drives a series of small automata that point, bow and gesture the camera to the bench.",
+    "pilot": "district",
+    "params": {
+      "family": "forge-workbench",
+      "accent": "#8F9A95",
+      "focal": {
+        "x": 0.709,
+        "y": 0.488
+      },
+      "emblem": "M10 2h4l1 4 4-1 2 3-3 4 3 4-2 3-4-1-1 4h-4l-1-4-4 1-2-3 3-4-3-4 2-3 4 1Zm6 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z",
+      "seed": 9243,
+      "scene": "daedalus",
+      "name": "Technology",
+      "interior": "planned"
+    },
+    "interaction": "align (pointer or tilt steers pilots/scenes.mjs#daedalus; never required; tap/key skips)"
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "SHAFT"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.forge-workbench"
+      ]
+    },
+    "immersive": {
+      "durationMs": 3400,
+      "layers": [
+        "plate",
+        "procedural:district.forge-workbench"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-daedalus@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.709,
+        "y": 0.488
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-daedalus@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.709,
+        "y": 0.488
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Technology"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 4900,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
+}

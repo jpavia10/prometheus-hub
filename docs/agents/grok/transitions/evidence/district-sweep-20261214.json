@@ -1,0 +1,679 @@
+{
+ "emulated": true,
+ "note": "headless Chrome, SwiftShader, emulated viewports",
+ "results": [
+  {
+   "id": "observatory",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    12
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1107
+   ],
+   "pass": true
+  },
+  {
+   "id": "aether",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "elysium",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    12
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1108
+   ],
+   "pass": true
+  },
+  {
+   "id": "athenaeum",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1436
+   ],
+   "pass": true
+  },
+  {
+   "id": "academia",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "archimedes",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "aesthetica",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "polis",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "records",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "privacy",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "continuity",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "aegis",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "hearth",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1327
+   ],
+   "pass": true
+  },
+  {
+   "id": "garage",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "bastion",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "demeter",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1112
+   ],
+   "pass": true
+  },
+  {
+   "id": "ambrosia",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "artemis",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1109
+   ],
+   "pass": true
+  },
+  {
+   "id": "kairos",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1110
+   ],
+   "pass": true
+  },
+  {
+   "id": "hermes",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "presence",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1112
+   ],
+   "pass": true
+  },
+  {
+   "id": "selling",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1112
+   ],
+   "pass": true
+  },
+  {
+   "id": "kin",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "chronicle",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "apollo",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "argus",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "dionysia",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1116
+   ],
+   "pass": true
+  },
+  {
+   "id": "orpheus",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1124
+   ],
+   "pass": true
+  },
+  {
+   "id": "calliope",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1120
+   ],
+   "pass": true
+  },
+  {
+   "id": "games",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1116
+   ],
+   "pass": true
+  },
+  {
+   "id": "mythos",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1333
+   ],
+   "pass": true
+  },
+  {
+   "id": "piano",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1118
+   ],
+   "pass": true
+  },
+  {
+   "id": "foundry",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1513
+   ],
+   "pass": true
+  },
+  {
+   "id": "forge",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "daedalus",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "atlas",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "iris",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "titan",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1314
+   ],
+   "pass": true
+  },
+  {
+   "id": "midas",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1112
+   ],
+   "pass": true
+  },
+  {
+   "id": "icarus",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  },
+  {
+   "id": "odyssey",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    15
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1117
+   ],
+   "pass": true
+  },
+  {
+   "id": "quartermaster",
+   "vp": "phone",
+   "ends": [
+    "complete"
+   ],
+   "lat": [
+    14
+   ],
+   "overlay": false,
+   "on": "any",
+   "firstFrame": [
+    1111
+   ],
+   "pass": true
+  }
+ ],
+ "errors": []
+}
