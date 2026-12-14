@@ -1,6 +1,7 @@
 import { createWorldDirector, WORLD_VARIANTS } from "../../kit/world-director.mjs";
 import { deriveHomeSignal } from "../../kit/city-signals.mjs";
 import { getSharedAudioFocus } from "../../kit/audio-focus.mjs";
+import { installPrometheusRuntime } from "../../kit/prometheus-runtime.mjs";
 import { CAPABILITIES_REGISTRY, composeDynamicScene } from "../../kit/atmosphere-capabilities.mjs";
 import { planWorldTransition, renderProceduralPortal, acquireTransitionAudioLease } from "../../kit/world-transition-bridge.mjs";
 import { SCENE_CATALOG, getSceneProfile, validateSceneStateMatrix } from "../../city-atlas/atmosphere/catalog.mjs";
@@ -102,6 +103,8 @@ const fallbackMsg = document.getElementById("lw-fallback-msg");
 const sceneSel = document.getElementById("lw-scene");
 const clockSel = document.getElementById("lw-clock");
 const seasonSel = document.getElementById("lw-season");
+const solarSlider = document.getElementById("lw-solar");
+const solarOut = document.getElementById("lw-solar-out");
 const panSlider = document.getElementById("lw-pan");
 const panOut = document.getElementById("lw-pan-out");
 const modeSel = document.getElementById("lw-mode");
@@ -158,6 +161,7 @@ const director = createWorldDirector({
 const world = director.createSceneReader();
 const focus = getSharedAudioFocus();
 const ambience = createAmbienceEngine({ focus });
+const hostRuntime = installPrometheusRuntime({ reader: world, audioFocus: focus, ambience });
 
 let currentProfile = getSceneProfile(initialScene);
 let activeMount = null;
@@ -363,9 +367,43 @@ setInterval(() => refreshTelemetry(world.snapshot()), 1000);
 document.querySelectorAll(".lw-pillbar button[data-variant]").forEach((btn) => {
   btn.onclick = () => {
     clockSel.value = "preview";
+    if (solarSlider) {
+      solarSlider.value = "-1";
+      solarOut.textContent = "Discrete";
+      activeMount?.setSolarHourOverride?.(null);
+    }
     director.controller.setPreview({ variant: btn.dataset.variant });
   };
 });
+
+if (solarSlider) {
+  solarSlider.oninput = () => {
+    const val = Number(solarSlider.value);
+    if (val < 0) {
+      solarOut.textContent = "Discrete";
+      activeMount?.setSolarHourOverride?.(null);
+    } else {
+      const hh = Math.floor(val) % 24;
+      const mm = Math.round((val - Math.floor(val)) * 60) % 60;
+      solarOut.textContent = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+      activeMount?.setSolarHourOverride?.(val);
+    }
+    refreshTelemetry(world.snapshot());
+  };
+}
+
+function forwardStageInteraction(ev, kind) {
+  if (!activeMount?.notifyInteraction) return;
+  const rect = stage.getBoundingClientRect();
+  const { view, w, h } = readView();
+  const sx = ev.clientX - rect.left;
+  const sy = ev.clientY - rect.top;
+  const u = (sx - w / 2) / view.s + view.x;
+  const v = (sy - h / 2) / view.s + view.y;
+  activeMount.notifyInteraction({ u, v, kind });
+}
+stage.addEventListener("pointermove", (ev) => forwardStageInteraction(ev, "pointer"), { passive: true });
+stage.addEventListener("click", (ev) => forwardStageInteraction(ev, "click"));
 
 sceneSel.onchange = () => loadScene(sceneSel.value);
 
@@ -477,6 +515,7 @@ window.__livingWorldDebug = {
   director,
   world,
   ambience,
+  hostRuntime,
   loadScene,
   remount,
   playPortalTransition,

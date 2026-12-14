@@ -272,3 +272,121 @@ export function resolveSceneGrade(paletteId, variant, phase = "day", season = "n
     foliageAlpha: seas.foliageAlpha,
   });
 }
+
+function parseHexRgb(hex) {
+  const clean = String(hex || "#808080").replace(/^#/, "");
+  const full = clean.length === 3 ? clean.replace(/(.)/g, "$1$1") : clean;
+  const n = parseInt(full.slice(0, 6), 16);
+  if (!Number.isFinite(n)) return [128, 128, 128];
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function lerpHex(a, b, t) {
+  const [ar, ag, ab] = parseHexRgb(a);
+  const [br, bg, bb] = parseHexRgb(b);
+  const r = Math.round(ar + (br - ar) * t);
+  const g = Math.round(ag + (bg - ag) * t);
+  const bl = Math.round(ab + (bb - ab) * t);
+  return `#${((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1)}`;
+}
+
+function lerpNum(a, b, t) {
+  return (Number(a) || 0) + ((Number(b) || 0) - (Number(a) || 0)) * t;
+}
+
+function smoothstep01(x) {
+  const t = Math.max(0, Math.min(1, x));
+  return t * t * (3 - 2 * t);
+}
+
+// 24-hour continuous solar keyframes (hour -> canonical base grade + solar azimuth in degrees)
+const SOLAR_KEYFRAMES = freeze([
+  freeze({ hour: 0.0, key: "night", azimuth: 305 }),
+  freeze({ hour: 4.5, key: "night", azimuth: 325 }),
+  freeze({ hour: 6.25, key: "dawn", azimuth: 72 }),
+  freeze({ hour: 8.75, key: "day", azimuth: 112 }),
+  freeze({ hour: 13.0, key: "day", azimuth: 178 }),
+  freeze({ hour: 17.5, key: "dusk", azimuth: 256 }),
+  freeze({ hour: 19.25, key: "dusk", azimuth: 274 }),
+  freeze({ hour: 21.0, key: "night", azimuth: 292 }),
+  freeze({ hour: 24.0, key: "night", azimuth: 305 }),
+]);
+
+/**
+ * Continuous 24-hour daylight / sunrise / sunset / nighttime progression (Priority Two).
+ * - When `solarHour` is null/undefined, returns exact discrete `resolveSceneGrade` (100% deterministic for previews/tests).
+ * - When `solarHour` is 0..24, smoothly blends sky, architecture, rim, haze, star clarity, window warmth, and solar azimuth
+ *   across the entire 24-hour solar arc while preserving rain/snow precipitation physics when active.
+ */
+export function resolveContinuousSceneGrade(paletteId, variant, phase = "day", season = "neutral", solarHour = null) {
+  if (!Number.isFinite(solarHour)) {
+    return resolveSceneGrade(paletteId, variant, phase, season);
+  }
+  const h = ((Number(solarHour) % 24) + 24) % 24;
+  let prev = SOLAR_KEYFRAMES[0];
+  let next = SOLAR_KEYFRAMES[SOLAR_KEYFRAMES.length - 1];
+  for (let i = 0; i < SOLAR_KEYFRAMES.length - 1; i++) {
+    if (h >= SOLAR_KEYFRAMES[i].hour && h <= SOLAR_KEYFRAMES[i + 1].hour) {
+      prev = SOLAR_KEYFRAMES[i];
+      next = SOLAR_KEYFRAMES[i + 1];
+      break;
+    }
+  }
+  const span = Math.max(0.001, next.hour - prev.hour);
+  const s = smoothstep01((h - prev.hour) / span);
+  const gA = resolveSceneGrade(paletteId, prev.key, prev.key, season);
+  const gB = resolveSceneGrade(paletteId, next.key, next.key, season);
+
+  // Shortest-arc azimuth interpolation across dawn/day/dusk/night
+  let dAz = next.azimuth - prev.azimuth;
+  if (dAz > 180) dAz -= 360;
+  if (dAz < -180) dAz += 360;
+  const solarAzimuthDeg = Math.round(((prev.azimuth + dAz * s) % 360 + 360) % 360);
+
+  let blended = {
+    variant: variant === "rain" || variant === "snow" ? variant : (s < 0.5 ? gA.variant : gB.variant),
+    phase: s < 0.5 ? gA.phase : gB.phase,
+    season,
+    paletteId: gA.paletteId,
+    defaultRole: gA.defaultRole,
+    solarHour: +h.toFixed(2),
+    solarAzimuthDeg,
+    skyTop: lerpHex(gA.skyTop, gB.skyTop, s),
+    skyHorizon: lerpHex(gA.skyHorizon, gB.skyHorizon, s),
+    archTop: lerpHex(gA.archTop, gB.archTop, s),
+    archBottom: lerpHex(gA.archBottom, gB.archBottom, s),
+    rimColor: lerpHex(gA.rimColor, gB.rimColor, s),
+    rimAlpha: +lerpNum(gA.rimAlpha, gB.rimAlpha, s).toFixed(3),
+    hazeColor: lerpHex(gA.hazeColor, gB.hazeColor, s),
+    hazeAlpha: +lerpNum(gA.hazeAlpha, gB.hazeAlpha, s).toFixed(3),
+    warmth: +lerpNum(gA.warmth, gB.warmth, s).toFixed(3),
+    skyStarAlpha: +lerpNum(gA.skyStarAlpha, gB.skyStarAlpha, s).toFixed(3),
+    wetSheen: +lerpNum(gA.wetSheen, gB.wetSheen, s).toFixed(3),
+    frostAlpha: +lerpNum(gA.frostAlpha, gB.frostAlpha, s).toFixed(3),
+    phaseDim: 0,
+    foliageTint: gA.foliageTint,
+    foliageAlpha: gA.foliageAlpha,
+  };
+
+  // Overlay rain or snow material response while keeping continuous diurnal brightness
+  if (variant === "rain" || variant === "snow") {
+    const precip = resolveSceneGrade(paletteId, variant, blended.phase, season);
+    const blendW = variant === "rain" ? 0.62 : 0.68;
+    blended = {
+      ...blended,
+      skyTop: lerpHex(blended.skyTop, precip.skyTop, blendW),
+      skyHorizon: lerpHex(blended.skyHorizon, precip.skyHorizon, blendW),
+      archTop: lerpHex(blended.archTop, precip.archTop, blendW),
+      archBottom: lerpHex(blended.archBottom, precip.archBottom, blendW),
+      hazeColor: lerpHex(blended.hazeColor, precip.hazeColor, blendW),
+      hazeAlpha: +Math.max(blended.hazeAlpha, precip.hazeAlpha).toFixed(3),
+      warmth: +Math.max(blended.warmth, precip.warmth * 0.92).toFixed(3),
+      skyStarAlpha: 0,
+      wetSheen: precip.wetSheen,
+      frostAlpha: precip.frostAlpha,
+      phaseDim: precip.phaseDim,
+    };
+  }
+
+  return freeze(blended);
+}

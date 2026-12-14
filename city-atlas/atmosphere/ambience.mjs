@@ -263,7 +263,13 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
   let roomGain = null;
   let stemGain = null;
   let activeStemSrc = null;
+  let activeStemGain = null;
   let activeStemId = null;
+  let outgoingStemTimer = null;
+  let irConvolver = null;
+  let irWetGain = null;
+  let activeIrId = null;
+  let irReqSeq = 0;
   let crackleTimer = null;
   let noiseSrc = null;
   let rainSrc = null;
@@ -274,16 +280,26 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
   let userVolume = 0.52;
   let currentProfileId = "hearth-home";
   let lastSnapshot = null;
+  let fictionalOverride = null; // Scoped Mythos PK_ATMOSPHERE.setAmbience override
   let spatialState = freeze({ pan: 0, distanceCutoffHz: 9500, proximityGain: 1.0 });
   let focusDirective = { status: "muted", gainMultiplier: 0, rampMs: DUCK_ATTACK_MS };
   let stemReqSeq = 0;
   const stemBufferCache = new Map(); // stemId -> AudioBuffer (LRU bounded <= MAX_CACHED_STEMS)
+  const irBufferCache = new Map(); // irId -> AudioBuffer (LRU bounded <= 2)
   const audioExt = detectAudioExtension();
 
   function resolveStemUrl(stemId) {
     if (assetBaseUrl) return `${assetBaseUrl.replace(/\/$/, "")}/${stemId}.${audioExt}`;
     try {
       return new URL(`../../audio/town/${stemId}.${audioExt}`, import.meta.url).href;
+    } catch {
+      return null;
+    }
+  }
+
+  function resolveIrUrl(irId) {
+    try {
+      return new URL(`../../audio/ir/${irId}.${audioExt}`, import.meta.url).href;
     } catch {
       return null;
     }
@@ -373,23 +389,78 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
 
     // Optional lazy-loaded CC0/OpenAIR stem bus layered over procedural synthesis
     stemGain = ac.createGain();
-    stemGain.gain.value = 0;
+    stemGain.gain.value = 1;
     stemGain.connect(spatialFilter);
+
+    // Optional lazy-loaded OpenAIR Impulse Response subtle spatial send (forest / hall / snow / street)
+    if (typeof ac.createConvolver === "function") {
+      try {
+        irConvolver = ac.createConvolver();
+        irWetGain = ac.createGain();
+        irWetGain.gain.value = 0;
+        spatialFilter.connect(irConvolver);
+        irConvolver.connect(irWetGain);
+        irWetGain.connect(masterGain);
+      } catch {
+        irConvolver = null;
+        irWetGain = null;
+      }
+    }
 
     return ac;
   }
 
   function stopStem() {
+    if (outgoingStemTimer) {
+      clearTimeout(outgoingStemTimer);
+      outgoingStemTimer = null;
+    }
     try {
       activeStemSrc?.stop?.();
       activeStemSrc?.disconnect?.();
+      activeStemGain?.disconnect?.();
     } catch {
       /* ignore already stopped */
     }
     activeStemSrc = null;
+    activeStemGain = null;
     activeStemId = null;
-    if (ac && stemGain) {
-      stemGain.gain.setTargetAtTime(0, ac.currentTime, 0.15);
+  }
+
+  async function ensureIrLoaded(irId) {
+    if (!enabled || disposed || !ac || !irConvolver || !irWetGain || !irId) return;
+    if (typeof fetch !== "function" || typeof ac.decodeAudioData !== "function") return;
+    if (typeof navigator !== "undefined" && (navigator.onLine === false || navigator.connection?.saveData)) return;
+    if (activeIrId === irId) return;
+
+    const seq = ++irReqSeq;
+    let decoded = irBufferCache.get(irId) || null;
+    if (!decoded) {
+      const url = resolveIrUrl(irId);
+      if (!url || !/^https?:\/\//.test(url)) return;
+      try {
+        const res = await fetch(url, { credentials: "same-origin" });
+        if (!res.ok) return;
+        const arr = await res.arrayBuffer();
+        if (disposed || seq !== irReqSeq || !ac) return;
+        decoded = await ac.decodeAudioData(arr);
+        if (irBufferCache.size >= 2) {
+          const oldest = irBufferCache.keys().next().value;
+          irBufferCache.delete(oldest);
+        }
+        irBufferCache.set(irId, decoded);
+      } catch {
+        return; // Silently remain dry
+      }
+    }
+
+    if (disposed || !enabled || seq !== irReqSeq || !ac || !decoded || !irConvolver) return;
+    try {
+      irConvolver.buffer = decoded;
+      activeIrId = irId;
+      irWetGain.gain.setTargetAtTime(irId === "snow" ? 0.1 : 0.16, ac.currentTime, 0.35);
+    } catch {
+      /* ignore convolver mismatch */
     }
   }
 
@@ -421,16 +492,44 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
     }
 
     if (disposed || !enabled || seq !== stemReqSeq || !ac || !decoded) return;
-    stopStem();
+    const prevSrc = activeStemSrc;
+    const prevGain = activeStemGain;
     try {
+      const now = ac.currentTime;
+      const inGain = ac.createGain();
+      inGain.gain.value = 0;
       const src = ac.createBufferSource();
       src.buffer = decoded;
       src.loop = true;
-      src.connect(stemGain);
-      src.start();
+      src.connect(inGain);
+      inGain.connect(stemGain);
+      src.start(now);
+
+      // Smooth 1.2s equal-power crossfade between environments/weather states
+      inGain.gain.setTargetAtTime(0.42, now, 0.4);
       activeStemSrc = src;
+      activeStemGain = inGain;
       activeStemId = stemId;
-      stemGain.gain.setTargetAtTime(0.42, ac.currentTime, 0.45);
+
+      if (prevSrc && prevGain) {
+        prevGain.gain.setTargetAtTime(0, now, 0.35);
+        const cleanupOld = () => {
+          try {
+            prevSrc.stop?.();
+            prevSrc.disconnect?.();
+            prevGain.disconnect?.();
+          } catch {
+            /* ignore */
+          }
+        };
+        if (typeof setTimeout === "function") {
+          const t = setTimeout(cleanupOld, 1300);
+          t.unref?.();
+          outgoingStemTimer = t;
+        } else {
+          cleanupOld();
+        }
+      }
     } catch {
       stopStem();
     }
@@ -475,10 +574,19 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
   }
 
   function applyMix() {
-    const mix = computeAmbienceMix(currentProfileId, lastSnapshot, userVolume);
+    const effectiveProfile = fictionalOverride?.active ? fictionalOverride.audioProfile : currentProfileId;
+    const effectiveSnap = fictionalOverride?.active
+      ? {
+          ...(lastSnapshot || { mode: "explore", ambience: "immersive", intensity: 0.84, variant: "dusk", phase: "dusk" }),
+          variant: fictionalOverride.bed === "rain" ? "rain" : (lastSnapshot?.variant || "dusk"),
+          muted: Boolean(lastSnapshot?.muted),
+        }
+      : lastSnapshot;
+    const effectiveVol = fictionalOverride?.active ? Math.min(userVolume, fictionalOverride.level) : userVolume;
+    const mix = computeAmbienceMix(effectiveProfile, effectiveSnap, effectiveVol);
     if (!ac || !masterGain) return mix;
     const now = ac.currentTime;
-    const prof = AUDIO_PROFILES[currentProfileId] || AUDIO_PROFILES["city-overview"];
+    const prof = AUDIO_PROFILES[effectiveProfile] || AUDIO_PROFILES["city-overview"];
 
     const activeMaster = enabled && mix.active ? Math.min(1, mix.master * spatialState.proximityGain) : 0;
     masterGain.gain.setTargetAtTime(activeMaster, now, 0.22);
@@ -496,6 +604,8 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
 
     if (enabled && mix.active && mix.stemId) {
       ensureStemLoaded(mix.stemId);
+      const irChoice = effectiveSnap?.variant === "snow" ? "snow" : prof.ir;
+      if (irChoice) ensureIrLoaded(irChoice);
     } else if (activeStemSrc) {
       stopStem();
     }
@@ -590,11 +700,30 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
     return userVolume;
   }
 
+  /** Apply a scoped fictional ambience bed (e.g. from Duet PR #85 PK_ATMOSPHERE.setAmbience) without creating a competing AudioContext. */
+  function setFictionalAmbience(bedSpec, worldSnap = null) {
+    if (!bedSpec || !bedSpec.active || bedSpec.bed === "silence" || bedSpec.level <= 0) {
+      fictionalOverride = null;
+    } else {
+      fictionalOverride = freeze({
+        active: true,
+        bed: bedSpec.bed,
+        audioProfile: AUDIO_PROFILES[bedSpec.audioProfile] ? bedSpec.audioProfile : "city-overview",
+        level: Math.max(0, Math.min(1, Number(bedSpec.level) || 0)),
+        owner: bedSpec.owner || "mythos",
+      });
+    }
+    if (worldSnap) lastSnapshot = worldSnap;
+    return applyMix();
+  }
+
   function dispose() {
     if (disposed) return;
     disposed = true;
     disable();
     stemBufferCache.clear();
+    irBufferCache.clear();
+    fictionalOverride = null;
     try {
       noiseSrc?.stop?.();
       rainSrc?.stop?.();
@@ -612,6 +741,7 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
     update,
     setVolume,
     setSpatialView,
+    setFictionalAmbience,
     dispose,
     isEnabled: () => enabled,
     hasAudioContext: () => ac !== null,
@@ -619,5 +749,7 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
     getFocusDirective: () => focusDirective,
     getSpatialState: () => spatialState,
     getActiveStemId: () => activeStemId,
+    getActiveIrId: () => activeIrId,
+    getFictionalAmbience: () => fictionalOverride,
   });
 }

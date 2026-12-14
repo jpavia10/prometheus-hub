@@ -19,7 +19,8 @@
 
 import { computeDeterministicSeed } from "../../kit/world-director.mjs";
 import { deriveHomeSignal, evaluateHomePulse } from "../../kit/city-signals.mjs";
-import { resolveSceneGrade, LIGHTING_ROLES } from "./grades.mjs";
+import { resolveContinuousSceneGrade, LIGHTING_ROLES } from "./grades.mjs";
+import { deriveContinuityScale } from "./catalog.mjs";
 import { getSceneMask } from "./pilot-masks.mjs";
 
 const freeze = Object.freeze;
@@ -368,10 +369,11 @@ export function paintDepthAtmosphere(c, profile, mask, grade, snapshot, timeMs, 
 
   c.save();
 
-  // 1. Far-plane Rayleigh aerial perspective horizon veil (shifts subtly at 0.96x parallax)
+  // 1. Far-plane Rayleigh aerial perspective horizon veil (scaled continuously across City -> District -> Exterior)
+  const contScale = deriveContinuityScale(profile);
   if (effects.has("depth") || effects.has("air") || effects.has("fog")) {
     const visFactor = Math.max(0.4, Math.min(1.4, 1.35 - (atmo.visibilityKm ?? 14) / 22));
-    const aerialAlpha = Math.min(0.32, aerialStrength * Math.max(0.32, grade.hazeAlpha * 1.15) * visFactor * power);
+    const aerialAlpha = Math.min(0.34, aerialStrength * contScale.aerialScale * Math.max(0.32, grade.hazeAlpha * 1.15) * visFactor * power);
     if (aerialAlpha > 0.015) {
       const hy = horizonY + parallax.farY;
       const my = Math.max(hy + 40, midgroundY + parallax.farY * 0.45);
@@ -840,6 +842,8 @@ export async function mountScene(container, context) {
   let rafId = 0;
   let lastFrameMs = 0;
   let lastActiveActors = 0;
+  let solarHourOverride = null;
+  let interactions = []; // Bounded <= 2 non-identifying local pointer reactions (ember swell / water ripple; zero storage/PII)
   let prevStaticKey = "";
   let prevPrecipKey = "";
   let prevPlateKey = "";
@@ -909,7 +913,13 @@ export async function mountScene(container, context) {
     const gov = governor.getState();
     const effectiveLimited = isStill || snap.tier !== "high" || snap.mode === "work" || gov.tier !== "high";
     const motionOn = !isStill && snap.motionAllowed === true && snap.mode !== "work" && snap.tier === "high" && gov.tier !== "still";
-    const grade = resolveSceneGrade(profile.paletteId, snap.variant, snap.phase, snap.season);
+    // Continuous 24h solar progression in 'real' clock mode or when an explicit solarHour scrubber is active
+    let activeSolarHour = Number.isFinite(solarHourOverride) ? solarHourOverride : Number.isFinite(snap.solarHour) ? snap.solarHour : null;
+    if (activeSolarHour === null && snap.timeMode === "real" && Number.isFinite(snap.instantMs) && snap.instantMs > 0) {
+      const d = new Date(snap.instantMs);
+      activeSolarHour = d.getHours() + d.getMinutes() / 60;
+    }
+    const grade = resolveContinuousSceneGrade(profile.paletteId, snap.variant, snap.phase, snap.season, activeSolarHour);
     const homeSignal = profile.isHomeLandmark ? deriveHomeSignal(snap) : null;
     const homePulseDelta = homeSignal && motionOn ? evaluateHomePulse(homeSignal, nowMs) : 0;
 
@@ -923,7 +933,7 @@ export async function mountScene(container, context) {
     const staticKey = [
       v.s, v.x, v.y, w, h, cw, ch, snap.variant, snap.phase, snap.season, snap.intensity, snap.mode,
       snap.tier, motionOn, effectiveLimited, (snap.effectIds || []).join(","), plate?.src, plate?.naturalWidth,
-      gov.dprScale, gov.densityScale,
+      gov.dprScale, gov.densityScale, activeSolarHour === null ? "" : Math.round(activeSolarHour * 20),
     ].join("/");
 
     const animated = canAnimate(snap, reduced);
@@ -933,7 +943,7 @@ export async function mountScene(container, context) {
     }
     prevStaticKey = staticKey;
 
-    // 1. Multiply atmospheric grade (smooth 680ms crossfade when motion allowed; immediate when reduced)
+    // 1. Multiply atmospheric grade (smooth 260ms crossfade on discrete change; immediate continuous tint on solar scrub)
     const skyCss = `linear-gradient(172deg, ${grade.skyTop} 0%, ${grade.archTop} 36%, ${grade.archBottom} 82%)`;
     container.dataset.motion = motionOn ? "on" : "off";
     container.dataset.variant = snap.variant;
@@ -943,18 +953,20 @@ export async function mountScene(container, context) {
     if (!motionOn && glass?.lastElementChild) {
       glass.lastElementChild.getAnimations?.().forEach((a) => a.cancel());
     }
-    if (glass && glass.dataset.variant !== snap.variant) {
+    const gradeKey = `${snap.variant}/${activeSolarHour === null ? "d" : Math.round(activeSolarHour * 10)}`;
+    if (glass && (glass.dataset.variant !== snap.variant || glass.dataset.gradeKey !== gradeKey)) {
       const oldLayer = glass.firstElementChild;
       const nowLayer = glass.lastElementChild;
       if (oldLayer && nowLayer) {
         oldLayer.style.background = nowLayer.style.background || skyCss;
         nowLayer.getAnimations?.().forEach((a) => a.cancel());
         nowLayer.style.background = skyCss;
-        if (motionOn && glass.dataset.variant && typeof nowLayer.animate === "function") {
+        if (motionOn && activeSolarHour === null && glass.dataset.variant && glass.dataset.variant !== snap.variant && typeof nowLayer.animate === "function") {
           nowLayer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
         }
       }
       glass.dataset.variant = snap.variant;
+      glass.dataset.gradeKey = gradeKey;
     }
     if (glass) {
       glass.style.opacity = String(power);
@@ -978,12 +990,14 @@ export async function mountScene(container, context) {
     ctxA.setTransform(cw / w, 0, 0, ch / h, 0, 0);
     ctxA.clearRect(0, 0, w, h);
 
-    // Directional solar/lunar horizon rim glow
+    // Directional solar/lunar horizon rim glow (honors continuous solarAzimuthDeg when scrubbing/live)
     if (effects.has("air")) {
       const horizonY = locateLogical(profile, v, w, h, [0.5, profile.sky || 0.16, 0, 0])[1];
-      const sunOnRight = (mask?.depthPlanes?.sunAzimuthDeg ?? 248) < 180;
+      const az = Number.isFinite(grade.solarAzimuthDeg) ? grade.solarAzimuthDeg : (mask?.depthPlanes?.sunAzimuthDeg ?? 248);
+      const sunOnRight = az < 180;
+      const rimX = w * (sunOnRight ? 0.84 - (az / 180) * 0.24 : 0.18 + ((360 - az) / 180) * 0.24);
       ctxA.globalAlpha = power * grade.rimAlpha;
-      halo(ctxA, w * (sunOnRight ? 0.84 : 0.18), horizonY, w * 0.72, h * 0.54, [
+      halo(ctxA, rimX, horizonY, w * 0.72, h * 0.54, [
         [0, `${grade.rimColor}bd`],
         [0.52, `${grade.rimColor}48`],
         [1, `${grade.rimColor}00`],
@@ -1022,6 +1036,45 @@ export async function mountScene(container, context) {
 
     if (mask) {
       lastActiveActors = paintLivingLayers(ctxA, profile, mask, grade, paintSnap, nowMs, gov.densityScale, homePulseDelta, parallax);
+      // Bounded non-identifying owner interaction reactions (hearth ember swell / water ripple ring; 0 in Work/RM)
+      if (motionOn && interactions.length) {
+        interactions = interactions.filter((it) => nowMs - it.atMs < it.durMs);
+        ctxA.save();
+        ctxA.globalCompositeOperation = "screen";
+        for (const it of interactions) {
+          const p = Math.max(0, Math.min(1, (nowMs - it.atMs) / it.durMs));
+          const fade = Math.sin(p * Math.PI);
+          if (it.type === "ember") {
+            ctxA.globalAlpha = fade * 0.18 * power;
+            halo(ctxA, it.x, it.y - p * 14, 58 + p * 26, 62 + p * 22, [
+              [0, "#fff5cc"],
+              [0.45, "#ffb45488"],
+              [1, "#ff7c2800"],
+            ]);
+            for (let k = 0; k < 3; k++) {
+              const sx = it.x + Math.sin(p * 6 + k * 2.1) * 18 + (k - 1) * 10;
+              const sy = it.y - p * (36 + k * 14);
+              ctxA.globalAlpha = fade * 0.65 * power;
+              ctxA.fillStyle = "#ffe296";
+              ctxA.beginPath();
+              ctxA.arc(sx, sy, Math.max(0.8, (1 - p) * 2.1), 0, Math.PI * 2);
+              ctxA.fill();
+            }
+          } else if (it.type === "ripple") {
+            const rx = 14 + p * 74;
+            const ry = 5 + p * 24;
+            ctxA.globalAlpha = fade * 0.34 * power;
+            ctxA.strokeStyle = "#e8f4ff";
+            ctxA.lineWidth = Math.max(0.7, 1.8 * (1 - p));
+            ctxA.beginPath();
+            ctxA.ellipse?.(it.x, it.y, rx, ry, 0, 0, Math.PI * 2);
+            ctxA.stroke();
+          }
+        }
+        ctxA.restore();
+      } else if (!motionOn && interactions.length) {
+        interactions = [];
+      }
     } else {
       lastActiveActors = 0;
     }
@@ -1199,10 +1252,56 @@ export async function mountScene(container, context) {
     unsub = world.subscribe(() => renderFrame(performance.now(), true));
   }
 
+  /**
+   * Non-identifying owner interaction cue in logical scene coordinates (u, v).
+   * Strictly decorative local visual reaction (hearth ember swell or water surface ripple);
+   * no-op in Work mode, reduced motion, scene-free, or neutral-private-threshold; zero persistence/PII.
+   */
+  function notifyInteraction({ u, v, kind = "pointer" } = {}) {
+    if (dead || paused || offscreen || contextLost || !mask || profile.privacy === "neutral-private-threshold") return false;
+    const snap = world.snapshot();
+    const reduced = Boolean(mediaQuery.matches || navigator?.connection?.saveData);
+    if (!snap || reduced || !snap.motionAllowed || snap.mode === "work" || snap.mode === "scene-free" || snap.tier === "still") {
+      return false;
+    }
+    if (!Number.isFinite(u) || !Number.isFinite(v)) return false;
+    const now = performance.now();
+    // Rate-limit gentle reactions so motion never becomes noisy
+    if (interactions.some((it) => now - it.atMs < (kind === "click" ? 180 : 420))) return false;
+
+    // 1. Check proximity to verified fireplace/lantern/brazier anchors
+    const nearFire = (mask.signsOfLife || []).find((a) => a.kind === "fire-flicker" && Math.hypot(u - a.x, v - a.y) < 185);
+    const nearCandle = !nearFire && (mask.candles || []).find(([cx, cy]) => Math.hypot(u - cx, v - cy) < 130);
+    if (nearFire || nearCandle) {
+      const tx = nearFire ? nearFire.x : nearCandle[0];
+      const ty = nearFire ? nearFire.y : nearCandle[1];
+      interactions.push({ type: "ember", x: tx, y: ty, atMs: now, durMs: 1750 });
+      if (interactions.length > 2) interactions.shift();
+      return true;
+    }
+
+    // 2. Check proximity to verified permanent water ripples/basins
+    const nearWater = (mask.ripples || []).find(([rx, ry, rw, rh]) => Math.abs(u - rx) <= Math.max(95, rw) && Math.abs(v - ry) <= Math.max(70, rh));
+    if (nearWater) {
+      interactions.push({ type: "ripple", x: u, y: v, atMs: now, durMs: 1550 });
+      if (interactions.length > 2) interactions.shift();
+      return true;
+    }
+    return false;
+  }
+
+  function setSolarHourOverride(hourOrNull) {
+    solarHourOverride = Number.isFinite(hourOrNull) ? ((Number(hourOrNull) % 24) + 24) % 24 : null;
+    prevStaticKey = "";
+    renderFrame(performance.now(), true);
+  }
+
   return freeze({
     pause,
     resume,
     dispose,
+    notifyInteraction,
+    setSolarHourOverride,
     project: () => renderFrame(performance.now(), false),
     getMetrics: () => ({
       ...governor.getState(),
@@ -1212,6 +1311,8 @@ export async function mountScene(container, context) {
       contextLost,
       rafActive: rafId !== 0,
       activeActors: lastActiveActors,
+      interactionCount: interactions.length,
+      solarHourOverride,
       maskType: !mask ? "neutral-private" : mask.derivedBaseline ? "baseline" : "bespoke-pilot",
     }),
     simulateContextLoss: onContextLost,

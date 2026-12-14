@@ -292,6 +292,25 @@ export function getSceneProfile(id) {
   return SCENE_CATALOG.byId[id] || null;
 }
 
+const SCALE_AERIAL = freeze({ city: 1.0, district: 0.76, exterior: 0.52, interior: 0.2 });
+const SCALE_FOG = freeze({ city: 1.0, district: 0.85, exterior: 0.65, interior: 0.18 });
+
+/**
+ * Derive persistent cross-scale atmospheric continuity parameters across
+ * City Overview -> District -> Exterior -> Interior so zooming deeper into a district
+ * stays visually and spatially coherent under the same sky and sun azimuth.
+ */
+export function deriveContinuityScale(profile) {
+  const kind = profile?.kind || "exterior";
+  return freeze({
+    kind,
+    aerialScale: SCALE_AERIAL[kind] ?? 0.55,
+    fogScale: SCALE_FOG[kind] ?? 0.7,
+    paletteId: profile?.paletteId || "aegean",
+    districtId: profile?.districtId || "hearth-district",
+  });
+}
+
 /** Validate all 94 x 6 = 564 scene-state combinations offline (V4.1 §4.2). */
 export function validateSceneStateMatrix() {
   const errors = [];

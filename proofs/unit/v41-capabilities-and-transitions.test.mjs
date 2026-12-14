@@ -20,12 +20,13 @@ import {
   acquireTransitionAudioLease,
 } from "../../kit/world-transition-bridge.mjs";
 import { createAudioFocusCoordinator, DUCK_GAIN_LINEAR } from "../../kit/audio-focus.mjs";
-import { createWorldDirector } from "../../kit/world-director.mjs";
+import { createWorldDirector, normalizeAetherObservation } from "../../kit/world-director.mjs";
+import { installPrometheusRuntime } from "../../kit/prometheus-runtime.mjs";
 import { PILOT_MASKS, PILOT_IDS } from "../../city-atlas/atmosphere/pilot-masks.mjs";
-import { getSceneProfile } from "../../city-atlas/atmosphere/catalog.mjs";
-import { resolveSceneGrade } from "../../city-atlas/atmosphere/grades.mjs";
-import { computeDepthParallax, paintSignsOfLife, ACTOR_CAP_HIGH, ACTOR_CAP_LOW } from "../../city-atlas/atmosphere/compositor.mjs";
-import { AUDIO_PROFILES, computeSpatialAudioParams, computeAmbienceMix } from "../../city-atlas/atmosphere/ambience.mjs";
+import { getSceneProfile, deriveContinuityScale } from "../../city-atlas/atmosphere/catalog.mjs";
+import { resolveSceneGrade, resolveContinuousSceneGrade } from "../../city-atlas/atmosphere/grades.mjs";
+import { computeDepthParallax, paintSignsOfLife, mountScene, ACTOR_CAP_HIGH, ACTOR_CAP_LOW } from "../../city-atlas/atmosphere/compositor.mjs";
+import { AUDIO_PROFILES, computeSpatialAudioParams, computeAmbienceMix, createAmbienceEngine } from "../../city-atlas/atmosphere/ambience.mjs";
 
 function makeMockCanvasCtx() {
   const ops = [];
@@ -337,4 +338,171 @@ test("Compositor depth micro-parallax, bounded signs-of-life actor caps & spatia
     if (pid === "silent") assert.equal(mix.active, false);
     else assert.equal(mix.active, true, `${pid} should be active`);
   }
+});
+
+test("Grok PR #83 PrometheusRuntime + Duet PR #85 PK_ATMOSPHERE unify on one coordinator without mutating preferences or creating competing AudioContexts", () => {
+  const director = createWorldDirector({ initialPreview: { variant: "dusk" }, emitIntervalMs: 10 });
+  const focus = createAudioFocusCoordinator({ initialMuted: true, disableDomListeners: true, heartbeatMs: 0 });
+  const ambience = createAmbienceEngine({ focus });
+  const hostTarget = {};
+
+  const installed = installPrometheusRuntime({
+    reader: director.createSceneReader(),
+    audioFocus: focus,
+    ambience,
+    target: hostTarget,
+  });
+
+  // 1. Grok PR #83 host swap point: frozen read-only WorldReader + shared AudioFocus, NEVER exposes controller
+  assert.ok(hostTarget.PrometheusRuntime && Object.isFrozen(hostTarget.PrometheusRuntime));
+  assert.equal(hostTarget.PrometheusRuntime.source, "host");
+  assert.equal(hostTarget.PrometheusRuntime.controller, undefined);
+  assert.equal(typeof hostTarget.PrometheusRuntime.world.snapshot, "function");
+  assert.equal(typeof hostTarget.PrometheusRuntime.world.subscribe, "function");
+  assert.equal(hostTarget.PrometheusRuntime.audioFocus, focus);
+  assert.equal(hostTarget.PrometheusRuntime.world.snapshot().version, 1);
+
+  // 2. Duet PR #85 PK_ATMOSPHERE contract: setScene + setAmbience scoped to Mythos, never mutates global prefs
+  const prefRevBefore = director.controller.getPreferences().rev;
+  const sc = hostTarget.PK_ATMOSPHERE.setScene({ preset: "night-sea", intensity: 0.72 });
+  assert.equal(sc.active, true);
+  assert.equal(sc.variant, "night");
+  assert.equal(sc.paletteId, "harbor");
+  assert.equal(sc.source, "fictional");
+  assert.equal(director.controller.getPreferences().rev, prefRevBefore, "Mythos setScene must not mutate global prefs");
+
+  // Mythos setAmbience maps canonical beds without creating an AudioContext before user gesture
+  const bed = hostTarget.PK_ATMOSPHERE.setAmbience({ bed: "sea", level: 0.4, owner: "mythos" });
+  assert.equal(bed.active, true);
+  assert.equal(bed.audioProfile, "harbor-waterfront");
+  assert.equal(ambience.hasAudioContext(), false, "setAmbience must never auto-create AudioContext before user gesture");
+  assert.equal(ambience.getFictionalAmbience().audioProfile, "harbor-waterfront");
+
+  const off = hostTarget.PK_ATMOSPHERE.setAmbience({ bed: "silence", level: 0, owner: "mythos" });
+  assert.equal(off.active, false);
+  assert.equal(ambience.getFictionalAmbience(), null);
+
+  // Work mode enforces <= 0.35 intensity ceiling on Mythos setScene too
+  director.controller.setPreferences({ mode: "work" }, prefRevBefore);
+  const workScene = hostTarget.PK_ATMOSPHERE.setScene({ preset: "storm", intensity: 0.9 });
+  assert.ok(workScene.intensity <= 0.35);
+
+  installed.uninstall();
+  assert.equal(hostTarget.PrometheusRuntime, undefined);
+  assert.equal(hostTarget.PK_ATMOSPHERE, undefined);
+
+  ambience.dispose();
+  focus.dispose();
+  director.dispose();
+});
+
+test("Aether §02-AETHER qualified weather input strips private location, rejects forecasts as actual & honors expiresAt", () => {
+  const nowMs = Date.parse("2026-12-14T22:00:00Z");
+
+  // Fresh Aether observation with private coordinates attached -> coordinates stripped cleanly
+  const fresh = normalizeAetherObservation(
+    {
+      condition: "drizzle",
+      observedAt: "2026-12-14T21:45:00Z",
+      expiresAt: "2026-12-14T22:15:00Z",
+      provider: "open-meteo",
+      lat: 37.7749,
+      lon: -122.4194,
+      stationName: "Private Roof Sensor",
+      address: "123 Secret St",
+      windSpeedMph: 10,
+    },
+    { nowMs }
+  );
+  assert.equal(fresh.weather, "rain");
+  assert.equal(fresh.source, "actual");
+  assert.equal(fresh.qualifiedActual, true);
+  assert.equal(fresh.lat, undefined);
+  assert.equal(fresh.lon, undefined);
+  assert.equal(fresh.stationName, undefined);
+  assert.equal(fresh.address, undefined);
+  assert.ok(fresh.atmosphere.windSpeedKph > 15 && fresh.atmosphere.windSpeedKph < 17);
+
+  // Expired observation -> honestly labelled 'stale' even if < 60 min old
+  const expired = normalizeAetherObservation(
+    {
+      condition: "rain",
+      observedAt: "2026-12-14T21:30:00Z",
+      expiresAt: "2026-12-14T21:50:00Z",
+    },
+    { nowMs }
+  );
+  assert.equal(expired.source, "stale");
+  assert.equal(expired.qualifiedActual, false);
+
+  // Forecast payload -> NEVER claims 'actual', degrades to honest fallback
+  const forecast = normalizeAetherObservation(
+    {
+      condition: "snow",
+      isForecast: true,
+      observedAt: "2026-12-14T21:55:00Z",
+    },
+    { nowMs }
+  );
+  assert.equal(forecast.source, "fallback");
+  assert.equal(forecast.isForecast, true);
+  assert.equal(forecast.qualifiedActual, false);
+});
+
+test("Continuous 24h solar progression, cross-scale continuity & bounded non-identifying Hearth owner interaction", async () => {
+  // Discrete parity when solarHour is null
+  assert.deepEqual(
+    resolveContinuousSceneGrade("hearth", "dusk", "dusk", "autumn", null),
+    resolveSceneGrade("hearth", "dusk", "dusk", "autumn")
+  );
+
+  // Smooth progression across dawn -> noon -> dusk -> night
+  const dawnG = resolveContinuousSceneGrade("hearth", "day", "dawn", "autumn", 6.25);
+  const noonG = resolveContinuousSceneGrade("hearth", "day", "day", "autumn", 13.0);
+  const duskG = resolveContinuousSceneGrade("hearth", "day", "dusk", "autumn", 18.25);
+  const nightG = resolveContinuousSceneGrade("hearth", "day", "night", "autumn", 23.0);
+  assert.ok(dawnG.solarAzimuthDeg < noonG.solarAzimuthDeg && noonG.solarAzimuthDeg < duskG.solarAzimuthDeg);
+  assert.ok(nightG.warmth > noonG.warmth && duskG.warmth > noonG.warmth);
+  assert.ok(nightG.skyStarAlpha > noonG.skyStarAlpha);
+
+  // Cross-scale continuity tapers aerial haze from City -> District -> Exterior -> Interior
+  const cCity = deriveContinuityScale(getSceneProfile("city"));
+  const cDist = deriveContinuityScale(getSceneProfile("hearth-district"));
+  const cExt = deriveContinuityScale(getSceneProfile("hearth"));
+  const cInt = deriveContinuityScale(getSceneProfile("interior:hearth"));
+  assert.ok(cCity.aerialScale > cDist.aerialScale && cDist.aerialScale > cExt.aerialScale && cExt.aerialScale > cInt.aerialScale);
+
+  // Non-identifying owner interaction works in Explore on Hearth and is strictly blocked in Work mode
+  const director = createWorldDirector({ initialPreview: { variant: "dusk" }, emitIntervalMs: 10 });
+  const fakeCtx = makeMockCanvasCtx();
+  fakeCtx.setTransform = () => {};
+  fakeCtx.drawImage = () => {};
+  fakeCtx.ellipse = () => {};
+  const fakeCanvas = () => ({ width: 100, height: 100, hidden: false, style: {}, dataset: {}, getContext: () => fakeCtx, getAnimations: () => [], addEventListener() {}, removeEventListener() {} });
+  const container = { hidden: false, dataset: {} };
+  const glass = { dataset: {}, style: {}, firstElementChild: { style: {}, getAnimations: () => [] }, lastElementChild: { style: {}, getAnimations: () => [] } };
+  const ac = new AbortController();
+  const mounted = await mountScene(container, {
+    profile: getSceneProfile("hearth"),
+    world: director.createSceneReader(),
+    signal: ac.signal,
+    assets: {
+      glass,
+      layer: fakeCanvas(),
+      weather: fakeCanvas(),
+      readView: () => ({ view: { x: 887, y: 443, s: 1 }, w: 1440, h: 900, reduced: false, plate: null }),
+    },
+  });
+
+  // Hovering Hearth's fireplace cavity (892, 590) triggers a bounded ember swell in Explore mode
+  assert.equal(mounted.notifyInteraction({ u: 892, v: 590, kind: "click" }), true);
+  assert.equal(mounted.getMetrics().interactionCount, 1);
+
+  // Switching to Work mode blocks interaction cleanly
+  const rev = director.controller.getPreferences().rev;
+  director.controller.setPreferences({ mode: "work" }, rev);
+  assert.equal(mounted.notifyInteraction({ u: 892, v: 590, kind: "click" }), false);
+
+  ac.abort();
+  director.dispose();
 });
