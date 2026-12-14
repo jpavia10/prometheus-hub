@@ -3,7 +3,7 @@
    Pictures, fonts, sounds and models (2026-11-25, c9, the phone pass): from their own cache at once, refreshed behind for next time.
    That cache outlives builds (its name does not start "prometheus-hub-"), so a new build no longer re-downloads every painting, and on a
    phone a page no longer waits on the network for its font and its painting (the late font was reflowing the text). */
-var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1";
+var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-argus1";
 var MEDIA = "prometheus-media-v1", MEDIA_RE = /\.(webp|png|jpe?g|gif|svg|woff2?|webm|m4a|mp3|glb)$/i;
 var PILLAR_IDS = [
   "kairos", "hearth", "garage", "apollo", "selling", "records", "icarus", "hermes",
@@ -58,6 +58,11 @@ var SHELL = [
   "./pillars/apollo/manifest.webmanifest",
   "./pillars/apollo/research-r6.js",
   "./pillars/apollo/research-r7.js",
+  "./pillars/argus/gallery/",
+  "./pillars/argus/gallery/index.html",
+  "./pillars/argus/gallery-core.mjs",
+  "./pillars/argus/gallery.mjs",
+  "./pillars/argus/photo-policy.js",
   "./pillars/argus/exif.js",
   "./pillars/argus/manifest.webmanifest",
   "./pillars/argus/research-r6.js",
