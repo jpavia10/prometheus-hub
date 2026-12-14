@@ -48,6 +48,26 @@ FAKE_MODEL = """(() => { let mode = 'hang';
   }) }) }; })()"""
 
 
+GNEXT_DIAG = """() => { const s = document.querySelector('.lt-genesis'), b = s && s.querySelector('.lt-g-next'), c = s && s.querySelector('.lt-g-card');
+  const R = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; };
+  const nm = (e) => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\\s+/).join('.') : '');
+  const r = b ? b.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 }, sr = s ? s.getBoundingClientRect() : r, vv = window.visualViewport;
+  return { btn: R(b), card: R(c), section: R(s), at: document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).slice(0, 4).map(nm),
+    inner: [innerWidth, innerHeight], client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth,
+    vv: vv ? [vv.scale, Math.round(vv.offsetLeft), Math.round(vv.offsetTop), Math.round(vv.width)] : null,
+    wider: s ? [...s.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > sr.right + 1).slice(0, 6).map(nm) : [] }; }"""
+
+
+def gnext(p, step):
+    """Press the genesis Next button like a person; if the browser refuses, print where the button is and what covers it."""
+    p.locator(".lt-genesis .lt-g-next").evaluate("(e) => e.scrollIntoView({block: 'center'})"); p.wait_for_timeout(250)
+    try:
+        p.click(".lt-genesis .lt-g-next", timeout=10000)
+    except Exception:
+        print(f"genesis Next refused at {step}: " + json.dumps(p.evaluate(GNEXT_DIAG)), file=sys.stderr, flush=True)
+        raise
+
+
 def run(base, out):
     os.makedirs(out, exist_ok=True)
     origin = urlparse(base).netloc
@@ -225,18 +245,18 @@ def run(base, out):
             p.evaluate("scrollTo(0, 0)"); p.wait_for_timeout(300); p.screenshot(path=f"{out}/{name}-5-genesis-void.png")
             p.get_by_role("button", name="Begin", exact=True).click(); p.wait_for_selector("#lt-g-name")
             p.fill("#lt-g-name", "Hollowmere"); p.press("#lt-g-name", "Enter"); p.wait_for_selector("#lt-g-truth")
-            p.fill("#lt-g-truth", "Rivers flow uphill, and the town keeps its light in jars."); p.click(".lt-g-next"); p.wait_for_selector("#lt-g-counts")
-            p.fill("#lt-g-counts", "Light 0 to 10, starts 6\nMap found yes/no"); p.click(".lt-g-next"); p.wait_for_selector("[name=gplace]")
+            p.fill("#lt-g-truth", "Rivers flow uphill, and the town keeps its light in jars."); gnext(p, "truth"); p.wait_for_selector("#lt-g-counts")
+            p.fill("#lt-g-counts", "Light 0 to 10, starts 6\nMap found yes/no"); gnext(p, "counts"); p.wait_for_selector("[name=gplace]")
             p.fill("[name=gplace]", "The Bell Market"); p.fill("[name=gplacetext]", "A cracked bronze bell rings by itself at dusk."); p.fill("[name=gnext]", "The Salt Steps")
-            p.click(".lt-g-next"); p.wait_for_selector("#lt-g-people")
+            gnext(p, "place"); p.wait_for_selector("#lt-g-people")
             p.fill("#lt-g-people", "Ione: the last ferryman\nWren: draws places before they exist"); p.fill("[name=gstats]", "Nerve, Wits")
-            p.click(".lt-g-next"); p.wait_for_selector("[name=gwhen]")
+            gnext(p, "people"); p.wait_for_selector("[name=gwhen]")
             p.fill("[name=gwhen]", "every turn"); p.fill("[name=gthen]", "Light -1")
             p.locator(".lt-genesis").scroll_into_view_if_needed(); p.wait_for_timeout(700)
             r["genesis_clipped"] = p.evaluate(CLIP_JS, ".lt-genesis")
             r["genesis_stars"] = p.locator(".lt-star").count()
             p.screenshot(path=f"{out}/{name}-6-genesis-law.png")
-            p.click(".lt-g-next"); p.wait_for_selector(".lt-g-begin")
+            gnext(p, "law"); p.wait_for_selector(".lt-g-begin")
             r["genesis_said"] = p.evaluate("[...document.querySelectorAll('.lt-g-said li')].map((l) => l.textContent)")
             p.screenshot(path=f"{out}/{name}-7-genesis-begin.png")
             p.click(".lt-g-begin"); p.wait_for_function("window.MYTHOS_TABLE.world && window.MYTHOS_TABLE.world.name === 'Hollowmere'", timeout=10000); p.wait_for_timeout(400)
