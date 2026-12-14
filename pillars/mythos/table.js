@@ -33,7 +33,7 @@
   const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- state: `world` is always the last saved revision ---------- */
-  let world = null, proposal = null, creating = false, failed = null, sheet = false, atlas = false, busy = false, pastRev = null;
+  let recapOn = true, world = null, proposal = null, creating = false, failed = null, sheet = false, atlas = false, busy = false, pastRev = null;
   /* the storyteller: tale is what it said about the proposal on show (source, why, notes, its own cues); telling is a
      model answer still on its way, which Stop, Cancel, a new world or a new turn all set aside */
   let tale = null, teller = "loom", telling = null, devStatus = "absent";
@@ -83,6 +83,7 @@
         </div>
       </header>
       <div class="lt-alert" role="alert" hidden></div>
+      <section class="lt-recap" aria-label="Last time" hidden></section>
       <div class="lt-create" hidden></div>
       <section class="lt-scene" aria-label="The scene" hidden></section>
       <ol class="lt-chron" aria-label="Chronicle"></ol>
@@ -480,6 +481,27 @@
         chron.append(el("li", { class: "lt-note lt-define-note", "data-rev": e.rev }, el("span", { text: "The world changed" }), " ", e.note + "."));
       }
     }
+  }
+
+  /* ---------- last time: a short recap when a world with turns is opened, gone after the next change or Continue ---------- */
+  function renderRecap(mode) {
+    const box = $(".lt-recap");
+    box.replaceChildren();
+    const r = recapOn && mode === "play" && world && E.recap ? E.recap(world) : null;
+    box.hidden = !r;
+    if (!r) return;
+    const when = (n) => (n <= 1 ? "next turn" : `in ${n} turns`);
+    const facts = [
+      r.where ? ["Where", r.where] : null,
+      r.waiting ? ["Waiting", `${r.waiting.title}: choose 1 to ${r.waiting.choices}`] : null,
+      ...r.soon.map((o) => ["Foretold", `${when(o.in)}, ${o.change}`]),
+      r.quests.length ? ["Still open", r.quests.join(" · ") + (r.moreQuests ? ` and ${r.moreQuests} more` : "")] : null,
+    ].filter(Boolean);
+    box.append(
+      el("p", { class: "lt-tk" }, el("span", { text: "Last time" }), el("em", { text: `after turn ${r.lastTurn}` })),
+      el("ol", { class: "lt-recap-turns" }, ...r.since.map((t) => el("li", null, el("b", { text: "Turn " + t.turn }), " ", t.line))),
+      facts.length ? el("dl", { class: "lt-recap-facts" }, ...facts.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })])) : null,
+      el("button", { class: "btn small lt-recap-go", type: "button", "data-act": "recap" }, "Continue"));
   }
 
   /* ---------- the scene: where the party is, its paths, the cast and the quests ---------- */
@@ -1132,7 +1154,7 @@
         renderSave();
         return false;
       }
-      world = next; failed = null; alertMsg(null); pastRev = null;
+      world = next; failed = null; alertMsg(null); pastRev = null; recapOn = false;
       return true;
     });
   }
@@ -1335,6 +1357,7 @@
     root.classList.toggle("lt-r2w", r2(world));
     $(".lt-create").hidden = mode !== "create";
     for (const s of [".lt-head", ".lt-chron", ".lt-compose"]) $(s).hidden = mode !== "play";
+    renderRecap(mode);
     if (mode === "create") renderCreate();
     renderHead(); renderScene(); renderChronicle(); renderInspector(); renderWorlds(); renderEvent(); renderChips(); renderTeller(); renderProposal();
     renderMap(); renderTimeline(); inspectRev(pastRev);
@@ -1346,7 +1369,7 @@
     const r = store.load(id);
     if (!r.ok) { alertMsg(r.error); return; }
     halt(); tale = null;
-    world = r.world; proposal = null; failed = null; creating = false; pastRev = null; alertMsg(null);
+    world = r.world; proposal = null; failed = null; creating = false; pastRev = null; alertMsg(null); recapOn = true;
     store.setActive(world.id);
     closeSheet(); render(); stage(null);
   }
@@ -1438,6 +1461,7 @@
     else if (act === "copybrief") copyBrief(b);
     else if (act === "readanswer") readAnswer();
     else if (act === "undo") doUndo();
+    else if (act === "recap") { recapOn = false; renderRecap("play"); input.focus(); }
     else if (act === "sheet") openSheet();
     else if (act === "atlas") openAtlas();
     else if (act === "close") closeSheet();

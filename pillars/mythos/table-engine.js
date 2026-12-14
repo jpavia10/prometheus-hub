@@ -1658,6 +1658,30 @@
     const chk = validateWorld(w);
     return chk.ok ? { ok: true, world: w } : { ok: false, error: chk.errors[0] };
   }
+  /** recap(world, n) -> what a returning player needs before the next turn: the last few kept turns in one line each,
+      the event still waiting, what is foretold soon, the quests still open and where the party stands. Read only; null
+      for a world with no turns yet, or one that can't be read. */
+  function recap(world, n = 3) {
+    if (!world || !Array.isArray(world.log) || !validateWorld(world).ok || !world.turns) return null;
+    const undone = new Set(world.log.filter((e) => e.kind === "undo").map((e) => e.undoes));
+    const clip = (t) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > 140 ? t.slice(0, 139).replace(/\s+\S*$/, "") + "…" : t; };
+    const line = (e) => {
+      const lead = (e.story || []).find((b) => ["outcome", "event", "quest", "omen", "choice"].includes(b.kind));
+      return clip(e.narration || (lead && lead.text) || e.action);
+    };
+    const kept = world.log.filter((e) => e.kind === "turn" && !undone.has(e.rev));
+    const since = kept.slice(-Math.max(1, Math.min(6, n))).map((e) => ({ turn: e.turn, rev: e.rev, line: line(e),
+      landed: (e.story || []).filter((b) => ["event", "quest", "omen"].includes(b.kind)).map((b) => b.kind) }));
+    const marks = world.marks || {};
+    const ev = marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null;
+    const here = marks.at ? placeOf(world, marks.at) : null;
+    const open = (world.quests || []).filter((q) => !slot(world, "quest." + q.id).get(world)).map((q) => q.title);
+    if (!since.length) return null;
+    return { name: world.name, turns: world.turns, lastTurn: since[since.length - 1].turn, where: here ? here.name : "", since,
+      waiting: ev ? { title: ev.title, choices: ev.choices.length } : null,
+      soon: foretold(world).filter((o) => o.in <= 3).slice(0, 3).map((o) => ({ in: Math.max(1, o.in), change: o.change })),
+      quests: open.slice(0, 3), moreQuests: Math.max(0, open.length - 3) };
+  }
   /** timeline(world) -> the kept log as rows for a history view: what happened, and whether it can be inspected or branched. */
   function timeline(world) {
     const undone = new Map(world.log.filter((e) => e.kind === "undo").map((e) => [e.undoes, e.rev]));
@@ -2115,5 +2139,5 @@
 
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
-    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold };
+    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap };
 });

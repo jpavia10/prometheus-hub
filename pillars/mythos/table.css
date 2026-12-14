@@ -602,3 +602,18 @@ textarea.lt-g-in { resize: vertical; }
 .lt-deed.lt-k-mind { border-color: rgba(120, 200, 230, .4); background: rgba(120, 200, 230, .07); }
 .lt-deed:disabled { opacity: .45; cursor: default; }
 @media (pointer: coarse) { .lt-deed { min-height: 44px; } }
+
+/* last time: the recap a returning player sees first; gone after the next change or Continue */
+.lt-recap { margin: 0 0 12px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(160deg, rgba(240, 201, 138, .14), var(--lt-card) 65%); border: 1px solid rgba(240, 201, 138, .3); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.lt-recap-turns { margin: 0; padding: 0; list-style: none; max-width: 68ch; }
+.lt-recap-turns li { font: 400 16px/1.5 Georgia, "Iowan Old Style", "Palatino Linotype", serif; color: var(--lt-parch); overflow-wrap: anywhere; }
+.lt-recap-turns li + li { margin-top: 4px; }
+.lt-recap-turns b { font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--lt-amber); margin-right: 6px; }
+.lt-recap-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 10px 0 0; max-width: 68ch; }
+.lt-recap-facts dt { font: 600 11px/1.9 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.lt-recap-facts dd { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
+.lt-recap-go { margin-top: 12px; }
+@media (pointer: coarse) { .lt-recap-go { min-height: 44px; } }
+@media (max-width: 420px) { .lt-recap-facts { grid-template-columns: 1fr; gap: 0; } .lt-recap-facts dd { margin-bottom: 6px; } }
+@media (prefers-reduced-motion: no-preference) { .lt-recap:not([hidden]) { animation: lt-recap-in .45s ease-out both; } }
+@keyframes lt-recap-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }

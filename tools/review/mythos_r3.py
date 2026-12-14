@@ -16,7 +16,9 @@ Plays the invented example world "The Glass Drift" through the storyteller, only
   - genesis: a new world spoken into being from nothing, card by card (name, first truth, counts, first place, people,
     one law, its sky), arrives exactly as said, with a clean history, and the storyteller tells its first turn at once;
   - registry v2: arriving at a place plays a title card and focuses the map, and the sky picked in genesis (a light
-    and a weather from the capability registry) shows on the table at once and stays with the new world.
+    and a weather from the capability registry) shows on the table at once and stays with the new world;
+  - last time: reopening a played world shows a short recap of its last kept turns, and Continue puts it away
+    without changing anything.
 It also checks that no control is clipped or covered, the page never scrolls sideways, nothing leaves the browser,
 every localStorage key outside Mythos's own two is byte-identical afterwards, and there are no script errors.
 
@@ -166,6 +168,17 @@ def run(base, out):
             p.keyboard.press("Escape"); p.wait_for_timeout(150)
             r["deeds_ok"] = all(len(d[1]) > 0 for d in r["deeds"]) and r["deed_preview"]["ok"] and r["deed_preview"]["rev"] == sd["rev"] and bool(r["deed_preview"]["intent"])
 
+            # last time: reopening a played world shows a recap of the last kept turns; Continue puts it away, nothing changes
+            sr = S()
+            p.reload(wait_until="load"); p.wait_for_selector(".lt-input"); p.wait_for_timeout(400)
+            r["recap"] = p.evaluate("(() => { const b = document.querySelector('.lt-recap'); return { shown: !!b && !b.hidden, turns: b ? [...b.querySelectorAll('.lt-recap-turns li')].map((li) => li.textContent) : [], kicker: b ? (b.querySelector('.lt-tk') || {}).textContent || '' : '' }; })()")
+            if r["recap"]["shown"]:
+                p.locator(".lt-recap").scroll_into_view_if_needed(); p.screenshot(path=f"{out}/{name}-2e-recap.png")
+                p.click(".lt-recap-go"); p.wait_for_timeout(200)
+            r["recap"]["after_continue"] = p.evaluate("document.querySelector('.lt-recap').hidden")
+            r["recap_ok"] = r["recap"]["shown"] and 1 <= len(r["recap"]["turns"]) <= 3 and "after turn " in r["recap"]["kicker"] \
+                and r["recap"]["after_continue"] and S()["rev"] == sr["rev"]
+
             # another AI: copy the brief, refuse malformed answers with reasons, repair a fenced one, name the dropped cue
             p.click("[data-act=teller][data-teller=paste]"); p.wait_for_selector("#lt-answer", timeout=5000)
             p.click("[data-act=copybrief]"); p.wait_for_timeout(300)
@@ -297,7 +310,7 @@ def run(base, out):
             r["outside_writes"], r["network_during_play"], r["errors"] = changed, during, errors
             checks = ["teller_offered", "no_device_model_offered", "offline_ok", "nothing_saved_before_confirm", "deterministic", "six_told_turns",
                       "brief_copied", "malformed_refused_ok", "pasted_turn_ok", "interrupted_kept", "two_tabs_ok", "damaged_save_kept",
-                      "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "genesis_ok", "genesis_told"]
+                      "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "recap_ok", "genesis_ok", "genesis_told"]
             clip = [x for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped") for x in r[k]["bad"]]
             side = any(r[k].get("sideways") for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped"))
             failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \
