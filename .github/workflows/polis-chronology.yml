@@ -1,0 +1,35 @@
+name: Polis legislative chronology proof
+on:
+  pull_request:
+    paths:
+      - 'pillars/polis/**'
+      - 'proofs/unit/polis-chronology.test.mjs'
+      - 'tools/review/polis_chronology.py'
+      - '.github/workflows/polis-chronology.yml'
+permissions:
+  contents: read
+jobs:
+  chronology:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test proofs/unit/polis-chronology.test.mjs
+      - run: pip install --quiet playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8387 --bind 127.0.0.1 >/tmp/polis-chronology.log 2>&1 &
+          for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8387/ >/dev/null && break; sleep 0.2; done
+          python3 tools/review/polis_chronology.py http://127.0.0.1:8387/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: polis-chronology-four-viewports
+          path: polis-chronology-proof/
+          if-no-files-found: ignore
+          retention-days: 7
