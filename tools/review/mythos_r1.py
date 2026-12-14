@@ -169,7 +169,7 @@ def run(base, out, before_base=None):
             p.screenshot(path=f"{out}/{name}-4-undo.png")
 
             # abort: preview, then leave without confirming
-            p.fill("#lt-action", "Torches -2"); p.get_by_role("button", name="Preview", exact=True).click(); p.wait_for_selector(".lt-confirm")
+            p.fill("#lt-action", "fact: This preview is never confirmed"); p.get_by_role("button", name="Preview", exact=True).click(); p.wait_for_selector(".lt-confirm")
             p.reload(wait_until="load"); p.wait_for_selector(".lt-input"); p.wait_for_timeout(500)
             wr = W()
             r["abort_keeps_last"] = wr["rev"] == wu["rev"] and wr["digest"] == wu["digest"]
