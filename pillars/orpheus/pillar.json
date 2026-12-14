@@ -1,0 +1,17 @@
+{
+  "manifest": 1,
+  "id": "orpheus",
+  "name": "Orpheus Music Hall",
+  "state": "proposed",
+  "implementationStatus": "placeholder",
+  "route": "pillars/orpheus/",
+  "mission": "Discover music and curate listening experiences.",
+  "signature": "Reserved: The listening room",
+  "owns": [],
+  "reads": [],
+  "publishes": [],
+  "search": [],
+  "commands": [],
+  "records": [],
+  "events": []
+}

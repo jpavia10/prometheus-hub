@@ -1,0 +1,17 @@
+{
+  "manifest": 1,
+  "id": "archimedes",
+  "name": "Archimedes Experimentarium",
+  "state": "proposed",
+  "implementationStatus": "placeholder",
+  "route": "pillars/archimedes/",
+  "mission": "Experiment with interactive scientific and mathematical models.",
+  "signature": "Reserved: The experiment table",
+  "owns": [],
+  "reads": [],
+  "publishes": [],
+  "search": [],
+  "commands": [],
+  "records": [],
+  "events": []
+}

@@ -1,0 +1,17 @@
+{
+  "manifest": 1,
+  "id": "artemis",
+  "name": "Artemis Sanctuary",
+  "state": "proposed",
+  "implementationStatus": "placeholder",
+  "route": "pillars/artemis/",
+  "mission": "Care for and remember animal companions.",
+  "signature": "Reserved: The sanctuary",
+  "owns": [],
+  "reads": [],
+  "publishes": [],
+  "search": [],
+  "commands": [],
+  "records": [],
+  "events": []
+}

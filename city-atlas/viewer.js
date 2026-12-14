@@ -76,7 +76,7 @@ function update(){
  }
  if(active){
  info.classList.toggle('right',P[active].exterior.focus[0]<=887);
- let p=P[active],link=p.route?'<a class="action" href="'+p.route+'">Open '+p.name+' '+icon('arrow')+'</a>':'<span class="muted">Planned interior · No app link yet</span>';
+ let p=P[active],link=p.route?'<a class="action" href="'+p.route+'">Open '+p.name+' '+icon('arrow')+'</a>':p.placeholderRoute?'<a class="action" href="'+p.placeholderRoute+'">Open placeholder '+icon('arrow')+'</a><span class="muted">Planned · application not built</span>':'<span class="muted">Planned interior · No app link yet</span>';
  info.innerHTML='<div class="eyebrow">'+d.name+' &nbsp; / &nbsp; '+p.exterior.title+'</div><div class="title">'+icon(p)+p.name+'</div><p>'+p.description+'</p><div class="actions">'+link+'<button id="out">Return to entrance</button></div>';
  $('out').onclick=closeEntry;
  }
@@ -212,7 +212,7 @@ function drawRows(){
  const group=d.name.toLowerCase().includes(q),hit=d.pillars.filter(id=>{let p=P[id];return group||[p.name,p.id,p.registryName,p.description,p.landmark].join(' ').toLowerCase().includes(q)});
  if(hit.length===0)continue;
  n++;add(d.name,d,d.pillars.length+'  ›',()=>go(d.id),'section');
- if(drawerMode!=='menu'||q)for(let id of hit){let p=P[id];add(p.name,p,p.route?'›':'Planned',()=>go(d.id,id),'sub')}
+ if(drawerMode!=='menu'||q)for(let id of hit){let p=P[id];add(p.name,p,p.route?'›':p.placeholderRoute?'Placeholder':'Planned',()=>go(d.id,id),'sub')}
  }
  if(!n&&!rows.children.length)rows.textContent='No matching places. Try another name.'
 }
