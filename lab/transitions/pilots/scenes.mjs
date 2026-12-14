@@ -460,4 +460,82 @@ Object.assign(JOURNEYS, {
     },
   },
 });
+/* ---- Journeys, batch 3: Civic Forum (polis, records, privacy, aegis; continuity shipped in #86) ---- */
+Object.assign(JOURNEYS, {
+  polis: {
+    passage(c, g, t, k, s, T) { // along the open stoa: columns stream past and their shadows sweep the paving; your pointer is the sun
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.46, sun = s.x * 0.9;
+      c.fillStyle = "#0d1018"; c.fillRect(0, 0, W, vy); c.fillStyle = "#151821"; c.beginPath(); c.moveTo(0, H); c.lineTo(vx, vy); c.lineTo(W, H); c.lineTo(W, vy); c.lineTo(0, vy); c.fill();
+      glow(c, "235,225,200", vx - sun * W * 0.4, vy - H * 0.2, u * 0.4, 0.35);
+      for (let i = 11; i >= 0; i--) { const { d, a } = recede(t, i, 12); for (const sd of [-1, 1]) { const x = vx + sd * W * 0.36 * d, w = u * 0.055 * d, hh = H * 0.7 * d, fy = vy + (H - vy) * d * 0.9;
+        c.fillStyle = "rgba(4,6,12," + 0.5 * a + ")"; c.beginPath(); c.moveTo(x - w / 2, fy); c.lineTo(x + w / 2, fy); c.lineTo(x + w / 2 + sun * W * 0.5 * d, fy + H * 0.05 * d); c.lineTo(x - w / 2 + sun * W * 0.5 * d, fy + H * 0.05 * d); c.fill();
+        c.fillStyle = "rgba(215,212,205," + 0.75 * a + ")"; c.fillRect(x - w / 2, fy - hh, w, hh); c.fillStyle = "rgba(235,230,220," + 0.8 * a + ")"; c.fillRect(x - w * 0.8, fy - hh - w * 0.4, w * 1.6, w * 0.4); } }
+    },
+    interior(c, g, t, k, s, T) { // the assembly: empty tiered benches round a sundial floor; move the sun and the hour lines light as the gnomon's shadow crosses (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.7, R = Math.min(W * 0.46, u * 0.75), sun = -Math.PI / 2 + s.x * 1.2 + (t - 0.5) * 0.4;
+      c.fillStyle = "#0c0f17"; c.fillRect(0, 0, W, H); glow(c, "235,225,200", cx + Math.cos(sun) * R, H * 0.1, u * 0.35, 0.4);
+      for (let r = 6; r >= 1; r--) { c.strokeStyle = "rgba(" + P + "," + (0.1 + r * 0.03) + ")"; lw(c, g, 1 + r * 0.4); c.beginPath(); c.ellipse(cx, cy, R * (0.4 + r * 0.11), R * (0.4 + r * 0.11) * 0.36, 0, Math.PI, TAU); c.stroke(); }
+      c.fillStyle = "rgba(30,34,44,1)"; c.beginPath(); c.ellipse(cx, cy, R * 0.38, R * 0.13, 0, 0, TAU); c.fill();
+      const sh = sun + Math.PI; for (let i = 0; i < 11; i++) { const a = Math.PI + 0.15 + i / 10 * (Math.PI - 0.3), on = Math.abs(((a - sh) % TAU + TAU + Math.PI) % TAU - Math.PI) < 0.14;
+        c.strokeStyle = on ? "rgba(255,214,150,0.95)" : "rgba(" + P + ",0.25)"; lw(c, g, on ? 1.6 : 0.8); line(c, cx + Math.cos(a) * R * 0.12, cy + Math.sin(a) * R * 0.04, cx + Math.cos(a) * R * 0.36, cy + Math.sin(a) * R * 0.125); if (on) glow(c, AMB, cx + Math.cos(a) * R * 0.36, cy + Math.sin(a) * R * 0.125, u * 0.04, 0.7); }
+      c.fillStyle = "rgba(4,6,12,0.7)"; c.beginPath(); c.moveTo(cx - 3, cy); c.lineTo(cx + 3, cy); c.lineTo(cx + Math.cos(sh) * R * 0.36, cy + Math.sin(sh) * R * 0.125); c.fill();
+      c.fillStyle = "rgba(225,220,210,1)"; c.fillRect(cx - u * 0.008, cy - u * 0.12, u * 0.016, u * 0.12);
+    },
+  },
+  records: {
+    passage(c, g, t, k, s, T) { // the tube vault: brass pneumatic lines run into the dark and sealed canisters overtake you; pull down to hurry them
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.5, sp = 0.7 + clamp(s.y + 1) * 0.8;
+      c.fillStyle = "#0e0d12"; c.fillRect(0, 0, W, H);
+      for (let p = 0; p < 6; p++) { const ox = (p % 3 - 1) * 0.55 + (p < 3 ? 0 : 0.27), oy = p < 3 ? -0.78 : 0.82; c.strokeStyle = rgbaHex("#b08850", 0.55); c.lineWidth = Math.max(2, u * 0.018);
+        line(c, vx, vy, vx + ox * W, vy + oy * H);
+        for (let j = 0; j < 3; j++) { const q = Math.pow(((T / 2200) * sp + j / 3 + p * 0.17) % 1, 2), x = vx + ox * W * q, y = vy + oy * H * q; c.fillStyle = "rgba(196,200,210," + Math.min(1, q * 3) + ")"; c.beginPath(); c.arc(x, y, 2 + u * 0.03 * q, 0, TAU); c.fill(); glow(c, AMB, x, y, 4 + u * 0.05 * q, 0.35 * q); } }
+      for (let i = 9; i >= 0; i--) { const { d, a } = recede(t, i, 10); c.strokeStyle = rgbaHex("#8a6a40", 0.4 * a); c.lineWidth = 1 + d * 4; c.strokeRect(vx - W * 0.5 * d, vy - H * 0.5 * d, W * d, H * d); }
+    },
+    interior(c, g, t, k, s, T) { // the archive rotunda: ranks of plain, unlabelled drawers; the ones nearest your pointer ease open, all empty. The canister lands on the sorting table (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.5, mx = px(g, s), my = py(g, s), cols = W > H * 1.6 ? 16 : 8, rows = 6, cw = Math.min(W * 0.92, u * 1.8) / cols, ch = H * 0.08, x0 = cx - cw * cols / 2, y0 = H * 0.12;
+      c.fillStyle = "#100f14"; c.fillRect(0, 0, W, H); glow(c, AMB, cx, H * 0.05, u * 0.5, 0.25);
+      for (let r = 0; r < rows; r++) for (let i = 0; i < cols; i++) { const x = x0 + i * cw, y = y0 + r * ch, op = clamp(1 - Math.hypot(x + cw / 2 - mx, y + ch / 2 - my) / (u * 0.22)) * 0.5;
+        c.fillStyle = "rgba(" + (52 + 14 * h(i + r * 31) | 0) + ",40,30,1)"; c.fillRect(x + 2, y + 2, cw - 4, ch - 4); if (op > 0.02) { c.fillStyle = "rgba(20,14,10,1)"; c.fillRect(x + 4, y + ch - 4, cw - 8, ch * op); }
+        c.fillStyle = "rgba(200,170,110,0.7)"; c.fillRect(x + cw / 2 - 3, y + ch / 2 + ch * op * 0.5, 6, 2); }
+      const ty = y0 + rows * ch + H * 0.12; c.fillStyle = "#2a2118"; c.fillRect(cx - u * 0.3, ty, u * 0.6, u * 0.03);
+      const land = easeOut(seg(t, 0.2, 0.7)), qy = lerp(-u * 0.1, ty - u * 0.025, land); c.fillStyle = "rgba(196,200,210,1)"; c.beginPath(); c.ellipse(cx, qy, u * 0.05, u * 0.022, 0, 0, TAU); c.fill(); glow(c, AMB, cx, qy, u * 0.08, 0.4 + 0.3 * land);
+    },
+  },
+  privacy: {
+    passage(c, g, t, k, s, T) { // through the screens: frosted glass panels pass one after another, each clearing only where you are
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.5, mx = px(g, s), my = py(g, s);
+      c.fillStyle = "#0b1614"; c.fillRect(0, 0, W, H); for (let i = 0; i < 10; i++) glow(c, "120,170,130", W * h(i), H * (0.3 + 0.6 * h(i + 7)), u * 0.12, 0.35);
+      for (let i = 5; i >= 0; i--) { const { d, a } = recede(t, i, 6, 0.8), w = W * 0.9 * d, hh = H * 0.9 * d, x0 = vx - w / 2, y0 = vy - hh / 2, hx = vx + (mx - vx) * d, hy = vy + (my - vy) * d;
+        c.fillStyle = "rgba(196,206,216," + 0.22 * a + ")"; c.beginPath(); c.rect(x0, y0, w, hh); c.arc(hx, hy, u * 0.16 * d, 0, TAU, true); c.fill("evenodd");
+        c.strokeStyle = rgbaHex(g.acc, 0.6 * a); c.lineWidth = 1 + 3 * d; c.strokeRect(x0, y0, w, hh); line(c, vx, y0, vx, y0 + hh); }
+    },
+    interior(c, g, t, k, s, T) { // the walled garden: tall hedges, a quiet basin, and a lantern you carry; the leaves stir where the light passes (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, hz = H * 0.42, mx = px(g, s), my = py(g, s);
+      c.fillStyle = "#08100e"; c.fillRect(0, 0, W, H); c.fillStyle = "#0d1a16"; c.fillRect(0, hz, W, H - hz);
+      for (let i = 0; i < 60; i++) { const x = W * h(i), y = hz * (0.25 + 0.75 * h(i + 60)), near = clamp(1 - Math.hypot(x - mx, y - my) / (u * 0.25)), j = near * Math.sin(T / 160 + i) * u * 0.006;
+        c.fillStyle = "rgba(" + (50 + 60 * near | 0) + "," + (90 + 70 * near | 0) + "," + (70 + 40 * near | 0) + ",0.9)"; c.beginPath(); c.ellipse(x + j, y, u * 0.03, u * 0.018, h(i) * 3, 0, TAU); c.fill(); }
+      const R = Math.min(W * 0.3, u * 0.35); c.fillStyle = "#04080a"; c.beginPath(); c.ellipse(cx, H * 0.7, R, R * 0.28, 0, 0, TAU); c.fill(); c.strokeStyle = "rgba(" + P + ",0.35)"; lw(c, g); c.beginPath(); c.ellipse(cx, H * 0.7, R, R * 0.28, 0, 0, TAU); c.stroke();
+      const q = (T / 3000) % 1; c.strokeStyle = "rgba(" + P + "," + (1 - q) * 0.3 + ")"; c.beginPath(); c.ellipse(cx, H * 0.7, R * q, R * 0.28 * q, 0, 0, TAU); c.stroke();
+      glow(c, AMB, mx, my, u * 0.14, 0.6); glow(c, "255,236,200", mx, my, u * 0.02, 0.9);
+    },
+  },
+  aegis: {
+    passage(c, g, t, k, s, T) { // through the ward gates: engraved bronze rings, each seating as you pass under it; turn your pointer and they turn with you
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.5;
+      c.fillStyle = "#0e0c0b"; c.fillRect(0, 0, W, H);
+      for (let i = 9; i >= 0; i--) { const { z, d, a } = recede(t, i, 10, 1.1), r = Math.hypot(W, H) * 0.42 * d, seat = clamp(z * 1.6 - 0.2), rot = (1 - seat) * (i % 2 ? 1 : -1) * 1.4 + s.crank * 0.1;
+        c.strokeStyle = rgbaHex("#b0874f", 0.7 * a); c.lineWidth = 2 + d * 10; ring(c, cx, cy, r);
+        c.strokeStyle = "rgba(60,40,20," + a + ")"; c.lineWidth = 1 + d; for (let j = 0; j < 16; j++) { const an = rot + j / 16 * TAU; line(c, cx + Math.cos(an) * r * 0.97, cy + Math.sin(an) * r * 0.97, cx + Math.cos(an + 0.15) * r * 1.03, cy + Math.sin(an + 0.15) * r * 1.03); }
+        if (seat > 0.95) { c.strokeStyle = "rgba(" + P + "," + 0.8 * a + ")"; c.lineWidth = 1; line(c, cx, cy - r * 1.05, cx, cy - r * 0.92); } }
+      glow(c, P, cx, cy, u * 0.05, 0.6);
+    },
+    interior(c, g, t, k, s, T) { // the ward room: a great nested ward hangs over the floor; point and every ring turns toward you; aligned, a pearl hairline runs floor to ceiling (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.46, R = Math.min(W, H) * 0.4, aim = Math.atan2(py(g, s) - cy, px(g, s) - cx), lock = seg(t, 0.75, 1);
+      c.fillStyle = "#0e0c0b"; c.fillRect(0, 0, W, H); c.fillStyle = "#16120f"; c.beginPath(); c.ellipse(cx, H * 0.92, W * 0.6, H * 0.12, 0, 0, TAU); c.fill();
+      let err = 0; for (let i = 0; i < 5; i++) { const r = R * (0.3 + i * 0.17), off = (i % 2 ? 1 : -1) * (0.8 + i * 0.3) * (1 - lock), rot = aim + off * Math.sin(T / 2000 + i) * 0.4 + off * 0.3; err += Math.abs(off);
+        c.strokeStyle = rgbaHex("#b0874f", 0.5 + i * 0.08); lw(c, g, 4); ring(c, cx, cy, r); c.fillStyle = "rgba(255,226,170,0.9)"; c.beginPath(); c.arc(cx + Math.cos(rot) * r, cy + Math.sin(rot) * r, u * 0.012, 0, TAU); c.fill(); }
+      const al = clamp(1 - err / 2); c.strokeStyle = "rgba(" + P + "," + al + ")"; lw(c, g, 0.8); line(c, cx, 0, cx, H); glow(c, P, cx, cy, u * (0.05 + 0.1 * al), 0.4 + 0.5 * al);
+    },
+  },
+});
 export const JOURNEY_IDS = Object.freeze(Object.keys(JOURNEYS));
