@@ -130,7 +130,7 @@ def run(base, out):
             target_rev = journey[1]["rev"] if len(journey) > 1 else int(rows.nth(1).get_attribute("data-rev"))
             target = p.locator(f'.lt-rev[data-rev="{target_rev}"]')
             target.click(); p.wait_for_selector(".lt-past:not([hidden])", timeout=5000); p.wait_for_timeout(250)
-            past = p.inner_text(".lt-past")
+            past = p.locator(".lt-past").text_content()   # the kicker is uppercased by CSS, so read the text, not the rendering
             r["inspect_shows_past"] = f"Revision {target_rev}" in past and p.locator(".lt-then .lt-diff").count() >= 1 and S()["rev"] == sj["rev"]
             r["inspect_clipped"] = p.evaluate(CLIP_JS, ".lt-atlas")
             p.locator(".lt-past").scroll_into_view_if_needed(); p.screenshot(path=f"{out}/{name}-5-inspect.png")
