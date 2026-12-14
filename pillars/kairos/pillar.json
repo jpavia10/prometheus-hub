@@ -56,14 +56,14 @@
       "key": "prometheus.kairos.events",
       "kind": "event",
       "title": "title",
-      "visibility": "private-local"
+      "visibility": "private"
     },
     {
       "collection": "focus",
       "key": "prometheus.kairos.focus",
       "kind": "focus session",
       "title": "date",
-      "visibility": "private-local"
+      "visibility": "private"
     }
   ],
   "events": [
