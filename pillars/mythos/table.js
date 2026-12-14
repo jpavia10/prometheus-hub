@@ -163,6 +163,7 @@
     if (/^quest\./.test(path)) return v ? "done" : "open";
     if (/^rule\./.test(path)) return v ? "spent" : "ready";
     if (/^held\./.test(path)) return holderName(v);
+    if (/^due\./.test(path)) { const m = /^(\d+):(.+)$/.exec(v || ""); return m ? `${m[2]} on turn ${m[1]}` : "settled"; }
     return show(v);
   }
   function holderName(v, w = world) {
@@ -403,7 +404,7 @@
     d({ op: "addEvent", item: { title: "Squall", text: "Black clouds roll in over the reef.", chance: 70, when: "at Glass Reef",
       choices: [{ label: "Reef the sails", check: "Wits vs 12", then: "fact: The sails held", else: "Hull -3" }, { label: "Run before the wind", then: "Mara and Ilo Trust +1; Food -1; Glass Reef remembers: a ship that ran from its storm" }] } });
     d({ op: "addEvent", item: { title: "The keeper's stair", text: "Water pours down the steps. The lamp room waits above.", chance: 100, when: "at The Drowned Lighthouse",
-      choices: [{ label: "Climb the stair", check: "Grit vs 11", then: "Lamp lit = yes", else: "Hull -1; Mara and Ilo Trust -1" }, { label: "Leave it dark", then: "fact: The lighthouse stays dark" }] } });
+      choices: [{ label: "Climb the stair", check: "Grit vs 11", then: "Lamp lit = yes", else: "Hull -1; Mara and Ilo Trust -1" }, { label: "Leave it dark", then: "fact: The lighthouse stays dark; in 3 turns: Mara and Ilo Trust -1" }] } });
     d({ op: "addEvent", item: { title: "Driftwood", text: "A crate of salt fish bobs past the bow.", chance: 20, then: "Food +2" } });
     d({ op: "setPresentation", cues: [
       { when: "at Glass Reef", cue: "weather", params: { kind: "rain", strength: 0.8 } }, { when: "at Ember Isle", cue: "weather", params: { kind: "embers", strength: 0.6 } },
@@ -421,7 +422,7 @@
   /* ---------- the chronicle ---------- */
   function changeChip(c, undo) {
     const up = typeof c.from === "number" && typeof c.to === "number" ? (c.to > c.from ? "up" : "down") : "set";
-    return el("li", { class: "lt-chg lt-" + up + (undo ? " lt-back" : "") + (/^(quest|rule)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field },
+    return el("li", { class: "lt-chg lt-" + up + (undo ? " lt-back" : "") + (/^(quest|rule|due)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field },
       el("span", { class: "lt-chg-l", text: c.label }), el("span", { class: "lt-chg-f", text: showVal(c.field, c.from) }),
       el("span", { class: "lt-arrow", "aria-label": "to", text: "→" }), el("b", { text: showVal(c.field, c.to) }));
   }
@@ -433,7 +434,7 @@
       el("span", { class: "lt-roll-t", text: "= " + r.total }),
       r.vs != null ? el("span", { class: "lt-roll-o", text: (r.outcome === "success" ? "Success" : "Failure") + " vs " + r.vs }) : null);
   }
-  const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome", item: "The pack" };
+  const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome", item: "The pack", omen: "Foretold" };
   function beatView(b) {
     const text = b.kind === "quest" ? b.text.replace(/^Quest complete:\s*/, "") : b.text;
     return el("p", { class: "lt-beat lt-b-" + b.kind }, el("span", { text: BEAT[b.kind] || b.kind }), text);
@@ -482,6 +483,15 @@
   }
 
   /* ---------- the scene: where the party is, its paths, the cast and the quests ---------- */
+  /* what was set in motion and when it lands: the player can see it coming, and the turn count makes it plain */
+  function foretoldStrip() {
+    const list = E.foretold ? E.foretold(world) : [];
+    if (!list.length) return null;
+    const when = (n) => (n <= 1 ? "next turn" : `in ${n} turns`);
+    return el("div", { class: "lt-foretold", role: "group", "aria-label": "Foretold" }, el("small", { text: "Foretold" }),
+      el("ul", null, ...list.slice(0, 4).map((o) => el("li", null, el("b", { text: when(o.in) }), " ", o.change))),
+      list.length > 4 ? el("p", { class: "lt-fine", text: `and ${list.length - 4} more` }) : null);
+  }
   function renderScene() {
     scene.replaceChildren();
     const has = world && (r2(world) || world.characters.length > 1);
@@ -497,6 +507,7 @@
         here && here.text ? el("p", { class: "lt-place-text", text: here.text }) : null,
         here && E.memoriesOf(world, here.name).length ? el("div", { class: "lt-remembers" }, el("small", { text: "This place remembers" }),
           el("ul", null, ...E.memoriesOf(world, here.name).slice(-3).map((m) => el("li", { text: m })))) : null,
+        foretoldStrip(),
         paths.length ? el("div", { class: "lt-paths", role: "group", "aria-label": "Paths from here" },
           ...paths.map((s) => el("button", { class: "lt-path", type: "button", "data-go": s.action, disabled: marks.pending ? true : null }, el("span", { "aria-hidden": "true", text: "➝" }), s.label.replace(/^Go to /, "")))) :
           el("p", { class: "lt-fine", text: marks.pending ? `Answer “${(eventOf(marks.pending) || { title: "the event" }).title}” before moving on.` : "No paths lead on from here." })));

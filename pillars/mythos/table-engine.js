@@ -112,6 +112,10 @@
     if (typeof m.pending === "string" && m.pending) out.pending = m.pending;
     if (Array.isArray(m.spent) && m.spent.length) out.spent = m.spent.slice().sort();
     if (Array.isArray(m.done) && m.done.length) out.done = m.done.slice().sort();
+    if (plain(m.due)) {
+      const keys = Object.keys(m.due).filter((k) => typeof m.due[k] === "string" && m.due[k]).sort();
+      if (keys.length) { out.due = {}; for (const k of keys) out.due[k] = m.due[k]; }
+    }
     return Object.keys(out).length ? out : undefined;
   }
   function digest(w) { return sha256(canonical(stateOf(w))); }
@@ -133,8 +137,8 @@
      "quest.<id>" (a quest that's done). slot(w, path) reads, parses and writes the value behind a path. */
   const ID = /^[a-z0-9-]{1,64}$/;
   const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items"].some((k) => some(w[k]));
-  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|char\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held)\.[a-z0-9-]{1,64})$/;
-  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item"];
+  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|char\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due)\.[a-z0-9-]{1,64})$/;
+  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen"];
   const lower = (s) => String(s).toLowerCase();
   function work(w) {
     const st = { ...w, values: { ...w.values }, facts: w.facts.slice(), characters: w.characters.map((c) => (c.stats ? { ...c, stats: { ...c.stats } } : { ...c })) };
@@ -150,6 +154,11 @@
     const list = ((s.marks && s.marks[k]) || []).filter((x) => x !== id);
     if (on) list.push(id);
     s.marks = { ...(s.marks || {}), [k]: list }; settle(s);
+  }
+  function setDue(s, id, v) {
+    const due = { ...((s.marks && s.marks.due) || {}) };
+    if (v) due[id] = v; else delete due[id];
+    s.marks = { ...(s.marks || {}), due }; settle(s);
   }
   const charOf = (s, id) => s.characters.find((x) => x.id === id);
   const nameOf = (w, id) => { const c = w.characters.find((x) => x.id === id); return c ? c.name : id; };
@@ -183,6 +192,41 @@
     return { fact };
   }
   /** memoriesOf(state, name) -> what a place or person remembers, oldest first. */
+  /* Omens: a change that comes due later. "in 3 turns: Hull -2" is kept in marks.due as "<turn>:<change>" and happens
+     at the start of that turn's reactions; it is an ordinary recorded change, so undo, branches and replay keep it. */
+  const MAX_DUE = 12, MAX_AHEAD = 50;
+  function readOmenChange(w, change) {
+    const c = String(change || "").trim().replace(/[.!]$/, "").trim();
+    if (!c || /[;\n]/.test(c) || !okText(c, LIMITS.fact)) return { error: "A foretold change is one change, in plain words." };
+    if (/^in\s+\d/i.test(c)) return { error: "A foretold change can't foretell another." };
+    if (/^fact\s*[:\-–—]\s*\S/i.test(c)) return { change: c };
+    const mem = readMemory(w, c);
+    if (mem) return mem.error ? mem : { change: c };
+    const e = readEffect(w, c);
+    if (!e) return { error: `"${c}" isn't a change I can read, so it can't be foretold.` };
+    if (e.error) return e;
+    if (e.op.kind === "set") { const r = e.op.slot.parse(e.op.raw); if (r.error) return r; }
+    return { change: c };
+  }
+  function readOmen(w, clause) {
+    const m = /^in\s+(\d{1,3})\s+turns?\s*[:,]\s*(.+)$/i.exec(String(clause || "").trim());
+    if (!m) return null;
+    const n = Number(m[1]);
+    if (n < 1 || n > MAX_AHEAD) return { error: `Something can be foretold 1 to ${MAX_AHEAD} turns ahead.` };
+    const c = readOmenChange(w, m[2]);
+    return c.error ? c : { n, change: c.change };
+  }
+  function readDue(w, v) {
+    const m = /^(\d{1,7}):(.+)$/.exec(String(v || ""));
+    if (!m) return { error: "damaged" };
+    const c = readOmenChange(w, m[2]);
+    return c.error ? c : { turn: Number(m[1]), change: c.change };
+  }
+  function foretold(w) {
+    const due = (w.marks && w.marks.due) || {};
+    return Object.keys(due).map((id) => { const d = readDue(w, due[id]); return d.error ? null : { id, turn: d.turn, change: d.change, in: d.turn - w.turns }; })
+      .filter(Boolean).sort((a, b) => a.turn - b.turn || (a.id < b.id ? -1 : 1));
+  }
   function memoriesOf(st, name) {
     const head = lower(name) + " remembers: ";
     return ((st && st.facts) || []).filter((f) => typeof f === "string" && lower(f).startsWith(head)).map((f) => f.slice(head.length));
@@ -253,6 +297,11 @@
       return { path, label: `Where the ${it.name} is`, type: "holder", def: { label: `Where the ${it.name} is` }, item: it.id, parse: (raw) => holderValue(w, raw),
         get: (s) => s.items.find((x) => x.id === it.id).holder || "",
         set: (s, v) => { const x = s.items.find((y) => y.id === it.id); if (v) x.holder = v; else delete x.holder; } };
+    }
+    if ((m = /^due\.([a-z0-9-]{1,64})$/.exec(path))) {
+      const id = m[1], def = { id: "due", label: "Foretold", type: "string" };
+      return { path, label: "Foretold", type: "string", def, parse: (raw) => (raw === "" ? { value: "" } : readDue(w, raw).error ? { error: "That isn't something that can be foretold here." } : { value: raw }),
+        get: (s) => (s.marks && s.marks.due && s.marks.due[id]) || "", set: (s, v) => setDue(s, id, v) };
     }
     if ((m = /^(rule|quest)\.([a-z0-9-]{1,64})$/.exec(path))) {
       const rule = m[1] === "rule", it = ((rule ? w.rules : w.quests) || []).find((x) => x.id === m[2]);
@@ -376,6 +425,8 @@
         if (!okText(f, LIMITS.fact)) return { error: `A fact is limited to ${LIMITS.fact} plain characters.` };
         list.push({ fact: f }); continue;
       }
+      const om = readOmen(w, c);
+      if (om) { if (om.error) return om; list.push({ omen: om }); continue; }
       const mem = readMemory(w, c);
       if (mem) { if (mem.error) return mem; list.push({ fact: mem.fact }); continue; }
       const e = readEffect(w, c);
@@ -520,13 +571,18 @@
     }
     if (has(w, "marks")) {
       const m = w.marks, n = normMarks(m);
-      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
+      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done", "due"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
       else {
         if (n.at && !places.some((p) => p.id === n.at)) errs.push("The party is somewhere that isn't in the world.");
         if (n.pending && !(w.events || []).some((e) => e.id === n.pending && some(e.choices))) errs.push("The waiting event isn't in the world.");
         for (const id of n.spent || []) if (!(w.rules || []).some((r) => r.id === id && r.once)) errs.push("A spent rule isn't in the world.");
         for (const id of n.done || []) if (!(w.quests || []).some((q) => q.id === id)) errs.push("A finished quest isn't in the world.");
         if (new Set(n.spent || []).size !== (n.spent || []).length || new Set(n.done || []).size !== (n.done || []).length) errs.push("The world's marks repeat.");
+        if (n.due) {
+          const ids = Object.keys(n.due);
+          if (ids.length > MAX_DUE || ids.some((id) => !ID.test(id))) errs.push("The foretold changes are damaged.");
+          else for (const id of ids) { const d = readDue(w, n.due[id]); if (d.error) { errs.push("A foretold change is damaged: " + (d.error === "damaged" ? "it can't be read." : d.error)); break; } }
+        }
       }
     }
     if (has(w, "origin")) {
@@ -1064,6 +1120,8 @@
     };
     const runEffects = (list, where) => {
       for (const c of list) {
+        const om = readOmen(world, c);
+        if (om) { if (om.error) errors.push(om.error); else foretell(om); continue; }
         const mem = readMemory(world, c);
         if (mem) { if (mem.error) errors.push(mem.error); else addFact(mem.fact); continue; }
         const e = readEffect(world, c);
@@ -1075,7 +1133,15 @@
     const runList = (text, opts) => {
       const r = readList(world, text);
       if (r.error) { errors.push(r.error); return; }
-      for (const x of r.list) if (x.fact) addFact(x.fact); else doOp(x.op, opts);
+      for (const x of r.list) if (x.fact) addFact(x.fact); else if (x.omen) foretell(x.omen); else doOp(x.op, opts);
+    };
+    let omens = 0;
+    const foretell = (om) => {
+      const live = Object.keys((st.marks && st.marks.due) || {}).length;
+      if (live >= MAX_DUE) { errors.push(`Up to ${MAX_DUE} things can be foretold at once.`); return; }
+      const sl = slot(world, `due.o${world.rev + 1}-${++omens}`);
+      touch(sl); sl.set(st, `${world.turns + 1 + om.n}:${om.change}`);
+      beat("omen", `Foretold, ${om.n === 1 ? "next turn" : `in ${om.n} turns`}: ${om.change}.`);
     };
     const nextRoll = () => rng(mix(s, world.id, world.rev, rolls.length));
     const roomForRoll = () => { if (rolls.length < LIMITS.rolls) return true; errors.push(`Up to ${LIMITS.rolls} rolls in one turn.`); return false; };
@@ -1104,6 +1170,8 @@
     for (const clause of clauses) {
       let m;
       if ((m = /^fact\s*[:\-–—]\s*(.+)$/i.exec(clause))) { addFact(m[1].trim()); continue; }
+      const om = readOmen(world, clause);
+      if (om) { if (om.error) errors.push(om.error); else if (pendingEvent) errors.push(`First answer "${pendingEvent.title}": choose 1 to ${pendingEvent.choices.length}.`); else foretell(om); continue; }
       const mem = readMemory(world, clause);
       if (mem) { if (mem.error) errors.push(mem.error); else addFact(mem.fact); continue; }
       if ((m = /^roll\s+(\d{0,2})d(\d{1,4})\s*(?:([+\-−])\s*(\d{1,4}))?(?:\s+(?:vs\.?|against|dc)\s*(\d{1,5}))?(?:\s+then\s+(.+?))?(?:\s+else\s+(.+))?$/i.exec(clause))) {
@@ -1171,6 +1239,12 @@
         if (kept.length) beat("place", `${p.name} remembers: ${kept.join("; ")}.`);
       }
       const turnNo = world.turns + 1;
+      for (const o of foretold(world)) {
+        if (o.turn > turnNo) continue;
+        const sl = slot(world, "due." + o.id); touch(sl); sl.set(st, "");
+        beat("omen", `As foretold: ${o.change}.`);
+        runList(o.change, { clamp: true, forced: true });
+      }
       for (const r of world.rules || []) {
         if (r.once && slot(world, "rule." + r.id).get(st)) continue;
         const t = readTrigger(world, r.when);
@@ -1574,6 +1648,11 @@
       seed: mix(world.seed, world.id, rev, "branch") };
     for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items"]) if (st[k] !== undefined) w[k] = clone(st[k]);
     w.turns = 0;
+    /* what was foretold keeps its distance: "3 turns from now" stays 3 turns from the branch's first turn */
+    if (w.marks && w.marks.due) for (const id of Object.keys(w.marks.due)) {
+      const d = /^(\d{1,7}):(.+)$/.exec(w.marks.due[id]);
+      if (d) w.marks.due[id] = `${Math.max(1, Number(d[1]) - st.turns)}:${d[2]}`;
+    }
     w.origin = { worldId: world.id, rev, digest: r.entry.digestAfter, name: world.name.slice(0, LIMITS.name), turn: st.turns };
     w.log = [sealed({ rev: 1, kind: "define", at, note: "World created", digestAfter: digest(w) }, [])];
     const chk = validateWorld(w);
@@ -1708,10 +1787,11 @@
       quests: (world.quests || []).map((q) => ({ title: q.title, done: (marks.done || []).includes(q.id) })),
       items: (world.items || []).map((x) => ({ name: x.name, count: x.qty, with: whereIs(world, x), text: x.text })),
       memories: [...(world.places || []), ...world.characters].map((o) => ({ who: o.name, remembers: memoriesOf(world, o.name).slice(-6) })).filter((x) => x.remembers.length),
+      foretold: foretold(world).map((o) => ({ in: o.in, change: o.change })),
       waiting: pending ? { event: pending.title, text: pending.text, choices: pending.choices.map((c) => c.label) } : null,
       facts: world.facts.slice(-20), recent,
       grammar: ["<Field> +N / -N / = value", "set <Field> to <value>", "toggle <Field>", "gain/lose N <Field>", "<Name> <Stat> +N", "<A> and <B> <Relation> +N",
-        "go to <Place>", "get/use/drop <Item>", "give <Item> to <Name>", "fact: <new fact>", "<Place or Name> remembers: <what>", "roll NdS[+M] [vs T then … else …]", "check <Stat> vs T [with <Name>]", "choose N"],
+        "go to <Place>", "get/use/drop <Item>", "give <Item> to <Name>", "fact: <new fact>", "<Place or Name> remembers: <what>", "in <N> turns: <one change> (it happens then, not now)", "roll NdS[+M] [vs T then … else …]", "check <Stat> vs T [with <Name>]", "choose N"],
       cues: caps ? [...caps.values()].filter((c) => c.status === "available" || (opts.providers || []).includes(c.provider)).map((c) => ({ id: c.id, kind: c.kind, does: c.describe, lasts: c.lifetime, params: c.params })) : [],
       answer: { narration: "prose, no effects", effects: ["effect clauses from the grammar"], facts: ["new facts"], cues: [{ cue: "an id from cues", params: {} }] },
     };
@@ -1725,11 +1805,13 @@
     const facts = Array.isArray(sug.facts) ? sug.facts.filter((x) => typeof x === "string").map((x) => x.replace(/[;\n\r]+/g, ", ").trim()).filter(Boolean).slice(0, 4) : [];
     if (narration) {
       const clause = narration.replace(/[.!]$/, "").trim(), e = readEffect(world, clause) || readMemory(world, clause);
-      if (e || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
+      if (e || /^in\s+\d+\s+turns?\s*[:,]/i.test(clause) || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
     }
     for (const e of effects) {
       if (/;/.test(e)) { errors.push(`"${e}" holds more than one change.`); continue; }
       if (/^(roll|check|choose)\b/i.test(e) || /^fact\s*[:\-–—]/i.test(e)) continue;
+      const om = readOmen(world, e);
+      if (om) { if (om.error) errors.push(om.error); continue; }
       const mem = readMemory(world, e);
       if (mem) { if (mem.error) errors.push(mem.error); continue; }
       const r = readEffect(world, e);
@@ -2033,5 +2115,5 @@
 
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
-    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf };
+    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold };
 });

@@ -58,6 +58,7 @@
   }
   /** The scene as the storyteller sees it: who acts, where, with whom, and what the world can spend or gain. */
   /* names inside a check's branches: commas and semicolons would split the clause, so they become spaces */
+  const RUSH = /\b(?:rush|rushes|rushing|hurry|hurries|hurrying|race|races|racing|push on|pushes on|press on|presses on|cut corners|cuts corners|without stopping|run before|runs before)\b/i;
   const plainName = (n) => String(n || "").replace(/[,;]+/g, " ").replace(/\s+/g, " ").trim();
   function read(world, intent) {
     const marks = world.marks || {};
@@ -169,7 +170,10 @@
     const cost = s.costs.length ? s.costs[rnd(s.costs.length)] : null;
     if (s.toggles[0]) { success.push(`${s.toggles[0].label} = yes`); why.push(`You named "${s.toggles[0].label}", so success makes it so.`); }
     else if (gain) { success.push(`${gain.label} +${1 + rnd(2)}`); why.push(`${gain.label} is something this world lets you gain.`); }
-    if (cost) { failure.push(`${cost.label} -1`); why.push(`${cost.label} is what a failure here costs.`); }
+    /* hurrying hides the bill: a rushed failure costs more, but only turns later, so it's foretold instead of paid now */
+    const rushed = cost && RUSH.test(intent);
+    if (rushed) { failure.push(`in 2 turns: ${cost.label} -2`); why.push(`Rushing hides the cost: if it goes wrong, ${cost.label} -2 comes due in 2 turns.`); }
+    else if (cost) { failure.push(`${cost.label} -1`); why.push(`${cost.label} is what a failure here costs.`); }
     if (s.bond) {
       success.push(`${s.actor.name} and ${s.partner.name} ${s.bond.label} +1`); failure.push(`${s.actor.name} and ${s.partner.name} ${s.bond.label} -1`);
       why.push(`${s.partner.name} is part of it, so their ${s.bond.label} with ${a} moves either way.`);
