@@ -1,0 +1,28 @@
+name: Marketplace order proof
+on:
+  pull_request:
+    paths:
+      - 'pillars/selling/**'
+      - 'proofs/unit/selling-order.test.mjs'
+      - 'tools/review/selling_order.py'
+      - '.github/workflows/selling-order.yml'
+permissions:
+  contents: read
+jobs:
+  order:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test proofs/unit/selling-order.test.mjs
+      - run: pip install --quiet playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8378 --bind 127.0.0.1 >/tmp/selling-proof.log 2>&1 &
+          for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8378/ >/dev/null && break; sleep 0.2; done
+          python3 tools/review/selling_order.py http://127.0.0.1:8378/

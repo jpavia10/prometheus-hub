@@ -1,7 +1,7 @@
 /* Aegis arithmetic (Claude, 2026-11-25). Pure functions so the unit test can check them: window.AEGIS_COVER.
    A premium is billed every month, quarter, half year or year; a policy runs a term (6 or 12 months) and renews on the same day each
    term. Coverage is checked against what the other pillars know: Hearth's contents worth against the home or renters policy's
-   personal-property limit, the largest deductible against the cash Midas keeps as its floor. */
+   personal-property limit, and deductible against an explicitly supplied cash-floor fixture (otherwise unknown). */
 (function () {
   "use strict";
   const PER_YEAR = { month: 12, quarter: 4, half: 2, year: 1 };
@@ -39,7 +39,7 @@
     const contents = { policy: home ? home.p : null, limit, worth, ratio: limit && worth != null ? worth / limit : null, gap: limit != null && worth != null && worth > limit ? Math.round((worth - limit) * 100) / 100 : 0 };
     const deds = list.map((x) => ({ p: x.p, d: num(x.p.deductible) })).filter((x) => x.d != null).sort((a, b) => b.d - a.d);
     const floor = midas && num(midas.floor) != null ? num(midas.floor) : null;
-    const deductible = { max: deds[0] ? deds[0].d : null, policy: deds[0] ? deds[0].p : null, floor, short: deds[0] && floor != null && deds[0].d > floor ? Math.round((deds[0].d - floor) * 100) / 100 : 0 };
+    const deductible = { max: deds[0] ? deds[0].d : null, policy: deds[0] ? deds[0].p : null, floor, short: deds[0] && floor != null ? Math.max(0, Math.round((deds[0].d - floor) * 100) / 100) : null };
     const open = (claims || []).filter((c) => c.status === "open" || c.status === "filed");
     return { list, month, year, next: soon[0] || null, soon, contents, deductible, openClaims: open.length };
   }
