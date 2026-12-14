@@ -615,4 +615,77 @@ Object.assign(JOURNEYS, {
     },
   },
 });
+/* ---- Journeys, batch 5: Agora (kairos, hermes, presence, selling) ---- */
+Object.assign(JOURNEYS, {
+  kairos: {
+    passage(c, g, t, k, s, T) { // up through the clock tower: wheels turn on both walls and the great pendulum sweeps across your way; nudge it with your pointer
+      const { W, H, u } = g, cx = W / 2, vy = H * 0.5, sw = Math.sin(T / 1100 + s.x * 1.2) * 0.5;
+      c.fillStyle = "#0d0f15"; c.fillRect(0, 0, W, H);
+      for (let i = 9; i >= 0; i--) { const { d, a } = recede(t, i, 10); for (const sd of [-1, 1]) { const x = cx + sd * W * 0.36 * d, y = vy + (i % 2 ? -1 : 1) * H * 0.12 * d, r = u * 0.16 * d, rot = sd * T / (800 + i * 90);
+          c.strokeStyle = rgbaHex("#b08850", 0.6 * a); c.lineWidth = 1 + d * 3; ring(c, x, y, r); for (let j = 0; j < 12; j++) { const an = rot + j / 12 * TAU; line(c, x + Math.cos(an) * r, y + Math.sin(an) * r, x + Math.cos(an) * r * 1.12, y + Math.sin(an) * r * 1.12); } line(c, x - r, y, x + r, y); } }
+      const L = H * 0.75, bx = cx + Math.sin(sw) * L, by = Math.cos(sw) * L * 0.9; c.strokeStyle = "rgba(" + P + ",0.7)"; lw(c, g, 2); line(c, cx, 0, bx, by); c.fillStyle = "rgba(200,170,110,1)"; c.beginPath(); c.arc(bx, by, u * 0.06, 0, TAU); c.fill(); glow(c, AMB, bx, by, u * 0.12, 0.4);
+    },
+    interior(c, g, t, k, s, T) { // behind the face: a great backlit dial without numerals; the hands follow your pointer and the escapement ticks below (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.44, R = Math.min(W, H) * 0.38, aim = Math.atan2(py(g, s) - cy, px(g, s) - cx), tick = Math.floor(T / 500);
+      c.fillStyle = "#0b0d13"; c.fillRect(0, 0, W, H); glow(c, "240,232,215", cx, cy, R * 1.1, 0.5);
+      c.fillStyle = "rgba(230,224,210,0.12)"; c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.fill(); c.strokeStyle = "rgba(" + P + ",0.6)"; lw(c, g, 2); ring(c, cx, cy, R);
+      for (let i = 0; i < 60; i++) { const a = i / 60 * TAU, l = i % 5 ? 0.04 : 0.1; lw(c, g, i % 5 ? 0.8 : 2); line(c, cx + Math.cos(a) * R * (1 - l), cy + Math.sin(a) * R * (1 - l), cx + Math.cos(a) * R * 0.98, cy + Math.sin(a) * R * 0.98); }
+      c.strokeStyle = "rgba(20,22,28,0.9)"; lw(c, g, 6); line(c, cx, cy, cx + Math.cos(aim) * R * 0.85, cy + Math.sin(aim) * R * 0.85); lw(c, g, 9); line(c, cx, cy, cx + Math.cos(aim / 12 - 1) * R * 0.55, cy + Math.sin(aim / 12 - 1) * R * 0.55);
+      const ey = cy + R * 1.15, ew = u * 0.09; c.save(); c.translate(cx, ey); c.rotate(tick % 2 ? 0.12 : -0.12); c.strokeStyle = rgbaHex("#b08850", 0.9); lw(c, g, 2); c.beginPath(); c.moveTo(-ew, -ew * 0.3); c.lineTo(0, -ew * 0.8); c.lineTo(ew, -ew * 0.3); c.stroke(); c.restore();
+      c.strokeStyle = rgbaHex("#b08850", 0.6); ring(c, cx, ey + ew * 0.6, ew * 0.7);
+    },
+  },
+  hermes: {
+    passage(c, g, t, k, s, T) { // the sorting corridor: walls of pigeonholes stream past, wax seals glint, folders flutter as your pointer passes
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.5, my = py(g, s);
+      c.fillStyle = "#120f0c"; c.fillRect(0, 0, W, H);
+      for (let i = 9; i >= 0; i--) { const { d, a } = recede(t, i, 10); for (const sd of [-1, 1]) { const x = vx + sd * W * 0.4 * d, cw = W * 0.06 * d, chh = H * 0.07 * d;
+          for (let r = -3; r <= 3; r++) { const y = vy + r * chh, fl = clamp(1 - Math.abs(y - my) / (H * 0.12)) * s.active, bx = sd < 0 ? x - cw : x; c.strokeStyle = "rgba(90,70,50," + a + ")"; c.lineWidth = 1 + d; c.strokeRect(bx, y, cw, chh);
+            c.fillStyle = "rgba(225,210,180," + 0.75 * a + ")"; c.fillRect(bx + cw * 0.15, y + chh * (0.3 - 0.2 * fl * Math.sin(T / 90 + r + i)), cw * 0.7, chh * 0.55); c.fillStyle = "rgba(170,50,40," + 0.85 * a + ")"; c.beginPath(); c.arc(bx + cw / 2, y + chh * 0.6, chh * 0.1, 0, TAU); c.fill(); } } }
+    },
+    interior(c, g, t, k, s, T) { // the post hall: a round counter under a ceiling of routes; a sealed folder runs the route nearest your pointer (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.36, R = Math.min(W * 0.46, u * 0.7), mx = px(g, s), my = py(g, s), n = 9;
+      c.fillStyle = "#100e0c"; c.fillRect(0, 0, W, H);
+      const pts = []; for (let i = 0; i < n; i++) { const a = i / n * TAU + 0.3; pts.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R * 0.42]); }
+      let best = 0, bd = 1e9; for (let i = 0; i < n; i++) { const [x, y] = pts[i], dd = Math.hypot((x + cx) / 2 - mx, (y + cy) / 2 - my); if (dd < bd) { bd = dd; best = i; } }
+      for (let i = 0; i < n; i++) { const [x, y] = pts[i]; c.strokeStyle = i === best ? "rgba(255,214,150,0.8)" : "rgba(" + P + ",0.2)"; lw(c, g, i === best ? 1.6 : 0.8); line(c, cx, cy, x, y); glow(c, AMB, x, y, u * 0.03, 0.6); }
+      const q = (T / 1600) % 1, [bx, by] = pts[best], fx = lerp(cx, bx, q), fy = lerp(cy, by, q); c.fillStyle = "rgba(225,210,180,1)"; c.fillRect(fx - u * 0.02, fy - u * 0.013, u * 0.04, u * 0.026); c.fillStyle = "rgba(170,50,40,1)"; c.beginPath(); c.arc(fx, fy, u * 0.006, 0, TAU); c.fill();
+      c.fillStyle = "#2a2018"; c.beginPath(); c.ellipse(cx, H * 0.8, R * 0.7, R * 0.16, 0, 0, TAU); c.fill(); c.fillStyle = "#191310"; c.fillRect(cx - R * 0.7, H * 0.8, R * 1.4, H * 0.12); c.strokeStyle = "rgba(" + P + ",0.3)"; lw(c, g); c.beginPath(); c.ellipse(cx, H * 0.8, R * 0.7, R * 0.16, 0, 0, TAU); c.stroke();
+    },
+  },
+  presence: {
+    passage(c, g, t, k, s, T) { // the wings: heavy curtain folds pass on both sides and a follow-spot finds your pointer
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.5, mx = px(g, s), my = py(g, s);
+      c.fillStyle = "#0c0a10"; c.fillRect(0, 0, W, H);
+      for (let i = 9; i >= 0; i--) { const { d, a } = recede(t, i, 10); for (const sd of [-1, 1]) { const x = vx + sd * W * 0.42 * d, ww = W * 0.14 * d;
+          for (let f = 0; f < 5; f++) { const fx = x + sd * (f - 2) * ww * 0.2; c.fillStyle = "rgba(" + (70 + 20 * (f % 2)) + ",30,44," + 0.9 * a + ")"; c.fillRect(fx - ww * 0.1, vy - H * 0.6 * d, ww * 0.2, H * 1.2 * d); } } }
+      c.fillStyle = "rgba(240,232,215,0.07)"; c.beginPath(); c.moveTo(vx - u * 0.02, 0); c.lineTo(vx + u * 0.02, 0); c.lineTo(mx + u * 0.15, my); c.lineTo(mx - u * 0.15, my); c.fill(); glow(c, "240,232,215", mx, my, u * 0.16, 0.45);
+    },
+    interior(c, g, t, k, s, T) { // from the rostrum: tiers of abstract draped shapes in the dark; your follow-spot walks the house and the shapes it finds turn toward you (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, mx = px(g, s), my = py(g, s);
+      c.fillStyle = "#0a0910"; c.fillRect(0, 0, W, H);
+      for (let r = 0; r < 5; r++) { const y = H * (0.25 + r * 0.12), n = 6 + r * 3, span = Math.min(W * 0.95, u * (0.8 + r * 0.3)); for (let i = 0; i < n; i++) { const x = cx - span / 2 + (i + 0.5) * span / n, sz = u * (0.025 + r * 0.008), lit = clamp(1 - Math.hypot(x - mx, y - my) / (u * 0.2)), lean = lit * (mx > x ? 1 : -1) * 0.3;
+          c.fillStyle = "rgba(" + (40 + 120 * lit | 0) + "," + (36 + 110 * lit | 0) + "," + (50 + 110 * lit | 0) + ",1)"; c.beginPath(); c.moveTo(x - sz, y + sz * 1.6); c.quadraticCurveTo(x - sz * 0.9, y, x + lean * sz, y - sz * 0.8); c.quadraticCurveTo(x + sz * 0.9, y, x + sz, y + sz * 1.6); c.fill(); } }
+      glow(c, "240,232,215", mx, my, u * 0.2, 0.3); c.fillStyle = "#1c1824"; c.beginPath(); c.moveTo(cx - u * 0.3, H); c.lineTo(cx - u * 0.2, H * 0.9); c.lineTo(cx + u * 0.2, H * 0.9); c.lineTo(cx + u * 0.3, H); c.fill();
+    },
+  },
+  selling: {
+    passage(c, g, t, k, s, T) { // under the market awnings: striped canopies pass overhead and the hanging scales swing with your speed
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.55, swing = Math.sin(T / 700) * (0.1 + clamp(s.speed / 2) * 0.5);
+      c.fillStyle = "#100f0d"; c.fillRect(0, 0, W, H);
+      for (let i = 9; i >= 0; i--) { const { d, a } = recede(t, i, 10), w = W * 0.95 * d, y0 = vy - H * 0.5 * d;
+        for (let j = 0; j < 8; j++) { c.fillStyle = (j % 2 ? "rgba(200,190,170," : "rgba(" + (i % 2 ? "120,70,60" : "70,90,110") + ",") + 0.8 * a + ")"; c.beginPath(); c.moveTo(vx - w / 2 + j * w / 8, y0); c.lineTo(vx - w / 2 + (j + 1) * w / 8, y0); c.lineTo(vx - w / 2 + (j + 1) * w / 8, y0 + H * 0.06 * d); c.quadraticCurveTo(vx - w / 2 + (j + 0.5) * w / 8, y0 + H * 0.1 * d, vx - w / 2 + j * w / 8, y0 + H * 0.06 * d); c.fill(); }
+        for (const sd of [-1, 1]) { const bx = vx + sd * w * 0.3, by = y0 + H * 0.2 * d, tl = swing * (sd + i % 2) * 0.3; c.strokeStyle = rgbaHex("#b08850", a); c.lineWidth = 1 + d * 2; line(c, bx, y0, bx, by); line(c, bx - w * 0.06 * Math.cos(tl), by - w * 0.06 * Math.sin(tl), bx + w * 0.06 * Math.cos(tl), by + w * 0.06 * Math.sin(tl)); } }
+    },
+    interior(c, g, t, k, s, T) { // the weighhouse: a great balance under a lantern; lift and lower your pointer to tip it, and when it rests level the caustics on the wall go still (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.38, L = Math.min(W * 0.4, u * 0.6), tilt = (s.y * 0.6 + Math.sin(T / 900) * 0.25 * (1 - seg(t, 0.6, 1))) * (1 - seg(t, 0.8, 1)), lv = clamp(1 - Math.abs(tilt) * 5);
+      c.fillStyle = "#0f0e0c"; c.fillRect(0, 0, W, H); glow(c, AMB, cx, H * 0.08, u * 0.3, 0.5);
+      for (let i = 0; i < 18; i++) { const x = W * h(i) + (1 - lv) * Math.sin(T / 300 + i) * u * 0.05, y = H * (0.05 + 0.3 * h(i + 18)); glow(c, "255,226,170", x, y, u * 0.04, 0.25 + 0.15 * lv); }
+      c.fillStyle = "#2a2018"; c.fillRect(cx - u * 0.015, cy, u * 0.03, H * 0.5); c.fillRect(cx - u * 0.15, cy + H * 0.5, u * 0.3, u * 0.03);
+      const lx = cx - Math.cos(tilt) * L, ly = cy - Math.sin(tilt) * L, rx = cx + Math.cos(tilt) * L, ry = cy + Math.sin(tilt) * L; c.strokeStyle = rgbaHex("#b08850", 0.95); lw(c, g, 4); line(c, lx, ly, rx, ry);
+      for (const [x, y] of [[lx, ly], [rx, ry]]) { lw(c, g, 1); line(c, x, y, x - u * 0.08, y + u * 0.2); line(c, x, y, x + u * 0.08, y + u * 0.2); c.fillStyle = rgbaHex("#b08850", 0.85); c.beginPath(); c.ellipse(x, y + u * 0.2, u * 0.1, u * 0.025, 0, 0, Math.PI); c.fill(); }
+      if (lv > 0.9) { c.strokeStyle = "rgba(" + P + "," + (lv - 0.9) * 8 + ")"; lw(c, g, 0.8); line(c, cx, cy - u * 0.15, cx, cy - u * 0.05); }
+    },
+  },
+});
 export const JOURNEY_IDS = Object.freeze(Object.keys(JOURNEYS));
