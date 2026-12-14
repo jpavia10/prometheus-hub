@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {metadata,photoRef,photoId,filterPage,urlPool,PAGE_SIZE} from "../../pillars/argus/gallery-core.mjs";
+import {metadata,photoRef,photoId,filterPage,urlPool,PAGE_SIZE,exactPhoto,supportedRaster,openArchive} from "../../pillars/argus/gallery-core.mjs";
 test("large metadata collection can be navigated beyond first 400 without loading image bytes",()=>{
  const rows=Array.from({length:2401},(_,i)=>metadata({id:"p"+i,caption:"Photo "+i,pillar:i%2?"Hearth":"Other",pairId:"album",tags:["proof"]}));
  const result=filterPage(rows,{page:100});
@@ -27,4 +27,29 @@ test("URL pool bounds object URLs, releases once and clears on navigation",()=>{
  assert.throws(()=>pool.add({}));assert.equal(pool.size(),PAGE_SIZE);
  pool.release("blob:1");pool.release("blob:1");pool.clear();pool.clear();
  assert.equal(pool.size(),0);assert.equal(revoked.length,PAGE_SIZE);assert.equal(new Set(revoked).size,PAGE_SIZE);
+});
+
+test("exact photo lookup refuses ambiguous string and numeric identities in one read transaction",async()=>{
+ function archive(rows){
+  let calls=0;
+  return {get calls(){return calls;},transaction(name,mode){assert.equal(name,"photos");assert.equal(mode,"readonly");calls++;const tx={objectStore:()=>({get:key=>({result:rows.get(key)})})};queueMicrotask(()=>tx.oncomplete());return tx;}};
+ }
+ const numeric={id:42,caption:"Numeric"},textual={id:"42",caption:"Textual"};
+ const ambiguous=archive(new Map([[42,numeric],["42",textual]]));
+ await assert.rejects(exactPhoto(ambiguous,"42"),/Conflicting/);assert.equal(ambiguous.calls,1);
+ const single=archive(new Map([[42,numeric]]));assert.equal(await exactPhoto(single,"42"),numeric);assert.equal(single.calls,1);
+ assert.equal(await exactPhoto(single,"missing"),null);
+});
+test("local preview accepts only supported raster MIME types",()=>{
+ assert.equal(supportedRaster(new Blob(["raster"],{type:"image/png"})),true);
+ assert.equal(supportedRaster(new Blob(["svg"],{type:"image/svg+xml"})),false);
+ assert.equal(supportedRaster(new Blob(["html"],{type:"text/html"})),false);
+ assert.equal(supportedRaster(new Blob(["unknown"])),false);
+});
+test("late open after a blocked archive request closes the unclaimed database",async()=>{
+ const req={};let closes=0;
+ const p=openArchive({open:()=>req});
+ req.onblocked();await assert.rejects(p,/busy/);
+ req.result={close(){closes++;}};req.onsuccess();
+ assert.equal(closes,1);
 });
