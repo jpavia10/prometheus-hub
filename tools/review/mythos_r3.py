@@ -41,12 +41,16 @@ STATE_JS = """(() => { const w = window.MYTHOS_TABLE.world; if (!w) return null;
     digest: window.MYTHOS_WORLD.digest(w), history: window.MYTHOS_WORLD.verifyHistory(w), proposal: !!window.MYTHOS_TABLE.proposal,
     worlds: (JSON.parse(localStorage.getItem('prometheus.mythos.worlds') || '{"worlds":[]}').worlds || []).length }; })()"""
 # A stand-in for a browser's on-device model, used only in the second pass: it never touches the network.
-FAKE_MODEL = """(() => { let mode = 'hang';
+# Food moves by one in whichever direction its limits allow: the example world's rolls differ run to run, so it may
+# already be full (or empty), and a "Food +1" at the top would rightly be refused.
+FOOD_JS = """() => { const w = window.MYTHOS_TABLE.world, f = w && w.fields.find((x) => /^food$/i.test(x.label));
+  return f && typeof f.max === "number" && w.values[f.id] >= f.max ? "Food -1" : "Food +1"; }"""
+FAKE_MODEL = """(() => { let mode = 'hang'; const __food = """ + FOOD_JS + """;
   window.__setModel = (m) => { mode = m; };
   window.LanguageModel = { availability: async () => 'available', create: async () => ({ destroy() {}, prompt: (text, o) => new Promise((res, rej) => {
     if (o && o.signal) o.signal.addEventListener('abort', () => { const e = new Error('aborted'); e.name = 'AbortError'; rej(e); });
     if (mode === 'malformed') res('I think {"narration": "The tide turns", "effects": ["Hull -1"');
-    if (mode === 'good') res('{"narration":"The reef hums under the keel.","effects":["Food +1"],"cues":[{"cue":"weather","params":{"kind":"rain"}}]}');
+    if (mode === 'good') res(JSON.stringify({ narration: "The reef hums under the keel.", effects: [__food()], cues: [{ cue: "weather", params: { kind: "rain" } }] }));
   }) }) }; })()"""
 
 
@@ -186,7 +190,7 @@ def run(base, out):
             junk = p.evaluate("[...document.querySelectorAll('.lt-proposal .lt-errs li')].map((l) => l.textContent)")
             r["malformed_refused"] = {"unknown_field": bad, "no_json": junk}
             r["malformed_refused_ok"] = any("Dragons" in x for x in bad) and any("JSON" in x for x in junk) and S()["rev"] == st["rev"]
-            p.fill("#lt-answer", 'Here:\n```json\n{"narration":"Gulls scatter over the water.","effects":["Food +1",],"cues":[{"cue":"weather","params":{"kind":"rain"}},{"cue":"fireworks"}]}\n```')
+            p.fill("#lt-answer", 'Here:\n```json\n{"narration":"Gulls scatter over the water.","effects":["' + p.evaluate(FOOD_JS) + '",],"cues":[{"cue":"weather","params":{"kind":"rain"}},{"cue":"fireworks"}]}\n```')
             p.click("[data-act=readanswer]"); p.wait_for_selector(".lt-confirm", timeout=5000)
             aside = p.evaluate("[...document.querySelectorAll('.lt-aside li')].map((l) => l.textContent)")
             r["pasted_aside"] = aside
