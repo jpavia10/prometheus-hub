@@ -643,8 +643,9 @@
       catch (_) { try { storage.setItem(key, r.raw); } catch (__) {} return { ok: false, error: "This browser didn't keep the change." }; }
       return { ok: true };
     }
-    function active() { try { return storage.getItem(activeKey); } catch (_) { return null; } }
-    function setActive(id) { try { storage.setItem(activeKey, id); return true; } catch (_) { return false; } }
+    /* Stored as JSON so Mythos's own Export/Import (PK.store dump/load, which JSON-parses every prometheus.mythos.* key) round-trips it. */
+    function active() { try { const raw = storage.getItem(activeKey); if (raw == null) return null; try { const v = JSON.parse(raw); return typeof v === "string" ? v : null; } catch (_) { return raw; } } catch (_) { return null; } }
+    function setActive(id) { try { storage.setItem(activeKey, JSON.stringify(String(id))); return true; } catch (_) { return false; } }
     return { list, load, save, remove, active, setActive, readDoc, get lastError() { return lastError; }, key, activeKey };
   }
 

@@ -315,3 +315,26 @@ test("imports are checked, get a new id and never carry prototype keys or bad va
   const tampered = JSON.parse(file); tampered.world.values.torches = 1;
   assert.equal(M.importWorld(tampered).ok, false, "a value edited outside the table fails its digest");
 });
+
+test("Mythos's own Export/Import round-trips the worlds: every key it reads is JSON, and a reloaded copy plays on", () => {
+  const st = memStorage();
+  const S = M.createStore(st);
+  const w = M.createWorld({ name: "Glass Delta", seed: 3, now: "2026-12-14T00:00:00.000Z", fields: [{ label: "Oars", type: "int", default: "2", min: "0" }] }).world;
+  assert.equal(S.save(w, 0).ok, true);
+  S.setActive(w.id);
+  const p = M.step(w, "Oars -1");
+  const c = M.commit(w, w.rev, p, { now: "2026-12-14T00:01:00.000Z" });
+  assert.equal(S.save(c.world, w.rev).ok, true);
+  // PK.store("mythos").dump() JSON-parses every prometheus.mythos.* key; load() writes JSON.stringify(value) back.
+  const dump = {};
+  for (const [k, v] of st._map) if (k.startsWith("prometheus.mythos.")) dump[k] = JSON.parse(v);
+  const st2 = memStorage(Object.fromEntries(Object.entries(dump).map(([k, v]) => [k, JSON.stringify(v)])));
+  const S2 = M.createStore(st2);
+  assert.equal(S2.active(), w.id);
+  const back = S2.load(w.id);
+  assert.equal(back.ok, true);
+  assert.equal(M.digest(back.world), M.digest(c.world));
+  assert.equal(back.world.values.oars, 1);
+  // an older raw (non-JSON) active id still reads
+  assert.equal(M.createStore(memStorage({ [M.ACTIVE_KEY]: "w-raw" })).active(), "w-raw");
+});
