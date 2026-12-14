@@ -119,7 +119,7 @@ var SHELL = [
   "./pillars/kin/research-r8.js",
   "./pillars/kin/school-calendars.js",
   "./pillars/mythos/canon-data.js",
-  "./pillars/mythos/table-engine.js", "./pillars/mythos/table.js", "./pillars/mythos/table.css",   // Mythos R1 Living Table (Duet, duet/mythos-r1): Mythos-only, no CACHE bump; flagged for ChatGPT
+  "./pillars/mythos/table-engine.js", "./pillars/mythos/table.js", "./pillars/mythos/table.css", "./pillars/mythos/table-stage.js", "./pillars/mythos/capabilities.js",   // Mythos Living Table (Duet, duet/mythos-r1 and duet/mythos-r2-table): Mythos-only, no CACHE bump; flagged for ChatGPT
   "./pillars/mythos/research-r6.js",
   "./pillars/mythos/research-r7.js",
   "./pillars/observatory/research-r6.js",

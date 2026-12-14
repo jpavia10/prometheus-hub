@@ -1,8 +1,12 @@
-/* Mythos · the Living Table (V4.1 31-MYTHOS-08, with the 31-MYTHOS-01 world editor).
-   A phone-first play surface over table-engine.js: one story column with a persistent action bar on the phone, the world's
-   fields in a sheet; on a wide screen worlds, story and fields side by side. Offline and deterministic: no network, no model.
-   Every turn is previewed, then confirmed; the page only ever shows the last saved revision. All user text is set with
-   textContent. Mounted into #my-pane-table, which app.js shows as the "Living Table" tab (#table). */
+/* Mythos · the Living Table (V4.1 31-MYTHOS-08, with the 31-MYTHOS-01 world editor), grown toward the flagship.
+   A phone-first play surface over table-engine.js: one story column with a persistent action bar on the phone, the world in
+   a sheet and the map and timeline in a second sheet; on a wide screen worlds, story and world side by side, and on an
+   ultrawide the map and timeline as a fourth column. The scene shows where the party is, its paths, the cast and the quests;
+   the world's own events arrive as cards with their choices. Every turn is previewed with the world's answer (its rules,
+   quests and events), then confirmed; the page only ever shows the last saved revision. Past revisions can be inspected
+   and branched into new worlds. Light, weather, flourishes and sound come only from cues present() picks out of the
+   capability registry (table-stage.js carries them out). Offline and deterministic: no network, no model, no account.
+   All user text is set with textContent. Mounted into #my-pane-table, which app.js shows as the "Living Table" tab (#table). */
 (function () {
   "use strict";
   const E = window.MYTHOS_WORLD, pane = document.getElementById("my-pane-table");
@@ -27,12 +31,14 @@
   const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- state: `world` is always the last saved revision ---------- */
-  let world = null, proposal = null, creating = false, failed = null, sheet = false, busy = false;
+  let world = null, proposal = null, creating = false, failed = null, sheet = false, atlas = false, busy = false, pastRev = null;
+  const REG = window.MYTHOS_CAPABILITIES || null, ST = window.MYTHOS_STAGE || null;
+  let cues = { cues: [], dropped: [] };
 
   /* ---------- skeleton (no user data in these strings) ---------- */
   pane.innerHTML = `
   <div class="lt" data-mode="empty">
-    <div class="lt-backdrop" aria-hidden="true"><i class="lt-art"></i><i class="lt-glow"></i><i class="lt-mist"></i></div>
+    <div class="lt-backdrop" aria-hidden="true"><i class="lt-art"></i><i class="lt-glow"></i><i class="lt-mist"></i><i class="lt-flame"></i><canvas class="lt-sky"></canvas></div>
     <aside class="lt-nav" aria-label="Worlds on this device">
       <h2 class="lt-h">Worlds</h2>
       <ul class="lt-worlds"></ul>
@@ -44,11 +50,14 @@
           <li><code>Torches -1</code> or <code>gain 2 Gold</code></li>
           <li><code>Weather = Fog</code> or <code>set Place to the Chapel</code></li>
           <li><code>toggle Bell rung</code></li>
-          <li><code>go to the Drowned Chapel</code> (when the world has one place field)</li>
+          <li><code>go to the Drowned Chapel</code> (a place, or a place field)</li>
           <li><code>fact: The tide answers lies</code></li>
           <li><code>roll d20+2 vs 12 then Gold +5 else Health -2</code></li>
+          <li><code>Mara Wits +1</code> or <code>Mara and Ilo Trust -1</code> (stats and bonds)</li>
+          <li><code>check Wits vs 12 then Food +1 else Hull -1</code> (the party's best, or <code>with Mara</code>)</li>
+          <li><code>choose 2</code> answers the event on the table</li>
         </ul>
-        <p>You see the result before anything is saved. Dice are fixed per turn, so cancelling won't reroll.</p>
+        <p>You see the result, and how the world answers, before anything is saved. Dice are fixed per turn, so cancelling won't reroll.</p>
       </details>
     </aside>
     <section class="lt-story" aria-label="The story">
@@ -56,15 +65,22 @@
         <p class="lt-kicker"></p>
         <h2 class="lt-title"></h2>
         <p class="lt-premise"></p>
+        <p class="lt-origin" hidden></p>
         <div class="lt-meta">
           <span class="lt-save" role="status" aria-live="polite"></span>
-          <button class="lt-world-btn" type="button" data-act="sheet" aria-haspopup="dialog" aria-expanded="false">Fields &amp; cast</button>
+          <span class="lt-metabtns">
+            <button class="lt-pill lt-sound" type="button" data-act="sound" aria-pressed="false">Sound off</button>
+            <button class="lt-pill lt-atlas-btn" type="button" data-act="atlas" aria-haspopup="dialog" aria-expanded="false">Map &amp; history</button>
+            <button class="lt-pill lt-world-btn" type="button" data-act="sheet" aria-haspopup="dialog" aria-expanded="false">World</button>
+          </span>
         </div>
       </header>
       <div class="lt-alert" role="alert" hidden></div>
       <div class="lt-create" hidden></div>
+      <section class="lt-scene" aria-label="The scene" hidden></section>
       <ol class="lt-chron" aria-label="Chronicle"></ol>
       <div class="lt-compose">
+        <div class="lt-event" role="group" hidden></div>
         <div class="lt-proposal" hidden></div>
         <div class="lt-chips" role="group" aria-label="Quick changes"></div>
         <form class="lt-form" novalidate>
@@ -81,8 +97,12 @@
     <aside class="lt-inspect" aria-label="World state" tabindex="-1">
       <div class="lt-sheet-top"><h2 class="lt-h">The world</h2><button class="btn quiet small lt-close" type="button" data-act="close">Close</button></div>
       <section class="lt-sec"><h3 class="lt-h3">State</h3><ul class="lt-fields"></ul><p class="lt-none lt-fields-none">No fields yet. Add one below.</p></section>
-      <section class="lt-sec"><h3 class="lt-h3">Facts</h3><ul class="lt-facts"></ul></section>
+      <section class="lt-sec lt-r2 lt-sec-places"><h3 class="lt-h3">Places</h3><ul class="lt-items lt-places"></ul></section>
       <section class="lt-sec"><h3 class="lt-h3">Cast</h3><ul class="lt-cast"></ul></section>
+      <section class="lt-sec lt-r2 lt-sec-rels"><h3 class="lt-h3">Bonds</h3><ul class="lt-items lt-rels"></ul></section>
+      <section class="lt-sec lt-r2 lt-sec-quests"><h3 class="lt-h3">Quests</h3><ul class="lt-items lt-quests"></ul></section>
+      <section class="lt-sec lt-r2 lt-sec-rules"><h3 class="lt-h3">How the world answers</h3><ul class="lt-items lt-rules"></ul><ul class="lt-items lt-events"></ul></section>
+      <section class="lt-sec"><h3 class="lt-h3">Facts</h3><ul class="lt-facts"></ul></section>
       <details class="lt-sec lt-define"><summary class="lt-h3">Add a field</summary><div class="lt-addfield"></div></details>
       <details class="lt-sec lt-define"><summary class="lt-h3">Add a character</summary>
         <form class="lt-addchar lt-grid" novalidate>
@@ -91,6 +111,7 @@
           <button class="btn small" type="submit">Add character</button><p class="lt-err" role="alert"></p>
         </form>
       </details>
+      <div class="lt-defs"></div>
       <details class="lt-sec lt-define lt-file"><summary class="lt-h3">This world</summary>
         <form class="lt-rename lt-grid" novalidate>
           <label class="wide">Name<input name="name" maxlength="160" required></label>
@@ -105,10 +126,31 @@
       </details>
       <section class="lt-sec lt-sheet-worlds"><h3 class="lt-h3">Worlds on this device</h3><ul class="lt-worlds"></ul>
         <button class="btn quiet small" type="button" data-act="new">New blank world</button></section>
-      <p class="lt-fine">Offline table. No AI, no account, nothing leaves this browser. Worlds stay separate from the canon above.</p>
+      <p class="lt-fine">Offline table. No account, no paid service, nothing leaves this browser. The world's own rules and events answer each turn, and you confirm everything before it's saved. Worlds stay separate from the canon above.</p>
+    </aside>
+    <aside class="lt-atlas" aria-label="Map and history" tabindex="-1">
+      <div class="lt-sheet-top"><h2 class="lt-h">Map &amp; history</h2><button class="btn quiet small lt-close" type="button" data-act="close">Close</button></div>
+      <section class="lt-sec lt-mapsec"><h3 class="lt-h3">The map</h3><div class="lt-map"></div><p class="lt-none lt-map-none">No places yet. Add them in the world panel.</p></section>
+      <section class="lt-sec lt-timesec"><h3 class="lt-h3">Timeline</h3><div class="lt-scrub"></div><div class="lt-past" aria-live="polite"></div><ol class="lt-revs"></ol></section>
     </aside>
   </div>`;
   const root = $(".lt"), input = $("#lt-action"), chron = $(".lt-chron"), prop = $(".lt-proposal"), alertBox = $(".lt-alert");
+  const evBox = $(".lt-event"), scene = $(".lt-scene");
+  if (ST) ST.attach(root);
+
+  /* ---------- names for what a change touched ---------- */
+  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests"].some((k) => Array.isArray(w[k]) && w[k].length);
+  const placeName = (id, w = world) => { const p = w && (w.places || []).find((x) => x.id === id); return p ? p.name : id; };
+  const eventOf = (id, w = world) => (w && (w.events || []).find((x) => x.id === id)) || null;
+  const charName = (id, w = world) => { const c = w && w.characters.find((x) => x.id === id); return c ? c.name : id; };
+  function showVal(path, v) {
+    if (path === "at") return v ? placeName(v) : "nowhere";
+    if (path === "pending") return v ? (eventOf(v) || { title: v }).title : "answered";
+    if (/^quest\./.test(path)) return v ? "done" : "open";
+    if (/^rule\./.test(path)) return v ? "spent" : "ready";
+    return show(v);
+  }
+  const statLine = (c, w = world) => (w.charFields || []).map((f) => `${f.label} ${show(c.stats ? c.stats[f.id] : "")}`).join(" · ");
 
   /* ---------- the creation form (MYTHOS-01) ---------- */
   function fieldRow(values = {}) {
@@ -137,7 +179,7 @@
     const form = el("form", { class: "lt-newworld", novalidate: true },
       el("p", { class: "lt-kicker", text: "A blank world" }),
       el("h2", { class: "lt-title", text: "Set the table" }),
-      el("p", { class: "lt-lede", text: "Start empty. Name the world, then add the things your story keeps track of: a number, a place, a choice, a yes or no. Nothing is prefilled." }),
+      el("p", { class: "lt-lede", text: "Start empty. Name the world, then add the things your story keeps track of: a number, a place, a choice, a yes or no. Nothing is prefilled. Places, stats, bonds, rules, events and quests can be added once the world exists." }),
       el("label", { class: "lt-big" }, "World name", el("input", { name: "name", maxlength: "160", required: true, placeholder: "The Drowned Bell" })),
       el("label", { class: "lt-big" }, "Premise (optional)", el("textarea", { name: "premise", rows: "2", maxlength: "2000", placeholder: "What is true here before the first turn?" })),
       el("h3", { class: "lt-h3", text: "Fields" }), rows,
@@ -149,7 +191,10 @@
       err,
       el("div", { class: "lt-acts" },
         world ? el("button", { class: "btn quiet", type: "button", onclick: () => { creating = false; render(); } }, "Cancel") : null,
-        el("button", { class: "btn", type: "submit" }, "Create world")));
+        el("button", { class: "btn", type: "submit" }, "Create world")),
+      el("div", { class: "lt-example" },
+        el("p", { class: "lt-fine", text: "Or see what a full world can do: a small invented sea crossing with places, a crew with stats, a bond, rules, events and quests. It's an ordinary world you can change or delete." }),
+        el("button", { class: "btn quiet small", type: "button", "data-act": "example" }, "Open the example world")));
     form.addEventListener("submit", (ev) => {
       ev.preventDefault();
       const fd = new FormData(form);
@@ -157,38 +202,92 @@
         characters: [{ name: fd.get("cname"), facts: fd.get("cfacts") }] });
       err.replaceChildren(...(r.ok ? [] : r.errors.slice(0, 6).map((x) => el("li", { text: x }))));
       if (!r.ok) { err.firstChild && err.scrollIntoView({ block: "nearest" }); return; }
-      if (!store) { err.append(el("li", { text: "This browser won't save here." })); return; }
-      serial(() => store.saveSerial(r.world, 0)).then((s) => {
-        if (!s.ok) { err.append(el("li", { text: s.error })); return; }
-        store.setActive(r.world.id);
-        world = r.world; creating = false; proposal = null; failed = null;
-        render(); say(`${world.name} is ready. Write the first turn.`); input.focus();
-      });
+      addWorld(r.world, `${r.world.name} is ready. Write the first turn.`, err);
     });
     box.append(form);
+  }
+  function addWorld(w, msg, errBox) {
+    if (!store) { const t = "This browser won't save here."; if (errBox) errBox.append(el("li", { text: t })); else alertMsg(t); return Promise.resolve(false); }
+    return serial(() => store.saveSerial(w, 0)).then((s) => {
+      if (!s.ok) { if (errBox) errBox.append(el("li", { text: s.error })); else alertMsg(s.error); return false; }
+      store.setActive(w.id);
+      world = w; creating = false; proposal = null; failed = null; pastRev = null;
+      closeSheet(); render(); stage(null); say(msg); input.focus();
+      return true;
+    });
+  }
+
+  /* An invented example, built through the same engine calls an author makes by hand. */
+  function exampleWorld() {
+    let w = E.createWorld({ name: "The Glass Drift", premise: "A crew of two crosses a sea that remembers every ship it has drowned. Somewhere past the reef, a lighthouse went dark.",
+      fields: [{ label: "Hull", type: "int", min: 0, max: 10, default: 8 }, { label: "Food", type: "int", min: 0, max: 12, default: 5 },
+        { label: "Credits", type: "int", min: 0, default: 3 }, { label: "Lamp lit", type: "boolean" }],
+      characters: [{ name: "Mara", facts: "Navigator\nReads the stars" }, { name: "Ilo", facts: "Deckhand\nHears the reef sing" }] }).world;
+    const d = (c) => { const r = E.define(w, w.rev, c); if (!r.ok) throw new Error(c.op + ": " + r.error); w = r.world; };
+    d({ op: "addStat", stat: { label: "Wits", type: "int", min: -3, max: 10, default: 1 } });
+    d({ op: "addStat", stat: { label: "Grit", type: "int", min: -3, max: 10, default: 1 } });
+    d({ op: "addStat", stat: { label: "Heart", type: "int", min: -3, max: 10, default: 1 } });
+    const [m, i] = w.characters;
+    d({ op: "setStats", id: m.id, stats: { wits: 5, grit: 1, heart: 2 } });
+    d({ op: "setStats", id: i.id, stats: { wits: 0, grit: 4, heart: 3 } });
+    d({ op: "addPlace", item: { name: "Gull Dock", text: "Salt, rope and gulls. The last solid planks for a hundred miles." } });
+    d({ op: "addPlace", item: { name: "Glass Reef", text: "The water turns green and still, and something below keeps time.", links: "Gull Dock" } });
+    d({ op: "addPlace", item: { name: "Ember Isle", text: "Black sand, warm underfoot. Smoke threads up through the trees.", links: "Glass Reef" } });
+    d({ op: "addPlace", item: { name: "The Drowned Lighthouse", text: "Its stair spirals up out of the tide. The lamp room is dark.", links: "Ember Isle" } });
+    d({ op: "addRelation", item: { a: "Mara", b: "Ilo", label: "Trust", value: 1, min: -5, max: 5 } });
+    d({ op: "addRule", item: { name: "Hunger", when: "every 2 turns", then: "Food -1" } });
+    d({ op: "addRule", item: { name: "Starving", when: "Food <= 0", then: "Hull -2; Mara and Ilo Trust -1", text: "The crew goes hungry, and tempers fray." } });
+    d({ op: "addRule", item: { name: "First smoke", when: "at Ember Isle", then: "fact: Someone lives on Ember Isle", once: true, text: "A thread of smoke rises from the trees. Someone is here." } });
+    d({ op: "addRule", item: { name: "The light answers", when: "Lamp lit", then: "Credits +10; fact: Ships can find the isle again", once: true, text: "Far out on the water, a horn answers the light." } });
+    d({ op: "addQuest", item: { title: "Make landfall", goal: "at Ember Isle", text: "Find solid ground past the reef." } });
+    d({ op: "addQuest", item: { title: "Relight the lighthouse", goal: "Lamp lit", text: "Climb the drowned stair and wake the lamp." } });
+    d({ op: "addEvent", item: { title: "Squall", text: "Black clouds roll in over the reef.", chance: 70, when: "at Glass Reef",
+      choices: [{ label: "Reef the sails", check: "Wits vs 12", then: "fact: The sails held", else: "Hull -3" }, { label: "Run before the wind", then: "Mara and Ilo Trust +1; Food -1" }] } });
+    d({ op: "addEvent", item: { title: "The keeper's stair", text: "Water pours down the steps. The lamp room waits above.", chance: 100, when: "at The Drowned Lighthouse",
+      choices: [{ label: "Climb the stair", check: "Grit vs 11", then: "Lamp lit = yes", else: "Hull -1; Mara and Ilo Trust -1" }, { label: "Leave it dark", then: "fact: The lighthouse stays dark" }] } });
+    d({ op: "addEvent", item: { title: "Driftwood", text: "A crate of salt fish bobs past the bow.", chance: 20, then: "Food +2" } });
+    d({ op: "setPresentation", cues: [
+      { when: "at Glass Reef", cue: "weather", params: { kind: "rain", strength: 0.8 } }, { when: "at Ember Isle", cue: "weather", params: { kind: "embers", strength: 0.6 } },
+      { when: "Lamp lit", cue: "light.mood", params: { tone: "bright" } }, { when: "Hull <= 4", cue: "light.mood", params: { tone: "ember" } },
+      { when: "at The Drowned Lighthouse", cue: "light.mood", params: { tone: "eerie" } }, { when: "always", cue: "atmosphere.scene", params: { preset: "night-sea", intensity: 0.5 } },
+      { when: "always", cue: "weather", params: { kind: "stars", strength: 0.5 } }, { when: "always", cue: "light.candle", params: { warmth: 0.6 } }] });
+    const e = E.proposeEdit(w, "at", "Gull Dock"), r = E.commit(w, w.rev, e);
+    if (!r.ok) throw new Error(r.error);
+    return r.world;
   }
 
   /* ---------- the chronicle ---------- */
   function changeChip(c, undo) {
     const up = typeof c.from === "number" && typeof c.to === "number" ? (c.to > c.from ? "up" : "down") : "set";
-    return el("li", { class: "lt-chg lt-" + up + (undo ? " lt-back" : "") },
-      el("span", { class: "lt-chg-l", text: c.label }), el("span", { class: "lt-chg-f", text: show(c.from) }),
-      el("span", { class: "lt-arrow", "aria-label": "to", text: "→" }), el("b", { text: show(c.to) }));
+    return el("li", { class: "lt-chg lt-" + up + (undo ? " lt-back" : "") + (/^(quest|rule)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field },
+      el("span", { class: "lt-chg-l", text: c.label }), el("span", { class: "lt-chg-f", text: showVal(c.field, c.from) }),
+      el("span", { class: "lt-arrow", "aria-label": "to", text: "→" }), el("b", { text: showVal(c.field, c.to) }));
   }
   function diceView(r) {
+    if (r.why === "fate") return el("p", { class: "lt-fate", text: `Fate rolled ${r.total}` });
     return el("div", { class: "lt-roll" + (r.outcome ? " lt-" + r.outcome : "") },
-      el("span", { class: "lt-roll-e", text: "Roll " + r.expr }),
+      el("span", { class: "lt-roll-e", text: (r.why ? r.why + " · " : "Roll ") + r.expr }),
       el("span", { class: "lt-dice", "aria-label": "Dice " + r.dice.join(", ") }, ...r.dice.map((d) => el("i", { class: "lt-die", text: String(d) }))),
       el("span", { class: "lt-roll-t", text: "= " + r.total }),
       r.vs != null ? el("span", { class: "lt-roll-o", text: (r.outcome === "success" ? "Success" : "Failure") + " vs " + r.vs }) : null);
   }
+  const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome" };
+  function beatView(b) {
+    const text = b.kind === "quest" ? b.text.replace(/^Quest complete:\s*/, "") : b.text;
+    return el("p", { class: "lt-beat lt-b-" + b.kind }, el("span", { text: BEAT[b.kind] || b.kind }), text);
+  }
   function turnBody(e) {
+    const story = e.story || [], checks = story.filter((b) => b.kind === "check");
     return [
       e.narration ? el("p", { class: "lt-prose", text: e.narration.replace(/([^.!?…"”])$/, "$1.") }) : null,
-      ...(e.rolls || []).map(diceView),
+      ...story.filter((b) => b.kind === "choice").map(beatView),
+      ...(e.rolls || []).filter((r) => r.why !== "fate").map(diceView),
+      ...story.filter((b) => b.kind !== "choice" && b.kind !== "check").map(beatView),
+      ...(e.rolls || []).filter((r) => r.why === "fate").map(diceView),
+      checks.length && !(e.rolls || []).some((r) => r.why && r.why !== "fate") ? checks.map(beatView) : null,
       e.changes && e.changes.length ? el("ul", { class: "lt-chgs", "aria-label": "Changes" }, ...e.changes.map((c) => changeChip(c))) : null,
       ...(e.factsAdded || []).map((f) => el("p", { class: "lt-fact" }, el("span", { text: "New truth" }), f)),
-    ].filter(Boolean);
+    ].flat().filter(Boolean);
   }
   function renderChronicle() {
     chron.replaceChildren();
@@ -197,10 +296,10 @@
     for (const e of world.log) {
       if (e.kind === "turn") {
         const by = undone.get(e.rev);
-        chron.append(el("li", { class: "lt-turn" + (by ? " lt-undone" : ""), "data-rev": e.rev },
+        chron.append(el("li", { class: "lt-turn" + (by ? " lt-undone" : "") + ((e.story || []).some((b) => b.kind === "event") ? " lt-has-event" : ""), "data-rev": e.rev },
           el("p", { class: "lt-tk" }, el("span", { text: "Turn " + e.turn }), by ? el("em", { text: "undone" }) : null),
           ...turnBody(e),
-          !e.narration && !(e.changes || []).length && !(e.rolls || []).length && !(e.factsAdded || []).length ? el("p", { class: "lt-prose", text: e.action }) : null));
+          !e.narration && !(e.changes || []).length && !(e.rolls || []).length && !(e.factsAdded || []).length && !(e.story || []).length ? el("p", { class: "lt-prose", text: e.action }) : null));
       } else if (e.kind === "edit") {
         chron.append(el("li", { class: "lt-note" + (undone.get(e.rev) ? " lt-undone" : ""), "data-rev": e.rev }, el("span", { text: "Set by hand" }), el("ul", { class: "lt-chgs" }, ...e.changes.map((c) => changeChip(c)))));
       } else if (e.kind === "undo") {
@@ -210,35 +309,114 @@
           e.factsRemoved && e.factsRemoved.length ? el("p", { class: "lt-fine", text: "Took back: " + e.factsRemoved.join("; ") }) : null));
       } else if (e.note === "World created") {
         chron.append(el("li", { class: "lt-open", "data-rev": e.rev },
-          el("p", { class: "lt-tk", text: "The table is set" }),
+          el("p", { class: "lt-tk", text: world.origin ? "A new branch" : "The table is set" }),
           el("p", { class: "lt-prose", text: world.premise || "An empty world. Say what is true, then play." }),
-          world.turns === 0 ? el("p", { class: "lt-fine", text: "Try: “I step onto the causeway; Torches -1”, or tap a quick change below." }) : null));
-      } else chron.append(el("li", { class: "lt-note", "data-rev": e.rev }, el("span", { text: e.note })));
+          world.origin ? el("p", { class: "lt-fine", text: `Branched from ${world.origin.name} at turn ${world.origin.turn} (revision ${world.origin.rev}). The original is unchanged.` }) : null,
+          world.turns === 0 && !world.origin ? el("p", { class: "lt-fine", text: r2(world) ? "Try a path in the scene above, or write what the crew does." : "Try: “I step onto the causeway; Torches -1”, or tap a quick change below." }) : null));
+      } else if (e.kind === "define" && world.turns > 0) {
+        chron.append(el("li", { class: "lt-note lt-define-note", "data-rev": e.rev }, el("span", { text: "The world changed" }), " ", e.note + "."));
+      }
     }
   }
 
-  /* ---------- fields, facts, cast (with direct edits) ---------- */
-  function editor(f) {
+  /* ---------- the scene: where the party is, its paths, the cast and the quests ---------- */
+  function renderScene() {
+    scene.replaceChildren();
+    const has = world && (r2(world) || world.characters.length > 1);
+    scene.hidden = !world || creating || !r2(world);
+    if (!has || scene.hidden) return;
+    const marks = world.marks || {}, here = marks.at ? (world.places || []).find((p) => p.id === marks.at) : null;
+    const sug = E.suggestActions(world, 12);
+    if ((world.places || []).length) {
+      const paths = sug.filter((s) => s.kind === "travel");
+      scene.append(el("div", { class: "lt-place" },
+        el("p", { class: "lt-kicker", text: here ? "The party is at" : "The party is nowhere yet" }),
+        el("h3", { class: "lt-place-name", text: here ? here.name : "Choose where to begin" }),
+        here && here.text ? el("p", { class: "lt-place-text", text: here.text }) : null,
+        paths.length ? el("div", { class: "lt-paths", role: "group", "aria-label": "Paths from here" },
+          ...paths.map((s) => el("button", { class: "lt-path", type: "button", "data-go": s.action, disabled: marks.pending ? true : null }, el("span", { "aria-hidden": "true", text: "➝" }), s.label.replace(/^Go to /, "")))) :
+          el("p", { class: "lt-fine", text: marks.pending ? `Answer “${(eventOf(marks.pending) || { title: "the event" }).title}” before moving on.` : "No paths lead on from here." })));
+    }
+    if (world.characters.length) {
+      const rels = world.relations || [];
+      scene.append(el("ul", { class: "lt-party", "aria-label": "The cast" }, ...world.characters.map((c) => el("li", { class: "lt-token" },
+        el("i", { class: "lt-sigil", "aria-hidden": "true", text: c.name.trim().charAt(0).toUpperCase() }),
+        el("b", { text: c.name }),
+        (world.charFields || []).length ? el("span", { class: "lt-stats" }, ...(world.charFields || []).map((f) => el("span", null, el("small", { text: f.label }), show(c.stats[f.id])))) : null))),
+      rels.length ? el("ul", { class: "lt-bonds", "aria-label": "Bonds" }, ...rels.map((r) => {
+        const lo = typeof r.min === "number" ? r.min : -10, hi = typeof r.max === "number" ? r.max : 10, pct = hi === lo ? 50 : Math.round(((r.value - lo) / (hi - lo)) * 100);
+        return el("li", { class: "lt-bond" + (r.value < 0 ? " lt-neg" : "") }, el("span", { text: `${charName(r.a)} & ${charName(r.b)} · ${r.label} ${r.value}` }),
+          el("span", { class: "lt-meter", "aria-hidden": "true" }, el("i", { style: `width:${Math.max(0, Math.min(100, pct))}%` })));
+      })) : null);
+    }
+    const qs = world.quests || [];
+    if (qs.length) {
+      const done = new Set(marks.done || []);
+      scene.append(el("ul", { class: "lt-qstrip", "aria-label": "Quests" }, ...qs.map((q) => el("li", { class: "lt-q" + (done.has(q.id) ? " lt-q-done" : "") },
+        el("i", { class: "lt-qseal", "aria-hidden": "true" }), el("b", { text: q.title }), el("span", { text: done.has(q.id) ? "Done" : q.text || q.goal })))));
+    }
+  }
+
+  /* ---------- the world's event, waiting for an answer ---------- */
+  function partyCheck(ch) {
+    if (!ch || !ch.check) return false;
+    const r = E.readCheck(world, ch.check);
+    return !r.error && !!r.stat;
+  }
+  function renderEvent() {
+    evBox.replaceChildren();
+    const ev = world && world.marks && world.marks.pending ? eventOf(world.marks.pending) : null;
+    evBox.hidden = !ev || creating;
+    root.classList.toggle("lt-waiting", !!ev && !creating);
+    if (!ev || creating) return;
+    const id = "lt-ev-" + ev.id;
+    evBox.setAttribute("aria-labelledby", id);
+    const who = ev.choices.some(partyCheck) && world.characters.length > 1
+      ? el("select", { class: "lt-who", "aria-label": "Who tries" }, el("option", { value: "", text: "The best of the party" }), ...world.characters.map((c) => el("option", { value: c.name, text: c.name })))
+      : null;
+    evBox.append(el("p", { class: "lt-kicker", text: "Something happens" }), el("h3", { class: "lt-ev-title", id, text: ev.title }),
+      ev.text ? el("p", { class: "lt-ev-text", text: ev.text }) : null,
+      el("div", { class: "lt-choices" }, ...ev.choices.map((c, i) => el("button", { class: "lt-choice", type: "button", "data-choice": String(i + 1), "data-party": partyCheck(c) ? "1" : null },
+        el("b", { text: c.label }), c.check ? el("small", { text: c.check.replace(/\s+vs\s+/i, " against ") }) : el("small", { text: "No roll" })))),
+      who ? el("label", { class: "lt-who-l" }, "Who tries", who) : null);
+  }
+  function chooseAction(n) {
+    const ev = eventOf(world.marks.pending), c = ev && ev.choices[n - 1], who = evBox.querySelector(".lt-who");
+    return `choose ${n}` + (c && partyCheck(c) && who && who.value ? ` with ${who.value}` : "");
+  }
+
+  /* ---------- fields, facts, cast and the world's definition ---------- */
+  function editor(sl, done) {
+    const f = sl.def;
     let ctl;
-    if (f.type === "boolean") ctl = el("select", { name: "v" }, el("option", { value: "yes", text: "Yes" }), el("option", { value: "no", text: "No" }));
-    else if (f.type === "enum") ctl = el("select", { name: "v" }, ...f.options.map((o) => el("option", { value: o, text: o })));
-    else ctl = el("input", { name: "v", inputmode: f.type === "string" ? "text" : "decimal", maxlength: "500" });
-    ctl.value = f.type === "boolean" ? (world.values[f.id] ? "yes" : "no") : String(world.values[f.id]);
-    ctl.setAttribute("aria-label", "New value for " + f.label);
+    if (sl.type === "boolean") ctl = el("select", { name: "v" }, el("option", { value: "yes", text: "Yes" }), el("option", { value: "no", text: "No" }));
+    else if (sl.type === "enum") ctl = el("select", { name: "v" }, ...f.options.map((o) => el("option", { value: o, text: o })));
+    else if (sl.type === "place") ctl = el("select", { name: "v" }, el("option", { value: "", text: "Nowhere" }), ...(world.places || []).map((p) => el("option", { value: p.name, text: p.name })));
+    else ctl = el("input", { name: "v", inputmode: sl.type === "string" ? "text" : "decimal", maxlength: "500" });
+    const cur = sl.value;
+    ctl.value = sl.type === "boolean" ? (cur ? "yes" : "no") : sl.type === "place" ? (cur ? placeName(cur) : "") : String(cur);
+    ctl.setAttribute("aria-label", "New value for " + sl.label);
     const err = el("p", { class: "lt-err", role: "alert" });
     const form = el("form", { class: "lt-edit", novalidate: true }, ctl,
       el("button", { class: "btn small", type: "submit" }, "Save"),
-      el("button", { class: "btn quiet small", type: "button", onclick: () => renderInspector() }, "Cancel"), err);
+      el("button", { class: "btn quiet small", type: "button", onclick: () => form.remove() }, "Cancel"), err);
     form.addEventListener("submit", (ev) => {
       ev.preventDefault();
-      const p = E.proposeEdit(world, f.id, ctl.value);
+      const p = E.proposeEdit(world, sl.path, ctl.value);
       if (!p.ok) { err.textContent = p.errors[0]; ctl.focus(); return; }
+      const c = p.changes[0];
       apply(p).then((r) => {
-        if (r) { renderInspector(); say(`${f.label} is now ${show(world.values[f.id])}.`); }
+        if (r) { render(); stage(r.entry); say(`${sl.label} is now ${showVal(c.field, c.to)}.`); if (done) done(); }
         else err.textContent = failed ? failed.error : "Not saved.";
       });
     });
     return form;
+  }
+  function editBtn(host, sl) {
+    return el("button", { class: "lt-link", type: "button", "aria-label": "Edit " + sl.label, onclick: () => {
+      if (!host.querySelector(".lt-edit")) host.append(editor(sl));
+      host.querySelector(".lt-edit [name=v]").focus();
+    } }, "Edit");
   }
   function renderInspector() {
     const fl = $(".lt-fields");
@@ -251,13 +429,13 @@
       const li = el("li", { class: "lt-field lt-t-" + f.type, "data-field": f.id },
         el("span", { class: "lt-fl", text: f.label }),
         el("span", { class: "lt-fv", text: show(world.values[f.id]) }),
-        el("span", { class: "lt-fm", text: meta }),
-        el("span", { class: "lt-fb" },
-          el("button", { class: "lt-link", type: "button", "aria-label": "Edit " + f.label, onclick: () => { if (!li.querySelector(".lt-edit")) li.append(editor(f)); li.querySelector(".lt-edit [name=v]").focus(); } }, "Edit"),
-          el("button", { class: "lt-link lt-danger", type: "button", "aria-label": "Remove the field " + f.label, onclick: () => {
-            if (!window.confirm(`Remove the field “${f.label}” from ${world.name}? Its value goes too. Turns already played stay in the chronicle.`)) return;
-            defineChange({ op: "removeField", id: f.id }, `Removed ${f.label}.`);
-          } }, "Remove")));
+        el("span", { class: "lt-fm", text: meta }));
+      li.append(el("span", { class: "lt-fb" },
+        editBtn(li, { path: f.id, label: f.label, type: f.type, def: f, value: world.values[f.id] }),
+        el("button", { class: "lt-link lt-danger", type: "button", "aria-label": "Remove the field " + f.label, onclick: () => {
+          if (!window.confirm(`Remove the field “${f.label}” from ${world.name}? Its value goes too. Turns already played stay in the chronicle.`)) return;
+          defineChange({ op: "removeField", id: f.id }, `Removed ${f.label}.`);
+        } }, "Remove")));
       if (typeof f.min === "number" && typeof f.max === "number" && (f.type === "int" || f.type === "number")) {
         const pct = f.max === f.min ? 100 : Math.round(((world.values[f.id] - f.min) / (f.max - f.min)) * 100);
         li.append(el("span", { class: "lt-meter", "aria-hidden": "true" }, el("i", { style: `width:${Math.max(0, Math.min(100, pct))}%` })));
@@ -266,12 +444,36 @@
     }
     const facts = $(".lt-facts");
     facts.replaceChildren(...(world.facts.length ? world.facts.map((f) => el("li", { text: f })) : [el("li", { class: "lt-none", text: "None yet. Write “fact: …” in a turn." })]));
-    const cast = $(".lt-cast");
-    cast.replaceChildren(...(world.characters.length ? world.characters.map((c) => el("li", { class: "lt-char" },
-      el("b", { text: c.name }), c.facts.length ? el("ul", null, ...c.facts.map((x) => el("li", { text: x }))) : null,
-      el("button", { class: "lt-link lt-danger", type: "button", "aria-label": "Remove " + c.name, onclick: () => {
+    const cast = $(".lt-cast"), cfs = world.charFields || [];
+    cast.replaceChildren(...(world.characters.length ? world.characters.map((c) => {
+      const li = el("li", { class: "lt-char", "data-char": c.id }, el("b", { text: c.name }));
+      if (cfs.length) li.append(el("ul", { class: "lt-cstats" }, ...cfs.map((f) => {
+        const s = el("li", { class: "lt-cstat" }, el("span", { text: f.label }), el("b", { text: show(c.stats[f.id]) }));
+        s.append(editBtn(s, { path: `char.${c.id}.${f.id}`, label: `${c.name} ${f.label}`, type: f.type, def: { ...f, label: `${c.name} ${f.label}` }, value: c.stats[f.id] }));
+        return s;
+      })));
+      if (c.facts.length) li.append(el("ul", null, ...c.facts.map((x) => el("li", { text: x }))));
+      li.append(el("button", { class: "lt-link lt-danger", type: "button", "aria-label": "Remove " + c.name, onclick: () => {
         if (window.confirm(`Remove ${c.name} from ${world.name}?`)) defineChange({ op: "removeCharacter", id: c.id }, `Removed ${c.name}.`);
-      } }, "Remove"))) : [el("li", { class: "lt-none", text: "No characters. Add one below if you like." })]));
+      } }, "Remove"));
+      return li;
+    }) : [el("li", { class: "lt-none", text: "No characters. Add one below if you like." })]));
+    for (const s of pane.querySelectorAll(".lt-r2")) s.hidden = true;
+    const marks = world.marks || {};
+    items(".lt-places", "places", "Place", (p) => [el("b", { text: p.name + (marks.at === p.id ? " · the party is here" : "") }),
+      p.text ? el("span", { text: p.text }) : null, (p.links || []).length ? el("small", { text: "Paths to " + p.links.map((x) => placeName(x)).join(", ") }) : null],
+    (world.places || []).length ? (() => { const li = el("li", { class: "lt-item lt-at" }); li.append(el("span", { text: "Move the party by hand" }), editBtn(li, { path: "at", label: "Place", type: "place", def: { label: "Place" }, value: marks.at || "" })); return li; })() : null);
+    items(".lt-rels", "relations", "Relation", (r) => {
+      const li = el("span", { class: "lt-relrow" }, el("b", { text: `${charName(r.a)} & ${charName(r.b)}` }), el("span", { text: `${r.label} ${r.value}` + (r.min != null || r.max != null ? ` (${r.min} to ${r.max})` : "") }));
+      return [li];
+    }, null, (r, li) => editBtn(li, { path: "rel." + r.id, label: `${charName(r.a)} & ${charName(r.b)} ${r.label}`, type: "int", def: { label: r.label, min: r.min, max: r.max }, value: r.value }));
+    items(".lt-quests", "quests", "Quest", (q) => [el("b", { text: q.title + ((marks.done || []).includes(q.id) ? " · done" : "") }), el("small", { text: "Done when " + q.goal }), q.text ? el("span", { text: q.text }) : null]);
+    items(".lt-rules", "rules", "Rule", (r) => [el("b", { text: r.name + (r.once ? ((marks.spent || []).includes(r.id) ? " · once, spent" : " · once") : "") }), el("small", { text: `When ${r.when}: ${r.then}` }), r.text ? el("span", { text: r.text }) : null]);
+    items(".lt-events", "events", "Event", (e) => [el("b", { text: e.title + (marks.pending === e.id ? " · waiting" : "") }),
+      el("small", { text: `${e.chance} in 100 each turn` + (e.when ? ` while ${e.when}` : "") + (e.then ? ` · then ${e.then}` : "") }),
+      e.text ? el("span", { text: e.text }) : null, (e.choices || []).length ? el("small", { text: "Choices: " + e.choices.map((c) => c.label + (c.check ? ` (${c.check})` : "")).join(" · ") }) : null]);
+    if ((world.rules || []).length || (world.events || []).length) $(".lt-sec-rules").hidden = false;
+    renderDefs();
     const add = $(".lt-addfield");
     if (!add.firstChild) {
       const row = fieldRow(), err = el("p", { class: "lt-err", role: "alert" });
@@ -289,6 +491,196 @@
     const rn = $(".lt-rename");
     rn.elements.name.value = world.name; rn.elements.premise.value = world.premise;
   }
+  /* one list of a world collection, with Edit (into the matching form) and Remove */
+  function items(sel, key, kind, body, extra, valueBtn) {
+    const ul = $(sel), list = world[key] || [];
+    ul.replaceChildren();
+    if (!list.length) return;
+    ul.closest(".lt-sec").hidden = false;
+    for (const it of list) {
+      const li = el("li", { class: "lt-item", "data-id": it.id }, ...body(it).filter(Boolean));
+      const name = it.name || it.title || it.label;
+      li.append(el("span", { class: "lt-fb" },
+        valueBtn ? valueBtn(it, li) : null,
+        el("button", { class: "lt-link", type: "button", "aria-label": `Change ${kind.toLowerCase()} ${name}`, onclick: () => openDef(kind, it) }, valueBtn ? "Redefine" : "Edit"),
+        el("button", { class: "lt-link lt-danger", type: "button", "aria-label": `Remove ${kind.toLowerCase()} ${name}`, onclick: () => {
+          if (window.confirm(`Remove “${name}” from ${world.name}?`)) defineChange({ op: "remove" + kind, id: it.id }, `Removed ${name}.`);
+        } }, "Remove")));
+      ul.append(li);
+    }
+    if (extra) ul.append(extra);
+  }
+
+  /* ---------- defining places, stats, bonds, rules, events, quests and the look (MYTHOS-01, flagship) ---------- */
+  const DEFS = [
+    { kind: "Stat", title: "Add a character stat", fields: [], note: "Every character gets this stat. Checks roll a d20 plus it: check Wits vs 12." },
+    { kind: "Place", title: "Add a place", fields: [
+      { k: "name", label: "Name", max: 80, ph: "Glass Reef" },
+      { k: "text", label: "What it's like", area: true, max: 1000, wide: true, ph: "The water turns green and still." },
+      { k: "links", label: "Paths to (place names, comma separated)", wide: true, max: 600, ph: "Gull Dock" }] },
+    { kind: "Relation", title: "Add a bond", fields: [
+      { k: "a", label: "Between", chars: true }, { k: "b", label: "and", chars: true },
+      { k: "label", label: "Called", max: 40, ph: "Trust" }, { k: "value", label: "Starts at", ph: "0", num: true },
+      { k: "min", label: "Lowest", ph: "-10", num: true }, { k: "max", label: "Highest", ph: "10", num: true }] },
+    { kind: "Rule", title: "Add a rule", note: "Rules run after every turn, in order. When: every turn, every 3 turns, while Food <= 0, Food <= 0 (the turn it becomes true), at Ember Isle, Lantern, fact: The seal broke.", fields: [
+      { k: "name", label: "Name", max: 80, ph: "Hunger" },
+      { k: "when", label: "When", max: 200, ph: "every turn" },
+      { k: "then", label: "Then", max: 500, wide: true, ph: "Food -1; Mara and Ilo Trust -1" },
+      { k: "text", label: "What the story says (optional)", area: true, max: 500, wide: true, ph: "The crew goes hungry." },
+      { k: "once", label: "Only once", check: true }] },
+    { kind: "Event", title: "Add an event", note: "Each turn without a waiting event, fate rolls d100 against the chances of the events that can happen. Choices may roll a check.", fields: [
+      { k: "title", label: "Title", max: 80, ph: "Squall" },
+      { k: "chance", label: "Chance in 100", num: true, ph: "20" },
+      { k: "text", label: "What happens", area: true, max: 500, wide: true, ph: "Black clouds roll in." },
+      { k: "when", label: "Only while (optional)", max: 200, ph: "at Glass Reef" },
+      { k: "then", label: "Then, at once (optional)", max: 500, ph: "Food +2" }], choices: true },
+    { kind: "Quest", title: "Add a quest", fields: [
+      { k: "title", label: "Title", max: 80, ph: "Make landfall" },
+      { k: "goal", label: "Done when", max: 200, ph: "at Ember Isle" },
+      { k: "text", label: "What it's about (optional)", area: true, max: 500, wide: true, ph: "Find solid ground." }] },
+    { kind: "Look", title: "Light, weather and sound", note: "Cues come from the capability registry. Planned ones stand in with their fallback until their engine arrives. The look never changes the world itself." },
+  ];
+  const defForms = new Map();
+  function choiceRow(c = {}) {
+    return el("fieldset", { class: "lt-crow" }, el("legend", { class: "lt-sr", text: "Choice" }),
+      el("label", null, "Choice", el("input", { name: "c-label", maxlength: "80", placeholder: "Reef the sails", value: c.label || "" })),
+      el("label", null, "Check (optional)", el("input", { name: "c-check", maxlength: "200", placeholder: "Wits vs 12", value: c.check || "" })),
+      el("label", null, "Then", el("input", { name: "c-then", maxlength: "500", placeholder: "fact: The sails held", value: c.then || "" })),
+      el("label", null, "Else (on a failed check)", el("input", { name: "c-else", maxlength: "500", placeholder: "Hull -3", value: c.else || "" })));
+  }
+  function renderDefs() {
+    const box = $(".lt-defs");
+    if (!box.firstChild) for (const d of DEFS) box.append(buildDef(d));
+    for (const [kind, f] of defForms) {
+      f.det.hidden = (kind === "Relation" && world.characters.length < 2) || (kind === "Look" && !REG);
+      for (const sel of f.form.querySelectorAll("select[data-chars]")) {
+        const v = sel.value;
+        sel.replaceChildren(...world.characters.map((c) => el("option", { value: c.name, text: c.name })));
+        if ([...sel.options].some((o) => o.value === v)) sel.value = v; else if (sel.dataset.k === "b" && sel.options[1]) sel.selectedIndex = 1;
+      }
+      if (kind === "Look") renderLook(f);
+    }
+  }
+  function buildDef(d) {
+    const err = el("p", { class: "lt-err", role: "alert" }), form = el("form", { class: "lt-grid lt-defform", novalidate: true, "data-kind": d.kind });
+    let statRow = null, choices = null;
+    if (d.note) form.append(el("p", { class: "lt-fine wide", text: d.note }));
+    if (d.kind === "Stat") { statRow = fieldRow({ type: "int" }); statRow.querySelector(".lt-x").remove(); statRow.classList.add("wide"); form.append(statRow); }
+    for (const f of d.fields || []) {
+      let ctl;
+      if (f.chars) ctl = el("select", { name: f.k, "data-chars": "1", "data-k": f.k });
+      else if (f.check) ctl = el("input", { type: "checkbox", name: f.k });
+      else if (f.area) ctl = el("textarea", { name: f.k, rows: "2", maxlength: String(f.max), placeholder: f.ph });
+      else ctl = el("input", { name: f.k, maxlength: String(f.max || 12), placeholder: f.ph, inputmode: f.num ? "decimal" : null });
+      form.append(el("label", { class: (f.wide ? "wide" : "") + (f.check ? " lt-checkl" : "") }, f.label, ctl));
+    }
+    if (d.choices) {
+      choices = el("div", { class: "lt-crows wide" });
+      form.append(el("p", { class: "lt-h3 wide", text: "Choices (optional, up to 4)" }), choices,
+        el("button", { class: "btn quiet small", type: "button", onclick: () => { if (choices.children.length < 4) choices.append(choiceRow()); } }, "Add a choice"));
+      choices.append(choiceRow(), choiceRow());
+    }
+    const lookBox = d.kind === "Look" ? el("div", { class: "lt-look wide" }) : null;
+    if (lookBox) form.append(lookBox);
+    const submit = el("button", { class: "btn small", type: "submit" }, d.kind === "Look" ? "Add this cue" : d.title.replace(/^Add an? /, "Add "));
+    const cancel = el("button", { class: "btn quiet small", type: "button", hidden: true, onclick: () => resetDef(d.kind) }, "Cancel");
+    form.append(el("div", { class: "lt-acts wide" }, cancel, submit), err);
+    const sum = el("summary", { class: "lt-h3", text: d.title }), det = el("details", { class: "lt-sec lt-define", "data-def": d.kind }, sum, form);
+    const f = { d, det, form, err, submit, cancel, sum, statRow, choices, lookBox, editing: null };
+    defForms.set(d.kind, f);
+    form.addEventListener("submit", (ev) => { ev.preventDefault(); submitDef(f); });
+    return det;
+  }
+  function resetDef(kind) {
+    const f = defForms.get(kind);
+    f.form.reset(); f.editing = null; f.err.textContent = "";
+    f.sum.textContent = f.d.title; f.submit.textContent = kind === "Look" ? "Add this cue" : f.d.title.replace(/^Add an? /, "Add "); f.cancel.hidden = true;
+    for (const s of f.form.querySelectorAll("select[data-chars]")) s.disabled = false;
+    if (f.choices) f.choices.replaceChildren(choiceRow(), choiceRow());
+    if (f.statRow) { f.statRow.querySelector("[name=type]").disabled = false; }
+    if (kind === "Look") renderLook(f);
+  }
+  /* opens a collection item in its form for changing (an update keeps its id, so rules and history stay joined to it) */
+  function openDef(kind, it) {
+    const f = defForms.get(kind);
+    if (!f) return;
+    resetDef(kind);
+    f.editing = it.id;
+    const set = (k, v) => { const c = f.form.elements[k]; if (c) { if (c.type === "checkbox") c.checked = !!v; else c.value = v == null ? "" : String(v); } };
+    if (kind === "Place") { set("name", it.name); set("text", it.text); set("links", (it.links || []).map((x) => placeName(x)).join(", ")); }
+    if (kind === "Relation") { set("a", charName(it.a)); set("b", charName(it.b)); set("label", it.label); set("value", it.value); set("min", it.min); set("max", it.max); for (const s of f.form.querySelectorAll("select[data-chars]")) s.disabled = true; }
+    if (kind === "Rule") { set("name", it.name); set("when", it.when); set("then", it.then); set("text", it.text); set("once", it.once); }
+    if (kind === "Event") { set("title", it.title); set("chance", it.chance); set("text", it.text); set("when", it.when); set("then", it.then); f.choices.replaceChildren(...(it.choices || []).map(choiceRow)); if (!f.choices.children.length) f.choices.append(choiceRow()); }
+    if (kind === "Quest") { set("title", it.title); set("goal", it.goal); set("text", it.text); }
+    f.sum.textContent = `Change ${it.name || it.title || it.label}`;
+    f.submit.textContent = "Save changes"; f.cancel.hidden = false;
+    f.det.open = true;
+    if (narrow() && !sheet) openSheet();
+    f.det.scrollIntoView({ block: "start", behavior: still() ? "auto" : "smooth" });
+    (f.form.querySelector("input:not([type=checkbox]), textarea") || f.form).focus({ preventScroll: true });
+  }
+  function submitDef(f) {
+    const kind = f.d.kind, fd = new FormData(f.form);
+    let change;
+    if (kind === "Stat") change = { op: "addStat", stat: readRow(f.statRow) };
+    else if (kind === "Look") { change = lookChange(f); if (!change) return; }
+    else {
+      const item = {};
+      for (const x of f.d.fields || []) item[x.k] = x.check ? fd.get(x.k) === "on" : (fd.get(x.k) == null ? "" : fd.get(x.k));
+      if (kind === "Relation" && f.editing) { delete item.a; delete item.b; }
+      if (kind === "Event") item.choices = [...f.choices.children].map((r) => ({ label: r.querySelector("[name=c-label]").value, check: r.querySelector("[name=c-check]").value, then: r.querySelector("[name=c-then]").value, else: r.querySelector("[name=c-else]").value }));
+      change = f.editing ? { op: "update" + kind, id: f.editing, item } : { op: "add" + kind, item };
+    }
+    defineChange(change).then((r) => {
+      if (r && r.ok) { const msg = r.entry ? r.entry.note + "." : "Saved."; resetDef(kind); if (kind !== "Look") f.det.open = false; say(msg); }
+      else f.err.textContent = r ? r.error : (failed && failed.error) || "Not saved.";
+    });
+  }
+  /* the look: the world's presentation cues, picked from the registry; the params each cue takes come from its spec */
+  function renderLook(f) {
+    const box = f.lookBox, caps = REG ? REG.capabilities.filter((c) => ["light", "particles", "ambience"].includes(c.kind)) : [];
+    box.replaceChildren();
+    const list = el("ul", { class: "lt-items lt-cues" }, ...(world.presentation || []).map((c, i) => {
+      const cap = caps.find((x) => x.id === c.cue) || (REG && REG.capabilities.find((x) => x.id === c.cue));
+      const known = !!cap;
+      return el("li", { class: "lt-item" + (known ? "" : " lt-bad") },
+        el("b", { text: c.cue + (c.params && Object.keys(c.params).length ? " · " + Object.values(c.params).join(", ") : "") }),
+        el("small", { text: (/^always$/i.test(c.when) ? "Always" : "When " + c.when) + (known ? (cap.status === "available" ? "" : ` · ${cap.provider} isn't here yet, so ${cap.fallback} stands in`) : " · not in the registry, so it's never shown") }),
+        el("span", { class: "lt-fb" }, el("button", { class: "lt-link lt-danger", type: "button", "aria-label": "Remove the cue " + c.cue, onclick: () => {
+          const next = (world.presentation || []).filter((_, j) => j !== i);
+          defineChange({ op: "setPresentation", cues: next }, "Removed the cue.");
+        } }, "Remove")));
+    }));
+    const pick = el("select", { name: "cue", "aria-label": "Cue" }, ...caps.map((c) => el("option", { value: c.id, text: c.id + (c.status === "available" ? "" : ` (${c.provider}, planned)`) })));
+    const params = el("div", { class: "lt-params lt-grid" });
+    const draw = () => {
+      params.replaceChildren();
+      const cap = caps.find((x) => x.id === pick.value);
+      for (const [k, s] of Object.entries((cap && cap.params) || {})) {
+        let ctl;
+        if (s.type === "enum") ctl = el("select", { name: "p-" + k }, ...s.options.map((o) => el("option", { value: o, text: o })));
+        else ctl = el("input", { name: "p-" + k, inputmode: s.type === "number" ? "decimal" : null, maxlength: "80", placeholder: s.default != null ? String(s.default) : "" });
+        if (s.default != null) ctl.value = String(s.default);
+        params.append(el("label", null, k + (s.type === "number" && s.min != null ? ` (${s.min} to ${s.max})` : ""), ctl));
+      }
+      if (cap) params.append(el("p", { class: "lt-fine wide", text: cap.describe }));
+    };
+    pick.addEventListener("change", draw);
+    box.append(list, el("div", { class: "lt-grid" }, el("label", null, "When", el("input", { name: "cwhen", maxlength: "200", placeholder: "always, or at Glass Reef, or Hull <= 4" })), el("label", null, "Cue", pick)), params);
+    draw();
+  }
+  function lookChange(f) {
+    const fd = new FormData(f.form), cue = fd.get("cue"), cap = REG && REG.capabilities.find((x) => x.id === cue);
+    if (!cap) { f.err.textContent = "Pick a cue."; return null; }
+    const params = {};
+    for (const [k, s] of Object.entries(cap.params || {})) {
+      const v = fd.get("p-" + k);
+      if (v == null || v === "") continue;
+      params[k] = s.type === "number" ? Number(v) : v;
+    }
+    const when = String(fd.get("cwhen") || "").trim() || "always";
+    return { op: "setPresentation", cues: (world.presentation || []).concat([{ when, cue, params }]) };
+  }
   function defineChange(change, msg) {
     if (busy) return Promise.resolve({ ok: false, error: "Still saving the last change." });
     const r = E.define(world, world.rev, change);
@@ -296,9 +688,110 @@
     return save(r.world, world.rev).then((ok) => {
       if (!ok) return { ok: false, error: failed ? failed.error : "Not saved." };
       if (msg) say(msg);
-      render();
+      render(); stage(null);
       return r;
     });
+  }
+
+  /* ---------- the map and the timeline ---------- */
+  /* a deterministic spring layout of the places (same world, same map), normalized into the box */
+  function layout(places) {
+    const n = places.length, idx = new Map(places.map((p, i) => [p.id, i]));
+    const pos = places.map((_, i) => ({ x: Math.cos((i / n) * 6.283) * 0.6 + (i % 3) * 0.01, y: Math.sin((i / n) * 6.283) * 0.6 }));
+    const edges = [];
+    for (const p of places) for (const l of p.links || []) if (idx.has(l)) edges.push([idx.get(p.id), idx.get(l)]);
+    for (let it = 0; it < 240; it++) {
+      const f = pos.map(() => ({ x: 0, y: 0 }));
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        const dx = pos[i].x - pos[j].x, dy = pos[i].y - pos[j].y, d2 = Math.max(0.0004, dx * dx + dy * dy), k = 0.012 / d2;
+        f[i].x += dx * k; f[i].y += dy * k; f[j].x -= dx * k; f[j].y -= dy * k;
+      }
+      for (const [a, b] of edges) {
+        const dx = pos[b].x - pos[a].x, dy = pos[b].y - pos[a].y, d = Math.sqrt(dx * dx + dy * dy) || 0.01, k = (d - 0.45) * 0.08;
+        f[a].x += (dx / d) * k; f[a].y += (dy / d) * k; f[b].x -= (dx / d) * k; f[b].y -= (dy / d) * k;
+      }
+      for (let i = 0; i < n; i++) { pos[i].x += f[i].x - pos[i].x * 0.004; pos[i].y += f[i].y - pos[i].y * 0.004; }
+    }
+    const xs = pos.map((p) => p.x), ys = pos.map((p) => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    return { pos: pos.map((p) => ({ x: x1 > x0 ? 12 + ((p.x - x0) / (x1 - x0)) * 76 : 50, y: y1 > y0 ? 14 + ((p.y - y0) / (y1 - y0)) * 72 : 50 })), edges };
+  }
+  function renderMap() {
+    const box = $(".lt-map"), places = (world && world.places) || [];
+    box.replaceChildren();
+    $(".lt-map-none").hidden = !!places.length;
+    box.hidden = !places.length;
+    if (!places.length) return;
+    const { pos, edges } = layout(places), here = (world.marks || {}).at, NS = "http://www.w3.org/2000/svg";
+    const go = new Set(E.suggestActions(world, 60).filter((s) => s.kind === "travel").map((s) => s.label.replace(/^Go to /, "")));
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
+    for (const [a, b] of edges) {
+      const ln = document.createElementNS(NS, "line");
+      for (const [k, v] of [["x1", pos[a].x], ["y1", pos[a].y], ["x2", pos[b].x], ["y2", pos[b].y]]) ln.setAttribute(k, String(v));
+      if (places[a].id === here || places[b].id === here) ln.setAttribute("class", "lt-hot");
+      svg.append(ln);
+    }
+    box.append(svg);
+    places.forEach((p, i) => {
+      const at = p.id === here, can = !at && go.has(p.name) && !(world.marks || {}).pending;
+      box.append(el("button", { class: "lt-node" + (at ? " lt-here" : "") + (can ? " lt-open-path" : ""), type: "button", style: `left:${pos[i].x}%;top:${pos[i].y}%`,
+        "data-go": can ? `go to ${p.name}` : null, disabled: can ? null : true, "aria-label": at ? `${p.name}, the party is here` : can ? `Go to ${p.name}` : `${p.name}, no path from here` },
+      el("i", { "aria-hidden": "true" }), el("span", { text: p.name })));
+    });
+  }
+  function renderTimeline() {
+    const revs = $(".lt-revs"), scrub = $(".lt-scrub");
+    revs.replaceChildren(); scrub.replaceChildren();
+    if (!world) return;
+    const rows = E.timeline(world), reach = rows.filter((x) => x.reachable);
+    if (reach.length > 1) {
+      const r = el("input", { type: "range", min: String(reach[0].rev), max: String(world.rev), step: "1", value: String(pastRev || world.rev), "aria-label": "Look back to a revision" });
+      r.addEventListener("input", () => inspectRev(Number(r.value) === world.rev ? null : Number(r.value)));
+      scrub.append(el("label", { class: "lt-scrub-l" }, el("span", { text: `Revision ${reach[0].rev} to ${world.rev}` }), r));
+    }
+    for (const x of rows.slice().reverse()) {
+      const what = x.kind === "turn" ? `Turn ${x.turn}` : x.kind === "undo" ? "Undo" : x.kind === "edit" ? "Hand edit" : "World";
+      revs.append(el("li", null, el("button", { class: "lt-rev" + (x.rev === (pastRev || world.rev) ? " on" : "") + (x.undoneBy ? " lt-undone" : ""), type: "button", "data-rev": String(x.rev),
+        disabled: x.reachable ? null : true, title: x.reachable ? null : "Before the world's definition last changed, so it can't be rebuilt", "aria-current": x.rev === (pastRev || world.rev) ? "true" : null },
+      el("span", { class: "lt-rev-n", text: `${x.rev}` }), el("b", { text: what }), el("span", { class: "lt-rev-a", text: (x.narration || x.action || "").slice(0, 90) }),
+      x.story.length ? el("span", { class: "lt-rev-k", text: x.story.map((k) => BEAT[k] || k).join(" · ") }) : null)));
+    }
+  }
+  function inspectRev(rev) {
+    if (!world) { pastRev = null; $(".lt-past").replaceChildren(); return; }
+    pastRev = rev && rev !== world.rev ? rev : null;
+    const box = $(".lt-past");
+    box.replaceChildren();
+    for (const b of pane.querySelectorAll(".lt-rev")) { const on = Number(b.dataset.rev) === (pastRev || world.rev); b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }
+    const sl = pane.querySelector(".lt-scrub input");
+    if (sl) sl.value = String(pastRev || world.rev);
+    root.classList.toggle("lt-looking-back", !!pastRev);
+    if (!pastRev) { box.append(el("p", { class: "lt-fine", text: "Showing now. Pick an earlier revision to see the world as it stood, or to branch a new world from it." })); return; }
+    const r = E.stateAt(world, pastRev);
+    if (!r.ok) { box.append(el("p", { class: "lt-err", text: r.error })); return; }
+    const st = r.state, diff = (a, b) => JSON.stringify(a) !== JSON.stringify(b);
+    const row = (label, then, now) => el("li", { class: diff(then, now) ? "lt-diff" : null }, el("span", { text: label }), el("b", { text: then }), diff(then, now) ? el("small", { text: "now " + now }) : null);
+    const list = el("ul", { class: "lt-then" });
+    if ((world.places || []).length) list.append(row("Place", showVal("at", (st.marks || {}).at || ""), showVal("at", (world.marks || {}).at || "")));
+    for (const f of st.fields) list.append(row(f.label, show(st.values[f.id]), world.values[f.id] === undefined ? "gone" : show(world.values[f.id])));
+    for (const c of st.characters) if (c.stats) { const nowC = world.characters.find((x) => x.id === c.id); list.append(row(c.name, statLine(c, st), nowC ? statLine(nowC) : "gone")); }
+    for (const rl of st.relations || []) { const nowR = (world.relations || []).find((x) => x.id === rl.id); list.append(row(`${charName(rl.a, st)} & ${charName(rl.b, st)} ${rl.label}`, String(rl.value), nowR ? String(nowR.value) : "gone")); }
+    const qd = (m) => ((m && m.done) || []).length;
+    if ((st.quests || []).length) list.append(row("Quests done", String(qd(st.marks)), String(qd(world.marks))));
+    list.append(row("Facts", String(st.facts.length), String(world.facts.length)));
+    box.append(el("p", { class: "lt-kicker", text: `Revision ${pastRev} · after turn ${st.turns}` }),
+      el("p", { class: "lt-fine", text: r.entry.kind === "turn" ? (r.entry.narration || r.entry.action) : r.entry.note || r.entry.kind }), list,
+      el("div", { class: "lt-acts" },
+        el("button", { class: "btn quiet small", type: "button", "data-act": "now" }, "Back to now"),
+        el("button", { class: "btn small", type: "button", "data-act": "branch" }, "Branch a new world from here")),
+      el("p", { class: "lt-fine", text: "Looking back changes nothing. A branch is a separate world that starts here; this one stays exactly as it is." }));
+  }
+  function branchHere() {
+    if (!world || !pastRev || busy) return;
+    const r = E.branch(world, pastRev);
+    if (!r.ok) { alertMsg(r.error); return; }
+    closeSheet();
+    addWorld(r.world, `${r.world.name} is a new world. ${world.name} is unchanged.`);
   }
 
   /* ---------- worlds on this device ---------- */
@@ -306,7 +799,7 @@
     const l = store ? store.list() : { ok: false, worlds: [], error: "This browser won't save here." };
     for (const ul of pane.querySelectorAll(".lt-worlds")) {
       ul.replaceChildren(...l.worlds.map((w) => el("li", null, el("button", { class: "lt-wbtn" + (world && w.id === world.id ? " on" : ""), type: "button", "aria-current": world && w.id === world.id ? "true" : null,
-        onclick: () => open(w.id) }, el("b", { text: w.name }), el("span", { text: `${w.turns} turn${w.turns === 1 ? "" : "s"} · revision ${w.rev}` })))));
+        onclick: () => open(w.id) }, el("b", { text: w.name }), el("span", { text: `${w.turns} turn${w.turns === 1 ? "" : "s"} · revision ${w.rev}` + (w.origin ? " · a branch" : "") })))));
       if (!l.ok) ul.append(el("li", { class: "lt-err", text: l.error }));
       for (const d of l.damaged || []) ul.append(el("li", { class: "lt-err", text: `${d.name || "A world"} can't be opened: ${d.error}` }));
     }
@@ -328,6 +821,8 @@
       else chips.push(`${f.label} = `);
     }
     chips.splice(10);
+    const ints = (world.charFields || []).filter((f) => f.type === "int");
+    if (ints.length) chips.push(`check ${ints[0].label} vs 12 then `);
     chips.push("roll d20 vs 12 then ", "fact: ");
     for (const c of chips) box.append(el("button", { class: "lt-chip", type: "button", onclick: () => {
       const cur = input.value.trim();
@@ -349,10 +844,12 @@
         el("div", { class: "lt-acts" }, el("button", { class: "btn quiet small", type: "button", onclick: () => { proposal = null; renderProposal(); input.focus(); } }, "Change it")));
       return;
     }
-    const none = !p.changes.length && !p.rolls.length && !p.factsAdded.length;
+    const none = !p.changes.length && !p.rolls.length && !p.factsAdded.length && !(p.story || []).length;
+    const reacts = (p.story || []).some((b) => ["rule", "quest", "event"].includes(b.kind));
     prop.append(...[el("p", { class: "lt-tk", text: `Preview · turn ${world.turns + 1}` }),
       ...turnBody(p),
       none ? el("p", { class: "lt-fine", text: "Story only. No field changes." }) : null,
+      reacts ? el("p", { class: "lt-fine", text: "Includes how the world answers: its rules, quests and events. Nothing is saved until you confirm." }) : null,
       el("div", { class: "lt-acts" },
         el("button", { class: "btn quiet small", type: "button", "data-act": "cancel" }, "Cancel"),
         el("button", { class: "btn lt-confirm", type: "button", "data-act": "confirm" }, "Confirm turn"))].filter(Boolean));   // native append would print "null"
@@ -366,6 +863,10 @@
     const b = prop.querySelector(".lt-confirm") || prop.querySelector("button");
     if (b) b.focus({ preventScroll: true });
     prop.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" });
+  }
+  function previewAction(text) {
+    if (!world || busy) return;
+    input.value = text; grow(); closeSheet(); preview();
   }
   /* Every write goes through one path: the Web Lock and revision ledger in store.saveSerial, one write at a time. */
   function serial(task) {
@@ -400,7 +901,7 @@
         renderSave();
         return false;
       }
-      world = next; failed = null; alertMsg(null);
+      world = next; failed = null; alertMsg(null); pastRev = null;
       return true;
     });
   }
@@ -413,8 +914,12 @@
       render();
       const last = chron.lastElementChild;
       if (last) { last.classList.add("lt-fresh"); last.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" }); }
-      say(`Turn ${n} saved.`);
-      input.focus({ preventScroll: true });
+      stage(r.entry, last);
+      const waits = world.marks && world.marks.pending ? eventOf(world.marks.pending) : null;
+      say(`Turn ${n} saved.` + (waits ? ` ${waits.title}: choose an answer.` : ""));
+      const first = waits && evBox.querySelector(".lt-choice");
+      if (first) { first.focus({ preventScroll: true }); evBox.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" }); }
+      else input.focus({ preventScroll: true });
     });
   }
   function doUndo() {
@@ -426,9 +931,17 @@
     save(r.world, world.rev).then((ok) => {
       if (!ok) return;
       proposal = null;
-      render();
+      render(); stage(r.entry, chron.lastElementChild);
       say(t.entry.kind === "turn" ? `Undid turn ${t.entry.turn}. Saved as revision ${world.rev}.` : `Undid the hand edit. Saved as revision ${world.rev}.`);
     });
+  }
+
+  /* ---------- presentation: only cues present() picks from the registry ---------- */
+  function stage(entry, node) {
+    if (!world || !REG) { cues = { cues: [], dropped: [] }; if (ST) ST.play([], {}); return; }
+    cues = E.present(world, entry || null, REG, { providers: ST ? ST.providers() : [] });
+    root.dataset.cues = cues.cues.map((c) => c.id).join(" ");
+    if (ST) ST.play(cues.cues, { fresh: !!entry, node });
   }
 
   /* ---------- header, save state, alerts, live announcements ---------- */
@@ -453,21 +966,30 @@
     $(".lt-kicker").textContent = world ? `Living Table · ${world.turns} turn${world.turns === 1 ? "" : "s"}` : "Living Table";
     $(".lt-title").textContent = world ? world.name : "";
     $(".lt-premise").textContent = world ? world.premise : "";
+    const o = $(".lt-origin");
+    o.hidden = !(world && world.origin);
+    o.textContent = world && world.origin ? `A branch of ${world.origin.name}, from turn ${world.origin.turn}.` : "";
     const t = world ? E.undoTarget(world) : { error: "Nothing to undo yet." };
     const u = $(".lt-undo");
     u.disabled = !!t.error;
     u.textContent = t.error ? "Undo" : t.entry.kind === "turn" ? `Undo turn ${t.entry.turn}` : "Undo edit";
     u.title = t.error || "";
+    const snd = $(".lt-sound");
+    snd.hidden = !ST || !REG;
+    snd.textContent = ST && ST.soundOn ? "Sound on" : "Sound off";
+    snd.setAttribute("aria-pressed", ST && ST.soundOn ? "true" : "false");
     renderSave();
   }
 
   function render() {
     const mode = creating || !world ? "create" : "play";
     root.dataset.mode = mode;
+    root.classList.toggle("lt-r2w", r2(world));
     $(".lt-create").hidden = mode !== "create";
     for (const s of [".lt-head", ".lt-chron", ".lt-compose"]) $(s).hidden = mode !== "play";
     if (mode === "create") renderCreate();
-    renderHead(); renderChronicle(); renderInspector(); renderWorlds(); renderChips(); renderProposal();
+    renderHead(); renderScene(); renderChronicle(); renderInspector(); renderWorlds(); renderEvent(); renderChips(); renderProposal();
+    renderMap(); renderTimeline(); inspectRev(pastRev);
     root.classList.toggle("lt-has-world", !!world);
   }
 
@@ -475,16 +997,16 @@
   function open(id) {
     const r = store.load(id);
     if (!r.ok) { alertMsg(r.error); return; }
-    world = r.world; proposal = null; failed = null; creating = false; alertMsg(null);
+    world = r.world; proposal = null; failed = null; creating = false; pastRev = null; alertMsg(null);
     store.setActive(world.id);
-    closeSheet(); render();
+    closeSheet(); render(); stage(null);
   }
   function reloadWorld(note) {
     if (!world || !store) return;
     const r = store.load(world.id);
     if (r.ok) { world = r.world; } else { world = null; }
-    proposal = null;
-    render();
+    proposal = null; pastRev = null;
+    render(); stage(null);
     if (note) alertMsg(note);
   }
   window.addEventListener("storage", (e) => {
@@ -502,20 +1024,38 @@
     else { const l = store && store.list(); if (l && l.ok && l.worlds.length) open(l.worlds[l.worlds.length - 1].id); else renderWorlds(); }
   });
 
-  /* ---------- the world sheet on a phone ---------- */
-  const inspect = $(".lt-inspect"), scrim = $(".lt-scrim"), worldBtn = $(".lt-world-btn");
+  /* ---------- the world sheet and the map sheet on a phone (and the map drawer below ultrawide) ---------- */
+  const inspect = $(".lt-inspect"), atlasEl = $(".lt-atlas"), scrim = $(".lt-scrim"), worldBtn = $(".lt-world-btn"), atlasBtn = $(".lt-atlas-btn");
+  const wideAtlas = () => window.matchMedia("(min-width: 2600px)").matches;
   function openSheet() {
+    closeAtlas(true);
     sheet = true; root.classList.add("lt-sheet"); document.body.classList.add("lt-sheet-open"); scrim.hidden = false;
     inspect.setAttribute("role", "dialog"); inspect.setAttribute("aria-modal", "true"); inspect.setAttribute("aria-label", "The world");
     worldBtn.setAttribute("aria-expanded", "true");
     inspect.focus();
   }
-  function closeSheet() {
+  function openAtlas() {
+    if (wideAtlas()) { atlasEl.focus(); return; }
+    if (sheet) closeSheet(true);
+    atlas = true; root.classList.add("lt-atlas-open"); document.body.classList.add("lt-sheet-open"); scrim.hidden = false;
+    atlasEl.setAttribute("role", "dialog"); atlasEl.setAttribute("aria-modal", "true");
+    atlasBtn.setAttribute("aria-expanded", "true");
+    atlasEl.focus();
+  }
+  function closeAtlas(quiet) {
+    if (!atlas) return;
+    atlas = false; root.classList.remove("lt-atlas-open"); if (!sheet) { document.body.classList.remove("lt-sheet-open"); scrim.hidden = true; }
+    atlasEl.removeAttribute("role"); atlasEl.removeAttribute("aria-modal");
+    atlasBtn.setAttribute("aria-expanded", "false");
+    if (!quiet) atlasBtn.focus({ preventScroll: true });
+  }
+  function closeSheet(quiet) {
+    closeAtlas(quiet);
     if (!sheet) return;
     sheet = false; root.classList.remove("lt-sheet"); document.body.classList.remove("lt-sheet-open"); scrim.hidden = true;
     inspect.removeAttribute("role"); inspect.removeAttribute("aria-modal");
     worldBtn.setAttribute("aria-expanded", "false");
-    worldBtn.focus({ preventScroll: true });
+    if (!quiet) worldBtn.focus({ preventScroll: true });
   }
 
   /* ---------- events ---------- */
@@ -525,10 +1065,16 @@
   $(".lt-form").addEventListener("submit", (e) => { e.preventDefault(); preview(); });
   pane.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    if (sheet) { e.preventDefault(); closeSheet(); }
+    if (sheet || atlas) { e.preventDefault(); closeSheet(); }
     else if (proposal) { e.preventDefault(); proposal = null; renderProposal(); input.focus(); }
   });
   pane.addEventListener("click", (e) => {
+    const g = e.target.closest("[data-go]");
+    if (g && pane.contains(g) && !g.disabled) { previewAction(g.dataset.go); return; }
+    const ch = e.target.closest("[data-choice]");
+    if (ch && pane.contains(ch)) { previewAction(chooseAction(Number(ch.dataset.choice))); return; }
+    const rv = e.target.closest("[data-rev].lt-rev");
+    if (rv && pane.contains(rv) && !rv.disabled) { inspectRev(Number(rv.dataset.rev)); return; }
     const b = e.target.closest("[data-act]");
     if (!b || !pane.contains(b)) return;
     const act = b.dataset.act;
@@ -536,7 +1082,16 @@
     else if (act === "cancel") { proposal = null; renderProposal(); input.focus(); }
     else if (act === "undo") doUndo();
     else if (act === "sheet") openSheet();
+    else if (act === "atlas") openAtlas();
     else if (act === "close") closeSheet();
+    else if (act === "now") inspectRev(null);
+    else if (act === "branch") branchHere();
+    else if (act === "sound" && ST) { ST.toggleSound(); renderHead(); say(ST.soundOn ? "Sound is on for this visit." : "Sound is off."); }
+    else if (act === "example") {
+      let w;
+      try { w = exampleWorld(); } catch (err) { alertMsg("The example world couldn't be built: " + err.message); return; }
+      addWorld(w, `${w.name} is ready. The crew is at Gull Dock.`);
+    }
     else if (act === "new") { creating = true; proposal = null; closeSheet(); render(); const n = $(".lt-create input"); if (n) n.focus(); }
     else if (act === "export" && world) {
       const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(E.exportWorld(world), null, 1)], { type: "application/json" })), download: `mythos-world-${world.name.replace(/[^\w-]+/g, "-").slice(0, 40)}-rev${world.rev}.json` });
@@ -565,7 +1120,7 @@
         if (world !== gone) return;
         const next = store.list().worlds[0];
         world = null; closeSheet();
-        if (next) open(next.id); else render();
+        if (next) open(next.id); else { render(); stage(null); }
       });
     }
   });
@@ -584,7 +1139,8 @@
       f.querySelector(".lt-err").textContent = r && r.ok ? "" : (r ? r.error : failed && failed.error) || "";
     });
   });
-  window.matchMedia("(max-width: 899px)").addEventListener("change", () => { if (!narrow()) closeSheet(); });
+  window.matchMedia("(max-width: 899px)").addEventListener("change", () => { if (!narrow()) closeSheet(true); });
+  window.matchMedia("(min-width: 2600px)").addEventListener("change", () => { if (wideAtlas()) closeAtlas(true); });
 
   /* ---------- start: the active world, else the newest, else the blank-world form ---------- */
   (function start() {
@@ -592,7 +1148,7 @@
     const l = store.list();
     if (!l.ok) { creating = true; render(); alertMsg(l.error); return; }
     const id = store.active(), pick = l.worlds.find((w) => w.id === id) || l.worlds[l.worlds.length - 1];
-    if (pick) { world = pick; render(); } else { creating = true; render(); }
+    if (pick) { world = pick; render(); stage(null); } else { creating = true; render(); }
   })();
-  window.MYTHOS_TABLE = { get world() { return world; }, get proposal() { return proposal; }, render };
+  window.MYTHOS_TABLE = { get world() { return world; }, get proposal() { return proposal; }, get cues() { return cues; }, render };
 })();

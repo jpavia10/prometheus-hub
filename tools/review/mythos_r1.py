@@ -208,7 +208,7 @@ def run(base, out, before_base=None):
 
             # phone: the world sheet; desk: the inspector beside the story
             if name == "phone":
-                p.evaluate("scrollTo(0, 0)"); p.get_by_role("button", name="Fields & cast", exact=True).click(); p.wait_for_timeout(450)
+                p.evaluate("scrollTo(0, 0)"); p.get_by_role("button", name="World", exact=True).click(); p.wait_for_timeout(450)
                 r["sheet_open"] = p.evaluate("(() => { const s = document.querySelector('.lt-inspect').getBoundingClientRect(); return s.top >= 0 && s.bottom <= innerHeight + 1 && s.left >= 0 && s.right <= innerWidth + 1; })()")
                 p.screenshot(path=f"{out}/{name}-5-world-sheet.png")
                 r["sheet_clipped"] = p.evaluate("""(() => { const s = document.querySelector('.lt-inspect'); const bad = []; let n = 0;

@@ -289,3 +289,12 @@ test("the storyteller proposes through the same door: readable effects only, not
   assert.equal(M.fromSuggestion(w, { effects: ["Credits +1; Hull = 0"] }, REG).ok, false);
   assert.equal(M.fromSuggestion(w, { narration: "The sea; Hull = 0" }, REG).ok, false, "a separator in narration can't start a change");
 });
+
+test("the page's registry mirror is identical to capabilities.json, and the stage handles exactly the registered cues", () => {
+  const src = readFileSync(new URL("../../pillars/mythos/capabilities.js", import.meta.url), "utf8");
+  const sandbox = {};
+  new Function("self", "window", "globalThis", src)(sandbox, sandbox, sandbox);
+  assert.deepEqual(sandbox.MYTHOS_CAPABILITIES, REG);
+  const stage = readFileSync(new URL("../../pillars/mythos/table-stage.js", import.meta.url), "utf8");
+  for (const c of REG.capabilities) assert.ok(stage.includes(`"${c.id}"`), `table-stage.js handles ${c.id}`);
+});
