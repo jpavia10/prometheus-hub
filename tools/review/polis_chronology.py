@@ -62,6 +62,14 @@ with sync_playwright() as p:
         pg.locator("#watch").select_option("w3")
         assert "unknown" in pg.locator("#dossier").inner_text().lower()
         assert pg.evaluate("localStorage.getItem('prometheus.polis.watches')")==raw
+        # Simulate a legacy client deleting a watch, without deleting its history.
+        pg.evaluate("""()=>{const k='prometheus.polis.watches';localStorage.setItem(k,JSON.stringify(JSON.parse(localStorage.getItem(k)).filter(w=>w.id!=='w2')))}""")
+        pg.goto(base+"?watch=w2",wait_until="load")
+        assert pg.locator("#watch").input_value()=="w2"
+        assert pg.locator(".status-label").inner_text()=="Enacted"
+        assert pg.locator("#save").is_disabled()
+        assert "read-only" in pg.locator("#watch-info").inner_text()
+        assert pg.get_by_role("button",name="Correct this observation").count()==0
         assert pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
         assert not errors and not external,(errors,external)
         print(f"PASS {w}x{h}: two active watches, explicit status, unknown effective date, conflict, retained correction, no external requests")
