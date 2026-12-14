@@ -18,23 +18,43 @@
     ],
   });
 
-  const DEFAULT_STOCK = [
-    { id: "qm-s1", name: "Padded Poly Mailers (8.5×12)", category: "shipping", location: "Office shelf", onHand: 8, par: 20, corridor: "ship" },
-    { id: "qm-s2", name: "2-inch Acrylic Packing Tape Rolls", category: "shipping", location: "Office shelf", onHand: 2, par: 4, corridor: "bakersfield" },
-    { id: "qm-s3", name: "Drinking Water Jugs (5-gal / 1-gal)", category: "homestead", location: "Pantry / Garage", onHand: 6, par: 10, corridor: "bakersfield" },
-    { id: "qm-s4", name: "Propane / Isobutane Canisters", category: "emergency", location: "Garage bay", onHand: 2, par: 4, corridor: "bakersfield" },
-    { id: "qm-s5", name: "Deck Structural Screws (#9 SD / Ledger)", category: "workshop", location: "Workshop bin", onHand: 0, par: 2, corridor: "bakersfield" },
-    { id: "qm-s6", name: "AA / CR123A Headlamp & Radio Cells", category: "emergency", location: "Bastion kit", onHand: 8, par: 16, corridor: "valencia" },
-  ];
-
   const DEFAULT_STOPS = [
     { id: "qm-p1", item: "Simpson Strong-Tie ZMAX joist hangers & structural screws", corridor: "bakersfield", store: "Home Depot Bakersfield", qty: 1, estSave: 18, source: "hearth", done: false },
     { id: "qm-p2", item: "Bulk pantry & potable water rotation restock", corridor: "bakersfield", store: "Costco Bakersfield", qty: 1, estSave: 24, source: "bastion", done: false },
   ];
 
-  if (!S.get("seedV1")) {
-    if (!S.list("stock").length) S.set("stock", DEFAULT_STOCK);
-    S.set("seedV1", 1);
+  // Do not seed invented physical inventory on a fresh device. Existing legacy
+  // stock rows are retained byte-for-byte until an explicit owner observation.
+  let stockWriter=null, stockWriterError="", stockBusy=false, stockEdit=null;
+  const STOCK_KEY="prometheus.quartermaster.stock";
+  function stockSnapshot(){
+    try{
+      const raw=localStorage.getItem(STOCK_KEY);
+      if(raw===null)return {ok:true,raw:null,rows:[]};
+      if(stockWriter){const result=stockWriter.read();return result.ok?result:{...result,rows:[]};}
+      const rows=JSON.parse(raw);
+      if(!Array.isArray(rows)||rows.some(r=>!r||typeof r.id!=="string"||!r.id)||new Set(rows.map(r=>r.id)).size!==rows.length)throw Error("Invalid stock list");
+      return {ok:true,raw,rows};
+    }catch(_){return {ok:false,rows:[],error:"Stock ledger could not be read. Original bytes were not changed."};}
+  }
+  const stockRows=()=>stockSnapshot().rows.filter(r=>!r.archived);
+  const knownCount=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0;
+  const fieldCount=el=>el.value.trim()===""?null:Number(el.value);
+  function observationText(it){
+    return knownCount(it.onHand)?String(it.onHand)+(it.unit?" "+it.unit:" · unit unknown"):"Quantity unknown";
+  }
+  import("./stock-writer.mjs").then(m=>{
+    try{stockWriter=m.createStockWriter({storage:localStorage,locks:navigator.locks});if(!navigator.locks)stockWriterError="Exclusive writes unavailable; inventory is read-only.";}
+    catch(_){stockWriterError="Storage unavailable; inventory is read-only.";}
+    paint();notify();
+  }).catch(()=>{stockWriterError="Stock engine unavailable; inventory is read-only.";paint();notify();});
+  async function writeStock(intent){
+    if(stockBusy)return false;
+    if(!stockWriter||stockWriterError){toast(stockWriterError||"Stock engine is loading.");return false;}
+    stockBusy=true;
+    try{const r=await stockWriter.transaction(intent);toast(r.ok?(r.replayed?"Already recorded.":"Inventory change saved.") : r.error);return r.ok;}
+    catch(_){toast("Inventory write failed. Reopen before retrying.");return false;}
+    finally{stockBusy=false;paint();notify();}
   }
   /* The run queue is the owner's own (Muse's phone walks, 12 Dec 2026: a device that never used Quartermaster showed two example
      stops as a real queue and "$23 bundle savings"). Examples are no longer queued, and the two left on a device untouched go, once. */
@@ -130,7 +150,7 @@
       return dd <= 45;
     });
     const selling = readExternalList("prometheus.selling.items");
-    const pkg = C.agoraPackagingCheck(selling, S.list("stock"));
+    const pkg = C.agoraPackagingCheck(selling, stockRows());
     const cutlist = Array.isArray(window.HEARTH_CUTLIST) ? window.HEARTH_CUTLIST : [];
     const trips = upcomingTrips();
     return { bastion, pkg, cutlist, trips };
@@ -212,12 +232,26 @@
         <form id="qm-stock-form" class="qm-form-grid">
           <label>Consumable<input name="name" required placeholder="e.g. Bubble wrap roll"></label>
           <label>Category<select name="category"><option value="homestead">Homestead</option><option value="shipping">Agora Shipping</option><option value="workshop">Hearth / Workshop</option><option value="emergency">Bastion / Emergency</option></select></label>
-          <label>On Hand<input name="onHand" type="number" min="0" value="1"></label>
-          <label>Target Par<input name="par" type="number" min="1" value="4"></label>
+          <label>Observed quantity<input name="onHand" type="number" min="0" max="100000000" step="any" placeholder="Unknown"></label>
+          <label>Unit<input name="unit" maxlength="60" placeholder="each, box, gallon…"></label>
+          <label>Bin / location<input name="location" required maxlength="200" placeholder="e.g. Office shelf"></label>
+          <label>Target par<input name="par" type="number" min="0" max="100000000" step="any" placeholder="Unknown"></label>
           <label>Default Source<select name="corridor">${C.CORRIDORS.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>
           <div style="display:flex;align-items:end"><button class="btn" type="submit">Save Stock Item</button></div>
         </form>
+        <p class="stat-s" id="qm-stock-status" role="status"></p>
+        <label class="stat-s"><input type="checkbox" id="qm-show-archived"> Show archived items</label>
         <div id="qm-stock-list" style="margin-top:14px"></div>
+        <dialog id="qm-stock-edit" aria-labelledby="qm-stock-edit-title" style="max-width:min(520px,calc(100vw - 32px));width:100%;border:1px solid #526359;border-radius:12px;background:#14211f;color:#eef5ef;padding:22px">
+          <h2 id="qm-stock-edit-title">Record observation</h2><p class="stat-s" id="qm-stock-edit-current"></p>
+          <form id="qm-stock-edit-form" class="qm-form-grid">
+            <label>Observed quantity<input name="count" type="number" min="0" max="100000000" step="any" placeholder="Unknown"></label>
+            <label>Unit<input name="unit" maxlength="60" placeholder="Unknown"></label>
+            <label>Reason<input name="reason" required maxlength="300" placeholder="Physical count, reconciliation…"></label>
+            <p class="stat-s">Blank count means unknown, not zero. Existing history is retained.</p>
+            <div class="row-actions"><button class="btn" type="submit">Confirm observation</button><button class="btn quiet" type="button" id="qm-stock-edit-cancel">Cancel</button></div>
+          </form>
+        </dialog>
       </div>
     </section>
 
@@ -259,7 +293,8 @@
   function paint() {
     const stops = S.list("stops");
     const openStops = stops.filter((s) => s && !s.done);
-    const stock = S.list("stock");
+    const stockView=stockSnapshot();
+    const stock = stockView.rows.filter(r=>!r.archived);
     const deficits = C.parDeficits(stock);
     const mpg = garageMpg();
     const bakStops = openStops.filter((s) => s.corridor === "bakersfield").length;
@@ -319,33 +354,38 @@
       paint(); notify();
     }));
 
-    // Stock par ledger
+    // Stock register: distinguish unknown observations from numerical zero.
     const stBox = $("#qm-stock-list");
     stBox.innerHTML = "";
-    stock.forEach((it) => {
-      const low = Number(it.onHand || 0) < Number(it.par || 0);
-      stBox.append(h("div.kv" + (low ? ".qm-par-low" : ""), null,
-        h("span", null,
-          h("b", null, it.name), " ",
-          h("span.pill" + (low ? ".soon" : ""), null, `${it.onHand} / ${it.par} par`),
-          h("br"),
-          h("span.stat-s", null, `${it.category} · ${it.location || "homestead"}`)
-        ),
-        h("span.row-actions", null,
-          h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("stock", it.id, { onHand: Math.max(0, (+it.onHand || 0) - 1) }); paint(); notify(); } }, "−1"),
-          h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("stock", it.id, { onHand: (+it.onHand || 0) + 1 }); paint(); notify(); } }, "+1"),
-          low ? h("button.btn.quiet.small", {
-            type: "button",
-            onclick: () => {
-              const need = Math.max(1, (+it.par || 1) - (+it.onHand || 0));
-              if (S.list("stops").some((x) => !x.done && x.item === `Restock ${it.name}`)) { toast(`${it.name} is already on the run`); return; }   // no double queue (Muse, 12 Dec 2026)
-              S.add("stops", { item: `Restock ${it.name}`, corridor: it.corridor || "bakersfield", store: it.category, qty: need, source: "par", done: false });
-              toast(`Queued ${need} × ${it.name} onto run`); paint(); notify();
-            },
-          }, "Queue restock") : null,
-          h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("stock", it.id); paint(); notify(); } }, "×")
-        )
-      ));
+    const writable=!!stockWriter&&!stockWriterError&&stockView.ok&&!stockBusy;
+    $("#qm-stock-form").querySelector('button[type="submit"]').disabled=!writable;
+    $("#qm-stock-status").textContent=stockView.ok?(stockWriterError||(!stockWriter?"Stock engine loading…":stock.length+" active stock items · existing unverified counts remain recorded as legacy observations.")):(stockView.error||"Inventory unavailable. Original data preserved.");
+    const visible=stockView.rows.filter(it=>!it.archived||$("#qm-show-archived").checked);
+    if(!visible.length)stBox.append(h("p.empty",null,stockView.ok?"No stock items recorded. Add an observed item when ready.":"Inventory held for review."));
+    visible.forEach(it=>{
+      const low=knownCount(it.onHand)&&knownCount(it.par)&&it.onHand<it.par;
+      const journal=Object.hasOwn(it,"procurement");
+      const last=Array.isArray(it.stockAudit)&&it.stockAudit.length?it.stockAudit[it.stockAudit.length-1]:null;
+      const observed=it.observedAt?"Observed "+it.observedAt.slice(0,10):"Observation date unknown";
+      stBox.append(h("div.kv"+(low?".qm-par-low":""),null,
+        h("span",null,h("b",null,it.name||"Unnamed stock")," ",h("span.pill"+(low?".soon":""),null,observationText(it)+(knownCount(it.par)?" / "+it.par+" target":" / target unknown")),h("br"),
+          h("span.stat-s",null,`${it.category||"Uncategorized"} · ${it.location||"Bin unknown"} · ${observed}${it.archived?" · Archived":""}${it.source==="owner-observation"?" · Owner observation":" · Legacy, unverified"}`),
+          last?h("p.stat-s",null,"Last adjustment: "+last.reason):null),
+        h("span.row-actions",null,
+          !it.archived?h("button.btn.quiet.small",{type:"button",disabled:!writable||journal,onclick:()=>openStockEdit(it,stockView.raw)},"Adjust count"):null,
+          !it.archived&&low?h("button.btn.quiet.small",{type:"button",onclick:()=>{
+            const need=Math.max(1,it.par-it.onHand);
+            if(S.list("stops").some(x=>!x.done&&x.stockId===it.id)){toast("This stock item is already on a run");return;}
+            if(S.list("stops").some(x=>!x.done&&!x.stockId&&x.item==="Restock "+it.name)){toast("Review the similarly named legacy stop first.");return;}
+            S.add("stops",{item:"Restock "+it.name,corridor:it.corridor||"bakersfield",store:it.category||"Supply",qty:need,unit:it.unit??null,stockId:it.id,source:"par",done:false});
+            paint();notify();
+          }},"Queue restock"):null,
+          h("button.btn.quiet.small",{type:"button",disabled:!writable||journal,onclick:()=>{
+            const kind=it.archived?"restore":"archive";
+            if(!it.archived&&!confirm("Archive this stock item? Its observations will be retained."))return;
+            writeStock({kind,stockId:it.id,expectedRaw:stockView.raw,input:{at:new Date().toISOString()}});
+          }},it.archived?"Restore":"Archive")
+        )));
     });
 
     // Cross-Pillar Sync Feed
@@ -535,10 +575,29 @@
     f.note.value = ""; toast("Published valley run to Kairos"); paint(); notify();
   });
 
-  $("#qm-stock-form").addEventListener("submit", (e) => {
-    e.preventDefault(); const f = e.target;
-    S.add("stock", { name: f.name.value.trim(), category: f.category.value, location: "Homestead", onHand: +f.onHand.value || 0, par: +f.par.value || 1, corridor: f.corridor.value });
-    f.reset(); f.onHand.value = 1; f.par.value = 4; toast("Saved stock item"); paint(); notify();
+  $("#qm-stock-form").addEventListener("submit", async e=>{
+    e.preventDefault();if(stockBusy)return;const f=e.target,snapshot=stockSnapshot();if(!snapshot.ok)return toast(snapshot.error);
+    const id=crypto.randomUUID();
+    const input={id,name:f.elements.name.value,category:f.elements.category.value,location:f.elements.location.value,corridor:f.elements.corridor.value,onHand:fieldCount(f.elements.onHand),par:fieldCount(f.elements.par),unit:f.elements.unit.value.trim()||null,at:new Date().toISOString()};
+    if(await writeStock({kind:"register",stockId:id,expectedRaw:snapshot.raw,input}))f.reset();
+  });
+  $("#qm-show-archived").addEventListener("change",()=>paint());
+  function openStockEdit(it,raw){
+    stockEdit={id:it.id,raw};
+    const f=$("#qm-stock-edit-form");
+    f.elements.count.value=knownCount(it.onHand)?String(it.onHand):"";
+    f.elements.unit.value=it.unit||"";f.elements.reason.value="";
+    $("#qm-stock-edit-current").textContent=(it.name||"Stock item")+" · "+observationText(it);
+    $("#qm-stock-edit").showModal();f.elements.count.focus();
+  }
+  $("#qm-stock-edit-cancel").onclick=()=>$("#qm-stock-edit").close();
+  $("#qm-stock-edit").addEventListener("close",()=>{stockEdit=null;});
+  $("#qm-stock-edit-form").addEventListener("submit",async e=>{
+    e.preventDefault();if(!stockEdit||stockBusy)return;const f=e.target;
+    const edit=stockEdit;const input={id:crypto.randomUUID(),at:new Date().toISOString(),reason:f.elements.reason.value,count:fieldCount(f.elements.count),unit:f.elements.unit.value.trim()||null};
+    const button=f.querySelector('button[type="submit"]');button.disabled=true;
+    try{if(await writeStock({kind:"adjust",stockId:edit.id,expectedRaw:edit.raw,input}))$("#qm-stock-edit").close();}
+    finally{button.disabled=false;}
   });
 
   ["qc-cor", "qc-mpg", "qc-gas", "qc-wear", "qc-ship", "qc-stops", "qc-piggy"].forEach((id) => {
@@ -555,7 +614,7 @@
     selectCorridor(id) { activeCorridorFilter = activeCorridorFilter === id ? "all" : id; paint(); notify(); },
     data() {
       const stops = S.list("stops").filter((s) => s && !s.done);
-      const stock = S.list("stock");
+      const stock = stockRows();
       const deficits = C.parDeficits(stock);
       const mpg = garageMpg();
       const nodes = C.CORRIDORS.map((c) => {
