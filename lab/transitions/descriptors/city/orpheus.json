@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~orpheus.curtain-stage.v1",
+  "origin": {
+    "scene": "exterior:orpheus",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "orpheus",
+    "scene": "exterior:orpheus",
+    "route": "../../pillars/orpheus/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Music data. The atlas lists no route yet, so this is a lab/threshold descriptor until the app exists. Landmark: The curtain beside the harp."
+  },
+  "style": {
+    "signature": "curtain-stage",
+    "family": "curtain-stage",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "Strings of the harp light as hairline rays that fan across the terrace; the camera passes along the rays as the curtain beside it parts like a stage.",
+    "pilot": "district",
+    "params": {
+      "family": "curtain-stage",
+      "accent": "#A38E73",
+      "focal": {
+        "x": 0.138,
+        "y": 0.247
+      },
+      "emblem": "M8 17V6l12-3v11M8 10l12-3M8 17a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0Zm12-3a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0Z",
+      "seed": 2737,
+      "scene": "orpheus",
+      "name": "Music",
+      "interior": "planned"
+    },
+    "interaction": "pluck (pointer or tilt steers pilots/scenes.mjs#orpheus; never required; tap/key skips)"
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "VEIL"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.curtain-stage"
+      ]
+    },
+    "immersive": {
+      "durationMs": 3400,
+      "layers": [
+        "plate",
+        "procedural:district.curtain-stage"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-orpheus@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.138,
+        "y": 0.247
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-orpheus@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.138,
+        "y": 0.247
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Music"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 4900,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
+}

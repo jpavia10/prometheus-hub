@@ -1,0 +1,121 @@
+{
+ "$schema": "../schema/transition-descriptor.v1.schema.json",
+ "descriptor": "prometheus.transition",
+ "version": 1,
+ "id": "tx.city~athenaeum.portico-constellation.v1",
+ "origin": {
+  "scene": "city",
+  "anchor": "WORLD"
+ },
+ "destination": {
+  "pillar": "athenaeum",
+  "scene": "exterior:athenaeum",
+  "route": "../../pillars/athenaeum/",
+  "routeKind": "hub-page",
+  "note": "Establishes the transition language only; the Athenaeum interior is not built or approved here."
+ },
+ "style": {
+  "signature": "portico-constellation",
+  "family": "library-portico",
+  "grammar": [
+   "approach",
+   "landmark-match",
+   "threshold",
+   "arrival"
+  ],
+  "motif": "vertical symmetric parting + growing knowledge graph; no words or invented history",
+  "params": {
+   "interior": "planned"
+  },
+  "acts": [
+   "threshold",
+   "passage",
+   "interior-preview",
+   "open"
+  ],
+  "interaction": "pointer/tilt steers the scene (never required; tap/key skips)"
+ },
+ "anchors": {
+  "entry": "WORLD",
+  "exit": "VEIL"
+ },
+ "levels": {
+  "direct": {
+   "durationMs": 0
+  },
+  "expressive": {
+   "durationMs": 1400,
+   "layers": [
+    "procedural:athenaeum.portico"
+   ]
+  },
+  "immersive": {
+   "durationMs": 7600,
+   "layers": [
+    "plate",
+    "video",
+    "procedural:athenaeum.portico"
+   ]
+  }
+ },
+ "variants": {
+  "portrait": {
+   "video": "transitions/athenaeum-arrival-portrait@1",
+   "plate": null,
+   "poster": "transitions/athenaeum-arrival-portrait-poster-last@1",
+   "fit": "cover-focal",
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "landscape": {
+   "video": "transitions/athenaeum-portico-wide@1",
+   "plate": "transitions/plate-athenaeum-portico-16x9@1",
+   "poster": "transitions/athenaeum-portico-wide-poster-last@1",
+   "fit": "cover-focal",
+   "focal": {
+    "x": 0.5,
+    "y": 0.6
+   }
+  },
+  "ultrawide": {
+   "inherit": "landscape",
+   "fit": "contain-with-wings"
+  }
+ },
+ "accessibility": {
+  "reducedMotion": "poster-crossfade",
+  "reducedMotionMs": 240,
+  "flashSafe": true,
+  "announce": "Opening the Athenaeum"
+ },
+ "audio": {
+  "default": "off",
+  "source": "synth",
+  "synth": "athenaeum.pad",
+  "peakGain": 0.05
+ },
+ "resources": {
+  "maxBytes": 6000000,
+  "requiresWebGL": false,
+  "prefetch": "on-intent",
+  "readsDestinationData": false
+ },
+ "fallback": {
+  "order": [
+   "procedural",
+   "poster",
+   "instant"
+  ],
+  "assetTimeoutMs": 1200,
+  "hardCapMs": 9000,
+  "offline": "procedural"
+ },
+ "provenance": "lab/transitions/PROVENANCE.md#athenaeum",
+ "interior": {
+  "status": "planned",
+  "preview": "procedural-placeholder",
+  "note": "V4.1 P3 names the Athenaeum library as the first interior pilot; not built or approved (G3). The transition shows a labelled preview only."
+ }
+}

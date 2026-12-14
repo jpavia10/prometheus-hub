@@ -10,11 +10,12 @@
   /* DAYBOOK_CONTRACT_START */
 function civilDate(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+"T12:00:00Z");return Number.isFinite(+d)&&d.toISOString().slice(0,10)===s;}
 function civilAdd(s,n){if(!civilDate(s)||!Number.isInteger(n))throw Error("Invalid civil date");const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function neutralTitle(row){if(row&&row.source==="kin")return "Family date \u00b7 open in Kin";if(row&&row.source==="odyssey")return "Trip \u00b7 open in Odyssey";return String(row?.title||"Untitled obligation");}
 function projectDay(events,deadlines,date){
  if(!civilDate(date))return [];
  const rows=[], own=new Set(), seen=new Set();
  for(const e of events){if(!e||typeof e.id!=="string"||!e.id)continue;own.add(e.id);if(e.date!==date||seen.has("kairos:"+e.id))continue;seen.add("kairos:"+e.id);rows.push({id:e.id,ref:e.id,source:"kairos",title:String(e.title||"Untitled event"),date:e.date,time:typeof e.time==="string"?e.time:"",type:"event",kind:e.pillar||"event"});}
- for(const d of deadlines){if(!d||d.done||d.date!==date||d.source==="kairos"&&own.has(d.ref))continue;const id=d.ref||d.id;if(!id)continue;const key=JSON.stringify([d.source,id]);if(seen.has(key))continue;seen.add(key);rows.push({...d,title:String(d.title||"Untitled obligation"),type:d.fixed?"reference":"obligation"});}
+ for(const d of deadlines){if(!d||d.done||d.date!==date||d.source==="kairos"&&own.has(d.ref))continue;const id=d.ref||d.id;if(!id)continue;const key=JSON.stringify([d.source,id]);if(seen.has(key))continue;seen.add(key);rows.push({...d,title:neutralTitle(d),type:d.fixed?"reference":"obligation"});}
  return rows.sort((a,b)=>(a.time||"").localeCompare(b.time||"")||a.title.localeCompare(b.title));
 }
 function ownerHref(row,records){
@@ -44,11 +45,14 @@ function parseCapture(raw,today){
  const prefix=title.match(/^(school|deadline|due|appt)\s*:\s*/i);if(prefix){kind=prefix[1].toLowerCase()==="due"?"deadline":prefix[1].toLowerCase();title=title.slice(prefix[0].length);}
  const tokens=[...title.matchAll(/\b(?:\d{4}-\d{2}-\d{2}|tomorrow|today|tonight|in\s+\d{1,3}\s+days?|(?:next\s+)?(?:mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?))\b/gi)];
  if(tokens.length!==1)problem=tokens.length?"Multiple dates: choose one in the editor.":"No date found: choose a date in the editor.";
- else{const token=tokens[0][0].toLowerCase();if(/^\d{4}-/.test(token))date=token;else if(token==="tomorrow")date=civilAdd(today,1);else if(token==="today")date=today;else if(token==="tonight"){date=today;problem="Tonight is not an exact time. Confirm a time or leave it all-day.";}else if(token.startsWith("in "))date=civilAdd(today,Number(token.match(/\d+/)[0]));else problem="Weekday wording can be ambiguous. Choose the intended date.";title=title.replace(tokens[0][0]," ");}
+ else{const token=tokens[0][0].toLowerCase();if(/^\d{4}-/.test(token)){if(civilDate(token))date=token;else problem="That date does not exist: choose a real calendar date in the editor.";}else if(token==="tomorrow")date=civilAdd(today,1);else if(token==="today")date=today;else if(token==="tonight"){date=today;problem="Tonight is not an exact time. Confirm a time or leave it all-day.";}else if(token.startsWith("in "))date=civilAdd(today,Number(token.match(/\d+/)[0]));else problem="Weekday wording can be ambiguous. Choose the intended date.";title=title.replace(tokens[0][0]," ");}
  const times=[...title.matchAll(/\b(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)|\d{1,2}:\d{2})\b/gi)];
  if(times.length>1)problem="Multiple times: choose one in the editor.";
  if(times.length===1){const t=times[0][0].match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);let hour=+t[1],minute=+(t[2]||0);if((t[3]&&(hour<1||hour>12))||(!t[3]&&hour>23)||minute>59)problem="Invalid time: correct it before saving.";else{if(t[3])hour=hour%12+(t[3].toLowerCase()==="pm"?12:0);time=String(hour).padStart(2,"0")+":"+String(minute).padStart(2,"0");}title=title.replace(times[0][0]," ");}
- return {title:title.replace(/\s+/g," ").trim(),date,time,kind,problem};
+ title=title.replace(/\s+/g," ").trim();
+ if(!time&&date&&/\s(?:1[0-2]|[1-9])$/.test(title))problem=problem||"A bare hour is ambiguous: add am/pm or set the time in the editor.";
+ if(!title)problem=problem?problem+" Add a title.":"Add a title before saving.";
+ return {title,date,time,kind,problem};
 }
   /* DAYBOOK_CONTRACT_END */
   const daybookPreview=new URLSearchParams(location.search).get("daybook")==="preview";
@@ -178,16 +182,16 @@ function parseCapture(raw,today){
     const t = day();
     const published = window.PB ? PB.deadlines.list() : [];
     const owned = new Map(S.list("events").filter(e=>e&&typeof e.id==="string").map(e=>[e.id,e]));
-    const bus = published.filter((b) => !b.done && b.source !== "kairos-fixed" && !(b.source === "kairos" && b.date < t)).map(b=>{const e=b.source==="kairos"&&owned.get(b.ref);return e?{...b,title:e.title,date:e.date,time:e.time}:b;});
+    const bus = published.filter((b) => !b.done && b.source !== "kairos-fixed" && !(b.source === "kairos" && b.date < t)).map(b=>{const e=b.source==="kairos"&&owned.get(b.ref);return e?{...b,title:e.title,date:e.date,time:e.time}:{...b,title:neutralTitle(b)};});
     const projected = new Set(published.filter(b=>b.source==="kairos").map(b=>b.ref));
     for(const e of owned.values())if(!projected.has(e.id)&&civilDate(e.date)&&e.date>=t)bus.push({id:e.id,ref:e.id,source:"kairos",title:e.title,date:e.date,time:e.time,kind:"event",localOnly:true});
     const haveRefs = new Set(bus.map((b) => `${b.source}:${b.ref || b.title}`));
     const trips = readCrossList("prometheus.odyssey.trips")
       .filter((tr) => tr && tr.start && tr.start >= t && !haveRefs.has(`odyssey:${tr.id}`) && !haveRefs.has(`odyssey:${tr.name}`))
-      .map((tr) => ({ id: "od_" + tr.id, title: `Trip: ${tr.name || tr.dest || "Odyssey"}`, date: tr.start, source: "odyssey", kind: "trip", fixed: true }));
+      .map((tr) => ({ id: "od_" + tr.id, title: "Trip \u00b7 open in Odyssey", date: tr.start, source: "odyssey", kind: "trip", fixed: true }));
     const kinItems = readCrossList("prometheus.kin.items")
       .filter((it) => it && !it.done && it.due && it.due >= t && !haveRefs.has(`kin:${it.id}`))
-      .map((it) => ({ id: "kn_" + it.id, title: `Kin: ${it.title || it.text || "Family item"}`, date: it.due, source: "kin", kind: "family", fixed: true }));
+      .map((it) => ({ id: "kn_" + it.id, title: "Family date \u00b7 open in Kin", date: it.due, source: "kin", kind: "family", fixed: true }));
     const fixed = fixedRows().filter((f) => f.date >= t).map((f) => ({ id: "fx_" + f.date, title: f.name, date: f.date, source: "kairos-fixed", kind: f.kind, fixed: true, penalty: f.penalty, url: f.url, agency: f.agency, repeats: f.repeats, ref: f.ref }));
     return [...bus, ...trips, ...kinItems, ...fixed].sort((a, b) => a.date.localeCompare(b.date));
   };

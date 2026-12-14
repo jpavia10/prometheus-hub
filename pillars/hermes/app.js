@@ -211,14 +211,14 @@
       const cur = JSON.parse(localStorage.getItem(k) || "[]");
       cur.unshift({ id: "hm-" + Date.now().toString(36), sender: m.from, box: m.box, note: m.about, addedAt: day() });
       localStorage.setItem(k, JSON.stringify(cur.slice(0, 100)));
-      if (window.PB && PB.events) PB.events.publish({ type: "privacy.unsubscribe", pillar: "hermes", title: "Opt-out queued: " + m.from });
+      if (window.PB && PB.events) PB.events.publish({ type: "privacy.unsubscribe", pillar: "hermes", title: "Hermes opt-out queued", ref: m.id });
       toast(`Sent "${m.from}" to Privacy queue`);
     } catch (_) { toast("Could not queue to Privacy."); }
   }
 
   function sendPaidToBus(m) {
     if (window.PB && m.amount) {
-      PB.money.add({ kind: "bill", amount: -Math.abs(+m.amount), date: day(), source: "hermes", label: `${m.from} · ${m.about}` });
+      PB.money.add({ kind: "bill", amount: -Math.abs(+m.amount), date: day(), source: "hermes", label: "Hermes bill payment" });
     }
     S.update("mail", m.id, { done: day(), paidLogged: true });
     toast("Marked done & logged to money bus");
@@ -286,7 +286,7 @@
     if (!window.PB) return;
     for (const m of S.list("mail")) {
       if (m.done || !m.due) PB.deadlines.unpublish("hermes", m.id);
-      else PB.deadlines.publish({ title: (KINDS[m.kind] || "Mail") + " · " + m.from, date: m.due, source: "hermes", kind: m.kind, ref: m.id });
+      else PB.deadlines.publish({ title: "Hermes mail follow-up", date: m.due, source: "hermes", kind: m.kind, ref: m.id });
     }
   }
 

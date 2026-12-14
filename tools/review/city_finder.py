@@ -25,6 +25,7 @@ with sync_playwright() as p:
         assert page.evaluate("document.activeElement.id==='world'")
         assert page.locator('#plates .plane').first.evaluate('(el)=>el.style.transform')==before
         page.keyboard.press('/')
+        page.wait_for_function("document.getElementById('drawer').open",timeout=3000)
         page.locator('#query').fill('SECRET-CANARY')
         assert page.locator('#rows .finder-row').count()==0
         page.locator('#query').fill('Learning')

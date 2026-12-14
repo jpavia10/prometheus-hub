@@ -1,0 +1,298 @@
+{
+ "emulated": true,
+ "base": "local static copy of the hub",
+ "runs": [
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Observatory",
+   "wallMs": 3658,
+   "url": "/prometheus-hub/pillars/observatory/",
+   "arrival": true,
+   "id": "observatory",
+   "descriptor": "tx.city~observatory.celestial-lens.v1",
+   "clickToScriptMs": 1518,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1126.800000000745
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Observatory"
+  },
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Athenaeum",
+   "wallMs": 2628,
+   "url": "/prometheus-hub/pillars/athenaeum/",
+   "arrival": true,
+   "id": "athenaeum",
+   "descriptor": "tx.city~athenaeum.portico-constellation.v1",
+   "clickToScriptMs": 394,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1527
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Athenaeum"
+  },
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Polis",
+   "wallMs": 2452,
+   "url": "/prometheus-hub/pillars/polis/",
+   "arrival": true,
+   "id": "polis",
+   "descriptor": "tx.city~polis.council-threshold.v1",
+   "clickToScriptMs": 365,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1129
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Polis · Civic & Legal Watch"
+  },
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Garage",
+   "wallMs": 5383,
+   "url": "/prometheus-hub/pillars/garage/",
+   "arrival": true,
+   "id": "garage",
+   "descriptor": "tx.city~garage.warm-house-light.v1",
+   "clickToScriptMs": 2573,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1204.2999999988824
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Garage"
+  },
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Kairos",
+   "wallMs": 2430,
+   "url": "/prometheus-hub/pillars/kairos/",
+   "arrival": true,
+   "id": "kairos",
+   "descriptor": "tx.city~kairos.clock-courier.v1",
+   "clickToScriptMs": 177,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1218.6000000014901
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Kairos Meridian"
+  },
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Apollo",
+   "wallMs": 2413,
+   "url": "/prometheus-hub/pillars/apollo/",
+   "arrival": true,
+   "id": "apollo",
+   "descriptor": "tx.city~apollo.stone-arch.v1",
+   "clickToScriptMs": 411,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1132.800000000745
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Apollo Temple"
+  },
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Games",
+   "wallMs": 2500,
+   "url": "/prometheus-hub/pillars/games/",
+   "arrival": true,
+   "id": "games",
+   "descriptor": "tx.city~games.curtain-stage.v1",
+   "clickToScriptMs": 347,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1146.7999999988824
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Ludus Arcade · Games"
+  },
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Forge",
+   "wallMs": 2983,
+   "url": "/prometheus-hub/pillars/forge/",
+   "arrival": true,
+   "id": "forge",
+   "descriptor": "tx.city~forge.forge-workbench.v1",
+   "clickToScriptMs": 821,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1303.199999999255
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Forge"
+  },
+  {
+   "via": "directory->exterior->Enter link",
+   "q": "Odyssey",
+   "wallMs": 2744,
+   "url": "/prometheus-hub/pillars/odyssey/",
+   "arrival": true,
+   "id": "odyssey",
+   "descriptor": "tx.city~odyssey.water-gangway.v1",
+   "clickToScriptMs": 331,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1208.5
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Odyssey · Trips & Away Mode"
+  },
+  {
+   "via": "city-finder-preview(location.assign)",
+   "q": "Athenaeum",
+   "wallMs": 395,
+   "url": "/prometheus-hub/pillars/athenaeum/",
+   "arrival": true,
+   "id": "athenaeum",
+   "descriptor": "tx.city~athenaeum.portico-constellation.v1",
+   "clickToScriptMs": 261,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1465.5
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Athenaeum"
+  },
+  {
+   "via": "city-finder-preview(location.assign)",
+   "q": "Foundry",
+   "wallMs": 424,
+   "url": "/prometheus-hub/pillars/foundry/",
+   "arrival": true,
+   "id": "foundry",
+   "descriptor": "tx.city~foundry.molten-mechanism.v1",
+   "clickToScriptMs": 398,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1636.3999999985099
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Foundry"
+  }
+ ],
+ "checks": {
+  "finder": {
+   "pass": true,
+   "pageErrors": 0,
+   "errs": []
+  },
+  "interrupt": {
+   "overlayBefore": true,
+   "skipMs": 6,
+   "result": {
+    "ended": "key",
+    "plan": "layered",
+    "playedMs": 12
+   },
+   "focusInOverlay": 0,
+   "pass": true,
+   "pageErrors": 0
+  },
+  "gateways": {
+   "Titan": {
+    "landed": true,
+    "requestsToGateway": [
+     "document:nav"
+    ],
+    "note": null,
+    "overlay": false
+   },
+   "Midas": {
+    "landed": true,
+    "requestsToGateway": [
+     "document:nav"
+    ],
+    "note": null,
+    "overlay": false
+   },
+   "pass": true,
+   "pageErrors": 0
+  },
+  "assetsOffline": {
+   "url": "/prometheus-hub/pillars/foundry/",
+   "arrival": true,
+   "id": "foundry",
+   "descriptor": "tx.*~foundry.ember-iris.v1",
+   "clickToScriptMs": 287,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "playedMs": 1469.699999999255
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Foundry",
+   "wallMs": 2819,
+   "pass": true,
+   "pageErrors": 0
+  },
+  "reducedMotion": {
+   "url": "/prometheus-hub/pillars/athenaeum/",
+   "arrival": true,
+   "id": "athenaeum",
+   "descriptor": "tx.city~athenaeum.portico-constellation.v1",
+   "clickToScriptMs": 217,
+   "overlayNow": true,
+   "result": {
+    "ended": "complete",
+    "plan": "poster",
+    "playedMs": 272.90000000037253
+   },
+   "overlayAfter": 0,
+   "statusLeft": 0,
+   "title": "Athenaeum",
+   "mediaRequests": 0,
+   "pass": true,
+   "pageErrors": 0
+  },
+  "disabledByDefault": {
+   "hook": false,
+   "arrival": false,
+   "overlay": false,
+   "pass": true
+  }
+ }
+}

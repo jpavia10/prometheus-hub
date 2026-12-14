@@ -14,9 +14,10 @@ with sync_playwright() as p:
         page.on("dialog",lambda d:d.accept())
         page.goto(url,wait_until="load")
         page.evaluate("""() => localStorage.setItem('prometheus.hermes.mail',JSON.stringify([
-          {id:'proof-a',from:'Proof sender',about:'Synthetic subject',kind:'reply',box:'Other',threadId:'t1'},
+          {id:'proof-a',from:'Proof sender',about:'Synthetic subject',kind:'reply',box:'Other',threadId:'t1',due:'2027-01-10'},
           {id:'proof-b',from:'Proof sender',about:'Synthetic subject',kind:'reply',box:'Other',threadId:'t2'},
-          {id:'proof-c',from:'Prior sender',about:'Prior message',kind:'read',box:'Other',threadId:'t1'}
+          {id:'proof-c',from:'Prior sender',about:'Prior message',kind:'read',box:'Other',threadId:'t1'},
+          {id:'proof-pay',from:'Synthetic pay sender',about:'Synthetic pay subject',kind:'pay',amount:10,box:'Other'}
         ]))""")
         page.reload(wait_until="load")
         page.locator("#t-board").click()
@@ -62,6 +63,14 @@ with sync_playwright() as p:
         d.get_by_role("button",name="Copy draft only").click()
         page.wait_for_function("document.querySelector('#hrd-status').textContent.includes('Copy disabled')")
         assert page.evaluate("navigator.clipboard.readText()")=="SYNTHETIC DRAFT — no send"
+        # Shared bus labels are neutral; the explicit Privacy handoff remains owner-directed.
+        assert page.evaluate("PB.deadlines.list().find(x=>x.source==='hermes'&&x.ref==='proof-a').title==='Hermes mail follow-up'")
+        d.get_by_role("button",name="Close & discard").click()
+        page.locator("#l-reply li").first.get_by_role("button",name="Opt-out").click()
+        assert page.evaluate("PB.events.list().some(x=>x.type==='privacy.unsubscribe'&&x.title==='Hermes opt-out queued'&&x.ref==='proof-a')")
+        page.get_by_role("button",name="Pay",exact=True).first.click()
+        assert page.evaluate("PB.money.list().some(x=>x.source==='hermes'&&x.amount===-10&&x.label==='Hermes bill payment')")
+        assert page.evaluate("!JSON.stringify([PB.deadlines.list(),PB.events.list(),PB.money.list()]).includes('Synthetic pay subject') && !JSON.stringify([PB.deadlines.list(),PB.events.list(),PB.money.list()]).includes('Proof sender')")
         assert not errors,errors
         print(f"PASS {w}x{h}: explicit thread links, manual draft, copy only, discard, stale refusal, no draft persistence or send")
         ctx.close()

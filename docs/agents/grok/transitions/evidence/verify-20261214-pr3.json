@@ -1,0 +1,86 @@
+{
+ "emulated": true,
+ "checks": {
+  "aria": {
+   "overlay": true,
+   "overlayAriaHidden": null,
+   "status": "Opening the Athenaeum",
+   "pictureHidden": true,
+   "skipLabel": "Skip transition",
+   "skipTabIndex": -1,
+   "announcedInTree": true,
+   "overlays": 0,
+   "statusLeft": 0,
+   "view": "athenaeum",
+   "pass": true,
+   "pageErrors": 0
+  },
+  "focus": {
+   "during": {
+    "overlay": true,
+    "inOverlay": false
+   },
+   "afterTab": {
+    "overlay": false,
+    "active": "go-foundry",
+    "ends": [
+     "key"
+    ]
+   },
+   "tabsLandedInOverlay": 0,
+   "pass": true,
+   "pageErrors": 0
+  },
+  "audio": {
+   "afterComplete": {
+    "created": 1,
+    "closed": 1,
+    "open": 0
+   },
+   "afterSkip": {
+    "created": 2,
+    "closed": 2,
+    "open": 0
+   },
+   "afterRapid": {
+    "created": 8,
+    "closed": 8,
+    "open": 0
+   },
+   "pass": true,
+   "pageErrors": 0
+  },
+  "assetTimeout": {
+   "ends": [
+    [
+     "complete",
+     6436
+    ]
+   ],
+   "fails": [
+    "plate",
+    "video"
+   ],
+   "view": "foundry",
+   "wallMs": 6512,
+   "pass": true,
+   "pageErrors": 0
+  },
+  "cancellation": {
+   "started": [
+    "image:4aba654eaa70",
+    "media:e58fc9ffe303"
+   ],
+   "failed": [
+    "net::ERR_ABORTED",
+    "net::ERR_ABORTED"
+   ],
+   "finishedAfterSkip": [],
+   "overlays": 0,
+   "videos": 0,
+   "imgsLoading": 0,
+   "pass": true,
+   "pageErrors": 0
+  }
+ }
+}
