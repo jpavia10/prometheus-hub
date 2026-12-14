@@ -316,6 +316,7 @@
       "- Every item of \"effects\" is one change, written exactly in one of the \"grammar\" forms, using only names that appear in the brief.",
       "- Use \"cues\" only with ids listed in the brief's \"cues\". Leave out anything else.",
       "- Respect each value's min and max. Don't invent fields, people, places or stats.",
+      "- Let deeds have consequences that last: a lie or betrayal that works can come out later (\"in 3 turns: <person> remembers: <who> deceived them\"); harm done to a place can be remembered there (\"<place> remembers: <what happened>\"); rest can restore what is worn and spend a supply.",
       brief.waiting ? `- An event is waiting: "${brief.waiting.event}". The only allowed effect is "choose N" for one of its choices.` : null,
       "",
       `The player's intent: ${clean(intent, 300) || "(none, so choose what happens next)"}`,

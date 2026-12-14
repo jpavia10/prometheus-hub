@@ -163,3 +163,16 @@ test("every new consequence undoes cleanly", () => {
   assert.equal(M.digest(u.world), start);
   assert.equal(M.foretold(u.world).length, 0);
 });
+
+test("another storyteller is told these consequences exist, and an answer using them is accepted as written", () => {
+  const w = world();
+  const text = T.prompt(w, REG, "Mara lies to Ilo");
+  assert.match(text, /consequences that last/);
+  assert.match(text, /deceived them/);
+  const r = T.tell(w, REG, { narration: "Mara swears the gold was never there.", effects: ["in 3 turns: Ilo remembers: Mara deceived them", "in 3 turns: Mara and Ilo Trust -2", "Gull Dock remembers: Mara lied on the quay"], source: "paste" });
+  assert.ok(r.ok, (r.errors || []).join(" | "));
+  const k = M.commit(w, w.rev, r.proposal, { now: now() });
+  assert.ok(k.ok, k.error);
+  assert.equal(M.foretold(k.world).length, 2);
+  assert.ok(M.memoriesOf(k.world, "Gull Dock").some((m) => /lied on the quay/.test(m)));
+});
