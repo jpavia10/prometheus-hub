@@ -176,7 +176,11 @@ function parseCapture(raw,today){
   };
   const allDeadlines = () => {
     const t = day();
-    const bus = (window.PB ? PB.deadlines.list() : []).filter((b) => !b.done && b.source !== "kairos-fixed" && !(b.source === "kairos" && b.date < t));
+    const published = window.PB ? PB.deadlines.list() : [];
+    const owned = new Map(S.list("events").filter(e=>e&&typeof e.id==="string").map(e=>[e.id,e]));
+    const bus = published.filter((b) => !b.done && b.source !== "kairos-fixed" && !(b.source === "kairos" && b.date < t)).map(b=>{const e=b.source==="kairos"&&owned.get(b.ref);return e?{...b,title:e.title,date:e.date,time:e.time}:b;});
+    const projected = new Set(published.filter(b=>b.source==="kairos").map(b=>b.ref));
+    for(const e of owned.values())if(!projected.has(e.id)&&civilDate(e.date)&&e.date>=t)bus.push({id:e.id,ref:e.id,source:"kairos",title:e.title,date:e.date,time:e.time,kind:"event",localOnly:true});
     const haveRefs = new Set(bus.map((b) => `${b.source}:${b.ref || b.title}`));
     const trips = readCrossList("prometheus.odyssey.trips")
       .filter((tr) => tr && tr.start && tr.start >= t && !haveRefs.has(`odyssey:${tr.id}`) && !haveRefs.has(`odyssey:${tr.name}`))
@@ -187,39 +191,6 @@ function parseCapture(raw,today){
     const fixed = fixedRows().filter((f) => f.date >= t).map((f) => ({ id: "fx_" + f.date, title: f.name, date: f.date, source: "kairos-fixed", kind: f.kind, fixed: true, penalty: f.penalty, url: f.url, agency: f.agency, repeats: f.repeats, ref: f.ref }));
     return [...bus, ...trips, ...kinItems, ...fixed].sort((a, b) => a.date.localeCompare(b.date));
   };
-
-  function parseNL(raw) {
-    const t = day(); let text = raw.trim(), kind = "event", date = t, time = "";
-    const km = text.match(/^(school|deadline|due|appt)\s*:\s*(.+)$/i);
-    if (km) { kind = km[1].toLowerCase() === "due" ? "deadline" : km[1].toLowerCase(); text = km[2].trim(); }
-    const tm = text.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i);
-    if (tm) {
-      let hh = +tm[1]; const mm = +(tm[2] || 0);
-      if (tm[3].toLowerCase() === "pm" && hh < 12) hh += 12;
-      if (tm[3].toLowerCase() === "am" && hh === 12) hh = 0;
-      time = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
-      text = text.replace(tm[0], "").trim();
-    }
-    const iso = text.match(/\b(202\d-\d{2}-\d{2})\b/);
-    if (iso) { date = iso[1]; text = text.replace(iso[0], "").trim(); }
-    else if (/\btomorrow\b/i.test(text)) { date = addDays(t, 1); text = text.replace(/\btomorrow\b/i, "").trim(); }
-    else if (/\btoday\b|\btonight\b/i.test(text)) { date = t; text = text.replace(/\btoday\b|\btonight\b/i, "").trim(); }
-    else {
-      const inM = text.match(/\bin\s+(\d{1,3})\s+days?\b/i);
-      if (inM) { date = addDays(t, +inM[1]); text = text.replace(inM[0], "").trim(); }
-      else {
-        const wds = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-        const wM = text.match(/\b(?:next\s+)?(sun|mon|tue|wed|thu|fri|sat)(?:day|nesday|rsday|urday)?\b/i);
-        if (wM) {
-          const target = wds.indexOf(wM[1].toLowerCase().slice(0, 3));
-          const cur = new Date(t + "T12:00:00").getDay();
-          let diff = (target - cur + 7) % 7; if (diff === 0) diff = 7;
-          date = addDays(t, diff); text = text.replace(wM[0], "").trim();
-        }
-      }
-    }
-    return { title: text.replace(/\s+/g, " ").trim() || raw.trim(), date, time, kind, found: date !== t || /\btoday\b|\btonight\b/i.test(raw) || !!iso };
-  }
 
   function paintMethodInfo() {
     const m = METHODS.find((x) => x.id === $("#k-method").value) || METHODS[0];
@@ -287,7 +258,7 @@ function parseCapture(raw,today){
     const mine = rows.filter((r) => !r.fixed);
     const byDate = {}; mine.forEach((r) => { byDate[r.date] = (byDate[r.date] || []); byDate[r.date].push(r); });
     const riskCards = [];
-    const overdue = window.PB ? PB.deadlines.overdue(t) : [];
+    const overdue = (window.PB ? PB.deadlines.overdue(t) : []).filter(o=>o.source!=="kairos-fixed"||!/(holiday|dst)/i.test(o.kind||""));
     /* Muse phone walk F7 (2026-12-11): an overdue row opens the record it came from, like the trail rows above. */
     const overdueHref = (o) => {
       const pr = o.ref && window.PRec ? PRec.parse(String(o.ref)) : null;
@@ -373,7 +344,7 @@ function parseCapture(raw,today){
     const ev={id,at:new Date().toISOString(),title:p.title.trim(),date:p.date,time:p.time||"",pillar:p.kind||"event",zone:Intl.DateTimeFormat().resolvedOptions().timeZone,visibility:"private-local"};
     if(!S.set("events",[...existing,ev]))return need(field,"Not saved. Your draft remains open.");
     // Neutral pointer only; the title stays with Kairos. Existing owner events untouched.
-    if(window.PB){PB.deadlines.publish({title:"Calendar event",date:ev.date,time:ev.time||null,source:"kairos",kind:"event",ref:ev.id});}
+    if(window.PB){PB.deadlines.publish({title:"Calendar event",date:ev.date,time:ev.time||null,source:"kairos",kind:"event",ref:ev.id});if(PB.events)PB.events.publish({type:"time.event",pillar:"kairos",ref:ev.id,title:"Calendar event"});}
     selectedDay=ev.date;toast("Event saved in Kairos");paint();return true;
   }
   $("#k-nl-form").addEventListener("submit",e=>{
