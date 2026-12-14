@@ -32,6 +32,14 @@
       <p class="lede">Solar peak-hours budgeting for off-grid power stations, mountain pass condition logs published for Bastion cross-checks, and PSPS outage tracking.</p>
     </section>
     <section class="pk-stage" data-stage-slot aria-hidden="true" style="--stage-reads:176px"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <section class="glass" id="ae-world-status" aria-labelledby="ae-world-heading" style="margin:16px 0;padding:18px">
+      <p class="kicker">Shared living world · read-only input</p>
+      <h2 id="ae-world-heading">Atmospheric source</h2>
+      <p id="ae-world-condition" role="status">Reading the saved Hub observation…</p>
+      <p class="sub" id="ae-world-detail">Presentation conditions are independent of field telemetry and artistic weather controls.</p>
+      <button class="btn quiet" id="ae-world-refresh" type="button">Refresh saved observation</button>
+      <p class="sub">Uses the existing Hub weather cache. No additional provider request or location transmission is made here. Artistic preview belongs to the shared world director.</p>
+    </section>
     <main id="app"></main>
     <footer class="foot">
       <span>Telemetry and energy budgets stay in this browser. Live Open-Meteo sync only runs when you press Fetch Telemetry.</span>
@@ -45,6 +53,7 @@
   <script src="sun.js"></script>
   <script src="stations-data.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="world-status.mjs"></script>
   <script src="../../kit/homestead-cockpit.js"></script>
   <script src="../../kit/ref.js"></script>
   <script src="light.js"></script>
