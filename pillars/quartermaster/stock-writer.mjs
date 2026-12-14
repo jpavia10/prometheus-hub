@@ -40,6 +40,7 @@ function createStockWriter({storage,locks}={}){
         if(intent.input?.id!==intent.stockId)return fail("invalid","Stock identity mismatch.");
         result=registerStock(snapshot.rows,intent.input);
       }else if(["adjust","archive","restore"].includes(intent.kind)){
+        if(intent.kind==="adjust"&&snapshot.rows.some((r,i)=>i!==index&&r.stockAudit?.some(e=>e.id===intent.input?.id)))return fail("conflict","Observation identity already belongs to another stock row.");
         result=editStock(row,{...intent.input,kind:intent.kind});
         if(result.ok&&result.replayed)return {ok:true,replayed:true};
       }else if(intent.kind==="receipt"){
