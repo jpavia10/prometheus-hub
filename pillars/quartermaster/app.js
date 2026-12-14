@@ -57,6 +57,44 @@
     }
   }
 
+  // Source identity is kept on the existing Quartermaster stop. Legacy typed links
+  // remain the return path. If linking fails, a retry repairs that same stop.
+  async function queueLinkedStop(req, linkOpts) {
+    const key = "prometheus.quartermaster.stops";
+    if (!window.QM_INBOX || !window.PRec || !window.PLinks || !navigator.locks) {
+      toast("Source-linked queue is unavailable in this browser. No stop added."); return;
+    }
+    try {
+      await navigator.locks.request("prometheus:quartermaster:stops:v1", {mode:"exclusive"}, () => {
+        const raw = localStorage.getItem(key);
+        const rows = raw === null ? [] : JSON.parse(raw);
+        if (!Array.isArray(rows)) throw Error("Stop ledger is unreadable.");
+        const related = PLinks.about(req.sourceRef, "supplies-for").filter(l => l.peer && l.peer.found && l.peer.pillar === "quartermaster");
+        const legacy = rows.filter(st => st && !st.requestKey && related.some(l => l.peer.id === st.id));
+        if (legacy.some(st => !st.done)) throw Error("This source already has a legacy open stop. Review that stop first.");
+        if (rows.some(st => st && !st.requestKey && !st.done && st.source === req.source && st.item === req.item)) throw Error("A similarly named legacy stop needs explicit review before adding this source.");
+        const plan = QM_INBOX.proposal(rows, req, crypto.randomUUID(), new Date().toISOString());
+        if (!plan.ok) throw Error(plan.error);
+        if (!plan.replayed) {
+          if (localStorage.getItem(key) !== raw) throw Error("Stop list changed. Reopen and retry.");
+          const out = JSON.stringify(plan.rows);
+          localStorage.setItem(key, out);
+          if (localStorage.getItem(key) !== out) throw Error("Stop write could not be verified. Reopen and inspect before retrying.");
+        }
+        if (!plan.row.done && !related.some(l => l.peer.id === plan.row.id)) {
+          try {
+            PLinks.linkRefs(PRec.ref("quartermaster", "stop", plan.row.id), req.sourceRef, linkOpts);
+            const persisted = JSON.parse(localStorage.getItem("prometheus.bus.links") || "[]");
+            const target = PRec.parse(req.sourceRef);
+            if (!persisted.some(l => l.fromPillar === "quartermaster" && l.fromCollection === "stop" && l.fromId === plan.row.id && l.toPillar === target.pillar && l.toCollection === target.collection && l.toId === target.id && l.kind === "supplies-for")) throw Error("link not verified");
+          } catch (_) { toast("Stop saved; return link not verified. Retry this source to repair the link."); return; }
+        }
+        toast(plan.replayed ? "This source is already recorded." : "Source request queued; stock unchanged.");
+      });
+    } catch (err) { toast(err.message || "Could not queue source request."); }
+    paint(); notify();
+  }
+
   function garageMpg() {
     const fills = readExternalList("prometheus.garage.fuel");
     return C.loggedMpgFromFills(fills) || 36;
@@ -244,7 +282,7 @@
       } else {
         items.forEach((st) => {
           card.append(h("div.kv", null,
-            h("span", null, h("b", null, st.item), st.qty > 1 ? ` × ${st.qty}` : "", st.store ? h("span.stat-s", null, ` · ${st.store}`) : null),
+            h("span", null, h("b", null, st.item), st.qty == null ? " · quantity unknown" : st.unit ? ` × ${st.qty} ${st.unit}` : st.qty > 1 ? ` × ${st.qty}` : "", st.store ? h("span.stat-s", null, ` · ${st.store}`) : null),
             h("span.row-actions", null,
               h("button.btn.quiet.small", { type: "button", onclick: () => { S.update("stops", st.id, { done: true, doneAt: day() }); toast("Picked up"); paint(); notify(); } }, "Done"),
               h("button.btn.quiet.small", { type: "button", onclick: () => { S.remove("stops", st.id); paint(); notify(); } }, "×")
@@ -318,14 +356,13 @@
       h("p.stat-s", null, dueG.length ? "What each service takes, as the owner's manual states it. Part numbers are not on file, so match the filter at the counter." : "No Garage service falls due in the next 60 days on this device."));
     for (const r of dueG.slice(0, 6)) {
       const label = `${r.title}: ${r.needs || ""}`;
-      const queued = S.list("stops").some((x) => x.item === label);
+      const garageRef = typeof r.ref === "string" && r.ref.startsWith("garage/schedule/") ? r.ref : null;
+      const related = garageRef && window.PLinks ? PLinks.about(garageRef, "supplies-for").filter(l => l.peer && l.peer.found) : [];
+      const queued = !!(garageRef && window.QM_INBOX && S.list("stops").some(x => x && !x.done && related.some(l => l.peer.id === x.id) && (x.requestKey === QM_INBOX.sourceKey(garageRef, r.date) || !x.requestKey)));
       garageCard.append(h("div.kv", { "data-due": r.ref || "" },
         h("span", null, h("b", null, r.title), h("br"), h("span.stat-s", null, `${r.date} · ${r.needs ? `${r.needs} (${r.needsSrc || "owner's manual"})` : "supplies not on file in Garage for this service"}`)),
-        r.needs ? h("button.btn.quiet.small", { type: "button", disabled: queued, onclick: () => {
-          const stop = S.add("stops", { item: label, corridor: "bakersfield", store: "Auto parts", qty: 1, source: "garage", done: false });
-          const q = window.PRec && r.ref ? PRec.parse(r.ref) : null;
-          if (q && window.PLinks) PLinks.link({ fromPillar: "quartermaster", fromCollection: "stop", fromId: stop.id, toPillar: q.pillar, toCollection: q.collection, toId: q.id, kind: "supplies-for", label: r.title, basis: "source", source: r.needsSrc || "owner's manual" });
-          toast("Queued for the valley run"); paint(); notify();
+        r.needs && garageRef ? h("button.btn.quiet.small", { type: "button", disabled: queued, onclick: () => {
+          queueLinkedStop({item:label,corridor:"bakersfield",store:"Auto parts",qty:null,unit:null,source:"garage",sourceRef:garageRef,occurrence:r.date}, {kind:"supplies-for",label:"Service supplies",basis:"source",source:r.needsSrc || "owner's manual"});
         } }, queued ? "Queued" : "Queue supplies") : ""));
     }
     syncBox.append(garageCard);
@@ -354,9 +391,9 @@
       hearthMats.append(h("div.kv", { "data-mat": m.id },
         h("span", null, h("b", null, m.name), h("br"), h("span.stat-s", null, `Phase ${m.phase} · ${m.category || "material"} · ${m.qty != null ? `${m.qty} ${m.unit || ""}` : "quantity not set in Hearth"}`)),
         h("button.btn.quiet.small", { type: "button", disabled: onRun.has(m.id), onclick: () => {
-          const stop = S.add("stops", { item: label, corridor: "bakersfield", store: m.category === "lumber" ? "Lumber yard / Home Depot" : "Hardware store", qty: m.qty || 1, source: "hearth", done: false });
-          if (window.PLinks && window.PRec) PLinks.linkRefs(PRec.ref("quartermaster", "stop", stop.id), PRec.ref("hearth", "material", m.id), { kind: "supplies-for", label: m.name, basis: "structural" });
-          toast("Queued for the valley run"); paint(); notify();
+          const qty = typeof m.qty === "number" && Number.isFinite(m.qty) && m.qty > 0 ? m.qty : null;
+          if (!window.PRec) { toast("Source reference unavailable."); return; }
+          queueLinkedStop({item:label,corridor:"bakersfield",store:m.category === "lumber" ? "Lumber yard / Home Depot" : "Hardware store",qty,unit:typeof m.unit === "string" && m.unit.trim() ? m.unit : null,source:"hearth",sourceRef:PRec.ref("hearth","material",m.id)}, {kind:"supplies-for",label:"Renovation supply request",basis:"structural"});
         } }, onRun.has(m.id) ? "On a run" : "Queue")));
     }
     syncBox.append(hearthMats);
