@@ -688,4 +688,74 @@ Object.assign(JOURNEYS, {
     },
   },
 });
+/* ---- Journeys, batch 6: Old Town (kin, chronicle, apollo, argus) ---- */
+Object.assign(JOURNEYS, {
+  kin: {
+    passage(c, g, t, k, s, T) { // the long table: empty settings run ahead into candlelight; branch shadows overhead part where your pointer brushes
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.46, mx = px(g, s), my = py(g, s);
+      c.fillStyle = "#100d0b"; c.fillRect(0, 0, W, H); c.fillStyle = "#2a1f16"; c.beginPath(); c.moveTo(vx - W * 0.45, H); c.lineTo(vx - u * 0.01, vy); c.lineTo(vx + u * 0.01, vy); c.lineTo(vx + W * 0.45, H); c.fill();
+      for (let i = 11; i >= 0; i--) { const { d, a } = recede(t, i, 12); for (const sd of [-1, 1]) { const x = vx + sd * W * 0.3 * d, y = vy + (H - vy) * d * 0.9; c.strokeStyle = "rgba(" + P + "," + 0.5 * a + ")"; c.lineWidth = 1 + d * 2; c.beginPath(); c.ellipse(x, y, u * 0.05 * d, u * 0.02 * d, 0, 0, TAU); c.stroke(); }
+        if (i % 3 === 0) { const y = vy + (H - vy) * d * 0.85; glow(c, AMB, vx, y - u * 0.05 * d, u * 0.08 * d + 2, 0.8 * a); c.fillStyle = "rgba(235,225,205," + a + ")"; c.fillRect(vx - u * 0.005 * d, y - u * 0.05 * d, u * 0.01 * d + 1, u * 0.05 * d); } }
+      c.strokeStyle = "rgba(4,4,6,0.55)"; for (let b = 0; b < 26; b++) { const x0 = W * h(b), y0 = 0, ang = Math.PI / 2 + (h(b + 9) - 0.5) * 1.2, L = H * (0.15 + 0.2 * h(b + 4)), ex = x0 + Math.cos(ang) * L, ey = y0 + Math.sin(ang) * L, near = clamp(1 - Math.hypot(ex - mx, ey - my) / (u * 0.2)), push = near * u * 0.12 * Math.sign(ex - mx || 1);
+        c.lineWidth = Math.max(1, u * 0.008 * (1 - h(b))); c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(x0 + push * 0.3, L * 0.5, ex + push, ey); c.stroke(); }
+    },
+    interior(c, g, t, k, s, T) { // the gathering wall: a great tree grows across the plaster, its blank oval frames waiting (no names, no faces); leaves warm where you brush (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, base = H * 0.92, mx = px(g, s), my = py(g, s), grow = easeOut(seg(t, 0, 0.45)), S = Math.min(H * 0.24, W * 0.18);
+      c.fillStyle = "#16120e"; c.fillRect(0, 0, W, H); glow(c, AMB, cx, H * 0.4, u * 0.6, 0.2);
+      c.strokeStyle = "rgba(70,52,36,1)"; const tips = [];
+      const br = (x, y, a, L, dpt) => { if (dpt > 5) { tips.push([x, y]); return; } const e = Math.min(1, grow * 7.5 - dpt), ex = x + Math.cos(a) * L * Math.max(0, e), ey = y + Math.sin(a) * L * Math.max(0, e); if (e <= 0) return; c.lineWidth = Math.max(1, (6 - dpt) * u * 0.006); line(c, x, y, ex, ey); if (e < 1) return; br(ex, ey, a - 0.42 - 0.1 * h(dpt + x), L * 0.74, dpt + 1); br(ex, ey, a + 0.42 + 0.1 * h(dpt + y), L * 0.74, dpt + 1); };
+      br(cx, base, -Math.PI / 2, S, 0);
+      for (let i = 0; i < tips.length; i++) { const [x, y] = tips[i], near = clamp(1 - Math.hypot(x - mx, y - my) / (u * 0.18)); c.fillStyle = "rgba(" + (110 + 120 * near | 0) + "," + (130 + 70 * near | 0) + "," + (80 + 20 * near | 0) + ",0.85)"; c.beginPath(); c.ellipse(x, y, u * 0.014, u * 0.008, h(i) * 3, 0, TAU); c.fill();
+        if (i % 6 === 2) { c.strokeStyle = "rgba(200,170,110,0.7)"; lw(c, g); c.beginPath(); c.ellipse(x, y - u * 0.035, u * 0.02, u * 0.026, 0, 0, TAU); c.stroke(); glow(c, AMB, x, y - u * 0.035, u * 0.03, 0.25 + 0.5 * near); } }
+    },
+  },
+  chronicle: {
+    passage(c, g, t, k, s, T) { // through the growth rings: you travel inward through the years of one great trunk; rubbing brings each ring to the surface
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.5, mx = px(g, s), my = py(g, s), rub = Math.hypot(mx - cx, my - cy);
+      c.fillStyle = "#1a120c"; c.fillRect(0, 0, W, H);
+      for (let i = 23; i >= 0; i--) { const { d, a } = recede(t, i, 24, 0.9), r = Math.hypot(W, H) * 0.42 * d, near = clamp(1 - Math.abs(r - rub) / (u * 0.08)) * s.active;
+        c.strokeStyle = "rgba(" + (120 + 90 * near | 0) + "," + (80 + 70 * near | 0) + "," + (50 + 40 * near | 0) + "," + (0.35 + 0.5 * near) * a + ")"; c.lineWidth = 1 + d * (i % 4 ? 2 : 6); c.beginPath(); for (let j = 0; j <= 48; j++) { const an = j / 48 * TAU, w = 1 + 0.03 * Math.sin(an * 5 + i); c.lineTo(cx + Math.cos(an) * r * w, cy + Math.sin(an) * r * w * 0.92); } c.stroke(); }
+      glow(c, "240,210,160", cx, cy, u * 0.05, 0.6);
+    },
+    interior(c, g, t, k, s, T) { // the long scroll: a reading table where a blank scroll unrolls across the room; abstract ink marks (never words) settle near your pointer (planned placeholder)
+      const { W, H, u } = g, cy = H * 0.56, un = easeInOut(seg(t, 0, 0.8)), x0 = W * 0.06, x1 = lerp(W * 0.12, W * 0.94, un), sh = Math.min(H * 0.3, u * 0.35), mx = px(g, s);
+      c.fillStyle = "#120d09"; c.fillRect(0, 0, W, H); glow(c, AMB, W * 0.5, H * 0.15, u * 0.4, 0.35); c.fillStyle = "#2a1f16"; c.fillRect(0, cy + sh * 0.6, W, H);
+      c.fillStyle = "rgba(232,220,196,1)"; c.fillRect(x0, cy - sh / 2, x1 - x0, sh); c.fillStyle = "rgba(200,180,150,1)"; c.fillRect(x1 - u * 0.02, cy - sh / 2 - u * 0.02, u * 0.04, sh + u * 0.04); c.fillRect(x0 - u * 0.02, cy - sh / 2 - u * 0.02, u * 0.04, sh + u * 0.04);
+      c.strokeStyle = "rgba(40,30,24,0.75)"; lw(c, g, 1.2); for (let i = 0; i < 60; i++) { const x = x0 + u * 0.05 + i * (u * 0.035), y = cy - sh * 0.35 + (i % 7) * sh * 0.11; if (x > x1 - u * 0.05) break; const near = clamp(1 - Math.abs(x - mx) / (u * 0.3)); if (near <= 0.05 && h(i) > 0.4) continue;
+        c.globalAlpha = 0.3 + 0.7 * near; c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + u * 0.01, y - u * 0.02 * h(i), x + u * 0.02, y + u * 0.02 * h(i + 1), x + u * 0.03, y); c.stroke(); } c.globalAlpha = 1;
+    },
+  },
+  apollo: {
+    passage(c, g, t, k, s, T) { // the bath colonnade in steam: warm channels glow under arches and you wipe the steam away where you pass
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.5, mx = px(g, s), my = py(g, s);
+      c.fillStyle = "#0e1418"; c.fillRect(0, 0, W, H); c.fillStyle = "rgba(255,190,120,0.25)"; c.beginPath(); c.moveTo(vx - W * 0.1, H); c.lineTo(vx, vy); c.lineTo(vx + W * 0.1, H); c.fill();
+      for (let i = 9; i >= 0; i--) { const { d, a } = recede(t, i, 10), w = W * 0.75 * d, hh = H * 0.8 * d; c.strokeStyle = "rgba(220,215,200," + 0.45 * a + ")"; c.lineWidth = 1 + d * 5; c.beginPath(); c.moveTo(vx - w / 2, vy + hh * 0.5); c.lineTo(vx - w / 2, vy - hh * 0.05); c.arc(vx, vy - hh * 0.05, w / 2, Math.PI, 0); c.lineTo(vx + w / 2, vy + hh * 0.5); c.stroke(); glow(c, AMB, vx, vy + hh * 0.45, w * 0.1 + 2, 0.4 * a); }
+      for (let i = 0; i < 16; i++) { const x = W * h(i) + Math.sin(T / 2000 + i) * u * 0.05, y = H * h(i + 16), cl = clamp(1 - Math.hypot(x - mx, y - my) / (u * 0.3)); c.fillStyle = "rgba(200,208,216," + 0.07 * (1 - cl) + ")"; c.beginPath(); c.ellipse(x, y, u * 0.35, u * 0.12, 0, 0, TAU); c.fill(); }
+    },
+    interior(c, g, t, k, s, T) { // the caldarium: a sun-disc mosaic under warm water; steam veils it, and your pointer wipes a window through (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.6, R = Math.min(W * 0.45, u * 0.55), mx = px(g, s), my = py(g, s), rise = seg(t, 0.4, 1);
+      c.fillStyle = "#0d1216"; c.fillRect(0, 0, W, H); glow(c, "255,236,200", cx, H * 0.06, u * 0.3, 0.5);
+      c.fillStyle = "rgba(20,40,50,1)"; c.beginPath(); c.ellipse(cx, cy, R, R * 0.4, 0, 0, TAU); c.fill();
+      for (let r = 0; r < 4; r++) for (let i = 0; i < 24; i++) { const a = i / 24 * TAU + r * 0.13 + Math.sin(T / 1500) * 0.02, rr = R * (0.2 + r * 0.2); c.fillStyle = "rgba(" + (230 - r * 20) + "," + (170 - r * 15) + "," + (80 + r * 10) + "," + (0.55 + 0.3 * rise) + ")"; c.fillRect(cx + Math.cos(a) * rr - u * 0.008, cy + Math.sin(a) * rr * 0.4 - u * 0.004, u * 0.016, u * 0.008); }
+      glow(c, "255,210,130", cx, cy, R * 0.25, 0.8);
+      c.fillStyle = "rgba(150,162,176," + (0.3 - 0.1 * rise) + ")"; c.beginPath(); c.rect(0, 0, W, H); c.ellipse(mx, my, u * 0.22, u * 0.16, 0, 0, TAU, true); c.fill("evenodd");
+    },
+  },
+  argus: {
+    passage(c, g, t, k, s, T) { // the long gallery: empty frames and easels pass, and peacock eyes in the cornice catch the light as you tilt
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.5, ang = s.x * 1.5 + s.tilt * 0.5;
+      c.fillStyle = "#0c0f12"; c.fillRect(0, 0, W, H);
+      for (let i = 9; i >= 0; i--) { const { d, a } = recede(t, i, 10); for (const sd of [-1, 1]) { const x = vx + sd * W * 0.38 * d, fw = W * 0.12 * d, fh = H * 0.22 * d; c.strokeStyle = "rgba(200,170,110," + 0.7 * a + ")"; c.lineWidth = 1 + d * 4; c.strokeRect(sd < 0 ? x - fw : x, vy - fh * 0.8, fw, fh);
+          const ex = sd < 0 ? x - fw / 2 : x + fw / 2, ey = vy - fh * 1.2, sh = 0.5 + 0.5 * Math.cos(ang + i); glow(c, "80,170,170", ex, ey, u * 0.04 * d + 2, 0.6 * a * sh); c.fillStyle = "rgba(30,60,120," + a + ")"; c.beginPath(); c.ellipse(ex, ey, u * 0.012 * d + 1, u * 0.016 * d + 1, 0, 0, TAU); c.fill(); } }
+    },
+    interior(c, g, t, k, s, T) { // the studio: a great fan of feather eyes behind an easel whose canvas is abstract colour fields; tilt or move and the eyes scatter pearl light (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.72, R = Math.min(W * 0.48, H * 0.6), ang = s.x * 1.4 + s.tilt * 0.6 + T / 4000, open = easeOut(seg(t, 0, 0.6));
+      c.fillStyle = "#0b0e11"; c.fillRect(0, 0, W, H);
+      for (let r = 0; r < 4; r++) for (let i = 0; i < 9 + r * 4; i++) { const a = Math.PI + (i + 0.5) / (9 + r * 4) * Math.PI * open, rr = R * (0.35 + r * 0.2), x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr, sh = 0.5 + 0.5 * Math.cos(ang * 2 + a * 3 + r);
+        c.strokeStyle = "rgba(60,110,90,0.5)"; lw(c, g); line(c, cx, cy, x, y); glow(c, "120,200,190", x, y, u * 0.03, 0.2 + 0.5 * sh); c.fillStyle = "rgba(40,80,150,1)"; c.beginPath(); c.ellipse(x, y, u * 0.012, u * 0.017, a, 0, TAU); c.fill(); glow(c, P, x, y, u * 0.01, sh); }
+      const ew = Math.min(W * 0.3, u * 0.32), eh = ew * 1.2; c.fillStyle = "#2a1f16"; c.fillRect(cx - u * 0.005, cy - eh * 0.2, u * 0.01, H); c.fillStyle = "rgba(225,215,200,1)"; c.fillRect(cx - ew / 2, cy - eh * 0.9, ew, eh * 0.7);
+      for (let i = 0; i < 4; i++) { c.fillStyle = ["rgba(200,140,130,0.6)", "rgba(190,170,110,0.6)", "rgba(110,130,150,0.6)", "rgba(150,120,160,0.5)"][i]; c.beginPath(); c.ellipse(cx - ew * 0.25 + (i % 2) * ew * 0.45, cy - eh * 0.7 + (i >> 1) * eh * 0.3, ew * 0.22, eh * 0.12, i, 0, TAU); c.fill(); }
+    },
+  },
+});
 export const JOURNEY_IDS = Object.freeze(Object.keys(JOURNEYS));
