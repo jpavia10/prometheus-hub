@@ -3,8 +3,30 @@
    Pictures, fonts, sounds and models (2026-11-25, c9, the phone pass): from their own cache at once, refreshed behind for next time.
    That cache outlives builds (its name does not start "prometheus-hub-"), so a new build no longer re-downloads every painting, and on a
    phone a page no longer waits on the network for its font and its painting (the late font was reflowing the text). */
-var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1";
+var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-swguard1";
 var MEDIA = "prometheus-media-v1", MEDIA_RE = /\.(webp|png|jpe?g|gif|svg|woff2?|webm|m4a|mp3|glb)$/i;
+/* D5 precache safety. CRITICAL is the smallest shell that can boot the city
+   and the classic deck offline; every entry is also in SHELL below and the
+   precache audit proves each exists on disk. Install is gated on CRITICAL:
+   if any of it cannot be cached, install fails and the previous service
+   worker keeps serving its complete shell instead of this build stranding
+   the installed PWA on a partial precache. The remaining ~520 SHELL entries
+   stay best-effort. MEDIA_MAX bounds the media cache by entry count
+   (oldest first); it was previously unbounded. */
+var CRITICAL = [
+  "./", "./index.html", "./legacy.html", "./manifest.webmanifest", "./pillars.json",
+  "./city-atlas/route.js", "./city-atlas/camera.js", "./city-atlas/viewer.js",
+  "./city-atlas/finder.js", "./city-atlas/atlas.json", "./city-atlas/seals.json",
+  "./deck/lock.js"
+];
+var MEDIA_MAX = 160;
+function trimMedia(media) {
+  return media.keys().then(function (keys) {
+    var excess = keys.length - MEDIA_MAX;
+    if (excess <= 0) return;
+    return Promise.all(keys.slice(0, excess).map(function (key) { return media.delete(key); }));
+  }).catch(function () {});
+}
 var PILLAR_IDS = [
   "kairos", "hearth", "garage", "apollo", "selling", "records", "icarus", "hermes",
   "piano", "bastion", "athenaeum", "odyssey", "privacy", "argus", "games", "forge", "foundry",
@@ -160,13 +182,27 @@ var SHELL = [
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return Promise.allSettled(SHELL.map(function (url) { return cache.add(url); }));
+      /* Gate first: addAll is atomic, so a critical failure caches none of
+         CRITICAL, rejects install, and never reaches skipWaiting. */
+      return cache.addAll(CRITICAL).then(function () {
+        var rest = SHELL.filter(function (url) { return CRITICAL.indexOf(url) === -1; });
+        return Promise.allSettled(rest.map(function (url) { return cache.add(url); }));
+      });
     }).then(function () { return self.skipWaiting(); })
   );
 });
 self.addEventListener("activate", function (event) {
-  event.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (key) { return key.indexOf("prometheus-hub-") === 0 && key !== CACHE; }).map(function (key) { return caches.delete(key); }));
+  event.waitUntil(caches.open(CACHE).then(function (cache) {
+    return Promise.all(CRITICAL.map(function (url) { return cache.match(url); }));
+  }).then(function (hits) {
+    /* Only retire the previous shell once this cache provably holds the
+       critical set (guards storage eviction between install and activate);
+       until then the old cache stays as the offline fallback that
+       caches.match searches. */
+    if (hits.some(function (hit) { return !hit; })) return;
+    return caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (key) { return key.indexOf("prometheus-hub-") === 0 && key !== CACHE; }).map(function (key) { return caches.delete(key); }));
+    });
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener("fetch", function (event) {
@@ -183,7 +219,7 @@ self.addEventListener("fetch", function (event) {
       return media.match(request).then(function (hit) {
         /* one more try after a short wait before giving up: on a phone's flaky signal (and on the live proofs) a single dropped request
            should not leave a painting or a photo missing */
-        var get = function () { return fetch(request).then(function (response) { if (response && response.ok && response.type === "basic") media.put(request, response.clone()); return response; }); };
+        var get = function () { return fetch(request).then(function (response) { if (response && response.ok && response.type === "basic") media.put(request, response.clone()).then(function () { return trimMedia(media); }).catch(function () { return trimMedia(media); }); return response; }); };
         var net = get().then(function (response) { return response.ok || hit ? response : new Promise(function (r) { setTimeout(r, 400); }).then(get); })
           .catch(function () { return hit || new Promise(function (r) { setTimeout(r, 400); }).then(get).catch(function () { return caches.match(request).then(function (old) { return old || Response.error(); }); }); });
         if (hit) { event.waitUntil(net.catch(function () {})); return hit; }
