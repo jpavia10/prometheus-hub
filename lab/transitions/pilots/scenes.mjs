@@ -925,4 +925,86 @@ Object.assign(JOURNEYS, {
     },
   },
 });
+/* ---- Journeys, batch 9: Harbor (icarus, odyssey, quartermaster, midas) ----
+   Midas is a PROTECTED gateway: its journey is stone and light only. No symbols, numerals, coins, ledgers, charts or anything
+   shaped like using the app; its third act is a closed stone vestibule (NEUTRAL), not an interior preview. */
+export const NEUTRAL = Object.freeze(["midas"]);
+Object.assign(JOURNEYS, {
+  icarus: {
+    passage(c, g, t, k, s, T) { // up the watch stair: steps spiral round the tower's core toward the lantern far above; crank and you climb faster; a feather drifts down past you
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.45, D = Math.hypot(W, H) * 0.62, climb = t * 3 + s.crank * 0.25;
+      c.fillStyle = "#0a0d14"; c.fillRect(0, 0, W, H); glow(c, "255,240,210", cx, cy, u * 0.14, 0.9);
+      for (let i = 23; i >= 0; i--) { const z = ((i / 24) + climb * 0.35) % 1, r = Math.pow(z, 2) * D + u * 0.03, a = climb + i * 0.55, al = Math.min(1, z * 3);
+        c.fillStyle = "rgba(" + (70 + 30 * (i % 2)) + "," + (76 + 30 * (i % 2)) + ",90," + al + ")"; c.beginPath(); c.arc(cx, cy, r, a, a + 0.42); c.arc(cx, cy, r * 0.62, a + 0.42, a, true); c.fill(); }
+      c.strokeStyle = "rgba(176,136,80,0.5)"; lw(c, g, 1.5); ring(c, cx, cy, u * 0.05);
+      for (let i = 0; i < 3; i++) { const q = ((T / 4200) + i / 3) % 1, fx = cx + Math.sin(T / 1100 + i * 2) * u * 0.3, fy = cy - u * 0.1 + q * H * 0.7; c.save(); c.translate(fx, fy); c.rotate(Math.sin(T / 800 + i) * 0.7); c.fillStyle = "rgba(240,236,226," + 0.8 * (1 - q) + ")"; c.beginPath(); c.ellipse(0, 0, u * 0.03 * (0.5 + q), u * 0.008 * (0.5 + q), 0, 0, TAU); c.fill(); c.restore(); }
+    },
+    interior(c, g, t, k, s, T) { // the lantern room: a ringed lens behind brass shutters that open in a slow decorative rhythm; crank to sweep the beam across the night horizon (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.46, R = Math.min(W * 0.28, u * 0.28), beam = s.crank * 0.35 + Math.sin(T / 2600) * 0.5, open = 0.5 + 0.5 * Math.sin(T / 1400);
+      c.fillStyle = "#070a12"; c.fillRect(0, 0, W, H); c.fillStyle = "#0c1220"; c.fillRect(0, H * 0.62, W, H * 0.38); c.strokeStyle = "rgba(" + P + ",0.2)"; lw(c, g); line(c, 0, H * 0.62, W, H * 0.62);
+      for (let i = 0; i < 40; i++) { c.fillStyle = "rgba(230,232,240," + 0.4 * h(i + 7) + ")"; c.fillRect(W * h(i), H * 0.6 * h(i + 40), 1.5, 1.5); }
+      const bx = cx + Math.sin(beam) * W * 0.6; c.fillStyle = "rgba(255,240,210," + (0.08 + 0.1 * open) + ")"; c.beginPath(); c.moveTo(cx, cy); c.lineTo(bx - W * 0.08, H * 0.62); c.lineTo(bx + W * 0.08, H * 0.62); c.fill(); glow(c, "255,240,210", bx, H * 0.62, u * 0.1, 0.3 + 0.3 * open);
+      for (let r = 6; r >= 1; r--) { c.strokeStyle = "rgba(220,230,240," + (0.15 + 0.05 * r) + ")"; lw(c, g, 1.2); ring(c, cx, cy, R * r / 6); } glow(c, "255,240,210", cx, cy, R * (0.5 + 0.4 * open), 0.5 + 0.4 * open);
+      for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + 0.26, w = R * 0.55 * (1 - open * 0.85); c.save(); c.translate(cx + Math.cos(a) * R * 0.55, cy + Math.sin(a) * R * 0.55); c.rotate(a + Math.PI / 2); c.fillStyle = "rgba(150,110,62,0.95)"; c.fillRect(-w / 2, -R * 0.42, w, R * 0.84); c.restore(); }
+      c.strokeStyle = "rgba(176,136,80,0.9)"; lw(c, g, 3); ring(c, cx, cy, R * 1.08); for (let i = 0; i < 8; i++) { const x = cx - R * 1.6 + i * R * 3.2 / 7; line(c, x, cy + R * 1.15, x, H * 0.62); }
+    },
+  },
+  odyssey: {
+    passage(c, g, t, k, s, T) { // out along the gangway: planks stream underfoot between rope rails, water glints below, and your pointer parts the fog banks ahead
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.42, mx = px(g, s), my = py(g, s);
+      c.fillStyle = "#0a1018"; c.fillRect(0, 0, W, vy); c.fillStyle = "#08131c"; c.fillRect(0, vy, W, H - vy);
+      for (let i = 0; i < 30; i++) { const q = (h(i) + T / 9000) % 1, y = vy + Math.pow(q, 2) * (H - vy), x = W * h(i + 30); c.fillStyle = "rgba(200,215,225," + 0.4 * q * (0.5 + 0.5 * Math.sin(T / 300 + i)) + ")"; c.fillRect(x, y, u * 0.02 * q + 1, 1.5); }
+      const off = (t * 8) % 1; for (let r = 0; r < 16; r++) { const z0 = (r - off) / 16, z1 = (r + 0.85 - off) / 16; if (z1 <= 0) continue; const d0 = 0.04 + Math.pow(Math.max(0, z0), 2) * 1.6, d1 = 0.04 + Math.pow(z1, 2) * 1.6, w0 = W * 0.16 * d0, w1 = W * 0.16 * d1, y0 = vy + (H - vy) * d0 * 0.62, y1 = vy + (H - vy) * d1 * 0.62;
+        c.fillStyle = "rgba(" + (110 + 20 * (r % 2)) + ",86,60,1)"; c.beginPath(); c.moveTo(vx - w0, y0); c.lineTo(vx + w0, y0); c.lineTo(vx + w1, y1); c.lineTo(vx - w1, y1); c.fill(); }
+      for (const sd of [-1, 1]) { c.strokeStyle = "rgba(200,170,120,0.8)"; lw(c, g, 2); c.beginPath(); for (let q = 0; q <= 1.001; q += 0.05) { const d = 0.04 + q * q * 1.6; c.lineTo(vx + sd * W * 0.18 * d, vy + (H - vy) * d * 0.62 - H * 0.12 * d + Math.sin(q * 12 + T / 600) * H * 0.006 * d); } c.stroke(); }
+      for (let i = 0; i < 12; i++) { const x = ((h(i) * W + T * 0.03) % (W * 1.2)) - W * 0.1, y = vy - H * 0.05 + h(i + 5) * H * 0.3, d = clamp(Math.hypot(x - mx, y - my) / (u * 0.3)); glow(c, "200,210,220", x, y, u * 0.25, 0.4 * d); }
+    },
+    interior(c, g, t, k, s, T) { // the chart room: an inked chart of an invented sea under a hanging lamp; the dashed course draws itself, and the brass dividers walk toward your pointer (planned placeholder; the sea is fictional)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.55, cw = Math.min(W * 0.78, u * 1.25), chh = cw * 0.56, mx = px(g, s), my = py(g, s);
+      c.fillStyle = "#0b0c0e"; c.fillRect(0, 0, W, H); glow(c, AMB, cx, H * 0.12, u * 0.45, 0.45); c.strokeStyle = "rgba(120,100,70,1)"; lw(c, g); line(c, cx, 0, cx, H * 0.1);
+      c.fillStyle = "#3a2a1c"; c.fillRect(cx - cw * 0.56, cy - chh * 0.58, cw * 1.12, chh * 1.16); c.fillStyle = "rgba(214,200,166,1)"; c.fillRect(cx - cw / 2, cy - chh / 2, cw, chh);
+      c.strokeStyle = "rgba(120,100,70,0.25)"; lw(c, g, 0.6); for (let i = 1; i < 8; i++) line(c, cx - cw / 2 + i * cw / 8, cy - chh / 2, cx - cw / 2 + i * cw / 8, cy + chh / 2); for (let i = 1; i < 5; i++) line(c, cx - cw / 2, cy - chh / 2 + i * chh / 5, cx + cw / 2, cy - chh / 2 + i * chh / 5);
+      c.strokeStyle = "rgba(60,48,36,0.85)"; lw(c, g, 1.1); for (const [ix, iy, ir, sd] of [[-0.3, -0.1, 0.12, 2], [0.15, 0.18, 0.08, 5], [0.32, -0.22, 0.06, 9]]) { c.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, r = cw * ir * (1 + 0.18 * Math.sin(a * 5 + sd) + 0.08 * Math.sin(a * 11 + sd)); c.lineTo(cx + ix * cw + Math.cos(a) * r, cy + iy * chh + Math.sin(a) * r * 0.62); } c.stroke(); }
+      const pts = [[-0.3, -0.1], [-0.05, 0.02], [0.15, 0.18], [0.24, -0.02], [0.32, -0.22]].map(([x, y]) => [cx + x * cw, cy + y * chh]), prog = easeInOut(seg(t, 0.05, 0.8)) * (pts.length - 1);
+      c.strokeStyle = "rgba(140,40,30,0.85)"; lw(c, g, 1.6); c.setLineDash([u * 0.012, u * 0.01]); c.beginPath(); c.moveTo(...pts[0]); for (let i = 1; i <= Math.ceil(prog); i++) { const f = Math.min(1, prog - (i - 1)); c.lineTo(lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)); } c.stroke(); c.setLineDash([]);
+      const dx = clamp(mx, cx - cw / 2, cx + cw / 2), dy = clamp(my, cy - chh / 2, cy + chh / 2), sp = u * 0.05 * (1 + 0.4 * Math.sin(T / 500)); c.strokeStyle = "rgba(200,160,90,1)"; lw(c, g, 2); line(c, dx - sp / 2, dy, dx, dy - u * 0.12); line(c, dx + sp / 2, dy, dx, dy - u * 0.12); glow(c, AMB, dx, dy - u * 0.12, u * 0.015, 0.8);
+    },
+  },
+  quartermaster: {
+    passage(c, g, t, k, s, T) { // down the warehouse aisle: crate stacks with plain stencils rise on both sides and hoist hooks sway overhead; lift your pointer to haul the hooks up
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.48, haul = clamp(0.5 - s.y * 0.5);
+      c.fillStyle = "#0e0c0a"; c.fillRect(0, 0, W, H); c.fillStyle = "#18140f"; c.beginPath(); c.moveTo(0, H); c.lineTo(vx, vy); c.lineTo(W, H); c.fill(); glow(c, AMB, vx, vy, u * 0.16, 0.5);
+      for (let i = 9; i >= 0; i--) { const { d, a } = recede(t, i, 10); for (const sd of [-1, 1]) { const x = vx + sd * W * 0.3 * d, y = vy + H * 0.4 * d, cs = H * 0.1 * d, n = 2 + (h(i * 3 + sd) * 3 | 0);
+          for (let j = 0; j < n; j++) { const bx = sd > 0 ? x + (j % 2) * cs * 0.3 : x - cs - (j % 2) * cs * 0.3, by = y - (j + 1) * cs; c.fillStyle = "rgba(" + (96 + 20 * h(i + j)) + "," + (74 + 14 * h(i + j)) + ",50," + a + ")"; c.fillRect(bx, by, cs, cs * 0.96); c.strokeStyle = "rgba(220,210,190," + 0.45 * a + ")"; c.lineWidth = 1; c.strokeRect(bx + cs * 0.25, by + cs * 0.3, cs * 0.5, cs * 0.36); }
+          const hy = vy - H * 0.38 * d + H * (0.3 - 0.22 * haul) * d, sw = Math.sin(T / 1000 + i) * cs * 0.15; c.strokeStyle = "rgba(180,170,150," + 0.8 * a + ")"; c.lineWidth = 1 + d; line(c, vx + sd * W * 0.12 * d, vy - H * 0.45 * d, vx + sd * W * 0.12 * d + sw, hy); ring(c, vx + sd * W * 0.12 * d + sw, hy + cs * 0.12, cs * 0.1, 0, Math.PI * 1.4); } }
+      c.fillStyle = "rgba(40,32,24,1)"; c.fillRect(0, vy - H * 0.47, W, H * 0.03);
+    },
+    interior(c, g, t, k, s, T) { // the loading bay: a beam of chalk tallies, shelving, and a crate on the hoist that rises as you lift your pointer (planned placeholder; tallies are decorative, not counts)
+      const { W, H, u } = g, cx = W / 2, haul = clamp(0.25 + (0.5 - s.y * 0.5) * 0.6 + seg(t, 0.4, 1) * 0.2), B = Math.min(W * 0.85, u * 1.4);
+      c.fillStyle = "#0e0c0a"; c.fillRect(0, 0, W, H); glow(c, AMB, cx, H * 0.2, u * 0.4, 0.4);
+      c.fillStyle = "#2c2218"; c.fillRect(cx - B / 2, H * 0.14, B, H * 0.05); c.strokeStyle = "rgba(" + P + ",0.75)"; lw(c, g, 1.1); for (let gI = 0; gI < 6; gI++) { const x0 = cx - B * 0.42 + gI * B * 0.06; for (let i = 0; i < 4; i++) line(c, x0 + i * B * 0.009, H * 0.15, x0 + i * B * 0.009, H * 0.18); line(c, x0 - B * 0.003, H * 0.178, x0 + B * 0.032, H * 0.152); }
+      for (let r = 0; r < 3; r++) { const y = H * (0.42 + r * 0.17); c.fillStyle = "#2a2018"; c.fillRect(cx - B / 2, y, B * 0.42, H * 0.015); for (let i = 0; i < 4; i++) { const w = B * 0.08; c.fillStyle = "rgba(" + (100 + 20 * h(r * 4 + i)) + ",76,50,1)"; c.fillRect(cx - B / 2 + B * 0.02 + i * B * 0.1, y - w * 0.8, w, w * 0.8); } }
+      const hx = cx + B * 0.25, top = H * 0.19, cyB = H * 0.85 - haul * H * 0.55, cs = Math.min(B * 0.16, H * 0.18); c.strokeStyle = "rgba(200,180,140,0.9)"; lw(c, g, 1.5); line(c, hx, top, hx, cyB - cs * 0.2); line(c, hx, cyB - cs * 0.2, hx - cs * 0.4, cyB); line(c, hx, cyB - cs * 0.2, hx + cs * 0.4, cyB);
+      c.strokeStyle = "rgba(176,136,80,1)"; lw(c, g, 3); ring(c, hx, top + u * 0.02, u * 0.025); ring(c, hx, top + u * 0.02, u * 0.025 * 0.4, T / 300, T / 300 + 4);
+      c.fillStyle = "rgba(112,88,60,1)"; c.fillRect(hx - cs / 2, cyB, cs, cs * 0.9); c.strokeStyle = "rgba(220,210,190,0.55)"; lw(c, g); c.strokeRect(hx - cs * 0.3, cyB + cs * 0.25, cs * 0.6, cs * 0.4); c.fillStyle = "rgba(0,0,0,0.35)"; c.beginPath(); c.ellipse(hx, H * 0.9, cs * (0.4 + 0.3 * (1 - haul)), cs * 0.06, 0, 0, TAU); c.fill();
+    },
+  },
+  midas: {
+    neutral: true,
+    passage(c, g, t, k, s, T) { // PROTECTED (stone and light only): beneath an arcade of plain stone arches; the sun's bands slide across the floor, and your pointer sets the angle of the light
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.5, sun = s.x * 0.5 + Math.sin(T / 3000) * 0.15;
+      c.fillStyle = "#0d0c0b"; c.fillRect(0, 0, W, H); c.fillStyle = "#16130f"; c.beginPath(); c.moveTo(0, H); c.lineTo(vx, vy); c.lineTo(W, H); c.fill(); glow(c, "255,230,180", vx, vy, u * 0.16, 0.6);
+      for (let i = 9; i >= 0; i--) { const { d, a } = recede(t, i, 10, 1); const aw = W * 0.34 * d, top = vy - H * 0.32 * d, fl = vy + H * 0.42 * d;
+        c.fillStyle = "rgba(255,226,170," + 0.12 * a + ")"; c.beginPath(); c.moveTo(vx - aw * 0.8, fl); c.lineTo(vx + aw * 0.8, fl); c.lineTo(vx + aw * 0.8 + sun * W * 0.3 * d, fl + H * 0.03 * d); c.lineTo(vx - aw * 0.8 + sun * W * 0.3 * d, fl + H * 0.03 * d); c.fill();
+        c.strokeStyle = "rgba(196,180,150," + 0.75 * a + ")"; c.lineWidth = 1 + d * 5; c.beginPath(); c.moveTo(vx - aw, fl); c.lineTo(vx - aw, top + aw * 0.5); c.arc(vx, top + aw * 0.5, aw, Math.PI, 0); c.lineTo(vx + aw, fl); c.stroke(); }
+    },
+    interior(c, g, t, k, s, T) { // PROTECTED NEUTRAL VESTIBULE, not an interior preview: the middle of three stone arches, its door closed; when the light's angle lines up the three shadows meet and the door's seam glows. Nothing beyond the door is shown.
+      const { W, H, u } = g, cx = W / 2, fy = H * 0.82, A = Math.min(W * 0.16, u * 0.2), ang = lerp(s.x * 0.6 + Math.sin(T / 2200) * 0.12, 0, easeInOut(seg(t, 0.5, 0.95))), al = 1 - clamp(Math.abs(ang) / 0.1);
+      c.fillStyle = "#0e0d0b"; c.fillRect(0, 0, W, H); glow(c, "255,230,180", cx + Math.sin(ang) * W * 0.4, H * 0.05, u * 0.4, 0.4); c.fillStyle = "#1a1714"; c.fillRect(0, fy, W, H - fy);
+      for (let i = -1; i <= 1; i++) { const x = cx + i * A * 2.4, top = fy - A * 2.6; c.fillStyle = "rgba(0,0,0,0.5)"; c.beginPath(); c.moveTo(x - A * 0.15, fy); c.lineTo(x + A * 0.15, fy); c.lineTo(cx + Math.sin(ang) * W * 0.3 - i * A * 2.4 * (1 - al) + A * 0.04, H); c.lineTo(cx + Math.sin(ang) * W * 0.3 - i * A * 2.4 * (1 - al) - A * 0.04, H); c.fill();
+        c.strokeStyle = "rgba(196,180,150,0.9)"; lw(c, g, 4); c.beginPath(); c.moveTo(x - A, fy); c.lineTo(x - A, top + A); c.arc(x, top + A, A, Math.PI, 0); c.lineTo(x + A, fy); c.stroke(); if (i === 0) { c.fillStyle = "#24201b"; c.beginPath(); c.moveTo(x - A * 0.8, fy); c.lineTo(x - A * 0.8, top + A); c.arc(x, top + A, A * 0.8, Math.PI, 0); c.lineTo(x + A * 0.8, fy); c.fill(); } }
+      c.strokeStyle = "rgba(255,230,180," + (0.15 + 0.85 * al) + ")"; lw(c, g, 1.5); line(c, cx, fy, cx, fy - A * 2.4); glow(c, "255,230,180", cx, fy - A * 1.2, A * (0.4 + 0.6 * al), 0.15 + 0.6 * al);
+    },
+  },
+});
 export const JOURNEY_IDS = Object.freeze(Object.keys(JOURNEYS));

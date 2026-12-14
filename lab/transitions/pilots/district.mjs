@@ -4,7 +4,7 @@
    landmark focal point (from city-atlas/atlas.json), its own accent, and its own emblem drawn as the threshold seal, so no two of the 42 look alike.
    Interactive canvas compositing over the destination's exterior still (when available); it reads no destination data. */
 import { seg, easeInOut, easeOut, easeIn, rng, stage, drawCover, clamp, MIDNIGHT, input, caption } from "./kit.mjs";
-import { SCENES, JOURNEYS } from "./scenes.mjs";
+import { SCENES, JOURNEYS, NEUTRAL } from "./scenes.mjs";
 const lerp = (a, b, t) => a + (b - a) * t;
 const poly = (pts) => { const p = new Path2D(); pts.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y))); p.closePath(); return p; };
 const rgba = (hex, a) => { const n = parseInt(String(hex || "#f4ecde").slice(1), 16) || 0xf4ecde; return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")"; };
@@ -47,7 +47,9 @@ export function mount(env) {
   const rand = rng(S.seed || 5);
   // Bespoke threshold scene for this destination (pilots/scenes.mjs) with optional pointer/tilt interaction; the family ART is the fallback.
   const scene = SCENES[S.scene] || null, inp = scene ? input(env) : null;
-  const cap = S.interior ? caption(env, (S.name || "Destination") + (S.interior === "completed" ? " interior · completed" : " interior · planned placeholder (not built yet)")) : null;
+  // Protected gateways (Midas) are never captioned as an interior: their third act is a closed neutral vestibule.
+  const neutral = NEUTRAL.includes(S.scene);
+  const cap = neutral ? caption(env, (S.name || "Destination") + " · protected gateway · threshold only") : S.interior ? caption(env, (S.name || "Destination") + (S.interior === "completed" ? " interior · completed" : " interior · planned placeholder (not built yet)")) : null;
   const T = scene ? (immersive ? { in: [0, 0.12], match: [0.04, 0.66], open: [0.66, 1] } : { in: [0, 0.1], match: [0.04, 0.5], open: [0.5, 1] }) : immersive ? { in: [0, 0.18], match: [0.1, 0.5], open: [0.5, 1] } : { in: [0, 0.12], match: [0.05, 0.42], open: [0.42, 1] };
   // Full journey (threshold, passage, interior preview, then the district's opening) where pilots/scenes.mjs has one; Immersive only.
   const J = immersive && scene ? JOURNEYS[S.scene] || null : null;
