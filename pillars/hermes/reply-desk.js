@@ -59,10 +59,10 @@ function ensure(){
  find("link").onclick=()=>{if(!session)return;try{const rows=reader();if(!stillCurrent(rows,session))return status("The original changed. Close and reopen before adding context.");if(addRelated(rows,session,find("select").value))renderContext(rows);}catch(e){status(e.message);}};
  find("copy").onclick=async()=>{
   if(!session||!session.draft.trim())return status("Write a draft first.");
-  try{if(!stillCurrent(reader(),session))return status("Original entry changed or was removed. Copy disabled; reopen the source first.");
+  const opened=session;try{if(!stillCurrent(reader(),session))return status("Original entry changed or was removed. Copy disabled; reopen the source first.");
     if(!navigator.clipboard||typeof navigator.clipboard.writeText!=="function"){find("draft").focus();find("draft").select();return status("Clipboard unavailable. The draft is selected; copy it manually.");}
-    const draft=session.draft;await navigator.clipboard.writeText(draft);if(session)status("Draft copied to your clipboard. No message sent.");
-  }catch(_){if(session){find("draft").focus();find("draft").select();status("Clipboard write failed. Copy the selected draft manually.");}}
+    const active=session,draft=active.draft;await navigator.clipboard.writeText(draft);if(session===active)status("Draft copied to your clipboard. No message sent.");
+  }catch(_){if(session===opened){find("draft").focus();find("draft").select();status("Clipboard write failed. Copy the selected draft manually.");}}
  };
 }
 function status(s){find("status").textContent=s;}
@@ -73,7 +73,7 @@ function metadata(row){
  return box;
 }
 function renderContext(rows){
- const row=rows.find(r=>r.id===session.id);
+ const row=rows.find(r=>r.id===session.id);if(!row)throw Error("Original correspondence no longer exists.");
  find("origin").replaceChildren(metadata(row));
  const rel=find("relations");rel.replaceChildren();
  const links=relationRows(rows,session);
