@@ -1,0 +1,34 @@
+name: Worlds restoration proof
+on:
+  pull_request:
+    paths:
+      - 'city-atlas/restoration.mjs'
+      - 'city-atlas/viewer.js'
+      - 'city-atlas/lantern/**'
+      - 'kit/media/**'
+      - 'tools/review/atlas_pack.py'
+      - 'proofs/unit/restoration.test.mjs'
+      - '.github/workflows/worlds-restoration.yml'
+permissions:
+  contents: read
+jobs:
+  worlds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: jpavia10/prometheus-media-worlds
+          ref: e88258cf71e9165560243d310455f03e714fe488
+          path: .worlds-fixture
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test proofs/unit/restoration.test.mjs proofs/unit/hearth-light.test.mjs
+      - run: pip install --quiet playwright pillow && python -m playwright install --with-deps chromium
+      - run: python3 tools/review/atlas_pack.py --pack .worlds-fixture --verify
