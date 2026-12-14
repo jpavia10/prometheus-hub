@@ -345,8 +345,8 @@
     },
     {
       "id": "selling",
-      "name": "Agora",
-      "shortName": "Agora",
+      "name": "Marketplace",
+      "shortName": "Marketplace",
       "what": "The marketplace: items for sale, from listing to shipped.",
       "repo": "",
       "home": "pillars/selling",
