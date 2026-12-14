@@ -5,20 +5,21 @@
   const { $, h, day, toast, tabs, field, G, download, pickFile, store } = PK;
   const S = store("argus");
   const app = $("#app");
+  const policy=window.ArgusPhotoPolicy;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   /* The corpus binder's data is Joseph's real photo program (corpus-data.js), seeded once into this
      pillar's own store; after the seed the stored copy is the record and the shipped file only
      matters for fresh devices. */
-  if (!S.get("corpusSeedV1") && window.ARGUS_CORPUS) { S.set("corpus", window.ARGUS_CORPUS); S.set("corpusSeedV1", 1); }
+  if (!S.get("corpusSeedV1") && window.ARGUS_CORPUS) { S.set("corpus", policy.publicCorpus(window.ARGUS_CORPUS)); S.set("corpusSeedV1", 1); }
   const corpus = () => S.get("corpus", null) || window.ARGUS_CORPUS || null;
-  const TITAN = new URLSearchParams(location.search).get("titan") || "https://jpavia10.github.io/titan-reliquary/";
+
 
   field({ count: 900, at: [0.72, 0.34], scale: 0.3, glyph: (n) => [
     ...G.ring(Math.round(n * 0.3), 1.1, 0, 0.62, -Math.PI * 0.79, -Math.PI * 0.21), ...G.ring(Math.round(n * 0.3), 1.1, 0, -0.62, Math.PI * 0.21, Math.PI * 0.79),
     ...G.ring(Math.round(n * 0.24), 0.3), ...G.ring(Math.round(n * 0.08), 0.1)] });
 
-  const PILLARS = ["Titan", "Hearth", "Apollo", "Midas", "Hermes", "Kairos", "Icarus", "Mythos", "Other"];
+  const PILLARS = ["Hearth", "Apollo", "Hermes", "Kairos", "Icarus", "Mythos", "Other"];
   app.innerHTML = `
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="t-all" aria-controls="p-all">Album & Clusters</button>
@@ -32,7 +33,7 @@
       <div class="grid" style="margin-bottom:14px">
         <div class="glass lit span-4"><div class="stat-k">Photos</div><div class="stat-v big" id="g-n">—</div><div class="stat-s" id="g-n-s"></div></div>
         <div class="glass span-8"><h2>Look through · Pair · Dedup</h2><div class="tabs" id="g-pill"></div>
-          <input id="g-q" type="search" placeholder="Search: country, year, C number, pair ID, word" aria-label="Search the album"><div class="tabs" id="g-sub" style="margin-top:10px"></div>
+          <input id="g-q" type="search" placeholder="Search caption, pair ID or word" aria-label="Search the album"><div class="tabs" id="g-sub" style="margin-top:10px"></div>
           <div class="row-actions" style="margin-top:8px"><button class="btn quiet small" id="g-dup-toggle" type="button">Filter duplicates only (0)</button></div>
         </div>
       </div>
@@ -44,7 +45,7 @@
         <div class="glass span-7"><h2>Batch protocol (strict, set 2026-09-25)</h2><div id="c-protocol"></div></div>
         <div class="glass span-6"><h2>The Vault — where keepers land</h2><div id="c-vault"></div></div>
         <div class="glass span-6"><h2>Cleanup boundaries</h2><div id="c-bounds"></div></div>
-        <div class="glass span-12"><h2>Titan coin-photo pipeline — the second corpus</h2><div id="c-titan"></div></div>
+        <div class="glass span-12"><h2>Protected collection · open in owner app</h2><div id="c-titan"></div></div>
         <div class="glass span-12"><h2>Review batches logged on this device</h2>
           <form class="form" id="c-batch-form">
             <label class="f">Date<input name="date" type="date" required></label>
@@ -88,9 +89,16 @@
     r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   });
   const tx = async (mode, fn) => { const db = await idb; return new Promise((res, rej) => { const t = db.transaction("photos", mode), s = t.objectStore("photos"); const out = fn(s); t.oncomplete = () => { if (mode === "readwrite") window.dispatchEvent(new Event("argus:changed")); res(out && out.result !== undefined ? out.result : out); }; t.onerror = () => rej(t.error); }); };
-  const allLocal = () => tx("readonly", (s) => s.getAll());
+  let mirrorHeld=false;
+  const allLocal = async () => {
+    const rows=await tx("readonly", (s) => s.getAll());
+    if(rows.some(r=>!policy.allowPhoto(r)))mirrorHeld=true;
+    return rows.filter(policy.allowPhoto);
+  };
 
   function syncIdbMirror(rows) {
+    // Preserve historical mirrors if protected-labelled legacy rows exist.
+    if(mirrorHeld)return;
     const list = rows || [];
     try {
       const meta = list.map(({ id, pillar, caption, at, dhash, grade, pairId, pairRole, width, height }) => ({ id, pillar, caption, at, dhash, grade, pairId, pairRole, width, height }));
@@ -201,7 +209,7 @@
     return { blob, dhash, grade: qc.score, width: cv.width, height: cv.height };
   }
 
-  let titan = [], local = [], urls = [], pill = "", sub = "", dupOnly = false, compareEpoch = 0;
+  let local = [], urls = [], pill = "", sub = "", dupOnly = false, compareEpoch = 0;
 
   function findDupSet() {
     const dups = new Set();
@@ -215,9 +223,9 @@
     urls.forEach(URL.revokeObjectURL); urls = [];
     const dups = findDupSet();
     $("#g-dup-toggle").textContent = `${dupOnly ? "Show all" : "Filter duplicates only"} (${dups.size})`;
-    const items = [...titan, ...local.map((p) => {
+    const items = local.map((p) => {
       return { blob: p.blob, pillar: p.pillar, title: p.caption || p.pillar, sub: String(p.at || "").slice(0, 10), group: p.pairId || p.pillar, id: p.id, local: true, dup: dups.has(p.id), grade: p.grade, role: p.pairRole, pairId: p.pairId };
-    })];
+    });
     $("#g-n").textContent = items.length;
     $("#g-n-s").textContent = (PILLARS.map((p) => [p, items.filter((i) => i.pillar === p).length]).filter((x) => x[1]).map((x) => `${x[0]} ${x[1]}`).join(" · ") || "No photos yet.") + (dups.size ? ` · ${dups.size} near-dups` : "");
     const gp = $("#g-pill"); gp.innerHTML = "";
@@ -247,7 +255,6 @@
     const a = $("#g-view-acts"); a.innerHTML = "";
     if (i.local) a.append(h("a.btn.quiet.small",{href:"gallery/#rec="+encodeURIComponent("argus/photo/"+encodeURIComponent(String(i.id)))},"Inspect in local archive"));
     if (i.local) a.append(h("button.btn.quiet.small", { type: "button", onclick: async () => { if (!confirm("Remove this photo from the album?")) return; await tx("readwrite", (s) => s.delete(i.id)); d.close(); local = await allLocal(); syncIdbMirror(local); render(); toast("Removed"); } }, "Delete"));
-    if (i.link) a.append(h("a.btn.quiet.small", { href: i.link, target: "_blank", rel: "noopener noreferrer" }, "Open in Titan"));
     d.showModal();
   }
 
@@ -325,7 +332,8 @@
      photos saved from it are linked to that record (docs/architecture/RECORDS.md). Nothing is stored until Add is pressed. */
   let pendingShow = null;
   const hand = PK.takeHand ? PK.takeHand("argus", "add-photos") : null;
-  if (hand) {
+  const handRef=hand?.link?.to&&window.PRec?PRec.parse(hand.link.to):null;
+  if (hand&&!policy.isProtectedLabel(hand.fields?.pillar)&&(!hand?.link?.to||handRef&&!policy.isProtectedLabel(handRef.pillar))) {
     const f = $("#g-form");
     const set = (k, v) => { if (v == null || !f.elements[k]) return; const el = f.elements[k]; if (el.tagName === "SELECT" && ![...el.options].some((o) => (o.value || o.textContent) === v)) return; el.value = v; };
     set("pillar", (hand.fields || {}).pillar); set("role", (hand.fields || {}).role); set("pairId", (hand.fields || {}).pairId); set("caption", (hand.fields || {}).caption);
@@ -339,6 +347,7 @@
 
   $("#g-form").addEventListener("submit", async (e) => {
     e.preventDefault(); const f = e.target, files = [...f.files.files]; let n = 0; const made = [];
+    if(!PILLARS.includes(f.pillar.value))return toast("Protected collection photos stay in their owner app.");
     if (!files.length) return PK.need(f.files, "Pick a photo first");   // Muse, 12 Dec 2026: an empty Add read as a dead button
     for (const file of files) {
       try {
@@ -394,19 +403,7 @@
     $("#c-bounds").innerHTML = `<h3 class="sub-h bad-h">Never target</h3>${auditList(C.boundaries.never, "never")}`
       + `<h3 class="sub-h good-h">Hunt first</h3>${auditList(C.boundaries.hunt, "hunt")}`
       + `<h3 class="sub-h">Standing rules</h3>${auditList(C.boundaries.rules, "rules")}`;
-    const T = C.titan;
-    $("#c-titan").innerHTML = `
-      <div class="specimen">
-        <div class="stat-k">Photo naming — the NOID pattern</div>
-        <div class="specimen-pattern mono">${esc(T.naming)}</div>
-        <div class="specimen-ex">${T.examples.map((e) => `<span class="mono-chip">${esc(e)}</span>`).join("")}</div>
-      </div>
-      <div class="folders">
-        <div class="folder"><div class="stat-k">Drive folder</div><div class="folder-label">${esc(T.staging.label)}</div><div class="mono folder-id">${esc(T.staging.id)}</div></div>
-        <div class="folder"><div class="stat-k">Drive folder</div><div class="folder-label">${esc(T.drop.label)}</div><div class="mono folder-id">${esc(T.drop.id)}</div></div>
-      </div>
-      <h3 class="sub-h">How a coin photo travels</h3>${flowSteps(T.flow)}
-      <h3 class="sub-h">Pipeline rules</h3>${auditList(T.rules, "check")}`;
+    $("#c-titan").replaceChildren(h("p.note",null,"Collection photos and workflow records remain in Titan. Argus does not fetch or preview them."),h("a.btn.quiet",{href:"https://jpavia10.github.io/titan-reliquary/",rel:"noopener noreferrer"},"Open Titan"));
     paintBatches();
   }
 
@@ -428,7 +425,7 @@
     f.reset(); toast("Batch logged"); paintBatches();
   });
 
-  $("#export").onclick = () => download(`argus_${day()}.json`, { v: 2, pillar: "argus", exported: new Date().toISOString(), meta: local.map(({ id, pillar, caption, at, dhash, grade, pairId, pairRole }) => ({ id, pillar, caption, at, dhash, grade, pairId, pairRole })), corpus: S.get("corpus", null), batches: S.list("batches") });
+  $("#export").onclick = () => download(`argus_${day()}.json`, { v: 2, pillar: "argus", exported: new Date().toISOString(), meta: local.map(({ id, pillar, caption, at, dhash, grade, pairId, pairRole }) => ({ id, pillar, caption, at, dhash, grade, pairId, pairRole })), corpus: policy.publicCorpus(S.get("corpus", null)), batches: S.list("batches") });
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { const obj = JSON.parse(await f.text()); toast(`Read ${obj.meta ? obj.meta.length : 0} photo metadata records (binary blobs stay local)`); } catch (e) { toast(e.message); } };
 
   $("#c-batch-form").date.value = day();
@@ -473,16 +470,5 @@
 
   tabs(app, () => requestAnimationFrame(render));
   allLocal().then((r) => { local = r; syncIdbMirror(local); render(); });
-  // Titan's cutout list says which photos have a usable cutout (ok: false = use the original); without it, try the cutout and fall back.
-  const cuts = fetch(TITAN + "photos/cut/manifest.json").then((r) => (r.ok ? r.json() : null)).then((m) => (m && m.photos) || null).catch(() => null);
-  Promise.all([fetch(TITAN + "data/index.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status))), cuts]).then(([d, cut]) => {
-    const hasCut = (thumb) => { const k = (thumb.split("/").pop() || "").replace(/\.\w+$/, ""); return !cut || !!(cut[k] && cut[k].ok); };
-    titan = (d.flips || []).filter((c) => c.thumb).map((c) => ({
-      src: TITAN + (hasCut(c.thumb) ? c.thumb.replace("photos/p1/", "photos/cut/") : c.thumb), fallback: TITAN + c.thumb, pillar: "Titan",   // Grok ARG-GRK-06/08: a coin with no cutout yet (C263 reverse) shows its plain photo, with no failed request
-      title: c.label || `${c.country} ${c.year}`, sub: c.id || "", group: c.country || "Coin", id: c.id || "",
-      link: `${TITAN}#flips`, grade: null,
-    }));
-    $("#g-src").textContent = `${titan.length} Titan coin photos loaded live from the Titan Reliquary — borrowed for viewing as published; Argus does not grade another pillar's photos.`;
-    render();
-  }).catch(() => { $("#g-src").textContent = "Could not load Titan coin archive (offline or local test mode). Local vault ready."; render(); });
+  $("#g-src").replaceChildren(h("span",null,"Local Argus photos only. "),h("a",{href:"https://jpavia10.github.io/titan-reliquary/",rel:"noopener noreferrer"},"Open Titan separately"),h("span",null," for collection photography."));
 })();
