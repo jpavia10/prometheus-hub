@@ -30,6 +30,17 @@ PROBE = """() => {
        const at=performance.now();
        opacity=draw(t,target);last=t;
        measure.frames.push([t,at,performance.now()-at,canvas.width,canvas.height,opacity]);
+       if(t>=16.91){
+         const img=document.querySelector('#plates img');
+         if(img){
+           const v=img.getBoundingClientRect(),vp=canvas.getBoundingClientRect();
+           const p=AtlasCamera.canvasCity(target,img.naturalWidth,img.naturalHeight,canvas.width,canvas.height,target.cssW,target.cssH);
+           measure.camera=[target.x,target.y,target.s];
+           const delta=Math.max(Math.abs(v.x-p.x*vp.width/canvas.width),Math.abs(v.y-p.y*vp.height/canvas.height),
+             Math.abs(v.width-p.w*vp.width/canvas.width),Math.abs(v.height-p.h*vp.height/canvas.height));
+           measure.worstCssDelta=Math.max(measure.worstCssDelta||0,delta);
+         }
+       }
        return opacity;
      };return sc;
    }};
@@ -83,6 +94,34 @@ def capture(browser, port, args, shots, init):
             (target/f'{device}-clock.json').write_text(json.dumps(result))
             print("Parallax",device,result.get('intervalMs'),result['errors'],flush=True)
 
+        # A second pass measures the very different cost without screencasting.
+        ctx = browser.new_context(**options)
+        ctx.add_init_script(init)
+        ctx.add_init_script('('+PROBE+')()')
+        pg = ctx.new_page()
+        trace = dict(device=device,errors=[])
+        try:
+            pg.goto(base.replace('arrival=play','arrival=skip'))
+            pg.wait_for_selector('#atlas-shell:not([inert]) [data-district]', state='attached')
+            pg.mouse.move(width*.64,height*.57)
+            pg.mouse.wheel(0,-590)
+            pg.wait_for_timeout(330)
+            pg.keyboard.press('ArrowRight')
+            pg.keyboard.press('d')
+            pg.get_by_role('button',name='Replay The First Fire').click()
+            pg.wait_for_selector('#first-fire[data-phase=playing]')
+            pg.locator('#first-fire').wait_for(state='detached',timeout=25000)
+            trace.update(pg.evaluate('measure'))
+            frames=trace['frames']
+            intervals=sorted(b[1]-a[1] for a,b in zip(frames,frames[1:]))
+            trace['intervalMs']={str(q):intervals[math.ceil(len(intervals)*q)-1] for q in [.5,.95,.99]}
+        except Exception as exc:
+            trace['errors'].append(str(exc)[:260])
+        finally:
+            ctx.close()
+            print('Parallax replay',device,trace.get('intervalMs'),trace['errors'],flush=True)
+            (target/f'{device}-replay.json').write_text(json.dumps(trace))
+
         ctx = browser.new_context(**options)
         ctx.add_init_script(init)
         ctx.add_init_script('('+PROBE+')();window.hold=0')
@@ -101,8 +140,8 @@ def capture(browser, port, args, shots, init):
                     pg.wait_for_selector('#first-fire[data-phase=playing]', timeout=16000)
                 pg.evaluate('t=>window.hold=t',when)
                 pg.wait_for_function('measure.frames.at(-1)?.[0]===hold',timeout=3000)
-                file = f'parallax-{i:02d}-{device}.png'
-                pg.screenshot(path=str(target/file),scale='css')
+                file = f'parallax-{i:02d}-{device}.jpg'
+                pg.screenshot(path=str(target/file),scale='css',type='jpeg',quality=92)
                 actual = pg.evaluate('measure.frames.at(-1)[0]')
                 if abs(actual-when) > .001:
                     raise AssertionError((actual,when))

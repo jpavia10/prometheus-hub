@@ -33,7 +33,7 @@ function harness({reduce=false,seen=false,fail=false,deny=false,save=false,searc
   document.getElementById=()=>world;
   const window=new Target();
   window.__prometheusLegacyRoute=legacy;
-  window.FirstFireScene={ duration:18,still:11.51, create(c,images){
+  window.FirstFireScene={ duration:18,still:12.08, create(c,images){
     assert.equal(images.city.naturalWidth,2896);
     return {paint(t,v){calls.push([t,c.width,c.height,v.x]);return .7;},dispose(){calls.push('dispose');}};
   }};
@@ -101,7 +101,7 @@ test('no automatic sequence on reduced motion, save-data, legacy, skip, saved di
   const h=harness({reduce:true,search:'?arrival=play'});assert.equal(h.play(),false);
   h.api.prepare({prometheusAtlas:1,place:'sanctum'});assert.equal(h.count(),0);
   assert.ok(h.play({manual:true}));await flush();h.tick(400);h.tick(900);
-  assert.equal(h.calls.length,1);assert.equal(h.calls[0][0],11.51);assert.equal(h.count(),4);
+  assert.equal(h.calls.length,1);assert.equal(h.calls[0][0],12.08);assert.equal(h.count(),4);
   assert.equal(h.state.modal.dataset.phase,'still');
   h.state.modal.querySelector('.ff-leave').fire('click');assert.equal(h.api.active,false);
   const d=harness();d.context.history.state={prometheusAtlas:1,place:'harbor'};
@@ -134,7 +134,7 @@ test('the new performance has one independent local bit and an 18 second clock',
   assert.equal(h.storage.get('prometheus.atlas.firstFire.v1'),'1');
   const scope={};runInNewContext(read(dir+'scene.js'),scope);
   assert.equal(scope.FirstFireScene.duration,18);
-  assert.equal(scope.FirstFireScene.still,11.51);
+  assert.equal(scope.FirstFireScene.still,12.08);
 });
 
 test('Data Saver caps even an explicit arrival link and manual replay is a still',async()=>{
@@ -178,4 +178,16 @@ test('stereo stems are 18 seconds and the master retains headroom',()=>{
     assert.equal(pair[0].length,18*rate);assert.notDeepEqual(pair[0],pair[1]);
     for(const a of pair)assert.ok(a.every(x=>x<.9&&x>-.9));
   }
+});
+
+test('the real reduced-motion renderer uses the four decoded gate layers only',()=>{
+  const scope={};runInNewContext(read(dir+'scene.js'),scope);
+  const gradient={addColorStop(){}};
+  const ctx=new Proxy({drawImage(im){assert.ok(im,'static replay attempted a missing layer');}},
+    {get(o,k){return o[k]||(()=>gradient);}});
+  const make=(w,h)=>({width:w,height:h,getContext:()=>ctx});
+  const assets={gate:{},bronze:{},glints:{},title:{},city:{}};
+  const scene=scope.FirstFireScene.create(make(390,844),assets,make);
+  assert.equal(scene.paint(scope.FirstFireScene.still),1);
+  scene.dispose();
 });

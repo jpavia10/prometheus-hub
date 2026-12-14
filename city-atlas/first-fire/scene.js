@@ -27,8 +27,8 @@
     const { gate, bronze, glints, title, city } = images;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw Error('No 2D context');
-    const metal = make(1254,1540), leaf = metal.getContext('2d', {alpha:false});
-    const light = make(768,768), lit = light.getContext('2d');
+    const metal = make(1,1), leaf = metal.getContext('2d', {alpha:false});
+    const light = make(1,1), lit = light.getContext('2d');
     const motes = field(195);
     const X = 879, Y = 442, hinge = 314, top = 148;
     const sprite = (points) => {
@@ -54,7 +54,21 @@
     }
     // Illuminate the original relief with two travelling sources. Only the
     // extracted reflective metal reacts to this pass. No outlines over the seal.
+    let reliefScale=1;
+    // Keep the expensive offscreen embossing close to projected resolution
+    // when the host has already lowered its pixel budget. Leave the live
+    // city rectangle, all door vertices and the final projection untouched.
+    function metalStrip(x,y,w,h,...dest){
+      ctx.drawImage(metal,x*reliefScale,y*reliefScale,w*reliefScale,h*reliefScale,...dest);
+    }
     function forge(t) {
+      reliefScale=min(canvas.width,canvas.height)<960?.5:1;
+      const reliefWidth=1254*reliefScale;
+      if(metal.width!==reliefWidth){
+        metal.width=reliefWidth;metal.height=1540*reliefScale;
+        light.width=light.height=768*reliefScale;
+      }
+      leaf.setTransform(reliefScale,0,0,reliefScale,0,0);
       const rising = ease(.16,2.52,t), wake = ease(.1,1.3,t);
       const ring = ease(1.17,3.85,t), flash = flare(t-3.80,.35);
       const f = flicker(t);
@@ -66,7 +80,7 @@
       const y = 851 - 631*rising;
       const left = PI * ring;
       const r = 499, cx = 627, cy = 587;
-      lit.setTransform(768/1254,0,0,768/1254,0,0);
+      lit.setTransform(light.width/1254,0,0,light.height/1254,0,0);
       lit.clearRect(0,0,1254,1254);
       lit.globalCompositeOperation='source-over';
       glow(lit,beam,x,y,305+450*rising,316+468*rising,wake);
@@ -127,10 +141,10 @@
       const c = cos(angle), s = sin(angle);
       const noseK = focal/(focal+hinge*s), nose = hinge*(1-c)*noseK;
       if (angle < .0008) {
-        ctx.drawImage(metal,0,1254,1254,286,-hinge,82,628,top-80);
-        ctx.drawImage(metal,0,0,1254,1254,-hinge,top,628,628);
+        metalStrip(0,1254,1254,286,-hinge,82,628,top-80);
+        metalStrip(0,0,1254,1254,-hinge,top,628,628);
       } else {
-        const n = min(192,max(60,Math.ceil(scale*75)));
+        const n = min(192*reliefScale,max(48,Math.ceil(scale*75*reliefScale)));
         for (const side of [-1,1]) {
           ctx.save();ctx.scale(side,1);
           let x0=hinge;
@@ -143,12 +157,12 @@
             if (w>0) {
               if (side===-1) {
                 ctx.save();ctx.translate(x+x0,0);ctx.scale(-1,1);
-                ctx.drawImage(metal,627*u-627/n,0,627/n,1254,x,y,w,628*k);
-                ctx.drawImage(metal,627*u-627/n,1254,627/n,286,x,80,w,y-79);
+                metalStrip(627*u-627/n,0,627/n,1254,x,y,w,628*k);
+                metalStrip(627*u-627/n,1254,627/n,286,x,80,w,y-79);
                 ctx.restore();
               } else {
-                ctx.drawImage(metal,px,0,627/n,1254,x,y,w,628*k);
-                ctx.drawImage(metal,px,1254,627/n,286,x,80,w,y-79);
+                metalStrip(px,0,627/n,1254,x,y,w,628*k);
+                metalStrip(px,1254,627/n,286,x,80,w,y-79);
               }
             }
             x0=x;
@@ -684,7 +698,9 @@
         const im=oblique>.2?cut:night;
         ctx.fillStyle=z>0?'#134555':'#311343';
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(f.x,f.y);ctx.lineTo(e.x,e.y);ctx.closePath();ctx.fill();
-        facet(night,a,b,e,false,true);facet(night,f,e,b,true,true);
+        if(Math.hypot(a.x-e.x,a.y-e.y)>3){
+          facet(night,a,b,e,false,true);facet(night,f,e,b,true,true);
+        }
         ctx.globalAlpha=clamp(alpha+.17);
         facet(im,a,b,c,false);facet(im,d,c,b,true);
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
@@ -801,6 +817,8 @@
     }
 
     function paint(t,target) {
+      // Static replay intentionally loads no cosmic assets. Bypass all cuts.
+      if(!origin)return gatePaint(4.31,target);
       if(t>=11.96) {
         if(glass){glass.width=1;glass=null;}
         return gatePaint(t-offset,target);
@@ -832,5 +850,5 @@
 
     return {paint, dispose(){for(const buffer of [metal,light,glass,eye,cut,night,upper,catchLight])if(buffer)buffer.width=buffer.height=1;}};
   }
-  root.FirstFireScene = {create,duration,still:11.51};
+  root.FirstFireScene = {create,duration,still:12.08};
 })(typeof window==='undefined' ? globalThis : window);

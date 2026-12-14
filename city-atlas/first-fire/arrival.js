@@ -132,8 +132,13 @@
         if(start==null) {start=now;last=now;rescore();}
         const t=still ? window.FirstFireScene.still : Math.max(0,(now-start)/1000);
         if(t>=window.FirstFireScene.duration) return finish();
-        if(now-last>52) slow++; else slow=Math.max(0,slow-1);
-        if(slow>=6 && factor>.62) {factor*=.78;slow=0;}
+        if(now-last>40) slow++; else slow=Math.max(0,slow-1);
+        if(slow>=8 && !still && t<15.6) {
+          const floor=innerWidth>2400?.44:.60;
+          factor=Math.max(floor,factor*.80);slow=0;
+        }
+        // Reacquire full backing resolution on the settled city, before fade.
+        if(t>=16.87)factor=1;
         last=now;
         resize();
         canvas.style.opacity=String(renderer.paint(t,{...camera(),cssW:Math.max(1,canvas.clientWidth||innerWidth),cssH:Math.max(1,canvas.clientHeight||innerHeight)}));
