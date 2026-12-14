@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "chatgpt-pr-52",
+  "worker": "chatgpt-integrator",
+  "branch": "chatgpt/v41-marketplace-orders",
+  "base": "3a9802e202fecb7537535a00d07073c78f5190ac",
+  "packageIds": [
+    "22-SELLING-04"
+  ],
+  "paths": [
+    ".github/workflows/selling-order.yml",
+    "city-atlas/atlas.json",
+    "docs/architecture/V41-MARKETPLACE-ORDER.md",
+    "kit/kit.js",
+    "pillars.json",
+    "pillars/selling/app.js",
+    "pillars/selling/calc.js",
+    "pillars/selling/index.html",
+    "pillars/selling/pillar.json",
+    "proofs/unit/selling-order.test.mjs",
+    "tools/review/selling_order.py"
+  ],
+  "createdAt": "2026-12-14T17:10:39Z",
+  "reviewBy": "2026-12-15T17:10:39Z",
+  "status": "active",
+  "release": null
+}
