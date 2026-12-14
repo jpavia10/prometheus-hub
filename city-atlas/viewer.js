@@ -337,22 +337,37 @@ let resizeTimer;function adapt(){if(busy){resizeTimer=setTimeout(adapt,100);retu
  view=adaptView(view,place);cityView=adaptView(cityView,'city');prior=adaptView(prior,place);under=adaptView(under,place);update()}
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(adapt,90)});
 let routing=false,restoring=false,pendingHistory=null;
+/* D3: the route also lives in the URL (?place=&pillar=&entry=1, safe IDs
+   only) so refresh, share and app-return reconstruct the place, not just
+   history.state. Precedence: URL > history.state > session mirror (the
+   pillar-app return path links to plain /). arrival=play never restores
+   from the mirror, so an explicit First Fire replay starts on the city. */
+const deepLink=await import('./deep-link.mjs').catch(()=>null);
 function historyState(){return {prometheusAtlas:2,place,pillar:active,entry:entryMode}}
-function recordHistory(){if(restoring||routing)return;const old=history.state,n=historyState();if(old?.prometheusAtlas===2&&old.place===n.place&&old.pillar===n.pillar&&old.entry===n.entry)return;history.pushState(n,'')}
+function routeUrl(){return deepLink?deepLink.serializeSearch(historyState(),location.search):location.search}
+function rememberRoute(){if(!deepLink)return;try{const stored=deepLink.toStored(historyState());if(stored)sessionStorage.setItem(deepLink.STORAGE_KEY,stored);else sessionStorage.removeItem(deepLink.STORAGE_KEY)}catch(e){}}
+function recordHistory(){if(restoring||routing)return;const old=history.state,n=historyState(),url=routeUrl();rememberRoute();if(old?.prometheusAtlas===2&&old.place===n.place&&old.pillar===n.pillar&&old.entry===n.entry&&location.search===url)return;history.pushState(n,'',url)}
 const saved=history.state;
 async function restoreHistory(s){
  if(busy||routing){pendingHistory=s||{};return}
- const next=s?.prometheusAtlas&&D[s.place]?s.place:'city';
- const pid=next!=='city'&&P[s?.pillar]?.district===next?s.pillar:null;
+ const route=deepLink?deepLink.validateRoute(s,atlas):null;
+ const next=route&&D[route.place]?route.place:'city';
+ const pid=next!=='city'&&P[route?.pillar]?.district===next?route.pillar:null;
  restoring=true;try{
-   if(next===place&&pid===active){if(active&&s?.entry&&!entryMode)await openEntry();else if(active&&!s?.entry&&entryMode)await closeEntry();return}
-   if(next===place&&!pid&&active){await leavePillar();return}
-   await go(next,pid,!!s?.entry);
- }finally{restoring=false}
+   if(next===place&&pid===active){if(active&&route?.entry&&!entryMode)await openEntry();else if(active&&!route?.entry&&entryMode)await closeEntry()}
+   else if(next===place&&!pid&&active){await leavePillar()}
+   else await go(next,pid,!!route?.entry);
+ }finally{restoring=false;rememberRoute();history.replaceState(historyState(),'',routeUrl())}
 }
 frame=load(place);plates.append(frame);view=reset(place);update();await frame.decode();
-if(saved?.prometheusAtlas&&D[saved.place])await restoreHistory(saved);
-history.replaceState(historyState(),'');window.addEventListener('popstate',e=>restoreHistory(e.state));
+const urlRoute=deepLink?deepLink.parseSearch(location.search,atlas):null;
+const stateRoute=deepLink?deepLink.fromState(saved,atlas):null;
+let mirrorRoute=null;
+if(deepLink&&new URLSearchParams(location.search).get('arrival')!=='play'){try{mirrorRoute=deepLink.fromStored(sessionStorage.getItem(deepLink.STORAGE_KEY),atlas)}catch(e){}}
+const initialRoute=urlRoute||stateRoute||mirrorRoute;
+if(initialRoute&&(initialRoute.place!=='city'||urlRoute))await restoreHistory({prometheusAtlas:2,...initialRoute});
+history.replaceState(historyState(),'',routeUrl());rememberRoute();
+window.addEventListener('popstate',e=>restoreHistory(deepLink?(deepLink.fromState(e.state,atlas)||deepLink.parseSearch(location.search,atlas)||{place:'city'}):e.state));
 setInterval(()=>{if(pendingHistory!==null&&!busy&&!routing){const s=pendingHistory;pendingHistory=null;restoreHistory(s)}},100);
 $('atlas-shell').inert=false;$('atlas-boot').hidden=true;
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
