@@ -69,6 +69,21 @@
     [/\b(?:loot|loots|looting|plunder|plunders|plundering|ransack|ransacks|ransacking)\b/i, "looted it"], [/\bdesecrat\w*/i, "desecrated it"], [/\bvandali[sz]\w*/i, "vandalised it"]];
   const HARMED = /\b(?:smashed things|wrecked things|set fires|tore things down|looted it|desecrated it|vandalised it)\b/i;
   const GRUDGE = /\b(?:let (?:them|him|her) down|deceived (?:them|him|her))\b/i;
+  const TRUSTED = /\bstood by (?:them|him|her)\b/i;
+  /* amends: an apology that lands closes an old grudge; it is remembered too, and the newest memory between two people
+     is the one that counts */
+  const AMENDS = /\b(?:apologi[sz](?:es|e|ing)|makes?\s+amends|making\s+amends|says?\s+sorry|saying\s+sorry|asks?\s+(?:for\s+)?(?:\S+\s+)?forgiveness|begs?\s+(?:\S+\s+)?forgiveness)\b/i;
+  const MENDED = /\bmade amends\b/i;
+  /** How b stands toward a, by the newest of b's memories of a that carries a feeling: "grudge", "trust", "mended" or null. */
+  function standing(world, b, a) {
+    const held = b && a && E.memoriesOf ? E.memoriesOf(world, b.name).filter((m) => mentions(m, a.name)) : [];
+    for (let i = held.length - 1; i >= 0; i--) {
+      if (GRUDGE.test(held[i])) return { kind: "grudge", memory: held[i] };
+      if (TRUSTED.test(held[i])) return { kind: "trust", memory: held[i] };
+      if (MENDED.test(held[i])) return { kind: "mended", memory: held[i] };
+    }
+    return null;
+  }
   const REST = /^(?:\S+\s+)?(?:rests?(?!\s+(?:her|his|their|its|my|our|a|an|the)\b)|camps?|sleeps?|makes?\s+camp|takes?\s+a\s+rest|beds?\s+down)\b|^(?:the party|the crew|we|everyone)\s+(?:rests?|camps?|sleeps?|makes?\s+camp)\b/i;
   const RESTORE = /health|\bhp\b|stamina|morale|hope|sanity|spirit|vigou?r|life|energy|fatigue|rest/i;
   const plainName = (n) => String(n || "").replace(/[,;]+/g, " ").replace(/\s+/g, " ").trim();
@@ -92,9 +107,10 @@
     const partner = named.find((c) => !actor || c.id !== actor.id) || null;
     const bond = partner && actor ? (world.relations || []).find((r) => (r.a === actor.id && r.b === partner.id) || (r.a === partner.id && r.b === actor.id)) : null;
     /* what the partner remembers of the actor: a grudge makes it harder, trust makes it easier */
-    const held = partner && actor && E.memoriesOf ? E.memoriesOf(world, partner.name).filter((m) => mentions(m, actor.name)) : [];
-    const grudge = held.filter((m) => GRUDGE.test(m)).pop() || null;
-    const trust = held.filter((m) => /\bstood by (?:them|him|her)\b/i.test(m)).pop() || null;
+    const stand = standing(world, partner, actor);
+    const grudge = stand && stand.kind === "grudge" ? stand.memory : null;
+    const trust = stand && stand.kind === "trust" ? stand.memory : null;
+    const mended = stand && stand.kind === "mended" ? stand.memory : null;
     const travel = (E.suggestActions(world, 40) || []).filter((s) => s.kind === "travel");
     const goTo = travel.find((s) => mentions(intent, s.label.replace(/^Go to /, "")));
     const ints = world.fields.filter((f) => f.type === "int");
@@ -111,7 +127,7 @@
     const lying = here ? items.filter((x) => x.holder === here.id) : [];
     const carried = item && (!item.holder || !isPlace(item.holder)) ? item : null;
     const scarred = here && actor && E.memoriesOf ? E.memoriesOf(world, here.name).filter((m) => mentions(m, actor.name) && HARMED.test(m)).pop() || null : null;
-    return { scarred, here, actor, item, carried, lying, itemHere: item && here && item.holder === here.id ? item : null, partner, bond, grudge, trust, stat, kind, goTo, costs, gains, toggles, memory, quest, statOf, pending: marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null };
+    return { mended, scarred, here, actor, item, carried, lying, itemHere: item && here && item.holder === here.id ? item : null, partner, bond, grudge, trust, stat, kind, goTo, costs, gains, toggles, memory, quest, statOf, pending: marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null };
   }
 
   /* ---------- the offline storyteller ---------- */
@@ -175,6 +191,7 @@
     if (s.memory && !(s.grudge || s.trust)) parts.push(/\sremembers:\s/.test(s.memory) ? `${s.memory.replace(/[.!]$/, "")}.` : `${a} remembers: ${s.memory.replace(/[.!]$/, "")}.`);
     if (s.grudge) parts.push(`${s.partner.name} hasn't forgotten: ${s.grudge.replace(/[.!]$/, "")}.`);
     else if (s.trust) parts.push(`${s.partner.name} remembers: ${s.trust.replace(/[.!]$/, "")}.`);
+    else if (s.mended) parts.push(`${s.partner.name} has let the old hurt go.`);
     if (s.scarred) parts.push(`${s.here.name} remembers: ${s.scarred.replace(/[.!]$/, "")}.`);
     if (s.bond) parts.push(s.bond.value < 0 ? `${s.partner.name} keeps a careful distance.` : s.bond.value >= 3 ? `${s.partner.name} is right there with them.` : `${s.partner.name} watches to see how it goes.`);
     const success = [], failure = [];
@@ -199,12 +216,19 @@
       failure.push(`${b} remembers: ${x} deceived them`);
       if (s.bond) failure.push(`${x} and ${b} ${s.bond.label} -2`);
       why.push(`A lie can work now and still come out: if it works, ${s.partner.name} learns of it in 3 turns${s.bond ? ` and their ${s.bond.label} falls by 2` : ""}; if it fails, at once.`);
-    } else if (s.bond) {
+    }
+    /* an apology to someone who holds a grudge: if it lands, the grudge is closed; if not, nothing new is broken */
+    const amends = !lie && s.partner && s.actor && s.grudge && AMENDS.test(intent);
+    if (amends) {
+      if (s.bond) success.push(`${s.actor.name} and ${s.partner.name} ${s.bond.label} +1`);
+      why.push(`${s.partner.name} holds a grudge against ${a}. If the apology lands, it is put to rest${s.bond ? ` and their ${s.bond.label} rises by 1` : ""}; if not, nothing more is broken between them.`);
+    } else if (!lie && s.bond) {
       success.push(`${s.actor.name} and ${s.partner.name} ${s.bond.label} +1`); failure.push(`${s.actor.name} and ${s.partner.name} ${s.bond.label} -1`);
       why.push(`${s.partner.name} is part of it, so their ${s.bond.label} with ${a} moves either way.`);
     }
     /* the people involved remember how it went, wherever they go next */
-    if (!lie && s.partner && s.actor && (s.kind === "heart" || s.bond)) {
+    if (amends) success.push(`${plainName(s.partner.name)} remembers: ${plainName(s.actor.name)} made amends${s.here ? ` at ${plainName(s.here.name)}` : ""}`);
+    else if (!lie && s.partner && s.actor && (s.kind === "heart" || s.bond)) {
       const where = s.here ? ` at ${plainName(s.here.name)}` : "";
       success.push(`${plainName(s.partner.name)} remembers: ${plainName(s.actor.name)} stood by them${where}`);
       failure.push(`${plainName(s.partner.name)} remembers: ${plainName(s.actor.name)} let them down${where}`);
@@ -275,8 +299,8 @@
       .map((r) => ({ r, other: cast.find((c) => c.id === (r.a === me.id ? r.b : r.a)) })).filter((x) => x.other);
     for (const { r, other } of bonds.slice(0, 2)) {
       const b = plainName(other.name);
-      const held = E.memoriesOf ? E.memoriesOf(world, other.name).filter((m) => mentions(m, me.name)) : [];
-      if (held.some((m) => GRUDGE.test(m))) add(`Make amends with ${b}`, `${a} apologizes to ${b}`, "heart", `${b} remembers being let down.`);
+      const st = standing(world, other, me);
+      if (st && st.kind === "grudge") add(`Make amends with ${b}`, `${a} apologizes to ${b}`, "heart", `${b} remembers being let down.`);
       else if (r.value < 0) add(`Talk it out with ${b}`, `${a} talks with ${b}`, "heart", `Their ${r.label} is low.`);
       else add(`Comfort ${b}`, `${a} comforts ${b}`, "heart", `${b} is close by.`);
     }
@@ -316,7 +340,7 @@
       "- Every item of \"effects\" is one change, written exactly in one of the \"grammar\" forms, using only names that appear in the brief.",
       "- Use \"cues\" only with ids listed in the brief's \"cues\". Leave out anything else.",
       "- Respect each value's min and max. Don't invent fields, people, places or stats.",
-      "- Let deeds have consequences that last: a lie or betrayal that works can come out later (\"in 3 turns: <person> remembers: <who> deceived them\"); harm done to a place can be remembered there (\"<place> remembers: <what happened>\"); rest can restore what is worn and spend a supply.",
+      "- Let deeds have consequences that last: a lie or betrayal that works can come out later (\"in 3 turns: <person> remembers: <who> deceived them\"); harm done to a place can be remembered there (\"<place> remembers: <what happened>\"); rest can restore what is worn and spend a supply; a sincere apology to someone who holds a grudge can close it (\"<person> remembers: <who> made amends\"), and the newest memory between two people is the one that counts.",
       brief.waiting ? `- An event is waiting: "${brief.waiting.event}". The only allowed effect is "choose N" for one of its choices.` : null,
       "",
       `The player's intent: ${clean(intent, 300) || "(none, so choose what happens next)"}`,
