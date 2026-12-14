@@ -62,8 +62,9 @@
     $("#fd-save").disabled=busy||held||!navigator.locks||!meal.length;
   }
   function addDraft(i){if(busy||held)return;if(meal.length>=100){toast("Draft limit reached");return;}meal.push(i);draftId=null;paintMeal();}
-  $("#fd-date").onchange=()=>{draftId=null;paintMeal();};
+  $("#fd-date").onchange=()=>{if(!busy)draftId=null;paintMeal();};
   $("#fd-manual-add").onclick=()=>{
+    if(busy||held)return;
     const val=id=>$("#fd-manual-"+id).value.trim(),amount=Number(val("amount")),ref=val("ref");
     const nutrient=id=>val(id)===""?null:Number(val(id));
     const kcal=nutrient("kcal"),p=nutrient("p");
@@ -131,11 +132,11 @@
   $("#fd-save").onclick=async()=>{
     if(busy||held||!meal.length)return;
     if(!confirm("Record these actual consumed portions on the selected date?"))return;
-    busy=true;paintMeal();
+    busy=true;$("#fd-date").disabled=true;paintMeal();
     const snapshot=writer.read(),cmd={id:draftId||(draftId=uid()),date:$("#fd-date").value,confirmedActual:true,items:meal.slice()};
     try{const r=await writer.save(snapshot,cmd);if(!r.ok){if(r.code==="uncertain")held=true;toast(r.error);return;}meal=[];draftId=null;toast("Actual meal recorded. Existing daily summary unchanged.");}
     catch(e){toast(e.message);}
-    finally{busy=false;paintMeal();}
+    finally{busy=false;$("#fd-date").disabled=false;paintMeal();}
   };
   window.addEventListener("storage",e=>{if(e.key===Journal.KEY||e.key===null)paintMeal();});
 
