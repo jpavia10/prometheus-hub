@@ -149,8 +149,12 @@ def run(base, out, before_base=None):
             # stale (a): another tab saves while this one holds a preview: the preview is withdrawn and the world reloaded
             p.fill("#lt-action", "Torches -1"); p.get_by_role("button", name="Preview", exact=True).click(); p.wait_for_selector(".lt-confirm")
             p2 = ctx.new_page(); p2.goto(base + "pillars/mythos/#table", wait_until="load"); p2.wait_for_selector(".lt-input")
-            p2.fill("#lt-action", "fact: Another tab was here"); p2.get_by_role("button", name="Preview", exact=True).click(); p2.click(".lt-confirm"); p2.wait_for_timeout(200)
-            other = W(p2); p2.close(); p.wait_for_timeout(300)
+            before_other = W()["rev"]
+            p2.fill("#lt-action", "fact: Another tab was here"); p2.get_by_role("button", name="Preview", exact=True).click(); p2.click(".lt-confirm")
+            # the save is asynchronous (lock, then ledger claim, then write): wait for it to land before closing the tab
+            p2.wait_for_function(f"JSON.parse(localStorage.getItem('prometheus.mythos.worlds')).worlds[0].rev > {before_other}", timeout=10000)
+            other = W(p2); p2.close()
+            p.wait_for_function("(() => { const a = document.querySelector('.lt-alert'); return !!a && /another tab/i.test(a.innerText); })()", timeout=10000)
             wa = W()
             r["stale_other_tab"] = wa["rev"] == other["rev"] and p.locator(".lt-confirm").count() == 0 and "another tab" in p.inner_text(".lt-alert").lower() and wa["values"]["torches"] == w10["values"]["torches"]
             # stale (b): a save this tab never heard about (written underneath it), then Confirm: refused as stale, nothing of this tab's written
@@ -158,7 +162,9 @@ def run(base, out, before_base=None):
             p.evaluate("""() => { const E = window.MYTHOS_WORLD, S = E.createStore(localStorage), w = S.load(window.MYTHOS_TABLE.world.id).world;
               const c = E.commit(w, w.rev, E.step(w, 'fact: Written underneath')); S.save(c.world, w.rev); }""")
             under = p.evaluate("JSON.parse(localStorage.getItem('prometheus.mythos.worlds')).worlds[0].rev")
-            p.click(".lt-confirm"); p.wait_for_timeout(250)
+            p.click(".lt-confirm")
+            p.wait_for_function("(() => { const a = document.querySelector('.lt-alert'); return !!a && /another tab/i.test(a.innerText) && !document.querySelector('.lt[aria-busy=true]'); })()", timeout=10000)
+            p.wait_for_timeout(150)
             ws = W()
             r["stale_refused"] = ws["rev"] == under and ws["turns"] == 12 and ws["values"]["torches"] == w10["values"]["torches"] and "another tab" in p.inner_text(".lt-alert").lower()
 
