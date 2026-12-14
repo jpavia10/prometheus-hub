@@ -70,7 +70,8 @@ async function arrival(page, id, wait = 9000) {
 { // 1. Finder -> flagship and generic destinations, real pillar pages, then back to the Hub each time (repeated navigation)
  try {
   const { ctx, page, reqs, errs } = await context();
-  for (const [q, id] of [["Athenaeum", "athenaeum"], ["Foundry", "foundry"], ["Hearth", "hearth"], ["Mythos", "mythos"], ["Kairos", "kairos"], ["Athenaeum", "athenaeum"], ["Foundry", "foundry"]]) {
+  const SAMPLE = process.env.REALNAV_SAMPLE ? process.env.REALNAV_SAMPLE.split(",").map((x) => x.split(":")) : null; // e.g. "Observatory:observatory,Polis:polis" (one per district)
+  for (const [q, id] of SAMPLE || [["Athenaeum", "athenaeum"], ["Foundry", "foundry"], ["Hearth", "hearth"], ["Mythos", "mythos"], ["Kairos", "kairos"], ["Athenaeum", "athenaeum"], ["Foundry", "foundry"]]) {
     await openHub(page);
     const t = await viaFinder(page, q, id).catch((e) => { out.runs.push({ q, error: String(e.message).slice(0, 200) }); return null; });
     if (t === null) continue;
@@ -83,7 +84,7 @@ async function arrival(page, id, wait = 9000) {
     if (t === null) continue;
     out.runs.push({ via: "city-finder-preview(location.assign)", q, wallMs: Date.now() - t, ...(await arrival(page, id)) });
   }
-  out.checks.finder = { pass: out.runs.length === 9 && out.runs.every((r) => r.arrival && r.overlayAfter === 0 && r.result && r.result.ended), pageErrors: errs.length, errs: errs.slice(0, 5) };
+  out.checks.finder = { pass: out.runs.length === (SAMPLE ? SAMPLE.length : 7) + 2 && out.runs.every((r) => r.arrival && r.overlayAfter === 0 && r.result && r.result.ended), pageErrors: errs.length, errs: errs.slice(0, 5) };
   await ctx.close();
  } catch (e) { out.checks["block1"] = { pass: false, error: String(e.message).slice(0, 300) }; console.log("block1 error", String(e.message).slice(0, 200)); }
 }
