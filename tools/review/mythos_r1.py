@@ -177,6 +177,29 @@ def run(base, out, before_base=None):
             p.fill("#lt-action", "The bell rings once more over the water"); p.get_by_role("button", name="Preview", exact=True).click(); p.click(".lt-confirm"); p.wait_for_timeout(150)
             wc = W(); r["plays_on_after_reload"] = wc["turns"] == wu["turns"] + 1 and wc["rev"] == wu["rev"] + 1
 
+            # two tabs confirm a turn from the same revision at the same moment, three times: exactly one wins each time,
+            # the other is told and reloads, and the saved world stays whole. Guarded by Web Locks and the revision ledger.
+            r["guards"] = p.evaluate("(() => { const s = MYTHOS_WORLD.createStore(localStorage); return { locks: s.hasLocks, ledger: s.hasLedger }; })()")
+            p2 = ctx.new_page(); p2.goto(base + "pillars/mythos/#table", wait_until="load"); p2.wait_for_selector(".lt-input"); p2.wait_for_timeout(400)
+            races = []
+            for i in range(3):
+                b0 = W()["rev"]; same_start = W(p2)["rev"] == b0
+                for pg, who in ((p, "one"), (p2, "two")):
+                    pg.fill("#lt-action", f"fact: Tab {who} confirms in race {i + 1}"); pg.get_by_role("button", name="Preview", exact=True).click(); pg.wait_for_selector(".lt-confirm")
+                go = "setTimeout(() => { const b = document.querySelector('.lt-confirm'); if (b) b.click(); }, 40)"
+                p.evaluate(go); p2.evaluate(go); p.wait_for_timeout(1200)
+                st = p.evaluate("""(() => { const w = JSON.parse(localStorage.getItem('prometheus.mythos.worlds')).worlds[0];
+                  return { rev: w.rev, ok: MYTHOS_WORLD.validateWorld(w).ok, facts: w.facts.slice(-2) }; })()""")
+                wins = [who for who in ("one", "two") if f"Tab {who} confirms in race {i + 1}" in st["facts"]]
+                told = [who for pg, who in ((p, "one"), (p2, "two")) if "another tab" in (pg.inner_text(".lt-alert") or "").lower()]
+                agree = W()["rev"] == W(p2)["rev"] == st["rev"]
+                races.append({ "start_same": same_start, "stored_rev": st["rev"], "expected": b0 + 1, "valid": st["ok"], "winners": wins, "told_stale": told, "tabs_agree": agree })
+            p2.close()
+            r["races"] = races
+            r["two_tab_race"] = all(x["start_same"] and x["valid"] and x["stored_rev"] == x["expected"] and len(x["winners"]) == 1 and len(x["told_stale"]) == 1
+                                    and x["told_stale"][0] != x["winners"][0] and x["tabs_agree"] for x in races)
+            wc = W()
+
             # phone: the world sheet; desk: the inspector beside the story
             if name == "phone":
                 p.evaluate("scrollTo(0, 0)"); p.get_by_role("button", name="Fields & cast", exact=True).click(); p.wait_for_timeout(450)
@@ -200,7 +223,7 @@ def run(base, out, before_base=None):
             r["network_during_play"] = during
             r["errors"] = errors
             checks = ["tab_selected", "starts_blank", "blank_world_ok", "kbd_focus_confirm", "kbd_escape_cancels", "ten_turns", "invalid_refused",
-                      "stale_other_tab", "stale_refused", "undo_new_revision", "abort_keeps_last", "reload_same", "plays_on_after_reload"]
+                      "stale_other_tab", "stale_refused", "undo_new_revision", "abort_keeps_last", "reload_same", "plays_on_after_reload", "two_tab_race"]
             checks += ["sheet_open", "sheet_closes"] if name == "phone" else ["wide_layout_ok"]
             clip = [x for k in ("create_clipped", "preview_clipped", "play_clipped", "sheet_clipped") if k in r for x in r[k]["bad"]]
             side = any(r[k].get("sideways") for k in ("create_clipped", "preview_clipped", "play_clipped") if k in r)
@@ -222,7 +245,7 @@ def run(base, out, before_base=None):
     with open(f"{out}/mythos-r1.json", "w") as f: json.dump(results, f, indent=1)
     for n, r in results["sizes"].items():
         print(f"{n}: {'PASS' if not r['failed'] else 'FAIL'}  turns={r['after_ten']['turns']} rev={r['after_ten']['rev']}  controls checked={r['controls_checked']}  "
-              f"outside writes={len(r['outside_writes'])}  network during play={len(r['network_during_play'])}  errors={len(r['errors'])}" + (f"  failed={r['failed']}" if r["failed"] else ""))
+              f"two-tab races={sum(len(x['winners']) == 1 for x in r.get('races', []))}/3 guards={r.get('guards')}  outside writes={len(r['outside_writes'])}  network during play={len(r['network_during_play'])}  errors={len(r['errors'])}" + (f"  failed={r['failed']}" if r["failed"] else ""))
     print("reduced motion:", "PASS" if results["reduced_motion_still"] else "FAIL")
     print("MYTHOS_R1_OK" if allok else "MYTHOS_R1_FAIL")
     return 0 if allok else 1

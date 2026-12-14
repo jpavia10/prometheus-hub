@@ -27,7 +27,7 @@
   const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- state: `world` is always the last saved revision ---------- */
-  let world = null, proposal = null, creating = false, failed = null, sheet = false;
+  let world = null, proposal = null, creating = false, failed = null, sheet = false, busy = false;
 
   /* ---------- skeleton (no user data in these strings) ---------- */
   pane.innerHTML = `
@@ -158,11 +158,12 @@
       err.replaceChildren(...(r.ok ? [] : r.errors.slice(0, 6).map((x) => el("li", { text: x }))));
       if (!r.ok) { err.firstChild && err.scrollIntoView({ block: "nearest" }); return; }
       if (!store) { err.append(el("li", { text: "This browser won't save here." })); return; }
-      const s = store.save(r.world, 0);
-      if (!s.ok) { err.append(el("li", { text: s.error })); return; }
-      store.setActive(r.world.id);
-      world = r.world; creating = false; proposal = null; failed = null;
-      render(); say(`${world.name} is ready. Write the first turn.`); input.focus();
+      serial(() => store.saveSerial(r.world, 0)).then((s) => {
+        if (!s.ok) { err.append(el("li", { text: s.error })); return; }
+        store.setActive(r.world.id);
+        world = r.world; creating = false; proposal = null; failed = null;
+        render(); say(`${world.name} is ready. Write the first turn.`); input.focus();
+      });
     });
     box.append(form);
   }
@@ -232,9 +233,10 @@
       ev.preventDefault();
       const p = E.proposeEdit(world, f.id, ctl.value);
       if (!p.ok) { err.textContent = p.errors[0]; ctl.focus(); return; }
-      const r = apply(p);
-      if (r) { renderInspector(); say(`${f.label} is now ${show(world.values[f.id])}.`); }
-      else err.textContent = failed ? failed.error : "Not saved.";
+      apply(p).then((r) => {
+        if (r) { renderInspector(); say(`${f.label} is now ${show(world.values[f.id])}.`); }
+        else err.textContent = failed ? failed.error : "Not saved.";
+      });
     });
     return form;
   }
@@ -277,9 +279,10 @@
       row.querySelector(".lt-x").remove();
       form.addEventListener("submit", (ev) => {
         ev.preventDefault();
-        const r = defineChange({ op: "addField", field: readRow(row) });
-        if (r && r.ok) { row.querySelectorAll("input").forEach((i) => { i.value = ""; }); err.textContent = ""; say(`Added ${world.fields[world.fields.length - 1].label}.`); }
-        else err.textContent = r ? r.error : (failed && failed.error) || "Not saved.";
+        defineChange({ op: "addField", field: readRow(row) }).then((r) => {
+          if (r && r.ok) { row.querySelectorAll("input").forEach((i) => { i.value = ""; }); err.textContent = ""; say(`Added ${world.fields[world.fields.length - 1].label}.`); }
+          else err.textContent = r ? r.error : (failed && failed.error) || "Not saved.";
+        });
       });
       add.append(form);
     }
@@ -287,13 +290,15 @@
     rn.elements.name.value = world.name; rn.elements.premise.value = world.premise;
   }
   function defineChange(change, msg) {
+    if (busy) return Promise.resolve({ ok: false, error: "Still saving the last change." });
     const r = E.define(world, world.rev, change);
-    if (!r.ok) return r;
-    const s = save(r.world, world.rev);
-    if (!s) return { ok: false, error: failed.error };
-    if (msg) say(msg);
-    render();
-    return r;
+    if (!r.ok) return Promise.resolve(r);
+    return save(r.world, world.rev).then((ok) => {
+      if (!ok) return { ok: false, error: failed ? failed.error : "Not saved." };
+      if (msg) say(msg);
+      render();
+      return r;
+    });
   }
 
   /* ---------- worlds on this device ---------- */
@@ -362,53 +367,68 @@
     if (b) b.focus({ preventScroll: true });
     prop.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" });
   }
+  /* Every write goes through one path: the Web Lock and revision ledger in store.saveSerial, one write at a time. */
+  function serial(task) {
+    if (busy) return Promise.resolve({ ok: false, code: "busy", error: "Still saving the last change." });
+    busy = true; root.setAttribute("aria-busy", "true");
+    return Promise.resolve().then(task).catch(() => ({ ok: false, code: "uncertain", error: "Something went wrong while saving. Reload before playing on." }))
+      .finally(() => { busy = false; root.removeAttribute("aria-busy"); });
+  }
   function apply(p) {
+    if (busy) return Promise.resolve(null);
     const r = E.commit(world, world.rev, p);
     if (!r.ok) {
       if (r.code === "stale" || r.code === "duplicate") reloadWorld("This world changed somewhere else. It has been reloaded; preview the turn again.");
-      failed = { error: r.error }; alertMsg(r.error); return null;
+      failed = { error: r.error }; alertMsg(r.error); return Promise.resolve(null);
     }
-    return save(r.world, world.rev) ? r : null;
+    return save(r.world, world.rev).then((ok) => (ok ? r : null));
   }
   function save(next, expectedRev) {
-    const s = store ? store.save(next, expectedRev) : { ok: false, error: "This browser won't save here." };
-    if (!s.ok) {
-      if (s.code === "stale") {
-        reloadWorld();
-        failed = null;
-        alertMsg(world ? `This world was saved in another tab, so that change wasn't added. It now shows revision ${world.rev}; preview it again.` : s.error);
+    const base = world;
+    return serial(() => (store ? store.saveSerial(next, expectedRev) : { ok: false, error: "This browser won't save here." })).then((s) => {
+      if (s.code === "busy") return false;
+      if (world !== base) return false; /* the world was switched or reloaded while this was saving */
+      if (!s.ok) {
+        if (s.code === "stale" || s.code === "lineage") {
+          reloadWorld();
+          failed = null;
+          alertMsg(world ? `This world was saved in another tab, so that change wasn't added. It now shows revision ${world.rev}; preview it again.` : s.error);
+          return false;
+        }
+        failed = { error: s.error, code: s.code };
+        alertMsg(s.error, s.code === "write" || s.code === "full");
+        renderSave();
         return false;
       }
-      failed = { error: s.error, code: s.code };
-      alertMsg(s.error, true);
-      renderSave();
-      return false;
-    }
-    world = next; failed = null; alertMsg(null);
-    return true;
+      world = next; failed = null; alertMsg(null);
+      return true;
+    });
   }
   function confirmTurn() {
-    if (!proposal || !proposal.ok) return;
+    if (!proposal || !proposal.ok || busy) return;
     const n = world.turns + 1;
-    const r = apply(proposal);
-    if (!r) return;
-    proposal = null; input.value = ""; grow();
-    render();
-    const last = chron.lastElementChild;
-    if (last) { last.classList.add("lt-fresh"); last.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" }); }
-    say(`Turn ${n} saved.`);
-    input.focus({ preventScroll: true });
+    apply(proposal).then((r) => {
+      if (!r) return;
+      proposal = null; input.value = ""; grow();
+      render();
+      const last = chron.lastElementChild;
+      if (last) { last.classList.add("lt-fresh"); last.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" }); }
+      say(`Turn ${n} saved.`);
+      input.focus({ preventScroll: true });
+    });
   }
   function doUndo() {
-    if (!world) return;
+    if (!world || busy) return;
     const t = E.undoTarget(world);
     if (t.error) { say(t.error); return; }
     const r = E.undo(world, world.rev);
     if (!r.ok) { alertMsg(r.error); return; }
-    if (!save(r.world, world.rev)) return;
-    proposal = null;
-    render();
-    say(t.entry.kind === "turn" ? `Undid turn ${t.entry.turn}. Saved as revision ${world.rev}.` : `Undid the hand edit. Saved as revision ${world.rev}.`);
+    save(r.world, world.rev).then((ok) => {
+      if (!ok) return;
+      proposal = null;
+      render();
+      say(t.entry.kind === "turn" ? `Undid turn ${t.entry.turn}. Saved as revision ${world.rev}.` : `Undid the hand edit. Saved as revision ${world.rev}.`);
+    });
   }
 
   /* ---------- header, save state, alerts, live announcements ---------- */
@@ -530,31 +550,39 @@
         file.text().then((t) => {
           const r = E.importWorld(t);
           if (!r.ok) { alertMsg(r.error); return; }
-          const s = store.save(r.world, 0);
-          if (!s.ok) { alertMsg(s.error); return; }
-          open(r.world.id); say(`Imported ${r.world.name} as a new world.`);
+          serial(() => store.saveSerial(r.world, 0)).then((s) => {
+            if (!s.ok) { alertMsg(s.error); return; }
+            open(r.world.id); say(`Imported ${r.world.name} as a new world.`);
+          });
         });
       };
       f.click();
     } else if (act === "delete" && world) {
       if (!window.confirm(`Delete ${world.name} and its ${world.turns} turns from this device? Export it first if you want a copy.`)) return;
-      const r = store.remove(world.id, world.rev);
-      if (!r.ok) { alertMsg(r.error); return; }
-      const next = store.list().worlds[0];
-      world = null; closeSheet();
-      if (next) open(next.id); else render();
+      const gone = world;
+      serial(() => store.removeSerial(gone.id, gone.rev, E.digest(gone))).then((r) => {
+        if (!r.ok) { alertMsg(r.error); return; }
+        if (world !== gone) return;
+        const next = store.list().worlds[0];
+        world = null; closeSheet();
+        if (next) open(next.id); else render();
+      });
     }
   });
   $(".lt-addchar").addEventListener("submit", (e) => {
     e.preventDefault();
-    const f = e.target, r = defineChange({ op: "addCharacter", name: f.elements.name.value, facts: f.elements.facts.value });
-    f.querySelector(".lt-err").textContent = r && r.ok ? "" : (r ? r.error : failed && failed.error) || "";
-    if (r && r.ok) { say(`Added ${f.elements.name.value.trim()}.`); f.reset(); }
+    const f = e.target, name = f.elements.name.value.trim();
+    defineChange({ op: "addCharacter", name: f.elements.name.value, facts: f.elements.facts.value }).then((r) => {
+      f.querySelector(".lt-err").textContent = r && r.ok ? "" : (r ? r.error : failed && failed.error) || "";
+      if (r && r.ok) { say(`Added ${name}.`); f.reset(); }
+    });
   });
   $(".lt-rename").addEventListener("submit", (e) => {
     e.preventDefault();
-    const f = e.target, r = defineChange({ op: "rename", name: f.elements.name.value, premise: f.elements.premise.value }, "Saved the name.");
-    f.querySelector(".lt-err").textContent = r && r.ok ? "" : (r ? r.error : failed && failed.error) || "";
+    const f = e.target;
+    defineChange({ op: "rename", name: f.elements.name.value, premise: f.elements.premise.value }, "Saved the name.").then((r) => {
+      f.querySelector(".lt-err").textContent = r && r.ok ? "" : (r ? r.error : failed && failed.error) || "";
+    });
   });
   window.matchMedia("(max-width: 899px)").addEventListener("change", () => { if (!narrow()) closeSheet(); });
 
