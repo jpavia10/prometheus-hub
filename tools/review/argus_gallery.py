@@ -75,4 +75,32 @@ with sync_playwright() as p:
         assert not errors and not external,(errors,external)
         print(f"PASS {w}x{h}: 1201 rows, bounded URL pool, filtering, deep link, missing and conflicting identities, raster boundary, list and no external/storage writes")
         ctx.close()
+    # The existing album and rotating stage must never probe a protected app,
+    # even if the obsolete Titan query override is supplied.
+    ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce")
+    pg=ctx.new_page()
+    attempts=[]
+    origin=base.split("/pillars/")[0]+"/"
+    def route_legacy(r):
+        u=r.request.url
+        if "titan-reliquary" in u or "midas-ledger" in u or "protected-fixture.invalid" in u:
+            attempts.append(u);r.abort();return
+        if u.endswith("/corpus-data.js"):
+            r.fulfill(status=200,content_type="application/javascript",body="window.ARGUS_CORPUS=null;");return
+        if not u.startswith(origin) and not u.startswith("blob:"):
+            r.abort();return
+        r.continue_()
+    pg.route("**/*",route_legacy)
+    pg.goto(base,wait_until="load")
+    pg.evaluate("""async()=>{await new Promise((resolve,reject)=>{const q=indexedDB.open('prometheus-argus',1);q.onupgradeneeded=()=>q.result.createObjectStore('photos',{keyPath:'id'});q.onerror=reject;q.onsuccess=()=>{const db=q.result,t=db.transaction('photos','readwrite'),s=t.objectStore('photos');s.put({id:'protected-proof',pillar:'Titan',caption:'SYNTHETIC PROTECTED PHOTO',blob:new Blob(['fixture'],{type:'image/png'})});t.oncomplete=()=>{db.close();resolve()};t.onerror=reject;}})}""")
+    pg.goto(base.replace("gallery/","")+"?titan=https%3A%2F%2Fprotected-fixture.invalid%2F",wait_until="load")
+    pg.wait_for_function("document.getElementById('g-n')?.textContent==='0'")
+    pg.wait_for_timeout(1200)
+    assert not attempts,"Unexpected protected application request"
+    assert "SYNTHETIC PROTECTED PHOTO" not in pg.locator("body").inner_text()
+    assert pg.locator("#g-src a").get_attribute("href")=="https://jpavia10.github.io/titan-reliquary/"
+    assert pg.evaluate("""async()=>await new Promise((resolve,reject)=>{const q=indexedDB.open('prometheus-argus');q.onerror=reject;q.onsuccess=()=>{const db=q.result,t=db.transaction('photos','readonly'),r=t.objectStore('photos').get('protected-proof');t.oncomplete=()=>{db.close();resolve(r.result?.caption==='SYNTHETIC PROTECTED PHOTO')};t.onerror=reject;}})""")
+    assert pg.evaluate("localStorage.getItem('prometheus.argus.idbMeta')===null && localStorage.getItem('prometheus.argus.idbSnapshot')===null")
+    print("PASS legacy album and stage: no protected requests, neutral link, protected-labelled local row preserved")
+    ctx.close()
     browser.close()
