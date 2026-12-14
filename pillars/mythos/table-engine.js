@@ -1,15 +1,21 @@
-/* Mythos R1 · the world engine for the Living Table (V4.1 packages 31-MYTHOS-01 and 31-MYTHOS-02).
+/* Mythos · the world engine for the Living Table (V4.1 packages 31-MYTHOS-01 and 31-MYTHOS-02, extended for the flagship).
    Pure and offline: no DOM, no network, no model. The page loads it as window.MYTHOS_WORLD; Node tests require() it.
 
    A world is one versioned envelope:
      { id, schemaVersion: 1, rev, createdAt, updatedAt, visibility: "private-local", name, premise, seed,
        fields: [{ id, label, type, default, min?, max?, options? }], values: { fieldId: value },
-       facts: [text], characters: [{ id, name, facts: [text] }], turns, log: [entry] }
+       facts: [text], characters: [{ id, name, facts: [text], stats? }], turns, log: [entry],
+       and, all optional (an R1 world has none of them and hashes exactly as before):
+       places: [{ id, name, text?, links? }], charFields: [field] (typed stats every character has),
+       relations: [{ id, a, b, label, value, min?, max? }], rules: [{ id, name, when, then, once?, text? }],
+       events: [{ id, title, text?, chance, when?, then?, choices?: [{ label, check?, then?, else? }] }],
+       quests: [{ id, title, goal, text? }], marks: { at?, pending?, spent?, done? },
+       presentation: [{ when, cue, params? }] and origin (a branch's source); these last two are not part of the state. }
    Every change is a proposal first (step / proposeEdit), then commit(world, expectedRev, proposal) checks the base
-   revision and returns the next world. Undo never erases history: it appends a new revision that puts back the
-   previous validated values and facts. The digest is SHA-256 over the canonical fictional state (no timestamps).
-   createStore(storage) is the verified owner write for localStorage: it re-reads before writing, refuses a stale or
-   unreadable save, reads the bytes back and restores the previous bytes when anything fails.
+   revision and returns the next world. A turn's proposal includes the world's own reaction (its rules, quests and
+   events), so the player sees all of it before confirming. Undo never erases history: it appends a new revision that
+   puts back the previous validated state. The digest is SHA-256 over the canonical fictional state (no timestamps).
+   createStore(storage) is the verified owner write for localStorage (see its notes below).
    Fictional state only: nothing here reads or writes another pillar's records. */
 (function (root, factory) {
   const api = factory();
@@ -23,9 +29,10 @@
   const ACTIVE_KEY = "prometheus.mythos.activeWorld";
   const TYPES = ["string", "int", "number", "boolean", "enum"];
   const LIMITS = { fields: 24, options: 24, characters: 12, facts: 200, charFacts: 24, fact: 280, text: 500, action: 1000,
-    premise: 2000, name: 160, label: 40, log: 500, worlds: 24, rolls: 6, dice: 20, sides: 1000, mod: 1000 };
-  const RESERVED_IDS = ["constructor", "prototype", "__proto__", "tostring", "valueof", "hasownproperty", "fact", "roll"];
-  const RESERVED_LABELS = ["fact", "roll", "set", "toggle", "go", "travel", "move"];
+    premise: 2000, name: 160, label: 40, log: 500, worlds: 24, rolls: 6, dice: 20, sides: 1000, mod: 1000,
+    places: 60, placeText: 1000, relations: 40, rules: 40, events: 40, choices: 4, quests: 30, charFields: 12, cues: 24, story: 40, beat: 1200, changes: 64 };
+  const RESERVED_IDS = ["constructor", "prototype", "__proto__", "tostring", "valueof", "hasownproperty", "fact", "roll", "at", "pending", "char", "rel", "rule", "quest", "choose"];
+  const RESERVED_LABELS = ["fact", "roll", "set", "toggle", "go", "travel", "move", "choose", "every turn"];
   const has = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
   const plain = (v) => v != null && typeof v === "object" && !Array.isArray(v) && Object.getPrototypeOf(v) === Object.prototype;
   const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -88,8 +95,362 @@
     }
     return [h0, h1, h2, h3, h4, h5, h6, h7].map((x) => (x >>> 0).toString(16).padStart(8, "0")).join("");
   }
-  function stateOf(w) { return { schemaVersion: w.schemaVersion, fields: w.fields, values: w.values, facts: w.facts, characters: w.characters }; }
+  /* The authoritative fictional state. The richer model (places, character stats, relations, rules, events, quests and
+     the marks they leave) is optional: absent or empty collections hash exactly as an R1 world did, so R1 digests and
+     histories stay valid. Presentation preferences and branch origin are deliberately not part of the state. */
+  const some = (a) => (Array.isArray(a) && a.length ? a : undefined);
+  function stateOf(w) {
+    return { schemaVersion: w.schemaVersion, fields: w.fields, values: w.values, facts: w.facts, characters: w.characters,
+      places: some(w.places), charFields: some(w.charFields), relations: some(w.relations), rules: some(w.rules), events: some(w.events),
+      quests: some(w.quests), marks: normMarks(w.marks) };
+  }
+  /* marks: where the party is, the event waiting for an answer, rules that fire once and have fired, quests done. */
+  function normMarks(m) {
+    if (!plain(m)) return undefined;
+    const out = {};
+    if (typeof m.at === "string" && m.at) out.at = m.at;
+    if (typeof m.pending === "string" && m.pending) out.pending = m.pending;
+    if (Array.isArray(m.spent) && m.spent.length) out.spent = m.spent.slice().sort();
+    if (Array.isArray(m.done) && m.done.length) out.done = m.done.slice().sort();
+    return Object.keys(out).length ? out : undefined;
+  }
   function digest(w) { return sha256(canonical(stateOf(w))); }
+
+  /* ---------- R2: places, character stats, relations, rules, events, quests ----------
+     Each piece of authoritative state has a path, and every change in a proposal, the log and undo is
+     { field: path, label, from, to }. A path is a world field id (as in R1), "at" (where the party is), "pending"
+     (the event waiting for an answer), "char.<id>.<stat>", "rel.<id>", "rule.<id>" (a once-rule that has fired) or
+     "quest.<id>" (a quest that's done). slot(w, path) reads, parses and writes the value behind a path. */
+  const ID = /^[a-z0-9-]{1,64}$/;
+  const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests"].some((k) => some(w[k]));
+  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|char\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest)\.[a-z0-9-]{1,64})$/;
+  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome"];
+  const lower = (s) => String(s).toLowerCase();
+  function work(w) {
+    const st = { ...w, values: { ...w.values }, facts: w.facts.slice(), characters: w.characters.map((c) => (c.stats ? { ...c, stats: { ...c.stats } } : { ...c })) };
+    if (w.relations) st.relations = w.relations.map((r) => ({ ...r }));
+    const m = normMarks(w.marks);
+    if (m) st.marks = clone(m); else delete st.marks;
+    return st;
+  }
+  function settle(st) { const m = normMarks(st.marks); if (m) st.marks = m; else delete st.marks; return st; }
+  function setMark(s, k, v) { const m = { ...(s.marks || {}) }; if (v === "") delete m[k]; else m[k] = v; s.marks = m; settle(s); }
+  function setMember(s, k, id, on) {
+    const list = ((s.marks && s.marks[k]) || []).filter((x) => x !== id);
+    if (on) list.push(id);
+    s.marks = { ...(s.marks || {}), [k]: list }; settle(s);
+  }
+  const charOf = (s, id) => s.characters.find((x) => x.id === id);
+  const nameOf = (w, id) => { const c = w.characters.find((x) => x.id === id); return c ? c.name : id; };
+  const placeOf = (w, id) => (w.places || []).find((p) => p.id === id) || null;
+  function placeValue(w, raw) {
+    const t = typeof raw === "string" ? raw.trim() : "";
+    if (t === "") return { value: "" };
+    const places = w.places || [];
+    const p = places.find((x) => x.id === t) || places.find((x) => lower(x.name) === lower(t)) || places.find((x) => lower(x.name) === lower(t.replace(/^the\s+/i, "")));
+    return p ? { value: p.id } : { error: `There's no place called "${t}".` };
+  }
+  function relDef(w, r) {
+    return { id: "rel", label: `${nameOf(w, r.a)} & ${nameOf(w, r.b)} ${r.label}`, type: "int", default: 0, min: r.min, max: r.max };
+  }
+  function slot(w, path) {
+    if (typeof path !== "string" || !PATH.test(path)) return null;
+    const f = w.fields.find((x) => x.id === path);
+    if (f) return { path, label: f.label, type: f.type, def: f, parse: (raw) => parseValue(f, raw), get: (s) => s.values[path], set: (s, v) => { s.values[path] = v; } };
+    if (path === "at") {
+      if (!some(w.places)) return null;
+      return { path, label: "Place", type: "place", def: { label: "Place" }, parse: (raw) => placeValue(w, raw), get: (s) => (s.marks && s.marks.at) || "", set: (s, v) => setMark(s, "at", v) };
+    }
+    if (path === "pending") {
+      return { path, label: "Event", type: "event", def: { label: "Event" },
+        parse: (raw) => (raw === "" || (w.events || []).some((e) => e.id === raw && some(e.choices)) ? { value: raw } : { error: "There's no such event." }),
+        get: (s) => (s.marks && s.marks.pending) || "", set: (s, v) => setMark(s, "pending", v) };
+    }
+    let m;
+    if ((m = /^char\.([a-z0-9-]{1,64})\.([a-z][a-z0-9_]{0,31})$/.exec(path))) {
+      const c = w.characters.find((x) => x.id === m[1]), cf = (w.charFields || []).find((x) => x.id === m[2]);
+      if (!c || !cf) return null;
+      const def = { ...cf, label: `${c.name} ${cf.label}` };
+      return { path, label: def.label, type: cf.type, def, who: c.id, parse: (raw) => parseValue(def, raw),
+        get: (s) => charOf(s, c.id).stats[cf.id], set: (s, v) => { const x = charOf(s, c.id); x.stats = { ...x.stats, [cf.id]: v }; } };
+    }
+    if ((m = /^rel\.([a-z0-9-]{1,64})$/.exec(path))) {
+      const r = (w.relations || []).find((x) => x.id === m[1]);
+      if (!r) return null;
+      const def = relDef(w, r);
+      return { path, label: def.label, type: "int", def, parse: (raw) => parseValue(def, raw),
+        get: (s) => s.relations.find((x) => x.id === r.id).value, set: (s, v) => { s.relations.find((x) => x.id === r.id).value = v; } };
+    }
+    if ((m = /^(rule|quest)\.([a-z0-9-]{1,64})$/.exec(path))) {
+      const rule = m[1] === "rule", it = ((rule ? w.rules : w.quests) || []).find((x) => x.id === m[2]);
+      if (!it || (rule && it.once !== true)) return null;
+      const key = rule ? "spent" : "done";
+      const def = { id: "mark", label: rule ? `${it.name} (spent)` : `${it.title} (done)`, type: "boolean", default: false };
+      return { path, label: def.label, type: "boolean", def, parse: (raw) => parseValue(def, raw),
+        get: (s) => !!(s.marks && s.marks[key] && s.marks[key].includes(it.id)), set: (s, v) => setMember(s, key, it.id, v) };
+    }
+    return null;
+  }
+  /** Applies recorded changes (forwards, or backwards to their "from" values) to a copy of the world. */
+  function applyChanges(w, changes, back) {
+    const st = work(w);
+    for (const c of changes) {
+      const sl = slot(w, c.field);
+      if (!sl) throw new Error("unknown path " + c.field);
+      sl.set(st, back ? c.from : c.to);
+    }
+    return settle(st);
+  }
+  /* Everything an action can name: world fields, "<Name> <stat>", "<A> and <B> <relation>". Longest name wins. */
+  const TARGETS = new WeakMap();
+  function targets(w) {
+    if (TARGETS.has(w)) return TARGETS.get(w);
+    const out = [];
+    for (const f of w.fields) out.push({ names: [f.label, f.id], path: f.id });
+    for (const c of w.characters) for (const cf of w.charFields || []) out.push({ names: [`${c.name} ${cf.label}`, `${c.name}'s ${cf.label}`, `${c.name} ${cf.id}`], path: `char.${c.id}.${cf.id}` });
+    for (const r of w.relations || []) {
+      const a = nameOf(w, r.a), b = nameOf(w, r.b);
+      out.push({ names: [`${a} and ${b} ${r.label}`, `${b} and ${a} ${r.label}`, `${a} & ${b} ${r.label}`, `${b} & ${a} ${r.label}`], path: `rel.${r.id}` });
+    }
+    for (const t of out) t.lc = t.names.map(lower);
+    TARGETS.set(w, out);
+    return out;
+  }
+  const STARTS = [" ", ":", "=", "+", "-", "−", "→"], STARTS_COND = STARTS.concat(["<", ">", "!"]);
+  function findTarget(world, text, cond) {
+    const t = lower(text), starts = cond ? STARTS_COND : STARTS;
+    let best = null;
+    for (const tg of targets(world)) for (const n of tg.lc) {
+      if ((t === n || starts.some((c) => t.startsWith(n + c))) && (!best || n.length > best.len)) best = { tg, len: n.length };
+    }
+    return best ? { slot: slot(world, best.tg.path), len: best.len } : null;
+  }
+  function targetByName(world, name) {
+    const n = lower(name.trim());
+    const tg = targets(world).find((x) => x.lc.includes(n));
+    return tg ? slot(world, tg.path) : null;
+  }
+
+  /* ---------- conditions, triggers, effect lists and checks (the world's own rules) ---------- */
+  const CMP = { "<=": (a, b) => a <= b, ">=": (a, b) => a >= b, "<": (a, b) => a < b, ">": (a, b) => a > b, "=": (a, b) => a === b, "==": (a, b) => a === b, "!=": (a, b) => a !== b, "is not": (a, b) => a !== b, "is": (a, b) => a === b };
+  /** readCond(w, text) -> { test(state) } | { error }. "Food <= 0", "at the Gate", "Lantern", "not Lantern", "fact: The seal broke". */
+  function readCond(w, text) {
+    const t = String(text == null ? "" : text).trim();
+    let m;
+    if (!t) return { error: "A condition is empty." };
+    if (/^always$/i.test(t)) return { test: () => true };
+    if ((m = /^at\s+(.+)$/i.exec(t)) && some(w.places)) {
+      const p = placeValue(w, m[1]);
+      return p.error ? p : { test: (s) => ((s.marks && s.marks.at) || "") === p.value, place: p.value };
+    }
+    if ((m = /^fact\s*[:\-–—]?\s*(.+)$/i.exec(t))) { const f = lower(m[1].trim()); return { test: (s) => s.facts.some((x) => lower(x) === f) }; }
+    if ((m = /^not\s+(.+)$/i.exec(t))) {
+      const sl = targetByName(w, m[1]);
+      if (sl && sl.type === "boolean") return { test: (s) => sl.get(s) !== true };
+    }
+    const hit = findTarget(w, t, true);
+    if (!hit) return { error: `"${t}" isn't a condition I can read. Try "Food <= 0", "at the Gate" or "fact: …".` };
+    const sl = hit.slot, rest = t.slice(hit.len).trim();
+    if (!rest) return sl.type === "boolean" ? { test: (s) => sl.get(s) === true } : { error: `Say what ${sl.label} is compared with: "${sl.label} >= 3".` };
+    if (!(m = /^(<=|>=|!=|==|=|<|>|is not|is)\s*(.+)$/i.exec(rest))) return { error: `"${t}" isn't a condition I can read.` };
+    const op = lower(m[1]), raw = m[2].trim();
+    let v;
+    if (sl.type === "int" || sl.type === "number") {
+      v = Number(raw.replace(/^[−–]/, "-"));
+      if (!Number.isFinite(v)) return { error: `${sl.label} is compared with a number.` };
+    } else {
+      if (["<", "<=", ">", ">="].includes(op)) return { error: `${sl.label} isn't a number, so it can only be equal or not.` };
+      const r = sl.type === "place" ? placeValue(w, raw) : parseValue({ ...sl.def, min: undefined, max: undefined }, raw);
+      if (r.error) return r;
+      v = r.value;
+    }
+    return { test: (s) => CMP[op](sl.get(s), v) };
+  }
+  /** A rule's "when": "every turn", "every 3 turns", "while <condition>" (each turn it holds) or "<condition>" (the turn it becomes true). */
+  function readTrigger(w, when) {
+    const t = String(when == null ? "" : when).trim();
+    let m;
+    if (/^every turn$/i.test(t)) return { kind: "every", n: 1 };
+    if ((m = /^every\s+(\d{1,3})\s+turns$/i.exec(t))) return Number(m[1]) >= 1 ? { kind: "every", n: Number(m[1]) } : { error: "Every 1 turn or more." };
+    if ((m = /^while\s+(.+)$/i.exec(t))) { const c = readCond(w, m[1]); return c.error ? c : { kind: "while", cond: c }; }
+    const c = readCond(w, t);
+    return c.error ? c : { kind: "edge", cond: c };
+  }
+  /** An effect list for a rule, an event or a choice: clauses joined by ";", each a change or "fact: …". */
+  function readList(w, text) {
+    const list = [];
+    for (const raw of String(text == null ? "" : text).split(/\s*;\s*/)) {
+      const c = raw.trim().replace(/[.!]$/, "").trim();
+      if (!c) continue;
+      let m;
+      if ((m = /^fact\s*[:\-–—]\s*(.+)$/i.exec(c))) {
+        const f = m[1].trim();
+        if (!okText(f, LIMITS.fact)) return { error: `A fact is limited to ${LIMITS.fact} plain characters.` };
+        list.push({ fact: f }); continue;
+      }
+      const e = readEffect(w, c);
+      if (!e) return { error: `"${c}" isn't a change I can read.` };
+      if (e.error) return e;
+      if (e.op.kind === "set") { const r = e.op.slot.parse(e.op.raw); if (r.error) return r; }
+      list.push({ op: e.op });
+    }
+    return { list };
+  }
+  /** A check: "Wits vs 12" (the best of the party, or the one named), "Mara Wits vs 12", or a world number "Hull vs 10". */
+  function readCheck(w, text) {
+    const m = /^(.+?)\s+(?:vs\.?|against|dc)\s*(\d{1,4})$/i.exec(String(text == null ? "" : text).trim());
+    if (!m) return { error: `A check reads like "Wits vs 12".` };
+    const name = m[1].trim(), vs = Number(m[2]);
+    const sl = targetByName(w, name);
+    if (sl) return sl.type === "int" ? { slot: sl, vs } : { error: `${sl.label} isn't a whole number, so it can't be checked.` };
+    const cf = (w.charFields || []).find((x) => lower(x.label) === lower(name) || x.id === lower(name));
+    if (cf) return cf.type === "int" ? { stat: cf, vs } : { error: `${cf.label} isn't a whole number, so it can't be checked.` };
+    return { error: `There's no stat called "${name}".` };
+  }
+
+  /* ---------- R2 shapes ---------- */
+  const okName = (s, n = 80) => okText(s, n) && !!s.trim() && s === s.trim();
+  const keysOnly = (o, allowed) => Object.keys(o).every((k) => allowed.includes(k));
+  const optText = (o, k, n) => !has(o, k) || (okText(o[k], n) && o[k].trim() && o[k] === o[k].trim());
+  function checkPlace(p) {
+    if (!plain(p) || !ID.test(p.id) || !keysOnly(p, ["id", "name", "text", "links"])) return ["A place is damaged."];
+    const errs = [];
+    if (!okName(p.name)) errs.push("A place needs a name of up to 80 characters.");
+    if (!optText(p, "text", LIMITS.placeText)) errs.push(`${p.name || "A place"}: the description is limited to ${LIMITS.placeText} characters.`);
+    if (has(p, "links") && (!Array.isArray(p.links) || !p.links.length || p.links.length > LIMITS.places || !p.links.every((x) => typeof x === "string" && ID.test(x) && x !== p.id) || new Set(p.links).size !== p.links.length)) errs.push(`${p.name || "A place"}: its paths are damaged.`);
+    return errs;
+  }
+  function checkRelation(r) {
+    if (!plain(r) || !ID.test(r.id) || !keysOnly(r, ["id", "a", "b", "label", "value", "min", "max"])) return ["A relationship is damaged."];
+    const errs = [];
+    if (typeof r.a !== "string" || typeof r.b !== "string" || r.a === r.b) errs.push("A relationship joins two different characters.");
+    if (!okName(r.label, LIMITS.label) || /[;]/.test(r.label)) errs.push(`A relationship needs a label of up to ${LIMITS.label} characters.`);
+    for (const k of ["min", "max"]) if (has(r, k) && !Number.isSafeInteger(r[k])) errs.push("A relationship's limits are whole numbers.");
+    if (!Number.isSafeInteger(r.value) || (has(r, "min") && r.value < r.min) || (has(r, "max") && r.value > r.max)) errs.push(`${r.label}: the value doesn't fit its limits.`);
+    if (Number.isSafeInteger(r.min) && Number.isSafeInteger(r.max) && r.min > r.max) errs.push(`${r.label}: min is above max.`);
+    return errs;
+  }
+  function checkRule(r) {
+    if (!plain(r) || !ID.test(r.id) || !keysOnly(r, ["id", "name", "when", "then", "once", "text"])) return ["A rule is damaged."];
+    const errs = [];
+    if (!okName(r.name)) errs.push("A rule needs a name of up to 80 characters.");
+    if (!okName(r.when, 200)) errs.push(`${r.name}: say when it happens.`);
+    if (!okName(r.then, LIMITS.text)) errs.push(`${r.name}: say what it does.`);
+    if (has(r, "once") && r.once !== true) errs.push(`${r.name}: "once" is either set or left out.`);
+    if (!optText(r, "text", LIMITS.text)) errs.push(`${r.name}: its line is limited to ${LIMITS.text} characters.`);
+    return errs;
+  }
+  function checkEvent(e) {
+    if (!plain(e) || !ID.test(e.id) || !keysOnly(e, ["id", "title", "text", "chance", "when", "then", "choices"])) return ["An event is damaged."];
+    const errs = [];
+    if (!okName(e.title)) errs.push("An event needs a title of up to 80 characters.");
+    if (!optText(e, "text", LIMITS.placeText)) errs.push(`${e.title}: the description is limited to ${LIMITS.placeText} characters.`);
+    if (!Number.isSafeInteger(e.chance) || e.chance < 1 || e.chance > 100) errs.push(`${e.title}: the chance is 1 to 100 in a hundred.`);
+    if (!optText(e, "when", 200)) errs.push(`${e.title}: bad condition.`);
+    if (!optText(e, "then", LIMITS.text)) errs.push(`${e.title}: bad effects.`);
+    if (has(e, "choices")) {
+      if (!Array.isArray(e.choices) || !e.choices.length || e.choices.length > LIMITS.choices) errs.push(`${e.title}: 1 to ${LIMITS.choices} choices.`);
+      else for (const c of e.choices) {
+        if (!plain(c) || !keysOnly(c, ["label", "check", "then", "else"]) || !okName(c.label) || !optText(c, "check", 80) || !optText(c, "then", LIMITS.text) || !optText(c, "else", LIMITS.text)) { errs.push(`${e.title}: a choice is damaged.`); continue; }
+        if (has(c, "else") && !has(c, "check")) errs.push(`${e.title}: "${c.label}" has an "else" but no check.`);
+      }
+    }
+    if (!has(e, "choices") && !has(e, "then") && !has(e, "text")) errs.push(`${e.title}: an event needs a description, an effect or choices.`);
+    return errs;
+  }
+  function checkQuest(q) {
+    if (!plain(q) || !ID.test(q.id) || !keysOnly(q, ["id", "title", "goal", "text"])) return ["A quest is damaged."];
+    const errs = [];
+    if (!okName(q.title)) errs.push("A quest needs a title of up to 80 characters.");
+    if (!okName(q.goal, 200)) errs.push(`${q.title}: say what completes it.`);
+    if (!optText(q, "text", LIMITS.placeText)) errs.push(`${q.title}: the description is limited to ${LIMITS.placeText} characters.`);
+    return errs;
+  }
+  function checkCue(c) {
+    if (!plain(c) || !keysOnly(c, ["when", "cue", "params"]) || !okName(c.when, 200) || typeof c.cue !== "string" || !/^[a-z][a-z0-9.-]{0,40}$/.test(c.cue)) return ["A presentation cue is damaged."];
+    if (has(c, "params") && (!plain(c.params) || Object.keys(c.params).length > 8 || !Object.keys(c.params).every((k) => /^[a-z][a-zA-Z0-9]{0,23}$/.test(k) && prim(c.params[k]) && (typeof c.params[k] !== "string" || okText(c.params[k], 80))))) return [`The cue ${c.cue} has damaged settings.`];
+    return [];
+  }
+  function listErrs(w, key, max, check, label) {
+    if (!has(w, key) || w[key] === undefined) return [];
+    const v = w[key];
+    if (!Array.isArray(v) || !v.length || v.length > max) return [`${label}: 1 to ${max} (leave it out when there are none).`];
+    const errs = [];
+    v.forEach((x) => errs.push(...check(x)));
+    if (!errs.length && v[0] && has(v[0], "id") && new Set(v.map((x) => x.id)).size !== v.length) errs.push(`${label}: ids repeat.`);
+    return errs;
+  }
+  /** Shape and cross-reference checks for everything R2 adds. Scripts are read against the world last. */
+  function checkModel(w) {
+    const errs = [];
+    errs.push(...listErrs(w, "places", LIMITS.places, checkPlace, "Places"));
+    errs.push(...listErrs(w, "charFields", LIMITS.charFields, (f) => checkField(f), "Character stats"));
+    errs.push(...listErrs(w, "relations", LIMITS.relations, checkRelation, "Relationships"));
+    errs.push(...listErrs(w, "rules", LIMITS.rules, checkRule, "Rules"));
+    errs.push(...listErrs(w, "events", LIMITS.events, checkEvent, "Events"));
+    errs.push(...listErrs(w, "quests", LIMITS.quests, checkQuest, "Quests"));
+    errs.push(...listErrs(w, "presentation", LIMITS.cues, checkCue, "Presentation"));
+    if (errs.length) return errs;
+    const places = w.places || [], cfs = w.charFields || [];
+    if (new Set(places.map((p) => lower(p.name))).size !== places.length) errs.push("Two places share a name.");
+    for (const p of places) for (const l of p.links || []) if (!places.some((x) => x.id === l)) errs.push(`${p.name} has a path to a place that isn't there.`);
+    cfs.forEach((f, i) => { for (const o of cfs.slice(0, i)) if (o.id === f.id || lower(o.label) === lower(f.label)) errs.push(`The stat ${f.label} is defined twice.`); });
+    if (new Set(w.characters.map((c) => lower(c.name))).size !== w.characters.length) errs.push("Two characters share a name.");
+    for (const c of w.characters) {
+      if (!cfs.length) { if (has(c, "stats")) errs.push(`${c.name} has stats but the world defines none.`); continue; }
+      if (!plain(c.stats) || Object.keys(c.stats).length !== cfs.length) { errs.push(`${c.name}'s stats don't match the world's stats.`); continue; }
+      for (const f of cfs) {
+        if (!has(c.stats, f.id)) { errs.push(`${c.name} has no ${f.label}.`); continue; }
+        const v = parseValue({ ...f, label: `${c.name} ${f.label}` }, c.stats[f.id]);
+        if (v.error || v.value !== c.stats[f.id]) errs.push(`${c.name} ${f.label}: saved value doesn't fit.`);
+      }
+    }
+    const pairs = new Set();
+    for (const r of w.relations || []) {
+      if (!w.characters.some((c) => c.id === r.a) || !w.characters.some((c) => c.id === r.b)) errs.push(`${r.label} joins someone who isn't in the world.`);
+      const k = [r.a, r.b].sort().join("|") + "|" + lower(r.label);
+      if (pairs.has(k)) errs.push(`${r.label} between the same two characters is defined twice.`);
+      pairs.add(k);
+    }
+    if (has(w, "marks")) {
+      const m = w.marks, n = normMarks(m);
+      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
+      else {
+        if (n.at && !places.some((p) => p.id === n.at)) errs.push("The party is somewhere that isn't in the world.");
+        if (n.pending && !(w.events || []).some((e) => e.id === n.pending && some(e.choices))) errs.push("The waiting event isn't in the world.");
+        for (const id of n.spent || []) if (!(w.rules || []).some((r) => r.id === id && r.once)) errs.push("A spent rule isn't in the world.");
+        for (const id of n.done || []) if (!(w.quests || []).some((q) => q.id === id)) errs.push("A finished quest isn't in the world.");
+        if (new Set(n.spent || []).size !== (n.spent || []).length || new Set(n.done || []).size !== (n.done || []).length) errs.push("The world's marks repeat.");
+      }
+    }
+    if (has(w, "origin")) {
+      const o = w.origin;
+      if (!plain(o) || !keysOnly(o, ["worldId", "rev", "digest", "name", "turn"]) || typeof o.worldId !== "string" || !ID.test(o.worldId) || !Number.isSafeInteger(o.rev) || o.rev < 1
+        || typeof o.digest !== "string" || !HEX64.test(o.digest) || !okText(o.name, LIMITS.name) || !Number.isSafeInteger(o.turn) || o.turn < 0) errs.push("The branch record is damaged.");
+    }
+    if (!errs.length) errs.push(...checkScripts(w));
+    return errs;
+  }
+  /** Every rule, event, quest and cue must read against this world, so a turn never meets a rule it can't run. */
+  function checkScripts(w) {
+    const errs = [], add = (who, r) => { if (r && r.error) errs.push(`${who}: ${r.error}`); };
+    for (const r of w.rules || []) {
+      add(`Rule "${r.name}"`, readTrigger(w, r.when));
+      const l = readList(w, r.then); add(`Rule "${r.name}"`, l);
+      if (!l.error && !l.list.length) errs.push(`Rule "${r.name}" does nothing.`);
+    }
+    for (const e of w.events || []) {
+      if (has(e, "when")) add(`Event "${e.title}"`, readCond(w, e.when));
+      if (has(e, "then")) add(`Event "${e.title}"`, readList(w, e.then));
+      for (const c of e.choices || []) {
+        if (has(c, "check")) add(`Event "${e.title}", "${c.label}"`, readCheck(w, c.check));
+        for (const k of ["then", "else"]) if (has(c, k)) add(`Event "${e.title}", "${c.label}"`, readList(w, c[k]));
+      }
+    }
+    for (const q of w.quests || []) add(`Quest "${q.title}"`, readCond(w, q.goal));
+    for (const c of w.presentation || []) add(`Cue ${c.cue}`, readCond(w, c.when));
+    return errs;
+  }
 
   /* ---------- seeded dice (mulberry32); the seed mixes the world seed, the base revision and the roll's ordinal ---------- */
   function mix(...parts) {
@@ -208,7 +569,7 @@
     if (!plain(c) || typeof c.id !== "string" || !/^[a-z0-9-]{1,64}$/.test(c.id)) return ["A character needs an id."];
     if (!okText(c.name, 80) || !c.name.trim()) errs.push("A character needs a name of up to 80 characters.");
     if (!Array.isArray(c.facts) || c.facts.length > LIMITS.charFacts || !c.facts.every((x) => okText(x, LIMITS.fact) && x.trim())) errs.push(`${c.name || "A character"}: up to ${LIMITS.charFacts} facts of ${LIMITS.fact} characters.`);
-    for (const k of Object.keys(c)) if (!["id", "name", "facts"].includes(k)) errs.push(`Character: unknown property ${k}.`);
+    for (const k of Object.keys(c)) if (!["id", "name", "facts", "stats"].includes(k)) errs.push(`Character: unknown property ${k}.`);
     return errs;
   }
 
@@ -247,7 +608,9 @@
     else { w.characters.forEach((c) => errors.push(...checkCharacter(c))); if (new Set(w.characters.map((c) => c && c.id)).size !== w.characters.length) errors.push("Character ids repeat."); }
     if (!Number.isSafeInteger(w.turns) || w.turns < 0) errors.push("The turn count must be a whole number.");
     if (!Array.isArray(w.log) || !w.log.length || w.log.length > LIMITS.log) errors.push(`The log keeps 1 to ${LIMITS.log} entries.`);
-    for (const k of Object.keys(w)) if (!["id", "schemaVersion", "rev", "createdAt", "updatedAt", "visibility", "name", "premise", "seed", "fields", "values", "facts", "characters", "turns", "log"].includes(k)) errors.push(`Unknown world property ${k}.`);
+    for (const k of Object.keys(w)) if (!["id", "schemaVersion", "rev", "createdAt", "updatedAt", "visibility", "name", "premise", "seed", "fields", "values", "facts", "characters", "turns", "log",
+      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin"].includes(k)) errors.push(`Unknown world property ${k}.`);
+    if (!errors.length) errors.push(...checkModel(w));
     /* the history is only worth checking once the current state itself is sound */
     if (!errors.length) errors.push(...historyChecked(w));
     return { ok: errors.length === 0, errors };
@@ -264,18 +627,21 @@
   const prim = (v) => typeof v === "string" || typeof v === "boolean" || (typeof v === "number" && Number.isFinite(v));
   const ENTRY_KEYS = {
     define: ["rev", "kind", "at", "note", "digestBefore", "digestAfter", "hash"],
-    turn: ["rev", "kind", "at", "proposalId", "action", "narration", "changes", "factsAdded", "rolls", "digestBefore", "digestAfter", "turn", "hash"],
+    turn: ["rev", "kind", "at", "proposalId", "action", "narration", "changes", "factsAdded", "rolls", "story", "digestBefore", "digestAfter", "turn", "hash"],
     edit: ["rev", "kind", "at", "proposalId", "action", "narration", "changes", "factsAdded", "rolls", "digestBefore", "digestAfter", "hash"],
     undo: ["rev", "kind", "at", "undoes", "action", "changes", "factsRemoved", "digestBefore", "digestAfter", "hash"],
   };
   function checkChanges(list) {
-    return Array.isArray(list) && list.length <= LIMITS.fields && list.every((c) => plain(c) && Object.keys(c).every((k) => ["field", "label", "from", "to"].includes(k))
-      && typeof c.field === "string" && /^[a-z][a-z0-9_]{0,31}$/.test(c.field) && typeof c.label === "string" && c.label.length <= LIMITS.label
+    return Array.isArray(list) && list.length <= LIMITS.changes && list.every((c) => plain(c) && Object.keys(c).every((k) => ["field", "label", "from", "to"].includes(k))
+      && typeof c.field === "string" && PATH.test(c.field) && typeof c.label === "string" && c.label.length <= 200
       && prim(c.from) && prim(c.to) && c.from !== c.to) && new Set(list.map((c) => c.field)).size === list.length;
   }
+  const checkStory = (list) => Array.isArray(list) && list.length >= 1 && list.length <= LIMITS.story
+    && list.every((b) => plain(b) && keysOnly(b, ["kind", "text"]) && BEATS.includes(b.kind) && okText(b.text, LIMITS.beat) && b.text.trim());
   const checkFacts = (list) => Array.isArray(list) && list.length <= LIMITS.facts && list.every((x) => okText(x, LIMITS.fact) && x.trim());
   function checkRolls(list) {
-    return Array.isArray(list) && list.length <= LIMITS.rolls && list.every((r) => plain(r) && Object.keys(r).every((k) => ["expr", "dice", "mod", "total", "vs", "outcome"].includes(k))
+    return Array.isArray(list) && list.length <= LIMITS.rolls && list.every((r) => plain(r) && Object.keys(r).every((k) => ["expr", "dice", "mod", "total", "vs", "outcome", "why"].includes(k))
+      && (r.why === undefined || (okText(r.why, 200) && r.why.trim()))
       && typeof r.expr === "string" && r.expr.length <= 40 && Array.isArray(r.dice) && r.dice.length >= 1 && r.dice.length <= LIMITS.dice
       && r.dice.every((d) => Number.isSafeInteger(d) && d >= 1 && d <= LIMITS.sides) && Number.isSafeInteger(r.mod) && Math.abs(r.mod) <= LIMITS.mod
       && r.total === r.dice.reduce((a, b) => a + b, 0) + r.mod
@@ -307,6 +673,7 @@
       if (!checkRolls(e.rolls)) errs.push(`${where}: damaged dice.`);
       if (e.kind === "turn" && (!Number.isSafeInteger(e.turn) || e.turn < 1)) errs.push(`${where}: bad turn number.`);
       if (e.kind === "edit" && e.rolls && e.rolls.length) errs.push(`${where}: an edit can't roll dice.`);
+      if (has(e, "story") && !checkStory(e.story)) errs.push(`${where}: damaged story.`);
     }
     return errs;
   }
@@ -358,29 +725,35 @@
       if (!mirror || canonical(t.factsAdded) !== canonical(e.factsRemoved) || e.digestAfter !== t.digestBefore) return [`Revision ${e.rev} doesn't match the change it undoes.`];
     }
     /* walk back from the saved state, reversing each entry from its own record */
-    let st = { schemaVersion: w.schemaVersion, fields: w.fields, values: { ...w.values }, facts: w.facts.slice(), characters: w.characters };
+    const r = rewind(w, 0);
+    return r.error ? [r.error] : errors;
+  }
+  /** Walks back from the saved state to just after revision toRev, reversing each entry from its own record and checking
+      that it rebuilds the entry's earlier digest. A define that changed the state can't be reversed, so the walk stops
+      there ({ blocked }); one that left the state alone (a rename, presentation) is stepped over. */
+  function rewind(w, toRev) {
+    const log = w.log, st = work(w);
     for (let i = log.length - 1; i >= 0; i--) {
       const e = log[i];
-      if (e.kind === "define") break;
-      const values = { ...st.values };
+      if (e.rev <= toRev) return { st, rev: e.rev };
+      if (e.kind === "define") { if (e.digestBefore !== undefined && e.digestBefore === e.digestAfter) continue; return { st, blocked: e }; }
       for (const c of e.changes) {
-        const f = st.fields.find((x) => x.id === c.field);
-        if (!f || values[c.field] !== c.to) return [`Revision ${e.rev} records a change the state doesn't show.`];
-        const back = parseValue(f, c.from);
-        if (back.error || back.value !== c.from) return [`Revision ${e.rev} records an earlier value that doesn't fit ${f.label}.`];
-        values[c.field] = c.from;
+        const sl = slot(w, c.field);
+        if (!sl || sl.get(st) !== c.to) return { error: `Revision ${e.rev} records a change the state doesn't show.` };
+        const back = sl.parse(c.from);
+        if (back.error || back.value !== c.from) return { error: `Revision ${e.rev} records an earlier value that doesn't fit ${sl.label}.` };
+        sl.set(st, c.from);
       }
-      let facts;
-      if (e.kind === "undo") facts = st.facts.concat(e.factsRemoved);
+      settle(st);
+      if (e.kind === "undo") st.facts = st.facts.concat(e.factsRemoved);
       else {
         const n = e.factsAdded.length, tail = st.facts.slice(st.facts.length - n);
-        if (n && canonical(tail) !== canonical(e.factsAdded)) return [`Revision ${e.rev} records facts the state doesn't show.`];
-        facts = st.facts.slice(0, st.facts.length - n);
+        if (n && canonical(tail) !== canonical(e.factsAdded)) return { error: `Revision ${e.rev} records facts the state doesn't show.` };
+        st.facts = st.facts.slice(0, st.facts.length - n);
       }
-      st = { ...st, values, facts };
-      if (digest(st) !== e.digestBefore) return [`Revision ${e.rev} can't be traced back: its record doesn't rebuild the earlier state.`];
+      if (digest(st) !== e.digestBefore) return { error: `Revision ${e.rev} can't be traced back: its record doesn't rebuild the earlier state.` };
     }
-    return errors;
+    return { st, rev: log[0].rev - 1 };
   }
 
   /* ---------- creating a world (MYTHOS-01) ---------- */
@@ -416,107 +789,146 @@
 
   /* ---------- reading an action (MYTHOS-02) ---------- */
   const NUM = "([-+−–]?\\d+(?:\\.\\d+)?)";
-  function findField(world, text) {
-    const t = text.toLowerCase();
-    let best = null;
-    for (const f of world.fields) for (const name of [f.label, f.id]) {
-      const n = name.toLowerCase();
-      if ((t === n || t.startsWith(n + " ") || t.startsWith(n + ":") || t.startsWith(n + "=") || t.startsWith(n + "+") || t.startsWith(n + "-") || t.startsWith(n + "−") || t.startsWith(n + "→"))
-        && (!best || n.length > best.len)) best = { field: f, len: n.length };
-    }
-    return best;
-  }
-  function fieldByName(world, name) {
-    const n = name.trim().toLowerCase();
-    return world.fields.find((f) => f.label.toLowerCase() === n || f.id === n) || null;
-  }
   function placeField(world) {
     const named = world.fields.filter((f) => (f.type === "string" || f.type === "enum") && /\b(place|location|where|region|room|scene)\b/i.test(f.label + " " + f.id.replace(/_/g, " ")));
     return named.length === 1 ? named[0] : null;
   }
-  /** One effect clause -> {op} | {error} | null (not an effect, so it is narration). */
+  /** One effect clause -> {op} | {error} | null (not an effect, so it is narration). An op names a slot. */
   function readEffect(world, clause) {
     let m;
     if ((m = /^(?:set)\s+(.+?)\s+(?:to|=)\s+(.+)$/i.exec(clause))) {
-      const f = fieldByName(world, m[1]);
-      return f ? { op: { kind: "set", field: f, raw: m[2] } } : { error: `There's no field called "${m[1]}".` };
+      const sl = targetByName(world, m[1]);
+      return sl ? { op: { kind: "set", slot: sl, raw: m[2] } } : { error: `There's no field called "${m[1]}".` };
     }
     if ((m = /^toggle\s+(.+)$/i.exec(clause))) {
-      const f = fieldByName(world, m[1]);
-      if (!f) return { error: `There's no field called "${m[1]}".` };
-      return f.type === "boolean" ? { op: { kind: "toggle", field: f } } : { error: `${f.label} isn't a yes or no field.` };
+      const sl = targetByName(world, m[1]);
+      if (!sl) return { error: `There's no field called "${m[1]}".` };
+      return sl.type === "boolean" ? { op: { kind: "toggle", slot: sl } } : { error: `${sl.label} isn't a yes or no field.` };
     }
     if ((m = new RegExp("^(gain|add|get|find|earn|lose|spend|use|take|drop|pay)\\s+" + NUM + "\\s+(.+)$", "i").exec(clause))) {
-      const f = fieldByName(world, m[3]);
-      if (!f) return { error: `There's no field called "${m[3]}".` };
+      const sl = targetByName(world, m[3]);
+      if (!sl) return { error: `There's no field called "${m[3]}".` };
       const sign = /^(lose|spend|use|take|drop|pay)$/i.test(m[1]) ? -1 : 1;
-      return { op: { kind: "delta", field: f, by: sign * Number(m[2].replace(/[−–]/, "-")) } };
+      return { op: { kind: "delta", slot: sl, by: sign * Number(m[2].replace(/[−–]/, "-")) } };
     }
     if ((m = /^(?:go|travel|move|walk|sail|ride|fly|head|return)\s+(?:back\s+)?(?:to|into|toward|towards)\s+(.+)$/i.exec(clause))) {
+      if (some(world.places)) return { op: { kind: "set", slot: slot(world, "at"), raw: m[1], travel: true } };
       const f = placeField(world);
-      return f ? { op: { kind: "set", field: f, raw: m[1] } } : null;
+      return f ? { op: { kind: "set", slot: slot(world, f.id), raw: m[1] } } : null;
     }
-    const hit = findField(world, clause);
+    const hit = findTarget(world, clause);
     if (!hit) {
       const looks = /^([^\s=:+\-−→]{1,40}(?:\s[^\s=:+\-−→]{1,40}){0,3})\s*(?:[-+−–]\s*\d+(?:\.\d+)?|=\s*\S|→\s*\S|->\s*\S)\s*$/.exec(clause) || /^(.{1,40}?)\s*(?:=|→|->)\s*\S/.exec(clause);
       return looks ? { error: `There's no field called "${looks[1].trim()}". Add it in World first.` } : null;
     }
     const rest = clause.slice(hit.len).trim();
     if ((m = new RegExp("^([-+−–])\\s*(\\d+(?:\\.\\d+)?)$").exec(rest))) {
-      return { op: { kind: "delta", field: hit.field, by: (m[1] === "+" ? 1 : -1) * Number(m[2]) } };
+      return { op: { kind: "delta", slot: hit.slot, by: (m[1] === "+" ? 1 : -1) * Number(m[2]) } };
     }
-    if ((m = /^(?:=|:|→|->|becomes|is now)\s*(.+)$/i.exec(rest))) return { op: { kind: "set", field: hit.field, raw: m[1] } };
-    if (!rest) return { error: `Say what happens to ${hit.field.label}: "${hit.field.label} +1", "${hit.field.label} = …".` };
+    if ((m = /^(?:=|:|→|->|becomes|is now)\s*(.+)$/i.exec(rest))) return { op: { kind: "set", slot: hit.slot, raw: m[1] } };
+    if (!rest) return { error: `Say what happens to ${hit.slot.label}: "${hit.slot.label} +1", "${hit.slot.label} = …".` };
     return null; /* "Gold glints in the dark" is narration that happens to start with a field name */
   }
-  function apply(op, values) {
-    const f = op.field, cur = values[f.id];
+  /** Where the party may go from here: along a path either way. A place with no paths at all is open to anywhere. */
+  function reachable(world, st, to) {
+    const from = (st.marks && st.marks.at) || "";
+    if (!from || from === to) return null;
+    const a = placeOf(world, from), b = placeOf(world, to);
+    const joined = (a.links || []).includes(to) || (b.links || []).includes(from);
+    const open = !(a.links || []).length && !(world.places || []).some((p) => (p.links || []).includes(from));
+    return joined || open ? null : `There's no way from ${a.name} to ${b.name}.`;
+  }
+  /** Works out one op against the working state. Rules and events clamp numbers to their limits instead of failing. */
+  function apply(op, st, opts = {}) {
+    const sl = op.slot, cur = sl.get(st);
     if (op.kind === "toggle") return { value: !cur };
     if (op.kind === "delta") {
-      if (f.type !== "int" && f.type !== "number") return { error: `${f.label} isn't a number, so it can't go up or down.` };
-      if (f.type === "int" && !Number.isInteger(op.by)) return { error: `${f.label} moves in whole numbers.` };
-      const next = f.type === "number" ? Math.round((cur + op.by) * 1e9) / 1e9 : cur + op.by;
-      return bounded(f, next);
+      if (sl.type !== "int" && sl.type !== "number") return { error: `${sl.label} isn't a number, so it can't go up or down.` };
+      if (sl.type === "int" && !Number.isInteger(op.by)) return { error: `${sl.label} moves in whole numbers.` };
+      let next = sl.type === "number" ? Math.round((cur + op.by) * 1e9) / 1e9 : cur + op.by;
+      if (opts.clamp) {
+        if (typeof sl.def.min === "number") next = Math.max(sl.def.min, next);
+        if (typeof sl.def.max === "number") next = Math.min(sl.def.max, next);
+      }
+      return bounded(sl.def, next);
     }
-    return parseValue(f, op.raw);
+    const r = sl.parse(op.raw);
+    if (!r.error && op.travel && !opts.forced) { const why = reachable(opts.world, st, r.value); if (why) return { error: why }; }
+    return r;
   }
 
-  /** step(world, action, seed) -> a proposal. Pure: the same world, action and seed always give the same proposal. */
+  /** step(world, action, seed) -> a proposal. Pure: the same world, action and seed always give the same proposal.
+      After the action's own effects the world reacts, in this order: arriving somewhere, the world's rules, quests
+      that are now complete, and (unless the turn answered one) a chance of an event. Every reaction is part of the
+      proposal, so it is shown before anything is committed. */
   function step(world, action, seed) {
-    const base = { kind: "turn", worldId: world && world.id, baseRev: world && world.rev, action: typeof action === "string" ? action.trim() : "", narration: "", changes: [], factsAdded: [], rolls: [], errors: [] };
+    const base = { kind: "turn", worldId: world && world.id, baseRev: world && world.rev, action: typeof action === "string" ? action.trim() : "", narration: "", changes: [], factsAdded: [], rolls: [], story: [], errors: [] };
     const v = validateWorld(world);
     if (!v.ok) return { ...base, ok: false, errors: ["This world can't be played until it's repaired: " + v.errors[0]] };
     const text = base.action;
     if (!text) return { ...base, ok: false, errors: ["Write what happens next."] };
     if (!okText(text, LIMITS.action)) return { ...base, ok: false, errors: [`An action is limited to ${LIMITS.action} plain characters.`] };
     const s = Number.isSafeInteger(seed) ? seed >>> 0 : world.seed;
-    const values = clone(world.values), touched = new Map(), narration = [], errors = [], rolls = [], facts = [];
-    const touch = (f) => { if (!touched.has(f.id)) touched.set(f.id, world.values[f.id]); };
+    const st = work(world), touched = new Map(), narration = [], errors = [], rolls = [], facts = [], story = [];
+    const beat = (kind, t) => { if (t && story.length < LIMITS.story) story.push({ kind, text: String(t).slice(0, LIMITS.beat) }); };
+    const touch = (sl) => { if (!touched.has(sl.path)) touched.set(sl.path, { slot: sl, from: sl.get(world) }); };
+    const addFact = (fact) => {
+      if (!okText(fact, LIMITS.fact)) { errors.push(`A fact is limited to ${LIMITS.fact} plain characters.`); return; }
+      if (world.facts.length + facts.length >= LIMITS.facts) { errors.push(`This world already holds ${LIMITS.facts} facts.`); return; }
+      facts.push(fact); st.facts.push(fact);
+    };
+    const doOp = (op, opts) => {
+      const r = apply(op, st, { world, ...opts });
+      if (r.error) { errors.push(r.error); return false; }
+      touch(op.slot); op.slot.set(st, r.value); return true;
+    };
     const runEffects = (list, where) => {
       for (const c of list) {
         const e = readEffect(world, c);
         if (!e) { errors.push(`"${c}" isn't a change I can read${where ? " " + where : ""}.`); continue; }
         if (e.error) { errors.push(e.error); continue; }
-        const r = apply(e.op, values);
-        if (r.error) errors.push(r.error); else { touch(e.op.field); values[e.op.field.id] = r.value; }
+        doOp(e.op);
       }
     };
+    const runList = (text, opts) => {
+      const r = readList(world, text);
+      if (r.error) { errors.push(r.error); return; }
+      for (const x of r.list) if (x.fact) addFact(x.fact); else doOp(x.op, opts);
+    };
+    const nextRoll = () => rng(mix(s, world.id, world.rev, rolls.length));
+    const roomForRoll = () => { if (rolls.length < LIMITS.rolls) return true; errors.push(`Up to ${LIMITS.rolls} rolls in one turn.`); return false; };
+    /* a d20 check against a stat: the named character's, the best in the party's, or a world number */
+    const check = (chk, who) => {
+      let mod, why;
+      if (chk.slot) { mod = chk.slot.get(st); why = chk.slot.label; }
+      else {
+        let c;
+        if (who) { c = st.characters.find((x) => lower(x.name) === lower(who)); if (!c) { errors.push(`There's no one called "${who}".`); return null; } }
+        else c = st.characters.reduce((best, x) => (!best || x.stats[chk.stat.id] > best.stats[chk.stat.id] ? x : best), null);
+        mod = c.stats[chk.stat.id]; why = `${c.name}'s ${chk.stat.label}`;
+      }
+      if (!Number.isSafeInteger(mod) || Math.abs(mod) > LIMITS.mod) { errors.push(`${why} is too large to roll with.`); return null; }
+      if (!roomForRoll()) return null;
+      const d = 1 + Math.floor(nextRoll()() * 20), total = d + mod;
+      const roll = { expr: `1d20${mod ? (mod > 0 ? "+" : "−") + Math.abs(mod) : ""}`, dice: [d], mod, total, vs: chk.vs, outcome: total >= chk.vs ? "success" : "failure", why };
+      rolls.push(roll);
+      beat("check", `${why}: ${total} against ${chk.vs}, ${roll.outcome === "success" ? "a success" : "a failure"}.`);
+      return roll;
+    };
+    const pendingAtStart = (st.marks && st.marks.pending) || "";
+    const pendingEvent = pendingAtStart ? world.events.find((e) => e.id === pendingAtStart) : null;
+    let chose = false;
     const clauses = text.split(/\s*(?:;|\n)\s*/).map((c) => c.trim().replace(/[.!]$/, "").trim()).filter(Boolean);
     for (const clause of clauses) {
       let m;
-      if ((m = /^fact\s*[:\-–—]\s*(.+)$/i.exec(clause))) {
-        const fact = m[1].trim();
-        if (!okText(fact, LIMITS.fact)) errors.push(`A fact is limited to ${LIMITS.fact} plain characters.`);
-        else if (world.facts.length + facts.length >= LIMITS.facts) errors.push(`This world already holds ${LIMITS.facts} facts.`);
-        else facts.push(fact);
-        continue;
-      }
+      if ((m = /^fact\s*[:\-–—]\s*(.+)$/i.exec(clause))) { addFact(m[1].trim()); continue; }
       if ((m = /^roll\s+(\d{0,2})d(\d{1,4})\s*(?:([+\-−])\s*(\d{1,4}))?(?:\s+(?:vs\.?|against|dc)\s*(\d{1,5}))?(?:\s+then\s+(.+?))?(?:\s+else\s+(.+))?$/i.exec(clause))) {
         const count = m[1] ? Number(m[1]) : 1, sides = Number(m[2]), mod = m[4] ? (m[3] === "+" ? 1 : -1) * Number(m[4]) : 0;
         if (count < 1 || count > LIMITS.dice || sides < 2 || sides > LIMITS.sides || Math.abs(mod) > LIMITS.mod) { errors.push("Dice go from 1d2 to 20d1000, with a bonus up to 1000."); continue; }
-        if (rolls.length >= LIMITS.rolls) { errors.push(`Up to ${LIMITS.rolls} rolls in one turn.`); continue; }
+        if (!roomForRoll()) continue;
         if ((m[6] || m[7]) && !m[5]) { errors.push("A roll with then or else needs a target: roll d20 vs 12 then …"); continue; }
-        const next = rng(mix(s, world.id, world.rev, rolls.length));
+        if (pendingEvent && (m[6] || m[7])) { errors.push(`First answer "${pendingEvent.title}": choose 1 to ${pendingEvent.choices.length}.`); continue; }
+        const next = nextRoll();
         const dice = Array.from({ length: count }, () => 1 + Math.floor(next() * sides));
         const total = dice.reduce((a, b) => a + b, 0) + mod;
         const roll = { expr: `${count}d${sides}${mod ? (mod > 0 ? "+" : "−") + Math.abs(mod) : ""}`, dice, mod, total };
@@ -526,41 +938,105 @@
         if (branch) runEffects(branch.split(/\s*,\s*|\s+and\s+/i).map((x) => x.trim()).filter(Boolean), `after the roll`);
         continue;
       }
+      if (r2(world) && (m = /^check\s+(.+?)(?:\s+with\s+(.+?))?(?:\s+then\s+(.+?))?(?:\s+else\s+(.+))?$/i.exec(clause)) && /\s(?:vs\.?|against|dc)\s*\d/i.test(m[1])) {
+        if (pendingEvent && (m[3] || m[4])) { errors.push(`First answer "${pendingEvent.title}": choose 1 to ${pendingEvent.choices.length}.`); continue; }
+        const chk = readCheck(world, m[1]);
+        if (chk.error) { errors.push(chk.error); continue; }
+        const roll = check(chk, m[2]);
+        if (!roll) continue;
+        const branch = roll.outcome === "success" ? m[3] : m[4];
+        if (branch) runEffects(branch.split(/\s*,\s*/).map((x) => x.trim()).filter(Boolean), "after the check");
+        continue;
+      }
+      if ((m = /^choose\s+(.+?)(?:\s+with\s+(.+))?$/i.exec(clause)) && some(world.events)) {
+        if (!pendingEvent) { errors.push("There's no event waiting for an answer."); continue; }
+        if (chose) { errors.push("One answer per turn."); continue; }
+        const pick = m[1].trim(), n = /^\d+$/.test(pick) ? Number(pick) : 0;
+        const choice = n ? pendingEvent.choices[n - 1] : pendingEvent.choices.find((c) => lower(c.label).startsWith(lower(pick)));
+        if (!choice) { errors.push(`"${pendingEvent.title}" has choices 1 to ${pendingEvent.choices.length}.`); continue; }
+        chose = true;
+        beat("choice", `${choice.label}.`);
+        const ps = slot(world, "pending"); touch(ps); ps.set(st, "");
+        let branch = choice.then;
+        if (choice.check) {
+          const chk = readCheck(world, choice.check);
+          const roll = chk.error ? (errors.push(chk.error), null) : check(chk, m[2]);
+          if (!roll) continue;
+          branch = roll.outcome === "success" ? choice.then : choice.else;
+        } else if (m[2]) { errors.push(`"${choice.label}" doesn't need anyone in particular.`); continue; }
+        if (branch) runList(branch, { clamp: true, forced: true });
+        continue;
+      }
       const e = readEffect(world, clause);
       if (e && e.error) { errors.push(e.error); continue; }
       if (e) {
-        const r = apply(e.op, values);
-        if (r.error) errors.push(r.error); else { touch(e.op.field); values[e.op.field.id] = r.value; }
+        if (pendingEvent) { errors.push(`First answer "${pendingEvent.title}": choose 1 to ${pendingEvent.choices.length}.`); continue; }
+        doOp(e.op);
         continue;
       }
       narration.push(clause);
     }
-    const changes = [];
-    for (const [id, from] of touched) {
-      const f = world.fields.find((x) => x.id === id);
-      if (values[id] !== from) changes.push({ field: id, label: f.label, from, to: values[id] });
+    if (pendingEvent && !chose && !errors.length) errors.push(`"${pendingEvent.title}" waits for an answer: choose 1 to ${pendingEvent.choices.length}.`);
+    if (!errors.length) react();
+    function react() {
+      const at = slot(world, "at");
+      if (at && at.get(st) !== at.get(world) && at.get(st)) { const p = placeOf(world, at.get(st)); beat("place", p.text ? `${p.name}. ${p.text}` : `${p.name}.`); }
+      const turnNo = world.turns + 1;
+      for (const r of world.rules || []) {
+        if (r.once && slot(world, "rule." + r.id).get(st)) continue;
+        const t = readTrigger(world, r.when);
+        const fires = t.kind === "every" ? turnNo % t.n === 0 : t.kind === "while" ? t.cond.test(st) : !t.cond.test(world) && t.cond.test(st);
+        if (!fires) continue;
+        runList(r.then, { clamp: true, forced: true });
+        if (r.once) { const sl = slot(world, "rule." + r.id); touch(sl); sl.set(st, true); }
+        if (r.text) beat("rule", r.text);
+      }
+      for (const q of world.quests || []) {
+        const sl = slot(world, "quest." + q.id);
+        if (sl.get(st) || !readCond(world, q.goal).test(st)) continue;
+        touch(sl); sl.set(st, true);
+        beat("quest", `Quest complete: ${q.title}.`);
+      }
+      if (chose || (st.marks && st.marks.pending) || !some(world.events)) return;
+      const open = world.events.filter((e) => !e.when || readCond(world, e.when).test(st));
+      if (!open.length) return;
+      if (!roomForRoll()) return;
+      const d = 1 + Math.floor(nextRoll()() * 100);
+      rolls.push({ expr: "1d100", dice: [d], mod: 0, total: d, why: "fate" });
+      let sum = 0;
+      const ev = open.find((e) => (sum += e.chance) >= d);
+      if (!ev) return;
+      beat("event", ev.text ? `${ev.title}. ${ev.text}` : `${ev.title}.`);
+      if (ev.then) runList(ev.then, { clamp: true, forced: true });
+      if (some(ev.choices)) { const ps = slot(world, "pending"); touch(ps); ps.set(st, ev.id); }
     }
-    const p = { ...base, narration: narration.join(". "), changes, factsAdded: facts, rolls, errors };
+    settle(st);
+    const changes = [];
+    for (const [path, t] of touched) { const to = t.slot.get(st); if (to !== t.from) changes.push({ field: path, label: t.slot.label, from: t.from, to }); }
+    const p = { ...base, narration: narration.join(". "), changes, factsAdded: facts, rolls, story, errors: [...new Set(errors)] };
     p.digestBefore = digest(world);
-    p.digestAfter = digest({ ...world, values, facts: world.facts.concat(facts) });
+    p.digestAfter = digest(st);
     p.id = "p-" + sha256(canonical([world.id, world.rev, text, s])).slice(0, 24);
     p.ok = errors.length === 0;
     return p;
   }
 
-  /** An author's direct edit of one value from the field list, as a proposal (undoable like a turn). */
-  function proposeEdit(world, fieldId, raw) {
-    const f = world && Array.isArray(world.fields) ? world.fields.find((x) => x.id === fieldId) : null;
-    const base = { kind: "edit", worldId: world && world.id, baseRev: world && world.rev, action: "", narration: "", changes: [], factsAdded: [], rolls: [], errors: [] };
-    if (!f) return { ...base, ok: false, errors: ["That field isn't in this world."] };
-    const r = parseValue(f, raw);
-    if (r.error) return { ...base, action: `${f.label} = ${raw}`, ok: false, errors: [r.error] };
-    const values = { ...world.values, [f.id]: r.value };
-    const p = { ...base, action: `${f.label} = ${typeof r.value === "boolean" ? (r.value ? "yes" : "no") : r.value}`, changes: r.value === world.values[f.id] ? [] : [{ field: f.id, label: f.label, from: world.values[f.id], to: r.value }] };
-    if (!p.changes.length) return { ...p, ok: false, errors: [`${f.label} is already ${world.values[f.id]}.`] };
+  /** An author's direct edit of one value (a field, a stat, a relationship, where the party is, a quest's state), as a
+      proposal that is undoable like a turn. */
+  function proposeEdit(world, path, raw) {
+    const ok = world && Array.isArray(world.fields) && validateWorld(world).ok;
+    const sl = ok && !["pending"].includes(path) && !/^rule\./.test(String(path)) ? slot(world, path) : null;
+    const base = { kind: "edit", worldId: world && world.id, baseRev: world && world.rev, action: "", narration: "", changes: [], factsAdded: [], rolls: [], story: [], errors: [] };
+    if (!sl) return { ...base, ok: false, errors: ["That field isn't in this world."] };
+    const r = sl.parse(raw);
+    if (r.error) return { ...base, action: `${sl.label} = ${raw}`, ok: false, errors: [r.error] };
+    const cur = sl.get(world);
+    const shown = sl.type === "place" ? (r.value ? placeOf(world, r.value).name : "nowhere") : typeof r.value === "boolean" ? (r.value ? "yes" : "no") : r.value;
+    const p = { ...base, action: `${sl.label} = ${shown}`, changes: r.value === cur ? [] : [{ field: sl.path, label: sl.label, from: cur, to: r.value }] };
+    if (!p.changes.length) return { ...p, ok: false, errors: [`${sl.label} is already ${shown}.`] };
     p.digestBefore = digest(world);
-    p.digestAfter = digest({ ...world, values });
-    p.id = "e-" + sha256(canonical([world.id, world.rev, f.id, r.value])).slice(0, 24);
+    p.digestAfter = digest(applyChanges(world, p.changes));
+    p.id = "e-" + sha256(canonical([world.id, world.rev, sl.path, r.value])).slice(0, 24);
     p.ok = true;
     return p;
   }
@@ -591,12 +1067,13 @@
     /* recompute from the world itself: a stored or edited proposal can't smuggle in values */
     const again = proposal.kind === "turn" ? step(world, proposal.action, opts.seed) : proposeEdit(world, proposal.changes[0] && proposal.changes[0].field, proposal.changes[0] && proposal.changes[0].to);
     if (!again.ok || again.id !== proposal.id || again.digestAfter !== proposal.digestAfter) return { ok: false, code: "mismatch", error: "That preview no longer matches the world. Preview it again." };
-    const values = { ...world.values };
-    for (const c of again.changes) values[c.field] = c.to;
     const at = opts.now || nowIso();
-    let next = { ...world, values, facts: world.facts.concat(again.factsAdded), turns: world.turns + (again.kind === "turn" ? 1 : 0) };
+    let next = applyChanges(world, again.changes);
+    next.facts = world.facts.concat(again.factsAdded);
+    next.turns = world.turns + (again.kind === "turn" ? 1 : 0);
     const entry = { rev: world.rev + 1, kind: again.kind, at, proposalId: again.id, action: again.action, narration: again.narration,
       changes: again.changes, factsAdded: again.factsAdded, rolls: again.rolls, digestBefore: again.digestBefore, digestAfter: again.digestAfter };
+    if (again.kind === "turn" && again.story.length) entry.story = again.story;
     if (again.kind === "turn") entry.turn = next.turns;
     next = bump(next, entry, at);
     if (digest(next) !== entry.digestAfter) return { ok: false, code: "digest", error: "The result didn't check out, so nothing changed." };
@@ -609,6 +1086,7 @@
     for (let i = world.log.length - 1; i >= 0; i--) {
       const e = world.log[i];
       if (e.kind === "undo" || undone.has(e.rev)) continue;
+      if (e.kind === "define" && e.digestBefore !== undefined && e.digestBefore === e.digestAfter) continue;
       if (e.kind === "define") return { error: e.note === "World created" ? "Nothing to undo yet." : "The world's fields changed after that, so undo stops here." };
       return { entry: e };
     }
@@ -621,17 +1099,105 @@
     if (expectedRev !== world.rev) return { ok: false, code: "stale", error: `The world moved on (now revision ${world.rev}). Reload before undoing.` };
     const t = undoTarget(world);
     if (t.error) return { ok: false, code: "none", error: t.error };
-    const e = t.entry, values = { ...world.values };
-    for (const c of e.changes) values[c.field] = c.from;
-    const facts = world.facts.slice(0, world.facts.length - e.factsAdded.length);
+    const e = t.entry;
     const at = opts.now || nowIso();
-    let next = { ...world, values, facts };
+    let next = applyChanges(world, e.changes, true);
+    next.facts = world.facts.slice(0, world.facts.length - e.factsAdded.length);
     const after = digest(next);
     if (after !== e.digestBefore) return { ok: false, code: "digest", error: "The earlier state couldn't be rebuilt exactly, so nothing changed." };
     const entry = { rev: world.rev + 1, kind: "undo", at, undoes: e.rev, action: e.action, changes: e.changes.map((c) => ({ field: c.field, label: c.label, from: c.to, to: c.from })),
       factsRemoved: e.factsAdded.slice(), digestBefore: digest(world), digestAfter: after };
     next = bump(next, entry, at);
     return { ok: true, world: vouch(next), entry: next.log[next.log.length - 1] };
+  }
+
+  /* ---------- defining places, relationships, rules, events and quests (author changes, each a new revision) ---------- */
+  const ITEMS = {
+    Place: { key: "places", max: LIMITS.places, prefix: "pl", name: (x) => x.name, check: checkPlace, make: makePlace },
+    Relation: { key: "relations", max: LIMITS.relations, prefix: "rl", name: (x) => x.label, check: checkRelation, make: makeRelation },
+    Rule: { key: "rules", max: LIMITS.rules, prefix: "ru", name: (x) => x.name, check: checkRule, make: makeRule },
+    Event: { key: "events", max: LIMITS.events, prefix: "ev", name: (x) => x.title, check: checkEvent, make: makeEvent },
+    Quest: { key: "quests", max: LIMITS.quests, prefix: "qu", name: (x) => x.title, check: checkQuest, make: makeQuest },
+  };
+  const tidy = (v) => (v == null ? "" : String(v).trim());
+  const setOpt = (o, k, v) => { const t = tidy(v); if (t) o[k] = t; else delete o[k]; };
+  function makePlace(input, w, old) {
+    const p = { id: old ? old.id : tidy(input.id) || newId("pl"), name: tidy(input.name) };
+    setOpt(p, "text", input.text);
+    const raw = Array.isArray(input.links) ? input.links : tidy(input.links).split(/\s*[,\n]\s*/).filter(Boolean);
+    const links = [];
+    for (const l of raw) {
+      const t = (w.places || []).find((x) => x.id === l || lower(x.name) === lower(tidy(l)));
+      if (!t) return { error: `There's no place called "${l}" to make a path to.` };
+      if (t.id !== p.id && !links.includes(t.id)) links.push(t.id);
+    }
+    if (links.length) p.links = links;
+    return { item: p };
+  }
+  function makeRelation(input, w, old) {
+    const who = (x) => { const t = tidy(x); const c = w.characters.find((c) => c.id === t || lower(c.name) === lower(t)); return c ? c.id : null; };
+    const r = { id: old ? old.id : tidy(input.id) || newId("rl"), a: old ? old.a : who(input.a), b: old ? old.b : who(input.b), label: tidy(input.label || (old && old.label) || "Bond") };
+    if (!r.a || !r.b) return { error: "A relationship joins two characters who are in this world." };
+    const num = (v, d) => (v === undefined || v === null || tidy(v) === "" ? d : Number(tidy(v).replace(/^[−–]/, "-")));
+    r.min = num(input.min, old ? old.min : -10); r.max = num(input.max, old ? old.max : 10);
+    r.value = num(input.value, old ? old.value : Math.max(r.min, Math.min(r.max, 0)));
+    for (const k of ["min", "max"]) if (r[k] === undefined) delete r[k];
+    return { item: r };
+  }
+  function makeRule(input, w, old) {
+    const r = { id: old ? old.id : tidy(input.id) || newId("ru"), name: tidy(input.name), when: tidy(input.when), then: tidy(input.then) };
+    if (input.once === true || input.once === "true" || input.once === "on") r.once = true;
+    setOpt(r, "text", input.text);
+    return { item: r };
+  }
+  function makeEvent(input, w, old) {
+    const e = { id: old ? old.id : tidy(input.id) || newId("ev"), title: tidy(input.title) };
+    setOpt(e, "text", input.text);
+    e.chance = input.chance === undefined || tidy(input.chance) === "" ? 20 : Number(tidy(input.chance));
+    setOpt(e, "when", input.when); setOpt(e, "then", input.then);
+    const choices = (Array.isArray(input.choices) ? input.choices : []).map((c) => {
+      const o = { label: tidy(c && c.label) };
+      setOpt(o, "check", c && c.check); setOpt(o, "then", c && c.then); setOpt(o, "else", c && c.else);
+      return o;
+    }).filter((c) => c.label);
+    if (choices.length) e.choices = choices;
+    return { item: e };
+  }
+  function makeQuest(input, w, old) {
+    const q = { id: old ? old.id : tidy(input.id) || newId("qu"), title: tidy(input.title), goal: tidy(input.goal) };
+    setOpt(q, "text", input.text);
+    return { item: q };
+  }
+  /** add/update/remove one item of a collection on a working copy of the world, keeping its references whole. */
+  function defineItem(next, change) {
+    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
+    const items = next[kind.key] || [];
+    const i = verb === "add" ? -1 : items.findIndex((x) => x.id === change.id);
+    if (verb !== "add" && i < 0) return { error: `That ${m[2].toLowerCase()} isn't in this world.` };
+    const marks = next.marks || {};
+    if (verb === "remove") {
+      const gone = items[i];
+      if (kind.key === "places" && marks.at === gone.id) return { error: `The party is at ${gone.name}. Move them before removing it.` };
+      if (kind.key === "events" && marks.pending === gone.id) return { error: `"${gone.title}" is waiting for an answer.` };
+      items.splice(i, 1);
+      if (kind.key === "places") for (const p of items) if (p.links) { p.links = p.links.filter((x) => x !== gone.id); if (!p.links.length) delete p.links; }
+      if (kind.key === "rules" && marks.spent) next.marks = { ...marks, spent: marks.spent.filter((x) => x !== gone.id) };
+      if (kind.key === "quests" && marks.done) next.marks = { ...marks, done: marks.done.filter((x) => x !== gone.id) };
+      settle(next);
+      if (items.length) next[kind.key] = items; else delete next[kind.key];
+      return { note: `Removed ${kind.name(gone)}` };
+    }
+    if (verb === "add" && items.length >= kind.max) return { error: `Up to ${kind.max} ${kind.key}.` };
+    const made = kind.make(plain(change.item) ? change.item : {}, next, i >= 0 ? items[i] : null);
+    if (made.error) return made;
+    const errs = kind.check(made.item);
+    if (errs.length) return { error: errs[0] };
+    if (items.some((x, j) => j !== i && x.id === made.item.id)) return { error: "That id is already used." };
+    if (i >= 0) items[i] = made.item; else items.push(made.item);
+    next[kind.key] = items;
+    /* a rule that stops being "once" forgets that it fired */
+    if (kind.key === "rules" && !made.item.once && marks.spent) { next.marks = { ...marks, spent: marks.spent.filter((x) => x !== made.item.id) }; settle(next); }
+    return { note: `${verb === "add" ? "Added" : "Changed"} ${kind.name(made.item)}`, item: made.item };
   }
 
   /** Author changes to the world's definition (MYTHOS-01): fields, characters, name. Each is a new revision; values stay valid. */
@@ -676,10 +1242,12 @@
         if (errs.length) return { ok: false, code: "invalid", error: errs[0] };
         if (change.op === "addCharacter") {
           if (next.characters.length >= LIMITS.characters) return { ok: false, error: `Up to ${LIMITS.characters} characters.` };
+          if (some(next.charFields)) c.stats = Object.fromEntries(next.charFields.map((f) => [f.id, f.default]));
           next.characters.push(c); note = `Added ${c.name}`;
         } else {
           const i = next.characters.findIndex((x) => x.id === c.id);
           if (i < 0) return { ok: false, error: "That character isn't in this world." };
+          if (next.characters[i].stats) c.stats = next.characters[i].stats;
           next.characters[i] = c; note = `Changed ${c.name}`;
         }
         break;
@@ -687,6 +1255,8 @@
       case "removeCharacter": {
         const i = next.characters.findIndex((x) => x.id === change.id);
         if (i < 0) return { ok: false, error: "That character isn't in this world." };
+        const tie = (next.relations || []).find((r) => r.a === change.id || r.b === change.id);
+        if (tie) return { ok: false, code: "invalid", error: `${next.characters[i].name} is in the relationship ${tie.label}. Remove that first.` };
         note = `Removed ${next.characters[i].name}`; next.characters.splice(i, 1);
         break;
       }
@@ -697,6 +1267,69 @@
         next.name = name; next.premise = premise; note = "Renamed the world";
         break;
       }
+      case "addPlace": case "updatePlace": case "removePlace":
+      case "addRelation": case "updateRelation": case "removeRelation":
+      case "addRule": case "updateRule": case "removeRule":
+      case "addEvent": case "updateEvent": case "removeEvent":
+      case "addQuest": case "updateQuest": case "removeQuest": {
+        const r = defineItem(next, change);
+        if (r.error) return { ok: false, code: r.code || "invalid", error: r.error };
+        note = r.note;
+        break;
+      }
+      case "addStat": case "updateStat": {
+        const cfs = next.charFields || [];
+        if (change.op === "addStat" && cfs.length >= LIMITS.charFields) return { ok: false, error: `Up to ${LIMITS.charFields} character stats.` };
+        const i = change.op === "updateStat" ? cfs.findIndex((f) => f.id === change.id) : -1;
+        if (change.op === "updateStat" && i < 0) return { ok: false, error: "That stat isn't in this world." };
+        const old = i >= 0 ? cfs[i] : null;
+        const input = old ? { ...old, ...change.stat, id: old.id, type: old.type } : (change.stat || {});
+        const r = makeField(input, cfs.filter((_, j) => j !== i));
+        if (r.errors) return { ok: false, code: "invalid", error: r.errors[0], errors: r.errors };
+        if (old) {
+          for (const c of next.characters) { const v = parseValue(r.field, c.stats[old.id]); if (v.error) return { ok: false, code: "invalid", error: `${c.name}'s ${old.label} doesn't fit the new rule: ${v.error}` }; }
+          cfs[i] = r.field; note = `Changed the stat ${r.field.label}`;
+        } else {
+          next.charFields = cfs.concat([r.field]);
+          for (const c of next.characters) c.stats = { ...(c.stats || {}), [r.field.id]: r.field.default };
+          note = `Added the stat ${r.field.label}`;
+        }
+        break;
+      }
+      case "removeStat": {
+        const cfs = next.charFields || [], i = cfs.findIndex((f) => f.id === change.id);
+        if (i < 0) return { ok: false, error: "That stat isn't in this world." };
+        note = `Removed the stat ${cfs[i].label}`;
+        cfs.splice(i, 1);
+        for (const c of next.characters) { delete c.stats[change.id]; if (!cfs.length) delete c.stats; }
+        if (!cfs.length) delete next.charFields;
+        break;
+      }
+      case "setStats": {
+        /* a character's starting stats, set by the author outside play (during play, stats change by turns or edits) */
+        const c = next.characters.find((x) => x.id === change.id);
+        if (!c) return { ok: false, error: "That character isn't in this world." };
+        if (!some(next.charFields)) return { ok: false, error: "This world has no character stats yet." };
+        const stats = { ...c.stats };
+        for (const [k, raw] of Object.entries(plain(change.stats) ? change.stats : {})) {
+          const f = next.charFields.find((x) => x.id === k);
+          if (!f) return { ok: false, error: `There's no stat ${k}.` };
+          const v = parseValue({ ...f, label: `${c.name} ${f.label}` }, raw);
+          if (v.error) return { ok: false, code: "invalid", error: v.error };
+          stats[k] = v.value;
+        }
+        c.stats = stats; note = `Set ${c.name}'s stats`;
+        break;
+      }
+      case "setPresentation": {
+        const cues = Array.isArray(change.cues) ? change.cues : [];
+        const errs = cues.slice(0, LIMITS.cues + 1).flatMap((c) => checkCue(c));
+        if (cues.length > LIMITS.cues) return { ok: false, code: "invalid", error: `Up to ${LIMITS.cues} presentation cues.` };
+        if (errs.length) return { ok: false, code: "invalid", error: errs[0] };
+        if (cues.length) next.presentation = clone(cues); else delete next.presentation;
+        note = "Changed how the world is presented";
+        break;
+      }
       default: return { ok: false, error: "Unknown change." };
     }
     const at = opts.now || nowIso();
@@ -704,6 +1337,184 @@
     const out = bump(next, entry, at);
     const chk = validateWorld(out);
     return chk.ok ? { ok: true, world: out, entry: out.log[out.log.length - 1] } : { ok: false, code: "invalid", error: chk.errors[0] };
+  }
+
+  /* ---------- timelines: inspecting any revision and branching from it ---------- */
+  /** stateAt(world, rev) -> { ok, state } rebuilt from the log and checked against that revision's own digest. */
+  function stateAt(world, rev) {
+    const v = validateWorld(world);
+    if (!v.ok) return { ok: false, error: "This world can't be read until it's repaired." };
+    if (!Number.isSafeInteger(rev) || rev < 1 || rev > world.rev) return { ok: false, error: "There's no such revision." };
+    const e = world.log.find((x) => x.rev === rev);
+    if (!e) return { ok: false, error: `Revision ${rev} is older than the kept log.` };
+    if (rev === world.rev) return { ok: true, state: work(world), entry: e };
+    const r = rewind(world, rev);
+    if (r.error) return { ok: false, error: r.error };
+    if (r.blocked) return { ok: false, code: "blocked", error: `The world's definition changed at revision ${r.blocked.rev} ("${r.blocked.note}"), so earlier states can't be rebuilt from the log.` };
+    const st = r.st;
+    st.rev = rev;
+    st.turns = world.turns - world.log.filter((x) => x.kind === "turn" && x.rev > rev).length;
+    if (digest(st) !== e.digestAfter) return { ok: false, error: `Revision ${rev} couldn't be rebuilt exactly.` };
+    return { ok: true, state: st, entry: e };
+  }
+  /** branch(world, rev, opts) -> a new world that starts from the state at that revision, with a record of where it came from. */
+  function branch(world, rev, opts = {}) {
+    const r = stateAt(world, rev);
+    if (!r.ok) return r;
+    const at = opts.now || nowIso(), st = r.state;
+    const name = tidy(opts.name) || `${world.name} · from turn ${st.turns}`.slice(0, LIMITS.name);
+    const w = { id: opts.id || newId("w"), schemaVersion: SCHEMA, rev: 1, createdAt: at, updatedAt: at, visibility: "private-local", name, premise: world.premise,
+      seed: mix(world.seed, world.id, rev, "branch") };
+    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation"]) if (st[k] !== undefined) w[k] = clone(st[k]);
+    w.turns = 0;
+    w.origin = { worldId: world.id, rev, digest: r.entry.digestAfter, name: world.name.slice(0, LIMITS.name), turn: st.turns };
+    w.log = [sealed({ rev: 1, kind: "define", at, note: "World created", digestAfter: digest(w) }, [])];
+    const chk = validateWorld(w);
+    return chk.ok ? { ok: true, world: w } : { ok: false, error: chk.errors[0] };
+  }
+  /** timeline(world) -> the kept log as rows for a history view: what happened, and whether it can be inspected or branched. */
+  function timeline(world) {
+    const undone = new Map(world.log.filter((e) => e.kind === "undo").map((e) => [e.undoes, e.rev]));
+    let barrier = 0;
+    for (const e of world.log) if (e.kind === "define" && !(e.digestBefore !== undefined && e.digestBefore === e.digestAfter)) barrier = e.rev;
+    return world.log.map((e) => ({ rev: e.rev, kind: e.kind, at: e.at, turn: e.turn, action: e.action || e.note || "", narration: e.narration || "",
+      changes: (e.changes || []).length, facts: (e.factsAdded || e.factsRemoved || []).length, rolls: (e.rolls || []).map((r) => r.total),
+      story: (e.story || []).map((b) => b.kind), undoneBy: undone.get(e.rev), undoes: e.undoes, reachable: e.rev >= barrier }));
+  }
+
+  /* ---------- presentation: cues chosen only from a machine-readable capability registry ----------
+     The fictional state never depends on presentation. present() looks at a committed entry and the world's own
+     presentation cues and returns what the page should show or play, but only capabilities the registry lists as
+     available (or whose provider the page has detected). Anything else is dropped with a reason, or replaced by the
+     fallback the registry names. A storyteller can ask for cues, but it can't invent one. */
+  function checkRegistry(reg) {
+    if (!plain(reg) || reg.format !== "prometheus.mythos.capabilities" || !Array.isArray(reg.capabilities)) return null;
+    const map = new Map();
+    for (const c of reg.capabilities) if (plain(c) && typeof c.id === "string" && ["available", "planned"].includes(c.status)) map.set(c.id, c);
+    return map;
+  }
+  function cueParams(cap, params) {
+    const out = {};
+    for (const [k, spec] of Object.entries(plain(cap.params) ? cap.params : {})) {
+      let v = plain(params) && has(params, k) ? params[k] : spec.default;
+      if (v === undefined) continue;
+      if (spec.type === "number") { v = Number(v); if (!Number.isFinite(v)) continue; if (typeof spec.min === "number") v = Math.max(spec.min, v); if (typeof spec.max === "number") v = Math.min(spec.max, v); }
+      else if (spec.type === "enum") { if (!Array.isArray(spec.options) || !spec.options.includes(v)) v = spec.default; if (v === undefined) continue; }
+      else if (spec.type === "boolean") v = v === true;
+      else if (spec.type === "string") { if (typeof v !== "string") continue; v = v.slice(0, 80); }
+      else continue;
+      out[k] = v;
+    }
+    return out;
+  }
+  /** resolveCues(requests, registry, opts) -> { cues, dropped }. opts.providers lists providers the page detected. */
+  function resolveCues(requests, registry, opts = {}) {
+    const map = checkRegistry(registry), providers = new Set(opts.providers || []), cues = [], dropped = [];
+    if (!map) return { cues, dropped: requests.map((r) => ({ id: r && r.cue, why: "no registry" })) };
+    for (const r of requests) {
+      const id = r && r.cue;
+      let cap = map.get(id), via = null;
+      if (!cap) { dropped.push({ id, why: "not in the registry" }); continue; }
+      if (cap.status !== "available" && !providers.has(cap.provider)) {
+        const fb = cap.fallback && map.get(cap.fallback);
+        if (!fb || fb.status !== "available") { dropped.push({ id, why: `${cap.provider} isn't here yet` }); continue; }
+        via = id; cap = fb;
+      }
+      if (cues.some((c) => c.id === cap.id)) continue;
+      const cue = { id: cap.id, provider: cap.provider, kind: cap.kind, params: cueParams(cap, r.params) };
+      if (via) cue.standsInFor = via;
+      if (r.source) cue.source = r.source;
+      cues.push(cue);
+    }
+    return { cues, dropped };
+  }
+  /** present(world, entry, registry, opts): the cues for a world as it now stands, after this entry (if any). */
+  function present(world, entry, registry, opts = {}) {
+    const req = [];
+    const changed = (p) => entry && (entry.changes || []).some((c) => c.field === p);
+    if (entry && changed("at")) req.push({ cue: "transition.travel", params: { style: "voyage" }, source: "travel" });
+    for (const b of (entry && entry.story) || []) {
+      if (b.kind === "event") req.push({ cue: "card.event", source: "event" });
+      if (b.kind === "quest") req.push({ cue: "seal.quest", source: "quest" }, { cue: "sound.tone", params: { tone: "fanfare" }, source: "quest" });
+      if (b.kind === "rule") req.push({ cue: "pulse.rule", source: "rule" });
+    }
+    if (entry && (entry.rolls || []).some((r) => r.why !== "fate")) req.push({ cue: "dice.tumble", source: "dice" }, { cue: "sound.tone", params: { tone: "dice" }, source: "dice" });
+    if (entry && entry.kind === "undo") req.push({ cue: "transition.rewind", source: "undo" });
+    for (const c of world.presentation || []) {
+      const cond = /^always$/i.test(c.when) ? { test: () => true } : readCond(world, c.when);
+      if (!cond.error && cond.test(world)) req.push({ cue: c.cue, params: c.params, source: "world" });
+    }
+    for (const c of opts.extra || []) req.push({ ...c, source: c.source || "storyteller" });
+    return resolveCues(req, registry, opts);
+  }
+
+  /* ---------- the storyteller interface ----------
+     Offline, the table's own storyteller is deterministic: it reads the world and offers next moves, and the world's
+     rules, events and quests react to every turn. A language model (on the device, opt-in) plugs in through the same
+     door: it gets modelBrief(world) and answers with a suggestion; fromSuggestion turns that into an ordinary proposal
+     through step(), so the model can only propose changes the world can read, and only the player's confirmation
+     commits them. Narration that would itself change the world is refused. */
+  function suggestActions(world, limit = 6) {
+    const out = [];
+    if (!validateWorld(world).ok) return out;
+    const pending = world.marks && world.marks.pending && world.events.find((e) => e.id === world.marks.pending);
+    if (pending) {
+      pending.choices.forEach((c, i) => out.push({ label: c.label, action: `choose ${i + 1}`, kind: "choice", check: c.check || null }));
+      return out;
+    }
+    const here = world.marks && world.marks.at ? placeOf(world, world.marks.at) : null;
+    if (some(world.places)) {
+      const st = work(world);
+      for (const p of world.places) if (!here || (p.id !== here.id && !reachable(world, st, p.id))) out.push({ label: `Go to ${p.name}`, action: `go to ${p.name}`, kind: "travel" });
+    }
+    for (const q of world.quests || []) if (!(world.marks && (world.marks.done || []).includes(q.id))) out.push({ label: q.title, action: "", kind: "quest", hint: q.text || q.goal });
+    return out.slice(0, limit);
+  }
+  /** What a model needs to know to tell this world's story, and the only grammar it may answer in. */
+  function modelBrief(world, registry, opts = {}) {
+    const marks = world.marks || {}, here = marks.at ? placeOf(world, marks.at) : null;
+    const pending = marks.pending ? world.events.find((e) => e.id === marks.pending) : null;
+    const recent = world.log.filter((e) => e.kind === "turn").slice(-(opts.recent || 8)).map((e) => ({ turn: e.turn, action: e.action, story: (e.story || []).map((b) => b.text) }));
+    const caps = checkRegistry(registry);
+    return {
+      world: { name: world.name, premise: world.premise, turns: world.turns },
+      values: world.fields.map((f) => ({ name: f.label, type: f.type, value: world.values[f.id], min: f.min, max: f.max, options: f.options })),
+      characters: world.characters.map((c) => ({ name: c.name, facts: c.facts, stats: c.stats ? Object.fromEntries((world.charFields || []).map((f) => [f.label, c.stats[f.id]])) : undefined })),
+      relations: (world.relations || []).map((r) => ({ between: [nameOf(world, r.a), nameOf(world, r.b)], label: r.label, value: r.value })),
+      place: here ? { name: here.name, text: here.text, paths: (world.places || []).filter((p) => p.id !== here.id && !reachable(world, work(world), p.id)).map((p) => p.name) } : null,
+      quests: (world.quests || []).map((q) => ({ title: q.title, done: (marks.done || []).includes(q.id) })),
+      waiting: pending ? { event: pending.title, text: pending.text, choices: pending.choices.map((c) => c.label) } : null,
+      facts: world.facts.slice(-20), recent,
+      grammar: ["<Field> +N / -N / = value", "set <Field> to <value>", "toggle <Field>", "gain/lose N <Field>", "<Name> <Stat> +N", "<A> and <B> <Relation> +N",
+        "go to <Place>", "fact: <new fact>", "roll NdS[+M] [vs T then … else …]", "check <Stat> vs T [with <Name>]", "choose N"],
+      cues: caps ? [...caps.values()].filter((c) => c.status === "available" || (opts.providers || []).includes(c.provider)).map((c) => ({ id: c.id, kind: c.kind, params: c.params })) : [],
+      answer: { narration: "prose, no effects", effects: ["effect clauses from the grammar"], facts: ["new facts"], cues: [{ cue: "an id from cues", params: {} }] },
+    };
+  }
+  /** fromSuggestion(world, suggestion, registry) -> { ok, action, proposal, cues, dropped } | { ok:false, errors }. */
+  function fromSuggestion(world, sug, registry, opts = {}) {
+    const errors = [];
+    if (!plain(sug)) return { ok: false, errors: ["The storyteller's answer isn't readable."] };
+    const narration = typeof sug.narration === "string" ? sug.narration.replace(/[;\n\r]+/g, ", ").replace(/\s+/g, " ").trim().slice(0, 600) : "";
+    const effects = Array.isArray(sug.effects) ? sug.effects.filter((x) => typeof x === "string").map((x) => x.replace(/[\n\r]+/g, " ").trim()).filter(Boolean).slice(0, 12) : [];
+    const facts = Array.isArray(sug.facts) ? sug.facts.filter((x) => typeof x === "string").map((x) => x.replace(/[;\n\r]+/g, ", ").trim()).filter(Boolean).slice(0, 4) : [];
+    if (narration) {
+      const clause = narration.replace(/[.!]$/, "").trim(), e = readEffect(world, clause);
+      if (e || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
+    }
+    for (const e of effects) {
+      if (/;/.test(e)) { errors.push(`"${e}" holds more than one change.`); continue; }
+      if (/^(roll|check|choose)\b/i.test(e) || /^fact\s*[:\-–—]/i.test(e)) continue;
+      const r = readEffect(world, e);
+      if (!r) errors.push(`"${e}" isn't a change this world can read.`);
+      else if (r.error) errors.push(r.error);
+    }
+    if (errors.length) return { ok: false, errors };
+    const action = [narration, ...effects, ...facts.map((f) => "fact: " + f)].filter(Boolean).join("; ");
+    if (!action) return { ok: false, errors: ["The storyteller didn't suggest anything."] };
+    const proposal = step(world, action, opts.seed);
+    const shown = resolveCues((Array.isArray(sug.cues) ? sug.cues : []).slice(0, 8).filter(plain).map((c) => ({ cue: c.cue, params: c.params })), registry, opts);
+    return { ok: proposal.ok, action, proposal, errors: proposal.errors, cues: shown.cues, dropped: shown.dropped, source: "storyteller" };
   }
 
   /** replay(checkpoint, entries) -> { ok, world, digests }: re-runs logged turns, edits and undos from a checkpoint
@@ -933,5 +1744,6 @@
   function exportWorld(w) { return { format: "prometheus.mythos.world", exported: nowIso(), world: w }; }
 
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
-    replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL };
+    replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL,
+    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS };
 });
