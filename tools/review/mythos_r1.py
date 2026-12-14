@@ -76,7 +76,7 @@ def run(base, out, before_base=None):
             ctx.on("request", on_req)
             ctx.route("**/*", lambda route, req: route.abort() if urlparse(req.url).netloc != origin else route.continue_())
             p = ctx.new_page()
-            p.on("pageerror", lambda e: errors.append(str(e)[:160]))
+            p.on("pageerror", lambda e: errors.append(((getattr(e, "stack", None) or str(e)).replace("\n", " | "))[:400]))
             p.on("console", lambda m: errors.append(m.text[:160]) if m.type == "error" and "Failed to load resource" not in m.text else None)
 
             if before_base:   # main, in a context of its own (the play context only lets its own origin through)
