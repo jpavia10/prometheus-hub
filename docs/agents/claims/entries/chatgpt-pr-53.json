@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "chatgpt-pr-53",
+  "worker": "chatgpt-integrator",
+  "branch": "chatgpt/v41-city-finder",
+  "base": "5df29216e884f8395b056c657e54ec05dd36b5b3",
+  "packageIds": [],
+  "paths": [
+    ".github/workflows/city-finder.yml",
+    "city-atlas/finder.js",
+    "city-atlas/viewer.js",
+    "docs/architecture/V41-CITY-FINDER.md",
+    "index.html",
+    "proofs/unit/city-finder.test.mjs",
+    "sw.js",
+    "tools/review/city_finder.py"
+  ],
+  "createdAt": "2026-12-14T16:59:55Z",
+  "reviewBy": "2026-12-15T16:59:55Z",
+  "status": "active",
+  "release": null
+}

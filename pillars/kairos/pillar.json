@@ -11,7 +11,8 @@
     "prometheus.kairos.focus_len",
     "prometheus.kairos.focus_end",
     "prom.deck.time",
-    "prometheus.kairos.focus"
+    "prometheus.kairos.focus",
+    "prometheus.kairos.completedCycles"
   ],
   "reads": [
     "prometheus.bus.deadlines",
@@ -54,13 +55,15 @@
       "collection": "event",
       "key": "prometheus.kairos.events",
       "kind": "event",
-      "title": "title"
+      "title": "title",
+      "visibility": "private"
     },
     {
       "collection": "focus",
       "key": "prometheus.kairos.focus",
       "kind": "focus session",
-      "title": "date"
+      "title": "date",
+      "visibility": "private"
     }
   ],
   "events": [
