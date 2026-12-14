@@ -15,10 +15,14 @@ const PILOTS = {
   foundry: () => import("./pilots/foundry.mjs"),
   hearth: () => import("./pilots/hearth.mjs"),
   mythos: () => import("./pilots/mythos.mjs"),
+  district: () => import("./pilots/district.mjs"),
   generic: () => import("./pilots/generic.mjs"),
 };
 const ADDR = "https://jpavia10.github.io/prometheus-media-transitions/";
 let manifestP = null;
+
+/** Own flagship pilot first, then the descriptor's named shared pilot (district), else the generic iris. */
+function pilotKey(d) { const p = d.destination.pillar, n = d.style && d.style.pilot; return PILOTS[p] ? p : (n && n !== "generic" && PILOTS[n] ? n : "generic"); }
 
 function mediaEnv() {
   const c = (typeof navigator !== "undefined" && navigator.connection) || {};
@@ -65,7 +69,7 @@ export function createTransitionPlayer(opts = {}) {
   }
 
   /** Warm a destination on hover/focus: imports its pilot code only (no media), so the first frame is ready. */
-  function prefetch(d) { const k = PILOTS[d.destination.pillar] ? d.destination.pillar : "generic"; PILOTS[k]().catch(() => {}); }
+  function prefetch(d) { const k = pilotKey(d); PILOTS[k]().catch(() => {}); }
 
   function skip(reason = "skip") { if (current) current.end(reason); }
 
@@ -170,7 +174,7 @@ export function createTransitionPlayer(opts = {}) {
         // Let the navigation frame paint before any pilot work starts (input and navigation first, cinematic second).
         await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
         if (ended) return;
-        const key = PILOTS[d.destination.pillar] ? d.destination.pillar : "generic";
+        const key = pilotKey(d);
         const mod = await withTimeout(PILOTS[key](), 600).catch(() => withTimeout(PILOTS.generic(), 400));
         if (ended) return;
         const canvas = document.createElement("canvas");
@@ -182,7 +186,7 @@ export function createTransitionPlayer(opts = {}) {
         const sizeCanvas = () => { canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr); layerEnv && (layerEnv.dpr = dpr); };
         let layerEnv = null;
         sizeCanvas();
-        layerEnv = { canvas, overlay: ov, dpr, plan, aspect: plan.aspect, level: plan.level, variant: v, plate: null, video: null, w: () => canvas.width, h: () => canvas.height };
+        layerEnv = { canvas, overlay: ov, dpr, plan, aspect: plan.aspect, level: plan.level, variant: v, style: d.style, plate: null, video: null, w: () => canvas.width, h: () => canvas.height };
         // Plate (still) and video load in parallel, each with its own timeout; failure removes only that layer.
         if (plan.layers.includes("plate") && v.plate) {
           urlFor(v.plate, "standard").then((src) => src && loadImage(src, plan.assetTimeoutMs, pending)).then((img) => { if (img && !ended) { layerEnv.plate = img; mounted && mounted.onPlate && mounted.onPlate(img); } }).catch(() => log("asset-fail", { layer: "plate" }));

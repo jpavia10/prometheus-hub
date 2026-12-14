@@ -34,6 +34,8 @@
       <a class="door door-mythos" href="#mythos" data-tx="mythos"><span class="glyph" aria-hidden="true"></span><b>Mythos</b><small>Ink and Page</small></a>
       <a class="door door-generic" href="#kairos" data-tx="generic-kairos"><span class="glyph" aria-hidden="true"></span><b>Any other pillar</b><small>Ember Iris fallback</small></a>
     </div>
+    <div class="row pick"><label>Any of the 42 destinations <select id="pick42"></select></label>
+      <a class="door door-any" id="pick-go" href="#any" data-tx="city/observatory"><span class="glyph" aria-hidden="true"></span><b>Enter</b><small>District threshold</small></a></div>
     <p class="fine">Lab stand-in for the city. Real integration (city-atlas, Finder, history) belongs to ChatGPT's navigation layer; this page touches none of it.</p>
   </section>
 
@@ -41,6 +43,11 @@
     <h1>Titan Reliquary</h1>
     <p>Protected gateway. The Hub knows only the public address; it reads nothing from Titan.</p>
     <a class="go" id="go-titan" href="https://jpavia10.github.io/titan-reliquary/" rel="noopener">Open Titan Reliquary</a>
+    <button class="back" type="button">Back to the city</button>
+  </section>
+  <section id="any" class="view dest" aria-label="Destination threshold" tabindex="-1">
+    <h1>Destination</h1>
+    <p>Threshold language only. Nothing from the destination is read or shown here.</p>
     <button class="back" type="button">Back to the city</button>
   </section>
   <section id="athenaeum" class="view dest" aria-label="Athenaeum threshold" tabindex="-1">

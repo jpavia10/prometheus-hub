@@ -14,7 +14,7 @@ const KEY = "prometheus.ptx", NOTE = "prometheus.ptx.pending", FRESH_MS = 8000;
 const PROTECTED = new Set(["titan", "midas", "money"]);
 const HERE = new URL("./", import.meta.url);           // .../lab/transitions/
 const ROOT = new URL("../../", HERE);                   // Hub root
-const DESCRIPTORS = new Set(["athenaeum", "foundry", "hearth", "mythos"]); // pillars with their own descriptor; others use the generic iris
+const DESCRIPTORS = new Set(["athenaeum", "foundry", "hearth", "mythos"]); // pillars with a flagship descriptor; the other 37 use descriptors/city/<id>.json, the generic iris if that is missing
 
 function enabled() { try { return localStorage.getItem(KEY) === "1"; } catch { return false; } }
 function setting(k, d) { try { return localStorage.getItem(KEY + "." + k) || d; } catch { return d; } }
@@ -63,7 +63,9 @@ async function arrive() {
   const clickToScriptMs = Date.now() - note.t;
   const ac = new AbortController(); addEventListener("pagehide", () => ac.abort(), { once: true });
   let d = null;
-  if (DESCRIPTORS.has(id)) d = await fetch(new URL("descriptors/" + id + ".json", HERE), { signal: ac.signal }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  // flagships have their own descriptor; every other destination has a district descriptor under descriptors/city/; anything missing falls back to the iris
+  d = await fetch(new URL("descriptors/" + (DESCRIPTORS.has(id) ? "" : "city/") + id + ".json", HERE), { signal: ac.signal }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (d && (!d.destination || d.destination.pillar !== id)) d = null;
   if (!d) d = genericDescriptor(id, document.title);
   const { createTransitionPlayer } = await import("./player.mjs");
   const events = [];

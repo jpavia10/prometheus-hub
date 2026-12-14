@@ -1,5 +1,6 @@
 /* Lab harness for the transition player. Not a Hub entrypoint. */
 import { createTransitionPlayer } from "./player.mjs";
+import { PILLARS } from "./plan.mjs";
 
 const qs = new URLSearchParams(location.search);
 const $ = (s) => document.querySelector(s);
@@ -37,8 +38,8 @@ const resolved = {};
 const fetchDesc = (key) => descriptor(key).then((d) => (resolved[key] = d)).catch(() => null);
 (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => ["titan", "athenaeum", "foundry", "hearth", "mythos", "generic-kairos"].forEach(fetchDesc));
 document.querySelectorAll("[data-tx]").forEach((a) => {
-  const key = a.dataset.tx;
-  const warm = () => fetchDesc(key).then((d) => d && player.prefetch(d));
+  const getKey = () => a.dataset.tx;
+  const warm = () => fetchDesc(getKey()).then((d) => d && player.prefetch(d));
   a.addEventListener("pointerenter", warm, { once: true }); a.addEventListener("focus", warm, { once: true }); a.addEventListener("touchstart", warm, { once: true, passive: true });
   a.addEventListener("click", (e) => {
     e.preventDefault();
@@ -46,7 +47,7 @@ document.querySelectorAll("[data-tx]").forEach((a) => {
     const navigate = () => { history.pushState({ v: target }, "", "#" + target); show(target); };
     const t0 = e.timeStamp;
     const opts = { event: e, reducedMotion: rmBox.checked ? true : null, offline: offBox.checked };
-    const d = resolved[key];
+    const key = getKey(), d = resolved[key];
     if (d) player.go(d, { ...opts, navigate });
     else { navigate(); fetchDesc(key).then((x) => x && player.go(x, { ...opts, navigate: null })); }
     requestAnimationFrame(() => lat.push({ id: key, level: player.level, ms: performance.now() - t0, overlay: player.active }));
@@ -72,3 +73,12 @@ function pressure(now) {
 }
 requestAnimationFrame(pressure);
 window.__ptx.ready = true;
+
+// "Any of the 42": flagships use their own descriptor, every other destination its district descriptor (descriptors/city/<id>.json).
+const FLAGSHIPS = new Set(["titan", "athenaeum", "foundry", "hearth", "mythos"]);
+const pick = $("#pick42"), pickGo = $("#pick-go");
+if (pick && pickGo) {
+  PILLARS.forEach((id) => pick.append(new Option(id.charAt(0).toUpperCase() + id.slice(1), id)));
+  const sync = () => { const id = pick.value; pickGo.dataset.tx = FLAGSHIPS.has(id) ? id : "city/" + id; $("#any h1").textContent = pick.selectedOptions[0].text; fetchDesc(pickGo.dataset.tx).then((d) => d && player.prefetch(d)); };
+  pick.addEventListener("change", sync); sync();
+}
