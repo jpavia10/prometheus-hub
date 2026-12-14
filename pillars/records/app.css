@@ -118,3 +118,7 @@
   .led-due { flex: none; justify-items: start; text-align: left; }
   .led-meta .btn { margin-left: auto; }
 }
+
+/* Records reader: private, local, explicit source selection. */
+.r-reader{width:min(760px,94vw);max-height:88vh;overflow:auto;border:1px solid #6a91ab70;border-radius:18px;background:#111d29;color:#e7edf4;padding:clamp(16px,3vw,30px);box-shadow:0 24px 100px #0009}
+.r-reader::backdrop{background:#050b13d9}.r-reader h2{font:400 clamp(24px,4vw,36px) Georgia,serif;overflow-wrap:anywhere}.r-reader-status{color:#a9cde8}.r-reader-meta{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr);gap:8px 14px}.r-reader-meta dt{color:#adbbca;font-size:13px}.r-reader-meta dd{margin:0;overflow-wrap:anywhere}.r-reader-preview{margin:16px 0;max-height:50vh;overflow:auto}.r-reader-preview img{display:block;max-width:100%;max-height:48vh;object-fit:contain;margin:auto}.r-reader-preview pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#080f18;border-radius:8px}.r-reader details{padding:12px 0}.r-reader .btn{min-height:48px}.r-reader input{max-width:100%}
