@@ -57,7 +57,7 @@
 .lt-open { background: linear-gradient(160deg, rgba(240, 201, 138, .12), var(--lt-card) 60%) !important; border-color: rgba(240, 201, 138, .28) !important; }
 .lt-tk { display: flex; gap: 10px; align-items: baseline; margin: 0 0 6px; font: 600 11px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--lt-amber); }
 .lt-tk em { font-style: normal; color: var(--faint); letter-spacing: .12em; }
-.lt-prose { margin: 0; font: 400 17px/1.6 Georgia, "Iowan Old Style", "Palatino Linotype", serif; color: var(--lt-parch); overflow-wrap: anywhere; }
+.lt-prose { margin: 0; max-width: 68ch; font: 400 17px/1.6 Georgia, "Iowan Old Style", "Palatino Linotype", serif; color: var(--lt-parch); overflow-wrap: anywhere; }
 .lt-note { padding: 10px 14px !important; background: rgba(9, 12, 22, .5) !important; font-size: 13px; color: var(--muted); }
 .lt-note > span { font: 600 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
 .lt-undo-note { border-style: dashed !important; }

@@ -345,12 +345,12 @@
       return;
     }
     const none = !p.changes.length && !p.rolls.length && !p.factsAdded.length;
-    prop.append(el("p", { class: "lt-tk", text: `Preview · turn ${world.turns + 1}` }),
+    prop.append(...[el("p", { class: "lt-tk", text: `Preview · turn ${world.turns + 1}` }),
       ...turnBody(p),
       none ? el("p", { class: "lt-fine", text: "Story only. No field changes." }) : null,
       el("div", { class: "lt-acts" },
         el("button", { class: "btn quiet small", type: "button", "data-act": "cancel" }, "Cancel"),
-        el("button", { class: "btn lt-confirm", type: "button", "data-act": "confirm" }, "Confirm turn")));
+        el("button", { class: "btn lt-confirm", type: "button", "data-act": "confirm" }, "Confirm turn"))].filter(Boolean));   // native append would print "null"
   }
   function preview() {
     if (!world) return;
