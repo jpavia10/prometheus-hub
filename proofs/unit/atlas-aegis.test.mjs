@@ -77,3 +77,5 @@ test("Aegis: premiums, renewals rolled forward, contents and deductible checks",
   const W = C.warranties([{ name: "Washer", warranty: "2027-02-01" }, { name: "Sofa" }], [{ title: "TV warranty", category: "warranty", due: "2027-01-10" }, { title: "Deed", category: "home", due: "2027-01-01" }], "2026-12-28");
   assert.deepEqual(W.map((w) => [w.name, w.from, w.days]), [["TV warranty", "Records", 13], ["Washer", "Hearth", 35]]);
 });
+
+test("Aegis: absent cash floor is unknown, never zero",()=>{ const R=C.review([{id:"fixture",kind:"home",deductible:2500}],{today:"2026-12-14"}); assert.equal(R.deductible.max,2500);assert.equal(R.deductible.floor,null);assert.equal(R.deductible.short,null);});

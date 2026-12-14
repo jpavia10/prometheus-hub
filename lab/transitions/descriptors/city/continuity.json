@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~continuity.council-threshold.v1",
+  "origin": {
+    "scene": "exterior:continuity",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "continuity",
+    "scene": "exterior:continuity",
+    "route": "../../pillars/continuity/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Continuity data. Landmark: The lantern-lit arch under the bells."
+  },
+  "style": {
+    "signature": "council-threshold",
+    "family": "council-threshold",
+    "grammar": [
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "Lanterns along the street light in a slow relay toward the tower; the bell's rope drops into reach, and when it is rung the arch's iron grille lifts into the stone above the light.",
+    "pilot": "district",
+    "params": {
+      "family": "council-threshold",
+      "accent": "#9C8FA5",
+      "focal": {
+        "x": 0.674,
+        "y": 0.483
+      },
+      "emblem": "M5 2h14M5 22h14M7 2v4q0 3 5 6 5-3 5-6V2M7 22v-4q0-3 5-6 5 3 5 6v4M8 19l4-3 4 3",
+      "seed": 6279,
+      "scene": "continuity",
+      "name": "Continuity",
+      "interior": "planned"
+    },
+    "interaction": "pull (pointer or tilt steers pilots/scenes.mjs#continuity; never required; tap/key skips)"
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "VEIL"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.council-threshold"
+      ]
+    },
+    "immersive": {
+      "durationMs": 3400,
+      "layers": [
+        "plate",
+        "procedural:district.council-threshold"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-continuity@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.674,
+        "y": 0.483
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-continuity@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.674,
+        "y": 0.483
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Continuity"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 4900,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
+}

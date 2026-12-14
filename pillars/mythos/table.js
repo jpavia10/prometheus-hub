@@ -13,6 +13,8 @@
   if (!E || !pane) return;
   let store;
   try { store = E.createStore(window.localStorage); } catch (_) { store = null; }
+  /* A full-deck restore can put back the saved worlds without the save ledger's last mark; a fresh page load takes them as current. */
+  if (store && store.adopt) store.adopt().catch(() => {});
 
   /* ---------- tiny DOM helpers ---------- */
   function el(tag, attrs, ...kids) {

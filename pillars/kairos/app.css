@@ -83,3 +83,33 @@
 .risk-card { border-left: 3px solid var(--line-strong); padding-left: 12px; }
 .risk-overdue { border-left-color: var(--bad); }
 .risk-cluster, .risk-overlap { border-left-color: var(--warn); }
+
+/* V4.1 Daybook: a reserved opt-in view in the existing route. */
+#k-draft[hidden],#k-daybook[hidden]{display:none!important}
+#k-draft{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.k-daybook .pk-stage,.k-daybook .chrono,.k-daybook #k-legacy-today{display:none}
+.k-daybook .shell{max-width:1460px}
+.k-daybook .hero{padding-block:16px;margin-bottom:6px}
+.k-daybook .hero h1{font-size:clamp(28px,4vw,48px)}
+.k-daybook #k-focus-panel:not(.k-focus-open){display:none}
+.k-daybook #k-focus-panel{grid-column:1/-1}
+#k-daybook{min-width:0;color:var(--ink);border:1px solid #a58e583e;border-radius:18px;padding:clamp(14px,3vw,32px);background:radial-gradient(ellipse at 95% 0%,#34281b9c,transparent 55%),linear-gradient(145deg,#121a23f5,#0a1017fa);box-shadow:0 12px 60px #0004}
+.k-daybook-top,.k-date-head,.k-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.k-daybook-top{justify-content:space-between;margin-bottom:24px}
+.k-daybook-top h2{font-size:clamp(24px,4vw,42px);line-height:1.12;margin:8px 0;font-weight:350;letter-spacing:-.03em}
+.k-daybook-top p,.k-daybook-context p{color:#b2b9c0;margin:6px 0;overflow-wrap:anywhere}
+.k-kicker{font-size:11px;letter-spacing:.16em;color:#d4b479!important}
+.k-daybook-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+.k-date-head{justify-content:space-between;margin-bottom:9px}
+.k-date-rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.k-date-rail button{display:grid;gap:4px;justify-items:center;min-height:76px;min-width:0;padding:6px 1px;background:#151e26;color:#c4cbd0;border:1px solid #52606b55;border-radius:9px;font:inherit}
+.k-date-rail button[aria-pressed="true"]{background:#3d3221;border-color:#d2ae70;color:#ffe1aa}
+.k-date-rail b{font-size:22px;font-weight:400}.k-date-rail span{font-size:11px}.k-date-rail small{font-size:9px}
+.k-daybook-main h3,.k-daybook-context h3{margin:22px 0 10px;font-size:16px;font-weight:500}
+.k-agenda-row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #ffffff15}
+.k-time{color:#d8b77d;font-variant-numeric:tabular-nums;font-size:13px}.k-agenda-main{min-width:0;overflow-wrap:anywhere}.k-agenda-main b{display:block;font-weight:500}.k-agenda-main small{display:block;color:#aeb9c3;margin-top:4px;font-size:12px}
+.k-owner{color:#e5c28b;min-height:44px;display:flex;align-items:center;text-align:right;font-size:12px}
+.k-daybook-context{border-left:1px solid #ffffff1c;padding-left:22px;min-width:0}.k-daybook-context strong{font-size:52px;font-weight:250;color:#e5c28b}.k-daybook-context button{margin:8px 0 0;display:block;width:100%}
+.k-empty{padding:25px 8px;color:#aeb9c3}
+#k-daybook button:focus-visible,#k-daybook a:focus-visible{outline:2px solid #f4d899;outline-offset:2px}
+@media(max-width:680px){.k-daybook-layout{grid-template-columns:minmax(0,1fr);gap:14px}.k-daybook-context{border-left:0;border-top:1px solid #ffffff1c;padding:14px 0 0}.k-date-rail{gap:3px}.k-date-rail button{min-height:70px}.k-date-rail small{font-size:8px}.k-agenda-row{grid-template-columns:56px minmax(0,1fr);gap:8px}.k-owner{grid-column:2;text-align:left}.k-daybook-top{margin-bottom:16px}}

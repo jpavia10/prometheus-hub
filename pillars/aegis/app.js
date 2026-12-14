@@ -1,9 +1,4 @@
-/* Aegis · Insurance & Cover (Claude, 2026-11-25; owner: "Are there any additional pillars you recommend to add? If yes just do it").
-   Hearth now knows what every room holds and Midas knows the cash; nothing knew what protects them. Aegis keeps each policy (premium,
-   how often it is billed, deductible, limits, renewal, term), the claims and their state, and reads the warranties Hearth and Records
-   already hold. It checks the cover against the other pillars on this device: Hearth's contents worth against the personal-property
-   limit, the largest deductible against the floor Midas keeps in cash. It publishes prometheus.aegis.summary (totals and dates only;
-   Midas shows the contents cover beside net worth) and puts each renewal on the shared calendar. Arithmetic: cover.js. */
+/* Aegis · local insurance, renewals, claims and warranties. V4.1: Midas remains link-only. */
 (function () {
   "use strict";
   const { $, h, day, toast, store, download, pickFile } = PK;
@@ -21,10 +16,10 @@
 
   window.AEGIS = {
     data() {
-      const t = today(), policies = S.list("policies"), claims = S.list("claims"), hearth = shared("prometheus.hearth.summary"), midas = shared("prometheus.midas.summary");
-      const R = C.review(policies, { today: t, hearth, midas, claims });
+      const t = today(), policies = S.list("policies"), claims = S.list("claims"), hearth = shared("prometheus.hearth.summary");
+      const R = C.review(policies, { today: t, hearth, claims });
       const war = C.warranties(shared("prometheus.hearth.assets") || [], shared("prometheus.records.docs") || [], t);
-      return { today: t, policies, claims, hearth, midas, R, war };
+      return { today: t, policies, claims, hearth, R, war };
     },
   };
 
@@ -110,9 +105,7 @@
     else if (ct.policy && ct.limit == null) checks.push(h("p.sub", null, "Add the personal-property limit (Coverage C on the declarations page) to the home policy and Aegis checks it against Hearth."));
     else if (!ct.policy && ct.worth) checks.push(h("p.g-bad", null, `Hearth records ${usd(ct.worth)} of contents and no home or renters policy is here.`));
     const dd = R.deductible;
-    if (dd.max != null && dd.floor != null) checks.push(h("p" + (dd.short ? ".g-bad" : ".g-ok"), null, dd.short
-      ? `The largest deductible (${usd(dd.max)}, ${kindName(dd.policy)}) is ${usd(dd.short)} more than the ${usd(dd.floor)} Midas keeps as its cash floor.`
-      : `The largest deductible (${usd(dd.max)}, ${kindName(dd.policy)}) fits inside the ${usd(dd.floor)} cash floor Midas keeps.`));
+    if (dd.max != null) checks.push(h("p.sub", null, `Largest deductible: ${usd(dd.max)} (${kindName(dd.policy)}). Cash floor unknown; Midas is a separate protected application. Check available cash there manually.`));
     put($("#g-cover"), 
       h("div.g-stats", null,
         stat("Premiums a month", D.policies.length ? usd(R.month, 2) : "—"), stat("A year", D.policies.length ? usd(R.year) : "—"),
@@ -148,7 +141,7 @@
     /* shared */
     const sum = publish(D);
     put($("#g-share"), 
-      h("div.kv", null, h("span", null, h("b", null, "Midas"), h("br"), h("span.stat-s", null, sum.contentsCoverage ? `Contents insured for ${usd(sum.contentsCoverage)} shows beside net worth.` : "Shows the contents cover beside net worth once the home policy has its personal-property limit.")), h("a.btn.quiet.small", { href: "../../../midas-ledger/" }, "Midas →")),
+      h("div.kv", null, h("span", null, h("b", null, "Midas"), h("br"), h("span.stat-s", null, "Open the protected ledger separately. Aegis does not read its financial records.")), h("a.btn.quiet.small", { href: "../../../midas-ledger/" }, "Midas →")),
       h("div.kv", null, h("span", null, h("b", null, "Hearth"), h("br"), h("span.stat-s", null, D.hearth ? `${D.hearth.items || 0} items worth ${usd(D.hearth.contentsValue)} checked against the cover.` : "Record what each room holds in Hearth and Aegis checks it against the cover.")), h("a.btn.quiet.small", { href: "../hearth/" }, "Hearth →")),
       h("div.kv", null, h("span", null, h("b", null, "Time"), h("br"), h("span.stat-s", null, "Each renewal is on the shared calendar.")), h("a.btn.quiet.small", { href: "../../#/time" }, "Time →")),
       h("p.sub", null, "Shared on this device only: totals, the next renewal, the contents cover and its gap, the largest deductible, open claims. Insurers, limits and claims stay here."));
@@ -163,7 +156,7 @@
     f.reset(); toast("Policy added"); paint();
   });
   $("#g-claim").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; S.add("claims", { policy: f.policy.value, date: f.date.value, what: f.what.value.trim(), amount: num(f.amount.value), status: f.status.value, paid: null }); f.reset(); toast("Claim added"); paint(); });
-  window.addEventListener("storage", (e) => { if (e.key && /^prometheus\.(hearth\.(summary|assets)|records\.docs|midas\.summary)$/.test(e.key)) paint(); });
+  window.addEventListener("storage", (e) => { if (e.key && /^prometheus\.(hearth\.(summary|assets)|records\.docs)$/.test(e.key)) paint(); });
   $("#export").onclick = () => download(`aegis_${day()}.json`, S.dump());
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try { S.load(JSON.parse(await f.text())); toast("Imported"); paint(); } catch (err) { toast(err.message); } };
   paint();
