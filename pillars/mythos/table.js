@@ -852,7 +852,7 @@
       prop.append(el("p", { class: "lt-tk", text: tale ? `${tellerName(tale.source)} suggested something this world can't do` : "That turn can't happen yet" }),
         el("ul", { class: "lt-errs" }, ...p.errors.map((x) => el("li", { text: x }))),
         tale && tale.action ? el("p", { class: "lt-fine" }, "It said: ", el("code", { text: tale.action })) : null,
-        el("div", { class: "lt-acts" }, el("button", { class: "btn quiet small", type: "button", onclick: () => { proposal = null; tale = null; renderProposal(); input.focus(); } }, "Change it")));
+        el("div", { class: "lt-acts" }, el("button", { class: "btn quiet small", type: "button", "data-act": "cancel" }, "Change it")));
       return;
     }
     const none = !p.changes.length && !p.rolls.length && !p.factsAdded.length && !(p.story || []).length;
