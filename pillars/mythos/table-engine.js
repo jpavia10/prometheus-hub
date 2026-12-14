@@ -30,7 +30,7 @@
   const TYPES = ["string", "int", "number", "boolean", "enum"];
   const LIMITS = { fields: 24, options: 24, characters: 12, facts: 200, charFacts: 24, fact: 280, text: 500, action: 1000,
     premise: 2000, name: 160, label: 40, log: 500, worlds: 24, rolls: 6, dice: 20, sides: 1000, mod: 1000,
-    places: 60, placeText: 1000, relations: 40, rules: 40, events: 40, choices: 4, quests: 30, charFields: 12, cues: 24, story: 40, beat: 1200, changes: 64 };
+    places: 60, placeText: 1000, relations: 40, rules: 40, events: 40, choices: 4, quests: 30, charFields: 12, cues: 24, story: 40, beat: 1200, changes: 64, prior: 16000, priorTotal: 262144 };
   const RESERVED_IDS = ["constructor", "prototype", "__proto__", "tostring", "valueof", "hasownproperty", "fact", "roll", "at", "pending", "char", "rel", "rule", "quest", "choose"];
   const RESERVED_LABELS = ["fact", "roll", "set", "toggle", "go", "travel", "move", "choose", "every turn"];
   const has = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
@@ -115,6 +115,16 @@
     return Object.keys(out).length ? out : undefined;
   }
   function digest(w) { return sha256(canonical(stateOf(w))); }
+  /* The parts of the state a definition change replaced, kept on its log entry so history can be walked back through it.
+     Only parts that changed are kept; a change too large to keep (over LIMITS.prior, or past LIMITS.priorTotal for the whole log) is recorded without it, and history
+     before it then can't be rebuilt, as in R1. */
+  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks"];
+  function priorOf(before, after) {
+    const a = stateOf(before), b = stateOf(after), out = {};
+    for (const k of PRIOR_KEYS) if (canonical(a[k] === undefined ? null : a[k]) !== canonical(b[k] === undefined ? null : b[k])) out[k] = a[k] === undefined ? null : clone(a[k]);
+    if (!Object.keys(out).length || canonical(out).length > LIMITS.prior) return null;
+    return out;
+  }
 
   /* ---------- R2: places, character stats, relations, rules, events, quests ----------
      Each piece of authoritative state has a path, and every change in a proposal, the log and undo is
@@ -626,7 +636,7 @@
   const HEX64 = /^[0-9a-f]{64}$/;
   const prim = (v) => typeof v === "string" || typeof v === "boolean" || (typeof v === "number" && Number.isFinite(v));
   const ENTRY_KEYS = {
-    define: ["rev", "kind", "at", "note", "digestBefore", "digestAfter", "hash"],
+    define: ["rev", "kind", "at", "note", "digestBefore", "digestAfter", "prior", "hash"],
     turn: ["rev", "kind", "at", "proposalId", "action", "narration", "changes", "factsAdded", "rolls", "story", "digestBefore", "digestAfter", "turn", "hash"],
     edit: ["rev", "kind", "at", "proposalId", "action", "narration", "changes", "factsAdded", "rolls", "digestBefore", "digestAfter", "hash"],
     undo: ["rev", "kind", "at", "undoes", "action", "changes", "factsRemoved", "digestBefore", "digestAfter", "hash"],
@@ -658,7 +668,11 @@
     if (typeof e.hash !== "string" || !HEX64.test(e.hash)) errs.push(`${where}: missing or bad record hash.`);
     const created = e.kind === "define" && e.rev === 1 && first && e.note === "World created";
     if (created ? e.digestBefore !== undefined : (typeof e.digestBefore !== "string" || !HEX64.test(e.digestBefore))) errs.push(`${where}: missing or bad earlier digest.`);
-    if (e.kind === "define") { if (!okText(e.note, 200)) errs.push(`${where}: bad note.`); }
+    if (e.kind === "define") {
+      if (!okText(e.note, 200)) errs.push(`${where}: bad note.`);
+      if (has(e, "prior") && (created || !plain(e.prior) || !Object.keys(e.prior).length || !Object.keys(e.prior).every((k) => PRIOR_KEYS.includes(k))
+        || canonical(e.prior).length > LIMITS.prior)) errs.push(`${where}: damaged record of the earlier definition.`);
+    }
     else if (e.kind === "undo") {
       if (!Number.isSafeInteger(e.undoes) || e.undoes < 1 || e.undoes >= e.rev) errs.push(`${where}: undoes an impossible revision.`);
       if (typeof e.action !== "string" || e.action.length > LIMITS.action) errs.push(`${where}: bad action.`);
@@ -736,7 +750,15 @@
     for (let i = log.length - 1; i >= 0; i--) {
       const e = log[i];
       if (e.rev <= toRev) return { st, rev: e.rev };
-      if (e.kind === "define") { if (e.digestBefore !== undefined && e.digestBefore === e.digestAfter) continue; return { st, blocked: e }; }
+      if (e.kind === "define") {
+        if (e.digestBefore !== undefined && e.digestBefore === e.digestAfter) continue;
+        if (!e.prior) return { st, blocked: e };
+        /* a definition change keeps what it replaced, so the walk restores it and checks the earlier digest */
+        for (const k of Object.keys(e.prior)) { if (e.prior[k] === null) delete st[k]; else st[k] = clone(e.prior[k]); }
+        settle(st);
+        if (digest(st) !== e.digestBefore) return { error: `Revision ${e.rev} can't be traced back: its record doesn't rebuild the earlier definition.` };
+        continue;
+      }
       for (const c of e.changes) {
         const sl = slot(w, c.field);
         if (!sl || sl.get(st) !== c.to) return { error: `Revision ${e.rev} records a change the state doesn't show.` };
@@ -1334,6 +1356,9 @@
     }
     const at = opts.now || nowIso();
     const entry = { rev: world.rev + 1, kind: "define", at, note, digestBefore: digest(world), digestAfter: digest(next) };
+    const prior = priorOf(world, next);
+    const kept = world.log.reduce((n, x) => n + (x.prior ? canonical(x.prior).length : 0), 0);
+    if (prior && kept + canonical(prior).length <= LIMITS.priorTotal) entry.prior = prior;
     const out = bump(next, entry, at);
     const chk = validateWorld(out);
     return chk.ok ? { ok: true, world: out, entry: out.log[out.log.length - 1] } : { ok: false, code: "invalid", error: chk.errors[0] };
@@ -1376,7 +1401,7 @@
   function timeline(world) {
     const undone = new Map(world.log.filter((e) => e.kind === "undo").map((e) => [e.undoes, e.rev]));
     let barrier = 0;
-    for (const e of world.log) if (e.kind === "define" && !(e.digestBefore !== undefined && e.digestBefore === e.digestAfter)) barrier = e.rev;
+    for (const e of world.log) if (e.kind === "define" && !e.prior && !(e.digestBefore !== undefined && e.digestBefore === e.digestAfter)) barrier = e.rev;
     return world.log.map((e) => ({ rev: e.rev, kind: e.kind, at: e.at, turn: e.turn, action: e.action || e.note || "", narration: e.narration || "",
       changes: (e.changes || []).length, facts: (e.factsAdded || e.factsRemoved || []).length, rolls: (e.rolls || []).map((r) => r.total),
       story: (e.story || []).map((b) => b.kind), undoneBy: undone.get(e.rev), undoes: e.undoes, reachable: e.rev >= barrier }));

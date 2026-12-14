@@ -224,17 +224,18 @@ test("tampering with R2 history is caught: story, rolls, marks and stat records"
   }
 });
 
-test("timelines: inspect any revision since the last definition change, and branch from it", () => {
+test("timelines: inspect any revision, through definition changes, and branch from it", () => {
   let w = drift();
   const start = w.rev;
   for (const a of ["go to Glass Reef", "choose 2", "go to Ember Isle", "Credits -5", "Lantern = yes"]) w = turn(w, a).w;
-  for (let rev = start; rev <= w.rev; rev++) {
+  /* every definition change keeps what it replaced, so the whole kept log rebuilds, back to the world's creation */
+  assert.ok(w.log.filter((e) => e.kind === "define" && e.rev > 1 && e.digestBefore !== e.digestAfter).every((e) => e.prior), "each state-changing define keeps its prior parts");
+  for (let rev = 1; rev <= w.rev; rev++) {
     const s = M.stateAt(w, rev);
     assert.ok(s.ok, `rev ${rev}: ${s.error}`);
     assert.equal(M.digest(s.state), w.log.find((e) => e.rev === rev).digestAfter);
   }
-  assert.ok(M.stateAt(w, start - 2).ok, "a presentation change leaves the state alone, so the walk steps over it");
-  assert.equal(M.stateAt(w, start - 3).code, "blocked", "before the last change to the world's definition the log can't rebuild");
+  assert.equal(M.stateAt(w, 1).state.places, undefined, "at creation the world had no places yet");
   const b = M.branch(w, start + 2, { now: now() });
   assert.ok(b.ok, b.error);
   assert.deepEqual(M.validateWorld(b.world), { ok: true, errors: [] });
@@ -247,7 +248,40 @@ test("timelines: inspect any revision since the last definition change, and bran
   assert.equal(bt.values.credits, w.log.find((e) => e.rev === start + 4).changes.find((c) => c.field === "credits").from + 10);
   const rows = M.timeline(w);
   assert.equal(rows.length, w.log.length);
-  assert.ok(rows.filter((r) => r.reachable).length >= 6);
+  assert.ok(rows.every((r) => r.reachable), "every kept revision can be inspected");
+});
+
+test("history through definition changes: a damaged prior record is caught, and a define kept without one still stops the walk", () => {
+  let w = drift();
+  for (const a of ["go to Glass Reef", "choose 2"]) w = turn(w, a).w;
+  const reseal = (world) => { let prev = ""; for (const e of world.log) { const body = { ...e }; delete body.hash; e.hash = M.sha256(prev + "|" + M.canonical(body)); prev = e.hash; } return world; };
+  const target = w.log.find((e) => e.kind === "define" && e.prior && e.prior.places);
+  assert.ok(target, "a define that added a place kept the earlier places");
+  /* altered prior, chain resealed so only the digest walk can catch it */
+  const bad = reseal(JSON.parse(JSON.stringify(w)));
+  const be = bad.log.find((e) => e.rev === target.rev);
+  be.prior.places = (be.prior.places || []).concat([{ id: "pl-forged", name: "Forged Cove", text: "", links: [] }]);
+  reseal(bad);
+  assert.equal(M.validateWorld(bad).ok, false, "a prior that doesn't rebuild the earlier digest fails verification");
+  /* an entry with a prior key outside the state, or an empty prior, is refused outright */
+  const odd = reseal(JSON.parse(JSON.stringify(w)));
+  odd.log.find((e) => e.rev === target.rev).prior = { presentation: [] };
+  assert.equal(M.validateWorld(reseal(odd)).ok, false);
+  /* a define written without a prior (by an older engine, or too large to keep) is a barrier, as in R1 */
+  const old = JSON.parse(JSON.stringify(w));
+  delete old.log.find((e) => e.rev === target.rev).prior;
+  reseal(old);
+  assert.deepEqual(M.validateWorld(old), { ok: true, errors: [] });
+  assert.equal(M.stateAt(old, target.rev - 1).code, "blocked");
+  assert.ok(M.stateAt(old, target.rev).ok);
+  assert.equal(M.timeline(old).find((r) => r.rev === target.rev - 1).reachable, false);
+  /* a definition too large to keep is recorded without its prior, and the world still saves */
+  let big = drift();
+  const huge = "x".repeat(900);
+  for (let i = 0; i < 20; i++) big = def(big, { op: "addPlace", item: { name: `Far shore ${i}`, text: huge } });
+  const lastDef = big.log[big.log.length - 1];
+  assert.ok(M.validateWorld(big).ok);
+  assert.equal(lastDef.prior, undefined, "a prior over the size limit is left off");
 });
 
 test("presentation comes only from the capability registry: planned providers fall back, invented cues are dropped", () => {
