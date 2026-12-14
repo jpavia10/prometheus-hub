@@ -201,7 +201,7 @@
     return { blob, dhash, grade: qc.score, width: cv.width, height: cv.height };
   }
 
-  let titan = [], local = [], urls = [], pill = "", sub = "", dupOnly = false;
+  let titan = [], local = [], urls = [], pill = "", sub = "", dupOnly = false, compareEpoch = 0;
 
   function findDupSet() {
     const dups = new Set();
@@ -216,8 +216,7 @@
     const dups = findDupSet();
     $("#g-dup-toggle").textContent = `${dupOnly ? "Show all" : "Filter duplicates only"} (${dups.size})`;
     const items = [...titan, ...local.map((p) => {
-      const u = URL.createObjectURL(p.blob); urls.push(u);
-      return { src: u, pillar: p.pillar, title: p.caption || p.pillar, sub: p.at.slice(0, 10), group: p.pairId || p.pillar, id: p.id, local: true, dup: dups.has(p.id), grade: p.grade, role: p.pairRole, pairId: p.pairId };
+      return { blob: p.blob, pillar: p.pillar, title: p.caption || p.pillar, sub: String(p.at || "").slice(0, 10), group: p.pairId || p.pillar, id: p.id, local: true, dup: dups.has(p.id), grade: p.grade, role: p.pairRole, pairId: p.pairId };
     })];
     $("#g-n").textContent = items.length;
     $("#g-n-s").textContent = (PILLARS.map((p) => [p, items.filter((i) => i.pillar === p).length]).filter((x) => x[1]).map((x) => `${x[0]} ${x[1]}`).join(" · ") || "No photos yet.") + (dups.size ? ` · ${dups.size} near-dups` : "");
@@ -230,19 +229,23 @@
     const shown = inP.filter((i) => (!sub || i.group === sub) && (!q || `${i.title} ${i.sub} ${i.id} ${i.group} ${i.pairId || ""} ${i.role || ""}`.toLowerCase().includes(q)));
     const grid = $("#g-grid"); grid.innerHTML = "";
     if (!shown.length) grid.append(h("p.empty", null, dupOnly ? "No duplicate photos detected." : "No photos match."));
-    shown.slice(0, 400).forEach((i) => grid.append(h("button.ph", { type: "button", title: i.title, onclick: () => open(i) },
+    shown.slice(0, 400).forEach((i) => {
+      if (i.local && i.blob instanceof Blob) { i.src = URL.createObjectURL(i.blob); urls.push(i.src); }
+      grid.append(h("button.ph", { type: "button", title: i.title, onclick: () => open(i) },
       h("img", { src: i.src, alt: i.title, loading: "lazy", decoding: "async", onerror: i.fallback ? (e) => { const im = e.currentTarget || e.target; if (im && im.src !== i.fallback) { im.src = i.fallback; i.src = i.fallback; } } : null }),
       i.dup ? h("b.ph-dup", null, "DUP") : null,
       i.grade != null ? h("b.ph-badge", null, `${i.role && i.role !== "single" ? i.role[0].toUpperCase() + " · " : ""}${i.grade}%`) : null,
-      h("span", null, i.title, h("small", null, `${i.pillar}${i.pairId ? " · " + i.pairId : ""} · ${i.sub}`)))));
-    if (shown.length > 400) grid.append(h("p.note", null, `Showing 400 of ${shown.length}. Search to narrow it.`));
+      h("span", null, i.title, h("small", null, `${i.pillar}${i.pairId ? " · " + i.pairId : ""} · ${i.sub}`))));
+    });
+    if (shown.length > 400) grid.append(h("p.note", null, `Showing 400 of ${shown.length}. Search to narrow it, or `, h("a", {href:"gallery/"}, "browse the paged local archive.")));
     syncCompareOptions();
   }
 
   function open(i) {
-    const d = $("#g-view"); d.querySelector("img").src = i.src; d.querySelector("img").alt = i.title;
+    const d = $("#g-view"); d.querySelector("img").src = i.src || ""; d.querySelector("img").alt = i.title;
     d.querySelector(".cap").textContent = `${i.title} · ${i.sub} · ${i.pillar}${i.pairId ? ` · pair ${i.pairId}` : ""}${i.grade != null ? ` · QC ${i.grade}%` : ""}`;
     const a = $("#g-view-acts"); a.innerHTML = "";
+    if (i.local) a.append(h("a.btn.quiet.small",{href:"gallery/#rec="+encodeURIComponent("argus/photo/"+encodeURIComponent(String(i.id)))},"Inspect in local archive"));
     if (i.local) a.append(h("button.btn.quiet.small", { type: "button", onclick: async () => { if (!confirm("Remove this photo from the album?")) return; await tx("readwrite", (s) => s.delete(i.id)); d.close(); local = await allLocal(); syncIdbMirror(local); render(); toast("Removed"); } }, "Delete"));
     if (i.link) a.append(h("a.btn.quiet.small", { href: i.link, target: "_blank", rel: "noopener noreferrer" }, "Open in Titan"));
     d.showModal();
@@ -265,22 +268,44 @@
 
   function syncCompareOptions() {
     const sa = $("#cmp-a"), sb = $("#cmp-b"); if (!sa || !sb) return;
-    const opts = local.map((p, idx) => `<option value="${idx}">${(p.caption || p.pillar)} (${p.pairRole || "photo"})</option>`).join("");
-    sa.innerHTML = opts || `<option value="">No photos on this device yet</option>`;
-    sb.innerHTML = opts || `<option value="">No photos on this device yet</option>`;
-    if (local.length > 1) sb.selectedIndex = Math.min(1, local.length - 1);
+    const prevA=sa.value,prevB=sb.value;
+    for(const select of [sa,sb]){
+      select.replaceChildren();
+      if(!local.length)select.append(new Option("No photos on this device yet",""));
+      for(const p of local)select.append(new Option(String(p.caption||p.pillar||"Untitled")+" ("+String(p.pairRole||"photo")+")",String(p.id)));
+    }
+    if(local.some(p=>String(p.id)===prevA))sa.value=prevA;
+    if(local.some(p=>String(p.id)===prevB))sb.value=prevB;
+    else if(local.length>1)sb.selectedIndex=1;
     drawCompare();
   }
 
   async function drawCompare() {
-    const ca = $("#cmp-ca"), cb = $("#cmp-cb"); if (!ca || !cb) return;
-    const va = $("#cmp-a").value, vb = $("#cmp-b").value;
-    if (!local.length) { paintEmptyCompare(ca); paintEmptyCompare(cb); return; }
-    for (const [el, val] of [[ca, va], [cb, vb]]) {
-      const item = local[Number(val)] || local[0]; if (!item) continue;
-      const bmp = await createImageBitmap(item.blob); el.width = 640; el.height = 400; el.getContext("2d").drawImage(bmp, 0, 0, 640, 400);
+    const token=++compareEpoch,ca=$("#cmp-ca"),cb=$("#cmp-cb");
+    if(!ca||!cb)return;
+    if(!local.length){paintEmptyCompare(ca);paintEmptyCompare(cb);return;}
+    const entries=[[ca,$("#cmp-a").value],[cb,$("#cmp-b").value]];
+    for(const [canvas,id] of entries){
+      if(token!==compareEpoch)return;
+      const row=local.find(p=>String(p.id)===id);
+      let bmp;
+      try{
+        if(!row||!(row.blob instanceof Blob))throw Error("Missing image");
+        bmp=await createImageBitmap(row.blob);
+        if(token!==compareEpoch)return;
+        canvas.width=640;canvas.height=400;const g=canvas.getContext("2d");
+        g.fillStyle="#10151d";g.fillRect(0,0,640,400);
+        const scale=Math.min(640/bmp.width,400/bmp.height),w=bmp.width*scale,h=bmp.height*scale;
+        g.drawImage(bmp,(640-w)/2,(400-h)/2,w,h);
+      }catch{
+        if(token!==compareEpoch)return;
+        canvas.width=640;canvas.height=400;const g=canvas.getContext("2d");
+        g.fillStyle="#10151d";g.fillRect(0,0,640,400);g.fillStyle="#dfe6f5";g.font="16px sans-serif";g.textAlign="center";g.fillText("Selected photo unavailable",320,200);
+      }finally{bmp?.close();}
     }
   }
+  window.addEventListener("pagehide",()=>{compareEpoch++;urls.forEach(u=>URL.revokeObjectURL(u));urls=[];});
+  window.addEventListener("pageshow",e=>{if(e.persisted)render();});
 
   $("#cmp-range").addEventListener("input", (e) => $("#cmp-box").style.setProperty("--pos", e.target.value + "%"));
   $("#cmp-a").addEventListener("change", drawCompare); $("#cmp-b").addEventListener("change", drawCompare);
