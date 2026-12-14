@@ -48,8 +48,23 @@ with sync_playwright() as p:
         pg.goto(base+"#rec=argus%2Fphoto%2Fmissing")
         pg.wait_for_function("document.querySelector('#photo-status').textContent.includes('not available')")
         assert pg.evaluate("window.__argusGalleryMetrics().viewerUrls===0")
+        d.get_by_role("button",name="Close",exact=True).click()
+        d.wait_for(state="hidden")
+        # A malformed import may have two distinct IndexedDB keys with the
+        # same canonical textual identity; never display either as exact.
+        # The synthetic SVG is deliberately not a supported raster format.
+        pg.evaluate("""async()=>{await new Promise((resolve,reject)=>{const q=indexedDB.open('prometheus-argus',1);q.onerror=reject;q.onsuccess=()=>{const db=q.result,t=db.transaction('photos','readwrite'),s=t.objectStore('photos'),blob=new Blob(['unsupported'],{type:'image/svg+xml'});s.put({id:42,caption:'Numeric collision',width:80,height:60,blob});s.put({id:'42',caption:'String collision',width:80,height:60,blob});s.put({id:'unsupported',caption:'Unsupported preview',width:80,height:60,blob});t.oncomplete=()=>{db.close();resolve()};t.onerror=reject;}})}""")
+        pg.get_by_role("button",name="Refresh archive").click()
+        pg.wait_for_function("window.__argusGalleryMetrics().metadataRows===1202 && document.querySelector('#gallery-status').textContent.includes('2 invalid/conflicting')")
+        pg.goto(base+"#rec=argus%2Fphoto%2F42")
+        pg.wait_for_function("document.querySelector('#photo-status').textContent.includes('Conflicting stored photo identities')")
+        assert pg.evaluate("window.__argusGalleryMetrics().viewerUrls===0")
+        pg.goto(base+"#rec=argus%2Fphoto%2Funsupported")
+        pg.wait_for_function("document.querySelector('#photo-status').textContent.includes('not supported for local raster')")
+        assert d.locator("#photo-title").inner_text()=="Unsupported preview"
+        assert pg.evaluate("window.__argusGalleryMetrics().viewerUrls===0")
         assert pg.evaluate("localStorage.length===0 && sessionStorage.length===0")
         assert not errors and not external,(errors,external)
-        print(f"PASS {w}x{h}: 1201 rows, bounded URL pool, filtering, deep link, missing image, list and no external/storage writes")
+        print(f"PASS {w}x{h}: 1201 rows, bounded URL pool, filtering, deep link, missing and conflicting identities, raster boundary, list and no external/storage writes")
         ctx.close()
     browser.close()
