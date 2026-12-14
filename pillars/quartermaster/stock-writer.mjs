@@ -12,11 +12,11 @@ function readStock(storage){
   try{raw=storage.getItem(KEY);if(raw===null)return fail("absent","No existing stock ledger. Establish the owner ledger explicitly.");rows=JSON.parse(raw);}
   catch{return fail("unreadable","Stock ledger is unreadable. Nothing will be written.");}
   if(!Array.isArray(rows)||rows.length>10000)return fail("unreadable","Stock ledger is not a supported list.");
-  const ids=new Set(),operations=new Set();
+  const ids=new Set(),operations=new Set(),observations=new Set();
   try{
     for(const row of rows){
       if(!row||typeof row!=="object"||Array.isArray(row)||typeof row.id!=="string"||!row.id||ids.has(row.id))throw Error("Invalid or duplicate stock identity.");
-      ids.add(row.id);validateAudit(row);
+      ids.add(row.id);for(const e of validateAudit(row)){if(observations.has(e.id))throw Error("Duplicate stock observation across rows.");observations.add(e.id);}
       if(Object.hasOwn(row,"procurement")){
         const {p}=inspectStock(row);
         for(const e of p.events){if(operations.has(e.id))throw Error("Duplicate operation across stock rows.");operations.add(e.id);}
@@ -61,6 +61,23 @@ function createStockWriter({storage,locks}={}){
       return {ok:true,replayed:false,revision:result.row.procurement?.rev??null};
     });}catch{return fail("lock-failed","Stock lock or operation failed. Reload before retrying.");}
   }
-  return Object.freeze({read,transaction});
+  async function replaceLegacy(expectedRaw,rows){
+    if(!locks||typeof locks.request!=="function")return fail("lock-unavailable","Exclusive stock writes are not supported here.");
+    if(expectedRaw!==null&&typeof expectedRaw!=="string")return fail("invalid","Exact prior stock snapshot required.");
+    let candidate;
+    try{candidate=JSON.stringify(rows);}catch{return fail("invalid","Stock import cannot be serialized.");}
+    const checked=readStock({getItem:()=>candidate});
+    if(!checked.ok)return checked;
+    if(checked.rows.some(r=>Object.hasOwn(r,"procurement")))return fail("unsupported","Procurement journals require the reviewed recovery workflow; legacy import did not change stock.");
+    try{return await locks.request(LOCK,{mode:"exclusive"},()=>{
+      const snapshot=read();if(!snapshot.ok&&snapshot.code!=="absent")return snapshot;
+      if(snapshot.ok&&snapshot.rows.some(r=>Object.hasOwn(r,"procurement")))return fail("unsupported","Existing procurement history cannot be replaced by legacy import.");
+      if(storage.getItem(KEY)!==expectedRaw)return fail("stale","Stock changed after import preview. Nothing was replaced.");
+      try{storage.setItem(KEY,candidate);if(storage.getItem(KEY)!==candidate)return fail("uncertain","Import readback failed. Reload and inspect; no rollback attempted.");}
+      catch{return fail("uncertain","Import write could not be verified. Reload and inspect.");}
+      return {ok:true,count:checked.rows.length};
+    });}catch{return fail("lock-failed","Stock import could not acquire its lock.");}
+  }
+  return Object.freeze({read,transaction,replaceLegacy});
 }
 export {KEY,LOCK,createStockWriter,readStock};
