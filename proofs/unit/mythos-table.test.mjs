@@ -576,15 +576,28 @@ test("a long game: the log trims to its limit, the hash chain still checks, undo
 
 /* Two tabs over one localStorage where each tab caches what it read and only sees the other's writes when they are
    passed along (as browsers do). A minimal IndexedDB stand-in with real transaction ordering backs the ledger. */
-function laggedTabs(initial) {
-  const disk = new Map(Object.entries(initial));
+/* A minimal exclusive lock manager with the Web Locks request() shape; it yields between holders like a real one. */
+function fakeLocks() {
+  const queues = new Map();
+  return { request(name, opts, fn) {
+    const prev = queues.get(name) || Promise.resolve();
+    const run = prev.then(() => new Promise((res) => setTimeout(res, 1))).then(() => fn());
+    queues.set(name, run.catch(() => {}));
+    return run;
+  } };
+}
+function laggedTabs(initial, lag) {
+  const disk = new Map(Object.entries(initial)), tabs = [];
+  const pass = (from) => { if (lag !== undefined) for (const t of tabs) if (t !== from) setTimeout(() => t.sync(), lag); };
   const tab = () => {
     const cache = new Map(disk);
-    return { writes: [], cache,
+    const t = { writes: [], cache,
       getItem: (k) => (cache.has(k) ? cache.get(k) : null),
-      setItem(k, v) { this.writes.push(k); cache.set(k, String(v)); disk.set(k, String(v)); },
-      removeItem(k) { this.writes.push(k); cache.delete(k); disk.delete(k); },
+      setItem(k, v) { this.writes.push(k); cache.set(k, String(v)); disk.set(k, String(v)); pass(t); },
+      removeItem(k) { this.writes.push(k); cache.delete(k); disk.delete(k); pass(t); },
       sync() { cache.clear(); for (const [k, v] of disk) cache.set(k, v); } };
+    tabs.push(t);
+    return t;
   };
   return { disk, tab };
 }
@@ -639,27 +652,178 @@ test("finding: two real-looking tabs with cached storage — without the ledger 
   assert.ok((await st.saveSerial(play(fresh, "fact: Then the other tab", 14), fresh.rev)).ok);
 });
 
-test("ledger: a failed write gives its claim back at once; a claim that never reached storage lapses", async () => {
+
+/* ---------- the document ledger: PR #50 re-review (two tabs, different worlds; missing locks, ledger, expiry, uncertain writes) ---------- */
+const docOf = (_, disk) => JSON.parse(disk.get(M.KEY));
+function twoWorlds() {
+  const a = tenTurnWorld();
+  const r = M.createWorld({ id: "w-second", name: "The Salt Orchard", seed: 7, now: T0, fields: FIELDS, characters: [{ name: "Ione", facts: "Keeps the ferry" }] });
+  assert.ok(r.ok);
+  return { a, b: r.world };
+}
+const QUICK = { wait: 400 };
+
+test("ledger re-review: two tabs saving different worlds at once, no Web Locks — both kept when the copies catch up", async () => {
+  const { a, b } = twoWorlds(), start = { [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [a, b] }) };
+  const a2 = play(a, "Torches +2", 13), b2 = M.commit(b, b.rev, M.proposeEdit(b, "torches", 5), { now: at(1) }).world;
+  /* the hazard, shown: without the ledger, per-world checks pass in both tabs and one tab's world is wiped by the other's document */
+  const bad = laggedTabs(start), A0 = bad.tab(), B0 = bad.tab();
+  const r0 = [M.createStore(A0, { locks: null, ledger: null }).save(a2, a.rev), M.createStore(B0, { locks: null, ledger: null }).save(b2, b.rev)];
+  assert.ok(r0[0].ok && r0[1].ok, "both believe they saved");
+  const lost = docOf(0, bad.disk);
+  assert.equal(lost.worlds.find((w) => w.id === a.id).rev, a.rev, "tab A's turn on world A was silently lost");
+  /* the fix: one claim per document, so the second tab waits for the first tab's bytes and writes on top of them */
+  for (const locks of [null, undefined]) {
+    const lk = locks === null ? null : fakeLocks();
+    const good = laggedTabs(start, 25), A = good.tab(), B = good.tab(), ledger = M.idbLedger(fakeIndexedDB());
+    const sa = M.createStore(A, { locks: lk, ledger, ...QUICK }), sb = M.createStore(B, { locks: lk, ledger, ...QUICK });
+    const [ra, rb] = await Promise.all([sa.saveSerial(a2, a.rev), sb.saveSerial(b2, b.rev)]);
+    assert.ok(ra.ok && rb.ok, JSON.stringify([ra.code, rb.code]));
+    const d = docOf(0, good.disk);
+    assert.equal(d.worlds.find((w) => w.id === a.id).rev, a2.rev, "world A kept");
+    assert.equal(d.worlds.find((w) => w.id === b.id).rev, b2.rev, "world B kept");
+    assert.equal(d.seq, 2); assert.equal(A.writes.length + B.writes.length, 2);
+  }
+});
+
+test("ledger re-review: when a tab's copy never catches up, the second save is refused and nothing is overwritten", async () => {
+  const { a, b } = twoWorlds(), start = { [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [a, b] }) };
+  const a2 = play(a, "Torches +2", 13), b2 = M.commit(b, b.rev, M.proposeEdit(b, "torches", 5), { now: at(1) }).world;
+  const good = laggedTabs(start /* never passed along */), A = good.tab(), B = good.tab(), ledger = M.idbLedger(fakeIndexedDB());
+  const sa = M.createStore(A, { locks: null, ledger, ...QUICK }), sb = M.createStore(B, { locks: null, ledger, ...QUICK });
+  const [ra, rb] = await Promise.all([sa.saveSerial(a2, a.rev), sb.saveSerial(b2, b.rev)]);
+  assert.deepEqual([ra.ok, rb.ok].sort(), [false, true]);
+  const loser = ra.ok ? rb : ra, loserTab = ra.ok ? B : A, winner = ra.ok ? a2 : b2;
+  assert.equal(loser.code, "stale"); assert.equal(loserTab.writes.length, 0, "the refused tab wrote nothing");
+  const d = docOf(0, good.disk);
+  assert.equal(d.worlds.find((w) => w.id === winner.id).rev, winner.rev);
+  assert.equal(d.worlds.length, 2, "the other world is still there, untouched");
+  /* once the change reaches it, the refused tab saves on top */
+  loserTab.sync();
+  const st = ra.ok ? sb : sa;
+  assert.ok((await st.saveSerial(ra.ok ? b2 : a2, ra.ok ? b.rev : a.rev)).ok);
+  const d2 = docOf(0, good.disk);
+  assert.equal(d2.worlds.find((w) => w.id === a.id).rev, a2.rev); assert.equal(d2.worlds.find((w) => w.id === b.id).rev, b2.rev);
+});
+
+test("ledger re-review: unsupported capabilities fail closed — no IndexedDB, or IndexedDB that errors, writes nothing", async () => {
+  const w = tenTurnWorld(), next = play(w, "Torches +1", 13);
+  const broken = { open() { const r = {}; setTimeout(() => { r.error = new Error("denied"); r.onerror && r.onerror(); }, 0); return r; } };
+  const blocked = { open() { const r = {}; setTimeout(() => r.onblocked && r.onblocked(), 0); return r; } };
+  for (const [name, ledger, locks] of [["no IndexedDB", null, null], ["no IndexedDB, with locks", null, fakeLocks()], ["IndexedDB errors", M.idbLedger(broken), null], ["IndexedDB blocked", M.idbLedger(blocked), fakeLocks()]]) {
+    const ls = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w] }) });
+    const st = M.createStore(ls, { locks, ledger });
+    const r = await st.saveSerial(next, w.rev);
+    assert.equal(r.ok, false, name); assert.equal(r.code, "unguarded", name); assert.equal(ls.writes.length, 0, name);
+    assert.equal((await st.removeSerial(w.id, w.rev, M.digest(w))).code, "unguarded", name); assert.equal(ls.writes.length, 0, name);
+  }
+  assert.equal(M.idbLedger(undefined), null); assert.equal(M.idbLedger({}), null);
+});
+
+test("ledger re-review: claim expiry — a tab that closed mid-save blocks briefly, then its claim lapses; a landed write is recognised", async () => {
   const w = tenTurnWorld(), ledger = M.idbLedger(fakeIndexedDB());
   const ls = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w] }) });
-  const real = ls.setItem;
-  ls.setItem = function () { const e = new Error("quota"); e.name = "QuotaExceededError"; throw e; };
-  const st = M.createStore(ls, { locks: null, ledger });
+  let skew = 0;
+  const st = M.createStore(ls, { locks: null, ledger, now: () => Date.now() + skew, ...QUICK });
   const next = play(w, "Torches +1", 13);
-  assert.equal((await st.saveSerial(next, w.rev)).code, "write");
-  ls.setItem = real;
-  assert.ok((await st.saveSerial(next, w.rev)).ok, "the released claim doesn't block the retry");
-  /* a claim from a tab that closed before writing: refused while fresh, taken over once it lapses */
-  const after = play(next, "Torches +1", 14);
-  assert.ok((await ledger.claim(w.id, next.rev, next.rev + 1, Date.now())).ok);
-  assert.equal((await st.saveSerial(after, next.rev)).code, "stale");
-  assert.ok((await ledger.claim(w.id, next.rev, next.rev + 1, Date.now() + M.CLAIM_TTL + 1)).ok);
-  const lapsed = await ledger.claim(w.id, next.rev, next.rev + 1, Date.now() + 2 * M.CLAIM_TTL + 2);
-  assert.ok(lapsed.ok);
-  /* removeSerial goes through the same guard and refuses a copy it wasn't shown */
-  const ls2 = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w] }) });
-  const st2 = M.createStore(ls2, { locks: null, ledger: M.idbLedger(fakeIndexedDB()) });
-  assert.equal((await st2.removeSerial(w.id, w.rev, "0".repeat(64))).code, "lineage");
-  assert.ok((await st2.removeSerial(w.id, w.rev, M.digest(w))).ok);
-  assert.equal(JSON.parse(ls2.getItem(M.KEY)).worlds.length, 0);
+  /* another tab claimed the document and closed before writing */
+  assert.ok((await ledger.claim(M.KEY, { seq: 0, tag: null }, { seq: 1, tag: "save-ghost" }, Date.now())).ok);
+  const r1 = await st.saveSerial(next, w.rev);
+  assert.equal(r1.code, "contended"); assert.equal(ls.writes.length, 0);
+  skew = M.CLAIM_TTL + 1;
+  assert.ok((await st.saveSerial(next, w.rev)).ok, "the lapsed claim is taken over");
+  assert.equal(ls.writes.length, 1);
+  /* a tab wrote and closed before recording it: its mark is on the stored bytes, so the next save goes straight on */
+  const doc = JSON.parse(ls.getItem(M.KEY)), after = play(next, "Torches +1", 14);
+  assert.ok((await ledger.claim(M.KEY, { seq: doc.seq, tag: doc.tag }, { seq: doc.seq + 1, tag: "save-landed" }, Date.now() + skew)).ok);
+  ls._map.set(M.KEY, JSON.stringify({ ...doc, seq: doc.seq + 1, tag: "save-landed" }));
+  assert.ok((await st.saveSerial(after, next.rev)).ok, "no wait for a write that already landed");
+  /* a claim on an older document that lapsed is not a licence: this tab's copy must carry the last mark */
+  const rec = await ledger.peek(M.KEY);
+  assert.equal(rec.pending, false); assert.equal(rec.tag, JSON.parse(ls.getItem(M.KEY)).tag);
+});
+
+test("ledger re-review: interrupted and uncertain writes — refused writes release at once, an uncertain one holds its claim", async () => {
+  const w = tenTurnWorld(), next = play(w, "Torches +1", 13);
+  /* storage full: nothing landed, the claim is handed back so a retry needn't wait */
+  { const ledger = M.idbLedger(fakeIndexedDB()), ls = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w] }) });
+    const real = ls.setItem;
+    ls.setItem = function () { const e = new Error("quota"); e.name = "QuotaExceededError"; throw e; };
+    const st = M.createStore(ls, { locks: null, ledger, ...QUICK });
+    assert.equal((await st.saveSerial(next, w.rev)).code, "write");
+    assert.equal((await ledger.peek(M.KEY)).pending, false);
+    ls.setItem = real;
+    assert.ok((await st.saveSerial(next, w.rev)).ok); }
+  /* the write may have landed but couldn't be read back: reported uncertain, and the claim stays until the bytes settle it */
+  { const ledger = M.idbLedger(fakeIndexedDB()), ls = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w] }) });
+    const real = ls.getItem; let reads = 0;
+    ls.getItem = (k) => { if (ls.writes.length && reads++ === 0) throw new Error("gone"); return real(k); };
+    const st = M.createStore(ls, { locks: null, ledger, ...QUICK });
+    const r = await st.saveSerial(next, w.rev);
+    assert.equal(r.code, "uncertain");
+    const rec = await ledger.peek(M.KEY);
+    assert.equal(rec.pending, true, "an uncertain write keeps its claim");
+    /* the write did land; the bytes carry the claim's mark, so the next save (this tab or another) goes on at once */
+    const st2 = M.createStore(ls, { locks: null, ledger, ...QUICK });
+    assert.equal(st2.load(w.id).world.rev, next.rev);
+    assert.ok((await st2.saveSerial(play(next, "Torches +1", 14), next.rev)).ok); }
+  /* another writer's bytes got in between: uncertain, and nothing more is written */
+  { const ledger = M.idbLedger(fakeIndexedDB()), ls = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w] }) });
+    const theirs = JSON.stringify({ schemaVersion: 1, seq: 9, tag: "save-theirs", worlds: [w] });
+    ls.setItem = function (k) { this.writes.push(k); this._map.set(k, theirs); };
+    const r = await M.createStore(ls, { locks: null, ledger, ...QUICK }).saveSerial(next, w.rev);
+    assert.equal(r.code, "uncertain"); assert.equal(ls.writes.length, 1); assert.equal(ls._map.get(M.KEY), theirs); }
+  /* a tab that stalls between its claim and its write writes nothing and hands the claim back */
+  { const ledger = M.idbLedger(fakeIndexedDB()), ls = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w] }) });
+    let calls = 0;
+    const st = M.createStore(ls, { locks: null, ledger, now: () => Date.now() + (calls++ > 1 ? M.CLAIM_TTL : 0), ...QUICK });
+    assert.equal((await st.saveSerial(next, w.rev)).code, "slow");
+    assert.equal(ls.writes.length, 0); assert.equal((await ledger.peek(M.KEY)).pending, false); }
+});
+
+test("ledger re-review: a document changed outside the ledger (a restored backup) is refused until a page load adopts it", async () => {
+  const w = tenTurnWorld(), next = play(w, "Torches +1", 13), ledger = M.idbLedger(fakeIndexedDB());
+  const ls = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w] }) });
+  let skew = 0;
+  const st = M.createStore(ls, { locks: null, ledger, now: () => Date.now() + skew, ...QUICK });
+  assert.ok((await st.saveSerial(next, w.rev)).ok);
+  /* a full-deck restore puts back the older document without the last mark */
+  ls._map.set(M.KEY, JSON.stringify({ schemaVersion: 1, worlds: [w] }));
+  const again = play(w, "Torches +2", 13);
+  assert.equal((await st.saveSerial(again, w.rev)).code, "stale", "within moments it could be a lagging copy");
+  assert.equal((await st.adopt()).ok, false, "and a page load right after a save doesn't adopt it either");
+  skew = M.SETTLE + 1;
+  const r = await st.saveSerial(again, w.rev);
+  assert.equal(r.code, "diverged"); assert.equal(ls.writes.length, 1, "still only the first write");
+  assert.ok((await st.adopt()).ok);
+  assert.ok((await st.saveSerial(again, w.rev)).ok);
+  assert.equal(st.load(w.id).world.values.torches, again.values.torches);
+});
+
+test("ledger re-review: a damaged save record (seq or tag) is refused, and legacy documents without one still save", async () => {
+  const w = tenTurnWorld(), next = play(w, "Torches +1", 13);
+  for (const bad of [{ seq: -1 }, { seq: 1.5 }, { seq: "2" }, { tag: 7 }, { tag: "<script>" }, { tag: "x".repeat(65) }]) {
+    const ls = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w], ...bad }) });
+    const st = M.createStore(ls, { locks: null, ledger: M.idbLedger(fakeIndexedDB()), ...QUICK });
+    assert.equal((await st.saveSerial(next, w.rev)).code, "unreadable", JSON.stringify(bad));
+    assert.equal(st.save(next, w.rev).code, "unreadable"); assert.equal(ls.writes.length, 0);
+    assert.equal(st.list().ok, false);
+  }
+  const ls = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w] }) });
+  assert.ok((await M.createStore(ls, { locks: null, ledger: M.idbLedger(fakeIndexedDB()) }).saveSerial(next, w.rev)).ok);
+  const d = JSON.parse(ls.getItem(M.KEY));
+  assert.equal(d.seq, 1); assert.match(d.tag, /^save-[0-9a-f]+$/);
+});
+
+test("Undo Close regression: a crafted log [{rev, kind:'turn'}] is refused by validateWorld, importWorld and undo; nothing throws or writes", () => {
+  const w = tenTurnWorld();
+  const crafted = { ...w, rev: 1, log: [{ rev: 1, kind: "turn" }] };
+  assert.doesNotThrow(() => M.validateWorld(crafted));
+  assert.equal(M.validateWorld(crafted).ok, false);
+  const u = M.undo(crafted, crafted.rev); assert.equal(u.ok, false);
+  const imp = M.importWorld(JSON.stringify(crafted)); assert.equal(imp.ok, false);
+  const ls = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [crafted] }) }), st = M.createStore(ls);
+  assert.equal(st.list().worlds.length, 0); assert.equal(st.list().damaged.length, 1);
+  assert.equal(st.save(play(w, "Torches +1", 13), w.rev).code, "damaged");
+  assert.equal(ls.writes.length, 0);
 });

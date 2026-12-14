@@ -44,7 +44,7 @@ export function render(root, route, ctx) {
     homesteadTile(t),
     commandAtlas(t),
     h("section.panel", h("header.panel-head", h("h2", "Everything on this device"), chip("all local pillars + argus idb")),
-      h("p.quiet", "One integrity-checked archive covering every local pillar's localStorage stores, shared buses, deck settings, and Argus IndexedDB photo blobs, plus Titan Reliquary's settings and unsent answers on this phone (its collection has its own daily backup). Midas Ledger is left out: its book is encrypted and has its own export."),
+      h("p.quiet", "One integrity-checked Hub archive covering local pillar stores, shared buses, deck settings and Argus photo blobs. Titan and Midas remain separate protected applications; use their own backups. Older Hub files may contain protected keys; these are counted and skipped without writing them."),
       (() => { const S = (window.__deck && window.__deck.state) || {}, k = S.kept, sw = S.sweep;                                  // 2026-11-19: core/deadlines.js
         return h("p.quiet", { id: "keep-state" }, k === true ? "This browser has agreed to keep Prometheus's data (it is not cleared when the phone runs low on space). Clearing browsing data still wipes it: keep a backup."
           : k === false ? "This browser has not agreed to keep Prometheus's data yet: it may clear it when space runs low. Installing Prometheus to the home screen usually fixes that. Keep a backup."
@@ -59,8 +59,8 @@ export function render(root, route, ctx) {
           const miss = (b.idbCount || 0) - (b.idbBytes || 0);
           toast(`Saved ${b.count} stores and ${b.idbBytes || 0} Argus photo${b.idbBytes === 1 ? "" : "s"}${ph.status === "none" ? " (Argus holds none)" : ""}.${miss ? ` ${miss} saved as text only.` : ""}${ph.status === "unavailable" ? " The live photo archive was not readable." : ""}`); } }, icon("download", 18), "Back up everything"),
         h("button.btn.ghost", { type: "button", id: "restore-all", onclick: async () => { const f = await pickFile(); if (!f) return; let file, pr; try { file = JSON.parse(await f.text()); pr = previewRestore(file); } catch (e) { return toast(e.message || "That file could not be read."); }
-          if (!pr.add.length && !pr.change.length && !pr.idbCount) return toast("Nothing to restore: this device already holds the same.");
-          const ok = await ask("Restore from this backup?", `${pr.add.length} new, ${pr.change.length} changed stores (${pr.pillars.join(", ") || "deck"}), and ${pr.idbCount || 0} Argus photo blobs. ${pr.same.length} stores unchanged. External (${(pr.excludedExternal || []).join(", ")}) untouched.`, "Restore");
+          if (!pr.add.length && !pr.change.length && !pr.idbCount) return toast(pr.protectedSkipped ? `No Hub changes. ${pr.protectedSkipped} protected legacy keys skipped; use their owning apps.` : "Nothing to restore: this device already holds the same.");
+          const ok = await ask("Restore from this backup?", `${pr.add.length} new, ${pr.change.length} changed stores (${pr.pillars.join(", ") || "deck"}), and ${pr.idbCount || 0} Argus photo blobs. ${pr.same.length} stores unchanged. External (${(pr.excludedExternal || []).join(", ")}) untouched. ${pr.protectedSkipped || 0} protected legacy keys skipped.`, "Restore");
           if (ok) { let r; try { r = restoreAll(file); } catch (e) { return toast("This browser would not save the backup (storage full or blocked). Nothing on this device was changed."); }
             const put = await restoreIndexedDB(file), lost = Math.max(0, (pr.idbCount || 0) - put);
             const ph = pr.idbCount ? (lost ? ` ${put} of ${pr.idbCount} Argus photos came back; ${lost} did not (the photo archive refused them or they were saved as text only).` : ` All ${put} Argus photos came back.`) : "";
