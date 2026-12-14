@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "registryId": "prometheus.atmosphere.capabilities.v1",
+  "engineVersion": "v4.1-wave2",
+  "precedence": [
+    "accessibility",
+    "user-mode",
+    "per-pillar",
+    "global-atmosphere",
+    "scene-default"
+  ],
+  "tierBudgets": {
+    "still": 6,
+    "low": 12,
+    "high": 24
+  },
+  "actorCaps": {
+    "still": 0,
+    "low": 4,
+    "high": 12
+  },
+  "variants": [
+    "dawn",
+    "day",
+    "dusk",
+    "night",
+    "rain",
+    "snow"
+  ],
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter",
+    "neutral"
+  ],
+  "palettes": [
+    "aegean",
+    "sanctum",
+    "acropolis",
+    "civic",
+    "hearth",
+    "agora",
+    "oldtown",
+    "theatre",
+    "foundry",
+    "harbor"
+  ],
+  "lightingRoles": [
+    "hearth-amber",
+    "scholarly-gold",
+    "furnace-ember",
+    "astronomical-brass",
+    "harbor-beacon"
+  ],
+  "districtMotifs": {
+    "sanctum": "starlight-brass-veil",
+    "acropolis": "limestone-sunbeam-veil",
+    "civic-forum": "marble-colonade-veil",
+    "hearth-district": "amber-lantern-veil",
+    "agora": "saffron-awning-veil",
+    "old-town": "terracotta-jacaranda-veil",
+    "theatre": "star-curtain-brazier-veil",
+    "foundry-quarter": "forge-ember-smoke-veil",
+    "harbor": "sea-mist-beacon-veil"
+  },
+  "audioProfiles": [
+    "city-overview",
+    "hearth-home",
+    "sanctum-hilltop",
+    "harbor-waterfront",
+    "foundry-workshop",
+    "acropolis-courtyard",
+    "civic-stone",
+    "agora-plaza",
+    "oldtown-courtyard",
+    "theatre-loggia"
+  ],
+  "safety": {
+    "allowArbitraryCode": false,
+    "allowExternalUrls": false,
+    "allowPrivateRecords": false,
+    "mutatesDomainRecords": false,
+    "maxEffectsPerScene": 8,
+    "fallbackPolicy": "DES-31-MYTHOS-04-deterministic-text-fallback"
+  },
+  "capabilities": [
+    {
+      "id": "color-grading",
+      "category": "lighting",
+      "label": "District Physical Color Grading",
+      "cost": 1,
+      "workModeSafe": true,
+      "reducedMotionSafe": true,
+      "description": "Sky-segmented and architectural color-temperature grading for dawn, day, dusk, night, rain, and snow.",
+      "params": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.78
+        },
+        "season": {
+          "type": "enum",
+          "values": [
+            "neutral",
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "default": "neutral"
+        }
+      }
+    },
+    {
+      "id": "aerial-depth",
+      "category": "depth",
+      "label": "Three-Plane Atmospheric Perspective",
+      "cost": 2,
+      "workModeSafe": true,
+      "reducedMotionSafe": true,
+      "description": "Far-horizon Rayleigh haze, midground depth separation, and camera-coupled micro-parallax keeping windows locked 1.000x.",
+      "params": {
+        "strength": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.65
+        },
+        "parallax": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    {
+      "id": "emissive-windows",
+      "category": "lighting",
+      "label": "Texture-Modulated Emissive Architecture",
+      "cost": 2,
+      "workModeSafe": true,
+      "reducedMotionSafe": true,
+      "description": "Warm interior window apertures, lanterns, doors, and ground light spill preserving architectural mullions and brushwork.",
+      "params": {
+        "role": {
+          "type": "enum",
+          "values": [
+            "hearth-amber",
+            "scholarly-gold",
+            "furnace-ember",
+            "astronomical-brass",
+            "harbor-beacon"
+          ],
+          "default": "hearth-amber"
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.85
+        },
+        "spill": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    {
+      "id": "directional-rim",
+      "category": "lighting",
+      "label": "Solar & Lunar Directional Rim",
+      "cost": 1,
+      "workModeSafe": true,
+      "reducedMotionSafe": true,
+      "description": "Directional warm golden-hour rim or cool lunar edge illumination honoring each district's solar azimuth.",
+      "params": {
+        "azimuthDeg": {
+          "type": "number",
+          "min": 0,
+          "max": 360,
+          "default": 248
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.6
+        }
+      }
+    },
+    {
+      "id": "crepuscular-shafts",
+      "category": "lighting",
+      "label": "Crepuscular Light Shafts",
+      "cost": 3,
+      "workModeSafe": false,
+      "reducedMotionSafe": false,
+      "description": "Subtle angled sunbeams or lunar shafts drifting softly through high-altitude air at dawn, dusk, or clear haze.",
+      "params": {
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.45
+        },
+        "spread": {
+          "type": "number",
+          "min": 0.2,
+          "max": 1,
+          "default": 0.55
+        }
+      }
+    },
+    {
+      "id": "cloud-shadows",
+      "category": "atmosphere",
+      "label": "Drifting Cloud Shadows",
+      "cost": 3,
+      "workModeSafe": false,
+      "reducedMotionSafe": false,
+      "description": "Slow, large-scale cloud shadow bands gliding gently across rooftops and hillsides in daylight and dusk.",
+      "params": {
+        "coverage": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.35
+        },
+        "speed": {
+          "type": "number",
+          "min": 0.1,
+          "max": 2,
+          "default": 0.6
+        }
+      }
+    },
+    {
+      "id": "depth-fog",
+      "category": "atmosphere",
+      "label": "Depth-Aware Valley & Harbor Mist",
+      "cost": 2,
+      "workModeSafe": true,
+      "reducedMotionSafe": true,
+      "description": "Layered valley, canal, and harbor fog bands respecting scene elevation and atmospheric visibility.",
+      "params": {
+        "density": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.45
+        },
+        "drift": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    {
+      "id": "precipitation-rain",
+      "category": "weather",
+      "label": "Wind-Angled Rain & Wet Reflections",
+      "cost": 4,
+      "workModeSafe": false,
+      "reducedMotionSafe": false,
+      "description": "Dual-depth wind-angled rain sheets paired with darkened stone response and elongated specular courtyard reflections.",
+      "params": {
+        "intensity": {
+          "type": "number",
+          "min": 0.1,
+          "max": 1,
+          "default": 0.7
+        },
+        "windSpeed": {
+          "type": "number",
+          "min": 0,
+          "max": 30,
+          "default": 8
+        },
+        "wetReflections": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    {
+      "id": "precipitation-snow",
+      "category": "weather",
+      "label": "Drifting Snow & Eave Frost",
+      "cost": 4,
+      "workModeSafe": false,
+      "reducedMotionSafe": false,
+      "description": "Dual-depth drifting snowflakes combined with selective horizontal frost lines along measured roofs, eaves, and steps.",
+      "params": {
+        "intensity": {
+          "type": "number",
+          "min": 0.1,
+          "max": 1,
+          "default": 0.65
+        },
+        "frostAccumulation": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.75
+        }
+      }
+    },
+    {
+      "id": "astronomical-sky",
+      "category": "atmosphere",
+      "label": "Clear-Sky Starfield & Meteor Glint",
+      "cost": 2,
+      "workModeSafe": true,
+      "reducedMotionSafe": true,
+      "description": "Sky-polygon-clipped starfield with subtle astronomical clarity and rare deterministic high-altitude meteor glints.",
+      "params": {
+        "clarity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.85
+        },
+        "meteorGlint": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    {
+      "id": "water-shimmer",
+      "category": "surface",
+      "label": "Segmented Water Reflections & Ripples",
+      "cost": 3,
+      "workModeSafe": false,
+      "reducedMotionSafe": false,
+      "description": "Perspective-bounded ripple highlights and lantern reflection streaks clipped to harbor, canal, pool, and fountain polygons.",
+      "params": {
+        "chop": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.55
+        },
+        "specularIntensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.7
+        }
+      }
+    },
+    {
+      "id": "foliage-breeze",
+      "category": "life",
+      "label": "Wind-Responsive Canopy Shimmer",
+      "cost": 2,
+      "workModeSafe": false,
+      "reducedMotionSafe": false,
+      "description": "Subtle breeze rustle highlights and seasonal tinting over verified maple, olive, jacaranda, cypress, and garden canopies.",
+      "params": {
+        "windSpeed": {
+          "type": "number",
+          "min": 0,
+          "max": 30,
+          "default": 6
+        },
+        "seasonalTint": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    {
+      "id": "smoke-steam",
+      "category": "atmosphere",
+      "label": "Chimney Smoke & Thermal Steam Plumes",
+      "cost": 3,
+      "workModeSafe": false,
+      "reducedMotionSafe": false,
+      "description": "Deterministic rising smoke and thermal bathhouse steam wisps anchored to measured chimneys, forges, and hot springs.",
+      "params": {
+        "density": {
+          "type": "number",
+          "min": 0.1,
+          "max": 1,
+          "default": 0.6
+        },
+        "windSpeed": {
+          "type": "number",
+          "min": 0,
+          "max": 30,
+          "default": 5
+        }
+      }
+    },
+    {
+      "id": "fire-flicker",
+      "category": "life",
+      "label": "Hearth & Brazier Fire Flicker",
+      "cost": 3,
+      "workModeSafe": false,
+      "reducedMotionSafe": false,
+      "description": "Organic warm-flame luminosity modulation and optional cooling foundry micro-embers anchored to real fire cavities.",
+      "params": {
+        "intensity": {
+          "type": "number",
+          "min": 0.1,
+          "max": 1,
+          "default": 0.75
+        },
+        "embers": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    {
+      "id": "landmark-life",
+      "category": "life",
+      "label": "Believable Landmark Signs of Life",
+      "cost": 4,
+      "workModeSafe": false,
+      "reducedMotionSafe": false,
+      "description": "Bounded architectural life: Harbor Fresnel lighthouse sweep, Acropolis waterfall spray, and distant gliding silhouettes.",
+      "params": {
+        "lighthouseSweep": {
+          "type": "boolean",
+          "default": true
+        },
+        "waterfallSpray": {
+          "type": "boolean",
+          "default": true
+        },
+        "distantBirds": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    {
+      "id": "spatial-ambience",
+      "category": "audio",
+      "label": "Camera-Coupled Spatial Ambience",
+      "cost": 2,
+      "workModeSafe": true,
+      "reducedMotionSafe": true,
+      "description": "Optional gesture-gated spatial stereo soundscape blending procedural beds with CC0/OpenAIR stems and AudioFocus ducking.",
+      "params": {
+        "profile": {
+          "type": "enum",
+          "values": [
+            "city-overview",
+            "hearth-home",
+            "sanctum-hilltop",
+            "harbor-waterfront",
+            "foundry-workshop",
+            "acropolis-courtyard",
+            "civic-stone",
+            "agora-plaza",
+            "oldtown-courtyard",
+            "theatre-loggia"
+          ],
+          "default": "theatre-loggia"
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.45
+        },
+        "spatialPan": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  ]
+}

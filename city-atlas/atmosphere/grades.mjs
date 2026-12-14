@@ -1,0 +1,274 @@
+/* Prometheus Renaissance V4.1 — District-Coherent Physical Color Grading & Lighting Roles
+ * Six canonical visual states (dawn, day, dusk, night, rain, snow) tuned per district paletteId.
+ * Separates sky grading, architectural body grading, directional rim light, emissive warmth,
+ * material wet sheen, and seasonal foliage shifts so scenes never suffer from a naive flat filter.
+ */
+
+const freeze = Object.freeze;
+
+export const LIGHTING_ROLES = freeze({
+  "hearth-amber": freeze({
+    core: "#fff4cf",
+    mid: "#ffb354",
+    outer: "#f26a1b",
+    rim: "#ffcf76",
+  }),
+  "scholarly-gold": freeze({
+    core: "#fff7dc",
+    mid: "#f6c26b",
+    outer: "#d47f2a",
+    rim: "#ffe0a3",
+  }),
+  "furnace-ember": freeze({
+    core: "#fff0b8",
+    mid: "#ff7e29",
+    outer: "#c82d08",
+    rim: "#ff8c3a",
+  }),
+  "astronomical-brass": freeze({
+    core: "#fff9e6",
+    mid: "#e8be70",
+    outer: "#a87032",
+    rim: "#f2d699",
+  }),
+  "harbor-beacon": freeze({
+    core: "#fffbe8",
+    mid: "#ffc86b",
+    outer: "#e07b28",
+    rim: "#ffd990",
+  }),
+});
+
+/**
+ * Base physical grade curves per variant:
+ * - skyTop / skyHorizon: sky-region gradient (stronger atmospheric tone)
+ * - archTop / archBottom: architectural body multiply tint (preserves stone/timber relief)
+ * - rimColor / rimAlpha: directional sun or moon raking glow
+ * - hazeColor / hazeAlpha: depth-aware atmospheric perspective veil
+ * - warmth: emissive window & lantern gain multiplier (0..1)
+ * - skyStarAlpha: astronomical zenith starfield visibility (0..1, clipped strictly to skyPolygon)
+ * - wetSheen: specular moisture lift on wet stone/water (0..1)
+ * - frostAlpha: horizontal ledge/roof snow accumulation visibility (0..1)
+ * - dimByPhase: brightness attenuation when precipitation occurs under a given phase
+ */
+export const BASE_GRADES = freeze({
+  dawn: freeze({
+    skyTop: "#b8aec9",
+    skyHorizon: "#f7c29f",
+    archTop: "#ebd4c6",
+    archBottom: "#d9c2b8",
+    rimColor: "#ffb878",
+    rimAlpha: 0.44,
+    hazeColor: "#f3cdb8",
+    hazeAlpha: 0.24,
+    warmth: 0.38,
+    skyStarAlpha: 0.08,
+    wetSheen: 0.12,
+    frostAlpha: 0,
+    phaseDim: 0.04,
+  }),
+  day: freeze({
+    skyTop: "#f7fbff",
+    skyHorizon: "#fff9ef",
+    archTop: "#fffdf8",
+    archBottom: "#faf7f2",
+    rimColor: "#ffe2b0",
+    rimAlpha: 0.14,
+    hazeColor: "#dbe9f5",
+    hazeAlpha: 0.08,
+    warmth: 0.12,
+    skyStarAlpha: 0,
+    wetSheen: 0,
+    frostAlpha: 0,
+    phaseDim: 0,
+  }),
+  dusk: freeze({
+    skyTop: "#555482",
+    skyHorizon: "#ebae94",
+    archTop: "#b899a4",
+    archBottom: "#8a7894",
+    rimColor: "#ff924d",
+    rimAlpha: 0.54,
+    hazeColor: "#b89cc2",
+    hazeAlpha: 0.22,
+    warmth: 0.9,
+    skyStarAlpha: 0.14,
+    wetSheen: 0.08,
+    frostAlpha: 0,
+    phaseDim: 0.08,
+  }),
+  night: freeze({
+    skyTop: "#1a2847",
+    skyHorizon: "#384d78",
+    archTop: "#495d87",
+    archBottom: "#2a3959",
+    rimColor: "#a8c0f4",
+    rimAlpha: 0.26,
+    hazeColor: "#637ea8",
+    hazeAlpha: 0.18,
+    warmth: 1.0,
+    skyStarAlpha: 0.92,
+    wetSheen: 0.1,
+    frostAlpha: 0,
+    phaseDim: 0.2,
+  }),
+  rain: freeze({
+    skyTop: "#445168",
+    skyHorizon: "#6d8092",
+    archTop: "#71808f",
+    archBottom: "#566375",
+    rimColor: "#b8d4e3",
+    rimAlpha: 0.18,
+    hazeColor: "#9eb8cb",
+    hazeAlpha: 0.36,
+    warmth: 0.92,
+    skyStarAlpha: 0,
+    wetSheen: 0.88,
+    frostAlpha: 0,
+    phaseDim: 0.14,
+  }),
+  snow: freeze({
+    skyTop: "#97adc9",
+    skyHorizon: "#ccddf0",
+    archTop: "#c4d5e8",
+    archBottom: "#a3b5cc",
+    rimColor: "#fff8e8",
+    rimAlpha: 0.32,
+    hazeColor: "#dce9f7",
+    hazeAlpha: 0.34,
+    warmth: 0.76,
+    skyStarAlpha: 0.04,
+    wetSheen: 0.18,
+    frostAlpha: 0.92,
+    phaseDim: 0.08,
+  }),
+});
+
+/** District palette nuances (preserve shared world continuity while honoring §8 material identity). */
+export const DISTRICT_PALETTES = freeze({
+  aegean: freeze({
+    label: "Aegean Limestone & Terracotta",
+    defaultRole: "hearth-amber",
+    hazeTint: "#d5e2ee",
+    nightClarity: 1.0,
+    fogBias: 0.0,
+    rimShift: 1.0,
+  }),
+  sanctum: freeze({
+    label: "High-Altitude Copper & Olive",
+    defaultRole: "astronomical-brass",
+    hazeTint: "#c8dcf4",
+    nightClarity: 1.32, // Crisp astronomical sky clarity
+    fogBias: -0.06,
+    rimShift: 1.15,
+  }),
+  acropolis: freeze({
+    label: "Classical Marble & Warm Parchment",
+    defaultRole: "scholarly-gold",
+    hazeTint: "#e2e6ee",
+    nightClarity: 1.05,
+    fogBias: -0.02,
+    rimShift: 1.08,
+  }),
+  civic: freeze({
+    label: "Council Travertine & Slate Blue",
+    defaultRole: "scholarly-gold",
+    hazeTint: "#cdd8e6",
+    nightClarity: 1.0,
+    fogBias: 0.0,
+    rimShift: 0.95,
+  }),
+  hearth: freeze({
+    label: "Domestic Stone, Warm Timber & Maple",
+    defaultRole: "hearth-amber",
+    hazeTint: "#e8d6c8",
+    nightClarity: 0.95,
+    fogBias: 0.04,
+    rimShift: 1.08,
+  }),
+  agora: freeze({
+    label: "Sunlit Plaza & Brass Clockwork",
+    defaultRole: "scholarly-gold",
+    hazeTint: "#e6dcd0",
+    nightClarity: 0.96,
+    fogBias: 0.0,
+    rimShift: 1.02,
+  }),
+  oldtown: freeze({
+    label: "Courtyard Lantern & Cypress",
+    defaultRole: "hearth-amber",
+    hazeTint: "#dfd5cc",
+    nightClarity: 0.98,
+    fogBias: 0.03,
+    rimShift: 1.04,
+  }),
+  theatre: freeze({
+    label: "Velvet Loggia & Stage Warmth",
+    defaultRole: "hearth-amber",
+    hazeTint: "#d7cde0",
+    nightClarity: 1.0,
+    fogBias: 0.02,
+    rimShift: 1.05,
+  }),
+  foundry: freeze({
+    label: "Red Brick, Iron & Molten Furnace",
+    defaultRole: "furnace-ember",
+    hazeTint: "#d4c3b4",
+    nightClarity: 0.72,
+    fogBias: 0.14,
+    rimShift: 1.12,
+  }),
+  harbor: freeze({
+    label: "Sea Salt, Weathered Timber & Beacon",
+    defaultRole: "harbor-beacon",
+    hazeTint: "#bfd7e8",
+    nightClarity: 0.9,
+    fogBias: 0.24,
+    rimShift: 1.1,
+  }),
+});
+
+/** Seasonal foliage & subtle atmospheric modulation (no mandatory repaint per V4.1 §4.2). */
+export const SEASON_MODIFIERS = freeze({
+  spring: freeze({ foliageTint: "#8ec96e", foliageAlpha: 0.14, hazeBoost: 0.04, warmthBias: 0.02 }),
+  summer: freeze({ foliageTint: "#6da852", foliageAlpha: 0.08, hazeBoost: 0, warmthBias: 0.05 }),
+  autumn: freeze({ foliageTint: "#d87d34", foliageAlpha: 0.24, hazeBoost: 0.08, warmthBias: 0.08 }),
+  winter: freeze({ foliageTint: "#9eb4c8", foliageAlpha: 0.18, hazeBoost: 0.1, warmthBias: -0.04 }),
+  neutral: freeze({ foliageTint: "#7fa868", foliageAlpha: 0, hazeBoost: 0, warmthBias: 0 }),
+});
+
+/** Resolve effective physical grade object for a scene profile, variant, phase, and season. */
+export function resolveSceneGrade(paletteId, variant, phase = "day", season = "neutral") {
+  const base = BASE_GRADES[variant] || BASE_GRADES.day;
+  const pal = DISTRICT_PALETTES[paletteId] || DISTRICT_PALETTES.aegean;
+  const seas = SEASON_MODIFIERS[season] || SEASON_MODIFIERS.neutral;
+
+  const precipNightBoost = (variant === "rain" || variant === "snow") && phase === "night" ? 1.18 : 1.0;
+  const precipDim =
+    variant === "rain" || variant === "snow"
+      ? { night: 0.22, dusk: 0.09, dawn: 0.045, day: 0 }[phase] || 0
+      : 0;
+
+  return freeze({
+    variant,
+    phase,
+    season,
+    paletteId: DISTRICT_PALETTES[paletteId] ? paletteId : "aegean",
+    defaultRole: pal.defaultRole,
+    skyTop: base.skyTop,
+    skyHorizon: base.skyHorizon,
+    archTop: base.archTop,
+    archBottom: base.archBottom,
+    rimColor: base.rimColor,
+    rimAlpha: +(Math.min(0.75, base.rimAlpha * pal.rimShift)).toFixed(3),
+    hazeColor: variant === "day" || variant === "dusk" ? pal.hazeTint : base.hazeColor,
+    hazeAlpha: +(Math.max(0.04, Math.min(0.65, base.hazeAlpha + pal.fogBias + seas.hazeBoost))).toFixed(3),
+    warmth: +(Math.max(0.06, Math.min(1.0, (base.warmth + seas.warmthBias) * precipNightBoost))).toFixed(3),
+    skyStarAlpha: +(Math.max(0, Math.min(1, base.skyStarAlpha * pal.nightClarity))).toFixed(3),
+    wetSheen: base.wetSheen,
+    frostAlpha: variant === "snow" ? base.frostAlpha : season === "winter" ? 0.18 : 0,
+    phaseDim: +(Math.min(0.32, precipDim)).toFixed(3),
+    foliageTint: seas.foliageTint,
+    foliageAlpha: seas.foliageAlpha,
+  });
+}
