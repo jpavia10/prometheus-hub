@@ -8,10 +8,21 @@
   let selectedAttachment=null, selectionEpoch=0, registering=false;
   function durableDocs(){const raw=localStorage.getItem(DOC_KEY),rows=raw===null?[]:JSON.parse(raw);if(!Array.isArray(rows))throw Error("Catalogue unreadable. Recover or export first; nothing overwritten.");return rows;}
   function saveDocs(rows){if(!S.set("docs",rows)||JSON.stringify(durableDocs())!==JSON.stringify(rows))throw Error("Save could not be verified. Review before retrying.");}
+  // Metadata registration does not require a secure origin. getRandomValues is
+  // available on HTTP as well; file fingerprinting still requires SubtleCrypto.
+  function newDocumentId(rows){
+    const ids=new Set(rows.map(r=>r.id));
+    for(let i=0;i<8;i++){
+      const id=typeof crypto.randomUUID==="function"?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+      if(!ids.has(id))return id;
+    }
+    throw Error("Could not allocate a unique document identifier. Nothing saved.");
+  }
   async function describeFile(file){
     if(!file||!file.size||file.size>MAX_FILE)throw Error("Choose a nonempty file up to 10 MiB.");
     const bytes=new Uint8Array(await file.arrayBuffer()),kind=RECORDS.fileKind(file.type,bytes);
     if(!kind)throw Error("Unsupported or mismatched file type. No attachment registered.");
+    if(!crypto.subtle)throw Error("File fingerprinting requires a secure browser origin. Metadata registration remains available.");
     const digest=await crypto.subtle.digest("SHA-256",bytes);
     return {file,meta:{name:file.name.slice(0,240),size:file.size,kind,sha256:Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,"0")).join(""),storage:"reselect",visibility:"private-local"}};
   }
@@ -324,7 +335,7 @@
     registering=true;let rec;try{
       const rows=durableDocs(),title=f.title.value.trim();if(!title)throw Error("Enter a title.");
       if(selectedAttachment&&rows.some(x=>RECORDS.sameAttachment(x.attachment,selectedAttachment.meta))&&!confirm("This fingerprint already exists. Register a distinct catalogue entry anyway?"))return;
-      rec={id:crypto.randomUUID(),at:new Date().toISOString(),title,category:f.category.value,issuer:f.issuer.value.trim(),serial:f.serial.value.trim(),date:f.date.value,due:f.due.value,where:f.where.value.trim(),notes:f.notes.value.trim(),visibility:"private-local",revision:1,...(selectedAttachment?{attachment:selectedAttachment.meta}:{})};
+      rec={id:newDocumentId(rows),at:new Date().toISOString(),title,category:f.category.value,issuer:f.issuer.value.trim(),serial:f.serial.value.trim(),date:f.date.value,due:f.due.value,where:f.where.value.trim(),notes:f.notes.value.trim(),visibility:"private-local",revision:1,...(selectedAttachment?{attachment:selectedAttachment.meta}:{})};
       saveDocs([...rows,rec]);if(selectedAttachment)filesThisPage.set(rec.id,selectedAttachment);
     }catch(err){toast(err.message);return;}finally{registering=false;}
     let linked = "";
