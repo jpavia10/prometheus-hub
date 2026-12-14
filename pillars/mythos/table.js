@@ -108,6 +108,7 @@
       <section class="lt-sec lt-r2 lt-sec-places"><h3 class="lt-h3">Places</h3><ul class="lt-items lt-places"></ul></section>
       <section class="lt-sec"><h3 class="lt-h3">Cast</h3><ul class="lt-cast"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-rels"><h3 class="lt-h3">Bonds</h3><ul class="lt-items lt-rels"></ul></section>
+      <section class="lt-sec lt-r2 lt-sec-items"><h3 class="lt-h3">Items</h3><ul class="lt-items lt-itemlist"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-quests"><h3 class="lt-h3">Quests</h3><ul class="lt-items lt-quests"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-rules"><h3 class="lt-h3">How the world answers</h3><ul class="lt-items lt-rules"></ul><ul class="lt-items lt-events"></ul></section>
       <section class="lt-sec"><h3 class="lt-h3">Facts</h3><ul class="lt-facts"></ul></section>
@@ -147,7 +148,7 @@
   if (ST) ST.attach(root);
 
   /* ---------- names for what a change touched ---------- */
-  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests"].some((k) => Array.isArray(w[k]) && w[k].length);
+  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests", "items"].some((k) => Array.isArray(w[k]) && w[k].length);
   const placeName = (id, w = world) => { const p = w && (w.places || []).find((x) => x.id === id); return p ? p.name : id; };
   const eventOf = (id, w = world) => (w && (w.events || []).find((x) => x.id === id)) || null;
   const charName = (id, w = world) => { const c = w && w.characters.find((x) => x.id === id); return c ? c.name : id; };
@@ -156,7 +157,14 @@
     if (path === "pending") return v ? (eventOf(v) || { title: v }).title : "answered";
     if (/^quest\./.test(path)) return v ? "done" : "open";
     if (/^rule\./.test(path)) return v ? "spent" : "ready";
+    if (/^held\./.test(path)) return holderName(v);
     return show(v);
+  }
+  function holderName(v, w = world) {
+    if (!v) return "the party";
+    const c = w && w.characters.find((x) => x.id === v);
+    if (c) return c.name;
+    return "at " + placeName(v, w);
   }
   const statLine = (c, w = world) => (w.charFields || []).map((f) => `${f.label} ${show(c.stats ? c.stats[f.id] : "")}`).join(" · ");
 
@@ -361,6 +369,10 @@
     d({ op: "addRule", item: { name: "Starving", when: "Food <= 0", then: "Hull -2; Mara and Ilo Trust -1", text: "The crew goes hungry, and tempers fray." } });
     d({ op: "addRule", item: { name: "First smoke", when: "at Ember Isle", then: "fact: Someone lives on Ember Isle", once: true, text: "A thread of smoke rises from the trees. Someone is here." } });
     d({ op: "addRule", item: { name: "The light answers", when: "Lamp lit", then: "Credits +10; fact: Ships can find the isle again", once: true, text: "Far out on the water, a horn answers the light." } });
+    d({ op: "addItem", item: { name: "Spyglass", holder: "Mara", text: "Brass, dented, and true. It finds the reef's teeth before the hull does." } });
+    d({ op: "addItem", item: { name: "Lamp oil", qty: 2, text: "Two stoppered flasks. Enough to wake a lamp, if it still wants waking." } });
+    d({ op: "addItem", item: { name: "Keeper's key", holder: "Ember Isle", text: "Iron, salt-bitten, on a loop of tarred cord." } });
+    d({ op: "addRule", item: { name: "The key is warm", when: "has Keeper's key", then: "fact: The keeper is still alive", once: true, text: "The key is warm, as if someone let go of it a moment ago." } });
     d({ op: "addQuest", item: { title: "Make landfall", goal: "at Ember Isle", text: "Find solid ground past the reef." } });
     d({ op: "addQuest", item: { title: "Relight the lighthouse", goal: "Lamp lit", text: "Climb the drowned stair and wake the lamp." } });
     d({ op: "addEvent", item: { title: "Squall", text: "Black clouds roll in over the reef.", chance: 70, when: "at Glass Reef",
@@ -393,7 +405,7 @@
       el("span", { class: "lt-roll-t", text: "= " + r.total }),
       r.vs != null ? el("span", { class: "lt-roll-o", text: (r.outcome === "success" ? "Success" : "Failure") + " vs " + r.vs }) : null);
   }
-  const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome" };
+  const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome", item: "The pack" };
   function beatView(b) {
     const text = b.kind === "quest" ? b.text.replace(/^Quest complete:\s*/, "") : b.text;
     return el("p", { class: "lt-beat lt-b-" + b.kind }, el("span", { text: BEAT[b.kind] || b.kind }), text);
@@ -459,24 +471,56 @@
           ...paths.map((s) => el("button", { class: "lt-path", type: "button", "data-go": s.action, disabled: marks.pending ? true : null }, el("span", { "aria-hidden": "true", text: "➝" }), s.label.replace(/^Go to /, "")))) :
           el("p", { class: "lt-fine", text: marks.pending ? `Answer “${(eventOf(marks.pending) || { title: "the event" }).title}” before moving on.` : "No paths lead on from here." })));
     }
+    const held = (world.items || []).filter((x) => x.qty > 0);
     if (world.characters.length) {
       const rels = world.relations || [];
-      scene.append(el("ul", { class: "lt-party", "aria-label": "The cast" }, ...world.characters.map((c) => el("li", { class: "lt-token" },
-        el("i", { class: "lt-sigil", "aria-hidden": "true", text: c.name.trim().charAt(0).toUpperCase() }),
-        el("b", { text: c.name }),
-        (world.charFields || []).length ? el("span", { class: "lt-stats" }, ...(world.charFields || []).map((f) => el("span", null, el("small", { text: f.label }), show(c.stats[f.id])))) : null))),
+      scene.append(el("ul", { class: "lt-party", "aria-label": "The cast" }, ...world.characters.map((c) => {
+        const carries = held.filter((x) => x.holder === c.id);
+        return el("li", { class: "lt-token" },
+          el("i", { class: "lt-sigil", "aria-hidden": "true", text: c.name.trim().charAt(0).toUpperCase() }),
+          el("b", { text: c.name }),
+          (world.charFields || []).length ? el("span", { class: "lt-stats" }, ...(world.charFields || []).map((f) => el("span", null, el("small", { text: f.label }), show(c.stats[f.id])))) : null,
+          carries.length ? el("span", { class: "lt-carries" }, "Carries ", carries.map((x) => x.name + (x.qty > 1 ? ` ×${x.qty}` : "")).join(", ")) : null);
+      })),
       rels.length ? el("ul", { class: "lt-bonds", "aria-label": "Bonds" }, ...rels.map((r) => {
         const lo = typeof r.min === "number" ? r.min : -10, hi = typeof r.max === "number" ? r.max : 10, pct = hi === lo ? 50 : Math.round(((r.value - lo) / (hi - lo)) * 100);
         return el("li", { class: "lt-bond" + (r.value < 0 ? " lt-neg" : "") }, el("span", { text: `${charName(r.a)} & ${charName(r.b)} · ${r.label} ${r.value}` }),
           el("span", { class: "lt-meter", "aria-hidden": "true" }, el("i", { style: `width:${Math.max(0, Math.min(100, pct))}%` })));
       })) : null);
     }
+    if ((world.items || []).length) scene.append(packView(held, here, marks));
     const qs = world.quests || [];
     if (qs.length) {
       const done = new Set(marks.done || []);
       scene.append(el("ul", { class: "lt-qstrip", "aria-label": "Quests" }, ...qs.map((q) => el("li", { class: "lt-q" + (done.has(q.id) ? " lt-q-done" : "") },
         el("i", { class: "lt-qseal", "aria-hidden": "true" }), el("b", { text: q.title }), el("span", { text: done.has(q.id) ? "Done" : q.text || q.goal })))));
     }
+  }
+
+  /* ---------- the pack: what the party carries, what each one holds, and what lies here ---------- */
+  function packView(held, here, marks) {
+    const wait = !!marks.pending, isPlace = (id) => (world.places || []).some((p) => p.id === id);
+    const mine = held.filter((x) => !x.holder || !isPlace(x.holder)), lying = here ? held.filter((x) => x.holder === here.id) : [];
+    const act = (label, action, extra = {}) => el("button", { class: "lt-iact", type: "button", "data-go": action, disabled: wait ? true : null, ...extra }, label);
+    const tile = (x) => {
+      const who = x.holder ? world.characters.find((c) => c.id === x.holder) : null;
+      const acts = [act(x.qty > 1 ? "Use one" : "Use up", `use the ${x.name}`, { "aria-label": `Use ${x.qty > 1 ? "one" : "up the"} ${x.name}` })];
+      if (here) acts.push(act("Leave here", `drop the ${x.name}`));
+      for (const c of world.characters.slice(0, 4)) if (!who || c.id !== who.id) acts.push(act(`To ${c.name}`, `give the ${x.name} to ${c.name}`, { "aria-label": `Give the ${x.name} to ${c.name}` }));
+      if (who) acts.push(act("To the pack", `give the ${x.name} to the party`));
+      return el("li", null, el("details", { class: "lt-itile" },
+        el("summary", null, el("i", { class: "lt-glyph", "aria-hidden": "true", text: x.name.trim().charAt(0).toUpperCase() }),
+          el("b", { text: x.name }), x.qty > 1 ? el("span", { class: "lt-qty", text: "×" + x.qty }) : null,
+          el("small", { text: who ? who.name + " carries it" : x.text ? x.text.slice(0, 60) : "In the pack" })),
+        x.text && who ? el("p", { class: "lt-fine", text: x.text }) : null,
+        el("div", { class: "lt-iacts", role: "group", "aria-label": `What to do with the ${x.name}` }, ...acts)));
+    };
+    return el("div", { class: "lt-pack" },
+      el("p", { class: "lt-kicker", text: "The pack" }),
+      mine.length ? el("ul", { class: "lt-tiles", "aria-label": "Carried" }, ...mine.map(tile)) : el("p", { class: "lt-fine", text: "Nothing carried yet." }),
+      lying.length ? el("div", { class: "lt-lying", role: "group", "aria-label": "Lying here" }, el("span", { class: "lt-fine", text: `At ${here.name}:` }),
+        ...lying.map((x) => el("button", { class: "lt-find", type: "button", "data-go": `get the ${x.name}`, disabled: wait ? true : null },
+          el("span", { "aria-hidden": "true", text: "✦" }), `Pick up the ${x.name}` + (x.qty > 1 ? ` (${x.qty})` : "")))) : null);
   }
 
   /* ---------- the world's event, waiting for an answer ---------- */
@@ -589,6 +633,8 @@
       const li = el("span", { class: "lt-relrow" }, el("b", { text: `${charName(r.a)} & ${charName(r.b)}` }), el("span", { text: `${r.label} ${r.value}` + (r.min != null || r.max != null ? ` (${r.min} to ${r.max})` : "") }));
       return [li];
     }, null, (r, li) => editBtn(li, { path: "rel." + r.id, label: `${charName(r.a)} & ${charName(r.b)} ${r.label}`, type: "int", def: { label: r.label, min: r.min, max: r.max }, value: r.value }));
+    items(".lt-itemlist", "items", "Item", (x) => [el("b", { text: x.name + (x.qty !== 1 ? ` · ${x.qty}` : "") }), el("small", { text: !x.qty ? "None left" : !x.holder ? "In the pack" : world.characters.some((c) => c.id === x.holder) ? "With " + charName(x.holder) : "Lies " + holderName(x.holder) }), x.text ? el("span", { text: x.text }) : null],
+      null, (x, li) => editBtn(li, { path: "item." + x.id, label: `${x.name} count`, type: "int", def: { label: x.name, min: 0 }, value: x.qty }));
     items(".lt-quests", "quests", "Quest", (q) => [el("b", { text: q.title + ((marks.done || []).includes(q.id) ? " · done" : "") }), el("small", { text: "Done when " + q.goal }), q.text ? el("span", { text: q.text }) : null]);
     items(".lt-rules", "rules", "Rule", (r) => [el("b", { text: r.name + (r.once ? ((marks.spent || []).includes(r.id) ? " · once, spent" : " · once") : "") }), el("small", { text: `When ${r.when}: ${r.then}` }), r.text ? el("span", { text: r.text }) : null]);
     items(".lt-events", "events", "Event", (e) => [el("b", { text: e.title + (marks.pending === e.id ? " · waiting" : "") }),
@@ -656,6 +702,11 @@
       { k: "text", label: "What happens", area: true, max: 500, wide: true, ph: "Black clouds roll in." },
       { k: "when", label: "Only while (optional)", max: 200, ph: "at Glass Reef" },
       { k: "then", label: "Then, at once (optional)", max: 500, ph: "Food +2" }], choices: true },
+    { kind: "Item", title: "Add an item", note: "Turns can then say: get the Lantern, use the Lantern, drop the Lantern (it stays where the party is), give the Lantern to Mara. Rules and quests can ask “has Lantern” or “Mara has Lantern”.", fields: [
+      { k: "name", label: "Name", max: 40, ph: "Lantern" },
+      { k: "qty", label: "How many", num: true, ph: "1" },
+      { k: "holder", label: "Where it starts (a name or a place; empty is the pack)", max: 80, wide: true, ph: "Glass Reef" },
+      { k: "text", label: "What it is (optional)", area: true, max: 1000, wide: true, ph: "Brass, dented, still bright." }] },
     { kind: "Quest", title: "Add a quest", fields: [
       { k: "title", label: "Title", max: 80, ph: "Make landfall" },
       { k: "goal", label: "Done when", max: 200, ph: "at Ember Isle" },
@@ -734,6 +785,7 @@
     if (kind === "Rule") { set("name", it.name); set("when", it.when); set("then", it.then); set("text", it.text); set("once", it.once); }
     if (kind === "Event") { set("title", it.title); set("chance", it.chance); set("text", it.text); set("when", it.when); set("then", it.then); f.choices.replaceChildren(...(it.choices || []).map(choiceRow)); if (!f.choices.children.length) f.choices.append(choiceRow()); }
     if (kind === "Quest") { set("title", it.title); set("goal", it.goal); set("text", it.text); }
+    if (kind === "Item") { set("name", it.name); set("qty", it.qty); set("holder", it.holder ? (world.characters.find((c) => c.id === it.holder) || {}).name || placeName(it.holder) : ""); set("text", it.text); }
     f.sum.textContent = `Change ${it.name || it.title || it.label}`;
     f.submit.textContent = "Save changes"; f.cancel.hidden = false;
     f.det.open = true;
@@ -858,7 +910,8 @@
       const at = p.id === here, can = !at && go.has(p.name) && !(world.marks || {}).pending;
       box.append(el("button", { class: "lt-node" + (at ? " lt-here" : "") + (can ? " lt-open-path" : ""), type: "button", style: `left:${pos[i].x}%;top:${pos[i].y}%`,
         "data-go": can ? `go to ${p.name}` : null, disabled: can ? null : true, "aria-label": at ? `${p.name}, the party is here` : can ? `Go to ${p.name}` : `${p.name}, no path from here` },
-      el("i", { "aria-hidden": "true" }), el("span", { text: p.name })));
+      el("i", { "aria-hidden": "true" }), el("span", { text: p.name }),
+      ...(() => { const lie = (world.items || []).filter((x) => x.qty > 0 && x.holder === p.id); return lie.length ? [el("small", { class: "lt-lies", text: "✦ " + lie.map((x) => x.name).join(", ") })] : []; })()));
     });
   }
   function renderTimeline() {

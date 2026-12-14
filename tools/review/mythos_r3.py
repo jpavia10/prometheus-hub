@@ -196,6 +196,21 @@ def run(base, out):
             r["export_recovery_ok"] = r["export_recovery"]["deleted"] and si["rev"] == se["rev"] and si["turns"] == se["turns"] and si["digest"] == se["digest"] and si["history"] == []
             os.remove(path)
 
+            # the pack: items carried, handed over by a tap, and the change shown before it is kept
+            while answer_card(): pass
+            sp = S()
+            p.locator(".lt-pack").scroll_into_view_if_needed(); p.wait_for_timeout(250)
+            r["pack_tiles"] = p.locator(".lt-itile").count()
+            p.locator(".lt-itile summary", has_text="Lamp oil").first.click(); p.wait_for_timeout(200)
+            r["pack_clipped"] = p.evaluate(CLIP_JS, ".lt-pack")
+            p.screenshot(path=f"{out}/{name}-4b-pack.png")
+            p.get_by_role("button", name="Give the Lamp oil to Ilo", exact=True).click(); p.wait_for_selector(".lt-confirm", timeout=5000)
+            shown = p.locator(".lt-proposal").inner_text()
+            p.click(".lt-confirm"); settle(sp["rev"])
+            held = p.evaluate("(() => { const w = window.MYTHOS_TABLE.world, it = w.items.find((x) => x.name === 'Lamp oil'), c = w.characters.find((x) => x.id === it.holder); return { holder: c ? c.name : it.holder || 'pack', carries: [...document.querySelectorAll('.lt-carries')].map((x) => x.textContent) }; })()")
+            r["pack"] = {"tiles": r["pack_tiles"], "shown": "Where the Lamp oil is" in shown, **held}
+            r["pack_ok"] = r["pack_tiles"] >= 2 and r["pack"]["shown"] and held["holder"] == "Ilo" and any("Lamp oil" in x for x in held["carries"])
+
             # genesis: a new world from nothing, one card at a time, then told by the storyteller at once
             p.evaluate("document.querySelector('[data-act=new]').click()"); p.wait_for_selector(".lt-genesis[data-step=void]", timeout=5000)
             p.evaluate("scrollTo(0, 0)"); p.wait_for_timeout(300); p.screenshot(path=f"{out}/{name}-5-genesis-void.png")
@@ -233,12 +248,12 @@ def run(base, out):
             r["outside_writes"], r["network_during_play"], r["errors"] = changed, during, errors
             checks = ["teller_offered", "no_device_model_offered", "offline_ok", "nothing_saved_before_confirm", "deterministic", "six_told_turns",
                       "brief_copied", "malformed_refused_ok", "pasted_turn_ok", "interrupted_kept", "two_tabs_ok", "damaged_save_kept",
-                      "restored_after_damage", "export_recovery_ok", "genesis_ok", "genesis_told"]
-            clip = [x for k in ("preview_clipped", "genesis_clipped", "play_clipped") for x in r[k]["bad"]]
-            side = any(r[k].get("sideways") for k in ("preview_clipped", "genesis_clipped", "play_clipped"))
+                      "restored_after_damage", "export_recovery_ok", "pack_ok", "genesis_ok", "genesis_told"]
+            clip = [x for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "play_clipped") for x in r[k]["bad"]]
+            side = any(r[k].get("sideways") for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "play_clipped"))
             failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \
                 + (["writes outside Mythos: " + ", ".join(changed)] if changed else []) + (["network: " + "; ".join(during[:4])] if during else []) + (["errors: " + "; ".join(errors[:3])] if errors else [])
-            r["controls_checked"] = sum(r[k]["checked"] for k in ("preview_clipped", "genesis_clipped", "play_clipped"))
+            r["controls_checked"] = sum(r[k]["checked"] for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "play_clipped"))
             r["failed"] = failed
             allok = allok and not failed
             results["sizes"][name] = r

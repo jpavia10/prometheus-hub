@@ -30,7 +30,7 @@
   const TYPES = ["string", "int", "number", "boolean", "enum"];
   const LIMITS = { fields: 24, options: 24, characters: 12, facts: 200, charFacts: 24, fact: 280, text: 500, action: 1000,
     premise: 2000, name: 160, label: 40, log: 500, worlds: 24, rolls: 6, dice: 20, sides: 1000, mod: 1000,
-    places: 60, placeText: 1000, relations: 40, rules: 40, events: 40, choices: 4, quests: 30, charFields: 12, cues: 24, story: 40, beat: 1200, changes: 64, prior: 16000, priorTotal: 262144 };
+    places: 60, placeText: 1000, relations: 40, rules: 40, events: 40, choices: 4, quests: 30, charFields: 12, items: 48, itemQty: 9999, cues: 24, story: 40, beat: 1200, changes: 64, prior: 16000, priorTotal: 262144 };
   const RESERVED_IDS = ["constructor", "prototype", "__proto__", "tostring", "valueof", "hasownproperty", "fact", "roll", "at", "pending", "char", "rel", "rule", "quest", "choose"];
   const RESERVED_LABELS = ["fact", "roll", "set", "toggle", "go", "travel", "move", "choose", "every turn"];
   const has = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
@@ -102,7 +102,7 @@
   function stateOf(w) {
     return { schemaVersion: w.schemaVersion, fields: w.fields, values: w.values, facts: w.facts, characters: w.characters,
       places: some(w.places), charFields: some(w.charFields), relations: some(w.relations), rules: some(w.rules), events: some(w.events),
-      quests: some(w.quests), marks: normMarks(w.marks) };
+      quests: some(w.quests), marks: normMarks(w.marks), items: some(w.items) };
   }
   /* marks: where the party is, the event waiting for an answer, rules that fire once and have fired, quests done. */
   function normMarks(m) {
@@ -118,7 +118,7 @@
   /* The parts of the state a definition change replaced, kept on its log entry so history can be walked back through it.
      Only parts that changed are kept; a change too large to keep (over LIMITS.prior, or past LIMITS.priorTotal for the whole log) is recorded without it, and history
      before it then can't be rebuilt, as in R1. */
-  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks"];
+  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items"];
   function priorOf(before, after) {
     const a = stateOf(before), b = stateOf(after), out = {};
     for (const k of PRIOR_KEYS) if (canonical(a[k] === undefined ? null : a[k]) !== canonical(b[k] === undefined ? null : b[k])) out[k] = a[k] === undefined ? null : clone(a[k]);
@@ -132,13 +132,14 @@
      (the event waiting for an answer), "char.<id>.<stat>", "rel.<id>", "rule.<id>" (a once-rule that has fired) or
      "quest.<id>" (a quest that's done). slot(w, path) reads, parses and writes the value behind a path. */
   const ID = /^[a-z0-9-]{1,64}$/;
-  const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests"].some((k) => some(w[k]));
-  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|char\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest)\.[a-z0-9-]{1,64})$/;
-  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome"];
+  const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items"].some((k) => some(w[k]));
+  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|char\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held)\.[a-z0-9-]{1,64})$/;
+  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item"];
   const lower = (s) => String(s).toLowerCase();
   function work(w) {
     const st = { ...w, values: { ...w.values }, facts: w.facts.slice(), characters: w.characters.map((c) => (c.stats ? { ...c, stats: { ...c.stats } } : { ...c })) };
     if (w.relations) st.relations = w.relations.map((r) => ({ ...r }));
+    if (w.items) st.items = w.items.map((x) => ({ ...x }));
     const m = normMarks(w.marks);
     if (m) st.marks = clone(m); else delete st.marks;
     return st;
@@ -159,6 +160,28 @@
     const places = w.places || [];
     const p = places.find((x) => x.id === t) || places.find((x) => lower(x.name) === lower(t)) || places.find((x) => lower(x.name) === lower(t.replace(/^the\s+/i, "")));
     return p ? { value: p.id } : { error: `There's no place called "${t}".` };
+  }
+  /* Who or where holds an item: "" is the party's pack, a character's id, or a place's id (it lies there). */
+  function holderValue(w, raw) {
+    const t = typeof raw === "string" ? raw.trim() : "";
+    if (t === "" || /^(?:the\s+)?(?:party|pack|us|we|everyone|all)$/i.test(t)) return { value: "" };
+    const c = w.characters.find((x) => x.id === t || lower(x.name) === lower(t));
+    if (c) return { value: c.id };
+    const p = placeValue(w, t);
+    return p.error ? { error: `There's no one or nowhere called "${t}".` } : p;
+  }
+  const itemOf = (w, id) => (w.items || []).find((x) => x.id === id) || null;
+  function itemByName(w, name) {
+    const n = lower(String(name).trim().replace(/^(?:an?|the|some|my|our|her|his|their)\s+/i, ""));
+    return (w.items || []).find((x) => lower(x.name) === n || x.id === n) || null;
+  }
+  /** Where an item is, for people: "the party", a character's name, or "at <place>". */
+  function whereIs(w, it) {
+    if (!it.holder) return "the party";
+    const c = w.characters.find((x) => x.id === it.holder);
+    if (c) return c.name;
+    const p = placeOf(w, it.holder);
+    return p ? `at ${p.name}` : "nowhere";
   }
   function relDef(w, r) {
     return { id: "rel", label: `${nameOf(w, r.a)} & ${nameOf(w, r.b)} ${r.label}`, type: "int", default: 0, min: r.min, max: r.max };
@@ -191,6 +214,20 @@
       return { path, label: def.label, type: "int", def, parse: (raw) => parseValue(def, raw),
         get: (s) => s.relations.find((x) => x.id === r.id).value, set: (s, v) => { s.relations.find((x) => x.id === r.id).value = v; } };
     }
+    if ((m = /^item\.([a-z0-9-]{1,64})$/.exec(path))) {
+      const it = (w.items || []).find((x) => x.id === m[1]);
+      if (!it) return null;
+      const def = { id: "item", label: it.name, type: "int", default: 0, min: 0, max: LIMITS.itemQty };
+      return { path, label: it.name, type: "int", def, item: it.id, parse: (raw) => parseValue(def, raw),
+        get: (s) => s.items.find((x) => x.id === it.id).qty, set: (s, v) => { s.items.find((x) => x.id === it.id).qty = v; } };
+    }
+    if ((m = /^held\.([a-z0-9-]{1,64})$/.exec(path))) {
+      const it = (w.items || []).find((x) => x.id === m[1]);
+      if (!it) return null;
+      return { path, label: `Where the ${it.name} is`, type: "holder", def: { label: `Where the ${it.name} is` }, item: it.id, parse: (raw) => holderValue(w, raw),
+        get: (s) => s.items.find((x) => x.id === it.id).holder || "",
+        set: (s, v) => { const x = s.items.find((y) => y.id === it.id); if (v) x.holder = v; else delete x.holder; } };
+    }
     if ((m = /^(rule|quest)\.([a-z0-9-]{1,64})$/.exec(path))) {
       const rule = m[1] === "rule", it = ((rule ? w.rules : w.quests) || []).find((x) => x.id === m[2]);
       if (!it || (rule && it.once !== true)) return null;
@@ -222,6 +259,7 @@
       const a = nameOf(w, r.a), b = nameOf(w, r.b);
       out.push({ names: [`${a} and ${b} ${r.label}`, `${b} and ${a} ${r.label}`, `${a} & ${b} ${r.label}`, `${b} & ${a} ${r.label}`], path: `rel.${r.id}` });
     }
+    for (const it of w.items || []) out.push({ names: [it.name, it.id], path: `item.${it.id}` });
     for (const t of out) t.lc = t.names.map(lower);
     TARGETS.set(w, out);
     return out;
@@ -252,6 +290,15 @@
     if ((m = /^at\s+(.+)$/i.exec(t)) && some(w.places)) {
       const p = placeValue(w, m[1]);
       return p.error ? p : { test: (s) => ((s.marks && s.marks.at) || "") === p.value, place: p.value };
+    }
+    if ((m = /^(?:(.+?)\s+)?(?:has|have|holds?|carr(?:y|ies))\s+(.+)$/i.exec(t)) && some(w.items)) {
+      const it = itemByName(w, m[2]);
+      if (it) {
+        if (!m[1] || /^(?:the\s+)?(?:party|we|us)$/i.test(m[1])) return { test: (s) => { const x = itemOf(s, it.id); return x.qty > 0 && !placeOf(w, x.holder || ""); } };
+        const c = w.characters.find((x) => lower(x.name) === lower(m[1].trim()));
+        if (!c) return { error: `There's no one called "${m[1].trim()}".` };
+        return { test: (s) => { const x = itemOf(s, it.id); return x.qty > 0 && x.holder === c.id; } };
+      }
     }
     if ((m = /^fact\s*[:\-–—]?\s*(.+)$/i.exec(t))) { const f = lower(m[1].trim()); return { test: (s) => s.facts.some((x) => lower(x) === f) }; }
     if ((m = /^not\s+(.+)$/i.exec(t))) {
@@ -376,6 +423,15 @@
     if (!optText(q, "text", LIMITS.placeText)) errs.push(`${q.title}: the description is limited to ${LIMITS.placeText} characters.`);
     return errs;
   }
+  function checkItem(x) {
+    if (!plain(x) || !ID.test(x.id) || !keysOnly(x, ["id", "name", "text", "holder", "qty"])) return ["An item is damaged."];
+    const errs = [];
+    if (!okName(x.name, LIMITS.label) || /[;,]/.test(x.name)) errs.push(`An item needs a name of up to ${LIMITS.label} characters, without commas.`);
+    if (!optText(x, "text", LIMITS.placeText)) errs.push(`${x.name || "An item"}: the description is limited to ${LIMITS.placeText} characters.`);
+    if (!Number.isSafeInteger(x.qty) || x.qty < 0 || x.qty > LIMITS.itemQty) errs.push(`${x.name || "An item"}: the count is 0 to ${LIMITS.itemQty}.`);
+    if (has(x, "holder") && (typeof x.holder !== "string" || !ID.test(x.holder))) errs.push(`${x.name || "An item"}: who holds it is damaged.`);
+    return errs;
+  }
   function checkCue(c) {
     if (!plain(c) || !keysOnly(c, ["when", "cue", "params"]) || !okName(c.when, 200) || typeof c.cue !== "string" || !/^[a-z][a-z0-9.-]{0,40}$/.test(c.cue)) return ["A presentation cue is damaged."];
     if (has(c, "params") && (!plain(c.params) || Object.keys(c.params).length > 8 || !Object.keys(c.params).every((k) => /^[a-z][a-zA-Z0-9]{0,23}$/.test(k) && prim(c.params[k]) && (typeof c.params[k] !== "string" || okText(c.params[k], 80))))) return [`The cue ${c.cue} has damaged settings.`];
@@ -400,6 +456,7 @@
     errs.push(...listErrs(w, "events", LIMITS.events, checkEvent, "Events"));
     errs.push(...listErrs(w, "quests", LIMITS.quests, checkQuest, "Quests"));
     errs.push(...listErrs(w, "presentation", LIMITS.cues, checkCue, "Presentation"));
+    errs.push(...listErrs(w, "items", LIMITS.items, checkItem, "Items"));
     if (errs.length) return errs;
     const places = w.places || [], cfs = w.charFields || [];
     if (new Set(places.map((p) => lower(p.name))).size !== places.length) errs.push("Two places share a name.");
@@ -414,6 +471,12 @@
         const v = parseValue({ ...f, label: `${c.name} ${f.label}` }, c.stats[f.id]);
         if (v.error || v.value !== c.stats[f.id]) errs.push(`${c.name} ${f.label}: saved value doesn't fit.`);
       }
+    }
+    const items = w.items || [], taken = new Set(w.fields.map((f) => lower(f.label)));
+    if (new Set(items.map((x) => lower(x.name))).size !== items.length) errs.push("Two items share a name.");
+    for (const x of items) {
+      if (taken.has(lower(x.name))) errs.push(`${x.name} is both a field and an item.`);
+      if (x.holder && !w.characters.some((c) => c.id === x.holder) && !places.some((p) => p.id === x.holder)) errs.push(`${x.name} is held by someone who isn't in the world.`);
     }
     const pairs = new Set();
     for (const r of w.relations || []) {
@@ -619,7 +682,7 @@
     if (!Number.isSafeInteger(w.turns) || w.turns < 0) errors.push("The turn count must be a whole number.");
     if (!Array.isArray(w.log) || !w.log.length || w.log.length > LIMITS.log) errors.push(`The log keeps 1 to ${LIMITS.log} entries.`);
     for (const k of Object.keys(w)) if (!["id", "schemaVersion", "rev", "createdAt", "updatedAt", "visibility", "name", "premise", "seed", "fields", "values", "facts", "characters", "turns", "log",
-      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin"].includes(k)) errors.push(`Unknown world property ${k}.`);
+      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items"].includes(k)) errors.push(`Unknown world property ${k}.`);
     if (!errors.length) errors.push(...checkModel(w));
     /* the history is only worth checking once the current state itself is sound */
     if (!errors.length) errors.push(...historyChecked(w));
@@ -838,6 +901,10 @@
       const f = placeField(world);
       return f ? { op: { kind: "set", slot: slot(world, f.id), raw: m[1] } } : null;
     }
+    if (some(world.items)) {
+      const ie = readItemEffect(world, clause);
+      if (ie) return ie;
+    }
     const hit = findTarget(world, clause);
     if (!hit) {
       const looks = /^([^\s=:+\-−→]{1,40}(?:\s[^\s=:+\-−→]{1,40}){0,3})\s*(?:[-+−–]\s*\d+(?:\.\d+)?|=\s*\S|→\s*\S|->\s*\S)\s*$/.exec(clause) || /^(.{1,40}?)\s*(?:=|→|->)\s*\S/.exec(clause);
@@ -850,6 +917,33 @@
     if ((m = /^(?:=|:|→|->|becomes|is now)\s*(.+)$/i.exec(rest))) return { op: { kind: "set", slot: hit.slot, raw: m[1] } };
     if (!rest) return { error: `Say what happens to ${hit.slot.label}: "${hit.slot.label} +1", "${hit.slot.label} = …".` };
     return null; /* "Gold glints in the dark" is narration that happens to start with a field name */
+  }
+  /* Items: "get the Lantern", "find a Rope", "use the Key", "drop the Lantern" (leave it here), "give the Key to Mara",
+     "take the Lantern from Mara". Counts and moves are ordinary changes to item.<id> and held.<id>, so they show, commit
+     and undo like any other. Anything that doesn't name an item is left to the rest of the grammar. */
+  function readItemEffect(world, clause) {
+    let m, it;
+    const qty = (it) => slot(world, "item." + it.id), held = (it) => slot(world, "held." + it.id);
+    if ((m = /^give\s+(.+?)\s+(?:to|back to)\s+(.+)$/i.exec(clause)) && (it = itemByName(world, m[1]))) {
+      return { op: { kind: "set", slot: held(it), raw: m[2], give: true } };
+    }
+    if ((m = /^(?:take|get|grab)\s+(.+?)\s+(?:from|off)\s+(.+)$/i.exec(clause)) && (it = itemByName(world, m[1]))) {
+      const from = holderValue(world, m[2]);
+      if (from.error) return from;
+      return { op: { kind: "set", slot: held(it), raw: "", give: true, from: from.value } };
+    }
+    if ((m = /^(?:drop|leave|set down|put down|bury|hide)\s+(.+?)(?:\s+(?:here|there|at\s+.+|in\s+.+))?$/i.exec(clause)) && (it = itemByName(world, m[1]))) {
+      const at = /\s+(?:at|in)\s+(.+)$/i.exec(clause.slice(m[0].indexOf(m[1]) + m[1].length));
+      if (!some(world.places)) return { op: { kind: "delta", slot: qty(it), by: -1 } };
+      return { op: { kind: "set", slot: held(it), raw: at ? at[1] : "", leave: !at, give: true } };
+    }
+    if ((m = /^(?:get|find|take|pick up|grab|gain|earn|loot|buy|receive|collect|craft|forge|make)\s+(.+)$/i.exec(clause)) && (it = itemByName(world, m[1]))) {
+      return { op: { kind: "delta", slot: qty(it), by: 1, pick: held(it) } };
+    }
+    if ((m = /^(?:use|spend|lose|break|consume|eat|drink|burn|throw|sell|use up)\s+(.+)$/i.exec(clause)) && (it = itemByName(world, m[1]))) {
+      return { op: { kind: "delta", slot: qty(it), by: -1, spend: true } };
+    }
+    return null;
   }
   /** Where the party may go from here: along a path either way. A place with no paths at all is open to anywhere. */
   function reachable(world, st, to) {
@@ -864,6 +958,26 @@
   function apply(op, st, opts = {}) {
     const sl = op.slot, cur = sl.get(st);
     if (op.kind === "toggle") return { value: !cur };
+    let pickUp = false;
+    if (sl.item) {
+      const w = opts.world, it = itemOf(st, sl.item), at = (st.marks && st.marks.at) || "";
+      const lying = it.qty > 0 ? placeOf(w, it.holder || "") : null, here = !!lying && lying.id === at;
+      if (op.pick) {
+        if (here) return { value: cur, pickUp: true };
+        if (lying && !opts.forced) return { error: `The ${it.name} is ${whereIs(w, it)}.` };
+        pickUp = it.qty === 0 && !!it.holder;
+      }
+      if (!opts.forced) {
+        if (op.spend && it.qty < 1) return { error: `There's no ${it.name} to use.` };
+        if (op.spend && lying && !here) return { error: `The ${it.name} is ${whereIs(w, it)}, not with the party.` };
+        if (op.give) {
+          if (it.qty < 1) return { error: `There's no ${it.name} to move.` };
+          if (op.from !== undefined && (it.holder || "") !== op.from) return { error: `The ${it.name} is with ${whereIs(w, it)}.` };
+          if (lying && !here) return { error: `The ${it.name} is ${whereIs(w, it)}.` };
+        }
+      }
+      if (op.leave) { if (!at) return { error: "The party isn't anywhere yet, so there's nowhere to leave it." }; return { value: at }; }
+    }
     if (op.kind === "delta") {
       if (sl.type !== "int" && sl.type !== "number") return { error: `${sl.label} isn't a number, so it can't go up or down.` };
       if (sl.type === "int" && !Number.isInteger(op.by)) return { error: `${sl.label} moves in whole numbers.` };
@@ -872,7 +986,9 @@
         if (typeof sl.def.min === "number") next = Math.max(sl.def.min, next);
         if (typeof sl.def.max === "number") next = Math.min(sl.def.max, next);
       }
-      return bounded(sl.def, next);
+      const out = bounded(sl.def, next);
+      if (pickUp && !out.error) out.pickUp = true;
+      return out;
     }
     const r = sl.parse(op.raw);
     if (!r.error && op.travel && !opts.forced) { const why = reachable(opts.world, st, r.value); if (why) return { error: why }; }
@@ -902,7 +1018,16 @@
     const doOp = (op, opts) => {
       const r = apply(op, st, { world, ...opts });
       if (r.error) { errors.push(r.error); return false; }
-      touch(op.slot); op.slot.set(st, r.value); return true;
+      touch(op.slot); op.slot.set(st, r.value);
+      /* picking up an item that lies here moves it into the pack */
+      if (r.pickUp && op.pick.get(st)) { touch(op.pick); op.pick.set(st, ""); }
+      if (op.slot.item && (op.pick || op.spend || op.give)) {
+        const it = itemOf(st, op.slot.item), n = it.name;
+        if (op.pick) beat("item", it.qty > 1 ? `${n} goes into the pack (${it.qty} now).` : `${n} goes into the pack.`);
+        else if (op.spend) beat("item", it.qty ? `${n} used (${it.qty} left).` : `The last ${n} is used.`);
+        else beat("item", !it.holder ? `The ${n} goes back into the pack.` : placeOf(world, it.holder) ? `The ${n} is left ${whereIs(world, it)}.` : `${whereIs(world, it)} now carries the ${n}.`);
+      }
+      return true;
     };
     const runEffects = (list, where) => {
       for (const c of list) {
@@ -1140,6 +1265,7 @@
     Rule: { key: "rules", max: LIMITS.rules, prefix: "ru", name: (x) => x.name, check: checkRule, make: makeRule },
     Event: { key: "events", max: LIMITS.events, prefix: "ev", name: (x) => x.title, check: checkEvent, make: makeEvent },
     Quest: { key: "quests", max: LIMITS.quests, prefix: "qu", name: (x) => x.title, check: checkQuest, make: makeQuest },
+    Item: { key: "items", max: LIMITS.items, prefix: "it", name: (x) => x.name, check: checkItem, make: makeItem },
   };
   const tidy = (v) => (v == null ? "" : String(v).trim());
   const setOpt = (o, k, v) => { const t = tidy(v); if (t) o[k] = t; else delete o[k]; };
@@ -1190,9 +1316,19 @@
     setOpt(q, "text", input.text);
     return { item: q };
   }
+  function makeItem(input, w, old) {
+    const x = { id: old ? old.id : tidy(input.id) || newId("it"), name: tidy(input.name) };
+    setOpt(x, "text", input.text);
+    const q = input.qty === undefined || tidy(input.qty) === "" ? (old ? old.qty : 1) : Number(tidy(input.qty));
+    x.qty = q;
+    const h = input.holder === undefined ? { value: old ? old.holder || "" : "" } : holderValue(w, tidy(input.holder));
+    if (h.error) return h;
+    if (h.value) x.holder = h.value;
+    return { item: x };
+  }
   /** add/update/remove one item of a collection on a working copy of the world, keeping its references whole. */
   function defineItem(next, change) {
-    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
+    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest|Item)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
     const items = next[kind.key] || [];
     const i = verb === "add" ? -1 : items.findIndex((x) => x.id === change.id);
     if (verb !== "add" && i < 0) return { error: `That ${m[2].toLowerCase()} isn't in this world.` };
@@ -1200,6 +1336,7 @@
     if (verb === "remove") {
       const gone = items[i];
       if (kind.key === "places" && marks.at === gone.id) return { error: `The party is at ${gone.name}. Move them before removing it.` };
+      if (kind.key === "places") { const lies = (next.items || []).find((x) => x.holder === gone.id); if (lies) return { error: `${lies.name} lies at ${gone.name}. Move it before removing the place.` }; }
       if (kind.key === "events" && marks.pending === gone.id) return { error: `"${gone.title}" is waiting for an answer.` };
       items.splice(i, 1);
       if (kind.key === "places") for (const p of items) if (p.links) { p.links = p.links.filter((x) => x !== gone.id); if (!p.links.length) delete p.links; }
@@ -1279,6 +1416,8 @@
         if (i < 0) return { ok: false, error: "That character isn't in this world." };
         const tie = (next.relations || []).find((r) => r.a === change.id || r.b === change.id);
         if (tie) return { ok: false, code: "invalid", error: `${next.characters[i].name} is in the relationship ${tie.label}. Remove that first.` };
+        const kept = (next.items || []).find((x) => x.holder === change.id);
+        if (kept) return { ok: false, code: "invalid", error: `${next.characters[i].name} holds the ${kept.name}. Give it to someone else first.` };
         note = `Removed ${next.characters[i].name}`; next.characters.splice(i, 1);
         break;
       }
@@ -1293,7 +1432,8 @@
       case "addRelation": case "updateRelation": case "removeRelation":
       case "addRule": case "updateRule": case "removeRule":
       case "addEvent": case "updateEvent": case "removeEvent":
-      case "addQuest": case "updateQuest": case "removeQuest": {
+      case "addQuest": case "updateQuest": case "removeQuest":
+      case "addItem": case "updateItem": case "removeItem": {
         const r = defineItem(next, change);
         if (r.error) return { ok: false, code: r.code || "invalid", error: r.error };
         note = r.note;
@@ -1390,7 +1530,7 @@
     const name = tidy(opts.name) || `${world.name} · from turn ${st.turns}`.slice(0, LIMITS.name);
     const w = { id: opts.id || newId("w"), schemaVersion: SCHEMA, rev: 1, createdAt: at, updatedAt: at, visibility: "private-local", name, premise: world.premise,
       seed: mix(world.seed, world.id, rev, "branch") };
-    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation"]) if (st[k] !== undefined) w[k] = clone(st[k]);
+    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items"]) if (st[k] !== undefined) w[k] = clone(st[k]);
     w.turns = 0;
     w.origin = { worldId: world.id, rev, digest: r.entry.digestAfter, name: world.name.slice(0, LIMITS.name), turn: st.turns };
     w.log = [sealed({ rev: 1, kind: "define", at, note: "World created", digestAfter: digest(w) }, [])];
@@ -1492,6 +1632,7 @@
       const st = work(world);
       for (const p of world.places) if (!here || (p.id !== here.id && !reachable(world, st, p.id))) out.push({ label: `Go to ${p.name}`, action: `go to ${p.name}`, kind: "travel" });
     }
+    if (here) for (const it of world.items || []) if (it.qty > 0 && it.holder === here.id) out.push({ label: `Pick up the ${it.name}`, action: `get the ${it.name}`, kind: "item" });
     for (const q of world.quests || []) if (!(world.marks && (world.marks.done || []).includes(q.id))) out.push({ label: q.title, action: "", kind: "quest", hint: q.text || q.goal });
     return out.slice(0, limit);
   }
@@ -1508,10 +1649,11 @@
       relations: (world.relations || []).map((r) => ({ between: [nameOf(world, r.a), nameOf(world, r.b)], label: r.label, value: r.value })),
       place: here ? { name: here.name, text: here.text, paths: (world.places || []).filter((p) => p.id !== here.id && !reachable(world, work(world), p.id)).map((p) => p.name) } : null,
       quests: (world.quests || []).map((q) => ({ title: q.title, done: (marks.done || []).includes(q.id) })),
+      items: (world.items || []).map((x) => ({ name: x.name, count: x.qty, with: whereIs(world, x), text: x.text })),
       waiting: pending ? { event: pending.title, text: pending.text, choices: pending.choices.map((c) => c.label) } : null,
       facts: world.facts.slice(-20), recent,
       grammar: ["<Field> +N / -N / = value", "set <Field> to <value>", "toggle <Field>", "gain/lose N <Field>", "<Name> <Stat> +N", "<A> and <B> <Relation> +N",
-        "go to <Place>", "fact: <new fact>", "roll NdS[+M] [vs T then … else …]", "check <Stat> vs T [with <Name>]", "choose N"],
+        "go to <Place>", "get/use/drop <Item>", "give <Item> to <Name>", "fact: <new fact>", "roll NdS[+M] [vs T then … else …]", "check <Stat> vs T [with <Name>]", "choose N"],
       cues: caps ? [...caps.values()].filter((c) => c.status === "available" || (opts.providers || []).includes(c.provider)).map((c) => ({ id: c.id, kind: c.kind, params: c.params })) : [],
       answer: { narration: "prose, no effects", effects: ["effect clauses from the grammar"], facts: ["new facts"], cues: [{ cue: "an id from cues", params: {} }] },
     };
@@ -1770,5 +1912,5 @@
 
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL,
-    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS };
+    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName };
 });

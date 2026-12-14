@@ -85,7 +85,13 @@
     const toggles = world.fields.filter((f) => f.type === "boolean" && world.values[f.id] !== true && words(f.label).some((w) => lower(intent).includes(w.replace(/(ed|s)$/, ""))));
     const memory = (world.facts || []).slice().reverse().find((f) => (here && mentions(f, here.name)) || (actor && mentions(f, actor.name))) || null;
     const quest = (world.quests || []).find((q) => !(marks.done || []).includes(q.id)) || null;
-    return { here, actor, partner, bond, stat, kind, goTo, costs, gains, toggles, memory, quest, statOf, pending: marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null };
+    /* items: the one the intent names, and whatever lies here to be found */
+    const isPlace = (id) => (world.places || []).some((p) => p.id === id);
+    const items = (world.items || []).filter((x) => x.qty > 0);
+    const item = items.filter((x) => mentions(intent, x.name)).sort((x, y) => lower(intent).indexOf(lower(x.name)) - lower(intent).indexOf(lower(y.name)))[0] || null;
+    const lying = here ? items.filter((x) => x.holder === here.id) : [];
+    const carried = item && (!item.holder || !isPlace(item.holder)) ? item : null;
+    return { here, actor, item, carried, lying, itemHere: item && here && item.holder === here.id ? item : null, partner, bond, stat, kind, goTo, costs, gains, toggles, memory, quest, statOf, pending: marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null };
   }
 
   /* ---------- the offline storyteller ---------- */
@@ -127,6 +133,18 @@
       const narration = s.here ? `${a} leads the way out of ${s.here.name}, toward ${where}.` : `${a} leads the way toward ${where}.`;
       return { narration, effects, facts, cues: [], why, source: "loom" };
     }
+    // a plain move of an item: picking up what lies here, or handing something over
+    if (s.itemHere && /^(?:(?:\S+\s+)?(?:picks? up|takes?|gets?|grabs?|collects?))\b|^(pick up|take|get|grab|collect)\b/i.test(intent)) {
+      effects.push(`get the ${s.itemHere.name}`);
+      why.push(`The ${s.itemHere.name} lies right here, so ${a} simply takes it.`);
+      return { narration: `${a} picks up the ${s.itemHere.name}.`, effects, facts, cues: [], why, source: "loom" };
+    }
+    const giveTo = s.carried && /\b(?:give|hand|pass|toss)s?\b/i.test(intent) ? cast.find((c) => c.id !== s.carried.holder && mentions(intent, c.name) && (!s.actor || c.id !== s.actor.id || s.carried.holder)) : null;
+    if (giveTo) {
+      effects.push(`give the ${s.carried.name} to ${giveTo.name}`);
+      why.push(`Handing over the ${s.carried.name} needs no luck, so it simply happens.`);
+      return { narration: `${a} hands the ${s.carried.name} to ${giveTo.name}.`, effects, facts, cues: [], why, source: "loom" };
+    }
     // a test of the actor, with consequences drawn from what this world can spend and gain
     const parts = [];
     const scene = s.here ? firstSentence(s.here.text) : "";
@@ -135,7 +153,11 @@
     if (s.memory) parts.push(`${a} remembers: ${s.memory.replace(/[.!]$/, "")}.`);
     if (s.bond) parts.push(s.bond.value < 0 ? `${s.partner.name} keeps a careful distance.` : s.bond.value >= 3 ? `${s.partner.name} is right there with them.` : `${s.partner.name} watches to see how it goes.`);
     const success = [], failure = [];
-    const gain = s.toggles[0] ? null : s.gains.length ? s.gains[rnd(s.gains.length)] : null;
+    const consumes = s.carried && /\b(?:drink|drinks|eat|eats|burn|burns|throw|throws|spend|spends|use up|uses up|break|breaks)\b/i.test(intent);
+    if (consumes) { effects.push(`use the ${s.carried.name}`); why.push(`${cap(intent.split(/\s+/).find((w) => /^(drink|eat|burn|throw|spend|use|break)/i.test(w)) || "using")} the ${s.carried.name} spends one.`); }
+    const found = s.itemHere || (s.kind === "mind" && s.lying.length ? s.lying[rnd(s.lying.length)] : null);
+    if (found) { success.push(`get the ${found.name}`); why.push(`The ${found.name} lies here, so success finds it and puts it in the pack.`); }
+    const gain = found || s.toggles[0] ? null : s.gains.length ? s.gains[rnd(s.gains.length)] : null;
     const cost = s.costs.length ? s.costs[rnd(s.costs.length)] : null;
     if (s.toggles[0]) { success.push(`${s.toggles[0].label} = yes`); why.push(`You named "${s.toggles[0].label}", so success makes it so.`); }
     else if (gain) { success.push(`${gain.label} +${1 + rnd(2)}`); why.push(`${gain.label} is something this world lets you gain.`); }
@@ -149,9 +171,10 @@
       success.push(`${s.actor.name} ${s.stat.label} +1`);
       why.push(`Nothing here is worth taking, so success sharpens ${a}'s ${s.stat.label}.`);
     }
-    const vs = 10 + rnd(5);
+    const vs = 10 + rnd(5) - (s.carried ? 2 : 0);
+    if (s.carried) why.push(`The ${s.carried.name} helps, so the bar is 2 lower.`);
     const branch = (success.length ? ` then ${success.join(", ")}` : "") + (failure.length ? ` else ${failure.join(", ")}` : "");
-    const r2 = ["places", "charFields", "relations", "rules", "events", "quests"].some((k) => Array.isArray(world[k]) && world[k].length);
+    const r2 = ["places", "charFields", "relations", "rules", "events", "quests", "items"].some((k) => Array.isArray(world[k]) && world[k].length);
     if (s.stat && s.actor && r2) {
       effects.push(`check ${s.stat.label} vs ${vs} with ${s.actor.name}${branch}`);
       why.unshift(s.kind && KINDS[s.kind].stat.test(s.stat.label) ? `This is a test of ${s.stat.label}, so ${a} rolls it against ${vs}.` : `${a}'s strongest stat is ${s.stat.label}, so that is what's tested, against ${vs}.`);
