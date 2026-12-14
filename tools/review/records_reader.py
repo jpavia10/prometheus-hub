@@ -31,6 +31,16 @@ with sync_playwright() as p:
         assert 'Attachment unavailable' in page.locator('.r-reader-status').inner_text()
         page.locator('.r-reader input[type=file]').set_input_files({'name':'synthetic.txt','mimeType':'text/plain','buffer':b'different'})
         page.locator('.r-reader-status').get_by_text('File does not match',exact=False).wait_for()
+        # A matching fingerprint does not guarantee that the subsequent preview read succeeds.
+        page.evaluate("window.__originalFileText = File.prototype.text; File.prototype.text = function(){return Promise.reject(new Error('synthetic read failure'))}")
+        page.locator('.r-reader input[type=file]').set_input_files({'name':'synthetic.txt','mimeType':'text/plain','buffer':b'<script>window.__recordsExecuted=true</script>'})
+        page.locator('.r-reader-status').get_by_text('preview could not be read',exact=False).wait_for()
+        assert page.locator('.r-reader-preview pre').count()==0
+        page.evaluate("File.prototype.text = window.__originalFileText; delete window.__originalFileText")
+        page.locator('.r-reader input[type=file]').set_input_files([])
+        page.locator('.r-reader input[type=file]').set_input_files({'name':'synthetic.txt','mimeType':'text/plain','buffer':b'<script>window.__recordsExecuted=true</script>'})
+        assert 'window.__recordsExecuted' in page.locator('.r-reader-preview pre').inner_text()
+        assert page.evaluate("!window.__recordsExecuted")
         assert page.evaluate("JSON.parse(localStorage.getItem('prometheus.records.docs')).length===2")
         print(f'PASS {w}x{h}: ranked catalogue, verified text shown inert, reload missing source, mismatched file rejected')
         c.close()
