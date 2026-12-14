@@ -4,13 +4,13 @@ import { createTransitionPlayer } from "./player.mjs";
 const qs = new URLSearchParams(location.search);
 const $ = (s) => document.querySelector(s);
 const descriptors = {};
-const lat = []; const evt = []; const ends = [];
-window.__ptx = { lat, evt, ends, ready: false };
+const lat = []; const evt = []; const ends = []; const events = [];
+window.__ptx = { lat, evt, ends, events, ready: false };
 
 const player = createTransitionPlayer({
   mediaBase: qs.get("media") || null,
   level: qs.get("level") || "expressive",
-  onEvent: (e) => { if (e.type === "end") ends.push(e); },
+  onEvent: (e) => { events.push(e); if (e.type === "end") ends.push(e); },
 });
 window.__ptx.player = player;
 

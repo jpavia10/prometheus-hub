@@ -25,7 +25,9 @@ export function mount(env) {
     C.fillStyle = g; C.beginPath(); C.arc(0, 0, R, 0, Math.PI * 2); C.fill();
     // milled rim
     C.lineWidth = Math.max(1, R * 0.012);
-    for (let i = 0; i < 120; i++) { const a = (i / 120) * Math.PI * 2, lit = 0.5 + 0.5 * Math.cos(a - light); C.strokeStyle = "rgba(" + (150 + 100 * lit | 0) + "," + (110 + 80 * lit | 0) + "," + (60 + 40 * lit | 0) + ",0.9)"; C.beginPath(); C.moveTo(Math.cos(a) * R * 0.93, Math.sin(a) * R * 0.93); C.lineTo(Math.cos(a) * R, Math.sin(a) * R); C.stroke(); }
+    for (let b = 0; b < 6; b++) { const lit = (b + 0.5) / 6; C.strokeStyle = "rgba(" + (150 + 100 * lit | 0) + "," + (110 + 80 * lit | 0) + "," + (60 + 40 * lit | 0) + ",0.9)"; C.beginPath();
+      for (let i = 0; i < 96; i++) { const a = (i / 96) * Math.PI * 2, l = 0.5 + 0.5 * Math.cos(a - light); if (Math.min(5, l * 6 | 0) !== b) continue; C.moveTo(Math.cos(a) * R * 0.93, Math.sin(a) * R * 0.93); C.lineTo(Math.cos(a) * R, Math.sin(a) * R); }
+      C.stroke(); }
     // beaded border
     for (let i = 0; i < 64; i++) { const a = (i / 64) * Math.PI * 2, lit = Math.max(0, Math.cos(a - light)); C.fillStyle = "rgba(255,226,170," + (0.15 + 0.75 * lit * lit) + ")"; C.beginPath(); C.arc(Math.cos(a) * R * 0.86, Math.sin(a) * R * 0.86, R * 0.022, 0, Math.PI * 2); C.fill(); }
     // raised relief: a wreath of leaves, each lit by the raking light according to its facing

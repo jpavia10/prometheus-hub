@@ -9,6 +9,9 @@ export function mount(env) {
   const ctx = stage(env);
   const immersive = env.level === "immersive";
   const rand = rng(4);
+  // one pre-rendered glow sprite instead of a radial gradient per node per frame
+  const glow = document.createElement("canvas"); glow.width = glow.height = 64;
+  { const g = glow.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,244,220,1)"); r.addColorStop(0.2, "rgba(236,200,130,0.4)"); r.addColorStop(1, "rgba(236,200,130,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }
   const N = immersive ? 64 : 38;
   const nodes = Array.from({ length: N }, () => ({ x: rand(), y: rand(), z: 0.25 + rand() * 0.75, b: rand() }));
   const edges = [];
@@ -47,8 +50,8 @@ export function mount(env) {
     for (const [i, j, r] of edges) { const k = seg(form, r * 0.6, r * 0.6 + 0.4); if (k <= 0) continue; const [x1, y1] = proj(nodes[i]), [x2, y2] = proj(nodes[j]);
       ctx.strokeStyle = "rgba(226,186,110," + (0.5 * k * (1 - pass * 0.6)) + ")"; ctx.lineWidth = Math.max(1, env.dpr * 0.8); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + (x2 - x1) * k, y1 + (y2 - y1) * k); ctx.stroke(); }
     for (const n of nodes) { const k = seg(form, n.b * 0.5, n.b * 0.5 + 0.3); if (k <= 0) continue; const [x, y] = proj(n), r = (1 + n.z * 2.4) * env.dpr * (1 + pass * 2);
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r * 5); g.addColorStop(0, "rgba(255,244,220," + 0.9 * k + ")"); g.addColorStop(0.25, "rgba(236,200,130," + 0.35 * k + ")"); g.addColorStop(1, "rgba(236,200,130,0)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 5, 0, Math.PI * 2); ctx.fill(); }
+      ctx.globalAlpha = 0.9 * k; ctx.drawImage(glow, x - r * 5, y - r * 5, r * 10, r * 10); }
+    ctx.globalAlpha = 1;
     ctx.restore();
   }
   return {

@@ -50,9 +50,9 @@
  },
  "variants": {
   "portrait": {
-   "video": null,
+   "video": "transitions/foundry-emerge-portrait@1",
    "plate": "transitions/plate-foundry-workshop-9x16@1",
-   "poster": "transitions/plate-foundry-workshop-9x16@1",
+   "poster": "transitions/foundry-emerge-portrait-poster-last@1",
    "fit": "cover-focal",
    "focal": {
     "x": 0.5,
