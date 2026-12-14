@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-mythos-r1-engine-20261214-1652",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49338610821",
+   "before": {
+    "ref": "main",
+    "commit": "3a9802e202fecb7537535a00d07073c78f5190ac"
+   },
+   "after": {
+    "ref": "duet/mythos-r1-engine",
+    "commit": "0c99b3a51fe1eddeb8222083b7a5d38a29ce4657"
+   },
+   "taken": "2026-12-14T16:56:51Z"
+  },
+  {
    "label": "duet-mythos-r1-engine-20261214-1639",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49337373232",
