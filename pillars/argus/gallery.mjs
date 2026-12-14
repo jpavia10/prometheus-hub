@@ -1,7 +1,7 @@
-import {PAGE_SIZE,MAX_PREVIEW_PIXELS,openArchive,scanIndex,readPhoto,metadata,filterPage,thumbnail,urlPool,photoId,photoRef} from "./gallery-core.mjs";
+import {PAGE_SIZE,MAX_PREVIEW_PIXELS,openArchive,scanIndex,readPhoto,exactPhoto,supportedRaster,metadata,filterPage,thumbnail,urlPool,photoId,photoRef} from "./gallery-core.mjs";
 const $=id=>document.getElementById(id),el=(tag,value,cls)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;};
 const pool=urlPool(URL,PAGE_SIZE),viewerPool=urlPool(URL,1),dialog=$("photo-dialog");
-let db=null,rows=[],page=0,epoch=0,openEpoch=0,refreshEpoch=0,selected=null,returnFocus=null,ended=false,truncated=false,invalid=0,thumbQueue=Promise.resolve();
+let db=null,dbOpening=null,rows=[],page=0,epoch=0,openEpoch=0,refreshEpoch=0,selected=null,returnFocus=null,ended=false,truncated=false,invalid=0,thumbQueue=Promise.resolve();
 function status(value){$("gallery-status").textContent=value;}
 function filters(){return {source:$("source").value,album:$("album").value,tag:$("tag").value,query:$("search").value,page};}
 function options(id,values,label){
@@ -49,14 +49,13 @@ async function open(id){
  if(!dialog.open)dialog.showModal();$("photo-close").focus();
  if(photoId(location.hash)!==id)history.replaceState(null,"",location.pathname+location.search+"#rec="+encodeURIComponent(photoRef(id)));
  try{
-  const indexed=rows.find(x=>x.id===id);
-  let row=await readPhoto(db,indexed?.key??id);
-  if(!row&&/^\d+$/.test(id)&&Number.isSafeInteger(Number(id)))row=await readPhoto(db,Number(id));
+  const row=await exactPhoto(db,id);
   if(token!==openEpoch||!dialog.open||ended)return;
   const m=metadata(row);
   if(!m||m.id!==id){$("photo-status").textContent="This exact photo is not available on this device. No substitute was fetched.";$("photo-title").textContent="Unavailable photo";return;}
   $("photo-title").textContent=m.caption;showMeta(m);
   if(!m.hasBlob){$("photo-status").textContent="The exact metadata exists, but the stored image is missing.";return;}
+  if(!supportedRaster(row.blob)){$("photo-status").textContent="Stored format is not supported for local raster preview. Metadata retained.";return;}
   if(!m.width||!m.height||m.width*m.height>MAX_PREVIEW_PIXELS||m.bytes>32*1024*1024){$("photo-status").textContent="Photo exceeds the local inspection budget, or its dimensions are unknown. Metadata remains available.";return;}
   const img=el("img");img.alt=m.caption;
   const u=viewerPool.add(row.blob);img.src=u;
@@ -68,7 +67,7 @@ async function open(id){
 dialog.addEventListener("close",()=>{
  const old=selected;selected=null;clearViewer();
  if(photoId(location.hash)===old)history.replaceState(null,"",location.pathname+location.search);
- if(returnFocus?.isConnected)returnFocus.focus();else $("search").focus();
+ if(returnFocus?.isConnected&&returnFocus!==document.body)returnFocus.focus();else $("search").focus();
  returnFocus=null;
 });
 $("photo-close").onclick=()=>dialog.close();
@@ -76,13 +75,18 @@ $("photo-link").onclick=async()=>{const id=selected;if(!id)return;try{await navi
 async function refresh(){
  const t=++refreshEpoch;clearTiles();if(dialog.open)dialog.close();status("Reading metadata only…");
  try{
-  if(!db)db=await openArchive();
+  if(!db){
+   if(!dbOpening)dbOpening=openArchive().finally(()=>{dbOpening=null;});
+   const opened=await dbOpening;
+   if(ended){opened?.close();return;}
+   db=opened;
+  }
   const index=await scanIndex(db);
   if(t!==refreshEpoch||ended)return;
   rows=index.rows.sort((a,b)=>b.at.localeCompare(a.at)||a.id.localeCompare(b.id));truncated=index.truncated;invalid=index.invalid;
   options("source",rows.map(r=>r.pillar),"All sources");options("album",rows.map(r=>r.pairId),"All albums");options("tag",rows.flatMap(r=>r.tags),"All tags");
   page=0;draw();const target=photoId(location.hash);if(target)open(target);
- }catch(e){if(t===refreshEpoch){rows=[];draw();status(e.message);}}
+ }catch(e){if(t===refreshEpoch&&!ended){db?.close();db=null;rows=[];draw();status(e.message);}}
 }
 for(const id of ["source","album","tag","search"])$(id).addEventListener(id==="search"?"input":"change",()=>{page=0;draw();});
 $("prev").onclick=()=>{page--;draw();$("gallery").scrollIntoView({block:"start",behavior:"instant"});};
