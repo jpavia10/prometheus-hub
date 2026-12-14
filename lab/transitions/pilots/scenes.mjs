@@ -844,4 +844,85 @@ Object.assign(JOURNEYS, {
     },
   },
 });
+/* ---- Journeys, batch 8: Foundry Quarter (forge, daedalus, atlas, iris) ---- */
+Object.assign(JOURNEYS, {
+  forge: {
+    passage(c, g, t, k, s, T) { // down the bench aisle: bays of hanging tools recede, a seam of hot iron runs ahead along the floor; sparks fly where your pointer is
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.44, mx = px(g, s), beat = Math.pow(Math.max(0, Math.sin(T / 640 * Math.PI)), 8);
+      c.fillStyle = "#0d0a09"; c.fillRect(0, 0, W, H); c.fillStyle = "#17110d"; c.beginPath(); c.moveTo(0, H); c.lineTo(vx, vy); c.lineTo(W, H); c.fill();
+      c.fillStyle = "rgba(255,150,60," + (0.55 + 0.25 * beat) + ")"; c.beginPath(); c.moveTo(vx - u * 0.003, vy); c.lineTo(vx + u * 0.003, vy); c.lineTo(vx + u * 0.04, H); c.lineTo(vx - u * 0.04, H); c.fill(); glow(c, "255,150,60", vx, vy, u * 0.1, 0.5 + 0.2 * beat);
+      for (let i = 9; i >= 0; i--) { const { d, a } = recede(t, i, 10); for (const sd of [-1, 1]) { const x = vx + sd * W * 0.36 * d, y = vy + H * 0.36 * d, bw = W * 0.12 * d, bh = H * 0.05 * d;
+          c.fillStyle = "rgba(60,42,30," + a + ")"; c.fillRect(sd > 0 ? x : x - bw, y - bh, bw, bh); c.strokeStyle = "rgba(150,120,95," + 0.7 * a + ")"; c.lineWidth = 1 + d * 2;
+          for (let j = 0; j < 4; j++) { const ty = y - bh - H * 0.22 * d; c.save(); c.translate(x + sd * bw * (0.15 + j * 0.22), ty); c.rotate(Math.sin(T / 900 + i + j) * 0.05); line(c, 0, 0, 0, H * 0.12 * d); c.fillStyle = "rgba(120,100,85," + a + ")"; c.fillRect(-u * 0.008 * d, H * 0.12 * d, u * 0.016 * d + 1, H * 0.02 * d + 1); c.restore(); }
+          glow(c, AMB, x, y - bh - H * 0.25 * d, u * 0.05 * d, 0.5 * a); } }
+      for (let i = 0; i < 26; i++) { const q = ((T / 900) + h(i)) % 1, sx = mx + (h(i + 9) - 0.5) * u * 0.3 * q, sy = H * 0.8 - Math.sin(q * Math.PI) * u * 0.25 * (0.5 + h(i + 4)); c.fillStyle = "rgba(255," + (190 - 80 * q | 0) + ",90," + (1 - q) * (0.4 + 0.6 * s.active) + ")"; c.fillRect(sx, sy, 2, 2); }
+    },
+    interior(c, g, t, k, s, T) { // the left bay: an anvil under the hood holds a glowing bar; your pointer is the hammer, and each stroke ripples a doorway of heated air (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, ay = H * 0.66, A = Math.min(W * 0.36, u * 0.5), mx = px(g, s), cyc = (T % 1100) / 1100, hit = cyc < 0.12 ? 1 - cyc / 0.12 : 0;
+      c.fillStyle = "#0c0908"; c.fillRect(0, 0, W, H); c.fillStyle = "#1a130e"; c.beginPath(); c.moveTo(cx - A * 1.2, H * 0.08); c.lineTo(cx + A * 1.2, H * 0.08); c.lineTo(cx + A * 0.7, H * 0.3); c.lineTo(cx - A * 0.7, H * 0.3); c.fill();
+      glow(c, "255,140,50", cx - A * 1.3, ay, u * 0.35, 0.35); for (let i = 0; i < 5; i++) { c.fillStyle = "rgba(90,70,55,1)"; c.fillRect(cx - A * 1.5 + i * A * 0.12, H * 0.34, u * 0.008, H * (0.1 + 0.04 * (i % 3))); }
+      c.fillStyle = "#2a2a2e"; c.beginPath(); c.moveTo(cx - A * 0.55, ay); c.lineTo(cx + A * 0.4, ay); c.quadraticCurveTo(cx + A * 0.75, ay, cx + A * 0.62, ay - A * 0.06); c.lineTo(cx + A * 0.4, ay - A * 0.1); c.lineTo(cx - A * 0.55, ay - A * 0.1); c.fill(); c.fillRect(cx - A * 0.25, ay, A * 0.4, A * 0.28); c.fillRect(cx - A * 0.4, ay + A * 0.28, A * 0.7, A * 0.08);
+      const bx = clamp(mx, cx - A * 0.45, cx + A * 0.35); c.fillStyle = "rgba(255," + (150 + 60 * hit | 0) + ",70,1)"; c.fillRect(cx - A * 0.5, ay - A * 0.14, A * 0.8, A * 0.04); glow(c, "255,160,70", bx, ay - A * 0.12, u * (0.06 + 0.05 * hit), 0.6 + 0.3 * hit);
+      const lift = cyc < 0.12 ? 0 : Math.sin((cyc - 0.12) / 0.88 * Math.PI); c.save(); c.translate(bx + A * 0.3, ay - A * 0.14); c.rotate(-0.2 - lift * 0.9); c.fillStyle = "#4a3a2c"; c.fillRect(0, -u * 0.006, A * 0.45, u * 0.012); c.fillStyle = "#555a60"; c.fillRect(-A * 0.04, -A * 0.05, A * 0.08, A * 0.1); c.restore();
+      c.strokeStyle = "rgba(255,200,140," + (1 - cyc) * 0.35 + ")"; lw(c, g, 1.5); c.beginPath(); for (let i = 0; i <= 24; i++) { const a = Math.PI + i / 24 * Math.PI, rr = A * (0.3 + cyc * 0.9); c.lineTo(bx + Math.cos(a) * rr * 0.6 + Math.sin(i + T / 90) * u * 0.004, ay - A * 0.14 + Math.sin(a) * rr); } c.stroke();
+      for (let i = 0; i < 14 * hit; i++) { const a = -Math.PI * (0.1 + 0.8 * h(i + (T / 1100 | 0))), r = u * 0.12 * (1 - hit) + u * 0.02; c.fillStyle = "rgba(255,210,120," + hit + ")"; c.fillRect(bx + Math.cos(a) * r, ay - A * 0.14 + Math.sin(a) * r, 2, 2); }
+    },
+  },
+  daedalus: {
+    passage(c, g, t, k, s, T) { // through the gear train: great wheels turn on both walls, tooth meshing with tooth; crank and the whole train turns with you
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.5, rot = T / 2200 + s.crank * 0.5;
+      c.fillStyle = "#0b0d0f"; c.fillRect(0, 0, W, H); glow(c, "200,210,205", vx, vy, u * 0.18, 0.4);
+      const gear = (x, y, r, n, a, al) => { c.beginPath(); for (let i = 0; i < n * 2; i++) { const aa = a + i * Math.PI / n, rr = i % 2 ? r : r * 1.12; c.lineTo(x + Math.cos(aa) * rr, y + Math.sin(aa) * rr); c.lineTo(x + Math.cos(aa + Math.PI / n) * rr, y + Math.sin(aa + Math.PI / n) * rr); } c.closePath(); c.fillStyle = "rgba(70,78,76," + al + ")"; c.fill(); c.strokeStyle = "rgba(160,172,168," + 0.7 * al + ")"; c.stroke(); c.fillStyle = "#0b0d0f"; c.beginPath(); c.arc(x, y, r * 0.3, 0, TAU); c.fill(); for (let j = 0; j < 4; j++) line(c, x + Math.cos(a + j * Math.PI / 2) * r * 0.3, y + Math.sin(a + j * Math.PI / 2) * r * 0.3, x + Math.cos(a + j * Math.PI / 2) * r * 0.85, y + Math.sin(a + j * Math.PI / 2) * r * 0.85); };
+      for (let i = 7; i >= 0; i--) { const { d, a } = recede(t, i, 8, 1.1); c.lineWidth = 1 + d * 2; for (const sd of [-1, 1]) { const r = H * 0.16 * d, x = vx + sd * W * 0.38 * d, y = vy + (i % 2 ? -1 : 1) * H * 0.12 * d; gear(x, y, r, 12, rot * (i % 2 ? 1 : -1) * sd, a); gear(x + sd * r * 1.05, y - r * 1.4 * (i % 2 ? -1 : 1), r * 0.55, 8, -rot * 2 * sd, a * 0.8); } }
+      for (let i = 0; i < 5; i++) { const { d, a } = recede(t, i + 0.5, 5, 1.1), x = vx + (i % 2 ? 1 : -1) * W * 0.12 * d, y = vy + H * 0.3 * d, sz = H * 0.12 * d; c.fillStyle = "rgba(150,158,152," + a + ")"; c.fillRect(x - sz * 0.08, y - sz, sz * 0.16, sz); c.beginPath(); c.arc(x, y - sz * 1.1, sz * 0.1, 0, TAU); c.fill(); c.strokeStyle = "rgba(150,158,152," + a + ")"; lw(c, g, 1 + d); line(c, x, y - sz * 0.85, x + (vx - x > 0 ? 1 : -1) * sz * 0.4 * Math.cos(T / 700 + i), y - sz * 0.85 - sz * 0.3 * Math.abs(Math.sin(T / 700 + i))); }
+    },
+    interior(c, g, t, k, s, T) { // the bench beneath the great wheel: turn your pointer to bring the three gear marks upright; when they align the little automaton bows and its lamp lights (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.4, R = Math.min(W * 0.3, u * 0.32), ang = Math.atan2(s.y, s.x), base = s.crank * 0.4 + T / 6000, settle = easeInOut(seg(t, 0.45, 0.95));
+      c.fillStyle = "#0b0d0f"; c.fillRect(0, 0, W, H); glow(c, "220,200,160", cx, H * 0.86, u * 0.5, 0.25);
+      c.strokeStyle = "rgba(130,140,136,0.8)"; lw(c, g, 3); ring(c, cx, cy, R); lw(c, g, 1.5); for (let i = 0; i < 16; i++) { const a = base * 0.2 + i * TAU / 16; line(c, cx + Math.cos(a) * R * 0.12, cy + Math.sin(a) * R * 0.12, cx + Math.cos(a) * R, cy + Math.sin(a) * R); } ring(c, cx, cy, R * 0.12);
+      const gs = [[cx - R * 0.55, cy + R * 0.95, R * 0.28, 1], [cx, cy + R * 1.08, R * 0.2, -1.4], [cx + R * 0.45, cy + R * 0.95, R * 0.24, 1.17]]; let off = 0;
+      gs.forEach(([x, y, r, m], i) => { const mark = lerp(ang * m + i * 1.3, -Math.PI / 2, settle); off += Math.abs(Math.sin((mark + Math.PI / 2) / 2)); c.fillStyle = "rgba(80,88,86,1)"; c.beginPath(); for (let j = 0; j < 24; j++) { const aa = mark + j * TAU / 24, rr = j % 2 ? r : r * 1.1; c.lineTo(x + Math.cos(aa) * rr, y + Math.sin(aa) * rr); } c.closePath(); c.fill(); c.strokeStyle = "rgba(170,180,176,0.8)"; lw(c, g); c.stroke();
+        c.strokeStyle = "rgba(" + P + ",0.9)"; lw(c, g, 2); line(c, x, y, x + Math.cos(mark) * r * 0.85, y + Math.sin(mark) * r * 0.85); });
+      const al = clamp(1 - off / 0.9); c.fillStyle = "#2a221a"; c.fillRect(cx - R * 1.4, cy + R * 1.32, R * 2.8, R * 0.08);
+      const ax = cx + R * 1.05, ay = cy + R * 1.32, sz = R * 0.5, bow = al * 0.7; c.save(); c.translate(ax, ay); c.fillStyle = "rgba(160,168,162,1)"; c.fillRect(-sz * 0.08, -sz * 0.45, sz * 0.16, sz * 0.45); c.translate(0, -sz * 0.45); c.rotate(-bow); c.fillRect(-sz * 0.1, -sz * 0.4, sz * 0.2, sz * 0.4); c.beginPath(); c.arc(0, -sz * 0.5, sz * 0.1, 0, TAU); c.fill(); c.restore();
+      glow(c, AMB, ax - sz * 0.6, ay - sz * 0.2, u * 0.05, 0.2 + 0.8 * al); c.fillStyle = "rgba(255,220,160," + (0.3 + 0.7 * al) + ")"; c.beginPath(); c.arc(ax - sz * 0.6, ay - sz * 0.2, sz * 0.05, 0, TAU); c.fill();
+    },
+  },
+  atlas: {
+    passage(c, g, t, k, s, T) { // across the yard under the canvas shade: the canvas billows overhead in long swells; lift your pointer and the gust lifts it higher
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.52, gust = clamp(0.5 - s.y * 0.5);
+      c.fillStyle = "#0e0f10"; c.fillRect(0, 0, W, H); c.fillStyle = "#16150f"; c.beginPath(); c.moveTo(0, H); c.lineTo(vx, vy); c.lineTo(W, H); c.fill(); glow(c, "235,225,200", vx, vy, u * 0.2, 0.5);
+      for (let i = 11; i >= 0; i--) { const { d, a } = recede(t, i, 12), w = W * 0.95 * d, y = vy - H * (0.32 + 0.12 * gust) * d + Math.sin(T / 700 + i * 0.8) * H * 0.03 * d * (0.6 + gust);
+        c.fillStyle = "rgba(" + (190 + (i % 2) * 20) + "," + (180 + (i % 2) * 18) + ",160," + 0.55 * a + ")"; c.beginPath(); c.moveTo(vx - w / 2, y); c.quadraticCurveTo(vx, y + H * 0.06 * d * (1 - gust), vx + w / 2, y); c.lineTo(vx + w / 2, y - H * 0.02 * d); c.quadraticCurveTo(vx, y + H * 0.04 * d * (1 - gust), vx - w / 2, y - H * 0.02 * d); c.fill();
+        for (const sd of [-1, 1]) { c.strokeStyle = "rgba(120,104,84," + a + ")"; c.lineWidth = 1 + d * 3; line(c, vx + sd * w / 2, y, vx + sd * w / 2, vy + H * 0.36 * d); }
+        if (i % 3 === 0) for (const sd of [-1, 1]) { const x0 = vx + sd * W * 0.42 * d - (sd > 0 ? 0 : W * 0.1 * d), y0 = vy - H * 0.05 * d; c.strokeStyle = "rgba(" + P + "," + 0.25 * a + ")"; c.lineWidth = 1; for (let r = 0; r <= 4; r++) line(c, x0, y0 + r * H * 0.03 * d, x0 + W * 0.1 * d, y0 + r * H * 0.03 * d); for (let q = 0; q <= 7; q++) line(c, x0 + q * W * 0.1 * d / 7, y0, x0 + q * W * 0.1 * d / 7, y0 + H * 0.12 * d); } }
+    },
+    interior(c, g, t, k, s, T) { // the desk below the shade: a wall calendar of unmarked days; the day under your pointer takes a pearl outline and the shade ripples as you move (planned placeholder; no dates, no plans)
+      const { W, H, u } = g, cx = W / 2, mx = px(g, s), my = py(g, s), cw = Math.min(W * 0.62, u * 0.95), ch = cw * 0.62, x0 = cx - cw / 2, y0 = H * 0.2, q = cw / 7;
+      c.fillStyle = "#0f0e0c"; c.fillRect(0, 0, W, H);
+      c.fillStyle = "rgba(200,190,168,0.5)"; c.beginPath(); c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, H * 0.08); for (let x = W; x >= 0; x -= W / 24) c.lineTo(x, H * 0.09 + Math.sin(x / W * 9 + T / 500 + s.x * 2) * H * 0.012 * (0.5 + Math.min(2, s.speed))); c.fill();
+      c.fillStyle = "rgba(226,220,204,0.92)"; c.fillRect(x0 - q * 0.2, y0 - q * 0.5, cw + q * 0.4, ch + q * 0.7); c.fillStyle = "rgba(154,146,131,1)"; c.fillRect(x0 - q * 0.2, y0 - q * 0.5, cw + q * 0.4, q * 0.3);
+      c.strokeStyle = "rgba(120,112,98,0.6)"; lw(c, g, 0.8); let hx = -1, hy = -1; for (let r = 0; r < 5; r++) for (let i = 0; i < 7; i++) { const x = x0 + i * q, y = y0 + r * ch / 5; c.strokeRect(x + 2, y + 2, q - 4, ch / 5 - 4); if (mx > x && mx < x + q && my > y && my < y + ch / 5) { hx = x; hy = y; } }
+      if (hx < 0) { const i = (T / 900 | 0) % 7, r = (T / 6300 | 0) % 5; hx = x0 + i * q; hy = y0 + r * ch / 5; } c.strokeStyle = "rgba(" + P + ",0.95)"; lw(c, g, 2.2); c.strokeRect(hx + 3, hy + 3, q - 6, ch / 5 - 6); glow(c, P, hx + q / 2, hy + ch / 10, q * 0.6, 0.25);
+      c.fillStyle = "#2a2219"; c.fillRect(cx - cw * 0.7, H * 0.8, cw * 1.4, H * 0.04); glow(c, AMB, cx + cw * 0.55, H * 0.72, u * 0.12, 0.5); c.strokeStyle = "rgba(120,100,80,1)"; lw(c, g, 2); line(c, cx + cw * 0.55, H * 0.8, cx + cw * 0.5, H * 0.7); line(c, cx + cw * 0.5, H * 0.7, cx + cw * 0.57, H * 0.71);
+    },
+  },
+  iris: {
+    passage(c, g, t, k, s, T) { // along the spectrum: a muted band of window light runs ahead across the loft floor between easels; sweep your pointer and the band swings with you
+      const { W, H, u } = g, vx = W / 2 + s.x * W * 0.12, vy = H * 0.46, bands = ["176,120,120", "184,150,110", "180,176,120", "120,160,130", "120,140,170", "140,124,170"];
+      c.fillStyle = "#0e0e12"; c.fillRect(0, 0, W, H); c.fillStyle = "#15141a"; c.beginPath(); c.moveTo(0, H); c.lineTo(W / 2, vy); c.lineTo(W, H); c.fill(); glow(c, "235,232,240", vx, vy, u * 0.12, 0.6);
+      bands.forEach((b, i) => { const x0 = W / 2 + (i - 3) * u * 0.004, x1 = vx + (i - 3) * W * 0.06 + s.x * W * 0.25; c.fillStyle = "rgba(" + b + ",0.42)"; c.beginPath(); c.moveTo(x0, vy); c.lineTo(x0 + u * 0.004, vy); c.lineTo(x1 + W * 0.06, H); c.lineTo(x1, H); c.fill(); });
+      for (let i = 7; i >= 0; i--) { const { d, a } = recede(t, i, 8); for (const sd of [-1, 1]) { const x = W / 2 + sd * W * 0.34 * d, y = vy + H * 0.42 * d, eh = H * 0.32 * d; c.strokeStyle = "rgba(140,110,80," + a + ")"; c.lineWidth = 1 + d * 2; line(c, x, y, x - eh * 0.1, y - eh); line(c, x - eh * 0.2, y, x - eh * 0.1, y - eh); line(c, x + eh * 0.1, y, x - eh * 0.1, y - eh); c.fillStyle = "rgba(225,220,210," + 0.75 * a + ")"; c.fillRect(x - eh * 0.28, y - eh * 0.85, eh * 0.36, eh * 0.42); } }
+    },
+    interior(c, g, t, k, s, T) { // the loft: a prism on the sill splits the window into a spectrum across a blank canvas; move to turn the prism, then the bands fold into the balcony door frame (planned placeholder)
+      const { W, H, u } = g, wx = W * 0.18, wy = H * 0.3, ang = 0.15 + s.x * 0.35 + Math.sin(T / 2400) * 0.05, fold = seg(t, 0.55, 1), bands = ["176,120,120", "184,150,110", "180,176,120", "120,160,130", "120,140,170", "140,124,170"];
+      c.fillStyle = "#0e0e12"; c.fillRect(0, 0, W, H); c.fillStyle = "rgba(220,226,236,0.9)"; c.fillRect(wx - u * 0.1, wy - u * 0.16, u * 0.2, u * 0.26); c.strokeStyle = "#1c1b22"; lw(c, g, 3); line(c, wx, wy - u * 0.16, wx, wy + u * 0.1); line(c, wx - u * 0.1, wy - u * 0.03, wx + u * 0.1, wy - u * 0.03);
+      const prx = wx + u * 0.16, pry = wy + u * 0.08, dx = W * 0.8, dw = u * 0.18; c.fillStyle = "rgba(235,232,240,0.12)"; c.beginPath(); c.moveTo(wx + u * 0.1, wy); c.lineTo(prx, pry - u * 0.01); c.lineTo(prx, pry + u * 0.01); c.lineTo(wx + u * 0.1, wy + u * 0.06); c.fill();
+      bands.forEach((b, i) => { const a = ang + (i - 2.5) * 0.04 * (1 - 0.6 * fold), L = Math.hypot(W, H), tx = lerp(prx + Math.cos(a) * L, dx + (i - 2.5) * dw * 0.16, fold), ty = lerp(pry + Math.sin(a) * L, H * 0.55, fold); c.fillStyle = "rgba(" + b + "," + (0.36 + 0.2 * fold) + ")"; c.beginPath(); c.moveTo(prx, pry); c.lineTo(tx - u * 0.02, ty); c.lineTo(tx + u * 0.02, ty); c.fill(); });
+      c.fillStyle = "rgba(220,228,236,0.9)"; c.strokeStyle = "rgba(" + P + ",1)"; lw(c, g); c.beginPath(); c.moveTo(prx, pry - u * 0.03); c.lineTo(prx + u * 0.026, pry + u * 0.015); c.lineTo(prx - u * 0.026, pry + u * 0.015); c.closePath(); c.fill(); c.stroke(); c.fillStyle = "#2a2420"; c.fillRect(wx - u * 0.13, wy + u * 0.1, u * 0.34, u * 0.02);
+      const ex = W * 0.48, ey = H * 0.82, eh = H * 0.5; c.strokeStyle = "rgba(140,110,80,1)"; lw(c, g, 2.5); line(c, ex, ey, ex, ey - eh); line(c, ex - eh * 0.15, ey, ex, ey - eh); line(c, ex + eh * 0.15, ey, ex, ey - eh); c.fillStyle = "rgba(232,228,218,0.95)"; c.fillRect(ex - eh * 0.25, ey - eh * 0.85, eh * 0.5, eh * 0.38);
+      c.strokeStyle = rgbaHex("#8F9AAE", 0.6 + 0.4 * fold); lw(c, g, 3); c.strokeRect(dx - dw / 2, H * 0.3, dw, H * 0.52); glow(c, "235,232,240", dx, H * 0.55, dw * (0.5 + fold), 0.15 + 0.45 * fold);
+    },
+  },
+});
 export const JOURNEY_IDS = Object.freeze(Object.keys(JOURNEYS));
