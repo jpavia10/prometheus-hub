@@ -35,7 +35,7 @@
   /* the storyteller: tale is what it said about the proposal on show (source, why, notes, its own cues); telling is a
      model answer still on its way, which Stop, Cancel, a new world or a new turn all set aside */
   let tale = null, teller = "loom", telling = null, devStatus = "absent";
-  const REG = window.MYTHOS_CAPABILITIES || null, ST = window.MYTHOS_STAGE || null, TL = window.MYTHOS_TELLER || null;
+  const REG = window.MYTHOS_CAPABILITIES || null, ST = window.MYTHOS_STAGE || null, TL = window.MYTHOS_TELLER || null, GN = window.MYTHOS_GENESIS || null;
   let cues = { cues: [], dropped: [] };
 
   /* ---------- skeleton (no user data in these strings) ---------- */
@@ -179,9 +179,123 @@
     return row;
   }
   const readRow = (r) => Object.fromEntries(["label", "type", "default", "min", "max", "options"].map((k) => [k, (r.querySelector(`[name="${k}"]`) || {}).value]));
+  /* ---------- genesis: a world spoken into being one card at a time, from nothing ---------- */
+  const gen = { step: 0, error: "", a: { name: "", truth: "", counts: "", place: { name: "", text: "", next: "" }, people: "", stats: "", law: { when: "", then: "" } } };
+  const sparkPick = (list, n) => { const out = [], pool = list.slice(); while (pool.length && out.length < n) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); return out; };
+  const sparkSeen = {};
+  function sparks(key, n) { if (!sparkSeen[key]) sparkSeen[key] = sparkPick(GN.SPARKS[key], n); return sparkSeen[key]; }
+  function genesisView() {
+    const S = GN.STEPS, st = S[gen.step], a = gen.a;
+    const fld = (attrs, val, onv) => { const n = el(attrs.rows ? "textarea" : "input", { ...attrs, class: "lt-g-in" + (attrs.class ? " " + attrs.class : ""), autocomplete: "off" }); n.value = val; n.addEventListener("input", () => { onv(n.value); live(); }); if (!attrs.rows) n.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); next(); } }); return n; };
+    const chip = (label, fill) => el("button", { class: "lt-chip lt-spark", type: "button", onclick: () => { fill(); draw(); const f = $(".lt-genesis .lt-g-in"); if (f) f.focus({ preventScroll: true }); } }, label);
+    const addLine = (cur, l) => (cur.trim() ? cur.replace(/\s*$/, "\n") : "") + l;
+    const body = [];
+    const preview = el("ul", { class: "lt-g-read", "aria-live": "polite" });
+    function live() {
+      const c = $(".lt-genesis .lt-cosmos");
+      if (c) c.replaceWith(cosmosView());
+      const nb = $(".lt-genesis .lt-g-next");
+      if (nb && !st.required && st.id !== "void" && st.id !== "begin") nb.textContent = isEmpty(st.id) ? "Leave it out" : "Next";
+      if (st.id !== "counts" && st.id !== "people") return;
+      const src = st.id === "counts" ? a.counts : a.people;
+      preview.replaceChildren(...src.split(/\n|;/).map((l) => l.trim()).filter(Boolean).slice(0, 24).map((l) => {
+        if (st.id === "people") { const p = GN.readPerson(l); return el("li", null, el("b", { text: p.name }), p.facts ? " " + p.facts : ""); }
+        const r = GN.readField(l);
+        return el("li", { class: r.ok ? "" : "lt-bad" }, r.ok ? [el("b", { text: r.field.label }), " " + r.says] : r.error);
+      }));
+    }
+    if (st.id === "void") body.push(el("div", { class: "lt-acts lt-g-start" }, el("button", { class: "btn lt-g-next", type: "button", onclick: next }, "Begin")));
+    if (st.id === "name") body.push(el("label", { class: "lt-sr", for: "lt-g-name", text: "World name" }), fld({ id: "lt-g-name", name: "gname", maxlength: "160", placeholder: "Name your world" }, a.name, (v) => { a.name = v; }),
+      el("div", { class: "lt-g-sparks", role: "group", "aria-label": "Invented examples" }, ...sparks("name", 3).map((x) => chip(x, () => { a.name = x; }))));
+    if (st.id === "truth") body.push(el("label", { class: "lt-sr", for: "lt-g-truth", text: "The first truth" }), fld({ id: "lt-g-truth", rows: "3", maxlength: "2000", placeholder: "Anything at all. This world has no other rules yet." }, a.truth, (v) => { a.truth = v; }),
+      el("div", { class: "lt-g-sparks", role: "group", "aria-label": "Invented examples" }, ...sparks("truth", 2).map((x) => chip(x.length > 46 ? x.slice(0, 44) + "…" : x, () => { a.truth = x; }))));
+    if (st.id === "counts") { body.push(el("label", { class: "lt-sr", for: "lt-g-counts", text: "What the world keeps count of, one per line" }), fld({ id: "lt-g-counts", rows: "4", maxlength: "2000", placeholder: "Light 0 to 10, starts 6\nMap found yes/no\nSeason: thaw, bloom, ember, frost" }, a.counts, (v) => { a.counts = v; }),
+      el("p", { class: "lt-fine", text: "A number with a range, a count, yes or no, a choice of words. Leave it empty for a world that keeps no count." }),
+      preview, el("div", { class: "lt-g-sparks", role: "group", "aria-label": "Invented examples" }, ...sparks("counts", 4).map((x) => chip("+ " + x, () => { if (!a.counts.includes(x)) a.counts = addLine(a.counts, x); })))); }
+    if (st.id === "place") body.push(
+      el("label", { class: "lt-g-lab" }, "The first place", fld({ name: "gplace", maxlength: "80", placeholder: "The Bell Market" }, a.place.name, (v) => { a.place.name = v; })),
+      el("label", { class: "lt-g-lab" }, "What someone notices there", fld({ name: "gplacetext", rows: "2", maxlength: "1000", placeholder: "What is in the air, underfoot, in the distance?" }, a.place.text, (v) => { a.place.text = v; })),
+      el("label", { class: "lt-g-lab" }, "A way leads on to (optional)", fld({ name: "gnext", maxlength: "80", placeholder: "Another place" }, a.place.next, (v) => { a.place.next = v; })),
+      el("div", { class: "lt-g-sparks", role: "group", "aria-label": "Invented examples" }, ...sparks("place", 2).map((x) => chip(x.name, () => { a.place.name = x.name; a.place.text = x.text; }))));
+    if (st.id === "people") body.push(el("label", { class: "lt-sr", for: "lt-g-people", text: "Who is here, one per line" }), fld({ id: "lt-g-people", rows: "3", maxlength: "2000", placeholder: "Ione: the last ferryman" }, a.people, (v) => { a.people = v; }), preview,
+      el("div", { class: "lt-g-sparks", role: "group", "aria-label": "Invented examples" }, ...sparks("people", 2).map((x) => chip("+ " + x.split(":")[0], () => { if (!a.people.includes(x)) a.people = addLine(a.people, x); }))),
+      el("label", { class: "lt-g-lab" }, "What are they tested on? (optional)", fld({ name: "gstats", maxlength: "200", placeholder: "Nerve, Wits, Grace" }, a.stats, (v) => { a.stats = v; })),
+      el("div", { class: "lt-g-sparks", role: "group", "aria-label": "Invented examples" }, ...sparks("stats", 2).map((x) => chip(x, () => { a.stats = x; }))));
+    if (st.id === "law") {
+      const ls = GN.lawSparks(a);
+      body.push(el("label", { class: "lt-g-lab" }, "When", fld({ name: "gwhen", maxlength: "200", placeholder: "every turn" }, a.law.when, (v) => { a.law.when = v; })),
+        el("div", { class: "lt-g-sparks", role: "group", "aria-label": "When" }, ...ls.when.map((x) => chip(x, () => { a.law.when = x; }))),
+        el("label", { class: "lt-g-lab" }, "Then", fld({ name: "gthen", maxlength: "200", placeholder: ls.then[0] || "fact: The world remembers" }, a.law.then, (v) => { a.law.then = v; })),
+        el("div", { class: "lt-g-sparks", role: "group", "aria-label": "Then" }, ...ls.then.map((x) => chip(x, () => { a.law.then = x; }))),
+        el("p", { class: "lt-fine", text: "Leave both empty for a world with no laws yet. You can add rules, events and quests later." }));
+    }
+    if (st.id === "begin") {
+      const b = GN.build(a);
+      body.push(b.ok ? el("ul", { class: "lt-g-said" }, el("li", null, el("b", { text: a.name.trim() })), a.truth.trim() ? el("li", { class: "lt-g-truth", text: a.truth.trim() }) : null, ...b.said.map((x) => el("li", { text: x })))
+        : el("p", { class: "lt-err", text: b.error }));
+    }
+    live();
+    const acts = st.id === "void" ? null : el("div", { class: "lt-acts" },
+      el("button", { class: "btn quiet small", type: "button", onclick: () => { gen.error = ""; gen.step--; draw(); } }, "Back"),
+      st.id === "begin" ? el("button", { class: "btn lt-g-begin", type: "button", onclick: beginWorld }, "Begin the first turn")
+        : el("button", { class: "btn lt-g-next", type: "button", onclick: next }, !st.required && isEmpty(st.id) ? "Leave it out" : "Next"));
+    const card = el("div", { class: "lt-g-card", "data-step": st.id },
+      el("p", { class: "lt-kicker", text: st.id === "void" ? "Genesis" : `Genesis · ${gen.step} of ${S.length - 1}` }),
+      el("h2", { class: "lt-title", text: st.title }), el("p", { class: "lt-lede", text: st.ask }),
+      ...body, gen.error ? el("p", { class: "lt-err", role: "alert", text: gen.error }) : null, acts);
+    return card;
+  }
+  function isEmpty(id) {
+    const a = gen.a;
+    return id === "truth" ? !a.truth.trim() : id === "counts" ? !a.counts.trim() : id === "place" ? !a.place.name.trim() : id === "people" ? !a.people.trim() && !a.stats.trim() : id === "law" ? !a.law.when.trim() && !a.law.then.trim() : false;
+  }
+  function cosmosView() {
+    const a = gen.a, stars = [];
+    const r = (cls, t) => stars.push(el("li", { class: "lt-star " + cls, text: t }));
+    if (a.name.trim()) r("lt-s-name", a.name.trim());
+    if (a.truth.trim()) r("lt-s-truth", a.truth.trim().length > 60 ? a.truth.trim().slice(0, 58) + "…" : a.truth.trim());
+    for (const l of a.counts.split(/\n|;/).map((x) => x.trim()).filter(Boolean)) { const f = GN.readField(l); if (f.ok) r("lt-s-count", f.field.label); }
+    if (a.place.name.trim()) r("lt-s-place", a.place.name.trim());
+    if (a.place.next.trim()) r("lt-s-place", a.place.next.trim());
+    for (const l of a.people.split(/\n|;/).map((x) => x.trim()).filter(Boolean)) r("lt-s-person", GN.readPerson(l).name);
+    if (a.law.when.trim() && a.law.then.trim()) r("lt-s-law", `${a.law.when.trim()} → ${a.law.then.trim()}`);
+    return el("div", { class: "lt-cosmos", "aria-label": "What exists so far" },
+      el("ol", { class: "lt-g-steps", "aria-hidden": "true" }, ...GN.STEPS.slice(1).map((x, i) => el("li", { class: i + 1 < gen.step ? "done" : i + 1 === gen.step ? "now" : "" }))),
+      stars.length ? el("ul", { class: "lt-stars" }, ...stars) : el("p", { class: "lt-void", text: "Nothing yet." }));
+  }
+  function draw() {
+    const g = $(".lt-genesis");
+    if (!g) return;
+    g.replaceChildren(cosmosView(), genesisView());
+    g.dataset.step = GN.STEPS[gen.step].id;
+  }
+  function next() {
+    const S = GN.STEPS, st = S[gen.step];
+    gen.error = "";
+    if (st.id === "name" && !gen.a.name.trim()) { gen.error = "Give the world a name. Anything at all."; draw(); return; }
+    if (st.id !== "void") {
+      const b = GN.build(gen.a);
+      const at = b.ok ? -1 : S.findIndex((x) => x.id === b.step);
+      if (!b.ok && at >= 0 && at <= gen.step) { gen.step = at; gen.error = b.error; draw(); focusG(); return; }
+    }
+    gen.step = Math.min(S.length - 1, gen.step + 1);
+    draw(); focusG();
+  }
+  function focusG() { const f = $(".lt-genesis .lt-g-in") || $(".lt-genesis .lt-g-begin") || $(".lt-genesis .lt-g-next"); if (f) f.focus({ preventScroll: true }); const g = $(".lt-genesis"); if (g) g.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" }); }
+  function beginWorld() {
+    const b = GN.build(gen.a);
+    if (!b.ok) { const at = GN.STEPS.findIndex((x) => x.id === b.step); if (at >= 0) gen.step = at; gen.error = b.error; draw(); return; }
+    const errBox = el("ul", { class: "lt-errs" });
+    addWorld(b.world, `${b.world.name} exists. ${b.world.places && b.world.places.length ? "It begins at " + b.world.places[0].name + ". " : ""}Write the first turn, or ask the storyteller.`, errBox).then((ok) => {
+      if (ok) { gen.step = 0; gen.error = ""; gen.a = { name: "", truth: "", counts: "", place: { name: "", text: "", next: "" }, people: "", stats: "", law: { when: "", then: "" } }; for (const k in sparkSeen) delete sparkSeen[k]; }
+      else { gen.error = errBox.textContent || "The world couldn't be saved."; draw(); }
+    });
+  }
+
   function renderCreate() {
     const box = $(".lt-create");
     box.replaceChildren();
+    if (GN) { box.append(el("section", { class: "lt-genesis", "aria-label": "Begin a world from nothing" }), el("p", { class: "lt-or", text: "Or set the whole table at once" })); draw(); }
     const rows = el("div", { class: "lt-frows" });
     const err = el("ul", { class: "lt-errs", role: "alert" });
     const form = el("form", { class: "lt-newworld", novalidate: true },

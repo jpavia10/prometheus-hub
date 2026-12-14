@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mythos storyteller browser journey (R3 on top of V4.1 31-MYTHOS-01, 02, 08) at 390x844, 844x390, 1440x900 and 3440x1440.
+"""Mythos storyteller and genesis browser journey (R3/R4 on top of V4.1 31-MYTHOS-01, 02, 08) at 390x844, 844x390, 1440x900 and 3440x1440.
 
 Plays the invented example world "The Glass Drift" through the storyteller, only through what a player sees and taps:
   - the offline storyteller proposes a turn from a written intent, shows why, and saves nothing until Confirm;
@@ -12,7 +12,9 @@ Plays the invented example world "The Glass Drift" through the storyteller, only
     from a malformed answer;
   - an interrupted proposal (reload mid-preview) leaves the world exactly as saved;
   - two tabs: a proposal in one tab is set aside when the other tab saves first, and no turn is written twice;
-  - a damaged save is reported and never overwritten; export, delete and import restore the world and its history.
+  - a damaged save is reported and never overwritten; export, delete and import restore the world and its history;
+  - genesis: a new world spoken into being from nothing, card by card (name, first truth, counts, first place, people,
+    one law), arrives exactly as said, with a clean history, and the storyteller tells its first turn at once.
 It also checks that no control is clipped or covered, the page never scrolls sideways, nothing leaves the browser,
 every localStorage key outside Mythos's own two is byte-identical afterwards, and there are no script errors.
 
@@ -194,6 +196,36 @@ def run(base, out):
             r["export_recovery_ok"] = r["export_recovery"]["deleted"] and si["rev"] == se["rev"] and si["turns"] == se["turns"] and si["digest"] == se["digest"] and si["history"] == []
             os.remove(path)
 
+            # genesis: a new world from nothing, one card at a time, then told by the storyteller at once
+            p.evaluate("document.querySelector('[data-act=new]').click()"); p.wait_for_selector(".lt-genesis[data-step=void]", timeout=5000)
+            p.evaluate("scrollTo(0, 0)"); p.wait_for_timeout(300); p.screenshot(path=f"{out}/{name}-5-genesis-void.png")
+            p.get_by_role("button", name="Begin", exact=True).click(); p.wait_for_selector("#lt-g-name")
+            p.fill("#lt-g-name", "Hollowmere"); p.press("#lt-g-name", "Enter"); p.wait_for_selector("#lt-g-truth")
+            p.fill("#lt-g-truth", "Rivers flow uphill, and the town keeps its light in jars."); p.click(".lt-g-next"); p.wait_for_selector("#lt-g-counts")
+            p.fill("#lt-g-counts", "Light 0 to 10, starts 6\nMap found yes/no"); p.click(".lt-g-next"); p.wait_for_selector("[name=gplace]")
+            p.fill("[name=gplace]", "The Bell Market"); p.fill("[name=gplacetext]", "A cracked bronze bell rings by itself at dusk."); p.fill("[name=gnext]", "The Salt Steps")
+            p.click(".lt-g-next"); p.wait_for_selector("#lt-g-people")
+            p.fill("#lt-g-people", "Ione: the last ferryman\nWren: draws places before they exist"); p.fill("[name=gstats]", "Nerve, Wits")
+            p.click(".lt-g-next"); p.wait_for_selector("[name=gwhen]")
+            p.fill("[name=gwhen]", "every turn"); p.fill("[name=gthen]", "Light -1")
+            p.locator(".lt-genesis").scroll_into_view_if_needed(); p.wait_for_timeout(700)
+            r["genesis_clipped"] = p.evaluate(CLIP_JS, ".lt-genesis")
+            r["genesis_stars"] = p.locator(".lt-star").count()
+            p.screenshot(path=f"{out}/{name}-6-genesis-law.png")
+            p.click(".lt-g-next"); p.wait_for_selector(".lt-g-begin")
+            r["genesis_said"] = p.evaluate("[...document.querySelectorAll('.lt-g-said li')].map((l) => l.textContent)")
+            p.screenshot(path=f"{out}/{name}-7-genesis-begin.png")
+            p.click(".lt-g-begin"); p.wait_for_function("window.MYTHOS_TABLE.world && window.MYTHOS_TABLE.world.name === 'Hollowmere'", timeout=10000); p.wait_for_timeout(400)
+            sg = S()
+            gw = p.evaluate("(() => { const w = window.MYTHOS_TABLE.world; return { fields: w.fields.map((f) => f.label), people: w.characters.map((c) => c.name), places: w.places.map((x) => x.name), rules: w.rules.length, events: (w.events || []).length }; })()")
+            r["genesis_world"] = {**gw, "at": sg["at"], "values": sg["values"], "history": sg["history"]}
+            r["genesis_ok"] = gw["fields"] == ["Light", "Map found"] and gw["people"] == ["Ione", "Wren"] and gw["places"] == ["The Bell Market", "The Salt Steps"] \
+                and gw["rules"] == 1 and gw["events"] == 0 and sg["at"] == "The Bell Market" and sg["turns"] == 0 and sg["history"] == [] and r["genesis_stars"] >= 7 and len(r["genesis_said"]) == 10
+            tell("")
+            p.click(".lt-confirm"); settle(sg["rev"])
+            st2 = S(); r["genesis_told"] = st2["turns"] == 1 and st2["values"]["light"] <= 5
+            p.evaluate("scrollTo(0, 0)"); p.wait_for_timeout(250); p.screenshot(path=f"{out}/{name}-8-genesis-first-turn.png")
+
             r["play_clipped"] = p.evaluate(CLIP_JS, ".lt")
             playing["on"] = False
             post = snap()
@@ -201,12 +233,12 @@ def run(base, out):
             r["outside_writes"], r["network_during_play"], r["errors"] = changed, during, errors
             checks = ["teller_offered", "no_device_model_offered", "offline_ok", "nothing_saved_before_confirm", "deterministic", "six_told_turns",
                       "brief_copied", "malformed_refused_ok", "pasted_turn_ok", "interrupted_kept", "two_tabs_ok", "damaged_save_kept",
-                      "restored_after_damage", "export_recovery_ok"]
-            clip = [x for k in ("preview_clipped", "play_clipped") for x in r[k]["bad"]]
-            side = any(r[k].get("sideways") for k in ("preview_clipped", "play_clipped"))
+                      "restored_after_damage", "export_recovery_ok", "genesis_ok", "genesis_told"]
+            clip = [x for k in ("preview_clipped", "genesis_clipped", "play_clipped") for x in r[k]["bad"]]
+            side = any(r[k].get("sideways") for k in ("preview_clipped", "genesis_clipped", "play_clipped"))
             failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \
                 + (["writes outside Mythos: " + ", ".join(changed)] if changed else []) + (["network: " + "; ".join(during[:4])] if during else []) + (["errors: " + "; ".join(errors[:3])] if errors else [])
-            r["controls_checked"] = sum(r[k]["checked"] for k in ("preview_clipped", "play_clipped"))
+            r["controls_checked"] = sum(r[k]["checked"] for k in ("preview_clipped", "genesis_clipped", "play_clipped"))
             r["failed"] = failed
             allok = allok and not failed
             results["sizes"][name] = r
