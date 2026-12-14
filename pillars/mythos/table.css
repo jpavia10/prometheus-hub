@@ -486,7 +486,9 @@ textarea.lt-g-in { resize: vertical; }
 .lt-g-in:focus { outline: 2px solid var(--lt-amber); outline-offset: 2px; }
 .lt-g-lab { display: grid; gap: 6px; font: 500 13px var(--sans); color: var(--lt-ink2); }
 .lt-g-sparks { display: flex; flex-wrap: wrap; gap: 6px; }
-.lt-spark { white-space: normal; text-align: left; border-style: dashed; }
+.lt-spark { flex: 0 1 auto; max-width: 100%; white-space: normal; text-align: left; border-style: dashed; }
+/* nothing in a genesis card may be wider than the card: a long invented example wraps instead of pushing Next out of the clipped frame */
+.lt-genesis > *, .lt-g-card > * { min-width: 0; }
 .lt-g-read { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; color: var(--lt-ink2); }
 .lt-g-read .lt-bad { color: var(--lt-ember); }
 .lt-g-said { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
