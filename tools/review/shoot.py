@@ -50,6 +50,9 @@ def main():
     shots = []
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
+        if not a.routes and os.getenv("GITHUB_REF_NAME")=="astra/hearth-light-proof":
+            from lantern import capture as light_proof
+            light_proof(b,port,a,shots,SKIP_INTRO)
         for dev, opts in DEVICES.items():
             ctx = b.new_context(**opts, timezone_id="America/Los_Angeles", locale="en-US", reduced_motion="no-preference")
             ctx.add_init_script(SKIP_INTRO)
