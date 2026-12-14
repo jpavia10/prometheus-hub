@@ -1,0 +1,38 @@
+name: mythos-r1
+# Mythos R1 browser acceptance (V4.1 31-MYTHOS-01, 02, 08): ten turns, stale and invalid refused, undo, reload, no clipped
+# controls and no writes outside Mythos, at 390x844 and 3440x1440. Before shots come from main. Screenshots and the JSON
+# result are uploaded as the artifact "mythos-r1". Runs only when Mythos or this test changes; touches nothing else.
+on:
+  push:
+    branches: ["duet/mythos-**"]
+    paths: ["pillars/mythos/**", "tools/review/mythos_r1.py", ".github/workflows/mythos-r1.yml"]
+  pull_request:
+    paths: ["pillars/mythos/**", "tools/review/mythos_r1.py"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  table:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: after }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: before }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Browser
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Living Table at phone and ultrawide sizes
+        run: |
+          set -euo pipefail
+          (cd after && python3 -m http.server 8390 --bind 127.0.0.1 >/tmp/after.log 2>&1 &)
+          (cd before && python3 -m http.server 8391 --bind 127.0.0.1 >/tmp/before.log 2>&1 &)
+          for _ in $(seq 1 50); do curl -sf -o /dev/null http://127.0.0.1:8390/ && curl -sf -o /dev/null http://127.0.0.1:8391/ && break; sleep 0.2; done
+          python3 after/tools/review/mythos_r1.py http://127.0.0.1:8390/ --before http://127.0.0.1:8391/ --out review-mythos
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: mythos-r1, path: review-mythos, retention-days: 30 }

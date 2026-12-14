@@ -72,7 +72,9 @@
       <button class="tab" type="button" role="tab" data-tab="lore" aria-selected="true">Lore &amp; Drafts</button>
       <button class="tab" type="button" role="tab" data-tab="arcs" aria-selected="false">Story Arc Board</button>
       <button class="tab" type="button" role="tab" data-tab="motifs" aria-selected="false">Guitar, Lyrics &amp; Motifs</button>
+      <button class="tab" type="button" role="tab" data-tab="table" aria-selected="false">Living Table</button>
     </div>
+    <section id="my-pane-table" hidden></section>
     <section id="my-pane-lore" class="grid">
       <div class="glass lit span-12">
         <h2>The Canon Wall</h2>
@@ -140,9 +142,12 @@
   function switchTab(next) {
     tab = next;
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
-    ["lore", "arcs", "motifs"].forEach((k) => { $("#my-pane-" + k).hidden = k !== next; });
+    ["lore", "arcs", "motifs", "table"].forEach((k) => { $("#my-pane-" + k).hidden = k !== next; });
+    document.body.classList.toggle("my-table", next === "table");   // the Living Table (table.js) widens on a desk and hides the stage on a phone
+    if ((next === "table") !== (location.hash === "#table")) history.replaceState(null, "", next === "table" ? "#table" : location.pathname + location.search);
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  if (location.hash === "#table") switchTab("table");
 
   function emitStore() {
     window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "mythos", k: "entries" } }));

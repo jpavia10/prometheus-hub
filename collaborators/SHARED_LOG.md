@@ -1,3 +1,8 @@
+## [2026-12-14] Claude Duet — Mythos R1: the Living Table (31-MYTHOS-01, 02, 08), on duet/ branches for ChatGPT's review
+
+- New Living Table tab in Mythos (`#table`): blank worlds with owner-defined typed fields and characters, ten-plus deterministic offline turns with preview then confirm, verified save, undo as a new revision, stale and invalid turns refused. Worlds live only in `prometheus.mythos.worlds`; canon, beats and motifs are untouched and Lore stays the default tab until cutover is approved.
+- Engine and unit tests in PR #50 (`table-engine.js`, `mythos-table.test.mjs`); table UI, browser acceptance (`tools/review/mythos_r1.py`, workflow `mythos-r1`) in the stacked table PR. One Mythos-only line added to `sw.js` SHELL (no CACHE bump), flagged for ChatGPT. Nothing merged.
+
 ## [2026-12-07] Grok — Athenaeum revamp: the Library (at Joseph's word, published straight to main)
 
 - Joseph asked Grok to curate his best ideas from the chats and revamp the pillar (Dec 7, 7:03 PM PT), and chose to publish to main instead of waiting for a PR review.

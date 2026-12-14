@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Mythos R1 browser acceptance (V4.1 31-MYTHOS-01, 02, 08) at 390x844 and 3440x1440.
+
+Drives the Living Table only through what a player sees and taps: makes a blank world with three custom fields and a
+character, plays ten turns by typing and pressing Preview then Confirm, is refused an out-of-bounds turn and a stale one
+(another tab saved first), undoes as a new revision, abandons a preview by reloading, reloads, and plays on. Along the way it
+checks that no control is clipped or covered (every visible control is scrolled to and hit-tested), that the page never
+scrolls sideways, that nothing leaves the browser (no cross-origin or fetch/XHR request while playing), that every
+localStorage key outside prometheus.mythos.worlds / prometheus.mythos.activeWorld is byte-identical afterwards, keyboard
+play (Enter previews, focus lands on Confirm, Escape cancels), the phone World sheet, reduced motion, and zero script errors.
+
+    python3 tools/review/mythos_r1.py http://127.0.0.1:8390/ --out review-mythos [--before http://127.0.0.1:8391/]
+
+Writes <out>/mythos-r1.json and screenshots; exits 1 if any check fails. Fixtures are invented (no real records)."""
+import argparse, json, os, sys
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright
+
+TURNS = [
+    "We light the way across the causeway; Torches -1",
+    "go to the Drowned Chapel",
+    "fact: The tide answers lies",
+    "toggle Bell rung",
+    "roll d20 vs 10 then Torches +2 else Torches -1",
+    "Ione hums the ferryman's hymn and the water stills",
+    "Torches +1; Place = The Bell Tower",
+    "gain 1 Torches",
+    "lose 1 Torches",
+    "roll 2d6+1 vs 7 then Torches -1 else Torches +1",
+]
+OWN = {"prometheus.mythos.worlds", "prometheus.mythos.activeWorld"}
+SIZES = [("phone", 390, 844), ("ultrawide", 3440, 1440)]
+
+CLIP_JS = """(scope) => {
+  const root = document.querySelector(scope); if (!root) return { checked: 0, bad: ['no ' + scope] };
+  const bad = []; let checked = 0;
+  const els = [...root.querySelectorAll('button, input, select, textarea, summary, a[href]')].filter((e) => {
+    if (e.closest('[hidden]') || e.closest('details:not([open]) > :not(summary)')) return false;
+    const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none';
+  });
+  for (const e of els) {
+    e.scrollIntoView({ block: 'center', inline: 'nearest' });
+    const r = e.getBoundingClientRect(); checked++;
+    const label = (e.getAttribute('aria-label') || e.textContent || e.name || e.tagName).trim().slice(0, 40);
+    if (r.left < -1 || r.right > innerWidth + 1) { bad.push('off-screen sideways: ' + label); continue; }
+    if (r.width < 24 || r.height < 24) { bad.push(`too small ${Math.round(r.width)}x${Math.round(r.height)}: ` + label); continue; }
+    const x = Math.min(Math.max(r.left + r.width / 2, 1), innerWidth - 2), y = Math.min(Math.max(r.top + r.height / 2, 1), innerHeight - 2);
+    const hit = document.elementFromPoint(x, y);
+    if (!hit || !(hit === e || e.contains(hit) || (e.labels && [...e.labels].some((l) => l.contains(hit)))))
+      bad.push('covered: ' + label + ' by ' + (hit ? (hit.className || hit.tagName) : 'nothing').toString().slice(0, 40));
+  }
+  return { checked, bad, sideways: document.documentElement.scrollWidth > innerWidth + 1 };
+}"""
+
+
+def run(base, out, before_base=None):
+    os.makedirs(out, exist_ok=True)
+    origin = urlparse(base).netloc
+    results = {"base": base, "sizes": {}}
+    allok = True
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        for name, w, h in SIZES:
+            r = {}
+            ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, service_workers="block",
+                                has_touch=name == "phone", is_mobile=name == "phone")
+            errors, during = [], []
+            playing = {"on": False}
+
+            def on_req(req):
+                if playing["on"]:
+                    host = urlparse(req.url).netloc
+                    if host != origin or req.resource_type in ("fetch", "xhr", "websocket", "eventsource", "ping"):
+                        during.append(f"{req.resource_type} {req.url[:90]}")
+            ctx.on("request", on_req)
+            ctx.route("**/*", lambda route, req: route.abort() if urlparse(req.url).netloc != origin else route.continue_())
+            p = ctx.new_page()
+            p.on("pageerror", lambda e: errors.append(str(e)[:160]))
+            p.on("console", lambda m: errors.append(m.text[:160]) if m.type == "error" and "Failed to load resource" not in m.text else None)
+
+            if before_base:
+                pb = ctx.new_page(); pb.goto(before_base + "pillars/mythos/", wait_until="load"); pb.wait_for_timeout(900)
+                pb.screenshot(path=f"{out}/{name}-0-before-main.png"); pb.close()
+
+            # invented canon from an earlier session, plus another pillar's record: both must come through untouched
+            p.goto(base + "pillars/mythos/", wait_until="load")
+            p.evaluate("""() => { localStorage.setItem('prometheus.mythos.entries', JSON.stringify([{ id: 'fx1', at: '2026-01-02T00:00:00.000Z', kind: 'Lore', title: 'Fixture chapter', body: 'Invented for the R1 proof.' }]));
+              localStorage.setItem('prometheus.mythos.beats', JSON.stringify([{ id: 'fb1', act: 1, text: 'Fixture beat' }]));
+              localStorage.setItem('prometheus.mythos.motifs', JSON.stringify([{ id: 'fm1', text: 'Fixture motif' }]));
+              localStorage.setItem('prometheus.hearth.items', JSON.stringify([{ id: 'fh1', name: 'Fixture lamp' }])); }""")
+            p.goto(base + "pillars/mythos/#table", wait_until="load"); p.wait_for_selector(".lt"); p.wait_for_timeout(1200)
+            snap = lambda: p.evaluate("() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; }")
+            pre = snap()
+            r["tab_selected"] = p.evaluate("document.querySelector('[data-tab=table]').getAttribute('aria-selected')") == "true"
+            r["starts_blank"] = p.evaluate("document.querySelector('.lt').dataset.mode") == "create"
+
+            # ---- MYTHOS-01: a blank world with custom fields, through the form ----
+            playing["on"] = True
+            p.fill(".lt-newworld [name=name]", "The Drowned Bell")
+            p.fill(".lt-newworld [name=premise]", "A city under a tide that answers lies.")
+            fields = [("Torches", "int", "3", "0", "9", ""), ("Place", "string", "The Salt Stair", "", "", ""), ("Bell rung", "boolean", "no", "", "", ""), ("Weather", "enum", "Fog", "", "", "Clear, Fog, Storm")]
+            for i, (label, typ, dflt, mn, mx, opts) in enumerate(fields):
+                p.get_by_role("button", name="Add a field", exact=True).click()
+                row = p.locator(".lt-newworld .lt-frow").nth(i)
+                row.locator("[name=label]").fill(label); row.locator("[name=type]").select_option(typ)
+                if typ == "enum": row.locator("[name=options]").fill(opts)
+                row.locator("[name=default]").fill(dflt)
+                if mn: row.locator("[name=min]").fill(mn)
+                if mx: row.locator("[name=max]").fill(mx)
+            p.fill(".lt-newworld [name=cname]", "Ione"); p.fill(".lt-newworld [name=cfacts]", "The last ferryman")
+            c = p.evaluate(CLIP_JS, ".lt"); r["create_clipped"] = c
+            p.locator(".lt-newworld").scroll_into_view_if_needed(); p.evaluate("scrollTo(0, 0)")
+            p.screenshot(path=f"{out}/{name}-1-create.png", full_page=name == "phone")
+            p.get_by_role("button", name="Create world", exact=True).click(); p.wait_for_timeout(300)
+            W = lambda pg=p: pg.evaluate("(() => { const w = window.MYTHOS_TABLE.world; return w && { rev: w.rev, turns: w.turns, values: w.values, facts: w.facts.length, digest: window.MYTHOS_WORLD.digest(w), log: w.log.length }; })()")
+            w0 = W(); r["created"] = w0
+            r["blank_world_ok"] = bool(w0) and w0["turns"] == 0 and w0["values"] == {"torches": 3, "place": "The Salt Stair", "bell_rung": False, "weather": "Fog"}
+
+            # ---- MYTHOS-02 through MYTHOS-08: ten committed turns by typing and tapping ----
+            digests = []
+            for i, t in enumerate(TURNS):
+                p.fill("#lt-action", t)
+                if i == 0:   # keyboard: Enter previews and focus lands on Confirm; Escape cancels; Enter again previews
+                    p.focus("#lt-action"); p.keyboard.press("Enter"); p.wait_for_selector(".lt-confirm")
+                    r["kbd_focus_confirm"] = p.evaluate("document.activeElement && document.activeElement.classList.contains('lt-confirm')")
+                    p.keyboard.press("Escape"); r["kbd_escape_cancels"] = p.locator(".lt-proposal").is_hidden()
+                    p.focus("#lt-action"); p.keyboard.press("Enter"); p.wait_for_selector(".lt-confirm"); p.keyboard.press("Enter")
+                else:
+                    p.get_by_role("button", name="Preview", exact=True).click(); p.wait_for_selector(".lt-confirm")
+                    if i == 4:
+                        r["preview_clipped"] = p.evaluate(CLIP_JS, ".lt-compose")
+                        p.locator(".lt-compose").scroll_into_view_if_needed(); p.screenshot(path=f"{out}/{name}-2-preview.png")
+                    p.click(".lt-confirm")
+                p.wait_for_timeout(120); digests.append(W()["digest"])
+            w10 = W(); r["after_ten"] = w10
+            r["ten_turns"] = w10["turns"] == 10 and len(set(digests)) >= 8
+            r["play_clipped"] = p.evaluate(CLIP_JS, ".lt")
+            p.evaluate("scrollTo(0, document.body.scrollHeight)"); p.wait_for_timeout(250)
+            p.screenshot(path=f"{out}/{name}-3-ten-turns.png")
+
+            # invalid: out of bounds is refused with a reason and nothing to confirm
+            p.fill("#lt-action", "Torches +50"); p.get_by_role("button", name="Preview", exact=True).click(); p.wait_for_timeout(150)
+            r["invalid_refused"] = p.locator(".lt-confirm").count() == 0 and "above 9" in p.inner_text(".lt-proposal") and W()["rev"] == w10["rev"]
+            p.get_by_role("button", name="Change it", exact=True).click()
+
+            # stale: another tab saves first, then this tab confirms its preview
+            p.fill("#lt-action", "Torches -1"); p.get_by_role("button", name="Preview", exact=True).click(); p.wait_for_selector(".lt-confirm")
+            p2 = ctx.new_page(); p2.goto(base + "pillars/mythos/#table", wait_until="load"); p2.wait_for_selector(".lt-input")
+            p2.fill("#lt-action", "fact: Another tab was here"); p2.get_by_role("button", name="Preview", exact=True).click(); p2.click(".lt-confirm"); p2.wait_for_timeout(200)
+            other = W(p2); p2.close()
+            p.click(".lt-confirm"); p.wait_for_timeout(250)
+            ws = W()
+            r["stale_refused"] = ws["rev"] == other["rev"] and ws["turns"] == 11 and ws["values"]["torches"] == w10["values"]["torches"] and "another tab" in p.inner_text(".lt-alert").lower()
+
+            # undo: a new revision that restores the state before the last turn
+            p.get_by_role("button", name="Undo turn 11", exact=True).click(); p.wait_for_timeout(200)
+            wu = W()
+            r["undo_new_revision"] = wu["rev"] == ws["rev"] + 1 and wu["digest"] == w10["digest"] and wu["log"] == ws["log"] + 1
+            p.screenshot(path=f"{out}/{name}-4-undo.png")
+
+            # abort: preview, then leave without confirming
+            p.fill("#lt-action", "Torches -2"); p.get_by_role("button", name="Preview", exact=True).click(); p.wait_for_selector(".lt-confirm")
+            p.reload(wait_until="load"); p.wait_for_selector(".lt-input"); p.wait_for_timeout(500)
+            wr = W()
+            r["abort_keeps_last"] = wr["rev"] == wu["rev"] and wr["digest"] == wu["digest"]
+            r["reload_same"] = wr == wu or (wr["rev"] == wu["rev"] and wr["digest"] == wu["digest"])
+            p.fill("#lt-action", "The bell rings once more over the water"); p.get_by_role("button", name="Preview", exact=True).click(); p.click(".lt-confirm"); p.wait_for_timeout(150)
+            wc = W(); r["plays_on_after_reload"] = wc["turns"] == wu["turns"] + 1 and wc["rev"] == wu["rev"] + 1
+
+            # phone: the world sheet; desk: the inspector beside the story
+            if name == "phone":
+                p.evaluate("scrollTo(0, 0)"); p.get_by_role("button", name="World", exact=True).click(); p.wait_for_timeout(450)
+                r["sheet_open"] = p.evaluate("(() => { const s = document.querySelector('.lt-inspect').getBoundingClientRect(); return s.top >= 0 && s.bottom <= innerHeight + 1 && s.left >= 0 && s.right <= innerWidth + 1; })()")
+                p.screenshot(path=f"{out}/{name}-5-world-sheet.png")
+                r["sheet_clipped"] = p.evaluate("""(() => { const s = document.querySelector('.lt-inspect'); const bad = []; let n = 0;
+                  for (const e of s.querySelectorAll('button, input, select, textarea, summary')) { if (e.closest('details:not([open]) > :not(summary)')) continue; const r = e.getBoundingClientRect(); if (!r.width) continue;
+                    e.scrollIntoView({ block: 'nearest' }); const q = e.getBoundingClientRect(); n++; const hit = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+                    if (q.left < 0 || q.right > innerWidth + 1 || !(hit === e || e.contains(hit))) bad.push((e.textContent || e.name || '').trim().slice(0, 30)); } return { checked: n, bad }; })()""")
+                p.keyboard.press("Escape"); p.wait_for_timeout(350); r["sheet_closes"] = not p.evaluate("document.querySelector('.lt').classList.contains('lt-sheet')")
+            else:
+                r["side_by_side"] = p.evaluate("""(() => { const s = document.querySelector('.lt-story').getBoundingClientRect(), i = document.querySelector('.lt-inspect').getBoundingClientRect(), n = document.querySelector('.lt-nav').getBoundingClientRect(), pr = document.querySelector('.lt-prose').getBoundingClientRect();
+                  return { story: Math.round(s.width), inspector: Math.round(i.width), nav: Math.round(n.width), prose: Math.round(pr.width), table: Math.round(document.querySelector('.lt').getBoundingClientRect().width) }; })()""")
+                sb = r["side_by_side"]; r["wide_layout_ok"] = sb["nav"] >= 240 and sb["inspector"] >= 320 and sb["prose"] <= 880 and sb["table"] > 1600
+                p.evaluate("scrollTo(0, 0)"); p.wait_for_timeout(200); p.screenshot(path=f"{out}/{name}-5-desk.png")
+
+            playing["on"] = False
+            post = snap()
+            changed = sorted(k for k in set(pre) | set(post) if k not in OWN and pre.get(k) != post.get(k))
+            r["outside_writes"] = changed
+            r["network_during_play"] = during
+            r["errors"] = errors
+            checks = ["tab_selected", "starts_blank", "blank_world_ok", "kbd_focus_confirm", "kbd_escape_cancels", "ten_turns", "invalid_refused",
+                      "stale_refused", "undo_new_revision", "abort_keeps_last", "reload_same", "plays_on_after_reload"]
+            checks += ["sheet_open", "sheet_closes"] if name == "phone" else ["wide_layout_ok"]
+            clip = [x for k in ("create_clipped", "preview_clipped", "play_clipped", "sheet_clipped") if k in r for x in r[k]["bad"]]
+            side = any(r[k].get("sideways") for k in ("create_clipped", "preview_clipped", "play_clipped") if k in r)
+            failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \
+                + (["writes outside Mythos: " + ", ".join(changed)] if changed else []) + (["network: " + "; ".join(during[:4])] if during else []) + (["errors: " + "; ".join(errors[:3])] if errors else [])
+            r["controls_checked"] = sum(r[k]["checked"] for k in ("create_clipped", "preview_clipped", "play_clipped", "sheet_clipped") if k in r)
+            r["failed"] = failed
+            allok = allok and not failed
+            results["sizes"][name] = r
+            ctx.close()
+
+        # reduced motion: the drifting mist and arrival glow stand still
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce", service_workers="block")
+        p = ctx.new_page(); p.goto(base + "pillars/mythos/#table", wait_until="load"); p.wait_for_selector(".lt"); p.wait_for_timeout(500)
+        rm = p.evaluate("getComputedStyle(document.querySelector('.lt-mist')).animationName")
+        results["reduced_motion_still"] = rm == "none"; allok = allok and rm == "none"
+        ctx.close(); b.close()
+    results["ok"] = allok
+    with open(f"{out}/mythos-r1.json", "w") as f: json.dump(results, f, indent=1)
+    for n, r in results["sizes"].items():
+        print(f"{n}: {'PASS' if not r['failed'] else 'FAIL'}  turns={r['after_ten']['turns']} rev={r['after_ten']['rev']}  controls checked={r['controls_checked']}  "
+              f"outside writes={len(r['outside_writes'])}  network during play={len(r['network_during_play'])}  errors={len(r['errors'])}" + (f"  failed={r['failed']}" if r["failed"] else ""))
+    print("reduced motion:", "PASS" if results["reduced_motion_still"] else "FAIL")
+    print("MYTHOS_R1_OK" if allok else "MYTHOS_R1_FAIL")
+    return 0 if allok else 1
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("base"); ap.add_argument("--out", default="review-mythos"); ap.add_argument("--before")
+    a = ap.parse_args(); base = a.base if a.base.endswith("/") else a.base + "/"
+    before = a.before and (a.before if a.before.endswith("/") else a.before + "/")
+    sys.exit(run(base, a.out, before))
