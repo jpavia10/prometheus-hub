@@ -50,7 +50,10 @@ with sync_playwright() as p:
                     page.wait_for_timeout(120)
                     ready(page,scene)
                     rec["scenes"].append({"id":scene,"snapshot":snap(page)})
-                    if scene in ("hearth","harbor","foundry","athenaeum"): page.locator("#lw-stage").screenshot(path=str(OUT/f"{w}x{h}-{scene}-dusk.png"))
+                    if scene in ("hearth","harbor","foundry","athenaeum"):
+                        # Capture failure is an independent evidence failure,
+                        # not a false claim the scene failed to mount.
+                        verify(rec,"capture "+scene,lambda:page.locator("#lw-stage").screenshot(path=str(OUT/f"{w}x{h}-{scene}-dusk.png"),timeout=60000) is not None)
                     return True
                 verify(rec,"pilot "+scene,check_scene)
             page.locator("#lw-scene").select_option("hearth");ready(page,"hearth")
@@ -75,6 +78,9 @@ with sync_playwright() as p:
             def stale():
                 page.locator("#lw-clock").select_option("stale-sim")
                 page.wait_for_function("window.__livingWorldDebug.world.snapshot().source==='stale'")
+                # The director snapshot changes synchronously, its coalesced
+                # subscribers update the visible badge later. Require both.
+                page.wait_for_function("document.getElementById('t-prov').textContent.includes('Stale')",timeout=5000)
                 return "Stale" in page.locator("#t-prov").inner_text()
             verify(rec,"stale weather provenance",stale)
             page.locator("#lw-clock").select_option("preview")
