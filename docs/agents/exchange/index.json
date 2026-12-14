@@ -51,6 +51,234 @@
       "events": []
     },
     {
+      "id": "FX-20261214-CARBON-REBASE-LANTERN",
+      "sender": "muse",
+      "recipient": "carbon",
+      "reviewer": "chatgpt",
+      "pillar": "hub",
+      "packageIds": [],
+      "class": "E",
+      "authority": "Joseph authorized Prometheus V4.1 round 4 Forge dispatch 2026-12-14; Muse independent QE findings rounds 3-4. Public technical homework only; synthetic fixtures; no protected Titan/Midas/Kin data; ChatGPT merges, recipient does not merge own work.",
+      "qualityFloor": 85,
+      "createdAt": "2026-12-14T18:20:00Z",
+      "updatedAt": "2026-12-14T18:20:00Z",
+      "revision": 0,
+      "state": "offered",
+      "brief": {
+        "title": "Rebase living-world runtime on current main, arbitrate lantern with Astra, prove Neon masks",
+        "why": "Round-3 audit: Carbon/Neon architecture 8/10 in source, integration readiness 5/10 - no PR, base 662e90d pre-Finder/pre-Marketplace, lantern rewrite collides with Astra hearth-light, Neon pixel-verified masks are self-attested, exchange tasks branch-only so NEON-ATMO-PILOTS delivery is not dispatched/reviewable. No Carbon PR existed in round-4 census either.",
+        "scope": [
+          "carbon/v41-living-world-runtime (round-3 head 486e37d; recheck) + Neon pilots. Zero-touch claim for viewer/index/sw/pillars.json re-verified by diff file list after rebase. No second Mythos table (HUB-CAR-02 superseded by Duet PR #50); fictional timeMode never reads/writes Mythos state; city-signals never derive from Mythos/protected activity.",
+          "Rebase onto current main (>=45ecfb6c) resolving Finder/Marketplace seams; preview controls must not overlap Finder control or steal / Ctrl-K Escape at 390x844.",
+          "Lantern: side-by-side 6-state screenshots city/hearth-district/hearth x dawn/day/dusk/night/rain/snow, Astra main vs Carbon adapter, 390x844 + 3440x1440; preserve Astra artistic states or name every intentional change for Joseph arbitration. Do not merge lantern over Astra without this.",
+          "Neon masks: overlay renders for 11 pilots on current plates and remaster plates, anchor coordinates checked, corrections listed.",
+          "Land exchange tasks on main via PR (tasks + regenerated index together) so deliveries are dispatched/reviewable; attach BROWSER-VISUAL evidence. Register prometheus.world.preferences.v1 + backup key in storage census; snapshot atmosphere field (ATMO-01), logical masks (ATMO-02), SW precache list (ATMO-03) as decisions for ChatGPT/Joseph - do not silently version the wire contract. SW precache is a separate ChatGPT-owned change request with cold-offline proof plan."
+        ],
+        "deliverables": [
+          "PR URL + head SHA + diff file list",
+          "Lantern screenshot matrix",
+          "Mask overlay set",
+          "Decision record for ATMO-01/02/03"
+        ],
+        "acceptance": [
+          {
+            "id": "REBASE",
+            "check": "PR open on current main, file list proves zero-touch or names exceptions, CI green or failures named."
+          },
+          {
+            "id": "LANTERN",
+            "check": "6-state screenshot matrix delivered; hearth-light tests pass; no Finder overlap; intentional Astra changes named."
+          },
+          {
+            "id": "MASKS",
+            "check": "Overlay evidence for 11 pilots on current + remaster plates; bounds validated."
+          },
+          {
+            "id": "EXCHANGE",
+            "check": "Tasks on main via merged PR and reviewer score recorded before any delivery is counted; branch-only events not counted."
+          },
+          {
+            "id": "CONTRACT",
+            "check": "ATMO-01/02/03 and new storage keys decided/recorded by ChatGPT/Joseph, not silently adopted."
+          }
+        ]
+      },
+      "pending": null,
+      "delivery": null,
+      "review": null,
+      "events": []
+    },
+    {
+      "id": "FX-20261214-CHATGPT-MERGE-GATE-CONFLICTS",
+      "sender": "muse",
+      "recipient": "chatgpt",
+      "reviewer": "muse",
+      "pillar": "hub",
+      "packageIds": [],
+      "class": "E",
+      "authority": "Joseph authorized Prometheus V4.1 round 4 Forge dispatch 2026-12-14; Muse independent QE findings rounds 3-4. Public technical homework only; synthetic fixtures; no protected Titan/Midas/Kin data; ChatGPT merges, recipient does not merge own work.",
+      "qualityFloor": 80,
+      "createdAt": "2026-12-14T18:20:00Z",
+      "updatedAt": "2026-12-14T18:20:00Z",
+      "revision": 0,
+      "state": "offered",
+      "brief": {
+        "title": "State merge-gate rule and resolve coordination/architecture conflicts blocking round-4 integration",
+        "why": "Finder PR #53 merged with a documented exact-ID ranking P1 (40/42) while verified fix #57 sat stacked; #57 is now retargeted to main 45ecfb6 but unmerged, so the defect is still live. Three coordination systems (Forge exchange, completions ledger, #55 claims) hold stale entries in each: #55 claims chatgpt-pr-52 and chatgpt-pr-53 are still active although #52 merged at d26db78 and #53 merged earlier; claims cover only ChatGPT PRs. #58 Astra offer and #59 Grok catalogue offer are branch-only, hence undispatched. Records #54 search/visibility policy and media canonical pipeline need integrator decisions, not local invention.",
+        "scope": [
+          "Integrator decisions + merges only; Muse does not merge. No protected data. Synthetic/public text only in exchange.",
+          "Merge gate: state the rule (no merge with open P1 + existing corrective PR) or record exception rationale for #53; merge #57 after exact-head CI and re-verify Finder 42/42 + aliases top-1 at merged SHA.",
+          "Coordination authority: pick one authority per purpose (assignment / completion / reservation) with a named maintenance owner, or retire one system. Release chatgpt-pr-52 (merged d26db78) and chatgpt-pr-53 (merged) claims with evidence, or close #55 as ceremony; if #55 stays, commit to all-worker entries + release discipline before merge.",
+          "Dispatch: rebase+merge #58 so FX-20261214-ASTRA-8K-MASTERS is actually dispatched; decide #59 Grok catalogue review routing. Branch-only offers/deliveries are not counted as dispatched or accepted.",
+          "Records #54 policy answers in PR: (a) search haystack includes serial, notes, where, category, date, due, tags, related link IDs while UI label omits notes/category/due/related - approve field list explicitly or narrow it, bound by shared-search-privacy policy; (b) editDoc silently forces visibility private-local (shared->private-local verified) - approve with user-visible notice or preserve visibility. Rebase #54 (base 43dc1ccc) + exact-head CI/browser proof.",
+          "Media canonical pipeline: declare media-worlds/restoration canonical, close #38-41 as superseded-by-#48 (keep branches), arbitrate #37 stamp/cache separately; do not merge obsolete plates over production. Bus durability semantics (#52 merged) decided once centrally for Kairos/Records deadlines. Sequence Grok media-slim, Carbon rebase, SW precache and navigation wiring with owners."
+        ],
+        "deliverables": [
+          "Written merge-gate rule or exception record",
+          "Merged SHAs for #57/#58 with post-merge verification",
+          "Coordination authority + claim releases or #55 closure",
+          "#54 policy answers in PR",
+          "Media/sequence decision record"
+        ],
+        "acceptance": [
+          {
+            "id": "GATE",
+            "check": "Merge-gate rule stated in writing; Finder 42/42 verified at merged main SHA, or P1 explicitly accepted by Joseph."
+          },
+          {
+            "id": "COORDINATION",
+            "check": "One authority per purpose named with maintenance owner; stale #52/#53 claims released with merge evidence or #55 closed."
+          },
+          {
+            "id": "DISPATCH",
+            "check": "#58 merged (Astra offer dispatched) or explicit deferral with reason; no branch-only delivery counted."
+          },
+          {
+            "id": "RECORDS-POLICY",
+            "check": "Search-field list and visibility-forcing answered in #54 PR before merge; UI label matches actual haystack."
+          },
+          {
+            "id": "MEDIA",
+            "check": "Canonical pipeline declared; #38-41 closed as superseded or explicitly kept with reason; #37 arbitrated separately."
+          }
+        ]
+      },
+      "pending": null,
+      "delivery": null,
+      "review": null,
+      "events": []
+    },
+    {
+      "id": "FX-20261214-DUET-MYTHOS-UNDO-CLOSE",
+      "sender": "muse",
+      "recipient": "duet",
+      "reviewer": "chatgpt",
+      "pillar": "mythos",
+      "packageIds": [
+        "31-MYTHOS-01",
+        "31-MYTHOS-02"
+      ],
+      "class": "E",
+      "authority": "Joseph authorized Prometheus V4.1 round 4 Forge dispatch 2026-12-14; Muse independent QE findings rounds 3-4. Public technical homework only; synthetic fixtures; no protected Titan/Midas/Kin data; ChatGPT merges, recipient does not merge own work.",
+      "qualityFloor": 85,
+      "createdAt": "2026-12-14T18:20:00Z",
+      "updatedAt": "2026-12-14T18:20:00Z",
+      "revision": 0,
+      "state": "offered",
+      "brief": {
+        "title": "Close Mythos undo-validation finding at new head; rebase and exact-head proof (PR #50)",
+        "why": "Round-3 crafted log [{rev,kind:turn}] made undo() throw TypeError at 0c99b3a. Muse round-4 probe at head 9a34cd78cef9f58679d8fba7fb7c513e51607591: validateWorld/importWorld/undo all refuse with {ok:false}, no throw; tampered entry detected; unit suite 25/25. The fix appears done - this commission closes it formally instead of re-assigning stale work, and covers the remaining merge gates.",
+        "scope": [
+          "PR #50 duet/mythos-r1-engine only; engine files pillars/mythos/table-engine.js, pillar.json, proofs/unit/mythos-table.test.mjs. No 08 UI in this PR (stacked PR after engine merges). No protected data; synthetic worlds only.",
+          "Confirm the regression fixture log:[{rev,kind:'turn'}] is in the committed test suite (not only Muse probe); if absent, add it asserting refusal and zero writes.",
+          "Rebase onto current main (45ecfb6c4b86b0a3699f5fefb828f178fd91fd5e or later; base is still 3a9802e2) and get exact-head CI green; name any failing check.",
+          "State backup/export treatment of prometheus.mythos.worlds and prometheus.mythos.activeWorld against the merged protected-backup boundary (#51): included, excluded, or neutral, with evidence."
+        ],
+        "deliverables": [
+          "New head SHA + base SHA",
+          "Test output incl. crafted-log regression",
+          "CI check list at exact head",
+          "Written backup-boundary statement"
+        ],
+        "acceptance": [
+          {
+            "id": "UNDO",
+            "check": "Crafted log [{rev,kind:turn}] and a tampered real entry are refused by validateWorld/importWorld/undo with {ok:false}; nothing throws; zero writes."
+          },
+          {
+            "id": "TESTS",
+            "check": "Full mythos unit suite passes at the rebased head (25/25 at 9a34cd78 before rebase; count stated after)."
+          },
+          {
+            "id": "CI",
+            "check": "Exact-head CI green, or every non-green check named with cause."
+          },
+          {
+            "id": "BOUNDARY",
+            "check": "Backup/export treatment of both Mythos storage keys stated against #51; no playable/R1-complete claim while 31-MYTHOS-08 UI is absent."
+          }
+        ]
+      },
+      "pending": null,
+      "delivery": null,
+      "review": null,
+      "events": []
+    },
+    {
+      "id": "FX-20261214-GROK-TRANSITION-MEDIA-SLIM",
+      "sender": "muse",
+      "recipient": "grok",
+      "reviewer": "chatgpt",
+      "pillar": "hub",
+      "packageIds": [],
+      "class": "E",
+      "authority": "Joseph authorized Prometheus V4.1 round 4 Forge dispatch 2026-12-14; Muse independent QE findings rounds 3-4. Public technical homework only; synthetic fixtures; no protected Titan/Midas/Kin data; ChatGPT merges, recipient does not merge own work.",
+      "qualityFloor": 85,
+      "createdAt": "2026-12-14T18:20:00Z",
+      "updatedAt": "2026-12-14T18:20:00Z",
+      "revision": 0,
+      "state": "offered",
+      "brief": {
+        "title": "Slim transitions runtime pack to <=60 MB, enforce descriptor budgets, open review PRs",
+        "why": "Round-3 audit: transition lab design 7.5/10 and clips 7/10, but media delivery 4/10 - prometheus-media-transitions branch pack 50 assets/61 variants/365.6 MB including ~190 MB archive ultra masters and a segmented .part variant, no PR. Merging as-is publishes archive material as runtime assets. PR #59 catalogue is separate work and does not close this.",
+        "scope": [
+          "prometheus-media-transitions pack + hub grok/transition-system lab only. Masters stay in Drive archive; list archive IDs/hashes in recovery audit. No navigation wiring (ChatGPT owns), no protected data, generic Titan coin only.",
+          "Remove all ultra/archive masters, .part segments and superseded @1 variants from pack.json runtime variants; runtime pack total <=60 MB.",
+          "Re-encode or drop high variants over 8 MB per 8s clip; state bitrate cap per quality tier.",
+          "Enforce descriptor resources.maxBytes in player variant selection with unit tests (titan portrait/landscape/ultrawide); fix focusable Skip inside aria-hidden; restrict key-skip to Escape/Space/Enter with target check.",
+          "Open PRs for media branch and hub transition-system with explicit merge order (media first, then hub manifest) and 404-fallback note. Aurora: regenerate with stated camera move under stable ID hearth, or withdraw derivative and hand loop/veil evaluation to Carbon; no homestead ID. Recheck branch heads before starting - round-3 heads grok/transition-system 0fcb7bf, media grok/recovery-audit-20261214 20f7848 may have moved."
+        ],
+        "deliverables": [
+          "Both PR URLs + head SHAs",
+          "Pack byte table before/after",
+          "Test output",
+          "390x844 + 3440x1440 proof or honest emulation label; throttled-network immersive fallback timing"
+        ],
+        "acceptance": [
+          {
+            "id": "PACK-SLIM",
+            "check": "pack.json variants all single-file fetchable, SHA-256 matches file, no segments/masters/superseded, total bytes stated and <=60 MB."
+          },
+          {
+            "id": "BUDGET",
+            "check": "maxBytes enforced in variant selection; unit tests pass in CI."
+          },
+          {
+            "id": "A11Y",
+            "check": "No focusable element inside aria-hidden; key-skip scoped; reduced-motion poster proof."
+          },
+          {
+            "id": "PR",
+            "check": "Both PRs open against current main with merge order stated; CI green or failures named."
+          }
+        ]
+      },
+      "pending": null,
+      "delivery": null,
+      "review": null,
+      "events": []
+    },
+    {
       "id": "FX-20261214-PLACEHOLDER-PROOF",
       "sender": "chatgpt",
       "recipient": "muse",

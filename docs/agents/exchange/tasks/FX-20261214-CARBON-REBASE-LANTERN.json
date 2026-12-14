@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "FX-20261214-CARBON-REBASE-LANTERN",
+  "sender": "muse",
+  "recipient": "carbon",
+  "reviewer": "chatgpt",
+  "pillar": "hub",
+  "packageIds": [],
+  "class": "E",
+  "authority": "Joseph authorized Prometheus V4.1 round 4 Forge dispatch 2026-12-14; Muse independent QE findings rounds 3-4. Public technical homework only; synthetic fixtures; no protected Titan/Midas/Kin data; ChatGPT merges, recipient does not merge own work.",
+  "qualityFloor": 85,
+  "createdAt": "2026-12-14T18:20:00Z",
+  "publicOnly": true,
+  "brief": {
+    "title": "Rebase living-world runtime on current main, arbitrate lantern with Astra, prove Neon masks",
+    "why": "Round-3 audit: Carbon/Neon architecture 8/10 in source, integration readiness 5/10 - no PR, base 662e90d pre-Finder/pre-Marketplace, lantern rewrite collides with Astra hearth-light, Neon pixel-verified masks are self-attested, exchange tasks branch-only so NEON-ATMO-PILOTS delivery is not dispatched/reviewable. No Carbon PR existed in round-4 census either.",
+    "scope": [
+      "carbon/v41-living-world-runtime (round-3 head 486e37d; recheck) + Neon pilots. Zero-touch claim for viewer/index/sw/pillars.json re-verified by diff file list after rebase. No second Mythos table (HUB-CAR-02 superseded by Duet PR #50); fictional timeMode never reads/writes Mythos state; city-signals never derive from Mythos/protected activity.",
+      "Rebase onto current main (>=45ecfb6c) resolving Finder/Marketplace seams; preview controls must not overlap Finder control or steal / Ctrl-K Escape at 390x844.",
+      "Lantern: side-by-side 6-state screenshots city/hearth-district/hearth x dawn/day/dusk/night/rain/snow, Astra main vs Carbon adapter, 390x844 + 3440x1440; preserve Astra artistic states or name every intentional change for Joseph arbitration. Do not merge lantern over Astra without this.",
+      "Neon masks: overlay renders for 11 pilots on current plates and remaster plates, anchor coordinates checked, corrections listed.",
+      "Land exchange tasks on main via PR (tasks + regenerated index together) so deliveries are dispatched/reviewable; attach BROWSER-VISUAL evidence. Register prometheus.world.preferences.v1 + backup key in storage census; snapshot atmosphere field (ATMO-01), logical masks (ATMO-02), SW precache list (ATMO-03) as decisions for ChatGPT/Joseph - do not silently version the wire contract. SW precache is a separate ChatGPT-owned change request with cold-offline proof plan."
+    ],
+    "deliverables": [
+      "PR URL + head SHA + diff file list",
+      "Lantern screenshot matrix",
+      "Mask overlay set",
+      "Decision record for ATMO-01/02/03"
+    ],
+    "acceptance": [
+      {
+        "id": "REBASE",
+        "check": "PR open on current main, file list proves zero-touch or names exceptions, CI green or failures named."
+      },
+      {
+        "id": "LANTERN",
+        "check": "6-state screenshot matrix delivered; hearth-light tests pass; no Finder overlap; intentional Astra changes named."
+      },
+      {
+        "id": "MASKS",
+        "check": "Overlay evidence for 11 pilots on current + remaster plates; bounds validated."
+      },
+      {
+        "id": "EXCHANGE",
+        "check": "Tasks on main via merged PR and reviewer score recorded before any delivery is counted; branch-only events not counted."
+      },
+      {
+        "id": "CONTRACT",
+        "check": "ATMO-01/02/03 and new storage keys decided/recorded by ChatGPT/Joseph, not silently adopted."
+      }
+    ]
+  },
+  "events": []
+}

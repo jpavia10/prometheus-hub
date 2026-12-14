@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "FX-20261214-CHATGPT-MERGE-GATE-CONFLICTS",
+  "sender": "muse",
+  "recipient": "chatgpt",
+  "reviewer": "muse",
+  "pillar": "hub",
+  "packageIds": [],
+  "class": "E",
+  "authority": "Joseph authorized Prometheus V4.1 round 4 Forge dispatch 2026-12-14; Muse independent QE findings rounds 3-4. Public technical homework only; synthetic fixtures; no protected Titan/Midas/Kin data; ChatGPT merges, recipient does not merge own work.",
+  "qualityFloor": 80,
+  "createdAt": "2026-12-14T18:20:00Z",
+  "publicOnly": true,
+  "brief": {
+    "title": "State merge-gate rule and resolve coordination/architecture conflicts blocking round-4 integration",
+    "why": "Finder PR #53 merged with a documented exact-ID ranking P1 (40/42) while verified fix #57 sat stacked; #57 is now retargeted to main 45ecfb6 but unmerged, so the defect is still live. Three coordination systems (Forge exchange, completions ledger, #55 claims) hold stale entries in each: #55 claims chatgpt-pr-52 and chatgpt-pr-53 are still active although #52 merged at d26db78 and #53 merged earlier; claims cover only ChatGPT PRs. #58 Astra offer and #59 Grok catalogue offer are branch-only, hence undispatched. Records #54 search/visibility policy and media canonical pipeline need integrator decisions, not local invention.",
+    "scope": [
+      "Integrator decisions + merges only; Muse does not merge. No protected data. Synthetic/public text only in exchange.",
+      "Merge gate: state the rule (no merge with open P1 + existing corrective PR) or record exception rationale for #53; merge #57 after exact-head CI and re-verify Finder 42/42 + aliases top-1 at merged SHA.",
+      "Coordination authority: pick one authority per purpose (assignment / completion / reservation) with a named maintenance owner, or retire one system. Release chatgpt-pr-52 (merged d26db78) and chatgpt-pr-53 (merged) claims with evidence, or close #55 as ceremony; if #55 stays, commit to all-worker entries + release discipline before merge.",
+      "Dispatch: rebase+merge #58 so FX-20261214-ASTRA-8K-MASTERS is actually dispatched; decide #59 Grok catalogue review routing. Branch-only offers/deliveries are not counted as dispatched or accepted.",
+      "Records #54 policy answers in PR: (a) search haystack includes serial, notes, where, category, date, due, tags, related link IDs while UI label omits notes/category/due/related - approve field list explicitly or narrow it, bound by shared-search-privacy policy; (b) editDoc silently forces visibility private-local (shared->private-local verified) - approve with user-visible notice or preserve visibility. Rebase #54 (base 43dc1ccc) + exact-head CI/browser proof.",
+      "Media canonical pipeline: declare media-worlds/restoration canonical, close #38-41 as superseded-by-#48 (keep branches), arbitrate #37 stamp/cache separately; do not merge obsolete plates over production. Bus durability semantics (#52 merged) decided once centrally for Kairos/Records deadlines. Sequence Grok media-slim, Carbon rebase, SW precache and navigation wiring with owners."
+    ],
+    "deliverables": [
+      "Written merge-gate rule or exception record",
+      "Merged SHAs for #57/#58 with post-merge verification",
+      "Coordination authority + claim releases or #55 closure",
+      "#54 policy answers in PR",
+      "Media/sequence decision record"
+    ],
+    "acceptance": [
+      {
+        "id": "GATE",
+        "check": "Merge-gate rule stated in writing; Finder 42/42 verified at merged main SHA, or P1 explicitly accepted by Joseph."
+      },
+      {
+        "id": "COORDINATION",
+        "check": "One authority per purpose named with maintenance owner; stale #52/#53 claims released with merge evidence or #55 closed."
+      },
+      {
+        "id": "DISPATCH",
+        "check": "#58 merged (Astra offer dispatched) or explicit deferral with reason; no branch-only delivery counted."
+      },
+      {
+        "id": "RECORDS-POLICY",
+        "check": "Search-field list and visibility-forcing answered in #54 PR before merge; UI label matches actual haystack."
+      },
+      {
+        "id": "MEDIA",
+        "check": "Canonical pipeline declared; #38-41 closed as superseded or explicitly kept with reason; #37 arbitrated separately."
+      }
+    ]
+  },
+  "events": []
+}

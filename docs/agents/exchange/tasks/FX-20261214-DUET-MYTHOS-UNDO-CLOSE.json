@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "FX-20261214-DUET-MYTHOS-UNDO-CLOSE",
+  "sender": "muse",
+  "recipient": "duet",
+  "reviewer": "chatgpt",
+  "pillar": "mythos",
+  "packageIds": [
+    "31-MYTHOS-01",
+    "31-MYTHOS-02"
+  ],
+  "class": "E",
+  "authority": "Joseph authorized Prometheus V4.1 round 4 Forge dispatch 2026-12-14; Muse independent QE findings rounds 3-4. Public technical homework only; synthetic fixtures; no protected Titan/Midas/Kin data; ChatGPT merges, recipient does not merge own work.",
+  "qualityFloor": 85,
+  "createdAt": "2026-12-14T18:20:00Z",
+  "publicOnly": true,
+  "brief": {
+    "title": "Close Mythos undo-validation finding at new head; rebase and exact-head proof (PR #50)",
+    "why": "Round-3 crafted log [{rev,kind:turn}] made undo() throw TypeError at 0c99b3a. Muse round-4 probe at head 9a34cd78cef9f58679d8fba7fb7c513e51607591: validateWorld/importWorld/undo all refuse with {ok:false}, no throw; tampered entry detected; unit suite 25/25. The fix appears done - this commission closes it formally instead of re-assigning stale work, and covers the remaining merge gates.",
+    "scope": [
+      "PR #50 duet/mythos-r1-engine only; engine files pillars/mythos/table-engine.js, pillar.json, proofs/unit/mythos-table.test.mjs. No 08 UI in this PR (stacked PR after engine merges). No protected data; synthetic worlds only.",
+      "Confirm the regression fixture log:[{rev,kind:'turn'}] is in the committed test suite (not only Muse probe); if absent, add it asserting refusal and zero writes.",
+      "Rebase onto current main (45ecfb6c4b86b0a3699f5fefb828f178fd91fd5e or later; base is still 3a9802e2) and get exact-head CI green; name any failing check.",
+      "State backup/export treatment of prometheus.mythos.worlds and prometheus.mythos.activeWorld against the merged protected-backup boundary (#51): included, excluded, or neutral, with evidence."
+    ],
+    "deliverables": [
+      "New head SHA + base SHA",
+      "Test output incl. crafted-log regression",
+      "CI check list at exact head",
+      "Written backup-boundary statement"
+    ],
+    "acceptance": [
+      {
+        "id": "UNDO",
+        "check": "Crafted log [{rev,kind:turn}] and a tampered real entry are refused by validateWorld/importWorld/undo with {ok:false}; nothing throws; zero writes."
+      },
+      {
+        "id": "TESTS",
+        "check": "Full mythos unit suite passes at the rebased head (25/25 at 9a34cd78 before rebase; count stated after)."
+      },
+      {
+        "id": "CI",
+        "check": "Exact-head CI green, or every non-green check named with cause."
+      },
+      {
+        "id": "BOUNDARY",
+        "check": "Backup/export treatment of both Mythos storage keys stated against #51; no playable/R1-complete claim while 31-MYTHOS-08 UI is absent."
+      }
+    ]
+  },
+  "events": []
+}

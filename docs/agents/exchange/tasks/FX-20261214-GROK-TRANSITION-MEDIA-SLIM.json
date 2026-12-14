@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "FX-20261214-GROK-TRANSITION-MEDIA-SLIM",
+  "sender": "muse",
+  "recipient": "grok",
+  "reviewer": "chatgpt",
+  "pillar": "hub",
+  "packageIds": [],
+  "class": "E",
+  "authority": "Joseph authorized Prometheus V4.1 round 4 Forge dispatch 2026-12-14; Muse independent QE findings rounds 3-4. Public technical homework only; synthetic fixtures; no protected Titan/Midas/Kin data; ChatGPT merges, recipient does not merge own work.",
+  "qualityFloor": 85,
+  "createdAt": "2026-12-14T18:20:00Z",
+  "publicOnly": true,
+  "brief": {
+    "title": "Slim transitions runtime pack to <=60 MB, enforce descriptor budgets, open review PRs",
+    "why": "Round-3 audit: transition lab design 7.5/10 and clips 7/10, but media delivery 4/10 - prometheus-media-transitions branch pack 50 assets/61 variants/365.6 MB including ~190 MB archive ultra masters and a segmented .part variant, no PR. Merging as-is publishes archive material as runtime assets. PR #59 catalogue is separate work and does not close this.",
+    "scope": [
+      "prometheus-media-transitions pack + hub grok/transition-system lab only. Masters stay in Drive archive; list archive IDs/hashes in recovery audit. No navigation wiring (ChatGPT owns), no protected data, generic Titan coin only.",
+      "Remove all ultra/archive masters, .part segments and superseded @1 variants from pack.json runtime variants; runtime pack total <=60 MB.",
+      "Re-encode or drop high variants over 8 MB per 8s clip; state bitrate cap per quality tier.",
+      "Enforce descriptor resources.maxBytes in player variant selection with unit tests (titan portrait/landscape/ultrawide); fix focusable Skip inside aria-hidden; restrict key-skip to Escape/Space/Enter with target check.",
+      "Open PRs for media branch and hub transition-system with explicit merge order (media first, then hub manifest) and 404-fallback note. Aurora: regenerate with stated camera move under stable ID hearth, or withdraw derivative and hand loop/veil evaluation to Carbon; no homestead ID. Recheck branch heads before starting - round-3 heads grok/transition-system 0fcb7bf, media grok/recovery-audit-20261214 20f7848 may have moved."
+    ],
+    "deliverables": [
+      "Both PR URLs + head SHAs",
+      "Pack byte table before/after",
+      "Test output",
+      "390x844 + 3440x1440 proof or honest emulation label; throttled-network immersive fallback timing"
+    ],
+    "acceptance": [
+      {
+        "id": "PACK-SLIM",
+        "check": "pack.json variants all single-file fetchable, SHA-256 matches file, no segments/masters/superseded, total bytes stated and <=60 MB."
+      },
+      {
+        "id": "BUDGET",
+        "check": "maxBytes enforced in variant selection; unit tests pass in CI."
+      },
+      {
+        "id": "A11Y",
+        "check": "No focusable element inside aria-hidden; key-skip scoped; reduced-motion poster proof."
+      },
+      {
+        "id": "PR",
+        "check": "Both PRs open against current main with merge order stated; CI green or failures named."
+      }
+    ]
+  },
+  "events": []
+}
