@@ -1,0 +1,522 @@
+{
+ "label": "astra/hearth-light-proof",
+ "commit": "5cfa2fb5089abcb218ed1c93a39ed1cc8f182ee9",
+ "taken": "2026-12-14T07:17:11Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 city / dawn",
+   "path": "index.html",
+   "file": "hearth-city-dawn-phone.jpg",
+   "route": "light-city-dawn",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 city / day",
+   "path": "index.html",
+   "file": "hearth-city-day-phone.jpg",
+   "route": "light-city-day",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 city / dusk",
+   "path": "index.html",
+   "file": "hearth-city-dusk-phone.jpg",
+   "route": "light-city-dusk",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 city / night",
+   "path": "index.html",
+   "file": "hearth-city-night-phone.jpg",
+   "route": "light-city-night",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 city / rain",
+   "path": "index.html",
+   "file": "hearth-city-rain-phone.jpg",
+   "route": "light-city-rain",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 city / snow",
+   "path": "index.html",
+   "file": "hearth-city-snow-phone.jpg",
+   "route": "light-city-snow",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 hearth-district / dawn",
+   "path": "index.html",
+   "file": "hearth-hearth-district-dawn-phone.jpg",
+   "route": "light-hearth-district-dawn",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 hearth-district / day",
+   "path": "index.html",
+   "file": "hearth-hearth-district-day-phone.jpg",
+   "route": "light-hearth-district-day",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 hearth-district / dusk",
+   "path": "index.html",
+   "file": "hearth-hearth-district-dusk-phone.jpg",
+   "route": "light-hearth-district-dusk",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 hearth-district / night",
+   "path": "index.html",
+   "file": "hearth-hearth-district-night-phone.jpg",
+   "route": "light-hearth-district-night",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 hearth-district / rain",
+   "path": "index.html",
+   "file": "hearth-hearth-district-rain-phone.jpg",
+   "route": "light-hearth-district-rain",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 hearth-district / snow",
+   "path": "index.html",
+   "file": "hearth-hearth-district-snow-phone.jpg",
+   "route": "light-hearth-district-snow",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 hearth / dawn",
+   "path": "index.html",
+   "file": "hearth-hearth-dawn-phone.jpg",
+   "route": "light-hearth-dawn",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 hearth / day",
+   "path": "index.html",
+   "file": "hearth-hearth-day-phone.jpg",
+   "route": "light-hearth-day",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 hearth / dusk",
+   "path": "index.html",
+   "file": "hearth-hearth-dusk-phone.jpg",
+   "route": "light-hearth-dusk",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 hearth / night",
+   "path": "index.html",
+   "file": "hearth-hearth-night-phone.jpg",
+   "route": "light-hearth-night",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 hearth / rain",
+   "path": "index.html",
+   "file": "hearth-hearth-rain-phone.jpg",
+   "route": "light-hearth-rain",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "phone",
+   "title": "Hearth \u00b7 hearth / snow",
+   "path": "index.html",
+   "file": "hearth-hearth-snow-phone.jpg",
+   "route": "light-hearth-snow",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 city / dawn",
+   "path": "index.html",
+   "file": "hearth-city-dawn-ultrawide.jpg",
+   "route": "light-city-dawn",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 city / day",
+   "path": "index.html",
+   "file": "hearth-city-day-ultrawide.jpg",
+   "route": "light-city-day",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 city / dusk",
+   "path": "index.html",
+   "file": "hearth-city-dusk-ultrawide.jpg",
+   "route": "light-city-dusk",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 city / night",
+   "path": "index.html",
+   "file": "hearth-city-night-ultrawide.jpg",
+   "route": "light-city-night",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 city / rain",
+   "path": "index.html",
+   "file": "hearth-city-rain-ultrawide.jpg",
+   "route": "light-city-rain",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 city / snow",
+   "path": "index.html",
+   "file": "hearth-city-snow-ultrawide.jpg",
+   "route": "light-city-snow",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 hearth-district / dawn",
+   "path": "index.html",
+   "file": "hearth-hearth-district-dawn-ultrawide.jpg",
+   "route": "light-hearth-district-dawn",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 hearth-district / day",
+   "path": "index.html",
+   "file": "hearth-hearth-district-day-ultrawide.jpg",
+   "route": "light-hearth-district-day",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 hearth-district / dusk",
+   "path": "index.html",
+   "file": "hearth-hearth-district-dusk-ultrawide.jpg",
+   "route": "light-hearth-district-dusk",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 hearth-district / night",
+   "path": "index.html",
+   "file": "hearth-hearth-district-night-ultrawide.jpg",
+   "route": "light-hearth-district-night",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 hearth-district / rain",
+   "path": "index.html",
+   "file": "hearth-hearth-district-rain-ultrawide.jpg",
+   "route": "light-hearth-district-rain",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 hearth-district / snow",
+   "path": "index.html",
+   "file": "hearth-hearth-district-snow-ultrawide.jpg",
+   "route": "light-hearth-district-snow",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 hearth / dawn",
+   "path": "index.html",
+   "file": "hearth-hearth-dawn-ultrawide.jpg",
+   "route": "light-hearth-dawn",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 hearth / day",
+   "path": "index.html",
+   "file": "hearth-hearth-day-ultrawide.jpg",
+   "route": "light-hearth-day",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 hearth / dusk",
+   "path": "index.html",
+   "file": "hearth-hearth-dusk-ultrawide.jpg",
+   "route": "light-hearth-dusk",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 hearth / night",
+   "path": "index.html",
+   "file": "hearth-hearth-night-ultrawide.jpg",
+   "route": "light-hearth-night",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 hearth / rain",
+   "path": "index.html",
+   "file": "hearth-hearth-rain-ultrawide.jpg",
+   "route": "light-hearth-rain",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "device": "ultrawide",
+   "title": "Hearth \u00b7 hearth / snow",
+   "path": "index.html",
+   "file": "hearth-hearth-snow-ultrawide.jpg",
+   "route": "light-hearth-snow",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk",
+   "title": "The desk (town home)",
+   "path": "index.html#/",
+   "device": "desktop",
+   "file": "desk-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk-orrery",
+   "title": "The desk (orrery; ?home=reactor; 'orbit' is the town, Astra caught this)",
+   "path": "index.html?home=reactor#/",
+   "device": "desktop",
+   "file": "desk-orrery-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "hearth",
+   "title": "Hephaestus Hearth",
+   "path": "pillars/hearth/",
+   "device": "desktop",
+   "file": "hearth-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "athenaeum",
+   "title": "Athenaeum",
+   "path": "pillars/athenaeum/",
+   "device": "desktop",
+   "file": "athenaeum-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "foundry",
+   "title": "Foundry",
+   "path": "pillars/foundry/",
+   "device": "desktop",
+   "file": "foundry-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "forge",
+   "title": "Forge",
+   "path": "pillars/forge/",
+   "device": "desktop",
+   "file": "forge-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "garage",
+   "title": "Garage",
+   "path": "pillars/garage/",
+   "device": "desktop",
+   "file": "garage-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "odyssey",
+   "title": "Odyssey",
+   "path": "pillars/odyssey/",
+   "device": "desktop",
+   "file": "odyssey-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "kin",
+   "title": "Kin",
+   "path": "pillars/kin/",
+   "device": "desktop",
+   "file": "kin-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "mythos",
+   "title": "Mythos",
+   "path": "pillars/mythos/",
+   "device": "desktop",
+   "file": "mythos-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk",
+   "title": "The desk (town home)",
+   "path": "index.html#/",
+   "device": "phone",
+   "file": "desk-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk-orrery",
+   "title": "The desk (orrery; ?home=reactor; 'orbit' is the town, Astra caught this)",
+   "path": "index.html?home=reactor#/",
+   "device": "phone",
+   "file": "desk-orrery-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "hearth",
+   "title": "Hephaestus Hearth",
+   "path": "pillars/hearth/",
+   "device": "phone",
+   "file": "hearth-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "athenaeum",
+   "title": "Athenaeum",
+   "path": "pillars/athenaeum/",
+   "device": "phone",
+   "file": "athenaeum-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "foundry",
+   "title": "Foundry",
+   "path": "pillars/foundry/",
+   "device": "phone",
+   "file": "foundry-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "forge",
+   "title": "Forge",
+   "path": "pillars/forge/",
+   "device": "phone",
+   "file": "forge-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "garage",
+   "title": "Garage",
+   "path": "pillars/garage/",
+   "device": "phone",
+   "file": "garage-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "odyssey",
+   "title": "Odyssey",
+   "path": "pillars/odyssey/",
+   "device": "phone",
+   "file": "odyssey-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "kin",
+   "title": "Kin",
+   "path": "pillars/kin/",
+   "device": "phone",
+   "file": "kin-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "mythos",
+   "title": "Mythos",
+   "path": "pillars/mythos/",
+   "device": "phone",
+   "file": "mythos-phone.png",
+   "ready": true,
+   "errors": []
+  }
+ ]
+}

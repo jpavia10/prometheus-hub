@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-hearth-light-proof-20261214-0712",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49233205535",
+   "before": {
+    "ref": "main",
+    "commit": "87259fa509363855f0dcbb2a8f2ffa818e9275f7"
+   },
+   "after": {
+    "ref": "astra/hearth-light-proof",
+    "commit": "5cfa2fb5089abcb218ed1c93a39ed1cc8f182ee9"
+   },
+   "taken": "2026-12-14T07:17:11Z"
+  },
+  {
    "label": "astra-hearth-light-proof-20261214-0705",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49231094458",
