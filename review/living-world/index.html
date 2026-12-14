@@ -57,13 +57,16 @@
           <select id="lw-scene"></select>
         </label>
         <label class="lw-field-row">
-          <span>Clock Source</span>
+          <span>Clock &amp; Weather Source</span>
           <select id="lw-clock">
-            <option value="preview">Artistic Preview</option>
-            <option value="real">Live Local Clock</option>
+            <option value="preview">Artistic Override (Reversible)</option>
+            <option value="real">Live Clock · Qualified Aether Weather</option>
             <option value="stale-sim">Simulated Stale Weather (120m)</option>
           </select>
         </label>
+        <div class="lw-btn-row">
+          <button type="button" id="lw-restore-wx" class="lw-action">Restore Qualified Weather</button>
+        </div>
         <label class="lw-field-row">
           <span>Season</span>
           <select id="lw-season">

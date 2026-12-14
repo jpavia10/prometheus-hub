@@ -13,6 +13,7 @@ import { getSharedAudioFocus } from "../../kit/audio-focus.mjs";
 import { installPrometheusRuntime } from "../../kit/prometheus-runtime.mjs";
 import { createAmbienceEngine } from "../atmosphere/ambience.mjs";
 import { getSceneMask } from "../atmosphere/pilot-masks.mjs";
+import { connectAetherWeatherBridge } from "../atmosphere/aether-bridge.mjs";
 
 const FREEZE = Object.freeze;
 
@@ -88,16 +89,7 @@ export function readerFacade(reader) {
   });
 }
 
-function readCachedDeckWeather() {
-  try {
-    const raw = localStorage.getItem("prom.deck.wx");
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
-
-function provenanceText(snap) {
+function provenanceText(snap, qual = null) {
   if (!snap) return "Artistic preview";
   if (snap.source === "actual" && snap.observedAtMs) {
     const t = new Date(snap.observedAtMs).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -109,6 +101,7 @@ function provenanceText(snap) {
   }
   if (snap.source === "fallback") return "Offline fallback";
   if (snap.source === "fictional") return "Fictional scene";
+  if (qual && qual.observation) return "Artistic override (reversible)";
   return "Artistic preview";
 }
 
@@ -206,11 +199,13 @@ export function preview({ root, readView, home, openApp, initial, emblem, reader
   const director = ownsDirector
     ? createWorldDirector({
         initialPreview: initialVariant ? { variant: initialVariant } : null,
-        initialWeather: readCachedDeckWeather(),
         reducedMotion: typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches,
         saveData: Boolean(navigator?.connection?.saveData),
         emitIntervalMs: 80,
       })
+    : null;
+  const aetherBridge = ownsDirector && director
+    ? connectAetherWeatherBridge({ controller: director.controller })
     : null;
 
   const world = readerFacade(reader ?? director.createSceneReader());
@@ -253,6 +248,10 @@ export function preview({ root, readView, home, openApp, initial, emblem, reader
       <label for="hl-intensity">Intensity <strong class="hl-int-val">84%</strong></label>
       <input id="hl-intensity" type="range" min="0" max="84" value="84" />
     </div>
+    <div class="hl-row hl-restore-row" hidden>
+      <label>Override</label>
+      <button type="button" class="hl-btn hl-restore-wx">Restore Live Weather</button>
+    </div>
     <div class="hl-row">
       <label>Ambient Audio</label>
       <button type="button" class="hl-btn hl-audio-toggle" aria-pressed="false">Muted · Off</button>
@@ -269,13 +268,18 @@ export function preview({ root, readView, home, openApp, initial, emblem, reader
   const seasonSel = panel.querySelector("#hl-season");
   const intSlider = panel.querySelector("#hl-intensity");
   const intVal = panel.querySelector(".hl-int-val");
+  const restoreRow = panel.querySelector(".hl-restore-row");
+  const restoreWxBtn = panel.querySelector(".hl-restore-wx");
   const audioBtn = panel.querySelector(".hl-audio-toggle");
   const provEl = panel.querySelector(".hl-prov");
   const tierEl = panel.querySelector(".hl-tier");
 
   function syncPanelFromSnapshot(snap) {
     if (!snap) return;
-    provEl.textContent = provenanceText(snap);
+    const qual = aetherBridge?.getLastQualification?.() || null;
+    provEl.textContent = provenanceText(snap, qual);
+    if (restoreRow) restoreRow.hidden = !(ownsDirector && snap.source === "artistic");
+    if (clockSel) clockSel.value = snap.source === "artistic" ? "preview" : "real";
     tierEl.textContent = `Tier: ${snap.tier}${director?.controller.getStorageStatus() === "session-only" ? " · session-only" : ""}`;
     intVal.textContent = `${Math.round((snap.intensity || 0) * 100)}%`;
     if (variants.includes(snap.variant) && select.value !== snap.variant) {
@@ -322,12 +326,19 @@ export function preview({ root, readView, home, openApp, initial, emblem, reader
     };
     clockSel.onchange = () => {
       if (clockSel.value === "real") {
-        director.controller.setWeatherObservation(readCachedDeckWeather());
+        aetherBridge?.refreshSync();
         director.controller.clearPreview();
       } else {
         director.controller.setPreview({ variant: select.value });
       }
     };
+    if (restoreWxBtn) {
+      restoreWxBtn.onclick = () => {
+        clockSel.value = "real";
+        aetherBridge?.refreshSync();
+        director.controller.clearPreview();
+      };
+    }
     modeSel.onchange = () => {
       const rev = director.controller.getPreferences().rev;
       director.controller.setPreferences({ mode: modeSel.value }, rev);
@@ -471,6 +482,7 @@ export function preview({ root, readView, home, openApp, initial, emblem, reader
     observer.disconnect();
     life?.abort();
     document.removeEventListener("visibilitychange", visibility);
+    aetherBridge?.dispose?.();
     hostRuntime?.uninstall?.();
     ambience.dispose();
     director?.dispose();

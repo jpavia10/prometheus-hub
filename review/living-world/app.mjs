@@ -8,6 +8,7 @@ import { SCENE_CATALOG, getSceneProfile, validateSceneStateMatrix } from "../../
 import { PILOT_IDS, getSceneMask } from "../../city-atlas/atmosphere/pilot-masks.mjs";
 import { mountScene } from "../../city-atlas/atmosphere/compositor.mjs";
 import { createAmbienceEngine } from "../../city-atlas/atmosphere/ambience.mjs";
+import { connectAetherWeatherBridge } from "../../city-atlas/atmosphere/aether-bridge.mjs";
 
 const BESPOKE_LABELS = {
   hearth: "Hearth Exterior (Flagship Home)",
@@ -102,6 +103,7 @@ const fallbackMsg = document.getElementById("lw-fallback-msg");
 
 const sceneSel = document.getElementById("lw-scene");
 const clockSel = document.getElementById("lw-clock");
+const restoreWxBtn = document.getElementById("lw-restore-wx");
 const seasonSel = document.getElementById("lw-season");
 const solarSlider = document.getElementById("lw-solar");
 const solarOut = document.getElementById("lw-solar-out");
@@ -158,6 +160,7 @@ const director = createWorldDirector({
   saveData: Boolean(navigator?.connection?.saveData),
   emitIntervalMs: 40,
 });
+const aetherBridge = connectAetherWeatherBridge({ controller: director.controller });
 const world = director.createSceneReader();
 const focus = getSharedAudioFocus();
 const ambience = createAmbienceEngine({ focus });
@@ -242,14 +245,17 @@ async function remount() {
 function refreshTelemetry(snap) {
   if (!snap) return;
   const sig = deriveHomeSignal(snap);
+  const qual = aetherBridge.getLastQualification();
   tProv.textContent =
     snap.source === "stale" && snap.observedAtMs
       ? `Stale (${Math.round((Date.now() - snap.observedAtMs) / 60000)}m old)`
       : snap.source === "actual"
-        ? "Live observed"
+        ? "Live observed (Aether qualified)"
         : snap.source === "fallback"
           ? "Offline fallback"
-          : "Artistic preview";
+          : qual?.observation
+            ? "Artistic override (reversible)"
+            : "Artistic preview";
   tSignal.textContent = `pulse: ${sig.pulse} · mood: ${sig.mood}`;
   const m = activeMount?.getMetrics?.();
   tTier.textContent = `${snap.tier} · ${snap.motionAllowed ? "motion on" : "static"} · actors:${m?.activeActors ?? 0}`;
@@ -418,7 +424,7 @@ panSlider.oninput = () => {
 
 clockSel.onchange = () => {
   if (clockSel.value === "real") {
-    director.controller.setWeatherObservation(null);
+    aetherBridge.refreshSync();
     director.controller.clearPreview();
   } else if (clockSel.value === "stale-sim") {
     director.controller.clearPreview();
@@ -432,6 +438,15 @@ clockSel.onchange = () => {
     director.controller.setPreview({ variant: world.snapshot().variant });
   }
 };
+
+if (restoreWxBtn) {
+  restoreWxBtn.onclick = () => {
+    clockSel.value = "real";
+    aetherBridge.refreshSync();
+    director.controller.clearPreview();
+    refreshTelemetry(world.snapshot());
+  };
+}
 
 seasonSel.onchange = () => {
   const rev = director.controller.getPreferences().rev;
@@ -513,6 +528,7 @@ lossBtn.onclick = () => {
 
 window.__livingWorldDebug = {
   director,
+  aetherBridge,
   world,
   ambience,
   hostRuntime,

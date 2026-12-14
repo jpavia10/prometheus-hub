@@ -19,6 +19,7 @@
     "kit/prometheus-runtime.mjs",
     "kit/world-director.mjs",
     "kit/world-transition-bridge.mjs",
+    "proofs/unit/v41-advanced-living-world.test.mjs",
     "proofs/unit/v41-audio-focus.test.mjs",
     "proofs/unit/v41-capabilities-and-transitions.test.mjs",
     "proofs/unit/v41-pilot-catalog.test.mjs",
