@@ -194,7 +194,7 @@ function drawRows(){
  add('Replay The First Fire','M4 10a8.2 8.2 0 1 1 1 6M4 4v6h6M10 8l6 4-6 4Z',motion?'Still':'',()=>{drawer.close();if(!window.FirstFire.play({city:frame,camera:()=>view,manual:true,reduced:motion}))message('Intro unavailable')});
  }
  if(lantern&&'home · hearth'.includes(q))add('Home · Hearth',P.hearth.path,'↗',()=>{drawer.close();return go('hearth-district','hearth')});
- const utilities=[['Classic deck','home','legacy.html'],['Calendar, deadlines & focus','list','legacy.html#/time'],['Money console','adjust','legacy.html#/money'],['System, backup, privacy & settings','adjust','legacy.html#/system']];
+ const utilities=[['Classic deck','home','legacy.html'],['Calendar, deadlines & focus','list','legacy.html#/time'],['Midas Ledger (protected)','adjust','https://jpavia10.github.io/midas-ledger/'],['System, backup, privacy & settings','adjust','legacy.html#/system']];
  for(const [name,g,href] of utilities)if(!q||name.toLowerCase().includes(q))add(name,g,'↗',()=>location.assign(href));
  if(!q){if(place!=='city')add('Return to city','home','↗',()=>go('city'));
  add('Recenter view','target','0',async()=>{drawer.close();if(entryMode)await closeEntry();await glide(active?hero(active):reset(place))});
