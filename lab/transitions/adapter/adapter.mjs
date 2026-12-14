@@ -93,13 +93,13 @@ export function decorate(d, { direction = "forward", atmosphere = null, rootRout
 }
 
 /** Which journey (if any) this page load should play. Pure decision table; the caller supplies the facts. */
-export function decideOnLoad({ page, navType, pending, ret, last, locked, firstFire, sinceNavStartMs = 0 }) {
+export function decideOnLoad({ page, navType, pending, ret, last, locked, firstFire, sinceNavStartMs = 0, lateMs = LATE_MS }) {
   if (locked) return { play: null, why: "locked (protected threshold)" };
   if (page.kind === "pillar") {
     if (!isJourneyId(page.id)) return { play: null, why: "unknown or protected destination" };
     if (navType === "back_forward") return { play: null, why: "history traversal into an app: direct" };
     if (navType === "reload") return { play: null, why: "reload: direct" };
-    if (pending && pending.id === page.id) return sinceNavStartMs > LATE_MS ? { play: null, why: "late: page scripts ran " + Math.round(sinceNavStartMs) + " ms after navigation start; the page is already usable" } : { play: "arrival", id: page.id, from: pending.from };
+    if (pending && pending.id === page.id) return sinceNavStartMs > lateMs ? { play: null, why: "late: page scripts ran " + Math.round(sinceNavStartMs) + " ms after navigation start; the page is already usable" } : { play: "arrival", id: page.id, from: pending.from };
     return { play: null, why: "direct URL or no fresh note" };
   }
   if (page.kind === "hub") {
@@ -112,7 +112,7 @@ export function decideOnLoad({ page, navType, pending, ret, last, locked, firstF
 }
 
 /** Install on a page. Returns a small handle; window.__ptxAdapter mirrors it for tests. */
-export function installAdapter({ player, root, hereHref, runtime = null, win = window, doc = document, log: extLog = null, fetchImpl = (u, o) => fetch(u, o) } = {}) {
+export function installAdapter({ player, root, hereHref, runtime = null, win = window, doc = document, log: extLog = null, fetchImpl = (u, o) => fetch(u, o), lateMs = LATE_MS } = {}) {
   const rootHref = new URL(root, win.location.href).href;
   const page = classify(win.location.href, rootHref);
   const ss = win.sessionStorage;
@@ -218,7 +218,7 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
     const pending = page.kind === "pillar" ? takeNote(ss, KEYS.pending, type === "back_forward" ? now : Math.round(win.performance.timeOrigin), page.id) : null;
     const ret = page.kind === "hub" ? takeNote(ss, KEYS.ret, now) : null;
     const last = page.kind === "hub" ? takeNote(ss, KEYS.last, now) : null;
-    const dec = decideOnLoad({ page, navType: type, pending, ret, last, locked: locked(), firstFire: firstFire(), sinceNavStartMs: win.performance.now() });
+    const dec = decideOnLoad({ page, navType: type, pending, ret, last, locked: locked(), firstFire: firstFire(), sinceNavStartMs: win.performance.now(), lateMs });
     log("load", { page: page.kind + (page.id ? ":" + page.id : ""), navType: type, decision: dec.play || "none", why: dec.why || null });
     if (dec.play === "arrival") return play("arrival", dec.id, { from: dec.from, how: pending && pending.how, tapToScriptMs: pending ? now - pending.t : null, tapToNavStartMs: pending ? Math.round(win.performance.timeOrigin - pending.t) : null });
     if (dec.play === "return") return play("return", dec.id, { via: dec.via });

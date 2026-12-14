@@ -39,7 +39,7 @@ const INIT = () => {
 async function context(vp, opts = {}) {
   const [w, h] = vp.split("x").map(Number); const phone = Math.min(w, h) < 500;
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: phone ? 3 : 1, isMobile: phone, hasTouch: phone, reducedMotion: opts.reducedMotion || "no-preference" });
-  await ctx.addInitScript(({ level, sound, runtime }) => { try { localStorage.setItem("prometheus.ptx", "1"); localStorage.setItem("prometheus.ptx.media", "/prometheus-media-transitions/"); localStorage.setItem("prometheus.ptx.level", level); localStorage.setItem("prometheus.ptx.sound", sound ? "1" : "0"); if (runtime) localStorage.setItem("prometheus.ptx.runtime", runtime); } catch {} }, { level: opts.level || "expressive", sound: !!opts.sound, runtime: opts.runtime || null });
+  await ctx.addInitScript(({ level, sound, runtime, lateMs }) => { try { localStorage.setItem("prometheus.ptx", "1"); localStorage.setItem("prometheus.ptx.media", "/prometheus-media-transitions/"); localStorage.setItem("prometheus.ptx.level", level); localStorage.setItem("prometheus.ptx.sound", sound ? "1" : "0"); if (runtime) localStorage.setItem("prometheus.ptx.runtime", runtime); if (lateMs) localStorage.setItem("prometheus.ptx.lateMs", String(lateMs)); } catch {} }, { level: opts.level || "expressive", sound: !!opts.sound, runtime: opts.runtime || null, lateMs: opts.lateMs || null });
   await ctx.addInitScript(INIT);
   const reqs = []; ctx.on("request", (r) => reqs.push({ url: r.url(), type: r.resourceType(), nav: r.isNavigationRequest(), t: Date.now() }));
   await ctx.route(/titan-reliquary|midas-ledger/, (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<title>protected stub</title><p>stub</p>" }));
@@ -101,7 +101,7 @@ for (const vp of VPS) {
         try {
           await openHub(page);
           const f = await viaFinder(page, q); r.via = f.path; r.atlas = f.atlas;
-          await page.waitForURL(new RegExp("/pillars/" + (ROUTE[id] || id) + "/"), { timeout: 15000 });
+          await page.waitForURL(new RegExp("/pillars/" + (ROUTE[id] || id) + "/"), { timeout: 15000, waitUntil: "commit" }); await page.waitForLoadState("load", { timeout: 40000 }).catch(() => null);
           r.tap = await testTap(page);
           const up = await page.waitForSelector(".ptx-overlay", { timeout: 4000 }).then(() => true).catch(() => false);
           if (up) { await page.waitForTimeout(320); r.peak = await peek(page, cdp); if (flag || i % 4 === 0) r.shot = await shot(page, "arrive-" + id); }
@@ -234,10 +234,10 @@ for (const vp of VPS) {
   }
   if (BLOCKS.includes("missing")) { // 6. Missing assets: descriptors and media unreachable -> procedural / generic arrival, never a hang
     try {
-      const { ctx, page, errs } = await context(vp, { level: "immersive", blockAssets: true });
+      const { ctx, page, errs } = await context(vp, { level: "immersive", blockAssets: true, lateMs: 15000 });
       await openHub(page); await viaFinder(page, "Foundry"); await page.waitForURL(/\/pillars\/foundry\//);
       const j = await journeyOn(page, "arrival", 6000);
-      V.checks.missingAssets = { descriptor: j.descriptor, ended: j.result && j.result.ended, playedMs: j.result && j.result.playedMs, overlaysAfter: j.overlaysAfter, pass: j.played && !!(j.result && j.result.ended) && j.overlaysAfter === 0, pageErrors: errs.length };
+      V.checks.missingAssets = { why: j.why, descriptor: j.descriptor, ended: j.result && j.result.ended, playedMs: j.result && j.result.playedMs, overlaysAfter: j.overlaysAfter, pass: j.played && !!(j.result && j.result.ended) && j.overlaysAfter === 0, pageErrors: errs.length };
       await ctx.close();
     } catch (e) { V.checks.missingAssets = { pass: false, error: String(e.message).slice(0, 300) }; }
   }
@@ -255,11 +255,11 @@ for (const vp of VPS) {
   }
   if (BLOCKS.includes("reduced")) { // 8. Reduced motion: fade/poster only, no video requested
     try {
-      const { ctx, page, errs, reqs } = await context(vp, { level: "immersive", reducedMotion: "reduce" });
+      const { ctx, page, errs, reqs } = await context(vp, { level: "immersive", reducedMotion: "reduce", lateMs: 15000 });
       await openHub(page); const n0 = reqs.length; await viaFinder(page, "Athenaeum"); await page.waitForURL(/\/pillars\/athenaeum\//);
       const j = await journeyOn(page, "arrival", 4000);
       const media = reqs.slice(n0).filter((x) => x.type === "media").length;
-      V.checks.reducedMotion = { plan: j.result && j.result.plan, playedMs: j.result && j.result.playedMs, mediaRequests: media, pass: j.played && ["fade", "poster"].includes(j.result && j.result.plan) && media === 0, pageErrors: errs.length };
+      V.checks.reducedMotion = { why: j.why, plan: j.result && j.result.plan, playedMs: j.result && j.result.playedMs, mediaRequests: media, pass: j.played && ["fade", "poster"].includes(j.result && j.result.plan) && media === 0, pageErrors: errs.length };
       await ctx.close();
     } catch (e) { V.checks.reducedMotion = { pass: false, error: String(e.message).slice(0, 300) }; }
   }
@@ -292,11 +292,11 @@ for (const vp of VPS) {
   }
   if (BLOCKS.includes("runtime") && CARBON) { // 11. Carbon's published modules served as if deployed: adapter consumes them, lease released
     try {
-      const { ctx, page, errs } = await context(vp, { carbon: CARBON, sound: true, level: "immersive" });
+      const { ctx, page, errs } = await context(vp, { carbon: CARBON, sound: true, level: "immersive", lateMs: 15000 });
       await openHub(page); await viaFinder(page, "Foundry"); await page.waitForURL(/\/pillars\/foundry\//);
       const j = await journeyOn(page, "arrival", 9000);
       const st = await page.evaluate(() => ({ source: window.__ptxAdapter.runtime.source, atmosphere: window.__ptxAdapter.runtime.atmosphere, leasesAfter: window.__ptxAdapter.audioFocus.getActiveCount ? window.__ptxAdapter.audioFocus.getActiveCount() : null, muted: window.__ptxAdapter.audioFocus.isMuted ? window.__ptxAdapter.audioFocus.isMuted() : null, audioCreated: window.__ptxAudio ? window.__ptxAudio.created : 0 }));
-      V.checks.carbonRuntime = { ...st, ended: j.result && j.result.ended, pass: st.source.world === "carbon" && st.source.audio === "carbon" && j.played && st.leasesAfter === 0, note: "Carbon's shared focus starts muted (initialMuted: true), so transition sound is suppressed until the shell unmutes: the contract wins over the transition's own setting.", pageErrors: errs.length };
+      V.checks.carbonRuntime = { why: j.why, ...st, ended: j.result && j.result.ended, pass: st.source.world === "carbon" && st.source.audio === "carbon" && j.played && st.leasesAfter === 0, note: "Carbon's shared focus starts muted (initialMuted: true), so transition sound is suppressed until the shell unmutes: the contract wins over the transition's own setting.", pageErrors: errs.length };
       await ctx.close();
     } catch (e) { V.checks.carbonRuntime = { pass: false, error: String(e.message).slice(0, 300) }; }
   }

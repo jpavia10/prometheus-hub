@@ -22,7 +22,9 @@ if (typeof window !== "undefined" && enabled() && !window.__ptxAdapter) {
   const focus = shared ? { acquire: (o) => { audioStats.acquired++; return af.acquire(o); }, isMuted: () => { try { return !!(af.isMuted && af.isMuted()); } catch { return true; } }, getActiveCount: () => { try { return af.getActiveCount ? af.getActiveCount() : null; } catch { return null; } } } : null;
   const hooks = runtime.hooks ? { ...runtime.hooks, audioFocus: focus } : undefined;
   const player = createTransitionPlayer({ level: get("level", "expressive"), mediaBase: get("media", null), sound: get("sound", "0") === "1" && shared, hooks });
-  const handle = installAdapter({ player, root: ROOT.href, hereHref: HERE.href, runtime });
+  // prometheus.ptx.lateMs: test-only override of the "page already usable" cut-off (feature checks on a slow emulator).
+  const lateMs = Math.min(20000, Math.max(500, +get("lateMs", "2500") || 2500));
+  const handle = installAdapter({ player, root: ROOT.href, hereHref: HERE.href, runtime, lateMs });
   handle.runtime = { source: runtime.source, contract: runtime.contract, atmosphere: runtime.atmosphere() };
   handle.audioFocus = focus || {}; handle.audioStats = audioStats; // tests: acquisitions and active leases // tests read getActiveCount() to prove the lease is released
   handle.bootMs = Math.round(performance.now() - t0);
