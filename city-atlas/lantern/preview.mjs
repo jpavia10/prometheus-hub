@@ -28,6 +28,9 @@ export function preview({root,readView,home,openApp,initial,emblem}){
     '.hl-home:is(:hover,:focus-visible),.hl-strip :focus-visible{outline:2px solid #ffde95;outline-offset:2px}'+
     'body.inside .hl-strip{bottom:max(88px,calc(env(safe-area-inset-bottom) + 76px))}'+
     '@media(max-width:720px){.hl-strip{bottom:max(56px,calc(54px + env(safe-area-inset-bottom)));right:10px}.hl-strip button,.hl-strip select{font-size:12px;padding:2px 12px}}'+
+    'body:has(.hl-strip:not([hidden])) #hint{bottom:calc(122px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 34px);text-align:center;white-space:normal}'+
+    'body.inside:has(.hl-strip:not([hidden])) #hint{bottom:calc(154px + env(safe-area-inset-bottom))}'+
+    '@media(max-height:520px){body:has(.hl-strip:not([hidden])) #hint,body.inside:has(.hl-strip:not([hidden])) #hint{bottom:calc(90px + env(safe-area-inset-bottom))}}'+
     '@media(max-height:520px){.hl-strip,body.inside .hl-strip{top:64px;bottom:auto;right:8px}}'+
     'body:has(#first-fire) #hl-field,body:has(#first-fire) .hl-strip,body:has(#first-fire) .hl-home{display:none}';
   const shell=root.parentElement,field=document.createElement('div');

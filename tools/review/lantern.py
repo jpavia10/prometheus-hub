@@ -43,12 +43,17 @@ def capture(browser,port,args,shots,init):
                             const marker=document.querySelector('.hl-home');
                             const button=marker.hidden?document.querySelector('.hl-shortcut'):marker;
                             const b=button.getBoundingClientRect();
-                            return {delta:Math.hypot(r.x+x*r.width/W-Number(a.dataset.x),r.y+y*r.height/H-Number(a.dataset.y)),
+                            const h=document.querySelector('#hint').getBoundingClientRect();
+                            const collides=[...document.querySelectorAll('.hl-strip,#rail')].some(node=>{
+                              const r=node.getBoundingClientRect();
+                              return r.width>0&&r.height>0&&r.top<h.bottom&&h.top<r.bottom&&r.left<h.right&&h.left<r.right;
+                            });
+                            return {collides,delta:Math.hypot(r.x+x*r.width/W-Number(a.dataset.x),r.y+y*r.height/H-Number(a.dataset.y)),
                               size:[a.width,a.height],button:[b.width,b.height],moving:document.querySelector('.hl-wind').getAnimations().length,
                               accessible:document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.closest('button')===button};
                         }""",scene)
                         checks.append(dict(scene=scene,variant=variant,**m))
-                        if m["delta"]>1 or min(m["button"])<48 or m["moving"] or not m["accessible"]:
+                        if m["collides"] or m["delta"]>1 or min(m["button"])<48 or m["moving"] or not m["accessible"]:
                             errors.append(f'{scene}/{variant} {m}')
                     file=f'hearth-{scene}-{variant}-{dev}.jpg'
                     pg.screenshot(path=str(root/file),type="jpeg",quality=87,scale="css")
