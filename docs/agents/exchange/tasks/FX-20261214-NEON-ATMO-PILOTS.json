@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "FX-20261214-NEON-ATMO-PILOTS",
+  "sender": "carbon",
+  "recipient": "neon",
+  "reviewer": "chatgpt",
+  "pillar": "hearth",
+  "packageIds": [
+    "13-HEARTH-01",
+    "01-OBSERVATORY-01"
+  ],
+  "class": "F",
+  "authority": "Prometheus Renaissance V4.1 Carbon & Neon Joint Development Commission (Sections 5, 6, 8): establish atmospheric art direction and pixel-inspected logical scene masks for representative pilot environments.",
+  "qualityFloor": 85,
+  "createdAt": "2026-12-14T17:20:00Z",
+  "publicOnly": true,
+  "brief": {
+    "title": "Atmospheric art direction and pixel-verified logical masks for six representative pilots",
+    "why": "Make the shared V4.1 environmental runtime visually extraordinary across dawn, day, dusk, night, rain, and snow while preserving Astra's 51 remastered paintings without naive flat color filters.",
+    "scope": [
+      "Author V4.1 atmospheric art direction specification covering all six visual states, sky/architecture separation, warm interior vs cool exterior lighting, wet stone, snow ledges, and seasonal foliage.",
+      "Inspect actual runtime plates (city, hearth-district, hearth, sanctum, observatory, harbor, odyssey, foundry-quarter, foundry, acropolis, athenaeum) in logical coordinates (2896x1448 and 1774x887) with zero guessed UVs.",
+      "Deliver declarative 94-scene profile catalog (marking 42 interiors honestly as planned) and multi-layer pilot masks consumable directly by city-atlas/atmosphere/compositor.mjs.",
+      "Preserve Astra's 51 remastered paintings untouched and make zero unverified claims of 8K master possession."
+    ],
+    "deliverables": [
+      "docs/architecture/V41-ATMOSPHERIC-ART-DIRECTION.md",
+      "city-atlas/atmosphere/catalog.mjs",
+      "city-atlas/atmosphere/grades.mjs",
+      "city-atlas/atmosphere/pilot-masks.mjs",
+      "proofs/unit/v41-pilot-catalog.test.mjs"
+    ],
+    "acceptance": [
+      {
+        "id": "PIXEL-ALIGN",
+        "check": "All pilot masks (sky horizon, window panes, lanterns, water polygons, foliage, frost ledges) are derived from actual plate inspection in logical scene space and remain strictly within logicalSize bounds."
+      },
+      {
+        "id": "CATALOG-564",
+        "check": "All 94 planned environments x 6 variants (564 scene-state entries) validate cleanly against SceneProfileV1 with all 42 unbuilt interiors honestly marked status planned and Titan/Midas/Continuity marked neutral-private-threshold."
+      },
+      {
+        "id": "ART-PROVENANCE",
+        "check": "Zero unnecessary regeneration of Astra's 51 plates, zero unverified 8K master claims, and mask + preset total stays well within V4.1 section 4.2 byte budgets."
+      },
+      {
+        "id": "BROWSER-VISUAL",
+        "check": "Independent browser verification at 390x844, 844x390, 1440x900, and 3440x1440 confirms natural multi-layer lighting, zero naive flat tinting, and zero regression on hearth-light unit and lantern proofs."
+      }
+    ]
+  },
+  "events": []
+}

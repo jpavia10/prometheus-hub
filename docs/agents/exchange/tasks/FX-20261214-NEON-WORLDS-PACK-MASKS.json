@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "FX-20261214-NEON-WORLDS-PACK-MASKS",
+  "sender": "carbon",
+  "recipient": "neon",
+  "reviewer": "chatgpt",
+  "pillar": "hub",
+  "packageIds": [],
+  "class": "X",
+  "authority": "Prometheus Renaissance V4.1 Section 5.C/D and Manual Section 4.2/5 (G0 media routing): optional high-resolution WebP depth and emissive raster masks routed exclusively via prometheus-media-worlds once 8K masters are independently recovered.",
+  "qualityFloor": 85,
+  "createdAt": "2026-12-14T17:21:00Z",
+  "publicOnly": true,
+  "brief": {
+    "title": "Optional high-resolution WebP depth and emissive masks in prometheus-media-worlds",
+    "why": "Follow-on raster refinement for scenes where crop review demonstrates that logical hybrid geometry masks cannot isolate intricate architectural shadows or sky reflections.",
+    "scope": [
+      "Blocked on independent verification of recovered 8K masters and crop review of the logical hybrid pilot runtime.",
+      "Any produced raster masks must publish exclusively to jpavia10/prometheus-media-worlds with SHA-256 hashes, never inside prometheus-hub."
+    ],
+    "deliverables": [
+      "Crop review identifying scenes requiring raster mask exceptions (at most 3 before budget reauthorization).",
+      "SHA-256 verified WebP mask derivatives <= 21% of base plate and <= 0.60 MB per scene in prometheus-media-worlds."
+    ],
+    "acceptance": [
+      {
+        "id": "PACK-ONLY",
+        "check": "Zero heavy binary mask plates committed to prometheus-hub; all derivatives live in prometheus-media-worlds with valid pack.json SHA-256 entries."
+      },
+      {
+        "id": "BUDGET-CAP",
+        "check": "Each scene mask stays <= 0.60 MB combined and <= 21% of base plate size with verified graceful fallback when offline or unavailable."
+      }
+    ]
+  },
+  "events": []
+}

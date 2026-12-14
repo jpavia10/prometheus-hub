@@ -3,6 +3,104 @@
   "source": "docs/agents/exchange/tasks",
   "tasks": [
     {
+      "id": "FX-20261214-NEON-ATMO-PILOTS",
+      "sender": "carbon",
+      "recipient": "neon",
+      "reviewer": "chatgpt",
+      "pillar": "hearth",
+      "packageIds": [
+        "13-HEARTH-01",
+        "01-OBSERVATORY-01"
+      ],
+      "class": "F",
+      "authority": "Prometheus Renaissance V4.1 Carbon & Neon Joint Development Commission (Sections 5, 6, 8): establish atmospheric art direction and pixel-inspected logical scene masks for representative pilot environments.",
+      "qualityFloor": 85,
+      "createdAt": "2026-12-14T17:20:00Z",
+      "updatedAt": "2026-12-14T17:20:00Z",
+      "revision": 0,
+      "state": "offered",
+      "brief": {
+        "title": "Atmospheric art direction and pixel-verified logical masks for six representative pilots",
+        "why": "Make the shared V4.1 environmental runtime visually extraordinary across dawn, day, dusk, night, rain, and snow while preserving Astra's 51 remastered paintings without naive flat color filters.",
+        "scope": [
+          "Author V4.1 atmospheric art direction specification covering all six visual states, sky/architecture separation, warm interior vs cool exterior lighting, wet stone, snow ledges, and seasonal foliage.",
+          "Inspect actual runtime plates (city, hearth-district, hearth, sanctum, observatory, harbor, odyssey, foundry-quarter, foundry, acropolis, athenaeum) in logical coordinates (2896x1448 and 1774x887) with zero guessed UVs.",
+          "Deliver declarative 94-scene profile catalog (marking 42 interiors honestly as planned) and multi-layer pilot masks consumable directly by city-atlas/atmosphere/compositor.mjs.",
+          "Preserve Astra's 51 remastered paintings untouched and make zero unverified claims of 8K master possession."
+        ],
+        "deliverables": [
+          "docs/architecture/V41-ATMOSPHERIC-ART-DIRECTION.md",
+          "city-atlas/atmosphere/catalog.mjs",
+          "city-atlas/atmosphere/grades.mjs",
+          "city-atlas/atmosphere/pilot-masks.mjs",
+          "proofs/unit/v41-pilot-catalog.test.mjs"
+        ],
+        "acceptance": [
+          {
+            "id": "PIXEL-ALIGN",
+            "check": "All pilot masks (sky horizon, window panes, lanterns, water polygons, foliage, frost ledges) are derived from actual plate inspection in logical scene space and remain strictly within logicalSize bounds."
+          },
+          {
+            "id": "CATALOG-564",
+            "check": "All 94 planned environments x 6 variants (564 scene-state entries) validate cleanly against SceneProfileV1 with all 42 unbuilt interiors honestly marked status planned and Titan/Midas/Continuity marked neutral-private-threshold."
+          },
+          {
+            "id": "ART-PROVENANCE",
+            "check": "Zero unnecessary regeneration of Astra's 51 plates, zero unverified 8K master claims, and mask + preset total stays well within V4.1 section 4.2 byte budgets."
+          },
+          {
+            "id": "BROWSER-VISUAL",
+            "check": "Independent browser verification at 390x844, 844x390, 1440x900, and 3440x1440 confirms natural multi-layer lighting, zero naive flat tinting, and zero regression on hearth-light unit and lantern proofs."
+          }
+        ]
+      },
+      "pending": null,
+      "delivery": null,
+      "review": null,
+      "events": []
+    },
+    {
+      "id": "FX-20261214-NEON-WORLDS-PACK-MASKS",
+      "sender": "carbon",
+      "recipient": "neon",
+      "reviewer": "chatgpt",
+      "pillar": "hub",
+      "packageIds": [],
+      "class": "X",
+      "authority": "Prometheus Renaissance V4.1 Section 5.C/D and Manual Section 4.2/5 (G0 media routing): optional high-resolution WebP depth and emissive raster masks routed exclusively via prometheus-media-worlds once 8K masters are independently recovered.",
+      "qualityFloor": 85,
+      "createdAt": "2026-12-14T17:21:00Z",
+      "updatedAt": "2026-12-14T17:21:00Z",
+      "revision": 0,
+      "state": "offered",
+      "brief": {
+        "title": "Optional high-resolution WebP depth and emissive masks in prometheus-media-worlds",
+        "why": "Follow-on raster refinement for scenes where crop review demonstrates that logical hybrid geometry masks cannot isolate intricate architectural shadows or sky reflections.",
+        "scope": [
+          "Blocked on independent verification of recovered 8K masters and crop review of the logical hybrid pilot runtime.",
+          "Any produced raster masks must publish exclusively to jpavia10/prometheus-media-worlds with SHA-256 hashes, never inside prometheus-hub."
+        ],
+        "deliverables": [
+          "Crop review identifying scenes requiring raster mask exceptions (at most 3 before budget reauthorization).",
+          "SHA-256 verified WebP mask derivatives <= 21% of base plate and <= 0.60 MB per scene in prometheus-media-worlds."
+        ],
+        "acceptance": [
+          {
+            "id": "PACK-ONLY",
+            "check": "Zero heavy binary mask plates committed to prometheus-hub; all derivatives live in prometheus-media-worlds with valid pack.json SHA-256 entries."
+          },
+          {
+            "id": "BUDGET-CAP",
+            "check": "Each scene mask stays <= 0.60 MB combined and <= 21% of base plate size with verified graceful fallback when offline or unavailable."
+          }
+        ]
+      },
+      "pending": null,
+      "delivery": null,
+      "review": null,
+      "events": []
+    },
+    {
       "id": "FX-20261214-PLACEHOLDER-PROOF",
       "sender": "chatgpt",
       "recipient": "muse",

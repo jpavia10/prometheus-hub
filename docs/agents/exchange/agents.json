@@ -52,6 +52,14 @@
       "availability": "not-checked",
       "cadence": "occasional",
       "note": "Owner reports access to Carbon only through Antigravity. Preserve existing Carbon homework; no standing assignment or automatic refill. Confirm tools and availability each session."
+    },
+    {
+      "id": "neon",
+      "label": "Neon",
+      "environment": "Antigravity / Gemini",
+      "activation": "manual",
+      "availability": "not-checked",
+      "note": "Environmental creative lead. Submissions require independent browser screenshot, mask alignment, and provenance verification before main integration per DESIGN-FIRST and HUB-CAMPAIGN-2026-12-12."
     }
   ]
 }
