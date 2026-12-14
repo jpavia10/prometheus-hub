@@ -11,6 +11,10 @@ function refresh(){
 }
 document.getElementById("ae-world-refresh").addEventListener("click",refresh);
 window.addEventListener("storage",e=>{if(e.key==="prom.deck.wx"||e.key==="prom.deck.profile"||e.key===null)refresh();});
-window.addEventListener("pageshow",refresh);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
-refresh();
+let timer=null;
+function pause(){if(timer!==null){clearInterval(timer);timer=null;}}
+function resume(){pause();if(document.hidden)return;refresh();timer=setInterval(refresh,60000);}
+window.addEventListener("pageshow",resume);
+window.addEventListener("pagehide",pause);
+document.addEventListener("visibilitychange",()=>document.hidden?pause():resume());
+resume();
