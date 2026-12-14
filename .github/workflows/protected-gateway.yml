@@ -1,0 +1,25 @@
+name: Protected gateway synthetic proof
+on:
+  pull_request:
+    paths:
+      - 'city-atlas/**'
+      - 'pillars/money/index.html'
+      - 'tools/review/protected_gateway.py'
+      - 'docs/architecture/V41-PROTECTED-GATEWAY-BASELINE.md'
+      - '.github/workflows/protected-gateway.yml'
+permissions:
+  contents: read
+jobs:
+  gateways:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8390 --bind 127.0.0.1 >/tmp/gateway-proof.log 2>&1 &
+          for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8390/ >/dev/null && break; sleep 0.2; done
+          python3 tools/review/protected_gateway.py http://127.0.0.1:8390/
