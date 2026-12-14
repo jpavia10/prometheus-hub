@@ -35,8 +35,8 @@
     <label class="f">Portion (g)<input id="fd-g" type="number" value="100" min="5" max="2000" step="5"></label></form>
     <div id="fd-list"></div>
     <h3 style="margin-top:16px">Meal builder</h3><div id="fd-meal" class="stat-s">Tap a food to add your chosen portion.</div>
-    <div class="row-actions" style="margin-top:8px"><button class="btn small" id="fd-save" type="button">Save meal & add to today's day log</button><button class="btn quiet small" id="fd-clear" type="button">Clear</button></div>
-    <div id="fd-saved" class="stat-s" style="margin-top:8px"></div></div>
+    <div class="row-actions" style="margin-top:8px"><button class="btn small" id="fd-save" type="button">Confirm actual meal</button><button class="btn quiet small" id="fd-clear" type="button">Clear</button></div>
+    <div class="form" style="margin-top:16px"><label class="f">Actual meal date<input id="fd-date" type="date"></label><label class="f wide">Food or recipe name<input id="fd-manual-name" maxlength="500"></label><label class="f">Actual amount<input id="fd-manual-amount" type="number" min="0.000001" step="any"></label><label class="f">Unit<input id="fd-manual-unit" maxlength="60" placeholder="g, serving, cup…"></label><label class="f">Calories (optional)<input id="fd-manual-kcal" type="number" min="0" step="any"></label><label class="f">Protein g (optional)<input id="fd-manual-p" type="number" min="0" step="any"></label><label class="f wide">Source / label<input id="fd-manual-source" maxlength="500" placeholder="Owner observation, label, recipe…"></label><label class="f wide">Recipe reference (optional draft reference only)<input id="fd-manual-ref" maxlength="300"></label></div><div class="row-actions"><button class="btn quiet" id="fd-manual-add" type="button">Add portion to draft</button></div><p class="note">Draft items do not count as eaten. Confirm only the portions actually consumed. Meal totals remain separate from existing manually maintained daily summaries; nothing is automatically added twice.</p><div id="fd-saved" role="status" class="stat-s" style="margin-top:8px"></div></div>
   <div class="glass" style="margin-top:14px"><h2>Exercise lookup — ${EXERCISES.length} activities (MET · auto weight)</h2>
     <div class="ex-chips" id="ex-chips"></div>
     <form class="form"><label class="f wide">Search activities<input id="ex-q" type="search" placeholder="walking, rowing, cycling…"></label>
@@ -46,23 +46,35 @@
     <div id="ex-count" class="stat-s" style="margin-top:8px"></div>
     <p class="note">Energy is MET × 3.5 × kg ÷ 200 per minute. Tap "+ log" on any exercise to add its minutes to today's Apollo training ring.</p></div>`;
 
-  let meal = [];
-  const totals = () => meal.reduce((t, f) => ({ kcal: t.kcal + f.kcal, p: t.p + f.p, c: t.c + f.c, f: t.f + f.f, fib: t.fib + f.fib }), { kcal: 0, p: 0, c: 0, f: 0, fib: 0 });
-
-  function paintMeal() {
-    const t = totals();
-    $("#fd-meal").innerHTML = meal.length
-      ? meal.map((f, i) => `<div class="fd-meal-row"><span>${esc(f.n)} <small class="meta">(${f.grams}g)</small></span><span class="fd-meal-k">${Math.round(f.kcal)} kcal <button class="btn quiet small" data-rm="${i}" type="button">×</button></span></div>`).join("")
-        + `<div class="fd-meal-total"><span class="fd-kcal">${Math.round(t.kcal)}<small>kcal</small></span><span>protein <b>${num(t.p, 0)} g</b></span><span>carbs <b>${num(t.c, 0)} g</b></span><span>fat <b>${num(t.f, 0)} g</b></span><span>fiber <b>${num(t.fib, 0)} g</b></span></div>`
-      : "Tap a food above to build a meal. Totals sync to Today when saved.";
-    $("#fd-meal").querySelectorAll("[data-rm]").forEach((b) => (b.onclick = () => { meal.splice(+b.dataset.rm, 1); paintMeal(); }));
-    const saved = S.list("meals").filter((m) => m.date === day());
-    $("#fd-saved").textContent = saved.length ? `Saved today: ${saved.map((m) => `${m.items.length} items (${Math.round(m.totals.kcal)} kcal, ${Math.round(m.totals.p)}g P)`).join(" · ")}` : "";
+  let meal=[],busy=false,draftId=null,held=false;
+  const Journal=window.ApolloMealJournal,writer=Journal.writer(localStorage,navigator.locks);
+  $("#fd-date").value=day();
+  const fmt=v=>v===null||!Number.isFinite(v)?"Unknown":num(v,1);
+  const uid=()=>typeof crypto.randomUUID==="function"?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("");
+  function paintMeal(){
+    const t=Journal.totals(meal);
+    $("#fd-meal").innerHTML=meal.length?meal.map((f,i)=>`<div class="fd-meal-row"><span>${esc(f.name)} <small class="meta">(${f.amount} ${esc(f.unit)})</small></span><span>${fmt(f.nutrition.kcal)} kcal <button class="btn quiet small" data-rm="${i}" type="button">Remove</button></span></div>`).join("")+`<p class="note">Draft · calories ${fmt(t.kcal)} kcal · protein ${fmt(t.p)} g. Not yet recorded as eaten.</p>`:"No meal draft.";
+    $("#fd-meal").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{if(busy)return;meal.splice(+b.dataset.rm,1);draftId=null;paintMeal();});
+    const state=writer.read(),d=$("#fd-date").value;
+    if(!state.ok){$("#fd-saved").textContent=state.error;$("#fd-save").disabled=true;return;}
+    const v=Journal.summary(state.rows,d);
+    $("#fd-saved").textContent=v.confirmed+" confirmed meals · "+v.legacy+" legacy meal records (not combined with daily log) · recorded kcal "+fmt(v.totals.kcal.known)+" · "+v.totals.kcal.unknown+" confirmed meal(s) with unknown calories";
+    $("#fd-save").disabled=busy||held||!navigator.locks||!meal.length;
   }
+  function addDraft(i){if(busy||held)return;if(meal.length>=100){toast("Draft limit reached");return;}meal.push(i);draftId=null;paintMeal();}
+  $("#fd-date").onchange=()=>{draftId=null;paintMeal();};
+  $("#fd-manual-add").onclick=()=>{
+    const val=id=>$("#fd-manual-"+id).value.trim(),amount=Number(val("amount")),ref=val("ref");
+    const nutrient=id=>val(id)===""?null:Number(val(id));
+    const kcal=nutrient("kcal"),p=nutrient("p");
+    if(!val("name")||!val("unit")||!val("source")||!Number.isFinite(amount)||amount<=0||[kcal,p].some(v=>v!==null&&(!Number.isFinite(v)||v<0))){toast("Enter actual portion, unit and source; nutrition may be blank.");return;}
+    addDraft({name:val("name"),amount,unit:val("unit"),source:{kind:ref?"recipe-draft":"manual",label:val("source"),ref:ref||null},nutrition:{kcal,p,c:null,f:null,fib:null}});
+    for(const id of ["name","amount","unit","source","ref","kcal","p"])$("#fd-manual-"+id).value="";
+  };
 
   function paintFoods() {
     const q = ($("#fd-q").value || "").toLowerCase();
-    const g = Math.max(1, +$("#fd-g").value || 100), k = g / 100;
+    const raw=Number($("#fd-g").value),g=Number.isFinite(raw)&&raw>0?raw:0,k=g/100;
     const rows = (window.APOLLO_FOODS || []).filter((f) => !q || f.n.toLowerCase().includes(q)).slice(0, 12);
     $("#fd-list").innerHTML = rows.map((f) => {
       const pk = f.p * k * 4, ck = f.c * k * 4, fk = f.f * k * 9, tot = pk + ck + fk;
@@ -76,8 +88,9 @@
     $("#fd-list").querySelectorAll("[data-add]").forEach((b) => (b.onclick = () => {
       const f = (window.APOLLO_FOODS || []).find((x) => x.n === b.dataset.add);
       if (!f) return;
-      meal.push({ n: f.n, grams: g, kcal: f.kcal * k, p: f.p * k, c: f.c * k, f: f.f * k, fib: (f.fib || 0) * k });
-      paintMeal();
+      if(g<=0||g>2000){toast("Enter a valid portion in grams.");return;}
+      const scale=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0?v*k:null;
+      addDraft({name:f.n,amount:g,unit:"g",source:{kind:"reference-food",label:f.fdc?"USDA FDC "+f.fdc:"Bundled reference; exact FDC match unavailable",ref:null},nutrition:{kcal:scale(f.kcal),p:scale(f.p),c:scale(f.c),f:scale(f.f),fib:scale(f.fib)}});
     }));
   }
 
@@ -114,19 +127,17 @@
   $("#fd-q").addEventListener("input", paintFoods);
   $("#fd-g").addEventListener("input", paintFoods);
   $("#ex-q").addEventListener("input", paintEx); $("#ex-kg").addEventListener("input", paintEx); $("#ex-min").addEventListener("input", paintEx);
-  $("#fd-clear").onclick = () => { meal = []; paintMeal(); };
-  $("#fd-save").onclick = () => {
-    if (!meal.length) { toast("Build a meal first"); return; }
-    const t = totals(), today = day();
-    S.add("meals", { date: today, items: meal.map((f) => `${f.n} (${f.grams}g)`), totals: t });
-    const days = S.get("days", {}), cur = days[today] || {};
-    cur.calories = Math.round((+cur.calories || 0) + t.kcal);
-    cur.protein = Math.round((+cur.protein || 0) + t.p);
-    days[today] = cur; S.set("days", days);
-    const form = document.getElementById("a-form");
-    if (form && form.date.value === today) { form.calories.value = cur.calories; form.protein.value = cur.protein; }
-    meal = []; paintMeal(); toast(`Saved meal & synced +${Math.round(t.kcal)} kcal, +${Math.round(t.p)}g P to Today`);
+  $("#fd-clear").onclick=()=>{if(busy)return;meal=[];draftId=null;paintMeal();};
+  $("#fd-save").onclick=async()=>{
+    if(busy||held||!meal.length)return;
+    if(!confirm("Record these actual consumed portions on the selected date?"))return;
+    busy=true;paintMeal();
+    const snapshot=writer.read(),cmd={id:draftId||(draftId=uid()),date:$("#fd-date").value,confirmedActual:true,items:meal.slice()};
+    try{const r=await writer.save(snapshot,cmd);if(!r.ok){if(r.code==="uncertain")held=true;toast(r.error);return;}meal=[];draftId=null;toast("Actual meal recorded. Existing daily summary unchanged.");}
+    catch(e){toast(e.message);}
+    finally{busy=false;paintMeal();}
   };
+  window.addEventListener("storage",e=>{if(e.key===Journal.KEY||e.key===null)paintMeal();});
 
   /* 40-Biomarker Longevity & Clinical Reference (APO-GEM-02) */
   const BIO = [
