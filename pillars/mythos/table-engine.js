@@ -738,10 +738,77 @@
        written and the result is reported as uncertain ("uncertain") rather than guessed.
      - exclusive(fn) runs fn under the Web Locks API (navigator.locks) when the browser has it, which serializes every
        Mythos writer across tabs of this origin. Without locks the checks above still hold, but two tabs writing in the
-       same instant can only be detected afterwards, not prevented; exclusive() reports { locked:false } then. */
+       same instant can only be detected afterwards, not prevented; exclusive() reports { locked:false } then.
+     - Browsers cache localStorage per tab and pass other tabs' writes along a moment later, so a lock alone can't
+       prove the bytes this tab reads are current. saveSerial/removeSerial therefore also claim the revision in a
+       ledger (an IndexedDB compare-and-set, whose transactions the browser does serialize across tabs) before writing:
+       of two tabs saving from the same revision exactly one claim succeeds, and the other is told it's stale.
+       A claim older than CLAIM_TTL that never reached localStorage (a closed tab, a restored backup) is taken over. */
+  const CLAIM_TTL = 15000;
+  /** A revision ledger on IndexedDB: claim(id, expectedRev, nextRev) succeeds for one writer per revision. */
+  function idbLedger(idb, name = "prometheus-mythos-ledger") {
+    if (!idb || typeof idb.open !== "function") return null;
+    let dbp = null;
+    function db() {
+      if (!dbp) {
+        dbp = new Promise((res, rej) => {
+          const r = idb.open(name, 1);
+          r.onupgradeneeded = () => r.result.createObjectStore("claims", { keyPath: "id" });
+          r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); r.onblocked = () => rej(new Error("blocked"));
+        });
+        dbp.catch(() => { dbp = null; });
+      }
+      return dbp;
+    }
+    function rw(id, decide) {
+      return db().then((d) => new Promise((res, rej) => {
+        const t = d.transaction("claims", "readwrite"), os = t.objectStore("claims");
+        let out;
+        const g = os.get(id);
+        g.onsuccess = () => { const r = decide(g.result || null); out = r.out; if (r.put) os.put(r.put); };
+        t.oncomplete = () => res(out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error("aborted"));
+      }));
+    }
+    return {
+      claim: (id, expectedRev, nextRev, now) => rw(id, (rec) => (rec && rec.rev > expectedRev && now - rec.at < CLAIM_TTL)
+        ? { out: { ok: false, rev: rec.rev } } : { out: { ok: true }, put: { id, rev: nextRev, at: now } }),
+      release: (id, claimedRev, backTo, now) => rw(id, (rec) => (rec && rec.rev === claimedRev)
+        ? { out: true, put: { id, rev: backTo, at: now - CLAIM_TTL } } : { out: false }),
+    };
+  }
   function createStore(storage, keys = {}) {
     const key = keys.key || KEY, activeKey = keys.activeKey || ACTIVE_KEY;
     let lastError = null;
+    let ledgerCache;
+    function ledger() {
+      if (keys.ledger !== undefined) return keys.ledger;
+      if (ledgerCache === undefined) { try { ledgerCache = idbLedger(typeof indexedDB !== "undefined" ? indexedDB : null); } catch (_) { ledgerCache = null; } }
+      return ledgerCache;
+    }
+    /* Run one write under the lock and the ledger claim. The result says how well the race was guarded. */
+    function serial(id, expectedRev, nextRev, write) {
+      return exclusive(async ({ locked }) => {
+        const lg = ledger();
+        let claimed = false, ledgered = false;
+        if (lg) {
+          try {
+            const c = await lg.claim(id, expectedRev, nextRev, Date.now());
+            ledgered = true;
+            if (!c.ok) { lastError = "Another tab saved this world just now, so nothing was written. Reload it before playing on."; return { ok: false, code: "stale", error: lastError, locked, ledgered }; }
+            claimed = true;
+          } catch (_) { ledgered = false; }
+        }
+        const r = write();
+        if (claimed && !r.ok) { try { await lg.release(id, nextRev, expectedRev, Date.now()); } catch (_) { /* the claim lapses after CLAIM_TTL */ } }
+        return { ...r, locked, ledgered };
+      });
+    }
+    function saveSerial(world, expectedRev) {
+      return serial(plain(world) ? world.id : "", expectedRev, plain(world) ? world.rev : 0, () => save(world, expectedRev));
+    }
+    function removeSerial(id, expectedRev, expectedDigest) {
+      return serial(id, expectedRev, Number.MAX_SAFE_INTEGER, () => remove(id, expectedRev, expectedDigest));
+    }
     function lockManager() {
       if (keys.locks !== undefined) return keys.locks;
       try { return typeof navigator !== "undefined" && navigator.locks && typeof navigator.locks.request === "function" ? navigator.locks : null; } catch (_) { return null; }
@@ -850,7 +917,8 @@
     /* Stored as JSON so Mythos's own Export/Import (PK.store dump/load, which JSON-parses every prometheus.mythos.* key) round-trips it. */
     function active() { try { const raw = storage.getItem(activeKey); if (raw == null) return null; try { const v = JSON.parse(raw); return typeof v === "string" ? v : null; } catch (_) { return raw; } } catch (_) { return null; } }
     function setActive(id) { try { storage.setItem(activeKey, JSON.stringify(String(id))); return true; } catch (_) { return false; } }
-    return { list, load, save, remove, active, setActive, readDoc, exclusive, get hasLocks() { return !!lockManager(); }, get lastError() { return lastError; }, key, activeKey };
+    return { list, load, save, remove, saveSerial, removeSerial, active, setActive, readDoc, exclusive,
+      get hasLocks() { return !!lockManager(); }, get hasLedger() { return !!ledger(); }, get lastError() { return lastError; }, key, activeKey };
   }
 
   /** load(raw) for an imported world document (one world). Returns a new world id so it never merges into another. */
@@ -865,5 +933,5 @@
   function exportWorld(w) { return { format: "prometheus.mythos.world", exported: nowIso(), world: w }; }
 
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
-    replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory };
+    replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL };
 });
