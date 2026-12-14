@@ -86,9 +86,9 @@ def run(base, out, before_base=None):
 
             # invented canon from an earlier session, plus another pillar's record: both must come through untouched
             p.goto(base + "pillars/mythos/", wait_until="load")
-            p.evaluate("""() => { localStorage.setItem('prometheus.mythos.entries', JSON.stringify([{ id: 'fx1', at: '2026-01-02T00:00:00.000Z', kind: 'Lore', title: 'Fixture chapter', body: 'Invented for the R1 proof.' }]));
-              localStorage.setItem('prometheus.mythos.beats', JSON.stringify([{ id: 'fb1', act: 1, text: 'Fixture beat' }]));
-              localStorage.setItem('prometheus.mythos.motifs', JSON.stringify([{ id: 'fm1', text: 'Fixture motif' }]));
+            p.evaluate("""() => { localStorage.setItem('prometheus.mythos.entries', JSON.stringify([{ id: 'fx1', at: '2026-01-02T00:00:00.000Z', kind: 'Essay / Draft', title: 'Fixture chapter', tag: 'r1-proof', body: 'Invented for the R1 proof.', updated: '2026-01-02' }]));
+              localStorage.setItem('prometheus.mythos.beats', JSON.stringify([{ id: 'fb1', at: '2026-01-02T00:00:00.000Z', arc: 1, title: 'Fixture beat', summary: 'Invented for the R1 proof.' }]));
+              localStorage.setItem('prometheus.mythos.motifs', JSON.stringify([{ id: 'fm1', at: '2026-01-02T00:00:00.000Z', key: 'Am', note: 'Fixture motif' }]));
               localStorage.setItem('prometheus.hearth.items', JSON.stringify([{ id: 'fh1', name: 'Fixture lamp' }])); }""")
             p.goto(base + "pillars/mythos/#table", wait_until="load"); p.wait_for_selector(".lt")   # same page, new hash: the tab follows it
             p.reload(wait_until="load"); p.wait_for_selector(".lt"); p.wait_for_timeout(1200)
@@ -136,7 +136,7 @@ def run(base, out, before_base=None):
                     p.click(".lt-confirm")
                 p.wait_for_timeout(120); digests.append(W()["digest"])
             w10 = W(); r["after_ten"] = w10
-            r["ten_turns"] = w10["turns"] == 10 and len(set(digests)) >= 8
+            r["ten_turns"] = w10["turns"] == 10 and w10["rev"] == w0["rev"] + 10 and len(set(digests)) >= 6   # narration-only and there-and-back turns can repeat a state
             r["play_clipped"] = p.evaluate(CLIP_JS, ".lt")
             p.evaluate("scrollTo(0, document.body.scrollHeight)"); p.wait_for_timeout(250)
             p.screenshot(path=f"{out}/{name}-3-ten-turns.png")
