@@ -114,7 +114,7 @@ def run(base, out, before_base=None):
             c = p.evaluate(CLIP_JS, ".lt"); r["create_clipped"] = c
             p.evaluate("document.querySelector('.tabs').scrollIntoView({ block: 'start' })"); p.wait_for_timeout(200)
             p.screenshot(path=f"{out}/{name}-1-create.png", full_page=name == "phone")
-            p.get_by_role("button", name="Create world", exact=True).click(); p.wait_for_timeout(300)
+            p.get_by_role("button", name="Create world", exact=True).click(); p.wait_for_function("!!window.MYTHOS_TABLE.world", timeout=10000)
             W = lambda pg=p: pg.evaluate("(() => { const w = window.MYTHOS_TABLE.world; return w && { rev: w.rev, turns: w.turns, values: w.values, facts: w.facts.length, digest: window.MYTHOS_WORLD.digest(w), log: w.log.length }; })()")
             w0 = W(); r["created"] = w0
             r["blank_world_ok"] = bool(w0) and w0["turns"] == 0 and w0["values"] == {"torches": 3, "place": "The Salt Stair", "bell_rung": False, "weather": "Fog"}
@@ -134,7 +134,7 @@ def run(base, out, before_base=None):
                         r["preview_clipped"] = p.evaluate(CLIP_JS, ".lt-compose")
                         p.locator(".lt-compose").scroll_into_view_if_needed(); p.screenshot(path=f"{out}/{name}-2-preview.png")
                     p.click(".lt-confirm")
-                p.wait_for_timeout(120); digests.append(W()["digest"])
+                p.wait_for_function(f"window.MYTHOS_TABLE.world.rev >= {w0['rev'] + i + 1} && !document.querySelector('.lt[aria-busy=true]')", timeout=10000); digests.append(W()["digest"])
             w10 = W(); r["after_ten"] = w10
             r["ten_turns"] = w10["turns"] == 10 and w10["rev"] == w0["rev"] + 10 and len(set(digests)) >= 6   # narration-only and there-and-back turns can repeat a state
             r["play_clipped"] = p.evaluate(CLIP_JS, ".lt")
@@ -169,7 +169,8 @@ def run(base, out, before_base=None):
             r["stale_refused"] = ws["rev"] == under and ws["turns"] == 12 and ws["values"]["torches"] == w10["values"]["torches"] and "another tab" in p.inner_text(".lt-alert").lower()
 
             # undo: a new revision that restores the state before the last turn
-            p.get_by_role("button", name="Undo turn 12", exact=True).click(); p.wait_for_timeout(200)
+            p.get_by_role("button", name="Undo turn 12", exact=True).click()
+            p.wait_for_function(f"window.MYTHOS_TABLE.world.rev > {ws['rev']} && !document.querySelector('.lt[aria-busy=true]')", timeout=10000)   # the save is asynchronous
             wu = W()
             r["undo_new_revision"] = wu["rev"] == ws["rev"] + 1 and wu["digest"] == wa["digest"] and wu["log"] == ws["log"] + 1
             p.screenshot(path=f"{out}/{name}-4-undo.png")
@@ -180,7 +181,8 @@ def run(base, out, before_base=None):
             wr = W()
             r["abort_keeps_last"] = wr["rev"] == wu["rev"] and wr["digest"] == wu["digest"]
             r["reload_same"] = wr == wu or (wr["rev"] == wu["rev"] and wr["digest"] == wu["digest"])
-            p.fill("#lt-action", "The bell rings once more over the water"); p.get_by_role("button", name="Preview", exact=True).click(); p.click(".lt-confirm"); p.wait_for_timeout(150)
+            p.fill("#lt-action", "The bell rings once more over the water"); p.get_by_role("button", name="Preview", exact=True).click(); p.click(".lt-confirm")
+            p.wait_for_function(f"window.MYTHOS_TABLE.world.rev > {wr['rev']} && !document.querySelector('.lt[aria-busy=true]')", timeout=10000)
             wc = W(); r["plays_on_after_reload"] = wc["turns"] == wu["turns"] + 1 and wc["rev"] == wu["rev"] + 1
 
             # two tabs confirm a turn from the same revision at the same moment, three times: exactly one wins each time,
