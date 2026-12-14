@@ -18,20 +18,37 @@ function canonical(o){if(Array.isArray(o))return "["+o.map(canonical).join(",")+
 
 function validateCommand(c){
  if(!keys(c,["id","kind","orderId","quantity","unit","at"]))throw Error("Invalid command envelope.");
- if(!token(c.id)||!token(c.orderId)||!["plan","purchase","receive","return","cancel"].includes(c.kind)||!unitName(c.unit)||!utc(c.at))throw Error("Invalid command identity, kind, unit or time.");
+ if(!token(c.id)||!token(c.orderId)||!["plan","purchase","receive","return","cancel","reserve","release","consume","consume-reserved"].includes(c.kind)||!unitName(c.unit)||!utc(c.at))throw Error("Invalid command identity, kind, unit or time.");
  if(c.kind==="cancel"?c.quantity!==0:!qty(c.quantity))throw Error("Enter a positive whole quantity (zero only for cancel).");
  return c;
 }
 
 function replay(opening,unit,events){
  if(!stockCount(opening)||!unitName(unit)||!Array.isArray(events)||events.length>2000)throw Error("Unrecognized procurement history.");
- let onHand=opening,previousAt="";const orders=new Map(),seen=new Set();
+ let onHand=opening,previousAt="";const orders=new Map(),reservations=new Map(),seen=new Set();
+ const reserved=()=>[...reservations.values()].reduce((n,r)=>n+r.remaining,0);
  for(const e of events){
   validateCommand(e);
   if(e.unit!==unit||seen.has(e.id)||e.at<previousAt)throw Error("History has incompatible unit, duplicate operation or reversed time.");
-  previousAt=e.at;seen.add(e.id);let o=orders.get(e.orderId);
+  previousAt=e.at;seen.add(e.id);
+  if(e.kind==="reserve"){
+   if(orders.has(e.orderId)||reservations.has(e.orderId)||e.quantity>onHand-reserved())throw Error("Reservation exceeds available stock or identity already exists.");
+   reservations.set(e.orderId,{id:e.orderId,original:e.quantity,remaining:e.quantity,released:0,consumed:0});continue;
+  }
+  if(e.kind==="release"||e.kind==="consume-reserved"){
+   const r=reservations.get(e.orderId);
+   if(!r||e.quantity>r.remaining)throw Error("Movement exceeds remaining reservation.");
+   r.remaining-=e.quantity;
+   if(e.kind==="release")r.released+=e.quantity;else {r.consumed+=e.quantity;onHand-=e.quantity;}
+   continue;
+  }
+  if(e.kind==="consume"){
+   if(orders.has(e.orderId)||reservations.has(e.orderId)||e.quantity>onHand-reserved())throw Error("Consumption exceeds unreserved available stock or identity conflicts.");
+   onHand-=e.quantity;continue;
+  }
+  let o=orders.get(e.orderId);
   if(e.kind==="plan"){
-   if(o)throw Error("Order already exists.");
+   if(o||reservations.has(e.orderId))throw Error("Order identity already exists.");
    orders.set(e.orderId,{id:e.orderId,planned:e.quantity,purchased:0,received:0,returned:0,cancelled:false});
    continue;
   }
@@ -43,14 +60,14 @@ function replay(opening,unit,events){
    if(o.cancelled||o.received+e.quantity>o.purchased||!stockCount(onHand+e.quantity))throw Error("Receipt exceeds purchased quantity or stock limit.");
    o.received+=e.quantity;onHand+=e.quantity;
   }else if(e.kind==="return"){
-   if(e.quantity>o.received-o.returned||e.quantity>onHand)throw Error("Return exceeds received or physical stock.");
+   if(e.quantity>o.received-o.returned||e.quantity>onHand-reserved())throw Error("Return exceeds received or unreserved physical stock.");
    o.returned+=e.quantity;onHand-=e.quantity;
   }else if(e.kind==="cancel"){
    if(o.cancelled||o.received===o.planned)throw Error("Order has no cancellable remainder.");
    o.cancelled=true;
   }
  }
- return {onHand,orders:[...orders.values()].map(o=>({...o,stage:o.cancelled?"cancelled remainder":o.received===o.planned?"received":o.received>0?"partial delivery":o.purchased>0?"purchased":"planned"}))};
+ return {onHand,reserved:reserved(),available:onHand-reserved(),reservations:[...reservations.values()],orders:[...orders.values()].map(o=>({...o,stage:o.cancelled?"cancelled remainder":o.received===o.planned?"received":o.received>0?"partial delivery":o.purchased>0?"purchased":"planned"}))};
 }
 
 function inspectStock(row){
