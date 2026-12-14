@@ -32,3 +32,45 @@ jobs:
       - run: node --test proofs/unit/restoration.test.mjs proofs/unit/hearth-light.test.mjs
       - run: pip install --quiet playwright pillow && python -m playwright install --with-deps chromium
       - run: python3 tools/review/atlas_pack.py --pack .worlds-fixture --verify
+
+  live-media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independently verify every published runtime derivative
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, hashlib, json, urllib.request
+          from pathlib import Path
+          origin = 'https://jpavia10.github.io/prometheus-media-worlds/'
+          def fetch(url, expected_size=None, mime=None):
+              assert url.startswith(origin), url
+              with urllib.request.urlopen(urllib.request.Request(url, headers={'Cache-Control':'no-cache','User-Agent':'Prometheus-release-verifier/1'}), timeout=35) as r:
+                  assert r.status == 200 and r.geturl() == url, url
+                  if mime: assert r.headers.get_content_type() == mime, url
+                  if expected_size is not None:
+                      b = r.read(expected_size + 1)
+                      assert len(b) == expected_size, url
+                  else:
+                      b = r.read(2_000_000)
+                  return b
+          hub = json.loads(Path('kit/media/manifest.json').read_text())
+          rows = [a for a in hub['assets'] if a['id'].startswith('worlds/remaster-')]
+          live = json.loads(fetch(origin+'pack.json', mime='application/json'))
+          by_id = {a['id']:a for a in live['assets']}
+          assert len(rows) == 51 and all(by_id.get(a['id']) == a for a in rows)
+          variants = [(a['mime'],v) for a in rows for v in a['variants']]
+          assert len(variants) == 102 and len({v['sha256'] for _,v in variants}) == 102
+          def verify(pair):
+              mime,v=pair
+              b=fetch(v['url'], v['bytes'], mime)
+              assert hashlib.sha256(b).hexdigest()==v['sha256'],v['url']
+              return len(b)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+              total=sum(ex.map(verify,variants))
+          print(f'PASS 51 live manifest entries, 102 exact public response hashes, {total} bytes')
+          PY
