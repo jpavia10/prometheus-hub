@@ -7,18 +7,23 @@
    the tab is in the background, or the reader asked for reduced motion (then it draws one still frame).
    Sound is synthesized with Web Audio, off until the player turns it on, and the choice is kept only for this visit
    (no storage, so no write outside Mythos). Shared engines plug in through their own adapters when present:
-   Carbon's window.PK_ATMOSPHERE.setScene({ preset, intensity }) and Grok's window.PK_TRANSITIONS.play({ style }).
-   Neither is required; until they exist the registry's fallbacks are used. */
+   Carbon's window.PK_ATMOSPHERE.setScene({ preset, intensity }) and setAmbience({ bed, level, owner }), and Grok's
+   window.PK_TRANSITIONS.play({ style }). None is required; until they exist the registry's fallbacks are used, and a
+   cue with no fallback (a sound bed) is simply not played: Mythos never runs a competing atmosphere or audio engine.
+   Each cue carries the registry's motion rule: "skip" cues don't play for a reader who asked for reduced motion,
+   "still" and "same" ones do, and the stylesheet holds them still. Text a cue carries (a banner, an offer) is only
+   ever set as text, never as markup. */
 (function () {
   "use strict";
   const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let root = null, sky = null, ctx = null, weather = { kind: "none", strength: 0 }, parts = [], raf = 0, last = 0, seed = 1;
-  let audio = null, soundOn = false, lastScene = "";
+  let audio = null, soundOn = false, lastScene = "", lastBed = "", focusPlace = "", bannerTimer = 0;
 
   /* ---------- providers the page can see (Carbon's atmosphere, Grok's transitions) ---------- */
   function providers() {
     const out = [];
     try { if (window.PK_ATMOSPHERE && typeof window.PK_ATMOSPHERE.setScene === "function") out.push("carbon"); } catch (_) { /* ignore */ }
+    try { if (window.PK_ATMOSPHERE && typeof window.PK_ATMOSPHERE.setAmbience === "function") out.push("carbon-audio"); } catch (_) { /* ignore */ }
     try { if (window.PK_TRANSITIONS && typeof window.PK_TRANSITIONS.play === "function") out.push("grok"); } catch (_) { /* ignore */ }
     return out;
   }
@@ -149,6 +154,14 @@
     if (!root) return;
     const by = (id) => cues.find((c) => c.id === id);
     const mood = by("light.mood"), candle = by("light.candle"), wx = by("weather"), scene = by("atmosphere.scene");
+    const scenery = by("backdrop.scene"), bed = by("sound.ambience");
+    if (scenery) { root.dataset.backdrop = scenery.params.palette; root.style.setProperty("--lt-scene-glow", String(scenery.params.glow)); }
+    else { delete root.dataset.backdrop; root.style.removeProperty("--lt-scene-glow"); }
+    const bedKey = bed && bed.provider === "carbon-audio" ? JSON.stringify(bed.params) : "";
+    if (bedKey !== lastBed) {
+      const was = lastBed; lastBed = bedKey;
+      try { if (bedKey) window.PK_ATMOSPHERE.setAmbience({ bed: bed.params.bed, level: bed.params.level, owner: "mythos" }); else if (was) window.PK_ATMOSPHERE.setAmbience({ bed: "silence", level: 0, owner: "mythos" }); } catch (_) { /* the provider's own problem */ }
+    }
     if (mood) root.dataset.mood = mood.params.tone; else delete root.dataset.mood;
     root.style.setProperty("--lt-candle", candle ? String(candle.params.warmth) : "0");
     root.classList.toggle("lt-candle", !!candle);
@@ -157,11 +170,18 @@
       const key = JSON.stringify(scene.params);
       if (key !== lastScene) { lastScene = key; try { window.PK_ATMOSPHERE.setScene({ preset: scene.params.preset || "", intensity: scene.params.intensity }); } catch (_) { /* the provider's own problem */ } }
     }
+    markFocus(false);
     if (!opt.fresh) return;
     const node = opt.node, motion = !still();
+    offers(by("ui.offers"));
     for (const c of cues) {
       if (c.id === "sound.tone") tone(c.params.tone);
-      if (!motion) continue;
+      if (!motion && (c.motion || "skip") === "skip") continue;
+      if (c.id === "ui.banner") banner(c.params.text, c.params.tone);
+      else if (c.id === "map.focus") { focusPlace = c.params.place || ""; markFocus(true); }
+      else if (c.id === "effect.ripple") ripple(c.params.color);
+      else if (c.id === "effect.quake") { root.style.setProperty("--lt-quake", (2 + 10 * (c.params.strength || 0)).toFixed(1) + "px"); flash(root.querySelector(".lt-story"), "lt-quaking", 700); }
+      else if (c.id === "transition.chapter" && c.provider === "grok") { try { window.PK_TRANSITIONS.play({ style: c.params.style }); } catch (_) { /* ignore */ } }
       if (c.id === "transition.fade") { root.style.setProperty("--lt-fade", (c.params.ms || 600) + "ms"); flash(root, "lt-fading", c.params.ms || 600); }
       else if (c.id === "transition.rewind") flash(root.querySelector(".lt-story"), "lt-rewinding", 800);
       else if (c.id === "transition.travel" && c.provider === "grok") { try { window.PK_TRANSITIONS.play({ style: c.params.style }); } catch (_) { /* ignore */ } }
@@ -171,6 +191,46 @@
       else if (c.id === "card.event") flash(root.querySelector(".lt-event"), "lt-dealing", 900);
     }
   }
+  /* a title card across the story: text only, polite to screen readers, gone after a few seconds */
+  function banner(text, tone) {
+    const b = root.querySelector(".lt-banner");
+    if (!b || !text) return;
+    b.replaceChildren(); const t = document.createElement("span"); t.textContent = String(text); b.append(t);
+    b.dataset.tone = tone || "chapter"; b.hidden = false;
+    flash(b, "lt-bannering", 2800);
+    clearTimeout(bannerTimer); bannerTimer = setTimeout(() => { b.hidden = true; }, 2800);
+  }
+  function ripple(color) {
+    const r = root.querySelector(".lt-ripple");
+    if (!r) return;
+    r.dataset.color = color || "gold";
+    flash(r, "lt-rippling", 1100);
+  }
+  /* the map's focus survives a redraw of the map until another place is focused or the world changes */
+  function markFocus(fresh) {
+    root.querySelectorAll(".lt-node.lt-focus").forEach((n) => n.classList.remove("lt-focus"));
+    if (!focusPlace) return;
+    root.querySelectorAll(".lt-node[data-place]").forEach((n) => {
+      if (n.dataset.place.toLowerCase() !== focusPlace.toLowerCase()) return;
+      n.classList.add("lt-focus");
+      if (fresh) flash(n, "lt-focusing", 1600);
+    });
+  }
+  /* a storyteller's next moves: buttons that only fill in a turn to preview (data-go), never commit one */
+  function offers(cue) {
+    const box = root.querySelector(".lt-offers");
+    if (!box) return;
+    box.replaceChildren();
+    const moves = cue ? [cue.params.first, cue.params.second, cue.params.third].filter((x) => typeof x === "string" && x.trim()) : [];
+    for (const m of moves) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "lt-offer"; b.dataset.go = m; b.textContent = m;
+      b.setAttribute("aria-label", "Preview: " + m);
+      box.append(b);
+    }
+    box.hidden = !moves.length;
+  }
+  function reset() { focusPlace = ""; offers(null); markFocus(false); }
   function attach(el) {
     root = el; sky = el.querySelector(".lt-sky");
     try { ctx = sky && sky.getContext ? sky.getContext("2d") : null; } catch (_) { ctx = null; }
@@ -180,5 +240,5 @@
     window.addEventListener("scroll", () => { if (still()) wake(); }, { passive: true });
     window.addEventListener("hashchange", () => setTimeout(wake, 50));
   }
-  window.MYTHOS_STAGE = { attach, play, providers, toggleSound, get soundOn() { return soundOn; }, get weather() { return { ...weather }; }, tone };
+  window.MYTHOS_STAGE = { attach, play, providers, toggleSound, reset, get focus() { return focusPlace; }, get soundOn() { return soundOn; }, get weather() { return { ...weather }; }, tone };
 })();

@@ -14,7 +14,9 @@ Plays the invented example world "The Glass Drift" through the storyteller, only
   - two tabs: a proposal in one tab is set aside when the other tab saves first, and no turn is written twice;
   - a damaged save is reported and never overwritten; export, delete and import restore the world and its history;
   - genesis: a new world spoken into being from nothing, card by card (name, first truth, counts, first place, people,
-    one law), arrives exactly as said, with a clean history, and the storyteller tells its first turn at once.
+    one law, its sky), arrives exactly as said, with a clean history, and the storyteller tells its first turn at once;
+  - registry v2: arriving at a place plays a title card and focuses the map, and the sky picked in genesis (a light
+    and a weather from the capability registry) shows on the table at once and stays with the new world.
 It also checks that no control is clipped or covered, the page never scrolls sideways, nothing leaves the browser,
 every localStorage key outside Mythos's own two is byte-identical afterwards, and there are no script errors.
 
@@ -123,6 +125,11 @@ def run(base, out):
                 if not p.evaluate("!!(window.MYTHOS_TABLE.proposal && window.MYTHOS_TABLE.proposal.ok)"):
                     turns.append("refused: " + intent); p.click("[data-act=cancel]"); continue
                 p.click(".lt-confirm"); settle(st["rev"]); turns.append(intent)
+                if intent == "go to Glass Reef":
+                    # registry v2: the arrival plays a title card and the map's focus, chosen only from registered cues
+                    r["arrival"] = p.evaluate("({ banner: document.querySelector('.lt-banner').hidden ? null : document.querySelector('.lt-banner').textContent, cues: document.querySelector('.lt').dataset.cues, focus: window.MYTHOS_STAGE.focus, backdrop: document.querySelector('.lt').dataset.backdrop })")
+                    p.screenshot(path=f"{out}/{name}-2a-arrival.png")
+                    r["arrival_ok"] = bool(r["arrival"]["banner"]) and r["arrival"]["focus"] == "Glass Reef" and "ui.banner" in r["arrival"]["cues"] and r["arrival"]["backdrop"] == "night-sea"
             while answer_card(): turns.append("card")
             st = S(); r["turns"] = turns; r["after_offline"] = {k: st[k] for k in ("rev", "turns", "at", "values")}
             r["six_told_turns"] = sum(1 for t in turns if t in INTENTS) == len(INTENTS) and st["history"] == []
@@ -227,6 +234,12 @@ def run(base, out):
             r["genesis_clipped"] = p.evaluate(CLIP_JS, ".lt-genesis")
             r["genesis_stars"] = p.locator(".lt-star").count()
             p.screenshot(path=f"{out}/{name}-6-genesis-law.png")
+            p.click(".lt-g-next"); p.wait_for_selector(".lt-genesis[data-step=sky] .lt-swatch")
+            # the sky card: a light and a weather from the capability registry, shown on the table at once
+            p.click(".lt-swatch:has-text('dusk')"); p.click(".lt-g-card .lt-spark:has-text('embers')"); p.wait_for_timeout(900)
+            r["sky_live"] = p.evaluate("[document.querySelector('.lt').dataset.backdrop, document.querySelector('.lt').dataset.weather]")
+            r["sky_clipped"] = p.evaluate(CLIP_JS, ".lt-genesis")
+            p.screenshot(path=f"{out}/{name}-6b-genesis-sky.png")
             p.click(".lt-g-next"); p.wait_for_selector(".lt-g-begin")
             r["genesis_said"] = p.evaluate("[...document.querySelectorAll('.lt-g-said li')].map((l) => l.textContent)")
             p.screenshot(path=f"{out}/{name}-7-genesis-begin.png")
@@ -235,7 +248,9 @@ def run(base, out):
             gw = p.evaluate("(() => { const w = window.MYTHOS_TABLE.world; return { fields: w.fields.map((f) => f.label), people: w.characters.map((c) => c.name), places: w.places.map((x) => x.name), rules: w.rules.length, events: (w.events || []).length }; })()")
             r["genesis_world"] = {**gw, "at": sg["at"], "values": sg["values"], "history": sg["history"]}
             r["genesis_ok"] = gw["fields"] == ["Light", "Map found"] and gw["people"] == ["Ione", "Wren"] and gw["places"] == ["The Bell Market", "The Salt Steps"] \
-                and gw["rules"] == 1 and gw["events"] == 0 and sg["at"] == "The Bell Market" and sg["turns"] == 0 and sg["history"] == [] and r["genesis_stars"] >= 7 and len(r["genesis_said"]) == 10
+                and gw["rules"] == 1 and gw["events"] == 0 and sg["at"] == "The Bell Market" and sg["turns"] == 0 and sg["history"] == [] and r["genesis_stars"] >= 7 and len(r["genesis_said"]) == 11 \
+                and r["sky_live"] == ["dusk", "embers"] and "Its sky: dusk, with embers" in r["genesis_said"] \
+                and p.evaluate("document.querySelector('.lt').dataset.backdrop") == "dusk"
             tell("")
             p.click(".lt-confirm"); settle(sg["rev"])
             st2 = S(); r["genesis_told"] = st2["turns"] == 1 and st2["values"]["light"] <= 5
@@ -248,12 +263,12 @@ def run(base, out):
             r["outside_writes"], r["network_during_play"], r["errors"] = changed, during, errors
             checks = ["teller_offered", "no_device_model_offered", "offline_ok", "nothing_saved_before_confirm", "deterministic", "six_told_turns",
                       "brief_copied", "malformed_refused_ok", "pasted_turn_ok", "interrupted_kept", "two_tabs_ok", "damaged_save_kept",
-                      "restored_after_damage", "export_recovery_ok", "pack_ok", "genesis_ok", "genesis_told"]
-            clip = [x for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "play_clipped") for x in r[k]["bad"]]
-            side = any(r[k].get("sideways") for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "play_clipped"))
+                      "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "genesis_ok", "genesis_told"]
+            clip = [x for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped") for x in r[k]["bad"]]
+            side = any(r[k].get("sideways") for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped"))
             failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \
                 + (["writes outside Mythos: " + ", ".join(changed)] if changed else []) + (["network: " + "; ".join(during[:4])] if during else []) + (["errors: " + "; ".join(errors[:3])] if errors else [])
-            r["controls_checked"] = sum(r[k]["checked"] for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "play_clipped"))
+            r["controls_checked"] = sum(r[k]["checked"] for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped"))
             r["failed"] = failed
             allok = allok and not failed
             results["sizes"][name] = r

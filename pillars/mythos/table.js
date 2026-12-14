@@ -41,7 +41,9 @@
   /* ---------- skeleton (no user data in these strings) ---------- */
   pane.innerHTML = `
   <div class="lt" data-mode="empty">
-    <div class="lt-backdrop" aria-hidden="true"><i class="lt-art"></i><i class="lt-glow"></i><i class="lt-mist"></i><i class="lt-flame"></i><canvas class="lt-sky"></canvas></div>
+    <div class="lt-backdrop" aria-hidden="true"><i class="lt-art"></i><i class="lt-scenery"></i><i class="lt-glow"></i><i class="lt-mist"></i><i class="lt-flame"></i><canvas class="lt-sky"></canvas></div>
+    <div class="lt-banner" role="status" aria-live="polite" hidden></div>
+    <i class="lt-ripple" aria-hidden="true"></i>
     <aside class="lt-nav" aria-label="Worlds on this device">
       <h2 class="lt-h">Worlds</h2>
       <ul class="lt-worlds"></ul>
@@ -86,6 +88,7 @@
         <div class="lt-event" role="group" hidden></div>
         <div class="lt-proposal" hidden></div>
         <div class="lt-chips" role="group" aria-label="Quick changes"></div>
+        <div class="lt-offers" role="group" aria-label="The storyteller suggests" hidden></div>
         <div class="lt-teller" hidden>
           <div class="lt-tellbar" role="group" aria-label="Storyteller"><span class="lt-tellname">Storyteller</span></div>
           <div class="lt-tellwork" hidden></div>
@@ -188,7 +191,7 @@
   }
   const readRow = (r) => Object.fromEntries(["label", "type", "default", "min", "max", "options"].map((k) => [k, (r.querySelector(`[name="${k}"]`) || {}).value]));
   /* ---------- genesis: a world spoken into being one card at a time, from nothing ---------- */
-  const gen = { step: 0, error: "", a: { name: "", truth: "", counts: "", place: { name: "", text: "", next: "" }, people: "", stats: "", law: { when: "", then: "" } } };
+  const gen = { step: 0, error: "", a: { name: "", truth: "", counts: "", place: { name: "", text: "", next: "" }, people: "", stats: "", law: { when: "", then: "" }, look: { palette: "", weather: "" } } };
   const sparkPick = (list, n) => { const out = [], pool = list.slice(); while (pool.length && out.length < n) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); return out; };
   const sparkSeen = {};
   function sparks(key, n) { if (!sparkSeen[key]) sparkSeen[key] = sparkPick(GN.SPARKS[key], n); return sparkSeen[key]; }
@@ -237,8 +240,19 @@
         el("div", { class: "lt-g-sparks", role: "group", "aria-label": "Then" }, ...ls.then.map((x) => chip(x, () => { a.law.then = x; }))),
         el("p", { class: "lt-fine", text: "Leave both empty for a world with no laws yet. You can add rules, events and quests later." }));
     }
+    if (st.id === "sky") {
+      const opts = (id, key) => { const c = REG && REG.capabilities.find((x) => x.id === id); return c && c.params && c.params[key] ? c.params[key].options : []; };
+      const pickBtn = (cls, label, on, set) => el("button", { class: cls + (on ? " on" : ""), type: "button", "aria-pressed": on ? "true" : "false", onclick: () => { set(); skyPreview(); draw(); } }, label);
+      body.push(el("p", { class: "lt-g-lab", text: "Light" }),
+        el("div", { class: "lt-g-swatches", role: "group", "aria-label": "Light" }, ...opts("backdrop.scene", "palette").map((x) =>
+          pickBtn("lt-swatch", el("span", null, el("i", { "data-backdrop": x, "aria-hidden": "true" }), el("b", { text: x.replace(/-/g, " ") })), a.look.palette === x, () => { a.look.palette = a.look.palette === x ? "" : x; }))),
+        el("p", { class: "lt-g-lab", text: "Weather" }),
+        el("div", { class: "lt-g-sparks", role: "group", "aria-label": "Weather" }, ...opts("weather", "kind").filter((x) => x !== "none").map((x) =>
+          pickBtn("lt-chip lt-spark", x, a.look.weather === x, () => { a.look.weather = a.look.weather === x ? "" : x; }))),
+        el("p", { class: "lt-fine", text: "The table shows it at once. It only changes how the world looks, never what is true in it, and you can change it later under the World's look." }));
+    }
     if (st.id === "begin") {
-      const b = GN.build(a);
+      const b = GN.build(a, { registry: REG });
       body.push(b.ok ? el("ul", { class: "lt-g-said" }, el("li", null, el("b", { text: a.name.trim() })), a.truth.trim() ? el("li", { class: "lt-g-truth", text: a.truth.trim() }) : null, ...b.said.map((x) => el("li", { text: x })))
         : el("p", { class: "lt-err", text: b.error }));
     }
@@ -255,7 +269,7 @@
   }
   function isEmpty(id) {
     const a = gen.a;
-    return id === "truth" ? !a.truth.trim() : id === "counts" ? !a.counts.trim() : id === "place" ? !a.place.name.trim() : id === "people" ? !a.people.trim() && !a.stats.trim() : id === "law" ? !a.law.when.trim() && !a.law.then.trim() : false;
+    return id === "truth" ? !a.truth.trim() : id === "counts" ? !a.counts.trim() : id === "place" ? !a.place.name.trim() : id === "people" ? !a.people.trim() && !a.stats.trim() : id === "law" ? !a.law.when.trim() && !a.law.then.trim() : id === "sky" ? !a.look.palette && !a.look.weather : false;
   }
   function cosmosView() {
     const a = gen.a, stars = [];
@@ -267,6 +281,7 @@
     if (a.place.next.trim()) r("lt-s-place", a.place.next.trim());
     for (const l of a.people.split(/\n|;/).map((x) => x.trim()).filter(Boolean)) r("lt-s-person", GN.readPerson(l).name);
     if (a.law.when.trim() && a.law.then.trim()) r("lt-s-law", `${a.law.when.trim()} → ${a.law.then.trim()}`);
+    if (a.look.palette || a.look.weather) r("lt-s-sky", [a.look.palette, a.look.weather].filter(Boolean).join(", ").replace(/-/g, " "));
     return el("div", { class: "lt-cosmos", "aria-label": "What exists so far" },
       el("ol", { class: "lt-g-steps", "aria-hidden": "true" }, ...GN.STEPS.slice(1).map((x, i) => el("li", { class: i + 1 < gen.step ? "done" : i + 1 === gen.step ? "now" : "" }))),
       stars.length ? el("ul", { class: "lt-stars" }, ...stars) : el("p", { class: "lt-void", text: "Nothing yet." }));
@@ -277,12 +292,20 @@
     g.replaceChildren(cosmosView(), genesisView());
     g.dataset.step = GN.STEPS[gen.step].id;
   }
+  /* the genesis sky plays straight on the stage, as ordinary registered cues, before the world exists */
+  function skyPreview() {
+    if (!ST) return;
+    const a = gen.a.look, c = [];
+    if (a.palette) c.push({ id: "backdrop.scene", params: { palette: a.palette, glow: 0.6 } });
+    if (a.weather) c.push({ id: "weather", params: { kind: a.weather, strength: 0.5 } });
+    ST.play(c, {});
+  }
   function next() {
     const S = GN.STEPS, st = S[gen.step];
     gen.error = "";
     if (st.id === "name" && !gen.a.name.trim()) { gen.error = "Give the world a name. Anything at all."; draw(); return; }
     if (st.id !== "void") {
-      const b = GN.build(gen.a);
+      const b = GN.build(gen.a, { registry: REG });
       const at = b.ok ? -1 : S.findIndex((x) => x.id === b.step);
       if (!b.ok && at >= 0 && at <= gen.step) { gen.step = at; gen.error = b.error; draw(); focusG(); return; }
     }
@@ -291,11 +314,11 @@
   }
   function focusG() { const f = $(".lt-genesis .lt-g-in") || $(".lt-genesis .lt-g-begin") || $(".lt-genesis .lt-g-next"); if (f) f.focus({ preventScroll: true }); const g = $(".lt-genesis"); if (g) g.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" }); }
   function beginWorld() {
-    const b = GN.build(gen.a);
+    const b = GN.build(gen.a, { registry: REG });
     if (!b.ok) { const at = GN.STEPS.findIndex((x) => x.id === b.step); if (at >= 0) gen.step = at; gen.error = b.error; draw(); return; }
     const errBox = el("ul", { class: "lt-errs" });
     addWorld(b.world, `${b.world.name} exists. ${b.world.places && b.world.places.length ? "It begins at " + b.world.places[0].name + ". " : ""}Write the first turn, or ask the storyteller.`, errBox).then((ok) => {
-      if (ok) { gen.step = 0; gen.error = ""; gen.a = { name: "", truth: "", counts: "", place: { name: "", text: "", next: "" }, people: "", stats: "", law: { when: "", then: "" } }; for (const k in sparkSeen) delete sparkSeen[k]; }
+      if (ok) { gen.step = 0; gen.error = ""; gen.a = { name: "", truth: "", counts: "", place: { name: "", text: "", next: "" }, people: "", stats: "", law: { when: "", then: "" }, look: { palette: "", weather: "" } }; for (const k in sparkSeen) delete sparkSeen[k]; }
       else { gen.error = errBox.textContent || "The world couldn't be saved."; draw(); }
     });
   }
@@ -383,7 +406,10 @@
     d({ op: "setPresentation", cues: [
       { when: "at Glass Reef", cue: "weather", params: { kind: "rain", strength: 0.8 } }, { when: "at Ember Isle", cue: "weather", params: { kind: "embers", strength: 0.6 } },
       { when: "Lamp lit", cue: "light.mood", params: { tone: "bright" } }, { when: "Hull <= 4", cue: "light.mood", params: { tone: "ember" } },
-      { when: "at The Drowned Lighthouse", cue: "light.mood", params: { tone: "eerie" } }, { when: "always", cue: "atmosphere.scene", params: { preset: "night-sea", intensity: 0.5 } },
+      { when: "at The Drowned Lighthouse", cue: "light.mood", params: { tone: "eerie" } },
+      { when: "at The Drowned Lighthouse", cue: "backdrop.scene", params: { palette: "storm", glow: 0.55 } }, { when: "at Ember Isle", cue: "backdrop.scene", params: { palette: "dusk", glow: 0.5 } },
+      { when: "always", cue: "backdrop.scene", params: { palette: "night-sea", glow: 0.45 } }, { when: "always", cue: "sound.ambience", params: { bed: "sea", level: 0.35 } },
+      { when: "always", cue: "atmosphere.scene", params: { preset: "night-sea", intensity: 0.5 } },
       { when: "always", cue: "weather", params: { kind: "stars", strength: 0.5 } }, { when: "always", cue: "light.candle", params: { warmth: 0.6 } }] });
     const e = E.proposeEdit(w, "at", "Gull Dock"), r = E.commit(w, w.rev, e);
     if (!r.ok) throw new Error(r.error);
@@ -711,7 +737,7 @@
       { k: "title", label: "Title", max: 80, ph: "Make landfall" },
       { k: "goal", label: "Done when", max: 200, ph: "at Ember Isle" },
       { k: "text", label: "What it's about (optional)", area: true, max: 500, wide: true, ph: "Find solid ground." }] },
-    { kind: "Look", title: "Light, weather and sound", note: "Cues come from the capability registry. Planned ones stand in with their fallback until their engine arrives. The look never changes the world itself." },
+    { kind: "Look", title: "Light, scenery, weather and sound", note: "Cues come from the capability registry. Planned ones stand in with their fallback until their engine arrives, or wait silently if they have none. The look never changes the world itself." },
   ];
   const defForms = new Map();
   function choiceRow(c = {}) {
@@ -812,14 +838,14 @@
   }
   /* the look: the world's presentation cues, picked from the registry; the params each cue takes come from its spec */
   function renderLook(f) {
-    const box = f.lookBox, caps = REG ? REG.capabilities.filter((c) => ["light", "particles", "ambience"].includes(c.kind)) : [];
+    const box = f.lookBox, caps = REG ? REG.capabilities.filter((c) => c.lifetime === "scene") : [];
     box.replaceChildren();
     const list = el("ul", { class: "lt-items lt-cues" }, ...(world.presentation || []).map((c, i) => {
       const cap = caps.find((x) => x.id === c.cue) || (REG && REG.capabilities.find((x) => x.id === c.cue));
       const known = !!cap;
       return el("li", { class: "lt-item" + (known ? "" : " lt-bad") },
         el("b", { text: c.cue + (c.params && Object.keys(c.params).length ? " · " + Object.values(c.params).join(", ") : "") }),
-        el("small", { text: (/^always$/i.test(c.when) ? "Always" : "When " + c.when) + (known ? (cap.status === "available" ? "" : ` · ${cap.provider} isn't here yet, so ${cap.fallback} stands in`) : " · not in the registry, so it's never shown") }),
+        el("small", { text: (/^always$/i.test(c.when) ? "Always" : "When " + c.when) + (known ? (cap.status === "available" ? "" : (cap.fallback ? ` · ${cap.provider} isn't here yet, so ${cap.fallback} stands in` : ` · ${cap.provider} isn't here yet, so it waits silently`)) : " · not in the registry, so it's never shown") }),
         el("span", { class: "lt-fb" }, el("button", { class: "lt-link lt-danger", type: "button", "aria-label": "Remove the cue " + c.cue, onclick: () => {
           const next = (world.presentation || []).filter((_, j) => j !== i);
           defineChange({ op: "setPresentation", cues: next }, "Removed the cue.");
@@ -908,7 +934,8 @@
     box.append(svg);
     places.forEach((p, i) => {
       const at = p.id === here, can = !at && go.has(p.name) && !(world.marks || {}).pending;
-      box.append(el("button", { class: "lt-node" + (at ? " lt-here" : "") + (can ? " lt-open-path" : ""), type: "button", style: `left:${pos[i].x}%;top:${pos[i].y}%`,
+      const focus = ST && ST.focus && ST.focus.toLowerCase() === p.name.toLowerCase();
+      box.append(el("button", { class: "lt-node" + (at ? " lt-here" : "") + (can ? " lt-open-path" : "") + (focus ? " lt-focus" : ""), type: "button", style: `left:${pos[i].x}%;top:${pos[i].y}%`, "data-place": p.name,
         "data-go": can ? `go to ${p.name}` : null, disabled: can ? null : true, "aria-label": at ? `${p.name}, the party is here` : can ? `Go to ${p.name}` : `${p.name}, no path from here` },
       el("i", { "aria-hidden": "true" }), el("span", { text: p.name }),
       ...(() => { const lie = (world.items || []).filter((x) => x.qty > 0 && x.holder === p.id); return lie.length ? [el("small", { class: "lt-lies", text: "✦ " + lie.map((x) => x.name).join(", ") })] : []; })()));
@@ -1229,7 +1256,9 @@
   if (TL) TL.deviceStatus().then((s) => { devStatus = s; if (world) renderTeller(); });
 
   /* ---------- presentation: only cues present() picks from the registry ---------- */
+  let stagedId = "";
   function stage(entry, node, extra) {
+    if (ST && (world ? world.id : "") !== stagedId) { stagedId = world ? world.id : ""; ST.reset(); }
     if (!world || !REG) { cues = { cues: [], dropped: [] }; if (ST) ST.play([], {}); return; }
     cues = E.present(world, entry || null, REG, { providers: ST ? ST.providers() : [] });
     /* a storyteller's cues are presentation only: they play once with the turn they came with and are never saved */

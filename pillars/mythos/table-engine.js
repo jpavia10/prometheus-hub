@@ -1566,7 +1566,7 @@
       if (spec.type === "number") { v = Number(v); if (!Number.isFinite(v)) continue; if (typeof spec.min === "number") v = Math.max(spec.min, v); if (typeof spec.max === "number") v = Math.min(spec.max, v); }
       else if (spec.type === "enum") { if (!Array.isArray(spec.options) || !spec.options.includes(v)) v = spec.default; if (v === undefined) continue; }
       else if (spec.type === "boolean") v = v === true;
-      else if (spec.type === "string") { if (typeof v !== "string") continue; v = v.slice(0, 80); }
+      else if (spec.type === "string") { if (typeof v !== "string") continue; v = v.replace(/[\s\u0000-\u001f\u007f]+/g, " ").trim().slice(0, Math.min(80, typeof spec.max === "number" ? spec.max : 80)); if (!v) continue; }
       else continue;
       out[k] = v;
     }
@@ -1587,6 +1587,8 @@
       }
       if (cues.some((c) => c.id === cap.id)) continue;
       const cue = { id: cap.id, provider: cap.provider, kind: cap.kind, params: cueParams(cap, r.params) };
+      if (cap.lifetime) cue.lifetime = cap.lifetime;
+      if (cap.motion) cue.motion = cap.motion;
       if (via) cue.standsInFor = via;
       if (r.source) cue.source = r.source;
       cues.push(cue);
@@ -1598,12 +1600,25 @@
     const req = [];
     const changed = (p) => entry && (entry.changes || []).some((c) => c.field === p);
     if (entry && changed("at")) req.push({ cue: "transition.travel", params: { style: "voyage" }, source: "travel" });
-    for (const b of (entry && entry.story) || []) {
+    /* one title card per turn, the weightiest first: a finished quest, then a drawn event, then an arrival */
+    const marks = world.marks || {}, story = (entry && entry.story) || [];
+    const sealed = entry ? (world.quests || []).filter((q) => (marks.done || []).includes(q.id) && story.some((b) => b.kind === "quest" && b.text.includes(q.title))) : [];
+    const drawn = entry && story.some((b) => b.kind === "event") && marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null;
+    const arrived = entry && changed("at") && marks.at ? placeOf(world, marks.at) : null;
+    if (sealed.length) req.push({ cue: "ui.banner", params: { text: sealed[0].title, tone: "triumph" }, source: "quest" });
+    else if (drawn) req.push({ cue: "ui.banner", params: { text: drawn.title, tone: "omen" }, source: "event" });
+    else if (arrived) req.push({ cue: "ui.banner", params: { text: arrived.name, tone: "chapter" }, source: "travel" });
+    if (arrived) req.push({ cue: "map.focus", params: { place: arrived.name }, source: "travel" });
+    for (const b of story) {
       if (b.kind === "event") req.push({ cue: "card.event", source: "event" });
-      if (b.kind === "quest") req.push({ cue: "seal.quest", source: "quest" }, { cue: "sound.tone", params: { tone: "fanfare" }, source: "quest" });
+      if (b.kind === "quest") req.push({ cue: "seal.quest", source: "quest" }, { cue: "sound.tone", params: { tone: "fanfare" }, source: "quest" }, { cue: "effect.ripple", params: { color: "gold" }, source: "quest" });
       if (b.kind === "rule") req.push({ cue: "pulse.rule", source: "rule" });
     }
-    if (entry && (entry.rolls || []).some((r) => r.why !== "fate")) req.push({ cue: "dice.tumble", source: "dice" }, { cue: "sound.tone", params: { tone: "dice" }, source: "dice" });
+    const thrown = ((entry && entry.rolls) || []).filter((r) => r.why !== "fate");
+    if (thrown.length) req.push({ cue: "dice.tumble", source: "dice" }, { cue: "sound.tone", params: { tone: "dice" }, source: "dice" });
+    const judged = thrown.filter((r) => r.outcome === "success" || r.outcome === "failure");
+    if (judged.length && judged[judged.length - 1].outcome === "failure") req.push({ cue: "effect.quake", params: { strength: 0.35 }, source: "dice" });
+    else if (judged.length) req.push({ cue: "effect.ripple", params: { color: "cyan" }, source: "dice" });
     if (entry && entry.kind === "undo") req.push({ cue: "transition.rewind", source: "undo" });
     for (const c of world.presentation || []) {
       const cond = /^always$/i.test(c.when) ? { test: () => true } : readCond(world, c.when);
@@ -1654,7 +1669,7 @@
       facts: world.facts.slice(-20), recent,
       grammar: ["<Field> +N / -N / = value", "set <Field> to <value>", "toggle <Field>", "gain/lose N <Field>", "<Name> <Stat> +N", "<A> and <B> <Relation> +N",
         "go to <Place>", "get/use/drop <Item>", "give <Item> to <Name>", "fact: <new fact>", "roll NdS[+M] [vs T then … else …]", "check <Stat> vs T [with <Name>]", "choose N"],
-      cues: caps ? [...caps.values()].filter((c) => c.status === "available" || (opts.providers || []).includes(c.provider)).map((c) => ({ id: c.id, kind: c.kind, params: c.params })) : [],
+      cues: caps ? [...caps.values()].filter((c) => c.status === "available" || (opts.providers || []).includes(c.provider)).map((c) => ({ id: c.id, kind: c.kind, does: c.describe, lasts: c.lifetime, params: c.params })) : [],
       answer: { narration: "prose, no effects", effects: ["effect clauses from the grammar"], facts: ["new facts"], cues: [{ cue: "an id from cues", params: {} }] },
     };
   }

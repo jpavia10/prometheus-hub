@@ -65,6 +65,7 @@
     { id: "place", title: "Where it begins", ask: "Name the first place, and what someone standing there notices." },
     { id: "people", title: "Who is here", ask: "Who walks in this world? One per line: a name, then what's true of them." },
     { id: "law", title: "One law", ask: "What does this world do on its own, whatever anyone chooses?" },
+    { id: "sky", title: "Its sky", ask: "How does this world look when you sit down at it? Pick a light and a weather, or leave it dark." },
     { id: "begin", title: "Your world", ask: "This is everything that exists. Nothing else does until you say so." },
   ];
   /* Invented examples only: a spark fills the box, and the owner keeps or changes it. */
@@ -89,7 +90,9 @@
   }
 
   /** build(answers, opts) -> { ok, world, said[] } | { ok:false, step, error }. answers: { name, truth, counts (text),
-      place:{ name, text, next }, people (text), stats (text), law:{ when, then } }. said lists, in plain words, what exists. */
+      place:{ name, text, next }, people (text), stats (text), law:{ when, then }, look:{ palette, weather } }. said lists, in
+      plain words, what exists. The look becomes ordinary presentation cues (backdrop.scene and weather), which only ever
+      change how the table looks; opts.registry, when given, holds the palette and weather to what it lists. */
   function build(a, opts = {}) {
     a = a || {};
     const now = opts.now;
@@ -136,6 +139,13 @@
       if (f) return f;
       said.push(`Law: ${trim(law.when)}, ${trim(law.then)}`);
     }
+    const look = readLook(a.look, opts.registry);
+    if (look.error) return { ok: false, step: "sky", error: look.error };
+    if (look.cues.length) {
+      const f = def({ op: "setPresentation", cues: look.cues }, "sky");
+      if (f) return f;
+      said.push(look.says);
+    }
     if (trim(place.name)) {
       const e = E.proposeEdit(w, "at", trim(place.name));
       if (!e.ok) return { ok: false, step: "place", error: e.errors[0] };
@@ -144,6 +154,21 @@
       w = r.world;
     }
     return { ok: true, world: w, said };
+  }
+
+  /** readLook({ palette, weather }, registry?) -> { cues, says } | { error }. Words only; nothing is checked against the
+      page. Without a registry any short lowercase word passes (present() later drops what the registry doesn't list). */
+  function readLook(look, reg) {
+    const l = look || {}, palette = trim(l.palette).toLowerCase(), weather = trim(l.weather).toLowerCase();
+    const opt = (id, key) => { const c = reg && Array.isArray(reg.capabilities) ? reg.capabilities.find((x) => x && x.id === id) : null; return c && c.params && c.params[key] && Array.isArray(c.params[key].options) ? c.params[key].options : null; };
+    const ok = (v, list) => (list ? list.includes(v) : /^[a-z][a-z-]{0,23}$/.test(v));
+    if (palette && !ok(palette, opt("backdrop.scene", "palette"))) return { error: `"${palette}" isn't a light this table can show.` };
+    if (weather && weather !== "none" && !ok(weather, opt("weather", "kind"))) return { error: `"${weather}" isn't a weather this table can draw.` };
+    const cues = [];
+    if (palette) cues.push({ when: "always", cue: "backdrop.scene", params: { palette, glow: 0.6 } });
+    if (weather && weather !== "none") cues.push({ when: "always", cue: "weather", params: { kind: weather, strength: 0.5 } });
+    const says = palette && weather && weather !== "none" ? `Its sky: ${palette.replace(/-/g, " ")}, with ${weather}` : palette ? `Its sky: ${palette.replace(/-/g, " ")}` : weather && weather !== "none" ? `Its weather: ${weather}` : "";
+    return { cues, says };
   }
 
   /** The law's "when" and "then" offered as taps, built only from what this world already has. */
@@ -162,5 +187,5 @@
     return { when: [...new Set(when)].slice(0, 6), then: [...new Set(then)].slice(0, 6) };
   }
 
-  return { STEPS, SPARKS, readField, readPerson, readStats, build, lawSparks, checkLaw };
+  return { STEPS, SPARKS, readField, readPerson, readStats, readLook, build, lawSparks, checkLaw };
 });
