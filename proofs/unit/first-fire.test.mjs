@@ -191,3 +191,34 @@ test('the real reduced-motion renderer uses the four decoded gate layers only',(
   assert.equal(scene.paint(scope.FirstFireScene.still),1);
   scene.dispose();
 });
+
+test('decode deadline, variable cadence and late full-density recovery preserve the clock', async()=>{
+  const h=harness();
+  h.play();
+  assert.ok([...h.timers.values()][0][1]<=3000);
+  await flush();
+  for(const at of [0,100,200,300,400,500,600])h.tick(at);
+  assert.ok(h.calls.at(-1)[1]<h.calls[0][1]);
+  h.tick(16920);
+  assert.deepEqual(h.calls.at(-1),[16.92,1053,2279,1448]);
+  h.tick(18005);
+  assert.equal(h.api.active,false);
+});
+
+test('the full renderer paints each cut, late seek and rotation without undefined art or coordinates',()=>{
+  const scope={Path2D:class {},AtlasCamera:{cover:()=>1,constrain:v=>v,canvasCity:()=>({x:0,y:0,w:3440,h:1440})}};
+  runInNewContext(read(dir+'scene.js'),scope);
+  const gradient={addColorStop(){}},geometry=['lineTo','moveTo','arc','transform','translate','scale','rotate'];
+  const ctx=new Proxy({drawImage(im,...args){assert.ok(im);assert.ok(args.every(Number.isFinite));}},
+    {get(o,k){return o[k]||(geometry.includes(k)?(...args)=>assert.ok(args.every(Number.isFinite)):()=>gradient);}});
+  const make=(width,height)=>({width,height,getContext:()=>ctx});
+  const canvas=make(390,844);
+  const assets=Object.fromEntries('gate bronze glints title origin titan opal world arcade city'.split(' ').map(id=>[id,{naturalWidth:2896}]));
+  const scene=scope.FirstFireScene.create(canvas,assets,make);
+  for(const t of [0,2.6,3.32,4.86,5.7,6.29,6.31,7.8,8.49,9.69,9.7,10.1,11.97,14.1,17.3]){
+    if(t===10.1){canvas.width=3440;canvas.height=1440;}
+    const a=scene.paint(t);
+    assert.ok(a>=0&&a<=1);
+  }
+  scene.dispose();
+});

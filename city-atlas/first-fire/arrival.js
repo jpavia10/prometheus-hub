@@ -132,10 +132,13 @@
         if(start==null) {start=now;last=now;rescore();}
         const t=still ? window.FirstFireScene.still : Math.max(0,(now-start)/1000);
         if(t>=window.FirstFireScene.duration) return finish();
-        if(now-last>40) slow++; else slow=Math.max(0,slow-1);
-        if(slow>=8 && !still && t<15.6) {
-          const floor=innerWidth>2400?.44:.60;
-          factor=Math.max(floor,factor*.80);slow=0;
+        // A single shader/decoder stall is not sustained load. React early to
+        // consecutive missed frames, without changing the film or audio clock.
+        const elapsed=now-last;
+        slow=elapsed>39 ? slow+(elapsed>70?2:1) : Math.max(0,slow-1);
+        if(slow>=6 && !still && t<15.6) {
+          const floor=innerWidth>2400?.42:.58;
+          factor=Math.max(floor,factor*(elapsed>62?.62:.79));slow=0;
         }
         // Reacquire full backing resolution on the settled city, before fade.
         if(t>=16.87)factor=1;
@@ -163,8 +166,10 @@
       watch(window,'pagehide',()=>finish(false));
       watch(document,'visibilitychange',()=>{if(document.hidden)finish(false);});
       watch(motion,'change',e=>{if(e.matches)finish();});
+      if(navigator.connection?.addEventListener)
+        watch(navigator.connection,'change',()=>{if(!still&&navigator.connection.saveData)finish(false);});
       watch(window,'resize',()=>{if(still&&renderer)tick(performance.now());});
-      timeout=setTimeout(()=>finish(false),4600);
+      timeout=setTimeout(()=>finish(false),2750);
       const ready=initial || artwork(still); initial=null;
       ready.then(assets=>{
         if(done) return;

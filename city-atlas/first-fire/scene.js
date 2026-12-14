@@ -25,7 +25,7 @@
     return c;
   }) {
     const { gate, bronze, glints, title, city } = images;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d',{alpha:false});
     if (!ctx) throw Error('No 2D context');
     const metal = make(1,1), leaf = metal.getContext('2d', {alpha:false});
     const light = make(1,1), lit = light.getContext('2d');
@@ -324,7 +324,7 @@
       }
       air(t,w,h,zoom);
       wash(ctx,0,0,w,h,'#020204',.73*(1-ease(.0,.75,t)));
-      const credit=ease(2.57,3.95,t)*(1-ease(5.10,6.39,t));
+      const credit=ease(3.69,4.33,t)*(1-ease(5.35,6.54,t));
       if (credit>.001) {
         const tw=min(w*.82,h*.645)*(1+.048*ease(2.62,6.65,t));
         const ty=portrait ? min(h*.817,frameY+fit*422+h*.073) : h*.917;
@@ -372,17 +372,19 @@
         ctx.fillStyle='#060319';ctx.fillRect(-u,-v-900,1774,2700);
       }
       ctx.drawImage(im,-u,-v,1774,887);
-      if(scale<vertical){
+      const skyMix=1-ease(1,1.32,scale/vertical);
+      if(skyMix>0){
+        ctx.globalAlpha=skyMix;
         for(const [a,b] of [[121-v,-v],[760-v,887-v]]){
           const fade=ctx.createLinearGradient(0,a,0,b);
           fade.addColorStop(0,'#09011e00');fade.addColorStop(.51,'#0a051d82');fade.addColorStop(1,'#060319');
           ctx.fillStyle=fade;ctx.fillRect(-u,a,1774,(b-a)*8);
         }
       }
-      if(scale<vertical){ctx.globalCompositeOperation='lighter';
+      if(skyMix>0){ctx.globalCompositeOperation='lighter';
         for(let j=0;j<2;j++){
           ctx.save();ctx.translate(0,j?887-v:-v);ctx.scale(1,j?-1:1);
-          ctx.globalAlpha=.83;ctx.drawImage(firmament(),-u,-635,1774,820);
+          ctx.globalAlpha=.83*skyMix;ctx.drawImage(firmament(),-u,-635,1774,820);
           ctx.restore();
         }
         ctx.globalCompositeOperation='source-over';}
@@ -469,7 +471,7 @@
           pulse(gold,0,0,r*2.13,k*.52);
           pulse(gold,0,0,r*7.5,k*.63,r*.14);
         }
-        for(let j=0;j<32;j++){
+        for(let j=0;j<(m<720?20:32);j++){
           const group=j%4, base=j*.265;
           const tilt=group*1.55+sin(t*.97+group)*.6-1.02;
           const rot=spin*.53+group*1.3+.1*sin(base);
@@ -492,7 +494,7 @@
           litPath(['#ff883f','#ee427a','#ffda87','#4cceff'][group],m*(.0006+j%3*.00045),k*(.32+.15*sin(j+t)));
         }
       }
-      for(let i=0;i<dust.length;i++) {
+      for(let i=0;i<(m<720?342:dust.length);i++) {
         const [a,b,c,f,e,g]=dust[i], frac=(b+.28*t+.09*t*e)%1;
         const dist=(.6+pow(frac,2)*5)*size;
         const angle=a*tau-.76*t+frac*3.83-collapse*4.5;
@@ -521,7 +523,7 @@
         const r=(.23+.68*b)*m*k;
         const x=cos(angle)*r,y=sin(angle)*r-.03*m;
         if(Math.abs(x)>.65*w||Math.abs(y)>.65*h)continue;
-        const sz=(.004+.013*g*g)*m*k;
+        const sz=(.0014+.006*g*g)*m*k;
         ctx.save();ctx.translate(x,y);ctx.rotate(2*a+clock*(c-.5)*3.8);
         ctx.scale(sz,sz*(.32+.8*Math.abs(cos(f+clock*3.1))));
         ctx.globalAlpha=ease(0,.27,z)*(1-ease(.84,1,z))*(1-ease(5.72,6.39,t));
@@ -549,7 +551,25 @@
     ] : [];
     // The aperture in the stone is a registered, feathered second exposure.
     // 903,402 is the pupil centre in the 1774x887 source, not the eye centre.
-    let eye,cut,night;
+    let eye,cut,night,glimpse,mirror;
+    // Feather the surface reflection independently from the opening pupil.
+    // The smaller real harbour appears again inside the last rotating ring.
+    function reflection(source,landfall) {
+      const plate=make(landfall?768:320,landfall?768:160);
+      const c=plate.getContext('2d'),w=plate.width,h=plate.height;
+      if(landfall) {
+        const k=source.naturalWidth/2896;
+        c.drawImage(source,897*k,173*k,1200*k,1200*k,0,0,w,h);
+      }
+      else c.drawImage(source,0,0,w,h);
+      c.globalCompositeOperation='destination-in';
+      c.scale(w/2,h/2);
+      const edge=c.createRadialGradient(1,1,.03,1,1,1);
+      edge.addColorStop(0,'#fff');edge.addColorStop(landfall?.69:.25,'#fffe');
+      edge.addColorStop(landfall?.89:.72,'#fff7');edge.addColorStop(1,'#fff0');
+      c.fillStyle=edge;c.fillRect(0,0,2,2);
+      return plate;
+    }
     function socket() {
       if(eye)return eye;
       eye=make(1410,705);
@@ -564,13 +584,14 @@
       return eye;
     }
     function witness(t,w,h,m) {
-      const wake=sweep(3.21,4.46,t),steer=sweep(4.45,5.68,t);
-      const rush=clamp((t-4.73)/1.57);
+      const wake=sweep(3.21,4.46,t),steer=sweep(4.78,5.62,t);
+      const rush=clamp((t-4.87)/1.43);
       const x=w*.5,y=h*(.5-.056*(1-steer));
-      const fit=max(w/1774,h/887*min(1,max(.66,w/h*1.61)));
+      // Keep both temples in the portrait frame until the directed eye move.
+      const fit=max(w/1774,h/887*min(1,max(.54,w/h*1.29)));
       // Accelerating dolly. Reach the iris while it is still sharply resolved.
-      const k=fit*(1.08+.45*(1-wake))*exp(3.97*rush*rush);
-      const u=887+172*steer,v=398-117*steer;
+      const k=fit*(1.07+.45*(1-wake))*exp(3.97*rush*rush);
+      const u=887+172*steer,v=408-127*steer;
       const turn=-.115*(1-wake)+.055*sin(PI*steer)-.04*steer;
       const sc=plate(titan,w,h,u,v,k,x,y,turn);
       wash(ctx,0,0,w,h,'#130622',.05+.37*(1-wake));
@@ -591,19 +612,19 @@
         pulse(gold,6,24,51,open*.36,5);
         // Cornea catches the approaching architecture as a glancing reflection.
         if(open>.55) {
-          ctx.save();ctx.translate(0,4);ctx.scale(1,.35);
-          ctx.beginPath();ctx.arc(0,0,48,0,tau);ctx.clip();
-          ctx.globalAlpha=.23*ease(.55,1,open);
-          ctx.drawImage(world,-87+(t-5)*21,-40,170,90);ctx.restore();
-          pulse(sky,-23+4*sin(t*4.5),-1,2,.86,4);
+          mirror??=reflection(world,false);
+          ctx.globalAlpha=.32*ease(.55,1,open);
+          ctx.drawImage(mirror,-57+(t-5)*9,-13,109,33);
+          pulse(sky,-19+4*sin(t*4.5),-3,2.1,.76,2.9);
+          pulse(gold,-2,9,19,.56*flare(t-4.95,.3),1.7);
         }
         ctx.restore();
       }
       marble(t,w,h,m);
-      if(t<=5.34)return;
+      if(t<=5.52)return;
       // The pupil fills with an actual view down the aqueduct, then the
       // coronal fibres streak OUT of the socket across the lens.
-      const inside=sweep(5.42,6.3,t), r=7.8*sc+Math.hypot(w,h)*.60*pow(inside,4);
+      const inside=sweep(5.52,6.3,t), r=7.8*sc*ease(5.52,5.7,t)+Math.hypot(w,h)*.60*pow(inside,4);
       ctx.save();
       ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.clip();
       ctx.translate(x,y);ctx.scale(.42+.58*inside,.42+.58*inside);
@@ -659,15 +680,18 @@
     }
     function arcades(t,w,h,m) {
       relief();
-      const clock=t-6.3, flip=sweep(6.74,8.94,t), gather=sweep(8.39,9.7,t);
-      const approach=ease(6,7.33,t), turn=.15*clock+.36*flip;
-      const banks=[], portrait=w<h, radius=m*(portrait?.525:.425);
-      const lens=3.30, cx=w*.5+.14*m*sin(1.9*clock)*(1-gather);
-      const cy=h*.5+.10*m*cos(2.3*clock)*(1-gather);
+      const clock=t-6.3, flip=sweep(6.72,9.06,t), gather=sweep(8.51,9.7,t);
+      const approach=ease(6.05,7.38,t), turn=.12*clock+.29*flip;
+      const banks=[], portrait=w<h, radius=m*(portrait?.483:.418);
+      const lens=3.85, cx=w*.5+.075*m*sin(1.9*clock)*(1-gather);
+      const cy=h*.5+.064*m*cos(2.3*clock)*(1-gather);
+      // Same nine attacks as Tide of Brass. Heat travels around the
+      // channels, starting on the note and cooling across the next bay.
+      const bell=i=>flare(t-(6.24+.48*i-.017*i*i)-.045,.146);
       for(let ring=0;ring<3;ring++){
         const n=[18,14,10][ring],radius3=[1.49,1.05,.69][ring];
         const spin=[.21,-.34,.36][ring]*clock-.48*ring;
-        const tilt=[.42+flip*2.65,.8-flip*2.57,-.3+flip*1.75][ring]*(1-.94*gather);
+        const tilt=[.36+flip*2.46,.66-flip*2.33,-.42+flip*1.35][ring]*(1-.96*gather);
         const bank=turn+ring*1.29+(portrait?.51:0);
         const depth=[.66,-.21,-.71][ring]+.31*sin(clock*1.56+ring)*(1-gather);
         const full=radius3*(1+.54*(1-approach)+.12*gather);
@@ -680,29 +704,51 @@
         }
         for(let i=0;i<n;i++) {
           const u=spin+tau*i/n,v=u+tau/n;
-          const hinge=PI*(.5-.5*cos(tau*flip+u*2))*(1-gather)*(.35+.65*approach);
-          const reach=width*(.69+.24*ring), base=full+reach*cos(hinge), bend=reach*sin(hinge);
-          const a=project(u,full,0),b=project(v,full,0),c=project(u,base,bend),d=project(v,base,bend);
+          // Adjacent bays must share BOTH endpoints of each pier. A separate
+          // angle per face used to pull the feet of the columns apart.
+          const fold=angle=>PI*(.38-.32*cos(tau*flip+angle*2))*(1-gather)*(.26+.74*approach);
+          const reach=width*(.73+.055*ring);
+          const foot=angle=>project(angle,full+reach*cos(fold(angle)),reach*sin(fold(angle)));
+          const a=project(u,full,0),b=project(v,full,0),c=foot(u),d=foot(v);
+          const hinge=fold((u+v)/2);
           const e=project(u,full,-width*.096),f=project(v,full,-width*.096);
           const box=[a,b,c,d];
           if(box.every(p=>p.x<-10)||box.every(p=>p.x>w+10)||box.every(p=>p.y<-10)||box.every(p=>p.y>h+10))continue;
           banks.push({a,b,c,d,e,f,z:(a.z+b.z+c.z+d.z)*.25,
-            oblique:cos(tilt)*cos(hinge)+sin(tilt)*sin(hinge)*sin(u),id:ring===0&&i%2===0?i/2:-1});
+            oblique:cos(tilt)*cos(hinge)+sin(tilt)*sin(hinge)*sin(u),
+            heat:bell(Math.floor(9*i/n)),id:ring===0&&i%2===0?i/2:-1});
         }
       }
       banks.sort((a,b)=>a.z-b.z);
-      for(const {a,b,c,d,e,f,z,oblique,id} of banks){
+      for(const {a,b,c,d,e,f,z,oblique,heat,id} of banks){
         const alpha=clamp(.92+.18*z)*ease(5.8,6.38,t);
         if(alpha<.01)continue;
         ctx.globalAlpha=alpha;
-        const im=oblique>.2?cut:night;
+        const sunlight=ease(-.21,.56,oblique+.26*heat);
         ctx.fillStyle=z>0?'#134555':'#311343';
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(f.x,f.y);ctx.lineTo(e.x,e.y);ctx.closePath();ctx.fill();
         if(Math.hypot(a.x-e.x,a.y-e.y)>3){
           facet(night,a,b,e,false,true);facet(night,f,e,b,true,true);
         }
-        ctx.globalAlpha=clamp(alpha+.17);
-        facet(im,a,b,c,false);facet(im,d,c,b,true);
+        // Keep detail in the reverse and roll the light over the face.
+        if(sunlight<.98){
+          facet(night,a,b,c,false);facet(night,d,c,b,true);
+        }
+        if(sunlight>.02){
+          ctx.globalAlpha=alpha*sunlight;
+          facet(cut,a,b,c,false);facet(cut,d,c,b,true);
+        }
+        // Tie the bases together with a solid bronze course. The largest
+        // surfaces remain visible when a tier turns edge-on.
+        ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(d.x,d.y);
+        litPath('#201526',max(1,.024*a.k),alpha);
+        litPath(z>0?'#ffd899':'#c09ab1',max(.55,.007*a.k),alpha*(.42+.54*sunlight));
+        if(heat>.025){
+          ctx.globalCompositeOperation='lighter';
+          const w=Math.hypot(a.x-b.x,a.y-b.y);
+          pulse(gold,(a.x+b.x)*.5,(a.y+b.y)*.5,w*.81,heat*alpha*.89);
+          ctx.globalCompositeOperation='source-over';
+        }
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
         litPath(z>0?'#c0ffff':'#ffa184',max(.75,.003*a.k),alpha*.86);
         if(id>=0&&z>-.3){
@@ -716,14 +762,14 @@
           ctx.strokeStyle=color;ctx.lineWidth=1.7;ctx.lineJoin='round';ctx.stroke(symbol);
           ctx.restore();
           ctx.globalCompositeOperation='lighter';
-          pulse(id%2?ice:gold,x,y,unit*4,.33+.3*sin(4*t+id));
+          pulse(id%2?ice:gold,x,y,unit*4,.18+.73*heat);
           ctx.globalCompositeOperation='source-over';
         }
       }
       ctx.globalAlpha=1;
     }
     function well(t,w,h,m) {
-      const flight=sweep(5.93,9.66,t),fall=sin(PI*flight);
+      const flight=sweep(6.01,9.66,t),fall=sin(PI*flight);
       const far=max(w/1774,h/887*(w<h?.68:1));
       plate(world,w,h,865,446,far*(1.46-.42*flight),
          w/2-.17*m*fall,h/2+.13*m*fall,-.17+.29*flight);
@@ -740,11 +786,33 @@
       pulse(rose,w*.5,h*.46,m*1.28,voiding*.54);
       pulse(ice,w*.5,h*.49,m*1.09,voiding*.79,m*.47);
       ctx.globalCompositeOperation='source-over';
+      const horizon=sweep(6.93,7.74,t)*(1-sweep(8.32,9.23,t));
+      if(horizon>.001){
+        glimpse??=reflection(city,true);
+        const width=m*(.32+.39*sweep(6.92,9.2,t));
+        ctx.save();ctx.translate(w/2,h/2);ctx.rotate(-.18*(1-flight));
+        ctx.globalAlpha=horizon;
+        ctx.drawImage(glimpse,-width*.5,-width*.5,width,width);
+        ctx.globalCompositeOperation='lighter';
+        // A film of hot glass around the harbour echoes the earlier photosphere.
+        const size=width*.435;
+        pulse(gold,0,-size*.64,width*.56,horizon*.58,size*.18);
+        pulse(ice,-size*.5,size*.52,size*1.08,horizon*.36);
+        const a=-1.8+1.15*(t-7.1);
+        for(const side of [0,PI]){
+          ctx.beginPath();ctx.arc(0,0,size,a+side-1.91,a+side);
+          litPath(side?'#82dafa':'#ffd296',max(.8,.006*size),.77*horizon);
+          const x=cos(a+side)*size,y=sin(a+side)*size;
+          pulse(side?ice:gold,x,y,size*.72,horizon*.98);
+          pulse(grain,x,y,size*.035,horizon);
+        }
+        ctx.restore();
+      }
       arcades(t,w,h,m);
       ctx.save();ctx.globalCompositeOperation='lighter';
       const cx=w*.5,cy=h*.5;
-      pulse(gold,cx,cy,m*1.19,voiding*.87,m*.054);
-      pulse(grain,cx,cy,m*.051,voiding*.78);
+      pulse(gold,cx,cy,m*1.19,voiding*(.87-.79*horizon),m*.054);
+      pulse(grain,cx,cy,m*.051,voiding*.78*(1-horizon));
       for(let i=0;i<115;i++){
         const [a,b,c,f,e]=dust[i],z=(b+t*(.19+f*.26)+.25*flight)%1;
         const k=1/(1.04-z),r=m*k*(.10+.17*c),theta=a*tau-.43*t;
@@ -848,7 +916,7 @@
       return 1;
     }
 
-    return {paint, dispose(){for(const buffer of [metal,light,glass,eye,cut,night,upper,catchLight])if(buffer)buffer.width=buffer.height=1;}};
+    return {paint, dispose(){for(const buffer of [metal,light,glass,eye,cut,night,upper,catchLight,mirror,glimpse])if(buffer)buffer.width=buffer.height=1;}};
   }
   root.FirstFireScene = {create,duration,still:12.08};
 })(typeof window==='undefined' ? globalThis : window);
