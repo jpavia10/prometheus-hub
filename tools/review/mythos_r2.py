@@ -137,7 +137,10 @@ def run(base, out):
             p.get_by_role("button", name="Branch a new world from here", exact=True).click()
             p.wait_for_function("window.MYTHOS_TABLE.world && / from turn /.test(window.MYTHOS_TABLE.world.name)", timeout=10000); p.wait_for_timeout(400)
             sb = S(); r["branch"] = {"name": sb["name"], "rev": sb["rev"], "worlds": sb["worlds"]}
-            r["branched"] = sb["worlds"] == 2 and sb["rev"] == target_rev
+            # a branch is a new world with its own history (revision 1) that records where it came from
+            sb_origin = p.evaluate("window.MYTHOS_TABLE.world.origin || null")
+            r["branch"]["origin"] = sb_origin
+            r["branched"] = sb["worlds"] == 2 and sb["rev"] == 1 and bool(sb_origin) and sb_origin["rev"] == target_rev and sb_origin["name"] == "The Glass Drift"
             if name == "phone" and p.evaluate("document.querySelector('.lt').classList.contains('lt-atlas-open')"):
                 p.keyboard.press("Escape"); p.wait_for_timeout(300)
 
