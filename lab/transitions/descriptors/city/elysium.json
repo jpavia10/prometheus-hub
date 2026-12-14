@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~elysium.celestial-lens.v1",
+  "origin": {
+    "scene": "exterior:elysium",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "elysium",
+    "scene": "exterior:elysium",
+    "route": "../../pillars/elysium/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Retreat data. The atlas lists no route yet, so this is a lab/threshold descriptor until the app exists. Landmark: The poolside temple doors."
+  },
+  "style": {
+    "signature": "celestial-lens",
+    "family": "celestial-lens",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The camera lowers to the waterline and the visitor enters through the reflection: the pool surface becomes the sky, the temple's inverted twin becomes the way forward, and the whole frame turns over slowly like a coin settling.",
+    "pilot": "district",
+    "params": {
+      "family": "celestial-lens",
+      "accent": "#8FA8B5",
+      "focal": {
+        "x": 0.69,
+        "y": 0.395
+      },
+      "emblem": "M12 17C6 13 10 5 12 3c2 2 6 10 0 14ZM10 17C5 17 2 13 2 8q4 0 6 3m6 6c5 0 8-4 8-9q-4 0-6 3M5 20h14",
+      "seed": 5326,
+      "scene": "elysium",
+      "name": "Retreat",
+      "interior": "planned"
+    },
+    "interaction": "dwell (pointer or tilt steers pilots/scenes.mjs#elysium; never required; tap/key skips)"
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "IRIS"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.celestial-lens"
+      ]
+    },
+    "immersive": {
+      "durationMs": 3400,
+      "layers": [
+        "plate",
+        "procedural:district.celestial-lens"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-elysium@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.69,
+        "y": 0.395
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-elysium@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.69,
+        "y": 0.395
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Retreat"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 4900,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
+}

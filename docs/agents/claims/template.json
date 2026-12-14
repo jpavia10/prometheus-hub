@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "example-worker-slice",
+  "worker": "example-session-01",
+  "branch": "example/session-slice",
+  "base": "0000000000000000000000000000000000000000",
+  "packageIds": [],
+  "paths": [
+    "pillars/example/"
+  ],
+  "createdAt": "2026-01-01T00:00:00Z",
+  "reviewBy": "2026-01-02T00:00:00Z",
+  "status": "active",
+  "release": null
+}

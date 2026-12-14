@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~dionysia.curtain-stage.v1",
+  "origin": {
+    "scene": "exterior:dionysia",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "dionysia",
+    "scene": "exterior:dionysia",
+    "route": "../../pillars/dionysia/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Cinema data. The atlas lists no route yet, so this is a lab/threshold descriptor until the app exists. Landmark: The opening between the red banners."
+  },
+  "style": {
+    "signature": "curtain-stage",
+    "family": "curtain-stage",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "House lights dim as the banners draw back; a projector beam cuts through dust and the camera rides the beam down the aisle onto the stage as the beam's cone becomes a doorway.",
+    "pilot": "district",
+    "params": {
+      "family": "curtain-stage",
+      "accent": "#9C6F72",
+      "focal": {
+        "x": 0.458,
+        "y": 0.442
+      },
+      "emblem": "M3 4h18v16H3ZM3 8h18M3 16h18M8 4v4m8-4v4M8 16v4m8-4v4M11 10l3 2-3 2Z",
+      "seed": 564,
+      "scene": "dionysia",
+      "name": "Cinema",
+      "interior": "planned"
+    },
+    "interaction": "lever (pointer or tilt steers pilots/scenes.mjs#dionysia; never required; tap/key skips)"
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "VEIL"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.curtain-stage"
+      ]
+    },
+    "immersive": {
+      "durationMs": 3400,
+      "layers": [
+        "plate",
+        "procedural:district.curtain-stage"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-dionysia@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.458,
+        "y": 0.442
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-dionysia@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.458,
+        "y": 0.442
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Cinema"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 4900,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
+}
