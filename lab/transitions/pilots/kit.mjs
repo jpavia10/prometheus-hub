@@ -11,7 +11,31 @@ export function stage(env) {
   return ctx;
 }
 /** Media layer: plate or video drawn by the browser beneath the canvas; pilots only control opacity. */
-export function mediaOpacity(env, a) { if (env.video) env.video.style.opacity = a > 0 ? "1" : "0"; } // the video is fully opaque whenever it shows; the canvas above fades instead, so the destination never leaks through mid-crossfade
+export function mediaOpacity(env, a) {
+  if (!env.video) return;
+  env.video.style.opacity = a > 0 ? "1" : "0"; // the video is fully opaque whenever it shows; the canvas above fades instead, so the destination never leaks through mid-crossfade
+  backdrop(env, a > 0);
+}
+/** Solid dark fill under a playing video plus a tiny, smoothly upscaled (so cheaply "blurred") dimmed copy of the poster in the side bars.
+ *  Created lazily, only once the video really plays, so a skip or a failed video never pays for it. */
+function backdrop(env, on) {
+  let b = env.backdropEl;
+  if (!b) {
+    if (!on) return;
+    b = env.backdropEl = document.createElement("div");
+    b.setAttribute("aria-hidden", "true");
+    b.style.cssText = "position:absolute;inset:0;z-index:0;background:" + MIDNIGHT + ";pointer-events:none;overflow:hidden";
+    const img = env.plate;
+    if (img && img.width) {
+      const c = document.createElement("canvas"); c.width = 64; c.height = Math.max(16, Math.round(64 * env.h() / env.w()));
+      try { drawCover(c.getContext("2d"), img, c.width, c.height); } catch { /* tainted or closed bitmap: keep the solid fill */ }
+      c.style.cssText = "position:absolute;inset:-4%;width:108%;height:108%;opacity:.42;filter:saturate(.8) brightness(.7)";
+      b.append(c);
+    }
+    env.overlay.prepend(b);
+  }
+  b.style.display = on ? "block" : "none";
+}
 /** Draw the still plate into the canvas with cover-at-focal fit (never stretched). */
 export function drawCover(ctx, img, W, H, focal = { x: 0.5, y: 0.5 }, zoom = 1) {
   const s = Math.max(W / img.width, H / img.height) * zoom;
