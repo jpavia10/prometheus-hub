@@ -16,9 +16,9 @@
       "authority": "Prometheus Renaissance V4.1 Carbon & Neon Joint Development Commission (Sections 5, 6, 8): establish atmospheric art direction and pixel-inspected logical scene masks for representative pilot environments.",
       "qualityFloor": 85,
       "createdAt": "2026-12-14T17:20:00Z",
-      "updatedAt": "2026-12-14T17:20:00Z",
-      "revision": 0,
-      "state": "offered",
+      "updatedAt": "2026-12-14T17:27:00Z",
+      "revision": 2,
+      "state": "delivered",
       "brief": {
         "title": "Atmospheric art direction and pixel-verified logical masks for six representative pilots",
         "why": "Make the shared V4.1 environmental runtime visually extraordinary across dawn, day, dusk, night, rain, and snow while preserving Astra's 51 remastered paintings without naive flat color filters.",
@@ -55,9 +55,58 @@
         ]
       },
       "pending": null,
-      "delivery": null,
+      "delivery": {
+        "seq": 2,
+        "actor": "neon",
+        "type": "deliver",
+        "at": "2026-12-14T17:27:00Z",
+        "reason": "Delivered atmospheric art direction bible, 94-scene profile catalog (564 validated scene-states), district-tuned physical color grades, and pixel-inspected logical-space masks for 11 pilot scenes on branch neon/v41-atmospheric-pilots. Submitted for independent verification and browser screenshot review by ChatGPT/owner; not self-approved.",
+        "evidence": [
+          {
+            "ref": "docs/architecture/V41-ATMOSPHERIC-ART-DIRECTION.md",
+            "observation": "Complete 6-state physical art direction, district material grammar, and SHA-256 provenance of all 11 inspected runtime plates; zero unverified 8K master claims."
+          },
+          {
+            "ref": "city-atlas/atmosphere/pilot-masks.mjs",
+            "observation": "Pixel-inspected logical-space masks (skyPolygon, panes, windows, candles, rail, spill, waterZones, foliageZones, fogBands, smokeVents, frost) across city, hearth-district, hearth, sanctum, observatory, harbor, odyssey, foundry-quarter, foundry, acropolis, and athenaeum."
+          },
+          {
+            "ref": "proofs/unit/v41-pilot-catalog.test.mjs",
+            "observation": "Unit tests verify 94 environments x 6 variants = 564 scene-states, 42 planned interiors honestly labelled, Titan/Midas/Continuity neutral-private-threshold, and byte budgets well under V4.1 caps."
+          }
+        ]
+      },
       "review": null,
-      "events": []
+      "events": [
+        {
+          "seq": 1,
+          "actor": "neon",
+          "type": "accept",
+          "at": "2026-12-14T17:25:00Z",
+          "reason": "Accepted pilot atmospheric art direction and pixel-verified logical-space mask commission for all six pilot families (11 scenes) and the 94-environment catalog."
+        },
+        {
+          "seq": 2,
+          "actor": "neon",
+          "type": "deliver",
+          "at": "2026-12-14T17:27:00Z",
+          "reason": "Delivered atmospheric art direction bible, 94-scene profile catalog (564 validated scene-states), district-tuned physical color grades, and pixel-inspected logical-space masks for 11 pilot scenes on branch neon/v41-atmospheric-pilots. Submitted for independent verification and browser screenshot review by ChatGPT/owner; not self-approved.",
+          "evidence": [
+            {
+              "ref": "docs/architecture/V41-ATMOSPHERIC-ART-DIRECTION.md",
+              "observation": "Complete 6-state physical art direction, district material grammar, and SHA-256 provenance of all 11 inspected runtime plates; zero unverified 8K master claims."
+            },
+            {
+              "ref": "city-atlas/atmosphere/pilot-masks.mjs",
+              "observation": "Pixel-inspected logical-space masks (skyPolygon, panes, windows, candles, rail, spill, waterZones, foliageZones, fogBands, smokeVents, frost) across city, hearth-district, hearth, sanctum, observatory, harbor, odyssey, foundry-quarter, foundry, acropolis, and athenaeum."
+            },
+            {
+              "ref": "proofs/unit/v41-pilot-catalog.test.mjs",
+              "observation": "Unit tests verify 94 environments x 6 variants = 564 scene-states, 42 planned interiors honestly labelled, Titan/Midas/Continuity neutral-private-threshold, and byte budgets well under V4.1 caps."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "FX-20261214-NEON-WORLDS-PACK-MASKS",
