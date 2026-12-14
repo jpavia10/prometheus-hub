@@ -7,6 +7,8 @@ let w,s,watch="",prior=null,busy=false,held=false,dirty=false;
 try{w=writer(localStorage,navigator.locks);}catch{}
 const status=t=>{$("status").textContent=t;};
 const read=()=>w?w.read():{ok:false,error:"Local storage unavailable."};
+const liveWatch=()=>!!s?.ok&&s.watches.some(r=>r.id===watch);
+const missingWatches=()=>s?.ok?[...new Set(s.observations.map(o=>o.watchId))].filter(id=>!s.watches.some(r=>r.id===id)):[];
 function mayLeave(){return !busy&&(!dirty||confirm("Discard unsaved source observation?"));}
 function button(t,fn){const b=el("button",t);b.type="button";b.onclick=fn;return b;}
 function fieldMode(){
@@ -30,14 +32,14 @@ function edit(o=null){
   if(g.length===1){$("jurisdiction").value=g[0].jurisdiction;$("measure").value=g[0].measure;}
  }
  $("prior").textContent=o?"This correction supersedes "+o.id+" only. Original evidence remains in history.":"No earlier observation will be removed.";
- fieldMode();$("save").disabled=!s?.ok||!watch||!navigator.locks||busy||held;
+ fieldMode();$("save").disabled=!liveWatch()||!navigator.locks||busy||held;
 }
 function source(o,canCorrect){
  const a=el("article",undefined,"source"),heading=el("strong",name[o.event]+": "+(o.event==="status"?states[o.value]:o.value??"Unknown"));
  const link=el("a",o.sourceTitle);link.href=o.url;link.target="_blank";link.rel="noopener noreferrer";link.referrerPolicy="no-referrer";
  a.append(heading,el("p",o.evidence),link,el("p","Owner-classified "+o.sourceType+" · checked "+o.checkedAt+" · "+o.reason,"muted"));
  if(o.prior)a.append(el("small","Corrects "+o.prior));
- if(canCorrect){const b=button("Correct this observation",()=>{if(mayLeave()){edit(o);$("editor-title").scrollIntoView({block:"nearest"});}});b.disabled=held||busy||!navigator.locks;a.append(el("div",undefined,"actions"));a.lastChild.append(b);}
+ if(canCorrect&&liveWatch()){const b=button("Correct this observation",()=>{if(mayLeave()){edit(o);$("editor-title").scrollIntoView({block:"nearest"});}});b.disabled=held||busy||!navigator.locks;a.append(el("div",undefined,"actions"));a.lastChild.append(b);}
  return a;
 }
 function render(){
@@ -45,9 +47,11 @@ function render(){
  if(!s.ok){$("watch-info").textContent=s.error;$("save").disabled=true;return;}
  const active=activeWatches(s.watches),visible=$("inactive").checked?s.watches:active;
  for(const r of visible)sel.append(new Option((r.title||"Untitled watch")+" · "+(r.jurisdiction||"scope unknown")+(active.includes(r)?"":" · inactive"),r.id));
- if(!visible.some(r=>r.id===watch))watch="";
- sel.value=watch;$("watch-info").textContent=active.length+" active watches · "+(s.watches.length-active.length)+" inactive or unclassified · "+(watch?"Original watch kept unchanged":"Select a watch to inspect its source record");
- $("save").disabled=!watch||!navigator.locks||held||busy;
+ const missing=$("inactive").checked?missingWatches():[];
+ for(const id of missing)sel.append(new Option("Missing watch · "+id+" (history only)",id));
+ if(!visible.some(r=>r.id===watch)&&!missing.includes(watch))watch="";
+ sel.value=watch;$("watch-info").textContent=active.length+" active watches · "+(s.watches.length-active.length)+" inactive or unclassified · "+(watch?(liveWatch()?"Original watch kept unchanged":"Original watch missing · read-only source history"):"Select a watch to inspect its source record");
+ $("save").disabled=!liveWatch()||!navigator.locks||held||busy;
  const groups=dossier(s.observations,watch);
  if(!groups.length)box.append(el("p",watch?"No sourced chronology is recorded. Effective date and legal status remain unknown.":"Choose a watch to inspect.","muted"));
  for(const g of groups){
@@ -78,7 +82,7 @@ $("event").onchange=fieldMode;$("precision").onchange=fieldMode;
 $("cancel").onclick=()=>{if(mayLeave())edit();};
 $("editor").addEventListener("input",()=>{dirty=true;});$("editor").addEventListener("change",()=>{dirty=true;});
 $("editor").onsubmit=async e=>{
- e.preventDefault();if(!w||busy||held||!s?.ok||!watch)return;
+ e.preventDefault();if(!w||busy||held||!liveWatch())return;
  const input=id=>$(id).value.trim(),event=input("event"),precision=event==="status"?null:input("precision"),value=event==="status"?input("value-status"):precision==="unknown"?null:input("value-date");
  const cmd={id:uid(),watchId:watch,jurisdiction:input("jurisdiction"),measure:input("measure"),event,value,precision,sourceType:input("source-type"),url:input("source-url"),sourceTitle:input("source-title"),evidence:input("evidence"),reason:input("reason"),checkedAt:new Date().toISOString(),prior:prior?.id??null};
  busy=true;$("save").disabled=true;
@@ -87,8 +91,8 @@ $("editor").onsubmit=async e=>{
   const r=await w.apply(s,cmd);if(!r.ok){if(r.code==="uncertain")held=true;status(r.error);return;}
   dirty=false;s=read();render();edit();status("Observation appended and verified. Earlier source history retained.");
  }catch(err){status(err.message);}
- finally{busy=false;controls.forEach(([x,disabled])=>{if(x.isConnected)x.disabled=disabled;});for(const k of ["jurisdiction","measure","event"])$(k).disabled=!!prior;fieldMode();$("save").disabled=!s?.ok||!watch||!navigator.locks||held;}
+ finally{busy=false;controls.forEach(([x,disabled])=>{if(x.isConnected)x.disabled=disabled;});for(const k of ["jurisdiction","measure","event"])$(k).disabled=!!prior;fieldMode();$("save").disabled=!liveWatch()||!navigator.locks||held;}
 };
 window.addEventListener("storage",e=>{if([KEY,WATCH_KEY,null].includes(e.key))status("Source changed in another tab. Editor retained; refresh before saving.");});
 window.addEventListener("beforeunload",e=>{if(dirty||busy){e.preventDefault();e.returnValue="";}});
-s=read();const target=new URL(location.href).searchParams.get("watch");if(s.ok&&target&&s.watches.some(r=>r.id===target)&&!activeWatches(s.watches).some(r=>r.id===target))$("inactive").checked=true;setWatch(target||"",false);
+s=read();const target=new URL(location.href).searchParams.get("watch");if(s.ok&&target&&(missingWatches().includes(target)||s.watches.some(r=>r.id===target)&&!activeWatches(s.watches).some(r=>r.id===target)))$("inactive").checked=true;setWatch(target||"",false);
