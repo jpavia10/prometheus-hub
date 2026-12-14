@@ -216,7 +216,7 @@
   }
 
   function orderDialog(it,heading,fields,detail,commit){
-    const dialog=h("dialog",{className:"selling-order-dialog","aria-label":heading});
+    const dialog=h("dialog.selling-order-dialog",{"aria-label":heading});
     const form=h("form.form",null,h("h2.wide",null,heading),h("p.wide",null,it.title),h("p.sub.wide",null,detail));
     for(const f of fields){const input=h("input",{name:f.name,type:f.type||"text",value:f.value??"",required:!!f.required,maxLength:f.maxLength||100});if(f.type==="number"){input.min="0";input.step="0.01";}form.append(h("label.f.wide",null,f.label,input));}
     const status=h("p.sub.wide",{role:"status"},"No changes until you confirm.");
