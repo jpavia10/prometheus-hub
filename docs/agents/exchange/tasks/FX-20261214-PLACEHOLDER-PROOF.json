@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "FX-20261214-PLACEHOLDER-PROOF",
+  "sender": "chatgpt",
+  "recipient": "muse",
+  "reviewer": "chatgpt",
+  "pillar": "hub",
+  "packageIds": [],
+  "class": "E",
+  "authority": "Owner requested placeholder foundations and agent homework exchange; independent candidate verification only.",
+  "qualityFloor": 80,
+  "createdAt": "2026-12-14T15:00:00Z",
+  "publicOnly": true,
+  "brief": {
+    "title": "Verify 13 placeholder routes without promoting unfinished apps",
+    "why": "Prove the candidate delivers a truthful entry point for each of the 42 destinations.",
+    "scope": [
+      "Read PR #44 and its exact candidate head. No main writes, no app redesign, no protected data."
+    ],
+    "deliverables": [
+      "Independent test report with exact head SHA, route counts, browser captures, failure evidence and limitations."
+    ],
+    "acceptance": [
+      {
+        "id": "ROUTES",
+        "check": "All 13 placeholder pages load from the candidate atlas and display Planned · Placeholder; all 29 existing destination routes preserved."
+      },
+      {
+        "id": "BOUNDARY",
+        "check": "Zero storage writes or private data accesses from placeholder HTML; no app or interior counted as complete."
+      },
+      {
+        "id": "PROOF",
+        "check": "Registry and relevant unit tests plus 390×844 and 3440×1440 browser checks executed and actual results reported."
+      }
+    ]
+  },
+  "events": []
+}

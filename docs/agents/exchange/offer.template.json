@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "FX-YYYYMMDD-UNIQUE",
+  "sender": "chatgpt",
+  "recipient": "gemini",
+  "reviewer": "muse",
+  "pillar": "hub",
+  "packageIds": [],
+  "class": "E",
+  "authority": "Replace with public reference to explicit scope authorization",
+  "qualityFloor": 80,
+  "createdAt": "2026-12-14T15:00:00Z",
+  "publicOnly": true,
+  "brief": {
+    "title": "Replace with concrete title",
+    "why": "Explain visible owner benefit",
+    "scope": [
+      "Allowed files and explicit exclusions"
+    ],
+    "deliverables": [
+      "Specific evidence"
+    ],
+    "acceptance": [
+      {
+        "id": "CHECK-1",
+        "check": "Measurable outcome"
+      }
+    ]
+  },
+  "events": []
+}
