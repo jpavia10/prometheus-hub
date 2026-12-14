@@ -170,13 +170,34 @@ for (const vp of VPS) {
       await openHub(page);
       const ids = ["observatory", "polis", "garage", "kairos", "apollo", "games", "forge", "odyssey", "hermes", "argus", "icarus", "foundry"];
       await page.evaluate((ids) => { for (const id of ids) location.assign("pillars/" + id + "/"); }, ids); // 12 navigations in one task: each supersedes the last
-      await page.waitForURL(/\/pillars\/foundry\//, { timeout: 15000 });
+      await page.waitForURL(/\/pillars\/foundry\//, { timeout: 15000, waitUntil: "commit" }).catch(() => null); // superseded navigations report ERR_ABORTED: expected
+      await page.waitForLoadState("load").catch(() => null);
       const j = await page.waitForFunction(() => window.__ptxAdapter && window.__ptxAdapter.journey, null, { timeout: 6000 }).then(() => page.evaluate(() => window.__ptxAdapter.journey.id)).catch(() => null);
       const s = page.viewportSize(); const t0 = Date.now(); for (let k = 0; k < 12; k++) { await page.mouse.click(s.width / 2, s.height / 2); }
       const tapsMs = Date.now() - t0; const res = await journeyOn(page, "arrival", 3000);
       V.checks.rapid = { finalUrl: new URL(page.url()).pathname, journeyFor: j, ended: res.result && res.result.ended, tapsMs, overlaysAfter: res.overlaysAfter, skips: await page.evaluate(() => window.__ptxT.skips), pass: /foundry/.test(page.url()) && (j === "foundry" || j === null) && res.overlaysAfter === 0, pageErrors: errs.length };
       await ctx.close();
     } catch (e) { V.checks.rapid = { pass: false, error: String(e.message).slice(0, 300) }; }
+  }
+  if (BLOCKS.includes("skip")) { // 3b. Skip latency through the real input path: 12 journeys on the candidate page, each tapped away after its first frame
+    try {
+      const { ctx, page, errs } = await context(vp);
+      await openHub(page);
+      const ids = ["athenaeum", "foundry", "hearth", "mythos", "observatory", "polis", "garage", "kairos", "apollo", "games", "forge", "odyssey"];
+      const s = page.viewportSize(); const res = [];
+      for (const id of ids) {
+        await page.evaluate((id) => { window.__ptxT.skips.length = 0; window.__ptxAdapter.debugPlay(id, "arrival"); }, id);
+        const up = await page.waitForSelector(".ptx-overlay canvas", { timeout: 4000 }).then(() => true).catch(() => false);
+        await page.waitForTimeout(120);
+        if (up) await page.mouse.click(s.width / 2, s.height / 2);
+        await page.waitForTimeout(400);
+        res.push({ id, up, ...(await page.evaluate(() => window.__ptxT.skips[0] || {})), left: await page.evaluate(() => document.querySelectorAll(".ptx-overlay").length) });
+      }
+      const nf = res.map((r) => r.nextFrameMs), rm = res.map((r) => r.removedMs);
+      const evs = await page.evaluate(() => window.__ptxT.events.filter((e) => e.name === "pointerdown").map((e) => e.dur));
+      V.checks.skipLatency = { n: res.filter((r) => Number.isFinite(r.nextFrameMs)).length, removedP95: pct(rm, 0.95), nextFrameP50: pct(nf, 0.5), nextFrameP95: pct(nf, 0.95), eventTimingPointerdownP95: pct(evs, 0.95), runs: res, pass: res.every((r) => r.left === 0) && pct(nf, 0.95) !== null && pct(nf, 0.95) < 250, target: "p95 < 250 ms (release requirement), emulated", pageErrors: errs.length };
+      await ctx.close();
+    } catch (e) { V.checks.skipLatency = { pass: false, error: String(e.message).slice(0, 300) }; }
   }
   if (BLOCKS.includes("leak")) { // 4. Resource cleanup + cancellation: 24 journeys in one document (half interrupted by the next), sound on
     try {

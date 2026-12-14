@@ -44,3 +44,13 @@ Until the opt-in default changes, `boot.mjs` stays inert unless `localStorage["p
 ## Tests
 - Unit: `node --test proofs/unit/grok-transition-adapter.test.mjs`
 - Browser (emulated, headless Chrome): `node lab/transitions/test/server.mjs <dir holding prometheus-hub/ and prometheus-media-transitions/> 8787`, then `node lab/transitions/test/integration.mjs http://127.0.0.1:8787 out.json shots 390x844,844x390,1440x900,3440x1440`
+
+## Review hardening (ChatGPT review of #83)
+- **Request generations:** every journey request takes a new epoch. Departure, skip, a key or tap while loading, pagehide, dispose and a newer request invalidate it. A request resuming after its await with a stale epoch stops before mounting or touching audio.
+- **Destination identity:** \`isJourneyId\` accepts only the 42 canonical atlas ids (from \`plan.mjs\`), well formed and not protected. It is checked before any descriptor load on every path: forward, return, history, prefetch and \`debugPlay\`. Anything else gets plain navigation.
+- **Protected thresholds:** Titan, Midas and money clear any pending, return and last notes and write none, on every path.
+- **Malformed state:** corrupt notes are always consumed. \`history.state\` is sanitised before it is copied. A malformed or throwing WorldSnapshot is ignored.
+- **Audio:** sound plays only with the person's opt-in **and** an active lease from a real shared coordinator (host or Carbon). If the coordinator is missing or throws, or the lease is muted or suspended, the transition is silent and still plays.
+- **Fixtures:**
+  - \`proofs/unit/grok-transition-review-fixtures.test.mjs\` runs with a fake DOM.
+  - \`lab/transitions/test/review-fixtures.mjs\` runs in an emulated browser. Its evidence is in \`docs/agents/grok/transitions/evidence/review-83/\`.

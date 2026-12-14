@@ -84,6 +84,7 @@ export function createTransitionPlayer(opts = {}) {
     // Defer to the host's living-world runtime when it is provided (Carbon's WorldDirector reader): scene-free, still tier,
     // work mode and mute all win over the transition's own wishes. Absent hooks = the transition decides alone.
     let snap = null; try { snap = o.hooks && o.hooks.world && o.hooks.world.snapshot(); } catch {}
+    if (!snap || typeof snap !== "object" || snap.version !== 1) snap = null; // malformed WorldSnapshot: ignore it, decide alone
     const hostReduced = !!(snap && (snap.tier === "still" || (snap.accessibility && snap.accessibility.reducedMotion)));
     let lvl = level;
     if (snap && snap.mode === "work" && lvl === "immersive") lvl = "expressive";
@@ -211,12 +212,18 @@ export function createTransitionPlayer(opts = {}) {
           }).catch((e) => { stats.video = "fallback:" + e.message; log("asset-fail", { layer: "video", message: e.message }); if (video) { try { video.pause(); video.removeAttribute("src"); video.load(); } catch {} video.remove(); video = null; } });
         }
         if (plan.sound) {
-          import("./audio.mjs").then((m) => {
+          // Sound only under an ACTIVE shared audio-focus lease (Carbon's coordinator, class "cinematic"). No coordinator,
+          // a throwing one, no lease, or a muted / suspended directive = silent; the visual transition carries on regardless.
+          const af = o.hooks && o.hooks.audioFocus;
+          if (af && typeof af.acquire === "function") import("./audio.mjs").then((m) => {
             if (ended) return;
+            let dir = null;
+            try { lease = af.acquire({ ownerId: "grok-transition", focusClass: "cinematic", gestureMs: Date.now(), onUpdate: (x) => { dir = x; if (!audio) return; if (!x || x.status === "muted" || x.status === "suspended") audio.setGain(0); else if (Number.isFinite(x.gainMultiplier)) audio.setGain(x.gainMultiplier); } }); } catch { lease = null; }
+            if (!lease) return;
+            try { dir = (lease.getDirective && lease.getDirective()) || dir; } catch {}
+            if (ended || !dir || (dir.status !== "active" && dir.status !== "ducked")) { try { lease.release(); } catch {} lease = null; return; }
             audio = m.play(plan.sound, plan.durationMs);
-            // Carbon's audio focus lease (class "cinematic"): ducking and mute are obeyed; released at the end.
-            const af = o.hooks && o.hooks.audioFocus;
-            if (af && af.acquire) { try { lease = af.acquire({ ownerId: "grok-transition", focusClass: "cinematic", gestureMs: Date.now(), onUpdate: (dir) => { if (!audio) return; if (dir && (dir.status === "muted" || dir.status === "suspended")) audio.setGain(0); else if (dir && Number.isFinite(dir.gainMultiplier)) audio.setGain(dir.gainMultiplier); } }); } catch { lease = null; } }
+            if (Number.isFinite(dir.gainMultiplier)) audio.setGain(dir.gainMultiplier);
           }).catch(() => {});
         }
         const m0 = performance.now();

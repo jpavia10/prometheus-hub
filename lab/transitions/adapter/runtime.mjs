@@ -21,7 +21,7 @@ const PACE = { explore: 1, rest: 1.15, work: 0.75, "scene-free": 1 };
 
 /** WorldSnapshotV1 -> what a transition needs: tint, pace and phase. Pure. Unknown or malformed snapshots give null. */
 export function atmosphereOf(s) {
-  if (!s || s.version !== 1) return null;
+  if (!s || typeof s !== "object" || s.version !== 1) return null;
   const variant = TINT[s.variant] ? s.variant : (TINT[s.phase] ? s.phase : "day");
   const k = Math.max(0, Math.min(1, Number.isFinite(s.intensity) ? s.intensity : 0.8));
   const [r, g, b, a] = TINT[variant];
@@ -30,6 +30,10 @@ export function atmosphereOf(s) {
     tint: a > 0 ? "rgba(" + r + "," + g + "," + b + "," + (a * k).toFixed(3) + ")" : null });
 }
 
+/** Minimal structural check of a WorldSnapshotV1 before anything reads it. */
+export function isSnapshotV1(s) {
+  return !!s && typeof s === "object" && s.version === 1 && typeof s.phase === "string" && typeof s.mode === "string" && typeof s.tier === "string" && typeof s.muted === "boolean";
+}
 /** Thin WorldSnapshotV1-shaped reader. Static per call; no weather fetch, no timers, no persistence. */
 export function createShimReader({ win = typeof window !== "undefined" ? window : null, now = () => Date.now() } = {}) {
   const snapshot = () => {
@@ -44,9 +48,10 @@ export function createShimReader({ win = typeof window !== "undefined" ? window 
   };
   return Object.freeze({ snapshot, subscribe: (fn) => { try { fn(snapshot()); } catch {} return () => {}; } });
 }
-/** Pass-through lease with the published directive shape. Not a coordinator: no cross-tab state, no ducking of others. */
+/** Placeholder lease with the published directive shape, always muted. Not a coordinator: no cross-tab state, no ducking. */
 export function createShimAudioFocus() {
-  return Object.freeze({ shim: true, isMuted: () => false, acquire({ onUpdate } = {}) { const dir = Object.freeze({ status: "active", gainMultiplier: 1, rampMs: 0 }); try { onUpdate && onUpdate(dir); } catch {} return Object.freeze({ getDirective: () => dir, touchGesture() {}, release() {} }); } });
+  // Fail silent: without the shared coordinator there is no focus to hold, so the lease is born muted and the player stays quiet.
+  return Object.freeze({ shim: true, isMuted: () => true, acquire({ onUpdate } = {}) { const dir = Object.freeze({ status: "muted", gainMultiplier: 0, rampMs: 0 }); try { onUpdate && onUpdate(dir); } catch {} return Object.freeze({ getDirective: () => dir, touchGesture() {}, release() {} }); } });
 }
 
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
@@ -75,7 +80,7 @@ export async function connectRuntime({ root, win = window, importer = (u) => imp
   if (!world) world = createShimReader({ win });
   if (!audioFocus) audioFocus = createShimAudioFocus();
   let last = null;
-  const snap = () => { try { return (last = world.snapshot()); } catch { return last; } };
+  const snap = () => { try { const x = world.snapshot(); last = isSnapshotV1(x) ? x : null; } catch { last = null; } return last; }; // malformed or throwing reader = no snapshot
   return {
     contract: CONTRACT, source,
     hooks: { world: { snapshot: snap }, audioFocus, tier: () => { const s = snap(); return s && s.tier; } },

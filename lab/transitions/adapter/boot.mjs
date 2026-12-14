@@ -16,10 +16,15 @@ if (typeof window !== "undefined" && enabled() && !window.__ptxAdapter) {
   const [{ installAdapter }, { createTransitionPlayer }, rt] = await Promise.all([import("./adapter.mjs"), import("../player.mjs"), import("./runtime.mjs").catch(() => null)]);
   // Shared-runtime contract (WorldSnapshotV1 + audio focus) is optional: without runtime.mjs the player decides alone.
   const runtime = rt ? await rt.connectRuntime({ root: ROOT, allowModules: get("runtime", "auto") !== "shim" }) : { source: { world: "none", audio: "none" }, contract: null, hooks: undefined, atmosphere: () => null, dispose() {} };
-  const player = createTransitionPlayer({ level: get("level", "expressive"), mediaBase: get("media", null), sound: get("sound", "0") === "1", hooks: runtime.hooks });
+  // Audio needs BOTH the person's opt-in and a real shared coordinator (host or Carbon); otherwise it fails silent.
+  const af = runtime.hooks && runtime.hooks.audioFocus, audioStats = { acquired: 0 };
+  const shared = !!af && (runtime.source.audio === "host" || runtime.source.audio === "carbon");
+  const focus = shared ? { acquire: (o) => { audioStats.acquired++; return af.acquire(o); }, isMuted: () => { try { return !!(af.isMuted && af.isMuted()); } catch { return true; } }, getActiveCount: () => { try { return af.getActiveCount ? af.getActiveCount() : null; } catch { return null; } } } : null;
+  const hooks = runtime.hooks ? { ...runtime.hooks, audioFocus: focus } : undefined;
+  const player = createTransitionPlayer({ level: get("level", "expressive"), mediaBase: get("media", null), sound: get("sound", "0") === "1" && shared, hooks });
   const handle = installAdapter({ player, root: ROOT.href, hereHref: HERE.href, runtime });
   handle.runtime = { source: runtime.source, contract: runtime.contract, atmosphere: runtime.atmosphere() };
-  handle.audioFocus = (runtime.hooks && runtime.hooks.audioFocus) || {}; // tests read getActiveCount() to prove the lease is released
+  handle.audioFocus = focus || {}; handle.audioStats = audioStats; // tests: acquisitions and active leases // tests read getActiveCount() to prove the lease is released
   handle.bootMs = Math.round(performance.now() - t0);
   window.__ptxAdapter = handle;
   addEventListener("pagehide", (e) => { if (!e.persisted) runtime.dispose(); });
