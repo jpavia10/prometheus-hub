@@ -3,6 +3,7 @@
 export const PAGE_SIZE=24,MAX_INDEX=50000,THUMB_EDGE=320,MAX_PREVIEW_PIXELS=25000000;
 const string=(v,n)=>typeof v==="string"?v.slice(0,n):"";
 const dim=v=>Number.isFinite(v)&&v>0?v:null;
+export const supportedRaster=blob=>typeof Blob!=="undefined"&&blob instanceof Blob&&/^image\/(?:png|jpeg|webp|gif|avif|bmp|x-ms-bmp)$/i.test(blob.type);
 export function metadata(row){
  if(!row||!["string","number"].includes(typeof row.id)||String(row.id)==="")return null;
  return {id:String(row.id),key:row.id,caption:string(row.caption,500)||"Untitled photo",pillar:string(row.pillar,100)||"Unknown source",pairId:string(row.pairId,200),role:string(row.pairRole,100),at:string(row.at,64),width:dim(row.width),height:dim(row.height),grade:typeof row.grade==="number"&&Number.isFinite(row.grade)?row.grade:null,hash:string(row.dhash,32),tags:Array.isArray(row.tags)?row.tags.filter(x=>typeof x==="string").slice(0,30).map(x=>x.slice(0,100)):[],hasBlob:typeof Blob!=="undefined"&&row.blob instanceof Blob,bytes:typeof Blob!=="undefined"&&row.blob instanceof Blob?row.blob.size:null};
@@ -33,10 +34,10 @@ export function scanIndex(db,limit=MAX_INDEX){
  if(!db)return Promise.resolve({rows:[],truncated:false,invalid:0});
  return new Promise((resolve,reject)=>{
   const tx=db.transaction("photos","readonly"),req=tx.objectStore("photos").openCursor();
-  const rows=[],seen=new Set();let truncated=false,invalid=0;
-  req.onsuccess=()=>{const c=req.result;if(!c)return;const m=metadata(c.value);if(!m||seen.has(m.id)){invalid++;c.continue();return;}
+  const rows=[],seen=new Set(),conflicts=new Set();let truncated=false,invalid=0;
+  req.onsuccess=()=>{const c=req.result;if(!c)return;const m=metadata(c.value);if(!m){invalid++;c.continue();return;}if(seen.has(m.id)){conflicts.add(m.id);invalid++;c.continue();return;}
    if(rows.length>=limit){truncated=true;return;}seen.add(m.id);rows.push(m);c.continue();};
-  tx.oncomplete=()=>resolve({rows,truncated,invalid});
+  tx.oncomplete=()=>resolve({rows:rows.filter(r=>!conflicts.has(r.id)),truncated,invalid:invalid+conflicts.size});
   tx.onerror=tx.onabort=()=>reject(Error("Photo metadata index could not be read."));
  });
 }
@@ -48,8 +49,15 @@ export function readPhoto(db,key){
   tx.onerror=tx.onabort=()=>reject(Error("Photo is unavailable."));
  });
 }
+export async function exactPhoto(db,id){
+ if(!db)return null;
+ const a=await readPhoto(db,id);
+ const b=/^(?:0|-?[1-9]\d*)(?:\.\d+)?$/.test(id)&&Number.isFinite(Number(id))&&String(Number(id))===id?await readPhoto(db,Number(id)):null;
+ if(a&&b)throw Error("Conflicting stored photo identities. No image selected.");
+ const row=a||b;return row&&String(row.id)===id?row:null;
+}
 export async function thumbnail(row){
- const m=metadata(row);if(!m||!m.hasBlob||!m.width||!m.height||m.width*m.height>MAX_PREVIEW_PIXELS||m.bytes>32*1024*1024)return null;
+ const m=metadata(row);if(!m||!m.hasBlob||!supportedRaster(row.blob)||!m.width||!m.height||m.width*m.height>MAX_PREVIEW_PIXELS||m.bytes>32*1024*1024)return null;
  const scale=Math.min(1,THUMB_EDGE/Math.max(m.width,m.height)),width=Math.max(1,Math.round(m.width*scale)),height=Math.max(1,Math.round(m.height*scale));
  let bmp,cv;try{
   bmp=await createImageBitmap(row.blob,{resizeWidth:width,resizeHeight:height,resizeQuality:"medium"});
