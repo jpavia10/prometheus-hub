@@ -148,6 +148,7 @@
   }
   app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
   if (location.hash === "#table") switchTab("table");
+  window.addEventListener("hashchange", () => { if (location.hash === "#table" && tab !== "table") switchTab("table"); });
 
   function emitStore() {
     window.dispatchEvent(new CustomEvent("pk:store", { detail: { pillar: "mythos", k: "entries" } }));

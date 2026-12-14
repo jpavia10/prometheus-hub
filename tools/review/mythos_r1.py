@@ -90,7 +90,8 @@ def run(base, out, before_base=None):
               localStorage.setItem('prometheus.mythos.beats', JSON.stringify([{ id: 'fb1', act: 1, text: 'Fixture beat' }]));
               localStorage.setItem('prometheus.mythos.motifs', JSON.stringify([{ id: 'fm1', text: 'Fixture motif' }]));
               localStorage.setItem('prometheus.hearth.items', JSON.stringify([{ id: 'fh1', name: 'Fixture lamp' }])); }""")
-            p.goto(base + "pillars/mythos/#table", wait_until="load"); p.wait_for_selector(".lt"); p.wait_for_timeout(1200)
+            p.goto(base + "pillars/mythos/#table", wait_until="load"); p.wait_for_selector(".lt")   # same page, new hash: the tab follows it
+            p.reload(wait_until="load"); p.wait_for_selector(".lt"); p.wait_for_timeout(1200)
             snap = lambda: p.evaluate("() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; }")
             pre = snap()
             r["tab_selected"] = p.evaluate("document.querySelector('[data-tab=table]').getAttribute('aria-selected')") == "true"
