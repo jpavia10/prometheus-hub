@@ -1,0 +1,13 @@
+/* Workspace presentation, not access control. Keep cross-mode surfaces out of view. */
+body[data-pillar="kin"] .kin-wall,body[data-pillar="kin"] .kin-obs,body[data-pillar="kin"] .pk-stage{display:none!important}
+body[data-kin-mode="lineage"] .kin-wall,body[data-kin-mode="lineage"] .kin-obs{display:block!important}
+body[data-kin-mode="household"] .pk-tabs [data-kin-group]:not([data-kin-group="household"]),
+body[data-kin-mode="lineage"] .pk-tabs [data-kin-group]:not([data-kin-group="lineage"]),
+body[data-kin-mode="other"] .pk-tabs [data-kin-group]:not([data-kin-group="other"]){display:none!important}
+#kin-workspaces{margin:16px 0;padding:14px 18px;border:1px solid var(--line,#526052);border-radius:14px;background:rgba(18,25,28,.82)}
+#kin-workspaces .kin-switch{display:flex;gap:8px;flex-wrap:wrap}
+#kin-workspaces button{min-height:44px;padding:10px 16px;border:1px solid #748078;border-radius:8px;font:inherit;background:#1e2925;color:#e8eee9;cursor:pointer}
+#kin-workspaces button[aria-pressed="true"]{background:#d5c49d;color:#1b241f;border-color:#d5c49d;font-weight:700}
+#kin-workspaces button[hidden]{display:none!important}
+#kin-workspaces button:focus-visible{outline:3px solid #d5c49d;outline-offset:3px}
+#kin-workspaces p{margin:10px 0 0;line-height:1.5}
