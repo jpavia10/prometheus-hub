@@ -32,8 +32,12 @@
         "y": 0.541
       },
       "emblem": "M2 5h20v14H2ZM2 5l10 9L22 5M2 19l7-7m13 7-7-7",
-      "seed": 9105
-    }
+      "seed": 9105,
+      "scene": "hermes",
+      "name": "Hermes",
+      "interior": "planned"
+    },
+    "interaction": "unbuckle (pointer or tilt steers pilots/scenes.mjs#hermes; never required; tap/key skips)"
   },
   "anchors": {
     "entry": "WORLD",
@@ -50,7 +54,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 2400,
+      "durationMs": 3400,
       "layers": [
         "plate",
         "procedural:district.clock-courier"
@@ -102,8 +106,13 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 3600,
+    "hardCapMs": 4900,
     "offline": "procedural"
   },
-  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
 }

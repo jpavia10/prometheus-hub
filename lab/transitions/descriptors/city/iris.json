@@ -32,8 +32,12 @@
         "y": 0.15
       },
       "emblem": "M12 2C5 2 2 8 2 12c0 8 9 12 12 8s-5-6 4-6c7 0 4-12-6-12ZM7 10v1m4-5v1m5 0v1M7 15v1",
-      "seed": 1897
-    }
+      "seed": 1897,
+      "scene": "iris",
+      "name": "Atelier",
+      "interior": "planned"
+    },
+    "interaction": "sweep (pointer or tilt steers pilots/scenes.mjs#iris; never required; tap/key skips)"
   },
   "anchors": {
     "entry": "WORLD",
@@ -50,7 +54,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 2400,
+      "durationMs": 3400,
       "layers": [
         "plate",
         "procedural:district.forge-workbench"
@@ -102,8 +106,13 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 3600,
+    "hardCapMs": 4900,
     "offline": "procedural"
   },
-  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
 }

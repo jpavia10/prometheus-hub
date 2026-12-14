@@ -33,8 +33,12 @@
         "y": 0.232
       },
       "emblem": "M2 17Q5 3 10 3l2 9 2-9q5 0 8 14l-6-6 1 6-5-4-5 4 1-6ZM12 13v9",
-      "seed": 1240
-    }
+      "seed": 1240,
+      "scene": "icarus",
+      "name": "Icarus",
+      "interior": "planned"
+    },
+    "interaction": "crank (pointer or tilt steers pilots/scenes.mjs#icarus; never required; tap/key skips)"
   },
   "anchors": {
     "entry": "WORLD",
@@ -51,7 +55,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 2400,
+      "durationMs": 3400,
       "layers": [
         "plate",
         "procedural:district.water-gangway"
@@ -103,8 +107,13 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 3600,
+    "hardCapMs": 4900,
     "offline": "procedural"
   },
-  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
 }

@@ -33,8 +33,12 @@
         "y": 0.751
       },
       "emblem": "M12 2 22 9l-10 13L2 9ZM2 9h20M12 2 8 9l4 13 4-13-4-7Z",
-      "seed": 6775
-    }
+      "seed": 6775,
+      "scene": "aesthetica",
+      "name": "Design",
+      "interior": "planned"
+    },
+    "interaction": "align (pointer or tilt steers pilots/scenes.mjs#aesthetica; never required; tap/key skips)"
   },
   "anchors": {
     "entry": "WORLD",
@@ -51,7 +55,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 2400,
+      "durationMs": 3400,
       "layers": [
         "plate",
         "procedural:district.library-portico"
@@ -103,8 +107,13 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 3600,
+    "hardCapMs": 4900,
     "offline": "procedural"
   },
-  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
 }

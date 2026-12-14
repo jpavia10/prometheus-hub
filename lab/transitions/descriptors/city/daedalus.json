@@ -32,8 +32,12 @@
         "y": 0.488
       },
       "emblem": "M10 2h4l1 4 4-1 2 3-3 4 3 4-2 3-4-1-1 4h-4l-1-4-4 1-2-3 3-4-3-4 2-3 4 1Zm6 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z",
-      "seed": 9243
-    }
+      "seed": 9243,
+      "scene": "daedalus",
+      "name": "Technology",
+      "interior": "planned"
+    },
+    "interaction": "align (pointer or tilt steers pilots/scenes.mjs#daedalus; never required; tap/key skips)"
   },
   "anchors": {
     "entry": "WORLD",
@@ -50,7 +54,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 2400,
+      "durationMs": 3400,
       "layers": [
         "plate",
         "procedural:district.forge-workbench"
@@ -102,8 +106,13 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 3600,
+    "hardCapMs": 4900,
     "offline": "procedural"
   },
-  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
 }

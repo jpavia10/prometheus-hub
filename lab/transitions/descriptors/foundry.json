@@ -23,7 +23,17 @@
    "threshold",
    "arrival"
   ],
-  "motif": "blueprint strokes become bronze gears; mechanical shutter along a molten seam; sparse sparks"
+  "motif": "blueprint strokes become bronze gears; mechanical shutter along a molten seam; sparse sparks",
+  "params": {
+   "interior": "planned"
+  },
+  "acts": [
+   "threshold",
+   "passage",
+   "interior-preview",
+   "open"
+  ],
+  "interaction": "pointer/tilt steers the scene (never required; tap/key skips)"
  },
  "anchors": {
   "entry": "WORLD",
@@ -40,7 +50,7 @@
    ]
   },
   "immersive": {
-   "durationMs": 6400,
+   "durationMs": 7600,
    "layers": [
     "plate",
     "video",
@@ -100,8 +110,13 @@
    "instant"
   ],
   "assetTimeoutMs": 1200,
-  "hardCapMs": 7800,
+  "hardCapMs": 9000,
   "offline": "procedural"
  },
- "provenance": "lab/transitions/PROVENANCE.md#foundry"
+ "provenance": "lab/transitions/PROVENANCE.md#foundry",
+ "interior": {
+  "status": "planned",
+  "preview": "procedural-placeholder",
+  "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+ }
 }

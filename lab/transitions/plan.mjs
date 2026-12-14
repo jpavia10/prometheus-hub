@@ -62,6 +62,12 @@ export function validateDescriptor(d) {
   if (!Number.isSafeInteger(f.assetTimeoutMs) || f.assetTimeoutMs <= 0 || f.assetTimeoutMs > 3000) e.push("fallback.assetTimeoutMs must be 1..3000");
   if (!Number.isSafeInteger(f.hardCapMs) || f.hardCapMs <= 0 || f.hardCapMs > 9000) e.push("fallback.hardCapMs must be 1..9000");
   if (!["procedural", "poster", "instant"].includes(f.offline)) e.push("fallback.offline must be procedural, poster or instant");
+  if (d.interior !== undefined) {
+    const it = d.interior || {};
+    if (!["planned", "completed"].includes(it.status)) e.push("interior.status must be planned or completed (V4.1 interiorStatus; never claim a built interior that is not)");
+    const ps = d.style && d.style.params && d.style.params.interior;
+    if (ps !== undefined && ps !== it.status) e.push("style.params.interior must match interior.status");
+  }
   const r = d.resources || {};
   if (r.maxBytes !== undefined && (!Number.isSafeInteger(r.maxBytes) || r.maxBytes < 0)) e.push("resources.maxBytes must be a whole number");
   if (r.prefetch && !["none", "on-intent", "idle"].includes(r.prefetch)) e.push("resources.prefetch must be none, on-intent or idle");

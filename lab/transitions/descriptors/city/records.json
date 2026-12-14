@@ -32,8 +32,12 @@
         "y": 0.477
       },
       "emblem": "M3 4q0-2 2-2h13q-2 0-2 3v13q0 4-4 4H4q4 0 4-4H2q0 4 3 4M3 4v11m13-8h6q0-5-4-5M7 8h5m-5 4h5",
-      "seed": 3175
-    }
+      "seed": 3175,
+      "scene": "records",
+      "name": "Records",
+      "interior": "planned"
+    },
+    "interaction": "pull (pointer or tilt steers pilots/scenes.mjs#records; never required; tap/key skips)"
   },
   "anchors": {
     "entry": "WORLD",
@@ -50,7 +54,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 2400,
+      "durationMs": 3400,
       "layers": [
         "plate",
         "procedural:district.council-threshold"
@@ -102,8 +106,13 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 3600,
+    "hardCapMs": 4900,
     "offline": "procedural"
   },
-  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
 }

@@ -33,8 +33,12 @@
         "y": 0.396
       },
       "emblem": "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM17 7l-3 7-7 3 3-7ZM10 10l4 4",
-      "seed": 5283
-    }
+      "seed": 5283,
+      "scene": "odyssey",
+      "name": "Odyssey",
+      "interior": "planned"
+    },
+    "interaction": "cast (pointer or tilt steers pilots/scenes.mjs#odyssey; never required; tap/key skips)"
   },
   "anchors": {
     "entry": "WORLD",
@@ -51,7 +55,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 2400,
+      "durationMs": 3400,
       "layers": [
         "plate",
         "procedural:district.water-gangway"
@@ -103,8 +107,13 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 3600,
+    "hardCapMs": 4900,
     "offline": "procedural"
   },
-  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
 }

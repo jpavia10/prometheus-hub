@@ -32,8 +32,12 @@
         "y": 0.522
       },
       "emblem": "M6 10V8a6 6 0 1 1 12 0v2M4 10h16v11H4ZM12 14a1 1 0 1 0 .1 0v4",
-      "seed": 817
-    }
+      "seed": 817,
+      "scene": "privacy",
+      "name": "Privacy",
+      "interior": "planned"
+    },
+    "interaction": "hold (pointer or tilt steers pilots/scenes.mjs#privacy; never required; tap/key skips)"
   },
   "anchors": {
     "entry": "WORLD",
@@ -50,7 +54,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 2400,
+      "durationMs": 3400,
       "layers": [
         "plate",
         "procedural:district.council-threshold"
@@ -102,8 +106,13 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 3600,
+    "hardCapMs": 4900,
     "offline": "procedural"
   },
-  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
 }

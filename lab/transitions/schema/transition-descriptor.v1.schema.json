@@ -336,6 +336,31 @@
   },
   "provenance": {
    "type": "string"
+  },
+  "interior": {
+   "type": "object",
+   "description": "Honest interior status (V4.1 interiorStatus). 'planned' = the arrival scene is a labelled placeholder preview; 'completed' only when a reviewed interior exists.",
+   "required": [
+    "status"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "planned",
+      "completed"
+     ]
+    },
+    "preview": {
+     "enum": [
+      "procedural-placeholder",
+      "none",
+      "interior"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
   }
  },
  "allOf": [

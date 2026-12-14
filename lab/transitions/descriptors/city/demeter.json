@@ -33,8 +33,12 @@
         "y": 0.33
       },
       "emblem": "M4 21Q17 21 20 3 1 4 5 19M3 22 15 9m-6 6v-5m2 3h4",
-      "seed": 1943
-    }
+      "seed": 1943,
+      "scene": "demeter",
+      "name": "Garden",
+      "interior": "planned"
+    },
+    "interaction": "dwell (pointer or tilt steers pilots/scenes.mjs#demeter; never required; tap/key skips)"
   },
   "anchors": {
     "entry": "WORLD",
@@ -51,7 +55,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 2400,
+      "durationMs": 3400,
       "layers": [
         "plate",
         "procedural:district.warm-house-light"
@@ -103,8 +107,13 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 3600,
+    "hardCapMs": 4900,
     "offline": "procedural"
   },
-  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
 }

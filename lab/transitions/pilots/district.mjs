@@ -3,7 +3,8 @@
    lit doorway, courier slats, stone arch, stage curtains, workbench seam, water gangway. Every destination then personalises it with its own
    landmark focal point (from city-atlas/atlas.json), its own accent, and its own emblem drawn as the threshold seal, so no two of the 42 look alike.
    Interactive canvas compositing over the destination's exterior still (when available); it reads no destination data. */
-import { seg, easeInOut, easeOut, easeIn, rng, stage, drawCover, clamp, MIDNIGHT } from "./kit.mjs";
+import { seg, easeInOut, easeOut, easeIn, rng, stage, drawCover, clamp, MIDNIGHT, input, caption } from "./kit.mjs";
+import { SCENES } from "./scenes.mjs";
 const lerp = (a, b, t) => a + (b - a) * t;
 const poly = (pts) => { const p = new Path2D(); pts.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y))); p.closePath(); return p; };
 const rgba = (hex, a) => { const n = parseInt(String(hex || "#f4ecde").slice(1), 16) || 0xf4ecde; return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")"; };
@@ -44,18 +45,23 @@ export function mount(env) {
   const fx = clamp((S.focal && S.focal.x) ?? 0.5, 0.3, 0.7), fy = clamp((S.focal && S.focal.y) ?? 0.5, 0.35, 0.65);
   const emblem = (() => { try { return S.emblem ? new Path2D(S.emblem) : null; } catch { return null; } })();
   const rand = rng(S.seed || 5);
-  const T = immersive ? { in: [0, 0.18], match: [0.1, 0.5], open: [0.5, 1] } : { in: [0, 0.12], match: [0.05, 0.42], open: [0.42, 1] };
+  // Bespoke threshold scene for this destination (pilots/scenes.mjs) with optional pointer/tilt interaction; the family ART is the fallback.
+  const scene = SCENES[S.scene] || null, inp = scene ? input(env) : null;
+  const cap = S.interior ? caption(env, (S.name || "Destination") + (S.interior === "completed" ? " interior · completed" : " interior · planned placeholder (not built yet)")) : null;
+  const T = scene ? (immersive ? { in: [0, 0.12], match: [0.04, 0.66], open: [0.66, 1] } : { in: [0, 0.1], match: [0.04, 0.5], open: [0.5, 1] }) : immersive ? { in: [0, 0.18], match: [0.1, 0.5], open: [0.5, 1] } : { in: [0, 0.12], match: [0.05, 0.42], open: [0.42, 1] };
   return {
-    frame(p) {
+    frame(p, tms) {
       const W = env.w(), H = env.h(), u = Math.min(W, H), uw = env.aspect === "ultrawide";
-      const g = { W, H, u, cx: uw ? W / 2 : W * fx, cy: H * fy, acc: S.accent || "#f4ecde", lw: Math.max(1, u * 0.004) };
+      const g = { W, H, u, cx: uw ? W / 2 : W * fx, cy: H * fy, acc: S.accent || "#f4ecde", lw: Math.max(1, u * 0.004), dpr: env.dpr };
       const k = easeOut(seg(p, ...T.in)), m = easeInOut(seg(p, ...T.match)), q = seg(p, ...T.open);
       ctx.clearRect(0, 0, W, H); ctx.fillStyle = MIDNIGHT; ctx.fillRect(0, 0, W, H);
       if (env.plate && immersive) { ctx.save(); ctx.globalAlpha = 0.16 + 0.34 * m; drawCover(ctx, env.plate, W, H, { x: g.cx / W, y: 0.5 }, 1.04 + 0.06 * p); ctx.restore(); ctx.fillStyle = "rgba(6,10,20,0.5)"; ctx.fillRect(0, 0, W, H); }
-      const r2 = rng(S.seed || 5); ART[fam](ctx, g, m, k * (1 - 0.6 * q), r2);
-      if (emblem) { ctx.save(); ctx.translate(g.cx - u * 0.06, g.cy - u * 0.06); ctx.scale(u * 0.005, u * 0.005); ctx.lineWidth = 1.6; ctx.lineCap = ctx.lineJoin = "round"; ctx.strokeStyle = rgba(g.acc, 0.95 * m * (1 - q)); ctx.shadowColor = rgba(g.acc, 0.7); ctx.shadowBlur = 8 * m; ctx.stroke(emblem); ctx.restore(); }
+      if (scene) scene(ctx, g, m, k * (1 - 0.7 * q), inp.update(tms || performance.now()), tms || 0);
+      else { const r2 = rng(S.seed || 5); ART[fam](ctx, g, m, k * (1 - 0.6 * q), r2); }
+      if (cap) cap.show(q > 0.02 && q < 0.6 ? 1 : 0);
+      if (emblem) { ctx.save(); if (scene) { ctx.translate(g.W / 2 - u * 0.025, Math.max(u * 0.02, g.cy - u * 0.47)); ctx.scale(u * 0.0021, u * 0.0021); } else { ctx.translate(g.cx - u * 0.06, g.cy - u * 0.06); ctx.scale(u * 0.005, u * 0.005); } ctx.lineWidth = 1.6; ctx.lineCap = ctx.lineJoin = "round"; ctx.strokeStyle = rgba(g.acc, 0.95 * m * (1 - q)); ctx.shadowColor = rgba(g.acc, 0.7); ctx.shadowBlur = 8 * m; ctx.stroke(emblem); ctx.restore(); }
       if (q > 0) { const a = aperture(fam, g, q); ctx.save(); ctx.globalCompositeOperation = "destination-out"; ctx.fill(a); ctx.restore(); if (q < 0.97) { ctx.strokeStyle = rgba(g.acc, 0.8 * (1 - q)); ctx.lineWidth = g.lw * 2; ctx.stroke(a); } }
     },
-    dispose() { ctx.clearRect(0, 0, env.w(), env.h()); },
+    dispose() { inp && inp.dispose(); ctx.clearRect(0, 0, env.w(), env.h()); },
   };
 }

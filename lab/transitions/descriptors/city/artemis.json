@@ -33,8 +33,12 @@
         "y": 0.584
       },
       "emblem": "M12 11C9 11 2 18 6 21c2 1 4-1 6-1s4 2 6 1c4-3-3-10-6-10ZM2 10a1.5 2.5 0 1 1 3 0 1.5 2.5 0 1 1-3 0Zm5-5a1.5 2.5 0 1 1 3 0 1.5 2.5 0 1 1-3 0Zm7 0a1.5 2.5 0 1 1 3 0 1.5 2.5 0 1 1-3 0Zm5 5a1.5 2.5 0 1 1 3 0 1.5 2.5 0 1 1-3 0Z",
-      "seed": 9835
-    }
+      "seed": 9835,
+      "scene": "artemis",
+      "name": "Animals",
+      "interior": "planned"
+    },
+    "interaction": "tap (pointer or tilt steers pilots/scenes.mjs#artemis; never required; tap/key skips)"
   },
   "anchors": {
     "entry": "WORLD",
@@ -51,7 +55,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 2400,
+      "durationMs": 3400,
       "layers": [
         "plate",
         "procedural:district.warm-house-light"
@@ -103,8 +107,13 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 3600,
+    "hardCapMs": 4900,
     "offline": "procedural"
   },
-  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
 }

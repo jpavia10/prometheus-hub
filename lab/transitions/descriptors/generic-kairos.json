@@ -20,7 +20,10 @@
   "grammar": [
    "threshold",
    "arrival"
-  ]
+  ],
+  "params": {
+   "interior": "planned"
+  }
  },
  "anchors": {
   "entry": "WORLD",
@@ -79,5 +82,10 @@
   "assetTimeoutMs": 300,
   "hardCapMs": 2500,
   "offline": "procedural"
+ },
+ "interior": {
+  "status": "planned",
+  "preview": "procedural-placeholder",
+  "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
  }
 }

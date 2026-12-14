@@ -33,8 +33,12 @@
         "y": 0.59
       },
       "emblem": "M6 17a4 4 0 1 1 1-8 6 6 0 0 1 12 2 3 3 0 0 1 0 6H6ZM8 20l-1 2m6-2-1 2m6-2-1 2M4 5 2 3m7 0V1",
-      "seed": 7421
-    }
+      "seed": 7421,
+      "scene": "aether",
+      "name": "Aether",
+      "interior": "planned"
+    },
+    "interaction": "tilt (pointer or tilt steers pilots/scenes.mjs#aether; never required; tap/key skips)"
   },
   "anchors": {
     "entry": "WORLD",
@@ -51,7 +55,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 2400,
+      "durationMs": 3400,
       "layers": [
         "plate",
         "procedural:district.celestial-lens"
@@ -103,8 +107,13 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 3600,
+    "hardCapMs": 4900,
     "offline": "procedural"
   },
-  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
 }

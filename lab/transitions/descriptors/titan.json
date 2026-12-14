@@ -23,7 +23,17 @@
    "threshold",
    "arrival"
   ],
-  "motif": "rotation + raking light; coin rim becomes the threshold ring"
+  "motif": "rotation + raking light; coin rim becomes the threshold ring",
+  "params": {
+   "interior": "planned"
+  },
+  "acts": [
+   "threshold",
+   "passage",
+   "interior-preview",
+   "open"
+  ],
+  "interaction": "pointer/tilt steers the scene (never required; tap/key skips)"
  },
  "anchors": {
   "entry": "WORLD",
@@ -40,7 +50,7 @@
    ]
   },
   "immersive": {
-   "durationMs": 6200,
+   "durationMs": 7600,
    "layers": [
     "plate",
     "video",
@@ -99,8 +109,13 @@
    "instant"
   ],
   "assetTimeoutMs": 1200,
-  "hardCapMs": 7600,
+  "hardCapMs": 9000,
   "offline": "procedural"
  },
- "provenance": "lab/transitions/PROVENANCE.md#titan"
+ "provenance": "lab/transitions/PROVENANCE.md#titan",
+ "interior": {
+  "status": "planned",
+  "preview": "procedural-placeholder",
+  "note": "Protected: any future interior stays neutral and launches the gateway; the transition preview shows an empty vault only."
+ }
 }

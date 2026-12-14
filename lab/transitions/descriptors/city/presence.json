@@ -32,8 +32,12 @@
         "y": 0.316
       },
       "emblem": "M5 13V8q7 0 15-5v16q-8-6-15-6ZM5 8H2v5h3m3 1 1 7h4l-2-6m5-9v10",
-      "seed": 2828
-    }
+      "seed": 2828,
+      "scene": "presence",
+      "name": "Sylade",
+      "interior": "planned"
+    },
+    "interaction": "step (pointer or tilt steers pilots/scenes.mjs#presence; never required; tap/key skips)"
   },
   "anchors": {
     "entry": "WORLD",
@@ -50,7 +54,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 2400,
+      "durationMs": 3400,
       "layers": [
         "plate",
         "procedural:district.clock-courier"
@@ -102,8 +106,13 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 3600,
+    "hardCapMs": 4900,
     "offline": "procedural"
   },
-  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
 }

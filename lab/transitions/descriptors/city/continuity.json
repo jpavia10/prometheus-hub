@@ -32,8 +32,12 @@
         "y": 0.483
       },
       "emblem": "M5 2h14M5 22h14M7 2v4q0 3 5 6 5-3 5-6V2M7 22v-4q0-3 5-6 5 3 5 6v4M8 19l4-3 4 3",
-      "seed": 6279
-    }
+      "seed": 6279,
+      "scene": "continuity",
+      "name": "Continuity",
+      "interior": "planned"
+    },
+    "interaction": "pull (pointer or tilt steers pilots/scenes.mjs#continuity; never required; tap/key skips)"
   },
   "anchors": {
     "entry": "WORLD",
@@ -50,7 +54,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 2400,
+      "durationMs": 3400,
       "layers": [
         "plate",
         "procedural:district.council-threshold"
@@ -102,8 +106,13 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 3600,
+    "hardCapMs": 4900,
     "offline": "procedural"
   },
-  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
 }

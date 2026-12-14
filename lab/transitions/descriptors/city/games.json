@@ -33,8 +33,12 @@
         "y": 0.837
       },
       "emblem": "M4 16c1-11 8-8 5-13q9 1 9 10l-3 4H7v-5M7 12l-4 2V9l5-4M9 8h.1M5 17h13l2 4H3Z",
-      "seed": 2633
-    }
+      "seed": 2633,
+      "scene": "games",
+      "name": "Games",
+      "interior": "planned"
+    },
+    "interaction": "slide (pointer or tilt steers pilots/scenes.mjs#games; never required; tap/key skips)"
   },
   "anchors": {
     "entry": "WORLD",
@@ -51,7 +55,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 2400,
+      "durationMs": 3400,
       "layers": [
         "plate",
         "procedural:district.curtain-stage"
@@ -103,8 +107,13 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 3600,
+    "hardCapMs": 4900,
     "offline": "procedural"
   },
-  "provenance": "lab/transitions/PROVENANCE.md#district-pilot"
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
 }

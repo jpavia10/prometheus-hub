@@ -22,7 +22,17 @@
    "landmark-match",
    "arrival"
   ],
-  "motif": "ink drops bloom into an invented coastline, a border draws itself, the page turns; no Mythos world data"
+  "motif": "ink drops bloom into an invented coastline, a border draws itself, the page turns; no Mythos world data",
+  "params": {
+   "interior": "planned"
+  },
+  "acts": [
+   "threshold",
+   "passage",
+   "interior-preview",
+   "open"
+  ],
+  "interaction": "pointer/tilt steers the scene (never required; tap/key skips)"
  },
  "anchors": {
   "entry": "WORLD",
@@ -39,7 +49,7 @@
    ]
   },
   "immersive": {
-   "durationMs": 3200,
+   "durationMs": 7200,
    "layers": [
     "plate",
     "procedural:mythos.ink-page"
@@ -90,7 +100,12 @@
    "instant"
   ],
   "assetTimeoutMs": 900,
-  "hardCapMs": 4200,
+  "hardCapMs": 9000,
   "offline": "procedural"
+ },
+ "interior": {
+  "status": "planned",
+  "preview": "procedural-placeholder",
+  "note": "Mythos (Claude Duet) owns the playable fiction; the transition arrives at its existing entry and does not redesign it."
  }
 }
