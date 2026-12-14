@@ -697,7 +697,7 @@ with sync_playwright() as p:
     # ATLAS-1 / AEGIS-1 (2026-11-25, owner: "Are there any additional pillars you recommend to add? If yes just do it"): the two new pillars
     # share what the others need. Atlas: a two-week payday that falls on New Year's Day 2027 is paid Dec 31, and that next pay is what it
     # publishes for Midas (prometheus.atlas.summary) and the calendar. Aegis: Hearth's contents ($3,600) against a $3,000 personal-property
-    # limit is a $600 gap it says out loud; the renewal rolls a term forward; the largest deductible is checked against Midas's floor.
+    # limit is a $600 gap it says out loud; the renewal rolls a term forward; cash floor unknown despite the protected fixture.
     try:
         c8 = b.new_context(viewport={"width": 384, "height": 832}); p8 = c8.new_page(); e8 = []; p8.on("pageerror", lambda e: e8.append(str(e)[:120]))
         p8.goto(f"{URL}pillars/atlas/?today=2026-12-28&still=1", wait_until="load")
@@ -716,10 +716,10 @@ with sync_playwright() as p:
           localStorage.setItem('prometheus.midas.summary', JSON.stringify({ v: 1, floor: 2000 })); }""")
         p8.reload(wait_until="load"); p8.wait_for_timeout(600)
         g1 = p8.evaluate("""() => { const s = JSON.parse(localStorage.getItem('prometheus.aegis.summary') || 'null'), d = JSON.parse(localStorage.getItem('prometheus.bus.deadlines') || '[]').filter((x) => x.source === 'aegis').map((x) => x.date).sort();
-          return { sum: s && { monthly: s.monthly, renewal: s.renewal, cover: s.contentsCoverage, gap: s.gap, ded: s.maxDeductible }, cal: d, bad: [...document.querySelectorAll('#g-cover .g-bad')].map((x) => x.textContent.slice(0, 60)), reads: document.querySelectorAll('.pk-stage .pk-read').length }; }""")
-        okG = (g1["sum"] == {"monthly": 218.5, "renewal": "2027-03-15", "cover": 3000, "gap": 600, "ded": 2500} and g1["cal"] == ["2027-03-15", "2027-05-02"] and len(g1["bad"]) == 2
+          return { sum: s && { monthly: s.monthly, renewal: s.renewal, cover: s.contentsCoverage, gap: s.gap, ded: s.maxDeductible }, cal: d, bad: [...document.querySelectorAll('#g-cover .g-bad')].map((x) => x.textContent.slice(0, 60)), unknown: document.querySelector('#g-cover').textContent.includes('Cash floor unknown'), floor: window.AEGIS.data().R.deductible.floor, reads: document.querySelectorAll('.pk-stage .pk-read').length }; }""")
+        okG = (g1["sum"] == {"monthly": 218.5, "renewal": "2027-03-15", "cover": 3000, "gap": 600, "ded": 2500} and g1["cal"] == ["2027-03-15", "2027-05-02"] and len(g1["bad"]) == 1 and g1["unknown"] and g1["floor"] is None
                and "$600" in g1["bad"][0] and g1["reads"] >= 3 and not e8)
-        proof("AEGIS-1", "Aegis checks the cover against Hearth's contents and Midas's floor, rolls renewals forward and shares the totals", okG, json.dumps(g1) + (f"; errors {e8[:2]}" if e8 else ""))
+        proof("AEGIS-1", "Aegis checks Hearth contents, keeps cash floor unknown despite the protected fixture, rolls renewals forward and shares the totals", okG, json.dumps(g1) + (f"; errors {e8[:2]}" if e8 else ""))
         c8.close()
     except Exception as e: proof("ATLAS-1", "Atlas and Aegis share what the other pillars need", False, "did not finish: " + str(e)[:200])
 
