@@ -7,7 +7,7 @@ with sync_playwright() as p:
     for w,h in [(390,844),(3440,1440)]:
         ctx=browser.new_context(viewport={'width':w,'height':h},timezone_id='America/Los_Angeles',reduced_motion='reduce')
         page=ctx.new_page()
-        page.add_init_script("""() => {if(!sessionStorage.getItem('kairos-proof')){sessionStorage.setItem('kairos-proof','1');localStorage.setItem('prometheus.kairos.events',JSON.stringify([{id:'existing',title:'Synthetic existing',date:new Date().toLocaleDateString('en-CA'),time:'09:00'}]));}}""")
+        page.add_init_script("""(() => {if(!sessionStorage.getItem('kairos-proof')){sessionStorage.setItem('kairos-proof','1');localStorage.setItem('prometheus.kairos.events',JSON.stringify([{id:'existing',title:'Synthetic existing',date:new Date().toLocaleDateString('en-CA'),time:'09:00'}]));}})()""")
         page.goto(base)
         page.wait_for_selector('#k-daybook')
         page.locator('#k-nl').fill('Synthetic appointment tomorrow 2pm')
