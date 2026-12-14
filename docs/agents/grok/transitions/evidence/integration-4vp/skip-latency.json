@@ -1,0 +1,411 @@
+{
+ "emulated": true,
+ "browser": "157.0.8103.78",
+ "base": "local static copy of the hub (lab/transitions/test/server.mjs)",
+ "started": "2026-12-14T22:00:24.262Z",
+ "viewports": {
+  "390x844": {
+   "runs": [],
+   "checks": {
+    "skipLatency": {
+     "n": 11,
+     "removedP95": 1.1,
+     "nextFrameP50": 20.4,
+     "nextFrameP95": 135.8,
+     "eventTimingPointerdownP95": 552,
+     "runs": [
+      {
+       "id": "athenaeum",
+       "up": true,
+       "left": 0
+      },
+      {
+       "id": "foundry",
+       "up": true,
+       "removedMs": 0.9,
+       "nextFrameMs": 6.1,
+       "left": 0
+      },
+      {
+       "id": "hearth",
+       "up": true,
+       "removedMs": 1,
+       "nextFrameMs": 135.8,
+       "left": 0
+      },
+      {
+       "id": "mythos",
+       "up": true,
+       "removedMs": 0.7,
+       "nextFrameMs": 9.8,
+       "left": 0
+      },
+      {
+       "id": "observatory",
+       "up": true,
+       "removedMs": 0.6,
+       "nextFrameMs": 74.1,
+       "left": 0
+      },
+      {
+       "id": "polis",
+       "up": true,
+       "removedMs": 0.6,
+       "nextFrameMs": 20.4,
+       "left": 0
+      },
+      {
+       "id": "garage",
+       "up": true,
+       "removedMs": 1.1,
+       "nextFrameMs": 57.8,
+       "left": 0
+      },
+      {
+       "id": "kairos",
+       "up": true,
+       "removedMs": 0.8,
+       "nextFrameMs": 24,
+       "left": 0
+      },
+      {
+       "id": "apollo",
+       "up": true,
+       "removedMs": 0.6,
+       "nextFrameMs": 19.2,
+       "left": 0
+      },
+      {
+       "id": "games",
+       "up": true,
+       "removedMs": 1.1,
+       "nextFrameMs": 96.5,
+       "left": 0
+      },
+      {
+       "id": "forge",
+       "up": true,
+       "removedMs": 0.6,
+       "nextFrameMs": 5.9,
+       "left": 0
+      },
+      {
+       "id": "odyssey",
+       "up": true,
+       "removedMs": 0.6,
+       "nextFrameMs": 2.8,
+       "left": 0
+      }
+     ],
+     "pass": true,
+     "target": "p95 < 250 ms (release requirement), emulated",
+     "pageErrors": 0
+    }
+   }
+  },
+  "844x390": {
+   "runs": [],
+   "checks": {
+    "skipLatency": {
+     "n": 12,
+     "removedP95": 2.1,
+     "nextFrameP50": 72.7,
+     "nextFrameP95": 144.5,
+     "eventTimingPointerdownP95": 520,
+     "runs": [
+      {
+       "id": "athenaeum",
+       "up": true,
+       "removedMs": 2.1,
+       "nextFrameMs": 7.2,
+       "left": 0
+      },
+      {
+       "id": "foundry",
+       "up": true,
+       "removedMs": 0.8,
+       "nextFrameMs": 34.8,
+       "left": 0
+      },
+      {
+       "id": "hearth",
+       "up": true,
+       "removedMs": 0.7,
+       "nextFrameMs": 109,
+       "left": 0
+      },
+      {
+       "id": "mythos",
+       "up": true,
+       "removedMs": 0.7,
+       "nextFrameMs": 76,
+       "left": 0
+      },
+      {
+       "id": "observatory",
+       "up": true,
+       "removedMs": 1,
+       "nextFrameMs": 63.9,
+       "left": 0
+      },
+      {
+       "id": "polis",
+       "up": true,
+       "removedMs": 0.6,
+       "nextFrameMs": 144.5,
+       "left": 0
+      },
+      {
+       "id": "garage",
+       "up": true,
+       "removedMs": 0.7,
+       "nextFrameMs": 60.3,
+       "left": 0
+      },
+      {
+       "id": "kairos",
+       "up": true,
+       "removedMs": 0.8,
+       "nextFrameMs": 75.6,
+       "left": 0
+      },
+      {
+       "id": "apollo",
+       "up": true,
+       "removedMs": 0.6,
+       "nextFrameMs": 95.7,
+       "left": 0
+      },
+      {
+       "id": "games",
+       "up": true,
+       "removedMs": 0.6,
+       "nextFrameMs": 72.7,
+       "left": 0
+      },
+      {
+       "id": "forge",
+       "up": true,
+       "removedMs": 0.7,
+       "nextFrameMs": 81.5,
+       "left": 0
+      },
+      {
+       "id": "odyssey",
+       "up": true,
+       "removedMs": 0.5,
+       "nextFrameMs": 64.1,
+       "left": 0
+      }
+     ],
+     "pass": true,
+     "target": "p95 < 250 ms (release requirement), emulated",
+     "pageErrors": 0
+    }
+   }
+  },
+  "1440x900": {
+   "runs": [],
+   "checks": {
+    "skipLatency": {
+     "n": 12,
+     "removedP95": 4.6,
+     "nextFrameP50": 13.1,
+     "nextFrameP95": 108.9,
+     "eventTimingPointerdownP95": 304,
+     "runs": [
+      {
+       "id": "athenaeum",
+       "up": true,
+       "removedMs": 1.7,
+       "nextFrameMs": 15.5,
+       "left": 0
+      },
+      {
+       "id": "foundry",
+       "up": true,
+       "removedMs": 0.8,
+       "nextFrameMs": 89.3,
+       "left": 0
+      },
+      {
+       "id": "hearth",
+       "up": true,
+       "removedMs": 0.6,
+       "nextFrameMs": 78.1,
+       "left": 0
+      },
+      {
+       "id": "mythos",
+       "up": true,
+       "removedMs": 0.6,
+       "nextFrameMs": 7.8,
+       "left": 0
+      },
+      {
+       "id": "observatory",
+       "up": true,
+       "removedMs": 2.8,
+       "nextFrameMs": 108.9,
+       "left": 0
+      },
+      {
+       "id": "polis",
+       "up": true,
+       "removedMs": 0.7,
+       "nextFrameMs": 13.1,
+       "left": 0
+      },
+      {
+       "id": "garage",
+       "up": true,
+       "removedMs": 4.6,
+       "nextFrameMs": 15.3,
+       "left": 0
+      },
+      {
+       "id": "kairos",
+       "up": true,
+       "removedMs": 1.7,
+       "nextFrameMs": 7.9,
+       "left": 0
+      },
+      {
+       "id": "apollo",
+       "up": true,
+       "removedMs": 1,
+       "nextFrameMs": 9.9,
+       "left": 0
+      },
+      {
+       "id": "games",
+       "up": true,
+       "removedMs": 3.1,
+       "nextFrameMs": 7.1,
+       "left": 0
+      },
+      {
+       "id": "forge",
+       "up": true,
+       "removedMs": 0.9,
+       "nextFrameMs": 23.4,
+       "left": 0
+      },
+      {
+       "id": "odyssey",
+       "up": true,
+       "removedMs": 3.2,
+       "nextFrameMs": 9,
+       "left": 0
+      }
+     ],
+     "pass": true,
+     "target": "p95 < 250 ms (release requirement), emulated",
+     "pageErrors": 0
+    }
+   }
+  },
+  "3440x1440": {
+   "runs": [],
+   "checks": {
+    "skipLatency": {
+     "n": 12,
+     "removedP95": 4,
+     "nextFrameP50": 23.1,
+     "nextFrameP95": 63.9,
+     "eventTimingPointerdownP95": 224,
+     "runs": [
+      {
+       "id": "athenaeum",
+       "up": true,
+       "removedMs": 4,
+       "nextFrameMs": 32.8,
+       "left": 0
+      },
+      {
+       "id": "foundry",
+       "up": true,
+       "removedMs": 0.7,
+       "nextFrameMs": 3.7,
+       "left": 0
+      },
+      {
+       "id": "hearth",
+       "up": true,
+       "removedMs": 0.7,
+       "nextFrameMs": 63.9,
+       "left": 0
+      },
+      {
+       "id": "mythos",
+       "up": true,
+       "removedMs": 0.6,
+       "nextFrameMs": 14.9,
+       "left": 0
+      },
+      {
+       "id": "observatory",
+       "up": true,
+       "removedMs": 0.9,
+       "nextFrameMs": 26.1,
+       "left": 0
+      },
+      {
+       "id": "polis",
+       "up": true,
+       "removedMs": 0.6,
+       "nextFrameMs": 12.6,
+       "left": 0
+      },
+      {
+       "id": "garage",
+       "up": true,
+       "removedMs": 0.8,
+       "nextFrameMs": 38.4,
+       "left": 0
+      },
+      {
+       "id": "kairos",
+       "up": true,
+       "removedMs": 0.7,
+       "nextFrameMs": 13.3,
+       "left": 0
+      },
+      {
+       "id": "apollo",
+       "up": true,
+       "removedMs": 0.6,
+       "nextFrameMs": 23.1,
+       "left": 0
+      },
+      {
+       "id": "games",
+       "up": true,
+       "removedMs": 0.7,
+       "nextFrameMs": 58,
+       "left": 0
+      },
+      {
+       "id": "forge",
+       "up": true,
+       "removedMs": 0.6,
+       "nextFrameMs": 16.9,
+       "left": 0
+      },
+      {
+       "id": "odyssey",
+       "up": true,
+       "removedMs": 0.7,
+       "nextFrameMs": 53.7,
+       "left": 0
+      }
+     ],
+     "pass": true,
+     "target": "p95 < 250 ms (release requirement), emulated",
+     "pageErrors": 0
+    }
+   }
+  }
+ },
+ "finished": "2026-12-14T22:00:58.322Z"
+}
