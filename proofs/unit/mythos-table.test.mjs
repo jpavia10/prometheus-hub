@@ -573,3 +573,93 @@ test("a long game: the log trims to its limit, the hash chain still checks, undo
   const bad = { ...fresh, log: fresh.log.map((e, j) => (j === 250 ? { ...e, narration: "rewritten" } : e)) };
   assert.equal(M.validateWorld(bad).ok, false);
 });
+
+/* Two tabs over one localStorage where each tab caches what it read and only sees the other's writes when they are
+   passed along (as browsers do). A minimal IndexedDB stand-in with real transaction ordering backs the ledger. */
+function laggedTabs(initial) {
+  const disk = new Map(Object.entries(initial));
+  const tab = () => {
+    const cache = new Map(disk);
+    return { writes: [], cache,
+      getItem: (k) => (cache.has(k) ? cache.get(k) : null),
+      setItem(k, v) { this.writes.push(k); cache.set(k, String(v)); disk.set(k, String(v)); },
+      removeItem(k) { this.writes.push(k); cache.delete(k); disk.delete(k); },
+      sync() { cache.clear(); for (const [k, v] of disk) cache.set(k, v); } };
+  };
+  return { disk, tab };
+}
+function fakeIndexedDB() {
+  const stores = new Map();
+  let queue = Promise.resolve();
+  return { open() {
+    const req = {};
+    setTimeout(() => {
+      const db = { createObjectStore(n) { stores.set(n, new Map()); },
+        transaction(n) {
+          const t = {}, data = stores.get(n);
+          queue = queue.then(() => new Promise((done) => setTimeout(() => {
+            const os = { get(id) { const g = {}; setTimeout(() => { g.result = data.get(id); g.onsuccess && g.onsuccess(); setTimeout(() => { t.oncomplete && t.oncomplete(); done(); }, 0); }, 0); return g; },
+              put(v) { data.set(v.id, { ...v }); } };
+            t._os = os; t._ready && t._ready();
+          }, 0)));
+          t.objectStore = () => ({ get: (id) => { const g = {}; (t._os ? Promise.resolve() : new Promise((r) => { t._ready = r; })).then(() => { const inner = t._os.get(id); inner.onsuccess = () => { g.result = inner.result; g.onsuccess && g.onsuccess(); }; }); return g; },
+            put: (v) => t._os.put(v) });
+          return t;
+        } };
+      if (!stores.size) { req.result = db; req.onupgradeneeded && req.onupgradeneeded(); }
+      req.result = db; req.onsuccess && req.onsuccess();
+    }, 0);
+    return req;
+  } };
+}
+
+test("finding: two real-looking tabs with cached storage — without the ledger an update is lost; with it exactly one commit wins", async () => {
+  const w = tenTurnWorld(), start = { [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w] }) };
+  const a = play(w, "Torches +2", 13), b = play(w, "Torches +1; fact: Tab B was here", 13);
+
+  /* the hazard, shown: both tabs read revision 12 from their own caches and both "succeed" */
+  const bad = laggedTabs(start), A0 = bad.tab(), B0 = bad.tab();
+  const r0 = [M.createStore(A0, { locks: null, ledger: null }).save(a, w.rev), M.createStore(B0, { locks: null, ledger: null }).save(b, w.rev)];
+  assert.ok(r0[0].ok && r0[1].ok, "both believe they saved");
+  assert.equal(JSON.parse(bad.disk.get(M.KEY)).worlds[0].values.torches, b.values.torches, "tab A's turn was silently lost");
+
+  /* the fix: the ledger lets exactly one of them through, even though tab B's cache still shows revision 12 */
+  const good = laggedTabs(start), A = good.tab(), B = good.tab(), ledger = M.idbLedger(fakeIndexedDB());
+  const sa = M.createStore(A, { locks: null, ledger }), sb = M.createStore(B, { locks: null, ledger });
+  const [ra, rb] = await Promise.all([sa.saveSerial(a, w.rev), sb.saveSerial(b, w.rev)]);
+  assert.deepEqual([ra.ok, rb.ok].sort(), [false, true]);
+  const loser = ra.ok ? rb : ra, winner = ra.ok ? a : b;
+  assert.equal(loser.code, "stale"); assert.equal(loser.ledgered, true);
+  assert.equal(JSON.parse(good.disk.get(M.KEY)).worlds[0].values.torches, winner.values.torches);
+  assert.equal(A.writes.length + B.writes.length, 1, "one write in total");
+  /* once the change reaches the losing tab it plays on from the new revision */
+  (ra.ok ? B : A).sync();
+  const st = ra.ok ? sb : sa, fresh = st.load(w.id).world;
+  assert.equal(fresh.rev, w.rev + 1);
+  assert.ok((await st.saveSerial(play(fresh, "fact: Then the other tab", 14), fresh.rev)).ok);
+});
+
+test("ledger: a failed write gives its claim back at once; a claim that never reached storage lapses", async () => {
+  const w = tenTurnWorld(), ledger = M.idbLedger(fakeIndexedDB());
+  const ls = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w] }) });
+  const real = ls.setItem;
+  ls.setItem = function () { const e = new Error("quota"); e.name = "QuotaExceededError"; throw e; };
+  const st = M.createStore(ls, { locks: null, ledger });
+  const next = play(w, "Torches +1", 13);
+  assert.equal((await st.saveSerial(next, w.rev)).code, "write");
+  ls.setItem = real;
+  assert.ok((await st.saveSerial(next, w.rev)).ok, "the released claim doesn't block the retry");
+  /* a claim from a tab that closed before writing: refused while fresh, taken over once it lapses */
+  const after = play(next, "Torches +1", 14);
+  assert.ok((await ledger.claim(w.id, next.rev, next.rev + 1, Date.now())).ok);
+  assert.equal((await st.saveSerial(after, next.rev)).code, "stale");
+  assert.ok((await ledger.claim(w.id, next.rev, next.rev + 1, Date.now() + M.CLAIM_TTL + 1)).ok);
+  const lapsed = await ledger.claim(w.id, next.rev, next.rev + 1, Date.now() + 2 * M.CLAIM_TTL + 2);
+  assert.ok(lapsed.ok);
+  /* removeSerial goes through the same guard and refuses a copy it wasn't shown */
+  const ls2 = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w] }) });
+  const st2 = M.createStore(ls2, { locks: null, ledger: M.idbLedger(fakeIndexedDB()) });
+  assert.equal((await st2.removeSerial(w.id, w.rev, "0".repeat(64))).code, "lineage");
+  assert.ok((await st2.removeSerial(w.id, w.rev, M.digest(w))).ok);
+  assert.equal(JSON.parse(ls2.getItem(M.KEY)).worlds.length, 0);
+});
