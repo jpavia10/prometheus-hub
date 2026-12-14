@@ -1,0 +1,55 @@
+"""Synthetic local-photo archive: no owner data or external request permitted."""
+import sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+base=sys.argv[1].rstrip("/")+"/pillars/argus/gallery/"
+out=Path("argus-gallery-proof");out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    for w,h in [(390,844),(844,390),(1440,900),(3440,1440)]:
+        ctx=browser.new_context(viewport={"width":w,"height":h})
+        pg=ctx.new_page();errors=[];external=[]
+        pg.on("pageerror",lambda e:errors.append(str(e)))
+        pg.route("**/*",lambda route:route.continue_() if route.request.url.startswith(base.split("/pillars/")[0]+"/") else (external.append(route.request.url),route.abort()))
+        pg.goto(base,wait_until="load")
+        pg.wait_for_function("document.querySelector('#gallery-status').textContent.includes('0 matching photos')")
+        pg.evaluate("""async()=>{const canvas=document.createElement('canvas');canvas.width=80;canvas.height=60;const c=canvas.getContext('2d');c.fillStyle='#8c9171';c.fillRect(0,0,80,60);const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));await new Promise((resolve,reject)=>{const q=indexedDB.open('prometheus-argus',1);q.onupgradeneeded=()=>q.result.createObjectStore('photos',{keyPath:'id'});q.onerror=reject;q.onsuccess=()=>{const db=q.result,t=db.transaction('photos','readwrite'),s=t.objectStore('photos');for(let i=0;i<1201;i++)s.put({id:'proof-'+String(i).padStart(4,'0'),caption:'Synthetic photo '+i,pillar:i%2?'Hearth':'Other',pairId:'album',tags:['proof'],at:'2026-12-14T10:00:00Z',width:80,height:60,blob});t.oncomplete=()=>{db.close();resolve()};t.onerror=reject;}})}""")
+        pg.get_by_role("button",name="Refresh archive").click()
+        pg.wait_for_function("window.__argusGalleryMetrics().metadataRows===1201")
+        pg.wait_for_function("window.__argusGalleryMetrics().thumbUrls===24")
+        for _ in range(4):
+            pg.get_by_role("button",name="Next page").click()
+        pg.wait_for_function("window.__argusGalleryMetrics().thumbUrls===24")
+        m=pg.evaluate("window.__argusGalleryMetrics()")
+        assert m["tiles"]==24 and m["thumbUrls"]==24
+        pg.locator("#source").select_option("Hearth")
+        pg.wait_for_function("document.querySelector('#gallery-status').textContent.includes('600 matching')")
+        pg.locator("#source").select_option("")
+        pg.locator("#search").fill("Synthetic photo 1200")
+        pg.wait_for_function("window.__argusGalleryMetrics().tiles===1 && window.__argusGalleryMetrics().thumbUrls===1")
+        pg.locator('[data-photo-id="proof-1200"]').click()
+        d=pg.locator("#photo-dialog")
+        d.wait_for(state="visible")
+        pg.wait_for_function("document.querySelector('#photo-status').textContent.includes('exact stored')")
+        assert d.locator("#photo-title").inner_text()=="Synthetic photo 1200"
+        assert d.locator("#photo-meta").get_by_text("argus/photo/proof-1200",exact=True).is_visible()
+        pg.screenshot(path=str(out/f"photo-{w}x{h}.png"))
+        pg.reload(wait_until="load")
+        d.wait_for(state="visible")
+        pg.wait_for_function("document.querySelector('#photo-status').textContent.includes('exact stored')")
+        assert d.locator("#photo-title").inner_text()=="Synthetic photo 1200"
+        d.get_by_role("button",name="Close",exact=True).click()
+        d.wait_for(state="hidden")
+        assert pg.evaluate("window.__argusGalleryMetrics().viewerUrls===0")
+        pg.get_by_role("button",name="List view").click()
+        assert pg.locator("#gallery").evaluate("e=>e.classList.contains('list')")
+        assert pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        pg.screenshot(path=str(out/f"gallery-{w}x{h}.png"))
+        pg.goto(base+"#rec=argus%2Fphoto%2Fmissing")
+        pg.wait_for_function("document.querySelector('#photo-status').textContent.includes('not available')")
+        assert pg.evaluate("window.__argusGalleryMetrics().viewerUrls===0")
+        assert pg.evaluate("localStorage.length===0 && sessionStorage.length===0")
+        assert not errors and not external,(errors,external)
+        print(f"PASS {w}x{h}: 1201 rows, bounded URL pool, filtering, deep link, missing image, list and no external/storage writes")
+        ctx.close()
+    browser.close()
