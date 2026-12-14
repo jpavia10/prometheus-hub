@@ -25,13 +25,21 @@ export function pillarOf(url) {
   return m && !PROTECTED.has(m[1]) ? m[1] : null;
 }
 
+function note(id) { try { sessionStorage.setItem(NOTE, JSON.stringify({ id, t: Date.now(), from: location.pathname })); } catch {} }
+// Script-driven navigation (the Finder calls location.assign): the Navigation API reports it without intercepting.
+// Passive only - intercept() and preventDefault() are never called. Browsers without the API just get no arrival.
+function onNavigate(e) {
+  if (!e || !e.destination || e.hashChange || e.downloadRequest || e.navigationType === "reload") return;
+  const id = pillarOf(e.destination.url);
+  if (id && pillarOf(location.href) !== id) note(id);
+}
 function onClick(e) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = e.target && e.target.closest && e.target.closest("a[href]");
   if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
   const id = pillarOf(a.href);
   if (!id || pillarOf(location.href) === id) return;
-  try { sessionStorage.setItem(NOTE, JSON.stringify({ id, t: Date.now(), from: location.pathname })); } catch {}
+  note(id);
 }
 
 export function genericDescriptor(id, title) {
@@ -71,5 +79,6 @@ async function arrive() {
 if (typeof window !== "undefined" && enabled() && !window.__ptxHook) {
   window.__ptxHook = { version: 1 };
   addEventListener("click", onClick, { capture: true, passive: true });
+  if (window.navigation && typeof window.navigation.addEventListener === "function") window.navigation.addEventListener("navigate", onNavigate);
   arrive().catch(() => null);
 }
