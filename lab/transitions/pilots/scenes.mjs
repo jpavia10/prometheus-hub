@@ -758,4 +758,90 @@ Object.assign(JOURNEYS, {
     },
   },
 });
+/* ---- Journeys, batch 7: Theatre (dionysia, orpheus, calliope, games, piano) ---- */
+Object.assign(JOURNEYS, {
+  dionysia: {
+    passage(c, g, t, k, s, T) { // down the projector beam: dust hangs in the light and shadow figures cross the walls in step with your pointer
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.45, mx = px(g, s);
+      c.fillStyle = "#0b0a0e"; c.fillRect(0, 0, W, H); c.fillStyle = "rgba(240,228,200,0.08)"; c.beginPath(); c.moveTo(vx - u * 0.02, vy); c.lineTo(vx + u * 0.02, vy); c.lineTo(W * 0.9, H); c.lineTo(W * 0.1, H); c.fill(); glow(c, "240,228,200", vx, vy, u * 0.06, 0.9);
+      for (let i = 0; i < 60; i++) { const q = (h(i) + T / 7000) % 1, x = vx + (h(i + 60) - 0.5) * W * 0.8 * q, y = vy + (H - vy) * q; c.fillStyle = "rgba(250,240,220," + 0.5 * q + ")"; c.fillRect(x, y, 2, 2); }
+      for (let i = 7; i >= 0; i--) { const { d, a } = recede(t, i, 8, 0.9); for (const sd of [-1, 1]) { const x = vx + sd * W * 0.4 * d + (mx - vx) * 0.2 * d, y = vy + H * 0.1 * d, sz = H * 0.2 * d; c.fillStyle = "rgba(2,2,4," + 0.8 * a + ")";
+          c.beginPath(); c.arc(x, y - sz * 0.8, sz * 0.12, 0, TAU); c.fill(); c.beginPath(); c.moveTo(x - sz * 0.15, y - sz * 0.65); c.lineTo(x + sz * 0.15, y - sz * 0.65); c.lineTo(x + sz * 0.25, y); c.lineTo(x - sz * 0.25, y); c.fill(); line(c, x, y - sz * 0.5, x + sd * sz * 0.4 * Math.sin(T / 400 + i), y - sz * 0.9); } }
+    },
+    interior(c, g, t, k, s, T) { // the night cavea: from the orchestra floor you face a scene-building with three doors; a shadow play on the scrim follows your pointer (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, mx = px(g, s), sw = Math.min(W * 0.8, u * 1.3), y0 = H * 0.22, sh = H * 0.42;
+      c.fillStyle = "#0a0a10"; c.fillRect(0, 0, W, H); for (let i = 0; i < 50; i++) { c.fillStyle = "rgba(230,232,240," + 0.4 * h(i + 3) + ")"; c.fillRect(W * h(i), H * 0.18 * h(i + 50), 1.5, 1.5); }
+      c.fillStyle = "#1c1a20"; c.fillRect(cx - sw / 2, y0, sw, sh); for (let i = 0; i < 3; i++) { const dx = cx + (i - 1) * sw * 0.3, dw = sw * 0.14; c.fillStyle = i === 1 ? "rgba(240,228,200,0.85)" : "#0b0a0e"; c.fillRect(dx - dw / 2, y0 + sh * 0.3, dw, sh * 0.7); }
+      const fx = cx + clamp((mx - cx) / (sw * 0.5), -1, 1) * sw * 0.03, fh = sh * 0.45; c.fillStyle = "rgba(10,8,10,0.95)"; c.beginPath(); c.arc(fx, y0 + sh - fh * 0.85, fh * 0.1, 0, TAU); c.fill(); c.beginPath(); c.moveTo(fx - fh * 0.12, y0 + sh - fh * 0.7); c.lineTo(fx + fh * 0.12, y0 + sh - fh * 0.7); c.lineTo(fx + fh * 0.2, y0 + sh); c.lineTo(fx - fh * 0.2, y0 + sh); c.fill();
+      c.strokeStyle = "rgba(" + P + ",0.25)"; for (let r = 1; r <= 5; r++) { lw(c, g, 1 + r * 0.3); c.beginPath(); c.ellipse(cx, H * 0.98, W * (0.2 + r * 0.12), H * (0.05 + r * 0.04), 0, Math.PI, TAU); c.stroke(); }
+    },
+  },
+  orpheus: {
+    passage(c, g, t, k, s, T) { // between the strings: rays of pearl light run ahead like a harp laid on its side; the ray nearest your pointer trembles (silent: visual only)
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.5, my = py(g, s);
+      c.fillStyle = "#08090f"; c.fillRect(0, 0, W, H); glow(c, P, vx, vy, u * 0.12, 0.6);
+      for (let i = 0; i < 22; i++) { const ey = (i + 0.5) / 22 * H, near = clamp(1 - Math.abs(ey - my) / (H * 0.06)) * (0.4 + 0.6 * s.active), amp = near * u * 0.03;
+        c.strokeStyle = "rgba(" + P + "," + (0.25 + 0.6 * near) + ")"; lw(c, g, 0.8 + near); c.beginPath(); for (let q = 0; q <= 1.001; q += 0.05) { const x = lerp(vx, i % 2 ? W : 0, q), y = lerp(vy, ey, q) + Math.sin(q * Math.PI) * Math.sin(T / 40 + i) * amp; c.lineTo(x, y); } c.stroke(); }
+      for (let i = 0; i < 8; i++) { const { d, a } = recede(t, i, 8); c.strokeStyle = rgbaHex("#b08850", 0.3 * a); c.lineWidth = 1 + d * 3; ring(c, vx, vy, Math.hypot(W, H) * 0.4 * d); }
+    },
+    interior(c, g, t, k, s, T) { // the lyre hall: a great lyre of light strings; run your pointer across and each string you cross shivers and sends a ring of light upward (planned placeholder, silent)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.52, A = Math.min(W * 0.42, u * 0.55), Hh = Math.min(H * 0.38, u * 0.6), mx = px(g, s), my = py(g, s), n = 9;
+      c.fillStyle = "#08090f"; c.fillRect(0, 0, W, H);
+      c.strokeStyle = rgbaHex("#b08850", 0.9); lw(c, g, 4); c.beginPath(); c.moveTo(cx - A * 0.6, cy + Hh); c.quadraticCurveTo(cx - A * 1.1, cy - Hh * 0.2, cx - A * 0.8, cy - Hh); c.stroke(); c.beginPath(); c.moveTo(cx + A * 0.6, cy + Hh); c.quadraticCurveTo(cx + A * 1.1, cy - Hh * 0.2, cx + A * 0.8, cy - Hh); c.stroke(); line(c, cx - A * 0.85, cy - Hh * 0.9, cx + A * 0.85, cy - Hh * 0.9); line(c, cx - A * 0.6, cy + Hh, cx + A * 0.6, cy + Hh);
+      for (let i = 0; i < n; i++) { const x = cx + (i - (n - 1) / 2) * A * 0.14, near = clamp(1 - Math.abs(x - mx) / (A * 0.07)) * (my > cy - Hh && my < cy + Hh ? 1 : 0.3), amp = near * u * 0.02;
+        c.strokeStyle = "rgba(" + P + "," + (0.4 + 0.6 * near) + ")"; lw(c, g, 1 + near); c.beginPath(); for (let q = 0; q <= 1.001; q += 0.1) c.lineTo(x + Math.sin(q * Math.PI) * Math.sin(T / 30 + i) * amp, lerp(cy - Hh * 0.9, cy + Hh, q)); c.stroke();
+        if (near > 0.3) { const rr = ((T / 1200) % 1); c.strokeStyle = "rgba(" + P + "," + (1 - rr) * 0.5 * near + ")"; ring(c, x, cy - Hh * 0.9 - rr * Hh * 0.6, u * 0.02 + rr * u * 0.08); } }
+    },
+  },
+  calliope: {
+    passage(c, g, t, k, s, T) { // the canal under the coffers: water light ripples across a coffered ceiling, book stacks line the quays
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.5;
+      c.fillStyle = "#0b1016"; c.fillRect(0, 0, W, H); c.fillStyle = "#06090e"; c.beginPath(); c.moveTo(W * 0.2, H); c.lineTo(vx, vy); c.lineTo(W * 0.8, H); c.fill();
+      for (let i = 11; i >= 0; i--) { const { d, a } = recede(t, i, 12), w = W * 0.9 * d, y = vy - H * 0.45 * d; for (let j = 0; j < 5; j++) { const x = vx - w / 2 + j * w / 5, rip = 0.5 + 0.5 * Math.sin(T / 500 + i + j * 1.3 + s.x * 3); c.strokeStyle = "rgba(160,200,215," + (0.15 + 0.3 * rip) * a + ")"; c.lineWidth = 1 + d * 2; c.strokeRect(x + w * 0.02, y, w / 5 - w * 0.04, H * 0.08 * d); }
+        for (const sd of [-1, 1]) for (let b = 0; b < 6; b++) { const bx = vx + sd * W * (0.33 + b * 0.012) * d, bh = H * 0.22 * d * (0.6 + 0.4 * h(i * 6 + b)); c.fillStyle = "rgba(" + (90 + 60 * h(b + i) | 0) + "," + (60 + 40 * h(b + i + 1) | 0) + ",50," + a + ")"; c.fillRect(bx, vy + H * 0.35 * d - bh, W * 0.01 * d + 1, bh); } }
+    },
+    interior(c, g, t, k, s, T) { // the reading alcove: shelves wall to wall; one spine stands proud, and lingering near it draws it out a little more (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, mx = px(g, s), my = py(g, s), span = Math.min(W * 0.92, u * 1.9), x0 = cx - span / 2, rows = 5, rh = H * 0.13, y0 = H * 0.16;
+      c.fillStyle = "#120e0b"; c.fillRect(0, 0, W, H); glow(c, "160,200,215", cx, H * 0.05, u * 0.4, 0.25);
+      let px0 = 0, py0 = 0; for (let r = 0; r < rows; r++) { const y = y0 + r * rh; c.fillStyle = "#2a1f16"; c.fillRect(x0, y + rh * 0.9, span, rh * 0.08); let x = x0;
+        while (x < x0 + span) { const bw = u * (0.015 + 0.015 * h(x * 0.37 + r)), bh = rh * (0.6 + 0.28 * h(x * 0.11 + r)); c.fillStyle = "rgba(" + (70 + 80 * h(x + r) | 0) + "," + (50 + 50 * h(x * 2 + r) | 0) + "," + (40 + 30 * h(x * 3) | 0) + ",1)"; c.fillRect(x, y + rh * 0.9 - bh, bw - 1, bh); if (r === 2 && !px0 && x > cx) { px0 = x; py0 = y; } x += bw; } }
+      const pull = Math.max(seg(t, 0.5, 1) * 0.5, clamp(1 - Math.hypot(px0 - mx, py0 + rh * 0.5 - my) / (u * 0.2)) * clamp(s.dwell / 1200)), pw = u * 0.035, ph = rh * 0.82;
+      c.fillStyle = "rgba(0,0,0,0.5)"; c.fillRect(px0 + pw * 0.3, py0 + rh * 0.9 - ph, pw, ph); c.fillStyle = "rgba(200,170,110,1)"; c.fillRect(px0 - pull * pw * 0.8, py0 + rh * 0.9 - ph - pull * u * 0.01, pw, ph); glow(c, AMB, px0 + pw / 2, py0 + rh * 0.5, u * 0.08, 0.3 + 0.5 * pull);
+    },
+  },
+  games: {
+    passage(c, g, t, k, s, T) { // across the great board: stone and slate squares stream underfoot; carved pieces stand by, their shadows sliding with you
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.4, sh = s.x * 0.6;
+      c.fillStyle = "#0b0d12"; c.fillRect(0, 0, W, H);
+      const off = (t * 6) % 2; for (let r = 0; r < 14; r++) { const z0 = (r - off) / 14, z1 = (r + 1 - off) / 14; if (z1 <= 0) continue; const d0 = 0.05 + Math.pow(Math.max(0, z0), 2) * 1.6, d1 = 0.05 + Math.pow(z1, 2) * 1.6, y0 = vy + (H - vy) * d0 * 0.8, y1 = vy + (H - vy) * d1 * 0.8;
+        for (let cI = -4; cI < 4; cI++) { const lt = (cI + r + Math.floor(t * 6)) % 2 === 0; c.fillStyle = lt ? "rgba(200,198,190,0.55)" : "rgba(50,56,66,0.9)"; c.beginPath(); c.moveTo(vx + cI * W * 0.16 * d0, y0); c.lineTo(vx + (cI + 1) * W * 0.16 * d0, y0); c.lineTo(vx + (cI + 1) * W * 0.16 * d1, y1); c.lineTo(vx + cI * W * 0.16 * d1, y1); c.fill(); } }
+      for (let i = 5; i >= 0; i--) { const { d, a } = recede(t, i, 6, 1); for (const sd of [-1, 1]) { const x = vx + sd * W * 0.55 * d, y = vy + (H - vy) * d * 0.8, ph = H * 0.3 * d; c.fillStyle = "rgba(0,0,0," + 0.4 * a + ")"; c.beginPath(); c.ellipse(x + sh * ph, y, ph * 0.5, ph * 0.08, 0, 0, TAU); c.fill(); c.fillStyle = "rgba(215,210,200," + a + ")"; c.beginPath(); c.moveTo(x - ph * 0.15, y); c.lineTo(x + ph * 0.15, y); c.lineTo(x + ph * 0.06, y - ph * 0.7); c.lineTo(x - ph * 0.06, y - ph * 0.7); c.fill(); c.beginPath(); c.arc(x, y - ph * 0.8, ph * 0.1, 0, TAU); c.fill(); } }
+    },
+    interior(c, g, t, k, s, T) { // the game hall: a board table seen from above with carved pieces; the one under your pointer lifts and its shadow stretches (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.52, B = Math.min(W * 0.8, H * 0.7), q = B / 8, x0 = cx - B / 2, y0 = cy - B / 2, mx = px(g, s), my = py(g, s);
+      c.fillStyle = "#0c0e12"; c.fillRect(0, 0, W, H); glow(c, AMB, cx, cy, B * 0.8, 0.2); c.fillStyle = "#2a2018"; c.fillRect(x0 - q * 0.3, y0 - q * 0.3, B + q * 0.6, B + q * 0.6);
+      for (let r = 0; r < 8; r++) for (let i = 0; i < 8; i++) { c.fillStyle = (r + i) % 2 ? "rgba(55,60,70,1)" : "rgba(196,192,184,1)"; c.fillRect(x0 + i * q, y0 + r * q, q, q); }
+      for (let i = 0; i < 12; i++) { const col = (i * 5 + 1) % 8, row = i < 6 ? (i % 2) : 7 - (i % 2), x = x0 + (col + 0.5) * q, y = y0 + (row + 0.5) * q, lift = clamp(1 - Math.hypot(x - mx, y - my) / (q * 0.9));
+        c.fillStyle = "rgba(0,0,0,0.45)"; c.beginPath(); c.ellipse(x + q * (0.08 + 0.25 * lift), y + q * (0.08 + 0.25 * lift), q * 0.32, q * 0.32, 0, 0, TAU); c.fill();
+        c.fillStyle = i < 6 ? "rgba(225,220,210,1)" : "rgba(30,34,42,1)"; c.beginPath(); c.arc(x, y - lift * q * 0.15, q * (0.3 + 0.05 * lift), 0, TAU); c.fill(); c.strokeStyle = "rgba(200,170,110,0.7)"; lw(c, g); ring(c, x, y - lift * q * 0.15, q * 0.18); }
+    },
+  },
+  piano: {
+    passage(c, g, t, k, s, T) { // inside the instrument: strings run ahead into the dark and a wave of hammers rises under your pointer (silent: visual only)
+      const { W, H, u } = g, vx = W / 2, vy = H * 0.42, mx = px(g, s);
+      c.fillStyle = "#0b0a0a"; c.fillRect(0, 0, W, H); c.fillStyle = "#1a1210"; c.beginPath(); c.moveTo(0, H); c.lineTo(vx, vy); c.lineTo(W, H); c.fill();
+      for (let i = 0; i < 40; i++) { const ex = (i + 0.5) / 40 * W; c.strokeStyle = "rgba(200,180,140," + (0.25 + 0.2 * (i % 3 === 0)) + ")"; lw(c, g, 0.7); line(c, vx + (ex - vx) * 0.02, vy, ex, H); }
+      for (let i = 0; i < 40; i++) { const ex = (i + 0.5) / 40 * W, near = clamp(1 - Math.abs(ex - mx) / (W * 0.08)), lift = near * (0.5 + 0.5 * Math.sin(T / 120 + i)) * s.active + 0.1 * Math.max(0, Math.sin(T / 300 - i * 0.3)), y = H * 0.86 - lift * H * 0.06;
+        c.fillStyle = "rgba(225,215,195,1)"; c.fillRect(ex - W / 100, y, W / 50 - 2, H * 0.03); c.strokeStyle = "rgba(90,70,50,1)"; line(c, ex, y + H * 0.03, ex, H); }
+    },
+    interior(c, g, t, k, s, T) { // the recital room: a grand piano with its lid raised under one warm lamp; the keys under your pointer light in turn; the music stand is blank (planned placeholder)
+      const { W, H, u } = g, cx = W / 2, cy = H * 0.6, L = Math.min(W * 0.8, u * 1.1), mx = px(g, s), kx0 = cx - L / 2, kw = L / 36;
+      c.fillStyle = "#0c0a0a"; c.fillRect(0, 0, W, H); glow(c, AMB, cx, H * 0.18, u * 0.45, 0.45);
+      c.fillStyle = "#050405"; c.beginPath(); c.moveTo(kx0, cy); c.lineTo(kx0 + L, cy); c.quadraticCurveTo(kx0 + L * 1.05, cy - L * 0.2, kx0 + L * 0.7, cy - L * 0.35); c.lineTo(kx0, cy - L * 0.3); c.fill();
+      c.strokeStyle = "rgba(" + P + ",0.25)"; lw(c, g); line(c, kx0 + L * 0.1, cy - L * 0.3, kx0 + L * 0.45, cy - L * 0.62); line(c, kx0 + L * 0.45, cy - L * 0.62, kx0 + L * 0.7, cy - L * 0.35);
+      c.fillStyle = "rgba(230,224,210,0.9)"; c.fillRect(cx - L * 0.12, cy - L * 0.14, L * 0.24, L * 0.08);
+      for (let i = 0; i < 36; i++) { const x = kx0 + i * kw, lit = clamp(1 - Math.abs(x + kw / 2 - mx) / (kw * 1.5)) * (0.5 + 0.5 * s.active); c.fillStyle = "rgba(" + (225 + 30 * lit | 0) + "," + (220 + 15 * lit | 0) + "," + (205 - 30 * lit | 0) + ",1)"; c.fillRect(x + 1, cy, kw - 2, L * 0.09); if ([1, 3, 6, 8, 10].includes(i % 12)) { c.fillStyle = "#0a0a0c"; c.fillRect(x + kw * 0.6, cy, kw * 0.8, L * 0.055); } if (lit > 0.3) glow(c, AMB, x + kw / 2, cy + L * 0.05, kw * 2, lit * 0.5); }
+    },
+  },
+});
 export const JOURNEY_IDS = Object.freeze(Object.keys(JOURNEYS));
