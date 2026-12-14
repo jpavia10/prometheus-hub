@@ -366,7 +366,7 @@
       const low=knownCount(it.onHand)&&knownCount(it.par)&&it.onHand<it.par;
       const journal=Object.hasOwn(it,"procurement");
       const last=Array.isArray(it.stockAudit)&&it.stockAudit.length?it.stockAudit[it.stockAudit.length-1]:null;
-      const observed=it.observedAt?"Observed "+it.observedAt.slice(0,10):"Observation date unknown";
+      const observed=typeof it.observedAt==="string"&&it.observedAt?"Observed "+it.observedAt.slice(0,10):"Observation date unknown";
       stBox.append(h("div.kv"+(low?".qm-par-low":""),null,
         h("span",null,h("b",null,it.name||"Unnamed stock")," ",h("span.pill"+(low?".soon":""),null,observationText(it)+(knownCount(it.par)?" / "+it.par+" target":" / target unknown")),h("br"),
           h("span.stat-s",null,`${it.category||"Uncategorized"} · ${it.location||"Bin unknown"} · ${observed}${it.archived?" · Archived":""}${it.source==="owner-observation"?" · Owner observation":" · Legacy, unverified"}`),
@@ -501,7 +501,7 @@
     // Agora packaging check
     const agCard = h("div.qm-corridor", null,
       h("div.qm-cor-head", null, h("b", null, "Agora · Active Listing Packaging Coverage"), h("span.pill", null, `${xs.pkg.activeListings} listed / ${xs.pkg.shippingUnitsOnHand} mailers`)),
-      h("p.stat-s", null, xs.pkg.shortfall > 0 ? `Short by ${xs.pkg.shortfall} shipping mailer(s)/box(es) if all active Agora listings sell.` : "Shipping stock covers 100% of active Agora listings.")
+      h("p.stat-s", null, !xs.pkg.coverageKnown ? "Packaging count is unknown or incomplete. Review physical containers before planning supplies." : xs.pkg.shortfall > 0 ? `Estimated shortage of ${xs.pkg.shortfall} parcel containers if all active listings sell; verify package sizes and units.` : "Recorded candidate containers meet this simple count estimate; size and units still need review.")
     );
     if (xs.pkg.shortfall > 0) {
       agCard.append(h("button.btn.quiet.small", {
