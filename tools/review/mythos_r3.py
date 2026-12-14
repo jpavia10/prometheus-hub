@@ -242,10 +242,15 @@ def run(base, out):
             sp = S()
             p.locator(".lt-pack").scroll_into_view_if_needed(); p.wait_for_timeout(250)
             r["pack_tiles"] = p.locator(".lt-itile").count()
-            p.locator(".lt-itile summary", has_text="Lamp oil").first.click(); p.wait_for_timeout(200)
+            # the compose box is sticky at the bottom of the story, so bring each control to the middle before tapping it,
+            # as a player scrolls; otherwise the click can land on the input box sitting over it
+            oil = p.locator(".lt-itile summary", has_text="Lamp oil").first
+            oil.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150); oil.click(); p.wait_for_timeout(200)
             r["pack_clipped"] = p.evaluate(CLIP_JS, ".lt-pack")
             p.screenshot(path=f"{out}/{name}-4b-pack.png")
-            p.get_by_role("button", name="Give the Lamp oil to Ilo", exact=True).click(); p.wait_for_selector(".lt-confirm", timeout=5000)
+            give = p.get_by_role("button", name="Give the Lamp oil to Ilo", exact=True)
+            give.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+            give.click(); p.wait_for_selector(".lt-confirm", timeout=5000)
             shown = p.locator(".lt-proposal").inner_text()
             p.click(".lt-confirm"); settle(sp["rev"])
             held = p.evaluate("(() => { const w = window.MYTHOS_TABLE.world, it = w.items.find((x) => x.name === 'Lamp oil'), c = w.characters.find((x) => x.id === it.holder); return { holder: c ? c.name : it.holder || 'pack', carries: [...document.querySelectorAll('.lt-carries')].map((x) => x.textContent) }; })()")
