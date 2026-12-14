@@ -161,6 +161,32 @@
     const p = places.find((x) => x.id === t) || places.find((x) => lower(x.name) === lower(t)) || places.find((x) => lower(x.name) === lower(t.replace(/^the\s+/i, "")));
     return p ? { value: p.id } : { error: `There's no place called "${t}".` };
   }
+  /* Memories: a place or a character can remember. "Glass Reef remembers: the hull scraped here" is kept as an ordinary
+     fact, written with the owner's own name, so it persists, undoes, replays and branches like any fact. A rule can ask
+     "Mara remembers lied", and the party is reminded of a place's memories each time it arrives there. */
+  function memOwner(w, raw) {
+    const t = String(raw == null ? "" : raw).trim();
+    if (!t) return null;
+    const p = placeValue(w, t);
+    if (!p.error && p.value) return placeOf(w, p.value);
+    return (w.characters || []).find((c) => lower(c.name) === lower(t)) || null;
+  }
+  /** readMemory(w, "Mara remembers: Ilo lied") -> { fact } | { error } | null (not a memory). */
+  function readMemory(w, clause) {
+    const m = /^(.+?)\s+remembers?\s*:\s*(.+)$/i.exec(String(clause || "").trim());
+    if (!m) return null;
+    const who = memOwner(w, m[1]);
+    if (!who) return /^fact\s*[:\-–—]|\b(?:then|else|vs|check|roll|choose)\b/i.test(m[1]) ? null : { error: `There's no place or person called "${m[1].trim()}" to remember that.` };
+    const what = m[2].trim().replace(/[.!]$/, "");
+    const fact = `${who.name} remembers: ${what}`;
+    if (!what || !okText(fact, LIMITS.fact)) return { error: `A memory is limited to ${LIMITS.fact} plain characters.` };
+    return { fact };
+  }
+  /** memoriesOf(state, name) -> what a place or person remembers, oldest first. */
+  function memoriesOf(st, name) {
+    const head = lower(name) + " remembers: ";
+    return (st.facts || []).filter((f) => lower(f).startsWith(head)).map((f) => f.slice(head.length));
+  }
   /* Who or where holds an item: "" is the party's pack, a character's id, or a place's id (it lies there). */
   function holderValue(w, raw) {
     const t = typeof raw === "string" ? raw.trim() : "";
@@ -301,6 +327,11 @@
       }
     }
     if ((m = /^fact\s*[:\-–—]?\s*(.+)$/i.exec(t))) { const f = lower(m[1].trim()); return { test: (s) => s.facts.some((x) => lower(x) === f) }; }
+    if ((m = /^(.+?)\s+remembers?\s*:?\s+(.+)$/i.exec(t))) {
+      const who = memOwner(w, m[1]), what = lower(m[2].trim());
+      if (!who) return { error: `There's no place or person called "${m[1].trim()}".` };
+      return { test: (s) => memoriesOf(s, who.name).some((x) => lower(x).includes(what)) };
+    }
     if ((m = /^not\s+(.+)$/i.exec(t))) {
       const sl = targetByName(w, m[1]);
       if (sl && sl.type === "boolean") return { test: (s) => sl.get(s) !== true };
@@ -345,6 +376,8 @@
         if (!okText(f, LIMITS.fact)) return { error: `A fact is limited to ${LIMITS.fact} plain characters.` };
         list.push({ fact: f }); continue;
       }
+      const mem = readMemory(w, c);
+      if (mem) { if (mem.error) return mem; list.push({ fact: mem.fact }); continue; }
       const e = readEffect(w, c);
       if (!e) return { error: `"${c}" isn't a change I can read.` };
       if (e.error) return e;
@@ -1031,6 +1064,8 @@
     };
     const runEffects = (list, where) => {
       for (const c of list) {
+        const mem = readMemory(world, c);
+        if (mem) { if (mem.error) errors.push(mem.error); else addFact(mem.fact); continue; }
         const e = readEffect(world, c);
         if (!e) { errors.push(`"${c}" isn't a change I can read${where ? " " + where : ""}.`); continue; }
         if (e.error) { errors.push(e.error); continue; }
@@ -1069,6 +1104,8 @@
     for (const clause of clauses) {
       let m;
       if ((m = /^fact\s*[:\-–—]\s*(.+)$/i.exec(clause))) { addFact(m[1].trim()); continue; }
+      const mem = readMemory(world, clause);
+      if (mem) { if (mem.error) errors.push(mem.error); else addFact(mem.fact); continue; }
       if ((m = /^roll\s+(\d{0,2})d(\d{1,4})\s*(?:([+\-−])\s*(\d{1,4}))?(?:\s+(?:vs\.?|against|dc)\s*(\d{1,5}))?(?:\s+then\s+(.+?))?(?:\s+else\s+(.+))?$/i.exec(clause))) {
         const count = m[1] ? Number(m[1]) : 1, sides = Number(m[2]), mod = m[4] ? (m[3] === "+" ? 1 : -1) * Number(m[4]) : 0;
         if (count < 1 || count > LIMITS.dice || sides < 2 || sides > LIMITS.sides || Math.abs(mod) > LIMITS.mod) { errors.push("Dice go from 1d2 to 20d1000, with a bonus up to 1000."); continue; }
@@ -1127,7 +1164,12 @@
     if (!errors.length) react();
     function react() {
       const at = slot(world, "at");
-      if (at && at.get(st) !== at.get(world) && at.get(st)) { const p = placeOf(world, at.get(st)); beat("place", p.text ? `${p.name}. ${p.text}` : `${p.name}.`); }
+      if (at && at.get(st) !== at.get(world) && at.get(st)) {
+        const p = placeOf(world, at.get(st));
+        beat("place", p.text ? `${p.name}. ${p.text}` : `${p.name}.`);
+        const kept = memoriesOf(st, p.name).slice(-2);
+        if (kept.length) beat("place", `${p.name} remembers: ${kept.join("; ")}.`);
+      }
       const turnNo = world.turns + 1;
       for (const r of world.rules || []) {
         if (r.once && slot(world, "rule." + r.id).get(st)) continue;
@@ -1665,10 +1707,11 @@
       place: here ? { name: here.name, text: here.text, paths: (world.places || []).filter((p) => p.id !== here.id && !reachable(world, work(world), p.id)).map((p) => p.name) } : null,
       quests: (world.quests || []).map((q) => ({ title: q.title, done: (marks.done || []).includes(q.id) })),
       items: (world.items || []).map((x) => ({ name: x.name, count: x.qty, with: whereIs(world, x), text: x.text })),
+      memories: [...(world.places || []), ...world.characters].map((o) => ({ who: o.name, remembers: memoriesOf(world, o.name).slice(-6) })).filter((x) => x.remembers.length),
       waiting: pending ? { event: pending.title, text: pending.text, choices: pending.choices.map((c) => c.label) } : null,
       facts: world.facts.slice(-20), recent,
       grammar: ["<Field> +N / -N / = value", "set <Field> to <value>", "toggle <Field>", "gain/lose N <Field>", "<Name> <Stat> +N", "<A> and <B> <Relation> +N",
-        "go to <Place>", "get/use/drop <Item>", "give <Item> to <Name>", "fact: <new fact>", "roll NdS[+M] [vs T then … else …]", "check <Stat> vs T [with <Name>]", "choose N"],
+        "go to <Place>", "get/use/drop <Item>", "give <Item> to <Name>", "fact: <new fact>", "<Place or Name> remembers: <what>", "roll NdS[+M] [vs T then … else …]", "check <Stat> vs T [with <Name>]", "choose N"],
       cues: caps ? [...caps.values()].filter((c) => c.status === "available" || (opts.providers || []).includes(c.provider)).map((c) => ({ id: c.id, kind: c.kind, does: c.describe, lasts: c.lifetime, params: c.params })) : [],
       answer: { narration: "prose, no effects", effects: ["effect clauses from the grammar"], facts: ["new facts"], cues: [{ cue: "an id from cues", params: {} }] },
     };
@@ -1927,5 +1970,5 @@
 
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL,
-    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName };
+    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf };
 });
