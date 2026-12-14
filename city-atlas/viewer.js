@@ -331,7 +331,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWo
 const artVariant=new URLSearchParams(location.search).get('hearth-light');
 if(artVariant!==null)import('./lantern/preview.mjs').then(({preview})=>{
  lantern=preview({root:world,initial:artVariant,emblem:icon(P.hearth),
-   readView:()=>({id:active||place,view,w:W,h:H,show:visible&&!entryMode,reduced:motion}),
+   readView:()=>({id:active||place,plate:frame,view,w:W,h:H,show:visible&&!entryMode,reduced:motion}),
    home:()=>go('hearth-district','hearth'),openApp:()=>{if(!busy&&!routing&&P.hearth.route)location.assign(P.hearth.route)}});
 }).catch(()=>{/* The original map, directory and pins are sufficient without this trial. */});
 const welcome=()=>{if(mobile()&&place==='city')message('Swipe sideways to explore · Tap a district')};
