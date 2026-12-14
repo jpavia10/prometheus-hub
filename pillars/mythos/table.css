@@ -593,3 +593,12 @@ textarea.lt-g-in { resize: vertical; }
 .lt-foretold li { line-height: 1.45; overflow-wrap: anywhere; }
 .lt-foretold li b { font-weight: 600; color: color-mix(in srgb, var(--lt-ember, #c4552d) 80%, var(--lt-ink, currentColor)); margin-right: 2px; }
 .lt-foretold li + li { margin-top: 2px; }
+
+/* what a person could do here: tap to have the storyteller propose it */
+.lt-deeds { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.lt-deed { min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(240, 201, 138, .35); background: rgba(240, 201, 138, .08); color: var(--lt-parch); font: 500 13px var(--sans); cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+.lt-deed:hover, .lt-deed:focus-visible { background: rgba(240, 201, 138, .18); border-color: var(--lt-amber); }
+.lt-deed.lt-k-heart { border-color: rgba(201, 184, 234, .45); background: rgba(201, 184, 234, .08); }
+.lt-deed.lt-k-mind { border-color: rgba(120, 200, 230, .4); background: rgba(120, 200, 230, .07); }
+.lt-deed:disabled { opacity: .45; cursor: default; }
+@media (pointer: coarse) { .lt-deed { min-height: 44px; } }

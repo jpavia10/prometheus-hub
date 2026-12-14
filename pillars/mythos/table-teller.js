@@ -58,6 +58,8 @@
   }
   /** The scene as the storyteller sees it: who acts, where, with whom, and what the world can spend or gain. */
   /* names inside a check's branches: commas and semicolons would split the clause, so they become spaces */
+  const MEND = /hull|armou?r|integrity|sails?|walls?|shields?|gear|ship|boat|cart|wagon|roof|fort|barricade/i;
+  const FORAGE = /food|ration|suppl|water|provision|forage/i;
   const RUSH = /\b(?:rush|rushes|rushing|hurry|hurries|hurrying|race|races|racing|push on|pushes on|press on|presses on|cut corners|cuts corners|without stopping|run before|runs before)\b/i;
   const plainName = (n) => String(n || "").replace(/[,;]+/g, " ").replace(/\s+/g, " ").trim();
   function read(world, intent) {
@@ -206,6 +208,42 @@
     return { narration: clean(parts.join(" "), 600), effects, facts, cues: [], why, source: "loom" };
   }
 
+  /* ---------- what a person in the scene could do: a few told intents built from the world as it stands ----------
+     offers(world, charId) -> [{ label, intent, kind, why }]. Each intent goes to the storyteller like typed words, so
+     nothing here changes the world; it only reads the scene: where they are, who they're bound to, what they remember. */
+  function offers(world, charId, max = 4) {
+    const cast = world.characters || [], me = cast.find((c) => c.id === charId);
+    if (!me) return [];
+    const marks = world.marks || {};
+    if (marks.pending) return [];
+    const here = marks.at ? (world.places || []).find((p) => p.id === marks.at) : null;
+    const stats = (world.charFields || []).filter((f) => f.type === "int");
+    const has = (k) => stats.some((f) => KINDS[k].stat.test(f.label));
+    const a = plainName(me.name), out = [];
+    const add = (label, intent, kind, why) => { if (!out.some((o) => o.intent === intent)) out.push({ label, intent, kind, why }); };
+    /* the people they're bound to come first: what they remember of each other decides the offer */
+    const bonds = (world.relations || []).filter((r) => r.a === me.id || r.b === me.id)
+      .map((r) => ({ r, other: cast.find((c) => c.id === (r.a === me.id ? r.b : r.a)) })).filter((x) => x.other);
+    for (const { r, other } of bonds.slice(0, 2)) {
+      const b = plainName(other.name);
+      const held = E.memoriesOf ? E.memoriesOf(world, other.name).filter((m) => mentions(m, me.name)) : [];
+      if (held.some((m) => /\blet (?:them|him|her) down\b/i.test(m))) add(`Make amends with ${b}`, `${a} apologizes to ${b}`, "heart", `${b} remembers being let down.`);
+      else if (r.value < 0) add(`Talk it out with ${b}`, `${a} talks with ${b}`, "heart", `Their ${r.label} is low.`);
+      else add(`Comfort ${b}`, `${a} comforts ${b}`, "heart", `${b} is close by.`);
+    }
+    if (here && has("mind")) add(`Search ${plainName(here.name)}`, `${a} searches ${plainName(here.name)}`, "mind", "Someone sharp might find what lies here.");
+    /* the most worn-down thing that hands can fix: mend what is built, forage for what is eaten */
+    const fixable = world.fields.filter((f) => f.type === "int" && (MEND.test(f.label) || FORAGE.test(f.label)) && Number.isFinite(f.max) && world.values[f.id] < f.max);
+    const worn = fixable.sort((x, y) => (world.values[x.id] - x.max) - (world.values[y.id] - y.max))[0];
+    if (worn && has("body")) {
+      const n = plainName(worn.label);
+      if (MEND.test(worn.label)) add(`Mend the ${n}`, `${a} repairs the ${n}`, "body", `${worn.label} is below its best.`);
+      else add(`Forage for ${n}`, `${a} forages for ${lower(n)}`, "body", `${worn.label} is running low.`);
+    }
+    if (!here && has("mind")) add("Look around", `${a} looks around`, "mind", "");
+    return out.slice(0, max);
+  }
+
   /* ---------- the brief for any other storyteller ---------- */
   const SCHEMA = {
     type: "object", additionalProperties: false, required: ["narration", "effects"],
@@ -320,5 +358,5 @@
     { id: "device", name: "On-device model", detail: "A model your browser already runs locally, when it offers one." },
     { id: "paste", name: "Another AI", detail: "Copy a brief to any AI you choose and paste its answer back." },
   ];
-  return { PROVIDERS, SCHEMA, loom, read, prompt, parse, deviceStatus, device, tell, MAX_ANSWER };
+  return { PROVIDERS, SCHEMA, loom, read, offers, prompt, parse, deviceStatus, device, tell, MAX_ANSWER };
 });

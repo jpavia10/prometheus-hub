@@ -522,7 +522,8 @@
           el("b", { text: c.name }),
           (world.charFields || []).length ? el("span", { class: "lt-stats" }, ...(world.charFields || []).map((f) => el("span", null, el("small", { text: f.label }), show(c.stats[f.id])))) : null,
           carries.length ? el("span", { class: "lt-carries" }, "Carries ", carries.map((x) => x.name + (x.qty > 1 ? ` ×${x.qty}` : "")).join(", ")) : null,
-          E.memoriesOf(world, c.name).length ? el("span", { class: "lt-mem", title: E.memoriesOf(world, c.name).join("\n") }, "Remembers ", E.memoriesOf(world, c.name).slice(-1)[0]) : null);
+          E.memoriesOf(world, c.name).length ? el("span", { class: "lt-mem", title: E.memoriesOf(world, c.name).join("\n") }, "Remembers ", E.memoriesOf(world, c.name).slice(-1)[0]) : null,
+          offerView(c));
       })),
       rels.length ? el("ul", { class: "lt-bonds", "aria-label": "Bonds" }, ...rels.map((r) => {
         const lo = typeof r.min === "number" ? r.min : -10, hi = typeof r.max === "number" ? r.max : 10, pct = hi === lo ? 50 : Math.round(((r.value - lo) / (hi - lo)) * 100);
@@ -537,6 +538,14 @@
       scene.append(el("ul", { class: "lt-qstrip", "aria-label": "Quests" }, ...qs.map((q) => el("li", { class: "lt-q" + (done.has(q.id) ? " lt-q-done" : "") },
         el("i", { class: "lt-qseal", "aria-hidden": "true" }), el("b", { text: q.title }), el("span", { text: done.has(q.id) ? "Done" : q.text || q.goal })))));
     }
+  }
+
+  /* what this person could do here: told intents, read from the scene; a tap asks the chosen storyteller, nothing is saved until confirmed */
+  function offerView(c) {
+    const list = TL && TL.offers ? TL.offers(world, c.id) : [];
+    if (!list.length) return null;
+    return el("div", { class: "lt-deeds", role: "group", "aria-label": `What ${c.name} could do` },
+      ...list.map((o) => el("button", { class: "lt-deed lt-k-" + o.kind, type: "button", "data-tell": o.intent, title: o.why || null, disabled: busy || telling ? true : null }, o.label)));
   }
 
   /* ---------- the pack: what the party carries, what each one holds, and what lies here ---------- */
@@ -1412,6 +1421,8 @@
   pane.addEventListener("click", (e) => {
     const g = e.target.closest("[data-go]");
     if (g && pane.contains(g) && !g.disabled) { previewAction(g.dataset.go); return; }
+    const tl = e.target.closest("[data-tell]");
+    if (tl && pane.contains(tl) && !tl.disabled) { if (!world || busy || telling) return; input.value = tl.dataset.tell; grow(); tell(); return; }
     const ch = e.target.closest("[data-choice]");
     if (ch && pane.contains(ch)) { previewAction(chooseAction(Number(ch.dataset.choice))); return; }
     const rv = e.target.closest("[data-rev].lt-rev");

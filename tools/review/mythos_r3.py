@@ -155,6 +155,17 @@ def run(base, out):
             p.locator(".lt-foretold").scroll_into_view_if_needed(); p.wait_for_timeout(200)
             p.screenshot(path=f"{out}/{name}-2c-foretold.png")
 
+            # scene deeds: each person offers what fits the scene; a tap asks the storyteller, nothing changes until confirmed
+            while answer_card(): pass
+            sd = S()
+            r["deeds"] = p.evaluate("[...document.querySelectorAll('.lt-token')].map((t) => [t.querySelector('b').textContent, [...t.querySelectorAll('.lt-deed')].map((b) => b.textContent)])")
+            p.locator(".lt-deed").first.scroll_into_view_if_needed(); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-2d-deeds.png")
+            p.click(".lt-deed >> nth=0"); p.wait_for_selector(".lt-confirm", timeout=5000)
+            r["deed_preview"] = p.evaluate("({ intent: document.querySelector('#lt-action').value, ok: !!(window.MYTHOS_TABLE.proposal && window.MYTHOS_TABLE.proposal.ok), rev: window.MYTHOS_TABLE.world.rev })")
+            p.keyboard.press("Escape"); p.wait_for_timeout(150)
+            r["deeds_ok"] = all(len(d[1]) > 0 for d in r["deeds"]) and r["deed_preview"]["ok"] and r["deed_preview"]["rev"] == sd["rev"] and bool(r["deed_preview"]["intent"])
+
             # another AI: copy the brief, refuse malformed answers with reasons, repair a fenced one, name the dropped cue
             p.click("[data-act=teller][data-teller=paste]"); p.wait_for_selector("#lt-answer", timeout=5000)
             p.click("[data-act=copybrief]"); p.wait_for_timeout(300)
@@ -282,7 +293,7 @@ def run(base, out):
             r["outside_writes"], r["network_during_play"], r["errors"] = changed, during, errors
             checks = ["teller_offered", "no_device_model_offered", "offline_ok", "nothing_saved_before_confirm", "deterministic", "six_told_turns",
                       "brief_copied", "malformed_refused_ok", "pasted_turn_ok", "interrupted_kept", "two_tabs_ok", "damaged_save_kept",
-                      "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "genesis_ok", "genesis_told"]
+                      "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "genesis_ok", "genesis_told"]
             clip = [x for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped") for x in r[k]["bad"]]
             side = any(r[k].get("sideways") for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped"))
             failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \
