@@ -31,7 +31,7 @@ with sync_playwright() as p:
         assert page.locator("#onhand").inner_text()=="11"
         assert page.locator("#incoming").inner_text()=="2"
         page.locator("#retry").click()
-        page.get_by_role("status").get_by_text("No duplicate stock movement",exact=False).wait_for()
+        page.wait_for_function("document.querySelector('#status').textContent.includes('No duplicate stock movement')")
         assert page.locator("#onhand").inner_text()=="11"
         assert page.locator("#revision").inner_text()=="3"
         movement("return",1)
@@ -44,6 +44,21 @@ with sync_playwright() as p:
         assert page.locator("#revision").inner_text()=="0"
         page.locator("#stock").select_option("demo-mailers")
         assert page.locator("#onhand").inner_text()=="10"
+        movement("reserve",4)
+        assert page.locator("#reserved").inner_text()=="4"
+        assert page.locator("#available").inner_text()=="6"
+        movement("consume",2)
+        assert page.locator("#onhand").inner_text()=="8"
+        assert page.locator("#available").inner_text()=="4"
+        page.locator("#retry").click()
+        page.wait_for_function("document.querySelector('#status').textContent.includes('No duplicate stock movement')")
+        assert page.locator("#onhand").inner_text()=="8"
+        assert page.locator("#available").inner_text()=="4"
+        movement("consume-reserved",2)
+        assert page.locator("#onhand").inner_text()=="6"
+        assert page.locator("#reserved").inner_text()=="2"
+        movement("release",2)
+        assert page.locator("#available").inner_text()=="6"
         assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors,errors
