@@ -1,1 +1,1 @@
-deck d194 atlas3-camera1 2026-12-13 portrait full-bleed pan, covered transitions and DPR-correct First Fire handoff
+deck d194 atlas3-camera1-parallax1 2026-12-13 First Fire · Parallax, live camera handoff

@@ -16,13 +16,24 @@ def capture(ctx, dev, port, a, shots):
     pg.clock.set_fixed_time(clock.replace(tzinfo=ZoneInfo("America/Los_Angeles")))
     root = f"http://127.0.0.1:{port}/index.html"
     live = os.path.isfile(os.path.join(a.site, "city-atlas/first-fire/arrival.js"))
-    seen = 'prometheus.atlas.firstFire.v1'
+    parallax = os.path.exists(os.path.join(a.site, "city-atlas/first-fire/opal.webp"))
+    if parallax:
+        from parallax import PROBE
+        pg.add_init_script('('+PROBE+')()')
+    cosmos = False
+    if live:
+        with open(os.path.join(a.site, "city-atlas/first-fire/arrival.js")) as src:
+            cosmos = 'prometheus.atlas.firstFire.v2' in src.read()
+    seen = 'prometheus.atlas.firstFire.' + ('v2' if cosmos else 'v1')
 
     def shot(key, title):
         file = f"first-fire-{key}-{dev}.png"
+        timestamp = pg.evaluate("window.measure?.frames?.at(-1)?.[0]") if parallax else None
+        if timestamp is not None and key not in ("city","issue"):
+            title = f"First Fire · {timestamp:.2f} s before capture"
         pg.screenshot(path=os.path.join(a.out, file))
         shots.append(dict(route="first-fire-"+key, title=title, path="index.html",
-                          device=dev, file=file, ready=not errors, errors=errors.copy()))
+                          device=dev, file=file, lastRenderBeforeCapture=timestamp, ready=not errors, errors=errors.copy()))
 
     def expect(expr, reason):
         if not pg.evaluate(expr):
@@ -41,9 +52,19 @@ def capture(ctx, dev, port, a, shots):
         pg.goto(root)
         if live:
             pg.wait_for_selector("#first-fire[data-phase=playing]")
-        pg.wait_for_timeout(4030)
+        start = pg.evaluate("performance.now()")
+
+        def until(ms):
+            pg.wait_for_timeout(max(0, ms + start - pg.evaluate("performance.now()")))
+
+        if cosmos:
+            for ms, key, title in [(2160, "origin", "Stealing a star"), (5260, "witness", "Awakening"),
+                                   (7630, "world", "Nine suns"), (10210 if parallax else 9800, "glass", "Forty-two pieces")]:
+                until(ms)
+                shot(key, "The First Fire · " + title)
+        until(11230 if cosmos else 4030)
         shot("seal", "The First Fire · Bronze and laurel")
-        pg.wait_for_timeout(2740)
+        until(13970 if cosmos else 6770)
         shot("doors", "The First Fire · Crossing the threshold")
         if live:
             city()

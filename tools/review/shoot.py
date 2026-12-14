@@ -53,7 +53,7 @@ def main():
         for dev, opts in DEVICES.items():
             ctx = b.new_context(**opts, timezone_id="America/Los_Angeles", locale="en-US", reduced_motion="no-preference")
             ctx.add_init_script(SKIP_INTRO)
-            if a.first_fire or (not a.routes and os.getenv("GITHUB_REF_NAME") == "astra/first-fire"):
+            if a.first_fire or (not a.routes and os.getenv("GITHUB_REF_NAME") in ("astra/first-fire", "astra/first-fire-cosmos", "astra/first-fire-parallax")):
                 from first_fire import capture
                 capture(ctx, dev, port, a, shots)
             for r in routes:
@@ -84,10 +84,15 @@ def main():
                 shots.append({"route": r["id"], "title": r.get("title", r["id"]), "path": r["path"], "device": dev, "file": f, "ready": ok, "errors": errs})
                 pg.close()
             ctx.close()
+        if (a.first_fire or (not a.routes and os.getenv("GITHUB_REF_NAME")=="astra/first-fire-parallax")) and os.path.exists(os.path.join(a.site,"city-atlas/first-fire/opal.webp")):
+            from parallax import capture as motion_proof
+            motion_proof(b,port,a,shots,SKIP_INTRO)
         b.close()
     srv.shutdown()
     m = {"label": a.label, "commit": sha, "taken": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "clock": a.now,
          "devices": {k: v["viewport"] for k, v in DEVICES.items()}, "shots": shots}
+    if any(s["device"]=="ultrawide" for s in shots):
+        m["devices"]["ultrawide"] = {"width":3440,"height":1440}
     json.dump(m, open(os.path.join(a.out, "manifest.json"), "w"), indent=1)
     print(f"{a.label}: {sum(1 for s in shots if s['file'])} shots at {sha[:8]}, {sum(len(s['errors']) for s in shots)} page errors")
 
