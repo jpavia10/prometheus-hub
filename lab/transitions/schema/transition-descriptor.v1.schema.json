@@ -1,0 +1,507 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://jpavia10.github.io/prometheus-hub/lab/transitions/schema/transition-descriptor.v1.schema.json",
+ "title": "Prometheus transition descriptor v1",
+ "description": "Describes what may play over a destination while (never before) it opens. Navigation is never gated by a descriptor. Asset ids are kit/media/manifest.json ids (<pack>/<name>@<rev>); destination pillars are the 42 stable V4.1 IDs. Enforced at runtime by lab/transitions/plan.mjs validateDescriptor().",
+ "type": "object",
+ "required": [
+  "descriptor",
+  "version",
+  "id",
+  "origin",
+  "destination",
+  "style",
+  "anchors",
+  "levels",
+  "variants",
+  "accessibility",
+  "audio",
+  "resources",
+  "fallback"
+ ],
+ "properties": {
+  "descriptor": {
+   "const": "prometheus.transition"
+  },
+  "version": {
+   "const": 1
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^tx\\.[a-z0-9~*-]+\\.[a-z0-9-]+\\.v\\d+$"
+  },
+  "origin": {
+   "type": "object",
+   "required": [
+    "scene"
+   ],
+   "properties": {
+    "scene": {
+     "$ref": "#/$defs/scene"
+    },
+    "anchor": {
+     "$ref": "#/$defs/anchor"
+    }
+   }
+  },
+  "destination": {
+   "type": "object",
+   "required": [
+    "pillar",
+    "scene",
+    "route",
+    "routeKind"
+   ],
+   "properties": {
+    "pillar": {
+     "enum": [
+      "observatory",
+      "aether",
+      "elysium",
+      "athenaeum",
+      "academia",
+      "archimedes",
+      "aesthetica",
+      "polis",
+      "records",
+      "privacy",
+      "continuity",
+      "aegis",
+      "hearth",
+      "garage",
+      "bastion",
+      "demeter",
+      "ambrosia",
+      "artemis",
+      "kairos",
+      "hermes",
+      "presence",
+      "selling",
+      "kin",
+      "chronicle",
+      "apollo",
+      "argus",
+      "dionysia",
+      "orpheus",
+      "calliope",
+      "games",
+      "mythos",
+      "piano",
+      "foundry",
+      "forge",
+      "daedalus",
+      "atlas",
+      "iris",
+      "titan",
+      "midas",
+      "icarus",
+      "odyssey",
+      "quartermaster"
+     ]
+    },
+    "scene": {
+     "$ref": "#/$defs/scene"
+    },
+    "route": {
+     "type": "string",
+     "minLength": 1
+    },
+    "routeKind": {
+     "enum": [
+      "hub-page",
+      "in-document",
+      "external-gateway"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "style": {
+   "type": "object",
+   "required": [
+    "signature"
+   ],
+   "properties": {
+    "signature": {
+     "type": "string",
+     "pattern": "^[a-z0-9-]+$"
+    },
+    "family": {
+     "type": "string"
+    },
+    "grammar": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "approach",
+       "landmark-match",
+       "threshold",
+       "arrival"
+      ]
+     }
+    },
+    "motif": {
+     "type": "string"
+    }
+   }
+  },
+  "anchors": {
+   "type": "object",
+   "required": [
+    "entry",
+    "exit"
+   ],
+   "properties": {
+    "entry": {
+     "$ref": "#/$defs/anchor"
+    },
+    "exit": {
+     "$ref": "#/$defs/anchor"
+    }
+   }
+  },
+  "levels": {
+   "type": "object",
+   "required": [
+    "direct",
+    "expressive",
+    "immersive"
+   ],
+   "properties": {
+    "direct": {
+     "type": "object",
+     "properties": {
+      "durationMs": {
+       "const": 0
+      },
+      "layers": {
+       "maxItems": 0
+      }
+     }
+    },
+    "expressive": {
+     "$ref": "#/$defs/level",
+     "properties": {
+      "durationMs": {
+       "maximum": 1600
+      }
+     }
+    },
+    "immersive": {
+     "$ref": "#/$defs/level",
+     "properties": {
+      "durationMs": {
+       "maximum": 8000
+      }
+     }
+    }
+   }
+  },
+  "variants": {
+   "type": "object",
+   "required": [
+    "portrait",
+    "landscape",
+    "ultrawide"
+   ],
+   "properties": {
+    "portrait": {
+     "$ref": "#/$defs/variant"
+    },
+    "landscape": {
+     "$ref": "#/$defs/variant"
+    },
+    "ultrawide": {
+     "$ref": "#/$defs/variant"
+    }
+   }
+  },
+  "accessibility": {
+   "type": "object",
+   "required": [
+    "reducedMotion",
+    "flashSafe",
+    "announce"
+   ],
+   "properties": {
+    "reducedMotion": {
+     "enum": [
+      "poster-crossfade",
+      "fade",
+      "instant"
+     ]
+    },
+    "reducedMotionMs": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 400
+    },
+    "flashSafe": {
+     "const": true
+    },
+    "announce": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "audio": {
+   "type": "object",
+   "required": [
+    "default"
+   ],
+   "properties": {
+    "default": {
+     "const": "off"
+    },
+    "source": {
+     "enum": [
+      "synth",
+      "none"
+     ]
+    },
+    "synth": {
+     "type": "string"
+    },
+    "peakGain": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 0.5
+    }
+   }
+  },
+  "resources": {
+   "type": "object",
+   "properties": {
+    "maxBytes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "requiresWebGL": {
+     "type": "boolean"
+    },
+    "optionalWebGL": {
+     "type": "boolean"
+    },
+    "prefetch": {
+     "enum": [
+      "none",
+      "on-intent",
+      "idle"
+     ]
+    },
+    "readsDestinationData": {
+     "type": "boolean"
+    }
+   }
+  },
+  "fallback": {
+   "type": "object",
+   "required": [
+    "assetTimeoutMs",
+    "hardCapMs",
+    "offline"
+   ],
+   "properties": {
+    "order": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "procedural",
+       "poster",
+       "instant"
+      ]
+     }
+    },
+    "assetTimeoutMs": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 3000
+    },
+    "hardCapMs": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9000
+    },
+    "offline": {
+     "enum": [
+      "procedural",
+      "poster",
+      "instant"
+     ]
+    }
+   }
+  },
+  "provenance": {
+   "type": "string"
+  },
+  "interior": {
+   "type": "object",
+   "description": "Honest interior status (V4.1 interiorStatus). 'planned' = the arrival scene is a labelled placeholder preview; 'completed' only when a reviewed interior exists.",
+   "required": [
+    "status"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "planned",
+      "completed"
+     ]
+    },
+    "preview": {
+     "enum": [
+      "procedural-placeholder",
+      "none",
+      "interior"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "destination": {
+      "properties": {
+       "pillar": {
+        "enum": [
+         "titan",
+         "midas"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "destination": {
+      "properties": {
+       "routeKind": {
+        "const": "external-gateway"
+       }
+      }
+     },
+     "resources": {
+      "required": [
+       "readsDestinationData"
+      ],
+      "properties": {
+       "readsDestinationData": {
+        "const": false
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "$defs": {
+  "scene": {
+   "type": "string",
+   "pattern": "^(\\*|city|district:[a-z0-9-]+|exterior:[a-z0-9-]+|interior:[a-z0-9-]+|app:[a-z0-9-]+)$"
+  },
+  "anchor": {
+   "enum": [
+    "WORLD",
+    "IRIS",
+    "VEIL",
+    "SHAFT",
+    "HORIZON"
+   ]
+  },
+  "assetId": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*@\\d+$"
+  },
+  "level": {
+   "type": "object",
+   "required": [
+    "durationMs"
+   ],
+   "properties": {
+    "durationMs": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "layers": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^(plate|video|poster|procedural:[a-z0-9-]+\\.[a-z0-9-]+|css:[a-z0-9-]+)$"
+     }
+    }
+   }
+  },
+  "variant": {
+   "type": "object",
+   "properties": {
+    "inherit": {
+     "enum": [
+      "portrait",
+      "landscape",
+      "ultrawide"
+     ]
+    },
+    "video": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/assetId"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "plate": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/assetId"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "poster": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/assetId"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "fit": {
+     "enum": [
+      "cover-focal",
+      "contain-with-wings",
+      "contain"
+     ]
+    },
+    "focal": {
+     "type": "object",
+     "properties": {
+      "x": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "y": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    }
+   }
+  }
+ }
+}

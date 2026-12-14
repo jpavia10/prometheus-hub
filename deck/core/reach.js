@@ -29,13 +29,32 @@ const field = (rec, path) => {
   return Array.isArray(v) ? v.join(", ") : v == null ? "" : String(v);
 };
 
-/** Records in any pillar that match, title matches first. Each result names its pillar and carries the address of the record itself. */
+/* V4.1 G0: manifest ownership is not permission to publish. No shared read without a public-class destination, an explicitly approved public declaration/field and a public row. Legacy missing visibility fails closed. Owner-local search remains in the owning app. */
+function publicSearchDeclaration(m,s){
+ const namespaces={sylade:"prometheus.sylade.",presence:"prometheus.presence.",elysium:"prometheus.elysium."};
+ if(!m||!s||!Object.hasOwn(namespaces,m.id)||m.state!=="live"||m.visibility!=="public"||s.visibility!=="public")return null;
+ if(m.route!==(m.id==="elysium"?"pillars/elysium/":"pillars/sylade/")||typeof s.key!=="string"||!s.key.startsWith(namespaces[m.id])||!Array.isArray(m.owns)||!m.owns.includes(s.key))return null;
+ const d=Array.isArray(m.records)&&m.records.find(x=>x&&x.key===s.key&&x.visibility==="public"&&(!x.storage||x.storage==="localStorage"));
+ if(!d||typeof d.collection!=="string"||!Array.isArray(d.publicFields)||!Array.isArray(s.text||[]))return null;
+ const fields=[s.title,...(s.text||[])];if(!fields.every(f=>typeof f==="string"&&/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(f)&&d.publicFields.includes(f)))return null;
+ return d;
+}
+function publicSearchRow(m,d,r){
+ if(!r||typeof r!=="object"||Array.isArray(r)||r.visibility!=="public"||typeof r.id!=="string"||!r.id||r.encrypted===true||r.protected===true)return false;
+ const p=globalThis.PRec;if(p?.visibility){try{if(!["standard","public"].includes(p.visibility(p.ref(m.id,d.collection,r.id))))return false;}catch{return false;}}
+ return true;
+}
+
+/** Search only approved public records; commands and routes remain independent. */
 export function searchRecords(q, limit = 8) {
   q = String(q || "").trim().toLowerCase();
   if (q.length < 2) return [];
   const out = [];
-  for (const m of loaded) for (const s of m.search || []) for (const rec of read(s.key)) {
-    if (!rec || (s.skip && rec[s.skip])) continue;
+  for (const m of loaded) for (const s of m.search || []) {
+    const decl = publicSearchDeclaration(m, s);
+    if (!decl) continue; // before any storage read
+    for (const rec of read(s.key)) {
+      if (!publicSearchRow(m, decl, rec) || (s.skip && rec[s.skip])) continue;
     const title = field(rec, s.title);
     let rank = title.toLowerCase().includes(q) ? 0 : -1, found = "";
     if (rank < 0) for (const f of s.text || []) {
@@ -47,6 +66,7 @@ export function searchRecords(q, limit = 8) {
       }
     }
     if (rank >= 0) out.push({ pillar: m.id, title, sub: `${m.name} · ${s.kind || "record"}${found ? " · " + found : ""}`, href: m.route + String(s.open || "").replace("{id}", encodeURIComponent(rec.id || "")), rank });
+  }
   }
   return out.sort((a, b) => a.rank - b.rank).slice(0, limit);
 }
@@ -134,11 +154,10 @@ export function eventsSince(iso, n = 8) {
 
 /* Unified whole-device backup across localStorage AND Argus IndexedDB photo blobs.
    External origins (Titan Reliquary, Midas Ledger) maintain separate backups and are explicitly excluded. */
-/* What a device backup carries (Claude, 2026-12-05): every hub pillar, Kin's own keys (kin.*: the asked questions, tree view, relationship tool),
-   and Titan's on-device settings and unsent answers (titan.*, tr_*), so a new phone gets them back. Midas stays out: its book is encrypted
-   and has its own export. */
-const OURS = (k) => /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.|titan\.|tr_)/.test(k);
-export const EXCLUDED_EXTERNAL = ["midas"];
+/* V4.1: protected gateways retain their own backup/restore. Legacy protected keys are skipped before device reads and never written by this adapter. This is a cooperating-script boundary, not browser-origin isolation. */
+const OURS = (k) => /^(?!(?:prometheus(?:-hub)?\.|prom\.deck\.)(?:titan|midas)(?:[._:-]|$))(?:prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/.test(k);
+const PROTECTED = (k) => /^(?:(?:prometheus(?:-hub)?\.|prom\.deck\.)?(?:titan|midas)(?:[._:-]|$)|tr_)/.test(k);
+export const EXCLUDED_EXTERNAL = ["titan", "midas"];
 let idbCache = null;
 
 function stableChecksum(keys, idb) {
@@ -288,7 +307,8 @@ export function backupAll(photoSnapshot, photoStatus) {
       if (k && OURS(k)) keys[k] = s.getItem(k);
     }
   }
-  const idb = photoSnapshot ?? readIdbSnapshotSync(keys);
+  const rawIdb = photoSnapshot ?? readIdbSnapshotSync(keys);
+  const idb = Array.isArray(rawIdb["prometheus-argus/photos"]) ? {"prometheus-argus/photos":rawIdb["prometheus-argus/photos"]} : {};
   /* the live read carries every photo: drop the local mirror of the same rows so the file does not hold them twice */
   if (photoSnapshot && keys["prometheus.argus.idbSnapshot"] === JSON.stringify(photoSnapshot["prometheus-argus/photos"])) delete keys["prometheus.argus.idbSnapshot"];
   const inventory = {};
@@ -340,7 +360,8 @@ export function previewRestore(file) {
     change,
     same,
     idbCount: idbRows.length,
-    excludedExternal: Array.isArray(file.excludedExternal) ? file.excludedExternal : [...EXCLUDED_EXTERNAL],
+    excludedExternal: [...EXCLUDED_EXTERNAL],
+    protectedSkipped: Object.keys(file.keys).filter(PROTECTED).length,
     pillars: [...new Set([...add, ...change].map((k) => k.startsWith("prom.deck.") ? "hub" : k.startsWith("hearth.") ? "hearth" : (k.split(".")[1] || "hub")))],
   };
 }
@@ -429,5 +450,5 @@ export function rollbackRestore() {
     if (OURS(k)) s.setItem(k, v);
   }
   for (const k of Array.isArray(snap.added) ? snap.added : []) if (OURS(k) && !(k in snap.keys)) s.removeItem(k);
-  return Object.keys(snap.keys).length;
+  return Object.keys(snap.keys).filter(OURS).length;
 }

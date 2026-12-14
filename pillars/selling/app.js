@@ -7,6 +7,11 @@
   field({ count: 900, at: [0.76, 0.32], scale: 0.24, glyph: (n) => [...G.line(Math.round(n * 0.5), -0.8, 0.4, 0.8, 0.4), ...G.line(Math.round(n * 0.5), -0.8, -0.4, 0.8, -0.4)] });
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const items = () => S.list("items");
+  const orderKey="prometheus.selling.items", busKey="prometheus.bus.money";
+  function durableList(key){const raw=localStorage.getItem(key),v=raw===null?[]:JSON.parse(raw);if(!Array.isArray(v))throw Error("Existing data is unreadable. No write attempted.");return v;}
+  function persistOrder(before,patch){const all=durableList(orderKey),matches=all.filter(x=>x&&x.id===before.id);if(matches.length!==1||JSON.stringify(matches[0])!==JSON.stringify(before))throw Error("Listing changed. Reopen the current order.");const next=all.map(x=>x.id===before.id?{...x,...patch}:x);if(!S.set("items",next)||JSON.stringify(durableList(orderKey))!==JSON.stringify(next))throw Error("Order save could not be verified. Review before retrying.");}
+  async function exclusive(work){if(!navigator.locks?.request)throw Error("This browser cannot safely coordinate order updates across tabs. Use a supported local browser.");return navigator.locks.request("prometheus.selling.order.v1",work);}
+
 
   /* Real draft pipeline seed (Sebastian, 2026-11-14): Joseph's 2026-10-14 Marketplace draft
      batch (MLT-001..004) as staged ledger lines at the FLOOR of each draft ask band, with the
@@ -32,6 +37,7 @@
   const daysBetween = (d1, d2) => Math.round((new Date(d2 + "T12:00:00") - new Date(d1 + "T12:00:00")) / 864e5);
 
   app.innerHTML = `
+    <style>.selling-order-dialog{width:min(520px,94vw);max-height:88vh;overflow:auto;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2,#101821);color:var(--ink,#eee);box-shadow:0 20px 80px #0009}.selling-order-dialog::backdrop{background:#060a11c9}.selling-order-dialog h2{margin:0;font-size:24px}.selling-order-dialog input,.selling-order-dialog button{min-height:48px}.selling-order-dialog [role=status]{overflow-wrap:anywhere}</style>
     <section class="grid">
       <div class="glass lit span-12"><h2>The $20,000 Payoff — Draft Pipeline</h2><div id="s-goal"></div></div>
       <div class="glass span-4"><h2>Pipeline Totals</h2><div id="s-sum"></div></div>
@@ -143,7 +149,7 @@
     let predSum = 0, realSum = 0;
     const dRows = completed.slice(0, 6).map((it) => {
       const p = it.feeRule ? SELLING.net({ price: it.price, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging }).net : SELLING.net({ price: it.price, feePct: it.feePct, shipping: it.shipEst, packaging: it.packaging }).net - (+it.feeFixed || 0);
-      const r = SELLING.net({ price: it.soldPrice, fee: it.feeActual, shipping: it.shipActual, packaging: it.packaging }).net;
+      const r = SELLING.net({ price: it.soldPrice, fee: it.feeActual, shipping: it.shipActual, packaging: it.packagingActual ?? it.packaging }).net;
       predSum += p; realSum += r;
       const diff = r - p;
       return `<div class="kv"><span>${esc(it.title)}</span><b>${money(r)} <small class="${diff >= 0 ? "up" : "down"}">(${diff >= 0 ? "+" : ""}${money(diff)})</small></b></div>`;
@@ -182,7 +188,7 @@
     for (const it of list) {
       const k = (it.batch || "Unbatched").trim() || "Unbatched";
       if (!byBatch[k]) byBatch[k] = { count: 0, gross: 0, net: 0 };
-      const r = it.soldPrice != null ? SELLING.net({ price: it.soldPrice, fee: it.feeActual, shipping: it.shipActual, packaging: it.packaging }) : SELLING.net({ price: it.price, feePct: it.feePct, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging });
+      const r = it.soldPrice != null ? SELLING.net({ price: it.soldPrice, fee: it.feeActual, shipping: it.shipActual, packaging: it.packagingActual ?? it.packaging }) : SELLING.net({ price: it.price, feePct: it.feePct, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging });
       byBatch[k].count++; byBatch[k].gross += +(it.soldPrice != null ? it.soldPrice : it.price) || 0; byBatch[k].net += r.net - (+it.feeFixed || 0);
     }
     const batchRows = Object.entries(byBatch).map(([k, v]) => `<div class="kv"><span><b>${esc(k)}</b> (${v.count} items · ${money(v.gross)})</span><b>${money(v.net)} net</b></div>`);
@@ -195,40 +201,65 @@
     el.innerHTML = "";
     for (const it of list) {
       const pred = it.feeRule ? SELLING.net({ price: it.price, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging }).net : SELLING.net({ price: it.price, feePct: it.feePct, shipping: it.shipEst, packaging: it.packaging }).net - (+it.feeFixed || 0);
-      const real = it.soldPrice != null ? SELLING.net({ price: it.soldPrice, fee: it.feeActual, shipping: it.shipActual, packaging: it.packaging }) : null;
+      const real = it.soldPrice != null ? SELLING.net({ price: it.soldPrice, fee: it.feeActual, shipping: it.shipActual, packaging: it.packagingActual ?? it.packaging }) : null;
       el.append(h("div.item", null,
         h("h3", null, h("span.t", null, it.title), h("span.stage st-" + it.stage, null, it.stage)),
         h("div.stat-s", null, `${it.batch ? it.batch + " · " : ""}list ${money(it.price)} · est net ${money(pred)}${real ? ` · actual ${money(real.net)}` : ""}${it.tracking ? ` · ${it.tracking}` : ""}${it.busRecorded ? " · on bus" : ""}`),
         h("div.row-actions", { style: "margin-top:6px" },
           h("button.btn.quiet.small", { type: "button", onclick: () => { $("#s-copy-box").value = buildFbCopy(it.title, it.price); toast("Generated FB copy above"); } }, "FB Copy"),
-          ...SELLING.STAGES.filter((s) => s !== it.stage).map((s) => h("button.btn.quiet.small", { type: "button", onclick: () => advance(it, s) }, `→ ${s}`)),
-          it.stage === "shipped" || it.stage === "closed" ? (it.busRecorded ? null : h("button.btn.small", { type: "button", onclick: () => recordPayout(it) }, "Payout -> Bus")) : null,
-          h("button.btn.quiet.small", { type: "button", onclick: () => { if (confirm("Remove " + it.title + "?")) { S.remove("items", it.id); paint(); } } }, "Remove")
+          SELLING.nextStage(it.stage) ? h("button.btn.quiet.small", { type: "button", onclick: () => advance(it, SELLING.nextStage(it.stage)) }, `→ ${SELLING.nextStage(it.stage)}`) : null,
+          it.stage === "shipped" || it.stage === "closed" ? (it.busRecorded ? h("span.stat-s",null,"Payout confirmed") : it.orderVersion===1 ? h("button.btn.small", { type: "button", onclick: () => recordPayout(it) }, "Confirm payout") : h("span.stat-s",null,"Legacy payout · reconcile separately")) : null,
+          ["staged","listed"].includes(it.stage) && !it.orderId && !it.busRecorded ? h("button.btn.quiet.small", { type: "button", onclick: () => { if (confirm("Remove " + it.title + "?")) { S.remove("items", it.id); paint(); } } }, "Remove") : null
         )
       ));
     }
   }
 
-  function advance(it, stage) {
-    const patch = { stage };
-    if (stage === "listed") patch.listedDate = day();
-    if (stage === "sold") {
-      const sp = prompt("Sold price $", it.price); if (sp == null) return; patch.soldPrice = +sp || 0;
-      const sb = prompt("Ship-by date (YYYY-MM-DD)", day()); if (sb) { patch.shipBy = sb; if (window.PB) PB.deadlines.publish({ title: "Ship: " + it.title, date: sb, source: "selling", kind: "ship", ref: it.id }); }
-    }
-    if (stage === "shipped") {
-      const tr = prompt("Tracking number (or blank)"); if (tr) patch.tracking = tr;
-      const fa = prompt("Actual marketplace fee $", ""); if (fa) patch.feeActual = +fa || 0;
-      const sa = prompt("Actual shipping $", it.shipEst || ""); if (sa) patch.shipActual = +sa || 0;
-      if (window.PB) PB.deadlines.unpublish("selling", it.id);
-    }
-    S.update("items", it.id, patch); paint();
+  function orderDialog(it,heading,fields,detail,commit){
+    const dialog=h("dialog.selling-order-dialog",{"aria-label":heading});
+    const form=h("form.form",null,h("h2.wide",null,heading),h("p.wide",null,it.title),h("p.sub.wide",null,detail));
+    for(const f of fields){const input=h("input",{name:f.name,type:f.type||"text",value:f.value??"",required:!!f.required,maxLength:f.maxLength||100});if(f.type==="number"){input.min="0";input.step="0.01";}form.append(h("label.f.wide",null,f.label,input));}
+    const status=h("p.sub.wide",{role:"status"},"No changes until you confirm.");
+    const save=h("button.btn",{type:"submit"},"Confirm"),cancel=h("button.btn.quiet",{type:"button",onclick:()=>dialog.close()},"Cancel");
+    form.append(status,save,cancel);dialog.append(form);document.body.append(dialog);
+    dialog.addEventListener("close",()=>dialog.remove(),{once:true});dialog.addEventListener("cancel",e=>{if(save.disabled)e.preventDefault();});
+    form.addEventListener("submit",async e=>{e.preventDefault();if(save.disabled)return;save.disabled=true;cancel.disabled=true;status.textContent="Verifying local save…";try{await commit(Object.fromEntries(new FormData(form)));dialog.close();paint();}catch(err){status.textContent=err.message||"Save could not be verified.";save.disabled=false;cancel.disabled=false;}});
+    dialog.showModal();cancel.focus();
   }
-
-  function recordPayout(it) {
-    const r = SELLING.net({ price: it.soldPrice != null ? it.soldPrice : it.price, fee: it.feeActual, shipping: it.shipActual, packaging: it.packaging });
-    if (window.PB) PB.money.add({ kind: "sale", type: "sale", amount: r.net, label: it.title, source: "selling" });
-    S.update("items", it.id, { busRecorded: true }); toast("Payout recorded: " + money(r.net)); paint();
+  function advance(it,stage){
+    const t=day(),fields=stage==="sold"?[
+      {name:"price",label:"Actual sale price ($)",type:"number",value:it.price,required:true},
+      {name:"saleDate",label:"Sale date",type:"date",value:t,required:true},
+      {name:"shipBy",label:"Ship-by date",type:"date",value:t,required:true}
+    ]:stage==="shipped"?[
+      {name:"shipDate",label:"Actual shipment date",type:"date",value:t,required:true},
+      {name:"tracking",label:"Tracking locator (optional)",value:it.tracking||""},
+      {name:"fee",label:"Actual marketplace fee ($)",type:"number",required:true},
+      {name:"shipping",label:"Actual postage ($)",type:"number",required:true},
+      {name:"packaging",label:"Actual packaging cost ($)",type:"number",required:true}
+    ]:[];
+    orderDialog(it,"Mark "+stage,fields,"This records an action you already performed. No marketplace action, postage purchase or payment is initiated.",values=>exclusive(()=>{
+      const result=SELLING.orderTransition(it,stage,values,day());if(!result.ok)throw Error(result.error);
+      persistOrder(it,result.patch);
+      if(window.PB&&stage==="sold")PB.deadlines.publish({title:"Marketplace shipment",date:result.patch.shipBy,source:"selling",kind:"ship",ref:it.id});
+      if(window.PB&&stage==="shipped")PB.deadlines.unpublish("selling",it.id);
+      toast("Order saved: "+stage);
+    }));
+  }
+  function recordPayout(it){
+    let initial;try{initial=SELLING.payoutPlan(it,durableList(busKey));if(!initial.ok)throw Error(initial.error);}catch(err){toast(err.message);return;}
+    orderDialog(it,"Confirm received payout",[],"Record "+money(initial.amount)+" net in the local Hub money bus. Only confirm money already received; no transfer or Midas write.",()=>exclusive(()=>{
+      const current=durableList(orderKey).filter(x=>x&&x.id===it.id);if(current.length!==1||JSON.stringify(current[0])!==JSON.stringify(it))throw Error("Listing changed. Reopen the order.");
+      if(!window.PB)throw Error("Local money bus is unavailable.");
+      const durable=durableList(busKey),plan=SELLING.payoutPlan(it,durable);if(!plan.ok)throw Error(plan.error);
+      if(!plan.existing){
+        if(JSON.stringify(PB.money.list())!==JSON.stringify(durable))throw Error("Unverified bus state. Reload before retrying.");
+        PB.money.add({id:plan.id,kind:"sale",type:"sale",amount:plan.amount,label:"Marketplace payout",source:"selling",ref:plan.ref});
+      }
+      const verified=SELLING.payoutPlan(it,durableList(busKey));if(!verified.ok||!verified.existing)throw Error("Payout receipt not verified. Reload before retrying.");
+      persistOrder(it,{busRecorded:true,payoutRef:verified.id,payoutAmount:verified.amount,payoutConfirmedAt:new Date().toISOString()});
+      toast("Payout verified: "+money(verified.amount));
+    }));
   }
 
   $("#s-fee-preset").addEventListener("change", (e) => { const p = presets[+e.target.value]; const f = $("#s-form"); if (!p) { delete f.dataset.rule; updatePreview(); return; } f.feePct.value = p.pct; f.feeFixed.value = p.fixed; if (p.rule) f.dataset.rule = p.rule; else delete f.dataset.rule; updatePreview(); });

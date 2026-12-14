@@ -43,11 +43,38 @@
     for (const it of items) {
       out.counts[it.stage] = (out.counts[it.stage] || 0) + 1;
       if (it.stage === "listed" || it.stage === "sold") out.predictedNet = cents(out.predictedNet + net({ price: it.price, feePct: it.feePct, feeRule: it.feeRule, shipping: it.shipEst, packaging: it.packaging }).net);
-      if (it.stage === "shipped" || it.stage === "closed") out.realizedNet = cents(out.realizedNet + net({ price: it.soldPrice != null ? it.soldPrice : it.price, fee: it.feeActual, shipping: it.shipActual, packaging: it.packaging }).net);
+      if (it.stage === "shipped" || it.stage === "closed") out.realizedNet = cents(out.realizedNet + net({ price: it.soldPrice != null ? it.soldPrice : it.price, fee: it.feeActual, shipping: it.shipActual, packaging: it.packagingActual ?? it.packaging }).net);
     }
     return out;
   }
-  const SELLING = { net, summarize, STAGES, cents, FEES, feeFor };
+function minor(v){if(typeof v!=="number"&&typeof v!=="string")return null;const s=String(v).trim();if(!/^\d{1,8}(?:\.\d{1,2})?$/.test(s))return null;const [a,b=""]=s.split(".");return +a*100+ +(b+"00").slice(0,2);}
+function validDate(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+"T12:00:00Z");return Number.isFinite(+d)&&d.toISOString().slice(0,10)===s;}
+function nextStage(s){return ({staged:"listed",listed:"sold",sold:"shipped",shipped:"closed"})[s]||null;}
+function orderTransition(item,action,fields,today){
+ const fail=error=>({ok:false,error});
+ if(!item||typeof item.id!=="string"||!item.id||!validDate(today)||nextStage(item.stage)!==action)return fail("This transition is no longer available.");
+ let patch={stage:action};
+ if(action==="listed")patch.listedDate=today;
+ if(action==="sold"){const price=minor(fields.price);if(price===null||!validDate(fields.saleDate)||fields.saleDate>today||!validDate(fields.shipBy)||fields.shipBy<fields.saleDate)return fail("Enter actual sale price, sale date and valid ship-by date.");patch={...patch,soldPrice:price/100,saleDate:fields.saleDate,shipBy:fields.shipBy,orderId:"order:"+item.id,orderVersion:1};}
+ if(action==="shipped"){const fee=minor(fields.fee),shipping=minor(fields.shipping),pack=minor(fields.packaging);if(fee===null||shipping===null||pack===null||!validDate(fields.shipDate)||fields.shipDate>today||(item.saleDate&&fields.shipDate<item.saleDate)||minor(item.soldPrice)===null)return fail("Enter actual costs and a valid shipment date. Unknown costs cannot be treated as zero.");const tracking=String(fields.tracking||"").trim();if(tracking.length>100)return fail("Tracking locator must be at most 100 characters.");patch={...patch,feeActual:fee/100,shipActual:shipping/100,packagingActual:pack/100,shipDate:fields.shipDate,tracking};}
+ if(action==="closed"&&!item.busRecorded)return fail("Confirm the payout first; closing does not create a payment.");
+ const history=Array.isArray(item.orderHistory)?item.orderHistory:[];
+ return {ok:true,patch:{...patch,orderHistory:[...history,{from:item.stage,to:action,date:today,revision:history.length+1}]}};
+}
+function payoutPlan(item,bus){
+ const fail=error=>({ok:false,error});
+ if(!item||!["shipped","closed"].includes(item.stage))return fail("Shipment must be recorded first.");
+ if(item.busRecorded)return {ok:false,error:"Payout already recorded."};
+ if(item.orderVersion!==1||item.orderId!=="order:"+item.id)return fail("Legacy order: reconcile its earlier payout in the owning ledger before any new posting.");
+ const nums=[item.soldPrice,item.feeActual,item.shipActual,item.packagingActual].map(minor);
+ if(nums.some(v=>v===null))return fail("Actual proceeds and costs are incomplete.");
+ const amount=(nums[0]-nums[1]-nums[2]-nums[3])/100;
+ const ref=item.orderId,id="selling-payout:"+ref;
+ const matches=bus.filter(x=>x&&((x.source==="selling"&&x.ref===ref)||x.id===id));
+ if(matches.length>1||matches.some(x=>x.id!==id||x.source!=="selling"||x.ref!==ref||x.kind!=="sale"||x.amount!==amount))return fail("Existing receipt conflicts; no additional payout was posted.");
+ return {ok:true,amount,ref,id,existing:matches.length===1};
+}
+  const SELLING = { net, summarize, STAGES, cents, FEES, feeFor, minor, validDate, nextStage, orderTransition, payoutPlan };
   if (typeof window !== "undefined") window.SELLING = SELLING;
   if (typeof globalThis !== "undefined") globalThis.SELLING = SELLING;
 })();

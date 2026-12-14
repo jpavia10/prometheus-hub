@@ -64,7 +64,7 @@ test("unified backupAll preserves prometheus.*, prom.deck.*, hearth.* and Argus 
   assert.ok(preview.add.includes("hearth.deck.stages.v1"));
   assert.ok(preview.change.includes("prometheus.athenaeum.ideas"));
   assert.equal(preview.idbCount, 1);
-  assert.deepEqual(preview.excludedExternal, ["midas"]);
+  assert.deepEqual(preview.excludedExternal, ["titan", "midas"]);
 
   const restored = restoreAll(archive);
   assert.equal(restored.rollbackSaved, true);
@@ -96,10 +96,16 @@ test("kit/bus.js PB.dumpAll and PB.loadAll handle extended namespaces and Argus 
     "prometheus.argus.idbSnapshot": JSON.stringify([{ id: "p1", blobDataUrl: "data:image/png;base64,iVBOR==" }]),
   });
   await import("../../kit/bus.js");
+  const device=globalThis.localStorage;device.setItem("prometheus.midas.summary","protected-current");device.setItem("tr_fixture","titan-current");
+  const originalGet=device.getItem.bind(device);device.getItem=k=>{assert.ok(!["prometheus.midas.summary","tr_fixture"].includes(k));return originalGet(k);};
   const dump = globalThis.PB.dumpAll();
+  assert.equal(dump.keys["prometheus.midas.summary"],undefined);assert.equal(dump.keys.tr_fixture,undefined);
+  const legacy={format:"prometheus-device",keys:{"prometheus.midas.summary":"overwrite","tr_fixture":"overwrite","kin.asked":"[]"}};
+  assert.equal(globalThis.PB.verifyBackup(legacy).protectedSkipped,2);assert.equal(globalThis.PB.loadAll(legacy),1);
+  assert.equal(originalGet("prometheus.midas.summary"),"protected-current");assert.equal(originalGet("tr_fixture"),"titan-current");
   assert.equal(dump.format, "prometheus-device");
   assert.equal(dump.schema, "prometheus-backup");
-  assert.deepEqual(dump.excludedExternal, ["midas"]);
+  assert.deepEqual(dump.excludedExternal, ["titan", "midas"]);
   assert.equal(dump.idb["prometheus-argus/photos"].length, 1);
 
   globalThis.localStorage.clear();
@@ -108,7 +114,7 @@ test("kit/bus.js PB.dumpAll and PB.loadAll handle extended namespaces and Argus 
   assert.equal(JSON.parse(globalThis.localStorage.getItem("hearth.deck.stages.v1")).active, true);
 });
 
-test("backupAll carries Kin's keys and Titan's on-device settings and unsent answers, never Midas (2026-12-05)", () => {
+test("backupAll retains Kin keys and skips Titan and Midas before reading protected device values", () => {
   installMockStorage({
     "kin.asked": JSON.stringify(["Q12"]),
     "kin.lineage.view": "tree",
@@ -116,10 +122,19 @@ test("backupAll carries Kin's keys and Titan's on-device settings and unsent ans
     "titan.answers": JSON.stringify({ "q-c351-date": "1923" }),
     "midas.vault": "ciphertext",
     "midas-ledger.key": "x",
+    "prometheus.midas.summary": "Midas canary",
+    "prometheus.titan.fixture": "Titan canary",
+    "prometheus-hub.titan.cache": "Titan alias",
   });
+  const device=globalThis.localStorage, protectedKeys=["tr_atmo_v1","titan.answers","midas.vault","midas-ledger.key","prometheus.midas.summary","prometheus.titan.fixture","prometheus-hub.titan.cache"];
+  const get=device.getItem.bind(device);device.getItem=k=>{assert.ok(!protectedKeys.includes(k),"protected value read: "+k);return get(k);};
   const archive = backupAll();
-  for (const k of ["kin.asked", "kin.lineage.view", "tr_atmo_v1", "titan.answers"]) assert.ok(k in archive.keys, k + " is backed up");
-  for (const k of ["midas.vault", "midas-ledger.key"]) assert.equal(archive.keys[k], undefined, k + " stays out");
-  assert.deepEqual(archive.excludedExternal, ["midas"]);
-  assert.deepEqual(EXCLUDED_EXTERNAL, ["midas"]);
+  for (const k of ["kin.asked", "kin.lineage.view"]) assert.ok(k in archive.keys,k+" backed up");
+  for (const k of protectedKeys) assert.equal(archive.keys[k],undefined,k+" stays out");
+  const old={format:"prometheus-device",excludedExternal:["midas"],keys:Object.fromEntries([...protectedKeys.map(k=>[k,"must not overwrite"]),["kin.asked","[]"]])};
+  const original=device._dump();const pv=previewRestore(old);assert.equal(pv.protectedSkipped,protectedKeys.length);assert.deepEqual(pv.excludedExternal,["titan","midas"]);assert.deepEqual(pv.change,["kin.asked"]);
+  restoreAll(old);rollbackRestore();assert.deepEqual(device._dump(),original);
+  globalThis.sessionStorage.setItem("prometheus.backup.rollback",JSON.stringify({keys:Object.fromEntries(protectedKeys.map(k=>[k,"old protected value"])),added:protectedKeys}));assert.equal(rollbackRestore(),0);assert.deepEqual(device._dump(),original);
+  assert.deepEqual(archive.excludedExternal, ["titan", "midas"]);
+  assert.deepEqual(EXCLUDED_EXTERNAL, ["titan", "midas"]);
 });
