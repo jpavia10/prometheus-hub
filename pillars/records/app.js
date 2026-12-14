@@ -294,8 +294,22 @@
     const upload=h("input",{type:"file",accept:"application/pdf,image/png,image/jpeg,text/plain","aria-label":"Reselect original file"});upload.disabled=!d.attachment;
     let url=null,epoch=0;
     function clear(){if(url)URL.revokeObjectURL(url);url=null;preview.replaceChildren();}
-    async function show(entry){const attempt=++epoch;clear();if(!entry){status.textContent=d.attachment?"Attachment unavailable — reselect the matching original. No substitute fetched.":"Metadata only — no attachment registered.";return;}status.textContent="Verified source · available for this page session. Original bytes remain yours.";const kind=entry.meta.kind;if(kind==="text"){const text=await entry.file.text();if(attempt===epoch&&dialog.open)preview.append(h("pre",null,text.slice(0,200000)));}else if(["png","jpeg"].includes(kind)){url=URL.createObjectURL(entry.file);preview.append(h("img",{src:url,alt:"Selected original document"}));}else preview.append(h("p",null,"PDF fingerprint verified. Inline PDF page rendering is not implemented in this preview; open the original using your trusted local PDF reader."));}
-    upload.onchange=async()=>{const attempt=++epoch;try{const e=await describeFile(upload.files[0]);if(attempt!==epoch||!dialog.open)return;if(!RECORDS.sameAttachment(d.attachment,e.meta))throw Error("File does not match the recorded digest. Original reference unchanged.");filesThisPage.set(d.id,e);await show(e);}catch(e){if(attempt===epoch&&dialog.open){clear();status.textContent=e.message;}}};
+    async function show(entry){
+      const attempt=++epoch;clear();
+      if(!entry){status.textContent=d.attachment?"Attachment unavailable — reselect the matching original. No substitute fetched.":"Metadata only — no attachment registered.";return;}
+      status.textContent="Verified source · available for this page session. Original bytes remain yours.";
+      try{
+        const kind=entry.meta.kind;
+        if(kind==="text"){const text=await entry.file.text();if(attempt===epoch&&dialog.open)preview.append(h("pre",null,text.slice(0,200000)));}
+        else if(["png","jpeg"].includes(kind)){url=URL.createObjectURL(entry.file);preview.append(h("img",{src:url,alt:"Selected original document"}));}
+        else preview.append(h("p",null,"PDF fingerprint verified. Inline PDF page rendering is not implemented in this preview; open the original using your trusted local PDF reader."));
+      }catch(e){if(attempt===epoch&&dialog.open){clear();status.textContent="Source fingerprint verified, but preview could not be read. Reselect the original to retry.";}}
+    }
+    upload.onchange=async()=>{
+      const attempt=++epoch;clear();status.textContent="Checking selected source locally…";
+      try{const e=await describeFile(upload.files[0]);if(attempt!==epoch||!dialog.open)return;if(!RECORDS.sameAttachment(d.attachment,e.meta))throw Error("File does not match the recorded digest. Original reference unchanged.");filesThisPage.set(d.id,e);await show(e);}
+      catch(e){if(attempt===epoch&&dialog.open){clear();status.textContent=e.message;}}
+    };
     const form=h("form.form",null,h("label.f.wide",null,"Title",h("input",{name:"title",value:d.title,required:true,maxlength:120})),h("label.f.wide",null,"Original location",h("input",{name:"where",value:d.where||"",maxlength:160})),h("label.f.wide",null,"Notes",h("textarea",{name:"notes",maxlength:200},d.notes||"")),h("button.btn",{type:"submit"},"Save metadata"));
     form.onsubmit=e=>{e.preventDefault();try{saveDocs(RECORDS.editDoc(durableDocs(),d,Object.fromEntries(new FormData(form))));dialog.close();paint();toast("Metadata saved; document reference preserved");}catch(err){status.textContent=err.message;}};
     dialog.append(title,status,meta,h("label.f",null,"Reselect matching source",upload),preview,h("details",null,h("summary",null,"Edit metadata"),form),close);document.body.append(dialog);
