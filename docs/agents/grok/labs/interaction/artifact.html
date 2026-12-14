@@ -161,7 +161,7 @@ var lat=window.__lat=[]; function probe(e){var t0=e.timeStamp;requestAnimationFr
 ["pointerdown","keydown","input","click"].forEach(function(t){document.addEventListener(t,function(){S.user=true;},{capture:true,passive:true});});
 var dirty=true,hiRes=false,hiTimer=0,raf=0;
 function render(){
-  raf=0; var R=S.interacting?(window.innerWidth<700?288:416):640; if(cv.width!==R){cv.width=R;cv.height=R;}
+  raf=0; var small=Math.min(window.innerWidth,window.innerHeight)<700, R=S.interacting?(small?288:416):(small?448:640); if(cv.width!==R){cv.width=R;cv.height=R;}
   var img=ctx.createImageData(R,R), d=img.data, c=R/2, rad=S.rot*Math.PI/180, cr=Math.cos(rad), sr=Math.sin(rad);
   var azr=S.az*Math.PI/180, elr=S.el*Math.PI/180, ce=Math.cos(elr), se=Math.sin(elr);
   var lx=ce*Math.cos(azr), ly=ce*Math.sin(azr), lz=se;
