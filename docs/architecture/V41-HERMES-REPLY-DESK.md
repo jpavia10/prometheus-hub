@@ -1,0 +1,5 @@
+# Hermes reply desk — 20-HERMES-03 candidate
+
+Base 45ecfb6c4b86b0a3699f5fefb828f178fd91fd5e. Existing Hermes mail rows hold sender/subject label, kind, due, amount, box, ID, date; no provider message body or draft store. This adds a private session-only correspondence drawer to existing board and archive rows. Explicit supplied threadId/relatedIds or local selection only; no inferred identity. Generic manual starters, notes, checklist and copy-only response. Nothing calls a provider, persists draft text, modifies the source, creates a bus event or sends a message. Missing/damaged/stale source blocks copy; close/reload clears session. Existing local board and archive actions retained.
+
+Dedicated unit and two-viewport browser proof submitted; exact-head CI and independent review pending. Current baseline intake and triage are separate partial packages; this does not claim their acceptance or fix existing historical deadline/bus privacy design. Physical device and four-viewport review, service-worker offline availability and R1 combined fixture remain pending. No external account connection or protected data changes.
