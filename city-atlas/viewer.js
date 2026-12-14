@@ -44,7 +44,9 @@ function makePins(){
  let b=button('marker',p.name+' · '+p.landmark,'see/'+id,x,y,'<i>'+icon(p)+'</i><span>'+p.name+'</span>',p);b.setAttribute('data-pillar',id)}
  }
 }
+let lantern;
 function position(){
+ lantern?.project();
  const city=place==='city',stem=clamp(264*view.s,mobile()?112:137,mobile()?Math.min(240,W*.55):360),ss=stem/264;
  pins.classList.toggle('named',!city&&zoomLabels&&view.s>.77&&W>=640);
  for(let {b,x,y,k} of controls){let [u,v]=screen(view,x,y),c=b.classList.contains('command');let side=Math.max(44,75*view.s);
@@ -191,6 +193,7 @@ function drawRows(){
  if(place==='city' && window.FirstFire && window.FirstFireScene && 'replay the first fire'.includes(q)){
  add('Replay The First Fire','M4 10a8.2 8.2 0 1 1 1 6M4 4v6h6M10 8l6 4-6 4Z',motion?'Still':'',()=>{drawer.close();if(!window.FirstFire.play({city:frame,camera:()=>view,manual:true,reduced:motion}))message('Intro unavailable')});
  }
+ if(lantern&&'home · hearth'.includes(q))add('Home · Hearth',P.hearth.path,'↗',()=>{drawer.close();return go('hearth-district','hearth')});
  const utilities=[['Classic deck','home','legacy.html'],['Calendar, deadlines & focus','list','legacy.html#/time'],['Money console','adjust','legacy.html#/money'],['System, backup, privacy & settings','adjust','legacy.html#/system']];
  for(const [name,g,href] of utilities)if(!q||name.toLowerCase().includes(q))add(name,g,'↗',()=>location.assign(href));
  if(!q){if(place!=='city')add('Return to city','home','↗',()=>go('city'));
@@ -199,7 +202,7 @@ function drawRows(){
  if(drawerMode==='settings'){
  toggle('Show names when space allows',zoomLabels,v=>{zoomLabels=v;position()});
  toggle('Slight camera rotation',rotation,v=>rotation=v);
- toggle('Reduce motion',motion,v=>motion=v);
+ toggle('Reduce motion',motion,v=>{motion=v;lantern?.project()});
  add('Fit screen · pan to explore','layers','',async()=>{drawer.close();if(entryMode)await closeEntry();await glide(active?hero(active):reset(place))});
  const msg=document.createElement('p');msg.className='copy';msg.textContent='Drag to pan. Pinch or scroll to zoom. Select a district, then a landmark, then the emblem at the entrance. Escape takes you back. D opens the directory. L toggles emblems. The arrow keys move the view.';rows.append(msg);
  add('Browse the city','list','9 districts',()=>openDirectory('menu'));return;
@@ -300,6 +303,13 @@ history.replaceState(historyState(),'');window.addEventListener('popstate',e=>re
 setInterval(()=>{if(pendingHistory!==null&&!busy&&!routing){const s=pendingHistory;pendingHistory=null;restoreHistory(s)}},100);
 $('atlas-shell').inert=false;$('atlas-boot').hidden=true;
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+// Isolated lighting preview. Only after the standard city unlock.
+const artVariant=new URLSearchParams(location.search).get('hearth-light');
+if(artVariant!==null)import('./lantern/preview.mjs').then(({preview})=>{
+ lantern=preview({root:world,initial:artVariant,emblem:icon(P.hearth),
+   readView:()=>({id:active||place,view,w:W,h:H,show:visible&&!entryMode,reduced:motion}),
+   home:()=>go('hearth-district','hearth'),openApp:()=>{if(!busy&&!routing&&P.hearth.route)location.assign(P.hearth.route)}});
+}).catch(()=>{/* The original map, directory and pins are sufficient without this trial. */});
 const welcome=()=>{if(mobile()&&place==='city')message('Swipe sideways to explore · Tap a district')};
 if(place!=='city'||!window.FirstFire?.play({city:frame,camera:()=>view,reduced:motion,onExit:welcome}))welcome();
 
