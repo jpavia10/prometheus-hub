@@ -21,7 +21,18 @@ function load(k){if(!art[k]){const im=new Image();im.className='plane';im.alt=k=
 function constrain(v,k=place){return camera.constrain(v,...size(k),W,H,0,maxZoom(k))}
 function reset(k){let [w,h]=size(k);return constrain({s:base(k),x:(k!=='city'&&mobile()?D[k].match.district[0]:w/2),y:h/2},k)}
 const screen=(v,x,y)=>[W/2+(x-v.x)*v.s,H/2+(y-v.y)*v.s];
-function draw(im,v,angle=0){const p=camera.constrain(v,im.width,im.height,W,H,angle);im.style.transform='translate('+W/2+'px,'+H/2+'px) rotate('+angle+'deg) scale('+p.s+') translate('+(-p.x)+'px,'+(-p.y)+'px)'}
+function draw(im,v,angle=0){const p=camera.constrain(v,im.width,im.height,W,H,angle);im.style.transform='translate('+W/2+'px,'+H/2+'px) rotate('+angle+'deg) scale('+p.s+') translate('+(-p.x)+'px,'+(-p.y)+'px)';
+ if(restoration&&im===frame&&im.nextElementSibling?.dataset.restored)
+   im.nextElementSibling.style.transform=im.style.transform;
+}
+// Keep the upgraded outgoing painting through the same camera move. The base
+// stays available in art[] for a later return even when the preview is offline.
+function departing(base){
+ const im=restoration&&base.nextElementSibling;
+ if(!im?.dataset.restored)return base;
+ for(const a of im.getAnimations())a.finish();
+ return im;
+}
 function here(){return place==='city'&&Math.abs(view.s-base(place))<.0001&&Math.abs(W/H-2)<.015&&W>=870&&H>435}
 function message(msg){clearTimeout(msgTimer);$('hint').textContent=msg;$('hint').classList.add('on');msgTimer=setTimeout(()=>$('hint').classList.remove('on'),3000)}
 function button(kind,name,action,x,y,html,k){let b=document.createElement('button');b.className=kind;b.setAttribute('aria-label',name);b.title=name;b.dataset.go=action;b.innerHTML=html;controls.push({b,x,y,k});pins.append(b);return b}
@@ -44,7 +55,7 @@ function makePins(){
  let b=button('marker',p.name+' · '+p.landmark,'see/'+id,x,y,'<i>'+icon(p)+'</i><span>'+p.name+'</span>',p);b.setAttribute('data-pillar',id)}
  }
 }
-let lantern;
+let lantern,restoration;
 function position(){
  lantern?.project();
  const city=place==='city',stem=clamp(264*view.s,mobile()?112:137,mobile()?Math.min(240,W*.55):360),ss=stem/264;
@@ -82,7 +93,7 @@ function update(){
  info.innerHTML='<div class="eyebrow">'+d.name+' &nbsp; / &nbsp; '+p.exterior.title+'</div><div class="title">'+icon(p)+p.name+'</div><p>'+p.description+'</p><div class="actions">'+link+'<button id="out">Return to entrance</button></div>';
  $('out').onclick=closeEntry;
  }
- makePins();position();draw(frame,view);$('backdrop').style.backgroundImage='url("'+bgUrl(active||place)+'")';
+ makePins();position();draw(frame,view);restoration?.consider();$('backdrop').style.backgroundImage='url("'+bgUrl(active||place)+'")';
 }
 function tween(duration,step){return new Promise(resolve=>{
  let last=null,elapsed=0;
@@ -98,6 +109,7 @@ function tween(duration,step){return new Promise(resolve=>{
 const mixView=(a,b,t)=>({x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),s:Math.exp(lerp(Math.log(a.s),Math.log(b.s),t))});
 async function travel(next){
  if(busy||next===place)return;
+ restoration?.stop();
  busy=true;let entering=next!=='city',district=entering?next:place,d=D[district],m=d.match,from=place;
  if(entering)cityView={...view};const c=entering?view:constrain(cityView||reset('city'),'city'),dst=entering?reset(next):view;
  let ci=load('city'),di=load(district);try{await di.decode()}catch(e){if(!di.naturalWidth){delete art[district];busy=false;message('Scene unavailable · try again');return}}
@@ -109,6 +121,7 @@ async function travel(next){
  const q=Math.max(q0,cityMin*1.035,districtMin*1.035);
  const incoming={s:q/ratio,x:m.district[0]-(sx-W/2)*ratio/q,y:m.district[1]-(sy-H/2)*ratio/q};
  const match={s:q,x:m.city[0]-(sx-W/2)/q,y:m.city[1]-(sy-H/2)/q};
+ if(!entering)di=departing(di);
  plates.replaceChildren(ci,di);
  const render=t=>{
  const phase=entering?t:1-t,move=smooth(phase/.6),fade=smooth((phase-.51)/.24);
@@ -133,8 +146,10 @@ function hero(id){
 }
 async function landing(id,leaving=false){
  if(busy)return;
+ restoration?.stop();
  busy=true;
- const p=P[id],d=D[place],start=leaving?(prior||reset(place)):{...view},end=leaving?{...view}:hero(id),old=load(place),fresh=load(id);
+ const p=P[id],d=D[place],start=leaving?(prior||reset(place)):{...view},end=leaving?{...view}:hero(id);
+ let old=load(place),fresh=load(id);
  if(!leaving){prior={...start};entryMode=false;under=null}
  try{await fresh.decode()}catch(e){
  if(!fresh.naturalWidth){delete art[id];busy=false;message('Entrance unavailable · try again online');return}
@@ -145,6 +160,7 @@ async function landing(id,leaving=false){
  const closeAt={x:bx-(sx-W/2)/zf,y:by-(sy-H/2)/zf,s:zf};
  const zoom=Math.max(start.s*1.2,zf*p.exterior.ratio,1.035*Math.max(sx/ax,sy/ay,(W-sx)/(1774-ax),(H-sy)/(887-ay)));
  const through={x:ax-(sx-W/2)/zoom,y:ay-(sy-H/2)/zoom,s:zoom};
+ if(leaving)fresh=departing(fresh);else old=departing(old);
  plates.replaceChildren(old,fresh);
  function paintLanding(t){
  const phase=leaving?1-t:t,move=smooth(phase/.59),fade=smooth((phase-.46)/.27),adjust=smooth((phase-.61)/.39);
@@ -303,11 +319,29 @@ history.replaceState(historyState(),'');window.addEventListener('popstate',e=>re
 setInterval(()=>{if(pendingHistory!==null&&!busy&&!routing){const s=pendingHistory;pendingHistory=null;restoreHistory(s)}},100);
 $('atlas-shell').inert=false;$('atlas-boot').hidden=true;
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(new URLSearchParams(location.search).get('worlds')==='preview'){
+ import('./restoration.mjs').then(({attach})=>{
+  restoration=attach({
+   current:()=>({id:active||place,base:frame,moving:busy||routing||restoring}),
+   present:im=>{
+     im.className='plane';im.alt='';im.setAttribute('aria-hidden','true');
+     im.width=frame.width;im.height=frame.height;im.style.cssText=frame.style.cssText;
+     im.dataset.restored=active||place;
+     plates.append(im);
+     if(!motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+       im.animate([{opacity:0},{opacity:1}],{duration:340,easing:'ease-out'});
+     lantern?.project();
+   }
+  });
+  restoration.consider();
+  window.addEventListener('pagehide',e=>{if(!e.persisted)restoration.release();});
+ }).catch(()=>{document.documentElement.dataset.restoration='fallback';});
+}
 // Isolated lighting preview. Only after the standard city unlock.
 const artVariant=new URLSearchParams(location.search).get('hearth-light');
 if(artVariant!==null)import('./lantern/preview.mjs').then(({preview})=>{
  lantern=preview({root:world,initial:artVariant,emblem:icon(P.hearth),
-   readView:()=>({id:active||place,view,w:W,h:H,show:visible&&!entryMode,reduced:motion}),
+   readView:()=>({id:active||place,plate:plates.querySelector('[data-restored]')||frame,view,w:W,h:H,show:visible&&!entryMode,reduced:motion}),
    home:()=>go('hearth-district','hearth'),openApp:()=>{if(!busy&&!routing&&P.hearth.route)location.assign(P.hearth.route)}});
 }).catch(()=>{/* The original map, directory and pins are sufficient without this trial. */});
 const welcome=()=>{if(mobile()&&place==='city')message('Swipe sideways to explore · Tap a district')};
