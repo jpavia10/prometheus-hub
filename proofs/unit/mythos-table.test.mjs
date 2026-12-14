@@ -293,11 +293,225 @@ test("verified write: a stale save from another tab, a damaged store and a faile
   assert.match(r.error, /full/);
   assert.equal(full.getItem(M.KEY), keep);
 
-  const liar = memStorage({ [M.KEY]: keep });
-  liar.setItem = function (k, v) { this._map.set(k, v.slice(0, 20)); };
-  const r2 = M.createStore(liar).save(play(tabB, "Torches +1", 2), tabB.rev);
+  /* storage that silently drops the write: the old bytes are provably still there */
+  const drop = memStorage({ [M.KEY]: keep });
+  drop.setItem = function (k) { this.writes.push(k); };
+  const r2 = M.createStore(drop).save(play(tabB, "Torches +1", 2), tabB.rev);
   assert.equal(r2.code, "write");
+  assert.equal(drop.getItem(M.KEY), keep);
+  assert.equal(drop.writes.length, 1, "no rollback write");
+
+  /* storage that keeps something else: nothing is written over it and nothing claims the last save is kept */
+  const liar = memStorage({ [M.KEY]: keep });
+  liar.setItem = function (k, v) { this.writes.push(k); this._map.set(k, v.slice(0, 20)); };
+  const r3 = M.createStore(liar).save(play(tabB, "Torches +1", 2), tabB.rev);
+  assert.equal(r3.code, "uncertain");
+  assert.doesNotMatch(r3.error, /is kept/);
+  assert.equal(liar.writes.length, 1, "no blind rollback");
 });
+
+/* ---------- PR #50 review (ChatGPT, 14 Dec): red tests for every finding ---------- */
+function tenTurnWorld() {
+  let w = blank({ fields: FIELDS, characters: [{ name: "Ione", facts: "Keeps the ferry" }] });
+  TEN.forEach((a, i) => { w = play(w, a, i + 1); });
+  const u = M.undo(w, w.rev, { now: at(11) });
+  assert.ok(u.ok, u.error);
+  return play(u.world, "fact: The bell remembers", 12);
+}
+function* paths(v, path = []) {
+  yield path;
+  if (v && typeof v === "object") for (const k of Object.keys(v)) yield* paths(v[k], path.concat(k));
+}
+function setPath(root, path, val) {
+  if (!path.length) return val;
+  const copy = JSON.parse(JSON.stringify(root));
+  let o = copy;
+  for (const k of path.slice(0, -1)) o = o[k];
+  o[path[path.length - 1]] = val;
+  return copy;
+}
+
+test("finding: malformed nested data anywhere in a world is refused with a reason and never throws", () => {
+  const w = tenTurnWorld();
+  assert.ok(M.validateWorld(w).ok);
+  /* the reviewer's cases */
+  for (const bad of [{ ...w, fields: [null] }, { ...w, fields: [null, w.fields[0]] }, { ...w, fields: [w.fields[0], null] },
+    { ...w, fields: [{ id: 1 }] }, { ...w, characters: [null] }, { ...w, facts: [{}] }, { ...w, log: [null] }, { ...w, values: null }]) {
+    const v = M.validateWorld(bad);
+    assert.equal(v.ok, false); assert.ok(v.errors.length && typeof v.errors[0] === "string");
+  }
+  /* every node of a real ten-turn world, swapped for each kind of junk */
+  const junk = [null, [], {}, "x", -1, 1e308, true, [null], { __proto__: null }];
+  let tried = 0, refused = 0;
+  for (const path of paths(w)) {
+    if (!path.length) continue;
+    for (const j of junk) {
+      const bad = setPath(w, path, j);
+      let v;
+      assert.doesNotThrow(() => { v = M.validateWorld(bad); }, `threw at ${path.join(".")}`);
+      tried++; if (!v.ok) refused++;
+    }
+  }
+  assert.ok(tried > 1500 && refused / tried > 0.97, `${refused} of ${tried} refused`);
+  /* a getter that throws can't crash it either */
+  const trap = JSON.parse(JSON.stringify(w));
+  Object.defineProperty(trap.fields[0], "label", { get() { throw new Error("boom"); }, enumerable: true });
+  assert.equal(M.validateWorld(trap).ok, false);
+  /* the store reports malformed rows as damaged; list, load and import never throw */
+  const ls = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [{ ...w, id: "w-broken", fields: [null] }, null, 7, w] }) });
+  const st = M.createStore(ls);
+  const l = st.list();
+  assert.equal(l.ok, true); assert.equal(l.worlds.length, 1); assert.equal(l.damaged.length, 3);
+  assert.equal(st.load("nope").ok, false);
+  assert.equal(M.importWorld(JSON.stringify({ ...w, log: [{ rev: 1, kind: "turn", changes: [null] }] })).ok, false);
+  assert.equal(ls.writes.length, 0);
+});
+
+test("finding: a damaged or different copy at the same revision is never written over, by save or remove", () => {
+  const w = tenTurnWorld(), next = play(w, "Torches +1", 13);
+  const cases = {
+    damaged: { ...w, values: { ...w.values, torches: "lots" } },            /* same id and rev, corrupt value */
+    history: { ...w, log: w.log.map((e, i) => (i === 3 ? { ...e, digestAfter: "" } : e)) }, /* same id and rev, corrupt log */
+    schema: { ...w, schemaVersion: 2 },                                      /* same id and rev, unsupported */
+  };
+  for (const [name, row] of Object.entries(cases)) {
+    const bytes = JSON.stringify({ schemaVersion: 1, worlds: [row] }), ls = memStorage({ [M.KEY]: bytes }), st = M.createStore(ls);
+    const r = st.save(next, w.rev);
+    assert.equal(r.ok, false, name); assert.equal(r.code, "damaged", name);
+    assert.equal(st.remove(w.id, w.rev).code, "damaged", name);
+    assert.equal(ls.getItem(M.KEY), bytes, name); assert.equal(ls.writes.length, 0, name);
+  }
+  /* a valid copy with the same id and revision that took a different path: the save doesn't descend from it */
+  const fork = play(w, "Torches +2", 13), other = play(fork, "fact: A different night", 14);
+  const otherAtSameRev = M.undo(other, other.rev, { now: at(15) }).world; /* rev 15 */
+  const mine = play(play(next, "fact: x", 14), "fact: y", 15);             /* also rev 15 */
+  const descendant = play(mine, "fact: z", 16);
+  const bytes = JSON.stringify({ schemaVersion: 1, worlds: [otherAtSameRev] }), ls = memStorage({ [M.KEY]: bytes }), st = M.createStore(ls);
+  assert.equal(otherAtSameRev.rev, mine.rev);
+  assert.equal(st.save(descendant, mine.rev).code, "lineage");
+  assert.equal(st.remove(w.id, otherAtSameRev.rev, M.digest(mine)).code, "lineage");
+  assert.equal(ls.getItem(M.KEY), bytes); assert.equal(ls.writes.length, 0);
+  /* and a world with a different seed or birth time under the same id is not this world */
+  const twin = { ...JSON.parse(bytes).worlds[0] };
+  const ls2 = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w] }) });
+  assert.equal(M.createStore(ls2).save({ ...next, seed: next.seed + 1 }, w.rev).ok, false);
+  assert.ok(twin);
+});
+
+test("finding: two saved worlds with the same id refuse every write and are listed as damaged", () => {
+  const w = tenTurnWorld(), next = play(w, "Torches +1", 13), solo = blank({ id: "w-solo", fields: FIELDS });
+  const bytes = JSON.stringify({ schemaVersion: 1, worlds: [w, solo, { ...w }] }), ls = memStorage({ [M.KEY]: bytes }), st = M.createStore(ls);
+  assert.equal(st.readDoc().duplicates.join(), w.id);
+  const l = st.list();
+  assert.deepEqual(l.worlds.map((x) => x.id), ["w-solo"]);
+  assert.equal(l.damaged.length, 2); assert.match(l.damaged[0].error, /share this id/);
+  assert.equal(st.load(w.id).ok, false);
+  assert.equal(st.save(next, w.rev).code, "conflict");
+  assert.equal(st.save(play(solo, "Torches +1", 1), solo.rev).code, "conflict");
+  assert.equal(st.save(blank({ id: "w-new" }), 0).code, "conflict");
+  assert.equal(st.remove(w.id, w.rev).code, "conflict");
+  assert.equal(ls.getItem(M.KEY), bytes); assert.equal(ls.writes.length, 0);
+});
+
+test("finding: interleaved writers are detected, and nothing is ever written back over another writer", () => {
+  const w = tenTurnWorld();
+  const base = JSON.stringify({ schemaVersion: 1, worlds: [w] });
+  const theirs = play(w, "Torches +2", 13), mine = play(w, "Torches +1", 13);
+  const theirBytes = JSON.stringify({ schemaVersion: 1, worlds: [theirs] });
+
+  /* 1. another tab writes after we read but before we write: refused as stale, no write */
+  const ls1 = memStorage({ [M.KEY]: base });
+  let reads = 0;
+  const get1 = ls1.getItem;
+  ls1.getItem = (k) => { if (k === M.KEY && ++reads === 2) ls1._map.set(k, theirBytes); return get1(k); };
+  const r1 = M.createStore(ls1).save(mine, w.rev);
+  assert.equal(r1.code, "stale"); assert.equal(ls1.writes.length, 0); assert.equal(ls1._map.get(M.KEY), theirBytes);
+
+  /* 2. another tab writes between our write and our read-back: reported uncertain, their bytes are left alone */
+  const ls2 = memStorage({ [M.KEY]: base });
+  ls2.setItem = function (k, v) { this.writes.push(k); this._map.set(k, v); this._map.set(k, theirBytes); };
+  const r2 = M.createStore(ls2).save(mine, w.rev);
+  assert.equal(r2.code, "uncertain"); assert.match(r2.error, /may not have been saved/);
+  assert.equal(ls2.writes.length, 1, "exactly our one write, no rollback");
+  assert.equal(ls2._map.get(M.KEY), theirBytes);
+
+  /* 3. the same for remove */
+  const ls3 = memStorage({ [M.KEY]: base });
+  ls3.setItem = function (k, v) { this.writes.push(k); this._map.set(k, theirBytes); };
+  assert.equal(M.createStore(ls3).remove(w.id, w.rev).code, "uncertain");
+  assert.equal(ls3._map.get(M.KEY), theirBytes); assert.equal(ls3.writes.length, 1);
+});
+
+test("finding: with Web Locks, two writers from the same base are serialized; one wins, the other is told it's stale", async () => {
+  const w = tenTurnWorld(), ls = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [w] }) });
+  /* a minimal exclusive lock manager with the Web Locks request() shape; it yields between holders like a real one */
+  const queues = new Map();
+  const locks = { request(name, opts, fn) {
+    const prev = queues.get(name) || Promise.resolve();
+    const run = prev.then(() => new Promise((res) => setTimeout(res, 1))).then(() => fn());
+    queues.set(name, run.catch(() => {}));
+    return run;
+  } };
+  const tabA = M.createStore(ls, { locks }), tabB = M.createStore(ls, { locks });
+  assert.equal(tabA.hasLocks, true);
+  const a = play(w, "Torches +2", 13), b = play(w, "Torches +1", 13);
+  const order = [];
+  const [ra, rb] = await Promise.all([
+    tabA.exclusive((o) => { order.push("A"); assert.equal(o.locked, true); return tabA.save(a, w.rev); }),
+    tabB.exclusive((o) => { order.push("B"); return tabB.save(b, w.rev); }),
+  ]);
+  assert.deepEqual(order, ["A", "B"]);
+  assert.equal(ra.ok, true); assert.equal(rb.code, "stale");
+  assert.equal(tabA.load(w.id).world.values.torches, a.values.torches);
+  assert.equal(ls.writes.length, 1);
+  /* without a lock manager it still runs, and says the race wasn't prevented */
+  const plainStore = M.createStore(ls, { locks: null });
+  assert.equal(plainStore.hasLocks, false);
+  assert.equal(await plainStore.exclusive((o) => o.locked), false);
+});
+
+test("finding: damaged history is refused before undo or replay can rely on it", () => {
+  const w = tenTurnWorld();
+  assert.ok(M.validateWorld(w).ok);
+  const last = w.log.length - 1, turnIdx = w.log.findIndex((e) => e.kind === "turn" && e.changes.length && e.rev < w.rev - 3);
+  const factIdx = w.log.findIndex((e) => e.kind === "turn" && e.factsAdded.length);
+  const undoIdx = w.log.findIndex((e) => e.kind === "undo");
+  const edit = (i, patch) => ({ ...w, log: w.log.map((e, j) => (j === i ? { ...e, ...patch } : e)) });
+  const tampered = {
+    "missing last digest": edit(last, { digestAfter: undefined }),
+    "empty middle digest": edit(turnIdx, { digestAfter: "" }),
+    "missing earlier digest": edit(turnIdx, { digestBefore: undefined }),
+    "broken chain": edit(turnIdx, { digestBefore: "0".repeat(64) }),
+    "changed earlier value, digests kept": edit(turnIdx, { changes: w.log[turnIdx].changes.map((c) => ({ ...c, from: typeof c.from === "number" ? c.from + 1 : c.from })) }),
+    "fact quietly dropped from the record": edit(factIdx, { factsAdded: [] }),
+    "undo pointing elsewhere": edit(undoIdx, { undoes: w.log[undoIdx].undoes - 1 }),
+    "undo with altered mirror": edit(undoIdx, { factsRemoved: ["Something else"] }),
+    "a revision missing": { ...w, log: w.log.filter((_, j) => j !== turnIdx) },
+    "turn numbers out of order": edit(turnIdx, { turn: 99 }),
+    "dice that don't add up": edit(w.log.findIndex((e) => e.rolls && e.rolls.length), { rolls: [{ expr: "1d20", dice: [3], mod: 0, total: 20, vs: 12, outcome: "success" }] }),
+    "unknown entry property": edit(turnIdx, { injected: "x" }),
+    "narration rewritten": edit(turnIdx, { narration: "Something that never happened" }),
+    "dice record removed": edit(w.log.findIndex((e) => e.rolls && e.rolls.length), { rolls: [] }),
+    "record hash missing": edit(turnIdx, { hash: undefined }),
+    "start of the log cut off": { ...w, log: w.log.slice(2) },
+  };
+  for (const [name, bad] of Object.entries(tampered)) {
+    if (bad.log.some((e) => e && e.digestAfter === undefined)) bad.log = bad.log.map((e) => JSON.parse(JSON.stringify(e)));
+    const v = M.validateWorld(bad);
+    assert.equal(v.ok, false, name);
+    assert.equal(M.undo(bad, bad.rev).ok, false, name);
+    assert.equal(M.step(bad, "Torches +1").ok, false, name);
+    const ls = memStorage({ [M.KEY]: JSON.stringify({ schemaVersion: 1, worlds: [bad] }) }), st = M.createStore(ls);
+    assert.equal(st.list().worlds.length, 0, name);
+    assert.equal(st.save(play(w, "Torches +1", 13), w.rev).code, "damaged", name);
+    assert.equal(ls.writes.length, 0, name);
+  }
+  /* the untouched world replays from its creation entry to the same digests */
+  const created = M.createWorld({ id: w.id, name: w.name, seed: w.seed, now: T0, fields: FIELDS, characters: [{ id: w.characters[0].id, name: "Ione", facts: "Keeps the ferry" }] }).world;
+  const rp = M.replay(created, w.log.slice(1));
+  assert.ok(rp.ok, rp.error); assert.equal(M.digest(rp.world), M.digest(w));
+});
+
 
 test("imports are checked, get a new id and never carry prototype keys or bad values", () => {
   let w = play(blank({ fields: FIELDS }), "Torches -1", 1);
@@ -337,4 +551,25 @@ test("Mythos's own Export/Import round-trips the worlds: every key it reads is J
   assert.equal(back.world.values.oars, 1);
   // an older raw (non-JSON) active id still reads
   assert.equal(M.createStore(memStorage({ [M.ACTIVE_KEY]: "w-raw" })).active(), "w-raw");
+});
+
+test("a long game: the log trims to its limit, the hash chain still checks, undo and saves keep working", () => {
+  let w = blank({ fields: FIELDS });
+  const ls = memStorage(), st = M.createStore(ls);
+  assert.ok(st.save(w, 0).ok);
+  for (let i = 0; i < M.LIMITS.log + 20; i++) {
+    const base = w.rev;
+    w = play(w, i % 2 ? "Torches -1; the lamp gutters" : "Torches +1; roll d6", i + 1);
+    assert.ok(st.save(w, base).ok);
+  }
+  assert.equal(w.log.length, M.LIMITS.log);
+  assert.ok(w.log[0].rev > 1);
+  const fresh = JSON.parse(ls.getItem(M.KEY)).worlds[0];
+  assert.ok(M.validateWorld(fresh).ok);
+  const u = M.undo(fresh, fresh.rev);
+  assert.ok(u.ok, u.error);
+  assert.ok(st.save(u.world, fresh.rev).ok);
+  /* a damaged entry deep in the trimmed log is still caught */
+  const bad = { ...fresh, log: fresh.log.map((e, j) => (j === 250 ? { ...e, narration: "rewritten" } : e)) };
+  assert.equal(M.validateWorld(bad).ok, false);
 });

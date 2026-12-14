@@ -36,7 +36,7 @@
   /* ---------- digest: SHA-256 over canonical JSON (sorted keys), synchronous so Node and the page agree ---------- */
   function canonical(v) {
     if (Array.isArray(v)) return "[" + v.map(canonical).join(",") + "]";
-    if (v && typeof v === "object") return "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + canonical(v[k])).join(",") + "}";
+    if (v && typeof v === "object") return "{" + Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => JSON.stringify(k) + ":" + canonical(v[k])).join(",") + "}";
     return JSON.stringify(v);
   }
   const K = new Uint32Array([0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
@@ -46,7 +46,9 @@
     0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
     0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f,
     0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+  const ENC = typeof TextEncoder === "function" ? new TextEncoder() : null;
   function utf8(s) {
+    if (ENC) return ENC.encode(s);
     const out = [];
     for (const ch of s) {
       let c = ch.codePointAt(0);
@@ -55,32 +57,36 @@
       else if (c < 0x10000) out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
       else out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
     }
-    return out;
+    return Uint8Array.from(out);
   }
+  const W = new Uint32Array(64);
   function sha256(str) {
-    const bytes = utf8(str), bits = bytes.length * 8;
-    bytes.push(0x80);
-    while (bytes.length % 64 !== 56) bytes.push(0);
-    const hi = Math.floor(bits / 0x100000000), lo = bits >>> 0;
-    bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255, (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
-    const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
-    const W = new Uint32Array(64);
-    const r = (x, n) => (x >>> n) | (x << (32 - n));
-    for (let i = 0; i < bytes.length; i += 64) {
-      for (let t = 0; t < 16; t++) W[t] = (bytes[i + 4 * t] << 24) | (bytes[i + 4 * t + 1] << 16) | (bytes[i + 4 * t + 2] << 8) | bytes[i + 4 * t + 3];
+    const msg = utf8(str), n = msg.length, total = ((n + 9 + 63) >> 6) << 6;
+    const bytes = new Uint8Array(total);
+    bytes.set(msg); bytes[n] = 0x80;
+    const bits = n * 8, hi = Math.floor(bits / 0x100000000), lo = bits >>> 0;
+    bytes[total - 8] = hi >>> 24; bytes[total - 7] = (hi >>> 16) & 255; bytes[total - 6] = (hi >>> 8) & 255; bytes[total - 5] = hi & 255;
+    bytes[total - 4] = lo >>> 24; bytes[total - 3] = (lo >>> 16) & 255; bytes[total - 2] = (lo >>> 8) & 255; bytes[total - 1] = lo & 255;
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a, h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    for (let i = 0; i < total; i += 64) {
+      for (let t = 0; t < 16; t++) { const j = i + 4 * t; W[t] = (bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]; }
       for (let t = 16; t < 64; t++) {
-        const s0 = r(W[t - 15], 7) ^ r(W[t - 15], 18) ^ (W[t - 15] >>> 3), s1 = r(W[t - 2], 17) ^ r(W[t - 2], 19) ^ (W[t - 2] >>> 10);
-        W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+        const x = W[t - 15], y = W[t - 2];
+        const s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+        const s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+        W[t] = (W[t - 16] + s0 + W[t - 7] + s1) | 0;
       }
-      let [a, b, c, d, e, f, g, h] = H;
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
       for (let t = 0; t < 64; t++) {
-        const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + W[t]) >>> 0;
-        const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
-        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const t1 = (h + S1 + ((e & f) ^ (~e & g)) + K[t] + W[t]) | 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const t2 = (S0 + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
       }
-      H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+      h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0; h4 = (h4 + e) | 0; h5 = (h5 + f) | 0; h6 = (h6 + g) | 0; h7 = (h7 + h) | 0;
     }
-    return Array.from(H, (x) => x.toString(16).padStart(8, "0")).join("");
+    return [h0, h1, h2, h3, h4, h5, h6, h7].map((x) => (x >>> 0).toString(16).padStart(8, "0")).join("");
   }
   function stateOf(w) { return { schemaVersion: w.schemaVersion, fields: w.fields, values: w.values, facts: w.facts, characters: w.characters }; }
   function digest(w) { return sha256(canonical(stateOf(w))); }
@@ -150,6 +156,7 @@
     else if (RESERVED_LABELS.includes(f.label.toLowerCase())) errs.push(`"${f.label}" is a command word; pick another label.`);
     if (!TYPES.includes(f.type)) errs.push(`Field ${f.id}: type must be one of ${TYPES.join(", ")}.`);
     if (others) for (const o of others) {
+      if (!plain(o)) continue;
       if (o.id === f.id) errs.push(`Field ID "${f.id}" is already used.`);
       if (typeof o.label === "string" && typeof f.label === "string" && o.label.toLowerCase() === f.label.toLowerCase()) errs.push(`The label "${f.label}" is already used.`);
     }
@@ -205,8 +212,14 @@
     return errs;
   }
 
-  /* ---------- whole-world validation ---------- */
+  /* ---------- whole-world validation ----------
+     validateWorld never throws: anything malformed, however deeply nested, comes back as { ok:false, errors }.
+     It checks the envelope, every field and value, and then the history (verifyHistory below). */
   function validateWorld(w) {
+    try { return validateInner(w); }
+    catch (_) { return { ok: false, errors: ["This world's save is damaged and couldn't be read."] }; }
+  }
+  function validateInner(w) {
     const errors = [];
     if (!plain(w)) return { ok: false, errors: ["Not a world."] };
     if (w.schemaVersion !== SCHEMA) return { ok: false, errors: [`World schema ${w.schemaVersion} is not supported here (this table reads ${SCHEMA}).`] };
@@ -223,6 +236,7 @@
     else if (Array.isArray(w.fields)) {
       for (const k of Object.keys(w.values)) if (!w.fields.some((f) => f.id === k)) errors.push(`Value for unknown field ${k}.`);
       for (const f of w.fields) {
+        if (!plain(f) || typeof f.id !== "string") continue; /* already reported by checkField */
         if (!has(w.values, f.id)) { errors.push(`${f.label} has no value.`); continue; }
         const v = plain(f) && TYPES.includes(f.type) ? parseValue(f, w.values[f.id]) : { error: "bad field" };
         if (v.error || v.value !== w.values[f.id]) errors.push(`${f.label || f.id}: saved value doesn't fit. ${v.error || ""}`.trim());
@@ -232,18 +246,141 @@
     if (!Array.isArray(w.characters) || w.characters.length > LIMITS.characters) errors.push(`Up to ${LIMITS.characters} characters.`);
     else { w.characters.forEach((c) => errors.push(...checkCharacter(c))); if (new Set(w.characters.map((c) => c && c.id)).size !== w.characters.length) errors.push("Character ids repeat."); }
     if (!Number.isSafeInteger(w.turns) || w.turns < 0) errors.push("The turn count must be a whole number.");
-    if (!Array.isArray(w.log) || w.log.length > LIMITS.log) errors.push(`The log keeps up to ${LIMITS.log} entries.`);
-    else {
-      let last = 0;
-      for (const e of w.log) {
-        if (!plain(e) || !Number.isSafeInteger(e.rev) || e.rev <= last || !["define", "turn", "edit", "undo"].includes(e.kind)) { errors.push("The log is out of order or damaged."); break; }
-        last = e.rev;
-      }
-      if (w.log.length && last !== w.rev) errors.push("The log does not end at the current revision.");
-      if (w.log.length && w.log[w.log.length - 1].digestAfter && w.log[w.log.length - 1].digestAfter !== digest(w)) errors.push("The saved state doesn't match its last digest.");
-    }
+    if (!Array.isArray(w.log) || !w.log.length || w.log.length > LIMITS.log) errors.push(`The log keeps 1 to ${LIMITS.log} entries.`);
     for (const k of Object.keys(w)) if (!["id", "schemaVersion", "rev", "createdAt", "updatedAt", "visibility", "name", "premise", "seed", "fields", "values", "facts", "characters", "turns", "log"].includes(k)) errors.push(`Unknown world property ${k}.`);
+    /* the history is only worth checking once the current state itself is sound */
+    if (!errors.length) errors.push(...historyChecked(w));
     return { ok: errors.length === 0, errors };
+  }
+
+  /* ---------- history integrity ----------
+     Every log entry must be well formed, link to the one before it (digestBefore === previous digestAfter), and the
+     last must match the saved state. Then the history is walked backwards from the saved state: each turn, edit and
+     undo is reversed from its own recorded changes and facts, and the rebuilt state must hash to the entry's
+     digestBefore. So a damaged or edited entry that undo or replay would later rely on is refused now, not then.
+     The walk stops at a change to the fields (those can't be reversed from the log); the digest chain still covers
+     everything before it. */
+  const HEX64 = /^[0-9a-f]{64}$/;
+  const prim = (v) => typeof v === "string" || typeof v === "boolean" || (typeof v === "number" && Number.isFinite(v));
+  const ENTRY_KEYS = {
+    define: ["rev", "kind", "at", "note", "digestBefore", "digestAfter", "hash"],
+    turn: ["rev", "kind", "at", "proposalId", "action", "narration", "changes", "factsAdded", "rolls", "digestBefore", "digestAfter", "turn", "hash"],
+    edit: ["rev", "kind", "at", "proposalId", "action", "narration", "changes", "factsAdded", "rolls", "digestBefore", "digestAfter", "hash"],
+    undo: ["rev", "kind", "at", "undoes", "action", "changes", "factsRemoved", "digestBefore", "digestAfter", "hash"],
+  };
+  function checkChanges(list) {
+    return Array.isArray(list) && list.length <= LIMITS.fields && list.every((c) => plain(c) && Object.keys(c).every((k) => ["field", "label", "from", "to"].includes(k))
+      && typeof c.field === "string" && /^[a-z][a-z0-9_]{0,31}$/.test(c.field) && typeof c.label === "string" && c.label.length <= LIMITS.label
+      && prim(c.from) && prim(c.to) && c.from !== c.to) && new Set(list.map((c) => c.field)).size === list.length;
+  }
+  const checkFacts = (list) => Array.isArray(list) && list.length <= LIMITS.facts && list.every((x) => okText(x, LIMITS.fact) && x.trim());
+  function checkRolls(list) {
+    return Array.isArray(list) && list.length <= LIMITS.rolls && list.every((r) => plain(r) && Object.keys(r).every((k) => ["expr", "dice", "mod", "total", "vs", "outcome"].includes(k))
+      && typeof r.expr === "string" && r.expr.length <= 40 && Array.isArray(r.dice) && r.dice.length >= 1 && r.dice.length <= LIMITS.dice
+      && r.dice.every((d) => Number.isSafeInteger(d) && d >= 1 && d <= LIMITS.sides) && Number.isSafeInteger(r.mod) && Math.abs(r.mod) <= LIMITS.mod
+      && r.total === r.dice.reduce((a, b) => a + b, 0) + r.mod
+      && (r.vs === undefined ? r.outcome === undefined : Number.isSafeInteger(r.vs) && r.outcome === (r.total >= r.vs ? "success" : "failure")));
+  }
+  function entryErrors(e, i, first) {
+    const where = `Log entry ${i + 1}`;
+    if (!plain(e) || !has(ENTRY_KEYS, e.kind)) return [`${where} is damaged.`];
+    const errs = [];
+    for (const k of Object.keys(e)) if (!ENTRY_KEYS[e.kind].includes(k)) errs.push(`${where}: unknown property ${k}.`);
+    if (!Number.isSafeInteger(e.rev) || e.rev < 1) errs.push(`${where}: bad revision.`);
+    if (typeof e.at !== "string" || Number.isNaN(Date.parse(e.at))) errs.push(`${where}: bad time.`);
+    if (typeof e.digestAfter !== "string" || !HEX64.test(e.digestAfter)) errs.push(`${where}: missing or bad digest.`);
+    if (typeof e.hash !== "string" || !HEX64.test(e.hash)) errs.push(`${where}: missing or bad record hash.`);
+    const created = e.kind === "define" && e.rev === 1 && first && e.note === "World created";
+    if (created ? e.digestBefore !== undefined : (typeof e.digestBefore !== "string" || !HEX64.test(e.digestBefore))) errs.push(`${where}: missing or bad earlier digest.`);
+    if (e.kind === "define") { if (!okText(e.note, 200)) errs.push(`${where}: bad note.`); }
+    else if (e.kind === "undo") {
+      if (!Number.isSafeInteger(e.undoes) || e.undoes < 1 || e.undoes >= e.rev) errs.push(`${where}: undoes an impossible revision.`);
+      if (typeof e.action !== "string" || e.action.length > LIMITS.action) errs.push(`${where}: bad action.`);
+      if (!checkChanges(e.changes)) errs.push(`${where}: damaged changes.`);
+      if (!checkFacts(e.factsRemoved)) errs.push(`${where}: damaged facts.`);
+    } else {
+      if (typeof e.proposalId !== "string" || !(e.kind === "turn" ? /^p-[0-9a-f]{24}$/ : /^e-[0-9a-f]{24}$/).test(e.proposalId)) errs.push(`${where}: bad proposal id.`);
+      if (!okText(e.action, LIMITS.action) || (e.kind === "turn" && !e.action.trim())) errs.push(`${where}: bad action.`);
+      if (typeof e.narration !== "string" || e.narration.length > LIMITS.action) errs.push(`${where}: bad narration.`);
+      if (!checkChanges(e.changes)) errs.push(`${where}: damaged changes.`);
+      if (!checkFacts(e.factsAdded)) errs.push(`${where}: damaged facts.`);
+      if (!checkRolls(e.rolls)) errs.push(`${where}: damaged dice.`);
+      if (e.kind === "turn" && (!Number.isSafeInteger(e.turn) || e.turn < 1)) errs.push(`${where}: bad turn number.`);
+      if (e.kind === "edit" && e.rolls && e.rolls.length) errs.push(`${where}: an edit can't roll dice.`);
+    }
+    return errs;
+  }
+  /* Walking a long history costs a hash per entry, so results are remembered for the exact bytes they were checked on. */
+  const HISTORY_SEEN = new Map();
+  const historyKey = (w) => JSON.stringify([w.rev, w.turns, w.log, stateOf(w)]);
+  function seen(k, r) {
+    if (HISTORY_SEEN.size >= 64) HISTORY_SEEN.delete(HISTORY_SEEN.keys().next().value);
+    HISTORY_SEEN.set(k, r);
+    return r;
+  }
+  function historyChecked(w) {
+    const k = historyKey(w);
+    return HISTORY_SEEN.has(k) ? HISTORY_SEEN.get(k) : seen(k, verifyHistory(w));
+  }
+  /* commit and undo start from a world whose whole history was just verified and add one entry they built and checked
+     themselves, so the result's history is known good without walking it again. */
+  function vouch(w) { seen(historyKey(w), []); return w; }
+  function verifyHistory(w) {
+    const log = w.log, errors = [];
+    let prev = null;
+    for (let i = 0; i < log.length; i++) {
+      const e = log[i], errs = entryErrors(e, i, i === 0);
+      if (errs.length) return errs.slice(0, 3);
+      if (prev && e.rev !== prev.rev + 1) return [`The log skips from revision ${prev.rev} to ${e.rev}.`];
+      if (prev && e.digestBefore !== prev.digestAfter) return [`Log entry ${i + 1} doesn't follow on from the one before it.`];
+      if (i === 0 && e.rev !== 1 && log.length < LIMITS.log) return ["The start of the log is missing."];
+      /* the first kept entry of a trimmed log can't be re-hashed (its predecessor is gone); every other one can */
+      if ((prev || e.rev === 1) && e.hash !== entryHash(e, prev ? prev.hash : "")) return [`Log entry ${i + 1} has been changed or damaged since it was written.`];
+      prev = e;
+    }
+    if (prev.rev !== w.rev) return ["The log does not end at the current revision."];
+    if (prev.digestAfter !== digest(w)) return ["The saved state doesn't match its last digest."];
+    /* turn numbers count up one by one and end at the world's turn count */
+    const turns = log.filter((e) => e.kind === "turn");
+    for (let i = 1; i < turns.length; i++) if (turns[i].turn !== turns[i - 1].turn + 1) return ["The turn numbers in the log are out of order."];
+    if (turns.length && turns[turns.length - 1].turn !== w.turns) return ["The turn count doesn't match the log."];
+    if (!turns.length && log[0].rev === 1 && w.turns !== 0) return ["The turn count doesn't match the log."];
+    /* every undo names one turn or edit, mirrors it exactly, and nothing is undone twice */
+    const byRev = new Map(log.map((e) => [e.rev, e])), undone = new Set();
+    for (const e of log) {
+      if (e.kind !== "undo") continue;
+      if (undone.has(e.undoes)) return [`Revision ${e.undoes} is undone twice.`];
+      undone.add(e.undoes);
+      const t = byRev.get(e.undoes);
+      if (!t) { if (e.undoes >= log[0].rev) return [`Revision ${e.rev} undoes something that isn't in the log.`]; continue; }
+      if (t.kind !== "turn" && t.kind !== "edit") return [`Revision ${e.rev} undoes something that can't be undone.`];
+      const mirror = t.changes.length === e.changes.length && t.changes.every((c, j) => e.changes[j].field === c.field && e.changes[j].from === c.to && e.changes[j].to === c.from);
+      if (!mirror || canonical(t.factsAdded) !== canonical(e.factsRemoved) || e.digestAfter !== t.digestBefore) return [`Revision ${e.rev} doesn't match the change it undoes.`];
+    }
+    /* walk back from the saved state, reversing each entry from its own record */
+    let st = { schemaVersion: w.schemaVersion, fields: w.fields, values: { ...w.values }, facts: w.facts.slice(), characters: w.characters };
+    for (let i = log.length - 1; i >= 0; i--) {
+      const e = log[i];
+      if (e.kind === "define") break;
+      const values = { ...st.values };
+      for (const c of e.changes) {
+        const f = st.fields.find((x) => x.id === c.field);
+        if (!f || values[c.field] !== c.to) return [`Revision ${e.rev} records a change the state doesn't show.`];
+        const back = parseValue(f, c.from);
+        if (back.error || back.value !== c.from) return [`Revision ${e.rev} records an earlier value that doesn't fit ${f.label}.`];
+        values[c.field] = c.from;
+      }
+      let facts;
+      if (e.kind === "undo") facts = st.facts.concat(e.factsRemoved);
+      else {
+        const n = e.factsAdded.length, tail = st.facts.slice(st.facts.length - n);
+        if (n && canonical(tail) !== canonical(e.factsAdded)) return [`Revision ${e.rev} records facts the state doesn't show.`];
+        facts = st.facts.slice(0, st.facts.length - n);
+      }
+      st = { ...st, values, facts };
+      if (digest(st) !== e.digestBefore) return [`Revision ${e.rev} can't be traced back: its record doesn't rebuild the earlier state.`];
+    }
+    return errors;
   }
 
   /* ---------- creating a world (MYTHOS-01) ---------- */
@@ -272,7 +409,7 @@
       fields, values, facts: [], characters, turns: 0, log: [],
     };
     if (errors.length) return { ok: false, errors };
-    w.log.push({ rev: 1, kind: "define", at, note: "World created", digestAfter: digest(w) });
+    w.log.push(sealed({ rev: 1, kind: "define", at, note: "World created", digestAfter: digest(w) }, []));
     const v = validateWorld(w);
     return v.ok ? { ok: true, world: w } : { ok: false, errors: v.errors };
   }
@@ -428,7 +565,16 @@
     return p;
   }
 
+  /* Each log entry carries a hash over its own whole record and the previous entry's hash, so the words, dice and
+     changes of every past turn are bound together: a damaged or altered entry anywhere breaks the chain. */
+  function entryHash(e, prevHash) {
+    const body = {};
+    for (const k of Object.keys(e)) if (k !== "hash") body[k] = e[k];
+    return sha256((prevHash || "") + "|" + canonical(body));
+  }
+  function sealed(entry, log) { return { ...entry, hash: entryHash(entry, log.length ? log[log.length - 1].hash : "") }; }
   function bump(world, entry, at) {
+    entry = sealed(entry, world.log);
     const log = world.log.concat([entry]);
     return { ...world, rev: entry.rev, updatedAt: at, log: log.length > LIMITS.log ? log.slice(log.length - LIMITS.log) : log };
   }
@@ -454,7 +600,7 @@
     if (again.kind === "turn") entry.turn = next.turns;
     next = bump(next, entry, at);
     if (digest(next) !== entry.digestAfter) return { ok: false, code: "digest", error: "The result didn't check out, so nothing changed." };
-    return { ok: true, world: next, entry };
+    return { ok: true, world: vouch(next), entry: next.log[next.log.length - 1] };
   }
 
   /** What undo would reverse now, or why it can't. Undo walks back turns and edits; it stops at a change to the fields. */
@@ -485,7 +631,7 @@
     const entry = { rev: world.rev + 1, kind: "undo", at, undoes: e.rev, action: e.action, changes: e.changes.map((c) => ({ field: c.field, label: c.label, from: c.to, to: c.from })),
       factsRemoved: e.factsAdded.slice(), digestBefore: digest(world), digestAfter: after };
     next = bump(next, entry, at);
-    return { ok: true, world: next, entry };
+    return { ok: true, world: vouch(next), entry: next.log[next.log.length - 1] };
   }
 
   /** Author changes to the world's definition (MYTHOS-01): fields, characters, name. Each is a new revision; values stay valid. */
@@ -557,7 +703,7 @@
     const entry = { rev: world.rev + 1, kind: "define", at, note, digestBefore: digest(world), digestAfter: digest(next) };
     const out = bump(next, entry, at);
     const chk = validateWorld(out);
-    return chk.ok ? { ok: true, world: out, entry } : { ok: false, code: "invalid", error: chk.errors[0] };
+    return chk.ok ? { ok: true, world: out, entry: out.log[out.log.length - 1] } : { ok: false, code: "invalid", error: chk.errors[0] };
   }
 
   /** replay(checkpoint, entries) -> { ok, world, digests }: re-runs logged turns, edits and undos from a checkpoint
@@ -574,30 +720,61 @@
       else return { ok: false, world: w, digests, error: `Revision ${e.rev} changed the fields, so replay stops there.` };
       if (!r.ok) return { ok: false, world: w, digests, error: `Revision ${e.rev}: ${r.error}` };
       if (r.entry.digestAfter !== e.digestAfter) return { ok: false, world: w, digests, error: `Revision ${e.rev} replayed to a different state.` };
+      if (e.hash !== undefined && r.entry.hash !== e.hash) return { ok: false, world: w, digests, error: `Revision ${e.rev} replayed to a different record.` };
       w = r.world; digests.push(r.entry.digestAfter);
     }
     return { ok: true, world: w, digests };
   }
 
-  /* ---------- the verified owner write (localStorage or any Storage-like object) ---------- */
+  /* ---------- the verified owner write (localStorage or any Storage-like object) ----------
+     Rules, all fail-closed:
+     - Nothing is written while the stored document is unreadable, from another version, or holds two worlds with the
+       same id ("conflict"), or when the stored copy of the target world is itself damaged ("damaged").
+     - A save must descend from the stored copy: same revision ("stale" otherwise) and the new log's next entry must
+       start from the stored copy's exact digest ("lineage"), so a same-revision but different copy is never replaced.
+     - The bytes are re-read just before writing; if they moved, nothing is written ("stale").
+     - After writing, the bytes are read back. There is no blind rollback: if the old bytes are still there the save
+       simply didn't take ("write"); if anything else is there another writer got in between, so nothing more is
+       written and the result is reported as uncertain ("uncertain") rather than guessed.
+     - exclusive(fn) runs fn under the Web Locks API (navigator.locks) when the browser has it, which serializes every
+       Mythos writer across tabs of this origin. Without locks the checks above still hold, but two tabs writing in the
+       same instant can only be detected afterwards, not prevented; exclusive() reports { locked:false } then. */
   function createStore(storage, keys = {}) {
     const key = keys.key || KEY, activeKey = keys.activeKey || ACTIVE_KEY;
     let lastError = null;
+    function lockManager() {
+      if (keys.locks !== undefined) return keys.locks;
+      try { return typeof navigator !== "undefined" && navigator.locks && typeof navigator.locks.request === "function" ? navigator.locks : null; } catch (_) { return null; }
+    }
+    /** exclusive(fn) -> Promise of fn's result. fn receives { locked } so callers can say whether a race was prevented. */
+    function exclusive(fn) {
+      const lm = lockManager();
+      if (lm) return lm.request(key + "#write", { mode: "exclusive" }, () => fn({ locked: true }));
+      return Promise.resolve().then(() => fn({ locked: false }));
+    }
+    function readRaw() { return storage.getItem(key); }
     function readDoc() {
       let raw;
-      try { raw = storage.getItem(key); } catch (e) { return { ok: false, error: "This browser wouldn't read the saved worlds." }; }
-      if (raw == null) return { ok: true, raw: null, doc: { schemaVersion: SCHEMA, worlds: [] } };
+      try { raw = readRaw(); } catch (e) { return { ok: false, code: "unreadable", error: "This browser wouldn't read the saved worlds." }; }
+      if (raw == null) return { ok: true, raw: null, doc: { schemaVersion: SCHEMA, worlds: [] }, duplicates: [] };
       let doc;
-      try { doc = JSON.parse(raw); } catch (_) { return { ok: false, raw, error: "The saved worlds are damaged, so nothing will be written over them. Export them first." }; }
-      if (!plain(doc) || doc.schemaVersion !== SCHEMA || !Array.isArray(doc.worlds)) return { ok: false, raw, error: "The saved worlds are from another version, so nothing will be written over them." };
-      return { ok: true, raw, doc };
+      try { doc = JSON.parse(raw); } catch (_) { return { ok: false, code: "unreadable", raw, error: "The saved worlds are damaged, so nothing will be written over them. Export them first." }; }
+      if (!plain(doc) || doc.schemaVersion !== SCHEMA || !Array.isArray(doc.worlds)) return { ok: false, code: "unreadable", raw, error: "The saved worlds are from another version, so nothing will be written over them." };
+      const seen = new Set(), duplicates = new Set();
+      for (const w of doc.worlds) if (plain(w) && typeof w.id === "string") { if (seen.has(w.id)) duplicates.add(w.id); seen.add(w.id); }
+      return { ok: true, raw, doc, duplicates: [...duplicates] };
     }
     function list() {
       const r = readDoc();
-      if (!r.ok) return { ok: false, error: r.error, worlds: [] };
+      if (!r.ok) return { ok: false, error: r.error, worlds: [], damaged: [] };
       const worlds = [], damaged = [];
-      for (const w of r.doc.worlds) { const v = validateWorld(w); if (v.ok) worlds.push(w); else damaged.push({ id: w && w.id, name: w && w.name, error: v.errors[0] }); }
-      return { ok: true, worlds, damaged };
+      for (const w of r.doc.worlds) {
+        const id = plain(w) && typeof w.id === "string" ? w.id : null, name = plain(w) && typeof w.name === "string" ? w.name : null;
+        if (id && r.duplicates.includes(id)) { damaged.push({ id, name, error: "Two saved worlds share this id, so neither can be played until one is exported and removed." }); continue; }
+        const v = validateWorld(w);
+        if (v.ok) worlds.push(w); else damaged.push({ id, name, error: v.errors[0] });
+      }
+      return { ok: true, worlds, damaged, duplicates: r.duplicates };
     }
     function load(id) {
       const l = list();
@@ -607,46 +784,73 @@
       const d = l.damaged.find((x) => x.id === id);
       return { ok: false, error: d ? "That world's save is damaged: " + d.error : "That world isn't saved on this device." };
     }
+    /* Common guard for every mutation: returns { r, i, cur } or a refusal. */
+    function guard(id, expectedRev, fail) {
+      const r = readDoc();
+      if (!r.ok) return { refused: fail(r.error, r.code) };
+      if (r.duplicates.length) return { refused: fail("Two saved worlds share an id, so nothing will be written until one is exported and removed.", "conflict") };
+      const i = r.doc.worlds.findIndex((w) => plain(w) && w.id === id);
+      const cur = i >= 0 ? r.doc.worlds[i] : null;
+      if (cur) {
+        const v = validateWorld(cur);
+        if (!v.ok) return { refused: fail("The saved copy of this world is damaged, so nothing will be written over it. Export it first. (" + v.errors[0] + ")", "damaged") };
+        if (cur.rev !== expectedRev) return { refused: fail(`Another tab or window saved this world (revision ${cur.rev}). Reload it before playing on.`, "stale") };
+      }
+      return { r, i, cur };
+    }
+    /* Writes text over exactly r.raw, then reads it back. Never writes anything else. */
+    function put(r, text, fail) {
+      let before;
+      try { before = readRaw(); } catch (_) { return fail("This browser wouldn't read the saved worlds.", "unreadable"); }
+      if (before !== r.raw) return fail("Another tab saved just now, so nothing was written. Reload to see its change.", "stale");
+      let threw = null;
+      try { if (text == null) storage.removeItem(key); else storage.setItem(key, text); } catch (e) { threw = e; }
+      let after;
+      try { after = readRaw(); } catch (_) { return fail("This browser may not have kept the change, and it wouldn't read the saved worlds back. Reload before playing on.", "uncertain"); }
+      if (after === text && !threw) return null;
+      if (after === r.raw) {
+        const full = threw && /quota|full|exceeded/i.test(String(threw.name + " " + threw.message));
+        return fail(full ? "This browser's storage is full, so the change wasn't saved. The last save is kept." : "This browser didn't keep the change, so the last save is kept.", "write");
+      }
+      return fail("Another tab wrote at the same moment, so this change may not have been saved. Reload to see what was kept.", "uncertain");
+    }
     /** save(world, expectedRev): expectedRev is the revision this world had when it was read (0 for a new world). */
     function save(world, expectedRev) {
       lastError = null;
       const fail = (error, code) => { lastError = error; return { ok: false, error, code }; };
       const v = validateWorld(world);
       if (!v.ok) return fail("Not saved: " + v.errors[0], "invalid");
-      const r = readDoc();
-      if (!r.ok) return fail(r.error, "unreadable");
-      const i = r.doc.worlds.findIndex((w) => w && w.id === world.id);
-      if (i < 0 && expectedRev !== 0) return fail("This world isn't saved here any more (another tab may have removed it). Nothing was written.", "stale");
-      if (i >= 0 && !(r.doc.worlds[i] && r.doc.worlds[i].rev === expectedRev)) return fail(`Another tab or window saved this world (revision ${r.doc.worlds[i] && r.doc.worlds[i].rev}). Reload it before playing on.`, "stale");
-      if (i >= 0 && world.rev <= expectedRev) return fail("Nothing new to save.", "noop");
-      if (i < 0 && r.doc.worlds.length >= LIMITS.worlds) return fail(`This device keeps up to ${LIMITS.worlds} worlds. Export and remove one first.`, "full");
-      const worlds = r.doc.worlds.slice();
-      if (i < 0) worlds.push(world); else worlds[i] = world;
-      const text = JSON.stringify({ schemaVersion: SCHEMA, worlds });
-      try {
-        storage.setItem(key, text);
-        if (storage.getItem(key) !== text) throw new Error("readback");
-      } catch (e) {
-        try { if (r.raw == null) storage.removeItem(key); else storage.setItem(key, r.raw); } catch (_) { /* nothing more can be done */ }
-        return fail(/quota|full|exceeded/i.test(String(e && (e.name + e.message))) ? "This browser's storage is full, so the turn wasn't saved. The last saved turn is kept." : "This browser didn't keep the save, so the last saved turn is kept.", "write");
+      const g = guard(world.id, expectedRev, fail);
+      if (g.refused) return g.refused;
+      const { r, i, cur } = g;
+      if (!cur && expectedRev !== 0) return fail("This world isn't saved here any more (another tab may have removed it). Nothing was written.", "stale");
+      if (world.rev <= expectedRev) return fail("Nothing new to save.", "noop");
+      if (cur) {
+        const next = world.log.find((e) => e.rev === expectedRev + 1);
+        if (world.createdAt !== cur.createdAt || world.seed !== cur.seed || !next || next.digestBefore !== cur.log[cur.log.length - 1].digestAfter)
+          return fail("The saved copy of this world isn't the one this change was made from, so nothing was written. Reload it before playing on.", "lineage");
       }
-      return { ok: true, world };
+      if (!cur && r.doc.worlds.length >= LIMITS.worlds) return fail(`This device keeps up to ${LIMITS.worlds} worlds. Export and remove one first.`, "full");
+      const worlds = r.doc.worlds.slice();
+      if (!cur) worlds.push(world); else worlds[i] = world;
+      const bad = put(r, JSON.stringify({ schemaVersion: SCHEMA, worlds }), fail);
+      return bad || { ok: true, world };
     }
-    function remove(id, expectedRev) {
-      const r = readDoc();
-      if (!r.ok) return { ok: false, error: r.error };
-      const i = r.doc.worlds.findIndex((w) => w && w.id === id);
-      if (i < 0) return { ok: false, error: "That world isn't saved here." };
-      if (r.doc.worlds[i].rev !== expectedRev) return { ok: false, error: "Another tab changed this world. Reload first." };
-      const text = JSON.stringify({ schemaVersion: SCHEMA, worlds: r.doc.worlds.filter((_, j) => j !== i) });
-      try { storage.setItem(key, text); if (storage.getItem(key) !== text) throw new Error("readback"); }
-      catch (_) { try { storage.setItem(key, r.raw); } catch (__) {} return { ok: false, error: "This browser didn't keep the change." }; }
-      return { ok: true };
+    /** remove(id, expectedRev, expectedDigest): only the exact copy that was shown is removed. */
+    function remove(id, expectedRev, expectedDigest) {
+      lastError = null;
+      const fail = (error, code) => { lastError = error; return { ok: false, error, code }; };
+      const g = guard(id, expectedRev, fail);
+      if (g.refused) return g.refused;
+      if (!g.cur) return fail("That world isn't saved here.", "missing");
+      if (expectedDigest !== undefined && digest(g.cur) !== expectedDigest) return fail("The saved copy of this world isn't the one shown here, so it wasn't removed. Reload first.", "lineage");
+      const bad = put(g.r, JSON.stringify({ schemaVersion: SCHEMA, worlds: g.r.doc.worlds.filter((_, j) => j !== g.i) }), fail);
+      return bad || { ok: true };
     }
     /* Stored as JSON so Mythos's own Export/Import (PK.store dump/load, which JSON-parses every prometheus.mythos.* key) round-trips it. */
     function active() { try { const raw = storage.getItem(activeKey); if (raw == null) return null; try { const v = JSON.parse(raw); return typeof v === "string" ? v : null; } catch (_) { return raw; } } catch (_) { return null; } }
     function setActive(id) { try { storage.setItem(activeKey, JSON.stringify(String(id))); return true; } catch (_) { return false; } }
-    return { list, load, save, remove, active, setActive, readDoc, get lastError() { return lastError; }, key, activeKey };
+    return { list, load, save, remove, active, setActive, readDoc, exclusive, get hasLocks() { return !!lockManager(); }, get lastError() { return lastError; }, key, activeKey };
   }
 
   /** load(raw) for an imported world document (one world). Returns a new world id so it never merges into another. */
@@ -661,5 +865,5 @@
   function exportWorld(w) { return { format: "prometheus.mythos.world", exported: nowIso(), world: w }; }
 
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
-    replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField };
+    replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory };
 });
