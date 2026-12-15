@@ -11,6 +11,7 @@
  *
  *   2. Duet PR #85 Mythos Adapter Contract (`window.PK_ATMOSPHERE`):
  *      - `setScene({ preset, intensity })` -> Mythos-scoped fictional atmospheric scene state
+ *      - `release({ owner: "mythos" })` -> release only the fictional visual scene; sound is independently owned
  *        (honors Rank 1 reducedMotion & Rank 2 Work intensity <= 0.35; NEVER mutates global preferences/records)
  *      - `setAmbience({ bed, level, owner: "mythos" })` -> maps Mythos canonical beds
  *        (`sea`, `wind`, `fire`, `rain`, `cave`, `city`, `silence`) onto Carbon's single ambience & audio-focus engine
@@ -231,6 +232,14 @@ export function createMythosAtmosphereAdapter({ reader, ambience = null, onScene
     });
   }
 
+  // Mythos releases the visual cue separately from its sound bed. An absent
+  // scene on the next turn must not silence an independently retained bed.
+  function release({ owner = "mythos" } = {}) {
+    if (owner !== "mythos") return fictionalScene;
+    if (!fictionalScene.active && !fictionalScene.preset) return fictionalScene;
+    return setScene({ preset: "", intensity: 0 });
+  }
+
   function clearFictional() {
     setScene({ preset: "", intensity: 0 });
     setAmbience({ bed: "silence", level: 0, owner: "mythos" });
@@ -243,6 +252,7 @@ export function createMythosAtmosphereAdapter({ reader, ambience = null, onScene
     setScene,
     setAmbience,
     applyTurnCues,
+    release,
     clearFictional,
     composeDynamicScene,
     translateMythosTurnCues,

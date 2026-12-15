@@ -105,3 +105,8 @@ Integrated #121's Finder visibility and post-arrival position refresh without re
 ## Optional interior lifecycle (15 December 2026)
 
 Source #126 ad97810c contains the Athenaeum, Foundry and Hearth placeholder room modules, reused here without importing its weaker adapter/runtime or media evidence. Corrected secret dispatch, scoped actual-page arrival offers, lock/epoch checks before and after delayed imports, room disposal on lock/departure, modal focus and inert restoration, and lower overlay stacking. The room layer uses the existing read-only runtime atmosphere, no new world/audio engine. No production page includes the adapter. Synthetic lifecycle checks and a real Chromium synthetic-app fixture cover three room modules at phone and ultrawide sizes; visual acceptance and real application integration remain separate. Original source branches remain open.
+
+
+## Mythos scene release compatibility
+
+The exact Mythos #117 table-stage.js (e7f89616) calls PK_ATMOSPHERE.release({owner:'mythos'}) when a visual cue disappears, independently of the active sound bed. Carbon previously lacked that method. Implemented owner-checked visual-only release, retaining clearFictional as the explicit combined reset. Independent execution of the actual two source modules with synthetic DOM/storage-free state reproduced the pre-fix lingering scene and verified the corrected cue removal, exit, resume, owner rejection and real-snapshot isolation. No Mythos branch or production page changed. General CI and a persistent regression fixture are separate verification.
