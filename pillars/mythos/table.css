@@ -988,3 +988,24 @@ details.lt-mem ul { margin: 2px 0 0; padding-left: 14px; display: grid; gap: 2px
 .lt-card[data-kind=stock] .lt-chg-l::before { content: "⚖ "; color: var(--lt-amber); }
 @media (max-width: 420px) { .lt-good { grid-template-columns: 34px minmax(0, 1fr) auto; } .lt-trade-btn { grid-column: 2 / -1; grid-row: auto; justify-self: start; } .lt-left { grid-column: 3; } }
 @media (prefers-reduced-motion: reduce) { .lt-good.lt-gain, .lt-good.lt-loss { transition: none; } }
+
+/* R26 laws and customs: a quiet note of what holds where the party is; a breach in ember, an honour in green, an unseen
+   deed dimmed. Only a world whose author wrote a law shows any of it. A fresh breach glows once; reduced motion holds still. */
+.lt-laws { padding: 8px 12px; border-radius: 14px; border: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent); background: rgba(5, 8, 16, .25); }
+.lt-laws > small { display: block; font: 600 10.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.lt-laws ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.lt-law { font-size: 13.5px; line-height: 1.4; color: var(--lt-ink2); overflow-wrap: anywhere; border-radius: 8px; }
+.lt-law b { color: var(--lt-parch); font-weight: 600; }
+.lt-law small { color: var(--muted); }
+.lt-law-mark { font-style: normal; margin-right: 6px; color: var(--muted); }
+.lt-law-forbids .lt-law-mark { color: var(--lt-ember); } .lt-law-expects .lt-law-mark { color: var(--lavender); }
+.lt-law-honoured .lt-law-mark { color: var(--good); }
+.lt-law-fresh { animation: lt-law-glow 1.6s ease; }
+@keyframes lt-law-glow { 30% { background: rgba(229, 154, 91, .16); box-shadow: 0 0 18px rgba(229, 154, 91, .3); } }
+.lt-b-breach { border-color: var(--lt-ember); background: linear-gradient(90deg, rgba(229, 154, 91, .12), transparent 70%); } .lt-b-breach span { color: var(--lt-ember); }
+.lt-b-breach span::before { content: "⊘ "; }
+.lt-b-honoured { border-color: var(--good); } .lt-b-honoured span { color: var(--good); }
+.lt-b-honoured span::before { content: "◎ "; }
+.lt-b-unseen { opacity: .75; border-style: dashed; } .lt-b-unseen span { color: var(--muted); }
+.lt-card[data-kind=law] .lt-chg-l::before { content: "⊘ "; color: var(--lt-ember); }
+@media (prefers-reduced-motion: reduce) { .lt-law-fresh { animation: none !important; } }
