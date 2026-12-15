@@ -386,6 +386,16 @@
      vaultPrev, so a mistyped passphrase or a wrong file can be undone with "Put back the previous vault". */
   const keepPrevious = (cur) => !cur || S.set("vaultPrev", { savedAt: new Date().toISOString(), vault: cur });
   const sameVault = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  /* C01 (2026-12-14, V4.1 round 8): no path replaces the live vault on shape + confirm() alone. A candidate
+     envelope (loaded file, imported vault, previous vault) must first decrypt in memory with the passphrase
+     currently entered above; a wrong/tampered candidate leaves the live bytes and vaultPrev untouched.
+     Returns true only when the candidate authenticated. The plaintext is discarded, never displayed. */
+  async function authenticateCandidate(candidate, what) {
+    const pass = $("#co-unlock-form").pass.value;
+    if (String(pass).length < 8) { need($("#co-pass"), `Enter the passphrase that opens ${what} above first — a vault is never replaced unauthenticated`); return false; }
+    try { await decryptVault(candidate, pass); return true; }
+    catch (_) { toast(`That passphrase does not open ${what}: nothing was changed`); return false; }
+  }
 
   $("#co-unlock-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -410,8 +420,15 @@
     const text = $("#co-plain").value;
     if (!text.trim()) return need($("#co-plain"), "Write the runbook notes to seal first");
     if (String(pass).length < 8) return need($("#co-pass"), "The passphrase needs at least 8 characters");
+    const existing = S.get("vault", null);
     vaultOp++;
     try {
+      /* C01: sealing over an existing vault while locked requires the entered passphrase to open the
+         current vault first. To change passphrase, unlock first, then seal with the new one. */
+      if (existing && unlockedText === null) {
+        try { await decryptVault(existing, pass); }
+        catch (_) { toast("That passphrase does not open the current vault, so it was not replaced. Unlock first to change passphrase."); return; }
+      }
       const env = await encryptText(text, pass);
       const cur = S.get("vault", null);
       if (!keepPrevious(cur)) { toast("Could not keep a copy of the current vault, so nothing was sealed. Download it first."); return; }
@@ -446,6 +463,7 @@
       if (bad) throw new Error(bad + ": nothing was changed");
       const cur = S.get("vault", null);
       if (cur && sameVault(cur, v)) { toast("That file is the vault already on this device"); return; }
+      if (!(await authenticateCandidate(v, "the vault file"))) return;
       if (cur && !window.confirm("Replace the sealed vault on this device with this file? The current one is kept, still encrypted, and \"Put back the previous vault\" restores it.")) return;
       if (!keepPrevious(cur)) throw new Error("Could not keep a copy of the current vault, so it was not replaced");
       if (!S.set("vault", v)) throw new Error("This device would not save the vault file");
@@ -455,9 +473,12 @@
     }
   });
 
-  $("#co-btn-prev").addEventListener("click", () => {
+  $("#co-btn-prev").addEventListener("click", async () => {
     const prev = S.get("vaultPrev", null), cur = S.get("vault", null);
     if (!prev || !prev.vault) return;
+    const badPrev = envelopeProblem(prev.vault);
+    if (badPrev) { toast(`The previous vault is not usable (${badPrev}): nothing was changed`); return; }
+    if (!(await authenticateCandidate(prev.vault, "the previous vault"))) return;
     if (!window.confirm(`Put back the vault kept ${String(prev.savedAt || "").slice(0, 10)}? The one sealed now becomes the previous vault, so this can be undone.`)) return;
     if (!S.set("vault", prev.vault)) { toast("This device would not save"); return; }
     S.set("vaultPrev", cur ? { savedAt: new Date().toISOString(), vault: cur } : null);
@@ -494,6 +515,9 @@
         const bad = envelopeProblem(obj.data.vault);
         if (bad) throw new Error(`The file's vault is not usable (${bad}): nothing was imported`);
         const cur = S.get("vault", null);
+        if (!cur || !sameVault(cur, obj.data.vault)) {
+          if (!(await authenticateCandidate(obj.data.vault, "the vault in this file"))) { toast("Nothing was imported"); return; }
+        }
         if (cur && !sameVault(cur, obj.data.vault)) {
           if (!window.confirm("This file holds a different sealed vault. Import it and replace the one on this device? The current one is kept, still encrypted, and \"Put back the previous vault\" restores it.")) { toast("Nothing was imported"); return; }
           if (!keepPrevious(cur)) throw new Error("Could not keep a copy of the current vault: nothing was imported");
