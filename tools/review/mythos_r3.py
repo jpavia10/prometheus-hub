@@ -21,6 +21,11 @@ Plays the invented example world "The Glass Drift" through the storyteller, only
     without changing anything.
   - journeys: a rule added as "every journey" shows under the paths as what each journey costs, and taking a path
     pays it once, on top of the world's every-turn law.
+  - ripples and rest, in a fresh world of their own: a blank world shows no Rest button, no standings and no "The party
+    knows" strip; a place's standing, something to learn and a rest rule are defined through the world sheet's forms;
+    Rest previews (nothing changes until confirmed) and tells a Rest beat; arriving moves the standing ("Standing rises",
+    its meter on the stage); taking the bell teaches the secret, which only then shows in the strip, with reduced motion
+    holding the standing still as it falls.
 It also checks that no control is clipped or covered, the page never scrolls sideways, nothing leaves the browser,
 every localStorage key outside Mythos's own two is byte-identical afterwards, and there are no script errors.
 
@@ -39,8 +44,8 @@ KEY = "prometheus.mythos.worlds"
 INTENTS = ["Mara searches the dock for a clue", "Ilo mends the hull with Mara", "go to Glass Reef", "Ilo comforts Mara",
            "Mara reads the stars", "light the lamp"]
 
-STATE_JS = """(() => { const w = window.MYTHOS_TABLE.world; if (!w) return null; const at = (w.places || []).find((p) => p.id === w.marks.at);
-  const ev = w.marks.pending && (w.events || []).find((e) => e.id === w.marks.pending);
+STATE_JS = """(() => { const w = window.MYTHOS_TABLE.world; if (!w) return null; const m = w.marks || {}, at = (w.places || []).find((p) => p.id === m.at);
+  const ev = m.pending && (w.events || []).find((e) => e.id === m.pending);
   return { name: w.name, rev: w.rev, turns: w.turns, at: at ? at.name : null, pending: ev ? ev.title : null, values: w.values,
     digest: window.MYTHOS_WORLD.digest(w), history: window.MYTHOS_WORLD.verifyHistory(w), proposal: !!window.MYTHOS_TABLE.proposal,
     worlds: (JSON.parse(localStorage.getItem('prometheus.mythos.worlds') || '{"worlds":[]}').worlds || []).length }; })()"""
@@ -415,6 +420,118 @@ def run(base, out):
                 sec.evaluate("(e) => e.scrollIntoView({ block: 'start' })"); p.wait_for_timeout(200); sec.screenshot(path=f"{out}/{name}-10-codex.png")
 
             r["play_clipped"] = p.evaluate(CLIP_JS, ".lt")
+
+            # R19/R21/R22 ripples on the table, in a fresh world of their own (the worlds above are left as they are): a
+            # blank world offers none of it; then a place's standing, something to learn and a rest rule are defined
+            # through the world sheet's forms, and a rest, a deed and a discovery are played, each previewed before kept
+            p.evaluate("document.querySelector('[data-act=new]').click()"); p.wait_for_selector(".lt-newworld", timeout=5000)
+            nw = p.locator(".lt-newworld")
+            nw.locator("[name=name]").fill("Ashfall Hollow")
+            addf = nw.get_by_role("button", name="Add a field", exact=True)
+            addf.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150); addf.click()
+            row = nw.locator(".lt-frow").last
+            row.locator("[name=label]").fill("Strength"); row.locator("[name=default]").fill("3"); row.locator("[name=min]").fill("0"); row.locator("[name=max]").fill("6")
+            mk = nw.locator("button[type=submit]")
+            mk.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150); mk.click()
+            p.wait_for_function("window.MYTHOS_TABLE.world && window.MYTHOS_TABLE.world.name === 'Ashfall Hollow'", timeout=10000); p.wait_for_timeout(300)
+            RIPPLES_JS = """(() => { const q = (s) => document.querySelectorAll(s).length, w = window.MYTHOS_TABLE.world, sc = document.querySelector('.lt-scene');
+              return { scene: !!sc && !sc.hidden, rest: q('.lt-scene .lt-rest-btn'), standings: q('.lt-scene .lt-standings'), known: q('.lt-scene .lt-known'),
+                sheet: ['knowledge', 'standings', 'since'].filter((k) => !document.querySelector('.lt-sec-' + k).hidden),
+                standForm: !document.querySelector('details[data-def=Standing]').hidden, hints: [...document.querySelectorAll('.lt-ripple-hint')].filter((h) => !h.hidden).length,
+                offered: window.MYTHOS_WORLD.suggestActions(w, 60).map((x) => x.kind), stage: sc ? sc.textContent : '' }; })()"""
+            bl = p.evaluate(RIPPLES_JS)
+            r["ripples_blank"] = {k: v for k, v in bl.items() if k != "stage"}
+            r["ripples_blank_ok"] = bl["scene"] and bl["rest"] == 0 and bl["standings"] == 0 and bl["known"] == 0 and bl["sheet"] == [] \
+                and not bl["standForm"] and bl["hints"] == 0 and "rest" not in bl["offered"]
+            p.locator(".lt-scene").evaluate("(e) => e.scrollIntoView({ block: 'start' })"); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-13-blank-no-ripples.png")
+
+            # the world sheet's forms, filled and sent as an author does (the same define path as the journey's rule above)
+            p.evaluate("""(() => { window.__ripdef = (kind, vals) => { const f = document.querySelector('form.lt-defform[data-kind=' + kind + ']'); const d = f.closest('details'); if (d) { d.hidden = false; d.open = true; }
+                for (const [n, v] of Object.entries(vals)) { const i = f.querySelector('[name=' + n + ']'); i.value = v; i.dispatchEvent(new Event(i.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); }
+                f.requestSubmit(); }; })()""")
+
+            def rdef(kind, vals, until):
+                p.evaluate("([k, v]) => window.__ripdef(k, v)", [kind, vals])
+                p.wait_for_function(until, timeout=10000); p.wait_for_timeout(250)
+            rdef("Place", {"name": "Ash Camp", "text": "A ring of warm stones under a grey sky.", "links": ""}, "(window.MYTHOS_TABLE.world.places || []).length === 1")
+            rdef("Place", {"name": "Old Shrine", "text": "A bell niche, and a keeper who watches who takes what.", "links": "Ash Camp"}, "(window.MYTHOS_TABLE.world.places || []).length === 2")
+            rdef("Item", {"name": "Silver Bell", "qty": "1", "holder": "Old Shrine", "text": ""}, "(window.MYTHOS_TABLE.world.items || []).length === 1")
+            rdef("Knowledge", {"name": "The Ninth Peal", "learned": "has Silver Bell", "text": "The bell answers only to the ninth peal."}, "(window.MYTHOS_TABLE.world.knowledge || []).length === 1")
+            rdef("Standing", {"who": "Old Shrine", "label": "", "value": "0", "min": "-3", "max": "3",
+                              "deeds": "arriving at Old Shrine: +1 — The keeper lifts a lantern.\ntaking from Old Shrine: -2 — The keeper frowns."}, "(window.MYTHOS_TABLE.world.standings || []).length === 1")
+            sd_id = p.evaluate("window.MYTHOS_TABLE.world.standings[0].id")
+            pre_rest = p.evaluate(RIPPLES_JS)
+            # a standing shows on the stage at once; the secret is listed in the sheet as not yet known and never on the stage
+            r["ripples_secret_hidden_ok"] = pre_rest["standings"] == 1 and pre_rest["known"] == 0 and "Ninth Peal" not in pre_rest["stage"] \
+                and "knowledge" in pre_rest["sheet"] and "standings" in pre_rest["sheet"] and pre_rest["hints"] >= 1
+            rdef("Rule", {"name": "Mending sleep", "when": "on rest", "then": "Strength +2", "text": ""}, "(window.MYTHOS_TABLE.world.rules || []).length === 1")
+            with_rest = p.evaluate(RIPPLES_JS)
+            r["rest_offer"] = {"before_rule": pre_rest["rest"], "after_rule": with_rest["rest"], "cost": p.evaluate("(document.querySelector('.lt-rest .lt-fine') || {}).textContent || ''")}
+            r["rest_only_declared_ok"] = pre_rest["rest"] == 0 and "rest" not in pre_rest["offered"] and with_rest["rest"] == 1 and r["rest_offer"]["cost"] == "A rest: Strength +2"
+
+            def ripple_turn(loc):
+                st = S(); loc.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+                loc.click(); p.wait_for_selector(".lt-confirm", timeout=5000); p.click(".lt-confirm"); settle(st["rev"])
+            BEATS_JS = "(sel) => [...document.querySelectorAll(sel + ' .lt-beat')].map((b) => [b.firstElementChild ? b.firstElementChild.textContent : '', b.className])"
+            LAST = ".lt-chron > li:last-child"
+            ripple_turn(p.locator(".lt-paths .lt-path", has_text="Ash Camp").first)
+
+            # rest: a tap previews the rest and its answer; nothing changes until it is confirmed
+            s_r = S()
+            rb = p.locator(".lt-scene .lt-rest-btn")
+            rb.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(200)
+            r["ripples_clipped"] = p.evaluate(CLIP_JS, ".lt-scene")
+            p.screenshot(path=f"{out}/{name}-14-rest-offered.png")
+            rb.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+            rb.click(); p.wait_for_selector(".lt-confirm", timeout=5000)
+            s_p = S()
+            rp = {"intent": p.evaluate("document.querySelector('#lt-action').value"), "beats": p.evaluate(BEATS_JS, ".lt-proposal"),
+                  "ok": s_p["proposal"] and p.evaluate("!!window.MYTHOS_TABLE.proposal.ok"), "unchanged": s_p["rev"] == s_r["rev"] and s_p["digest"] == s_r["digest"] and s_p["values"] == s_r["values"]}
+            r["rest_preview"] = rp
+            r["rest_preview_ok"] = rp["ok"] and rp["unchanged"] and rp["intent"] == "rest" and any(b[0] == "Rest" for b in rp["beats"])
+            p.locator(".lt-proposal").scroll_into_view_if_needed(); p.wait_for_timeout(200)
+            p.screenshot(path=f"{out}/{name}-15-rest-preview.png")
+            p.click(".lt-confirm"); settle(s_r["rev"])
+            s_a = S()
+            rest_beats = p.evaluate(BEATS_JS, LAST)
+            r["rest_beat"] = {"beats": rest_beats, "strength": [s_r["values"]["strength"], s_a["values"]["strength"]], "turns": [s_r["turns"], s_a["turns"]]}
+            r["rest_beat_ok"] = any(b[0] == "Rest" and "lt-b-rest" in b[1] for b in rest_beats) and s_a["values"]["strength"] == 5 \
+                and s_a["turns"] == s_r["turns"] + 1 and s_a["at"] == "Ash Camp" and s_a["history"] == []
+
+            # a deed: arriving at the shrine raises its standing; the beat says so and the stage's meter moves (motion on)
+            ripple_turn(p.locator(".lt-paths .lt-path", has_text="Old Shrine").first)
+            p.wait_for_timeout(1100)  # the value counts up and the meter slides, then hold
+            SD_JS = """(id) => { const li = document.querySelector('.lt-scene .lt-sd[data-standing="' + id + '"]'), m = li && li.querySelector('.lt-meter i');
+              return li ? { label: li.querySelector('.lt-sd-l').textContent, value: li.querySelector('.lt-sd-v').textContent, meter: m ? parseFloat(m.style.width) : null,
+                gain: li.classList.contains('lt-gain'), loss: li.classList.contains('lt-loss'), deltas: [...li.querySelectorAll('.lt-delta')].map((d) => d.textContent) } : null; }"""
+            up = {"beats": p.evaluate(BEATS_JS, LAST), "stage": p.evaluate(SD_JS, sd_id), "kept": p.evaluate("window.MYTHOS_TABLE.world.standings[0].value")}
+            r["standing"] = up
+            r["standing_ok"] = any(b[0] == "Standing rises" and "lt-sd-up" in b[1] for b in up["beats"]) and up["kept"] == 1 and bool(up["stage"]) \
+                and up["stage"]["label"] == "Old Shrine standing" and up["stage"]["value"] == "1" and up["stage"]["meter"] is not None \
+                and abs(up["stage"]["meter"] - 400 / 6) < 0.5 and up["stage"]["gain"]
+            p.locator(".lt-scene .lt-standings").evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-16-standing.png")
+
+            # a discovery, with reduced motion: taking the bell teaches its secret and lowers the shrine's regard; the
+            # strip shows only what was learned, and the standing changes in place without ticking or flaring
+            p.emulate_media(reduced_motion="reduce")
+            s_k = S()
+            p.fill("#lt-action", "get the Silver Bell"); p.click(".lt-go"); p.wait_for_selector(".lt-confirm", timeout=5000)
+            k_prev = {"beats": p.evaluate(BEATS_JS, ".lt-proposal"), "known_before": p.locator(".lt-scene .lt-known").count(), "rev": S()["rev"]}
+            p.click(".lt-confirm"); settle(s_k["rev"])
+            kn = {"strip": p.evaluate("(() => { const k = document.querySelector('.lt-scene .lt-known'); return k ? { head: k.querySelector('small').textContent, items: [...k.querySelectorAll('li')].map((li) => li.textContent), fresh: k.querySelectorAll('.lt-k-new').length } : null; })()"),
+                  "beats": p.evaluate(BEATS_JS, LAST), "stage": p.evaluate(SD_JS, sd_id), "preview": k_prev}
+            r["knows"] = kn
+            r["knows_ok"] = k_prev["known_before"] == 0 and k_prev["rev"] == s_k["rev"] and any(b[0] == "Learned" for b in k_prev["beats"]) \
+                and bool(kn["strip"]) and kn["strip"]["head"] == "The party knows" and len(kn["strip"]["items"]) == 1 and "The Ninth Peal" in kn["strip"]["items"][0] \
+                and any(b[0] == "Learned" and "lt-b-learned" in b[1] for b in kn["beats"]) and any(b[0] == "Standing falls" and "lt-sd-down" in b[1] for b in kn["beats"])
+            st_k = kn["stage"] or {}
+            r["ripples_still_ok"] = st_k.get("value") == "-1" and st_k.get("meter") is not None and abs(st_k["meter"] - 200 / 6) < 0.5 \
+                and not st_k.get("gain") and not st_k.get("loss") and st_k.get("deltas") == [] and bool(kn["strip"]) and kn["strip"]["fresh"] == 0
+            p.locator(".lt-scene .lt-known").evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-17-knows.png")
+            p.emulate_media(reduced_motion="no-preference")
             playing["on"] = False
             post = snap()
             changed = sorted(k for k in set(pre) | set(post) if k not in OWN and pre.get(k) != post.get(k))
@@ -422,12 +539,14 @@ def run(base, out):
             checks = ["teller_offered", "no_device_model_offered", "offline_ok", "nothing_saved_before_confirm", "deterministic", "six_told_turns",
                       "brief_copied", "malformed_refused_ok", "pasted_turn_ok", "interrupted_kept", "two_tabs_ok", "damaged_save_kept",
                       "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "recap_ok", "genesis_ok", "genesis_told", "road_ok", "codex_ok", "meanwhile_ok",
-                      "stage_ok", "hand_ok", "felt_ok", "malformed_kept_ok"]
-            clip = [x for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped") for x in r[k]["bad"]]
-            side = any(r[k].get("sideways") for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped"))
+                      "stage_ok", "hand_ok", "felt_ok", "malformed_kept_ok",
+                      "ripples_blank_ok", "ripples_secret_hidden_ok", "rest_only_declared_ok", "rest_preview_ok", "rest_beat_ok", "standing_ok", "knows_ok", "ripples_still_ok"]
+            CLIPS = ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped", "ripples_clipped")
+            clip = [x for k in CLIPS for x in r[k]["bad"]]
+            side = any(r[k].get("sideways") for k in CLIPS)
             failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \
                 + (["writes outside Mythos: " + ", ".join(changed)] if changed else []) + (["network: " + "; ".join(during[:4])] if during else []) + (["errors: " + "; ".join(errors[:3])] if errors else [])
-            r["controls_checked"] = sum(r[k]["checked"] for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped"))
+            r["controls_checked"] = sum(r[k]["checked"] for k in CLIPS)
             r["failed"] = failed
             allok = allok and not failed
             results["sizes"][name] = r
