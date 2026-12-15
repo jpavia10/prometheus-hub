@@ -225,6 +225,7 @@ def run(base, out):
                 and r["recap"]["after_continue"] and S()["rev"] == sr["rev"]
 
             # another AI: copy the brief, refuse malformed answers with reasons, repair a fenced one, name the dropped cue
+            sa = S()  # the world as it stands right before the refused answers (several turns are kept after st above)
             p.click("[data-act=teller][data-teller=paste]"); p.wait_for_selector("#lt-answer", timeout=5000)
             p.click("[data-act=copybrief]"); p.wait_for_timeout(300)
             brief = p.evaluate("navigator.clipboard.readText().catch(() => '')") or p.evaluate("(document.querySelector('.lt-brief') || {}).value || ''")
@@ -235,6 +236,7 @@ def run(base, out):
             junk = p.evaluate("[...document.querySelectorAll('.lt-proposal .lt-errs li')].map((l) => l.textContent)")
             r["malformed_refused"] = {"unknown_field": bad, "no_json": junk}
             r["malformed_refused_ok"] = any("Dragons" in x for x in bad) and any("JSON" in x for x in junk) and S()["rev"] == st["rev"]
+            r["malformed_kept_ok"] = any("Dragons" in x for x in bad) and any("JSON" in x for x in junk) and S()["rev"] == sa["rev"]
             p.fill("#lt-answer", 'Here:\n```json\n{"narration":"Gulls scatter over the water.","effects":["' + p.evaluate(FOOD_JS) + '",],"cues":[{"cue":"weather","params":{"kind":"rain"}},{"cue":"fireworks"}]}\n```')
             p.click("[data-act=readanswer]"); p.wait_for_selector(".lt-confirm", timeout=5000)
             aside = p.evaluate("[...document.querySelectorAll('.lt-aside li')].map((l) => l.textContent)")
@@ -420,7 +422,7 @@ def run(base, out):
             checks = ["teller_offered", "no_device_model_offered", "offline_ok", "nothing_saved_before_confirm", "deterministic", "six_told_turns",
                       "brief_copied", "malformed_refused_ok", "pasted_turn_ok", "interrupted_kept", "two_tabs_ok", "damaged_save_kept",
                       "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "recap_ok", "genesis_ok", "genesis_told", "road_ok", "codex_ok", "meanwhile_ok",
-                      "stage_ok", "hand_ok", "felt_ok"]
+                      "stage_ok", "hand_ok", "felt_ok", "malformed_kept_ok"]
             clip = [x for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped") for x in r[k]["bad"]]
             side = any(r[k].get("sideways") for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped"))
             failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \
