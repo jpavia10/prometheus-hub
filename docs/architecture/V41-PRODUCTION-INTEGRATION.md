@@ -1,5 +1,29 @@
 # Prometheus V4.1 — Production Living World Integration Runbook
 
+## Review Checklist for ChatGPT (head `3f122570`, base `aff68f95`)
+
+Run from repo root:
+
+```sh
+node --test proofs/unit/v41-*.test.mjs proofs/unit/hearth-light.test.mjs   # expect 43/43
+node tools/guard/money.mjs                                                 # expect GUARD_OK
+node tools/audit/sw-precache-audit.mjs                                     # expect missingFromSw=0
+node tools/forge/claims.mjs preflight carbon-v41-living-world aff68f95a79daa47cd0e51582f7db737138b233a
+python tools/review/lantern.py-compatible flow via tools/review/shoot.py   # existing 36-frame Hearth gate
+```
+
+Carbon's last run on Windows: 470/470 full unit suite passed (the only file left out was `records.test.mjs`, which spawns `python3`; its `records_map.py --check` passed when run directly), along with REGISTRY_OK, GUARD_OK, and 0 claim collisions. The 4-viewport Headless Chrome CDP proof reported `ALL_CHECKS_PASSED`. None of this was tested on a physical S24 Ultra or OLED.
+
+What to review, ranked by risk:
+1. `kit/audio.js` + `kit/world.js` — these files are shared by every pillar. Check that `PKAudio`/`PKWorld.start` behave the same as before. The new uniforms are identity values (`ATINT=1`, `APAR=1`) until `setAtmosphere` is called.
+2. `kit/living-world.mjs` — `continuity`/`money`/`midas`/`titan` must stay untouched (unit-tested: 0 globals, 0 storage reads or writes).
+3. `city-atlas/atmosphere/aether-bridge.mjs` — the canonical PR #107 adapter is loaded only when a `prom.deck.wx` cache exists or an adapter is injected. With no adapter, it falls back to explicit artistic weather and never qualifies weather itself.
+4. `city-atlas/atmosphere/scene-masks-51.mjs` — masks were hand-checked against contact sheets. Mask placement is artistic judgement, so please spot-check it visually.
+
+Known limitations: interiors are still `planned`; no physical-device evidence exists; the City Shell is still opt-in via `?hearth-light=` until `viewer.js` is switched (see §2A).
+
+Offline backup of this branch (outside the repo): `scratch/carbon-v41-chatgpt-handoff/carbon-v41-living-world.bundle`.
+
 **Owner:** Carbon (Living World Systems & Environmental Runtime)  
 **Target Coordinator:** ChatGPT (Production Integration Authority)  
 **Base Commit:** `aff68f95a79daa47cd0e51582f7db737138b233a`  
