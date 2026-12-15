@@ -25,6 +25,10 @@ const PRIORITY = Object.freeze({
   ui: 5,
 });
 
+// Every tab compares the same lease identity, regardless of locality.
+function leaseKey(sessionId, leaseId) { return JSON.stringify([sessionId, leaseId]); }
+function compareKeys(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+
 function makeToken() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
@@ -85,7 +89,7 @@ export function createAudioFocusCoordinator(options = {}) {
       if (!lease.active) continue;
       if (lease.focusClass === "practice" || lease.focusClass === "media" || lease.focusClass === "cinematic") {
         activeForeground.push({
-          key: `local:${lease.id}`,
+          key: leaseKey(sessionId, lease.id),
           sessionId,
           focusClass: lease.focusClass,
           priority: PRIORITY[lease.focusClass],
@@ -107,14 +111,14 @@ export function createAudioFocusCoordinator(options = {}) {
     }
 
     // Winner among foreground leases: highest priority, then most recent explicit gesture, then deterministic key tie-break
-    activeForeground.sort((a, b) => b.priority - a.priority || b.gestureMs - a.gestureMs || a.key.localeCompare(b.key));
+    activeForeground.sort((a, b) => b.priority - a.priority || b.gestureMs - a.gestureMs || compareKeys(a.key, b.key));
     const fgWinner = activeForeground[0] || null;
 
     // Also resolve ambience cross-tab ownership (only one active ambience producer across tabs)
     const activeAmbience = [];
     for (const lease of localLeases.values()) {
       if (lease.active && lease.focusClass === "ambience") {
-        activeAmbience.push({ key: `local:${lease.id}`, gestureMs: lease.gestureMs });
+        activeAmbience.push({ key: leaseKey(sessionId, lease.id), gestureMs: lease.gestureMs });
       }
     }
     for (const [key, r] of remoteLeases.entries()) {
@@ -122,7 +126,7 @@ export function createAudioFocusCoordinator(options = {}) {
         activeAmbience.push({ key, gestureMs: r.gestureMs });
       }
     }
-    activeAmbience.sort((a, b) => b.gestureMs - a.gestureMs || a.key.localeCompare(b.key));
+    activeAmbience.sort((a, b) => b.gestureMs - a.gestureMs || compareKeys(a.key, b.key));
     const ambWinner = activeAmbience[0] || null;
 
     return { fgWinner, ambWinner };
@@ -133,7 +137,7 @@ export function createAudioFocusCoordinator(options = {}) {
     const { fgWinner, ambWinner } = evaluateState(nowMs);
 
     for (const lease of localLeases.values()) {
-      const localKey = `local:${lease.id}`;
+      const localKey = leaseKey(sessionId, lease.id);
       let status = "active";
       let gainMultiplier = 1.0;
       let rampMs = DUCK_RELEASE_MS;
@@ -197,7 +201,8 @@ export function createAudioFocusCoordinator(options = {}) {
     channel.onmessage = (ev) => {
       const msg = ev?.data;
       if (!msg || typeof msg !== "object" || msg.sessionId === sessionId) return;
-      const key = `${msg.sessionId}:${msg.leaseId}`;
+      if (typeof msg.sessionId !== "string" || typeof msg.leaseId !== "string") return;
+      const key = leaseKey(msg.sessionId, msg.leaseId);
       if (msg.type === "lease-release") {
         remoteLeases.delete(key);
         reconcile();
@@ -227,12 +232,8 @@ export function createAudioFocusCoordinator(options = {}) {
     setHidden(Boolean(document.hidden));
   }
 
-  function onPageHide() {
-    for (const lease of localLeases.values()) {
-      if (lease.active) post({ type: "lease-release", leaseId: lease.id });
-    }
-    setHidden(true);
-  }
+  function onPageHide() { setHidden(true); }
+  function onPageShow() { onVisibilityChange(); }
 
   if (typeof document !== "undefined" && !options.disableDomListeners) {
     hidden = Boolean(document.hidden);
@@ -240,6 +241,7 @@ export function createAudioFocusCoordinator(options = {}) {
   }
   if (typeof window !== "undefined" && !options.disableDomListeners) {
     window.addEventListener("pagehide", onPageHide);
+    window.addEventListener("pageshow", onPageShow);
   }
 
   function setMuted(nextMuted) {
@@ -272,6 +274,7 @@ export function createAudioFocusCoordinator(options = {}) {
 
   /** Acquire a focus lease for a producer. Must only be activated after an explicit user gesture. */
   function acquire({ ownerId = "scene", focusClass = "ambience", gestureMs = nowFn(), onUpdate } = {}) {
+    if (disposed) throw new Error("Audio focus coordinator disposed");
     if (!AUDIO_FOCUS_CLASSES.includes(focusClass)) {
       throw new TypeError(`Unknown audio focusClass: ${focusClass}`);
     }
@@ -314,14 +317,14 @@ export function createAudioFocusCoordinator(options = {}) {
 
   function dispose() {
     if (disposed) return;
+    // Publish release and silence producers before disabling post().
+    setMuted(true);
     disposed = true;
     if (timer !== null) {
       clearInterval(timer);
       timer = null;
     }
-    for (const lease of localLeases.values()) {
-      post({ type: "lease-release", leaseId: lease.id });
-    }
+    for (const lease of localLeases.values()) lease.active = false;
     localLeases.clear();
     remoteLeases.clear();
     try {
@@ -334,6 +337,7 @@ export function createAudioFocusCoordinator(options = {}) {
     }
     if (typeof window !== "undefined" && !options.disableDomListeners) {
       window.removeEventListener("pagehide", onPageHide);
+      window.removeEventListener("pageshow", onPageShow);
     }
   }
 
