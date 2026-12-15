@@ -155,8 +155,31 @@ export function eventsSince(iso, n = 8) {
 /* Unified whole-device backup across localStorage AND Argus IndexedDB photo blobs.
    External origins (Titan Reliquary, Midas Ledger) maintain separate backups and are explicitly excluded. */
 /* V4.1: protected gateways retain their own backup/restore. Legacy protected keys are skipped before device reads and never written by this adapter. This is a cooperating-script boundary, not browser-origin isolation. */
-const OURS = (k) => /^(?!(?:prometheus(?:-hub)?\.|prom\.deck\.)(?:titan|midas)(?:[._:-]|$))(?:prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/.test(k);
-const PROTECTED = (k) => /^(?:(?:prometheus(?:-hub)?\.|prom\.deck\.)?(?:titan|midas)(?:[._:-]|$)|tr_)/.test(k);
+const OURS = (k) => /^(?!(?:prometheus(?:-hub)?\.|prom\.deck\.|hearth\.|kin\.)(?:[^._:-]*[._:-]+)*(?:[Tt][Ii][Tt][Aa][Nn]|[Mm][Ii][Dd][Aa][Ss]|[Vv][Aa][Uu][Ll][Tt]|[Dd][Ee][Cc][Rr][Yy][Pp][Tt][Ee][Dd])(?:[._:-]|$))(?!(?:prometheus(?:-hub)?\.|prom\.deck\.)[Tt][Rr](?:[._:-]|$))(?:prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/.test(k);
+const PROTECTED = (k) => /^(?:(?:[^._:-]*[._:-]+)*(?:[Tt][Ii][Tt][Aa][Nn]|[Mm][Ii][Dd][Aa][Ss]|[Vv][Aa][Uu][Ll][Tt]|[Dd][Ee][Cc][Rr][Yy][Pp][Tt][Ee][Dd])(?:[._:-]|$)|[Tt][Rr](?:[._:-]|$)|(?:prometheus(?:-hub)?\.|prom\.deck\.)[Tt][Rr](?:[._:-]|$))/.test(k);
+/* Embedded protected payloads inside ordinary values: bridge envelopes and protected-source bus titles never round-trip. */
+function scrubEmbedded(key, value) {
+  if (typeof value !== "string") return { value, scrubbed: 0 };
+  let parsed; try { parsed = JSON.parse(value); } catch (_) { return { value, scrubbed: 0 }; }
+  let scrubbed = 0;
+  const walk = (node) => {
+    if (Array.isArray(node)) { node.forEach(walk); return; }
+    if (!node || typeof node !== "object") return;
+    if (node.schema === "prometheus-bridge" && (node.source === "titan" || node.source === "midas")) {
+      if ("summary" in node) { delete node.summary; node.redacted = true; scrubbed++; }
+    }
+    if (/^prometheus\.bus\./.test(key) && (node.source === "titan" || node.source === "midas") && node.title) {
+      node.title = "Protected item \u00b7 open in owner app"; scrubbed++;
+    }
+    for (const [k, v] of Object.entries(node)) {
+      if ((k.toLowerCase() === "titan" || k.toLowerCase() === "midas") && v && typeof v === "object") { node[k] = { redacted: true }; scrubbed++; }
+      else walk(v);
+    }
+  };
+  walk(parsed);
+  return scrubbed ? { value: JSON.stringify(parsed), scrubbed } : { value, scrubbed: 0 };
+}
+
 export const EXCLUDED_EXTERNAL = ["titan", "midas"];
 let idbCache = null;
 
@@ -304,7 +327,7 @@ export function backupAll(photoSnapshot, photoStatus) {
   if (s) {
     for (let i = 0; i < s.length; i++) {
       const k = s.key(i);
-      if (k && OURS(k)) keys[k] = s.getItem(k);
+      if (k && OURS(k)) keys[k] = scrubEmbedded(k, s.getItem(k)).value;
     }
   }
   const rawIdb = photoSnapshot ?? readIdbSnapshotSync(keys);
@@ -349,10 +372,12 @@ export function previewRestore(file) {
   }
   const s = ls();
   const add = [], change = [], same = [];
+  let embeddedScrubbed = 0;
   for (const [k, v] of Object.entries(file.keys)) {
     if (!OURS(k)) continue;
+    const clean = scrubEmbedded(k, v); embeddedScrubbed += clean.scrubbed;
     const cur = s ? s.getItem(k) : null;
-    (cur == null ? add : cur === v ? same : change).push(k);
+    (cur == null ? add : cur === clean.value ? same : change).push(k);
   }
   const idbRows = (file.idb && Array.isArray(file.idb["prometheus-argus/photos"])) ? file.idb["prometheus-argus/photos"] : [];
   return {
@@ -361,7 +386,8 @@ export function previewRestore(file) {
     same,
     idbCount: idbRows.length,
     excludedExternal: [...EXCLUDED_EXTERNAL],
-    protectedSkipped: Object.keys(file.keys).filter(PROTECTED).length,
+    protectedSkipped: Object.keys(file.keys).filter((k) => !OURS(k)).length,
+    embeddedScrubbed,
     pillars: [...new Set([...add, ...change].map((k) => k.startsWith("prom.deck.") ? "hub" : k.startsWith("hearth.") ? "hearth" : (k.split(".")[1] || "hub")))],
   };
 }
@@ -414,7 +440,7 @@ export function restoreAll(file) {
     const rollbackKeys = {};
     for (let i = 0; i < s.length; i++) {
       const k = s.key(i);
-      if (k && OURS(k)) rollbackKeys[k] = s.getItem(k);
+      if (k && OURS(k)) rollbackKeys[k] = scrubEmbedded(k, s.getItem(k)).value;
     }
     // The snapshot names the keys this restore adds, so a rollback removes them; it counts as saved only once it reads back
     // (ChatGPT's red team, HUB-GPT-03, 11 Dec 2026: a refused snapshot was reported as saved, and a rollback left added keys behind).
@@ -425,7 +451,7 @@ export function restoreAll(file) {
     // All or nothing: if a write fails part-way (storage full), every key written so far goes back to what it was before the error is raised.
     const before = {}, written = [];
     try {
-      for (const k of [...p.add, ...p.change]) { before[k] = s.getItem(k); s.setItem(k, file.keys[k]); written.push(k); }
+      for (const k of [...p.add, ...p.change]) { before[k] = s.getItem(k); s.setItem(k, scrubEmbedded(k, file.keys[k]).value); written.push(k); }
     } catch (e) {
       for (const k of written.reverse()) { try { if (before[k] == null) s.removeItem(k); else s.setItem(k, before[k]); } catch {} }
       throw e;
@@ -447,7 +473,7 @@ export function rollbackRestore() {
   const snap = JSON.parse(raw);
   if (!snap || !snap.keys) return 0;
   for (const [k, v] of Object.entries(snap.keys)) {
-    if (OURS(k)) s.setItem(k, v);
+    if (OURS(k)) s.setItem(k, scrubEmbedded(k, v).value);
   }
   for (const k of Array.isArray(snap.added) ? snap.added : []) if (OURS(k) && !(k in snap.keys)) s.removeItem(k);
   return Object.keys(snap.keys).filter(OURS).length;

@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~selling.clock-courier.v1",
+  "origin": {
+    "scene": "exterior:selling",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "selling",
+    "scene": "exterior:selling",
+    "route": "../../pillars/selling/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Marketplace data. Landmark: The balance on the counter."
+  },
+  "style": {
+    "signature": "clock-courier",
+    "family": "clock-courier",
+    "grammar": [
+      "approach",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The camera drops down behind the counter as the pans of the brass balance settle exactly level; the settling lets a floor panel lift and the visitor descends into the stall's cellar storeroom.",
+    "pilot": "district",
+    "params": {
+      "family": "clock-courier",
+      "accent": "#B29A76",
+      "focal": {
+        "x": 0.771,
+        "y": 0.692
+      },
+      "emblem": "M4 10h16l-2 11H6ZM2 10h20M6 10l5-7m7 7-5-7M9 14v4m6-4v4",
+      "seed": 5799,
+      "scene": "selling",
+      "name": "Marketplace",
+      "interior": "planned"
+    },
+    "interaction": "level (pointer or tilt steers pilots/scenes.mjs#selling; never required; tap/key skips)"
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "HORIZON"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.clock-courier"
+      ]
+    },
+    "immersive": {
+      "durationMs": 3400,
+      "layers": [
+        "plate",
+        "procedural:district.clock-courier"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-selling@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.771,
+        "y": 0.692
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-selling@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.771,
+        "y": 0.692
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Marketplace"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 4900,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
+}

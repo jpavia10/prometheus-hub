@@ -88,23 +88,48 @@ export async function acquire(row,v,signal){
 export function attach({current,present}){
   const status=document.documentElement.dataset;
   let pending,timer,shown,selected;
+  // Owner-visible preview status (D4): the dataset alone read as "preview
+  // broken" on the city (no remaster row) and hid silent fallbacks.
+  let chip=document.getElementById?.('worlds-preview-status');
+  if(!chip&&document.createElement&&document.body){
+    chip=document.createElement('div');
+    chip.id='worlds-preview-status';
+    chip.setAttribute('role','status');
+    chip.setAttribute('aria-live','polite');
+    chip.style.cssText='position:fixed;z-index:6;left:50%;transform:translateX(-50%);'+
+      'top:calc(env(safe-area-inset-top,0px) + 64px);pointer-events:none;'+
+      'background:#0b131bee;border:1px solid #cba56588;border-radius:20px;'+
+      'color:#f7d697;font:500 13px system-ui,sans-serif;letter-spacing:.03em;'+
+      'padding:8px 14px;white-space:nowrap;max-width:94vw';
+    chip.hidden=true;
+    document.body.append(chip);
+  }
+  const label=text=>{
+    if(!chip)return;
+    if(text){chip.textContent=text;chip.hidden=false;}
+    else chip.hidden=true;
+  };
   function stop(){
     clearTimeout(timer);pending?.abort();pending=null;
   }
   function release(){
     stop();shown?.release();shown=null;selected=null;
     delete status.restoration;
+    label(null);
   }
   function consider(){
     const {id,base:frame}=current();
     if(selected===frame)return;
     release();
-    if(!frame||id==='city')return;
+    if(!frame)return;
+    if(id==='city'){label('Worlds preview · enter a district');return;}
     selected=frame;
     const options=device();
     if(options.saveData||options.metered||/2g|3g/.test(options.effectiveType)){
-      status.restoration='constrained';return;
+      status.restoration='constrained';
+      label('Remaster unavailable — original plate');return;
     }
+    label('Worlds preview · loading remaster…');
     const run=pending=new AbortController();
     status.restoration='base';
     async function upgrade(){
@@ -115,15 +140,19 @@ export function attach({current,present}){
       try{
         const row=(await catalog(run.signal)).get(id);
         const v=selection(row,device());
-        if(!v)return;
+        if(!v){label('Remaster unavailable — original plate');return;}
         next=await acquire(row,v,run.signal);
         run.signal.throwIfAborted();
         if(current().base!==frame||current().moving||document.hidden||device().saveData)return;
         present(next.image);
         shown=next;next=null;
         status.restoration=id+'/'+v.quality+'/'+shown.source;
+        label(null);
       }catch{
-        if(selected===frame)status.restoration='fallback';
+        if(selected===frame){
+          status.restoration='fallback';
+          label('Remaster unavailable — original plate');
+        }
       }finally{
         clearTimeout(deadline);next?.release();
       }

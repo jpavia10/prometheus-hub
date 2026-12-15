@@ -14,3 +14,8 @@ Source audit found automatic Titan index/cutout manifest calls in both legacy al
 ## Bounded signature stage correction
 
 Prior push checks failed STAGE-1 because the protected-safe stage had only two readouts. Rather than restore the old Titan fetch or pad a count, the ring now exposes its actual local archive count, prepared thumbnail count and decoded visible slots. It reuses the gallery's bounded cursor, metadata projection and sequential thumbnail decoder instead of getAll() and original full-resolution object URLs. Stale cursor scans abort before reading the next row; still-mode image decode refreshes the stage. Lock and pagehide revoke previews. The synthetic browser fixture exercises 30 allowed photos, one held protected row, 24 thumbnails and 14 ring slots, including lock disposal and reload. Existing owner photos, legacy bulk backup behavior and protected data are unchanged. Native CI is required; older branch remains behind main.
+
+
+## Main ancestry reconciliation
+
+Candidate tree reconciled against main 23b8b795. Exactly two overlapping files required resolution: sw.js and DEPLOY_STAMP.txt. Preserved current main worker behavior and all 534 existing shell entries, added five Argus entries and advanced the matching cache/stamp. All other Argus changes retained as original blobs; all unrelated files are from current main. This is a branch-only integration checkpoint, not a production merge or owner-data migration. Native CI still required.

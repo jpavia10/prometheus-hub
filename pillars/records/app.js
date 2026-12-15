@@ -4,29 +4,6 @@
   const { $, h, day, toast, store, download, pickFile, field, G } = PK;
   const S = store("records");
   const app = $("#app");
-  const filesThisPage=new Map(),DOC_KEY="prometheus.records.docs",MAX_FILE=10*1024*1024;
-  let selectedAttachment=null, selectionEpoch=0, registering=false;
-  function durableDocs(){const raw=localStorage.getItem(DOC_KEY),rows=raw===null?[]:JSON.parse(raw);if(!Array.isArray(rows))throw Error("Catalogue unreadable. Recover or export first; nothing overwritten.");return rows;}
-  function saveDocs(rows){if(!S.set("docs",rows)||JSON.stringify(durableDocs())!==JSON.stringify(rows))throw Error("Save could not be verified. Review before retrying.");}
-  // Metadata registration does not require a secure origin. getRandomValues is
-  // available on HTTP as well; file fingerprinting still requires SubtleCrypto.
-  function newDocumentId(rows){
-    const ids=new Set(rows.map(r=>r.id));
-    for(let i=0;i<8;i++){
-      const id=typeof crypto.randomUUID==="function"?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
-      if(!ids.has(id))return id;
-    }
-    throw Error("Could not allocate a unique document identifier. Nothing saved.");
-  }
-  async function describeFile(file){
-    if(!file||!file.size||file.size>MAX_FILE)throw Error("Choose a nonempty file up to 10 MiB.");
-    const bytes=new Uint8Array(await file.arrayBuffer()),kind=RECORDS.fileKind(file.type,bytes);
-    if(!kind)throw Error("Unsupported or mismatched file type. No attachment registered.");
-    if(!crypto.subtle)throw Error("File fingerprinting requires a secure browser origin. Metadata registration remains available.");
-    const digest=await crypto.subtle.digest("SHA-256",bytes);
-    return {file,meta:{name:file.name.slice(0,240),size:file.size,kind,sha256:Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,"0")).join(""),storage:"reselect",visibility:"private-local"}};
-  }
-
   field({ count: 900, at: [0.76, 0.32], scale: 0.24, glyph: (n) => [...G.line(Math.round(n * 0.34), -0.5, -0.7, -0.5, 0.7), ...G.line(Math.round(n * 0.33), 0, -0.7, 0, 0.7), ...G.line(Math.round(n * 0.33), 0.5, -0.7, 0.5, 0.7)] });
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const CATS = ["school", "warranty", "vehicle", "home", "financial", "medical", "identity", "other"];
@@ -129,7 +106,7 @@
         </div>
       </div>
       <div class="glass span-6 index-panel"><h2>Vault Index — Serial &amp; Title Search</h2>
-        <form class="form"><label class="f wide">Search title, serial, issuer, location, date or tags<input id="r-q" type="search" placeholder="Serial, issuer, or place"></label></form>
+        <form class="form"><label class="f wide">Search title, serial, issuer, location<input id="r-q" type="search" placeholder="Serial, issuer, or place"></label></form>
         <div class="stat-s" id="r-count" style="margin-top:8px"></div>
       </div>
       <div class="glass span-12 slip-panel"><h2>New Entry — Register a Document or Warranty</h2>
@@ -143,7 +120,6 @@
           <label class="f wide">Original location<input name="where" maxlength="160" placeholder="Drive Sebastian/…, drawer 2…"></label>
           <label class="f wide">Notes<input name="notes" maxlength="200"></label>
           <label class="f wide">Retention preset (REC-GEM-04 — IRS/FTB rules)<select id="r-preset"><option value="">No preset</option></select></label>
-          <label class="f wide">Optional source file (fingerprint only)<input id="r-source-file" type="file" accept="application/pdf,image/png,image/jpeg,text/plain"></label><p id="r-file-state" class="stat-s wide" role="status">Metadata only. File bytes are never stored here.</p>
           <button class="btn" type="submit">Register</button>
         </form>
       </div>
@@ -193,12 +169,12 @@
 
     const stampFor = (c) => c.flag === "overdue" ? "Overdue" : c.flag === "urgent" ? "School shield" : "Renewal";
     $("#r-alerts").innerHTML = alerts.length
-      ? alerts.sort((a, b) => a.c.days - b.c.days).map(({ d, c }) => `<div class="docket-row f-${c.flag}"><span class="stamp ${c.flag === "soon" ? "warn" : "bad"}">${stampFor(c)} · ${c.days}d</span><span class="docket-main"><b>${esc(d.title)}</b>${d.serial ? ` · <code>${esc(d.serial)}</code>` : ""}</span><b class="docket-due">due ${esc(d.due)}</b></div>`).join("")
+      ? alerts.sort((a, b) => a.c.days - b.c.days).map(({ d, c }) => `<div class="docket-row f-${c.flag}"><span class="stamp ${c.flag === "soon" ? "warn" : "bad"}">${stampFor(c)} · ${c.days}d</span><span class="docket-main"><b>${esc(d.title)}</b>${d.serial ? ` · <code>${esc(d.serial)}</code>` : ""}</span><b class="docket-due">due ${d.due}</b></div>`).join("")
       : `<p class="empty">No school packets inside 7 days or renewals inside 30 days.</p>`;
 
     const q = ($("#r-q").value || "").toLowerCase();
     const byDue = (a, b) => (a.due || "9999").localeCompare(b.due || "9999") || String(a.title).localeCompare(String(b.title));
-    const shown = RECORDS.rankDocs([...docs].sort(byDue),q,d=>window.PLinks?PLinks.forRecord("records",d.id).filter(l=>l.review!=="rejected").map(l=>[l.kind,l.fromId,l.toId].join(" ")):[]);
+    const shown = docs.filter((d) => !q || JSON.stringify(d).toLowerCase().includes(q)).sort(byDue);
     $("#r-count").textContent = `Showing ${shown.length} of ${docs.length} registered documents.`;
 
     /* Folio numbers: an entry's fixed place in the bound register — its position in the
@@ -215,8 +191,8 @@
       h("span", null, "")
     ));
     const extraCats = [...new Set(shown.map((d) => d.category || "other"))].filter((c) => !CATS.includes(c));
-    for (const cat of q.trim()?["Search results"]:[...CATS, ...extraCats]) {
-      const group = q.trim()?shown:shown.filter((d) => (d.category || "other") === cat);
+    for (const cat of [...CATS, ...extraCats]) {
+      const group = shown.filter((d) => (d.category || "other") === cat);
       if (!group.length) continue;
       el.append(h("div.drawer-h", null,
         h("span.drawer-tab", null, cat),
@@ -241,12 +217,11 @@
           h("div.led-main", null,
             h("div.led-title", null, h("b", null, d.title), stamp),
             sub ? h("div.led-sub", null, sub) : "",
-            h("div.led-sub",null,d.attachment?(filesThisPage.has(d.id)?"Verified file · this session":"Attachment not on device · reselect source"):"Metadata only · original stays with you"),
             ...forWhat.slice(0, 2).map((r) => h("div.led-sub", null, h("a", { href: `../${r.from.pillar}/#rec=${encodeURIComponent(r.from.ref)}` }, `For: ${r.from.title} · ${r.from.pillar[0].toUpperCase() + r.from.pillar.slice(1)}`))),
             /* REC-GEM-04 (2026-11-17): retention verdict per doc — keep-until label,
                shred eligibility, and the rule's source link. */
             (() => { const ss = recMath.shredStatus ? recMath.shredStatus(d, t) : null; if (!ss) return "";
-              return h("div.led-sub", null, `${ss.canShred ? "Review retention before disposal — " : ""}${ss.keepUntilLabel}`,
+              return h("div.led-sub", null, `${ss.canShred ? "Safe to shred — " : ""}${ss.keepUntilLabel}`,
                 ss.rule ? h("a", { href: ss.rule.url, target: "_blank", rel: "noopener", class: "stat-s" }, ` ${ss.rule.source} ↗`) : null); })()
           ),
           h("div.led-meta", null,
@@ -255,8 +230,7 @@
               h("span.led-due-date", null, d.due || "—"),
               h("span.led-days", null, daysLine)
             ),
-            h("button.btn.small", {type:"button",onclick:()=>openDocument(d)}, "Open document"),
-            h("button.btn.quiet.small", { type: "button", onclick: () => { if(!confirm("Remove this catalogue entry? Original files are not deleted."))return;try{const rows=durableDocs();if(rows.filter(x=>x.id===d.id).length!==1||JSON.stringify(rows.find(x=>x.id===d.id))!==JSON.stringify(d))throw Error("Record changed; reopen.");saveDocs(rows.filter(x=>x.id!==d.id));filesThisPage.delete(d.id);if (pb && pb.deadlines) pb.deadlines.unpublish("records", d.id); paint(); toast("Removed metadata");}catch(e){toast(e.message);} } }, "Remove")
+            h("button.btn.quiet.small", { type: "button", onclick: () => { if (pb && pb.deadlines) pb.deadlines.unpublish("records", d.id); S.remove("docs", d.id); paint(); toast("Removed"); } }, "Remove")
           )
         ));
       }
@@ -298,46 +272,9 @@
     setTimeout(() => { if (PK.reveal) PK.reveal(f); try { f.elements.title.focus(); } catch (_) {} }, 150);
   }
 
-  function openDocument(d){
-    const dialog=h("dialog.r-reader",{"aria-label":"Document reader"});
-    const title=h("h2",null,d.title),status=h("p.r-reader-status",{role:"status"}),preview=h("div.r-reader-preview"),meta=h("dl.r-reader-meta"),close=h("button.btn.quiet",{type:"button",onclick:()=>dialog.close()},"Close");
-    for(const [name,value] of [["Reference",window.PRec?PRec.ref("records","doc",d.id):d.id],["Category",d.category],["Issuer",d.issuer],["Document date",d.date],["Renewal",d.due],["Original location",d.where],["Notes",d.notes],["File fingerprint",d.attachment?.sha256]]){meta.append(h("dt",null,name),h("dd",null,value||"Not recorded"));}
-    const upload=h("input",{type:"file",accept:"application/pdf,image/png,image/jpeg,text/plain","aria-label":"Reselect original file"});upload.disabled=!d.attachment;
-    let url=null,epoch=0;
-    function clear(){if(url)URL.revokeObjectURL(url);url=null;preview.replaceChildren();}
-    async function show(entry){
-      const attempt=++epoch;clear();
-      if(!entry){status.textContent=d.attachment?"Attachment unavailable — reselect the matching original. No substitute fetched.":"Metadata only — no attachment registered.";return;}
-      status.textContent="Verified source · available for this page session. Original bytes remain yours.";
-      try{
-        const kind=entry.meta.kind;
-        if(kind==="text"){const text=await entry.file.text();if(attempt===epoch&&dialog.open)preview.append(h("pre",null,text.slice(0,200000)));}
-        else if(["png","jpeg"].includes(kind)){url=URL.createObjectURL(entry.file);preview.append(h("img",{src:url,alt:"Selected original document"}));}
-        else preview.append(h("p",null,"PDF fingerprint verified. Inline PDF page rendering is not implemented in this preview; open the original using your trusted local PDF reader."));
-      }catch(e){if(attempt===epoch&&dialog.open){clear();status.textContent="Source fingerprint verified, but preview could not be read. Reselect the original to retry.";}}
-    }
-    upload.onchange=async()=>{
-      const attempt=++epoch;clear();status.textContent="Checking selected source locally…";
-      try{const e=await describeFile(upload.files[0]);if(attempt!==epoch||!dialog.open)return;if(!RECORDS.sameAttachment(d.attachment,e.meta))throw Error("File does not match the recorded digest. Original reference unchanged.");filesThisPage.set(d.id,e);await show(e);}
-      catch(e){if(attempt===epoch&&dialog.open){clear();status.textContent=e.message;}}
-    };
-    const form=h("form.form",null,h("label.f.wide",null,"Title",h("input",{name:"title",value:d.title,required:true,maxlength:120})),h("label.f.wide",null,"Original location",h("input",{name:"where",value:d.where||"",maxlength:160})),h("label.f.wide",null,"Notes",h("textarea",{name:"notes",maxlength:200},d.notes||"")),h("button.btn",{type:"submit"},"Save metadata"));
-    form.onsubmit=e=>{e.preventDefault();try{saveDocs(RECORDS.editDoc(durableDocs(),d,Object.fromEntries(new FormData(form))));dialog.close();paint();toast("Metadata saved; document reference preserved");}catch(err){status.textContent=err.message;}};
-    dialog.append(title,status,meta,h("label.f",null,"Reselect matching source",upload),preview,h("details",null,h("summary",null,"Edit metadata"),form),close);document.body.append(dialog);
-    dialog.addEventListener("close",()=>{epoch++;clear();dialog.remove();},{once:true});dialog.showModal();close.focus();show(filesThisPage.get(d.id)).catch(e=>{if(dialog.open)status.textContent=e.message;});
-  }
-  const sourceInput=$("#r-source-file"),sourceStatus=$("#r-file-state");
-  sourceInput.onchange=async()=>{const attempt=++selectionEpoch;selectedAttachment=null;const submit=$("#r-form button[type=submit]");submit.disabled=true;sourceStatus.textContent="Checking source locally…";try{if(!sourceInput.files.length){sourceStatus.textContent="Metadata only. No attachment.";return;}const entry=await describeFile(sourceInput.files[0]);if(attempt!==selectionEpoch)return;selectedAttachment=entry;sourceStatus.textContent="Fingerprint ready: "+entry.meta.name+" · "+entry.meta.kind+" · bytes not retained after leaving this page. Confirm Register to save metadata.";}catch(e){if(attempt===selectionEpoch){sourceInput.value="";sourceStatus.textContent=e.message+" Choose another file or register metadata only.";}}finally{if(attempt===selectionEpoch)submit.disabled=false;}};
-
   $("#r-form").addEventListener("submit", (e) => {
     e.preventDefault(); const f = e.target;
-    if(registering||f.querySelector('button[type=submit]').disabled)return;
-    registering=true;let rec;try{
-      const rows=durableDocs(),title=f.title.value.trim();if(!title)throw Error("Enter a title.");
-      if(selectedAttachment&&rows.some(x=>RECORDS.sameAttachment(x.attachment,selectedAttachment.meta))&&!confirm("This fingerprint already exists. Register a distinct catalogue entry anyway?"))return;
-      rec={id:newDocumentId(rows),at:new Date().toISOString(),title,category:f.category.value,issuer:f.issuer.value.trim(),serial:f.serial.value.trim(),date:f.date.value,due:f.due.value,where:f.where.value.trim(),notes:f.notes.value.trim(),visibility:"private-local",revision:1,...(selectedAttachment?{attachment:selectedAttachment.meta}:{})};
-      saveDocs([...rows,rec]);if(selectedAttachment)filesThisPage.set(rec.id,selectedAttachment);
-    }catch(err){toast(err.message);return;}finally{registering=false;}
+    const rec = S.add("docs", { title: f.title.value.trim(), category: f.category.value, issuer: f.issuer.value.trim(), serial: f.serial.value.trim(), date: f.date.value, due: f.due.value, where: f.where.value.trim(), notes: f.notes.value.trim() });
     let linked = "";
     if (pendingLink && window.PLinks && window.PRec) {
       PLinks.linkRefs(pendingLink.from, PRec.ref("records", "doc", rec.id), { kind: pendingLink.kind || "related", label: pendingLink.label || rec.title, basis: "user" });
@@ -346,7 +283,7 @@
       if (n) { n.replaceChildren(`Filed for ${pendingLink.title}. `, pendingLink.back ? h("a", { href: pendingLink.back }, `Back to it in ${pendingLink.pillar[0].toUpperCase() + pendingLink.pillar.slice(1)}`) : ""); n.id = "r-filed"; }
       pendingLink = null;
     }
-    f.reset(); selectedAttachment=null;selectionEpoch++;sourceStatus.textContent="Metadata only. File bytes are never stored here.";toast("Registered" + linked); paint();
+    f.reset(); toast("Registered" + linked); paint();
   });
   $("#r-q").addEventListener("input", paint);
   /* Opened at a document ("#rec=records/doc/<id>", from a link in another pillar). */
@@ -377,7 +314,7 @@
         const safe180 = new Date(new Date(p.expires + "T12:00:00").getTime() - 180 * 864e5).toISOString().slice(0, 10);
         const cls = left < 180 ? "pill over" : (left < 270 ? "pill soon" : "pill");
         const st = left < 180 ? "6-MO BOARDING CUTOFF PASSED" : (left < 270 ? "RENEW SOON (<9 MO)" : "INTERNATIONAL CLEAR");
-        return `<div class="kv"><span><b>${esc(p.title)}</b> · expires ${esc(p.expires)}<br><span class="stat-s">Safe 6-month Schengen/Asia boarding until ${safe180}</span></span><span class="${cls}">${st}</span></div>`;
+        return `<div class="kv"><span><b>${p.title}</b> · expires ${p.expires}<br><span class="stat-s">Safe 6-month Schengen/Asia boarding until ${safe180}</span></span><span class="${cls}">${st}</span></div>`;
       });
       const shred = docs.filter((d) => d.shredAfter && d.shredAfter <= day());
       sec.innerHTML = `<h2>Passport 6-Month International Boarding Buffer &amp; Shred Queue</h2>
