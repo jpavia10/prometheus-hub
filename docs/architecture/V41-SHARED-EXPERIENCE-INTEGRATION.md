@@ -1,0 +1,58 @@
+# Isolated shared experience integration candidate
+
+Main 144171bb5871d0d5f1affeb13cbbcbe1efa93aa7; Carbon c3d1a7f5c49d88624cc138df4d41fa41c0708b1d; Grok 06660173cb73426514d25d5668bf931a5c355708; side evidence 85b935ef9fc43a6fc0d1aa5e318dd6ca939be0ed; canonical weather 8a23e044846897d11bd317dbed1030d8c4fbdbe8.
+
+49 overlapping lab/test paths deliberately use Grok's latest stack version in this isolated branch (main's earlier lab work remains in history). 0 conflicting evidence paths preserved from main. All Carbon changes were nonconflicting. Production index, viewer, service worker and individual application UI unchanged. Aether canonical module and tests only, not its page. The candidate host uses the canonical reader directly, never Carbon's provisional synchronous qualifier. No new visual compositor mount, no claim of completed interiors, no Mythos engine integration or live acceptance. This is a shared-runtime seam, not a production release.
+
+Reconciled lab paths:
+- lab/transitions/descriptors/city/academia.json
+- lab/transitions/descriptors/city/aegis.json
+- lab/transitions/descriptors/city/aesthetica.json
+- lab/transitions/descriptors/city/aether.json
+- lab/transitions/descriptors/city/ambrosia.json
+- lab/transitions/descriptors/city/apollo.json
+- lab/transitions/descriptors/city/archimedes.json
+- lab/transitions/descriptors/city/argus.json
+- lab/transitions/descriptors/city/artemis.json
+- lab/transitions/descriptors/city/atlas.json
+- lab/transitions/descriptors/city/bastion.json
+- lab/transitions/descriptors/city/calliope.json
+- lab/transitions/descriptors/city/chronicle.json
+- lab/transitions/descriptors/city/continuity.json
+- lab/transitions/descriptors/city/daedalus.json
+- lab/transitions/descriptors/city/demeter.json
+- lab/transitions/descriptors/city/dionysia.json
+- lab/transitions/descriptors/city/elysium.json
+- lab/transitions/descriptors/city/forge.json
+- lab/transitions/descriptors/city/games.json
+- lab/transitions/descriptors/city/garage.json
+- lab/transitions/descriptors/city/hermes.json
+- lab/transitions/descriptors/city/icarus.json
+- lab/transitions/descriptors/city/iris.json
+- lab/transitions/descriptors/city/kairos.json
+- lab/transitions/descriptors/city/kin.json
+- lab/transitions/descriptors/city/midas.json
+- lab/transitions/descriptors/city/observatory.json
+- lab/transitions/descriptors/city/odyssey.json
+- lab/transitions/descriptors/city/orpheus.json
+- lab/transitions/descriptors/city/piano.json
+- lab/transitions/descriptors/city/polis.json
+- lab/transitions/descriptors/city/presence.json
+- lab/transitions/descriptors/city/privacy.json
+- lab/transitions/descriptors/city/quartermaster.json
+- lab/transitions/descriptors/city/records.json
+- lab/transitions/descriptors/city/selling.json
+- lab/transitions/lab.css
+- lab/transitions/lab.mjs
+- lab/transitions/pilots/athenaeum.mjs
+- lab/transitions/pilots/district.mjs
+- lab/transitions/pilots/foundry-threshold.mjs
+- lab/transitions/pilots/scenes.mjs
+- lab/transitions/pilots/titan.mjs
+- lab/transitions/player.mjs
+- lab/transitions/test/latency.mjs
+- lab/transitions/test/verify.mjs
+- lab/transitions/tools/gen-descriptors.mjs
+- proofs/unit/grok-destinations.test.mjs
+
+Verification: exact-head CI and browser walk pending. Test covers one host, canonical fallback, isolated fictional presentation and cleanup. Physical phone not tested. All protected application internals remain untouched.

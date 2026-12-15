@@ -30,12 +30,9 @@ export function mount(env) {
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.fill();
     // milled rim: each tooth lit by how much it faces the lamp
     ctx.lineWidth = Math.max(1, R * 0.014);
-    // (bucketed into 6 light levels: 6 strokes per frame instead of 120, for the S24 Ultra frame floor)
-    for (let b = 0; b < 6; b++) { const l = (b + 0.5) / 6; ctx.strokeStyle = "rgba(" + (120 + 135 * l | 0) + "," + (86 + 120 * l | 0) + "," + (44 + 90 * l | 0) + ",0.95)"; ctx.beginPath();
-      for (let i = 0; i < 120; i++) { const t = (i / 120) * Math.PI * 2; if (Math.min(5, Math.max(0, Math.cos(t - light)) * 6 | 0) !== b) continue; ctx.moveTo(Math.cos(t) * R * 0.92, Math.sin(t) * R * 0.92); ctx.lineTo(Math.cos(t) * R, Math.sin(t) * R); } ctx.stroke(); }
+    for (let i = 0; i < 120; i++) { const t = (i / 120) * Math.PI * 2, l = Math.max(0, Math.cos(t - light)); ctx.strokeStyle = "rgba(" + (120 + 135 * l | 0) + "," + (86 + 120 * l | 0) + "," + (44 + 90 * l | 0) + ",0.95)"; ctx.beginPath(); ctx.moveTo(Math.cos(t) * R * 0.92, Math.sin(t) * R * 0.92); ctx.lineTo(Math.cos(t) * R, Math.sin(t) * R); ctx.stroke(); }
     // beaded border and wreath relief: highlight on the lamp side, shadow on the far side (true raking light)
-    for (let b = 0; b < 4; b++) { const l = (b + 0.5) / 4; ctx.fillStyle = "rgba(255,226,170," + (0.12 + 0.8 * l * l) + ")"; ctx.beginPath();
-      for (let i = 0; i < 72; i++) { const t = (i / 72) * Math.PI * 2; if (Math.min(3, Math.max(0, Math.cos(t - light)) * 4 | 0) !== b) continue; const x = Math.cos(t) * R * 0.85, y = Math.sin(t) * R * 0.85; ctx.moveTo(x + R * 0.02, y); ctx.arc(x, y, R * 0.02, 0, 7); } ctx.fill(); }
+    for (let i = 0; i < 72; i++) { const t = (i / 72) * Math.PI * 2, l = Math.max(0, Math.cos(t - light)); ctx.fillStyle = "rgba(255,226,170," + (0.12 + 0.8 * l * l) + ")"; ctx.beginPath(); ctx.arc(Math.cos(t) * R * 0.85, Math.sin(t) * R * 0.85, R * 0.02, 0, 7); ctx.fill(); }
     for (let i = 0; i < 26; i++) {
       const t = (i / 26) * Math.PI * 2, r = R * 0.64, l = Math.max(0, Math.cos(t + 0.6 - light));
       ctx.save(); ctx.translate(Math.cos(t) * r, Math.sin(t) * r); ctx.rotate(t + 0.6);

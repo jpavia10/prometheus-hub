@@ -35,15 +35,7 @@ function show(id) {
 
 // Descriptor JSON is tiny and fetched on intent (hover/focus/touchstart) and at idle; navigation never waits for it.
 const resolved = {};
-const fetchDesc = (key) => descriptor(key).then((d) => { resolved[key] = d; markInterior(key, d); return d; }).catch(() => null);
-// Honest interior status on each destination view (V4.1 interiorStatus): "planned" until a reviewed interior exists.
-function markInterior(key, d) {
-  const id = key.startsWith("city/") ? "any" : key === "generic-kairos" ? "kairos" : key, sec = document.getElementById(id);
-  if (!sec || !d || !d.interior) return;
-  let p = sec.querySelector(".interior-status"); if (!p) { p = document.createElement("p"); p.className = "interior-status"; (sec.querySelector("h1") || sec.firstChild).after(p); }
-  p.dataset.status = d.interior.status;
-  p.textContent = d.interior.status === "completed" ? "Interior: completed" : "Interior: planned placeholder. The arrival scene is a labelled preview, not a built interior.";
-}
+const fetchDesc = (key) => descriptor(key).then((d) => (resolved[key] = d)).catch(() => null);
 (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => ["titan", "athenaeum", "foundry", "hearth", "mythos", "generic-kairos"].forEach(fetchDesc));
 document.querySelectorAll("[data-tx]").forEach((a) => {
   const getKey = () => a.dataset.tx;
