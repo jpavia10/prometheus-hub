@@ -121,6 +121,7 @@
       <section class="lt-sec lt-r2 lt-sec-quests"><h3 class="lt-h3">Quests</h3><ul class="lt-items lt-quests"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-knowledge"><h3 class="lt-h3">What can be learned</h3><ul class="lt-items lt-knowledge"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-standings"><h3 class="lt-h3">Standing</h3><ul class="lt-items lt-standlist"></ul></section>
+      <section class="lt-sec lt-r2 lt-sec-trade"><h3 class="lt-h3">Trade</h3><ul class="lt-items lt-marketlist"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-since"><h3 class="lt-h3">Turns since</h3><ul class="lt-items lt-since"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-promises"><h3 class="lt-h3">Promises</h3><ul class="lt-items lt-promisekinds"></ul><ul class="lt-items lt-vowlist"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-rules"><h3 class="lt-h3">How the world answers</h3><ul class="lt-items lt-rules"></ul><ul class="lt-items lt-events"></ul></section>
@@ -178,6 +179,7 @@
     if (/^known\./.test(path)) return v ? "known" : "not yet";
     if (/^time\./.test(path)) return Number.isInteger(v) ? (v >= 1 ? `turn ${v}` : "before turn 1") : "not yet";
     if (/^rule\./.test(path)) return v ? "spent" : "ready";
+    if (/^stock\./.test(path)) return Number.isInteger(v) ? `${v} left` : show(v);
     if (/^held\./.test(path)) return holderName(v);
     if (/^due\./.test(path)) { const m = /^(\d+):(.+)$/.exec(v || ""); return m ? `${m[2]} on turn ${m[1]}` : "settled"; }
     if (/^vow\./.test(path)) return vowWords(v);
@@ -220,6 +222,7 @@
     for (const e of w.entities || []) for (const k of Object.keys(e.values || {})) v[`e.${e.id}.${k}`] = e.values[k];
     for (const x of w.quests || []) q[x.id] = questOf(w, x);
     for (const sd of w.standings || []) v["s." + sd.id] = sd.value;
+    for (const mk of w.markets || []) for (const g of mk.goods) if (typeof g.stock === "number") v["k." + g.id] = g.stock;
     return { id: w.id, rev: w.rev, v, q, at: (w.marks || {}).at || "", k: ((w.marks || {}).known || []).slice(), p: { ...((w.marks || {}).vows || {}) } };
   }
   function feel() { felt = still() || !world ? null : snapshot(world); }
@@ -265,6 +268,7 @@
     let m, f = null;
     if ((f = w.fields.find((x) => x.id === path))) return f.type === "int" || f.type === "number" ? { lo: f.min, hi: f.max, whole: f.type === "int" } : null;
     if ((m = /^char\.[^.]+\.(.+)$/.exec(path))) { f = (w.charFields || []).find((x) => x.id === m[1]); return f && f.type === "int" ? { lo: f.min, hi: f.max, whole: true } : null; }
+    if ((m = /^stock\.(.+)$/.exec(path))) { for (const mk of w.markets || []) for (const g of mk.goods) if (g.id === m[1] && typeof g.max === "number") return { lo: 0, hi: g.max, whole: true }; return null; }
     if ((m = /^stand\.(.+)$/.exec(path))) { const sd = (w.standings || []).find((x) => x.id === m[1]); return sd && typeof sd.min === "number" && typeof sd.max === "number" ? { lo: sd.min, hi: sd.max, whole: false } : null; }
     if ((m = /^rel\.(.+)$/.exec(path))) { const r = (w.relations || []).find((x) => x.id === m[1]); return r ? { lo: typeof r.min === "number" ? r.min : -10, hi: typeof r.max === "number" ? r.max : 10, whole: true } : null; }
     if ((m = /^ent\.([^.]+)\.(.+)$/.exec(path))) {
@@ -531,7 +535,7 @@
      limits, the pips it would win or lose. Same words as the chronicle's chips, so a confirmed turn reads the same. */
   const KIND_OF = (p) => (/^quest\./.test(p) ? "quest" : /^lost\./.test(p) ? "lost" : /^opened\./.test(p) ? "opened" : /^rel\./.test(p) ? "bond" : /^char\./.test(p) ? "stat"
     : /^(held|item)\./.test(p) ? "item" : p === "at" ? "place" : /^due\./.test(p) ? "omen" : p === "pending" ? "event" : /^ent\./.test(p) ? "codex"
-    : /^known\./.test(p) ? "known" : /^stand\./.test(p) ? "standing" : /^time\./.test(p) ? "time" : /^vow\./.test(p) ? "promise" : "count");
+    : /^known\./.test(p) ? "known" : /^stand\./.test(p) ? "standing" : /^time\./.test(p) ? "time" : /^vow\./.test(p) ? "promise" : /^stock\./.test(p) ? "stock" : "count");
   function outcomeCard(c, i) {
     const num = typeof c.from === "number" && typeof c.to === "number", up = num ? (c.to > c.from ? "up" : "down") : "set";
     const rg = num ? rangeOf(c.field) : null;
@@ -558,7 +562,7 @@
       el("span", { "aria-hidden": "true", text: "☾" }), r.label), r.cost ? el("small", { class: "lt-fine", text: `A rest: ${r.cost}` }) : null);
   }
   const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome", item: "The pack", omen: "Foretold", meanwhile: "Meanwhile",
-    learned: "Learned", standing: "Standing", rest: "Rest", time: "Kept time", promise: "Promised", kept: "Promise kept", broken: "Promise broken" };
+    learned: "Learned", standing: "Standing", rest: "Rest", time: "Kept time", promise: "Promised", kept: "Promise kept", broken: "Promise broken", trade: "Trade" };
   /* a standing beat reads "Old Shrine standing −2: the Silver Bell was taken from Old Shrine." (or "stays at 5" at its limit) */
   const standingWay = (text) => { const m = /^.+? ([+−-])\d+: /.exec(text || ""); return m ? (m[1] === "+" ? "up" : "down") : "held"; };
   function beatView(b) {
@@ -567,6 +571,11 @@
     if (b.kind === "standing") {
       const way = standingWay(b.text);
       return el("p", { class: "lt-beat lt-b-standing lt-sd-" + way }, el("span", { text: way === "up" ? "Standing rises" : way === "down" ? "Standing falls" : "Standing holds" }), text);
+    }
+    /* R25: "Bought Lamp oil at Market for 2 Coin.", "Sold the Ledger page …", "Market restocks: …" */
+    if (b.kind === "trade") {
+      const way = /^Bought /.test(b.text) ? "buy" : /^Sold /.test(b.text) ? "sell" : "restock";
+      return el("p", { class: "lt-beat lt-b-trade lt-tr-" + way }, el("span", { text: way === "buy" ? "Bought" : way === "sell" ? "Sold" : "Restocked" }), text);
     }
     return el("p", { class: "lt-beat lt-b-" + b.kind }, el("span", { text: BEAT[b.kind] || b.kind }), text);
   }
@@ -838,6 +847,8 @@
       const fs = foretoldStrip(), rb = restBtn(sug);
       if (fs || rb) stage.append(el("div", { class: "lt-place lt-place-none" }, fs, rb));
     }
+    const market = marketView(marks);
+    if (market) stage.append(market);
     const board = boardView(false);
     if (board) stage.append(board);
     const mw = meanwhileView();
@@ -863,6 +874,44 @@
           el("i", { class: "lt-qseal", "aria-hidden": "true" }), el("b", { text: q.title }), el("span", { text: st === "done" ? "Done" : st === "lost" ? "Lost" : (q.text || q.goal) + (q.closes ? ` · lost if ${q.closes}` : "") }));
       })));
     }
+  }
+
+  /* ---------- R25 trade: the market where the party is, its goods priced in the world's own numbers and items ----------
+     Read from the engine (tradeHere), never worked out here. Each Buy or Sell button previews through data-go like any
+     other action, so the engine checks it and nothing changes until the turn is confirmed. A world without a market,
+     or a party away from one, shows nothing. Under reduced motion the counts hold still (no snapshot is taken). */
+  const restockWords = (r) => (/^(?:every|on|each|after|while|when)\b/i.test(r) ? r : "when " + r);
+  function marketView(marks) {
+    const list = E.tradeHere ? E.tradeHere(world) : [];
+    if (!list.length) return null;
+    const wait = !!marks.pending;
+    return el("div", { class: "lt-markets" }, ...list.map((mk) => {
+      const row = (g) => {
+        const buying = g.side === "offers", left = typeof g.left === "number" ? el("em", { text: String(g.left) }) : null;
+        const from = left ? was("k." + g.id, g.left) : null;
+        if (left && from !== null) tick(left, from, g.left);
+        const moved = g.price !== g.base;
+        return el("li", { class: "lt-good" + (g.reason ? " lt-good-no" : "") + (from !== null ? (g.left > from ? " lt-gain" : " lt-loss") : ""), "data-good": g.id, style: `--hue:${hueOf(g.what)}` },
+          el("i", { class: "lt-glyph", "aria-hidden": "true", text: initial(g.what) }),
+          el("span", { class: "lt-good-n" }, el("b", { text: g.what }), el("small", { text: `The party has ${show(g.have)}` })),
+          el("span", { class: "lt-price" + (moved ? (g.price < g.base ? " lt-cheaper" : " lt-dearer") : "") },
+            moved ? el("s", { "aria-hidden": "true", text: String(g.base) }) : null, el("b", { text: `${g.price} ${g.in}` }),
+            moved ? el("span", { class: "lt-sr", text: ` (usually ${g.base})` }) : null),
+          left ? el("small", { class: "lt-left" }, left, buying ? " left" : " wanted") : null,
+          el("button", { class: "lt-iact lt-trade-btn", type: "button", "data-go": g.action, disabled: wait ? true : null, "aria-label": `${buying ? "Buy" : "Sell"} ${g.what} for ${g.price} ${g.in}` }, buying ? "Buy" : "Sell"),
+          g.why.length ? el("small", { class: "lt-fine lt-price-why", text: `${g.price < g.base ? "Cheaper" : "Dearer"}: ${g.why.join("; ")}` }) : null,
+          g.reason && !wait ? el("small", { class: "lt-fine lt-good-why", text: g.reason }) : null);
+      };
+      const sells = mk.goods.filter((g) => g.side === "offers"), buys = mk.goods.filter((g) => g.side === "wants");
+      return el("section", { class: "lt-market", "data-market": mk.id, "aria-label": `Trade ${mk.place ? "at" : "with"} ${mk.who}` },
+        el("p", { class: "lt-kicker", text: `Trade ${mk.place ? "at" : "with"} ${mk.who}` }),
+        mk.text ? el("p", { class: "lt-fine lt-market-text", text: mk.text }) : null,
+        sells.length ? el("div", { class: "lt-mk-side" }, el("small", { class: "lt-mk-h", text: "For sale" }), el("ul", { class: "lt-goods", "aria-label": `${mk.who} sells` }, ...sells.map(row))) : null,
+        buys.length ? el("div", { class: "lt-mk-side" }, el("small", { class: "lt-mk-h", text: "Wanted" }), el("ul", { class: "lt-goods", "aria-label": `${mk.who} buys` }, ...buys.map(row))) : null,
+        mk.restock ? el("p", { class: "lt-fine", text: `Restocks ${restockWords(mk.restock)}.` }) : null,
+        wait ? el("p", { class: "lt-fine lt-blocked", text: `Answer “${(eventOf(marks.pending) || { title: "the event" }).title}” before trading.` }) : null,
+        el("p", { class: "lt-fine", text: "A tap previews the trade; nothing changes until you confirm." }));
+    }));
   }
 
   /* what this person could do here: told intents, read from the scene; a tap asks the chosen storyteller, nothing is saved until confirmed */
@@ -1084,6 +1133,12 @@
       (sd.deeds || []).length ? el("ul", { class: "lt-deedlist" }, ...sd.deeds.map((d) => el("li", null, el("span", { text: d.on }), " ", el("b", { class: d.by > 0 ? "lt-up" : "lt-down", text: signed(d.by) }), d.text ? el("small", { text: " " + d.text }) : null)))
         : el("small", { text: "Moves only by the world's own rules and events." })],
     null, (sd, li) => editBtn(li, { path: "stand." + sd.id, label: standingLabel(sd), type: "int", def: { label: standingLabel(sd), min: sd.min, max: sd.max }, value: sd.value }));
+    /* R25 trade: each market's goods in the sheet's own lines, its restock and its price shifts */
+    items(".lt-marketlist", "markets", "Market", (mk) => [el("b", { text: `Trade at ${standerName(mk.who)}` }),
+      el("ul", { class: "lt-deedlist" }, ...(E.goodsLines ? E.goodsLines(world, mk).split("\n") : []).map((x) => el("li", { text: x }))),
+      mk.restock ? el("small", { text: `Restocks ${restockWords(mk.restock)}` }) : null,
+      (mk.prices || []).length && E.priceLines ? el("small", { text: "Prices: " + E.priceLines(world, mk).split("\n").join(" · ") }) : el("small", { text: "Prices stay as written." }),
+      mk.text ? el("span", { text: mk.text }) : null]);
     const since = marks.time && Object.keys(marks.time).length && E.modelBrief ? (E.modelBrief(world, null).since || []) : [];
     $(".lt-since").replaceChildren(...since.map((x) => el("li", { class: "lt-item" }, el("b", { text: x.what }),
       el("small", { text: x.turns === 0 ? "this turn" : x.turns === 1 ? "1 turn ago" : `${x.turns} turns ago` }))));
@@ -1123,7 +1178,7 @@
     ul.closest(".lt-sec").hidden = false;
     for (const it of list) {
       const li = el("li", { class: "lt-item", "data-id": it.id }, ...body(it).filter(Boolean));
-      const name = key === "standings" ? standingLabel(it) : it.name || it.title || it.label;
+      const name = key === "standings" ? standingLabel(it) : key === "markets" ? `trade at ${standerName(it.who)}` : it.name || it.title || it.label;
       li.append(el("span", { class: "lt-fb" },
         valueBtn ? valueBtn(it, li) : null,
         el("button", { class: "lt-link", type: "button", "aria-label": `Change ${kind.toLowerCase()} ${name}`, onclick: () => openDef(kind, it) }, valueBtn ? "Redefine" : "Edit"),
@@ -1201,6 +1256,12 @@
       { k: "kept", label: "When kept (optional)", max: 500, wide: true, ph: "{by} and {to} Trust +1" },
       { k: "broken", label: "When broken (optional)", max: 500, wide: true, ph: "{by} and {to} Trust -2; {to} remembers: {by} broke the promise" },
       { k: "text", label: "What it means (optional)", area: true, max: 500, wide: true, ph: "Given lightly, remembered long." }] },
+    { kind: "Market", title: "Add trade to a place", note: "What a place or a codex entry (a merchant, a guild) sells and buys, priced in this world's own numbers and items: there is no built-in money. One good per line, such as “sells Lamp oil for 2 Coin” or “buys Ledger page for 3 Coin”, with “, stock 3” if it can run out. Turns can then say “buy Lamp oil at Market”, “sell the Ledger page” or “trade 2 Coin for Lamp oil”; the party has to be there and able to pay. Prices move only by lines you write, such as “price -1 when Market standing >= 2”.", fields: [
+      { k: "who", label: "Kept by", standers: true },
+      { k: "goods", label: "Goods, one per line", area: true, max: 2000, wide: true, ph: "sells Lamp oil for 2 Coin, stock 3\nbuys Ledger page for 3 Coin" },
+      { k: "restock", label: "Restocks (optional)", max: 200, ph: "every 3 turns" },
+      { k: "prices", label: "Price shifts (optional), one per line", area: true, max: 1000, wide: true, ph: "price -1 when Market standing >= 2" },
+      { k: "text", label: "What the story says (optional)", area: true, max: 500, wide: true, ph: "Stalls under oilcloth; lamps swing in the wind." }] },
     { kind: "Look", title: "Light, scenery, weather and sound", note: "Cues come from the capability registry. Planned ones stand in with their fallback until their engine arrives, or wait silently if they have none. The look never changes the world itself." },
   ];
   const defForms = new Map();
@@ -1234,6 +1295,14 @@
       if (kind === "Agenda") f.det.hidden = !world.characters.length && !(world.entities || []).length;
       if (kind === "Standing") f.det.hidden = !(world.places || []).length && !(world.entities || []).length;
       if (kind === "PromiseKind") f.det.hidden = !world.characters.length && !(world.places || []).length && !(world.entities || []).length;
+      if (kind === "Market") {
+        /* R25: trade needs somewhere (or someone) to keep it and something countable to deal in */
+        const things = world.fields.filter((x) => x.type === "int" || x.type === "number").map((x) => x.label).concat((world.items || []).map((x) => x.name));
+        f.det.hidden = (!(world.places || []).length && !(world.entities || []).length) || !things.length;
+        const g = f.form.elements.goods, keeper = ((world.places || [])[0] || (world.entities || [])[0] || { name: "Market" }).name;
+        if (g && things.length) g.placeholder = things.length > 1 ? `sells ${things[1]} for 2 ${things[0]}, stock 3\nbuys ${things[things.length - 1]} for 1 ${things[0]}` : `buys ${things[0]} for 1 ${things[0]}`;
+        if (f.form.elements.prices) f.form.elements.prices.placeholder = (world.standings || []).length ? `price -1 when ${standingLabel(world.standings[0])} >= 2` : `price +1 when at ${keeper}`;
+      }
       for (const sel of f.form.querySelectorAll("select[data-standers]")) {
         const v = sel.value;
         sel.replaceChildren(...(world.places || []).concat(world.entities || []).map((x) => el("option", { value: x.name, text: x.name })));
@@ -1326,8 +1395,13 @@
       set("deeds", E.deedLines ? E.deedLines(it.deeds) : "");
       for (const s of f.form.querySelectorAll("select[data-standers]")) s.disabled = true;
     }
+    if (kind === "Market") {
+      set("who", standerName(it.who)); set("goods", E.goodsLines ? E.goodsLines(world, it) : ""); set("restock", it.restock);
+      set("prices", E.priceLines ? E.priceLines(world, it) : ""); set("text", it.text);
+      for (const s of f.form.querySelectorAll("select[data-standers]")) s.disabled = true;
+    }
     if (kind === "Item") { set("name", it.name); set("qty", it.qty); set("holder", it.holder ? (world.characters.find((c) => c.id === it.holder) || {}).name || placeName(it.holder) : ""); set("text", it.text); }
-    f.sum.textContent = `Change ${kind === "Standing" ? standingLabel(it) : it.name || it.title || it.label}`;
+    f.sum.textContent = `Change ${kind === "Standing" ? standingLabel(it) : kind === "Market" ? "trade at " + standerName(it.who) : it.name || it.title || it.label}`;
     f.submit.textContent = "Save changes"; f.cancel.hidden = false;
     f.det.open = true;
     if (narrow() && !sheet) openSheet();
@@ -1350,6 +1424,7 @@
       const item = {};
       for (const x of f.d.fields || []) item[x.k] = x.check ? fd.get(x.k) === "on" : (fd.get(x.k) == null ? "" : fd.get(x.k));
       if (kind === "Relation" && f.editing) { delete item.a; delete item.b; }
+      if (kind === "Market" && f.editing) delete item.who;   // who keeps a market stays; remove it and add another to move it
       if (kind === "Standing") {
         if (f.editing) delete item.who;   // who holds a standing stays; remove it and add another to move it
         const d = E.readDeedLines ? E.readDeedLines(item.deeds) : { deeds: String(item.deeds || "").split(/\n+/).filter((x) => x.trim()) };
