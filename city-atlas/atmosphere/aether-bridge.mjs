@@ -1,138 +1,63 @@
-/* Prometheus Renaissance V4.1 — Aether Qualified Weather Bridge (PR #107 Contract)
- * Connects ChatGPT's qualified Aether weather adapter (`pillars/aether/world-adapter.mjs`)
- * into Carbon's shared WorldDirector without introducing a second weather provider, cache, or fetch.
+/* Prometheus Renaissance V4.1 — Canonical Aether Weather Bridge (PR #107 Only)
+ * Connects ChatGPT's canonical Aether weather adapter (`pillars/aether/world-adapter.mjs`, PR #107 @ 68dd0be4)
+ * to Carbon's shared `WorldDirector` without maintaining ANY parallel production weather qualifier.
  *
- * Guarantees:
- *   - Dynamically consumes `pillars/aether/world-adapter.mjs` when merged/present, preserving its
- *     module-private WeakSet verification (`mod.applyWeather(controller, mod.readQualifiedWeather(...))`).
- *   - Provides an exact contract-compatible read-only qualifier when PR #107 is not yet merged on the
- *     current branch, enforcing identical location-scope, provider observation timestamp, and <= 60 min
- *     freshness rules (legacy un-timestamped or un-scoped `prom.deck.wx` entries NEVER claim `"actual"`).
- *   - Zero storage writes (`setItem` / `removeItem` / `clear` are NEVER called).
- *   - Zero PII/geospatial fields (`lat`, `lon`, `city`, `label`, `stationName`) ever leave this adapter
- *     into `WorldSnapshotV1`, signals, or logs.
- *   - Temporary artistic overrides remain strictly reversible (`clearPreview()` returns to qualified weather).
+ * Contract guarantees:
+ *   1. ZERO parallel weather qualification: Carbon never parses `prom.deck.wx`, WMO codes, `sampleTime`,
+ *      or UTC offsets independently. Only ChatGPT's canonical `pillars/aether/world-adapter.mjs` may qualify
+ *      a weather cache entry as `"actual"` or `"stale"`.
+ *   2. When canonical `pillars/aether/world-adapter.mjs` IS available (or injected via `adapterLoader` in
+ *      differential tests), calls `canonical.readQualifiedWeather(storage, place, now)` and passes the exact
+ *      uncloned wrapper straight into `canonical.applyWeather(controller, qualified)` (preserving PR #107's
+ *      module-private WeakSet guard).
+ *   3. When canonical `pillars/aether/world-adapter.mjs` is UNAVAILABLE, never reads `prom.deck.wx` and
+ *      never claims `"actual"` or `"stale"`. Instead clears weather observation to `null` and provides an
+ *      explicitly identified artistic fallback (`source: "artistic"`, `adapterAvailable: false`,
+ *      `reason: "canonical-aether-adapter-unavailable"`).
+ *   4. Zero storage writes (`setItem` / `removeItem` / `clear` are never called).
+ *   5. Zero PII or coordinates (`lat`, `lon`, `label`, `city`, `alerts`) ever escape into `WorldSnapshotV1`.
  */
 
 const freeze = Object.freeze;
 
 export const AETHER_CACHE_KEY = "prom.deck.wx";
 export const DECK_PROFILE_KEY = "prom.deck.profile";
-export const FRESH_MS = 60 * 60 * 1000;
-const CLOCK_SKEW_TOLERANCE_MS = 60 * 1000;
+export const CANONICAL_UNAVAILABLE_REASON = "canonical-aether-adapter-unavailable";
 
-const qualifiedResults = new WeakSet();
+let defaultCanonicalPromise = null;
 
-const WMO_TO_AETHER_WEATHER = freeze({
-  0: "clear",
-  1: "clear",
-  2: "cloudy",
-  3: "cloudy",
-  45: "fog",
-  48: "fog",
-  51: "rain",
-  53: "rain",
-  55: "rain",
-  56: "rain",
-  57: "rain",
-  61: "rain",
-  63: "rain",
-  65: "rain",
-  66: "rain",
-  67: "rain",
-  71: "snow",
-  73: "snow",
-  75: "snow",
-  77: "snow",
-  80: "rain",
-  81: "rain",
-  82: "rain",
-  85: "snow",
-  86: "snow",
-  95: "storm",
-  96: "storm",
-  99: "storm",
-});
-
-const CONDITION_NORMALIZE = freeze({
-  clear: "clear",
-  sunny: "clear",
-  fair: "clear",
-  cloudy: "cloudy",
-  overcast: "cloudy",
-  partly_cloudy: "cloudy",
-  "partly-cloudy": "cloudy",
-  fog: "fog",
-  mist: "fog",
-  haze: "fog",
-  rain: "rain",
-  drizzle: "rain",
-  showers: "rain",
-  snow: "snow",
-  sleet: "snow",
-  blizzard: "snow",
-  storm: "storm",
-  thunderstorm: "storm",
-});
-
-let canonicalModulePromise = null;
+function isCanonicalAdapter(mod) {
+  return Boolean(
+    mod &&
+      typeof mod.readQualifiedWeather === "function" &&
+      typeof mod.applyWeather === "function"
+  );
+}
 
 /**
- * Lazily probe ChatGPT's canonical PR #107 adapter (`pillars/aether/world-adapter.mjs`).
- * Returns the loaded module if present on the deployment, or `null` when running pre-merge.
+ * Probe ChatGPT's canonical PR #107 adapter (`pillars/aether/world-adapter.mjs`).
+ * Accepts an optional `customLoader` for differential contract verification without mutating globals.
  */
-export function loadCanonicalAetherAdapter() {
-  if (!canonicalModulePromise) {
-    canonicalModulePromise = import(/* webpackIgnore: true */ "../../pillars/aether/world-adapter.mjs")
-      .then((mod) =>
-        mod &&
-        typeof mod.readQualifiedWeather === "function" &&
-        typeof mod.applyWeather === "function"
-          ? mod
-          : null
-      )
+export function loadCanonicalAetherAdapter(customLoader = null) {
+  if (typeof customLoader === "function") {
+    return Promise.resolve()
+      .then(() => customLoader())
+      .then((mod) => (isCanonicalAdapter(mod) ? mod : null))
       .catch(() => null);
   }
-  return canonicalModulePromise;
+  if (!defaultCanonicalPromise) {
+    defaultCanonicalPromise = import(/* webpackIgnore: true */ "../../pillars/aether/world-adapter.mjs")
+      .then((mod) => (isCanonicalAdapter(mod) ? mod : null))
+      .catch(() => null);
+  }
+  return defaultCanonicalPromise;
 }
 
 /**
- * Parse a provider wall-clock local timestamp (`YYYY-MM-DDTHH:MM` or `YYYY-MM-DDTHH:MM:SS`)
- * together with `utcOffsetSeconds` into a UTC epoch timestamp in milliseconds.
- * Matches PR #107 `providerObservationMs(local, offset)`.
- */
-export function providerObservationMs(local, offsetSeconds) {
-  if (typeof local !== "string" || !Number.isFinite(offsetSeconds)) return null;
-  if (Math.abs(offsetSeconds) > 18 * 3600) return null;
-  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(local.trim());
-  if (!m) return null;
-  const year = Number(m[1]);
-  const month = Number(m[2]);
-  const day = Number(m[3]);
-  const hour = Number(m[4]);
-  const minute = Number(m[5]);
-  const second = m[6] !== undefined ? Number(m[6]) : 0;
-  if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59 || second > 59) {
-    return null;
-  }
-  const wallUtcMs = Date.UTC(year, month - 1, day, hour, minute, second);
-  const check = new Date(wallUtcMs);
-  if (
-    check.getUTCFullYear() !== year ||
-    check.getUTCMonth() !== month - 1 ||
-    check.getUTCDate() !== day ||
-    check.getUTCHours() !== hour ||
-    check.getUTCMinutes() !== minute ||
-    check.getUTCSeconds() !== second
-  ) {
-    return null;
-  }
-  return wallUtcMs - Math.round(offsetSeconds * 1000);
-}
-
-/**
- * Read active device coordinates strictly for location-scope matching against `prom.deck.wx`.
- * Never writes storage and never returns city/label/PII fields.
+ * Read active device coordinates strictly for passing as `place` to ChatGPT's canonical
+ * `readQualifiedWeather(storage, place, now)`. Supports both `window.PK.devicePlace()` and
+ * `prom.deck.profile` (`{ data: { place: { lat, lon } } }` per `kit/kit.js:134` or flat `{ lat, lon }`).
+ * Strips `label`, `city`, and all other fields; never writes storage.
  */
 export function readDevicePlace(storage = typeof globalThis !== "undefined" ? globalThis.localStorage : null) {
   let candidate = null;
@@ -146,12 +71,18 @@ export function readDevicePlace(storage = typeof globalThis !== "undefined" ? gl
   if (!candidate && storage && typeof storage.getItem === "function") {
     try {
       const raw = storage.getItem(DECK_PROFILE_KEY);
-      candidate = raw ? JSON.parse(raw) : null;
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        candidate = parsed && typeof parsed === "object" && parsed.data && typeof parsed.data === "object"
+          ? parsed.data.place
+          : parsed;
+      }
     } catch {
       candidate = null;
     }
   }
   if (!candidate || typeof candidate !== "object") return null;
+  if (candidate.lat === "" || candidate.lon === "" || candidate.lat == null || candidate.lon == null) return null;
   const lat = Number(candidate.lat);
   const lon = Number(candidate.lon);
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
@@ -159,251 +90,131 @@ export function readDevicePlace(storage = typeof globalThis !== "undefined" ? gl
   return freeze({ lat, lon });
 }
 
-function resolveWeatherClass(cache) {
-  const direct =
-    typeof cache.weather === "string"
-      ? cache.weather.toLowerCase().trim()
-      : typeof cache.condition === "string"
-        ? cache.condition.toLowerCase().trim()
-        : "";
-  if (direct && CONDITION_NORMALIZE[direct]) return CONDITION_NORMALIZE[direct];
-  const code = cache.now && typeof cache.now === "object" ? Number(cache.now.code) : Number(cache.code);
-  if (Number.isFinite(code) && Object.prototype.hasOwnProperty.call(WMO_TO_AETHER_WEATHER, code)) {
-    return WMO_TO_AETHER_WEATHER[code];
-  }
-  return null;
-}
-
-function readMeasuredCloudCover(cache) {
-  if (Number.isFinite(cache.cloudCover) && cache.cloudCover >= 0 && cache.cloudCover <= 1) {
-    return +cache.cloudCover.toFixed(4);
-  }
-  const pct = cache.now && typeof cache.now === "object" ? Number(cache.now.cloud) : NaN;
-  if (Number.isFinite(pct) && pct >= 0 && pct <= 100) {
-    return +(pct / 100).toFixed(4);
-  }
-  return undefined;
-}
-
-function readMeasuredWindKph(cache) {
-  if (Number.isFinite(cache.windSpeedKph) && cache.windSpeedKph >= 0 && cache.windSpeedKph <= 400) {
-    return +cache.windSpeedKph.toFixed(2);
-  }
-  const mph = cache.now && typeof cache.now === "object" ? Number(cache.now.wind) : NaN;
-  if (Number.isFinite(mph) && mph >= 0 && mph <= 250) {
-    return +(mph * 1.60934).toFixed(2);
-  }
-  return undefined;
-}
-
-function unavailableResult(reason) {
-  const res = freeze({
-    status: "unavailable",
+/** Explicit artistic-fallback status wrapper returned whenever PR #107 canonical adapter is absent. */
+export function createArtisticFallbackResult(reason = CANONICAL_UNAVAILABLE_REASON) {
+  return freeze({
+    version: 1,
+    source: "artistic",
+    adapterAvailable: false,
+    confidence: "none",
+    weather: "unknown",
+    observedAtMs: null,
+    freshnessMs: null,
     reason,
     observation: null,
   });
-  qualifiedResults.add(res);
-  return res;
 }
 
-/**
- * PR #107 contract-compatible qualifier for `prom.deck.wx` cached payloads.
- * Strictly validates location scope, provider observation timestamp, and freshness.
- * Produces ONLY non-identifying meteorological fields in `observation`.
- */
-export function qualifyWeatherCompatible(cache, place, now = Date.now()) {
-  if (!cache || typeof cache !== "object" || Array.isArray(cache)) {
-    return unavailableResult("missing");
-  }
-  if (
-    cache.isForecast === true ||
-    cache.observationType === "forecast" ||
-    String(cache.kind || "").toLowerCase() === "forecast"
-  ) {
-    return unavailableResult("forecast-rejected");
-  }
-  if (!place || !Number.isFinite(place.lat) || !Number.isFinite(place.lon)) {
-    return unavailableResult("no-device-place");
-  }
-  if (!Number.isFinite(cache.lat) || !Number.isFinite(cache.lon)) {
-    return unavailableResult("unscoped");
-  }
-  if (cache.lat !== place.lat || cache.lon !== place.lon) {
-    return unavailableResult("location-mismatch");
-  }
-
-  const fetchedAtMs = Number(cache.at);
-  if (!Number.isFinite(fetchedAtMs) || fetchedAtMs <= 0) {
-    return unavailableResult("unverified-timestamp");
-  }
-
-  let observedAtMs = null;
-  if (typeof cache.sampleTime === "string" && Number.isFinite(cache.utcOffsetSeconds)) {
-    observedAtMs = providerObservationMs(cache.sampleTime, cache.utcOffsetSeconds);
-  } else if (
-    cache.now &&
-    typeof cache.now === "object" &&
-    typeof cache.now.time === "string" &&
-    Number.isFinite(cache.utcOffsetSeconds)
-  ) {
-    observedAtMs = providerObservationMs(cache.now.time, cache.utcOffsetSeconds);
-  } else if (Number.isFinite(cache.observedAtMs) && cache.observedAtMs > 0) {
-    observedAtMs = cache.observedAtMs;
-  }
-
-  if (
-    !Number.isFinite(observedAtMs) ||
-    observedAtMs <= 0 ||
-    observedAtMs > now ||
-    fetchedAtMs > now + CLOCK_SKEW_TOLERANCE_MS ||
-    observedAtMs > fetchedAtMs + CLOCK_SKEW_TOLERANCE_MS
-  ) {
-    return unavailableResult("unverified-timestamp");
-  }
-
-  const weather = resolveWeatherClass(cache);
-  if (!weather) {
-    return unavailableResult("invalid-condition");
-  }
-
-  const validForMs =
-    Number.isFinite(cache.validForMs) && cache.validForMs > 0
-      ? Math.min(FRESH_MS, Math.round(cache.validForMs))
-      : FRESH_MS;
-  const ageMs = now - observedAtMs;
-  const stale = ageMs > validForMs;
-
-  const obs = {
-    weather,
-    observedAtMs,
-    validForMs,
-    stale,
-  };
-  const cloudCover = readMeasuredCloudCover(cache);
-  if (cloudCover !== undefined) obs.cloudCover = cloudCover;
-  const windSpeedKph = readMeasuredWindKph(cache);
-  if (windSpeedKph !== undefined) obs.windSpeedKph = windSpeedKph;
-
-  const result = freeze({
-    status: stale ? "stale" : "fresh",
-    reason: stale ? "expired" : "qualified",
-    observation: freeze(obs),
-  });
-  qualifiedResults.add(result);
-  return result;
-}
-
-/** Read & qualify `prom.deck.wx` without ever mutating storage. */
-export function readQualifiedWeatherCompatible(storage, place, now = Date.now()) {
-  if (!storage || typeof storage.getItem !== "function") {
-    return unavailableResult("missing-storage");
-  }
-  let parsed = null;
+function defaultArtisticVariant(controller, preferred = null) {
+  if (preferred) return preferred;
   try {
-    const raw = storage.getItem(AETHER_CACHE_KEY);
-    if (!raw) return unavailableResult("missing");
-    parsed = JSON.parse(raw);
+    const snap = controller?.getSnapshot?.();
+    if (snap && typeof snap.phase === "string") return snap.phase;
   } catch {
-    return unavailableResult("malformed-cache");
+    /* ignore */
   }
-  return qualifyWeatherCompatible(parsed, place, now);
+  return "dusk";
 }
 
 /**
- * WeakSet-guarded application of a qualified weather result to `WorldDirector.controller`.
- * Rejects forged or unqualified objects by passing `null` (honest fallback) to the director.
+ * Apply weather to `WorldDirector.controller` strictly through ChatGPT's canonical PR #107 adapter.
+ * When the canonical adapter is unavailable, clears observation to `null` and (when `activateArtisticFallback`
+ * is true) explicitly marks the scene as a reversible artistic fallback rather than claiming live conditions.
  */
-export function applyQualifiedResult(controller, qualified) {
-  if (!controller || typeof controller.setWeatherObservation !== "function") return false;
-  const verified = qualified && qualifiedResults.has(qualified) ? qualified.observation : null;
-  controller.setWeatherObservation(verified);
-  return verified !== null;
-}
-
-/**
- * Synchronous read + qualification + application to `WorldDirector.controller`.
- * Never writes storage and never leaks coordinates or station metadata.
- */
-export function applyQualifiedWeatherSync(
+export async function applyCanonicalAetherWeather(
   controller,
-  storage = typeof globalThis !== "undefined" ? globalThis.localStorage : null,
-  place = readDevicePlace(storage),
-  now = Date.now()
+  {
+    storage = typeof globalThis !== "undefined" ? globalThis.localStorage : null,
+    place = undefined,
+    now = Date.now(),
+    adapterLoader = null,
+    activateArtisticFallback = false,
+    artisticFallbackVariant = null,
+  } = {}
 ) {
-  const qualified = readQualifiedWeatherCompatible(storage, place, now);
-  applyQualifiedResult(controller, qualified);
-  return qualified;
-}
-
-/**
- * Async read + qualification + application preferring ChatGPT's canonical PR #107
- * `pillars/aether/world-adapter.mjs` when deployed, falling back seamlessly to the
- * contract-identical qualifier pre-merge.
- */
-export async function applyQualifiedWeather(
-  controller,
-  storage = typeof globalThis !== "undefined" ? globalThis.localStorage : null,
-  place = readDevicePlace(storage),
-  now = Date.now()
-) {
-  const canonical = await loadCanonicalAetherAdapter();
+  const canonical = await loadCanonicalAetherAdapter(adapterLoader);
   if (canonical) {
-    // Pass exact object from canonical.readQualifiedWeather straight to canonical.applyWeather (WeakSet invariant!)
-    const qualified = canonical.readQualifiedWeather(storage, place, now);
+    const resolvedPlace = place !== undefined ? place : readDevicePlace(storage);
+    const qualified = canonical.readQualifiedWeather(storage, resolvedPlace, now);
     canonical.applyWeather(controller, qualified);
     return qualified;
   }
-  return applyQualifiedWeatherSync(controller, storage, place, now);
+  // Canonical PR #107 adapter unavailable: NEVER independently qualify prom.deck.wx as actual/stale.
+  controller?.setWeatherObservation?.(null);
+  if (activateArtisticFallback && typeof controller?.setPreview === "function") {
+    controller.setPreview({
+      variant: defaultArtisticVariant(controller, artisticFallbackVariant),
+      reason: CANONICAL_UNAVAILABLE_REASON,
+    });
+  }
+  return createArtisticFallbackResult(CANONICAL_UNAVAILABLE_REASON);
 }
 
 /**
- * Bind a live read-only Aether qualified weather bridge to a shell `WorldDirector.controller`.
- * - Qualifies immediately (synchronously on boot, then upgrades to PR #107 canonical module if present).
- * - Reacts to cross-tab `storage` events on `prom.deck.wx` / `prom.deck.profile` and `visibilitychange`.
- * - Zero polling timers, zero network requests, zero storage writes, full `dispose()` cleanup.
+ * Connect a live read-only canonical Aether weather bridge to a shell `WorldDirector.controller`.
+ * - Delegates 100% of qualification to `pillars/aether/world-adapter.mjs` when deployed.
+ * - Falls back to explicitly identified artistic presentation when PR #107 is not yet deployed.
+ * - Reacts to cross-tab `storage` events (`prom.deck.wx` / `prom.deck.profile`) and `visibilitychange`.
+ * - Zero parallel weather qualification, zero network calls, zero storage writes, complete `dispose()`.
  */
 export function connectAetherWeatherBridge({
   controller,
   storage = typeof globalThis !== "undefined" ? globalThis.localStorage : null,
   target = typeof globalThis !== "undefined" ? globalThis.window : null,
   doc = typeof globalThis !== "undefined" ? globalThis.document : null,
+  adapterLoader = null,
+  artisticFallbackVariant = null,
 } = {}) {
   let disposed = false;
   let canonicalMod = null;
-  let lastQualification = applyQualifiedWeatherSync(controller, storage);
+  let probed = false;
+  let lastQualification = createArtisticFallbackResult(CANONICAL_UNAVAILABLE_REASON);
 
-  function refreshSync(now = Date.now()) {
+  function applyWithLoaded(now = Date.now(), { activateArtisticFallback = false, clearPreviewOnLive = false } = {}) {
     if (disposed) return lastQualification;
-    const place = readDevicePlace(storage);
     if (canonicalMod) {
+      const place = readDevicePlace(storage);
       const q = canonicalMod.readQualifiedWeather(storage, place, now);
       canonicalMod.applyWeather(controller, q);
+      if (clearPreviewOnLive) controller?.clearPreview?.();
       lastQualification = q;
       return q;
     }
-    lastQualification = applyQualifiedWeatherSync(controller, storage, place, now);
+    controller?.setWeatherObservation?.(null);
+    if (activateArtisticFallback && typeof controller?.setPreview === "function") {
+      controller.setPreview({
+        variant: defaultArtisticVariant(controller, artisticFallbackVariant),
+        reason: CANONICAL_UNAVAILABLE_REASON,
+      });
+    }
+    lastQualification = createArtisticFallbackResult(CANONICAL_UNAVAILABLE_REASON);
     return lastQualification;
   }
 
-  async function refresh(now = Date.now()) {
+  function refreshSync(now = Date.now(), options = {}) {
+    return applyWithLoaded(now, options);
+  }
+
+  async function refresh(now = Date.now(), options = {}) {
     if (disposed) return lastQualification;
-    if (!canonicalMod) {
-      canonicalMod = await loadCanonicalAetherAdapter();
+    if (!probed) {
+      probed = true;
+      canonicalMod = await loadCanonicalAetherAdapter(adapterLoader);
     }
     if (disposed) return lastQualification;
-    return refreshSync(now);
+    return applyWithLoaded(now, options);
   }
 
   function onStorage(ev) {
-    if (disposed) return;
+    if (disposed || !canonicalMod) return;
     if (!ev || ev.key === null || ev.key === AETHER_CACHE_KEY || ev.key === DECK_PROFILE_KEY) {
-      refreshSync(Date.now());
+      applyWithLoaded(Date.now());
     }
   }
 
   function onVisibility() {
-    if (disposed || doc?.hidden) return;
-    refreshSync(Date.now());
+    if (disposed || doc?.hidden || !canonicalMod) return;
+    applyWithLoaded(Date.now());
   }
 
   if (target && typeof target.addEventListener === "function") {
@@ -413,12 +224,8 @@ export function connectAetherWeatherBridge({
     doc.addEventListener("visibilitychange", onVisibility);
   }
 
-  // Probe canonical PR #107 module asynchronously; re-apply once if available
-  loadCanonicalAetherAdapter().then((mod) => {
-    if (disposed || !mod) return;
-    canonicalMod = mod;
-    refreshSync(Date.now());
-  });
+  // Probe canonical PR #107 module asynchronously on connect
+  const ready = refresh(Date.now());
 
   function dispose() {
     if (disposed) return;
@@ -432,6 +239,7 @@ export function connectAetherWeatherBridge({
   }
 
   return freeze({
+    ready,
     refresh,
     refreshSync,
     getLastQualification: () => lastQualification,

@@ -396,21 +396,21 @@ test("Grok PR #83 PrometheusRuntime + Duet PR #85 PK_ATMOSPHERE unify on one coo
   director.dispose();
 });
 
-test("Aether §02-AETHER qualified weather input strips private location, rejects forecasts as actual & honors expiresAt", () => {
+test("Aether §02-AETHER qualified weather input strips private location, rejects forecasts & raw provider payloads as actual", () => {
   const nowMs = Date.parse("2026-12-14T22:00:00Z");
 
-  // Fresh Aether observation with private coordinates attached -> coordinates stripped cleanly
+  // Pre-qualified Aether observation with unexpected private keys attached -> coordinates stripped cleanly
   const fresh = normalizeAetherObservation(
     {
-      condition: "drizzle",
-      observedAt: "2026-12-14T21:45:00Z",
-      expiresAt: "2026-12-14T22:15:00Z",
-      provider: "open-meteo",
+      weather: "rain",
+      observedAtMs: nowMs - 15 * 60 * 1000,
+      validForMs: 30 * 60 * 1000,
+      stale: false,
       lat: 37.7749,
       lon: -122.4194,
       stationName: "Private Roof Sensor",
       address: "123 Secret St",
-      windSpeedMph: 10,
+      windSpeedKph: 16.093,
     },
     { nowMs }
   );
@@ -423,12 +423,25 @@ test("Aether §02-AETHER qualified weather input strips private location, reject
   assert.equal(fresh.address, undefined);
   assert.ok(fresh.atmosphere.windSpeedKph > 15 && fresh.atmosphere.windSpeedKph < 17);
 
+  // Raw un-qualified provider payload (condition string / observedAt ISO instead of canonical observation) -> fallback
+  const rawUnqualified = normalizeAetherObservation(
+    {
+      condition: "drizzle",
+      observedAt: "2026-12-14T21:45:00Z",
+      provider: "open-meteo",
+    },
+    { nowMs }
+  );
+  assert.equal(rawUnqualified.source, "fallback");
+  assert.equal(rawUnqualified.qualifiedActual, false);
+
   // Expired observation -> honestly labelled 'stale' even if < 60 min old
   const expired = normalizeAetherObservation(
     {
-      condition: "rain",
-      observedAt: "2026-12-14T21:30:00Z",
-      expiresAt: "2026-12-14T21:50:00Z",
+      weather: "rain",
+      observedAtMs: nowMs - 30 * 60 * 1000,
+      validForMs: 20 * 60 * 1000,
+      stale: true,
     },
     { nowMs }
   );
@@ -438,9 +451,9 @@ test("Aether §02-AETHER qualified weather input strips private location, reject
   // Forecast payload -> NEVER claims 'actual', degrades to honest fallback
   const forecast = normalizeAetherObservation(
     {
-      condition: "snow",
+      weather: "snow",
       isForecast: true,
-      observedAt: "2026-12-14T21:55:00Z",
+      observedAtMs: nowMs - 5 * 60 * 1000,
     },
     { nowMs }
   );

@@ -101,6 +101,9 @@ function provenanceText(snap, qual = null) {
   }
   if (snap.source === "fallback") return "Offline fallback";
   if (snap.source === "fictional") return "Fictional scene";
+  if (snap.previewReason === "canonical-aether-adapter-unavailable" || qual?.adapterAvailable === false) {
+    return "Artistic fallback (Aether pending)";
+  }
   if (qual && qual.observation) return "Artistic override (reversible)";
   return "Artistic preview";
 }
@@ -326,17 +329,15 @@ export function preview({ root, readView, home, openApp, initial, emblem, reader
     };
     clockSel.onchange = () => {
       if (clockSel.value === "real") {
-        aetherBridge?.refreshSync();
-        director.controller.clearPreview();
+        aetherBridge?.refresh(Date.now(), { activateArtisticFallback: true, clearPreviewOnLive: true });
       } else {
-        director.controller.setPreview({ variant: select.value });
+        director.controller.setPreview({ variant: select.value, reason: "user-preview" });
       }
     };
     if (restoreWxBtn) {
       restoreWxBtn.onclick = () => {
         clockSel.value = "real";
-        aetherBridge?.refreshSync();
-        director.controller.clearPreview();
+        aetherBridge?.refresh(Date.now(), { activateArtisticFallback: true, clearPreviewOnLive: true });
       };
     }
     modeSel.onchange = () => {

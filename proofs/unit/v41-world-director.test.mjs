@@ -121,25 +121,41 @@ test("V4.1 §4.2 civil clock phase boundaries & 02-AETHER-02 America/Los_Angeles
   assert.equal(resolveSeason("2026-12-14", { hemisphere: "south" }), "summer");
 });
 
-test("V4.1 §4.1 weather provenance: fresh actual <=60 min, stale >60 min labelled honestly, offline fallback never claims actual", () => {
+test("V4.1 §4.1 weather provenance: accepts only pre-qualified observations, rejects raw prom.deck.wx caches & enforces <=60 min freshness", () => {
   const now = Date.UTC(2026, 11, 14, 17, 0, 0);
-  const freshWx = {
+  // Raw prom.deck.wx cache passed directly (bypassing PR #107 canonical adapter) MUST degrade to fallback, never actual
+  const rawLegacyWx = {
     at: now - 15 * 60 * 1000,
     lat: 34.4,
     lon: -118.5,
     now: { code: 63, cloud: 92, rain: 0.18, wind: 14, gust: 22 },
   };
-  const adaptedFresh = adaptWeatherObservation(freshWx, now);
+  const rejectedLegacy = adaptWeatherObservation(rawLegacyWx, now);
+  assert.equal(rejectedLegacy.source, "fallback");
+  assert.equal(rejectedLegacy.observedAtMs, null);
+
+  // Pre-qualified minimal observation (matching PR #107 pillars/aether/world-adapter.mjs output)
+  const freshObs = {
+    weather: "rain",
+    observedAtMs: now - 15 * 60 * 1000,
+    validForMs: 60 * 60 * 1000,
+    stale: false,
+    cloudCover: 0.92,
+    windSpeedKph: 22.531,
+    lat: 34.4, // even if an unexpected extra key exists, it must never escape
+    lon: -118.5,
+  };
+  const adaptedFresh = adaptWeatherObservation(freshObs, now);
   assert.equal(adaptedFresh.source, "actual");
   assert.equal(adaptedFresh.weather, "rain");
-  assert.equal(adaptedFresh.observedAtMs, freshWx.at);
+  assert.equal(adaptedFresh.observedAtMs, freshObs.observedAtMs);
   assert.equal("lat" in adaptedFresh, false, "coordinates must be stripped");
 
-  const staleWx = { ...freshWx, at: now - 120 * 60 * 1000 };
-  const adaptedStale = adaptWeatherObservation(staleWx, now);
+  const staleObs = { ...freshObs, observedAtMs: now - 120 * 60 * 1000, stale: true };
+  const adaptedStale = adaptWeatherObservation(staleObs, now);
   assert.equal(adaptedStale.source, "stale");
   assert.equal(adaptedStale.stale, true);
-  assert.equal(adaptedStale.observedAtMs, staleWx.at);
+  assert.equal(adaptedStale.observedAtMs, staleObs.observedAtMs);
 
   const missing = adaptWeatherObservation(null, now);
   assert.equal(missing.source, "fallback");

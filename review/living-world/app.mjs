@@ -302,9 +302,11 @@ function refreshTelemetry(snap) {
         ? "Live observed (Aether qualified)"
         : snap.source === "fallback"
           ? "Offline fallback"
-          : qual?.observation
-            ? "Artistic override (reversible)"
-            : "Artistic preview";
+          : snap.previewReason === "canonical-aether-adapter-unavailable"
+            ? "Artistic fallback (Aether pending)"
+            : qual?.observation
+              ? "Artistic override (reversible)"
+              : "Artistic preview";
   tSignal.textContent = `pulse: ${sig.pulse} · mood: ${sig.mood}`;
   const m = activeMount?.getMetrics?.();
   tTier.textContent = `${snap.tier} · ${snap.motionAllowed ? "motion on" : "static"} · actors:${m?.activeActors ?? 0}`;
@@ -473,26 +475,25 @@ panSlider.oninput = () => {
 
 clockSel.onchange = () => {
   if (clockSel.value === "real") {
-    aetherBridge.refreshSync();
-    director.controller.clearPreview();
+    aetherBridge.refresh(Date.now(), { activateArtisticFallback: true, clearPreviewOnLive: true });
   } else if (clockSel.value === "stale-sim") {
     director.controller.clearPreview();
     director.controller.setWeatherObservation({
       observedAtMs: Date.now() - 120 * 60 * 1000,
       weather: "rain",
+      stale: true,
       cloudCover: 0.9,
       windSpeedKph: 22,
     });
   } else {
-    director.controller.setPreview({ variant: world.snapshot().variant });
+    director.controller.setPreview({ variant: world.snapshot().variant, reason: "user-preview" });
   }
 };
 
 if (restoreWxBtn) {
-  restoreWxBtn.onclick = () => {
+  restoreWxBtn.onclick = async () => {
     clockSel.value = "real";
-    aetherBridge.refreshSync();
-    director.controller.clearPreview();
+    await aetherBridge.refresh(Date.now(), { activateArtisticFallback: true, clearPreviewOnLive: true });
     refreshTelemetry(world.snapshot());
   };
 }

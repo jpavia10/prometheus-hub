@@ -160,156 +160,35 @@ export function resolveSeason(seedDay, { hemisphere = "north", override = null }
   return season;
 }
 
-const WMO_WEATHER_CLASS = Object.freeze({
-  0: "clear",
-  1: "clear",
-  2: "cloudy",
-  3: "cloudy",
-  45: "fog",
-  48: "fog",
-  51: "rain",
-  53: "rain",
-  55: "rain",
-  56: "rain",
-  57: "rain",
-  61: "rain",
-  63: "rain",
-  65: "rain",
-  66: "rain",
-  67: "rain",
-  71: "snow",
-  73: "snow",
-  75: "snow",
-  77: "snow",
-  80: "rain",
-  81: "rain",
-  82: "rain",
-  85: "snow",
-  86: "snow",
-  95: "rain",
-  96: "rain",
-  99: "rain",
-});
-
-function parseEpochMs(val) {
-  if (Number.isFinite(val) && val >= 0) return val;
-  if (typeof val === "string" && val.trim()) {
-    const parsed = Date.parse(val);
-    if (Number.isFinite(parsed) && parsed >= 0) return parsed;
-  }
-  return null;
-}
-
-const AETHER_CONDITION_MAP = Object.freeze({
-  clear: "clear",
-  sunny: "clear",
-  fair: "clear",
-  cloudy: "cloudy",
-  overcast: "cloudy",
-  partly_cloudy: "cloudy",
-  "partly-cloudy": "cloudy",
-  rain: "rain",
-  drizzle: "rain",
-  showers: "rain",
-  storm: "rain",
-  thunderstorm: "rain",
-  snow: "snow",
-  sleet: "snow",
-  blizzard: "snow",
-  fog: "fog",
-  mist: "fog",
-  haze: "fog",
-  unknown: "unknown",
-});
+const QUALIFIED_WEATHER_CLASSES = Object.freeze(["clear", "cloudy", "fog", "rain", "snow"]);
 
 /**
- * Qualified Aether weather input adapter (V4.1 §02-AETHER).
- * Accepts ChatGPT's Aether qualified observation snapshot or legacy prom.deck.wx cache,
- * strips ALL private geospatial/location/station fields (lat, lon, coords, stationName, address, zip),
- * rejects forecast payloads (`isForecast: true`) from claiming `source: "actual"`,
- * and enforces `min(60 min, expiresAt - observedAt)` freshness honesty. Zero network calls.
+ * Deprecated shim preserved only for import compatibility: Carbon NEVER runs a parallel weather
+ * qualifier. Raw provider caches (`prom.deck.wx` with `now.code`, `at`, `lat`, `lon`) or forecasts
+ * degrade strictly to `"fallback"`. Only pre-qualified minimal observations emitted by ChatGPT's
+ * canonical `pillars/aether/world-adapter.mjs` (`applyWeather`) can enter `"actual"` or `"stale"`.
  */
 export function normalizeAetherObservation(raw, { nowMs = Date.now(), maxFreshMs = DEFAULT_WEATHER_FRESH_MS } = {}) {
-  if (!raw || typeof raw !== "object") {
-    return adaptWeatherObservation(null, nowMs, maxFreshMs);
-  }
-  const isForecast =
-    raw.isForecast === true ||
-    raw.observationType === "forecast" ||
-    String(raw.kind || "").toLowerCase() === "forecast";
-
-  const observedAtMs =
-    parseEpochMs(raw.observedAtMs) ??
-    parseEpochMs(raw.observedAt) ??
-    parseEpochMs(raw.fetchedAt) ??
-    parseEpochMs(raw.at);
-
-  const expiresAtMs =
-    parseEpochMs(raw.expiresAtMs) ??
-    parseEpochMs(raw.expiresAt);
-
-  // Forecasts never masquerade as live observed sky; degrade to honest fallback.
-  if (isForecast || observedAtMs === null) {
-    return deepFreeze({
-      ...adaptWeatherObservation(null, nowMs, maxFreshMs),
-      isForecast,
-      qualifiedActual: false,
-      provider: typeof raw.provider === "string" ? raw.provider.slice(0, 48) : null,
-      expiresAtMs,
-    });
-  }
-
-  const rawCond = String(raw.weather || raw.condition || raw.kind || "").toLowerCase().trim();
-  const mappedWeather = AETHER_CONDITION_MAP[rawCond] || (WORLD_WEATHERS.includes(rawCond) ? rawCond : undefined);
-
-  const validForMs =
-    expiresAtMs !== null && expiresAtMs > observedAtMs
-      ? Math.min(maxFreshMs, expiresAtMs - observedAtMs)
-      : Number.isFinite(raw.validForMs) && raw.validForMs > 0
-        ? Math.min(maxFreshMs, raw.validForMs)
-        : maxFreshMs;
-
-  // Construct strictly sanitized intermediate object — never copies lat/lon/coords/stationName/address/zip/alerts
-  const sanitized = {
-    observedAtMs,
-    validForMs,
-    stale: Boolean(raw.stale) || (expiresAtMs !== null && nowMs > expiresAtMs),
-    weather: mappedWeather,
-    cloudCover: raw.cloudCover,
-    fogDensity: raw.fogDensity,
-    windSpeedKph: raw.windSpeedKph ?? (Number.isFinite(raw.windSpeedMph) ? raw.windSpeedMph * 1.60934 : undefined),
-    windDirectionDeg: raw.windDirectionDeg,
-    visibilityKm: raw.visibilityKm,
-    precipitationIntensity: raw.precipitationIntensity,
-    wetness: raw.wetness,
-    snowAccumulation: raw.snowAccumulation,
-    now: raw.now && typeof raw.now === "object"
-      ? {
-          code: raw.now.code,
-          cloud: raw.now.cloud,
-          wind: raw.now.wind,
-          gust: raw.now.gust,
-          rain: raw.now.rain,
-          snow: raw.now.snow,
-          snowDepth: raw.now.snowDepth,
-        }
-      : undefined,
-  };
-
-  const adapted = adaptWeatherObservation(sanitized, nowMs, maxFreshMs);
+  const isForecast = Boolean(
+    raw &&
+      typeof raw === "object" &&
+      (raw.isForecast === true ||
+        [raw.kind, raw.observationType].some((v) => typeof v === "string" && v.trim().toLowerCase() === "forecast"))
+  );
+  const adapted = adaptWeatherObservation(raw, nowMs, maxFreshMs);
   return deepFreeze({
     ...adapted,
-    isForecast: false,
+    isForecast,
     qualifiedActual: adapted.source === "actual",
-    provider: typeof raw.provider === "string" ? raw.provider.slice(0, 48) : null,
-    expiresAtMs,
   });
 }
 
 /**
- * Sanitized read-only weather adapter (V4.1 §4.1).
- * Accepts either a pre-sanitized observation, an Aether qualified snapshot, or a deck/core/weather.js `prom.deck.wx` cached object.
- * Strips coordinates, alerts, and raw text; enforces strict <= 60 min (or provider TTL) freshness.
+ * Sanitized read-only weather presentation adapter (V4.1 §4.1 & PR #107 @ 68dd0be4 boundary).
+ * Accepts ONLY minimal pre-qualified observation payloads emitted by `pillars/aether/world-adapter.mjs`
+ * (`{ weather: "clear"|"cloudy"|"fog"|"rain"|"snow", observedAtMs, validForMs?, stale?, cloudCover?, windSpeedKph? }`).
+ * Refuses raw `prom.deck.wx` caches, forecasts, future timestamps (zero clock-skew tolerance), and
+ * strips any non-allowlisted / identifying location keys unconditionally.
  */
 export function adaptWeatherObservation(raw, nowMs = Date.now(), maxFreshMs = DEFAULT_WEATHER_FRESH_MS) {
   const defaultAtmo = Object.freeze({
@@ -323,116 +202,81 @@ export function adaptWeatherObservation(raw, nowMs = Date.now(), maxFreshMs = DE
     snowAccumulation: 0,
   });
 
-  if (!raw || typeof raw !== "object") {
-    return deepFreeze({
-      weather: "clear",
+  const fallbackOut = (weather = "unknown") =>
+    deepFreeze({
+      weather,
       source: "fallback",
       observedAtMs: null,
       freshnessMs: null,
       stale: false,
       atmosphere: defaultAtmo,
     });
+
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return fallbackOut("clear");
   }
 
-  if (raw.isForecast === true || raw.observationType === "forecast" || String(raw.kind || "").toLowerCase() === "forecast") {
-    return deepFreeze({
-      weather: "clear",
-      source: "fallback",
-      observedAtMs: null,
-      freshnessMs: null,
-      stale: false,
-      atmosphere: defaultAtmo,
-    });
+  // Forecast-labelled payloads must never drive actual or stale conditions (68dd0be4)
+  if (
+    raw.isForecast === true ||
+    [raw.kind, raw.observationType].some((v) => typeof v === "string" && v.trim().toLowerCase() === "forecast")
+  ) {
+    return fallbackOut("unknown");
   }
 
-  const observedAtMs =
-    parseEpochMs(raw.observedAtMs) ??
-    parseEpochMs(raw.observedAt) ??
-    parseEpochMs(raw.fetchedAt) ??
-    parseEpochMs(raw.at);
-
-  if (observedAtMs === null || observedAtMs < 0) {
-    return deepFreeze({
-      weather: "unknown",
-      source: "fallback",
-      observedAtMs: null,
-      freshnessMs: null,
-      stale: false,
-      atmosphere: defaultAtmo,
-    });
+  // Raw prom.deck.wx caches (with `now.code` or retrieval `at` without provider `observedAtMs`) are refused here;
+  // only ChatGPT's canonical `pillars/aether/world-adapter.mjs` qualifies caches.
+  if (
+    typeof raw.observedAtMs !== "number" ||
+    !Number.isFinite(raw.observedAtMs) ||
+    raw.observedAtMs < 0 ||
+    raw.observedAtMs > nowMs
+  ) {
+    return fallbackOut("unknown");
   }
 
-  const expiresAtMs = parseEpochMs(raw.expiresAtMs) ?? parseEpochMs(raw.expiresAt);
-  const ttlFromExpiry = expiresAtMs !== null && expiresAtMs > observedAtMs ? expiresAtMs - observedAtMs : null;
+  if (typeof raw.weather !== "string" || !QUALIFIED_WEATHER_CLASSES.includes(raw.weather)) {
+    return fallbackOut("unknown");
+  }
+
+  const weather = raw.weather;
   const providerTtl =
-    ttlFromExpiry !== null
-      ? Math.min(maxFreshMs, ttlFromExpiry)
-      : Number.isFinite(raw.validForMs) && raw.validForMs > 0
-        ? Math.min(maxFreshMs, raw.validForMs)
-        : maxFreshMs;
-  const ageMs = nowMs - observedAtMs;
-  // Reject future-dated clocks > 5 min skew as stale/unverified rather than claiming live.
-  const isStale = Boolean(raw.stale) || (expiresAtMs !== null && nowMs > expiresAtMs) || ageMs > providerTtl || ageMs < -5 * 60 * 1000;
+    typeof raw.validForMs === "number" && Number.isFinite(raw.validForMs) && raw.validForMs >= 1 && raw.validForMs <= maxFreshMs
+      ? raw.validForMs
+      : maxFreshMs;
+  const ageMs = nowMs - raw.observedAtMs;
+  const isStale = raw.stale === true || ageMs > providerTtl;
 
-  let weather = "unknown";
-  let cloudCover = 0.15;
-  let fogDensity = 0.05;
-  let windSpeedKph = 8;
-  let windDirectionDeg = 245;
-  let visibilityKm = 20;
-  let precipitationIntensity = 0;
-  let wetness = 0;
-  let snowAccumulation = 0;
-
-  const condKey = typeof raw.weather === "string"
-    ? raw.weather.toLowerCase().trim()
-    : typeof raw.condition === "string"
-      ? raw.condition.toLowerCase().trim()
-      : typeof raw.kind === "string"
-        ? raw.kind.toLowerCase().trim()
-        : "";
-  const resolvedCond = AETHER_CONDITION_MAP[condKey] || (WORLD_WEATHERS.includes(condKey) ? condKey : "");
-
-  if (resolvedCond) {
-    weather = resolvedCond;
-    cloudCover = clamp(raw.cloudCover ?? (weather === "cloudy" || weather === "rain" ? 0.78 : weather === "fog" ? 0.65 : 0.15), 0, 1);
-    fogDensity = clamp(raw.fogDensity ?? (weather === "fog" ? 0.82 : weather === "rain" ? 0.25 : 0.06), 0, 1);
-    windSpeedKph = clamp(raw.windSpeedKph ?? 10, 0, 160);
-    windDirectionDeg = ((Number(raw.windDirectionDeg) || 245) % 360 + 360) % 360;
-    visibilityKm = clamp(raw.visibilityKm ?? (weather === "fog" ? 1.5 : weather === "rain" ? 7 : 20), 0.1, 40);
-    precipitationIntensity = clamp(raw.precipitationIntensity ?? (weather === "rain" || weather === "snow" ? 0.6 : 0), 0, 1);
-    wetness = clamp(raw.wetness ?? (weather === "rain" ? 0.75 : 0), 0, 1);
-    snowAccumulation = clamp(raw.snowAccumulation ?? (weather === "snow" ? 0.6 : 0), 0, 1);
-  } else if (raw.now && typeof raw.now === "object") {
-    // deck/core/weather.js `prom.deck.wx` shape (mph, inches, cm snowDepth, WMO code)
-    const n = raw.now;
-    weather = WMO_WEATHER_CLASS[n.code] || "unknown";
-    cloudCover = clamp((Number(n.cloud) || 0) / 100, 0, 1);
-    const windMph = Number(n.gust) || Number(n.wind) || 0;
-    windSpeedKph = clamp(windMph * 1.60934, 0, 160);
-    fogDensity = weather === "fog" ? 0.82 : weather === "rain" ? clamp(0.18 + cloudCover * 0.22, 0, 0.5) : clamp(cloudCover * 0.14, 0.04, 0.2);
-    visibilityKm = weather === "fog" ? 1.4 : weather === "rain" ? 6.5 : weather === "snow" ? 5.0 : 20 - cloudCover * 6;
-    if (weather === "rain") {
-      precipitationIntensity = clamp(0.35 + (Number(n.rain) || 0) * 3.2, 0.2, 1);
-      wetness = clamp(0.55 + precipitationIntensity * 0.45, 0, 1);
-    } else if (weather === "snow") {
-      precipitationIntensity = clamp(0.35 + (Number(n.snow) || 0) * 2.0, 0.2, 1);
-      snowAccumulation = clamp(0.45 + (Number(n.snowDepth) || 0) / 18, 0.35, 1);
-    } else if ((Number(n.snowDepth) || 0) > 0.5) {
-      snowAccumulation = clamp((Number(n.snowDepth) || 0) / 20, 0.2, 0.9);
-    }
-  }
+  // Use measured valid fields when present; Carbon supplies aesthetic presentation defaults for unmeasured fields.
+  const cloudCover =
+    typeof raw.cloudCover === "number" && Number.isFinite(raw.cloudCover) && raw.cloudCover >= 0 && raw.cloudCover <= 1
+      ? raw.cloudCover
+      : weather === "cloudy" || weather === "rain"
+        ? 0.78
+        : weather === "fog"
+          ? 0.65
+          : 0.15;
+  const windSpeedKph =
+    typeof raw.windSpeedKph === "number" && Number.isFinite(raw.windSpeedKph) && raw.windSpeedKph >= 0 && raw.windSpeedKph <= 160
+      ? raw.windSpeedKph
+      : 10;
+  const fogDensity = clamp(raw.fogDensity ?? (weather === "fog" ? 0.82 : weather === "rain" ? 0.25 : 0.06), 0, 1);
+  const windDirectionDeg = ((Number(raw.windDirectionDeg) || 245) % 360 + 360) % 360;
+  const visibilityKm = clamp(raw.visibilityKm ?? (weather === "fog" ? 1.5 : weather === "rain" ? 7 : 20), 0.1, 40);
+  const precipitationIntensity = clamp(raw.precipitationIntensity ?? (weather === "rain" || weather === "snow" ? 0.6 : 0), 0, 1);
+  const wetness = clamp(raw.wetness ?? (weather === "rain" ? 0.75 : 0), 0, 1);
+  const snowAccumulation = clamp(raw.snowAccumulation ?? (weather === "snow" ? 0.6 : 0), 0, 1);
 
   return deepFreeze({
     weather,
     source: isStale ? "stale" : "actual",
-    observedAtMs,
+    observedAtMs: raw.observedAtMs,
     freshnessMs: Math.max(0, Math.round(ageMs)),
     stale: isStale,
     atmosphere: {
       cloudCover: +cloudCover.toFixed(3),
       fogDensity: +fogDensity.toFixed(3),
-      windSpeedKph: +windSpeedKph.toFixed(1),
+      windSpeedKph: +windSpeedKph.toFixed(3),
       windDirectionDeg: Math.round(windDirectionDeg),
       visibilityKm: +visibilityKm.toFixed(1),
       precipitationIntensity: +precipitationIntensity.toFixed(3),
@@ -845,6 +689,7 @@ export function createWorldDirector(options = {}) {
       muted: prec.muted,
       effectIds: prec.effectIds,
       seedDay: civil.seedDay,
+      previewReason: previewState?.reason || null,
       atmosphere: {
         ...atmosphere,
         solarElevationDeg: civil.solarElevationDeg,
@@ -1029,6 +874,7 @@ export function createWorldDirector(options = {}) {
   const controller = Object.freeze({
     setPreferences,
     getPreferences: () => deepFreeze({ ...prefs }),
+    getSnapshot: () => computeSnapshot(),
     getStorageStatus: () => storageStatus,
     setPreview(preview) {
       if (!preview) {
@@ -1037,6 +883,7 @@ export function createWorldDirector(options = {}) {
         previewState = {
           variant: WORLD_VARIANTS.includes(preview.variant) ? preview.variant : null,
           instantMs: Number.isFinite(preview.instantMs) ? preview.instantMs : null,
+          reason: typeof preview.reason === "string" && /^[a-z0-9_-]{1,48}$/i.test(preview.reason) ? preview.reason : "user-preview",
           expiresAtMs: nowFn() + previewIdleMs,
         };
       }
