@@ -53,6 +53,7 @@ function makeFakeCanvas() {
       listeners.get(ev)?.delete(fn);
     },
     _listenerCount: () => [...listeners.values()].reduce((s, set) => s + set.size, 0),
+    _emit(ev) { for (const fn of listeners.get(ev) || []) fn({ currentTarget: this, preventDefault() {} }); },
   };
 }
 
@@ -199,4 +200,57 @@ test("Context-loss recovery & neutral-private-threshold fallback hide overlay cl
   assert.equal(dom.hidden, true);
   m2.dispose();
   dir.dispose();
+});
+
+
+test("missing camera, off and low-quality states do not retain a recurring frame", async () => {
+  const raf = new Map();
+  let next = 0;
+  const oldRequest = globalThis.requestAnimationFrame;
+  const oldCancel = globalThis.cancelAnimationFrame;
+  globalThis.requestAnimationFrame = fn => { const id = ++next; raf.set(id, fn); return id; };
+  globalThis.cancelAnimationFrame = id => raf.delete(id);
+  const dir = createWorldDirector({ storage: null, initialPreview: { variant: "rain" }, emitIntervalMs: 0 });
+  const dom = makeFakeContainer();
+  let view = { view: { x: 887, y: 443.5, s: 1 }, w: 1440, h: 900, reduced: false, plate: null };
+  const ready = view;
+  let m;
+  try {
+    m = await mountScene(dom, { profile: getSceneProfile("hearth"), world: dir.reader,
+      assets: { glass: dom.glass, layer: dom.layer, weather: dom.weather, readView: () => view } });
+    assert.equal(raf.size, 1, "animated public view has one scheduled frame");
+    view = null;
+    const [id, fn] = raf.entries().next().value;
+    raf.delete(id); fn(performance.now() + 100);
+    assert.equal(raf.size, 0, "missing camera must stop rather than schedule another frame");
+    assert.equal(dom.hidden, true);
+    assert.equal(dom.weather.getAnimations().length, 0);
+    view = ready; m.project(); assert.equal(raf.size, 1);
+    dir.controller.setPreferences({ ambience: "off" }); assert.equal(raf.size, 0); assert.equal(dom.hidden, true);
+    dir.controller.setPreferences({ ambience: "quiet", tier: "low" });
+    assert.equal(dom.hidden, false); assert.equal(raf.size, 0, "static low tier needs no steady RAF");
+    dir.controller.setPreferences({ tier: "high" }); assert.equal(raf.size, 1);
+    dir.controller.setAccessibility({ locked: true }); assert.equal(raf.size, 0); assert.equal(dom.hidden, true);
+  } finally {
+    m?.dispose(); dir.dispose();
+    if (oldRequest === undefined) delete globalThis.requestAnimationFrame; else globalThis.requestAnimationFrame = oldRequest;
+    if (oldCancel === undefined) delete globalThis.cancelAnimationFrame; else globalThis.cancelAnimationFrame = oldCancel;
+  }
+});
+
+test("dual canvas context loss recovers only after both restore", async () => {
+  const dir = createWorldDirector({ storage: null, initialPreview: { variant: "dusk" }, emitIntervalMs: 0 });
+  const dom = makeFakeContainer();
+  const m = await mountScene(dom, { profile: getSceneProfile("hearth"), world: dir.reader,
+    assets: { glass: dom.glass, layer: dom.layer, weather: dom.weather,
+      readView: () => ({ view: { x: 887, y: 443.5, s: 1 }, w: 1440, h: 900, reduced: false, plate: null }) } });
+  try {
+    dom.layer._emit("contextlost"); dom.weather._emit("contextlost");
+    assert.equal(m.getMetrics().contextLost, true); assert.equal(dom.hidden, true);
+    dom.layer._emit("contextrestored");
+    assert.equal(m.getMetrics().contextLost, true); assert.equal(dom.hidden, true);
+    dom.weather._emit("contextrestored");
+    assert.equal(m.getMetrics().contextLost, false); assert.equal(dom.hidden, false);
+  } finally { m.dispose(); dir.dispose(); }
+  assert.equal(dom.weather._listenerCount(), 0); assert.equal(dom.layer._listenerCount(), 0);
 });
