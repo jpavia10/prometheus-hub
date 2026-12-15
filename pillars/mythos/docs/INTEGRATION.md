@@ -159,7 +159,8 @@ R18 engine's own record hashes, the eight migration fixtures and the unchanged c
   condition of the world watches; dropping the last such condition lets the time go (kept in the define's record, so
   history still walks back). Time crosses thresholds by itself, so `when turns since leaving Home >= 2` fires on its own
   turn, and a quest can be lost three turns after a secret is learned. Branches keep each happening's age. A world's clock
-  stays its own field moved by its own journey rule; nothing imposes a calendar. Author edits don't stamp time.
+  stays its own field moved by its own journey rule; nothing imposes a calendar. Author edits didn't stamp time
+  here; since R22 they do (see R22).
 - Every ripple is an ordinary recorded change: it previews without committing, undoes as a new revision, replays to the
   same record hashes, branches, and verifies through `verifyHistory`/`stateAt`. Damaged parts (unknown keys, a deed that
   can't be read or moves nothing, a standing outside its limits or named like something else, knowledge or a time the
@@ -204,3 +205,40 @@ R18 engine's own record hashes, the eight migration fixtures and the unchanged c
 - Proof: `proofs/unit/mythos-apology.test.mjs`. Two assertions in `mythos-amends.test.mjs` changed: a reopened grudge
   after amends is offered as "Make amends with Ilo once more", and an apology with nothing to forgive is story only
   (it used to be staked like a kindness). `docs/CAMPAIGN.md` is regenerated: the apology there no longer pays Coin.
+
+### R22 Rest
+
+- **On rest.** A world can answer the party resting. A rule's or a pursuit's when, or an event's when, may be `on rest`
+  (also `every rest`, `after a rest`, `on camp`, `when the party rests`, `when we make camp`); it reads in `readTrigger` as
+  `{ kind: "rest" }`, beside `journey`. The action is `rest` (also `the party rests a while`, `we make camp for the
+  night`, `take a rest`, `camp`): the party stays where it is for the turn, so time passes as on any turn (every-N rules,
+  omens and `turns since` move on). The world answers in the usual order (omens, rules, pursuits, quests, events), and
+  every answer is named: the action's own `rest` beat ("The party rests at Ash Camp."), a rest rule's line, or its name
+  when it has none ("Mending sleep, as the party rests."), the pursuit's "Meanwhile" and the event. A rest event can only
+  be drawn on a rest, as a journey event only on the road. Resting and travelling in one turn is refused, and so is
+  resting while an event waits for an answer.
+- **Only where it's declared.** `rest` is a verb only in a world with at least one rest trigger: `manifest()` offers
+  `rest` then (never while an event waits), `suggestActions` offers "Rest" (`kind: "rest"`, with `cost` from the rest
+  rules' own words, `restCost(world)`), and the brief adds `rest: { does, brings? }`. Anywhere else "rest" stays the
+  story's own words, so a blank world gains nothing and older worlds play, hash and record as before. A world's own
+  field or trait that reads the same (a yes-or-no field called "We rest") is read as itself first. A storyteller may
+  propose `rest` as an effect, but a rest told as narration is set aside like any narrated change.
+  `capabilities.json` lists presentation cues only, not triggers, so it is unchanged.
+- **Hand edits keep time.** When an author's edit makes a happening some condition watches take place (the party set
+  down somewhere or taken away, a quest marked done, lost or open, something marked known), the edit records that
+  happening's time with the turn already played (the edit lands after it), using the same test a turn uses, and a
+  `time` beat says so ("Set by hand: turns since arriving at Mill count from turn 1."). So `turns since …` reads the same
+  whether the party walked there on turn 1 or the author put it there after turn 1. The edit's own change stays first in
+  `changes` (commit and replay recompute it); the time changes follow, undo with it, replay, branch and verify. An edit
+  that touches nothing watched is recorded exactly as before (no extra change, no `story`). Edit entries may now carry
+  `story`. What stays as it was, on purpose: an edit sets nothing else off (no rules, pursuits, quests, discoveries,
+  events or standings answer it), so a correction is never a deed and never moves a standing; an event's time is kept
+  only when it is drawn, so marking a once-only event as happened by hand keeps no time (its effects never ran); taking
+  something back by hand ("not known") is not a happening; and time itself still can't be hand-edited.
+- One R19 assertion changed: in `mythos-ripples.test.mjs` the world that watches `turns since arriving at Home` now keeps
+  `arrive.p-home: 0` from the author placing the party there before turn 1.
+- For the table (not changed here): label the `rest` and `time` beat kinds; show a hand edit's `story` (its time lines)
+  under "Set by hand"; and offer the "Rest" suggestion where the world has one.
+- Not done: resting is not itself a happening or a deed, so `turns since resting` and a standing that answers a rest
+  can't be written yet; a rest always lasts one turn.
+- Proof: `proofs/unit/mythos-rest.test.mjs`. `docs/CAMPAIGN.md` is unchanged.
