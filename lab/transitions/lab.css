@@ -33,6 +33,3 @@ main { padding: 18px; }
 .pick label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #e8ecf4; }
 .pick select { min-height: 44px; font: 500 15px Outfit, system-ui, sans-serif; color: #e8ecf4; background: #0d1426; border: 1px solid rgba(232,236,243,.3); border-radius: 10px; padding: 8px 12px; }
 .door-any .glyph { background: radial-gradient(circle at 50% 50%, transparent 0 22%, rgba(232,236,243,.45) 23% 25%, transparent 26%); }
-
-.interior-status{display:inline-block;font:500 12px/1.4 Outfit,system-ui,sans-serif;letter-spacing:.08em;color:#e8ecf4;border:1px solid rgba(232,236,244,.3);border-radius:999px;padding:6px 12px;margin:4px 0 12px}
-.interior-status[data-status="completed"]{border-color:rgba(200,230,210,.6)}

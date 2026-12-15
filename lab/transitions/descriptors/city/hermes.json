@@ -35,7 +35,13 @@
       "seed": 9105,
       "scene": "hermes",
       "name": "Hermes",
-      "interior": "planned"
+      "interior": "planned",
+      "journey": [
+        "threshold",
+        "passage",
+        "interior-preview",
+        "open"
+      ]
     },
     "interaction": "unbuckle (pointer or tilt steers pilots/scenes.mjs#hermes; never required; tap/key skips)"
   },
@@ -54,7 +60,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 3400,
+      "durationMs": 6000,
       "layers": [
         "plate",
         "procedural:district.clock-courier"
@@ -106,7 +112,7 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 4900,
+    "hardCapMs": 7500,
     "offline": "procedural"
   },
   "provenance": "lab/transitions/PROVENANCE.md#district-pilot",

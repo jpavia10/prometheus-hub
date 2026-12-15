@@ -36,7 +36,13 @@
       "seed": 8920,
       "scene": "midas",
       "name": "Midas",
-      "interior": "planned"
+      "interior": "planned",
+      "journey": [
+        "threshold",
+        "passage",
+        "neutral-vestibule",
+        "open"
+      ]
     },
     "interaction": "tilt (pointer or tilt steers pilots/scenes.mjs#midas; never required; tap/key skips)"
   },
@@ -55,7 +61,7 @@
       ]
     },
     "immersive": {
-      "durationMs": 3400,
+      "durationMs": 6000,
       "layers": [
         "plate",
         "procedural:district.water-gangway"
@@ -107,7 +113,7 @@
       "instant"
     ],
     "assetTimeoutMs": 900,
-    "hardCapMs": 4900,
+    "hardCapMs": 7500,
     "offline": "procedural"
   },
   "provenance": "lab/transitions/PROVENANCE.md#district-pilot",

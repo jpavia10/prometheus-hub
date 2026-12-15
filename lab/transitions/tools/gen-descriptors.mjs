@@ -5,6 +5,7 @@
    Usage: node lab/transitions/tools/gen-descriptors.mjs <catalogue.v1.json>      writes lab/transitions/descriptors/city/<id>.json
    Titan and Midas get threshold-only descriptors: external-gateway routes, no destination reads (V4.1 protected gateways). */
 import fs from "node:fs";
+import { JOURNEY_IDS } from "../pilots/scenes.mjs";
 const HERE = new URL("../", import.meta.url), ROOT = new URL("../../", HERE);
 const cat = JSON.parse(fs.readFileSync(process.argv[2] || new URL("docs/agents/grok/destination-catalogue/destination-catalogue.v1.json", ROOT), "utf8"));
 const atlas = JSON.parse(fs.readFileSync(new URL("city-atlas/atlas.json", ROOT), "utf8"));
@@ -32,15 +33,15 @@ for (const id of cat.order) {
     destination: { pillar: id, scene: "exterior:" + id, route: ext ? p.route : "../../pillars/" + id + "/", routeKind: ext ? "external-gateway" : "hub-page",
       note: (ext ? "Protected gateway: threshold gesture only; navigates to the public address and reads nothing from the app. " : "Threshold gesture only; shows no " + p.name + " data. ") + (p.route ? "" : "The atlas lists no route yet, so this is a lab/threshold descriptor until the app exists. ") + "Landmark: " + p.exterior.entry + "." },
     style: { signature: fam, family: fam, grammar: GRAMMAR[fam] || ["approach", "landmark-match", "threshold", "arrival"], motif: c.journey.entryTransition.description.slice(0, 480),
-      pilot: "district", params: { family: fam, accent: c.palette.accent, focal, emblem: p.path, seed: id.split("").reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % 9973, scene: id, name: p.name, interior: "planned" },
+      pilot: "district", params: { family: fam, accent: c.palette.accent, focal, emblem: p.path, seed: id.split("").reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % 9973, scene: id, name: p.name, interior: "planned", ...(JOURNEY_IDS.includes(id) ? { journey: ["threshold", "passage", id === "midas" ? "neutral-vestibule" : "interior-preview", "open"] } : {}) },
       interaction: c.journey.environmentalInteraction.axes.trigger + " (pointer or tilt steers pilots/scenes.mjs#" + id + "; never required; tap/key skips)" },
     anchors: { entry: "WORLD", exit: EXIT[fam] },
-    levels: { direct: { durationMs: 0 }, expressive: { durationMs: 1100, layers: ["procedural:district." + fam] }, immersive: { durationMs: 3400, layers: [...(plate ? ["plate"] : []), "procedural:district." + fam] } },
+    levels: { direct: { durationMs: 0 }, expressive: { durationMs: 1100, layers: ["procedural:district." + fam] }, immersive: { durationMs: JOURNEY_IDS.includes(id) ? 6000 : 3400, layers: [...(plate ? ["plate"] : []), "procedural:district." + fam] } },
     variants: { portrait: variant({}), landscape: variant({}), ultrawide: { inherit: "landscape", fit: "contain-with-wings" } },
     accessibility: { reducedMotion: plate ? "poster-crossfade" : "fade", reducedMotionMs: 220, flashSafe: true, announce: "Opening " + p.name },
     audio: { default: "off", source: "none" },
     resources: { maxBytes: plate ? 900000 : 0, requiresWebGL: false, prefetch: plate ? "on-intent" : "none", readsDestinationData: false },
-    fallback: { order: plate ? ["procedural", "poster", "instant"] : ["procedural", "instant"], assetTimeoutMs: 900, hardCapMs: 4900, offline: "procedural" },
+    fallback: { order: plate ? ["procedural", "poster", "instant"] : ["procedural", "instant"], assetTimeoutMs: 900, hardCapMs: JOURNEY_IDS.includes(id) ? 7500 : 4900, offline: "procedural" },
     provenance: "lab/transitions/PROVENANCE.md#district-pilot",
     interior: { status: "planned", preview: "procedural-placeholder", note: ID_NOTE[id] || "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior." },
   };

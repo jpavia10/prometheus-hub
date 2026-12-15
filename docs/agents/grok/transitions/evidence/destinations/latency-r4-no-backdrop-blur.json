@@ -1,0 +1,145 @@
+{
+ "emulated": true,
+ "note": "Headless Chrome, emulated viewports and CPU throttling (CDP Emulation.setCPUThrottlingRate) on the box; not physical devices.",
+ "samplesPerConfig": 24,
+ "configs": [
+  {
+   "viewport": "1440x900",
+   "cpuThrottle": "4x",
+   "pressure": true,
+   "samples": 24,
+   "navP50": 91.3,
+   "navP95": 247.5,
+   "navMax": 279.3,
+   "directBaselineP95": 213.3,
+   "pilotMaxFrameP95": 8.5,
+   "skipSamples": 24,
+   "skipP95": 197.2,
+   "eventTimingOver16ms": 72,
+   "eventTimingP95": 536,
+   "eventTimingDirectBaselineP95": 488,
+   "ends": {
+    "tap": 24
+   },
+   "overlaysLeft": 0,
+   "pageErrors": 0
+  },
+  {
+   "viewport": "1440x900",
+   "cpuThrottle": "6x",
+   "pressure": true,
+   "samples": 24,
+   "navP50": 107,
+   "navP95": 232.6,
+   "navMax": 260.2,
+   "directBaselineP95": 224.9,
+   "pilotMaxFrameP95": 28.1,
+   "skipSamples": 23,
+   "skipP95": 118.7,
+   "eventTimingOver16ms": 73,
+   "eventTimingP95": 440,
+   "eventTimingDirectBaselineP95": 472,
+   "ends": {
+    "tap": 23,
+    "governor": 1
+   },
+   "overlaysLeft": 0,
+   "pageErrors": 0
+  },
+  {
+   "viewport": "3440x1440",
+   "cpuThrottle": "4x",
+   "pressure": true,
+   "samples": 24,
+   "navP50": 148.2,
+   "navP95": 277.8,
+   "navMax": 306.6,
+   "directBaselineP95": 272.7,
+   "pilotMaxFrameP95": 8.1,
+   "skipSamples": 24,
+   "skipP95": 248.5,
+   "eventTimingOver16ms": 72,
+   "eventTimingP95": 1016,
+   "eventTimingDirectBaselineP95": 656,
+   "ends": {
+    "tap": 24
+   },
+   "overlaysLeft": 0,
+   "pageErrors": 0
+  },
+  {
+   "viewport": "3440x1440",
+   "cpuThrottle": "6x",
+   "pressure": true,
+   "samples": 24,
+   "navP50": 98.4,
+   "navP95": 240.7,
+   "navMax": 267.2,
+   "directBaselineP95": 257.6,
+   "pilotMaxFrameP95": 28.5,
+   "skipSamples": 24,
+   "skipP95": 297.3,
+   "eventTimingOver16ms": 70,
+   "eventTimingP95": 800,
+   "eventTimingDirectBaselineP95": 744,
+   "ends": {
+    "tap": 24
+   },
+   "overlaysLeft": 0,
+   "pageErrors": 0
+  }
+ ],
+ "checks": {
+  "reducedMotion": {
+   "canvas": false,
+   "video": false,
+   "overlay": true,
+   "nav": [
+    "poster"
+   ],
+   "ends": [
+    [
+     "complete",
+     286
+    ]
+   ],
+   "on": "titan",
+   "pass": true,
+   "pageErrors": 0
+  },
+  "mediaBlocked": {
+   "blockedRequests": 2,
+   "on": "foundry",
+   "ends": [
+    "complete"
+   ],
+   "fails": [
+    "plate",
+    "video"
+   ],
+   "left": 0,
+   "pass": true,
+   "pageErrors": 0
+  },
+  "offlineMode": {
+   "mediaRequestsDuringTransition": 0,
+   "on": "titan",
+   "ends": [
+    "complete"
+   ],
+   "pass": true
+  },
+  "repeated": {
+   "transitions": 12,
+   "maxOverlaysAtOnce": 1,
+   "ends": {
+    "interrupted": 11,
+    "key": 1
+   },
+   "left": 0,
+   "finalView": "kairos",
+   "pass": true,
+   "pageErrors": 0
+  }
+ }
+}
