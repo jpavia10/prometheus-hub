@@ -428,6 +428,11 @@
      vaultPrev, so a mistyped passphrase or a wrong file can be undone with "Put back the previous vault". */
   const keepPrevious = (cur) => !cur || S.set("vaultPrev", { savedAt: new Date().toISOString(), vault: cur });
   const sameVault = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  /* C04 (2026-12-14, V4.1 round 8): compare-and-swap guard. Every vault operation captures the live
+     envelope it started from and re-checks it immediately before committing; if another tab (or any
+     writer) changed the vault meanwhile, the stale operation refuses instead of overwriting the
+     newer vault, and the user's text stays in the editor. */
+  const vaultUnchangedSince = (expected) => sameVault(S.get("vault", null), expected ?? null);
   /* C01 (2026-12-14, V4.1 round 8): no path replaces the live vault on shape + confirm() alone. A candidate
      envelope (loaded file, imported vault, previous vault) must first decrypt in memory with the passphrase
      currently entered above; a wrong/tampered candidate leaves the live bytes and vaultPrev untouched.
@@ -448,6 +453,7 @@
     try {
       const text = await decryptVault(vault, pass);
       if (my !== vaultOp) return;
+      if (!vaultUnchangedSince(vault)) { toast("The vault changed in another tab while unlocking: unlock again to see the current vault"); paint(); return; }
       unlockedText = text;
       e.target.pass.value = "";
       toast("Vault decrypted into memory");
@@ -477,15 +483,21 @@
       if (my !== vaultOp) return;
       const env = await encryptText(text, pass);
       if (my !== vaultOp) return;
-      const cur = S.get("vault", null);
+      const cur = existing;
+      if (!vaultUnchangedSince(cur)) { toast("The vault changed in another tab while sealing: nothing was overwritten and your text is still here. Unlock the current vault before sealing again."); paint(); return; }
       if (!keepPrevious(cur)) { toast("Could not keep a copy of the current vault, so nothing was sealed. Download it first."); return; }
       /* The text is cleared only once the sealed vault is saved, reads back the same, and that saved copy decrypts with this passphrase to
          exactly this text (2026-12-10: a failed save used to clear it anyway). If any check fails, the vault before this seal is put back. */
-      const putBack = () => { if (cur) S.set("vault", cur); else S.set("vault", null); };
+      /* Rollback only ever undoes our own write: if the live vault is no longer the envelope we
+         just wrote, a newer writer owns it and putBack must not clobber it. */
+      const putBack = () => { if (sameVault(S.get("vault", null), env)) { if (cur) S.set("vault", cur); else S.set("vault", null); } };
       if (!S.set("vault", env) || !sameVault(S.get("vault", null), env)) { putBack(); toast("This device would not save the vault: your text is still here, not sealed."); return; }
       let back = null;
       try { back = await decryptVault(S.get("vault", null), pass); } catch (_) { back = null; }
       if (my !== vaultOp) return;
+      /* Verify against the live value, not the snapshot: if another tab replaced the vault during
+         verification, this seal did not land — say so and keep the text, never report success. */
+      if (!sameVault(S.get("vault", null), env)) { toast("The vault changed in another tab while sealing: your text is still here, not sealed into the current vault."); paint(); return; }
       if (back !== text) { putBack(); toast("The saved vault did not read back correctly: your text is still here, not sealed."); return; }
       if (window.PB && PB.events) PB.events.publish({ type: "continuity.sealed", pillar: "continuity", title: "Sovereign vault sealed" });
       lockVault("Encrypted with AES-256-GCM & locked");
@@ -512,6 +524,7 @@
       const cur = S.get("vault", null);
       if (cur && sameVault(cur, v)) { toast("That file is the vault already on this device"); return; }
       if (!(await authenticateCandidate(v, "the vault file"))) return;
+      if (!vaultUnchangedSince(cur)) { toast("The vault changed in another tab: the file was not loaded"); paint(); return; }
       if (cur && !window.confirm("Replace the sealed vault on this device with this file? The current one is kept, still encrypted, and \"Put back the previous vault\" restores it.")) return;
       if (!keepPrevious(cur)) throw new Error("Could not keep a copy of the current vault, so it was not replaced");
       if (!S.set("vault", v)) throw new Error("This device would not save the vault file");
@@ -527,6 +540,7 @@
     const badPrev = envelopeProblem(prev.vault);
     if (badPrev) { toast(`The previous vault is not usable (${badPrev}): nothing was changed`); return; }
     if (!(await authenticateCandidate(prev.vault, "the previous vault"))) return;
+    if (!vaultUnchangedSince(cur) || !sameVault((S.get("vaultPrev", null) || {}).vault ?? null, prev.vault)) { toast("The vault changed in another tab: nothing was put back"); paint(); return; }
     if (!window.confirm(`Put back the vault kept ${String(prev.savedAt || "").slice(0, 10)}? The one sealed now becomes the previous vault, so this can be undone.`)) return;
     if (!S.set("vault", prev.vault)) { toast("This device would not save"); return; }
     S.set("vaultPrev", cur ? { savedAt: new Date().toISOString(), vault: cur } : null);
@@ -570,8 +584,9 @@
     const data = {};
     for (const k of IMPORT_KEYS) if (obj.data[k] != null) data[k] = obj.data[k];
     /* an export carries the vault: it must authenticate (C01), and the vault it replaces is kept as the previous vault */
+    let importExpected = S.get("vault", null);
     if (data.vault != null) {
-      const cur = S.get("vault", null);
+      const cur = importExpected;
       if (!cur || !sameVault(cur, data.vault)) {
         if (!(await authenticateCandidate(data.vault, "the vault in this file"))) { toast("Nothing was imported"); return; }
       }
@@ -582,6 +597,7 @@
     }
     /* C08: a write this device refuses (quota) must never toast "Imported". Snapshot, write only the
        allowlisted keys, read every key back, and roll back to the snapshot on any mismatch. */
+    if (data.vault != null && !vaultUnchangedSince(importExpected)) throw new Error("The vault changed in another tab: nothing was imported");
     const before = {};
     for (const k of Object.keys(data)) before[k] = S.get(k, null);
     S.load({ pillar: "continuity", data });
