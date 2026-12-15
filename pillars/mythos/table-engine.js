@@ -151,7 +151,7 @@
   const ID = /^[a-z0-9-]{1,64}$/;
   const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings"].some((k) => some(w[k]));
   const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen|stand|known)\.[a-z0-9-]{1,64}|time\.(?:done|lost|opened|known|event|arrive|leave)\.[a-z0-9-]{1,64})$/;
-  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile", "learned", "standing"];
+  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile", "learned", "standing", "rest", "time"];
   const lower = (s) => String(s).toLowerCase();
   function work(w) {
     const st = { ...w, values: { ...w.values }, facts: w.facts.slice(), characters: w.characters.map((c) => (c.stats ? { ...c, stats: { ...c.stats } } : { ...c })) };
@@ -540,12 +540,32 @@
   function journeyCost(w) {
     return (w && w.rules || []).filter((r) => isJourney(r.when) && !(r.once && ((w.marks && w.marks.spent) || []).includes(r.id))).map((r) => String(r.then).trim()).filter(Boolean).join("; ");
   }
-  /** A rule's "when": "every turn", "every 3 turns", "every journey", "while <condition>" (each turn it holds) or "<condition>" (the turn it becomes true). */
+  /** R22: a rest is a turn on which the party stays where it is and rests ("rest", "we make camp"). "on rest", "every
+      rest", "after a rest", "when the party rests" and "when we make camp" all mean it, as a rule's or a pursuit's when
+      (it acts on each rest) or as an event's when (the event can only be drawn while the party rests). A world's own
+      field or trait whose name reads the same is read as itself first, so no older world changes meaning. */
+  const REST = /^(?:(?:on|each|every|after)\s+(?:a\s+)?(?:rest|camp)|(?:(?:when(?:ever)?|each time|every time)\s+)?(?:the party|the crew|everyone|we)\s+(?:rests?|(?:makes?|make)\s+camp|camps?))$/i;
+  function isRest(when) { return REST.test(String(when == null ? "" : when).trim()); }
+  const restWhen = (w, when) => isRest(when) && !findTarget(w, String(when).trim(), true);
+  /** Does this world answer a rest? Only then is "rest" a verb here; anywhere else it stays the story's own words. */
+  function restful(w) {
+    if (!w) return false;
+    return (w.rules || []).some((r) => restWhen(w, r.when)) || (w.agendas || []).some((a) => restWhen(w, a.when)) || (w.events || []).some((e) => has(e, "when") && restWhen(w, e.when));
+  }
+  /* the action: "rest", "the party rests a while", "we make camp for the night", "take a rest" */
+  const REST_ACT = /^(?:(?:the party|the crew|everyone|we)\s+)?(?:rests?|takes?\s+a\s+rest|(?:makes?|make)\s+camp|camps?)(?:\s+(?:a while|for a while|awhile|for the night|the night|here|for now))?$/i;
+  const restAct = (w, clause) => REST_ACT.test(String(clause).trim()) && restful(w) && !findTarget(w, String(clause).trim());
+  /** What each rest brings in this world: the changes its rest rules make, in their own words, or "" if none. */
+  function restCost(w) {
+    return (w && w.rules || []).filter((r) => restWhen(w, r.when) && !(r.once && ((w.marks && w.marks.spent) || []).includes(r.id))).map((r) => String(r.then).trim()).filter(Boolean).join("; ");
+  }
+  /** A rule's "when": "every turn", "every 3 turns", "every journey", "on rest", "while <condition>" (each turn it holds) or "<condition>" (the turn it becomes true). */
   function readTrigger(w, when) {
     const t = String(when == null ? "" : when).trim();
     let m;
     if (/^every turn$/i.test(t)) return { kind: "every", n: 1 };
     if (isJourney(t)) return { kind: "journey" };
+    if (restWhen(w, t)) return { kind: "rest" };
     if ((m = /^every\s+(\d{1,3})\s+turns$/i.exec(t))) return Number(m[1]) >= 1 ? { kind: "every", n: Number(m[1]) } : { error: "Every 1 turn or more." };
     if ((m = /^while\s+(.+)$/i.exec(t))) { const c = readCond(w, m[1]); return c.error ? c : { kind: "while", cond: c }; }
     const c = readCond(w, t);
@@ -690,7 +710,7 @@
     try {
       for (const r of w.rules || []) see(readTrigger(w, r.when));
       for (const a of w.agendas || []) { see(readTrigger(w, a.when)); if (has(a, "until")) see(readCond(w, a.until)); }
-      for (const e of w.events || []) if (has(e, "when") && !isJourney(e.when)) see(readCond(w, e.when));
+      for (const e of w.events || []) if (has(e, "when") && !isJourney(e.when) && !restWhen(w, e.when)) see(readCond(w, e.when));
       for (const q of w.quests || []) for (const k of ["goal", "opens", "closes"]) if (has(q, k)) see(readCond(w, q[k]));
       for (const k of w.knowledge || []) if (has(k, "learned")) see(readCond(w, k.learned));
       for (const c of w.presentation || []) if (!/^always$/i.test(c.when)) see(readCond(w, c.when));
@@ -983,7 +1003,7 @@
       if (!l.error && !l.list.length) errs.push(`Rule "${r.name}" does nothing.`);
     }
     for (const e of w.events || []) {
-      if (has(e, "when") && !isJourney(e.when)) add(`Event "${e.title}"`, readCond(w, e.when));
+      if (has(e, "when") && !isJourney(e.when) && !restWhen(w, e.when)) add(`Event "${e.title}"`, readCond(w, e.when));
       if (has(e, "then")) add(`Event "${e.title}"`, readList(w, e.then));
       for (const c of e.choices || []) {
         if (has(c, "check")) add(`Event "${e.title}", "${c.label}"`, readCheck(w, c.check));
@@ -1183,7 +1203,7 @@
   const ENTRY_KEYS = {
     define: ["rev", "kind", "at", "note", "digestBefore", "digestAfter", "prior", "hash"],
     turn: ["rev", "kind", "at", "proposalId", "action", "narration", "changes", "factsAdded", "rolls", "story", "digestBefore", "digestAfter", "turn", "hash"],
-    edit: ["rev", "kind", "at", "proposalId", "action", "narration", "changes", "factsAdded", "rolls", "digestBefore", "digestAfter", "hash"],
+    edit: ["rev", "kind", "at", "proposalId", "action", "narration", "changes", "factsAdded", "rolls", "story", "digestBefore", "digestAfter", "hash"],
     undo: ["rev", "kind", "at", "undoes", "action", "changes", "factsRemoved", "digestBefore", "digestAfter", "hash"],
   };
   function checkChanges(list) {
@@ -1483,7 +1503,8 @@
       After the action's own effects the world reacts, in this order: arriving somewhere, the world's rules, quests
       that are now complete, and (unless the turn answered one) a chance of an event. R19 adds, where a world declares
       them: discoveries and the standings' answer to the action's own deeds right after arriving (so rules can read them),
-      discoveries again before the event, and the standings' answer to the reactions' deeds last. Every reaction is part
+      discoveries again before the event, and the standings' answer to the reactions' deeds last. R22: a turn the party
+      rests ("rest", "we make camp") sets off the world's rest rules, pursuits and events in that same order. Every reaction is part
       of the proposal, so it is shown before anything is committed. */
   function step(world, action, seed) {
     const base = { kind: "turn", worldId: world && world.id, baseRev: world && world.rev, action: typeof action === "string" ? action.trim() : "", narration: "", changes: [], factsAdded: [], rolls: [], story: [], errors: [] };
@@ -1576,7 +1597,7 @@
     };
     const pendingAtStart = (st.marks && st.marks.pending) || "";
     const pendingEvent = pendingAtStart ? world.events.find((e) => e.id === pendingAtStart) : null;
-    let chose = false, chosen = "";
+    let chose = false, chosen = "", rested = false;
     const clauses = text.split(/\s*(?:;|\n)\s*/).map((c) => c.trim().replace(/[.!]$/, "").trim()).filter(Boolean);
     for (const clause of clauses) {
       let m;
@@ -1633,6 +1654,12 @@
         if (branch) runList(branch, { clamp: true, forced: true });
         continue;
       }
+      if (restAct(world, clause)) {
+        if (pendingEvent) { errors.push(`First answer "${pendingEvent.title}": choose 1 to ${pendingEvent.choices.length}.`); continue; }
+        if (!rested) { const here = placeOf(world, (st.marks && st.marks.at) || ""); beat("rest", here ? `The party rests at ${here.name}.` : "The party rests."); }
+        rested = true;
+        continue;
+      }
       const e = readEffect(world, clause);
       if (e && e.error) { errors.push(e.error); continue; }
       if (e) {
@@ -1643,6 +1670,7 @@
       }
       narration.push(clause);
     }
+    if (rested && some(world.places) && ((st.marks && st.marks.at) || "") !== ((world.marks && world.marks.at) || "")) errors.push("The party can't rest and travel in the same turn.");
     if (pendingEvent && !chose && !errors.length) errors.push(`"${pendingEvent.title}" waits for an answer: choose 1 to ${pendingEvent.choices.length}.`);
     /* R19: discoveries, time and standing. Each is a no-op in a world that doesn't declare it. */
     const watch = watchedKeys(world), drawn = [];
@@ -1696,11 +1724,12 @@
       for (const r of world.rules || []) {
         if (r.once && slot(world, "rule." + r.id).get(st)) continue;
         const t = readTrigger(world, r.when);
-        const fires = t.kind === "every" ? turnNo % t.n === 0 : t.kind === "journey" ? moved : t.kind === "while" ? t.cond.test(st) : !t.cond.test(world) && t.cond.test(st);
+        const fires = t.kind === "every" ? turnNo % t.n === 0 : t.kind === "journey" ? moved : t.kind === "rest" ? rested : t.kind === "while" ? t.cond.test(st) : !t.cond.test(world) && t.cond.test(st);
         if (!fires) continue;
         runList(r.then, { clamp: true, forced: true });
         if (r.once) { const sl = slot(world, "rule." + r.id); touch(sl); sl.set(st, true); }
         if (r.text) beat("rule", r.text);
+        else if (t.kind === "rest") beat("rule", `${r.name}, as the party rests.`); /* a rest rule always names itself */
       }
       stamp();
       /* meanwhile: each open pursuit whose moment has come acts, by name; one whose goal is met ends for good */
@@ -1710,7 +1739,7 @@
         const who = actorName(world, a.who), met = () => has(a, "until") && readCond(world, a.until).test(st);
         if (met()) { touch(sl); sl.set(st, true); beat("meanwhile", `${who}: the pursuit is over (${a.goal}).`); continue; }
         const t = readTrigger(world, a.when);
-        const fires = t.kind === "every" ? turnNo % t.n === 0 : t.kind === "journey" ? moved : t.kind === "while" ? t.cond.test(st) : !t.cond.test(world) && t.cond.test(st);
+        const fires = t.kind === "every" ? turnNo % t.n === 0 : t.kind === "journey" ? moved : t.kind === "rest" ? rested : t.kind === "while" ? t.cond.test(st) : !t.cond.test(world) && t.cond.test(st);
         if (!fires) continue;
         beat("meanwhile", `Meanwhile, ${who} ${a.text ? a.text.replace(/^\s*/, "") : `pursues “${a.goal}”`}${/[.!?]$/.test(a.text || "") ? "" : "."}`);
         runList(a.then, { clamp: true, forced: true });
@@ -1739,7 +1768,7 @@
     }
     function draw(moved) {
       if (chose || (st.marks && st.marks.pending) || !some(world.events)) return;
-      const open = world.events.filter((e) => !(e.once && slot(world, "seen." + e.id).get(st)) && (!e.when || (isJourney(e.when) ? moved : readCond(world, e.when).test(st))));
+      const open = world.events.filter((e) => !(e.once && slot(world, "seen." + e.id).get(st)) && (!e.when || (isJourney(e.when) ? moved : restWhen(world, e.when) ? rested : readCond(world, e.when).test(st))));
       if (!open.length) return;
       if (!roomForRoll()) return;
       const d = 1 + Math.floor(nextRoll()() * 100);
@@ -1765,7 +1794,10 @@
   }
 
   /** An author's direct edit of one value (a field, a stat, a relationship, where the party is, a quest's state), as a
-      proposal that is undoable like a turn. */
+      proposal that is undoable like a turn. R22: when the edit makes a happening the world watches take place (the party
+      set down somewhere, a quest marked done, lost or open, something marked known), its time is kept as a turn would
+      keep it, with the turn already played (the edit lands after it), and a "time" beat says so. Nothing else answers an
+      edit: rules, pursuits, quests, discoveries, events and standings answer only turns, so a correction is never a deed. */
   function proposeEdit(world, path, raw) {
     const ok = world && Array.isArray(world.fields) && validateWorld(world).ok;
     const sl = ok && !["pending"].includes(path) && !/^(?:rule|time)\./.test(String(path)) ? slot(world, path) : null;
@@ -1777,6 +1809,14 @@
     const shown = sl.type === "place" ? (r.value ? placeOf(world, r.value).name : "nowhere") : typeof r.value === "boolean" ? (r.value ? "yes" : "no") : r.value;
     const p = { ...base, action: `${sl.label} = ${shown}`, changes: r.value === cur ? [] : [{ field: sl.path, label: sl.label, from: cur, to: r.value }] };
     if (!p.changes.length) return { ...p, ok: false, errors: [`${sl.label} is already ${shown}.`] };
+    const after = applyChanges(world, p.changes), story = [];
+    for (const key of watchedKeys(world)) {
+      const ts = slot(world, "time." + key);
+      if (!ts || ts.get(world) === world.turns || !happened(key, world, after, [])) continue;
+      p.changes.push({ field: ts.path, label: ts.label, from: ts.get(world), to: world.turns });
+      story.push({ kind: "time", text: `Set by hand: turns since ${happeningName(world, key)} count from ${world.turns ? "turn " + world.turns : "the start"}.` });
+    }
+    if (story.length) p.story = story.slice(0, LIMITS.story);
     p.digestBefore = digest(world);
     p.digestAfter = digest(applyChanges(world, p.changes));
     p.id = "e-" + sha256(canonical([world.id, world.rev, sl.path, r.value])).slice(0, 24);
@@ -1816,7 +1856,7 @@
     next.turns = world.turns + (again.kind === "turn" ? 1 : 0);
     const entry = { rev: world.rev + 1, kind: again.kind, at, proposalId: again.id, action: again.action, narration: again.narration,
       changes: again.changes, factsAdded: again.factsAdded, rolls: again.rolls, digestBefore: again.digestBefore, digestAfter: again.digestAfter };
-    if (again.kind === "turn" && again.story.length) entry.story = again.story;
+    if (again.story.length) entry.story = again.story;
     if (again.kind === "turn") entry.turn = next.turns;
     next = bump(next, entry, at);
     if (digest(next) !== entry.digestAfter) return { ok: false, code: "digest", error: "The result didn't check out, so nothing changed." };
@@ -2461,6 +2501,7 @@
       for (const p of world.places) if (!here || (p.id !== here.id && !reachable(world, st, p.id))) out.push({ label: `Go to ${p.name}`, action: `go to ${p.name}`, kind: "travel", ...(cost ? { cost } : {}) });
     }
     if (here) for (const it of world.items || []) if (it.qty > 0 && it.holder === here.id) out.push({ label: `Pick up the ${it.name}`, action: `get the ${it.name}`, kind: "item" });
+    if (restful(world)) { const cost = restCost(world); out.push({ label: "Rest", action: "rest", kind: "rest", ...(cost ? { cost } : {}) }); }
     for (const q of world.quests || []) if (questState(world, world, q) === "open") out.push({ label: q.title, action: "", kind: "quest", hint: q.text || q.goal });
     return out.slice(0, limit);
   }
@@ -2490,6 +2531,7 @@
       if ((world.relations || []).length) v("<A> and <B> <Relation> +N", "Moves a bond between two.");
       if ((world.entities || []).some((e) => ((kindOf(world, e.kind) || {}).fields || []).length)) v("<Codex entry> <Trait> +N / : value", "Moves or sets a codex entry's trait.");
       if (some(world.places)) v("go to <Place>", "Travels; the road may cost what the world says it costs.");
+      if (restful(world)) v("rest", "The party rests where it is for the turn; the world's own rest rules, pursuits and events answer. It can't be combined with travel.");
       if (some(world.items)) {
         v("get/use/drop <Item>", "Moves or spends an item.");
         if (some(world.characters)) v("give <Item> to <Name>", "Hands an item to someone.");
@@ -2538,6 +2580,7 @@
       characters: world.characters.map((c) => ({ name: c.name, facts: c.facts, stats: c.stats ? Object.fromEntries((world.charFields || []).map((f) => [f.label, c.stats[f.id]])) : undefined })),
       relations: (world.relations || []).map((r) => ({ between: [nameOf(world, r.a), nameOf(world, r.b)], label: r.label, value: r.value })),
       place: here ? { name: here.name, text: here.text, paths: (world.places || []).filter((p) => p.id !== here.id && !reachable(world, work(world), p.id)).map((p) => p.name), ...(journeyCost(world) ? { road: journeyCost(world) } : {}) } : null,
+      ...(restful(world) ? { rest: { does: "The party rests for one turn where it is, and the world answers.", ...(restCost(world) ? { brings: restCost(world) } : {}) } } : {}),
       quests: (world.quests || []).filter((q) => questState(world, world, q) !== "waiting").map((q) => ({ title: q.title, state: questState(world, world, q), done: questState(world, world, q) === "done", ...(q.closes && questState(world, world, q) === "open" ? { lostIf: q.closes } : {}) })),
       items: (world.items || []).map((x) => ({ name: x.name, count: x.qty, with: whereIs(world, x), text: x.text })),
       pursuits: (world.agendas || []).map((a) => ({ who: actorName(world, a.who), goal: a.goal, acts: a.when, does: a.then, until: a.until, over: !!(marks.over || []).includes(a.id) })),
@@ -2575,11 +2618,11 @@
     const facts = Array.isArray(sug.facts) ? sug.facts.filter((x) => typeof x === "string").map((x) => x.replace(/[;\n\r]+/g, ", ").trim()).filter(Boolean).slice(0, 4) : [];
     if (narration) {
       const clause = narration.replace(/[.!]$/, "").trim(), e = readEffect(world, clause) || readMemory(world, clause);
-      if (e || /^in\s+\d+\s+turns?\s*[:,]/i.test(clause) || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
+      if (e || restAct(world, clause) || /^in\s+\d+\s+turns?\s*[:,]/i.test(clause) || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
     }
     for (const e of effects) {
       if (/;/.test(e)) { errors.push(`"${e}" holds more than one change.`); continue; }
-      if (/^(roll|check|choose)\b/i.test(e) || /^fact\s*[:\-–—]/i.test(e)) continue;
+      if (/^(roll|check|choose)\b/i.test(e) || /^fact\s*[:\-–—]/i.test(e) || restAct(world, e)) continue;
       const om = readOmen(world, e);
       if (om) { if (om.error) errors.push(om.error); continue; }
       const mem = readMemory(world, e);
@@ -2885,6 +2928,6 @@
 
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
-    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, manifest, isJourney, journeyCost, SANDBOX,
+    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, manifest, isJourney, journeyCost, isRest, restCost, SANDBOX,
     readDeed, readHappening, deedLines, readDeedLines };
 });

@@ -80,3 +80,11 @@ test("a world without ripples offers none: no knowledge, standings or time in wh
   const brief = M.modelBrief(w, null);
   for (const k of ["knows", "standings", "since"]) assert.equal(k in brief, false, k);
 });
+
+test("the table offers Rest only where the world gives it, and shows a hand edit's kept time", () => {
+  assert.match(TABLE, /function restBtn\(sug\) \{\n\s+const r = \(sug \|\| \[\]\)\.find\(\(s\) => s\.kind === "rest"\);\n\s+if \(!r\) return null;/, "no rest suggestion, no Rest button");
+  assert.match(TABLE, /"data-go": r\.action/, "a Rest tap goes through the same preview as any told action");
+  assert.match(TABLE, /el\("span", \{ text: "Set by hand" \}\)[\s\S]{0,200}\(e\.story \|\| \[\]\)\.map\(beatView\)/, "a hand edit shows the beats it records");
+  const w = M.createWorld({ id: "w-blank-rest", name: "Blank", seed: 1, now: T0 }).world;
+  assert.ok(!M.suggestActions(w, 60).some((s) => s.kind === "rest"), "a blank world is offered no rest");
+});

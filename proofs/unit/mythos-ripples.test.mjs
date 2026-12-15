@@ -276,7 +276,8 @@ test("time for arrivals, departures and events, kept only while something watche
   assert.match(M.readHappening(w, "the moon").error, /isn't something whose time this world keeps/);
   let t = turn(w, "go to Open Sea"); w = t.w;
   assert.deepEqual(beats(t.p, "event"), ["Squall."]);
-  assert.deepEqual(w.marks.time, { "event.ev-squall": 1, "leave.p-home": 1 });
+  /* R22: the author set the party down at Home by hand before turn 1, and that arrival is kept like any other */
+  assert.deepEqual(w.marks.time, { "arrive.p-home": 0, "event.ev-squall": 1, "leave.p-home": 1 });
   t = turn(w, "fact: drifting"); w = t.w;
   assert.deepEqual(beats(t.p, "event"), ["Calm after."], "an event that comes the turn after another");
   assert.deepEqual(beats(t.p, "rule"), []);

@@ -539,8 +539,16 @@
       el("span", { class: "lt-roll-t", text: "= " + r.total }),
       r.vs != null ? el("span", { class: "lt-roll-o", text: (r.outcome === "success" ? "Success" : "Failure") + " vs " + r.vs }) : null);
   }
+  /* R22 rest: only a world with a rest rule, pursuit or event offers it; a tap previews the rest, nothing changes until confirmed */
+  function restBtn(sug) {
+    const r = (sug || []).find((s) => s.kind === "rest");
+    if (!r) return null;
+    const pending = world && world.marks && world.marks.pending;
+    return el("div", { class: "lt-rest" }, el("button", { class: "lt-path lt-rest-btn", type: "button", "data-go": r.action, disabled: pending ? true : null },
+      el("span", { "aria-hidden": "true", text: "☾" }), r.label), r.cost ? el("small", { class: "lt-fine", text: `A rest: ${r.cost}` }) : null);
+  }
   const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome", item: "The pack", omen: "Foretold", meanwhile: "Meanwhile",
-    learned: "Learned", standing: "Standing" };
+    learned: "Learned", standing: "Standing", rest: "Rest", time: "Kept time" };
   /* a standing beat reads "Old Shrine standing −2: the Silver Bell was taken from Old Shrine." (or "stays at 5" at its limit) */
   const standingWay = (text) => { const m = /^.+? ([+−-])\d+: /.exec(text || ""); return m ? (m[1] === "+" ? "up" : "down") : "held"; };
   function beatView(b) {
@@ -607,7 +615,8 @@
           ...turnBody(e),
           !e.narration && !(e.changes || []).length && !(e.rolls || []).length && !(e.factsAdded || []).length && !(e.story || []).length ? el("p", { class: "lt-prose", text: e.action }) : null));
       } else if (e.kind === "edit") {
-        append(el("li", { class: "lt-note" + (undone.get(e.rev) ? " lt-undone" : ""), "data-rev": e.rev }, el("span", { text: "Set by hand" }), el("ul", { class: "lt-chgs" }, ...e.changes.map((c) => changeChip(c)))));
+        append(el("li", { class: "lt-note" + (undone.get(e.rev) ? " lt-undone" : ""), "data-rev": e.rev }, el("span", { text: "Set by hand" }), el("ul", { class: "lt-chgs" }, ...e.changes.map((c) => changeChip(c))),
+          ...(e.story || []).map(beatView)));
       } else if (e.kind === "undo") {
         const t = world.log.find((x) => x.rev === e.undoes);
         append(el("li", { class: "lt-note lt-undo-note", "data-rev": e.rev }, el("span", { text: "Undid " + (t && t.kind === "turn" ? "turn " + t.turn : "a hand edit") }),
@@ -793,10 +802,11 @@
           ...paths.map((s) => el("button", { class: "lt-path", type: "button", "data-go": s.action, disabled: marks.pending ? true : null }, el("span", { "aria-hidden": "true", text: "➝" }), s.label.replace(/^Go to /, "")))) :
           el("p", { class: "lt-fine", text: marks.pending ? `Answer “${(eventOf(marks.pending) || { title: "the event" }).title}” before moving on.` : "No paths lead on from here." }),
         paths.length && paths[0].cost ? el("p", { class: "lt-fine lt-road", text: `Each journey: ${paths[0].cost}` }) : null,
+        restBtn(sug),
         paths.length && marks.pending ? el("p", { class: "lt-fine lt-blocked", text: `Answer “${(eventOf(marks.pending) || { title: "the event" }).title}” before moving on.` }) : null));
     } else {
-      const fs = foretoldStrip();
-      if (fs) stage.append(el("div", { class: "lt-place lt-place-none" }, fs));
+      const fs = foretoldStrip(), rb = restBtn(sug);
+      if (fs || rb) stage.append(el("div", { class: "lt-place lt-place-none" }, fs, rb));
     }
     const board = boardView(false);
     if (board) stage.append(board);
