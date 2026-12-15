@@ -46,7 +46,7 @@ for (const vp of VPS) {
     const mediaBefore = await page.evaluate(() => performance.getEntriesByType("resource").length);
     const o = await page.evaluate(() => { const gl0 = window.__gl; const t0 = performance.now(); document.querySelector(".ptx-pill").click(); const openMs = Math.round(performance.now() - t0); const root = document.querySelector("[data-ptx-hall]"); const c = root.querySelector("canvas"); const px = c.getContext("2d").getImageData(c.width / 2, 10, 1, 1).data; return { webglContextsCreatedByOpen: window.__gl - gl0, openMs, drawn: px[3] > 0, links: [...root.querySelectorAll("nav a")].map((a) => a.getAttribute("href")), tint: root.querySelector(".h-tint").style.background, placeholderLabel: /placeholder/.test(root.textContent), focusInHall: root.contains(document.activeElement), appInert: document.querySelector(".shell").hasAttribute("inert") }; });
     const mediaAfter = await page.evaluate(() => performance.getEntriesByType("resource").filter((r) => /\.(mp4|webp|jpg|png|woff2)/.test(r.name)).length);
-    V.open = { ...o, linksOk: o.links.join() === CFG.hrefs, pass: o.webglContextsCreatedByOpen === 0 && o.links.join() === CFG.hrefs && o.drawn && o.openMs < 250 && o.links.length === 5 && !!o.tint && o.placeholderLabel && o.focusInHall && o.appInert };
+    V.open = { ...o, linksOk: o.links.join() === CFG.hrefs, pass: o.webglContextsCreatedByOpen === 0 && o.links.join() === CFG.hrefs && o.drawn && o.openMs < 250 && o.links.length === (CFG.n || 5) && !!o.tint && o.placeholderLabel && o.focusInHall && o.appInert };
     if (SHOTS) await page.screenshot({ path: SHOTS + "/hall-" + vp + ".png" });
     // 3. discover: lantern lingers near the loose page, then open the hidden room
     const mp = await page.evaluate(() => { const b = document.querySelector(".h-mote").getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, vis: b.width > 0 }; });
@@ -72,7 +72,7 @@ for (const vp of VPS) {
     await page.evaluate(() => { delete document.hidden; document.dispatchEvent(new Event("visibilitychange")); });
     await page.setViewportSize({ width: h, height: w }); await wait(400);
     const rot = await page.evaluate(() => { const c = document.querySelector("[data-ptx-hall] canvas"), r = document.querySelector("[data-ptx-hall]").getBoundingClientRect(); return { canvasW: c.width, cssW: Math.round(r.width), links: document.querySelectorAll("[data-ptx-hall] nav a").length }; });
-    V.tabAndRotate = { rafPausedWhileHidden: r2 - r1 <= 1, running: r1 > r0, rot, pass: r2 - r1 <= 1 && rot.canvasW >= rot.cssW && rot.links === 5 }; await page.setViewportSize({ width: w, height: h });
+    V.tabAndRotate = { rafPausedWhileHidden: r2 - r1 <= 1, running: r1 > r0, rot, pass: r2 - r1 <= 1 && rot.canvasW >= rot.cssW && rot.links === (CFG.n || 5) }; await page.setViewportSize({ width: w, height: h });
     // 7. rapid navigation: many journeys superseding each other, then skip: nothing stacks, one pill at most
     await page.evaluate(() => document.querySelector("[data-act=close]").click());
     await page.evaluate(() => { for (const id of ["athenaeum", "foundry", "athenaeum", "hearth", "athenaeum"]) window.__ptxAdapter.debugPlay(id); }); await wait(500); await page.evaluate(() => window.__ptxAdapter.skip()); await wait(500);
@@ -89,7 +89,7 @@ for (const vp of VPS) {
   { const { ctx, page } = await ctxFor(vp); const pe = []; page.on("pageerror", (e) => { if (!/ViewTransition|Transition was aborted/.test(e.message)) pe.push(e.message); }); await ready(page); await wait(1200); await ctx.setOffline(true);
     await page.evaluate(() => window.__ptxAdapter.debugPlay(window.__ID)); await wait(600); await page.evaluate(() => window.__ptxAdapter.skip()); await page.waitForSelector(".ptx-pill", { timeout: 4000 });
     await page.evaluate(() => document.querySelector(".ptx-pill").click()); const n = await page.evaluate(() => ({ links: document.querySelectorAll("[data-ptx-hall] nav a").length, drawn: document.querySelector("[data-ptx-hall] canvas").width > 0 }));
-    V.offline = { ...n, uncaught: pe.length, pass: n.links === 5 && n.drawn && pe.length === 0 }; await ctx.close(); }
+    V.offline = { ...n, uncaught: pe.length, pass: n.links === (CFG.n || 5) && n.drawn && pe.length === 0 }; await ctx.close(); }
   // 9b. cold: the room module itself cannot be fetched: the journey still plays and skips, no pill, the app stays usable, no uncaught error
   { const { ctx, page } = await ctxFor(vp); const pe = []; page.on("pageerror", (e) => pe.push(e.message)); await ctx.route("**/" + CFG.mod, (r) => r.abort()); /* context-level route: a page-level one missed the idle-time dynamic import */ await ready(page); await page.waitForFunction(() => window.__ptxAdapter && window.__ptxAdapter.debugPlay);
     await page.evaluate(() => window.__ptxAdapter.debugPlay(window.__ID)); await wait(600); await page.evaluate(() => window.__ptxAdapter.skip()); await wait(500);
