@@ -91,7 +91,7 @@ $("editor").onsubmit=async e=>{
   const r=await w.apply(s,cmd);if(!r.ok){if(r.code==="uncertain")held=true;status(r.error);return;}
   dirty=false;s=read();render();edit();status("Observation appended and verified. Earlier source history retained.");
  }catch(err){status(err.message);}
- finally{busy=false;controls.forEach(([x,disabled])=>{if(x.isConnected)x.disabled=disabled;});for(const k of ["jurisdiction","measure","event"])$(k).disabled=!!prior;fieldMode();$("save").disabled=!liveWatch()||!navigator.locks||held;}
+ finally{busy=false;render();controls.forEach(([x,disabled])=>{if(x.isConnected)x.disabled=disabled;});for(const k of ["jurisdiction","measure","event"])$(k).disabled=!!prior;fieldMode();$("save").disabled=!liveWatch()||!navigator.locks||held;}
 };
 window.addEventListener("storage",e=>{if([KEY,WATCH_KEY,null].includes(e.key))status("Source changed in another tab. Editor retained; refresh before saving.");});
 window.addEventListener("beforeunload",e=>{if(dirty||busy){e.preventDefault();e.returnValue="";}});
