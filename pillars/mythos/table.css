@@ -270,6 +270,8 @@ body.my-table .pk-stage { display: none; }   /* the table is the instrument whil
 .lt-b-rule { border-color: var(--lavender); } .lt-b-rule span { color: var(--lavender); }
 .lt-b-quest { border-color: var(--lt-amber); background: linear-gradient(90deg, rgba(240, 201, 138, .16), transparent 70%); font-weight: 600; } .lt-b-quest span { color: var(--lt-amber); }
 .lt-b-choice { border-color: var(--pearl); font-style: italic; }
+/* meanwhile: someone else acting by their own lights, set slightly apart from the party's own deeds */
+.lt-b-meanwhile { border-left-style: dashed; border-color: var(--lavender); background: linear-gradient(90deg, rgba(201, 184, 234, .08), transparent 70%); font-style: italic; } .lt-b-meanwhile span { color: var(--lavender); font-style: normal; }
 .lt-b-check span { color: var(--cyan); }
 .lt-fate { margin: 8px 0 0; font: 500 11px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
 .lt-chg.lt-mark { background: rgba(201, 184, 234, .08); border-color: rgba(201, 184, 234, .3); }

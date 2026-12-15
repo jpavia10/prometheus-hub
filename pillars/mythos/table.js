@@ -116,6 +116,7 @@
       <section class="lt-sec lt-r2 lt-sec-rels"><h3 class="lt-h3">Bonds</h3><ul class="lt-items lt-rels"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-items"><h3 class="lt-h3">Items</h3><ul class="lt-items lt-itemlist"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-codex"><h3 class="lt-h3">Codex</h3><ul class="lt-items lt-kinds"></ul><ul class="lt-items lt-codex"></ul></section>
+      <section class="lt-sec lt-r2 lt-sec-agendas"><h3 class="lt-h3">Meanwhile</h3><ul class="lt-items lt-agendas"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-quests"><h3 class="lt-h3">Quests</h3><ul class="lt-items lt-quests"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-rules"><h3 class="lt-h3">How the world answers</h3><ul class="lt-items lt-rules"></ul><ul class="lt-items lt-events"></ul></section>
       <section class="lt-sec"><h3 class="lt-h3">Facts</h3><ul class="lt-facts"></ul></section>
@@ -155,7 +156,7 @@
   if (ST) ST.attach(root);
 
   /* ---------- names for what a change touched ---------- */
-  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities"].some((k) => Array.isArray(w[k]) && w[k].length);
+  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas"].some((k) => Array.isArray(w[k]) && w[k].length);
   const placeName = (id, w = world) => { const p = w && (w.places || []).find((x) => x.id === id); return p ? p.name : id; };
   const eventOf = (id, w = world) => (w && (w.events || []).find((x) => x.id === id)) || null;
   const charName = (id, w = world) => { const c = w && w.characters.find((x) => x.id === id); return c ? c.name : id; };
@@ -436,9 +437,9 @@
       el("span", { class: "lt-roll-t", text: "= " + r.total }),
       r.vs != null ? el("span", { class: "lt-roll-o", text: (r.outcome === "success" ? "Success" : "Failure") + " vs " + r.vs }) : null);
   }
-  const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome", item: "The pack", omen: "Foretold" };
+  const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome", item: "The pack", omen: "Foretold", meanwhile: "Meanwhile" };
   function beatView(b) {
-    const text = b.kind === "quest" ? b.text.replace(/^Quest complete:\s*/, "") : b.text;
+    const text = b.kind === "quest" ? b.text.replace(/^Quest complete:\s*/, "") : b.kind === "meanwhile" ? b.text.replace(/^Meanwhile,\s*/, "") : b.text;
     return el("p", { class: "lt-beat lt-b-" + b.kind }, el("span", { text: BEAT[b.kind] || b.kind }), text);
   }
   function turnBody(e) {
@@ -728,6 +729,9 @@
           return s;
         })) : null];
     });
+    const actorName = (id) => { const a = world.characters.find((c) => c.id === id) || (world.entities || []).find((e) => e.id === id); return a ? a.name : id; };
+    items(".lt-agendas", "agendas", "Agenda", (a) => [el("b", { text: `${actorName(a.who)}: ${a.goal}` + ((marks.over || []).includes(a.id) ? " · over" : "") }),
+      el("small", { text: `Acts ${/^(every|while|on|each)\b/i.test(a.when) ? a.when : "when " + a.when}: ${a.then}` + (a.until ? ` · ends when ${a.until}` : "") }), a.text ? el("span", { text: a.text }) : null]);
     items(".lt-quests", "quests", "Quest", (q) => [el("b", { text: q.title + ((marks.done || []).includes(q.id) ? " · done" : "") }), el("small", { text: "Done when " + q.goal }), q.text ? el("span", { text: q.text }) : null]);
     items(".lt-rules", "rules", "Rule", (r) => [el("b", { text: r.name + (r.once ? ((marks.spent || []).includes(r.id) ? " · once, spent" : " · once") : "") }), el("small", { text: `When ${r.when}: ${r.then}` }), r.text ? el("span", { text: r.text }) : null]);
     items(".lt-events", "events", "Event", (e) => [el("b", { text: e.title + (marks.pending === e.id ? " · waiting" : "") }),
@@ -813,6 +817,13 @@
       { k: "name", label: "Name", max: 40, ph: "Netmenders" },
       { k: "place", label: "Where it is (a place, optional)", max: 80, ph: "Salt Quay" },
       { k: "text", label: "What it is (optional)", area: true, max: 1000, wide: true, ph: "Old hands who mend the fleet's nets." }] },
+    { kind: "Agenda", title: "Add a pursuit (meanwhile)", note: "Someone in this world wants something and works at it between your turns. Each time they act, the turn's story names them and the changes are in the preview you confirm. It ends for good once “Ends when” is true.", fields: [
+      { k: "who", label: "Who pursues it", actors: true },
+      { k: "goal", label: "Goal", max: 120, ph: "Own the harbor" },
+      { k: "when", label: "When they act", max: 200, ph: "every 2 turns" },
+      { k: "then", label: "What they do", max: 500, wide: true, ph: "Chainwardens Hold +1" },
+      { k: "until", label: "Ends when (optional)", max: 200, ph: "Chainwardens Hold >= 3" },
+      { k: "text", label: "What the story says (optional)", area: true, max: 500, wide: true, ph: "tighten their grip on the harbor chain" }] },
     { kind: "Look", title: "Light, scenery, weather and sound", note: "Cues come from the capability registry. Planned ones stand in with their fallback until their engine arrives, or wait silently if they have none. The look never changes the world itself." },
   ];
   const defForms = new Map();
@@ -828,6 +839,12 @@
     if (!box.firstChild) for (const d of DEFS) box.append(buildDef(d));
     for (const [kind, f] of defForms) {
       f.det.hidden = (kind === "Relation" && world.characters.length < 2) || (kind === "Look" && !REG) || ((kind === "Trait" || kind === "Entity") && !(world.kinds || []).length);
+      if (kind === "Agenda") f.det.hidden = !world.characters.length && !(world.entities || []).length;
+      for (const sel of f.form.querySelectorAll("select[data-actors]")) {
+        const v = sel.value;
+        sel.replaceChildren(...world.characters.concat(world.entities || []).map((a) => el("option", { value: a.id, text: a.name })));
+        if ([...sel.options].some((o) => o.value === v)) sel.value = v;
+      }
       for (const sel of f.form.querySelectorAll("select[data-kinds]")) {
         const v = sel.value;
         sel.replaceChildren(...(world.kinds || []).map((k) => el("option", { value: k.id, text: k.label })));
@@ -849,6 +866,7 @@
     for (const f of d.fields || []) {
       let ctl;
       if (f.kinds) ctl = el("select", { name: f.k, "data-kinds": "1" });
+      else if (f.actors) ctl = el("select", { name: f.k, "data-actors": "1" });
       else if (f.chars) ctl = el("select", { name: f.k, "data-chars": "1", "data-k": f.k });
       else if (f.check) ctl = el("input", { type: "checkbox", name: f.k });
       else if (f.area) ctl = el("textarea", { name: f.k, rows: "2", maxlength: String(f.max), placeholder: f.ph });
@@ -895,6 +913,7 @@
     if (kind === "Event") { set("title", it.title); set("chance", it.chance); set("text", it.text); set("when", it.when); set("then", it.then); f.choices.replaceChildren(...(it.choices || []).map(choiceRow)); if (!f.choices.children.length) f.choices.append(choiceRow()); }
     if (kind === "Quest") { set("title", it.title); set("goal", it.goal); set("text", it.text); }
     if (kind === "Kind") { set("label", it.label); set("text", it.text); }
+    if (kind === "Agenda") { set("who", it.who); set("goal", it.goal); set("when", it.when); set("then", it.then); set("until", it.until); set("text", it.text); }
     if (kind === "Entity") { set("kind", it.kind); set("name", it.name); set("place", it.place ? placeName(it.place) : ""); set("text", it.text); for (const s of f.form.querySelectorAll("select[data-kinds]")) s.disabled = true; }
     if (kind === "Item") { set("name", it.name); set("qty", it.qty); set("holder", it.holder ? (world.characters.find((c) => c.id === it.holder) || {}).name || placeName(it.holder) : ""); set("text", it.text); }
     f.sum.textContent = `Change ${it.name || it.title || it.label}`;
@@ -1140,12 +1159,12 @@
       return;
     }
     const none = !p.changes.length && !p.rolls.length && !p.factsAdded.length && !(p.story || []).length;
-    const reacts = (p.story || []).some((b) => ["rule", "quest", "event"].includes(b.kind));
+    const reacts = (p.story || []).some((b) => ["rule", "quest", "event", "meanwhile"].includes(b.kind));
     prop.append(...[el("p", { class: "lt-tk", text: `Preview · turn ${world.turns + 1}` }, tale ? el("em", { class: "lt-by", text: tellerName(tale.source) }) : null),
       ...turnBody(p),
       tale ? taleView(tale) : null,
       none ? el("p", { class: "lt-fine", text: "Story only. No field changes." }) : null,
-      reacts ? el("p", { class: "lt-fine", text: "Includes how the world answers: its rules, quests and events. Nothing is saved until you confirm." }) : null,
+      reacts ? el("p", { class: "lt-fine", text: "Includes how the world answers: its rules, quests, events and what others pursue meanwhile. Nothing is saved until you confirm." }) : null,
       el("div", { class: "lt-acts" },
         el("button", { class: "btn quiet small", type: "button", "data-act": "cancel" }, "Cancel"),
         el("button", { class: "btn lt-confirm", type: "button", "data-act": "confirm" }, "Confirm turn"))].filter(Boolean));   // native append would print "null"

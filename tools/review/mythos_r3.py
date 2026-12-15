@@ -371,6 +371,19 @@ def run(base, out):
             cw = p.evaluate("(() => { const w = window.MYTHOS_TABLE.world, e = w.entities[0]; return { values: e.values, place: e.place, kinds: w.kinds.map((k) => k.label), shown: (document.querySelector('.lt-codex') || {}).textContent || '' }; })()")
             r["codex"] = cw
             r["codex_ok"] = cw["values"] == {"standing": 2} and cw["kinds"] == ["Guild"] and "Lamplighters" in cw["shown"]
+            # R15 meanwhile: the guild pursues a goal of its own; its act is named in the preview and lands only on confirm
+            p.evaluate("window.__codex('Agenda', { who: window.MYTHOS_TABLE.world.entities[0].id, goal: 'Light every lamp', when: 'every turn', then: 'Lamplighters Standing +1', until: 'Lamplighters Standing >= 4', text: 'carry flame along the market stalls' })")
+            p.wait_for_function("(window.MYTHOS_TABLE.world.agendas || []).length === 1", timeout=10000); p.wait_for_timeout(300)
+            sm = S()
+            p.fill("#lt-action", "fact: The bells ring the hour"); p.click(".lt-go"); p.wait_for_selector(".lt-confirm", timeout=5000)
+            shown = p.evaluate("[...document.querySelectorAll('.lt-proposal .lt-b-meanwhile')].map((b) => b.textContent)")
+            unsaved = p.evaluate("window.MYTHOS_TABLE.world.entities[0].values.standing")
+            p.screenshot(path=f"{out}/{name}-11-meanwhile-preview.png")
+            p.click(".lt-confirm"); settle(sm["rev"])
+            after = p.evaluate("window.MYTHOS_TABLE.world.entities[0].values.standing")
+            r["meanwhile"] = {"shown": shown, "before": unsaved, "after": after}
+            r["meanwhile_ok"] = any("Lamplighters carry flame along the market stalls" in x for x in shown) and unsaved == 2 and after == 3
+
             sec = p.locator(".lt-sec-codex")
             if sec.is_visible():
                 sec.evaluate("(e) => e.scrollIntoView({ block: 'start' })"); p.wait_for_timeout(200); sec.screenshot(path=f"{out}/{name}-10-codex.png")
@@ -382,7 +395,7 @@ def run(base, out):
             r["outside_writes"], r["network_during_play"], r["errors"] = changed, during, errors
             checks = ["teller_offered", "no_device_model_offered", "offline_ok", "nothing_saved_before_confirm", "deterministic", "six_told_turns",
                       "brief_copied", "malformed_refused_ok", "pasted_turn_ok", "interrupted_kept", "two_tabs_ok", "damaged_save_kept",
-                      "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "recap_ok", "genesis_ok", "genesis_told", "road_ok", "codex_ok"]
+                      "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "recap_ok", "genesis_ok", "genesis_told", "road_ok", "codex_ok", "meanwhile_ok"]
             clip = [x for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped") for x in r[k]["bad"]]
             side = any(r[k].get("sideways") for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped"))
             failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \

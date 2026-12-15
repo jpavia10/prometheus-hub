@@ -72,3 +72,16 @@ Work after R13 lands on `duet/mythos-integration` directly, so a fix is pushed o
   refused, not narrated into being.
 - Proof: `proofs/unit/mythos-codex.test.mjs`; the journey browser proof (`mythos_r3.py`) defines a kind, a trait and an
   entry in the world sheet and changes the trait with a typed turn at every size.
+
+### R15 Meanwhile (bounded activity off-screen)
+
+- A character or a codex entry can pursue a goal of its own (`agendas`: who, goal, when they act, what they do, and
+  optionally when it ends). Pursuits act only on their trigger and only through the world's own effects, after the
+  world's rules and before quests are checked, so one pursuit's result can set off another's.
+- Every act is a named "Meanwhile" beat in the same preview the player confirms, with its changes listed there, so
+  nothing happens off-screen without a name and a goal on it. Undo, history, branches and replay treat it as part of
+  the turn. A pursuit whose goal is met ends for good (`marks.over`, recorded and undoable like a spent rule).
+- Nobody can be removed while they still pursue something; damaged or orphaned pursuits are refused on load.
+- The storyteller's brief lists each pursuit, whose it is and whether it's over.
+- Proof: `proofs/unit/mythos-meanwhile.test.mjs`; `mythos_r3.py` adds a pursuit in the world sheet and checks its beat
+  appears in the preview and changes nothing until confirm.
