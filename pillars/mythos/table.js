@@ -115,6 +115,7 @@
       <section class="lt-sec"><h3 class="lt-h3">Cast</h3><ul class="lt-cast"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-rels"><h3 class="lt-h3">Bonds</h3><ul class="lt-items lt-rels"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-items"><h3 class="lt-h3">Items</h3><ul class="lt-items lt-itemlist"></ul></section>
+      <section class="lt-sec lt-r2 lt-sec-codex"><h3 class="lt-h3">Codex</h3><ul class="lt-items lt-kinds"></ul><ul class="lt-items lt-codex"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-quests"><h3 class="lt-h3">Quests</h3><ul class="lt-items lt-quests"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-rules"><h3 class="lt-h3">How the world answers</h3><ul class="lt-items lt-rules"></ul><ul class="lt-items lt-events"></ul></section>
       <section class="lt-sec"><h3 class="lt-h3">Facts</h3><ul class="lt-facts"></ul></section>
@@ -154,7 +155,7 @@
   if (ST) ST.attach(root);
 
   /* ---------- names for what a change touched ---------- */
-  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests", "items"].some((k) => Array.isArray(w[k]) && w[k].length);
+  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities"].some((k) => Array.isArray(w[k]) && w[k].length);
   const placeName = (id, w = world) => { const p = w && (w.places || []).find((x) => x.id === id); return p ? p.name : id; };
   const eventOf = (id, w = world) => (w && (w.events || []).find((x) => x.id === id)) || null;
   const charName = (id, w = world) => { const c = w && w.characters.find((x) => x.id === id); return c ? c.name : id; };
@@ -709,6 +710,24 @@
     }, null, (r, li) => editBtn(li, { path: "rel." + r.id, label: `${charName(r.a)} & ${charName(r.b)} ${r.label}`, type: "int", def: { label: r.label, min: r.min, max: r.max }, value: r.value }));
     items(".lt-itemlist", "items", "Item", (x) => [el("b", { text: x.name + (x.qty !== 1 ? ` · ${x.qty}` : "") }), el("small", { text: !x.qty ? "None left" : !x.holder ? "In the pack" : world.characters.some((c) => c.id === x.holder) ? "With " + charName(x.holder) : "Lies " + holderName(x.holder) }), x.text ? el("span", { text: x.text }) : null],
       null, (x, li) => editBtn(li, { path: "item." + x.id, label: `${x.name} count`, type: "int", def: { label: x.name, min: 0 }, value: x.qty }));
+    /* R14 Codex: the world's own kinds of thing and the entries of each. Traits are edited like stats: during play an
+       edit is a recorded change, so it shows in the chronicle and undoes. */
+    items(".lt-kinds", "kinds", "Kind", (k) => [el("b", { text: k.label + ` · ${(world.entities || []).filter((e) => e.kind === k.id).length} in the codex` }),
+      k.text ? el("span", { text: k.text }) : null,
+      (k.fields || []).length ? el("ul", { class: "lt-cstats" }, ...k.fields.map((f) => el("li", { class: "lt-cstat" }, el("span", { text: f.label }),
+        el("small", { text: { int: "whole number", number: "number", string: "text", boolean: "yes / no", enum: f.options ? f.options.join(", ") : "choice" }[f.type] }),
+        el("button", { class: "lt-link lt-danger", type: "button", "aria-label": `Remove ${f.label} from ${k.label}`, onclick: () => {
+          if (window.confirm(`Remove ${f.label} from every ${k.label}? Turns already played stay in the chronicle.`)) defineChange({ op: "removeTrait", kind: k.id, id: f.id }, `Removed ${f.label}.`);
+        } }, "Remove")))) : el("small", { text: "No traits yet." })]);
+    items(".lt-codex", "entities", "Entity", (e) => {
+      const k = (world.kinds || []).find((x) => x.id === e.kind) || { label: "?", fields: [] };
+      return [el("b", { text: e.name }), el("small", { text: k.label + (e.place ? " · at " + placeName(e.place) : "") }), e.text ? el("span", { text: e.text }) : null,
+        (k.fields || []).length ? el("ul", { class: "lt-cstats" }, ...k.fields.map((f) => {
+          const s = el("li", { class: "lt-cstat" }, el("span", { text: f.label }), el("b", { text: show(e.values[f.id]) }));
+          s.append(editBtn(s, { path: `ent.${e.id}.${f.id}`, label: `${e.name} ${f.label}`, type: f.type, def: { ...f, label: `${e.name} ${f.label}` }, value: e.values[f.id] }));
+          return s;
+        })) : null];
+    });
     items(".lt-quests", "quests", "Quest", (q) => [el("b", { text: q.title + ((marks.done || []).includes(q.id) ? " · done" : "") }), el("small", { text: "Done when " + q.goal }), q.text ? el("span", { text: q.text }) : null]);
     items(".lt-rules", "rules", "Rule", (r) => [el("b", { text: r.name + (r.once ? ((marks.spent || []).includes(r.id) ? " · once, spent" : " · once") : "") }), el("small", { text: `When ${r.when}: ${r.then}` }), r.text ? el("span", { text: r.text }) : null]);
     items(".lt-events", "events", "Event", (e) => [el("b", { text: e.title + (marks.pending === e.id ? " · waiting" : "") }),
@@ -785,6 +804,15 @@
       { k: "title", label: "Title", max: 80, ph: "Make landfall" },
       { k: "goal", label: "Done when", max: 200, ph: "at Ember Isle" },
       { k: "text", label: "What it's about (optional)", area: true, max: 500, wide: true, ph: "Find solid ground." }] },
+    { kind: "Kind", title: "Add a kind to the codex", note: "A kind is anything this world has several of: guilds, moons, laws, ships, gods. Nothing is here until you add it.", fields: [
+      { k: "label", label: "Name", max: 40, ph: "Guild" },
+      { k: "text", label: "What it is (optional)", area: true, max: 1000, wide: true, ph: "Those who hold a trade in the harbor." }] },
+    { kind: "Trait", title: "Add a trait to a kind", note: "Every entry of that kind gets this trait. Rules and turns can then use it: Netmenders Standing -1, or when Netmenders Standing <= -2.", fields: [{ k: "kind", label: "On the kind", kinds: true, wide: true }] },
+    { kind: "Entity", title: "Add an entry to the codex", fields: [
+      { k: "kind", label: "Kind", kinds: true },
+      { k: "name", label: "Name", max: 40, ph: "Netmenders" },
+      { k: "place", label: "Where it is (a place, optional)", max: 80, ph: "Salt Quay" },
+      { k: "text", label: "What it is (optional)", area: true, max: 1000, wide: true, ph: "Old hands who mend the fleet's nets." }] },
     { kind: "Look", title: "Light, scenery, weather and sound", note: "Cues come from the capability registry. Planned ones stand in with their fallback until their engine arrives, or wait silently if they have none. The look never changes the world itself." },
   ];
   const defForms = new Map();
@@ -799,7 +827,12 @@
     const box = $(".lt-defs");
     if (!box.firstChild) for (const d of DEFS) box.append(buildDef(d));
     for (const [kind, f] of defForms) {
-      f.det.hidden = (kind === "Relation" && world.characters.length < 2) || (kind === "Look" && !REG);
+      f.det.hidden = (kind === "Relation" && world.characters.length < 2) || (kind === "Look" && !REG) || ((kind === "Trait" || kind === "Entity") && !(world.kinds || []).length);
+      for (const sel of f.form.querySelectorAll("select[data-kinds]")) {
+        const v = sel.value;
+        sel.replaceChildren(...(world.kinds || []).map((k) => el("option", { value: k.id, text: k.label })));
+        if ([...sel.options].some((o) => o.value === v)) sel.value = v;
+      }
       for (const sel of f.form.querySelectorAll("select[data-chars]")) {
         const v = sel.value;
         sel.replaceChildren(...world.characters.map((c) => el("option", { value: c.name, text: c.name })));
@@ -815,12 +848,14 @@
     if (d.kind === "Stat") { statRow = fieldRow({ type: "int" }); statRow.querySelector(".lt-x").remove(); statRow.classList.add("wide"); form.append(statRow); }
     for (const f of d.fields || []) {
       let ctl;
-      if (f.chars) ctl = el("select", { name: f.k, "data-chars": "1", "data-k": f.k });
+      if (f.kinds) ctl = el("select", { name: f.k, "data-kinds": "1" });
+      else if (f.chars) ctl = el("select", { name: f.k, "data-chars": "1", "data-k": f.k });
       else if (f.check) ctl = el("input", { type: "checkbox", name: f.k });
       else if (f.area) ctl = el("textarea", { name: f.k, rows: "2", maxlength: String(f.max), placeholder: f.ph });
       else ctl = el("input", { name: f.k, maxlength: String(f.max || 12), placeholder: f.ph, inputmode: f.num ? "decimal" : null });
       form.append(el("label", { class: (f.wide ? "wide" : "") + (f.check ? " lt-checkl" : "") }, f.label, ctl));
     }
+    if (d.kind === "Trait") { statRow = fieldRow({ type: "int" }); statRow.querySelector(".lt-x").remove(); statRow.classList.add("wide"); form.append(statRow); }
     if (d.choices) {
       choices = el("div", { class: "lt-crows wide" });
       form.append(el("p", { class: "lt-h3 wide", text: "Choices (optional, up to 4)" }), choices,
@@ -842,7 +877,7 @@
     const f = defForms.get(kind);
     f.form.reset(); f.editing = null; f.err.textContent = "";
     f.sum.textContent = f.d.title; f.submit.textContent = kind === "Look" ? "Add this cue" : f.d.title.replace(/^Add an? /, "Add "); f.cancel.hidden = true;
-    for (const s of f.form.querySelectorAll("select[data-chars]")) s.disabled = false;
+    for (const s of f.form.querySelectorAll("select[data-chars], select[data-kinds]")) s.disabled = false;
     if (f.choices) f.choices.replaceChildren(choiceRow(), choiceRow());
     if (f.statRow) { f.statRow.querySelector("[name=type]").disabled = false; }
     if (kind === "Look") renderLook(f);
@@ -859,6 +894,8 @@
     if (kind === "Rule") { set("name", it.name); set("when", it.when); set("then", it.then); set("text", it.text); set("once", it.once); }
     if (kind === "Event") { set("title", it.title); set("chance", it.chance); set("text", it.text); set("when", it.when); set("then", it.then); f.choices.replaceChildren(...(it.choices || []).map(choiceRow)); if (!f.choices.children.length) f.choices.append(choiceRow()); }
     if (kind === "Quest") { set("title", it.title); set("goal", it.goal); set("text", it.text); }
+    if (kind === "Kind") { set("label", it.label); set("text", it.text); }
+    if (kind === "Entity") { set("kind", it.kind); set("name", it.name); set("place", it.place ? placeName(it.place) : ""); set("text", it.text); for (const s of f.form.querySelectorAll("select[data-kinds]")) s.disabled = true; }
     if (kind === "Item") { set("name", it.name); set("qty", it.qty); set("holder", it.holder ? (world.characters.find((c) => c.id === it.holder) || {}).name || placeName(it.holder) : ""); set("text", it.text); }
     f.sum.textContent = `Change ${it.name || it.title || it.label}`;
     f.submit.textContent = "Save changes"; f.cancel.hidden = false;
@@ -871,6 +908,13 @@
     const kind = f.d.kind, fd = new FormData(f.form);
     let change;
     if (kind === "Stat") change = { op: "addStat", stat: readRow(f.statRow) };
+    else if (kind === "Trait") change = { op: "addTrait", kind: String(fd.get("kind") || ""), trait: readRow(f.statRow) };
+    else if (kind === "Kind" || kind === "Entity") {
+      const item = {};
+      for (const x of f.d.fields) if (!(f.editing && x.k === "kind")) item[x.k] = fd.get(x.k) == null ? "" : String(fd.get(x.k));
+      const key = kind === "Kind" ? "kind" : "entity";
+      change = f.editing ? { op: "update" + kind, id: f.editing, [key]: item } : { op: "add" + kind, [key]: item };
+    }
     else if (kind === "Look") { change = lookChange(f); if (!change) return; }
     else {
       const item = {};

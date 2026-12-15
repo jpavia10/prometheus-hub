@@ -30,7 +30,7 @@
   const TYPES = ["string", "int", "number", "boolean", "enum"];
   const LIMITS = { fields: 24, options: 24, characters: 12, facts: 200, charFacts: 24, fact: 280, text: 500, action: 1000,
     premise: 2000, name: 160, label: 40, log: 500, worlds: 24, rolls: 6, dice: 20, sides: 1000, mod: 1000,
-    places: 60, placeText: 1000, relations: 40, rules: 40, events: 40, choices: 4, quests: 30, charFields: 12, items: 48, itemQty: 9999, cues: 24, story: 40, beat: 1200, changes: 64, prior: 16000, priorTotal: 262144 };
+    places: 60, placeText: 1000, relations: 40, rules: 40, events: 40, choices: 4, quests: 30, charFields: 12, items: 48, kinds: 12, kindFields: 12, entities: 60, itemQty: 9999, cues: 24, story: 40, beat: 1200, changes: 64, prior: 16000, priorTotal: 262144 };
   const RESERVED_IDS = ["constructor", "prototype", "__proto__", "tostring", "valueof", "hasownproperty", "fact", "roll", "at", "pending", "char", "rel", "rule", "quest", "choose"];
   const RESERVED_LABELS = ["fact", "roll", "set", "toggle", "go", "travel", "move", "choose", "every turn"];
   const has = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
@@ -102,7 +102,7 @@
   function stateOf(w) {
     return { schemaVersion: w.schemaVersion, fields: w.fields, values: w.values, facts: w.facts, characters: w.characters,
       places: some(w.places), charFields: some(w.charFields), relations: some(w.relations), rules: some(w.rules), events: some(w.events),
-      quests: some(w.quests), marks: normMarks(w.marks), items: some(w.items) };
+      quests: some(w.quests), marks: normMarks(w.marks), items: some(w.items), kinds: some(w.kinds), entities: some(w.entities) };
   }
   /* marks: where the party is, the event waiting for an answer, rules that fire once and have fired, quests done. */
   function normMarks(m) {
@@ -122,7 +122,7 @@
   /* The parts of the state a definition change replaced, kept on its log entry so history can be walked back through it.
      Only parts that changed are kept; a change too large to keep (over LIMITS.prior, or past LIMITS.priorTotal for the whole log) is recorded without it, and history
      before it then can't be rebuilt, as in R1. */
-  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items"];
+  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items", "kinds", "entities"];
   function priorOf(before, after) {
     const a = stateOf(before), b = stateOf(after), out = {};
     for (const k of PRIOR_KEYS) if (canonical(a[k] === undefined ? null : a[k]) !== canonical(b[k] === undefined ? null : b[k])) out[k] = a[k] === undefined ? null : clone(a[k]);
@@ -136,14 +136,15 @@
      (the event waiting for an answer), "char.<id>.<stat>", "rel.<id>", "rule.<id>" (a once-rule that has fired) or
      "quest.<id>" (a quest that's done). slot(w, path) reads, parses and writes the value behind a path. */
   const ID = /^[a-z0-9-]{1,64}$/;
-  const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items"].some((k) => some(w[k]));
-  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|char\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due)\.[a-z0-9-]{1,64})$/;
+  const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities"].some((k) => some(w[k]));
+  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due)\.[a-z0-9-]{1,64})$/;
   const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen"];
   const lower = (s) => String(s).toLowerCase();
   function work(w) {
     const st = { ...w, values: { ...w.values }, facts: w.facts.slice(), characters: w.characters.map((c) => (c.stats ? { ...c, stats: { ...c.stats } } : { ...c })) };
     if (w.relations) st.relations = w.relations.map((r) => ({ ...r }));
     if (w.items) st.items = w.items.map((x) => ({ ...x }));
+    if (w.entities) st.entities = w.entities.map((e) => (e.values ? { ...e, values: { ...e.values } } : { ...e }));
     const m = normMarks(w.marks);
     if (m) st.marks = clone(m); else delete st.marks;
     return st;
@@ -163,6 +164,7 @@
   const charOf = (s, id) => s.characters.find((x) => x.id === id);
   const nameOf = (w, id) => { const c = w.characters.find((x) => x.id === id); return c ? c.name : id; };
   const placeOf = (w, id) => (w.places || []).find((p) => p.id === id) || null;
+  const kindOf = (w, id) => (w.kinds || []).find((k) => k.id === id) || null;
   function placeValue(w, raw) {
     const t = typeof raw === "string" ? raw.trim() : "";
     if (t === "") return { value: "" };
@@ -178,7 +180,7 @@
     if (!t) return null;
     const p = placeValue(w, t);
     if (!p.error && p.value) return placeOf(w, p.value);
-    return (w.characters || []).find((c) => lower(c.name) === lower(t)) || null;
+    return (w.characters || []).find((c) => lower(c.name) === lower(t)) || (w.entities || []).find((e) => lower(e.name) === lower(t)) || null;
   }
   /** readMemory(w, "Mara remembers: Ilo lied") -> { fact } | { error } | null (not a memory). */
   function readMemory(w, clause) {
@@ -277,6 +279,14 @@
       return { path, label: def.label, type: cf.type, def, who: c.id, parse: (raw) => parseValue(def, raw),
         get: (s) => charOf(s, c.id).stats[cf.id], set: (s, v) => { const x = charOf(s, c.id); x.stats = { ...x.stats, [cf.id]: v }; } };
     }
+    if ((m = /^ent\.([a-z0-9-]{1,64})\.([a-z][a-z0-9_]{0,31})$/.exec(path))) {
+      const e = (w.entities || []).find((x) => x.id === m[1]), k = e && kindOf(w, e.kind), kf = k && (k.fields || []).find((x) => x.id === m[2]);
+      if (!kf) return null;
+      const def = { ...kf, label: `${e.name} ${kf.label}` };
+      return { path, label: def.label, type: kf.type, def, entity: e.id, parse: (raw) => parseValue(def, raw),
+        get: (s) => s.entities.find((x) => x.id === e.id).values[kf.id],
+        set: (s, v) => { const x = s.entities.find((y) => y.id === e.id); x.values = { ...x.values, [kf.id]: v }; } };
+    }
     if ((m = /^rel\.([a-z0-9-]{1,64})$/.exec(path))) {
       const r = (w.relations || []).find((x) => x.id === m[1]);
       if (!r) return null;
@@ -335,6 +345,7 @@
       out.push({ names: [`${a} and ${b} ${r.label}`, `${b} and ${a} ${r.label}`, `${a} & ${b} ${r.label}`, `${b} & ${a} ${r.label}`], path: `rel.${r.id}` });
     }
     for (const it of w.items || []) out.push({ names: [it.name, it.id], path: `item.${it.id}` });
+    for (const e of w.entities || []) { const k = kindOf(w, e.kind); for (const kf of (k && k.fields) || []) out.push({ names: [`${e.name} ${kf.label}`, `${e.name}'s ${kf.label}`, `${e.name} ${kf.id}`], path: `ent.${e.id}.${kf.id}` }); }
     for (const t of out) t.lc = t.names.map(lower);
     TARGETS.set(w, out);
     return out;
@@ -526,6 +537,29 @@
     if (has(x, "holder") && (typeof x.holder !== "string" || !ID.test(x.holder))) errs.push(`${x.name || "An item"}: who holds it is damaged.`);
     return errs;
   }
+  /* R14 Codex: the world's own kinds of thing (a faction, a settlement, a law, a ship: whatever this world has) and the
+     things of each kind. Nothing is predefined: a new world has no kinds at all until its author adds one. */
+  function checkKind(k) {
+    if (!plain(k) || !ID.test(k.id) || !keysOnly(k, ["id", "label", "text", "fields"])) return ["A kind is damaged."];
+    const errs = [];
+    if (!okName(k.label, LIMITS.label) || /[;,]/.test(k.label)) errs.push(`A kind needs a name of up to ${LIMITS.label} characters, without commas.`);
+    if (!optText(k, "text", LIMITS.placeText)) errs.push(`${k.label || "A kind"}: the description is limited to ${LIMITS.placeText} characters.`);
+    if (has(k, "fields")) {
+      if (!Array.isArray(k.fields) || !k.fields.length || k.fields.length > LIMITS.kindFields) errs.push(`${k.label}: 1 to ${LIMITS.kindFields} traits (leave them out when there are none).`);
+      else k.fields.forEach((f, i) => errs.push(...checkField(f, k.fields.slice(0, i)).map((x) => `${k.label}: ${x}`)));
+    }
+    return errs;
+  }
+  function checkEntity(e) {
+    if (!plain(e) || !ID.test(e.id) || !keysOnly(e, ["id", "kind", "name", "text", "place", "values"])) return ["An entry in the codex is damaged."];
+    const errs = [];
+    if (!okName(e.name, LIMITS.label) || /[;,]/.test(e.name)) errs.push(`A codex entry needs a name of up to ${LIMITS.label} characters, without commas.`);
+    if (typeof e.kind !== "string" || !ID.test(e.kind)) errs.push(`${e.name || "A codex entry"}: its kind is damaged.`);
+    if (!optText(e, "text", LIMITS.placeText)) errs.push(`${e.name || "A codex entry"}: the description is limited to ${LIMITS.placeText} characters.`);
+    if (has(e, "place") && (typeof e.place !== "string" || !ID.test(e.place))) errs.push(`${e.name || "A codex entry"}: its place is damaged.`);
+    if (has(e, "values") && !plain(e.values)) errs.push(`${e.name || "A codex entry"}: its traits are damaged.`);
+    return errs;
+  }
   function checkCue(c) {
     if (!plain(c) || !keysOnly(c, ["when", "cue", "params"]) || !okName(c.when, 200) || typeof c.cue !== "string" || !/^[a-z][a-z0-9.-]{0,40}$/.test(c.cue)) return ["A presentation cue is damaged."];
     if (has(c, "params") && (!plain(c.params) || Object.keys(c.params).length > 8 || !Object.keys(c.params).every((k) => /^[a-z][a-zA-Z0-9]{0,23}$/.test(k) && prim(c.params[k]) && (typeof c.params[k] !== "string" || okText(c.params[k], 80))))) return [`The cue ${c.cue} has damaged settings.`];
@@ -551,6 +585,8 @@
     errs.push(...listErrs(w, "quests", LIMITS.quests, checkQuest, "Quests"));
     errs.push(...listErrs(w, "presentation", LIMITS.cues, checkCue, "Presentation"));
     errs.push(...listErrs(w, "items", LIMITS.items, checkItem, "Items"));
+    errs.push(...listErrs(w, "kinds", LIMITS.kinds, checkKind, "Kinds"));
+    errs.push(...listErrs(w, "entities", LIMITS.entities, checkEntity, "Codex"));
     if (errs.length) return errs;
     const places = w.places || [], cfs = w.charFields || [];
     if (new Set(places.map((p) => lower(p.name))).size !== places.length) errs.push("Two places share a name.");
@@ -571,6 +607,25 @@
     for (const x of items) {
       if (taken.has(lower(x.name))) errs.push(`${x.name} is both a field and an item.`);
       if (x.holder && !w.characters.some((c) => c.id === x.holder) && !places.some((p) => p.id === x.holder)) errs.push(`${x.name} is held by someone who isn't in the world.`);
+    }
+    const kinds = w.kinds || [], ents = w.entities || [];
+    if (new Set(kinds.map((k) => lower(k.label))).size !== kinds.length) errs.push("Two kinds share a name.");
+    if (ents.length && !kinds.length) errs.push("The codex has entries but no kinds.");
+    const named = new Set([...w.characters.map((c) => lower(c.name)), ...places.map((p) => lower(p.name)), ...items.map((x) => lower(x.name)), ...taken]);
+    if (new Set(ents.map((e) => lower(e.name))).size !== ents.length) errs.push("Two codex entries share a name.");
+    for (const e of ents) {
+      if (named.has(lower(e.name))) errs.push(`${e.name} is already the name of something else in this world.`);
+      const k = kindOf(w, e.kind);
+      if (!k) { errs.push(`${e.name} is of a kind that isn't in the world.`); continue; }
+      if (e.place && !places.some((p) => p.id === e.place)) errs.push(`${e.name} is somewhere that isn't in the world.`);
+      const kfs = k.fields || [];
+      if (!kfs.length) { if (has(e, "values")) errs.push(`${e.name} has traits but ${k.label} defines none.`); continue; }
+      if (!plain(e.values) || Object.keys(e.values).length !== kfs.length) { errs.push(`${e.name}'s traits don't match ${k.label}.`); continue; }
+      for (const f of kfs) {
+        if (!has(e.values, f.id)) { errs.push(`${e.name} has no ${f.label}.`); continue; }
+        const v = parseValue({ ...f, label: `${e.name} ${f.label}` }, e.values[f.id]);
+        if (v.error || v.value !== e.values[f.id]) errs.push(`${e.name} ${f.label}: saved value doesn't fit.`);
+      }
     }
     const pairs = new Set();
     for (const r of w.relations || []) {
@@ -781,7 +836,7 @@
     if (!Number.isSafeInteger(w.turns) || w.turns < 0) errors.push("The turn count must be a whole number.");
     if (!Array.isArray(w.log) || !w.log.length || w.log.length > LIMITS.log) errors.push(`The log keeps 1 to ${LIMITS.log} entries.`);
     for (const k of Object.keys(w)) if (!["id", "schemaVersion", "rev", "createdAt", "updatedAt", "visibility", "name", "premise", "seed", "fields", "values", "facts", "characters", "turns", "log",
-      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items"].includes(k)) errors.push(`Unknown world property ${k}.`);
+      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items", "kinds", "entities"].includes(k)) errors.push(`Unknown world property ${k}.`);
     if (!errors.length) errors.push(...checkModel(w));
     /* the history is only worth checking once the current state itself is sound */
     if (!errors.length) errors.push(...historyChecked(w));
@@ -1487,6 +1542,106 @@
     return { note: `${verb === "add" ? "Added" : "Changed"} ${kind.name(made.item)}`, item: made.item };
   }
 
+  /** R14 Codex: kinds, their traits and the entries of each kind, changed on a working copy of the world. Like character
+      stats, a trait added to a kind gives every entry of that kind its starting value; a trait's type never changes. */
+  function defineCodex(next, change) {
+    const kinds = next.kinds || [], ents = next.entities || [];
+    const done = () => { if (kinds.length) next.kinds = kinds; else delete next.kinds; if (ents.length) next.entities = ents; else delete next.entities; };
+    const kindIx = (id) => kinds.findIndex((k) => k.id === id);
+    switch (change.op) {
+      case "addKind": case "updateKind": {
+        const i = change.op === "updateKind" ? kindIx(change.id) : -1;
+        if (change.op === "updateKind" && i < 0) return { error: "That kind isn't in this world." };
+        if (i < 0 && kinds.length >= LIMITS.kinds) return { error: `Up to ${LIMITS.kinds} kinds.` };
+        const input = plain(change.kind) ? change.kind : {}, old = i >= 0 ? kinds[i] : null;
+        const k = { id: old ? old.id : tidy(input.id) || newId("kd"), label: tidy(input.label === undefined && old ? old.label : input.label) };
+        setOpt(k, "text", input.text === undefined && old ? old.text : input.text);
+        if (old && old.fields) k.fields = old.fields;
+        const errs = checkKind(k);
+        if (errs.length) return { error: errs[0] };
+        if (kinds.some((x, j) => j !== i && (x.id === k.id || lower(x.label) === lower(k.label)))) return { error: `There's already a kind called ${k.label}.` };
+        if (i >= 0) kinds[i] = k; else kinds.push(k);
+        done();
+        return { note: `${old ? "Changed" : "Added"} the kind ${k.label}` };
+      }
+      case "removeKind": {
+        const i = kindIx(change.id);
+        if (i < 0) return { error: "That kind isn't in this world." };
+        const used = ents.find((e) => e.kind === change.id);
+        if (used) return { error: `${used.name} is a ${kinds[i].label}. Remove it first.` };
+        const gone = kinds.splice(i, 1)[0];
+        done();
+        return { note: `Removed the kind ${gone.label}` };
+      }
+      case "addTrait": case "updateTrait": case "removeTrait": {
+        const i = kindIx(change.kind);
+        if (i < 0) return { error: "That kind isn't in this world." };
+        const k = { ...kinds[i] }, kfs = (k.fields || []).slice(), mine = ents.filter((e) => e.kind === k.id);
+        const j = change.op === "addTrait" ? -1 : kfs.findIndex((f) => f.id === change.id);
+        if (change.op !== "addTrait" && j < 0) return { error: "That trait isn't on this kind." };
+        if (change.op === "removeTrait") {
+          const gone = kfs.splice(j, 1)[0];
+          for (const e of mine) { const v = { ...e.values }; delete v[gone.id]; if (Object.keys(v).length) e.values = v; else delete e.values; }
+          if (kfs.length) k.fields = kfs; else delete k.fields;
+          kinds[i] = k; done();
+          return { note: `Removed ${gone.label} from ${k.label}` };
+        }
+        if (j < 0 && kfs.length >= LIMITS.kindFields) return { error: `A kind has up to ${LIMITS.kindFields} traits.` };
+        const old = j >= 0 ? kfs[j] : null;
+        const input = old ? { ...old, ...(plain(change.trait) ? change.trait : {}), id: old.id, type: old.type } : (plain(change.trait) ? change.trait : {});
+        const r = makeField(input, kfs.filter((_, x) => x !== j));
+        if (r.errors) return { error: r.errors[0] };
+        if (old) {
+          for (const e of mine) { const v = parseValue(r.field, e.values[old.id]); if (v.error) return { error: `${e.name}'s ${old.label} doesn't fit the new rule: ${v.error}` }; }
+          kfs[j] = r.field;
+        } else {
+          kfs.push(r.field);
+          for (const e of mine) e.values = { ...(e.values || {}), [r.field.id]: r.field.default };
+        }
+        k.fields = kfs; kinds[i] = k; done();
+        return { note: `${old ? "Changed" : "Added"} ${r.field.label} on ${k.label}` };
+      }
+      case "addEntity": case "updateEntity": {
+        const i = change.op === "updateEntity" ? ents.findIndex((e) => e.id === change.id) : -1;
+        if (change.op === "updateEntity" && i < 0) return { error: "That entry isn't in the codex." };
+        if (i < 0 && ents.length >= LIMITS.entities) return { error: `The codex holds up to ${LIMITS.entities} entries.` };
+        const input = plain(change.entity) ? change.entity : {}, old = i >= 0 ? ents[i] : null;
+        const kid = old ? old.kind : (() => { const t = tidy(input.kind); const k = kinds.find((x) => x.id === t || lower(x.label) === lower(t)); return k ? k.id : null; })();
+        const k = kid && kinds.find((x) => x.id === kid);
+        if (!k) return { error: "Pick a kind for the entry first." };
+        const e = { id: old ? old.id : tidy(input.id) || newId("en"), kind: k.id, name: tidy(input.name === undefined && old ? old.name : input.name) };
+        setOpt(e, "text", input.text === undefined && old ? old.text : input.text);
+        const where = input.place === undefined ? (old ? old.place || "" : "") : tidy(input.place);
+        if (where) { const pv = placeValue(next, where); if (pv.error) return pv; if (pv.value) e.place = pv.value; }
+        if (k.fields) {
+          const vals = {}, given = plain(input.values) ? input.values : {};
+          for (const f of k.fields) {
+            const raw = has(given, f.id) ? given[f.id] : old ? old.values[f.id] : f.default;
+            const v = parseValue({ ...f, label: `${e.name} ${f.label}` }, raw);
+            if (v.error) return { error: v.error };
+            vals[f.id] = v.value;
+          }
+          for (const key of Object.keys(given)) if (!k.fields.some((f) => f.id === key)) return { error: `${k.label} has no trait ${key}.` };
+          e.values = vals;
+        }
+        const errs = checkEntity(e);
+        if (errs.length) return { error: errs[0] };
+        if (ents.some((x, j) => j !== i && (x.id === e.id || lower(x.name) === lower(e.name)))) return { error: `The codex already has ${e.name}.` };
+        if (i >= 0) ents[i] = e; else ents.push(e);
+        done();
+        return { note: `${old ? "Changed" : "Added"} ${e.name} (${k.label})` };
+      }
+      case "removeEntity": {
+        const i = ents.findIndex((e) => e.id === change.id);
+        if (i < 0) return { error: "That entry isn't in the codex." };
+        const gone = ents.splice(i, 1)[0];
+        done();
+        return { note: `Removed ${gone.name}` };
+      }
+    }
+    return { error: "Unknown change." };
+  }
+
   /** Author changes to the world's definition (MYTHOS-01): fields, characters, name. Each is a new revision; values stay valid. */
   function define(world, expectedRev, change, opts = {}) {
     const v = validateWorld(world);
@@ -1563,6 +1718,14 @@
       case "addQuest": case "updateQuest": case "removeQuest":
       case "addItem": case "updateItem": case "removeItem": {
         const r = defineItem(next, change);
+        if (r.error) return { ok: false, code: r.code || "invalid", error: r.error };
+        note = r.note;
+        break;
+      }
+      case "addKind": case "updateKind": case "removeKind":
+      case "addTrait": case "updateTrait": case "removeTrait":
+      case "addEntity": case "updateEntity": case "removeEntity": {
+        const r = defineCodex(next, change);
         if (r.error) return { ok: false, code: r.code || "invalid", error: r.error };
         note = r.note;
         break;
@@ -1658,7 +1821,7 @@
     const name = tidy(opts.name) || `${world.name} · from turn ${st.turns}`.slice(0, LIMITS.name);
     const w = { id: opts.id || newId("w"), schemaVersion: SCHEMA, rev: 1, createdAt: at, updatedAt: at, visibility: "private-local", name, premise: world.premise,
       seed: mix(world.seed, world.id, rev, "branch") };
-    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items"]) if (st[k] !== undefined) w[k] = clone(st[k]);
+    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items", "kinds", "entities"]) if (st[k] !== undefined) w[k] = clone(st[k]);
     w.turns = 0;
     /* what was foretold keeps its distance: "3 turns from now" stays 3 turns from the branch's first turn */
     if (w.marks && w.marks.due) for (const id of Object.keys(w.marks.due)) {
@@ -1823,11 +1986,13 @@
       place: here ? { name: here.name, text: here.text, paths: (world.places || []).filter((p) => p.id !== here.id && !reachable(world, work(world), p.id)).map((p) => p.name), ...(journeyCost(world) ? { road: journeyCost(world) } : {}) } : null,
       quests: (world.quests || []).map((q) => ({ title: q.title, done: (marks.done || []).includes(q.id) })),
       items: (world.items || []).map((x) => ({ name: x.name, count: x.qty, with: whereIs(world, x), text: x.text })),
-      memories: [...(world.places || []), ...world.characters].map((o) => ({ who: o.name, remembers: memoriesOf(world, o.name).slice(-6) })).filter((x) => x.remembers.length),
+      codex: (world.entities || []).map((e) => { const k = kindOf(world, e.kind); return { name: e.name, kind: k.label, text: e.text, at: e.place ? (placeOf(world, e.place) || {}).name : undefined,
+        traits: (k.fields || []).length ? Object.fromEntries(k.fields.map((f) => [f.label, e.values[f.id]])) : undefined }; }),
+      memories: [...(world.places || []), ...world.characters, ...(world.entities || [])].map((o) => ({ who: o.name, remembers: memoriesOf(world, o.name).slice(-6) })).filter((x) => x.remembers.length),
       foretold: foretold(world).map((o) => ({ in: o.in, change: o.change })),
       waiting: pending ? { event: pending.title, text: pending.text, choices: pending.choices.map((c) => c.label) } : null,
       facts: world.facts.slice(-20), recent,
-      grammar: ["<Field> +N / -N / = value", "set <Field> to <value>", "toggle <Field>", "gain/lose N <Field>", "<Name> <Stat> +N", "<A> and <B> <Relation> +N",
+      grammar: ["<Field> +N / -N / = value", "set <Field> to <value>", "toggle <Field>", "gain/lose N <Field>", "<Name> <Stat> +N", "<A> and <B> <Relation> +N", "<Codex entry> <Trait> +N / : value",
         "go to <Place>", "get/use/drop <Item>", "give <Item> to <Name>", "fact: <new fact>", "<Place or Name> remembers: <what>", "in <N> turns: <one change> (it happens then, not now)", "roll NdS[+M] [vs T then … else …]", "check <Stat> vs T [with <Name>]", "choose N"],
       cues: caps ? [...caps.values()].filter((c) => c.status === "available" || (opts.providers || []).includes(c.provider)).map((c) => ({ id: c.id, kind: c.kind, does: c.describe, lasts: c.lifetime, params: c.params })) : [],
       answer: { narration: "prose, no effects", effects: ["effect clauses from the grammar"], facts: ["new facts"], cues: [{ cue: "an id from cues", params: {} }] },

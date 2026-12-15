@@ -56,3 +56,19 @@ Work after R13 lands on `duet/mythos-integration` directly, so a fix is pushed o
 - `.github/workflows/mythos-r*.yml`: Mythos-only workflows.
 - `collaborators/SHARED_LOG.md`: two Duet entries at the top.
 - Nothing else outside `pillars/mythos/`, `proofs/unit/mythos-*`, `tools/review/mythos_*`.
+
+## After R13: increments land here
+
+### R14 Codex (world simulation, part 1)
+
+- A world can define its own kinds of thing (`kinds`: a guild, a law, a moon, a ship, whatever it has) with traits the
+  author picks, and the entries of each kind (`entities`), optionally placed at a place. Nothing is predefined: a new
+  world has no kinds, no codex and no statistics until its author adds them.
+- An entry's traits are authoritative state at `ent.<entry>.<trait>`. Rules, conditions, turns, edits, the storyteller's
+  proposals, undo, history, branches and memories ("Netmenders remembers: …") all treat them like character stats.
+- Both keys are optional and only hashed when present, so every older world keeps its digest; the migration proof
+  still loads all eight earlier engines' saves.
+- The storyteller's brief lists the codex and the grammar line for changing it; a proposal past a trait's limits is
+  refused, not narrated into being.
+- Proof: `proofs/unit/mythos-codex.test.mjs`; the journey browser proof (`mythos_r3.py`) defines a kind, a trait and an
+  entry in the world sheet and changes the trait with a typed turn at every size.

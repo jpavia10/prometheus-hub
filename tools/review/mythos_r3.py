@@ -355,6 +355,26 @@ def run(base, out):
             # the first law takes 1 Light every turn and the road takes 1 more
             r["road_ok"] = road == "Each journey: Light -1" and sk["at"] == "The Salt Steps" and sk["values"]["light"] == max(0, sj["values"]["light"] - 2)
 
+            # R14 codex: a kind, a trait and an entry, defined in the world sheet; a typed turn then changes the entry's trait
+            p.evaluate("""(() => {
+              const sub = (kind, vals) => { const f = document.querySelector('form.lt-defform[data-kind=' + kind + ']'); const d = f.closest('details'); if (d) { d.hidden = false; d.open = true; }
+                for (const [n, v] of Object.entries(vals)) { const i = f.querySelector('[name=' + n + ']'); i.value = v; i.dispatchEvent(new Event(i.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); }
+                f.requestSubmit(); };
+              window.__codex = sub; sub('Kind', { label: 'Guild', text: 'Those who keep a trade.' }); })()""")
+            p.wait_for_function("(window.MYTHOS_TABLE.world.kinds || []).length === 1", timeout=10000); p.wait_for_timeout(300)
+            p.evaluate("window.__codex('Trait', { kind: window.MYTHOS_TABLE.world.kinds[0].id, label: 'Standing', type: 'int', default: '0', min: '-5', max: '5' })")
+            p.wait_for_function("((window.MYTHOS_TABLE.world.kinds[0] || {}).fields || []).length === 1", timeout=10000); p.wait_for_timeout(300)
+            p.evaluate("window.__codex('Entity', { kind: window.MYTHOS_TABLE.world.kinds[0].id, name: 'Lamplighters', place: 'The Bell Market' })")
+            p.wait_for_function("(window.MYTHOS_TABLE.world.entities || []).length === 1", timeout=10000); p.wait_for_timeout(300)
+            sc = S()
+            p.fill("#lt-action", "Lamplighters Standing +2"); p.click(".lt-go"); p.wait_for_selector(".lt-confirm", timeout=5000); p.click(".lt-confirm"); settle(sc["rev"])
+            cw = p.evaluate("(() => { const w = window.MYTHOS_TABLE.world, e = w.entities[0]; return { values: e.values, place: e.place, kinds: w.kinds.map((k) => k.label), shown: (document.querySelector('.lt-codex') || {}).textContent || '' }; })()")
+            r["codex"] = cw
+            r["codex_ok"] = cw["values"] == {"standing": 2} and cw["kinds"] == ["Guild"] and "Lamplighters" in cw["shown"]
+            sec = p.locator(".lt-sec-codex")
+            if sec.is_visible():
+                sec.evaluate("(e) => e.scrollIntoView({ block: 'start' })"); p.wait_for_timeout(200); sec.screenshot(path=f"{out}/{name}-10-codex.png")
+
             r["play_clipped"] = p.evaluate(CLIP_JS, ".lt")
             playing["on"] = False
             post = snap()
@@ -362,7 +382,7 @@ def run(base, out):
             r["outside_writes"], r["network_during_play"], r["errors"] = changed, during, errors
             checks = ["teller_offered", "no_device_model_offered", "offline_ok", "nothing_saved_before_confirm", "deterministic", "six_told_turns",
                       "brief_copied", "malformed_refused_ok", "pasted_turn_ok", "interrupted_kept", "two_tabs_ok", "damaged_save_kept",
-                      "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "recap_ok", "genesis_ok", "genesis_told", "road_ok"]
+                      "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "recap_ok", "genesis_ok", "genesis_told", "road_ok", "codex_ok"]
             clip = [x for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped") for x in r[k]["bad"]]
             side = any(r[k].get("sideways") for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped"))
             failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \

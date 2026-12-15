@@ -250,7 +250,7 @@
     else if (s.trust) why.push(`${s.partner.name} remembers ${a} standing by them, so the bar is 1 lower.`);
     if (s.carried) why.push(`The ${s.carried.name} helps, so the bar is 2 lower.`);
     const branch = (success.length ? ` then ${success.join(", ")}` : "") + (failure.length ? ` else ${failure.join(", ")}` : "");
-    const r2 = ["places", "charFields", "relations", "rules", "events", "quests", "items"].some((k) => Array.isArray(world[k]) && world[k].length);
+    const r2 = ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities"].some((k) => Array.isArray(world[k]) && world[k].length);
     if (s.stat && s.actor && r2) {
       effects.push(`check ${s.stat.label} vs ${vs} with ${s.actor.name}${branch}`);
       why.unshift(s.kind && KINDS[s.kind].stat.test(s.stat.label) ? `This is a test of ${s.stat.label}, so ${a} rolls it against ${vs}.` : `${a}'s strongest stat is ${s.stat.label}, so that is what's tested, against ${vs}.`);
