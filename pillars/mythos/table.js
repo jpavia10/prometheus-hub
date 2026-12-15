@@ -1150,7 +1150,7 @@
       { k: "name", label: "Name", max: 80, ph: "The Tide's Hour" },
       { k: "learned", label: "Learned when (optional, a discovery)", max: 200, wide: true, ph: "Old Shrine remembers prayed" },
       { k: "text", label: "What the party learns (optional)", area: true, max: 1000, wide: true, ph: "The causeway opens at the slack." }] },
-    { kind: "Standing", title: "Add a standing", note: "How a place or a codex entry regards the party. It moves only by the deeds you name, one per line with how far, read from what each turn records: taking from <place>, <place or name> remembers <words>, choosing <choice>, completing <quest>, losing <quest>, arriving at <place>, leaving <place>, learning <something>, or an event's title. What the story says can follow a dash. Rules, events and quests can ask “Old Shrine standing >= 2”; a turn can't move it by saying so.", fields: [
+    { kind: "Standing", title: "Add a standing", note: "How a place or a codex entry regards the party. It moves only by the deeds you name, one per line with how far, read from what each turn records: taking from <place>, <place or name> remembers <words>, choosing <choice>, completing <quest>, losing <quest>, arriving at <place>, leaving <place>, resting or resting at <place>, learning <something>, or an event's title. What the story says can follow a dash. Rules, events and quests can ask “Old Shrine standing >= 2”; a turn can't move it by saying so.", fields: [
       { k: "who", label: "Held by", standers: true },
       { k: "label", label: "Called (optional)", max: 40, ph: "standing" },
       { k: "value", label: "Starts at", ph: "0", num: true },
