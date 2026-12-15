@@ -150,9 +150,14 @@ function createCanonical68dd0be4Oracle() {
 // Increment 1 (PRIORITY ZERO): Canonical-Only Aether Bridge & Differential Fixtures (68dd0be4)
 // ============================================================================
 
+function materializeCache(cache, nowMs) {
+  const { atOffsetMs, ...rest } = cache;
+  return { ...rest, at: Number.isFinite(atOffsetMs) ? nowMs + atOffsetMs : rest.at };
+}
+
 test("PRIORITY ZERO: canonical adapter absent -> zero parallel qualification, explicit artistic fallback, 0 reads/writes of prom.deck.wx", async (t) => {
-  const now = DIFFERENTIAL_FIXTURES.nowMs;
-  const freshCache = DIFFERENTIAL_FIXTURES.cases[0].cache;
+  const now = Date.parse(DIFFERENTIAL_FIXTURES.nowIso);
+  const freshCache = materializeCache(DIFFERENTIAL_FIXTURES.cases[0].cache, now);
   const storage = makeMemoryStorage({
     [AETHER_CACHE_KEY]: JSON.stringify(freshCache),
     [DECK_PROFILE_KEY]: JSON.stringify({ data: { place: DIFFERENTIAL_FIXTURES.defaultPlace } }),
@@ -191,12 +196,12 @@ test("PRIORITY ZERO: canonical adapter absent -> zero parallel qualification, ex
 
 test("PRIORITY ZERO: all 16 shared differential fixtures pass identically through canonical PR #107 (68dd0be4) -> WorldDirector with zero PII leakage", async (t) => {
   const oracle = createCanonical68dd0be4Oracle();
-  const now = DIFFERENTIAL_FIXTURES.nowMs;
+  const now = Date.parse(DIFFERENTIAL_FIXTURES.nowIso);
   const defaultPlace = DIFFERENTIAL_FIXTURES.defaultPlace;
   assert.equal(DIFFERENTIAL_FIXTURES.cases.length, 16);
 
   for (const fx of DIFFERENTIAL_FIXTURES.cases) {
-    const rawWx = JSON.stringify(fx.cache);
+    const rawWx = JSON.stringify(materializeCache(fx.cache, now));
     const storage = makeMemoryStorage({
       [AETHER_CACHE_KEY]: rawWx,
       [DECK_PROFILE_KEY]: JSON.stringify({ data: { place: defaultPlace } }),
@@ -216,7 +221,7 @@ test("PRIORITY ZERO: all 16 shared differential fixtures pass identically throug
         assert.ok(q.observation, `${fx.id}: expected non-null observation`);
         assert.equal(q.observation.weather, fx.expect.weather, `${fx.id}: weather mismatch`);
         assert.equal(q.observation.stale, fx.expect.stale, `${fx.id}: stale mismatch`);
-        if (fx.expect.observedAtMs != null) assert.equal(q.observation.observedAtMs, fx.expect.observedAtMs);
+        if (fx.expect.observedAtIso != null) assert.equal(q.observation.observedAtMs, Date.parse(fx.expect.observedAtIso));
         if (fx.expect.cloudCover != null) assert.equal(q.observation.cloudCover, fx.expect.cloudCover);
         if (fx.expect.windSpeedKph != null) assert.equal(q.observation.windSpeedKph, fx.expect.windSpeedKph);
       }
@@ -242,8 +247,8 @@ test("PRIORITY ZERO: all 16 shared differential fixtures pass identically throug
 
 test("PRIORITY ZERO: reversible artistic override (actual clear -> artistic snow -> actual clear) and bridge lifecycle", async (t) => {
   const oracle = createCanonical68dd0be4Oracle();
-  const now = DIFFERENTIAL_FIXTURES.nowMs;
-  const rawWx = JSON.stringify(DIFFERENTIAL_FIXTURES.cases[0].cache);
+  const now = Date.parse(DIFFERENTIAL_FIXTURES.nowIso);
+  const rawWx = JSON.stringify(materializeCache(DIFFERENTIAL_FIXTURES.cases[0].cache, now));
   const storage = makeMemoryStorage({
     [AETHER_CACHE_KEY]: rawWx,
     [DECK_PROFILE_KEY]: JSON.stringify({ data: { place: DIFFERENTIAL_FIXTURES.defaultPlace } }),
@@ -814,4 +819,68 @@ test("Cross-tab WorldDirector synchronization propagates mode/preview across tab
   assert.equal(unsupportedTurn.honesty.fallbackUsed, true);
   assert.ok(unsupportedTurn.honesty.droppedCapabilities.includes("hologram.dragon"));
   assert.ok(unsupportedTurn.honesty.droppedCapabilities.includes("weather:meteor-swarm"));
+});
+
+import {
+  getOrBootLivingWorld,
+  computePillarAtmosphere,
+  resetLivingWorldSingleton,
+} from "../../kit/living-world.mjs";
+import { resolveShellInitialMode } from "../../city-atlas/atmosphere/shell-boot.mjs";
+
+test("Production Living World singleton (kit/living-world.mjs) boots cleanly, protects private boundaries, exposes Mythos PK_ATMOSPHERE & round-trips continuity", (t) => {
+  t.after(() => {
+    resetLivingWorldSingleton();
+    delete globalThis.PrometheusRuntime;
+    delete globalThis.PK_ATMOSPHERE;
+  });
+
+  // 1. Protected boundaries strictly return skipped with ZERO globals or storage mutations
+  for (const priv of ["continuity", "money", "midas", "titan"]) {
+    const store = makeMemoryStorage();
+    const res = getOrBootLivingWorld({ pillarId: priv, storage: store, mountUi: false });
+    assert.equal(res.skipped, true, `${priv} must be strictly skipped`);
+    assert.equal(res.reason, "protected-boundary");
+    assert.equal(globalThis.PrometheusRuntime, undefined, `${priv} must not install PrometheusRuntime`);
+    assert.equal(globalThis.PK_ATMOSPHERE, undefined, `${priv} must not install PK_ATMOSPHERE`);
+    assert.equal(store.getWriteCount(), 0, `${priv} must write zero storage keys`);
+    assert.equal(store.getReadCount(), 0, `${priv} must read zero storage keys`);
+  }
+
+  // 2. Boot on Hearth with session continuity from City Shell (rain)
+  const store = makeMemoryStorage();
+  const sess = makeMemoryStorage();
+  recordJourneyHop(
+    { from: "city", to: "hearth", stage: "application", direction: "forward", snapshot: { variant: "rain", phase: "dusk", season: "autumn", intensity: 0.78 } },
+    sess
+  );
+  const hearthLw = getOrBootLivingWorld({ pillarId: "hearth", storage: store, sessionStore: sess, mountUi: false });
+  assert.equal(hearthLw.skipped, false);
+  assert.equal(hearthLw.sceneId, "hearth");
+  assert.equal(hearthLw.reader.snapshot().variant, "rain", "Hearth must inherit recent journey continuity variant");
+  assert.ok(globalThis.PrometheusRuntime, "Grok PrometheusRuntime must be live");
+  assert.ok(typeof globalThis.PK_ATMOSPHERE?.setScene === "function", "Duet Mythos setScene must be live");
+  assert.ok(typeof globalThis.PK_ATMOSPHERE?.setAmbience === "function", "Duet Mythos setAmbience must be live");
+
+  // 3. computePillarAtmosphere responds to interactions (Stoke Hearth Fire boosts lightGain) and scene-free
+  const baseAtmo = computePillarAtmosphere(hearthLw.reader.snapshot(), hearthLw.profile, hearthLw.interactions.getSceneState("hearth"));
+  hearthLw.interactions.trigger("hearth", "fireplace");
+  const stokedAtmo = computePillarAtmosphere(hearthLw.reader.snapshot(), hearthLw.profile, hearthLw.interactions.getSceneState("hearth"));
+  assert.ok(stokedAtmo.lightGain > baseAtmo.lightGain, "Stoking Hearth fireplace must increase PKWorld lightGain");
+  const offAtmo = computePillarAtmosphere({ ...hearthLw.reader.snapshot(), mode: "scene-free" }, hearthLw.profile, null);
+  assert.equal(offAtmo.motionScale, 0);
+  assert.equal(offAtmo.washOpacity, 0);
+
+  // 4. City Shell shell-boot resolves continuity, explicit presets, and off switch cleanly
+  assert.deepEqual(resolveShellInitialMode("?hearth-light=off", sess), { enabled: false, initial: null });
+  assert.deepEqual(resolveShellInitialMode("?hearth-light=night", sess), { enabled: true, initial: "night" });
+  assert.deepEqual(resolveShellInitialMode("", sess), { enabled: true, initial: "rain" });
+  clearJourneyContinuity(sess);
+  assert.deepEqual(resolveShellInitialMode("", sess), { enabled: true, initial: "live" });
+
+  // 5. Dispose cleans globals cleanly
+  hearthLw.dispose();
+  assert.equal(hearthLw.isDisposed(), true);
+  assert.equal(globalThis.PrometheusRuntime, undefined);
+  assert.equal(globalThis.PK_ATMOSPHERE, undefined);
 });

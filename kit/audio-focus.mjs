@@ -54,6 +54,7 @@ export function createAudioFocusCoordinator(options = {}) {
       crossTabSupported = Boolean(channel);
     } else if (typeof BroadcastChannel === "function") {
       channel = new BroadcastChannel(CHANNEL_NAME);
+      channel.unref?.();
       crossTabSupported = true;
     }
   } catch {

@@ -4,6 +4,8 @@
 (function () {
   "use strict";
   var ctx = null;
+  var scriptSrc = (typeof document !== "undefined" && document.currentScript && document.currentScript.src) || "";
+  var PROTECTED_PILLARS = { continuity: 1, money: 1, midas: 1, titan: 1 };
   var ROOT_HZ = {
     kairos: 523.25, apollo: 440.0, piano: 523.25, hermes: 493.88, argus: 587.33,
     money: 392.0, selling: 440.0, icarus: 349.23, garage: 329.63, odyssey: 466.16,
@@ -14,7 +16,15 @@
   };
 
   function enabled() {
-    try { return localStorage.getItem("prom.deck.sound") === "1"; } catch (_) { return false; }
+    try {
+      if (window.PrometheusRuntime && window.PrometheusRuntime.audioFocus &&
+          typeof window.PrometheusRuntime.audioFocus.isMuted === "function" &&
+          window.PrometheusRuntime.audioFocus.isMuted() &&
+          localStorage.getItem("prom.deck.sound") !== "1") {
+        return false;
+      }
+      return localStorage.getItem("prom.deck.sound") === "1";
+    } catch (_) { return false; }
   }
 
   function ensureCtx() {
@@ -66,5 +76,28 @@
       else if (e.target.closest('button[type="submit"], .btn:not(.quiet)')) chime("save", pid);
       else if (e.target.closest("button, .chip, .pk-dock a")) chime("tap", pid);
     }, { passive: true });
+
+    /* V4.1 Living World authoritative runtime boot on non-protected pillar destinations & interiors.
+       Non-blocking, zero autoplay, zero DOM/storage/globals on protected boundaries (continuity/money/midas/titan). */
+    var bootLivingWorld = function () {
+      try {
+        var body = document.body;
+        var pid = body && body.dataset && body.dataset.pillar ? String(body.dataset.pillar).trim().toLowerCase() : "";
+        if (!pid || PROTECTED_PILLARS[pid]) return;
+        var base = scriptSrc || (typeof location !== "undefined" ? location.href : "");
+        if (!base || !/^https?:|^file:/i.test(base)) return;
+        var modUrl = new URL("./living-world.mjs", base).href;
+        import(modUrl).then(function (m) {
+          if (m && typeof m.bootPillarLivingWorld === "function") m.bootPillarLivingWorld({ pillarId: pid });
+        }).catch(function () {});
+      } catch (_) {}
+    };
+    if (typeof window !== "undefined") {
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(bootLivingWorld, { timeout: 180 });
+      } else {
+        setTimeout(bootLivingWorld, 40);
+      }
+    }
   }
 })();

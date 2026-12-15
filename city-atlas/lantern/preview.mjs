@@ -14,6 +14,8 @@ import { installPrometheusRuntime } from "../../kit/prometheus-runtime.mjs";
 import { createAmbienceEngine } from "../atmosphere/ambience.mjs";
 import { getSceneMask } from "../atmosphere/pilot-masks.mjs";
 import { connectAetherWeatherBridge } from "../atmosphere/aether-bridge.mjs";
+import { createEnvironmentalInteractionEngine } from "../atmosphere/interactions.mjs";
+import { recordJourneyHop } from "../atmosphere/continuity.mjs";
 
 const FREEZE = Object.freeze;
 
@@ -185,8 +187,18 @@ export function preview({ root, readView, home, openApp, initial, emblem, reader
   const markup = emblem + "<span>Home · Hearth</span>";
   marker.innerHTML = markup;
   function navigate() {
-    if (readView().id === "hearth") openApp();
-    else home();
+    if (readView().id === "hearth") {
+      recordJourneyHop({
+        from: "hearth",
+        to: "hearth",
+        stage: "application",
+        direction: "forward",
+        snapshot: world.snapshot(),
+      });
+      openApp();
+    } else {
+      home();
+    }
   }
   function isFinderShortcut(e) {
     return e.key === "/" || ((e.ctrlKey || e.metaKey) && String(e.key || "").toLowerCase() === "k");
@@ -215,7 +227,12 @@ export function preview({ root, readView, home, openApp, initial, emblem, reader
   const world = readerFacade(reader ?? director.createSceneReader());
   const audioFocus = getSharedAudioFocus();
   const ambience = createAmbienceEngine({ focus: audioFocus });
-  const hostRuntime = installPrometheusRuntime({ reader: world, audioFocus, ambience });
+  const interactions = createEnvironmentalInteractionEngine({
+    world,
+    ambience,
+    preferencesController: ownsDirector ? director.controller : null,
+  });
+  const hostRuntime = installPrometheusRuntime({ reader: world, audioFocus, ambience, interactions });
 
   // Build accessible Atmosphere control dialog
   panel.setAttribute("role", "dialog");
@@ -260,6 +277,7 @@ export function preview({ root, readView, home, openApp, initial, emblem, reader
       <label>Ambient Audio</label>
       <button type="button" class="hl-btn hl-audio-toggle" aria-pressed="false">Muted · Off</button>
     </div>
+    <div class="hl-row hl-interact-row" style="flex-wrap:wrap;justify-content:flex-start;gap:6px" hidden></div>
     <div class="hl-meta">
       <span class="hl-prov">Artistic preview</span>
       <span class="hl-tier">Tier: high</span>
@@ -275,8 +293,35 @@ export function preview({ root, readView, home, openApp, initial, emblem, reader
   const restoreRow = panel.querySelector(".hl-restore-row");
   const restoreWxBtn = panel.querySelector(".hl-restore-wx");
   const audioBtn = panel.querySelector(".hl-audio-toggle");
+  const interactRow = panel.querySelector(".hl-interact-row");
   const provEl = panel.querySelector(".hl-prov");
   const tierEl = panel.querySelector(".hl-tier");
+
+  function renderPanelInteractions(sceneId) {
+    if (!interactRow) return;
+    interactRow.innerHTML = "";
+    const items = sceneId ? interactions.listInteractables(sceneId) : [];
+    if (!items.length) {
+      interactRow.hidden = true;
+      return;
+    }
+    interactRow.hidden = false;
+    const st = interactions.getSceneState(sceneId);
+    for (const item of items.slice(0, 3)) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hl-btn";
+      btn.textContent = item.label;
+      if (item.kind === "shelter") btn.setAttribute("aria-pressed", String(Boolean(st?.sheltered)));
+      if (item.kind === "beacon") btn.setAttribute("aria-pressed", String(Boolean(st?.beaconAligned)));
+      btn.onclick = () => {
+        interactions.trigger(sceneId, item.kind);
+        renderPanelInteractions(sceneId);
+        active?.project?.();
+      };
+      interactRow.append(btn);
+    }
+  }
 
   function syncPanelFromSnapshot(snap) {
     if (!snap) return;
@@ -437,6 +482,8 @@ export function preview({ root, readView, home, openApp, initial, emblem, reader
       active = null;
       current = profile;
       const controller = (life = new AbortController());
+      interactions.activateScene(profile.id);
+      renderPanelInteractions(profile.id);
       ambience.update(world.snapshot(), profile.audioProfile);
       mount(field, {
         profile,
@@ -449,6 +496,7 @@ export function preview({ root, readView, home, openApp, initial, emblem, reader
           weather: wet,
           readView,
           locateHome,
+          interactionEngine: interactions,
           onGovernorTier: (tier) => director?.controller.setGovernorTier(tier),
         },
       })
@@ -485,6 +533,7 @@ export function preview({ root, readView, home, openApp, initial, emblem, reader
     life?.abort();
     document.removeEventListener("visibilitychange", visibility);
     aetherBridge?.dispose?.();
+    interactions?.dispose?.();
     hostRuntime?.uninstall?.();
     ambience.dispose();
     director?.dispose();

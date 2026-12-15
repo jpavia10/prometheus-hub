@@ -3,7 +3,6 @@
   "id": "prometheus.aether.world-differential.v1",
   "canonicalReference": "pillars/aether/world-adapter.mjs@68dd0be43da8143e91a21eaced59b3c691d48f19",
   "nowIso": "2026-12-14T20:00:00Z",
-  "nowMs": 1797278400000,
   "defaultPlace": {
     "lat": 12,
     "lon": 34,
@@ -20,7 +19,7 @@
       "id": "01-fresh-provider-sample",
       "description": "Valid scoped provider sample within 60 min; strips private label/alerts/hours/tz; converts mph->kph rounded to 0.001",
       "cache": {
-        "at": 1797278340000,
+        "atOffsetMs": -60000,
         "sampleTime": "2026-12-14T11:45",
         "utcOffsetSeconds": -28800,
         "lat": 12,
@@ -34,7 +33,7 @@
         "source": "actual",
         "weather": "clear",
         "reason": "provider-timestamp-qualified",
-        "observedAtMs": 1797277500000,
+        "observedAtIso": "2026-12-14T19:45:00Z",
         "cloudCover": 0.05,
         "windSpeedKph": 16.093,
         "stale": false
@@ -44,7 +43,7 @@
       "id": "02-sample-age-exact-60m-fresh",
       "description": "Sample exactly 60 minutes old remains actual (boundary inclusive)",
       "cache": {
-        "at": 1797278340000,
+        "atOffsetMs": -60000,
         "sampleTime": "2026-12-14T11:00",
         "utcOffsetSeconds": -28800,
         "lat": 12,
@@ -57,7 +56,7 @@
       "id": "03-sample-age-61m-stale",
       "description": "Sample 61 minutes old is honestly marked stale",
       "cache": {
-        "at": 1797278340000,
+        "atOffsetMs": -60000,
         "sampleTime": "2026-12-14T10:59",
         "utcOffsetSeconds": -28800,
         "lat": 12,
@@ -70,7 +69,7 @@
       "id": "04-retrieval-age-exceeds-ttl-stale",
       "description": "Retrieval age (now - cache.at) exceeding provider validForMs marks observation stale",
       "cache": {
-        "at": 1797277800000,
+        "atOffsetMs": -600000,
         "sampleTime": "2026-12-14T11:45",
         "utcOffsetSeconds": -28800,
         "validForMs": 300000,
@@ -84,7 +83,7 @@
       "id": "05-explicit-stale-flag-strict-boolean",
       "description": "Explicit cache.stale === true forces stale; non-boolean string 'true' does not",
       "cache": {
-        "at": 1797278340000,
+        "atOffsetMs": -60000,
         "sampleTime": "2026-12-14T11:45",
         "utcOffsetSeconds": -28800,
         "stale": true,
@@ -98,7 +97,7 @@
       "id": "06-provider-ttl-capped-at-60m",
       "description": "Provider validForMs > 60 min is capped at 60 min FRESH_MS",
       "cache": {
-        "at": 1797278340000,
+        "atOffsetMs": -60000,
         "sampleTime": "2026-12-14T10:59",
         "utcOffsetSeconds": -28800,
         "validForMs": 36000000,
@@ -112,7 +111,7 @@
       "id": "07-clock-skew-zero-tolerance-retrieval",
       "description": "Retrieval timestamp even 1 ms in the future is rejected (zero clock-skew tolerance)",
       "cache": {
-        "at": 1797278400001,
+        "atOffsetMs": 1,
         "sampleTime": "2026-12-14T11:45",
         "utcOffsetSeconds": -28800,
         "lat": 12,
@@ -125,7 +124,7 @@
       "id": "08-sample-after-retrieval-rejected",
       "description": "Provider sample time after cache.at retrieval time is rejected",
       "cache": {
-        "at": 1797278340000,
+        "atOffsetMs": -60000,
         "sampleTime": "2026-12-14T12:15",
         "utcOffsetSeconds": -28800,
         "lat": 12,
@@ -138,7 +137,7 @@
       "id": "09-utc-offset-validation",
       "description": "UTC offset outside +-14h or not an integer multiple of 60s is rejected",
       "cache": {
-        "at": 1797278340000,
+        "atOffsetMs": -60000,
         "sampleTime": "2026-12-14T11:45",
         "utcOffsetSeconds": 99999,
         "lat": 12,
@@ -151,7 +150,7 @@
       "id": "10-legacy-unqualified-no-sample-time",
       "description": "Legacy prom.deck.wx with cache.at only (no sampleTime) never upgrades to actual",
       "cache": {
-        "at": 1797278340000,
+        "atOffsetMs": -60000,
         "lat": 12,
         "lon": 34,
         "now": { "code": 0, "cloud": 5, "wind": 10 }
@@ -162,7 +161,7 @@
       "id": "11-string-condition-code-rejected",
       "description": "Non-integer now.code ('0') or unknown code (100) is rejected as condition-unqualified",
       "cache": {
-        "at": 1797278340000,
+        "atOffsetMs": -60000,
         "sampleTime": "2026-12-14T11:45",
         "utcOffsetSeconds": -28800,
         "lat": 12,
@@ -175,7 +174,7 @@
       "id": "12-storm-codes-map-to-rain",
       "description": "WMO thunderstorm codes 95/96/99 classify as canonical weather 'rain'",
       "cache": {
-        "at": 1797278340000,
+        "atOffsetMs": -60000,
         "sampleTime": "2026-12-14T11:45",
         "utcOffsetSeconds": -28800,
         "lat": 12,
@@ -188,7 +187,7 @@
       "id": "13-wind-bounds-clamp-and-omit",
       "description": "Wind 0..300 mph clamps to 160 kph; wind > 300 mph is omitted rather than failing qualification",
       "cache": {
-        "at": 1797278340000,
+        "atOffsetMs": -60000,
         "sampleTime": "2026-12-14T11:45",
         "utcOffsetSeconds": -28800,
         "lat": 12,
@@ -201,7 +200,7 @@
       "id": "14-forecast-explicit-isForecast-rejected",
       "description": "PR #107 68dd0be4: cache.isForecast === true rejected as forecast-rejected",
       "cache": {
-        "at": 1797278340000,
+        "atOffsetMs": -60000,
         "sampleTime": "2026-12-14T11:45",
         "utcOffsetSeconds": -28800,
         "isForecast": true,
@@ -215,7 +214,7 @@
       "id": "15-forecast-label-observationType-rejected",
       "description": "PR #107 68dd0be4: observationType ' Forecast ' rejected as forecast-rejected",
       "cache": {
-        "at": 1797278340000,
+        "atOffsetMs": -60000,
         "sampleTime": "2026-12-14T11:45",
         "utcOffsetSeconds": -28800,
         "observationType": " Forecast ",
@@ -229,7 +228,7 @@
       "id": "16-location-mismatch-rejected",
       "description": "Cache coordinates differing from active devicePlace rejected as location-mismatch",
       "cache": {
-        "at": 1797278340000,
+        "atOffsetMs": -60000,
         "sampleTime": "2026-12-14T11:45",
         "utcOffsetSeconds": -28800,
         "lat": 12,

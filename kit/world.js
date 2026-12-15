@@ -11,7 +11,7 @@
   var VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
   var FS = [
     "precision mediump float;",
-    "uniform vec2 R;uniform float T;uniform vec2 P;uniform float SCR;uniform float Z;uniform float FL;uniform vec3 A;uniform vec2 IR;uniform float Q;uniform float FY;uniform float BAND;",
+    "uniform vec2 R;uniform float T;uniform vec2 P;uniform float SCR;uniform float Z;uniform float FL;uniform vec3 A;uniform vec2 IR;uniform float Q;uniform float FY;uniform float BAND;uniform vec3 ATINT;uniform vec4 APAR;",
     "uniform sampler2D W;uniform sampler2D D;uniform sampler2D L;",
     "float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
     "float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}",
@@ -28,12 +28,14 @@
     "  vec2 off=P*(dep-.35)*.03+vec2(sin(T*.11),cos(T*.09))*.003*dep+vec2(0.,SCR*(.16+dep*.14));vec2 u=tuv+off;",
     "  vec3 col=texture2D(W,u).rgb;float li=texture2D(L,u).r;",
     "  float fl=.82+.12*sin(T*2.1+u.y*9.)+.06*sin(T*5.3+u.x*13.);",
-    "  vec3 warm=mix(A,vec3(1.,.93,.82),.55);col+=li*fl*warm*.34+li*li*.16;",
+    "  vec3 warm=mix(A,vec3(1.,.93,.82),.55);col+=li*fl*warm*.34*APAR.x+li*li*.16*APAR.x;",
     "  if(Q>.5){vec2 stp=(vec2(.5,.18)-u)*.05;float ray=texture2D(L,u+stp).r*.8+texture2D(L,u+stp*2.).r*.55+texture2D(L,u+stp*3.).r*.3;",
-    "    col+=mix(A,vec3(1.),.6)*ray*.07*(.75+.25*sin(T*.6+u.x*3.));}",
+    "    col+=mix(A,vec3(1.),.6)*ray*.07*APAR.x*(.75+.25*sin(T*.6+u.x*3.));}",
     /* mist on the far planes, drifting, plus bioluminescent depth motes in the painting's lit shafts */
-    "  float m=fbm(vec2(u.x*3.2+T*.025,u.y*5.-T*.012));col+=mix(A,vec3(.85,.9,1.),.6)*.10*pow(m,2.2)*(1.-dep)*smoothstep(.25,.75,u.y);",
-    "  if(Q>.5){for(int k=0;k<2;k++){float fk=float(k),gs=26.+fk*18.;vec2 gp=gl_FragCoord.xy/gs+vec2(sin(T*.22+fk)*0.4,-T*(.12+fk*.08));vec2 gi=floor(gp),gf=fract(gp)-.5;vec2 go=(vec2(h1(gi+fk*7.),h1(gi+19.+fk))-.5)*.55;float gd=length(gf-go);float on=step(.86,h1(gi+41.+fk))*(.4+.6*sin(T*1.8+h1(gi)*25.));col+=mix(A,vec3(.94,.97,1.),.45)*smoothstep(.08,0.,gd)*on*(.18+li*.35);}}",
+    "  float m=fbm(vec2(u.x*3.2+T*.025,u.y*5.-T*.012));col+=mix(A,vec3(.85,.9,1.),.6)*.10*APAR.y*pow(m,2.2)*(1.-dep)*smoothstep(.25,.75,u.y);",
+    "  if(Q>.5&&APAR.w>.05){for(int k=0;k<2;k++){float fk=float(k),gs=26.+fk*18.;vec2 gp=gl_FragCoord.xy/gs+vec2(sin(T*.22+fk)*0.4,-T*(.12+fk*.08));vec2 gi=floor(gp),gf=fract(gp)-.5;vec2 go=(vec2(h1(gi+fk*7.),h1(gi+19.+fk))-.5)*.55;float gd=length(gf-go);float on=step(.86,h1(gi+41.+fk))*(.4+.6*sin(T*1.8+h1(gi)*25.));col+=mix(A,vec3(.94,.97,1.),.45)*smoothstep(.08,0.,gd)*on*APAR.w*(.18+li*.35);}}",
+    /* V4.1 Living World continuous atmospheric modulation (identity when setAtmosphere is unused) */
+    "  col*=mix(vec3(1.),ATINT,.38)*APAR.z;",
     /* outside the painting: dark */
     "  float inside=step(0.,u.y)*step(u.y,1.)*step(0.,u.x)*step(u.x,1.);col*=inside;",
     /* reading down: darken; arrival: a soft bloom that fades */
@@ -92,7 +94,7 @@
     var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.bindAttribLocation(pr, 0, "a"); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return Promise.resolve(false);
     gl.useProgram(pr);
-    var U = {}; ["R", "T", "P", "SCR", "Z", "FL", "A", "IR", "Q", "FY", "BAND", "W", "D", "L"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    var U = {}; ["R", "T", "P", "SCR", "Z", "FL", "A", "IR", "Q", "FY", "BAND", "ATINT", "APAR", "W", "D", "L"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
     gl.uniform1i(U.W, 0); gl.uniform1i(U.D, 1); gl.uniform1i(U.L, 2);
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -117,15 +119,19 @@
       var scale = 0.8;
       function size() { var d = Math.min(1, devicePixelRatio || 1) * scale; cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d); gl.viewport(0, 0, cv.width, cv.height); }
       size(); addEventListener("resize", function () { size(); wake(); }, { passive: true });
-      var t0 = performance.now(), last = t0, raf = 0, lastDraw = 0, vis = true, bandCur = 0.19;
+      var t0 = performance.now(), last = t0, raf = 0, lastDraw = 0, vis = true, bandCur = 0.19, lost = false;
       function peeking() { return document.body && document.body.classList.contains("pk-world-peek"); }
       function scr() { return peeking() ? 0 : Math.max(0, (window.scrollY || 0) / Math.max(1, innerHeight)); }
       function draw(now) {
-        var T = (now - t0) / 1000;
+        if (lost) return;
+        var a = currentAtmo;
+        var T = ((now - t0) / 1000) * a.motionScale;
         var wantBand = peeking() ? 0.46 : 0.19;
-        bandCur += (wantBand - bandCur) * (still ? 1 : 0.14);
+        bandCur += (wantBand - bandCur) * (still || a.motionScale <= 0 ? 1 : 0.14);
         gl.uniform1f(U.BAND, bandCur);
-        gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.T, still ? 8 : T); gl.uniform2f(U.P, st.px, st.py);
+        gl.uniform3f(U.ATINT, a.tintRgb[0], a.tintRgb[1], a.tintRgb[2]);
+        gl.uniform4f(U.APAR, a.lightGain, a.mistGain, a.dimGain, a.motionScale);
+        gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.T, still || a.motionScale <= 0 ? 8 : T); gl.uniform2f(U.P, st.px, st.py);
         gl.uniform1f(U.SCR, scr()); gl.uniform1f(U.Z, st.z); gl.uniform1f(U.FL, st.fl); gl.uniform1f(U.Q, st.q);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
@@ -147,8 +153,12 @@
         }
         if (!still && vis && scr() < 1.4) raf = requestAnimationFrame(frame);
       }
-      function wake() { if (!raf) raf = requestAnimationFrame(frame); }
-      document.addEventListener("visibilitychange", function () { if (!document.hidden) { last = performance.now(); wake(); } });
+      function wake() { if (!raf && !lost) raf = requestAnimationFrame(frame); }
+      atmoRedraw = function () { if (still || currentAtmo.motionScale <= 0) draw(performance.now()); else wake(); };
+      cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+      cv.addEventListener("webglcontextrestored", function () { lost = false; draw(performance.now()); if (!still) wake(); });
+      document.addEventListener("visibilitychange", function () { if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; } } else { last = performance.now(); wake(); } });
+      addEventListener("pagehide", function () { if (raf) { cancelAnimationFrame(raf); raf = 0; } });
       addEventListener("scroll", function () { if (still) { draw(performance.now()); return; } wake(); }, { passive: true });
       addEventListener("pointermove", function (e) { st.tx = (e.clientX / innerWidth - 0.5) * 2; st.ty = (e.clientY / innerHeight - 0.5) * 2; wake(); }, { passive: true });
       addEventListener("deviceorientation", function (e) { if (e.gamma == null) return; st.tx = Math.max(-1, Math.min(1, e.gamma / 30)); st.ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); }, { passive: true });
@@ -159,5 +169,32 @@
     });
   }
 
-  window.PKWorld = { start: start };
+  var currentAtmo = { tintRgb: [1, 1, 1], lightGain: 1, mistGain: 1, dimGain: 1, motionScale: 1, variant: "default", mode: "explore" };
+  var atmoRedraw = null;
+
+  function setAtmosphere(atmo) {
+    if (!atmo || typeof atmo !== "object") return currentAtmo;
+    var rgb = Array.isArray(atmo.tintRgb) && atmo.tintRgb.length === 3 ? atmo.tintRgb : [1, 1, 1];
+    currentAtmo = {
+      tintRgb: [
+        Math.max(0.15, Math.min(1.4, Number(rgb[0]) || 1)),
+        Math.max(0.15, Math.min(1.4, Number(rgb[1]) || 1)),
+        Math.max(0.15, Math.min(1.4, Number(rgb[2]) || 1)),
+      ],
+      lightGain: Math.max(0.2, Math.min(1.8, Number(atmo.lightGain) || 1)),
+      mistGain: Math.max(0.1, Math.min(2.0, Number(atmo.mistGain) || 1)),
+      dimGain: Math.max(0.45, Math.min(1.15, Number(atmo.dimGain) || 1)),
+      motionScale: Math.max(0, Math.min(1.2, atmo.motionScale == null ? 1 : Number(atmo.motionScale))),
+      variant: String(atmo.variant || "default"),
+      mode: String(atmo.mode || "explore"),
+    };
+    if (atmoRedraw) {
+      try { atmoRedraw(); } catch (_) {}
+    }
+    return currentAtmo;
+  }
+
+  function getAtmosphere() { return currentAtmo; }
+
+  window.PKWorld = { start: start, setAtmosphere: setAtmosphere, getAtmosphere: getAtmosphere };
 })();
