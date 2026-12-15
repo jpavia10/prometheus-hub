@@ -34,3 +34,7 @@ Package 11-CONTINUITY-01, reviewed baseline main `ca0c7e6492b81697f3943656744524
 6. Security owner signs exact revision before any redesign or production release. No automatic approval from passing test totals.
 
 Current decision: **HOLD**. The documented flaws are source-confirmed candidates for independent reproduction; zero-critical-risk predicate is not met. The audit does not authorize any changes to the real vault, existing encrypted format, personal binder data, or protected Titan/Kin/Midas internals.
+
+## Draft-only lifecycle correction candidate
+
+The diagnostic branch now includes a narrow proposed mitigation for C03 and the pre-write portion of C04: hidden/pagehide/persisted pageshow always invalidate the operation generation and clear the editor, including when an unlock is still pending; a seal finishing encryption after cancellation exits before storage writes. The synthetic initialization script now executes rather than merely defining an arrow function. No cipher/KDF, envelope format, seed, or owner vault was changed. Post-write verification races, cross-tab writes, import authentication and schemas, backup scope, and independent acceptance remain unresolved. **HOLD remains; this candidate is for synthetic review, not production authorization.**

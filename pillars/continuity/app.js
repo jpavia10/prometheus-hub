@@ -410,9 +410,11 @@
     const text = $("#co-plain").value;
     if (!text.trim()) return need($("#co-plain"), "Write the runbook notes to seal first");
     if (String(pass).length < 8) return need($("#co-pass"), "The passphrase needs at least 8 characters");
-    vaultOp++;
+    const my = ++vaultOp;
     try {
       const env = await encryptText(text, pass);
+      // A hidden page or a newer operation invalidates a pending seal before storage is touched.
+      if (my !== vaultOp) return;
       const cur = S.get("vault", null);
       if (!keepPrevious(cur)) { toast("Could not keep a copy of the current vault, so nothing was sealed. Download it first."); return; }
       /* The text is cleared only once the sealed vault is saved, reads back the same, and that saved copy decrypts with this passphrase to
@@ -510,13 +512,8 @@
     let idleTimer = 0;
     function scrubPlaintextRam() {
       /* 2026-12-10: the auto-lock used to clear the fields but keep the decrypted text in memory, and the next repaint put it back */
-      if (unlockedText !== null) { lockVault("Continuity auto-locked: cleared the decrypted vault from memory."); return; }
-      document.querySelectorAll("textarea, input[type='password']").forEach((el) => {
-        if (el.id && /plain|secret|pass/i.test(el.id) && el.value) {
-          el.value = "";
-          toast("Continuity auto-locked: cleared decrypted RAM fields after inactivity.");
-        }
-      });
+      // Even an apparently locked page can have an asynchronous unlock or seal in flight.
+      lockVault();
     }
     function armIdleZeroizer() {
       clearTimeout(idleTimer);
@@ -524,6 +521,8 @@
     }
     ["pointerdown", "keydown", "input"].forEach((ev) => document.addEventListener(ev, armIdleZeroizer, { passive: true }));
     document.addEventListener("visibilitychange", () => { if (document.hidden) scrubPlaintextRam(); });
+    window.addEventListener("pagehide", scrubPlaintextRam);
+    window.addEventListener("pageshow", (e) => { if (e.persisted) scrubPlaintextRam(); });
     armIdleZeroizer();
 
     if (!host || typeof host.appendChild !== "function" || $("#co-ice-v2")) return;

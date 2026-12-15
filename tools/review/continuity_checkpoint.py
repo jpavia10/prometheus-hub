@@ -32,7 +32,7 @@ def setup(browser):
     page.on("console",lambda m:seen.update(console=seen["console"] or MARK in m.text))
     page.on("pageerror",lambda e:seen.update(error=True))
     page.on("dialog",lambda d:d.accept())
-    page.add_init_script("""()=>{if(localStorage.getItem('prometheus.continuity.binderSeedV1')===null){localStorage.setItem('prometheus.continuity.binderSeedV1','true');localStorage.setItem('prometheus.continuity.sections','[]');}}""")
+    page.add_init_script("""(()=>{if(localStorage.getItem('prometheus.continuity.binderSeedV1')===null){localStorage.setItem('prometheus.continuity.binderSeedV1','true');localStorage.setItem('prometheus.continuity.sections','[]');}})()""")
     page.goto(URL,wait_until="load")
     page.wait_for_function("!!window.CONTINUITY")
     env=page.evaluate("async ([text,pass])=>await CONTINUITY.encryptText(text,pass)",[MARK,PASS])
