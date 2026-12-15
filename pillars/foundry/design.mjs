@@ -84,7 +84,7 @@ async function save(e){
   if(!r.ok){if(r.code==="uncertain")held=true;status(r.error);return;}
   dirty=false;s=read();render();editor(mode);status("Revision appended and verified. Project stage and other records unchanged.");
  }catch(err){status(err.message);}
- finally{busy=false;controls.forEach(([e,disabled])=>{if(e.isConnected)e.disabled=disabled;});toggleFields();$("save").disabled=!s?.ok||!project||!navigator.locks||held;}
+ finally{busy=false;render();controls.forEach(([e,disabled])=>{if(e.isConnected)e.disabled=disabled;});toggleFields();$("save").disabled=!s?.ok||!project||!navigator.locks||held;}
 }
 $("editor").addEventListener("input",()=>{dirty=true;});
 $("editor").addEventListener("change",()=>{dirty=true;});
