@@ -12,6 +12,7 @@
        quests: [{ id, title, goal, text? }], marks: { at?, pending?, spent?, done? },
        knowledge: [{ id, name, text?, learned? }], standings: [{ id, who, label?, value, min?, max?, deeds? }] (R19, see there),
        promiseKinds: [{ id, name, kept?, broken?, text? }] (R24: what keeping and breaking a promise does here, see there),
+       laws: [{ id, name, who?, forbids | expects, at?, witness?, broken?, honoured?, text? }] (R26 laws and customs, see there),
        presentation: [{ when, cue, params? }] and origin (a branch's source); these last two are not part of the state. }
    Every change is a proposal first (step / proposeEdit), then commit(world, expectedRev, proposal) checks the base
    revision and returns the next world. A turn's proposal includes the world's own reaction (its rules, quests and
@@ -107,7 +108,7 @@
     return { schemaVersion: w.schemaVersion, fields: w.fields, values: w.values, facts: w.facts, characters: w.characters,
       places: some(w.places), charFields: some(w.charFields), relations: some(w.relations), rules: some(w.rules), events: some(w.events),
       quests: some(w.quests), marks: normMarks(w.marks), items: some(w.items), kinds: some(w.kinds), entities: some(w.entities), agendas: some(w.agendas),
-      knowledge: some(w.knowledge), standings: some(w.standings), promiseKinds: some(w.promiseKinds), markets: some(w.markets) };
+      knowledge: some(w.knowledge), standings: some(w.standings), promiseKinds: some(w.promiseKinds), markets: some(w.markets), laws: some(w.laws) };
   }
   /* marks: where the party is, the event waiting for an answer, rules that fire once and have fired, quests done. */
   function normMarks(m) {
@@ -130,6 +131,8 @@
       const keys = Object.keys(m.due).filter((k) => typeof m.due[k] === "string" && m.due[k]).sort();
       if (keys.length) { out.due = {}; for (const k of keys) out.due[k] = m.due[k]; }
     }
+    if (plain(m.broke)) { const keys = Object.keys(m.broke).filter((k) => Number.isSafeInteger(m.broke[k])).sort(); if (keys.length) { out.broke = {}; for (const k of keys) out.broke[k] = m.broke[k]; } } /* R26 */
+    if (Array.isArray(m.honoured) && m.honoured.length) out.honoured = m.honoured.slice().sort(); /* R26 */
     if (plain(m.vows)) {
       const keys = Object.keys(m.vows).filter((k) => typeof m.vows[k] === "string" && m.vows[k]).sort();
       if (keys.length) { out.vows = {}; for (const k of keys) out.vows[k] = m.vows[k]; }
@@ -140,7 +143,7 @@
   /* The parts of the state a definition change replaced, kept on its log entry so history can be walked back through it.
      Only parts that changed are kept; a change too large to keep (over LIMITS.prior, or past LIMITS.priorTotal for the whole log) is recorded without it, and history
      before it then can't be rebuilt, as in R1. */
-  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets"];
+  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets", "laws"];
   function priorOf(before, after) {
     const a = stateOf(before), b = stateOf(after), out = {};
     for (const k of PRIOR_KEYS) if (canonical(a[k] === undefined ? null : a[k]) !== canonical(b[k] === undefined ? null : b[k])) out[k] = a[k] === undefined ? null : clone(a[k]);
@@ -154,9 +157,9 @@
      (the event waiting for an answer), "char.<id>.<stat>", "rel.<id>", "rule.<id>" (a once-rule that has fired) or
      "quest.<id>" (a quest that's done). slot(w, path) reads, parses and writes the value behind a path. */
   const ID = /^[a-z0-9-]{1,64}$/;
-  const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets"].some((k) => some(w[k]));
-  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen|stand|known|vow|stock)\.[a-z0-9-]{1,64}|time\.(?:done|lost|opened|known|event|arrive|leave)\.[a-z0-9-]{1,64}|time\.rest(?:\.[a-z0-9-]{1,64})?)$/;
-  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile", "learned", "standing", "rest", "time", "promise", "kept", "broken", "trade"];
+  const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets", "laws"].some((k) => some(w[k]));
+  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen|stand|known|vow|stock|broke|honoured)\.[a-z0-9-]{1,64}|time\.(?:done|lost|opened|known|event|arrive|leave|law)\.[a-z0-9-]{1,64}|time\.rest(?:\.[a-z0-9-]{1,64})?)$/;
+  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile", "learned", "standing", "rest", "time", "promise", "kept", "broken", "trade", "breach", "honoured", "unseen"];
   const lower = (s) => String(s).toLowerCase();
   function work(w) {
     const st = { ...w, values: { ...w.values }, facts: w.facts.slice(), characters: w.characters.map((c) => (c.stats ? { ...c, stats: { ...c.stats } } : { ...c })) };
@@ -323,6 +326,7 @@
   function happeningName(w, key) {
     /* R23: a rest anywhere ("rest") or at one place ("rest.<place>") */
     if (key === "rest") return "resting";
+    if (/^law\./.test(key)) { const l = lawOf(w, key.slice(4)); return l ? `breaking ${l.name}` : null; } /* R26 */
     const r = /^rest\.([a-z0-9-]{1,64})$/.exec(key);
     if (r) { const p = placeOf(w, r[1]); return p ? `resting at ${p.name}` : null; }
     const m = /^(done|lost|opened|known|event|arrive|leave)\.([a-z0-9-]{1,64})$/.exec(key);
@@ -425,6 +429,7 @@
         get: (s) => s.standings.find((x) => x.id === sd.id).value, set: (s, v) => { s.standings.find((x) => x.id === sd.id).value = v; } };
     }
     if ((m = /^stock\.([a-z0-9-]{1,64})$/.exec(path))) return stockSlot(w, path, m[1]);
+    if ((m = /^(broke|honoured)\.([a-z0-9-]{1,64})$/.exec(path))) return lawSlot(w, m[1], m[2], path); /* R26 */
     if ((m = /^time\.(.+)$/.exec(path))) {
       const key = m[1], what = happeningName(w, key);
       if (!what) return null;
@@ -501,6 +506,7 @@
     let m;
     if (!t) return { error: "A condition is empty." };
     if (/^always$/i.test(t)) return { test: () => true };
+    const lc = lawCond(w, t); if (lc) return lc; /* R26: "<Law> is broken" */
     /* R19: "knows <something>", "doesn't know <something>" and "turns since <happening> >= N". A world's own field or
        trait whose name happens to begin the same way is read as itself first. */
     if (some(w.knowledge) && (m = /^(?:(?:the party|we|everyone)\s+)?(knows?|(?:does\s+not|doesn['’]t|do\s+not|don['’]t)\s+know|not\s+knows?)\s+(.+)$/i.exec(t)) && !findTarget(w, t, true)) {
@@ -592,6 +598,7 @@
     if ((w.markets || []).some((mk) => has(mk, "restock") && restWhen(w, mk.restock))) return true; /* R25: a market that restocks on a rest */
     const restKey = (k) => k === "rest" || /^rest\./.test(k);
     if ((w.standings || []).some((sd) => (sd.deeds || []).some((d) => { const x = readDeed(w, d.on); return x.kind === "happen" && restKey(x.key); }))) return true;
+    if (lawRests(w)) return true; /* R26: a law or custom whose deed is a rest */
     for (const k of watchedKeys(w)) if (restKey(k)) return true;
     return false;
   }
@@ -617,7 +624,7 @@
     if ((m = /^every\s+(\d{1,3})\s+turns$/i.exec(t))) return Number(m[1]) >= 1 ? { kind: "every", n: Number(m[1]) } : { error: "Every 1 turn or more." };
     if ((m = /^while\s+(.+)$/i.exec(t))) { const c = readCond(w, m[1]); return c.error ? c : { kind: "while", cond: c }; }
     const c = readCond(w, t);
-    return c.error ? c : { kind: "edge", cond: c };
+    return c.error ? c : { kind: c.now ? "while" : "edge", cond: c }; /* R26: "<Law> is broken" acts each turn it is broken */
   }
   /** An effect list for a rule, an event or a choice: clauses joined by ";", each a change or "fact: …". */
   function readList(w, text, opts = {}) {
@@ -684,6 +691,7 @@
     }
     const ev = eventByTitle(w, t) || ((m = /^(.+?)\s+(?:happened|happening|came)$/i.exec(t)) && eventByTitle(w, m[1]));
     if (ev) return { key: "event." + ev.id };
+    if (some(w.laws) && (m = /^(?:breaking|the breaking of|a breach of)\s+(.+)$/i.exec(t)) && lawByName(w, m[1])) return { key: "law." + lawByName(w, m[1]).id }; /* R26 */
     /* R23: "resting" (anywhere) or "resting at <place>", read after an event's own title so no older world changes meaning */
     if ((m = REST_HAPPENING.exec(t))) {
       if (!m[1]) return { key: "rest" };
@@ -731,6 +739,7 @@
     /* R23: a rest takes place only on a turn whose action was a rest (never by a hand edit), at where the party is */
     if (key === "rest") return !!rested;
     if (key.startsWith("rest.")) return !!rested && at(b) === key.slice(5);
+    if (key.startsWith("law.")) return lawBroke(a, b, key.slice(4)); /* R26: a breach, read from the record */
     const m = /^(done|lost|opened|known|event|arrive|leave)\.(.+)$/.exec(key), id = m[2];
     if (m[1] === "event") return (drawn || []).includes(id);
     if (m[1] === "arrive") return at(b) === id && at(a) !== id;
@@ -767,6 +776,7 @@
       case "arrive": return `the party came to ${p.name}`;
       case "leave": return `the party left ${p.name}`;
       case "rest": return `the party rested at ${p.name}`;
+      case "law": return `${lawOf(w, id).name} was broken`; /* R26 */
       default: return `${e.title} happened`;
     }
   }
@@ -781,6 +791,7 @@
       for (const k of w.knowledge || []) if (has(k, "learned")) see(readCond(w, k.learned));
       for (const c of w.presentation || []) if (!/^always$/i.test(c.when)) see(readCond(w, c.when));
       for (const mk of w.markets || []) { if (has(mk, "restock")) see(readTrigger(w, mk.restock)); for (const pr of mk.prices || []) see(readCond(w, pr.when)); }
+      for (const l of w.laws || []) if (has(l, "witness")) see(readCond(w, l.witness)); /* R26 */
     } catch (_) { /* a damaged script is reported by validation */ }
     return out;
   }
@@ -1349,6 +1360,256 @@
     return out;
   }
 
+  /* ---------- R26 Laws and customs: what a place, a codex entry or the whole world forbids or expects ----------
+     A world opts in with laws: [{ id, name, who?, forbids | expects, at?, witness?, broken?, honoured?, text? }].
+     Nothing is built in: a blank world has no law, no custom and no authority until its author writes one, and a world
+     without laws reads, plays and hashes exactly as before.
+       who       who holds it: a place or a codex entry (a guild, a temple); left out, the whole world holds it.
+       forbids   the deeds it forbids, or expects: the deeds it expects (exactly one of the two), in the world's own
+                 words, read like a standing's deeds (R19): "taking from Old Shrine", "arriving at Gate", "leaving Inn",
+                 "choosing Lie", "resting at Inn", "learning <something>", "completing <quest>", an event's title, and
+                 two that only laws read: "trading [at <place or market>]" and "breaking a promise [to <Who>]".
+       at        where it applies: places by id. Left out, it applies at the place that holds it, or where the codex entry
+                 holding it stands; a law held by the world, or by an entry that stands nowhere, applies everywhere.
+       witness   a condition (readCond): a deed is witnessed only while it holds, and a deed done unseen breaks nothing.
+       broken / honoured  what follows, in the world's own effect grammar, and only what the author wrote. A law that
+                 forbids is broken by doing any of its deeds where it applies. A custom that expects is honoured the first
+                 time one of its deeds is done during a stay where it applies (each turn, where it applies everywhere),
+                 and broken when the party leaves those places without having honoured it.
+     A breach is recorded at marks.broke[<law>] = the turn (path "broke.<law>"), and an expected deed already honoured
+     during the current stay at marks.honoured (path "honoured.<law>"). Conditions read "<Law> is broken" (this turn; as a
+     rule's or pursuit's when it acts every turn it holds) and "turns since breaking <Law> >= N"; a standing's deed may be
+     "breaking <Law>". Laws are judged right after the action's own deeds (so rules, pursuits, quests and events answer
+     them the same turn) and again after the world's reactions (a promise come due, an event); a law's own consequences
+     never break another law. Every breach, honour and unseen deed is a named beat ("breach", "honoured", "unseen"). */
+  const LAW = { laws: 24, deeds: 6, at: 12 };
+  const lawOf = (w, id) => (w.laws || []).find((l) => l.id === id) || null;
+  const lawByName = (w, name) => byName(w.laws, name, (l) => l.name);
+  const lawDeeds = (law) => law.forbids || law.expects || [];
+  const lawHeld = (w, law) => (law.who ? (standerOf(w, law.who) || { name: law.who }).name : "the whole world");
+  /** Where a law applies: the places its author named, else the place that holds it, else where the codex entry holding it stands; null is everywhere. */
+  function lawScope(w, law) {
+    if (some(law.at)) return law.at;
+    if (law.who && placeOf(w, law.who)) return [law.who];
+    const e = law.who ? (w.entities || []).find((x) => x.id === law.who) : null;
+    return e && e.place ? [e.place] : null;
+  }
+  const lawApplies = (w, law, at) => { const sc = lawScope(w, law); return !sc || (!!at && sc.includes(at)); };
+  const LAW_DEEDS = `Try "taking from <place>", "<place> remembers <words>", "choosing <choice>", "completing <quest>", "arriving at <place>", "leaving <place>", "resting at <place>", "learning <something>", "trading at <place>", "breaking a promise" or an event's title.`;
+  /** A deed a law answers to. -> { kind, ... } | { error }. R19's deeds, plus trading and breaking a promise. */
+  function readLawDeed(w, text) {
+    const t = String(text == null ? "" : text).trim().replace(/[.!]$/, "").trim();
+    let m;
+    if ((m = /^(?:trading|buying|selling|bartering)(?:\s+(?:at|with|in|from|to)\s+(.+))?$/i.exec(t))) {
+      if (!some(w.markets)) return { error: "No one trades in this world, so trading can't be a deed here." };
+      if (!m[1]) return { kind: "trade" };
+      const who = traderByName(w, m[1]);
+      if (!who || !(w.markets || []).some((mk) => mk.who === who.id || marketPlace(w, mk) === who.id)) return { error: `No one trades at "${m[1].trim()}".` };
+      return { kind: "trade", where: who.id };
+    }
+    if ((m = /^breaking\s+(?:a|the|their|its|any|one's|our)\s+(?:promise|word|vow|oath)s?(?:\s+to\s+(.+))?$/i.exec(t)) && !lawByName(w, t.replace(/^breaking\s+/i, ""))) {
+      if (!some(w.promiseKinds)) return { error: "This world has no promises to break." };
+      if (!m[1]) return { kind: "vow" };
+      const to = promiseeByName(w, m[1]);
+      return to ? { kind: "vow", to: to.id } : { error: `There's no one or nowhere called "${m[1].trim()}" to be promised anything.` };
+    }
+    const d = readDeed(w, t);
+    if (d.kind === "happen" && /^law\./.test(d.key)) return { error: "A law answers what the party does, not another law." };
+    return d.error ? { error: `"${t}" isn't a deed this world can notice. ${LAW_DEEDS}` } : d;
+  }
+  /** Why a law's deed counts between two states of one turn, in words, or null. Only recorded things count. */
+  function lawCause(w, d, a, b, ctx) {
+    if (d.kind === "trade") {
+      const mk = (ctx.traded || []).map((id) => (w.markets || []).find((x) => x.id === id)).find((x) => x && (!d.where || x.who === d.where || marketPlace(w, x) === d.where));
+      return mk ? `the party traded with ${traderName(w, mk)}` : null;
+    }
+    if (d.kind === "vow") {
+      const was = new Map(promisesOf(w, a).map((v) => [v.id, v.state]));
+      const hit = promisesOf(w, b).filter((v) => v.state === "broken" && was.get(v.id) !== "broken" && (!d.to || v.to === d.to));
+      return hit.length ? andList(hit.map((v) => `${v.who} broke a promise to ${v.toName}`)) : null;
+    }
+    return deedCause(w, d, a, b, ctx.factsFrom, ctx.picked, ctx.drawn, ctx.rested);
+  }
+  /* did a law's breach take place between two states of one turn (a standing's "breaking <Law>", "turns since breaking <Law>") */
+  const lawBroke = (a, b, id) => { const x = (s) => (s.marks && s.marks.broke && has(s.marks.broke, id) ? s.marks.broke[id] : null); return x(b) !== null && x(b) !== x(a); };
+  /** lawsJudge: the laws' answer to the deeds done between `a` and `s` (a working state of the turn being played). io
+      carries the turn's own touch, beat, runList and errors, so every change is recorded and previewed like any other.
+      All verdicts are reached before any consequence runs, so one law's consequences never break another law. */
+  function lawsJudge(w, a, s, ctx, io) {
+    const at = (x) => (x.marks && x.marks.at) || "", pa = at(a), pb = at(s), out = [];
+    for (const law of w.laws || []) {
+      const scope = lawScope(w, law), inA = !scope || scope.includes(pa), inB = !scope || scope.includes(pb);
+      const flagged = !!scope && markIn(s, "honoured", law.id);
+      if (!inA && !inB) { if (flagged) out.push({ law, kind: "clear" }); continue; } /* the party was moved away by hand */
+      const why = [];
+      for (const on of lawDeeds(law)) { const d = readLawDeed(w, on); const c = d.error ? null : lawCause(w, d, a, s, ctx); if (c && !why.includes(c)) why.push(c); }
+      const seen = !has(law, "witness") || readCond(w, law.witness).test(s), cause = andList(why);
+      if (law.forbids) { if (why.length) out.push({ law, kind: seen ? "breach" : "unseen", why: cause, verb: "broken" }); continue; }
+      const left = !!scope && inA && !inB && !!pa;
+      if (why.length && !flagged) out.push({ law, kind: seen ? "honoured" : "unseen", why: cause, verb: "honoured", stay: seen && !!scope && !left });
+      else if (left && !flagged && !why.length) out.push({ law, kind: seen ? "breach" : "unseen", why: `the party left ${placeOf(w, pa).name} without ${andList(lawDeeds(law))}`, verb: "broken" });
+      if (left && flagged) out.push({ law, kind: "clear" });
+    }
+    const said = (t) => String(t).trim().replace(/[.!]$/, "");
+    for (const v of out) {
+      const { law } = v;
+      if (v.kind === "clear") { const sl = slot(w, "honoured." + law.id); io.touch(sl); sl.set(s, false); continue; }
+      if (v.kind === "unseen") { io.beat("unseen", `Unseen: ${v.why}. ${law.name} holds only when ${said(law.witness)}, so it isn't ${v.verb}.`); continue; }
+      const then = v.kind === "breach" ? law.broken : law.honoured;
+      if (v.kind === "breach") { const sl = slot(w, "broke." + law.id); io.touch(sl); sl.set(s, ctx.turn); }
+      if (v.stay) { const sl = slot(w, "honoured." + law.id); io.touch(sl); sl.set(s, true); }
+      io.beat(v.kind, `${law.name} is ${v.verb}: ${v.why}.${then ? ` What follows: ${said(then)}.` : ""}`);
+      if (then) io.runList(then);
+    }
+  }
+  /* the record behind "broke.<law>" (the turn it was last broken) and "honoured.<law>" (honoured during this stay) */
+  function lawSlot(w, kind, id, path) {
+    const law = lawOf(w, id);
+    if (!law) return null;
+    if (kind === "broke") {
+      const def = { id: "broke", label: `${law.name} (last broken)`, type: "stamp" };
+      return { path, label: def.label, type: "stamp", def, parse: (raw) => (raw === "" || Number.isSafeInteger(raw) ? { value: raw } : { error: "A turn is a whole number." }),
+        get: (s) => (s.marks && s.marks.broke && has(s.marks.broke, id) ? s.marks.broke[id] : ""),
+        set: (s, v) => { const b = { ...((s.marks && s.marks.broke) || {}) }; if (v === "" || v === undefined) delete b[id]; else b[id] = v; s.marks = { ...(s.marks || {}), broke: b }; settle(s); } };
+    }
+    if (!law.expects || !lawScope(w, law)) return null;
+    const def = { id: "mark", label: `${law.name} (honoured here)`, type: "boolean", default: false };
+    return { path, label: def.label, type: "boolean", def, parse: (raw) => parseValue(def, raw), get: (s) => markIn(s, "honoured", id), set: (s, v) => setMember(s, "honoured", id, v) };
+  }
+  /** "<Law> is broken" (this turn), as a condition. -> { test, now } | null when the words don't name a law. */
+  function lawCond(w, t) {
+    if (!some(w.laws)) return null;
+    const m = /^(?:when\s+)?(.+?)\s+(?:is|was|has been|gets|got)\s+(?:broken|breached)(?:\s+this\s+turn)?$/i.exec(t);
+    const law = m && lawByName(w, m[1]);
+    if (!law || findTarget(w, t, true)) return null;
+    return { now: true, test: (s) => !!(s.marks && s.marks.broke && s.marks.broke[law.id] === (s.turns || 0)) };
+  }
+  /** Words that would break or honour a law by saying so ("break the Shrine Law", "the Shrine Law is broken") -> the law, or null. */
+  function lawClaim(w, clause) {
+    if (!w || !some(w.laws)) return null;
+    const t = String(clause == null ? "" : clause).trim().replace(/[.!]$/, "").trim();
+    let m;
+    if ((m = /^(?:(?:we|the party|the crew|everyone)\s+)?(?:break|breaks|broke|breach|breaches|breached|honou?r|honou?rs|honou?red|keep|keeps|kept|obey|obeys|obeyed)\s+(.+)$/i.exec(t)) && lawByName(w, m[1])) return lawByName(w, m[1]);
+    if ((m = /^(.+?)\s+(?:is|was|has been|gets|got)\s+(?:broken|breached|honou?red|kept|obeyed)(?:\s+this\s+turn)?$/i.exec(t)) && lawByName(w, m[1]) && !findTarget(w, t, true)) return lawByName(w, m[1]);
+    return null;
+  }
+  const lawClaimError = (law) => `${law.name} is broken or honoured only by what the party does where it holds, so it can't be by saying so.`;
+  /* does a law's deed make this world answer a rest (R23: then "rest" is a verb here) */
+  const lawRests = (w) => (w.laws || []).some((l) => lawDeeds(l).some((on) => { const d = readLawDeed(w, on); return d.kind === "happen" && (d.key === "rest" || /^rest\./.test(d.key)); }));
+  function checkLaw(l) {
+    if (!plain(l) || !ID.test(l.id) || !keysOnly(l, ["id", "name", "who", "forbids", "expects", "at", "witness", "broken", "honoured", "text"])) return ["A law is damaged."];
+    const errs = [], who = okName(l.name, LIMITS.label) ? l.name : "A law";
+    if (!okName(l.name, LIMITS.label) || /[;|]/.test(l.name)) errs.push(`A law or custom needs a name of up to ${LIMITS.label} characters, without semicolons.`);
+    if (has(l, "who") && (typeof l.who !== "string" || !ID.test(l.who))) errs.push(`${who} is held by a place or a codex entry.`);
+    if (has(l, "forbids") === has(l, "expects")) errs.push(`${who} either forbids some deeds or expects them.`);
+    const deeds = l.forbids || l.expects;
+    if (deeds !== undefined && (!Array.isArray(deeds) || !deeds.length || deeds.length > LAW.deeds || !deeds.every((d) => okName(d, 200) && !/;/.test(d))))
+      errs.push(`${who} names 1 to ${LAW.deeds} deeds, one to a line.`);
+    if (has(l, "at") && (!Array.isArray(l.at) || !l.at.length || l.at.length > LAW.at || !l.at.every((x) => typeof x === "string" && ID.test(x)) || new Set(l.at).size !== l.at.length))
+      errs.push(`${who} applies at 1 to ${LAW.at} places (leave it out to use the holder's own).`);
+    for (const k of ["witness", "broken", "honoured"]) if (!optText(l, k, k === "witness" ? 200 : LIMITS.text)) errs.push(`${who}: ${k === "witness" ? "the condition for being seen" : `what ${k === "broken" ? "breaking" : "honouring"} it brings`} is too long or empty.`);
+    if (!optText(l, "text", LIMITS.text)) errs.push(`${who}: its description is limited to ${LIMITS.text} characters.`);
+    if (has(l, "forbids") && has(l, "honoured")) errs.push(`${who} forbids, and not doing something is never recorded, so it can't be honoured. Write a custom that expects a deed for that.`);
+    return errs;
+  }
+  /* cross references: who holds each law, where it applies, its name */
+  function checkLaws(w) {
+    const errs = [];
+    if (new Set(w.laws.map((l) => lower(l.name))).size !== w.laws.length) errs.push("Two laws or customs share a name.");
+    for (const l of w.laws) {
+      if (l.who && !standerOf(w, l.who)) errs.push(`${l.name} is held by a place or codex entry that isn't in the world.`);
+      for (const p of l.at || []) if (!placeOf(w, p)) errs.push(`${l.name} applies somewhere that isn't in the world.`);
+      if (l.expects && has(l, "broken") && !lawScope(w, l)) errs.push(`${l.name} applies everywhere, so the party never leaves it and it can't be broken. Name where it applies, or leave out what breaking it brings.`);
+    }
+    return errs;
+  }
+  /* every deed, witness and consequence must read against this world: a law never names what isn't there */
+  function lawScriptErrs(w) {
+    const errs = [];
+    for (const l of w.laws || []) {
+      for (const on of lawDeeds(l)) { const d = readLawDeed(w, on); if (d.error) errs.push(`${l.name}: ${d.error}`); }
+      if (has(l, "witness")) { const c = readCond(w, l.witness); if (c.error) errs.push(`${l.name}: ${c.error}`); }
+      for (const k of ["broken", "honoured"]) if (has(l, k)) {
+        const r = readList(w, l[k]);
+        if (r.error) errs.push(`${l.name}: ${r.error}`);
+        else if (r.list.some((x) => x.promise)) errs.push(`${l.name}: a law's consequence can't make a promise.`);
+      }
+    }
+    return errs;
+  }
+  /* the marks laws keep: a breach's turn for a law that is there and a turn already played; honoured flags for customs with a place */
+  function lawMarkErrs(w, n) {
+    const errs = [];
+    for (const id of Object.keys(n.broke || {})) if (!lawOf(w, id) || n.broke[id] > w.turns) { errs.push("The world's record of broken laws is damaged."); break; }
+    for (const id of n.honoured || []) { const l = lawOf(w, id); if (!l || !l.expects || !lawScope(w, l)) { errs.push("A custom marked as honoured isn't a custom with a place in this world."); break; } }
+    if (new Set(n.honoured || []).size !== (n.honoured || []).length) errs.push("The world's marks repeat.");
+    return errs;
+  }
+  /* after a definition change: forget breaches of laws that are gone, and honours that no longer fit */
+  function tidyLawMarks(w) {
+    const m = w.marks;
+    if (!m || (!m.broke && !m.honoured)) return;
+    const broke = {};
+    for (const id of Object.keys(m.broke || {})) if (lawOf(w, id)) broke[id] = m.broke[id];
+    const honoured = (m.honoured || []).filter((id) => { const l = lawOf(w, id); return l && l.expects && lawApplies(w, l, m.at || "") && !!lawScope(w, l); });
+    w.marks = { ...m, broke, honoured }; settle(w);
+  }
+  /** Why a place or a codex entry can't be removed while a law depends on it (it holds the law, or the law applies there), or null. */
+  function lawBlock(w, id) {
+    const l = (w.laws || []).find((x) => x.who === id || (x.at || []).includes(id));
+    return l ? `${l.name} ${l.who === id ? "is held" : "applies"} there. Change or remove that law first.` : null;
+  }
+  /* "taking from Old Shrine\narriving at Gate" <-> ["taking from Old Shrine", "arriving at Gate"]; places by name, comma separated */
+  function makeLaw(input, w, old) {
+    const pick = (k) => (input[k] === undefined && old ? old[k] : input[k]);
+    const l = { id: old ? old.id : tidy(input.id) || newId("lw"), name: tidy(pick("name")) };
+    const rawWho = input.who === undefined ? (old ? old.who || "" : "") : tidy(input.who);
+    if (rawWho && !/^(?:the\s+)?(?:whole\s+)?world$/i.test(rawWho)) {
+      const p = some(w.places) ? placeValue(w, rawWho) : { error: true }, e = (w.entities || []).find((x) => x.id === rawWho || lower(x.name) === lower(rawWho));
+      const id = !p.error && p.value ? p.value : e ? e.id : null;
+      if (!id) return { error: `There's no place or codex entry called "${rawWho}" to hold a law.` };
+      l.who = id;
+    }
+    const mode = tidy(input.rule === undefined ? (old ? (old.expects ? "expects" : "forbids") : "forbids") : input.rule).toLowerCase();
+    if (!["forbids", "expects"].includes(mode)) return { error: "A law either forbids some deeds or expects them." };
+    const raw = input.deeds === undefined ? (old ? lawDeeds(old) : []) : Array.isArray(input.deeds) ? input.deeds : tidy(input.deeds).split(/\n+/);
+    const deeds = raw.map(tidy).filter(Boolean);
+    if (!deeds.length) return { error: `Name what ${l.name || "the law"} ${mode === "forbids" ? "forbids" : "expects"}: one deed to a line, such as “taking from Old Shrine”.` };
+    l[mode] = deeds;
+    const at = input.at === undefined ? (old ? old.at || [] : []) : Array.isArray(input.at) ? input.at : tidy(input.at).split(/\s*[,\n]\s*/).filter(Boolean);
+    const places = [];
+    for (const x of at) {
+      const p = (w.places || []).find((y) => y.id === x || lower(y.name) === lower(tidy(x)) || lower(y.name.replace(/^the\s+/i, "")) === lower(tidy(x).replace(/^the\s+/i, "")));
+      if (!p) return { error: `There's no place called "${tidy(x)}" for ${l.name || "the law"} to apply at.` };
+      if (!places.includes(p.id)) places.push(p.id);
+    }
+    if (places.length) l.at = places;
+    for (const k of ["witness", "broken", "honoured", "text"]) setOpt(l, k, pick(k));
+    return { item: l };
+  }
+  /** The laws and customs that hold where the party is now (everywhere-laws included), for the stage. */
+  function lawsHere(world) {
+    if (!world || !some(world.laws) || !validateWorld(world).ok) return [];
+    const marks = world.marks || {}, at = marks.at || "";
+    return world.laws.filter((l) => lawApplies(world, l, at)).map((l) => ({ id: l.id, name: l.name, held: lawHeld(world, l), ...(l.forbids ? { forbids: l.forbids.slice() } : { expects: l.expects.slice() }),
+      everywhere: !lawScope(world, l), ...(l.witness ? { witness: l.witness } : {}), ...(l.text ? { text: l.text } : {}),
+      ...(l.expects && lawScope(world, l) ? { honoured: (marks.honoured || []).includes(l.id) } : {}),
+      ...(marks.broke && has(marks.broke, l.id) ? { lastBroken: marks.broke[l.id] } : {}) }));
+  }
+  /* R26 in the brief, only in a world with laws: each law, who holds it, what it forbids or expects, where, when it is
+     seen and what follows, whether it holds where the party is, and how long ago it was last broken */
+  function lawsBrief(world) {
+    if (!some(world.laws)) return {};
+    const marks = world.marks || {}, at = marks.at || "";
+    return { laws: world.laws.map((l) => { const sc = lawScope(world, l);
+      return { name: l.name, heldBy: lawHeld(world, l), ...(l.forbids ? { forbids: l.forbids.slice() } : { expects: l.expects.slice() }),
+        where: sc ? sc.map((p) => placeOf(world, p).name) : "everywhere", here: lawApplies(world, l, at), ...(l.witness ? { seenOnlyWhen: l.witness } : {}),
+        ...(l.broken ? { broken: l.broken } : {}), ...(l.honoured ? { honoured: l.honoured } : {}), ...(l.text ? { text: l.text } : {}),
+        ...(marks.broke && has(marks.broke, l.id) ? { lastBrokenTurnsAgo: world.turns - marks.broke[l.id] } : {}) }; }) };
+  }
+  /* "taking from Old Shrine" lines for the sheet, and back */
+  const lawLines = (law) => lawDeeds(law).join("\n");
+
   /* ---------- R2 shapes ---------- */
   const okName = (s, n = 80) => okText(s, n) && !!s.trim() && s === s.trim();
   const keysOnly = (o, allowed) => Object.keys(o).every((k) => allowed.includes(k));
@@ -1530,6 +1791,7 @@
     errs.push(...listErrs(w, "standings", LIMITS.standings, checkStanding, "Standings"));
     errs.push(...listErrs(w, "promiseKinds", LIMITS.promiseKinds, checkPromiseKind, "Kinds of promise"));
     errs.push(...listErrs(w, "markets", TRADE.markets, checkMarket, "Markets"));
+    errs.push(...listErrs(w, "laws", LAW.laws, checkLaw, "Laws and customs"));
     if (errs.length) return errs;
     if (some(w.promiseKinds) && new Set(w.promiseKinds.map((k) => lower(k.name))).size !== w.promiseKinds.length) errs.push("Two kinds of promise share a name.");
     const places = w.places || [], cfs = w.charFields || [];
@@ -1585,6 +1847,7 @@
       }
     }
     if (some(w.markets)) errs.push(...checkMarkets(w));
+    if (some(w.laws)) errs.push(...checkLaws(w)); /* R26 */
     const pairs = new Set();
     for (const r of w.relations || []) {
       if (!w.characters.some((c) => c.id === r.a) || !w.characters.some((c) => c.id === r.b)) errs.push(`${r.label} joins someone who isn't in the world.`);
@@ -1594,7 +1857,7 @@
     }
     if (has(w, "marks")) {
       const m = w.marks, n = normMarks(m);
-      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done", "due", "over", "opened", "lost", "seen", "known", "time", "vows"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
+      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done", "due", "over", "opened", "lost", "seen", "known", "time", "vows", "broke", "honoured"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
       else {
         if (n.at && !places.some((p) => p.id === n.at)) errs.push("The party is somewhere that isn't in the world.");
         if (n.pending && !(w.events || []).some((e) => e.id === n.pending && some(e.choices))) errs.push("The waiting event isn't in the world.");
@@ -1632,6 +1895,7 @@
             if (open > LIMITS.openVows) errs.push(`Up to ${LIMITS.openVows} promises can be open at once.`);
           }
         }
+        if (n.broke || n.honoured) errs.push(...lawMarkErrs(w, n)); /* R26 */
         if (n.due) {
           const ids = Object.keys(n.due);
           if (ids.length > MAX_DUE || ids.some((id) => !ID.test(id))) errs.push("The foretold changes are damaged.");
@@ -1684,6 +1948,7 @@
       if (fixed.trim()) add(`${k.name}, when ${x}`, readList(w, fixed, { inPromise: true }));
     }
     errs.push(...tradeScriptErrs(w));
+    errs.push(...lawScriptErrs(w)); /* R26 */
     return errs;
   }
 
@@ -1844,7 +2109,7 @@
     if (!Number.isSafeInteger(w.turns) || w.turns < 0) errors.push("The turn count must be a whole number.");
     if (!Array.isArray(w.log) || !w.log.length || w.log.length > LIMITS.log) errors.push(`The log keeps 1 to ${LIMITS.log} entries.`);
     for (const k of Object.keys(w)) if (!["id", "schemaVersion", "rev", "createdAt", "updatedAt", "visibility", "name", "premise", "seed", "fields", "values", "facts", "characters", "turns", "log",
-      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets"].includes(k)) errors.push(`Unknown world property ${k}.`);
+      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets", "laws"].includes(k)) errors.push(`Unknown world property ${k}.`);
     if (!errors.length) errors.push(...checkModel(w));
     /* the history is only worth checking once the current state itself is sound */
     if (!errors.length) errors.push(...historyChecked(w));
@@ -2199,6 +2464,7 @@
       return true;
     };
     /* R25: one trade's changes, all or nothing, with a beat that names it and its price */
+    const traded = []; /* R26: the markets traded with this turn, for a law's "trading at" */
     const trade = (tr) => {
       const d = dealOf(world, st, tr);
       if (d.error) { errors.push(d.error); return; }
@@ -2206,6 +2472,7 @@
       if (r.error) { errors.push(r.error); return; }
       for (const [sl, v] of r.moves) { touch(sl); sl.set(st, v); }
       beat("trade", dealBeat(world, st, d));
+      traded.push(d.mk.id);
     };
     /* R19: what the party learns and the standing it has come only from the world itself, never from saying so */
     const bySaying = (text) => { const r = readList(world, text); return !r.error && r.list.some((x) => x.learn || (x.op && x.op.slot.standing)); };
@@ -2295,6 +2562,7 @@
     for (const clause of clauses) {
       let m;
       if ((m = /^fact\s*[:\-–—]\s*(.+)$/i.exec(clause))) { addFact(m[1].trim()); continue; }
+      const claim = lawClaim(world, clause); if (claim) { errors.push(lawClaimError(claim)); continue; } /* R26 */
       const ln = readLearn(world, clause);
       if (ln && !ln.error) { errors.push(`${ln.name} is learned only through the world itself: a rule, an event, a choice or a discovery.`); continue; }
       const om = readOmen(world, clause);
@@ -2416,6 +2684,10 @@
       /* R19: what the action itself did (an answer, an arrival, a taking, a memory, a discovery) ripples first, so the
          world's rules, pursuits, quests and events can answer it this same turn */
       discover(); stamp();
+      /* R26: laws and customs answer the action's own deeds before anything else, so the world can answer a breach this turn */
+      const lawful = some(world.laws), lawIO = { touch, beat, errors, runList: (t) => runList(t, { clamp: true, forced: true }) };
+      if (lawful) { lawsJudge(world, world, st, { factsFrom: world.facts.length, picked: chosen, drawn, rested, traded, turn: turnNo }, lawIO); stamp(); }
+      const lawMid = lawful ? work(st) : null, lawFacts = st.facts.length;
       const rippling = some(world.standings);
       if (rippling) ripple(world, world.facts.length, chosen, rested); /* a rest is the action's own deed */
       const mid = rippling ? work(st) : null, midFacts = st.facts.length;
@@ -2466,6 +2738,7 @@
       if (keep()) { stamp(); quests(); }
       discover(); stamp();
       draw(moved); stamp();
+      if (lawful) { lawsJudge(world, lawMid, st, { factsFrom: lawFacts, picked: "", drawn, rested: false, traded: [], turn: turnNo }, lawIO); stamp(); } /* R26: and the reactions' deeds */
       /* and what the world's own reactions did (a quest won or lost, an event's effects) ripples last */
       if (rippling) ripple(mid, midFacts, "", false);
     }
@@ -2540,7 +2813,7 @@
       edit: rules, pursuits, quests, discoveries, events and standings answer only turns, so a correction is never a deed. */
   function proposeEdit(world, path, raw) {
     const ok = world && Array.isArray(world.fields) && validateWorld(world).ok;
-    const sl = ok && !["pending"].includes(path) && !/^(?:rule|time|vow)\./.test(String(path)) ? slot(world, path) : null;
+    const sl = ok && !["pending"].includes(path) && !/^(?:rule|time|vow|broke|honoured)\./.test(String(path)) ? slot(world, path) : null;
     const base = { kind: "edit", worldId: world && world.id, baseRev: world && world.rev, action: "", narration: "", changes: [], factsAdded: [], rolls: [], story: [], errors: [] };
     if (!sl) return { ...base, ok: false, errors: ["That field isn't in this world."] };
     const r = sl.parse(raw);
@@ -2647,6 +2920,7 @@
     Standing: { key: "standings", max: LIMITS.standings, prefix: "sd", name: (x, w) => `the standing ${standingName(w, x)}`, check: checkStanding, make: makeStanding },
     PromiseKind: { key: "promiseKinds", max: LIMITS.promiseKinds, prefix: "pk", name: (x) => `the kind of promise ${x.name}`, check: checkPromiseKind, make: makePromiseKind },
     Market: { key: "markets", max: TRADE.markets, prefix: "mk", name: (x, w) => `trade at ${traderName(w, x)}`, check: checkMarket, make: makeMarket },
+    Law: { key: "laws", max: LAW.laws, prefix: "lw", name: (x) => x.name, check: checkLaw, make: makeLaw },
   };
   const tidy = (v) => (v == null ? "" : String(v).trim());
   const setOpt = (o, k, v) => { const t = tidy(v); if (t) o[k] = t; else delete o[k]; };
@@ -2773,7 +3047,7 @@
   }
   /** add/update/remove one item of a collection on a working copy of the world, keeping its references whole. */
   function defineItem(next, change) {
-    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest|Item|Agenda|Knowledge|Standing|PromiseKind|Market)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
+    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest|Item|Agenda|Knowledge|Standing|PromiseKind|Market|Law)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
     const items = next[kind.key] || [];
     const i = verb === "add" ? -1 : items.findIndex((x) => x.id === change.id);
     if (verb !== "add" && i < 0) return { error: `That ${m[2].toLowerCase()} isn't in this world.` };
@@ -2783,7 +3057,7 @@
       if (kind.key === "places" && marks.at === gone.id) return { error: `The party is at ${gone.name}. Move them before removing it.` };
       if (kind.key === "places") { const lies = (next.items || []).find((x) => x.holder === gone.id); if (lies) return { error: `${lies.name} lies at ${gone.name}. Move it before removing the place.` }; }
       if (kind.key === "places" && (next.standings || []).some((x) => x.who === gone.id)) return { error: `${gone.name} holds a standing toward the party. Remove that first.` };
-      const held = kind.key === "places" ? tradeBlock(next, "who", gone.id) : kind.key === "items" ? tradeBlock(next, "item", gone.id) : null; /* R25 */
+      const held = (kind.key === "places" ? tradeBlock(next, "who", gone.id) || lawBlock(next, gone.id) : kind.key === "items" ? tradeBlock(next, "item", gone.id) : null); /* R25, R26 */
       if (held) return { error: held };
       if (kind.key === "events" && marks.pending === gone.id) return { error: `"${gone.title}" is waiting for an answer.` };
       items.splice(i, 1);
@@ -2909,6 +3183,7 @@
         if (aim) return { error: `${ents[i].name} is pursuing "${aim.goal}". Remove that first.` };
         if ((next.standings || []).some((x) => x.who === change.id)) return { error: `${ents[i].name} holds a standing toward the party. Remove that first.` };
         if (tradeBlock(next, "who", change.id)) return { error: tradeBlock(next, "who", change.id) };
+        if (lawBlock(next, change.id)) return { error: lawBlock(next, change.id) }; /* R26 */
         const gone = ents.splice(i, 1)[0];
         done();
         return { note: `Removed ${gone.name}` };
@@ -2999,7 +3274,8 @@
       case "addKnowledge": case "updateKnowledge": case "removeKnowledge":
       case "addStanding": case "updateStanding": case "removeStanding":
       case "addPromiseKind": case "updatePromiseKind": case "removePromiseKind":
-      case "addMarket": case "updateMarket": case "removeMarket": {
+      case "addMarket": case "updateMarket": case "removeMarket":
+      case "addLaw": case "updateLaw": case "removeLaw": {
         const r = defineItem(next, change);
         if (r.error) return { ok: false, code: r.code || "invalid", error: r.error };
         note = r.note;
@@ -3071,6 +3347,7 @@
     const held = vowHold(world, next);
     if (held) return { ok: false, code: "invalid", error: held };
     pruneTime(next);
+    tidyLawMarks(next); /* R26 */
     const at = opts.now || nowIso();
     const entry = { rev: world.rev + 1, kind: "define", at, note, digestBefore: digest(world), digestAfter: digest(next) };
     const prior = priorOf(world, next);
@@ -3107,7 +3384,7 @@
     const name = tidy(opts.name) || `${world.name} · from turn ${st.turns}`.slice(0, LIMITS.name);
     const w = { id: opts.id || newId("w"), schemaVersion: SCHEMA, rev: 1, createdAt: at, updatedAt: at, visibility: "private-local", name, premise: world.premise,
       seed: mix(world.seed, world.id, rev, "branch") };
-    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets"]) if (st[k] !== undefined) w[k] = clone(st[k]);
+    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets", "laws"]) if (st[k] !== undefined) w[k] = clone(st[k]);
     w.turns = 0;
     /* what was foretold keeps its distance: "3 turns from now" stays 3 turns from the branch's first turn */
     if (w.marks && w.marks.due) for (const id of Object.keys(w.marks.due)) {
@@ -3116,6 +3393,7 @@
     }
     /* and what already happened keeps its age: something 4 turns ago is still 4 turns ago on the branch */
     if (w.marks && w.marks.time) for (const k of Object.keys(w.marks.time)) w.marks.time[k] -= st.turns;
+    if (w.marks && w.marks.broke) for (const k of Object.keys(w.marks.broke)) w.marks.broke[k] -= st.turns; /* R26: a breach keeps its age */
     /* R24: a promise keeps its distance too: due "2 turns from now" stays so, and one kept 3 turns ago still was */
     if (w.marks && w.marks.vows) for (const id of Object.keys(w.marks.vows)) {
       const v = /^(open|kept|broken)(?:@(-?\d+))?\|(-?\d+)\|(.*)$/.exec(w.marks.vows[id]);
@@ -3335,6 +3613,7 @@
         ...(some(world.standings) ? ["Move a standing (values marked follows: deeds) by saying so: it moves only by the deeds the world names, and by its own rules and events."] : []),
         ...(some(world.knowledge) ? ["Make the party learn something by saying so: it is learned only through the world's own rules, events, choices and discoveries."] : []),
         ...(some(world.promiseKinds) ? ["Keep or break a promise by saying so: it is kept only when its condition holds and broken only when its turn ends without it.", "Promise anything to someone the world doesn't have, or anything the world can't check."] : []),
+        ...(some(world.laws) ? ["Break or honour a law or custom by saying so: it is broken or honoured only by the deeds its author named, done where it holds (and seen, where it says so); what follows is the author's own."] : []),
         ...(some(world.markets) ? ["Set a price, a market's stock or what it deals in, or trade where no market is: prices and stock are the market's own, moved only by trades, its restock and the price shifts its author wrote."] : []),
       ],
     };
@@ -3361,6 +3640,7 @@
       foretold: foretold(world).map((o) => ({ in: o.in, change: o.change })),
       ...ripplesBrief(world),
       ...promisesBrief(world),
+      ...lawsBrief(world),
       ...(some(world.markets) ? { trade: tradeBrief(world) } : {}),
       waiting: pending ? { event: pending.title, text: pending.text, choices: pending.choices.map((c) => c.label) } : null,
       facts: world.facts.slice(-20), recent,
@@ -3403,11 +3683,12 @@
     if (narration) {
       const clause = narration.replace(/[.!]$/, "").trim(), e = readEffect(world, clause) || readMemory(world, clause);
       const vowed = readPromise(world, clause);
-      if (e || restAct(world, clause) || (vowed && !vowed.error) || tradeClause(world, clause) || /^in\s+\d+\s+turns?\s*[:,]/i.test(clause) || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
+      if (e || restAct(world, clause) || (vowed && !vowed.error) || tradeClause(world, clause) || lawClaim(world, clause) || /^in\s+\d+\s+turns?\s*[:,]/i.test(clause) || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
     }
     for (const e of effects) {
       if (/;/.test(e)) { errors.push(`"${e}" holds more than one change.`); continue; }
       if (/^(roll|check|choose)\b/i.test(e) || /^fact\s*[:\-–—]/i.test(e) || restAct(world, e)) continue;
+      if (lawClaim(world, e)) { errors.push(lawClaimError(lawClaim(world, e))); continue; } /* R26 */
       /* R24: a storyteller may propose a promise; the engine reads every name, the condition and the consequences */
       const pr = readPromise(world, e);
       if (pr) { if (pr.error) errors.push(pr.error); continue; }
@@ -3720,5 +4001,6 @@
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
     stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, manifest, isJourney, journeyCost, isRest, restCost, SANDBOX,
     readDeed, readHappening, deedLines, readDeedLines, readPromise, promisesOf, readVow,
-    readTrade, tradeHere, goodsLines, readGoodsLines, priceLines, readPriceLines };
+    readTrade, tradeHere, goodsLines, readGoodsLines, priceLines, readPriceLines,
+    readLawDeed, lawsHere, lawLines };
 });

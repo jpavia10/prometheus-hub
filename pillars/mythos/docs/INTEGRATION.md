@@ -395,3 +395,67 @@ R18 engine's own record hashes, the eight migration fixtures and the unchanged c
   good has one price in one countable, with no lot sizes; an item lying at the place can't be bought into; the teller
   loom doesn't propose trades on its own.
 - Proof: `proofs/unit/mythos-trade.test.mjs`. No existing assertion changed; `capabilities.json` is unchanged.
+
+### R26 Laws and customs
+
+- **Only what an author writes.** `laws: [{ id, name, who?, forbids | expects, at?, witness?, broken?, honoured?, text? }]`
+  (ops `addLaw` / `updateLaw` / `removeLaw`, up to 24, each naming 1 to 6 deeds). `who` is a place or a codex entry (a
+  guild, a temple); left out, the whole world holds it. A blank world has no law, no custom and no authority: no brief
+  section, no stage note, no state, and "the old law is broken" stays the story's own words.
+- **Deeds in the world's own terms.** The R19 deed words (`taking [<item>] from <place>`, `<place> remembers <words>`,
+  `choosing <choice>`, `completing` / `losing <quest>`, `arriving at`, `leaving`, `resting [at <place>]`, `learning
+  <something>`, an event's title) plus two that only laws read: `trading [at <place or market>]` and `breaking a promise
+  [to <Who>]`. A deed is read only from what the turn recorded, as for standings. Anything a law names must be in the
+  world: an unknown place, holder, deed, witness condition or consequence is refused with the reason when the law is
+  saved; a law can't answer another law; a consequence can't make a promise. A place or entry holding a law, or a place
+  it applies at, can't be removed first, and nothing a law reads can be removed from under it.
+- **Where it applies.** The places in `at`; else the place that holds it; else where the codex entry holding it stands;
+  else (a world law, or an entry that stands nowhere) everywhere. A deed counts when the party was or is in one of
+  those places on that turn.
+- **Seen or unseen.** `witness` is any condition ("not Night", "Keepers Watch >= 1"), read after the deed. A deed done
+  while it doesn't hold breaks and honours nothing, and an `unseen` beat says so ("Unseen: the Silver Bell was taken
+  from Old Shrine. Shrine Law holds only when not Night, so it isn't broken.").
+- **Breaking and honouring.** A law that `forbids` is broken by doing any of its deeds where it applies. A custom that
+  `expects` is honoured the first time one of its deeds is done during a stay where it applies (each turn, for one that
+  holds everywhere), and broken when the party leaves those places without having honoured it; a custom that holds
+  everywhere can't be left, so it can't carry `broken`, and a law that forbids can't carry `honoured`. The beat names the
+  law, the deed and the author's consequence: "Shrine Law is broken: the Silver Bell was taken from Old Shrine. What
+  follows: Keepers Wrath +2; fact: The keepers bar the shrine." (beat kinds `breach`, `honoured`, `unseen`). Only the
+  author's `broken` / `honoured` effects run, in the world's own effect grammar (fields, traits, standings, facts,
+  memories, learning, omens).
+- **Factions answer real breaches.** A condition `<Law> is broken` holds on the turn it was broken; as a rule's or
+  pursuit's `when` it acts on every turn it is broken (not only the first), so "Keepers: when Shrine Law is broken,
+  Keepers Wrath +1" is a faction reacting to what was done. `breaking <Law>` is a happening (`turns since breaking
+  Shrine Law == 1` brings an event the next turn; time path `time.law.<id>`) and a standing's deed (`breaking Shrine
+  Law: -2`). Quests can open on either. Laws are judged right after the action's own deeds (so standings, rules,
+  pursuits, quests and events answer the same turn) and again after the world's reactions, which catches a promise
+  broken at its due turn or an event's deed; a breach found then is answered by standings that turn and by `turns since`
+  on later turns. All verdicts of a pass are reached before any consequence runs, so one law's consequences never break
+  another.
+- **Record.** `marks.broke[<law>]` = the turn it was last broken (path `broke.<id>`), `marks.honoured` = customs honoured
+  during the current stay (path `honoured.<id>`), both ordinary recorded changes: they preview, undo, replay, verify and
+  rebuild through `stateAt`; a branch keeps a breach's age. Neither can be hand-edited, and a hand edit never breaks or
+  honours anything. A record naming a law that isn't there, a breach from an unplayed turn, or an honour on a law that
+  isn't a custom with a place is refused when the world is read. A definition change forgets breaches of removed laws and
+  honours that no longer fit.
+- **Saying so changes nothing.** The player's `break the Shrine Law` / `the Guest Custom is honoured` is refused with the
+  reason; a storyteller's narration that says it is set aside, and as an effect it is refused. A storyteller's proposed
+  deed (`get the Silver Bell`) is judged by the world like the player's.
+- **Brief / manifest.** Only in a world with laws: one `cannot` line, and `brief.laws [{ name, heldBy, forbids|expects,
+  where, here, seenOnlyWhen?, broken?, honoured?, text?, lastBrokenTurnsAgo? }]`. `lawsHere(world)` lists the laws that
+  hold where the party is. A law whose deed is a rest makes rest a verb (R23's rule). The teller's prompt adds one line
+  when the brief has laws.
+- **Stable for everyone else.** `stateOf` adds `laws` and `normMarks` adds `broke` / `honoured` only when present, so
+  worlds without laws hash, record and replay byte for byte as before (the R18 proof passes; `CAMPAIGN.md` is unchanged).
+- **Table.** BEAT labels "Law broken", "Custom honoured", "Unseen" (ember, green, dimmed); `broke.` / `honoured.` chips
+  read "broken on turn N" / "honoured". The world sheet has a "Laws and customs" section (holder, where, deeds, witness,
+  consequences, last breach) and an "Add a law or custom" form (name, held by: the whole world or a place or entry,
+  forbids/expects, deeds one per line, applies at, seen only when, when broken, when honoured, text), shown once the world
+  has something a deed can name; Edit fills it back. The Rule, Event, Quest, Pursuit and Knowledge hints add "<Law> is
+  broken" and "turns since breaking <Law>". On the stage a quiet "Held here" note lists the laws and customs where the
+  party is (what each forbids or expects, who holds it, when it is seen, honoured, how long ago broken); a law just
+  broken glows once, and not at all under `prefers-reduced-motion`.
+- Not done: a law reads only the party's deeds (not a character's own, nor a faction's against another); `trading at`
+  and `breaking a promise` aren't standing deeds; there is no "is honoured" condition and no fine or penalty beyond the
+  author's effects; a custom is honoured once a stay, with no count of how often.
+- Proof: `proofs/unit/mythos-laws.test.mjs`. No existing assertion changed; `capabilities.json` is unchanged.
