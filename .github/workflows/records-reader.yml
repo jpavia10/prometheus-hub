@@ -1,0 +1,28 @@
+name: Records reader proof
+on:
+  pull_request:
+    paths:
+      - 'pillars/records/**'
+      - 'proofs/unit/records-reader.test.mjs'
+      - 'tools/review/records_reader.py'
+      - '.github/workflows/records-reader.yml'
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test proofs/unit/records-reader.test.mjs
+      - run: pip install --quiet playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8378 --bind 127.0.0.1 >/tmp/records-reader.log 2>&1 &
+          for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8378/ >/dev/null && break; sleep 0.2; done
+          python3 tools/review/records_reader.py http://127.0.0.1:8378/
