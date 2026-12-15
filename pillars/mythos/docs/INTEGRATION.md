@@ -204,3 +204,28 @@ R18 engine's own record hashes, the eight migration fixtures and the unchanged c
 - Proof: `proofs/unit/mythos-apology.test.mjs`. Two assertions in `mythos-amends.test.mjs` changed: a reopened grudge
   after amends is offered as "Make amends with Ilo once more", and an apology with nothing to forgive is story only
   (it used to be staked like a kindness). `docs/CAMPAIGN.md` is regenerated: the apology there no longer pays Coin.
+
+### R21 Ripples on the table
+
+- The chronicle and the preview label R19's beats in the table's own language: "Learned" (amber, ✧) and "Standing rises",
+  "Standing falls" or "Standing holds" (green, ember or lavender), read from the beat the engine wrote. The timeline names
+  them too, and the preview's note says when the world's answer includes what the party learns or how others regard it.
+- Change chips and outcome cards read `known.<id>` as "not yet → known", `time.<…>` as "not yet → turn N" (dashed and dim,
+  since it is bookkeeping), and `stand.<id>` as a number with its meter when the standing has limits. Looking back at a
+  revision lists each standing then and now, and how many things were known.
+- The stage shows each standing (holder's sigil, value, meter; it ticks and flares when it moves and holds still under
+  reduced motion) and a "The party knows" strip with only what has been learned. A secret not yet learned never appears on the
+  stage.
+- The world sheet lists what can be learned (known or not yet, how it is learned), each standing with its limits and
+  deeds, and "Turns since" for each watched happening that has taken place. The author can correct a standing or what is
+  known by hand (a recorded, undoable edit, as R19 allows); play still can't.
+- Two new forms: "Add something to learn" (name, learned when, text) and "Add a standing" (held by a place or codex
+  entry, name, start, limits, deed lines such as `taking from Old Shrine: -2 — The keeper frowns.`). Redefining keeps
+  every deed and its words. The Rule, Event, Quest, Pursuit and Knowledge forms show a hint naming the conditions this
+  world's own ripples offer (`knows …`, `doesn't know …`, `<Who> standing >= 1`, `turns since … >= 3`, `learn …`).
+- A blank world stays blank: the sections, strips and hints appear only once the world has knowledge, a standing or
+  something that happens; the standing form appears only once there is a place or codex entry to hold one.
+- The engine's behaviour is unchanged. It exports two formatting helpers for the sheet, `deedLines(deeds)` and
+  `readDeedLines(text)`; `define()` still reads and checks every deed.
+- Proof: `proofs/unit/mythos-ripples-table.test.mjs` (deed lines round-trip, a sheet-defined standing plays and keeps its
+  deeds on redefine, every engine beat kind has a table label, a blank world offers none of it).

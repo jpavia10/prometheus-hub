@@ -119,6 +119,9 @@
       <section class="lt-sec lt-r2 lt-sec-codex"><h3 class="lt-h3">Codex</h3><ul class="lt-items lt-kinds"></ul><ul class="lt-items lt-codex"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-agendas"><h3 class="lt-h3">Meanwhile</h3><ul class="lt-items lt-agendas"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-quests"><h3 class="lt-h3">Quests</h3><ul class="lt-items lt-quests"></ul></section>
+      <section class="lt-sec lt-r2 lt-sec-knowledge"><h3 class="lt-h3">What can be learned</h3><ul class="lt-items lt-knowledge"></ul></section>
+      <section class="lt-sec lt-r2 lt-sec-standings"><h3 class="lt-h3">Standing</h3><ul class="lt-items lt-standlist"></ul></section>
+      <section class="lt-sec lt-r2 lt-sec-since"><h3 class="lt-h3">Turns since</h3><ul class="lt-items lt-since"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-rules"><h3 class="lt-h3">How the world answers</h3><ul class="lt-items lt-rules"></ul><ul class="lt-items lt-events"></ul></section>
       <section class="lt-sec"><h3 class="lt-h3">Facts</h3><ul class="lt-facts"></ul></section>
       <details class="lt-sec lt-define"><summary class="lt-h3">Add a field</summary><div class="lt-addfield"></div></details>
@@ -157,10 +160,13 @@
   if (ST) ST.attach(root);
 
   /* ---------- names for what a change touched ---------- */
-  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas"].some((k) => Array.isArray(w[k]) && w[k].length);
+  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings"].some((k) => Array.isArray(w[k]) && w[k].length);
   const placeName = (id, w = world) => { const p = w && (w.places || []).find((x) => x.id === id); return p ? p.name : id; };
   const eventOf = (id, w = world) => (w && (w.events || []).find((x) => x.id === id)) || null;
   const charName = (id, w = world) => { const c = w && w.characters.find((x) => x.id === id); return c ? c.name : id; };
+  /* R19 ripples: who holds a standing (a place or a codex entry), and its name as the world reads it ("Old Shrine standing") */
+  const standerName = (id, w = world) => { const x = w && ((w.places || []).find((p) => p.id === id) || (w.entities || []).find((e) => e.id === id)); return x ? x.name : id; };
+  const standingLabel = (sd, w = world) => `${standerName(sd.who, w)} ${sd.label || "standing"}`;
   function showVal(path, v) {
     if (path === "at") return v ? placeName(v) : "nowhere";
     if (path === "pending") return v ? (eventOf(v) || { title: v }).title : "answered";
@@ -168,6 +174,8 @@
     if (/^opened\./.test(path)) return v ? "open" : "not yet";
     if (/^lost\./.test(path)) return v ? "lost" : "still possible";
     if (/^seen\./.test(path)) return v ? "happened" : "not yet";
+    if (/^known\./.test(path)) return v ? "known" : "not yet";
+    if (/^time\./.test(path)) return Number.isInteger(v) ? (v >= 1 ? `turn ${v}` : "before turn 1") : "not yet";
     if (/^rule\./.test(path)) return v ? "spent" : "ready";
     if (/^held\./.test(path)) return holderName(v);
     if (/^due\./.test(path)) { const m = /^(\d+):(.+)$/.exec(v || ""); return m ? `${m[2]} on turn ${m[1]}` : "settled"; }
@@ -201,7 +209,8 @@
     for (const x of w.items || []) v["i." + x.id] = x.qty;
     for (const e of w.entities || []) for (const k of Object.keys(e.values || {})) v[`e.${e.id}.${k}`] = e.values[k];
     for (const x of w.quests || []) q[x.id] = questOf(w, x);
-    return { id: w.id, rev: w.rev, v, q, at: (w.marks || {}).at || "" };
+    for (const sd of w.standings || []) v["s." + sd.id] = sd.value;
+    return { id: w.id, rev: w.rev, v, q, at: (w.marks || {}).at || "", k: ((w.marks || {}).known || []).slice() };
   }
   function feel() { felt = still() || !world ? null : snapshot(world); }
   /* the value a key had before the change, or null when it didn't move (or nothing is being felt) */
@@ -246,6 +255,7 @@
     let m, f = null;
     if ((f = w.fields.find((x) => x.id === path))) return f.type === "int" || f.type === "number" ? { lo: f.min, hi: f.max, whole: f.type === "int" } : null;
     if ((m = /^char\.[^.]+\.(.+)$/.exec(path))) { f = (w.charFields || []).find((x) => x.id === m[1]); return f && f.type === "int" ? { lo: f.min, hi: f.max, whole: true } : null; }
+    if ((m = /^stand\.(.+)$/.exec(path))) { const sd = (w.standings || []).find((x) => x.id === m[1]); return sd && typeof sd.min === "number" && typeof sd.max === "number" ? { lo: sd.min, hi: sd.max, whole: false } : null; }
     if ((m = /^rel\.(.+)$/.exec(path))) { const r = (w.relations || []).find((x) => x.id === m[1]); return r ? { lo: typeof r.min === "number" ? r.min : -10, hi: typeof r.max === "number" ? r.max : 10, whole: true } : null; }
     if ((m = /^ent\.([^.]+)\.(.+)$/.exec(path))) {
       const e = (w.entities || []).find((x) => x.id === m[1]), k = e && (w.kinds || []).find((x) => x.id === e.kind);
@@ -503,18 +513,19 @@
   /* ---------- the chronicle ---------- */
   function changeChip(c, undo, i) {
     const up = typeof c.from === "number" && typeof c.to === "number" ? (c.to > c.from ? "up" : "down") : "set";
-    return el("li", { class: "lt-chg lt-" + up + (undo ? " lt-back" : "") + (/^(quest|rule|due)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, style: i ? `--i:${i}` : null },
+    return el("li", { class: "lt-chg lt-" + up + (undo ? " lt-back" : "") + (/^(quest|rule|due|known|time)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, style: i ? `--i:${i}` : null },
       el("span", { class: "lt-chg-l", text: c.label }), el("span", { class: "lt-chg-f", text: showVal(c.field, c.from) }),
       el("span", { class: "lt-arrow", "aria-label": "to", text: "→" }), el("b", { text: showVal(c.field, c.to) }));
   }
   /* the preview's hand: each change it would make dealt as a card, with how far it moves and, where the thing has
      limits, the pips it would win or lose. Same words as the chronicle's chips, so a confirmed turn reads the same. */
   const KIND_OF = (p) => (/^quest\./.test(p) ? "quest" : /^lost\./.test(p) ? "lost" : /^opened\./.test(p) ? "opened" : /^rel\./.test(p) ? "bond" : /^char\./.test(p) ? "stat"
-    : /^(held|item)\./.test(p) ? "item" : p === "at" ? "place" : /^due\./.test(p) ? "omen" : p === "pending" ? "event" : /^ent\./.test(p) ? "codex" : "count");
+    : /^(held|item)\./.test(p) ? "item" : p === "at" ? "place" : /^due\./.test(p) ? "omen" : p === "pending" ? "event" : /^ent\./.test(p) ? "codex"
+    : /^known\./.test(p) ? "known" : /^stand\./.test(p) ? "standing" : /^time\./.test(p) ? "time" : "count");
   function outcomeCard(c, i) {
     const num = typeof c.from === "number" && typeof c.to === "number", up = num ? (c.to > c.from ? "up" : "down") : "set";
     const rg = num ? rangeOf(c.field) : null;
-    return el("li", { class: `lt-chg lt-card lt-${up}` + (/^(quest|rule|due)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, "data-kind": KIND_OF(c.field || ""), style: `--i:${i}` },
+    return el("li", { class: `lt-chg lt-card lt-${up}` + (/^(quest|rule|due|known|time)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, "data-kind": KIND_OF(c.field || ""), style: `--i:${i}` },
       el("span", { class: "lt-chg-l", text: c.label }),
       num ? el("em", { class: "lt-chg-d", "aria-hidden": "true", text: signed(c.to - c.from) }) : null,
       el("span", { class: "lt-chg-row" }, el("span", { class: "lt-chg-f", text: showVal(c.field, c.from) }), el("span", { class: "lt-arrow", "aria-label": "to", text: "→" }), el("b", { text: showVal(c.field, c.to) })),
@@ -528,9 +539,17 @@
       el("span", { class: "lt-roll-t", text: "= " + r.total }),
       r.vs != null ? el("span", { class: "lt-roll-o", text: (r.outcome === "success" ? "Success" : "Failure") + " vs " + r.vs }) : null);
   }
-  const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome", item: "The pack", omen: "Foretold", meanwhile: "Meanwhile" };
+  const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome", item: "The pack", omen: "Foretold", meanwhile: "Meanwhile",
+    learned: "Learned", standing: "Standing" };
+  /* a standing beat reads "Old Shrine standing −2: the Silver Bell was taken from Old Shrine." (or "stays at 5" at its limit) */
+  const standingWay = (text) => { const m = /^.+? ([+−-])\d+: /.exec(text || ""); return m ? (m[1] === "+" ? "up" : "down") : "held"; };
   function beatView(b) {
-    const text = b.kind === "quest" ? b.text.replace(/^Quest complete:\s*/, "") : b.kind === "meanwhile" ? b.text.replace(/^Meanwhile,\s*/, "") : b.text;
+    const text = b.kind === "quest" ? b.text.replace(/^Quest complete:\s*/, "") : b.kind === "meanwhile" ? b.text.replace(/^Meanwhile,\s*/, "")
+      : b.kind === "learned" ? b.text.replace(/^Learned:\s*/, "") : b.text;
+    if (b.kind === "standing") {
+      const way = standingWay(b.text);
+      return el("p", { class: "lt-beat lt-b-standing lt-sd-" + way }, el("span", { text: way === "up" ? "Standing rises" : way === "down" ? "Standing falls" : "Standing holds" }), text);
+    }
     return el("p", { class: "lt-beat lt-b-" + b.kind }, el("span", { text: BEAT[b.kind] || b.kind }), text);
   }
   function turnBody(e, hand) {
@@ -723,6 +742,30 @@
         el("span", null, el("strong", { text: actorOf(a.who) }), " wants to ", a.goal.replace(/^to\s+/i, ""), el("small", { text: ` · acts ${/^(every|while|on|each)\b/i.test(a.when) ? a.when : "when " + a.when}` }))))),
       live.length > 4 ? el("p", { class: "lt-fine", text: `and ${live.length - 4} more` }) : null);
   }
+  /* R19 ripples on the stage: how places and groups regard the party, and what it has come to know. Only what the world
+     defines is shown, and only what has been learned: a secret not yet learned stays off the table. */
+  function standingsView() {
+    const list = world.standings || [];
+    if (!list.length) return null;
+    return el("ul", { class: "lt-standings", "aria-label": "How they regard the party" }, ...list.map((sd) => {
+      const who = standerName(sd.who), from = was("s." + sd.id, sd.value), ranged = typeof sd.min === "number" && typeof sd.max === "number";
+      const val = el("em", { class: "lt-sd-v", text: show(sd.value) });
+      const li = el("li", { class: "lt-sd" + (sd.value < 0 ? " lt-neg" : sd.value > 0 ? " lt-pos" : ""), "data-standing": sd.id, style: `--hue:${hueOf(who)}` },
+        el("i", { class: "lt-sigil lt-mini", "aria-hidden": "true", text: initial(who) }),
+        el("span", { class: "lt-sd-l", text: standingLabel(sd) }), val,
+        ranged ? gauge(sd.min, sd.max, sd.value, from, false) : null);
+      if (from !== null) { tick(val, from, sd.value); flare(li, from, sd.value); }
+      return li;
+    }));
+  }
+  function knownView() {
+    const known = (world.marks || {}).known || [], list = (world.knowledge || []).filter((k) => known.includes(k.id));
+    if (!list.length) return null;
+    const before = felt && felt.id === world.id && felt.rev !== world.rev ? felt.k : null;
+    return el("div", { class: "lt-known", role: "group", "aria-label": "What the party knows" }, el("small", { text: "The party knows" }),
+      el("ul", null, ...list.map((k) => el("li", { class: before && !before.includes(k.id) ? "lt-k-new" : null },
+        el("i", { class: "lt-k-mark", "aria-hidden": "true", text: "✧" }), el("b", { text: k.name }), k.text ? el("span", { text: " " + k.text }) : null))));
+  }
   function renderScene() {
     scene.replaceChildren();
     scene.hidden = !world || creating || !(r2(world) || world.fields.length || world.characters.length);
@@ -765,6 +808,9 @@
       stage.append(el("ul", { class: "lt-party", "aria-label": "The cast" }, ...world.characters.map((c) => personView(c, held))));
       if (rels.length) stage.append(el("ul", { class: "lt-bonds", "aria-label": "Bonds" }, ...rels.map(bondView)));
     }
+    const sds = standingsView(), kv = knownView();
+    if (sds) stage.append(sds);
+    if (kv) stage.append(kv);
     if ((world.items || []).length) stage.append(packView(held, here, marks));
     /* quests still waiting for their chance stay hidden on the table; a lost one stays, struck through, so the loss is seen */
     const qs = (world.quests || []).filter((q) => questOf(world, q) !== "waiting");
@@ -987,6 +1033,20 @@
       el("small", { text: `${e.chance} in 100 each turn` + (e.when ? (E.isJourney && E.isJourney(e.when) ? " on the road" : ` while ${e.when}`) : "") + (e.then ? ` · then ${e.then}` : "") }),
       e.text ? el("span", { text: e.text }) : null, (e.choices || []).length ? el("small", { text: "Choices: " + e.choices.map((c) => c.label + (c.check ? ` (${c.check})` : "")).join(" · ") }) : null]);
     if ((world.rules || []).length || (world.events || []).length) $(".lt-sec-rules").hidden = false;
+    /* R19 ripples: what can be learned (and whether it is), the standings with the deeds that move them, and how long ago
+       each happening the world watches last took place. The author may correct a standing or what is known by hand, as
+       a recorded edit; play can't. */
+    items(".lt-knowledge", "knowledge", "Knowledge", (k) => [el("b", { text: k.name + ((marks.known || []).includes(k.id) ? " · known" : " · not yet") }),
+      el("small", { text: k.learned ? "Learned when " + k.learned : "Learned through a rule, an event or a choice that says “learn " + k.name + "”" }), k.text ? el("span", { text: k.text }) : null],
+    null, (k, li) => editBtn(li, { path: "known." + k.id, label: `${k.name} (known)`, type: "boolean", def: { label: k.name }, value: (marks.known || []).includes(k.id) }));
+    items(".lt-standlist", "standings", "Standing", (sd) => [el("b", { text: `${standingLabel(sd)} ${sd.value}` + (typeof sd.min === "number" && typeof sd.max === "number" ? ` (${sd.min} to ${sd.max})` : "") }),
+      (sd.deeds || []).length ? el("ul", { class: "lt-deedlist" }, ...sd.deeds.map((d) => el("li", null, el("span", { text: d.on }), " ", el("b", { class: d.by > 0 ? "lt-up" : "lt-down", text: signed(d.by) }), d.text ? el("small", { text: " " + d.text }) : null)))
+        : el("small", { text: "Moves only by the world's own rules and events." })],
+    null, (sd, li) => editBtn(li, { path: "stand." + sd.id, label: standingLabel(sd), type: "int", def: { label: standingLabel(sd), min: sd.min, max: sd.max }, value: sd.value }));
+    const since = marks.time && Object.keys(marks.time).length && E.modelBrief ? (E.modelBrief(world, null).since || []) : [];
+    $(".lt-since").replaceChildren(...since.map((x) => el("li", { class: "lt-item" }, el("b", { text: x.what }),
+      el("small", { text: x.turns === 0 ? "this turn" : x.turns === 1 ? "1 turn ago" : `${x.turns} turns ago` }))));
+    $(".lt-sec-since").hidden = !since.length;
     renderDefs();
     const add = $(".lt-addfield");
     if (!add.firstChild) {
@@ -1013,7 +1073,7 @@
     ul.closest(".lt-sec").hidden = false;
     for (const it of list) {
       const li = el("li", { class: "lt-item", "data-id": it.id }, ...body(it).filter(Boolean));
-      const name = it.name || it.title || it.label;
+      const name = key === "standings" ? standingLabel(it) : it.name || it.title || it.label;
       li.append(el("span", { class: "lt-fb" },
         valueBtn ? valueBtn(it, li) : null,
         el("button", { class: "lt-link", type: "button", "aria-label": `Change ${kind.toLowerCase()} ${name}`, onclick: () => openDef(kind, it) }, valueBtn ? "Redefine" : "Edit"),
@@ -1076,6 +1136,16 @@
       { k: "then", label: "What they do", max: 500, wide: true, ph: "Chainwardens Hold +1" },
       { k: "until", label: "Ends when (optional)", max: 200, ph: "Chainwardens Hold >= 3" },
       { k: "text", label: "What the story says (optional)", area: true, max: 500, wide: true, ph: "tighten their grip on the harbor chain" }] },
+    { kind: "Knowledge", title: "Add something to learn", note: "Something the party can come to know: a secret, a name, a way through. It is learned only through the world itself: a rule, an event or a choice whose Then says “learn The Tide's Hour”, or the first turn “Learned when” is true (a discovery). A turn that just says so is refused. Conditions can then ask “knows …”, “doesn't know …” and “turns since learning … >= 3”.", fields: [
+      { k: "name", label: "Name", max: 80, ph: "The Tide's Hour" },
+      { k: "learned", label: "Learned when (optional, a discovery)", max: 200, wide: true, ph: "Old Shrine remembers prayed" },
+      { k: "text", label: "What the party learns (optional)", area: true, max: 1000, wide: true, ph: "The causeway opens at the slack." }] },
+    { kind: "Standing", title: "Add a standing", note: "How a place or a codex entry regards the party. It moves only by the deeds you name, one per line with how far, read from what each turn records: taking from <place>, <place or name> remembers <words>, choosing <choice>, completing <quest>, losing <quest>, arriving at <place>, leaving <place>, learning <something>, or an event's title. What the story says can follow a dash. Rules, events and quests can ask “Old Shrine standing >= 2”; a turn can't move it by saying so.", fields: [
+      { k: "who", label: "Held by", standers: true },
+      { k: "label", label: "Called (optional)", max: 40, ph: "standing" },
+      { k: "value", label: "Starts at", ph: "0", num: true },
+      { k: "min", label: "Lowest", ph: "-10", num: true }, { k: "max", label: "Highest", ph: "10", num: true },
+      { k: "deeds", label: "Deeds that move it, one per line", area: true, max: 2000, wide: true, ph: "taking from Old Shrine: -2\nchoosing Tell the truth: +1 — Word gets around." }] },
     { kind: "Look", title: "Light, scenery, weather and sound", note: "Cues come from the capability registry. Planned ones stand in with their fallback until their engine arrives, or wait silently if they have none. The look never changes the world itself." },
   ];
   const defForms = new Map();
@@ -1086,12 +1156,32 @@
       el("label", null, "Then", el("input", { name: "c-then", maxlength: "500", placeholder: "fact: The sails held", value: c.then || "" })),
       el("label", null, "Else (on a failed check)", el("input", { name: "c-else", maxlength: "500", placeholder: "Hull -3", value: c.else || "" })));
   }
+  /* R19: the conditions and effects this world's own ripples offer, named from what it has, for the forms that use them.
+     Empty (and hidden) in a world with no knowledge, no standing and nothing that happens (no quest, place or event). */
+  function rippleHint(kind) {
+    const k = (world.knowledge || [])[0], sd = (world.standings || [])[0];
+    const happening = k ? `learning ${k.name}` : (world.quests || [])[0] ? `completing ${world.quests[0].title}` : (world.places || [])[0] ? `leaving ${world.places[0].name}` : (world.events || [])[0] ? world.events[0].title : "";
+    const asks = [];
+    if (k && kind !== "Knowledge") asks.push(`knows ${k.name}`, `doesn't know ${k.name}`);
+    if (sd) asks.push(`${standingLabel(sd)} >= 1`);
+    if (happening) asks.push(`turns since ${happening} >= 3`);
+    if (!asks.length) return "";
+    const then = k && kind !== "Quest" && kind !== "Knowledge" ? ` ${kind === "Event" ? "Then, or a choice's Then," : kind === "Agenda" ? "What they do" : "Then"} can say “learn ${k.name}”.` : "";
+    return `This world can also ask: ${asks.map((x) => `“${x}”`).join(", ")}.${then}`;
+  }
   function renderDefs() {
     const box = $(".lt-defs");
     if (!box.firstChild) for (const d of DEFS) box.append(buildDef(d));
     for (const [kind, f] of defForms) {
       f.det.hidden = (kind === "Relation" && world.characters.length < 2) || (kind === "Look" && !REG) || ((kind === "Trait" || kind === "Entity") && !(world.kinds || []).length);
       if (kind === "Agenda") f.det.hidden = !world.characters.length && !(world.entities || []).length;
+      if (kind === "Standing") f.det.hidden = !(world.places || []).length && !(world.entities || []).length;
+      for (const sel of f.form.querySelectorAll("select[data-standers]")) {
+        const v = sel.value;
+        sel.replaceChildren(...(world.places || []).concat(world.entities || []).map((x) => el("option", { value: x.name, text: x.name })));
+        if ([...sel.options].some((o) => o.value === v)) sel.value = v;
+      }
+      if (f.hint) { const h = rippleHint(kind); f.hint.textContent = h; f.hint.hidden = !h; }
       for (const sel of f.form.querySelectorAll("select[data-actors]")) {
         const v = sel.value;
         sel.replaceChildren(...world.characters.concat(world.entities || []).map((a) => el("option", { value: a.id, text: a.name })));
@@ -1119,6 +1209,7 @@
       let ctl;
       if (f.kinds) ctl = el("select", { name: f.k, "data-kinds": "1" });
       else if (f.actors) ctl = el("select", { name: f.k, "data-actors": "1" });
+      else if (f.standers) ctl = el("select", { name: f.k, "data-standers": "1" });
       else if (f.chars) ctl = el("select", { name: f.k, "data-chars": "1", "data-k": f.k });
       else if (f.check) ctl = el("input", { type: "checkbox", name: f.k });
       else if (f.area) ctl = el("textarea", { name: f.k, rows: "2", maxlength: String(f.max), placeholder: f.ph });
@@ -1138,7 +1229,10 @@
     const cancel = el("button", { class: "btn quiet small", type: "button", hidden: true, onclick: () => resetDef(d.kind) }, "Cancel");
     form.append(el("div", { class: "lt-acts wide" }, cancel, submit), err);
     const sum = el("summary", { class: "lt-h3", text: d.title }), det = el("details", { class: "lt-sec lt-define", "data-def": d.kind }, sum, form);
-    const f = { d, det, form, err, submit, cancel, sum, statRow, choices, lookBox, editing: null };
+    /* what this world's ripples let a condition ask, filled in by renderDefs only once the world has them */
+    const hint = ["Rule", "Event", "Quest", "Agenda", "Knowledge"].includes(d.kind) ? el("p", { class: "lt-fine wide lt-ripple-hint", hidden: true }) : null;
+    if (hint) form.insertBefore(hint, form.querySelector(".lt-acts"));
+    const f = { d, det, form, err, submit, cancel, sum, statRow, choices, lookBox, hint, editing: null };
     defForms.set(d.kind, f);
     form.addEventListener("submit", (ev) => { ev.preventDefault(); submitDef(f); });
     return det;
@@ -1147,7 +1241,7 @@
     const f = defForms.get(kind);
     f.form.reset(); f.editing = null; f.err.textContent = "";
     f.sum.textContent = f.d.title; f.submit.textContent = kind === "Look" ? "Add this cue" : f.d.title.replace(/^Add an? /, "Add "); f.cancel.hidden = true;
-    for (const s of f.form.querySelectorAll("select[data-chars], select[data-kinds]")) s.disabled = false;
+    for (const s of f.form.querySelectorAll("select[data-chars], select[data-kinds], select[data-standers]")) s.disabled = false;
     if (f.choices) f.choices.replaceChildren(choiceRow(), choiceRow());
     if (f.statRow) { f.statRow.querySelector("[name=type]").disabled = false; }
     if (kind === "Look") renderLook(f);
@@ -1167,8 +1261,14 @@
     if (kind === "Kind") { set("label", it.label); set("text", it.text); }
     if (kind === "Agenda") { set("who", it.who); set("goal", it.goal); set("when", it.when); set("then", it.then); set("until", it.until); set("text", it.text); }
     if (kind === "Entity") { set("kind", it.kind); set("name", it.name); set("place", it.place ? placeName(it.place) : ""); set("text", it.text); for (const s of f.form.querySelectorAll("select[data-kinds]")) s.disabled = true; }
+    if (kind === "Knowledge") { set("name", it.name); set("learned", it.learned); set("text", it.text); }
+    if (kind === "Standing") {
+      set("who", standerName(it.who)); set("label", it.label); set("value", it.value); set("min", it.min); set("max", it.max);
+      set("deeds", E.deedLines ? E.deedLines(it.deeds) : "");
+      for (const s of f.form.querySelectorAll("select[data-standers]")) s.disabled = true;
+    }
     if (kind === "Item") { set("name", it.name); set("qty", it.qty); set("holder", it.holder ? (world.characters.find((c) => c.id === it.holder) || {}).name || placeName(it.holder) : ""); set("text", it.text); }
-    f.sum.textContent = `Change ${it.name || it.title || it.label}`;
+    f.sum.textContent = `Change ${kind === "Standing" ? standingLabel(it) : it.name || it.title || it.label}`;
     f.submit.textContent = "Save changes"; f.cancel.hidden = false;
     f.det.open = true;
     if (narrow() && !sheet) openSheet();
@@ -1191,6 +1291,12 @@
       const item = {};
       for (const x of f.d.fields || []) item[x.k] = x.check ? fd.get(x.k) === "on" : (fd.get(x.k) == null ? "" : fd.get(x.k));
       if (kind === "Relation" && f.editing) { delete item.a; delete item.b; }
+      if (kind === "Standing") {
+        if (f.editing) delete item.who;   // who holds a standing stays; remove it and add another to move it
+        const d = E.readDeedLines ? E.readDeedLines(item.deeds) : { deeds: String(item.deeds || "").split(/\n+/).filter((x) => x.trim()) };
+        if (d.error) { f.err.textContent = d.error; return; }
+        item.deeds = d.deeds;
+      }
       if (kind === "Event") item.choices = [...f.choices.children].map((r) => ({ label: r.querySelector("[name=c-label]").value, check: r.querySelector("[name=c-check]").value, then: r.querySelector("[name=c-then]").value, else: r.querySelector("[name=c-else]").value }));
       change = f.editing ? { op: "update" + kind, id: f.editing, item } : { op: "add" + kind, item };
     }
@@ -1343,6 +1449,9 @@
     for (const rl of st.relations || []) { const nowR = (world.relations || []).find((x) => x.id === rl.id); list.append(row(`${charName(rl.a, st)} & ${charName(rl.b, st)} ${rl.label}`, String(rl.value), nowR ? String(nowR.value) : "gone")); }
     const qd = (m) => ((m && m.done) || []).length;
     if ((st.quests || []).length) list.append(row("Quests done", String(qd(st.marks)), String(qd(world.marks))));
+    for (const sd of st.standings || []) { const nowS = (world.standings || []).find((x) => x.id === sd.id); list.append(row(standingLabel(sd, st), String(sd.value), nowS ? String(nowS.value) : "gone")); }
+    const kn = (m) => ((m && m.known) || []).length;
+    if ((st.knowledge || []).length) list.append(row("Things known", String(kn(st.marks)), String(kn(world.marks))));
     list.append(row("Facts", String(st.facts.length), String(world.facts.length)));
     box.append(el("p", { class: "lt-kicker", text: `Revision ${pastRev} · after turn ${st.turns}` }),
       el("p", { class: "lt-fine", text: r.entry.kind === "turn" ? (r.entry.narration || r.entry.action) : r.entry.note || r.entry.kind }), list,
@@ -1411,12 +1520,14 @@
       return;
     }
     const none = !p.changes.length && !p.rolls.length && !p.factsAdded.length && !(p.story || []).length;
-    const reacts = (p.story || []).some((b) => ["rule", "quest", "event", "meanwhile"].includes(b.kind));
+    const reacts = (p.story || []).some((b) => ["rule", "quest", "event", "meanwhile", "learned", "standing"].includes(b.kind));
+    const ripples = (p.story || []).some((b) => b.kind === "learned" || b.kind === "standing");
     prop.append(...[el("p", { class: "lt-tk", text: `If this happens · turn ${world.turns + 1}` }, tale ? el("em", { class: "lt-by", text: tellerName(tale.source) }) : null),
       ...turnBody(p, true),
       tale ? taleView(tale) : null,
       none ? el("p", { class: "lt-fine", text: "Story only. No field changes." }) : null,
-      reacts ? el("p", { class: "lt-fine", text: "Includes how the world answers: its rules, quests, events and what others pursue meanwhile. Nothing is saved until you confirm." }) : null,
+      reacts ? el("p", { class: "lt-fine", text: ripples ? "Includes how the world answers: what the party learns and how others come to regard it, named with their cause. Nothing is saved until you confirm."
+        : "Includes how the world answers: its rules, quests, events and what others pursue meanwhile. Nothing is saved until you confirm." }) : null,
       el("div", { class: "lt-acts" },
         el("button", { class: "btn quiet small", type: "button", "data-act": "cancel" }, "Cancel"),
         el("button", { class: "btn lt-confirm", type: "button", "data-act": "confirm" }, "Confirm turn"))].filter(Boolean));   // native append would print "null"

@@ -1965,6 +1965,24 @@
     if (deeds.length) sd.deeds = deeds;
     return { item: sd };
   }
+  /* R21: the world sheet writes a standing's deeds one to a line, "taking from the Shrine: -2", with what the story says
+     after a dash ("choosing Lie: -3 — Word travels fast."). Formatting only: define() still reads and checks every deed. */
+  function deedLines(deeds) {
+    return (Array.isArray(deeds) ? deeds : []).map((d) => `${d.on}: ${d.by > 0 ? "+" : ""}${d.by}${d.text ? " — " + d.text : ""}`).join("\n");
+  }
+  function readDeedLines(text) {
+    const deeds = [];
+    for (const line of String(text == null ? "" : text).split(/\n+/)) {
+      const t = line.trim();
+      if (!t) continue;
+      const m = /^(.+?)\s*:\s*([+\-−–]?\d{1,4})(?:\s+[—–|-]\s*(.*?))?\s*$/.exec(t);
+      if (!m) return { error: `Write a deed as "taking from the Shrine: -2", and what the story says after a dash if you like.` };
+      const d = { on: m[1].trim(), by: Number(m[2].replace(/^[−–]/, "-")) };
+      if (m[3]) d.text = m[3];
+      deeds.push(d);
+    }
+    return { deeds };
+  }
   /** add/update/remove one item of a collection on a working copy of the world, keeping its references whole. */
   function defineItem(next, change) {
     const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest|Item|Agenda|Knowledge|Standing)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
@@ -2868,5 +2886,5 @@
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
     stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, manifest, isJourney, journeyCost, SANDBOX,
-    readDeed, readHappening };
+    readDeed, readHappening, deedLines, readDeedLines };
 });
