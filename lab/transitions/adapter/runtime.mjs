@@ -62,20 +62,25 @@ export async function connectRuntime({ root, win = window, importer = (u) => imp
   let world = null, audioFocus = null, source = { world: "shim", audio: "shim" }, dispose = () => {};
   if (host && host.world && typeof host.world.snapshot === "function") { world = host.world; source.world = "host"; }
   if (host && host.audioFocus && typeof host.audioFocus.acquire === "function") { audioFocus = host.audioFocus; source.audio = "host"; }
-  if (allowModules && (!world || !audioFocus)) {
+  // A partial host must not cause a second director or a competing coordinator.
+  if (allowModules && !host && (!world || !audioFocus)) {
     const [wd, af] = await Promise.all([
       world ? null : withTimeout(importer(new URL("kit/world-director.mjs", root).href), timeoutMs).catch(() => null),
       audioFocus ? null : withTimeout(importer(new URL("kit/audio-focus.mjs", root).href), timeoutMs).catch(() => null),
     ]);
-    if (wd && typeof wd.createWorldDirector === "function") {
+    const lateHost = win.PrometheusRuntime;
+    if (lateHost) {
+      if (typeof lateHost.world?.snapshot === "function") { world = lateHost.world; source.world = "host"; }
+      if (typeof lateHost.audioFocus?.acquire === "function") { audioFocus = lateHost.audioFocus; source.audio = "host"; }
+    } else if (wd && typeof wd.createWorldDirector === "function") {
       try {
         const rm = win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const dir = wd.createWorldDirector({ reducedMotion: rm });
+        const dir = wd.createWorldDirector({ storage: null, reducedMotion: rm });
         world = dir.createSceneReader(); source.world = "carbon"; // read-only: the transition never sees the controller
         dispose = () => { try { dir.dispose && dir.dispose(); } catch {} };
       } catch { world = null; }
     }
-    if (af && typeof af.getSharedAudioFocus === "function") { try { audioFocus = af.getSharedAudioFocus(); source.audio = "carbon"; } catch { audioFocus = null; } }
+    if (!lateHost && af && typeof af.getSharedAudioFocus === "function") { try { audioFocus = af.getSharedAudioFocus(); source.audio = "carbon"; } catch { audioFocus = null; } }
   }
   if (!world) world = createShimReader({ win });
   if (!audioFocus) audioFocus = createShimAudioFocus();
