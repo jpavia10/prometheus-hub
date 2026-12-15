@@ -115,3 +115,18 @@ Work after R13 lands on `duet/mythos-integration` directly, so a fix is pushed o
   proposals in `capabilities.json`; Mythos calls `release` only if it exists.
 - Proof: `proofs/unit/mythos-manifest.test.mjs` (every offered verb is read by the engine; withheld ones are refused),
   `proofs/unit/mythos-environment.test.mjs` (runs the stage against a recording stand-in for Carbon).
+
+### R18 Once-only events and the synthetic campaign
+
+- An event can be marked "once": it happens the first time it can and never again. The mark (`marks.seen`) is recorded
+  like any change, so it previews, undoes, replays and branches; editing the event to repeat, or removing it, forgets it.
+- A pursuit that reaches its "until" now says only that it is over ("Tollkeepers: the pursuit is over (…)"), since its end
+  can mean success or giving up.
+- `tools/review/mythos_campaign.mjs` plays one invented world through the whole loop: a blank world, defined by the
+  player; people introduced; exploration, discovery, a decision with interpersonal and delayed consequences, resources
+  spent, travel, a pursuit and an opportunity that opens and is won or lost; an apology whose outcome is the dice's;
+  save, close, reopen, play on, undo; and a branch from the decision that plays the other choice. The transcript is
+  `docs/CAMPAIGN.md`. It saves only under `prometheus.mythos.sandbox.*` (`SANDBOX` in the engine), never the player's
+  worlds.
+- Proof: `proofs/unit/mythos-campaign.test.mjs` (including a device that already holds a player's world, which is
+  byte-for-byte unchanged afterwards) and `proofs/unit/mythos-encounters.test.mjs`.

@@ -166,6 +166,7 @@
     if (/^quest\./.test(path)) return v ? "done" : "open";
     if (/^opened\./.test(path)) return v ? "open" : "not yet";
     if (/^lost\./.test(path)) return v ? "lost" : "still possible";
+    if (/^seen\./.test(path)) return v ? "happened" : "not yet";
     if (/^rule\./.test(path)) return v ? "spent" : "ready";
     if (/^held\./.test(path)) return holderName(v);
     if (/^due\./.test(path)) { const m = /^(\d+):(.+)$/.exec(v || ""); return m ? `${m[2]} on turn ${m[1]}` : "settled"; }
@@ -738,7 +739,7 @@
     items(".lt-quests", "quests", "Quest", (q) => { const st = E.questState ? E.questState(world, world, q) : (marks.done || []).includes(q.id) ? "done" : "open";
       return [el("b", { text: q.title + (st === "open" ? "" : ` · ${st === "waiting" ? "not open yet" : st}`) }), el("small", { text: "Done when " + q.goal + (q.opens ? ` · opens when ${q.opens}` : "") + (q.closes ? ` · lost if ${q.closes}` : "") }), q.text ? el("span", { text: q.text }) : null]; });
     items(".lt-rules", "rules", "Rule", (r) => [el("b", { text: r.name + (r.once ? ((marks.spent || []).includes(r.id) ? " · once, spent" : " · once") : "") }), el("small", { text: `When ${r.when}: ${r.then}` }), r.text ? el("span", { text: r.text }) : null]);
-    items(".lt-events", "events", "Event", (e) => [el("b", { text: e.title + (marks.pending === e.id ? " · waiting" : "") }),
+    items(".lt-events", "events", "Event", (e) => [el("b", { text: e.title + (marks.pending === e.id ? " · waiting" : "") + (e.once ? ((marks.seen || []).includes(e.id) ? " · once, happened" : " · once") : "") }),
       el("small", { text: `${e.chance} in 100 each turn` + (e.when ? (E.isJourney && E.isJourney(e.when) ? " on the road" : ` while ${e.when}`) : "") + (e.then ? ` · then ${e.then}` : "") }),
       e.text ? el("span", { text: e.text }) : null, (e.choices || []).length ? el("small", { text: "Choices: " + e.choices.map((c) => c.label + (c.check ? ` (${c.check})` : "")).join(" · ") }) : null]);
     if ((world.rules || []).length || (world.events || []).length) $(".lt-sec-rules").hidden = false;
@@ -802,7 +803,8 @@
       { k: "chance", label: "Chance in 100", num: true, ph: "20" },
       { k: "text", label: "What happens", area: true, max: 500, wide: true, ph: "Black clouds roll in." },
       { k: "when", label: "Only while (optional)", max: 200, ph: "at Glass Reef" },
-      { k: "then", label: "Then, at once (optional)", max: 500, ph: "Food +2" }], choices: true },
+      { k: "then", label: "Then, at once (optional)", max: 500, ph: "Food +2" },
+      { k: "once", label: "Only once", check: true }], choices: true },
     { kind: "Item", title: "Add an item", note: "Turns can then say: get the Lantern, use the Lantern, drop the Lantern (it stays where the party is), give the Lantern to Mara. Rules and quests can ask “has Lantern” or “Mara has Lantern”.", fields: [
       { k: "name", label: "Name", max: 40, ph: "Lantern" },
       { k: "qty", label: "How many", num: true, ph: "1" },
@@ -916,7 +918,7 @@
     if (kind === "Place") { set("name", it.name); set("text", it.text); set("links", (it.links || []).map((x) => placeName(x)).join(", ")); }
     if (kind === "Relation") { set("a", charName(it.a)); set("b", charName(it.b)); set("label", it.label); set("value", it.value); set("min", it.min); set("max", it.max); for (const s of f.form.querySelectorAll("select[data-chars]")) s.disabled = true; }
     if (kind === "Rule") { set("name", it.name); set("when", it.when); set("then", it.then); set("text", it.text); set("once", it.once); }
-    if (kind === "Event") { set("title", it.title); set("chance", it.chance); set("text", it.text); set("when", it.when); set("then", it.then); f.choices.replaceChildren(...(it.choices || []).map(choiceRow)); if (!f.choices.children.length) f.choices.append(choiceRow()); }
+    if (kind === "Event") { set("once", it.once); set("title", it.title); set("chance", it.chance); set("text", it.text); set("when", it.when); set("then", it.then); f.choices.replaceChildren(...(it.choices || []).map(choiceRow)); if (!f.choices.children.length) f.choices.append(choiceRow()); }
     if (kind === "Quest") { set("title", it.title); set("goal", it.goal); set("opens", it.opens); set("closes", it.closes); set("text", it.text); }
     if (kind === "Kind") { set("label", it.label); set("text", it.text); }
     if (kind === "Agenda") { set("who", it.who); set("goal", it.goal); set("when", it.when); set("then", it.then); set("until", it.until); set("text", it.text); }

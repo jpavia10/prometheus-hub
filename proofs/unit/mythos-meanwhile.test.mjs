@@ -54,11 +54,11 @@ test("pursuits act on their own triggers, by name, in the preview the player con
   assert.ok(t.p.changes.some((c) => c.field === "ent.e-chain.hold"), "the pursuit's change is in the same preview");
   t = turn(w, "fact: Rain"); w = t.w;
   assert.equal(w.values.coin, 2);
-  assert.ok(meanwhile(t.p).includes("Vey has what they were after: Pay off the debt."));
+  assert.ok(meanwhile(t.p).includes("Vey: the pursuit is over (Pay off the debt)."));
   assert.deepEqual(w.marks.over, ["ag-vey"]);
   t = turn(w, "fact: Wind"); w = t.w;
   assert.equal(w.values.coin, 2, "a pursuit that's over does nothing more");
-  assert.ok(meanwhile(t.p).some((x) => /Chainwardens has what they were after: Own the harbor/.test(x)));
+  assert.ok(meanwhile(t.p).some((x) => /Chainwardens: the pursuit is over \(Own the harbor\)/.test(x)));
   assert.ok(meanwhile(t.p).some((x) => /Meanwhile, Chainwardens pursues “Raise the tolls”/.test(x)), "one pursuit's result can set off another's");
   assert.equal(w.values.tolls_raised, true);
   assert.ok(w.facts.includes("The harbor toll doubled"));

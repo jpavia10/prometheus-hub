@@ -27,6 +27,8 @@
   const SCHEMA = 1;
   const KEY = "prometheus.mythos.worlds";
   const ACTIVE_KEY = "prometheus.mythos.activeWorld";
+  /* Demonstration and proof worlds live under their own keys, so they never appear among (or overwrite) the player's worlds. */
+  const SANDBOX = Object.freeze({ key: "prometheus.mythos.sandbox.worlds", activeKey: "prometheus.mythos.sandbox.activeWorld" });
   const TYPES = ["string", "int", "number", "boolean", "enum"];
   const LIMITS = { fields: 24, options: 24, characters: 12, facts: 200, charFacts: 24, fact: 280, text: 500, action: 1000,
     premise: 2000, name: 160, label: 40, log: 500, worlds: 24, rolls: 6, dice: 20, sides: 1000, mod: 1000,
@@ -115,6 +117,7 @@
     if (Array.isArray(m.over) && m.over.length) out.over = m.over.slice().sort();
     if (Array.isArray(m.opened) && m.opened.length) out.opened = m.opened.slice().sort();
     if (Array.isArray(m.lost) && m.lost.length) out.lost = m.lost.slice().sort();
+    if (Array.isArray(m.seen) && m.seen.length) out.seen = m.seen.slice().sort();
     if (plain(m.due)) {
       const keys = Object.keys(m.due).filter((k) => typeof m.due[k] === "string" && m.due[k]).sort();
       if (keys.length) { out.due = {}; for (const k of keys) out.due[k] = m.due[k]; }
@@ -140,7 +143,7 @@
      "quest.<id>" (a quest that's done). slot(w, path) reads, parses and writes the value behind a path. */
   const ID = /^[a-z0-9-]{1,64}$/;
   const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas"].some((k) => some(w[k]));
-  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost)\.[a-z0-9-]{1,64})$/;
+  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen)\.[a-z0-9-]{1,64})$/;
   const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile"];
   const lower = (s) => String(s).toLowerCase();
   function work(w) {
@@ -325,6 +328,13 @@
       const def = { id: "mark", label: `${q.title} (${key === "opened" ? "open" : "lost"})`, type: "boolean", default: false };
       return { path, label: def.label, type: "boolean", def, parse: (raw) => parseValue(def, raw),
         get: (s) => !!(s.marks && s.marks[key] && s.marks[key].includes(q.id)), set: (s, v) => setMember(s, key, q.id, v) };
+    }
+    if ((m = /^seen\.([a-z0-9-]{1,64})$/.exec(path))) {
+      const e = (w.events || []).find((x) => x.id === m[1]);
+      if (!e || e.once !== true) return null;
+      const def = { id: "mark", label: `${e.title} (happened)`, type: "boolean", default: false };
+      return { path, label: def.label, type: "boolean", def, parse: (raw) => parseValue(def, raw),
+        get: (s) => !!(s.marks && s.marks.seen && s.marks.seen.includes(e.id)), set: (s, v) => setMember(s, "seen", e.id, v) };
     }
     if ((m = /^agenda\.([a-z0-9-]{1,64})$/.exec(path))) {
       const a = (w.agendas || []).find((x) => x.id === m[1]);
@@ -523,11 +533,12 @@
     return errs;
   }
   function checkEvent(e) {
-    if (!plain(e) || !ID.test(e.id) || !keysOnly(e, ["id", "title", "text", "chance", "when", "then", "choices"])) return ["An event is damaged."];
+    if (!plain(e) || !ID.test(e.id) || !keysOnly(e, ["id", "title", "text", "chance", "when", "then", "choices", "once"])) return ["An event is damaged."];
     const errs = [];
     if (!okName(e.title)) errs.push("An event needs a title of up to 80 characters.");
     if (!optText(e, "text", LIMITS.placeText)) errs.push(`${e.title}: the description is limited to ${LIMITS.placeText} characters.`);
     if (!Number.isSafeInteger(e.chance) || e.chance < 1 || e.chance > 100) errs.push(`${e.title}: the chance is 1 to 100 in a hundred.`);
+    if (has(e, "once") && e.once !== true) errs.push(`${e.title}: "once" is either set or left out.`);
     if (!optText(e, "when", 200)) errs.push(`${e.title}: bad condition.`);
     if (!optText(e, "then", LIMITS.text)) errs.push(`${e.title}: bad effects.`);
     if (has(e, "choices")) {
@@ -682,13 +693,15 @@
     }
     if (has(w, "marks")) {
       const m = w.marks, n = normMarks(m);
-      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done", "due", "over", "opened", "lost"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
+      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done", "due", "over", "opened", "lost", "seen"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
       else {
         if (n.at && !places.some((p) => p.id === n.at)) errs.push("The party is somewhere that isn't in the world.");
         if (n.pending && !(w.events || []).some((e) => e.id === n.pending && some(e.choices))) errs.push("The waiting event isn't in the world.");
         for (const id of n.spent || []) if (!(w.rules || []).some((r) => r.id === id && r.once)) errs.push("A spent rule isn't in the world.");
         for (const id of n.done || []) if (!(w.quests || []).some((q) => q.id === id)) errs.push("A finished quest isn't in the world.");
         for (const id of n.over || []) if (!(w.agendas || []).some((a) => a.id === id)) errs.push("A finished pursuit isn't in the world.");
+        for (const id of n.seen || []) if (!(w.events || []).some((e) => e.id === id && e.once === true)) errs.push("An event marked as happened isn't a once-only event in the world.");
+        if (new Set(n.seen || []).size !== (n.seen || []).length) errs.push("The world's marks repeat.");
         if (new Set(n.over || []).size !== (n.over || []).length) errs.push("The world's marks repeat.");
         for (const k of ["opened", "lost"]) {
           for (const id of n[k] || []) if (!(w.quests || []).some((q) => q.id === id && (k === "opened" ? has(q, "opens") : has(q, "closes")))) errs.push("A quest's chance is marked but the quest has no such condition.");
@@ -1391,13 +1404,13 @@
         const sl = slot(world, "agenda." + a.id);
         if (sl.get(st)) continue;
         const who = actorName(world, a.who), met = () => has(a, "until") && readCond(world, a.until).test(st);
-        if (met()) { touch(sl); sl.set(st, true); beat("meanwhile", `${who} has what they were after: ${a.goal}.`); continue; }
+        if (met()) { touch(sl); sl.set(st, true); beat("meanwhile", `${who}: the pursuit is over (${a.goal}).`); continue; }
         const t = readTrigger(world, a.when);
         const fires = t.kind === "every" ? turnNo % t.n === 0 : t.kind === "journey" ? moved : t.kind === "while" ? t.cond.test(st) : !t.cond.test(world) && t.cond.test(st);
         if (!fires) continue;
         beat("meanwhile", `Meanwhile, ${who} ${a.text ? a.text.replace(/^\s*/, "") : `pursues “${a.goal}”`}${/[.!?]$/.test(a.text || "") ? "" : "."}`);
         runList(a.then, { clamp: true, forced: true });
-        if (met()) { touch(sl); sl.set(st, true); beat("meanwhile", `${who} has what they were after: ${a.goal}.`); }
+        if (met()) { touch(sl); sl.set(st, true); beat("meanwhile", `${who}: the pursuit is over (${a.goal}).`); }
       }
       for (const q of world.quests || []) {
         if (questState(world, st, q) === "waiting") {
@@ -1415,7 +1428,7 @@
         }
       }
       if (chose || (st.marks && st.marks.pending) || !some(world.events)) return;
-      const open = world.events.filter((e) => !e.when || (isJourney(e.when) ? moved : readCond(world, e.when).test(st)));
+      const open = world.events.filter((e) => !(e.once && slot(world, "seen." + e.id).get(st)) && (!e.when || (isJourney(e.when) ? moved : readCond(world, e.when).test(st))));
       if (!open.length) return;
       if (!roomForRoll()) return;
       const d = 1 + Math.floor(nextRoll()() * 100);
@@ -1424,6 +1437,7 @@
       const ev = open.find((e) => (sum += e.chance) >= d);
       if (!ev) return;
       beat("event", ev.text ? `${ev.title}. ${ev.text}` : `${ev.title}.`);
+      if (ev.once) { const sl = slot(world, "seen." + ev.id); touch(sl); sl.set(st, true); }
       if (ev.then) runList(ev.then, { clamp: true, forced: true });
       if (some(ev.choices)) { const ps = slot(world, "pending"); touch(ps); ps.set(st, ev.id); }
     }
@@ -1574,6 +1588,7 @@
     setOpt(e, "text", input.text);
     e.chance = input.chance === undefined || tidy(input.chance) === "" ? 20 : Number(tidy(input.chance));
     setOpt(e, "when", input.when); setOpt(e, "then", input.then);
+    if (input.once === true || input.once === "true" || input.once === "on") e.once = true;
     const choices = (Array.isArray(input.choices) ? input.choices : []).map((c) => {
       const o = { label: tidy(c && c.label) };
       setOpt(o, "check", c && c.check); setOpt(o, "then", c && c.then); setOpt(o, "else", c && c.else);
@@ -1622,6 +1637,7 @@
       if (kind.key === "rules" && marks.spent) next.marks = { ...marks, spent: marks.spent.filter((x) => x !== gone.id) };
       if (kind.key === "quests") { const mk = { ...(next.marks || {}) }; for (const k of ["done", "opened", "lost"]) if (mk[k]) mk[k] = mk[k].filter((x) => x !== gone.id); next.marks = mk; }
       if (kind.key === "agendas" && marks.over) next.marks = { ...marks, over: marks.over.filter((x) => x !== gone.id) };
+      if (kind.key === "events" && marks.seen) next.marks = { ...marks, seen: marks.seen.filter((x) => x !== gone.id) };
       settle(next);
       if (items.length) next[kind.key] = items; else delete next[kind.key];
       return { note: `Removed ${kind.name(gone)}` };
@@ -1638,6 +1654,7 @@
     if (kind.key === "quests") { const mk = { ...(next.marks || {}) }; if (!made.item.opens && mk.opened) mk.opened = mk.opened.filter((x) => x !== made.item.id); if (!made.item.closes && mk.lost) mk.lost = mk.lost.filter((x) => x !== made.item.id); next.marks = mk; settle(next); }
     /* a rule that stops being "once" forgets that it fired */
     if (kind.key === "rules" && !made.item.once && marks.spent) { next.marks = { ...marks, spent: marks.spent.filter((x) => x !== made.item.id) }; settle(next); }
+    if (kind.key === "events" && !made.item.once && marks.seen) { next.marks = { ...marks, seen: marks.seen.filter((x) => x !== made.item.id) }; settle(next); }
     return { note: `${verb === "add" ? "Added" : "Changed"} ${kind.name(made.item)}`, item: made.item };
   }
 
@@ -2482,5 +2499,5 @@
 
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
-    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, manifest, isJourney, journeyCost };
+    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, manifest, isJourney, journeyCost, SANDBOX };
 });
