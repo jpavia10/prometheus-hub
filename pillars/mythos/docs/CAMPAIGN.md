@@ -66,9 +66,9 @@ Changes: Place: p-market → p-quay; Lamp oil: 2 → 1; Hour: 2 → 3
 
 **(told) Sefa apologizes to Orrin**
 
-- Sefa's Nerve: 24 against 15, a success.
+- Sefa's Nerve: 24 against 14, a success.
 
-Changes: Coin: 9 → 10; Sefa & Orrin Trust: -1 → 0
+Changes: Sefa & Orrin Trust: -1 → 0
 
 The dice: success.
 
@@ -79,7 +79,7 @@ The dice: success.
 - As foretold: fact: The Tollkeepers seize the debtors named on the page.
 - Quest complete: Bargain with the Tollkeepers.
 
-Changes: Coin: 10 → 8; Tollkeepers Standing: 1 → 2; Foretold: 7:fact: The Tollkeepers seize the debtors named on the page → ; Bargain with the Tollkeepers (done): false → true
+Changes: Coin: 9 → 7; Tollkeepers Standing: 1 → 2; Foretold: 7:fact: The Tollkeepers seize the debtors named on the page → ; Bargain with the Tollkeepers (done): false → true
 
 ## Save, close, reopen
 
