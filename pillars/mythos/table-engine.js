@@ -106,7 +106,7 @@
     return { schemaVersion: w.schemaVersion, fields: w.fields, values: w.values, facts: w.facts, characters: w.characters,
       places: some(w.places), charFields: some(w.charFields), relations: some(w.relations), rules: some(w.rules), events: some(w.events),
       quests: some(w.quests), marks: normMarks(w.marks), items: some(w.items), kinds: some(w.kinds), entities: some(w.entities), agendas: some(w.agendas),
-      knowledge: some(w.knowledge), standings: some(w.standings) };
+      knowledge: some(w.knowledge), standings: some(w.standings), markets: some(w.markets) };
   }
   /* marks: where the party is, the event waiting for an answer, rules that fire once and have fired, quests done. */
   function normMarks(m) {
@@ -135,7 +135,7 @@
   /* The parts of the state a definition change replaced, kept on its log entry so history can be walked back through it.
      Only parts that changed are kept; a change too large to keep (over LIMITS.prior, or past LIMITS.priorTotal for the whole log) is recorded without it, and history
      before it then can't be rebuilt, as in R1. */
-  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items", "kinds", "entities", "agendas", "knowledge", "standings"];
+  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items", "kinds", "entities", "agendas", "knowledge", "standings", "markets"];
   function priorOf(before, after) {
     const a = stateOf(before), b = stateOf(after), out = {};
     for (const k of PRIOR_KEYS) if (canonical(a[k] === undefined ? null : a[k]) !== canonical(b[k] === undefined ? null : b[k])) out[k] = a[k] === undefined ? null : clone(a[k]);
@@ -150,8 +150,8 @@
      "quest.<id>" (a quest that's done). slot(w, path) reads, parses and writes the value behind a path. */
   const ID = /^[a-z0-9-]{1,64}$/;
   const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings"].some((k) => some(w[k]));
-  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen|stand|known)\.[a-z0-9-]{1,64}|time\.(?:done|lost|opened|known|event|arrive|leave)\.[a-z0-9-]{1,64}|time\.rest(?:\.[a-z0-9-]{1,64})?)$/;
-  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile", "learned", "standing", "rest", "time"];
+  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen|stand|known|stock)\.[a-z0-9-]{1,64}|time\.(?:done|lost|opened|known|event|arrive|leave)\.[a-z0-9-]{1,64}|time\.rest(?:\.[a-z0-9-]{1,64})?)$/;
+  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile", "learned", "standing", "rest", "time", "trade"];
   const lower = (s) => String(s).toLowerCase();
   function work(w) {
     const st = { ...w, values: { ...w.values }, facts: w.facts.slice(), characters: w.characters.map((c) => (c.stats ? { ...c, stats: { ...c.stats } } : { ...c })) };
@@ -159,6 +159,7 @@
     if (w.standings) st.standings = w.standings.map((r) => ({ ...r }));
     if (w.items) st.items = w.items.map((x) => ({ ...x }));
     if (w.entities) st.entities = w.entities.map((e) => (e.values ? { ...e, values: { ...e.values } } : { ...e }));
+    if (w.markets) st.markets = w.markets.map((mk) => ({ ...mk, goods: mk.goods.map((g) => ({ ...g })) }));
     const m = normMarks(w.marks);
     if (m) st.marks = clone(m); else delete st.marks;
     return st;
@@ -223,6 +224,7 @@
     const c = String(change || "").trim().replace(/[.!]$/, "").trim();
     if (!c || /[;\n]/.test(c) || !okText(c, LIMITS.fact)) return { error: "A foretold change is one change, in plain words." };
     if (/^in\s+\d/i.test(c)) return { error: "A foretold change can't foretell another." };
+    if (tradeClause(w, c)) return { error: TRADE_NOW };
     if (/^fact\s*[:\-–—]\s*\S/i.test(c)) return { change: c };
     const mem = readMemory(w, c);
     if (mem) return mem.error ? mem : { change: c };
@@ -404,6 +406,7 @@
       return { path, label: def.label, type: "int", def, standing: sd.id, parse: (raw) => parseValue(def, raw),
         get: (s) => s.standings.find((x) => x.id === sd.id).value, set: (s, v) => { s.standings.find((x) => x.id === sd.id).value = v; } };
     }
+    if ((m = /^stock\.([a-z0-9-]{1,64})$/.exec(path))) return stockSlot(w, path, m[1]);
     if ((m = /^time\.(.+)$/.exec(path))) {
       const key = m[1], what = happeningName(w, key);
       if (!what) return null;
@@ -556,6 +559,7 @@
   function restful(w) {
     if (!w) return false;
     if ((w.rules || []).some((r) => restWhen(w, r.when)) || (w.agendas || []).some((a) => restWhen(w, a.when)) || (w.events || []).some((e) => has(e, "when") && restWhen(w, e.when))) return true;
+    if ((w.markets || []).some((mk) => has(mk, "restock") && restWhen(w, mk.restock))) return true; /* R25: a market that restocks on a rest */
     const restKey = (k) => k === "rest" || /^rest\./.test(k);
     if ((w.standings || []).some((sd) => (sd.deeds || []).some((d) => { const x = readDeed(w, d.on); return x.kind === "happen" && restKey(x.key); }))) return true;
     for (const k of watchedKeys(w)) if (restKey(k)) return true;
@@ -740,6 +744,7 @@
       for (const q of w.quests || []) for (const k of ["goal", "opens", "closes"]) if (has(q, k)) see(readCond(w, q[k]));
       for (const k of w.knowledge || []) if (has(k, "learned")) see(readCond(w, k.learned));
       for (const c of w.presentation || []) if (!/^always$/i.test(c.when)) see(readCond(w, c.when));
+      for (const mk of w.markets || []) { if (has(mk, "restock")) see(readTrigger(w, mk.restock)); for (const pr of mk.prices || []) see(readCond(w, pr.when)); }
     } catch (_) { /* a damaged script is reported by validation */ }
     return out;
   }
@@ -750,6 +755,420 @@
     const watch = watchedKeys(w), keep = {};
     for (const k of Object.keys(t)) if (watch.has(k)) keep[k] = t[k];
     w.marks = { ...w.marks, time: keep }; settle(w);
+  }
+
+  /* ---------- R25 Trade: what a place or a codex entry offers and wants, priced in the world's own things ----------
+     A world opts in with markets: [{ id, who, text?, goods: [good], restock?, prices?: [shift] }]. Nothing is built in:
+     there is no currency, no shop and no price until an author writes one, and a world without markets reads, plays
+     and hashes exactly as before.
+       who    a place, or a codex entry (a merchant, a guild); an entry trades where it is.
+       good   { id, what, side, price, in, stock?, max? }: what changes hands (a world number such as "Lamp oil" or
+              "Favours", or an item, by its path: a field id or "item.<id>"), "offers" (the party buys it) or "wants"
+              (the party sells it), the price per one in another of the world's own numbers or items ("in"), and
+              optionally how many it has left to trade (stock, path "stock.<good>") and what a restock fills it to (max).
+       restock  when stock refills to max: any trigger a rule takes ("every 3 turns", "on rest", "Market standing >= 2").
+       prices   shifts the author writes, never assumed: { by, when, side?, what? } ("price -1 when Market standing >= 2").
+     A trade is the party's own action ("buy Lamp oil at the Market", "sell the Ledger page", "trade 2 Coin for Lamp oil"),
+     checked against the world as it stands: the party must be where the market is, able to pay, the good must be dealt
+     there and in stock. Each trade is ordinary recorded changes with a "trade" beat that names it and its price. */
+  const TRADE = { markets: 24, goods: 12, prices: 8, qty: 99 };
+  const TRADE_NOW = "A trade is something the party does itself, now, where a market is, so it can't be foretold or left to a roll.";
+  const SIDES = ["offers", "wants"];
+  const marketOf = (w, who) => (w.markets || []).find((mk) => mk.who === who) || null;
+  const traderOf = (w, id) => placeOf(w, id) || (w.entities || []).find((e) => e.id === id) || null;
+  const traderName = (w, mk) => (traderOf(w, mk.who) || { name: mk.who }).name;
+  function traderByName(w, name) {
+    const t = String(name == null ? "" : name).trim();
+    if (!t) return null;
+    const p = some(w.places) ? placeValue(w, t) : { error: true };
+    if (!p.error && p.value) return placeOf(w, p.value);
+    return byName(w.entities, t, (e) => e.name);
+  }
+  /** Where a market trades: its own place, or the place of the codex entry that keeps it ("" if it is nowhere). */
+  function marketPlace(w, mk) {
+    if (placeOf(w, mk.who)) return mk.who;
+    const e = (w.entities || []).find((x) => x.id === mk.who);
+    return (e && e.place) || "";
+  }
+  /** The markets the party can trade with in a state: those where it is, or in a world with no places, every one. */
+  function marketsHere(w, s) {
+    const at = (s.marks && s.marks.at) || "";
+    return (w.markets || []).filter((mk) => (some(w.places) ? !!at && marketPlace(w, mk) === at : true));
+  }
+  /* what can change hands: a world number (int or number) or an item, by its path */
+  function countSlot(w, path) {
+    if (typeof path !== "string") return null;
+    const f = w.fields.find((x) => x.id === path);
+    if (f) return f.type === "int" || f.type === "number" ? slot(w, path) : null;
+    return /^item\./.test(path) ? slot(w, path) : null;
+  }
+  function countByName(w, name) {
+    const raw = String(name == null ? "" : name).trim().replace(/^(?:an?|the|some|my|our|their)\s+/i, "").trim();
+    if (!raw) return null;
+    if (countSlot(w, raw)) return raw;
+    const find = (n) => {
+      const f = w.fields.find((x) => (x.type === "int" || x.type === "number") && (lower(x.label) === lower(n) || x.id === lower(n)));
+      if (f) return f.id;
+      const it = itemByName(w, n);
+      return it ? "item." + it.id : null;
+    };
+    return find(raw) || (/[^s]s$/i.test(raw) ? find(raw.slice(0, -1)) : null);
+  }
+  const countName = (w, path) => { const sl = countSlot(w, path); return sl ? sl.label : path; };
+  const amountOf = (w, n, path) => `${n} ${countName(w, path)}`;
+  /** How much of a thing the party has to trade with: a world number's value, or an item it carries (not one lying somewhere). */
+  function partyHas(w, s, path) {
+    const sl = countSlot(w, path);
+    if (!sl) return 0;
+    if (sl.item) { const it = itemOf(s, sl.item); return it.qty > 0 && !placeOf(w, it.holder || "") ? it.qty : 0; }
+    return sl.get(s);
+  }
+  function goodOf(w, id) {
+    for (const mk of w.markets || []) for (const g of mk.goods || []) if (g.id === id) return { mk, g };
+    return null;
+  }
+  function stockSlot(w, path, id) {
+    const hit = goodOf(w, id);
+    if (!hit || !has(hit.g, "stock")) return null;
+    const { mk, g } = hit, label = `${traderName(w, mk)} ${countName(w, g.what)} ${g.side === "offers" ? "for sale" : "wanted"}`;
+    const def = { id: "stock", label, type: "int", default: 0, min: 0, max: has(g, "max") ? g.max : LIMITS.itemQty };
+    const find = (s) => s.markets.find((x) => x.id === mk.id).goods.find((x) => x.id === g.id);
+    return { path, label, type: "int", def, good: g.id, parse: (raw) => parseValue(def, raw), get: (s) => find(s).stock, set: (s, v) => { find(s).stock = v; } };
+  }
+  /** The price of one, in a state: the author's price moved by each of the market's own shifts whose condition holds. */
+  function priceOf(w, s, mk, g) {
+    let p = g.price;
+    const why = [];
+    for (const pr of mk.prices || []) {
+      if ((pr.side && pr.side !== g.side) || (pr.what && pr.what !== g.what)) continue;
+      const c = readCond(w, pr.when);
+      if (c.error || !c.test(s)) continue;
+      p += pr.by;
+      why.push(`${Math.abs(pr.by)} ${pr.by < 0 ? "less" : "more"} while ${pr.when}`);
+    }
+    return { price: Math.max(0, p), base: g.price, why };
+  }
+  /* ---- reading a trade ---- */
+  const COUNT_WORDS = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+  const TRADE_VERB = /^(?:buy|purchase|sell|trade|swap|barter)\s+\S/i;
+  /** Is this clause a trade in this world? Only a world with a market reads one; anywhere else "buy" keeps its old meaning. */
+  const tradeClause = (w, clause) => !!w && some(w.markets) && TRADE_VERB.test(String(clause).trim()) && !findTarget(w, String(clause).trim());
+  /* "2 Lamp oil", "the Ledger page", "a Rope" -> { path, n, said } (said: the count was written) */
+  function readLot(w, text) {
+    const t = String(text == null ? "" : text).trim();
+    const whole = countByName(w, t);
+    if (whole) return { path: whole, n: 1, said: false };
+    const m = /^(\d{1,4}|an?|one|two|three|four|five|six|seven|eight|nine|ten)\s+(.+)$/i.exec(t);
+    const path = m && countByName(w, m[2]);
+    if (path) {
+      const n = /^\d/.test(m[1]) ? Number(m[1]) : COUNT_WORDS[lower(m[1])];
+      return n >= 1 && n <= TRADE.qty ? { path, n, said: /^\d|^(?:one|two|three|four|five|six|seven|eight|nine|ten)$/i.test(m[1]) } : { error: `Trade 1 to ${TRADE.qty} at a time.` };
+    }
+    return { error: `There's nothing called "${t.replace(/^(?:an?|the|some)\s+/i, "")}" in this world to trade.` };
+  }
+  /** readTrade(w, clause) -> null (not a trade in this world) | { error } | { verb: "buy" | "sell" | "trade", lot | give & take, where? } */
+  function readTrade(w, clause) {
+    if (!tradeClause(w, clause)) return null;
+    const t = String(clause).trim().replace(/[.!]$/, "").trim();
+    let body = t, where = null, named = "", head = "";
+    /* "… at the Market", "… from Oska", "… to the Guild", "… with Oska": the last such phrase that names a place or a codex entry */
+    const re = /\s+(?:at|from|to|with|in)\s+/gi, cuts = [];
+    let m;
+    while ((m = re.exec(t))) cuts.push({ i: m.index, j: m.index + m[0].length });
+    for (let k = cuts.length - 1; k >= 0; k--) {
+      const who = traderByName(w, t.slice(cuts[k].j));
+      if (who) { where = who; body = t.slice(0, cuts[k].i); break; }
+      if (!named) { named = t.slice(cuts[k].j); head = t.slice(0, cuts[k].i); }
+    }
+    const verb = lower(/^\S+/.exec(body)[0]), rest = body.replace(/^\S+\s+/, "");
+    /* "buy Lamp oil at Nowhere": the good reads, so it is the market that isn't there */
+    const noMarket = () => named && !where && !readLot(w, head.replace(/^\S+\s+/, "").replace(/^.*?\s+for\s+/i, "")).error;
+    let out;
+    if (verb === "buy" || verb === "purchase" || verb === "sell") {
+      const r = readLot(w, rest);
+      if (r.error) return noMarket() ? { error: `There's no place or codex entry called "${named}" to trade with.` } : r;
+      out = { verb: verb === "sell" ? "sell" : "buy", lot: r };
+    } else {
+      const f = /^(.+?)\s+for\s+(.+)$/i.exec(rest);
+      if (!f) return { error: `Say what is traded for what: "trade 2 Coin for Lamp oil".` };
+      const give = readLot(w, f[1]), take = readLot(w, f[2]);
+      if (give.error) return give;
+      if (take.error) return noMarket() ? { error: `There's no place or codex entry called "${named}" to trade with.` } : take;
+      out = { verb: "trade", give, take };
+    }
+    if (where) out.where = { id: where.id, name: where.name };
+    return out;
+  }
+  /** dealOf(w, s, trade) -> { error } | { mk, g, n, total, pr, buying }: which good of which market the trade is, checked
+      against the state (where the party is, what it has, what is left). Bounds on what the party receives are checked
+      when the changes are made. */
+  function dealOf(w, s, tr) {
+    const here = marketsHere(w, s);
+    let pool;
+    if (tr.where) {
+      const mk = marketOf(w, tr.where.id);
+      if (!mk) return { error: `${tr.where.name} doesn't trade.` };
+      if (!here.includes(mk)) {
+        const at = marketPlace(w, mk), own = at === mk.who;
+        return { error: own ? `The party isn't at ${traderName(w, mk)}.` : at ? `${traderName(w, mk)} trades at ${placeOf(w, at).name}, and the party isn't there.` : `${traderName(w, mk)} isn't anywhere the party can reach.` };
+      }
+      pool = [mk];
+    } else {
+      if (!here.length) return { error: some(w.places) && !((s.marks && s.marks.at) || "") ? "The party isn't anywhere yet, so there's no one to trade with." : "There's no one to trade with here." };
+      pool = here;
+    }
+    const asks = tr.verb === "buy" ? [{ side: "offers", what: tr.lot.path, n: tr.lot.n }]
+      : tr.verb === "sell" ? [{ side: "wants", what: tr.lot.path, n: tr.lot.n }]
+      : [{ side: "offers", what: tr.take.path, n: tr.take.n, cur: tr.give }, { side: "wants", what: tr.give.path, n: tr.give.n, cur: tr.take }];
+    for (const a of asks) for (const mk of pool) {
+      const g = mk.goods.find((x) => x.side === a.side && x.what === a.what && (!a.cur || x.in === a.cur.path));
+      if (!g) continue;
+      const T = traderName(w, mk), what = countName(w, g.what), n = a.n, buying = g.side === "offers";
+      const pr = priceOf(w, s, mk, g), total = pr.price * n;
+      if (a.cur && a.cur.said && a.cur.n !== total) return { error: `${T} ${buying ? "asks" : "pays"} ${amountOf(w, total, g.in)} for ${n > 1 ? n + " " : ""}${what}.` };
+      if (has(g, "stock")) {
+        const left = slot(w, "stock." + g.id).get(s);
+        if (left < n) return { error: buying ? (left ? `${T} has only ${left} ${what} left.` : `${T} has no ${what} left.`) : (left ? `${T} will take only ${left} more ${what}.` : `${T} won't take any more ${what} for now.`) };
+      }
+      const pay = buying ? { path: g.in, n: total } : { path: g.what, n }, have = partyHas(w, s, pay.path);
+      if (have < pay.n) return { error: buying ? `${n > 1 ? n + " " + what + " cost" : what + " costs"} ${amountOf(w, total, g.in)} at ${T}, and the party has ${have}.` : have ? `The party has only ${have} ${what} to sell.` : `The party has no ${what} to sell.` };
+      return { mk, g, n, total, pr, buying };
+    }
+    const one = pool.length === 1 ? traderName(w, pool[0]) : "";
+    if (tr.verb === "trade") return { error: `${one || "No one here"} ${one ? "doesn't trade" : "trades"} ${countName(w, tr.give.path)} for ${countName(w, tr.take.path)}.` };
+    const what = countName(w, tr.lot.path), sells = tr.verb === "buy";
+    const other = pool.some((mk) => mk.goods.some((x) => x.what === tr.lot.path && x.side === (sells ? "wants" : "offers")));
+    return { error: `${one ? one + (sells ? " doesn't sell " : " doesn't buy ") : sells ? "No one here sells " : "No one here buys "}${what}${other ? (sells ? " (it buys it)" : " (it sells it)") : ""}.` };
+  }
+  /** The changes a deal makes, as [slot, new value] pairs on the state, or { error } when one would break a limit. */
+  function dealMoves(w, s, d) {
+    const { g, n, total, buying } = d, out = [];
+    const move = (path, by) => {
+      if (!by) return null;
+      const sl = countSlot(w, path), cur = sl.get(s);
+      if (sl.item && by > 0) {
+        const it = itemOf(s, sl.item), lying = placeOf(w, it.holder || "");
+        if (it.qty > 0 && lying) return `The ${it.name} lies at ${lying.name}, so more can't be added to it.`;
+      }
+      const next = sl.type === "number" ? Math.round((cur + by) * 1e9) / 1e9 : cur + by, r = bounded(sl.def, next);
+      if (r.error) return r.error;
+      out.push([sl, r.value]);
+      if (sl.item && by > 0 && cur === 0 && itemOf(s, sl.item).holder) out.push([slot(w, "held." + sl.item), ""]); /* bought goods go into the pack */
+      return null;
+    };
+    const why = move(buying ? g.in : g.what, buying ? -total : -n) || move(buying ? g.what : g.in, buying ? n : total);
+    if (why) return { error: why };
+    if (has(g, "stock")) { const sl = slot(w, "stock." + g.id); out.push([sl, sl.get(s) - n]); }
+    return { moves: out };
+  }
+  /** What the story says of a deal: "Bought 2 Lamp oil at Market for 4 Coin (usually 3 Coin each: 1 less while …)." */
+  function dealBeat(w, s, d) {
+    const { mk, g, n, total, pr, buying } = d, T = traderName(w, mk), what = (n === 1 && /^item\./.test(g.what) ? "the " : "") + countName(w, g.what);
+    const at = placeOf(w, mk.who) ? `at ${T}` : buying ? `from ${T}` : `to ${T}`;
+    let t = `${buying ? "Bought" : "Sold"} ${n > 1 ? n + " " : ""}${what} ${at} for ${total ? amountOf(w, total, g.in) : "nothing"}`;
+    if (pr.why.length) t += ` (usually ${amountOf(w, pr.base, g.in)}${n > 1 ? " each" : ""}: ${pr.why.join("; ")})`;
+    t += ".";
+    if (has(g, "stock")) { const left = slot(w, "stock." + g.id).get(s); t += buying ? ` ${T} has ${left} left.` : ` ${T} will take ${left} more.`; }
+    return t;
+  }
+  /** Restocking: each good with a max whose stock is below it fills back up. -> [slot, value] pairs and the beat, or null. */
+  function restockOf(w, s, mk) {
+    const out = [], named = [];
+    for (const g of mk.goods) {
+      if (!has(g, "max")) continue;
+      const sl = slot(w, "stock." + g.id);
+      if (sl.get(s) < g.max) { out.push([sl, g.max]); named.push(`${countName(w, g.what)} (${g.max})`); }
+    }
+    return out.length ? { moves: out, beat: `${traderName(w, mk)} restocks: ${andList(named)}.` } : null;
+  }
+  /* ---- the author's side: shape, cross-references, scripts and the sheet's lines ---- */
+  function checkMarket(mk) {
+    if (!plain(mk) || !ID.test(mk.id) || !keysOnly(mk, ["id", "who", "text", "goods", "restock", "prices"])) return ["A market is damaged."];
+    const errs = [];
+    if (typeof mk.who !== "string" || !ID.test(mk.who)) errs.push("A market is kept by a place or a codex entry.");
+    if (!optText(mk, "text", LIMITS.text)) errs.push(`A market's line is limited to ${LIMITS.text} characters.`);
+    if (!optText(mk, "restock", 200)) errs.push("A market's restock is damaged.");
+    if (!Array.isArray(mk.goods) || !mk.goods.length || mk.goods.length > TRADE.goods) errs.push(`A market deals in 1 to ${TRADE.goods} goods.`);
+    else for (const g of mk.goods) {
+      if (!plain(g) || !ID.test(g.id) || !keysOnly(g, ["id", "what", "side", "price", "in", "stock", "max"]) || typeof g.what !== "string" || !PATH.test(g.what) || typeof g.in !== "string" || !PATH.test(g.in)
+        || !SIDES.includes(g.side) || !Number.isSafeInteger(g.price) || g.price < 0 || g.price > LIMITS.mod
+        || (has(g, "stock") && (!Number.isSafeInteger(g.stock) || g.stock < 0 || g.stock > LIMITS.itemQty))
+        || (has(g, "max") && (!has(g, "stock") || !Number.isSafeInteger(g.max) || g.max < 1 || g.max > LIMITS.itemQty || g.stock > g.max))) { errs.push("A market's good is damaged."); break; }
+    }
+    if (has(mk, "prices")) {
+      if (!Array.isArray(mk.prices) || !mk.prices.length || mk.prices.length > TRADE.prices) errs.push(`A market has 1 to ${TRADE.prices} price shifts (leave them out when there are none).`);
+      else for (const pr of mk.prices) if (!plain(pr) || !keysOnly(pr, ["by", "when", "side", "what"]) || !Number.isSafeInteger(pr.by) || pr.by === 0 || Math.abs(pr.by) > LIMITS.mod
+        || !okName(pr.when, 200) || (has(pr, "side") && !SIDES.includes(pr.side)) || (has(pr, "what") && (typeof pr.what !== "string" || !PATH.test(pr.what)))) { errs.push("A market's price shift is damaged."); break; }
+    }
+    return errs;
+  }
+  function checkMarkets(w) {
+    const errs = [], owners = new Set(), ids = new Set();
+    for (const mk of w.markets) {
+      if (!traderOf(w, mk.who)) { errs.push("A market is kept by a place or codex entry that isn't in the world."); continue; }
+      const T = traderName(w, mk);
+      if (owners.has(mk.who)) errs.push(`${T} keeps two markets.`);
+      owners.add(mk.who);
+      const deals = new Set();
+      for (const g of mk.goods) {
+        if (ids.has(g.id)) errs.push("Two goods share an id.");
+        ids.add(g.id);
+        if (!countSlot(w, g.what) || !countSlot(w, g.in)) { errs.push(`${T} trades in something that isn't a number or an item in this world.`); continue; }
+        if (g.what === g.in) errs.push(`${T} can't trade ${countName(w, g.what)} for itself.`);
+        if (deals.has(g.side + "|" + g.what)) errs.push(`${T} ${g.side === "offers" ? "sells" : "buys"} ${countName(w, g.what)} twice.`);
+        deals.add(g.side + "|" + g.what);
+      }
+      for (const pr of mk.prices || []) if (pr.what && !mk.goods.some((g) => g.what === pr.what)) errs.push(`${T} shifts the price of something it doesn't trade.`);
+    }
+    return errs;
+  }
+  function tradeScriptErrs(w) {
+    const errs = [];
+    for (const mk of w.markets || []) {
+      const who = `${traderName(w, mk)}'s trade`;
+      if (has(mk, "restock")) { const t = readTrigger(w, mk.restock); if (t.error) errs.push(`${who}: ${t.error}`); }
+      for (const pr of mk.prices || []) { const c = readCond(w, pr.when); if (c.error) errs.push(`${who}: ${c.error}`); }
+    }
+    return errs;
+  }
+  /** Why something can't be removed while a market depends on it (the keeper, or a thing traded), or null. */
+  function tradeBlock(w, kind, id) {
+    if (kind === "who") { const mk = marketOf(w, id); return mk ? `${traderName(w, mk)} keeps a market. Remove its trade first.` : null; }
+    const path = kind === "item" ? "item." + id : id;
+    for (const mk of w.markets || []) if (mk.goods.some((g) => g.what === path || g.in === path) || (mk.prices || []).some((p) => p.what === path))
+      return `${traderName(w, mk)} trades in ${countName(w, path)}. Take it out of that market first.`;
+    return null;
+  }
+  const STOCK = /(?:\s*,\s*|\s+)\(?\s*(?:stock\s+(\d{1,4})|(\d{1,4})\s+in\s+stock)\s*\)?\s*$/i;
+  /** The sheet writes goods one to a line: "sells Lamp oil for 2 Coin, stock 3" / "buys Ledger page for 3 Coin". */
+  function goodsLines(w, mk) {
+    return ((mk && mk.goods) || []).map((g) => `${g.side === "offers" ? "sells" : "buys"} ${countName(w, g.what)} for ${amountOf(w, g.price, g.in)}${has(g, "max") ? `, stock ${g.max}` : has(g, "stock") ? `, stock ${g.stock}` : ""}`).join("\n");
+  }
+  /** -> { goods: [{ side, what, price, in, stock? }] } | { error }, names read against the world. */
+  function readGoodsLines(w, text) {
+    const goods = [];
+    for (const line of String(text == null ? "" : text).split(/\n+/)) {
+      let t = line.trim().replace(/[.;]$/, "").trim();
+      if (!t) continue;
+      let stock;
+      const sm = STOCK.exec(t);
+      if (sm) { stock = Number(sm[1] || sm[2]); t = t.slice(0, sm.index).trim(); }
+      const m = /^(sells|offers|buys|wants)\s+(.+?)\s+for\s+(\d{1,4})\s+(.+)$/i.exec(t);
+      if (!m) return { error: `Write a good as "sells Lamp oil for 2 Coin" or "buys Ledger page for 3 Coin", with ", stock 3" if it can run out.` };
+      const what = countByName(w, m[2]), cur = countByName(w, m[4]);
+      if (!what) return { error: `There's no number or item called "${m[2].trim()}" in this world.` };
+      if (!cur) return { error: `There's no number or item called "${m[4].trim()}" to price it in.` };
+      const g = { side: /^(?:sells|offers)$/i.test(m[1]) ? "offers" : "wants", what, price: Number(m[3]), in: cur };
+      if (stock !== undefined) g.stock = stock;
+      goods.push(g);
+    }
+    return { goods };
+  }
+  /** Price shifts one to a line: "price -1 when Market standing >= 2", "buying price +1 when …", "Lamp oil price -1 when …". */
+  function priceLines(w, mk) {
+    return ((mk && mk.prices) || []).map((p) => `${p.what ? countName(w, p.what) + " " : ""}${p.side === "offers" ? "buying " : p.side === "wants" ? "selling " : ""}price ${p.by > 0 ? "+" : ""}${p.by} when ${p.when}`).join("\n");
+  }
+  function readPriceLines(w, text) {
+    const prices = [];
+    for (const line of String(text == null ? "" : text).split(/\n+/)) {
+      const t = line.trim().replace(/[.;]$/, "").trim();
+      if (!t) continue;
+      const m = /^(?:(.+?)\s+)??(?:(buying|selling)\s+)?prices?\s*([+\-−–]\s*\d{1,4})\s+(?:when|while|if)\s+(.+)$/i.exec(t);
+      if (!m) return { error: `Write a price shift as "price -1 when Market standing >= 2" (or "buying price …", "selling price …", "Lamp oil price …").` };
+      const p = { by: Number(m[3].replace(/\s+/g, "").replace(/^[−–]/, "-")), when: m[4].trim() };
+      if (m[2]) p.side = lower(m[2]) === "buying" ? "offers" : "wants";
+      if (m[1]) { const what = countByName(w, m[1]); if (!what) return { error: `There's no number or item called "${m[1].trim()}" whose price could shift.` }; p.what = what; }
+      prices.push(p);
+    }
+    return { prices };
+  }
+  /* goods come as [{ side, what, price, in, stock?, max? }] (names or paths) or as lines; a good that stays keeps its id and
+     what it has left (within its new limit), so redefining a market never quietly refills or empties it */
+  function makeMarket(input, w, old) {
+    let who = old ? old.who : null;
+    if (!old) {
+      const t = tidy(input.who), x = traderByName(w, t) || (w.places || []).find((p) => p.id === t) || (w.entities || []).find((e) => e.id === t);
+      if (!x) return { error: t ? `There's no place or codex entry called "${t}".` : "Say which place or codex entry trades." };
+      who = x.id;
+    }
+    const mk = { id: old ? old.id : tidy(input.id) || newId("mk"), who };
+    setOpt(mk, "text", input.text === undefined && old ? old.text : input.text);
+    let goods;
+    if (input.goods === undefined) goods = old ? old.goods.map((g) => ({ ...g })) : [];
+    else {
+      const raw = Array.isArray(input.goods) ? { goods: input.goods } : readGoodsLines(w, input.goods);
+      if (raw.error) return raw;
+      goods = [];
+      for (const x of raw.goods) {
+        if (!plain(x)) return { error: "A good is damaged." };
+        const what = countSlot(w, x.what) ? x.what : countByName(w, x.what), cur = countSlot(w, x.in) ? x.in : countByName(w, x.in);
+        if (!what || !cur) return { error: `There's no number or item called "${!what ? x.what : x.in}" in this world.` };
+        const side = SIDES.includes(x.side) ? x.side : /^(?:sells|sell|offers)$/i.test(tidy(x.side)) ? "offers" : /^(?:buys|buy|wants)$/i.test(tidy(x.side)) ? "wants" : null;
+        if (!side) return { error: "Say whether the market sells or buys it." };
+        const was = old && old.goods.find((g) => g.side === side && g.what === what);
+        const g = { id: was ? was.id : tidy(x.id) || newId("gd"), what, side, price: Number(tidy(x.price)), in: cur };
+        const num = (v) => (v === undefined || v === null || tidy(v) === "" ? undefined : Number(tidy(v)));
+        const max = num(x.max) !== undefined ? num(x.max) : num(x.stock);
+        if (max !== undefined) {
+          g.stock = num(x.max) !== undefined && num(x.stock) !== undefined ? num(x.stock) : was && has(was, "stock") ? Math.min(was.stock, max) : max;
+          g.max = max;
+          if (max === 0) { delete g.max; }
+        }
+        goods.push(g);
+      }
+    }
+    mk.goods = goods;
+    setOpt(mk, "restock", input.restock === undefined && old ? old.restock : input.restock);
+    let prices = input.prices === undefined ? (old && old.prices) || [] : Array.isArray(input.prices) ? input.prices : null;
+    if (!prices) { const r = readPriceLines(w, input.prices); if (r.error) return r; prices = r.prices; }
+    const out = [];
+    for (const p of prices) {
+      if (!plain(p)) return { error: "A price shift is damaged." };
+      const o = { by: Number(String(p.by).replace(/^[−–]/, "-")), when: tidy(p.when) };
+      if (p.side) o.side = p.side;
+      if (p.what) { const what = countSlot(w, p.what) ? p.what : countByName(w, p.what); if (!what) return { error: `There's no number or item called "${p.what}" whose price could shift.` }; o.what = what; }
+      out.push(o);
+    }
+    if (out.length) mk.prices = out;
+    return { item: mk };
+  }
+  /* ---- the storyteller's and the table's view ---- */
+  /** What the party could trade where it is now (the next turn's prices), for the table's market panel. Each good carries
+      the action that previews it and, when the engine would refuse it as things stand, the reason. */
+  function tradeHere(world) {
+    if (!world || !some(world.markets) || !validateWorld(world).ok) return [];
+    const s = { ...work(world), turns: world.turns + 1 };
+    return marketsHere(world, s).map((mk) => {
+      const T = traderName(world, mk), own = !!placeOf(world, mk.who);
+      return { id: mk.id, who: T, keeper: mk.who, place: own, ...(mk.text ? { text: mk.text } : {}), ...(mk.restock ? { restock: mk.restock } : {}),
+        goods: mk.goods.map((g) => {
+          const buying = g.side === "offers", what = countName(world, g.what), pr = priceOf(world, s, mk, g);
+          const d = dealOf(world, s, { verb: buying ? "buy" : "sell", lot: { path: g.what, n: 1, said: false }, where: { id: mk.who, name: T } });
+          const moves = d.error ? null : dealMoves(world, s, d);
+          const reason = d.error || (moves && moves.error) || null;
+          return { id: g.id, side: g.side, what, price: pr.price, base: pr.base, in: countName(world, g.in), why: pr.why,
+            ...(has(g, "stock") ? { left: g.stock } : {}), ...(has(g, "max") ? { max: g.max } : {}),
+            have: partyHas(world, s, g.what), purse: partyHas(world, s, g.in),
+            action: `${buying ? "buy" : "sell"} ${what} ${own ? "at" : buying ? "from" : "to"} ${T}`, ...(reason ? { reason } : {}) };
+        }) };
+    });
+  }
+  /** The brief's trade: every market, where it is, what it deals in at what price now, and what moves its prices. */
+  function tradeBrief(world) {
+    const s = { ...work(world), turns: world.turns + 1 }, here = marketsHere(world, s);
+    return (world.markets || []).map((mk) => {
+      const at = marketPlace(world, mk), deal = (g) => ({ what: countName(world, g.what), price: amountOf(world, priceOf(world, s, mk, g).price, g.in), ...(has(g, "stock") ? { left: g.stock } : {}) });
+      return { who: traderName(world, mk), ...(at ? { at: placeOf(world, at).name } : {}), here: here.includes(mk),
+        sells: mk.goods.filter((g) => g.side === "offers").map(deal), buys: mk.goods.filter((g) => g.side === "wants").map(deal),
+        ...(mk.restock ? { restocks: mk.restock } : {}), ...(some(mk.prices) ? { prices: priceLines(world, mk).split("\n") } : {}) };
+    });
+  }
+  /** Buy and Sell suggestions where the party is: only deals the engine would take as things stand. */
+  function tradeSuggestions(world) {
+    const out = [];
+    for (const mk of tradeHere(world)) for (const g of mk.goods) if (!g.reason)
+      out.push({ label: `${g.side === "offers" ? "Buy" : "Sell"} ${g.what}`, action: g.action, kind: g.side === "offers" ? "buy" : "sell", price: `${g.price} ${g.in}` });
+    return out;
   }
 
   /* ---------- R2 shapes ---------- */
@@ -920,6 +1339,7 @@
     errs.push(...listErrs(w, "agendas", LIMITS.agendas, checkAgenda, "Pursuits"));
     errs.push(...listErrs(w, "knowledge", LIMITS.knowledge, checkKnowledge, "Things to learn"));
     errs.push(...listErrs(w, "standings", LIMITS.standings, checkStanding, "Standings"));
+    errs.push(...listErrs(w, "markets", TRADE.markets, checkMarket, "Markets"));
     if (errs.length) return errs;
     const places = w.places || [], cfs = w.charFields || [];
     if (new Set(places.map((p) => lower(p.name))).size !== places.length) errs.push("Two places share a name.");
@@ -973,6 +1393,7 @@
         mine.add(n);
       }
     }
+    if (some(w.markets)) errs.push(...checkMarkets(w));
     const pairs = new Set();
     for (const r of w.relations || []) {
       if (!w.characters.some((c) => c.id === r.a) || !w.characters.some((c) => c.id === r.b)) errs.push(`${r.label} joins someone who isn't in the world.`);
@@ -1050,6 +1471,7 @@
     for (const c of w.presentation || []) add(`Cue ${c.cue}`, readCond(w, c.when));
     for (const k of w.knowledge || []) if (has(k, "learned")) add(`"${k.name}"`, readCond(w, k.learned));
     for (const sd of w.standings || []) for (const d of sd.deeds || []) add(standingName(w, sd), readDeed(w, d.on));
+    errs.push(...tradeScriptErrs(w));
     return errs;
   }
 
@@ -1210,7 +1632,7 @@
     if (!Number.isSafeInteger(w.turns) || w.turns < 0) errors.push("The turn count must be a whole number.");
     if (!Array.isArray(w.log) || !w.log.length || w.log.length > LIMITS.log) errors.push(`The log keeps 1 to ${LIMITS.log} entries.`);
     for (const k of Object.keys(w)) if (!["id", "schemaVersion", "rev", "createdAt", "updatedAt", "visibility", "name", "premise", "seed", "fields", "values", "facts", "characters", "turns", "log",
-      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items", "kinds", "entities", "agendas", "knowledge", "standings"].includes(k)) errors.push(`Unknown world property ${k}.`);
+      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items", "kinds", "entities", "agendas", "knowledge", "standings", "markets"].includes(k)) errors.push(`Unknown world property ${k}.`);
     if (!errors.length) errors.push(...checkModel(w));
     /* the history is only worth checking once the current state itself is sound */
     if (!errors.length) errors.push(...historyChecked(w));
@@ -1564,6 +1986,15 @@
       }
       return true;
     };
+    /* R25: one trade's changes, all or nothing, with a beat that names it and its price */
+    const trade = (tr) => {
+      const d = dealOf(world, st, tr);
+      if (d.error) { errors.push(d.error); return; }
+      const r = dealMoves(world, st, d);
+      if (r.error) { errors.push(r.error); return; }
+      for (const [sl, v] of r.moves) { touch(sl); sl.set(st, v); }
+      beat("trade", dealBeat(world, st, d));
+    };
     /* R19: what the party learns and the standing it has come only from the world itself, never from saying so */
     const bySaying = (text) => { const r = readList(world, text); return !r.error && r.list.some((x) => x.learn || (x.op && x.op.slot.standing)); };
     const notBySaying = (sl) => errors.push(`${sl.label} follows what the party does, so it can't be changed by saying so.`);
@@ -1574,6 +2005,7 @@
         if (om) { if (om.error) errors.push(om.error); else if (bySaying(om.change)) errors.push(KNOWN_ONLY); else foretell(om); continue; }
         const mem = readMemory(world, c);
         if (mem) { if (mem.error) errors.push(mem.error); else addFact(mem.fact); continue; }
+        if (tradeClause(world, c)) { errors.push(TRADE_NOW); continue; }
         const e = readEffect(world, c);
         if (!e) { errors.push(`"${c}" isn't a change I can read${where ? " " + where : ""}.`); continue; }
         if (e.error) { errors.push(e.error); continue; }
@@ -1687,6 +2119,14 @@
         continue;
       }
       if (restLong(world, clause)) { errors.push("A rest lasts one turn, so the world can answer each turn on its own: rest, then rest again next turn."); continue; }
+      /* R25: a trade, only in a world with a market; checked against the state as this turn has left it so far */
+      const tr = readTrade(world, clause);
+      if (tr) {
+        if (tr.error) errors.push(tr.error);
+        else if (pendingEvent) errors.push(`First answer "${pendingEvent.title}": choose 1 to ${pendingEvent.choices.length}.`);
+        else trade(tr);
+        continue;
+      }
       const e = readEffect(world, clause);
       if (e && e.error) { errors.push(e.error); continue; }
       if (e) {
@@ -1757,6 +2197,16 @@
         if (r.once) { const sl = slot(world, "rule." + r.id); touch(sl); sl.set(st, true); }
         if (r.text) beat("rule", r.text);
         else if (t.kind === "rest") beat("rule", `${r.name}, as the party rests.`); /* a rest rule always names itself */
+      }
+      /* R25: markets restock on their own schedule, after the world's rules */
+      for (const mk of world.markets || []) {
+        if (!has(mk, "restock")) continue;
+        const t = readTrigger(world, mk.restock);
+        const fires = t.kind === "every" ? turnNo % t.n === 0 : t.kind === "journey" ? moved : t.kind === "rest" ? rested : t.kind === "while" ? t.cond.test(st) : !t.cond.test(world) && t.cond.test(st);
+        const r = fires ? restockOf(world, st, mk) : null;
+        if (!r) continue;
+        for (const [sl, v] of r.moves) { touch(sl); sl.set(st, v); }
+        beat("trade", r.beat);
       }
       stamp();
       /* meanwhile: each open pursuit whose moment has come acts, by name; one whose goal is met ends for good */
@@ -1932,6 +2382,7 @@
     Agenda: { key: "agendas", max: LIMITS.agendas, prefix: "ag", name: (x) => x.goal, check: checkAgenda, make: makeAgenda },
     Knowledge: { key: "knowledge", max: LIMITS.knowledge, prefix: "kn", name: (x) => x.name, check: checkKnowledge, make: makeKnowledge },
     Standing: { key: "standings", max: LIMITS.standings, prefix: "sd", name: (x, w) => `the standing ${standingName(w, x)}`, check: checkStanding, make: makeStanding },
+    Market: { key: "markets", max: TRADE.markets, prefix: "mk", name: (x, w) => `trade at ${traderName(w, x)}`, check: checkMarket, make: makeMarket },
   };
   const tidy = (v) => (v == null ? "" : String(v).trim());
   const setOpt = (o, k, v) => { const t = tidy(v); if (t) o[k] = t; else delete o[k]; };
@@ -2052,7 +2503,7 @@
   }
   /** add/update/remove one item of a collection on a working copy of the world, keeping its references whole. */
   function defineItem(next, change) {
-    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest|Item|Agenda|Knowledge|Standing)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
+    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest|Item|Agenda|Knowledge|Standing|Market)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
     const items = next[kind.key] || [];
     const i = verb === "add" ? -1 : items.findIndex((x) => x.id === change.id);
     if (verb !== "add" && i < 0) return { error: `That ${m[2].toLowerCase()} isn't in this world.` };
@@ -2062,6 +2513,8 @@
       if (kind.key === "places" && marks.at === gone.id) return { error: `The party is at ${gone.name}. Move them before removing it.` };
       if (kind.key === "places") { const lies = (next.items || []).find((x) => x.holder === gone.id); if (lies) return { error: `${lies.name} lies at ${gone.name}. Move it before removing the place.` }; }
       if (kind.key === "places" && (next.standings || []).some((x) => x.who === gone.id)) return { error: `${gone.name} holds a standing toward the party. Remove that first.` };
+      const held = kind.key === "places" ? tradeBlock(next, "who", gone.id) : kind.key === "items" ? tradeBlock(next, "item", gone.id) : null; /* R25 */
+      if (held) return { error: held };
       if (kind.key === "events" && marks.pending === gone.id) return { error: `"${gone.title}" is waiting for an answer.` };
       items.splice(i, 1);
       if (kind.key === "places") for (const p of items) if (p.links) { p.links = p.links.filter((x) => x !== gone.id); if (!p.links.length) delete p.links; }
@@ -2185,6 +2638,7 @@
         const aim = (next.agendas || []).find((a) => a.who === change.id);
         if (aim) return { error: `${ents[i].name} is pursuing "${aim.goal}". Remove that first.` };
         if ((next.standings || []).some((x) => x.who === change.id)) return { error: `${ents[i].name} holds a standing toward the party. Remove that first.` };
+        if (tradeBlock(next, "who", change.id)) return { error: tradeBlock(next, "who", change.id) };
         const gone = ents.splice(i, 1)[0];
         done();
         return { note: `Removed ${gone.name}` };
@@ -2224,6 +2678,7 @@
       case "removeField": {
         const i = next.fields.findIndex((f) => f.id === change.id);
         if (i < 0) return { ok: false, error: "That field isn't in this world." };
+        if (tradeBlock(next, "field", change.id)) return { ok: false, code: "invalid", error: tradeBlock(next, "field", change.id) };
         note = `Removed the field ${next.fields[i].label}`;
         delete next.values[change.id]; next.fields.splice(i, 1);
         break;
@@ -2272,7 +2727,8 @@
       case "addItem": case "updateItem": case "removeItem":
       case "addAgenda": case "updateAgenda": case "removeAgenda":
       case "addKnowledge": case "updateKnowledge": case "removeKnowledge":
-      case "addStanding": case "updateStanding": case "removeStanding": {
+      case "addStanding": case "updateStanding": case "removeStanding":
+      case "addMarket": case "updateMarket": case "removeMarket": {
         const r = defineItem(next, change);
         if (r.error) return { ok: false, code: r.code || "invalid", error: r.error };
         note = r.note;
@@ -2378,7 +2834,7 @@
     const name = tidy(opts.name) || `${world.name} · from turn ${st.turns}`.slice(0, LIMITS.name);
     const w = { id: opts.id || newId("w"), schemaVersion: SCHEMA, rev: 1, createdAt: at, updatedAt: at, visibility: "private-local", name, premise: world.premise,
       seed: mix(world.seed, world.id, rev, "branch") };
-    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items", "kinds", "entities", "agendas", "knowledge", "standings"]) if (st[k] !== undefined) w[k] = clone(st[k]);
+    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items", "kinds", "entities", "agendas", "knowledge", "standings", "markets"]) if (st[k] !== undefined) w[k] = clone(st[k]);
     w.turns = 0;
     /* what was foretold keeps its distance: "3 turns from now" stays 3 turns from the branch's first turn */
     if (w.marks && w.marks.due) for (const id of Object.keys(w.marks.due)) {
@@ -2529,6 +2985,7 @@
     }
     if (here) for (const it of world.items || []) if (it.qty > 0 && it.holder === here.id) out.push({ label: `Pick up the ${it.name}`, action: `get the ${it.name}`, kind: "item" });
     if (restful(world)) { const cost = restCost(world); out.push({ label: "Rest", action: "rest", kind: "rest", ...(cost ? { cost } : {}) }); }
+    if (some(world.markets)) out.push(...tradeSuggestions(world));
     for (const q of world.quests || []) if (questState(world, world, q) === "open") out.push({ label: q.title, action: "", kind: "quest", hint: q.text || q.goal });
     return out.slice(0, limit);
   }
@@ -2563,6 +3020,11 @@
         v("get/use/drop <Item>", "Moves or spends an item.");
         if (some(world.characters)) v("give <Item> to <Name>", "Hands an item to someone.");
       }
+      if (some(world.markets)) {
+        v("buy [N] <Good> [at <Market>]", "Buys from a market where the party is, at that market's own price, if the party can pay and it has some left.");
+        v("sell [N] <Good> [at <Market>]", "Sells to a market where the party is that wants it, for that market's own price.");
+        v("trade N <Thing> for <Good> [at <Market>]", "The same deal named by what changes hands; the amount must be the market's price.");
+      }
       if (some(world.places) || some(world.characters) || some(world.entities)) v("<Place or Name> remembers: <what>", "Leaves a memory that later turns can read.");
       v("fact: <new fact>", "Adds a fact to the world.");
       v("in <N> turns: <one change> (it happens then, not now)", "Foretells one change.");
@@ -2592,6 +3054,7 @@
         ...(pending ? ["Do anything but choose while an event is waiting."] : []),
         ...(some(world.standings) ? ["Move a standing (values marked follows: deeds) by saying so: it moves only by the deeds the world names, and by its own rules and events."] : []),
         ...(some(world.knowledge) ? ["Make the party learn something by saying so: it is learned only through the world's own rules, events, choices and discoveries."] : []),
+        ...(some(world.markets) ? ["Set a price, a market's stock or what it deals in, or trade where no market is: prices and stock are the market's own, moved only by trades, its restock and the price shifts its author wrote."] : []),
       ],
     };
   }
@@ -2616,6 +3079,7 @@
       memories: [...(world.places || []), ...world.characters, ...(world.entities || [])].map((o) => ({ who: o.name, remembers: memoriesOf(world, o.name).slice(-6) })).filter((x) => x.remembers.length),
       foretold: foretold(world).map((o) => ({ in: o.in, change: o.change })),
       ...ripplesBrief(world),
+      ...(some(world.markets) ? { trade: tradeBrief(world) } : {}),
       waiting: pending ? { event: pending.title, text: pending.text, choices: pending.choices.map((c) => c.label) } : null,
       facts: world.facts.slice(-20), recent,
       grammar: man.verbs.map((x) => x.form),
@@ -2645,11 +3109,13 @@
     const facts = Array.isArray(sug.facts) ? sug.facts.filter((x) => typeof x === "string").map((x) => x.replace(/[;\n\r]+/g, ", ").trim()).filter(Boolean).slice(0, 4) : [];
     if (narration) {
       const clause = narration.replace(/[.!]$/, "").trim(), e = readEffect(world, clause) || readMemory(world, clause);
-      if (e || restAct(world, clause) || /^in\s+\d+\s+turns?\s*[:,]/i.test(clause) || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
+      if (e || restAct(world, clause) || tradeClause(world, clause) || /^in\s+\d+\s+turns?\s*[:,]/i.test(clause) || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
     }
     for (const e of effects) {
       if (/;/.test(e)) { errors.push(`"${e}" holds more than one change.`); continue; }
       if (/^(roll|check|choose)\b/i.test(e) || /^fact\s*[:\-–—]/i.test(e) || restAct(world, e)) continue;
+      const tr = readTrade(world, e);
+      if (tr) { if (tr.error) errors.push(tr.error); continue; }
       const om = readOmen(world, e);
       if (om) { if (om.error) errors.push(om.error); continue; }
       const mem = readMemory(world, e);
@@ -2956,5 +3422,6 @@
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
     stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, manifest, isJourney, journeyCost, isRest, restCost, SANDBOX,
-    readDeed, readHappening, deedLines, readDeedLines };
+    readDeed, readHappening, deedLines, readDeedLines,
+    readTrade, tradeHere, goodsLines, readGoodsLines, priceLines, readPriceLines };
 });

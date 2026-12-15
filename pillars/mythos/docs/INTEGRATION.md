@@ -305,3 +305,50 @@ R18 engine's own record hashes, the eight migration fixtures and the unchanged c
 - For the table (not changed here): a `time.rest…` chip reads like any other time chip; the standing form's deed hint can
   add `resting at <place>`.
 - Proof: `proofs/unit/mythos-rest-deed.test.mjs`. No existing assertion changed; `capabilities.json` is unchanged.
+
+### R25 Trade
+
+- **Goods in the world's own things.** A market (`markets: [{ id, who, text?, goods, restock?, prices? }]`) belongs to a
+  place or a codex entry (`who`; an entry trades where it stands). Each good is `{ id, what, side, price, in, stock?, max? }`:
+  `what` is a countable field id or `item.<id>`, `side` is `offers` (the market sells it) or `wants` (it buys it), and the
+  price is a whole number of another of the world's own countables (`in`). There is no built-in currency: Coin, Favours or
+  Lamp oil are just fields the author made. The world sheet writes goods as lines (`sells Lamp oil for 2 Coin, stock 3`,
+  `buys the Ledger page for 3 Coin`) that round-trip through `goodsLines` / `readGoodsLines`; an edit keeps each good's id
+  and its current stock (clamped to a new limit). Up to 24 markets, 12 goods and 8 price lines each.
+- **Told actions, checked by the engine.** `buy [N] <Good> [at|from <Market>]`, `sell [N] <Good> [at|to <Market>]` and
+  `trade N <Thing> for <Good> [at|with <Market>]` (also `purchase`, `barter`, number words) are read in a world that has a
+  market, before ordinary effects. The deal is all or nothing and refused with a reason when the party isn't there ("Oska
+  trades at Old Pier, and the party isn't there."), nothing trades here, the good isn't dealt in ("Market doesn't sell
+  Ledger page (it buys it)."), stock runs short ("Market has only 1 Lamp oil left."), the party can't pay ("Lamp oil costs
+  2 Coin at Market, and the party has 1."), an offered amount isn't the price, or a field's or item's own limit would be
+  crossed. A good is never moved to or from a place it isn't at. A trade beat (`kind: "trade"`) names the deal, the
+  market and what is left: "Bought Lamp oil at Market for 2 Coin. Market has 1 left." A trade is the party's own act now,
+  so it can't be foretold, set on an omen or left to a roll; a rule's own `buy …` effect keeps its old meaning.
+- **Prices move only by the author's lines.** `prices: [{ by, when, side?, what? }]`, written as
+  `[Good] [buying|selling] price -1 when Market standing >= 2`, shift a price while the condition holds (R19 standings or
+  any other condition), never below 0. The beat says why: "(usually 2 Coin each: 1 less while Market standing >= 2)".
+  Without such a line a standing changes nothing.
+- **Stock refills on the author's schedule.** `restock` is a trigger (`every 4 turns`, `on rest`, any rule trigger); it
+  refills every limited good to its `max` after the turn's rules, with a beat ("Market restocks: Lamp oil (2)."). A
+  market that restocks on rest makes the world answer a rest, so rest is offered. Stock lives at path `stock.<goodId>`,
+  hand-editable within its limit ("Market Lamp oil for sale"), recorded and undone like any change.
+- **Offered only where it exists.** `manifest()` lists the three trade verbs and what can't be told (prices, stock and
+  what a market deals in are the market's own) only for a world with a market; `suggestActions` offers Buy/Sell for
+  what the party can do here; `modelBrief` adds `trade` (who, where, here, sells/buys with price and stock, restock,
+  price lines); `fromSuggestion` takes a storyteller's trade effect only if the engine would, and sets aside trade
+  words in narration. Nothing a market depends on (its place or entry, the fields and items it deals in or prices in) can
+  be removed first; a damaged record (stock over its limit, a good naming nothing) is refused when read.
+- **Stable for everyone else.** `stateOf` and `digest` add `markets` only when a world has one, so worlds without trade
+  hash, record and replay byte for byte as before (the R18 proof passes; `CAMPAIGN.md` is unchanged). Undo, `stateAt`,
+  `branch` (which now copies markets), replay and `verifyHistory` cover trades like any change.
+- **Table.** At a place with a market (or where a trading entry stands) the stage shows a market panel: each good, its
+  price (with the base price and why when it moved), stock, what the party has, and Buy/Sell buttons that use the
+  existing `data-go` → `previewAction` path, so nothing changes until the turn is confirmed; refused deals show their
+  reason and buttons are disabled while a turn waits. Trade beats read "Bought", "Sold" or "Restocked" (the BEATS label
+  is "Trade"); the inspector lists markets and stock chips read "N left". The world sheet's "Add trade to a place" form
+  (shown once there is a place or entry and a countable) edits goods, restock, price lines and a note. Under
+  `prefers-reduced-motion` the panel's gain/loss tick has no transition.
+- Not done: trading isn't a standing deed or a happening (no `selling to <place>` deed, no `turns since trading`); each
+  good has one price in one countable, with no lot sizes; an item lying at the place can't be bought into; the teller
+  loom doesn't propose trades on its own.
+- Proof: `proofs/unit/mythos-trade.test.mjs`. No existing assertion changed; `capabilities.json` is unchanged.
