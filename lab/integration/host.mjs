@@ -19,31 +19,33 @@ export function createIntegrationHost({target,storage=null,doc=null,now=()=>Date
   const canRead=()=>{try{return mayRead()===true;}catch{return false;}};
   const director=createWorldDirector({storage:null,now,reducedMotion,saveData,locked:!canRead()});
   let disposed=false;
+  const focus=audioFocus||getSharedAudioFocus();
+  const syncMute=s=>focus.setMuted?.(s.muted!==false);
   const refresh=()=>{if(disposed)return null;const allowed=canRead();
-    director.controller.setAccessibility({locked:!allowed});
+    // Lock and silence synchronously, even if director notification is coalesced.
+    if(!allowed)syncMute(director.controller.setAccessibility({locked:true}));
     const q=allowed?readQualifiedWeather(storage,readScopedPlace(storage),now()):readQualifiedWeather(null,null,now());
-    applyWeather(director.controller,q);return q;};
+    applyWeather(director.controller,q);
+    syncMute(director.controller.setAccessibility({locked:!allowed}));return q;};
   refresh();
   // Lab preferences are session-only, including environmental interactions.
   const interactions=createEnvironmentalInteractionEngine({world:director.reader,storage:null,now});
-  const focus=audioFocus||getSharedAudioFocus();
-  // The director owns the effective mute decision; never let a separate audio
-  // preference bypass scene-free, accessibility or the default muted state.
-  const syncMute=s=>focus.setMuted?.(s.muted!==false);
+  // The director owns the effective mute decision.
   syncMute(director.reader.snapshot());
   const unsubscribe=director.reader.subscribe(syncMute);
   let host;
   try{host=installPrometheusRuntime({reader:director.reader,target,interactions,audioFocus:focus});}
   catch(e){unsubscribe();interactions.dispose();director.dispose();throw e;}
-  const setAccessibility=patch=>{if(disposed)return null;const s=director.controller.setAccessibility(patch);syncMute(s);return s;};
+  const setAccessibility=patch=>{if(disposed)return null;const s=director.controller.setAccessibility({...patch,locked:!canRead()||patch?.locked===true});syncMute(s);return s;};
   const setSceneProfile=profile=>{if(disposed)return null;const s=director.controller.setSceneContext({pillarId:profile?.id||null,profile:profile||null});syncMute(s);return s;};
   const setGovernorTier=tier=>{if(disposed)return null;return director.controller.setGovernorTier(tier);};
-  const onStorage=e=>{if(e.key===null||e.key==="prom.deck.wx"||e.key==="prom.deck.profile")refresh();};
+  const onStorage=e=>{if(e.key===null||e.key==="prom.deck.wx"||e.key==="prom.deck.profile"||e.key==="prometheus.lock.hash"||e.key==="prometheus.lock.open")refresh();};
   const onVisible=()=>{if(!doc?.hidden)refresh();};
   const onHide=e=>{if(!e.persisted)dispose();};
   const onShow=e=>{if(e.persisted)refresh();};
-  target.addEventListener?.("storage",onStorage);target.addEventListener?.("pagehide",onHide);target.addEventListener?.("pageshow",onShow);
+  const onLock=()=>refresh();
+  target.addEventListener?.("pk:lock",onLock);target.addEventListener?.("storage",onStorage);target.addEventListener?.("pagehide",onHide);target.addEventListener?.("pageshow",onShow);
   doc?.addEventListener?.("visibilitychange",onVisible);
-  function dispose(){if(disposed)return;disposed=true;target.removeEventListener?.("storage",onStorage);target.removeEventListener?.("pagehide",onHide);target.removeEventListener?.("pageshow",onShow);doc?.removeEventListener?.("visibilitychange",onVisible);unsubscribe();host.uninstall();interactions.dispose();director.dispose();}
+  function dispose(){if(disposed)return;disposed=true;focus.setMuted?.(true);target.removeEventListener?.("pk:lock",onLock);target.removeEventListener?.("storage",onStorage);target.removeEventListener?.("pagehide",onHide);target.removeEventListener?.("pageshow",onShow);doc?.removeEventListener?.("visibilitychange",onVisible);unsubscribe();host.uninstall();interactions.dispose();director.dispose();}
   return Object.freeze({runtime:host.runtime,refresh,setAccessibility,setSceneProfile,setGovernorTier,dispose});
 }
