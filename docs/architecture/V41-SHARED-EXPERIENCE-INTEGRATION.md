@@ -56,3 +56,7 @@ Reconciled lab paths:
 - proofs/unit/grok-destinations.test.mjs
 
 Verification: exact-head CI and browser walk pending. Test covers one host, canonical fallback, isolated fictional presentation and cleanup. Physical phone not tested. All protected application internals remain untouched.
+
+## Integration hardening checkpoint
+
+The host explicitly creates a session-only interaction engine rather than using the default storage-enabled engine, synchronizes audio-focus mute from the world snapshot, handles live reduced-motion/data-saver changes and disposes its interaction subscription and engine. The default muted state is intentional: a future real settings surface must explicitly authorize sound. Added assertions for mute, live accessibility changes, no persisted scene preference and disposal. Browser and full module execution remain CI-pending.
