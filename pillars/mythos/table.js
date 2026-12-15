@@ -632,11 +632,11 @@
       ...r.soon.map((o) => ["Foretold", `${when(o.in)}, ${o.change}`]),
       r.quests.length ? ["Still open", r.quests.join(" · ") + (r.moreQuests ? ` and ${r.moreQuests} more` : "")] : null,
     ].filter(Boolean);
-    box.append(
+    box.append(...[
       el("p", { class: "lt-tk" }, el("span", { text: "Last time" }), el("em", { text: `after turn ${r.lastTurn}` })),
       el("ol", { class: "lt-recap-turns" }, ...r.since.map((t) => el("li", null, el("b", { text: "Turn " + t.turn }), " ", t.line))),
       facts.length ? el("dl", { class: "lt-recap-facts" }, ...facts.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })])) : null,
-      el("button", { class: "btn small lt-recap-go", type: "button", "data-act": "recap" }, "Continue"));
+      el("button", { class: "btn small lt-recap-go", type: "button", "data-act": "recap" }, "Continue")].filter(Boolean));
   }
 
   /* ---------- the scene: the stage. Where the party is, who is there, what is at stake, and what the world keeps count of ---------- */
@@ -762,8 +762,8 @@
     const held = (world.items || []).filter((x) => x.qty > 0);
     if (world.characters.length) {
       const rels = world.relations || [];
-      stage.append(el("ul", { class: "lt-party", "aria-label": "The cast" }, ...world.characters.map((c) => personView(c, held))),
-        rels.length ? el("ul", { class: "lt-bonds", "aria-label": "Bonds" }, ...rels.map(bondView)) : null);
+      stage.append(el("ul", { class: "lt-party", "aria-label": "The cast" }, ...world.characters.map((c) => personView(c, held))));
+      if (rels.length) stage.append(el("ul", { class: "lt-bonds", "aria-label": "Bonds" }, ...rels.map(bondView)));
     }
     if ((world.items || []).length) stage.append(packView(held, here, marks));
     /* quests still waiting for their chance stay hidden on the table; a lost one stays, struck through, so the loss is seen */
