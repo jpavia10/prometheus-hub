@@ -68,3 +68,7 @@ The isolated candidate now opts the existing camera into Carbon's actual composi
 ## Lifecycle hardening
 
 Stop repeated same-scene failures, discard late mounts, check permission before camera reads, remove stale layers on missing view or destination change. Four direct JS fixtures passed with synthetic DOM, profile and abort stubs; real module/browser CI remains pending. Muse #121 also changes viewer.js; reconcile Finder before release.
+
+## Consolidated transition evidence reconciliation
+
+Grok #122 exact head 05c2b88c38d37b530b078218d6905655367f0aad preserves all 16 source PR heads. Copied the eight original candidate evidence files unchanged and synchronized the updated integration harness without replacing our host/bootstrap or generated integration page. Tightened the 204/503 recovery oracle: only exact candidate or canonical Hub routes qualify, shell usable, zero veil/overlays, expected 503 destination and title. Both recorded emulated reruns and seven synthetic negative variants pass this predicate directly. This is replay of source evidence, not a fresh browser execution of the combined candidate. The slow ultrawide test waits do not modify product timing. Physical p95 remains unresolved.

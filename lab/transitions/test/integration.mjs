@@ -7,12 +7,14 @@
    the production index get it injected by this test (addInitScript), standing in for the one-line include proposed in the PR. */
 import { chromium } from "playwright-core";
 import fs from "node:fs"; import path from "node:path";
+import {failedNavigationRecovered} from "./failure-policy.mjs";
 const BASE = process.argv[2] || "http://127.0.0.1:8787";
 const OUT = process.argv[3] || "integration.json";
 const SHOTS = process.argv[4] || "shots";
 const VPS = (process.argv[5] || "390x844,844x390,1440x900,3440x1440").split(",");
 const BLOCKS = (process.argv[6] || "baseline,nav,history,rapid,leak,failure,missing,offline,reduced,protected,direct,runtime").split(",");
 const HUB = BASE + "/prometheus-hub/", CAND = HUB + "lab/integration/";
+let SLOW = 1; // the viewer's own camera glides are far slower at 3440x1440 under SwiftShader: UI waits scale, product timings do not
 const CARBON = process.env.CARBON_KIT || null; // folder with Carbon's kit/world-director.mjs + kit/audio-focus.mjs (git show), for the runtime block
 fs.mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--autoplay-policy=no-user-gesture-required", "--enable-precise-memory-info"] });
@@ -67,8 +69,8 @@ async function viaFinder(page, query, beforeEnter = null) {
   const moved = await page.waitForURL((u) => !/\/lab\/integration\/(\?.*)?$|\/prometheus-hub\/(\?.*)?$/.test(u.href), { timeout: 2000 }).then(() => true).catch(() => false);
   if (moved) return { path: "row" };
   const states = [await page.evaluate(() => history.state)];
-  const portal = page.locator("button.portal:visible").first(); await portal.waitFor({ timeout: 8000 }); await portal.click();
-  const enter = page.locator("a.action:visible").first(); await enter.waitFor({ timeout: 8000 });
+  const portal = page.locator("button.portal:visible").first(); await portal.waitFor({ timeout: 8000 * SLOW }); await portal.click();
+  const enter = page.locator("a.action:visible").first(); await enter.waitFor({ timeout: 8000 * SLOW });
   states.push(await page.evaluate(() => history.state));
   await enter.hover().catch(() => null); // intent prefetch
   if (beforeEnter) await beforeEnter();
@@ -90,6 +92,7 @@ async function peek(page, cdp) { // decoded media + canvas memory estimate while
 }
 
 for (const vp of VPS) {
+  SLOW = +vp.split("x")[0] >= 3000 ? 3 : 1;
   const V = out.viewports[vp] = { runs: [], checks: {} };
   const shot = async (page, name) => { const f = path.join(SHOTS, vp + "-" + name + ".jpg"); await page.screenshot({ path: f, type: "jpeg", quality: 82 }).catch(() => null); return path.basename(f); };
   if (BLOCKS.includes("nav")) { // 1. Forward journeys (flagships + one per district) and the way home (back link / browser Back alternately)
@@ -175,7 +178,7 @@ for (const vp of VPS) {
       const j = await page.waitForFunction(() => window.__ptxAdapter && window.__ptxAdapter.journey, null, { timeout: 6000 }).then(() => page.evaluate(() => window.__ptxAdapter.journey.id)).catch(() => null);
       const s = page.viewportSize(); const t0 = Date.now(); for (let k = 0; k < 12; k++) { await page.mouse.click(s.width / 2, s.height / 2); }
       const tapsMs = Date.now() - t0; const res = await journeyOn(page, "arrival", 3000);
-      V.checks.rapid = { finalUrl: new URL(page.url()).pathname, journeyFor: j, ended: res.result && res.result.ended, tapsMs, overlaysAfter: res.overlaysAfter, skips: await page.evaluate(() => window.__ptxT.skips), pass: /foundry/.test(page.url()) && (j === "foundry" || j === null) && res.overlaysAfter === 0, pageErrors: errs.length };
+      V.checks.rapid = { finalUrl: new URL(page.url()).pathname, journeyFor: j, ended: res.result && res.result.ended, tapsMs, overlaysAfter: res.overlaysAfter, skips: await page.evaluate(() => window.__ptxT.skips), pass: /foundry/.test(page.url()) && ((j === "foundry" && res.overlaysAfter === 0) || (j === null && /^(?:late|no fresh)/.test(res.why || ""))), why: res.why, pageErrors: errs.length };
       await ctx.close();
     } catch (e) { V.checks.rapid = { pass: false, error: String(e.message).slice(0, 300) }; }
   }
@@ -228,7 +231,7 @@ for (const vp of VPS) {
       await page.keyboard.press("Escape").catch(() => null);
       await openHub(page); await viaFinder(page, "Polis"); await page.waitForURL(/\/pillars\/polis\//, { timeout: 10000 }).catch(() => null);
       const s503 = { url: new URL(page.url()).pathname, title: await page.title().catch(() => null) };
-      V.checks.loadFailure = { veilDuringAttempt: veilUp, after204: s204, after503: s503, pass: /lab\/integration/.test(s204.url) && s204.veils === 0 && s204.overlays === 0 && s204.usable && /polis/.test(s503.url), pageErrors: errs.length };
+      V.checks.loadFailure = { veilDuringAttempt: veilUp, after204: s204, after503: s503, pass: failedNavigationRecovered(s204,s503,new URL(HUB).pathname), pageErrors: errs.length };
       await ctx.close();
     } catch (e) { V.checks.loadFailure = { pass: false, error: String(e.message).slice(0, 300) }; }
   }
@@ -283,7 +286,7 @@ for (const vp of VPS) {
       await page.goto(HUB + "pillars/kairos/", { waitUntil: "load" }); await page.waitForTimeout(1500);
       const d1 = await page.evaluate(() => ({ overlay: !!document.querySelector(".ptx-overlay"), decision: window.__ptxAdapter && window.__ptxAdapter.events.find((e) => e.type === "load") }));
       await page.goto(CAND + "?home", { waitUntil: "load" }); const legacy = new URL(page.url()).pathname;
-      await openHub(page); await page.evaluate(() => { const b = document.querySelector("[data-district='agora']"); b && b.click(); }); await page.waitForTimeout(2500);
+      await openHub(page); await page.evaluate(() => { const b = document.querySelector("[data-district='agora']"); b && b.click(); }); await page.waitForTimeout(2500 * SLOW);
       const before = await page.evaluate(() => history.state); await page.reload({ waitUntil: "load" }); await page.waitForTimeout(3000);
       const after = await page.evaluate(() => ({ state: history.state, overlay: !!document.querySelector(".ptx-overlay"), decision: window.__ptxAdapter && window.__ptxAdapter.events.find((e) => e.type === "load") }));
       V.checks.directAndDeep = { appDirect: d1, legacyDeepLinkRedirect: legacy, stateBeforeReload: before, afterReload: after, pass: !d1.overlay && d1.decision && d1.decision.decision === "none" && /legacy\.html$/.test(legacy) && !after.overlay && (!before || !after.state || before.place === after.state.place), pageErrors: errs.length };

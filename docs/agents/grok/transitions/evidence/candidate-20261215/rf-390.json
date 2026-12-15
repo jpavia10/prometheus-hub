@@ -1,0 +1,184 @@
+{
+ "emulated": true,
+ "browser": "157.0.8103.78",
+ "viewport": "390x844",
+ "started": "2026-12-15T04:15:21.005Z",
+ "checks": {
+  "delayedSupersededNoLateMountNoFocus": {
+   "mounted": [
+    "tx.city~hearth.lit-window.v1"
+   ],
+   "acquiredBy": [],
+   "released": 0,
+   "events": [
+    "cancelled:superseded",
+    "arrival:hearth",
+    "end:hearth",
+    "superseded:athenaeum"
+   ],
+   "pass": true,
+   "pageErrors": []
+  },
+  "delayedCancelledByKeyNoMount": {
+   "mounted": [],
+   "acquired": 0,
+   "events": [
+    "cancelled:input-during-load",
+    "superseded:foundry"
+   ],
+   "pass": true
+  },
+  "delayedCancelledByDisposeNoMount": {
+   "mounted": [],
+   "acquired": 0,
+   "pass": true
+  },
+  "interruptionPlayingThenNew": {
+   "overlaysRightAfter": 1,
+   "mounted": [
+    "tx.city~foundry.molten-mechanism.v1",
+    "tx.city~kairos.clock-courier.v1"
+   ],
+   "acquired": 1,
+   "released": 1,
+   "overlaysAfter": 0,
+   "events": [
+    "arrival:foundry",
+    "arrival:kairos",
+    "end:foundry",
+    "end:kairos"
+   ],
+   "pass": true
+  },
+  "positiveControlSoundWithActiveCoordinator": {
+   "acquired": 1,
+   "released": 1,
+   "audioCreated": 1,
+   "audioOpen": 0,
+   "pass": true,
+   "note": "Foundry has a synth voice; proves the gate opens only with a real active lease"
+  },
+  "audioFailSilent_none": {
+   "mounted": [
+    "tx.city~foundry.molten-mechanism.v1"
+   ],
+   "audioCreated": 0,
+   "acquired": 0,
+   "runtime": {
+    "world": "host",
+    "audio": "shim"
+   },
+   "pass": true
+  },
+  "audioFailSilent_throws": {
+   "mounted": [
+    "tx.city~foundry.molten-mechanism.v1"
+   ],
+   "audioCreated": 0,
+   "acquired": 0,
+   "runtime": {
+    "world": "host",
+    "audio": "host"
+   },
+   "pass": true
+  },
+  "malformedWorldSnapshot_bad": {
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "level": "expressive",
+    "playedMs": 1107.7999999970198,
+    "firstFrameMs": 240.80000000074506,
+    "maxFrameMs": 2,
+    "mountMs": 0.8,
+    "governor": null
+   },
+   "atmosphere": null,
+   "pass": true,
+   "note": "a malformed snapshot claiming tier 'still' is ignored, so it cannot force or suppress anything"
+  },
+  "malformedWorldSnapshot_throws": {
+   "result": {
+    "ended": "complete",
+    "plan": "layered",
+    "level": "expressive",
+    "playedMs": 1113.4000000022352,
+    "firstFrameMs": 276,
+    "maxFrameMs": 11.599999997764826,
+    "mountMs": 0.8,
+    "governor": "dpr 0.75"
+   },
+   "atmosphere": null,
+   "pass": true,
+   "note": "a malformed snapshot claiming tier 'still' is ignored, so it cannot force or suppress anything"
+  },
+  "malformedIdsDebugAndNotes": {
+   "debugRejected": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "notes": {
+    "retTitan": {
+     "overlay": false,
+     "decision": "rejected return id",
+     "left": null
+    },
+    "retTraversal": {
+     "overlay": false,
+     "decision": "rejected return id",
+     "left": null
+    },
+    "retUnknown": {
+     "overlay": false,
+     "decision": "rejected return id",
+     "left": null
+    },
+    "retCorrupt": {
+     "overlay": false,
+     "decision": "direct URL or no fresh note",
+     "left": null
+    },
+    "retArray": {
+     "overlay": false,
+     "decision": "direct URL or no fresh note",
+     "left": null
+    }
+   },
+   "descriptorRequests": [],
+   "mounted": [],
+   "pass": true
+  },
+  "corruptHistoryStateThenRealDeparture": {
+   "url": "/prometheus-hub/pillars/kairos/",
+   "pass": true,
+   "note": "navigation proceeds; the note carries atlas:null instead of the corrupt state",
+   "pageErrors": []
+  },
+  "protectedThresholdsNeutralEverywhere": {
+   "notesAfterTitanHop": {
+    "pending": null,
+    "ret": null,
+    "last": null,
+    "overlay": false
+   },
+   "debugProtected": [
+    null,
+    null
+   ],
+   "money": {
+    "overlay": false
+   },
+   "descriptorReads": [],
+   "acquired": 0,
+   "pass": true
+  }
+ },
+ "finished": "2026-12-15T04:16:03.304Z"
+}
