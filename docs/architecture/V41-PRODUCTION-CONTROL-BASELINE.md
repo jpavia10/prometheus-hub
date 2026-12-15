@@ -1,0 +1,24 @@
+# V4.1 production control baseline — 2026-12-14 (Pacific)
+
+Status snapshot before this candidate: main `144171bb5871d0d5f1affeb13cbbcbe1efa93aa7`; Pages run 49458631595 pending; 63 open Hub PRs (31 draft; counts include stacked/superseded proposals). These are not completed features. Never cancel a main deployment to improve a score.
+
+## Measurable gates (different denominators; do not average them)
+| Metric | Baseline | Target | Evidence |
+|---|---:|---:|---|
+| Current-main deployment across 7 core repos | 6/7 | 7/7 | Hub pending; Titan, Midas, Fleet, worlds, transitions, audio exact-head deploy success in preceding snapshot |
+| Destination descriptor coverage | 42/42 reported | 42/42 verified in integrated host | Grok #75, #108, #114; not equivalent to playable interiors |
+| Master art derivative publication | 102/102 reported | 102/102 | Hub #48 / worlds media |
+| Independent original archive acceptance | 0/9 established in this review | 9/9 | Astra recovery task reports all located; actual Drive bytes not verified |
+| Continuity original synthetic checkpoint | 49/59 | 59/59 plus independent security acceptance | run 49402347044; updated #99 pending |
+| Mythos combined candidate unit tests | 570/570 agent-reported | independent exact-head CI and gameplay acceptance | #117; no production acceptance |
+| Continuity backup boundary | 41/41 agent-reported | independent exact-head CI and combined security review | #116 |
+| Open Hub PR count | 63 | <=25 by consolidation/explicit supersession, not deletion of work | 16 Duet, 20 Grok, 10 Muse, 12 ChatGPT, 5 Astra |
+
+## Proposed release milestones (targets, not forecasts or autonomous commitments)
+- Dec 15: verify latest Hub Pages deployment, then validate live stamp, service worker and Finder; accept no second release until first confirmed. Review concurrency candidate.
+- Dec 17: integrate tested service-worker corrections (#115), assess Continuity boundary (#116/#99) and reconcile exact cache/stamp; retain security hold until independent signoff.
+- Dec 21: one reviewed candidate per shared engine (Carbon, Grok, Mythos); isolated browser evidence, save migration and rollback. Prioritize release-ready application candidates; consolidate ancestors after safe preservation.
+- Dec 28: target host integration, flagship city-to-app journeys, and independent master archive verification. Keep protected gateway-only constraints.
+- Jan 11 2027: target 42/42 verified direct routes, first flagship experience acceptance and physical-device review; unresolved gates remain open, not silently waived.
+
+These are proposed dates subject to actual CI capacity and owner/device access. Weekly status must report actual and target separately. For each workstream record the exact source revision, denominator, current result, change since previous snapshot, release blockers, and next acceptance criterion. A feature is released only after merge and live verification. Security is a hard gate, not weighted away. Protected Titan, Midas and Kin internals and paused Fleet are not reopened by this plan.

@@ -5,6 +5,11 @@ name: checks
 on:
   pull_request:
   push:
+# Cancel only obsolete work for the same workflow, event and ref.
+# Keep push and PR checks distinct; never cancel an in-progress main run here.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 permissions:
   contents: read
 jobs:
