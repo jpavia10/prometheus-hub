@@ -347,8 +347,9 @@ let routing=false,restoring=false,pendingHistory=null;
 const deepLink=await import('./deep-link.mjs').catch(()=>null);
 function historyState(){return {prometheusAtlas:2,place,pillar:active,entry:entryMode}}
 function routeUrl(){return deepLink?deepLink.serializeSearch(historyState(),location.search):location.search}
+function historyUrl(search=routeUrl()){return deepLink?deepLink.historyUrl(location.pathname,search):location.pathname+search}
 function rememberRoute(){if(!deepLink)return;try{const stored=deepLink.toStored(historyState());if(stored)sessionStorage.setItem(deepLink.STORAGE_KEY,stored);else sessionStorage.removeItem(deepLink.STORAGE_KEY)}catch(e){}}
-function recordHistory(){if(restoring||routing)return;const old=history.state,n=historyState(),url=routeUrl();rememberRoute();if(old?.prometheusAtlas===2&&old.place===n.place&&old.pillar===n.pillar&&old.entry===n.entry&&location.search===url)return;history.pushState(n,'',url)}
+function recordHistory(){if(restoring||routing)return;const old=history.state,n=historyState(),url=routeUrl();rememberRoute();if(old?.prometheusAtlas===2&&old.place===n.place&&old.pillar===n.pillar&&old.entry===n.entry&&location.search===url)return;history.pushState(n,'',historyUrl(url))}
 const saved=history.state;
 async function restoreHistory(s){
  if(busy||routing){pendingHistory=s||{};return}
@@ -359,7 +360,7 @@ async function restoreHistory(s){
    if(next===place&&pid===active){if(active&&route?.entry&&!entryMode)await openEntry();else if(active&&!route?.entry&&entryMode)await closeEntry()}
    else if(next===place&&!pid&&active){await leavePillar()}
    else await go(next,pid,!!route?.entry);
- }finally{restoring=false;rememberRoute();history.replaceState(historyState(),'',routeUrl())}
+ }finally{restoring=false;rememberRoute();history.replaceState(historyState(),'',historyUrl())}
 }
 frame=load(place);plates.append(frame);view=reset(place);update();await frame.decode();
 const urlRoute=deepLink?deepLink.parseSearch(location.search,atlas):null;
@@ -368,7 +369,7 @@ let mirrorRoute=null;
 if(deepLink&&new URLSearchParams(location.search).get('arrival')!=='play'){try{mirrorRoute=deepLink.fromStored(sessionStorage.getItem(deepLink.STORAGE_KEY),atlas)}catch(e){}}
 const initialRoute=urlRoute||stateRoute||mirrorRoute;
 if(initialRoute&&(initialRoute.place!=='city'||urlRoute))await restoreHistory({prometheusAtlas:2,...initialRoute});
-history.replaceState(historyState(),'',routeUrl());rememberRoute();
+history.replaceState(historyState(),'',historyUrl());rememberRoute();
 window.addEventListener('popstate',e=>restoreHistory(deepLink?(deepLink.fromState(e.state,atlas)||deepLink.parseSearch(location.search,atlas)||{place:'city'}):e.state));
 setInterval(()=>{if(pendingHistory!==null&&!busy&&!routing){const s=pendingHistory;pendingHistory=null;restoreHistory(s)}},100);
 $('atlas-shell').inert=false;$('atlas-boot').hidden=true;

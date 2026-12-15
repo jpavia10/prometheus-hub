@@ -71,3 +71,11 @@ export function fromStored(text, atlas) {
     { place: parsed.place, pillar: parsed.pillar, entry: parsed.entry === true }, atlas);
   return route.place === 'city' ? null : route;
 }
+
+/* Query-only history URLs resolve against document.baseURI, which is the Hub
+   root in the isolated lab. Keep the actual document pathname explicit. */
+export function historyUrl(pathname,search) {
+  if(typeof pathname!=="string"||!pathname.startsWith("/")||pathname.startsWith("//")||/[\\?#]/.test(pathname))throw new TypeError("Invalid document pathname");
+  if(typeof search!=="string"||(search!==""&&!search.startsWith("?"))||search.includes("#"))throw new TypeError("Invalid route query");
+  return pathname+search;
+}

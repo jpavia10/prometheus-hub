@@ -120,3 +120,8 @@ The three optional rooms previously passed synthetic application-shell browser s
 ## Actual-app handoff correction and diagnostics
 
 The first actual-app gate stopped on the initial arrival timeout (49600353644); previous focused tests passed. The review server now explicitly includes the bootstrap only in three allowlisted served HTML documents, not source or production pages, captures the incoming note before consumption, reports bounded adapter diagnostics, and attempts all six cases. Independent Navigation API observations fill absent anchor notes, without duplicating a matching fresh note; same-document changes cannot create departure notes; note timestamps must be finite numbers. The timeout's root cause is not yet established. New regression tests and exact-head browser CI are required.
+
+
+## Exact browser evidence: lab pathname and init callback
+
+Run 49601784669 attempted all six actual-app journeys. It showed the lab's history rewriting its pathname to `/`, and ultrawide arrivals being correctly declined at 9.4–9.8 seconds (late guard), despite the fixture's intended 15-second test-only cutoff. The init script was an uninvoked arrow function; its settings and diagnostics were never run. Both defects are corrected: the viewer uses the explicit current pathname for history changes despite `<base href>`, and the fixture invokes the setup, checks its incoming note and waits for committed history state rather than racing camera completion. Production late cutoff remains 2.5 seconds; the fixture is not a performance acceptance claim. Real browser re-verification required.

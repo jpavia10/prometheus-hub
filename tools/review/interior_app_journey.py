@@ -52,14 +52,14 @@ def main():
                         elif url.startswith(base):r.continue_()
                         else:r.abort()
                     ctx.route("**/*",route)
-                    ctx.add_init_script("""()=>{
+                    ctx.add_init_script("""(()=>{
                       if(location.origin==='null')return;
                       try{
                         localStorage.setItem('prometheus.ptx.lateMs','15000');
                         const n=JSON.parse(sessionStorage.getItem('prometheus.ptx.pending')||'null');
                         window.__reviewIncoming=n?{id:n.id,how:n.how,age:Date.now()-n.t}:null;
                       }catch{}
-                    }""")
+                    })()""")
                     try:
                         page.goto(base+"lab/integration/?arrival=skip",wait_until="load")
                         page.wait_for_function("window.__ptxAdapter && window.PrometheusRuntime && !document.getElementById('atlas-shell').inert",timeout=30000)
@@ -68,17 +68,19 @@ def main():
                         page.locator("#query").fill(name)
                         page.locator("#rows button").filter(has_text=re.compile(r"^\s*"+name+r"\s*›?\s*$",re.I)).first.click()
                         page.locator("button.portal:visible").wait_for(timeout=20000)
-                        assert page.evaluate("history.state.pillar") == id
-                        assert page.evaluate("history.state.place") == district
+                        page.wait_for_function("([id,district])=>history.state?.pillar===id && history.state?.place===district",arg=[id,district])
+                        assert "/lab/integration/" in page.url,page.url
                         page.locator("button.portal:visible").click()
                         page.locator("a.action:visible").wait_for()
-                        assert page.evaluate("history.state.entry") is True
+                        page.wait_for_function("()=>history.state?.entry===true")
                         page.locator("a.action:visible").click()
                         page.wait_for_url("**/pillars/"+id+"/**",timeout=30000)
                         page.wait_for_function("window.__ptxAdapter && window.PrometheusRuntime",timeout=20000)
                         page.wait_for_function("window.__ptxAdapter?.journey?.result",timeout=15000)
                         j=page.evaluate("""()=>({id:__ptxAdapter.journey.id,kind:__ptxAdapter.journey.kind,world:__ptxAdapter.runtime.source.world,audio:__ptxAdapter.runtime.source.audio})""")
                         assert j=={"id":id,"kind":"arrival","world":"host","audio":"host"},j
+                        assert page.evaluate("window.__reviewIncoming?.id") == id
+                        assert page.evaluate("localStorage.getItem('prometheus.ptx.lateMs')") == "15000"
                         page.locator(".ptx-pill").wait_for(timeout=8000)
                         page.locator(".ptx-pill").click()
                         page.locator("[data-ptx-hall]").wait_for()
