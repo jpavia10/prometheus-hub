@@ -979,12 +979,19 @@ with sync_playwright() as p:
     vseal("first vault text", "proof-pass-1"); pv.wait_for_function("document.querySelector('#co-vstate').dataset.state === 'sealed' && !document.querySelector('#co-plain').value", timeout=15000)
     v1 = getv(); env2 = pv.evaluate("CONTINUITY.encryptText('second vault text', 'proof-pass-2')")
     vfile({"v": 999, "salt": "x", "iv": "y", "ct": "z"}, "#co-btn-load", True); after_bad = getv()
+    pv.fill("#co-pass", "proof-pass-2")
     vfile(env2, "#co-btn-load", False); after_cancel = getv()
+    pv.fill("#co-pass", "proof-pass-2")
     vfile(env2, "#co-btn-load", True); after_ok = getv(); prev = pv.evaluate("JSON.parse(localStorage.getItem('prometheus.continuity.vaultPrev') || 'null')")
     prev_btn = pv.evaluate("!document.querySelector('#co-btn-prev').hidden")
-    dlg["accept"] = True; pv.click("#co-btn-prev"); pv.wait_for_timeout(500); after_putback = getv()
+    pv.fill("#co-pass", "proof-pass-1")
+    dlg["accept"] = True
+    if prev_btn:
+        pv.click("#co-btn-prev"); pv.wait_for_timeout(900)
+    after_putback = getv()
+    pv.fill("#co-pass", "proof-pass-2")
     vfile({"pillar": "continuity", "data": {"vault": env2}}, "#import", False); after_import_cancel = getv()
-    proof("VAULT-1", "Continuity: a malformed vault file is refused, a different vault replaces the sealed one only after you say yes, the old one is kept and goes back with one button, and Import asks too",
+    proof("VAULT-1", "Continuity: a malformed vault file is refused, a different vault replaces the sealed one only after authentication and confirmation, the previous vault authenticates before recovery, and Import asks too",
           after_bad == v1 and after_cancel == v1 and json.loads(after_ok) == env2 and prev and json.dumps(prev["vault"], sort_keys=True) == json.dumps(json.loads(v1), sort_keys=True) and prev_btn and after_putback == v1 and after_import_cancel == v1 and not badv,
           f"malformed refused: {after_bad == v1}; cancel kept it: {after_cancel == v1}; yes replaced it: {json.loads(after_ok) == env2}; previous kept: {bool(prev)}, button shown: {prev_btn}; put back: {after_putback == v1}; import cancel kept it: {after_import_cancel == v1}; dialogs {dlg['seen']}; errors {badv or 'none'}")
 

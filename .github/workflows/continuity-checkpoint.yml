@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'pillars/continuity/**'
+      - 'kit/kit.js'
+      - 'kit/bus.js'
+      - 'deck/core/reach.js'
+      - 'proofs/unit/backup.test.mjs'
+      - 'proofs/unit/continuity-*.test.mjs'
       - 'tools/review/continuity_checkpoint.py'
       - 'docs/architecture/V41-CONTINUITY-THREAT-CHECKPOINT.md'
       - '.github/workflows/continuity-checkpoint.yml'
@@ -19,6 +24,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install --quiet playwright && python -m playwright install --with-deps chromium
+      - run: node --test proofs/unit/continuity-*.test.mjs proofs/unit/backup.test.mjs
       - run: |
           python3 -m http.server 8388 --bind 127.0.0.1 >/tmp/continuity-checkpoint.log 2>&1 &
           for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8388/ >/dev/null && break; sleep 0.2; done

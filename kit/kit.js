@@ -76,18 +76,53 @@
     setTimeout(() => { if (t.isConnected) t.remove(); }, ms);
   }
 
-  /** Non-destructive quarantine for corrupted or wrong-typed localStorage payloads (never loses user bytes). */
+  /** Quarantine for corrupted or wrong-typed localStorage payloads. Ordinary keys keep a raw
+      copy (never loses user bytes); protected keys (Continuity/vault/secret material, by the same
+      token rule as the backup adapters) keep only a hash + byte count + reason, so corrupt vault
+      bytes never get a second, less-guarded copy. Dedupe is by hash, so oversized raws dedupe too.
+      The quarantine key itself is excluded from generic backup (deck/core/reach.js, kit/bus.js). */
+  const PROTECTED_TOKENS = new Set(["titan", "midas", "vault", "decrypted", "plaintext", "passphrase", "continuity", "quarantine"]);
+  const keyTokens = (k) => String(k).split(/[._:\-\/]+/).flatMap((seg) =>
+    seg.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2").split(" ")
+  ).map((x) => x.toLowerCase()).filter(Boolean);
+  const isProtectedKey = (k) => keyTokens(k).some((t) => PROTECTED_TOKENS.has(t) ||
+    /^(titan|midas|vault|decrypted|plaintext|passphrase|continuity)(prev|backup|text|vault|state|key|data)$/.test(t) ||
+    /^(prev|backup)(vault|decrypted|plaintext)$/.test(t));
+  const rawHash = (raw) => {
+    const str = String(raw || ""); let h1 = 0x811c9dc5, h2 = 0x01000193;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ (ch + (i & 255)), 0x85ebca6b) >>> 0;
+    }
+    return "fnv2:" + h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
+  };
   function quarantine(fullKey, raw, reason) {
     try {
       const qk = "prometheus.health.quarantine";
       const cur = JSON.parse(localStorage.getItem(qk) || "[]");
       const arr = Array.isArray(cur) ? cur : [];
-      if (!arr.some((x) => x && x.key === fullKey && x.raw === raw)) {
-        arr.push({ key: fullKey, reason, at: new Date().toISOString(), bytes: String(raw || "").length, raw: String(raw || "").slice(0, 8192) });
+      const hash = rawHash(raw);
+      if (!arr.some((x) => x && x.key === fullKey && (x.hash === hash || x.raw === raw))) {
+        const entry = { key: fullKey, reason, at: new Date().toISOString(), bytes: String(raw || "").length, hash };
+        if (!isProtectedKey(fullKey)) entry.raw = String(raw || "").slice(0, 8192);
+        arr.push(entry);
         localStorage.setItem(qk, JSON.stringify(arr.slice(-25)));
       }
     } catch (_) { /* storage full or blocked */ }
   }
+
+  /* Declared store keys per pillar (V4.1 Continuity boundary): dump/load are allowlisted, never
+     prefix-wide or property-arbitrary. Continuity's meta dump carries declared metadata only —
+     never vault/vaultPrev or unknown keys; its import may carry the vault (the app shape-checks
+     the envelope and keeps the displaced vault as vaultPrev) plus the same metadata, nothing else.
+     Pillars without a declaration keep prefix dump/load, minus protected-token subkeys. */
+  const STORE_KEYS = {
+    continuity: {
+      dump: ["sections", "binderSeedV1", "legacySetup"],
+      load: ["vault", "sections", "binderSeedV1", "legacySetup"],
+    },
+  };
 
   /** Per-pillar storage: lists of records with ids, kept in localStorage, exportable as one JSON file. */
   function store(pillar) {
@@ -113,8 +148,38 @@
       add(k, rec) { const l = readList(k); const r = { id: uid(), at: new Date().toISOString(), ...rec }; l.push(r); write(k, l); return r; },
       update(k, id, patch) { const l = readList(k).map((r) => (r && r.id === id ? { ...r, ...patch } : r)); write(k, l); },
       remove(k, id) { write(k, readList(k).filter((r) => r && r.id !== id)); },
-      dump() { const out = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(`prometheus.${pillar}.`)) out[k.slice(pillar.length + 12)] = read(k.slice(pillar.length + 12)); } return { pillar, exported: new Date().toISOString(), data: out }; },
-      load(obj) { if (!obj || obj.pillar !== pillar || !obj.data) throw new Error("This file is not a " + pillar + " export."); for (const [k, v] of Object.entries(obj.data)) write(k, v); },
+      dump() {
+        const declared = STORE_KEYS[pillar];
+        const out = {};
+        if (declared) {
+          for (const k of declared.dump) { const v = read(k, undefined); if (v !== undefined) out[k] = v; }
+        } else {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith(`prometheus.${pillar}.`)) {
+              const sub = k.slice(pillar.length + 12);
+              if (!isProtectedKey(sub)) out[sub] = read(sub);
+            }
+          }
+        }
+        return { pillar, exported: new Date().toISOString(), data: out };
+      },
+      load(obj) {
+        if (!obj || obj.pillar !== pillar || !obj.data || typeof obj.data !== "object" || Array.isArray(obj.data)) throw new Error("This file is not a " + pillar + " export.");
+        const declared = STORE_KEYS[pillar];
+        const entries = Object.entries(obj.data);
+        /* Validate every key before writing any: an unknown/protected key refuses the whole
+           import with nothing written, instead of planting arbitrary keys one by one. */
+        for (const [k] of entries) {
+          const ok = declared ? declared.load.includes(k)
+            : (/^[A-Za-z][A-Za-z0-9_-]*$/.test(k) && !isProtectedKey(k));
+          if (!ok) throw new Error("Import refused: unknown key \"" + k + "\" is not a declared " + pillar + " key. Nothing was imported.");
+        }
+        for (const [k, v] of entries) {
+          if (!write(k, v)) throw new Error("Import failed: this browser would not save \"" + k + "\".");
+        }
+        return entries.length;
+      },
     };
   }
   function download(name, obj) {

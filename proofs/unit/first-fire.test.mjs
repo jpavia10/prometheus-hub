@@ -191,3 +191,29 @@ test('the real reduced-motion renderer uses the four decoded gate layers only',(
   assert.equal(scene.paint(scope.FirstFireScene.still),1);
   scene.dispose();
 });
+
+test('arrival=skip sets the seen bit so app return does not replay (D2)',async()=>{
+  const h=harness({search:'?arrival=skip'});
+  h.api.prepare(null);
+  assert.equal(h.storage.get(key),'1');
+  assert.equal(h.play(),false);
+  // A later plain visit sharing the same storage must not play automatically,
+  // while an explicit play link still does.
+  const back=harness();back.storage.set(key,h.storage.get(key));
+  assert.equal(back.play(),false);
+  const explicit=harness({search:'?arrival=play'});explicit.storage.set(key,'1');
+  assert.ok(explicit.play());await flush();
+  explicit.state.modal.querySelector('.ff-leave').fire('click');
+});
+
+test('popstate, pagehide and tab-hide exits remember; asset failure does not (D2)',async()=>{
+  for(const exit of ['popstate','pagehide','hidden']){
+    const h=harness();assert.ok(h.play());await flush();
+    if(exit==='hidden'){h.context.document.hidden=true;h.document.fire('visibilitychange');}
+    else h.window.fire(exit);
+    assert.equal(h.api.active,false,exit);
+    assert.equal(h.storage.get(key),'1',exit);
+  }
+  const failed=harness({fail:true});assert.ok(failed.play());await flush();
+  assert.equal(failed.storage.has(key),false);
+});

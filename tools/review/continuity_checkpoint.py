@@ -17,7 +17,7 @@ def check(label, condition):
     RESULTS.append({"check":label,"pass":bool(condition)})
     print(("PASS " if condition else "FAIL ")+label,flush=True)
 def setup(browser):
-    context=browser.new_context(viewport={"width":390,"height":844},accept_downloads=True)
+    context=browser.new_context(viewport={"width":390,"height":844},accept_downloads=True,service_workers="block")
     page=context.new_page()
     seen={"network":False,"console":False,"error":False,"external":False}
     def route(r):
@@ -130,6 +130,32 @@ def generic(page,seen,env):
     check("generic import rejects unknown key",page.evaluate("localStorage.getItem('prometheus.continuity.unexpectedPlaintext')===null"))
     check("generic rejected import retains ciphertext",raw(page)==before)
     locked_scan(page,seen,"generic import")
+def authenticated_replace(page,seen,env):
+    before=raw(page)
+    candidate=page.evaluate("async ([text,pass])=>await CONTINUITY.encryptText(text,pass)",[MARK+"-second",PASS+"-second"])
+    page.locator("#co-pass").fill("wrong-synthetic-key")
+    upload(page,"#co-btn-load",candidate);settle(page)
+    check("wrong candidate passphrase leaves current vault exact",raw(page)==before)
+    page.locator("#co-pass").fill(PASS+"-second")
+    upload(page,"#co-btn-load",candidate)
+    page.wait_for_function("([key,value])=>localStorage.getItem(key)===JSON.stringify(value)",arg=[KEY,candidate])
+    check("authenticated replacement installs exact candidate",json.loads(raw(page))==candidate)
+    previous=page.evaluate("JSON.parse(localStorage.getItem('prometheus.continuity.vaultPrev')||'null')")
+    check("authenticated replacement preserves previous encrypted envelope",bool(previous) and previous.get("vault")==env)
+    page.locator("#co-pass").fill(PASS)
+    page.locator("#co-btn-prev").click()
+    page.wait_for_function("([key,value])=>localStorage.getItem(key)===value",arg=[KEY,before])
+    check("authenticated previous-vault recovery restores exact original",raw(page)==before)
+    locked_scan(page,seen,"authenticated transfer")
+def import_write_failure(page,seen,env):
+    before=raw(page)
+    page.evaluate("""()=>{localStorage.setItem('prometheus.continuity.sections','[]');const save=Storage.prototype.setItem;
+      Storage.prototype.setItem=function(key,value){if(key==='prometheus.continuity.legacySetup')throw Error('synthetic quota');return save.call(this,key,value);};}""")
+    upload(page,"#import",{"pillar":"continuity","data":{"sections":[{"id":"fixture","name":"Synthetic section","locator":"Synthetic locator","status":"missing"}],"legacySetup":{"fixture":"2026-12-15"}}})
+    settle(page)
+    check("multi-key import write failure preserves previous metadata bytes",page.evaluate("localStorage.getItem('prometheus.continuity.sections')==='[]'"))
+    check("multi-key import write failure preserves vault",raw(page)==before)
+    locked_scan(page,seen,"failed metadata transaction")
 def pending_unlock(page,seen,env):
     gate(page,"decrypt");unlock(page)
     page.wait_for_function("window.__fixturePending===true")
@@ -153,7 +179,7 @@ def pending_seal(page,seen,env):
     locked_scan(page,seen,"cancelled seal")
 with sync_playwright() as p:
     browser=p.chromium.launch()
-    for label,fn in [("ordinary",ordinary),("tampered",tampered),("extra",extra),("generic",generic),("pending unlock",pending_unlock),("navigation",navigation),("pending seal",pending_seal)]:trial(browser,label,fn)
+    for label,fn in [("ordinary",ordinary),("tampered",tampered),("extra",extra),("generic",generic),("authenticated replace",authenticated_replace),("import write failure",import_write_failure),("pending unlock",pending_unlock),("navigation",navigation),("pending seal",pending_seal)]:trial(browser,label,fn)
     browser.close()
 failed=[r for r in RESULTS if not r["pass"]]
 Path("continuity-checkpoint-result.json").write_text(json.dumps({"synthetic":True,"checks":len(RESULTS),"failed":failed},indent=2)+"\n")
