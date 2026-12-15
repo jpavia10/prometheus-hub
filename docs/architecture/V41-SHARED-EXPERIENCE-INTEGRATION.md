@@ -72,3 +72,7 @@ Stop repeated same-scene failures, discard late mounts, check permission before 
 ## Consolidated transition evidence reconciliation
 
 Grok #122 exact head 05c2b88c38d37b530b078218d6905655367f0aad preserves all 16 source PR heads. Copied the eight original candidate evidence files unchanged and synchronized the updated integration harness without replacing our host/bootstrap or generated integration page. Tightened the 204/503 recovery oracle: only exact candidate or canonical Hub routes qualify, shell usable, zero veil/overlays, expected 503 destination and title. Both recorded emulated reruns and seven synthetic negative variants pass this predicate directly. This is replay of source evidence, not a fresh browser execution of the combined candidate. The slow ultrawide test waits do not modify product timing. Physical p95 remains unresolved.
+
+## Shared privacy boundary reconciliation
+
+Carbon's catalog marks Continuity neutral-private-threshold; Grok's runtime had omitted it from the protected list. The shared candidate now rejects Continuity descriptor requests, pending/return/debug paths, protects departures from a private page and stops pending/active transitions on lock (including unavailable storage). Existing standalone art descriptors remain evidence only, not runtime permission. Four direct pure-policy assertions passed; two additional asynchronous fixtures submitted, full CI/browser proof pending. This is a conservative integration decision, not a change to Continuity vault or other protected app internals.

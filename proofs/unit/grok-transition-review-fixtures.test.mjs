@@ -29,7 +29,7 @@ function fixture({ href = ROOT + "lab/integration/", state = null, ss = mem() } 
 
 test("isJourneyId: only canonical, well-formed, unprotected atlas ids", () => {
   for (const ok of ["athenaeum", "kairos", "presence", "foundry"]) assert.ok(isJourneyId(ok), ok);
-  for (const bad of ["titan", "midas", "money", "../../etc", "kairos/../titan", "KAIROS", "sylade", "unknown", "", " kairos", "a".repeat(40), 42, null, undefined, {}, ["kairos"]]) assert.equal(isJourneyId(bad), false, String(bad));
+  for (const bad of ["titan", "midas", "money", "continuity", "../../etc", "kairos/../titan", "KAIROS", "sylade", "unknown", "", " kairos", "a".repeat(40), 42, null, undefined, {}, ["kairos"]]) assert.equal(isJourneyId(bad), false, String(bad));
   assert.throws(() => descriptorPath("../../secrets"));
   assert.equal(classify(ROOT + "pillars/not-a-place/", ROOT).kind, "other");
   assert.equal(classify(ROOT + "pillars/..%2Ftitan/", ROOT).kind, "other");
@@ -55,7 +55,7 @@ test("cancel listeners are removed once loading settles (no listener growth)", a
 });
 test("malformed and protected ids on the debug entry point: rejected, nothing fetched", async () => {
   const f = fixture();
-  for (const id of ["../../etc/passwd", "titan", "midas", "money", "TITAN", "unknown", 7, null]) assert.equal(await f.h.debugPlay(id), null);
+  for (const id of ["../../etc/passwd", "titan", "midas", "money", "continuity", "TITAN", "unknown", 7, null]) assert.equal(await f.h.debugPlay(id), null);
   assert.equal(await f.h.debugPlay("kairos", "evil-kind"), null);
   assert.deepEqual(f.fetched, []); assert.deepEqual(f.gone, []);
 });
@@ -93,4 +93,25 @@ test("missing shared audio coordination fails silent: shim lease is born muted",
   const af = createShimAudioFocus(); let dir = null;
   const lease = af.acquire({ onUpdate: (d) => (dir = d) });
   assert.equal(af.isMuted(), true); assert.equal(dir.status, "muted"); assert.equal(lease.getDirective().gainMultiplier, 0);
+});
+
+test("Continuity route, pending/return/debug paths are neutral", async () => {
+  assert.deepEqual(classify(ROOT+"pillars/continuity/",ROOT),{kind:"protected",id:"continuity"});
+  assert.throws(()=>descriptorPath("continuity"));
+  const ss=mem(); ss.setItem(KEYS.pending,JSON.stringify({id:"continuity",t:Date.now()}));
+  ss.setItem(KEYS.ret,JSON.stringify({from:"kairos",t:Date.now()}));
+  const f=fixture({href:ROOT+"pillars/continuity/",ss});
+  assert.equal(f.h.start(),null); assert.equal(await f.h.debugPlay("kairos"),null);
+  assert.deepEqual(f.fetched,[]);assert.deepEqual(f.gone,[]);assert.deepEqual(ss.keys(),[]);
+  f.h.dispose();
+});
+test("a lock appearing during descriptor load cancels it; locked or unreadable storage cannot fetch",async()=>{
+  const f=fixture();const p=f.h.debugPlay("foundry");await tick();
+  f.win.localStorage.setItem("prometheus.lock.hash","SYNTHETIC");
+  f.win.fire("storage");f.waits.get("foundry")();assert.equal(await p,null);
+  const fetched=f.fetched.length;assert.equal(await f.h.debugPlay("kairos"),null);
+  assert.equal(f.fetched.length,fetched);assert.deepEqual(f.gone,[]);
+  f.win.localStorage.getItem=()=>{throw Error("storage unavailable");};
+  assert.equal(await f.h.debugPlay("hearth"),null);assert.equal(f.fetched.length,fetched);
+  f.h.dispose();
 });

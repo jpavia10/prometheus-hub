@@ -10,12 +10,12 @@
    mount(env) -> { frame(p, tMs), dispose(), onPlate?(img), onVideo?(video) }. The adapter adds two read-only style fields
    a pilot MAY use: env.style.direction ("forward" | "return") and env.style.atmosphere ({ phase, variant, weather,
    intensity, pace, tint, source }). Pilots that ignore them still work.
-   Protected thresholds (Titan, Midas, the money area) are neutral: plain navigation, no note, no veil, no overlay, no read. */
+   Protected thresholds (Titan, Midas, Continuity, the money area) are neutral: plain navigation, no note, no veil, no overlay, no read. */
 
 import { PILLARS } from "../plan.mjs";
 
 export const ADAPTER_API = 1;
-export const PROTECTED = Object.freeze(["titan", "midas", "money"]);
+export const PROTECTED = Object.freeze(["titan", "midas", "money", "continuity"]);
 export const KEYS = Object.freeze({ pending: "prometheus.ptx.pending", ret: "prometheus.ptx.return", last: "prometheus.ptx.last" });
 export const FRESH_MS = 8000;
 export const VEIL_MAX_MS = 1500;
@@ -128,8 +128,8 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
   function invalidate(reason) { epoch++; if (pendingAc) { pendingAc.abort(); pendingAc = null; if (reason) log("cancelled", { reason }); } }
   function clearNotes() { for (const k of Object.values(KEYS)) { try { ss.removeItem(k); } catch {} } }
   function loadDescriptor(id) {
-    if (!isJourneyId(id)) return Promise.resolve(null);
-    if (!descCache.has(id)) descCache.set(id, Promise.resolve().then(() => fetchImpl(new URL(descriptorPath(id), hereHref).href, {})).then((r) => (r.ok ? r.json() : null)).then((d) => (d && d.destination && d.destination.pillar === id ? d : null)).catch(() => { descCache.delete(id); return null; }));
+    if (blocked() || !isJourneyId(id)) return Promise.resolve(null);
+    if (!descCache.has(id)) descCache.set(id, Promise.resolve().then(() => blocked() ? null : fetchImpl(new URL(descriptorPath(id), hereHref).href, {})).then((r) => (r?.ok && !blocked() ? r.json() : null)).then((d) => (d && d.destination && d.destination.pillar === id ? d : null)).then(d=>{if(!d)descCache.delete(id);return d;}).catch(() => { descCache.delete(id); return null; }));
     return descCache.get(id);
   }
   const atmosphere = () => { try { return runtime && runtime.atmosphere ? runtime.atmosphere() : null; } catch { return null; } };
@@ -148,9 +148,11 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
   }
   function hideVeil() { win.clearTimeout(veilTimer); if (veil) { veil.remove(); veil = null; } }
 
+  function neutralize(reason) { invalidate(reason); hideVeil(); clearNotes(); try { player.skip(reason); } catch {} }
+  function blocked() { return page.kind === "protected" || locked(); }
   function departing(url, how, ts) {
     const c = classify(url, rootHref, win.location.href);
-    if (c.kind === "protected") { invalidate("departure"); clearNotes(); log("protected", { id: c.id, how }); return; } // neutral threshold: stale notes cleared, nothing written, nothing shown
+    if (blocked() || c.kind === "protected") { neutralize("protected"); log("protected", { how }); return; } // neutral threshold: stale notes cleared, nothing written, nothing shown
     if (c.kind === "pillar" && !(page.kind === "pillar" && page.id === c.id)) {
       invalidate("departure");
       let st = null; try { st = sanitizeAtlasState(win.history.state); } catch {}
@@ -175,10 +177,10 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
     departing(e.destination.url, "script", null);
   });
   // Intent prefetch: hovering or focusing an Enter link warms the pilot code (no media).
-  const warm = (e) => { const a = e.target && e.target.closest && e.target.closest("a[href]"); if (!a) return; const c = classify(a.href, rootHref, win.location.href); if (c.kind !== "pillar" || !isJourneyId(c.id)) return; loadDescriptor(c.id).then((d) => { if (d) try { player.prefetch(d); } catch {} }); };
+  const warm = (e) => { if (blocked()) return; const a = e.target && e.target.closest && e.target.closest("a[href]"); if (!a) return; const c = classify(a.href, rootHref, win.location.href); if (c.kind !== "pillar" || !isJourneyId(c.id)) return; loadDescriptor(c.id).then((d) => { if (d && !blocked() && !disposed) try { player.prefetch(d); } catch {} }); };
   on(doc, "pointerover", warm, { passive: true }); on(doc, "focusin", warm);
   // An app page remembers it was showing, so browser Back to the city can play the way home.
-  if (page.kind === "pillar" && isJourneyId(page.id)) on(win, "pagehide", () => putNote(ss, KEYS.last, { id: page.id }));
+  if (page.kind === "pillar" && isJourneyId(page.id)) on(win, "pagehide", () => { if (blocked()) clearNotes(); else putNote(ss, KEYS.last, { id: page.id }); });
   on(win, "pagehide", () => invalidate("pagehide"));
   // Restored from the back/forward cache: drop any veil left from the departure, then maybe play the way home.
   on(win, "pageshow", (e) => { hideVeil(); if (e.persisted) { log("bfcache-restore", {}); onLoad("back_forward"); } });
@@ -187,6 +189,7 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
   let journey = null;
   async function play(kind, id, extra = {}) {
     if (disposed) return null;
+    if (blocked()) { neutralize("protected"); return null; }
     if ((kind !== "arrival" && kind !== "return") || !isJourneyId(id)) { log("rejected", { kind: String(kind).slice(0, 16), id: String(id).slice(0, 40) }); return null; }
     invalidate("superseded");
     const my = epoch, ac = new AbortController(); pendingAc = ac;
@@ -198,6 +201,7 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
     try { d = await loadDescriptor(id); } catch { d = null; } finally { win.removeEventListener("keydown", cancel, { capture: true }); win.removeEventListener("pointerdown", cancel, { capture: true }); }
     if (my !== epoch || ac.signal.aborted || disposed) { log("superseded", { id, kind }); return null; } // stale request: never mounts, never requests audio
     pendingAc = null;
+    if (blocked()) { neutralize("protected"); return null; }
     const descriptorMs = Math.round(win.performance.now() - t0);
     if (!d) { log("descriptor-missing", { id }); d = genericDescriptor(id, kind === "return" ? "" : doc.title); }
     const atm = atmosphere();
@@ -210,9 +214,10 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
     return st;
   }
   function navType() { try { const n = win.performance.getEntriesByType("navigation")[0]; return n ? n.type : "navigate"; } catch { return "navigate"; } }
-  function locked() { try { return !!win.localStorage.getItem("prometheus.lock.hash") && win.sessionStorage.getItem("prometheus.lock.open") !== "1"; } catch { return false; } }
+  function locked() { try { return !!doc.getElementById?.("pk-lock") || (!!win.localStorage.getItem("prometheus.lock.hash") && win.sessionStorage.getItem("prometheus.lock.open") !== "1"); } catch { return true; } }
   function firstFire() { const ff = win.FirstFire; if (ff && ff.active) return true; try { return !win.localStorage.getItem(FIRST_FIRE_SEEN) && !(win.navigator.connection && win.navigator.connection.saveData); } catch { return false; } }
   function onLoad(type = navType()) {
+    if (blocked()) { neutralize("protected"); return null; }
     const now = Date.now();
     // A pending note must have been fresh when THIS navigation started (not when a slow page finally ran its scripts).
     const pending = page.kind === "pillar" ? takeNote(ss, KEYS.pending, type === "back_forward" ? now : Math.round(win.performance.timeOrigin), page.id) : null;
@@ -226,13 +231,19 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
     return null;
   }
 
+  // A lock can appear while a descriptor is loading or a journey is playing.
+  // Never resume that journey after unlock; a fresh, public navigation is required.
+  const onLock = () => { if (!disposed && blocked()) neutralize("protected"); };
+  const lockObserver = typeof win.MutationObserver === "function" && doc.body ? new win.MutationObserver(onLock) : null;
+  lockObserver?.observe(doc.body, {childList:true});
+  on(win,"storage",onLock); on(win,"pk:lock",onLock);
   const handle = {
     api: ADAPTER_API, page, events, get journey() { return journey; },
     skip: () => { invalidate("skip"); player.skip("adapter"); },
     /** Test and lab hook: play a journey on this page without navigating (used for leak and rapid-interrupt measurement). */
     debugPlay: (id, kind = "arrival") => play(kind, id, { debug: true }), // same validation and generation rules as real journeys
     start: () => onLoad(),
-    dispose() { disposed = true; invalidate("dispose"); hideVeil(); for (const [t, ty, fn, o] of listeners.splice(0)) t.removeEventListener(ty, fn, o); try { player.skip("dispose"); } catch {} },
+    dispose() { disposed = true; lockObserver?.disconnect(); invalidate("dispose"); hideVeil(); for (const [t, ty, fn, o] of listeners.splice(0)) t.removeEventListener(ty, fn, o); try { player.skip("dispose"); } catch {} },
   };
   return handle;
 }
