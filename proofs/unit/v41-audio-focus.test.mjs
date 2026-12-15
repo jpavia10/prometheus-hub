@@ -168,3 +168,37 @@ test("V4.1 §4.E ambience engine: zero AudioContext before gesture, respects Wor
   engine.dispose();
   focus.dispose();
 });
+
+
+test("equal timestamps choose the same winner in every tab, for ambience and foreground", () => {
+  for (const focusClass of ["ambience", "media"]) {
+    const channelFactory = makeVirtualBus();
+    const options = { now: () => 1000, heartbeatMs: 0, disableDomListeners: true, channelFactory };
+    const a = createAudioFocusCoordinator({ ...options, sessionId: "tab-a" });
+    const b = createAudioFocusCoordinator({ ...options, sessionId: "tab-b" });
+    try {
+      const lb = b.acquire({ focusClass, ownerId: "b", gestureMs: 1000 });
+      const la = a.acquire({ focusClass, ownerId: "a", gestureMs: 1000 });
+      assert.equal(la.getDirective().status, "active");
+      assert.equal(lb.getDirective().status, "suspended");
+      la.release();
+      assert.equal(lb.getDirective().status, "active");
+    } finally { a.dispose(); b.dispose(); }
+  }
+});
+
+test("disposing an audible coordinator silences its producer and releases peer immediately", () => {
+  const channelFactory = makeVirtualBus();
+  const options = { now: () => 1000, heartbeatMs: 0, disableDomListeners: true, channelFactory };
+  const a = createAudioFocusCoordinator({ ...options, sessionId: "tab-a" });
+  const b = createAudioFocusCoordinator({ ...options, sessionId: "tab-b" });
+  try {
+    const lb = b.acquire({ focusClass: "media", gestureMs: 900 });
+    const la = a.acquire({ focusClass: "media", gestureMs: 1000 });
+    assert.equal(lb.getDirective().status, "suspended");
+    a.dispose();
+    assert.equal(la.getDirective().gainMultiplier, 0);
+    assert.equal(lb.getDirective().status, "active");
+    assert.throws(() => a.acquire({ focusClass: "media" }), /disposed/);
+  } finally { a.dispose(); b.dispose(); }
+});
