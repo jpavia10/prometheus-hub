@@ -13,6 +13,20 @@ ROOT=Path(__file__).resolve().parents[2]
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args):
         pass
+    def do_GET(self):
+        path=self.path.split("?",1)[0]
+        m=re.fullmatch(r"/pillars/(athenaeum|foundry|hearth)/(?:index\.html)?",path)
+        if m:
+            src=(ROOT/"pillars"/m.group(1)/"index.html").read_text()
+            src,n=re.subn(r"<html(?=[\s>])","<html data-ptx-app-preview",src,count=1,flags=re.I)
+            assert n==1
+            src,n=re.subn(r"</body>",'<script type="module" src="/lab/integration/app-bootstrap.mjs"></script></body>',src,count=1,flags=re.I)
+            assert n==1
+            data=src.encode()
+            self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8")
+            self.send_header("Content-Length",str(len(data)));self.end_headers();self.wfile.write(data)
+            return
+        super().do_GET()
 
 def main():
     srv=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,directory=ROOT))
@@ -24,6 +38,7 @@ def main():
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader"])
+            failures=[]
             for w,h in [(390,844),(3440,1440)]:
                 for id,name,district,station,tab,hash_ in cases:
                     ctx=browser.new_context(viewport={"width":w,"height":h},reduced_motion="reduce",service_workers="block")
@@ -38,54 +53,62 @@ def main():
                         else:r.abort()
                     ctx.route("**/*",route)
                     ctx.add_init_script("""()=>{
-                      if(location.origin!=='null'){
-                        try{localStorage.setItem('prometheus.ptx.lateMs','15000');}catch{}
-                      }
-                      if(!/^\\/pillars\\/(athenaeum|foundry|hearth)\\/(index\\.html)?$/.test(location.pathname))return;
-                      addEventListener('DOMContentLoaded',()=>{
-                        document.documentElement.setAttribute('data-ptx-app-preview','');
-                        const sc=document.createElement('script');sc.type='module';sc.src='/lab/integration/app-bootstrap.mjs';document.head.append(sc);
-                      },{once:true});
+                      if(location.origin==='null')return;
+                      try{
+                        localStorage.setItem('prometheus.ptx.lateMs','15000');
+                        const n=JSON.parse(sessionStorage.getItem('prometheus.ptx.pending')||'null');
+                        window.__reviewIncoming=n?{id:n.id,how:n.how,age:Date.now()-n.t}:null;
+                      }catch{}
                     }""")
-                    page.goto(base+"lab/integration/?arrival=skip",wait_until="load")
-                    page.wait_for_function("window.__ptxAdapter && window.PrometheusRuntime && !document.getElementById('atlas-shell').inert",timeout=30000)
-                    page.keyboard.press("/")
-                    page.locator("#drawer[open]").wait_for()
-                    page.locator("#query").fill(name)
-                    page.locator("#rows button").filter(has_text=re.compile(r"^\s*"+name+r"\s*›?\s*$",re.I)).first.click()
-                    page.locator("button.portal:visible").wait_for(timeout=20000)
-                    assert page.evaluate("history.state.pillar") == id
-                    assert page.evaluate("history.state.place") == district
-                    page.locator("button.portal:visible").click()
-                    page.locator("a.action:visible").wait_for()
-                    assert page.evaluate("history.state.entry") is True
-                    page.locator("a.action:visible").click()
-                    page.wait_for_url("**/pillars/"+id+"/**",timeout=30000)
-                    page.wait_for_function("window.__ptxAdapter?.journey?.result",timeout=30000)
-                    j=page.evaluate("""()=>({id:__ptxAdapter.journey.id,kind:__ptxAdapter.journey.kind,world:__ptxAdapter.runtime.source.world,audio:__ptxAdapter.runtime.source.audio})""")
-                    assert j=={"id":id,"kind":"arrival","world":"host","audio":"host"},j
-                    page.locator(".ptx-pill").wait_for(timeout=8000)
-                    page.locator(".ptx-pill").click()
-                    page.locator("[data-ptx-hall]").wait_for()
-                    page.locator("nav a[data-room="+station+"]").click()
-                    assert page.locator("[data-ptx-hall]").count()==0
-                    assert page.locator(".shell").get_attribute("inert") is None
-                    if tab:page.wait_for_function("(id)=>document.getElementById(id)?.getAttribute('aria-selected')==='true'",arg=tab)
-                    if hash_:page.wait_for_function("(hash)=>location.hash===hash",arg=hash_)
-                    for _ in range(6):
-                        if "/lab/integration/" in page.url:break
-                        page.go_back(wait_until="domcontentloaded")
-                    page.wait_for_url("**/lab/integration/**")
-                    page.wait_for_function("window.__ptxAdapter && !document.getElementById('atlas-shell').inert",timeout=30000)
-                    page.wait_for_function("window.__ptxAdapter?.journey?.kind==='return' && window.__ptxAdapter.journey.result",timeout=15000)
-                    assert page.evaluate("history.state.pillar") == id
-                    assert page.evaluate("history.state.place") == district
-                    assert page.locator(".ptx-overlay,.ptx-veil").count()==0
-                    assert not protected,protected
-                    assert not errors,errors
-                    print(f"PASS {id} {w}x{h}: city/exterior/threshold, host arrival, room station, actual app, restored city return",flush=True)
+                    try:
+                        page.goto(base+"lab/integration/?arrival=skip",wait_until="load")
+                        page.wait_for_function("window.__ptxAdapter && window.PrometheusRuntime && !document.getElementById('atlas-shell').inert",timeout=30000)
+                        page.keyboard.press("/")
+                        page.locator("#drawer[open]").wait_for()
+                        page.locator("#query").fill(name)
+                        page.locator("#rows button").filter(has_text=re.compile(r"^\s*"+name+r"\s*›?\s*$",re.I)).first.click()
+                        page.locator("button.portal:visible").wait_for(timeout=20000)
+                        assert page.evaluate("history.state.pillar") == id
+                        assert page.evaluate("history.state.place") == district
+                        page.locator("button.portal:visible").click()
+                        page.locator("a.action:visible").wait_for()
+                        assert page.evaluate("history.state.entry") is True
+                        page.locator("a.action:visible").click()
+                        page.wait_for_url("**/pillars/"+id+"/**",timeout=30000)
+                        page.wait_for_function("window.__ptxAdapter && window.PrometheusRuntime",timeout=20000)
+                        page.wait_for_function("window.__ptxAdapter?.journey?.result",timeout=15000)
+                        j=page.evaluate("""()=>({id:__ptxAdapter.journey.id,kind:__ptxAdapter.journey.kind,world:__ptxAdapter.runtime.source.world,audio:__ptxAdapter.runtime.source.audio})""")
+                        assert j=={"id":id,"kind":"arrival","world":"host","audio":"host"},j
+                        page.locator(".ptx-pill").wait_for(timeout=8000)
+                        page.locator(".ptx-pill").click()
+                        page.locator("[data-ptx-hall]").wait_for()
+                        page.locator("nav a[data-room="+station+"]").click()
+                        assert page.locator("[data-ptx-hall]").count()==0
+                        assert page.locator(".shell").get_attribute("inert") is None
+                        if tab:page.wait_for_function("(id)=>document.getElementById(id)?.getAttribute('aria-selected')==='true'",arg=tab)
+                        if hash_:page.wait_for_function("(hash)=>location.hash===hash",arg=hash_)
+                        for _ in range(6):
+                            if "/lab/integration/" in page.url:break
+                            page.go_back(wait_until="domcontentloaded")
+                        page.wait_for_url("**/lab/integration/**")
+                        page.wait_for_function("window.__ptxAdapter && !document.getElementById('atlas-shell').inert",timeout=30000)
+                        page.wait_for_function("window.__ptxAdapter?.journey?.kind==='return' && window.__ptxAdapter.journey.result",timeout=15000)
+                        assert page.evaluate("history.state.pillar") == id
+                        assert page.evaluate("history.state.place") == district
+                        assert page.locator(".ptx-overlay,.ptx-veil").count()==0
+                        assert not protected,protected
+                        assert not errors,errors
+                        print(f"PASS {id} {w}x{h}: city/exterior/threshold, host arrival, room station, actual app, restored city return",flush=True)
+                    except Exception as e:
+                        try:
+                            diagnostic=page.evaluate("""()=>({path:location.pathname,mark:document.documentElement.hasAttribute('data-ptx-app-preview'),incoming:window.__reviewIncoming,host:!!window.PrometheusRuntime,adapter:!!window.__ptxAdapter,events:window.__ptxAdapter?.events?.slice(-12),journey:window.__ptxAdapter?.journey?.result,room:!!document.querySelector('.ptx-pill')})""")
+                        except Exception:
+                            diagnostic={"unavailable":True}
+                        failures.append((id,w,h))
+                        print(f"FAIL {id} {w}x{h}: {e}; diagnostic={diagnostic}; errors={errors}; protected={protected}",flush=True)
                     ctx.close()
             browser.close()
+            assert not failures, f"Actual app journey failures: {failures}"
     finally:
         srv.shutdown();srv.server_close()
 if __name__=="__main__":

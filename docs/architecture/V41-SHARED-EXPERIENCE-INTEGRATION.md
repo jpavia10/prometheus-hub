@@ -115,3 +115,8 @@ The exact Mythos #117 table-stage.js (e7f89616) calls PK_ATMOSPHERE.release({own
 ## Actual application journey review seam
 
 The three optional rooms previously passed synthetic application-shell browser scenarios. Added an explicit, path-allowlisted application preview bootstrap for the actual Athenaeum, Foundry and Hearth pages. No production includes or persisted preview flags. It consumes the existing host director and audio focus; isolated fallback cannot create a competing director. The real Chromium fixture enters through the candidate city's directory, exterior and threshold, uses the real app's optional room and station, then verifies restored city state and return journey on two viewports. External media and protected paths are blocked, service workers are disabled in this fixture, and a test-only late cutoff accommodates CI. Native browser CI and physical-device visual review are separate gates.
+
+
+## Actual-app handoff correction and diagnostics
+
+The first actual-app gate stopped on the initial arrival timeout (49600353644); previous focused tests passed. The review server now explicitly includes the bootstrap only in three allowlisted served HTML documents, not source or production pages, captures the incoming note before consumption, reports bounded adapter diagnostics, and attempts all six cases. Independent Navigation API observations fill absent anchor notes, without duplicating a matching fresh note; same-document changes cannot create departure notes; note timestamps must be finite numbers. The timeout's root cause is not yet established. New regression tests and exact-head browser CI are required.

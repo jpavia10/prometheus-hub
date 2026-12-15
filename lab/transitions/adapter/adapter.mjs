@@ -60,7 +60,7 @@ export function descriptorPath(id) { if (!isJourneyId(id)) throw new TypeError("
 export function takeNote(store, key, now = Date.now(), want = null) {
   let raw = null; try { raw = store.getItem(key); store.removeItem(key); } catch { return null; } // always consumed, even when corrupt
   let n = null; try { n = JSON.parse(raw || "null"); } catch { return null; }
-  if (!n || typeof n !== "object" || !(now - n.t < FRESH_MS) || n.t > now + 1000) return null;
+  if (!n || typeof n !== "object" || Array.isArray(n) || !Number.isFinite(n.t) || !(now - n.t < FRESH_MS) || n.t > now + 1000) return null;
   if (want && n.id !== want) return null;
   return n;
 }
@@ -172,8 +172,16 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
   // Script-driven navigation (City Finder rows call location.assign): reported by the Navigation API, never intercepted.
   const nav = win.navigation;
   if (nav && typeof nav.addEventListener === "function") on(nav, "navigate", (e) => {
-    if (!e || !e.destination || e.hashChange || e.downloadRequest || e.navigationType === "reload" || e.navigationType === "traverse") return;
-    if (e.userInitiated && e.sourceElement) return; // link clicks were already handled by the click listener
+    if (!e || !e.destination || e.destination.sameDocument || e.hashChange || e.downloadRequest || e.navigationType === "reload" || e.navigationType === "traverse") return;
+    // Independently observe a navigation if the anchor observer missed it.
+    // Preserve an existing matching, fresh note rather than recording twice.
+    const c = classify(e.destination.url, rootHref, win.location.href);
+    if (e.userInitiated && e.sourceElement && !blocked() && c.kind !== "protected") {
+      let n = null;
+      try { n = JSON.parse(ss.getItem(c.kind === "hub" ? KEYS.ret : KEYS.pending) || "null"); } catch {}
+      if (n && Number.isFinite(n.t) && Date.now()-n.t>=0 && Date.now()-n.t<FRESH_MS &&
+          (c.kind === "pillar" && n.id === c.id || c.kind === "hub" && page.kind === "pillar" && n.from === page.id)) return;
+    }
     departing(e.destination.url, "script", null);
   });
   // Intent prefetch: hovering or focusing an Enter link warms the pilot code (no media).
@@ -229,7 +237,7 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
     const ret = page.kind === "hub" ? takeNote(ss, KEYS.ret, now) : null;
     const last = page.kind === "hub" ? takeNote(ss, KEYS.last, now) : null;
     const dec = decideOnLoad({ page, navType: type, pending, ret, last, locked: locked(), firstFire: firstFire(), sinceNavStartMs: win.performance.now(), lateMs });
-    log("load", { page: page.kind + (page.id ? ":" + page.id : ""), navType: type, decision: dec.play || "none", why: dec.why || null });
+    log("load", { page: page.kind + (page.id ? ":" + page.id : ""), navType: type, decision: dec.play || "none", why: dec.why || null, pending: !!pending, returnNote: !!ret, lastNote: !!last, sinceNavStartMs: Math.round(win.performance.now()) });
     if (dec.play === "arrival") return play("arrival", dec.id, { from: dec.from, how: pending && pending.how, tapToScriptMs: pending ? now - pending.t : null, tapToNavStartMs: pending ? Math.round(win.performance.timeOrigin - pending.t) : null });
     if (dec.play === "return") return play("return", dec.id, { via: dec.via });
     if (page.kind === "protected") clearNotes();

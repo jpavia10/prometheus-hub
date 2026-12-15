@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { installAdapter, isJourneyId, sanitizeAtlasState, classify, decideOnLoad, descriptorPath, KEYS } from "../../lab/transitions/adapter/adapter.mjs";
+import { installAdapter, isJourneyId, sanitizeAtlasState, classify, decideOnLoad, descriptorPath, takeNote, KEYS } from "../../lab/transitions/adapter/adapter.mjs";
 import { connectRuntime, createShimAudioFocus, isSnapshotV1, atmosphereOf } from "../../lab/transitions/adapter/runtime.mjs";
 
 const ROOT = "https://example.test/prometheus-hub/";
@@ -13,8 +13,8 @@ const desc = (id) => JSON.parse(fs.readFileSync(new URL("../../lab/transitions/"
 const tick = () => new Promise((r) => setTimeout(r, 5));
 
 function fixture({ href = ROOT + "lab/integration/", state = null, ss = mem(), afterJourney = null, onInvalidate = null, deferredPlayer = false } = {}) {
-  const L = new Map();
-  const win = { location: { href }, sessionStorage: ss, localStorage: mem(), history: { state }, navigator: {},
+  const L = new Map(), N = new Map();
+  const win = { location: { href }, sessionStorage: ss, localStorage: mem(), history: { state }, navigator: {}, navigation: { addEventListener(t,f){N.set(t,f);}, removeEventListener(t){N.delete(t);}, fire(e){N.get("navigate")?.(e);} },
     performance: { now: () => 10, timeOrigin: Date.now(), getEntriesByType: () => [{ type: "navigate" }] },
     addEventListener: (t, f) => { if (!L.has(t)) L.set(t, new Set()); L.get(t).add(f); }, removeEventListener: (t, f) => { L.get(t) && L.get(t).delete(f); },
     setTimeout, clearTimeout, requestAnimationFrame: (f) => setTimeout(f, 0), fire(t, e = {}) { for (const f of [...(L.get(t) || [])]) f(e); }, count: (t) => (L.get(t) ? L.get(t).size : 0) };
@@ -138,4 +138,30 @@ test("explicit skip offers once; lock and pagehide invalidate pending handoffs",
    if(mode==="skip"){f.win.fire("pagehide");assert.equal(offers[0].isCurrent(),false);}
    assert.ok(invalidations.length>=2);f.h.dispose();
  }
+});
+
+test("navigation observation fills a missing anchor note without duplicating a current one",()=>{
+ const f=fixture(), target=ROOT+"pillars/athenaeum/";
+ f.win.navigation.fire({destination:{url:target,sameDocument:false},navigationType:"push",userInitiated:true,sourceElement:{}});
+ const first=f.ss.getItem(KEYS.pending);
+ assert.equal(JSON.parse(first).id,"athenaeum");
+ assert.equal(f.h.events.filter(e=>e.type==="depart").length,1);
+ f.win.navigation.fire({destination:{url:target,sameDocument:false},navigationType:"push",userInitiated:true,sourceElement:{}});
+ assert.equal(f.ss.getItem(KEYS.pending),first);
+ assert.equal(f.h.events.filter(e=>e.type==="depart").length,1);
+ f.win.navigation.fire({destination:{url:ROOT+"pillars/foundry/",sameDocument:true},navigationType:"push"});
+ assert.equal(f.ss.getItem(KEYS.pending),first);
+ f.win.navigation.fire({destination:{url:ROOT+"pillars/continuity/",sameDocument:false},navigationType:"push",userInitiated:true,sourceElement:{}});
+ assert.equal(f.ss.getItem(KEYS.pending),null);
+ f.h.dispose();
+});
+test("pending notes require finite numeric timestamps and are consumed even when invalid",()=>{
+ const now=100000;
+ for(const t of [null,"100000",undefined,now+1001,now-8000]){
+  const ss=mem();ss.setItem(KEYS.pending,JSON.stringify({id:"hearth",t}));
+  assert.equal(takeNote(ss,KEYS.pending,now,"hearth"),null);
+  assert.equal(ss.getItem(KEYS.pending),null);
+ }
+ const ss=mem();ss.setItem(KEYS.pending,JSON.stringify({id:"hearth",t:now-1}));
+ assert.equal(takeNote(ss,KEYS.pending,now,"hearth").id,"hearth");
 });
