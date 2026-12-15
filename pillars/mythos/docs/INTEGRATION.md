@@ -551,3 +551,8 @@ R18 engine's own record hashes, the eight migration fixtures and the unchanged c
   doesn't mention tracks on its own; a track's `on` triggers move it at most once a turn (the first that fires), and an
   edge trigger (`when …`) compares the state before the turn with the state after the turn's own effects, before rules.
 - Proof: `proofs/unit/mythos-environment-tracks.test.mjs`. No existing assertion changed.
+
+### Fix: a roll can move a bond between two people
+- Found while building R28: a roll's branch split on every "and", so "roll d20 vs 12 then Mara and Sefa Trust +1" was refused and the storyteller's bond offers failed in worlds without whole-number stats.
+- A roll's branch now keeps a part whole when it reads whole (a change, a memory, an omen) and splits on "and" only otherwise. "Coin +1 and Oil -1" still splits as before, so history recorded earlier replays the same.
+- Proof: `proofs/unit/mythos-roll-bond.test.mjs` (fails on the old engine, passes now).

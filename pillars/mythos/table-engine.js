@@ -2814,6 +2814,12 @@
     const bySaying = (text) => { const r = readList(world, text); return !r.error && r.list.some((x) => x.learn || (x.op && x.op.slot.standing)); };
     const notBySaying = (sl) => errors.push(`${sl.label} follows what the party does, so it can't be changed by saying so.`);
     const KNOWN_ONLY = "What the party learns comes only from the world itself (a rule, an event, a choice or a discovery), so it can't be foretold by saying so.";
+    /* A roll's branch is split on commas and on "and", except where a part reads whole: "Mara and Sefa Trust +1" is one
+       change between two people, and a memory's words keep their own "and". Parts that read only apart still split. */
+    const readsWhole = (x) => { const e = readEffect(world, x), mem = readMemory(world, x), om = readOmen(world, x);
+      return (!!e && !e.error) || (!!mem && !mem.error) || (!!om && !om.error); };
+    const rollParts = (b) => b.split(/\s*,\s*/).flatMap((x) => (/\s+and\s+/i.test(x) && !readsWhole(x.trim()) ? x.split(/\s+and\s+/i) : [x]))
+      .map((x) => x.trim()).filter(Boolean);
     const runEffects = (list, where) => {
       for (const c of list) {
         const om = readOmen(world, c);
@@ -2921,7 +2927,7 @@
         if (m[5]) { roll.vs = Number(m[5]); roll.outcome = total >= roll.vs ? "success" : "failure"; }
         rolls.push(roll);
         const branch = roll.outcome === "success" ? m[6] : roll.outcome === "failure" ? m[7] : null;
-        if (branch) runEffects(branch.split(/\s*,\s*|\s+and\s+/i).map((x) => x.trim()).filter(Boolean), `after the roll`);
+        if (branch) runEffects(rollParts(branch), `after the roll`);
         continue;
       }
       if (r2(world) && (m = /^check\s+(.+?)(?:\s+with\s+(.+?))?(?:\s+then\s+(.+?))?(?:\s+else\s+(.+))?$/i.exec(clause)) && /\s(?:vs\.?|against|dc)\s*\d/i.test(m[1])) {
