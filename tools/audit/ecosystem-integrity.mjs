@@ -43,10 +43,18 @@ export function runEcosystemIntegrity() {
     else if (entry.id !== dir && entry.dir !== dir) idFolderMismatches.push({ dir, regId: entry.id, issue: "id_folder_name_mismatch" });
   }
 
-  // 2. Backup regex coverage vs all localStorage keys
+  // 2. Backup boundary coverage vs all localStorage keys. The boundary is the shared
+  // isBackupKey/isProtectedKey predicate in kit/bus.js (V4.1 Continuity boundary), evaluated
+  // from source so this audit checks the real predicate, not a regex approximation of it.
   const busSrc = readFileSync(resolve(ROOT, "kit/bus.js"), "utf8");
+  const predMatch = busSrc.match(/const PROTECTED_TOKENS[\s\S]*?function isBackupKey\(k\) \{[\s\S]*?\n  \}/);
+  let isBackupKey = null, isProtectedKey = null;
+  if (predMatch) {
+    try { ({ isBackupKey, isProtectedKey } = new Function(predMatch[0] + "\nreturn { isBackupKey, isProtectedKey };")()); } catch (_) { /* fall through */ }
+  }
   const regexMatch = busSrc.match(/(?:const BACKUP_RE = |const mine = \(k\) => Boolean\(k && )\/(.+?)\/(?:;|\.test\(k\)\);)/);
-  const backupRegex = regexMatch ? new RegExp(regexMatch[1]) : /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.)/;
+  const backupRegex = regexMatch ? new RegExp(regexMatch[1]) : /^(prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/;
+  const backupTest = isBackupKey || ((k) => backupRegex.test(k));
   const jsFiles = [
     ...walk(resolve(ROOT, "deck"), (f) => extname(f) === ".js"),
     ...walk(resolve(ROOT, "kit"), (f) => extname(f) === ".js"),
@@ -66,14 +74,15 @@ export function runEcosystemIntegrity() {
   }
   const protectedExcludedKeys = [];
   const protectedRe = /^(?:(?:[^._:-]*[._:-]+)*(?:[Tt][Ii][Tt][Aa][Nn]|[Mm][Ii][Dd][Aa][Ss]|[Vv][Aa][Uu][Ll][Tt]|[Dd][Ee][Cc][Rr][Yy][Pp][Tt][Ee][Dd])(?:[._:-]|$)|[Tt][Rr](?:[._:-]|$)|(?:prometheus(?:-hub)?\.|prom\.deck\.)[Tt][Rr](?:[._:-]|$))/;
+  const protectedTest = isProtectedKey || ((k) => protectedRe.test(k));
   const unbackedKeys = [];
   for (const [k, files] of [...lsKeys.entries()].sort()) {
-    if (protectedRe.test(k)) {
-      if(backupRegex.test(k)) unbackedKeys.push({key:k,issue:"protected_key_in_backup",files:[...files].sort()});
+    if (protectedTest(k)) {
+      if(backupTest(k)) unbackedKeys.push({key:k,issue:"protected_key_in_backup",files:[...files].sort()});
       else protectedExcludedKeys.push({key:k,files:[...files].sort()});
       continue;
     }
-    if (!backupRegex.test(k) && !k.startsWith("pk:")) {
+    if (!backupTest(k) && !k.startsWith("pk:")) {
       unbackedKeys.push({ key: k, files: [...files].sort() });
     }
   }
@@ -127,7 +136,7 @@ export function runEcosystemIntegrity() {
   return {
     checkedAt: new Date().toISOString(),
     registryParity: { localDirs: localDirs.length, mismatches: idFolderMismatches },
-    backupAudit: { backupPattern: backupRegex.source, totalKeysScanned: lsKeys.size, protectedExcludedKeys, unbackedKeys },
+    backupAudit: { backupPattern: isBackupKey ? "isBackupKey (kit/bus.js shared predicate)" : backupRegex.source, totalKeysScanned: lsKeys.size, protectedExcludedKeys, unbackedKeys },
     serviceWorker: { shellCount: sw.shellCount, missingFromSwCount: sw.missingFromSw.length, missingOnDiskCount: sw.missingOnDisk.length, brokenHtmlRefsCount: sw.brokenHtmlRefs.length },
     jsonValidation: { scanned: jsonFiles.length, errorCount: jsonErrors.length, errors: jsonErrors },
     hearthCanonical: {

@@ -11,7 +11,9 @@
   "owns": [
     "prometheus.continuity.sections",
     "prometheus.continuity.vault",
-    "prometheus.continuity.binderSeedV1"
+    "prometheus.continuity.vaultPrev",
+    "prometheus.continuity.binderSeedV1",
+    "prometheus.continuity.legacySetup"
   ],
   "reads": [],
   "publishes": [

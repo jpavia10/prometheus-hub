@@ -155,34 +155,79 @@ export function eventsSince(iso, n = 8) {
 /* Unified whole-device backup across localStorage AND Argus IndexedDB photo blobs.
    External origins (Titan Reliquary, Midas Ledger) maintain separate backups and are explicitly excluded. */
 /* V4.1: protected gateways retain their own backup/restore. Legacy protected keys are skipped before device reads and never written by this adapter. This is a cooperating-script boundary, not browser-origin isolation. */
-const OURS = (k) => /^(?!(?:prometheus(?:-hub)?\.|prom\.deck\.|hearth\.|kin\.)(?:[^._:-]*[._:-]+)*(?:[Tt][Ii][Tt][Aa][Nn]|[Mm][Ii][Dd][Aa][Ss]|[Vv][Aa][Uu][Ll][Tt]|[Dd][Ee][Cc][Rr][Yy][Pp][Tt][Ee][Dd])(?:[._:-]|$))(?!(?:prometheus(?:-hub)?\.|prom\.deck\.)[Tt][Rr](?:[._:-]|$))(?:prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/.test(k);
-const PROTECTED = (k) => /^(?:(?:[^._:-]*[._:-]+)*(?:[Tt][Ii][Tt][Aa][Nn]|[Mm][Ii][Dd][Aa][Ss]|[Vv][Aa][Uu][Ll][Tt]|[Dd][Ee][Cc][Rr][Yy][Pp][Tt][Ee][Dd])(?:[._:-]|$)|[Tt][Rr](?:[._:-]|$)|(?:prometheus(?:-hub)?\.|prom\.deck\.)[Tt][Rr](?:[._:-]|$))/.test(k);
-/* Embedded protected payloads inside ordinary values: bridge envelopes and protected-source bus titles never round-trip. */
+/* V4.1 Continuity backup boundary (round 8 Track A): ONE namespace predicate for both generic
+   adapters. This block is duplicated verbatim (modulo indent) in deck/core/reach.js and kit/bus.js
+   because bus.js is a classic script and reach.js an ES module; the parity canary in
+   proofs/unit/backup.test.mjs runs the same census through both. Keep the two copies in sync.
+   A key is protected when any camel-case/separator token names a protected gateway or secret
+   material (titan/midas/vault/decrypted/plaintext/passphrase/continuity/quarantine), including
+   fused forms like vaultPrev/VAULTPREV/decryptedText. The whole prometheus.continuity.* namespace
+   (vault, vaultPrev, sections, binderSeedV1, legacySetup, unknown keys) and
+   prometheus.health.quarantine are therefore outside generic backup: unread on export, skipped
+   on restore/preview/rollback. Sole ordinary control preserved: prometheus.continuity.vaulted. */
+const PROTECTED_TOKENS = new Set(["titan", "midas", "vault", "decrypted", "plaintext", "passphrase", "continuity", "quarantine"]);
+function keyTokens(k) {
+  return String(k).split(/[._:\-\/]+/).flatMap((seg) =>
+    seg.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2").split(" ")
+  ).map((s) => s.toLowerCase()).filter(Boolean);
+}
+function isProtectedKey(k) {
+  if (k === "prometheus.continuity.vaulted") return false;
+  return keyTokens(k).some((t) =>
+    PROTECTED_TOKENS.has(t) ||
+    /^(titan|midas|vault|decrypted|plaintext|passphrase|continuity)(prev|backup|text|vault|state|key|data)$/.test(t) ||
+    /^(prev|backup)(vault|decrypted|plaintext)$/.test(t));
+}
+const BACKUP_PREFIX = /^(?:prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/;
+const TR_ALIAS = /^(?:prometheus(?:-hub)?\.|prom\.deck\.)[Tt][Rr](?:[._:-]|$)/;
+function isBackupKey(k) {
+  return Boolean(k) && BACKUP_PREFIX.test(k) && !TR_ALIAS.test(k) && !isProtectedKey(k);
+}
+/* Embedded protected payloads inside ordinary values never round-trip: bridge envelopes,
+   protected-source bus/records titles and locators, object values under protected keys,
+   envelope-shaped {ct,salt,iv} values, and Argus photo captions in the snapshot mirror. */
 function scrubEmbedded(key, value) {
   if (typeof value !== "string") return { value, scrubbed: 0 };
   let parsed; try { parsed = JSON.parse(value); } catch (_) { return { value, scrubbed: 0 }; }
   let scrubbed = 0;
+  const isEnvelope = (n) => n && typeof n === "object" && !Array.isArray(n) &&
+    typeof n.ct === "string" && typeof n.salt === "string" && typeof n.iv === "string";
+  const protectedRef = (n) => [n.source, n.pillar, n.ref, n.type].some((f) =>
+    typeof f === "string" && keyTokens(f).some((t) => PROTECTED_TOKENS.has(t)));
   const walk = (node) => {
-    if (Array.isArray(node)) { node.forEach(walk); return; }
-    if (!node || typeof node !== "object") return;
-    if (node.schema === "prometheus-bridge" && (node.source === "titan" || node.source === "midas")) {
+    if (Array.isArray(node)) return node.map(walk);
+    if (!node || typeof node !== "object") return node;
+    if (isEnvelope(node)) { scrubbed++; return { redacted: true }; }
+    if (node.schema === "prometheus-bridge" && (node.source === "titan" || node.source === "midas" || node.source === "continuity")) {
       if ("summary" in node) { delete node.summary; node.redacted = true; scrubbed++; }
     }
-    if (/^prometheus\.bus\./.test(key) && (node.source === "titan" || node.source === "midas") && node.title) {
-      node.title = "Protected item \u00b7 open in owner app"; scrubbed++;
+    if (protectedRef(node)) {
+      if (node.title) { node.title = "Protected item \u00b7 open in owner app"; scrubbed++; }
+      if ("locator" in node) { delete node.locator; node.redacted = true; scrubbed++; }
     }
     for (const [k, v] of Object.entries(node)) {
-      if ((k.toLowerCase() === "titan" || k.toLowerCase() === "midas") && v && typeof v === "object") { node[k] = { redacted: true }; scrubbed++; }
-      else walk(v);
+      if (keyTokens(k).some((t) => PROTECTED_TOKENS.has(t))) {
+        if (!(v && typeof v === "object" && v.redacted === true && Object.keys(v).length === 1)) { node[k] = { redacted: true }; scrubbed++; }
+      } else if ((key === "prometheus.argus.idbSnapshot" || key === "prometheus.argus.idbMeta") && k === "caption" && v) {
+        node[k] = ""; scrubbed++;
+      } else node[k] = walk(v);
     }
+    return node;
   };
-  walk(parsed);
-  return scrubbed ? { value: JSON.stringify(parsed), scrubbed } : { value, scrubbed: 0 };
+  const cleaned = walk(parsed);
+  return scrubbed ? { value: JSON.stringify(cleaned), scrubbed } : { value, scrubbed: 0 };
 }
-
-export const EXCLUDED_EXTERNAL = ["titan", "midas"];
-let idbCache = null;
-
+/* Both archive integrity schemes, verified by both adapters when present (legacy archives
+   without either field still restore, with protected keys skipped by the predicate above). */
+function checksumKeys(keysObj) {
+  const sorted = Object.keys(keysObj || {}).sort();
+  let h = 0x811c9dc5;
+  for (const k of sorted) {
+    const s = k + "=" + String(keysObj[k]);
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  }
+  return "fnv1a-" + h.toString(16).padStart(8, "0");
+}
 function stableChecksum(keys, idb) {
   const canonical = JSON.stringify({
     keys: Object.keys(keys || {}).sort().map((k) => [k, keys[k]]),
@@ -196,6 +241,20 @@ function stableChecksum(keys, idb) {
   }
   return `fnv2:${h1.toString(16).padStart(8, "0")}${h2.toString(16).padStart(8, "0")}`;
 }
+function verifyArchiveIntegrity(file) {
+  if (file && typeof file.integrity === "string" && file.integrity.startsWith("fnv2:") &&
+      file.integrity !== stableChecksum(file.keys, file.idb || {})) {
+    throw new Error("Backup integrity check failed: contents do not match checksum.");
+  }
+  if (file && typeof file.checksum === "string" && file.checksum &&
+      file.checksum !== checksumKeys(file.keys)) {
+    throw new Error("Backup checksum check failed: contents do not match checksum.");
+  }
+}
+const OURS = isBackupKey;
+
+export const EXCLUDED_EXTERNAL = ["titan", "midas", "continuity"];
+let idbCache = null;
 
 async function blobToDataUrl(blob) {
   if (!blob) return null;
@@ -331,9 +390,10 @@ export function backupAll(photoSnapshot, photoStatus) {
     }
   }
   const rawIdb = photoSnapshot ?? readIdbSnapshotSync(keys);
-  const idb = Array.isArray(rawIdb["prometheus-argus/photos"]) ? {"prometheus-argus/photos":rawIdb["prometheus-argus/photos"]} : {};
+  const idbRowsIn = Array.isArray(rawIdb["prometheus-argus/photos"]) ? rawIdb["prometheus-argus/photos"] : null;
+  const idb = idbRowsIn ? {"prometheus-argus/photos": idbRowsIn.map((r) => (r && typeof r === "object" && r.caption ? { ...r, caption: "" } : r))} : {};
   /* the live read carries every photo: drop the local mirror of the same rows so the file does not hold them twice */
-  if (photoSnapshot && keys["prometheus.argus.idbSnapshot"] === JSON.stringify(photoSnapshot["prometheus-argus/photos"])) delete keys["prometheus.argus.idbSnapshot"];
+  if (photoSnapshot && keys["prometheus.argus.idbSnapshot"] === JSON.stringify(idb["prometheus-argus/photos"])) delete keys["prometheus.argus.idbSnapshot"];
   const inventory = {};
   for (const k of Object.keys(keys)) {
     const owner = k.startsWith("prom.deck.") ? "hub-deck" : k.startsWith("hearth.") ? "hearth" : (k.split(".")[1] || "other");
@@ -364,12 +424,7 @@ export function previewRestore(file) {
   if (!isDeviceFmt || !file.keys || typeof file.keys !== "object" || Array.isArray(file.keys)) {
     throw new Error("This is not a valid whole-device Prometheus backup.");
   }
-  if (file.integrity && typeof file.integrity === "string" && file.integrity.startsWith("fnv2:")) {
-    const expected = stableChecksum(file.keys, file.idb || {});
-    if (file.integrity !== expected) {
-      throw new Error("Backup integrity check failed: contents do not match checksum.");
-    }
-  }
+  verifyArchiveIntegrity(file);
   const s = ls();
   const add = [], change = [], same = [];
   let embeddedScrubbed = 0;
