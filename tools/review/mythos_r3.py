@@ -26,6 +26,11 @@ Plays the invented example world "The Glass Drift" through the storyteller, only
     Rest previews (nothing changes until confirmed) and tells a Rest beat; arriving moves the standing ("Standing rises",
     its meter on the stage); taking the bell teaches the secret, which only then shows in the strip, with reduced motion
     holding the standing still as it falls.
+  - promises and trade, in another fresh world: a blank world shows no market panel and no Promises strip; a place with
+    a market ("Add trade to a place") and a kind of promise ("Add a kind of promise") are defined through the sheet's
+    forms; the storyteller offers "Buy Rope for 2 Coin" and its tap previews the trade; a promise previews and then shows
+    on the Promises strip with its turns left; Buy on the market panel previews the trade with nothing changed, and on
+    confirm the price is paid and the stock drops; arriving at the Quay keeps the promise ("Promise kept").
 It also checks that no control is clipped or covered, the page never scrolls sideways, nothing leaves the browser,
 every localStorage key outside Mythos's own two is byte-identical afterwards, and there are no script errors.
 
@@ -532,6 +537,135 @@ def run(base, out):
             p.locator(".lt-scene .lt-known").evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
             p.screenshot(path=f"{out}/{name}-17-knows.png")
             p.emulate_media(reduced_motion="no-preference")
+
+            # R24/R25/R28 promises and trade on the table, in a fresh world of its own (the worlds above are left as they
+            # are): a blank world shows no market panel and no Promises strip; a place with a market and a kind of promise
+            # are defined through the world sheet's forms; the storyteller offers the trade; a promise previews, then shows
+            # on the Promises strip with its turns left; a buy at the market panel previews (nothing changes until it is
+            # confirmed), then pays the price and the stock drops; arriving where it was promised keeps the promise
+            p.evaluate("document.querySelector('[data-act=new]').click()"); p.wait_for_selector(".lt-newworld", timeout=5000)
+            nw = p.locator(".lt-newworld")
+            nw.locator("[name=name]").fill("Brine Ledger")
+            addf = nw.get_by_role("button", name="Add a field", exact=True)
+            addf.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150); addf.click()
+            row = nw.locator(".lt-frow").last
+            row.locator("[name=label]").fill("Coin"); row.locator("[name=default]").fill("6"); row.locator("[name=min]").fill("0"); row.locator("[name=max]").fill("20")
+            nw.locator("[name=cname]").fill("Mara")
+            mk = nw.locator("button[type=submit]")
+            mk.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150); mk.click()
+            p.wait_for_function("window.MYTHOS_TABLE.world && window.MYTHOS_TABLE.world.name === 'Brine Ledger'", timeout=10000); p.wait_for_timeout(300)
+            TRADE_JS = """(() => { const q = (s) => document.querySelectorAll(s).length, w = window.MYTHOS_TABLE.world, sc = document.querySelector('.lt-scene');
+              return { scene: !!sc && !sc.hidden, markets: q('.lt-scene .lt-markets'), goods: q('.lt-scene .lt-good'), vows: q('.lt-scene .lt-vows'),
+                marketForm: !document.querySelector('details[data-def=Market]').hidden, promiseForm: !document.querySelector('details[data-def=PromiseKind]').hidden,
+                offered: window.MYTHOS_WORLD.suggestActions(w, 60).map((x) => x.kind), deeds: [...document.querySelectorAll('.lt-scene .lt-deed')].map((b) => b.textContent) }; })()"""
+            tb = p.evaluate(TRADE_JS)
+            r["trade_blank"] = tb
+            r["trade_blank_ok"] = tb["scene"] and tb["markets"] == 0 and tb["goods"] == 0 and tb["vows"] == 0 and not tb["marketForm"] \
+                and not any(k in ("buy", "sell") for k in tb["offered"]) and not any(d.startswith(("Buy ", "Sell ", "Promise ")) for d in tb["deeds"])
+            p.locator(".lt-scene").evaluate("(e) => e.scrollIntoView({ block: 'start' })"); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-18-blank-no-trade.png")
+
+            # the sheet's forms, filled and sent as an author does
+            p.evaluate("""(() => { window.__tradedef = (kind, vals) => { const f = document.querySelector('form.lt-defform[data-kind=' + kind + ']'); const d = f.closest('details'); if (d) { d.hidden = false; d.open = true; }
+                for (const [n, v] of Object.entries(vals)) { const i = f.querySelector('[name=' + n + ']'); i.value = v; i.dispatchEvent(new Event(i.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); }
+                f.requestSubmit(); }; })()""")
+
+            def tdef(kind, vals, until):
+                p.evaluate("([k, v]) => window.__tradedef(k, v)", [kind, vals])
+                try:
+                    p.wait_for_function(until, timeout=10000)
+                except Exception:
+                    print(f"{kind} form refused: " + p.evaluate("(k) => (document.querySelector('form.lt-defform[data-kind=' + k + '] .lt-err') || {}).textContent || ''", kind), file=sys.stderr, flush=True)
+                    raise
+                p.wait_for_timeout(250)
+            tdef("Place", {"name": "Quay", "text": "Tarred posts, and a keeper who notes who comes back.", "links": ""}, "(window.MYTHOS_TABLE.world.places || []).length === 1")
+            tdef("Place", {"name": "Market", "text": "Stalls under oilcloth, rope coiled on every beam.", "links": "Quay"}, "(window.MYTHOS_TABLE.world.places || []).length === 2")
+            tdef("Item", {"name": "Rope", "qty": "0", "holder": "", "text": "Good hemp, sold by the coil."}, "(window.MYTHOS_TABLE.world.items || []).length === 1")
+            after_place = p.evaluate(TRADE_JS)
+            tdef("Market", {"who": "Market", "goods": "sells Rope for 2 Coin, stock 2", "restock": "", "prices": "", "text": "Coils of rope hang from the beams."},
+                 "(window.MYTHOS_TABLE.world.markets || []).length === 1")
+            tdef("PromiseKind", {"name": "Word", "kept": "fact: The quay keeper nods", "broken": "fact: The quay keeper turns away", "text": "Given on the quay."},
+                 "(window.MYTHOS_TABLE.world.promiseKinds || []).length === 1")
+            defd = p.evaluate("(() => { const w = window.MYTHOS_TABLE.world; return { goods: w.markets[0].goods.map((g) => [g.side, g.what, g.price, g.in, g.stock]), kinds: w.promiseKinds.map((k) => k.name) }; })()")
+            r["trade_defined"] = defd
+            # the market form shows only once there is a place and something countable; nothing shows on the stage until the party is there
+            r["trade_defined_ok"] = after_place["marketForm"] and defd["goods"] == [["offers", "item.%s" % p.evaluate("window.MYTHOS_TABLE.world.items[0].id"), 2, "coin", 2]] \
+                and defd["kinds"] == ["Word"] and p.evaluate(TRADE_JS)["markets"] == 0
+
+            ripple_turn(p.locator(".lt-paths .lt-path", has_text="Market").first)
+            at_mk = p.evaluate(TRADE_JS)
+            # the storyteller offers what applies now: buying the rope at the price the engine computes
+            r["trade_offered"] = {"deeds": at_mk["deeds"], "markets": at_mk["markets"], "offered": at_mk["offered"]}
+            r["trade_offered_ok"] = at_mk["markets"] == 1 and "buy" in at_mk["offered"] and "Buy Rope for 2 Coin" in at_mk["deeds"]
+            deed = p.locator(".lt-scene .lt-deed", has_text="Buy Rope for 2 Coin").first
+            s_d = S()
+            deed.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150); deed.click(); p.wait_for_selector(".lt-confirm", timeout=5000)
+            dp = {"intent": p.evaluate("document.querySelector('#lt-action').value"), "ok": p.evaluate("!!(window.MYTHOS_TABLE.proposal && window.MYTHOS_TABLE.proposal.ok)"),
+                  "by": p.evaluate("(document.querySelector('.lt-by') || {}).textContent || ''"), "beats": p.evaluate(BEATS_JS, ".lt-proposal"), "rev": S()["rev"]}
+            p.click("[data-act=cancel]"); p.wait_for_timeout(150)
+            r["trade_offer_preview"] = dp
+            r["trade_offer_preview_ok"] = dp["ok"] and dp["intent"] == "buy Rope at Market" and dp["by"] == "The storyteller" and dp["rev"] == s_d["rev"] \
+                and any(b[0] == "Bought" for b in dp["beats"]) and S()["rev"] == s_d["rev"]
+
+            # a promise: typed in the engine's own words, previewed, then on the Promises strip with its turns left
+            s_v = S()
+            p.fill("#lt-action", "promise Quay to come to Quay within 3 turns"); p.click(".lt-go"); p.wait_for_selector(".lt-confirm", timeout=5000)
+            s_vp = S()
+            vp = {"beats": p.evaluate(BEATS_JS, ".lt-proposal"), "ok": s_vp["proposal"] and p.evaluate("!!window.MYTHOS_TABLE.proposal.ok"),
+                  "unchanged": s_vp["rev"] == s_v["rev"] and s_vp["digest"] == s_v["digest"], "strip": p.locator(".lt-scene .lt-vows").count()}
+            p.locator(".lt-proposal").scroll_into_view_if_needed(); p.wait_for_timeout(200)
+            p.screenshot(path=f"{out}/{name}-19-promise-preview.png")
+            p.click(".lt-confirm"); settle(s_v["rev"])
+            vs = p.evaluate("(() => { const s = document.querySelector('.lt-scene .lt-vows'); return s ? { head: s.querySelector('small').textContent, open: [...s.querySelectorAll('.lt-vow-open')].map((li) => li.textContent) } : null; })()")
+            r["promise"] = {"preview": vp, "strip": vs, "kept": p.evaluate("window.MYTHOS_WORLD.promisesOf(window.MYTHOS_TABLE.world).map((v) => [v.state, v.toName, v.due, v.in])")}
+            r["promise_ok"] = vp["ok"] and vp["unchanged"] and vp["strip"] == 0 and any(b[0] == "Promised" for b in vp["beats"]) and bool(vs) and vs["head"] == "Promises" \
+                and len(vs["open"]) == 1 and "Quay" in vs["open"][0] and "come to Quay" in vs["open"][0] and "3 turns left" in vs["open"][0] \
+                and r["promise"]["kept"] == [["open", "Quay", s_v["turns"] + 1 + 3, 3]]
+            p.locator(".lt-scene .lt-vows").evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-20-promises-strip.png")
+
+            # a buy at the market panel: the preview shows the trade and nothing changes until it is confirmed
+            GOOD_JS = """(() => { const w = window.MYTHOS_TABLE.world, g = w.markets[0].goods[0], li = document.querySelector('.lt-scene .lt-good[data-good="' + g.id + '"]');
+              return { coin: w.values.coin, stock: g.stock, rope: w.items[0].qty, shown: li ? (li.querySelector('.lt-left em') || {}).textContent || '' : null, price: li ? li.querySelector('.lt-price b').textContent : null }; })()"""
+            s_t = S(); g0 = p.evaluate(GOOD_JS)
+            buy = p.locator(".lt-scene .lt-markets .lt-trade-btn").first
+            buy.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(200)
+            r["trade_clipped"] = p.evaluate(CLIP_JS, ".lt-scene")
+            p.locator(".lt-scene .lt-markets").evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-21-market.png")
+            buy.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+            label = buy.get_attribute("aria-label")
+            buy.click(); p.wait_for_selector(".lt-confirm", timeout=5000)
+            s_tp = S(); g1 = p.evaluate(GOOD_JS)
+            tp = {"label": label, "intent": p.evaluate("document.querySelector('#lt-action').value"), "beats": p.evaluate(BEATS_JS, ".lt-proposal"),
+                  "text": p.evaluate("document.querySelector('.lt-proposal').textContent"),
+                  "ok": s_tp["proposal"] and p.evaluate("!!window.MYTHOS_TABLE.proposal.ok"), "before": g0, "during": g1,
+                  "unchanged": s_tp["rev"] == s_t["rev"] and s_tp["digest"] == s_t["digest"] and g1 == g0}
+            p.locator(".lt-proposal").scroll_into_view_if_needed(); p.wait_for_timeout(200)
+            p.screenshot(path=f"{out}/{name}-22-buy-preview.png")
+            p.click(".lt-confirm"); settle(s_t["rev"])
+            p.wait_for_timeout(900)  # the stock counts down on the panel, then holds
+            g2 = p.evaluate(GOOD_JS)
+            tp["after"], tp["chron"] = g2, p.evaluate(BEATS_JS, LAST)
+            r["trade_buy"] = tp
+            r["trade_preview_ok"] = tp["ok"] and tp["unchanged"] and tp["label"] == "Buy Rope for 2 Coin" and tp["intent"] == "buy Rope at Market" \
+                and any(b[0] == "Bought" and "lt-tr-buy" in b[1] for b in tp["beats"]) and "Rope at Market for 2 Coin" in tp["text"] \
+                and g0 == {"coin": 6, "stock": 2, "rope": 0, "shown": "2", "price": "2 Coin"}
+            r["trade_paid_ok"] = g2 == {"coin": 4, "stock": 1, "rope": 1, "shown": "1", "price": "2 Coin"} and any(b[0] == "Bought" and "lt-tr-buy" in b[1] for b in tp["chron"]) \
+                and S()["history"] == []
+            p.locator(".lt-scene .lt-markets").evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-23-market-after.png")
+
+            # keeping it: arriving at the Quay keeps the promise, and the beat and the strip say so
+            ripple_turn(p.locator(".lt-paths .lt-path", has_text="Quay").first)
+            kp = {"beats": p.evaluate(BEATS_JS, LAST), "strip": p.evaluate("[...document.querySelectorAll('.lt-scene .lt-vows .lt-vow-kept')].map((li) => li.textContent)"),
+                  "open": p.locator(".lt-scene .lt-vows .lt-vow-open").count(), "state": p.evaluate("window.MYTHOS_WORLD.promisesOf(window.MYTHOS_TABLE.world).map((v) => v.state)"),
+                  "market": p.locator(".lt-scene .lt-markets").count(), "facts": p.evaluate("window.MYTHOS_TABLE.world.facts.slice(-1)")}
+            r["promise_kept"] = kp
+            r["promise_kept_ok"] = any(b[0] == "Promise kept" and "lt-b-kept" in b[1] for b in kp["beats"]) and kp["state"] == ["kept"] and kp["open"] == 0 \
+                and len(kp["strip"]) == 1 and "Kept" in kp["strip"][0] and "Quay" in kp["strip"][0] and kp["market"] == 0 and kp["facts"] == ["The quay keeper nods"] and S()["history"] == []
+            p.locator(".lt-scene .lt-vows").evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-24-promise-kept.png")
             playing["on"] = False
             post = snap()
             changed = sorted(k for k in set(pre) | set(post) if k not in OWN and pre.get(k) != post.get(k))
@@ -540,8 +674,9 @@ def run(base, out):
                       "brief_copied", "malformed_refused_ok", "pasted_turn_ok", "interrupted_kept", "two_tabs_ok", "damaged_save_kept",
                       "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "recap_ok", "genesis_ok", "genesis_told", "road_ok", "codex_ok", "meanwhile_ok",
                       "stage_ok", "hand_ok", "felt_ok", "malformed_kept_ok",
-                      "ripples_blank_ok", "ripples_secret_hidden_ok", "rest_only_declared_ok", "rest_preview_ok", "rest_beat_ok", "standing_ok", "knows_ok", "ripples_still_ok"]
-            CLIPS = ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped", "ripples_clipped")
+                      "ripples_blank_ok", "ripples_secret_hidden_ok", "rest_only_declared_ok", "rest_preview_ok", "rest_beat_ok", "standing_ok", "knows_ok", "ripples_still_ok",
+                      "trade_blank_ok", "trade_defined_ok", "trade_offered_ok", "trade_offer_preview_ok", "promise_ok", "trade_preview_ok", "trade_paid_ok", "promise_kept_ok"]
+            CLIPS = ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped", "ripples_clipped", "trade_clipped")
             clip = [x for k in CLIPS for x in r[k]["bad"]]
             side = any(r[k].get("sideways") for k in CLIPS)
             failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \

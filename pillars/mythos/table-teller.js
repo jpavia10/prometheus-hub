@@ -223,6 +223,21 @@
       told = s.quest ? `${a} turns to the task at hand: ${s.quest.title.charAt(0).toLowerCase() + s.quest.title.slice(1)}.` : s.here ? `${a} looks around ${s.here.name} for what it is hiding.` : `${a} takes stock.`;
       why.push(s.quest ? `Nothing was asked, so ${a} turns to the open quest "${s.quest.title}".` : `Nothing was asked, so ${a} takes stock.`);
     } else told = deed(intent, a, cast);
+    // R25: a trade is the party's own act, now, at a market where it is: told plainly ("buy Lamp oil at Market"), it
+    // goes to the engine as it is, which checks the place, the price, the stock and the purse (or refuses, with why)
+    const tr = E.readTrade ? E.readTrade(world, intent) : null;
+    if (tr) return trade(world, intent, tr);
+    // R24: a promise is the world's to keep: told plainly, it goes to the engine as it is, and the engine reads every
+    // name, the condition and what keeping or breaking it does (or refuses it, with the reason). It is read before
+    // travel, so "promises Sefa to come to Salt Stair" is a promise, not a journey.
+    const vow = E.readPromise ? E.readPromise(world, intent) : null;
+    if (vow) {
+      if (vow.error) return { error: vow.error };
+      effects.push(intent);
+      why.push("A promise needs no luck to make. The world keeps it when its condition holds, counts it broken if its turn ends without it, and only the world's own consequences follow.");
+      const named = (id) => { const x = cast.find((c) => c.id === id) || (world.places || []).find((p) => p.id === id) || (world.entities || []).find((e) => e.id === id); return x ? x.name : "them"; };
+      return { narration: `${vow.by ? named(vow.by) : "The party"} gives ${named(vow.to)} their word.`, effects, facts, cues: [], why, source: "loom" };
+    }
     // travel is a plain move; the world's own rules and events answer it
     if (s.goTo) {
       const where = s.goTo.label.replace(/^Go to /, "");
@@ -236,16 +251,6 @@
       effects.push(`get the ${s.itemHere.name}`);
       why.push(`The ${s.itemHere.name} lies right here, so ${a} simply takes it.`);
       return { narration: `${a} picks up the ${s.itemHere.name}.`, effects, facts, cues: [], why, source: "loom" };
-    }
-    // R24: a promise is the world's to keep: told plainly, it goes to the engine as it is, and the engine reads every
-    // name, the condition and what keeping or breaking it does (or refuses it, with the reason)
-    const vow = E.readPromise ? E.readPromise(world, intent) : null;
-    if (vow) {
-      if (vow.error) return { error: vow.error };
-      effects.push(intent);
-      why.push("A promise needs no luck to make. The world keeps it when its condition holds, counts it broken if its turn ends without it, and only the world's own consequences follow.");
-      const named = (id) => { const x = cast.find((c) => c.id === id) || (world.places || []).find((p) => p.id === id) || (world.entities || []).find((e) => e.id === id); return x ? x.name : "them"; };
-      return { narration: `${vow.by ? named(vow.by) : "The party"} gives ${named(vow.to)} their word.`, effects, facts, cues: [], why, source: "loom" };
     }
     // an apology means what the two of them have been through: see apology() below
     if (AMENDS.test(intent) && !DECEIT.test(intent)) return apology(world, s, intent, rnd, a, told);
@@ -442,6 +447,78 @@
     return { narration: `${a} calls a halt${where}, and the party rests while time goes by.`, effects, facts: [], cues: [], why, source: "loom" };
   }
 
+  /* R25: a trade, read by the engine. The loom adds no luck and no price of its own: it previews the told words, and
+     either they pass as they are (the engine's own trade beat says what changes hands and what is left) or the
+     engine's reason is given back. Only a world with a market reads a trade at all. */
+  const TRADE_DOES = { buy: "buys", purchase: "purchases", sell: "sells", trade: "trades", swap: "swaps", barter: "barters" };
+  function trade(world, intent, tr) {
+    if (tr.error) return { error: tr.error };
+    const p = E.step(world, intent);
+    if (!p.ok) return { error: (p.errors || [])[0] || "That trade can't be made here." };
+    const beat = (p.story || []).find((b) => b.kind === "trade");
+    const why = ["A trade needs no luck: it is the market's own price, paid now, where the party is, if the party can pay and the market has some left."];
+    if (beat) why.push(beat.text);
+    const verb = lower(/^\S+/.exec(intent)[0]);
+    return { narration: `The party ${TRADE_DOES[verb] || "trades"} ${intent.replace(/^\S+\s+/, "")}.`, effects: [intent], facts: [], cues: [], why, source: "loom" };
+  }
+
+  /* R24/R25 offers, only in a world that has markets or kinds of promise, and only what the engine would take right
+     now: every intent here is previewed by the engine (step) before it is offered. */
+  const previews = (world, action) => { try { return E.step(world, action).ok === true; } catch (_) { return false; } };
+  function tradeOffers(world) {
+    if (!E.tradeHere || !(world.markets || []).length) return [];
+    const out = [];
+    for (const mk of E.tradeHere(world)) for (const g of mk.goods) {
+      if (g.reason || !previews(world, g.action)) continue;
+      const buying = g.side === "offers", left = typeof g.left === "number" ? `, ${g.left} ${buying ? "left" : "wanted"}` : "";
+      out.push({ label: `${buying ? "Buy" : "Sell"} ${g.what} for ${g.price} ${g.in}`, intent: g.action, kind: buying ? "buy" : "sell",
+        why: `${mk.who} ${buying ? "sells" : "buys"} ${g.what} for ${g.price} ${g.in}${left}; the party has ${buying ? `${g.purse} ${g.in}` : `${g.have} ${g.what}`}.` });
+    }
+    return out;
+  }
+  /* a promise someone here could make, of one of the world's own kinds, to someone or somewhere present: a person of the
+     party, the place the party is at, or a codex entry standing there. The goal is one the world can check that doesn't
+     hold yet: bringing them a thing, coming to a place, or learning something. */
+  const PROMISE_IN = 3;
+  function promiseOffers(world, me, a, max) {
+    if (!E.readPromise || !(world.promiseKinds || []).length) return [];
+    const marks = world.marks || {}, cast = world.characters || [];
+    const owed = new Set((E.promisesOf ? E.promisesOf(world) : []).filter((v) => v.state === "open" && v.by === me.id).map((v) => v.to));
+    const bound = (c) => (world.relations || []).some((r) => (r.a === me.id && r.b === c.id) || (r.b === me.id && r.a === c.id));
+    const others = cast.filter((c) => c.id !== me.id);
+    const here = marks.at ? (world.places || []).find((p) => p.id === marks.at) : null;
+    const whom = [...others.filter(bound), ...others.filter((c) => !bound(c)), ...(here ? [here] : []),
+      ...(here ? (world.entities || []).filter((e) => e.place === here.id) : [])].filter((x) => !owed.has(x.id) && plainName(x.name) === x.name);
+    const items = (world.items || []).filter((x) => x.qty > 0 && plainName(x.name) === x.name);
+    const isPlace = (id) => (world.places || []).some((p) => p.id === id);
+    const carried = items.filter((x) => !x.holder || x.holder === me.id), elsewhere = items.filter((x) => x.holder && x.holder !== me.id && isPlace(x.holder));
+    const places = (world.places || []).filter((p) => (!here || p.id !== here.id) && plainName(p.name) === p.name);
+    const unknown = (world.knowledge || []).filter((k) => !(marks.known || []).includes(k.id) && plainName(k.name) === k.name);
+    const kinds = world.promiseKinds, out = [];
+    for (const to of whom) {
+      if (out.length >= max) break;
+      const person = cast.some((c) => c.id === to.id);
+      const goals = [
+        ...(person ? [...carried, ...elsewhere].filter((x) => x.holder !== to.id).map((x) => [`bring the ${x.name}`, `the ${x.name}`]) : []),
+        ...(person ? places.map((p) => [`come to ${p.name}`, `to come to ${p.name}`]) : []),
+        ...unknown.map((k) => [`learn ${k.name}`, `to learn ${k.name}`]),
+      ];
+      let hit = null;
+      for (const [what, said] of goals) {
+        for (const k of kinds) {
+          const intent = `${a} promises ${to.name} to ${what} within ${PROMISE_IN} turns${kinds.length > 1 ? ` as ${k.name}` : ""}`;
+          const v = E.readPromise(world, intent);
+          if (!v || v.error || v.kind !== k.id || !previews(world, intent)) continue;
+          hit = { label: `Promise ${to.name} ${said}`, intent, kind: "promise", why: `${kinds.length > 1 ? `As ${k.name}: kept` : "Kept"} once ${v.cond}, broken if ${PROMISE_IN} turns pass without it${k.text ? `. ${k.text}` : "."}` };
+          break;
+        }
+        if (hit) break;
+      }
+      if (hit) out.push(hit);
+    }
+    return out;
+  }
+
   /* ---------- what a person in the scene could do: a few told intents built from the world as it stands ----------
      offers(world, charId) -> [{ label, intent, kind, why }]. Each intent goes to the storyteller like typed words, so
      nothing here changes the world; it only reads the scene: where they are, who they're bound to, what they remember. */
@@ -484,7 +561,12 @@
     const tired = world.fields.find((f) => f.type === "int" && RESTORE.test(f.label) && Number.isFinite(f.max) && world.values[f.id] <= f.max / 2);
     if (tired) add("Make camp", `${a} makes camp`, "rest", `${tired.label} is low.`);
     if (!here && has("mind")) add("Look around", `${a} looks around`, "mind", "");
-    return out.slice(0, max);
+    /* R24/R25: trades and promises, only where the world has them and the engine would take them now. One of each is
+       kept within the limit (after the person's own first offers), the rest follow if there is room. */
+    const extra = [...tradeOffers(world), ...promiseOffers(world, me, a, 2)].filter((o) => !out.some((x) => x.intent === o.intent));
+    if (!extra.length) return out.slice(0, max);
+    const keep = [extra.find((o) => o.kind === "buy") || extra.find((o) => o.kind === "sell"), extra.find((o) => o.kind === "promise")].filter(Boolean).slice(0, max);
+    return [...out.slice(0, max - keep.length), ...keep, ...extra.filter((o) => !keep.includes(o))].slice(0, max);
   }
 
   /* ---------- the brief for any other storyteller ---------- */
@@ -511,6 +593,7 @@
       "- Only the forms under \"grammar\" exist in this world; the brief's \"cannot\" lists what no answer may do. The world's weather and light are its own, never the real world's.",
       "- Let deeds have consequences that last: a lie or betrayal that works can come out later (\"in 3 turns: <person> remembers: <who> deceived them\"); harm done to a place can be remembered there (\"<place> remembers: <what happened>\"); rest can restore what is worn and spend a supply; a sincere apology to someone who holds a grudge can close it (\"<person> remembers: <who> made amends\"), but after a deep rift it may only begin the repair (\"<person> remembers: <who> began to make amends\"), an apology after earlier amends were broken counts for less, and an apology with nothing to forgive changes nothing; the newest memory between two people is the one that counts. Deeds between people (comfort, apologies, kindness) move bonds and memories, not coin or supplies, unless the player names them.",
       brief.promises ? "- This world keeps promises (\"promises\" in the brief). One can be proposed as an effect, \"<Name> promises <Who> to <what> by turn N\" (or \"that <condition>\", \"within N turns\"), only to someone the brief names and only of something the world can check. The world alone keeps or breaks it, and only its own consequences follow; a promise broken to someone is a wrong they hold, which a later apology is weighed against." : null,
+      brief.trade ? "- This world has markets (\"trade\" in the brief). A trade can be proposed as an effect, \"buy [N] <Good> [at <Market>]\", \"sell [N] <Good> [at <Market>]\" or \"trade N <Thing> for <Good> [at <Market>]\" (the forms under \"grammar\"), only with a market marked \"here\" and only for what it sells or buys, at its own price, if the party can pay. Prices, stock and what a market deals in are its own; a trade is never told in narration, foretold or left to a roll." : null,
       brief.waiting ? `- An event is waiting: "${brief.waiting.event}". The only allowed effect is "choose N" for one of its choices.` : null,
       "",
       `The player's intent: ${clean(intent, 300) || "(none, so choose what happens next)"}`,

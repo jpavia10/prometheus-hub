@@ -395,3 +395,38 @@ R18 engine's own record hashes, the eight migration fixtures and the unchanged c
   good has one price in one countable, with no lot sizes; an item lying at the place can't be bought into; the teller
   loom doesn't propose trades on its own.
 - Proof: `proofs/unit/mythos-trade.test.mjs`. No existing assertion changed; `capabilities.json` is unchanged.
+
+### R28 The storyteller offers trades and promises
+
+- **Offers.** `offers(world, charId)` now adds, only in a world that has them and only when they apply right now:
+  - **Buy / Sell** at a market where the party is, read from `tradeHere` (so only goods the party can afford, that are
+    in stock, at the price the engine computes): label "Buy Rope for 2 Coin", intent the engine's own action
+    (`buy Rope at Market`), kind `buy` or `sell`, and why ("Market sells Rope for 2 Coin, 2 left; the party has 6 Coin.").
+  - **A promise** of one of the world's own kinds to someone or somewhere present (another person of the party, the
+    place the party is at, or a codex entry standing there), at most two, in the engine's exact grammar:
+    `Mara promises Sefa to bring the Ledger page within 3 turns [as <kind>]` ("as" only when the world has more than one
+    kind). The goal is one the world can check that doesn't hold yet: bringing them an item (people only), coming to
+    another place (people only), or learning something not yet known. Each kind is tried in order and the first whose
+    consequences read for that promise is used. No second promise is offered to someone the person already owes one.
+  - Every such intent passes `readPromise` and is previewed with `step()` before it is offered. The person's own offers
+    still come first; one trade and one promise are kept within the limit (the table shows four), the rest follow if
+    there is room. Nothing is offered while an event waits.
+- **The loom reads them.** A told trade (`readTrade`) goes to the engine as it is, with the engine's trade beat as the
+  reason ("Bought the Rope at Market for 2 Coin. Market has 1 left.") and narration "The party buys Rope at Market.", or
+  the engine's refusal as the error. A told promise is now read before travel, so "promises Sefa to come to Quay" is a
+  promise, not a journey.
+- **Prompt.** When the brief has `trade`, one line says a trade can be proposed as an effect in the grammar's forms,
+  only with a market marked "here", at its own price, never in narration, foretold or in a roll (as the manifest's
+  `cannot` says). No other prompt change.
+- **Unchanged.** A world without markets or kinds of promise gets the very same loom, offers and prompt as before
+  (compared with the teller before this change), `table-engine.js` and `table.js` are unchanged, and `CAMPAIGN.md` is unchanged.
+- **Found, not fixed (engine):** in a world with a bond but no whole-number stats the loom falls back to
+  `roll d20 vs N then Mara and Sefa Trust +1, …`, and the engine splits a roll's branch on " and ", so the preview is
+  refused ("\"Mara\" isn't a change I can read after the roll"). A check (`check <Stat> vs N with …`) reads it fine.
+- Proof: `proofs/unit/mythos-offers.test.mjs` (every offered action previews ok and commits; refused deals keep the
+  engine's words; nothing offered away from a market, when the party can't pay, when stock is gone, when a goal already
+  holds, while an event waits, or in a blank world or one without markets or kinds of promise). `mythos_r3.py` adds a
+  section in a fresh world: no market panel and no Promises strip while blank; a market and a kind of promise defined
+  through the sheet's forms; the storyteller's "Buy Rope for 2 Coin" offer previews; a promise previews and shows on the
+  strip with its turns left; Buy on the panel previews with nothing changed, then pays 2 Coin and the stock drops; arriving
+  keeps the promise ("Promise kept"). No existing assertion changed.
