@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-mythos-table-game-20261215-0630",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49479659626",
+   "before": {
+    "ref": "main",
+    "commit": "23b8b795b46200208eef6dd3ecb0586a7b31014f"
+   },
+   "after": {
+    "ref": "duet/mythos-table-game",
+    "commit": "af2a36dff1b5462abdb5e77be91c326d64ea646d"
+   },
+   "taken": "2026-12-15T06:34:11Z"
+  },
+  {
    "label": "duet-mythos-table-game-20261215-0623",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49475287118",
