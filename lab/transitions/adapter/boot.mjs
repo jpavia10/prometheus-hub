@@ -41,7 +41,7 @@ if (typeof window !== "undefined" && enabled() && !window.__ptxAdapter) {
       const spec = ROOMS[id];
       if (!imports.has(id)) imports.set(id, spec.load().catch(e => { imports.delete(id); throw e; }));
       const m = await imports.get(id);
-      return opts => m[spec.fn]({ ...opts, atmosphere: () => runtime.atmosphere() });
+      return opts => m[spec.fn]({ ...opts, atmosphere: () => runtime.atmosphere(), subscribeAtmosphere: runtime.subscribeAtmosphere });
     },
   });
   handle = installAdapter({ player, root: ROOT.href, hereHref: HERE.href, runtime, lateMs,

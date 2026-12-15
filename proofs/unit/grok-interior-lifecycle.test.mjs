@@ -49,3 +49,13 @@ test("actual-app preview allowlist excludes protected, arbitrary and malformed p
    assert.equal(previewAppId(path,"/"),null);
  assert.equal(previewAppId("/prometheus-hub2/pillars/hearth/","/prometheus-hub/"),null);
 });
+
+
+test("future offer preference does not revoke the current room, but blocks new offers and pending loads",async()=>{
+ let pref=true,mayOpen;const c=createInteriorCoordinator({allowed:()=>true,preference:()=>pref,loadRoom:async()=>o=>{mayOpen=o.mayOpen;return{dispose(){}};}});
+ assert.ok(await c.offer({kind:"arrival",id:"hearth",isCurrent:()=>true}));pref=false;assert.equal(mayOpen(),true);
+ c.cancel();assert.equal(mayOpen(),false);assert.equal(await c.offer({kind:"arrival",id:"hearth",isCurrent:()=>true}),null);
+ const d=deferred();pref=true;let mounts=0;const pending=createInteriorCoordinator({allowed:()=>true,preference:()=>pref,loadRoom:()=>d.promise});
+ const p=pending.offer({kind:"arrival",id:"hearth",isCurrent:()=>true});pref=false;d.resolve(()=>{mounts++;return{dispose(){}}});assert.equal(await p,null);assert.equal(mounts,0);
+ c.dispose();pending.dispose();
+});

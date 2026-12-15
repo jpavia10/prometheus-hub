@@ -43,3 +43,17 @@ test("standalone fallback is storage-free and a late host wins before director c
  const late=await connectRuntime({root:ROOT,win,importer:async url=>{win.PrometheusRuntime={world,audioFocus};return importer(url);}});
  assert.deepEqual(late.source,{world:"host",audio:"host"});assert.equal(creates,1);late.dispose();
 });
+
+
+test("room atmosphere follows host notifications; release and runtime disposal stop delivery",async()=>{
+ const listeners=new Set();let snapshot={version:1,phase:"day",variant:"day",weather:"clear",mode:"explore",tier:"high",muted:true,motionAllowed:true};
+ const world={snapshot:()=>snapshot,subscribe(fn){listeners.add(fn);fn(snapshot);return()=>listeners.delete(fn);}};
+ const rt=await connectRuntime({root:ROOT,win:{PrometheusRuntime:{world}},allowModules:false});
+ const seen=[];const stop=rt.subscribeAtmosphere(s=>seen.push(s));
+ assert.equal(listeners.size,1);assert.equal(seen.at(-1).variant,"day");
+ snapshot={...snapshot,variant:"rain",weather:"rain",tier:"still",motionAllowed:false};for(const f of listeners)f(snapshot);
+ assert.equal(seen.at(-1).weather,"rain");assert.equal(seen.at(-1).motionAllowed,false);
+ stop();stop();assert.equal(listeners.size,0);
+ const again=rt.subscribeAtmosphere(s=>seen.push(s));assert.equal(listeners.size,1);rt.dispose();assert.equal(listeners.size,0);again();
+ const count=seen.length;rt.subscribeAtmosphere(s=>seen.push(s));assert.equal(seen.length,count);
+});

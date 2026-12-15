@@ -27,11 +27,11 @@ export function setHallPref(storage, v, key = HALL_KEY) { try { if (v === "off")
 /** WorldSnapshotV1-derived atmosphere (from runtime.mjs atmosphereOf) -> what this room draws. Pure; null/garbage = neutral night. */
 export function look(atm) {
   const a = atm && typeof atm === "object" ? atm : {};
-  const variant = SHAFT[a.variant] ? a.variant : "night";
+  const variant = Object.hasOwn(SHAFT,a.variant) ? a.variant : "night";
   const w = ["rain", "snow", "fog", "cloudy", "clear"].includes(a.weather) ? a.weather : "unknown";
-  const animate = a.motionAllowed !== false && a.tier !== "still" && a.tier !== "low";
+  const animate = a.motionAllowed === true && ["medium","high"].includes(a.tier) && a.mode !== "scene-free";
   return Object.freeze({ variant, shaft: SHAFT[variant], weather: w, tint: typeof a.tint === "string" && /^rgba\(\d{1,3},\d{1,3},\d{1,3},[\d.]+\)$/.test(a.tint) ? a.tint : null,
-    animate, particles: a.tier === "low" ? 0 : a.tier === "still" ? 0 : 36, source: a.source || "fallback" });
+    animate, particles: animate ? 36 : 0, source: a.source || "fallback" });
 }
 /** Discovery of the hidden loose page: the lantern must linger near it. Returns the new { ms, found }. Pure. */
 export function moteStep(st, near, dtMs, needMs = 700) {
@@ -64,10 +64,11 @@ const CSS = ".ptx-hall{position:fixed;inset:0;z-index:9000;background:#05070e;co
 export function pressTabs(rooms, extra = {}) { const tabs = Object.assign(Object.fromEntries(rooms.map((r) => [r.id, r.tab])), extra); return (id, doc) => { const t = tabs[id], b = t && doc.getElementById(t); if (!b || typeof b.click !== "function") return false; b.click(); b.focus?.({preventScroll:true}); return true; }; }
 
 /** Offer the reading room. Returns { open, close, dispose, state }. Safe to call when the doc is not the Athenaeum (returns null). */
-export function offerRoom(cfg, { win = window, doc = document, atmosphere = () => null, offerMs = 25000, autoOpen = false, mayOpen = () => true } = {}) {
+export function offerRoom(cfg, { win = window, doc = document, atmosphere = () => null, subscribeAtmosphere = null, offerMs = 25000, autoOpen = false, mayOpen = () => true } = {}) {
   const ROOMS = cfg.rooms, SECRET = cfg.secret;
   const allowed = () => { try { return interiorUnlocked(win, doc) && mayOpen() === true; } catch { return false; } };
-  if (!allowed() || !doc.body || doc.querySelector("[data-ptx-hall]") || doc.querySelector(".ptx-pill")) return null;
+  const readAtmosphere = () => {try{return atmosphere();}catch{return null;}};
+  if (!allowed() || readAtmosphere()?.mode === "scene-free" || !doc.body || doc.querySelector("[data-ptx-hall]") || doc.querySelector(".ptx-pill")) return null;
   if (hallPref(win.localStorage, cfg.prefKey) === "off") return null;
   const st = { open: false, pill: null, root: null, opened: 0, found: false, tour: -1 };
   let off = []; const on = (t, ty, fn, o) => { t.addEventListener(ty, fn, o); off.push(() => t.removeEventListener(ty, fn, o)); };
@@ -89,8 +90,9 @@ export function offerRoom(cfg, { win = window, doc = document, atmosphere = () =
     if (!allowed()) { dispose(); return; }
     st.open = true; st.opened++; st.found = false; st.tour = -1; win.clearTimeout(timer); opener = doc.activeElement; pill.hidden = true;
     try {
-    const lk = look(atmosphere());
-    const reduced = !!(win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches), animate = lk.animate && !reduced;
+    const initial=readAtmosphere();if(initial?.mode==="scene-free"){dispose();return;}
+    const motionQuery=win.matchMedia?.("(prefers-reduced-motion: reduce)");
+    let lk=look(initial),animate=lk.animate&&!motionQuery?.matches;
     const canvas = mk("canvas", { "aria-hidden": "true" }), tint = mk("div", { cls: "h-tint", "aria-hidden": "true" });
     if (lk.tint) tint.style.background = lk.tint;
     const close = mk("button", { type: "button", "data-act": "close", text: "Back to the app" });
@@ -110,7 +112,9 @@ export function offerRoom(cfg, { win = window, doc = document, atmosphere = () =
 
     const ctx = canvas.getContext("2d"); let W = 0, H = 0, dpr = 1, lx = 0.5, ly = 0.8, lampTarget = null, t0 = win.performance.now(), mote_ = { ms: 0, found: false }, motePos = { x: 0.5, y: 0.9 };
     const seed = (i) => { const x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
-    const parts = Array.from({ length: lk.particles }, (_, i) => ({ x: seed(i), y: seed(i + 50), v: 0.2 + seed(i + 99) * 0.5 }));
+    const makeParts=()=>Array.from({ length: animate?lk.particles:0 }, (_, i) => ({ x: seed(i), y: seed(i + 50), v: 0.2 + seed(i + 99) * 0.5 }));
+    let parts=makeParts();
+    root.dataset.ptxMotion=animate?"animated":"still";root.dataset.ptxVariant=lk.variant;
     function size() { const r = root.getBoundingClientRect(); dpr = Math.min(2, win.devicePixelRatio || 1); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height)); canvas.width = W * dpr; canvas.height = H * dpr;
       const sr_ = rect(say); motePos = { x: Math.max(0.5, 1 - 40 / W), y: Math.min(0.97, (sr_.y + sr_.h / 2) / H) }; mote.style.left = Math.round(motePos.x * W - 22) + "px"; mote.style.top = Math.round(motePos.y * H - 22) + "px"; }
     const rect = (el) => { const b = el.getBoundingClientRect(), r = root.getBoundingClientRect(); return { x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height }; };
@@ -135,10 +139,23 @@ export function offerRoom(cfg, { win = window, doc = document, atmosphere = () =
     }
     function markFound(dt) { const u = Math.min(W, H), near = Math.hypot(lx * W - motePos.x * W, ly * H - motePos.y * H) < u * 0.12; const n = moteStep(mote_, near, dt); if (n.found && !mote_.found) { mote.setAttribute("data-found", ""); say.textContent = cfg.found; } mote_ = n; st.found = n.found; }
     const redraw = () => { if (!raf && st.open && !disposed && !doc.hidden) { raf = win.requestAnimationFrame(animate ? step : (t) => { raf = 0; if (st.open && !disposed && allowed() && !doc.hidden) { markFound(120); draw(t); } }); } };
+    // Subscribe to the existing world projection; no local time/weather engine.
+    function refreshLook(value=readAtmosphere()){
+      if(disposed||!st.open)return;
+      if(!allowed()||value?.mode==="scene-free"){dispose();return;}
+      const next=look(value),moving=next.animate&&!motionQuery?.matches;
+      const changed=next.variant!==lk.variant||next.weather!==lk.weather||next.tint!==lk.tint||next.particles!==lk.particles||moving!==animate;
+      if(!changed)return;
+      win.cancelAnimationFrame(raf);raf=0;lk=next;animate=moving;parts=makeParts();last=win.performance.now();
+      tint.style.background=lk.tint||"";root.dataset.ptxMotion=animate?"animated":"still";root.dataset.ptxVariant=lk.variant;
+      redraw();
+    }
     const aim = (e) => { const r = root.getBoundingClientRect(); lampTarget = null; lx = (e.clientX - r.left) / r.width; ly = (e.clientY - r.top) / r.height; redraw(); };
     on(root, "pointermove", aim, { passive: true }); on(root, "pointerdown", aim, { passive: true });
     on(win, "resize", () => { size(); redraw(); }); on(win, "orientationchange", () => { win.clearTimeout(rotationTimer); rotationTimer = win.setTimeout(() => { if (st.open && !disposed) { size(); redraw(); } }, 120); });
-    on(doc, "visibilitychange", () => { if (doc.hidden) { win.cancelAnimationFrame(raf); raf = 0; } else { last = win.performance.now(); redraw(); } });
+    on(doc, "visibilitychange", () => { if (doc.hidden) { win.cancelAnimationFrame(raf); raf = 0; } else { last = win.performance.now(); refreshLook(); redraw(); } });
+    if(motionQuery?.addEventListener)on(motionQuery,"change",()=>refreshLook());
+    else if(motionQuery?.addListener){const f=()=>refreshLook();motionQuery.addListener(f);off.push(()=>motionQuery.removeListener(f));}
     on(root, "focusin", (e) => { if (e.target === mote) { mote_ = { ms: 700, found: true }; st.found = true; mote.setAttribute("data-found", ""); say.textContent = cfg.found; } redraw(); });
     on(mote, "click", () => { mote_ = { ms: 700, found: true }; st.found = true; mote.setAttribute("data-found", ""); room.hidden = false; (room.querySelector("a")).focus(); redraw(); });
     on(root, "click", (e) => {
@@ -166,6 +183,10 @@ export function offerRoom(cfg, { win = window, doc = document, atmosphere = () =
     size(); draw(win.performance.now()); // first frame: synchronous, procedural, no media, no shader
     if (animate) raf = win.requestAnimationFrame(step);
     (nav.querySelector("a")).focus({ preventScroll: true });
+    if(typeof subscribeAtmosphere==="function"){
+      const unsubscribe=subscribeAtmosphere(refreshLook);
+      if(typeof unsubscribe==="function"){if(disposed||!st.open)unsubscribe();else off.push(unsubscribe);}
+    }
     } catch { dispose(); }
   }
   function close_(navigating) {

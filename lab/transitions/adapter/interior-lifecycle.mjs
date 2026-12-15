@@ -16,8 +16,12 @@ export function interiorUnlocked(win, doc) {
 }
 export function createInteriorCoordinator({ loadRoom, allowed, preference = () => true }) {
   let serial = 0, room = null, disposed = false;
+  const authorized = id => {
+    try { return !disposed && ROOM_IDS.includes(id) && allowed(id) === true; }
+    catch { return false; }
+  };
   const permits = id => {
-    try { return !disposed && ROOM_IDS.includes(id) && allowed(id) === true && preference(id) === true; }
+    try { return authorized(id) && preference(id) === true; }
     catch { return false; }
   };
   function cancel() {
@@ -27,14 +31,14 @@ export function createInteriorCoordinator({ loadRoom, allowed, preference = () =
   }
   async function offer({ kind, id, isCurrent = () => false }) {
     if (kind !== "arrival" || !permits(id)) return null;
-    const current = () => { try { return isCurrent() === true && permits(id); } catch { return false; } };
+    const current = () => { try { return isCurrent() === true && authorized(id); } catch { return false; } };
     if (!current()) return null;
     cancel();
     const ticket = serial;
     try {
       const factory = await loadRoom(id);
       const mayOpen = () => ticket === serial && current();
-      if (!mayOpen() || typeof factory !== "function") return null;
+      if (!mayOpen() || !permits(id) || typeof factory !== "function") return null;
       const next = factory({ mayOpen });
       if (!mayOpen()) { next?.dispose(); return null; }
       room = next || null;

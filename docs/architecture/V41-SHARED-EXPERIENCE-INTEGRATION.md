@@ -130,3 +130,8 @@ Run 49601784669 attempted all six actual-app journeys. It showed the lab's histo
 ## Verified end-to-end arrival and return
 
 Exact head fa4920cd, Worlds restoration run 49604380362: six of six actual app journeys passed on portrait and ultrawide, plus six room lifecycle cases, 102 verified derivative decodes and controlled offline re-entry. Full local browser and camera jobs also passed in run 49604381803. The only failing unit was the old source-wiring assertion expecting a query-only history push, which the prior fix deliberately replaced. Update it to require the explicit pathname helper for both push and replace, retaining the existing real-route and offline tests. Incorporate the two current-main Forge registry blobs without altering candidate behavior. No production merge or aesthetic acceptance.
+
+
+## Live atmosphere in optional interiors
+
+Replace the one-time room snapshot with a disposable subscription to the already resolved WorldReader. Changes in host tint, weather, motion tier and OS reduced-motion reproject the current room; still/low/unknown modes do not run a continuous animation, and scene-free disposes the optional layer. Hidden pages stop frames. Room close releases the subscription, and runtime disposal cancels any outstanding listeners. Disabling the future offer preference does not invalidate current authorized room use. No new clock, provider, data collection, audio coordinator, or production page include. Synthetic browser checks cover all three procedural rooms at phone and ultrawide viewports, with live governor, motion, preference, focus/cleanup and scene-free. Visual art acceptance remains open.

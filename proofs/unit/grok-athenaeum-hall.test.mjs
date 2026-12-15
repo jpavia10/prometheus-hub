@@ -12,7 +12,7 @@ test("preference: default offer, off persists, back to offer clears the key; a t
   const bad = { getItem() { throw new Error("x"); }, setItem() { throw new Error("x"); }, removeItem() { throw new Error("x"); } }; assert.equal(hallPref(bad), "offer"); assert.equal(setHallPref(bad, "off"), false);
 });
 test("look(): consumes a WorldSnapshotV1-derived atmosphere only; garbage is neutral night; still/low tiers never animate", () => {
-  const n = look(null); assert.equal(n.variant, "night"); assert.equal(n.tint, null); assert.equal(n.weather, "unknown");
+  const n = look(null); assert.equal(n.variant, "night"); assert.equal(n.tint, null); assert.equal(n.weather, "unknown"); assert.equal(n.animate,false); assert.equal(n.particles,0); assert.equal(look({variant:"__proto__",tier:"high",motionAllowed:true}).variant,"night"); assert.equal(look({variant:"day",tier:"high",motionAllowed:true,mode:"scene-free"}).animate,false);
   const snap = { version: 1, phase: "dusk", variant: "dusk", weather: "rain", source: "actual", mode: "explore", tier: "high", intensity: 1, muted: true };
   const l = look(atmosphereOf(snap)); assert.equal(l.variant, "dusk"); assert.equal(l.weather, "rain"); assert.ok(l.animate); assert.match(l.tint, /^rgba\(/);
   assert.equal(look(atmosphereOf({ ...snap, tier: "still" })).animate, false); assert.equal(look(atmosphereOf({ ...snap, tier: "low" })).particles, 0);

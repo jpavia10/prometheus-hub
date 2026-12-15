@@ -86,10 +86,23 @@ export async function connectRuntime({ root, win = window, importer = (u) => imp
   if (!audioFocus) audioFocus = createShimAudioFocus();
   let last = null;
   const snap = () => { try { const x = world.snapshot(); last = isSnapshotV1(x) ? x : null; } catch { last = null; } return last; }; // malformed or throwing reader = no snapshot
+  const subscriptions=new Set();let closed=false;
+  function subscribeAtmosphere(listener){
+    if(closed||typeof listener!=="function")return ()=>{};
+    let active=true,unsubscribe=null,delivered=false;
+    const notify=()=>{if(!active||closed)return;delivered=true;try{listener(atmosphereOf(snap()));}catch{}};
+    const stop=()=>{if(!active)return;active=false;subscriptions.delete(stop);try{unsubscribe?.();}catch{}};
+    subscriptions.add(stop);
+    try{if(typeof world.subscribe==="function"){const u=world.subscribe(notify);if(typeof u==="function")unsubscribe=u;}}catch{}
+    if(!delivered)notify();
+    if(!active||closed){try{unsubscribe?.();}catch{}}
+    return stop;
+  }
   return {
     contract: CONTRACT, source,
     hooks: { world: { snapshot: snap }, audioFocus, tier: () => { const s = snap(); return s && s.tier; } },
     atmosphere: () => atmosphereOf(snap()),
-    dispose,
+    subscribeAtmosphere,
+    dispose(){if(closed)return;closed=true;for(const stop of [...subscriptions])stop();dispose();},
   };
 }
