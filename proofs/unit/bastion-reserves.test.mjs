@@ -44,3 +44,10 @@ test("damaged lists, conflicting active mappings and unavailable lock refuse",as
  assert.equal(propose(g.w.read(),{...plan,kind:"save",unit:"litre"}).ok,false);
  g.map.set(ITEM_KEY,"broken");assert.equal(readState(g.storage).ok,false);
 });
+
+test("a removed plan cannot be resurrected by an editor carrying its old identity",async()=>{
+ const f=fixture([]),before=f.map.get(PLAN_KEY);
+ assert.equal((await f.w.apply(f.w.read(),{...plan,kind:"save",expectedRow:JSON.stringify(plan)})).ok,false);
+ assert.equal(f.map.get(PLAN_KEY),before);assert.deepEqual(f.writes,[]);
+ assert.equal((await f.w.apply(f.w.read(),{...plan,id:"p-new",kind:"save"})).ok,true);
+});

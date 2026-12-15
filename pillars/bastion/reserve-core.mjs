@@ -65,6 +65,7 @@ export function propose(state,cmd){
    if(cmd.kind==="restore"&&state.plans.some(p=>p.id!==old.id&&!p.archived&&p.itemId===old.itemId))throw Error("Item already has an active plan.");
    next={...old,archived:cmd.kind==="archive"};
   }else if(cmd.kind==="save"){
+   if(!old&&cmd.expectedRow!==undefined)throw Error("Original plan is missing. Refresh before creating a new requirement.");
    if(old&&(JSON.stringify(old)!==cmd.expectedRow||old.archived))throw Error("Plan changed or is archived.");
    const p={id:cmd.id,itemId:cmd.itemId,stockId:cmd.stockId,target:cmd.target,unit:cmd.unit,maxAgeDays:cmd.maxAgeDays,reviewedAt:cmd.reviewedAt,archived:false};
    if(!validPlan(p))throw Error("Enter an exact source, positive target, unit and review interval.");
