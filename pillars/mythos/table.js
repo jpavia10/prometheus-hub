@@ -123,6 +123,7 @@
       <section class="lt-sec lt-r2 lt-sec-standings"><h3 class="lt-h3">Standing</h3><ul class="lt-items lt-standlist"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-trade"><h3 class="lt-h3">Trade</h3><ul class="lt-items lt-marketlist"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-since"><h3 class="lt-h3">Turns since</h3><ul class="lt-items lt-since"></ul></section>
+      <section class="lt-sec lt-r2 lt-sec-env"><h3 class="lt-h3">Environment</h3><ul class="lt-items lt-tracks"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-promises"><h3 class="lt-h3">Promises</h3><ul class="lt-items lt-promisekinds"></ul><ul class="lt-items lt-vowlist"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-laws"><h3 class="lt-h3">Laws and customs</h3><ul class="lt-items lt-lawlist"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-rules"><h3 class="lt-h3">How the world answers</h3><ul class="lt-items lt-rules"></ul><ul class="lt-items lt-events"></ul></section>
@@ -163,7 +164,7 @@
   if (ST) ST.attach(root);
 
   /* ---------- names for what a change touched ---------- */
-  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "laws"].some((k) => Array.isArray(w[k]) && w[k].length);
+  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "laws", "tracks"].some((k) => Array.isArray(w[k]) && w[k].length);
   const placeName = (id, w = world) => { const p = w && (w.places || []).find((x) => x.id === id); return p ? p.name : id; };
   const eventOf = (id, w = world) => (w && (w.events || []).find((x) => x.id === id)) || null;
   const charName = (id, w = world) => { const c = w && w.characters.find((x) => x.id === id); return c ? c.name : id; };
@@ -186,7 +187,15 @@
     if (/^vow\./.test(path)) return vowWords(v);
     if (/^broke\./.test(path)) return Number.isInteger(v) ? (v >= 1 ? `broken on turn ${v}` : "broken before this branch") : "unbroken"; /* R26 */
     if (/^honoured\./.test(path)) return v ? "honoured" : "not yet";
+    if (/^env\./.test(path)) return envWords(path, v);
     return show(v);
+  }
+  /* R27: a track's value as the engine records it ("night@3": the state and the turn it began), in words */
+  function envWords(path, v, w = world) {
+    const t = w && (w.tracks || []).find((x) => "env." + x.id === path), m = /^([a-z0-9-]+)@(-?\d+)$/.exec(v || ""), x = t && m && t.states.find((y) => y.id === m[1]);
+    if (!x) return show(v);
+    const n = Number(m[2]);
+    return `${x.name}, ${n >= 1 ? "from turn " + n : "from the start"}`;
   }
   /* R24: a promise as the engine records it ("open|6|kind|by|to|condition|words"), in words */
   function vowWords(v) {
@@ -226,7 +235,8 @@
     for (const x of w.quests || []) q[x.id] = questOf(w, x);
     for (const sd of w.standings || []) v["s." + sd.id] = sd.value;
     for (const mk of w.markets || []) for (const g of mk.goods) if (typeof g.stock === "number") v["k." + g.id] = g.stock;
-    return { id: w.id, rev: w.rev, v, q, at: (w.marks || {}).at || "", k: ((w.marks || {}).known || []).slice(), p: { ...((w.marks || {}).vows || {}) }, l: { ...((w.marks || {}).broke || {}) } };
+    const env = Object.fromEntries((w.tracks || []).map((t) => [t.id, t.state])); /* R27 */
+    return { id: w.id, rev: w.rev, v, q, env, at: (w.marks || {}).at || "", k: ((w.marks || {}).known || []).slice(), p: { ...((w.marks || {}).vows || {}) }, l: { ...((w.marks || {}).broke || {}) } };
   }
   function feel() { felt = still() || !world ? null : snapshot(world); }
   /* the value a key had before the change, or null when it didn't move (or nothing is being felt) */
@@ -538,7 +548,7 @@
      limits, the pips it would win or lose. Same words as the chronicle's chips, so a confirmed turn reads the same. */
   const KIND_OF = (p) => (/^quest\./.test(p) ? "quest" : /^lost\./.test(p) ? "lost" : /^opened\./.test(p) ? "opened" : /^rel\./.test(p) ? "bond" : /^char\./.test(p) ? "stat"
     : /^(held|item)\./.test(p) ? "item" : p === "at" ? "place" : /^due\./.test(p) ? "omen" : p === "pending" ? "event" : /^ent\./.test(p) ? "codex"
-    : /^known\./.test(p) ? "known" : /^stand\./.test(p) ? "standing" : /^time\./.test(p) ? "time" : /^vow\./.test(p) ? "promise" : /^stock\./.test(p) ? "stock" : /^(broke|honoured)\./.test(p) ? "law" : "count");
+    : /^known\./.test(p) ? "known" : /^stand\./.test(p) ? "standing" : /^time\./.test(p) ? "time" : /^vow\./.test(p) ? "promise" : /^stock\./.test(p) ? "stock" : /^(broke|honoured)\./.test(p) ? "law" : /^env\./.test(p) ? "environment" : "count");
   function outcomeCard(c, i) {
     const num = typeof c.from === "number" && typeof c.to === "number", up = num ? (c.to > c.from ? "up" : "down") : "set";
     const rg = num ? rangeOf(c.field) : null;
@@ -566,7 +576,7 @@
   }
   const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome", item: "The pack", omen: "Foretold", meanwhile: "Meanwhile",
     learned: "Learned", standing: "Standing", rest: "Rest", time: "Kept time", promise: "Promised", kept: "Promise kept", broken: "Promise broken", trade: "Trade",
-    breach: "Law broken", honoured: "Custom honoured", unseen: "Unseen" };
+    breach: "Law broken", honoured: "Custom honoured", unseen: "Unseen", environment: "The world turns" };
   /* a standing beat reads "Old Shrine standing −2: the Silver Bell was taken from Old Shrine." (or "stays at 5" at its limit) */
   const standingWay = (text) => { const m = /^.+? ([+−-])\d+: /.exec(text || ""); return m ? (m[1] === "+" ? "up" : "down") : "held"; };
   function beatView(b) {
@@ -581,6 +591,8 @@
       const way = /^Bought /.test(b.text) ? "buy" : /^Sold /.test(b.text) ? "sell" : "restock";
       return el("p", { class: "lt-beat lt-b-trade lt-tr-" + way }, el("span", { text: way === "buy" ? "Bought" : way === "sell" ? "Sold" : "Restocked" }), text);
     }
+    /* R27: "Night falls: 4 turns have passed since Dusk." or "Weather holds at Clear: …, drawn 2 of 4." */
+    if (b.kind === "environment") return el("p", { class: "lt-beat lt-b-environment" + (/^.+? holds at /.test(b.text) ? " lt-env-holds" : "") }, el("span", { text: /^.+? holds at /.test(b.text) ? "It holds" : BEAT.environment }), text);
     return el("p", { class: "lt-beat lt-b-" + b.kind }, el("span", { text: BEAT[b.kind] || b.kind }), text);
   }
   function turnBody(e, hand) {
@@ -834,6 +846,23 @@
         el("small", { text: [l.everywhere ? "everywhere" : `held by ${l.held}`, l.witness ? `seen only when ${l.witness}` : "", l.honoured ? "honoured" : "",
           l.lastBroken !== undefined ? (world.turns - l.lastBroken === 0 ? "broken this turn" : `broken ${world.turns - l.lastBroken} turn${world.turns - l.lastBroken === 1 ? "" : "s"} ago`) : ""].filter(Boolean).map((x) => " · " + x).join("") })))));
   }
+  /* R27 the world's own environment on the stage: each track's state now, how long it has held and what comes next.
+     Only in a world whose author defined a track; a blank world imposes no day, night or season. A state that just
+     changed glows once; under reduced motion it holds still (no snapshot is taken). */
+  function envView() {
+    const list = (world.tracks || []).length && E.environmentOf ? E.environmentOf(world) : [];
+    if (!list.length) return null;
+    const before = felt && felt.id === world.id && felt.rev !== world.rev ? felt.env || {} : null;
+    const when = (x) => x.next && x.changesIn ? `${x.next} in ${x.changesIn} turn${x.changesIn === 1 ? "" : "s"}` : x.changesIn ? `changes in ${x.changesIn} turn${x.changesIn === 1 ? "" : "s"}` : x.held ? `for ${x.held} turn${x.held === 1 ? "" : "s"}` : "";
+    return el("div", { class: "lt-env", role: "group", "aria-label": "The world's own environment" }, el("small", { text: "The world around" }),
+      el("ul", null, ...list.map((x) => {
+        const t = world.tracks.find((y) => y.id === x.id), fresh = before && before[x.id] !== undefined && before[x.id] !== t.state;
+        return el("li", { class: "lt-env-t" + (fresh ? " lt-env-new" : ""), "data-track": x.id },
+          el("span", { class: "lt-env-n", text: x.name }), el("b", { text: x.now }),
+          x.text ? el("span", { class: "lt-env-x", text: " " + x.text }) : null,
+          when(x) ? el("small", { text: ` · ${when(x)}` }) : null);
+      })));
+  }
   function renderScene() {
     scene.replaceChildren();
     scene.hidden = !world || creating || !(r2(world) || world.fields.length || world.characters.length);
@@ -867,6 +896,7 @@
       const fs = foretoldStrip(), rb = restBtn(sug);
       if (fs || rb) stage.append(el("div", { class: "lt-place lt-place-none" }, fs, rb));
     }
+    const env = envView(); if (env) stage.append(env); /* R27 */
     const market = marketView(marks);
     if (market) stage.append(market);
     const board = boardView(false);
@@ -1180,6 +1210,13 @@
         el("small", { text: `Held by ${l.who ? standerName(l.who) : "the whole world"}${sc.length ? " · applies at " + sc.join(", ") : ""} · ${l.forbids ? "forbids" : "expects"} ${(l.forbids || l.expects).join("; ")}` + (l.witness ? ` · seen only when ${l.witness}` : "") }),
         el("small", { text: (l.broken ? `Broken: ${l.broken}` : "Broken: nothing follows but the record") + (l.expects ? " · " + (l.honoured ? `Honoured: ${l.honoured}` : "Honoured: nothing follows but the record") : "") }),
         l.text ? el("span", { text: l.text }) : null]; });
+    /* R27: each environment track with its states and how it moves on; the author may set it by hand, as a recorded edit */
+    const envNow = E.environmentOf ? E.environmentOf(world) : [];
+    items(".lt-tracks", "tracks", "Track", (t) => { const x = envNow.find((y) => y.id === t.id) || { now: "", moves: [] };
+      return [el("b", { text: `${t.name} · ${x.now}` + (t.kind === "table" ? " · drawn by weight" : " · a cycle") }),
+        el("ul", { class: "lt-deedlist" }, ...(E.stateLines ? E.stateLines(t).split("\n") : t.states.map((y) => y.name)).map((l) => el("li", { text: l }))),
+        el("small", { text: "Moves on: " + x.moves.join(", ") }), t.text ? el("span", { text: t.text }) : null]; },
+    null, (t, li) => editBtn(li, { path: "env." + t.id, label: t.name, type: "enum", def: { label: t.name, options: t.states.map((y) => y.name) }, value: (t.states.find((y) => y.id === t.state) || {}).name }));
     renderDefs();
     const add = $(".lt-addfield");
     if (!add.firstChild) {
@@ -1300,6 +1337,16 @@
       { k: "broken", label: "When broken (optional)", max: 500, wide: true, ph: "Keepers Wrath +2; fact: The keepers bar the gate" },
       { k: "honoured", label: "When honoured (optional; customs that expect)", max: 500, wide: true, ph: "Coin +1" },
       { k: "text", label: "What it means (optional)", area: true, max: 500, wide: true, ph: "Nothing leaves the shrine but prayer." }] },
+    { kind: "Track", title: "Add an environment track", note: "Something about this world that changes by itself, in its own terms: a time of day, a season, a weather, a tide. A cycle goes through its states in order; a table draws the next one by weight. One state per line, such as “Night, lasts 4, cue light.mood tone=dark — Night falls.”: how many turns it lasts, its weight in a table, and the weather, light, scenery or sound it shows (only cues the registry lists). It moves on with time (“Each state lasts”), on a journey or a rest that takes longer, at the moments you name (“on rest”, “every journey”, “every 3 turns”, “while at Sea”), and when a rule, event or choice says “advance Tide” or “Weather turns to Storm”. Conditions can then ask “Weather is Storm”. A turn can't change it by saying so.", fields: [
+      { k: "name", label: "Name", max: 40, ph: "Time of day" },
+      { k: "kind", label: "How it moves", opts: [["cycle", "A cycle, in order"], ["table", "A table, drawn by weight"]] },
+      { k: "states", label: "States, one per line", area: true, max: 2000, wide: true, ph: "Dawn, cue light.mood tone=warm — The sky pales.\nDay\nDusk, lasts 1\nNight, lasts 3, cue light.mood tone=dark — Night falls." },
+      { k: "every", label: "Each state lasts (turns, optional)", num: true, ph: "2" },
+      { k: "journey", label: "A journey takes (turns, optional)", num: true, ph: "3" },
+      { k: "rest", label: "A rest takes (turns, optional)", num: true, ph: "4" },
+      { k: "on", label: "Also moves on (optional, one per line)", area: true, max: 800, wide: true, ph: "on rest" },
+      { k: "start", label: "Starts at (optional, a state)", max: 40, ph: "Dawn" },
+      { k: "text", label: "What it is (optional)", area: true, max: 500, wide: true, ph: "The long days of the coast." }] },
     { kind: "Look", title: "Light, scenery, weather and sound", note: "Cues come from the capability registry. Planned ones stand in with their fallback until their engine arrives, or wait silently if they have none. The look never changes the world itself." },
   ];
   const defForms = new Map();
@@ -1323,9 +1370,12 @@
     if (owed) asks.push(`kept a promise to ${owed.name}`, `broke a promise to ${owed.name}`);
     const law = (world.laws || [])[0];
     if (law) asks.push(`${law.name} is broken`, `turns since breaking ${law.name} >= 2`); /* R26 */
+    const tk = (world.tracks || [])[0]; /* R27 */
+    if (tk) asks.push(`${tk.name} is ${tk.states[tk.states.length - 1].name}`);
     if (!asks.length) return "";
     const then = k && kind !== "Quest" && kind !== "Knowledge" ? ` ${kind === "Event" ? "Then, or a choice's Then," : kind === "Agenda" ? "What they do" : "Then"} can say “learn ${k.name}”.` : "";
-    return `This world can also ask: ${asks.map((x) => `“${x}”`).join(", ")}.${then}`;
+    const moves = tk && kind !== "Quest" && kind !== "Knowledge" ? ` It can say “advance ${tk.name}” or “${tk.name} turns to ${tk.states[0].name}”.` : "";
+    return `This world can also ask: ${asks.map((x) => `“${x}”`).join(", ")}.${then}${moves}`;
   }
   function renderDefs() {
     const box = $(".lt-defs");
@@ -1386,6 +1436,7 @@
       else if (f.holders) ctl = el("select", { name: f.k, "data-holders": "1" });
       else if (f.options) ctl = el("select", { name: f.k }, ...f.options.map(([v, t]) => el("option", { value: v, text: t })));
       else if (f.chars) ctl = el("select", { name: f.k, "data-chars": "1", "data-k": f.k });
+      else if (f.opts) ctl = el("select", { name: f.k }, ...f.opts.map((o) => el("option", { value: o[0], text: o[1] })));
       else if (f.check) ctl = el("input", { type: "checkbox", name: f.k });
       else if (f.area) ctl = el("textarea", { name: f.k, rows: "2", maxlength: String(f.max), placeholder: f.ph });
       else ctl = el("input", { name: f.k, maxlength: String(f.max || 12), placeholder: f.ph, inputmode: f.num ? "decimal" : null });
@@ -1450,6 +1501,7 @@
       set("prices", E.priceLines ? E.priceLines(world, it) : ""); set("text", it.text);
       for (const s of f.form.querySelectorAll("select[data-standers]")) s.disabled = true;
     }
+    if (kind === "Track") { set("name", it.name); set("kind", it.kind); set("states", E.stateLines ? E.stateLines(it) : ""); set("every", it.every); set("journey", it.journey); set("rest", it.rest); set("on", (it.on || []).join("\n")); set("text", it.text); }
     if (kind === "Item") { set("name", it.name); set("qty", it.qty); set("holder", it.holder ? (world.characters.find((c) => c.id === it.holder) || {}).name || placeName(it.holder) : ""); set("text", it.text); }
     f.sum.textContent = `Change ${kind === "Standing" ? standingLabel(it) : kind === "Market" ? "trade at " + standerName(it.who) : it.name || it.title || it.label}`;
     f.submit.textContent = "Save changes"; f.cancel.hidden = false;
@@ -1536,7 +1588,7 @@
   }
   function defineChange(change, msg) {
     if (busy) return Promise.resolve({ ok: false, error: "Still saving the last change." });
-    const r = E.define(world, world.rev, change);
+    const r = E.define(world, world.rev, change, { registry: REG || undefined });
     if (!r.ok) return Promise.resolve(r);
     return save(r.world, world.rev).then((ok) => {
       if (!ok) return { ok: false, error: failed ? failed.error : "Not saved." };
