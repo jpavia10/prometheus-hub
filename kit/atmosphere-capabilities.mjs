@@ -249,6 +249,7 @@ const CAPABILITY_LIST = [
           "agora-plaza",
           "oldtown-courtyard",
           "theatre-loggia",
+          "mythos-cave",
         ],
         default: "theatre-loggia",
       },
@@ -261,7 +262,7 @@ const CAPABILITY_LIST = [
 export const CAPABILITIES_REGISTRY = deepFreeze({
   schemaVersion: 1,
   registryId: "prometheus.atmosphere.capabilities.v1",
-  engineVersion: "v4.1-wave2",
+  engineVersion: "v4.1-wave3",
   precedence: ["accessibility", "user-mode", "per-pillar", "global-atmosphere", "scene-default"],
   tierBudgets: {
     still: 6,
@@ -299,7 +300,32 @@ export const CAPABILITIES_REGISTRY = deepFreeze({
     "agora-plaza",
     "oldtown-courtyard",
     "theatre-loggia",
+    "mythos-cave",
   ],
+  mythosContract: {
+    version: 2,
+    scenes: [
+      "clear",
+      "dawn",
+      "day",
+      "dusk",
+      "night",
+      "night-sea",
+      "sea",
+      "rain",
+      "storm",
+      "snow",
+      "mist",
+      "embers",
+      "ash",
+      "stars",
+      "hearth",
+    ],
+    ambienceBeds: ["sea", "wind", "fire", "rain", "cave", "city", "silence"],
+    backdrops: ["default", "ember", "sea", "forest", "stone", "night", "dawn", "storm", "gold", "blood"],
+    lightMoods: ["warm", "cold", "eerie", "bright", "dark", "ember"],
+    weathers: ["none", "rain", "snow", "mist", "embers", "stars", "ash"],
+  },
   safety: {
     allowArbitraryCode: false,
     allowExternalUrls: false,
@@ -672,5 +698,228 @@ export function composeDynamicScene(request, worldSnapshot = null, options = {})
     grade,
     worldOverride,
     textFallback: textFallback || null,
+  });
+}
+
+export const MYTHOS_BACKDROP_PALETTES = deepFreeze({
+  default: { palette: "theatre", variant: "dusk" },
+  ember: { palette: "foundry", variant: "night" },
+  sea: { palette: "harbor", variant: "dusk" },
+  forest: { palette: "oldtown", variant: "dawn" },
+  stone: { palette: "acropolis", variant: "day" },
+  night: { palette: "sanctum", variant: "night" },
+  dawn: { palette: "sanctum", variant: "dawn" },
+  storm: { palette: "harbor", variant: "rain" },
+  gold: { palette: "agora", variant: "dusk" },
+  blood: { palette: "theatre", variant: "night" },
+});
+
+export const MYTHOS_LIGHT_MOODS = deepFreeze({
+  warm: { role: "hearth-amber", variantHint: "dusk", intensity: 0.78 },
+  cold: { role: "astronomical-brass", variantHint: "night", intensity: 0.68 },
+  eerie: { role: "harbor-beacon", variantHint: "night", intensity: 0.64 },
+  bright: { role: "scholarly-gold", variantHint: "day", intensity: 0.74 },
+  dark: { role: "astronomical-brass", variantHint: "night", intensity: 0.56 },
+  ember: { role: "furnace-ember", variantHint: "night", intensity: 0.82 },
+});
+
+export const MYTHOS_WEATHERS = deepFreeze({
+  none: { variantOverride: null, effects: [] },
+  rain: { variantOverride: "rain", effects: ["precipitation-rain", "depth-fog"] },
+  snow: { variantOverride: "snow", effects: ["precipitation-snow"] },
+  mist: { variantOverride: null, effects: ["depth-fog"] },
+  embers: { variantOverride: null, effects: ["fire-flicker", "smoke-steam"] },
+  stars: { variantOverride: "night", effects: ["astronomical-sky"] },
+  ash: { variantOverride: null, effects: ["depth-fog", "smoke-steam"] },
+});
+
+const MYTHOS_SCENE_TO_BACKDROP = deepFreeze({
+  clear: { variant: "day", palette: "theatre" },
+  dawn: { variant: "dawn", palette: "sanctum" },
+  day: { variant: "day", palette: "agora" },
+  dusk: { variant: "dusk", palette: "theatre" },
+  night: { variant: "night", palette: "sanctum" },
+  "night-sea": { variant: "night", palette: "harbor" },
+  sea: { variant: "dusk", palette: "harbor" },
+  rain: { variant: "rain", palette: "harbor" },
+  storm: { variant: "rain", palette: "harbor" },
+  snow: { variant: "snow", palette: "sanctum" },
+  mist: { variant: "dawn", palette: "oldtown" },
+  embers: { variant: "night", palette: "foundry" },
+  ash: { variant: "dusk", palette: "foundry" },
+  stars: { variant: "night", palette: "sanctum" },
+  hearth: { variant: "dusk", palette: "hearth" },
+});
+
+const MYTHOS_BED_MAP = deepFreeze({
+  sea: "harbor-waterfront",
+  wind: "sanctum-hilltop",
+  fire: "hearth-home",
+  rain: "harbor-waterfront",
+  cave: "mythos-cave",
+  city: "city-overview",
+  silence: "silent",
+});
+
+/**
+ * Translate Duet PR #85 Mythos v2 turn cues (`atmosphere.scene`, `sound.ambience`, `backdrop.scene`,
+ * `light.mood`, `light.candle`, `weather`) into a strictly isolated fictional scene composition
+ * and bounded audio bed specification. Never reads real weather or device location and never
+ * mutates WorldDirector preferences or domain records.
+ */
+export function translateMythosTurnCues(cues, worldSnapshot = null, options = {}) {
+  const errors = [];
+  inspectSafety(cues, "$", 0, errors);
+  if (errors.length) {
+    return deepFreeze({
+      ok: false,
+      fictional: true,
+      source: "fictional",
+      mutatesWorldState: false,
+      mutatesDomainRecords: false,
+      errors,
+      composition: null,
+      scenePreset: "",
+      ambience: { active: false, bed: "silence", audioProfile: "silent", level: 0, owner: "mythos" },
+      textFallback: `Mythos cues rejected safely (${errors[0]}).`,
+    });
+  }
+
+  const cueMap = Object.create(null);
+  if (Array.isArray(cues)) {
+    for (const entry of cues) {
+      if (!entry || typeof entry !== "object") continue;
+      const cap = typeof entry.cap === "string" ? entry.cap : typeof entry.id === "string" ? entry.id : "";
+      if (cap) cueMap[cap] = entry.args && typeof entry.args === "object" ? entry.args : entry;
+    }
+  } else if (cues && typeof cues === "object") {
+    for (const [k, v] of Object.entries(cues)) {
+      cueMap[k] = v;
+    }
+  }
+
+  const sceneCue = cueMap["atmosphere.scene"] || null;
+  const backdropCue = cueMap["backdrop.scene"] || null;
+  const moodCue = cueMap["light.mood"] || null;
+  const candleCue = cueMap["light.candle"] || null;
+  const weatherCue = cueMap.weather || null;
+  const audioCue = cueMap["sound.ambience"] || null;
+
+  const scenePreset = typeof sceneCue?.preset === "string" ? sceneCue.preset.trim().toLowerCase() : "";
+  const backdropKey = typeof backdropCue?.palette === "string"
+    ? backdropCue.palette.trim().toLowerCase()
+    : typeof backdropCue?.scene === "string"
+      ? backdropCue.scene.trim().toLowerCase()
+      : typeof backdropCue === "string"
+        ? backdropCue.trim().toLowerCase()
+        : "";
+  const moodKey = typeof moodCue?.mood === "string"
+    ? moodCue.mood.trim().toLowerCase()
+    : typeof moodCue === "string"
+      ? moodCue.trim().toLowerCase()
+      : "";
+  const weatherKey = typeof weatherCue?.kind === "string"
+    ? weatherCue.kind.trim().toLowerCase()
+    : typeof weatherCue?.weather === "string"
+      ? weatherCue.weather.trim().toLowerCase()
+      : typeof weatherCue === "string"
+        ? weatherCue.trim().toLowerCase()
+        : "none";
+
+  const sceneSpec = MYTHOS_SCENE_TO_BACKDROP[scenePreset] || null;
+  const backdropSpec = MYTHOS_BACKDROP_PALETTES[backdropKey] || null;
+  const moodSpec = MYTHOS_LIGHT_MOODS[moodKey] || null;
+  const weatherSpec = MYTHOS_WEATHERS[weatherKey] || MYTHOS_WEATHERS.none;
+
+  const palette = backdropSpec?.palette || sceneSpec?.palette || "theatre";
+  const variant = weatherSpec.variantOverride || sceneSpec?.variant || backdropSpec?.variant || moodSpec?.variantHint || "dusk";
+  const intensity = Number.isFinite(Number(sceneCue?.intensity))
+    ? Math.max(0, Math.min(1, Number(sceneCue.intensity)))
+    : moodSpec?.intensity ?? 0.72;
+  const candleWarmth = Number.isFinite(Number(candleCue?.warmth))
+    ? Math.max(0, Math.min(1, Number(candleCue.warmth)))
+    : 0;
+  const weatherStrength = Number.isFinite(Number(weatherCue?.strength))
+    ? Math.max(0.1, Math.min(1, Number(weatherCue.strength)))
+    : 0.65;
+
+  const effects = [
+    { id: "color-grading", params: { intensity } },
+    { id: "aerial-depth", params: { strength: 0.6 } },
+    {
+      id: "emissive-windows",
+      params: {
+        role: moodSpec?.role || (candleWarmth > 0.4 ? "hearth-amber" : "scholarly-gold"),
+        intensity: Math.max(0.45, Math.min(1, candleWarmth || intensity)),
+      },
+    },
+  ];
+
+  if (candleWarmth > 0.25) {
+    effects.push({ id: "fire-flicker", params: { intensity: candleWarmth, embers: moodKey === "ember" } });
+  }
+  for (const fx of weatherSpec.effects) {
+    if (fx === "precipitation-rain" || fx === "precipitation-snow") {
+      effects.push({ id: fx, params: { intensity: weatherStrength } });
+    } else if (fx === "depth-fog") {
+      effects.push({ id: fx, params: { density: weatherStrength } });
+    } else if (fx === "fire-flicker") {
+      effects.push({ id: fx, params: { intensity: weatherStrength, embers: true } });
+    } else {
+      effects.push({ id: fx, params: {} });
+    }
+  }
+
+  // Isolate Mythos fictional world from real-world weather & variant by passing only accessibility/mode/tier bounds!
+  const boundedSnap = worldSnapshot
+    ? {
+        reducedMotion: Boolean(worldSnapshot.reducedMotion || worldSnapshot.motionAllowed === false),
+        mode: worldSnapshot.mode === "work" ? "work" : worldSnapshot.mode === "scene-free" ? "scene-free" : "explore",
+        ambience: worldSnapshot.ambience === "off" || worldSnapshot.mode === "scene-free" ? "off" : worldSnapshot.ambience,
+        perfTier: worldSnapshot.tier || worldSnapshot.perfTier || "high",
+      }
+    : null;
+
+  const composition = composeDynamicScene(
+    {
+      sceneId: "mythos",
+      fictional: true,
+      variant,
+      palette,
+      season: "neutral",
+      effects,
+    },
+    boundedSnap,
+    options
+  );
+
+  const rawBed = typeof audioCue?.bed === "string" ? audioCue.bed.trim().toLowerCase() : "silence";
+  const bed = Object.prototype.hasOwnProperty.call(MYTHOS_BED_MAP, rawBed) ? rawBed : "silence";
+  const isOff = boundedSnap?.ambience === "off" || boundedSnap?.mode === "scene-free";
+  const isWork = boundedSnap?.mode === "work";
+  const rawLevel = Number.isFinite(Number(audioCue?.level)) ? Math.max(0, Math.min(1, Number(audioCue.level))) : bed === "silence" ? 0 : 0.45;
+  const level = bed === "silence" || isOff ? 0 : +(rawLevel * (isWork ? 0.35 : 1.0)).toFixed(3);
+
+  const ambience = deepFreeze({
+    active: level > 0 && MYTHOS_BED_MAP[bed] !== "silent",
+    bed,
+    audioProfile: level > 0 ? MYTHOS_BED_MAP[bed] : "silent",
+    level,
+    owner: "mythos",
+  });
+
+  return deepFreeze({
+    ok: composition.ok,
+    fictional: true,
+    source: "fictional",
+    mutatesWorldState: false,
+    mutatesDomainRecords: false,
+    scenePreset: scenePreset || backdropKey || weatherKey || "dusk",
+    backdrop: backdropKey || "default",
+    lightMood: moodKey || "warm",
+    fictionalWeather: weatherKey in MYTHOS_WEATHERS ? weatherKey : "none",
+    composition,
+    ambience,
+    textFallback: composition.textFallback,
   });
 }

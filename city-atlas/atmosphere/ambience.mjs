@@ -148,6 +148,20 @@ export const AUDIO_PROFILES = freeze({
     windFilterHz: 500,
     ceiling: 0.52,
   }),
+  "mythos-cave": freeze({
+    label: "Mythos · Subterranean Cavern & Drips",
+    stems: freeze(["river", "wind"]),
+    primaryStem: "river",
+    nightStem: "river",
+    rainStem: "river",
+    ir: "hall",
+    fireCrackle: 0,
+    waterLevel: 0.3,
+    caveDrip: 0.36,
+    roomToneHz: 68,
+    windFilterHz: 290,
+    ceiling: 0.46,
+  }),
   silent: freeze({
     label: "Silent",
     stems: freeze([]),
@@ -271,12 +285,14 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
   let activeIrId = null;
   let irReqSeq = 0;
   let crackleTimer = null;
+  let caveDripTimer = null;
   let noiseSrc = null;
   let rainSrc = null;
   let lease = null;
 
   let enabled = false;
   let disposed = false;
+  let sheltered = false;
   let userVolume = 0.52;
   let currentProfileId = "hearth-home";
   let lastSnapshot = null;
@@ -562,6 +578,32 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
     }
   }
 
+  function triggerCaveDrip(level) {
+    if (!ac || !spatialFilter || ac.state !== "running" || level <= 0.05 || focusDirective.gainMultiplier <= 0.01) return;
+    try {
+      const now = ac.currentTime;
+      const osc = ac.createOscillator();
+      osc.type = "sine";
+      const baseHz = 780 + Math.random() * 520;
+      osc.frequency.setValueAtTime(baseHz, now);
+      osc.frequency.exponentialRampToValueAtTime(baseHz * 1.48, now + 0.065);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(level * 0.055, now + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+      osc.connect(g);
+      g.connect(spatialFilter);
+      osc.start(now);
+      osc.stop(now + 0.16);
+    } catch {
+      /* ignore transient drip error */
+    }
+  }
+
+  function effectiveSpatialCutoffHz() {
+    return sheltered ? Math.min(spatialState.distanceCutoffHz, 1750) : spatialState.distanceCutoffHz;
+  }
+
   function applySpatialNodes() {
     if (!ac) return;
     const now = ac.currentTime;
@@ -569,7 +611,7 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
       stereoPanner.pan.setTargetAtTime(spatialState.pan, now, 0.14);
     }
     if (spatialFilter?.frequency?.setTargetAtTime) {
-      spatialFilter.frequency.setTargetAtTime(spatialState.distanceCutoffHz, now, 0.18);
+      spatialFilter.frequency.setTargetAtTime(effectiveSpatialCutoffHz(), now, 0.18);
     }
   }
 
@@ -588,14 +630,15 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
     const now = ac.currentTime;
     const prof = AUDIO_PROFILES[effectiveProfile] || AUDIO_PROFILES["city-overview"];
 
+    const shelterRainFactor = sheltered ? 0.446 : 1.0; // -7 dB overhead roof rain attenuation
     const activeMaster = enabled && mix.active ? Math.min(1, mix.master * spatialState.proximityGain) : 0;
     masterGain.gain.setTargetAtTime(activeMaster, now, 0.22);
-    windGain.gain.setTargetAtTime(mix.wind * 0.34, now, 0.35);
+    windGain.gain.setTargetAtTime(mix.wind * 0.34 * (sheltered ? 0.72 : 1.0), now, 0.35);
     windFilter.frequency.setTargetAtTime(prof.windFilterHz, now, 0.35);
-    rainGain.gain.setTargetAtTime(mix.rain * 0.28, now, 0.3);
+    rainGain.gain.setTargetAtTime(mix.rain * 0.28 * shelterRainFactor, now, 0.3);
     waterGain.gain.setTargetAtTime(mix.water * 0.24, now, 0.35);
     roomOsc.frequency.setTargetAtTime(prof.roomToneHz || 110, now, 0.4);
-    roomGain.gain.setTargetAtTime(mix.roomTone * 0.045, now, 0.4);
+    roomGain.gain.setTargetAtTime(mix.roomTone * (sheltered ? 0.058 : 0.045), now, 0.4);
     applySpatialNodes();
 
     const targetDuck = enabled ? focusDirective.gainMultiplier : 0;
@@ -620,7 +663,86 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
       }, 420);
       crackleTimer.unref?.();
     }
+
+    if (caveDripTimer) {
+      clearInterval(caveDripTimer);
+      caveDripTimer = null;
+    }
+    if (enabled && mix.active && (prof.caveDrip || 0) > 0.05) {
+      caveDripTimer = setInterval(() => {
+        if (Math.random() < 0.38) triggerCaveDrip(prof.caveDrip);
+      }, 1450);
+      caveDripTimer.unref?.();
+    }
     return mix;
+  }
+
+  /** Toggle acoustic roof/portico shelter hush (1750 Hz warm low-pass + -7 dB direct rain attenuation). */
+  function setShelterMuffle(nextSheltered = false) {
+    sheltered = Boolean(nextSheltered);
+    applySpatialNodes();
+    if (ac && enabled) applyMix();
+    return freeze({
+      sheltered,
+      effectiveCutoffHz: effectiveSpatialCutoffHz(),
+      rainAttenuationDb: sheltered ? -7 : 0,
+    });
+  }
+
+  /**
+   * Play a brief, zero-byte organic acoustic cue for an environmental interaction (lantern, fireplace,
+   * water, shelter, window, beacon). Strictly no-op if audio is disabled or AudioContext is not running
+   * from an explicit user gesture (zero autoplay).
+   */
+  function triggerInteractionCue(kind, intensity = 0.5) {
+    if (!enabled || disposed || !ac || !spatialFilter || ac.state !== "running" || focusDirective.gainMultiplier <= 0.01) {
+      return false;
+    }
+    const level = Math.max(0.1, Math.min(1, Number(intensity) || 0.5)) * Math.max(0.25, userVolume);
+    try {
+      const now = ac.currentTime;
+      if (kind === "fireplace") {
+        triggerCrackle(Math.min(1, level * 1.15));
+        setTimeout(() => triggerCrackle(Math.min(1, level * 0.85)), 95)?.unref?.();
+        return true;
+      }
+      if (kind === "water") {
+        triggerCaveDrip(level * 0.9);
+        return true;
+      }
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      if (kind === "lantern" || kind === "beacon") {
+        osc.type = "triangle";
+        const hz = kind === "beacon" ? 528 : 660;
+        osc.frequency.setValueAtTime(hz, now);
+        osc.frequency.exponentialRampToValueAtTime(hz * 1.12, now + 0.14);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(level * 0.032, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+        osc.connect(g);
+        g.connect(spatialFilter);
+        osc.start(now);
+        osc.stop(now + 0.3);
+        return true;
+      }
+      if (kind === "shelter" || kind === "window") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(kind === "shelter" ? 196 : 320, now);
+        osc.frequency.exponentialRampToValueAtTime(kind === "shelter" ? 148 : 260, now + 0.16);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(level * 0.025, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+        osc.connect(g);
+        g.connect(spatialFilter);
+        osc.start(now);
+        osc.stop(now + 0.22);
+        return true;
+      }
+      return false;
+    } catch {
+      return false;
+    }
   }
 
   /** Update stereo pan and distance filter smoothly from the live camera view & scene audioAnchor. */
@@ -674,6 +796,10 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
     if (crackleTimer) {
       clearInterval(crackleTimer);
       crackleTimer = null;
+    }
+    if (caveDripTimer) {
+      clearInterval(caveDripTimer);
+      caveDripTimer = null;
     }
     lease?.release();
     lease = null;
@@ -742,8 +868,12 @@ export function createAmbienceEngine({ focus = getSharedAudioFocus(), audioConte
     setVolume,
     setSpatialView,
     setFictionalAmbience,
+    setShelterMuffle,
+    triggerInteractionCue,
     dispose,
     isEnabled: () => enabled,
+    isSheltered: () => sheltered,
+    getEffectiveCutoffHz: () => effectiveSpatialCutoffHz(),
     hasAudioContext: () => ac !== null,
     getVolume: () => userVolume,
     getFocusDirective: () => focusDirective,

@@ -18,9 +18,19 @@
  */
 
 import { getSharedAudioFocus } from "./audio-focus.mjs";
-import { CAPABILITIES_REGISTRY, composeDynamicScene } from "./atmosphere-capabilities.mjs";
+import {
+  CAPABILITIES_REGISTRY,
+  composeDynamicScene,
+  translateMythosTurnCues,
+} from "./atmosphere-capabilities.mjs";
 import {
   DISTRICT_MOTIFS,
+  JOURNEY_STAGES,
+  atmosphereOfSnapshot,
+  recordJourneyHop,
+  readJourneyContinuity,
+  clearJourneyContinuity,
+  prewarmDestinationAtmosphere,
   transitionContextFromWorld,
   planWorldTransition,
   interpolateTransitionGrade,
@@ -56,7 +66,7 @@ export const MYTHOS_AUDIO_BEDS = freeze({
   wind: freeze({ audioProfile: "sanctum-hilltop", variantOverride: null }),
   fire: freeze({ audioProfile: "hearth-home", variantOverride: null }),
   rain: freeze({ audioProfile: "harbor-waterfront", variantOverride: "rain" }),
-  cave: freeze({ audioProfile: "foundry-workshop", variantOverride: null }),
+  cave: freeze({ audioProfile: "mythos-cave", variantOverride: null }),
   city: freeze({ audioProfile: "city-overview", variantOverride: null }),
   silence: freeze({ audioProfile: "silent", variantOverride: null }),
 });
@@ -174,12 +184,64 @@ export function createMythosAtmosphereAdapter({ reader, ambience = null, onScene
     return fictionalBed;
   }
 
+  function applyTurnCues(cues) {
+    const snap = safeReader?.snapshot?.() || null;
+    const translated = translateMythosTurnCues(cues, snap);
+    if (!translated.ok) return translated;
+
+    const comp = translated.composition;
+    const { isOff, maxIntensity } = currentBounds();
+    const clampedIntensity = isOff ? 0 : +Math.min(maxIntensity, comp.worldOverride?.intensity ?? 0.65).toFixed(3);
+
+    fictionalScene = freeze({
+      active: clampedIntensity > 0,
+      preset: translated.scenePreset,
+      variant: comp.variant,
+      phase: comp.phase,
+      paletteId: comp.paletteId,
+      weather: translated.fictionalWeather === "none" ? "clear" : translated.fictionalWeather,
+      intensity: clampedIntensity,
+      source: "fictional",
+      timeMode: "fictional",
+      backdrop: translated.backdrop,
+      lightMood: translated.lightMood,
+    });
+
+    try {
+      onSceneChange?.(fictionalScene);
+    } catch {
+      /* isolate listener errors */
+    }
+
+    setAmbience({
+      bed: translated.ambience.bed,
+      level: translated.ambience.level,
+      owner: translated.ambience.owner,
+    });
+
+    return freeze({
+      ...translated,
+      scene: fictionalScene,
+      ambience: fictionalBed,
+    });
+  }
+
+  function clearFictional() {
+    setScene({ preset: "", intensity: 0 });
+    setAmbience({ bed: "silence", level: 0, owner: "mythos" });
+    return freeze({ scene: fictionalScene, ambience: fictionalBed });
+  }
+
   return freeze({
     version: 2,
     provider: "carbon",
     setScene,
     setAmbience,
+    applyTurnCues,
+    clearFictional,
     composeDynamicScene,
+    translateMythosTurnCues,
+    getCapabilities: () => CAPABILITIES_REGISTRY,
     registry: CAPABILITIES_REGISTRY,
     getState: () => freeze({ scene: fictionalScene, ambience: fictionalBed }),
   });
@@ -198,8 +260,20 @@ export function installPrometheusRuntime({
   target = typeof globalThis !== "undefined" ? globalThis : null,
 } = {}) {
   const safeWorld = freezeReadOnlyReader(reader);
+  const continuity = freeze({
+    stages: JOURNEY_STAGES,
+    recordHop: (hop, storage) => recordJourneyHop({ ...hop, snapshot: hop?.snapshot || safeWorld.snapshot() }, storage),
+    read: readJourneyContinuity,
+    clear: clearJourneyContinuity,
+  });
   const transitionBridge = freeze({
     DISTRICT_MOTIFS,
+    JOURNEY_STAGES,
+    atmosphereOfSnapshot,
+    recordJourneyHop,
+    readJourneyContinuity,
+    clearJourneyContinuity,
+    prewarmDestinationAtmosphere,
     transitionContextFromWorld,
     planWorldTransition,
     interpolateTransitionGrade,
@@ -212,6 +286,9 @@ export function installPrometheusRuntime({
     source: "host",
     world: safeWorld,
     audioFocus,
+    atmosphereOf: (sceneId = null, opts = {}) => atmosphereOfSnapshot(safeWorld.snapshot(), sceneId, opts),
+    prewarm: prewarmDestinationAtmosphere,
+    continuity,
     transitionBridge,
     capabilities: CAPABILITIES_REGISTRY,
   });

@@ -268,3 +268,252 @@ test("Aether bridge subscribes to storage events and disposes listeners cleanly"
   assert.equal(listeners.get("storage"), 0);
   director.dispose();
 });
+
+
+// ============================================================================
+// Increment 2: Grok 42-Destination Journey Continuity & Duet Mythos v2 Capabilities
+// ============================================================================
+
+import { planTransition, PILLARS as GROK_PILLARS } from "../../lab/transitions/plan.mjs";
+import {
+  JOURNEY_CONTINUITY_KEY,
+  JOURNEY_STAGES,
+  atmosphereOfSnapshot,
+  recordJourneyHop,
+  readJourneyContinuity,
+  clearJourneyContinuity,
+  prewarmDestinationAtmosphere,
+} from "../../city-atlas/atmosphere/continuity.mjs";
+import { planWorldTransition } from "../../kit/world-transition-bridge.mjs";
+import { installPrometheusRuntime } from "../../kit/prometheus-runtime.mjs";
+import {
+  CAPABILITIES_REGISTRY,
+  MYTHOS_BACKDROP_PALETTES,
+  MYTHOS_LIGHT_MOODS,
+  MYTHOS_WEATHERS,
+  translateMythosTurnCues,
+} from "../../kit/atmosphere-capabilities.mjs";
+import { createAmbienceEngine, AUDIO_PROFILES } from "../../city-atlas/atmosphere/ambience.mjs";
+import { createAudioFocusCoordinator } from "../../kit/audio-focus.mjs";
+
+test("Grok PR #83/#105/#108: atmosphereOfSnapshot matches schema, 6-stage continuity works, and protected gateways leave zero trace", () => {
+  const director = createWorldDirector({ initialPreview: { variant: "dusk" }, storage: null });
+  const snap = director.reader.snapshot();
+
+  const hearthAtmo = atmosphereOfSnapshot(snap, "hearth");
+  for (const key of ["phase", "variant", "weather", "source", "mode", "tier", "motionAllowed", "intensity", "pace", "tint"]) {
+    assert.ok(key in hearthAtmo, `missing Grok env.style.atmosphere key: ${key}`);
+  }
+  assert.equal(hearthAtmo.pace, 1.0);
+  assert.equal(Array.isArray(hearthAtmo.tint) && hearthAtmo.tint.length === 3, true);
+
+  // Work mode pace = 0.75, intensity <= 0.35
+  const rev = director.controller.getPreferences().rev;
+  director.controller.setPreferences({ mode: "work" }, rev);
+  const workAtmo = atmosphereOfSnapshot(director.reader.snapshot(), "foundry");
+  assert.equal(workAtmo.pace, 0.75);
+  assert.ok(workAtmo.intensity <= 0.35);
+
+  // Rest mode pace = 1.15
+  director.controller.setPreferences({ mode: "rest" }, director.controller.getPreferences().rev);
+  assert.equal(atmosphereOfSnapshot(director.reader.snapshot(), "hearth").pace, 1.15);
+
+  // Protected gateways (titan, midas, continuity) stay neutral & still
+  for (const priv of ["titan", "midas", "continuity"]) {
+    const privAtmo = atmosphereOfSnapshot(snap, priv);
+    assert.equal(privAtmo.motionAllowed, false);
+    assert.equal(privAtmo.intensity, 0);
+    assert.equal(privAtmo.tier, "still");
+  }
+
+  // 6-stage forward & return session continuity
+  const sess = makeMemoryStorage();
+  const t0 = Date.UTC(2026, 11, 14, 20, 0, 0);
+  for (const stage of JOURNEY_STAGES) {
+    const rec = recordJourneyHop(
+      { from: "city", to: "hearth", stage, direction: "forward", snapshot: snap, solarHourOverride: 18.5, now: t0 },
+      sess
+    );
+    assert.equal(rec.stage, stage);
+    assert.equal(rec.solarHour, 18.5);
+  }
+  const readBack = readJourneyContinuity(sess, t0 + 60_000);
+  assert.equal(readBack.to, "hearth");
+  assert.equal(readBack.solarHour, 18.5);
+
+  // Entering protected threshold immediately wipes session continuity trace
+  const blocked = recordJourneyHop({ from: "hearth", to: "midas", stage: "passage", snapshot: snap, now: t0 }, sess);
+  assert.equal(blocked, null);
+  assert.equal(sess.getItem(JOURNEY_CONTINUITY_KEY), null);
+
+  // Prewarm is non-blocking and cancellable
+  const pw = prewarmDestinationAtmosphere("foundry", { immediate: false });
+  assert.equal(pw.sceneId, "foundry");
+  assert.equal(pw.scheduled, true);
+  pw.cancel();
+  assert.equal(prewarmDestinationAtmosphere("midas").scheduled, false);
+
+  clearJourneyContinuity(sess);
+  director.dispose();
+});
+
+test("Grok transition bridge integrates cleanly with lab/transitions/plan.mjs across forward and return journeys", () => {
+  assert.equal(GROK_PILLARS.length, 42);
+  const director = createWorldDirector({ initialPreview: { variant: "rain" }, storage: null });
+  const snap = director.reader.snapshot();
+
+  const forward = planWorldTransition({
+    from: "harbor",
+    to: "odyssey",
+    stage: "passage",
+    direction: "forward",
+    worldSnapshot: snap,
+    tier: "journey",
+  });
+  assert.equal(forward.navigate, "now");
+  assert.equal(forward.maxBlockMs, 0);
+  assert.equal(forward.stage, "passage");
+  assert.equal(forward.direction, "forward");
+  assert.equal(forward.grokAtmosphere.variant, "rain");
+
+  const ret = planWorldTransition({
+    from: "odyssey",
+    to: "city",
+    stage: "city",
+    direction: "return",
+    worldSnapshot: snap,
+  });
+  assert.equal(ret.direction, "return");
+
+  // Validate interoperability with lab/transitions/plan.mjs descriptor contract
+  const descriptor = {
+    descriptor: "prometheus.transition",
+    version: 1,
+    id: "tx.city~hearth.amber-veil.v1",
+    origin: { scene: "city" },
+    destination: { pillar: "hearth", scene: "exterior:hearth", route: "pillars/hearth/", routeKind: "hub-page" },
+    anchors: { entry: "VEIL", exit: "VEIL" },
+    style: { signature: "amber-lantern-veil", atmosphere: forward.grokAtmosphere },
+    levels: {
+      direct: { durationMs: 0, layers: [] },
+      expressive: { durationMs: 700, layers: ["procedural:carbon.veil"] },
+      immersive: { durationMs: 1400, layers: ["procedural:carbon.veil"] },
+    },
+    variants: {
+      portrait: { fit: "cover-focal" },
+      landscape: { fit: "cover-focal" },
+      ultrawide: { inherit: "landscape", fit: "contain-with-wings" },
+    },
+    accessibility: { reducedMotion: "fade", flashSafe: true, announce: "Entering Hearth" },
+    audio: { default: "off", source: "none" },
+    fallback: { assetTimeoutMs: 600, hardCapMs: 2500, offline: "procedural" },
+  };
+  const grokPlan = planTransition(descriptor, { width: 3440, height: 1440, requested: "expressive" });
+  assert.equal(grokPlan.navigate, "now");
+  assert.equal(grokPlan.blocksNavigationMs, 0);
+  assert.equal(grokPlan.aspect, "ultrawide");
+  director.dispose();
+});
+
+test("Duet Mythos PR #85 v2: all 7 ambience beds (incl. mythos-cave), 10 backdrops, 6 moods, 7 weathers, strict real-world isolation", (t) => {
+  assert.ok(AUDIO_PROFILES["mythos-cave"], "mythos-cave audio profile must exist");
+  assert.equal(CAPABILITIES_REGISTRY.mythosContract.version, 2);
+
+  const now = Date.UTC(2026, 11, 14, 15, 0, 0);
+  const director = createWorldDirector({ now: () => now, zone: "UTC", storage: null });
+  const focus = createAudioFocusCoordinator({ useBroadcastChannel: false });
+  const ambience = createAmbienceEngine({ focus });
+  const fakeWindow = {};
+  const installed = installPrometheusRuntime({
+    reader: director.createSceneReader(),
+    audioFocus: focus,
+    ambience,
+    target: fakeWindow,
+  });
+  t.after(() => {
+    installed.uninstall();
+    ambience.dispose();
+    focus.dispose();
+    director.dispose();
+  });
+
+  // Seed real actual clear weather to verify Mythos NEVER mutates or reads it
+  director.controller.setWeatherObservation({
+    weather: "clear",
+    observedAtMs: now - 5 * 60 * 1000,
+    validForMs: 3600000,
+    stale: false,
+  });
+  assert.equal(director.reader.snapshot().source, "actual");
+  assert.equal(director.reader.snapshot().weather, "clear");
+
+  // Verify unified host runtime globals
+  assert.equal(typeof fakeWindow.PrometheusRuntime.atmosphereOf, "function");
+  assert.equal(typeof fakeWindow.PrometheusRuntime.prewarm, "function");
+  assert.equal(typeof fakeWindow.PrometheusRuntime.continuity.recordHop, "function");
+  assert.equal(typeof fakeWindow.PK_ATMOSPHERE.applyTurnCues, "function");
+  assert.equal(typeof fakeWindow.PK_ATMOSPHERE.clearFictional, "function");
+
+  // Exercise all 7 Mythos canonical audio beds
+  for (const bed of ["sea", "wind", "fire", "rain", "cave", "city", "silence"]) {
+    const res = fakeWindow.PK_ATMOSPHERE.setAmbience({ bed, level: 0.6, owner: "mythos" });
+    assert.equal(res.bed, bed);
+    if (bed === "cave") assert.equal(res.audioProfile, "mythos-cave");
+    if (bed === "silence") assert.equal(res.active, false);
+  }
+  assert.equal(ambience.hasAudioContext(), false, "setAmbience must never autoplay AudioContext before gesture");
+
+  // Exercise all 10 backdrops, 6 light moods, and 7 fictional weathers
+  for (const backdrop of Object.keys(MYTHOS_BACKDROP_PALETTES)) {
+    const r = translateMythosTurnCues({ "backdrop.scene": { palette: backdrop } }, director.reader.snapshot());
+    assert.equal(r.ok, true);
+    assert.equal(r.fictional, true);
+    assert.equal(r.source, "fictional");
+    assert.equal(r.mutatesWorldState, false);
+  }
+  for (const mood of Object.keys(MYTHOS_LIGHT_MOODS)) {
+    const r = translateMythosTurnCues({ "light.mood": { mood } }, director.reader.snapshot());
+    assert.equal(r.ok, true);
+    assert.equal(r.lightMood, mood);
+  }
+  for (const weather of Object.keys(MYTHOS_WEATHERS)) {
+    const r = translateMythosTurnCues({ weather: { kind: weather, strength: 0.7 } }, director.reader.snapshot());
+    assert.equal(r.ok, true);
+    assert.equal(r.fictionalWeather, weather);
+  }
+
+  // Full multi-cue turn with cave ambience & snow weather
+  const turn = fakeWindow.PK_ATMOSPHERE.applyTurnCues([
+    { cap: "atmosphere.scene", args: { preset: "embers", intensity: 0.8 } },
+    { cap: "backdrop.scene", args: { palette: "ember" } },
+    { cap: "light.mood", args: { mood: "ember" } },
+    { cap: "light.candle", args: { warmth: 0.7 } },
+    { cap: "weather", args: { kind: "embers", strength: 0.75 } },
+    { cap: "sound.ambience", args: { bed: "cave", level: 0.55 } },
+  ]);
+  assert.equal(turn.ok, true);
+  assert.equal(turn.scene.source, "fictional");
+  assert.equal(turn.ambience.audioProfile, "mythos-cave");
+
+  // Confirm real WorldDirector stayed completely untouched (still actual clear!)
+  assert.equal(director.reader.snapshot().source, "actual");
+  assert.equal(director.reader.snapshot().weather, "clear");
+
+  // Clear fictional resets cleanly
+  const cleared = fakeWindow.PK_ATMOSPHERE.clearFictional();
+  assert.equal(cleared.scene.active, false);
+  assert.equal(cleared.ambience.active, false);
+
+  // Shelter acoustic muffle & zero-autoplay interaction cue check
+  const muffle = ambience.setShelterMuffle(true);
+  assert.equal(muffle.sheltered, true);
+  assert.equal(muffle.effectiveCutoffHz, 1750);
+  assert.equal(muffle.rainAttenuationDb, -7);
+  assert.equal(ambience.triggerInteractionCue("fireplace", 0.6), false, "no autoplay before gesture");
+  ambience.setShelterMuffle(false);
+
+  installed.uninstall();
+  ambience.dispose();
+  focus.dispose();
+  director.dispose();
+});

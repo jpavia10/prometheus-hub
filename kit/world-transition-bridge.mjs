@@ -19,6 +19,23 @@ import { journeyPlan, seasonOf } from "./media/media.mjs";
 import { getSharedAudioFocus, DUCK_GAIN_LINEAR, DUCK_ATTACK_MS, DUCK_RELEASE_MS } from "./audio-focus.mjs";
 import { getSceneProfile } from "../city-atlas/atmosphere/catalog.mjs";
 import { resolveSceneGrade } from "../city-atlas/atmosphere/grades.mjs";
+import {
+  JOURNEY_STAGES,
+  atmosphereOfSnapshot,
+  recordJourneyHop,
+  readJourneyContinuity,
+  clearJourneyContinuity,
+  prewarmDestinationAtmosphere,
+} from "../city-atlas/atmosphere/continuity.mjs";
+
+export {
+  JOURNEY_STAGES,
+  atmosphereOfSnapshot,
+  recordJourneyHop,
+  readJourneyContinuity,
+  clearJourneyContinuity,
+  prewarmDestinationAtmosphere,
+};
 
 function deepFreeze(value) {
   if (value && typeof value === "object" && !Object.isFrozen(value)) {
@@ -198,6 +215,8 @@ function motifForProfile(profile) {
 export function planWorldTransition({
   from = "city",
   to = "hearth",
+  stage = "exterior",
+  direction = "forward",
   worldSnapshot = null,
   manifest = null,
   ready = new Set(),
@@ -255,6 +274,10 @@ export function planWorldTransition({
   const fromMotif = isPrivateThreshold ? DISTRICT_MOTIFS["neutral-threshold"] : motifForProfile(fromProfile);
   const toMotif = isPrivateThreshold ? DISTRICT_MOTIFS["neutral-threshold"] : motifForProfile(toProfile);
 
+  const safeStage = JOURNEY_STAGES.includes(stage) ? stage : "exterior";
+  const safeDirection = direction === "return" ? "return" : "forward";
+  const grokAtmosphere = atmosphereOfSnapshot(worldSnapshot, isPrivateThreshold ? "midas" : to);
+
   return deepFreeze({
     bridgeVersion: 1,
     ...rawPlan,
@@ -263,11 +286,14 @@ export function planWorldTransition({
     maxBlockMs: 0,
     audio: "off-until-asked",
     durationMs,
+    stage: safeStage,
+    direction: safeDirection,
     fromDistrict,
     toDistrict,
     isPrivateThreshold,
     effectiveMode: mode,
     reducedMotion: effectiveReduced,
+    grokAtmosphere,
     worldContext: {
       variant,
       phase,

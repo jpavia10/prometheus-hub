@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryId": "prometheus.atmosphere.capabilities.v1",
-  "engineVersion": "v4.1-wave2",
+  "engineVersion": "v4.1-wave3",
   "precedence": [
     "accessibility",
     "user-mode",
@@ -74,8 +74,67 @@
     "civic-stone",
     "agora-plaza",
     "oldtown-courtyard",
-    "theatre-loggia"
+    "theatre-loggia",
+    "mythos-cave"
   ],
+  "mythosContract": {
+    "version": 2,
+    "scenes": [
+      "clear",
+      "dawn",
+      "day",
+      "dusk",
+      "night",
+      "night-sea",
+      "sea",
+      "rain",
+      "storm",
+      "snow",
+      "mist",
+      "embers",
+      "ash",
+      "stars",
+      "hearth"
+    ],
+    "ambienceBeds": [
+      "sea",
+      "wind",
+      "fire",
+      "rain",
+      "cave",
+      "city",
+      "silence"
+    ],
+    "backdrops": [
+      "default",
+      "ember",
+      "sea",
+      "forest",
+      "stone",
+      "night",
+      "dawn",
+      "storm",
+      "gold",
+      "blood"
+    ],
+    "lightMoods": [
+      "warm",
+      "cold",
+      "eerie",
+      "bright",
+      "dark",
+      "ember"
+    ],
+    "weathers": [
+      "none",
+      "rain",
+      "snow",
+      "mist",
+      "embers",
+      "stars",
+      "ash"
+    ]
+  },
   "safety": {
     "allowArbitraryCode": false,
     "allowExternalUrls": false,
@@ -459,7 +518,8 @@
             "civic-stone",
             "agora-plaza",
             "oldtown-courtyard",
-            "theatre-loggia"
+            "theatre-loggia",
+            "mythos-cave"
           ],
           "default": "theatre-loggia"
         },
