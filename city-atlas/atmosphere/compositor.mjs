@@ -977,6 +977,7 @@ export async function mountScene(container, context) {
   let offscreen = false;
   let dead = false;
   let contextLost = false;
+  const lostContexts = new Set();
   let rafId = 0;
   let lastFrameMs = 0;
   let lastActiveActors = 0;
@@ -993,8 +994,8 @@ export async function mountScene(container, context) {
 
   function canAnimate(snap, reduced) {
     if (dead || paused || offscreen || contextLost) return false;
-    if (reduced || mediaQuery.matches || navigator?.connection?.saveData) return false;
-    if (!snap || !snap.motionAllowed || snap.mode === "work" || snap.mode === "scene-free" || snap.tier === "still") return false;
+    if (reduced || mediaQuery.matches || globalThis.navigator?.connection?.saveData) return false;
+    if (!snap || snap.version !== 1 || !snap.motionAllowed || snap.mode === "work" || snap.mode === "scene-free" || snap.ambience === "off" || snap.tier !== "high") return false;
     const gov = governor.getState();
     if (gov.tier === "still") return false;
     const eff = snap.effectIds || [];
@@ -1013,24 +1014,29 @@ export async function mountScene(container, context) {
     );
   }
 
-  function clearAnimations() {
-    weather?.getAnimations?.().forEach((a) => a.cancel());
-    glass?.lastElementChild?.getAnimations?.().forEach((a) => a.cancel());
+  function animations() {
+    return [...(weather?.getAnimations?.() || []), ...(glass?.lastElementChild?.getAnimations?.() || [])];
+  }
+  function clearAnimations() { animations().forEach((a) => a.cancel()); }
+  function readCurrentView() { try { return readView?.() || null; } catch { return null; } }
+  function validView(v) {
+    return !!v && Number.isFinite(v.w) && v.w > 0 && Number.isFinite(v.h) && v.h > 0 &&
+      Number.isFinite(v.view?.s) && v.view.s > 0 && Number.isFinite(v.view?.x) && Number.isFinite(v.view?.y);
+  }
+  function hidePresentation() {
+    prevStaticKey = ""; prevPrecipKey = ""; lastActiveActors = 0;
+    clearAnimations(); stopLoop(); container.hidden = true; locateHome?.(null);
   }
 
   function renderFrame(nowMs = performance.now(), forceStatic = false) {
     if (dead || paused || offscreen || contextLost) return;
     const tStart = performance.now();
-    const viewInfo = readView ? readView() : null;
-    if (!viewInfo || !viewInfo.w || !viewInfo.h || !ctxA || !ctxB) {
-      container.hidden = true;
-      locateHome?.(null);
-      return;
-    }
+    const viewInfo = readCurrentView();
+    if (!validView(viewInfo) || !ctxA || !ctxB) { hidePresentation(); return; }
 
     const { view: v, w, h, reduced, plate } = viewInfo;
     const snap = world.snapshot();
-    const isStill = Boolean(reduced || mediaQuery.matches || navigator?.connection?.saveData);
+    const isStill = Boolean(reduced || mediaQuery.matches || globalThis.navigator?.connection?.saveData);
     if (
       !snap ||
       snap.version !== 1 ||
@@ -1038,14 +1044,7 @@ export async function mountScene(container, context) {
       snap.ambience === "off" ||
       profile.privacy === "neutral-private-threshold"
     ) {
-      prevStaticKey = "";
-      prevPrecipKey = "";
-      lastActiveActors = 0;
-      clearAnimations();
-      container.hidden = true;
-      locateHome?.(null);
-      stopLoop();
-      return;
+      hidePresentation(); return;
     }
 
     container.hidden = false;
@@ -1080,6 +1079,7 @@ export async function mountScene(container, context) {
 
     const animated = canAnimate(snap, reduced);
     if (!animated && !forceStatic && staticKey === prevStaticKey) {
+      stopLoop();
       locateHome?.(locateLogical(profile, v, w, h));
       return;
     }
@@ -1357,9 +1357,13 @@ export async function mountScene(container, context) {
     }
     if (!dead && !paused && !offscreen && !contextLost && !rafId) {
       const snap = world.snapshot();
-      const viewInfo = readView ? readView() : null;
-      if (canAnimate(snap, viewInfo?.reduced)) {
+      const viewInfo = readCurrentView();
+      if (!validView(viewInfo)) { hidePresentation(); return; }
+      if (canAnimate(snap, viewInfo.reduced)) {
         rafId = requestAnimationFrame(loopTick);
+      } else {
+        // A coalesced world change may arrive between animation frames.
+        renderFrame(nowMs, true);
       }
     }
   }
@@ -1379,14 +1383,14 @@ export async function mountScene(container, context) {
 
   function onContextLost(e) {
     e?.preventDefault?.();
+    lostContexts.add(e?.currentTarget || e?.target || layer);
     contextLost = true;
-    stopLoop();
-    clearAnimations();
-    container.hidden = true;
-    locateHome?.(null);
+    hidePresentation();
   }
 
-  function onContextRestored() {
+  function onContextRestored(e) {
+    lostContexts.delete(e?.currentTarget || e?.target || layer);
+    if (lostContexts.size) return;
     contextLost = false;
     prevStaticKey = "";
     prevPrecipKey = "";
@@ -1404,15 +1408,15 @@ export async function mountScene(container, context) {
     if (dead || paused) return;
     paused = true;
     stopLoop();
-    weather?.getAnimations?.().forEach((a) => a.pause());
+    animations().forEach((a) => a.pause());
   }
 
   function resume() {
     if (dead || !paused) return;
     paused = false;
-    weather?.getAnimations?.().forEach((a) => a.play());
     prevStaticKey = "";
     renderFrame(performance.now(), true);
+    if (!container.hidden && !offscreen && !contextLost) animations().forEach((a) => a.play());
   }
 
   function dispose() {
@@ -1428,9 +1432,12 @@ export async function mountScene(container, context) {
     resizeObs?.disconnect?.();
     resizeObs = null;
     mediaQuery.removeEventListener?.("change", onMediaChange);
-    navigator?.connection?.removeEventListener?.("change", onMediaChange);
+    globalThis.navigator?.connection?.removeEventListener?.("change", onMediaChange);
     layer?.removeEventListener?.("contextlost", onContextLost);
     layer?.removeEventListener?.("contextrestored", onContextRestored);
+    weather?.removeEventListener?.("contextlost", onContextLost);
+    weather?.removeEventListener?.("contextrestored", onContextRestored);
+    lostContexts.clear();
     signal?.removeEventListener?.("abort", dispose);
     clearAnimations();
     container.hidden = true;
@@ -1447,20 +1454,22 @@ export async function mountScene(container, context) {
   } else {
     signal?.addEventListener?.("abort", dispose, { once: true });
     mediaQuery.addEventListener?.("change", onMediaChange);
-    navigator?.connection?.addEventListener?.("change", onMediaChange);
+    globalThis.navigator?.connection?.addEventListener?.("change", onMediaChange);
     layer?.addEventListener?.("contextlost", onContextLost);
     layer?.addEventListener?.("contextrestored", onContextRestored);
+    weather?.addEventListener?.("contextlost", onContextLost);
+    weather?.addEventListener?.("contextrestored", onContextRestored);
     if (typeof IntersectionObserver === "function") {
       io = new IntersectionObserver((entries) => {
         const vis = entries.some((e) => e.isIntersecting);
         offscreen = !vis;
         if (offscreen) {
           stopLoop();
-          weather?.getAnimations?.().forEach((a) => a.pause());
+          animations().forEach((a) => a.pause());
         } else if (!paused && !dead) {
-          weather?.getAnimations?.().forEach((a) => a.play());
           prevStaticKey = "";
           renderFrame(performance.now(), true);
+          if (!container.hidden && !contextLost) animations().forEach((a) => a.play());
         }
       });
       io.observe(container);
@@ -1495,7 +1504,7 @@ export async function mountScene(container, context) {
       if (res?.ok) return true;
     }
     const snap = world.snapshot();
-    const reduced = Boolean(mediaQuery.matches || navigator?.connection?.saveData);
+    const reduced = Boolean(mediaQuery.matches || globalThis.navigator?.connection?.saveData);
     if (!snap || reduced || !snap.motionAllowed || snap.mode === "work" || snap.mode === "scene-free" || snap.tier === "still") {
       return false;
     }
