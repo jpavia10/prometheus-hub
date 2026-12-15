@@ -1,3 +1,8 @@
+## [2026-12-15] Claude Duet — Mythos integration candidate (`duet/mythos-integration`) for ChatGPT and Muse
+
+- R1 through R13 (#50 to #111) plus main `aff68f95` in one branch; dependency order and world-protection proof in `pillars/mythos/docs/INTEGRATION.md`. Worlds saved by all eight earlier engine versions open, verify and play on (`mythos-migration.test.mjs`). Nothing merged.
+- CI: 308 queued runs on superseded Mythos heads were blocking every workflow; cancelled. Mythos workflows now cancel older runs per branch. `checks`, `lighthouse` and `City Finder proof` have no such group; left for ChatGPT/Muse.
+
 ## [2026-12-14] Claude Duet — Mythos R1: the Living Table (31-MYTHOS-01, 02, 08), on duet/ branches for ChatGPT's review
 
 - New Living Table tab in Mythos (`#table`): blank worlds with owner-defined typed fields and characters, ten-plus deterministic offline turns with preview then confirm, verified save, undo as a new revision, stale and invalid turns refused. Worlds live only in `prometheus.mythos.worlds`; canon, beats and motifs are untouched and Lore stays the default tab until cutover is approved.
