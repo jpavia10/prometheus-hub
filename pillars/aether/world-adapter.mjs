@@ -23,6 +23,8 @@ export function qualifyWeather(cache,place,now=Date.now()){
  if(!finite(now,0,8.64e15))return fallback("clock-unavailable");
  if(!place||!finite(place.lat,-90,90)||!finite(place.lon,-180,180))return fallback("location-unavailable");
  if(!cache||typeof cache!=="object"||Array.isArray(cache))return fallback("cache-unavailable");
+ // An explicitly forecast-labelled payload must never drive actual conditions.
+ if(cache.isForecast===true||[cache.kind,cache.observationType].some(v=>typeof v==="string"&&v.trim().toLowerCase()==="forecast"))return fallback("forecast-rejected");
  if(cache.lat!==place.lat||cache.lon!==place.lon)return fallback("location-mismatch");
  const n=cache.now;
  if(!n||typeof n!=="object"||!Number.isInteger(n.code)||!Object.hasOwn(codes,n.code))return fallback("condition-unqualified");

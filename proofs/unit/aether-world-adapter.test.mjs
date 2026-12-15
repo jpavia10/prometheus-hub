@@ -43,3 +43,10 @@ test("Director bridge passes only qualified objects, never private raw inputs; n
  assert.equal(applyWeather(null,q).reason,"director-unavailable");assert.equal(reads,1);assert.equal(writes,0);
  assert.equal(applyWeather({setWeatherObservation(){throw Error("failed");}},q).reason,"director-rejected");
 });
+
+test("Forecast-labelled payloads never masquerade as actual observations",()=>{
+ for(const patch of [{isForecast:true},{kind:"forecast"},{observationType:" Forecast "},{kind:"FORECAST"}]){
+  const q=qualifyWeather(make(patch),place,now);assert.equal(q.source,"fallback");assert.equal(q.reason,"forecast-rejected");assert.equal(q.observation,null);
+ }
+ assert.equal(qualifyWeather(make({isForecast:false}),place,now).source,"actual");
+});
