@@ -17,6 +17,12 @@ on:
       - 'kit/city-signals.mjs'
       - 'pillars/aether/world-adapter.mjs'
       - 'proofs/unit/shared-experience-offline.test.mjs'
+      - 'proofs/unit/grok-interior-lifecycle.test.mjs'
+      - 'lab/transitions/adapter/**'
+      - 'lab/transitions/athenaeum/**'
+      - 'lab/transitions/foundry/**'
+      - 'lab/transitions/hearth/**'
+      - 'tools/review/interior_lifecycle.py'
       - 'kit/media/**'
       - 'tools/review/atlas_pack.py'
       - 'proofs/unit/restoration.test.mjs'
@@ -44,6 +50,8 @@ jobs:
       - run: node --test proofs/unit/restoration.test.mjs proofs/unit/hearth-light.test.mjs proofs/unit/shared-experience-offline.test.mjs
       - run: pip install --quiet playwright pillow && python -m playwright install --with-deps chromium
       - run: python3 tools/review/atlas_pack.py --pack .worlds-fixture --verify
+      - run: node --test proofs/unit/grok-athenaeum-hall.test.mjs proofs/unit/grok-interior-lifecycle.test.mjs
+      - run: python3 tools/review/interior_lifecycle.py
 
   live-media:
     runs-on: ubuntu-latest

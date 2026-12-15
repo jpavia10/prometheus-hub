@@ -12,7 +12,7 @@ const mem = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.
 const desc = (id) => JSON.parse(fs.readFileSync(new URL("../../lab/transitions/" + descriptorPath(id), import.meta.url), "utf8"));
 const tick = () => new Promise((r) => setTimeout(r, 5));
 
-function fixture({ href = ROOT + "lab/integration/", state = null, ss = mem() } = {}) {
+function fixture({ href = ROOT + "lab/integration/", state = null, ss = mem(), afterJourney = null, onInvalidate = null, deferredPlayer = false } = {}) {
   const L = new Map();
   const win = { location: { href }, sessionStorage: ss, localStorage: mem(), history: { state }, navigator: {},
     performance: { now: () => 10, timeOrigin: Date.now(), getEntriesByType: () => [{ type: "navigate" }] },
@@ -22,9 +22,10 @@ function fixture({ href = ROOT + "lab/integration/", state = null, ss = mem() } 
   const doc = { title: "Test", addEventListener() {}, removeEventListener() {}, createElement: () => ({ style: {}, dataset: {}, setAttribute() {}, remove() {} }), body: { append() {} } };
   const gone = [], fetched = [], waits = new Map();
   const fetchImpl = (url) => { fetched.push(url); const id = url.split("/").pop().replace(".json", ""); return new Promise((res) => waits.set(id, () => res({ ok: true, json: () => desc(id) }))); };
-  const player = { go: (d) => { gone.push(d.destination.pillar); return Promise.resolve({ ended: "complete", plan: { mode: "layered" } }); }, skip() {}, prefetch() {} };
-  const h = installAdapter({ player, root: ROOT, hereHref: HERE, win, doc, fetchImpl });
-  return { h, win, gone, fetched, waits, ss };
+  let settle;
+  const player = { go: (d) => { gone.push(d.destination.pillar); return deferredPlayer ? new Promise(r=>{settle=r;}) : Promise.resolve({ ended: "complete", plan: { mode: "layered" } }); }, skip(reason) { settle?.({ended:reason}); }, prefetch() {} };
+  const h = installAdapter({ player, root: ROOT, hereHref: HERE, win, doc, fetchImpl, afterJourney, onInvalidate });
+  return { h, win, gone, fetched, waits, ss, finish: reason=>settle?.({ended:reason}) };
 }
 
 test("isJourneyId: only canonical, well-formed, unprotected atlas ids", () => {
@@ -114,4 +115,27 @@ test("a lock appearing during descriptor load cancels it; locked or unreadable s
   f.win.localStorage.getItem=()=>{throw Error("storage unavailable");};
   assert.equal(await f.h.debugPlay("hearth"),null);assert.equal(f.fetched.length,fetched);
   f.h.dispose();
+});
+
+test("interior handoff is scoped to this application's current arrival",async()=>{
+ const offers=[];const f=fixture({href:ROOT+"pillars/hearth/",afterJourney:e=>offers.push(e)});
+ const other=f.h.debugPlay("foundry");await tick();f.waits.get("foundry")();await (await other).done;
+ assert.equal(offers.length,0);
+ const ret=f.h.debugPlay("hearth","return");await tick();f.waits.get("hearth")();await (await ret).done;
+ assert.equal(offers.length,0);
+ const arrival=f.h.debugPlay("hearth");await (await arrival).done;
+ assert.equal(offers.length,1);assert.equal(offers[0].id,"hearth");assert.equal(offers[0].isCurrent(),true);
+ f.h.dispose();assert.equal(offers[0].isCurrent(),false);
+});
+test("explicit skip offers once; lock and pagehide invalidate pending handoffs",async()=>{
+ for(const mode of ["skip","lock","pagehide"]){
+   const offers=[],invalidations=[];const f=fixture({href:ROOT+"pillars/hearth/",deferredPlayer:true,afterJourney:e=>offers.push(e),onInvalidate:r=>invalidations.push(r)});
+   const p=f.h.debugPlay("hearth");await tick();f.waits.get("hearth")();const st=await p;
+   if(mode==="skip") f.h.skip();
+   if(mode==="lock"){f.win.localStorage.setItem("prometheus.lock.hash","SYNTHETIC");f.win.fire("storage");}
+   if(mode==="pagehide"){f.win.fire("pagehide");f.finish("complete");}
+   await st.done;assert.equal(offers.length,mode==="skip"?1:0,mode);
+   if(mode==="skip"){f.win.fire("pagehide");assert.equal(offers[0].isCurrent(),false);}
+   assert.ok(invalidations.length>=2);f.h.dispose();
+ }
 });

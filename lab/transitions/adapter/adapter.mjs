@@ -112,7 +112,7 @@ export function decideOnLoad({ page, navType, pending, ret, last, locked, firstF
 }
 
 /** Install on a page. Returns a small handle; window.__ptxAdapter mirrors it for tests. */
-export function installAdapter({ player, root, hereHref, runtime = null, win = window, doc = document, log: extLog = null, fetchImpl = (u, o) => fetch(u, o), lateMs = LATE_MS } = {}) {
+export function installAdapter({ player, root, hereHref, runtime = null, win = window, doc = document, log: extLog = null, fetchImpl = (u, o) => fetch(u, o), lateMs = LATE_MS, afterJourney = null, onInvalidate = null } = {}) {
   const rootHref = new URL(root, win.location.href).href;
   const page = classify(win.location.href, rootHref);
   const ss = win.sessionStorage;
@@ -125,7 +125,7 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
   // Request generations: every journey request takes a new epoch; departure, skip, input during loading, pagehide and
   // dispose bump it. Anything that resumes after an await with a stale epoch stops before mounting or touching audio.
   let epoch = 0, pendingAc = null, disposed = false;
-  function invalidate(reason) { epoch++; if (pendingAc) { pendingAc.abort(); pendingAc = null; if (reason) log("cancelled", { reason }); } }
+  function invalidate(reason) { epoch++; try { onInvalidate?.(reason); } catch {} if (pendingAc) { pendingAc.abort(); pendingAc = null; if (reason) log("cancelled", { reason }); } }
   function clearNotes() { for (const k of Object.values(KEYS)) { try { ss.removeItem(k); } catch {} } }
   function loadDescriptor(id) {
     if (blocked() || !isJourneyId(id)) return Promise.resolve(null);
@@ -206,11 +206,16 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
     if (!d) { log("descriptor-missing", { id }); d = genericDescriptor(id, kind === "return" ? "" : doc.title); }
     const atm = atmosphere();
     const dd = decorate(d, { direction: kind === "return" ? "return" : "forward", atmosphere: atm, rootRoute: new URL(".", rootHref).href });
-    const st = { kind, id, descriptor: dd.id, descriptorMs, atmosphere: atm, startedAt: t0, ...extra };
+    const st = { kind, id, descriptor: dd.id, descriptorMs, atmosphere: atm, startedAt: t0, ...extra, offerEpoch: my };
     journey = st;
     log(kind, { id, descriptor: dd.id, descriptorMs });
     const done = player.go(dd, { navigate: null });
-    st.done = done.then((s) => { st.result = { ended: s && s.ended, plan: s && s.plan && s.plan.mode, level: s && s.plan && s.plan.level, playedMs: s && s.playedMs, firstFrameMs: s && s.firstFrameMs, maxFrameMs: s && s.maxFrameMs, mountMs: s && s.mountMs, governor: s && s.governor || null }; log("end", { id, kind, ...st.result }); return st.result; });
+    st.done = done.then((s) => { st.result = { ended: s && s.ended, plan: s && s.plan && s.plan.mode, level: s && s.plan && s.plan.level, playedMs: s && s.playedMs, firstFrameMs: s && s.firstFrameMs, maxFrameMs: s && s.maxFrameMs, mountMs: s && s.mountMs, governor: s && s.governor || null }; log("end", { id, kind, ...st.result });
+      const isCurrent = () => !disposed && !blocked() && journey === st && st.offerEpoch === epoch && page.kind === "pillar" && page.id === id;
+      if (kind === "arrival" && ["complete", "instant", "key", "tap", "adapter", "hard-cap", "governor"].includes(st.result.ended) && isCurrent()) {
+        try { afterJourney?.({ kind, id, isCurrent }); } catch {}
+      }
+      return st.result; });
     return st;
   }
   function navType() { try { const n = win.performance.getEntriesByType("navigation")[0]; return n ? n.type : "navigate"; } catch { return "navigate"; } }
@@ -239,7 +244,12 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
   on(win,"storage",onLock); on(win,"pk:lock",onLock);
   const handle = {
     api: ADAPTER_API, page, events, get journey() { return journey; },
-    skip: () => { invalidate("skip"); player.skip("adapter"); },
+    skip: () => {
+      const active = !pendingAc && journey && !journey.result && journey.offerEpoch === epoch ? journey : null;
+      invalidate("skip");
+      if (active) active.offerEpoch = epoch; // explicit skip may offer the current room, never a stale one
+      player.skip("adapter");
+    },
     /** Test and lab hook: play a journey on this page without navigating (used for leak and rapid-interrupt measurement). */
     debugPlay: (id, kind = "arrival") => play(kind, id, { debug: true }), // same validation and generation rules as real journeys
     start: () => onLoad(),

@@ -100,3 +100,8 @@ Exact prior head 6835db8124ee8cd02d15cb24d5763412e17148ba: Worlds restoration ru
 ## Combined Finder / worker guard checkpoint (15 December 2026)
 
 Integrated #121's Finder visibility and post-arrival position refresh without removing the shared compositor projection. Integrated #115's critical install gate, guarded activation and bounded media cache while retaining all 551 existing shell entries. Both source branches remain open; do not apply their old worker/stamp independently over this combined candidate. Exact previous candidate 24c6499e passed all five workflows. New revision requires fresh browser and unit CI. Neither production nor protected pillar internals changed.
+
+
+## Optional interior lifecycle (15 December 2026)
+
+Source #126 ad97810c contains the Athenaeum, Foundry and Hearth placeholder room modules, reused here without importing its weaker adapter/runtime or media evidence. Corrected secret dispatch, scoped actual-page arrival offers, lock/epoch checks before and after delayed imports, room disposal on lock/departure, modal focus and inert restoration, and lower overlay stacking. The room layer uses the existing read-only runtime atmosphere, no new world/audio engine. No production page includes the adapter. Synthetic lifecycle checks and a real Chromium synthetic-app fixture cover three room modules at phone and ultrawide sizes; visual acceptance and real application integration remain separate. Original source branches remain open.

@@ -1,0 +1,44 @@
+/* Optional interiors are a presentation layer, not a second world engine.
+   No private record reads; the existing casual passcode is not encryption. */
+export const ROOM_IDS = Object.freeze(["athenaeum", "foundry", "hearth"]);
+export function interiorUnlocked(win, doc) {
+  try {
+    return !doc.getElementById("pk-lock") &&
+      (!win.localStorage.getItem("prometheus.lock.hash") ||
+       win.sessionStorage.getItem("prometheus.lock.open") === "1");
+  } catch { return false; }
+}
+export function createInteriorCoordinator({ loadRoom, allowed, preference = () => true }) {
+  let serial = 0, room = null, disposed = false;
+  const permits = id => {
+    try { return !disposed && ROOM_IDS.includes(id) && allowed(id) === true && preference(id) === true; }
+    catch { return false; }
+  };
+  function cancel() {
+    serial++;
+    const old = room; room = null;
+    try { old?.dispose(); } catch {}
+  }
+  async function offer({ kind, id, isCurrent = () => false }) {
+    if (kind !== "arrival" || !permits(id)) return null;
+    const current = () => { try { return isCurrent() === true && permits(id); } catch { return false; } };
+    if (!current()) return null;
+    cancel();
+    const ticket = serial;
+    try {
+      const factory = await loadRoom(id);
+      const mayOpen = () => ticket === serial && current();
+      if (!mayOpen() || typeof factory !== "function") return null;
+      const next = factory({ mayOpen });
+      if (!mayOpen()) { next?.dispose(); return null; }
+      room = next || null;
+      return room;
+    } catch { return null; }
+  }
+  function warm(id) {
+    if (!permits(id)) return;
+    try { Promise.resolve(loadRoom(id)).catch(() => {}); } catch {}
+  }
+  return Object.freeze({ offer, warm, cancel, get room() { return room; },
+    dispose() { disposed = true; cancel(); } });
+}

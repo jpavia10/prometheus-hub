@@ -5,6 +5,7 @@
    (lab/integration/, <html data-ptx-candidate>) or localStorage "prometheus.ptx" === "1".
    Settings (localStorage): prometheus.ptx.level = direct|expressive|immersive, prometheus.ptx.media = media origin override,
    prometheus.ptx.sound = "1" to allow synthesized transition sound (audio focus still decides). */
+import { createInteriorCoordinator, interiorUnlocked } from "./interior-lifecycle.mjs";
 const HERE = new URL("../", import.meta.url);   // .../lab/transitions/
 const ROOT = new URL("../../", HERE);           // Hub root
 function get(k, d) { try { const v = localStorage.getItem("prometheus.ptx" + (k ? "." + k : "")); return v == null ? d : v; } catch { return d; } }
@@ -24,11 +25,31 @@ if (typeof window !== "undefined" && enabled() && !window.__ptxAdapter) {
   const player = createTransitionPlayer({ level: get("level", "expressive"), mediaBase: get("media", null), sound: get("sound", "0") === "1" && shared, hooks });
   // prometheus.ptx.lateMs: test-only override of the "page already usable" cut-off (feature checks on a slow emulator).
   const lateMs = Math.min(20000, Math.max(500, +get("lateMs", "2500") || 2500));
-  const handle = installAdapter({ player, root: ROOT.href, hereHref: HERE.href, runtime, lateMs });
+  const ROOMS = {
+    athenaeum: { load: () => import("../athenaeum/hall.mjs"), fn: "offerHall", pref: "athenaeum.hall" },
+    foundry: { load: () => import("../foundry/workshop.mjs"), fn: "offerWorkshop", pref: "foundry.workshop" },
+    hearth: { load: () => import("../hearth/home.mjs"), fn: "offerHome", pref: "hearth.home" },
+  };
+  const imports = new Map();
+  let handle;
+  const rooms = createInteriorCoordinator({
+    allowed: id => handle?.page.kind === "pillar" && handle.page.id === id && interiorUnlocked(window, document),
+    preference: id => get(ROOMS[id].pref, "offer") !== "off",
+    loadRoom: async id => {
+      const spec = ROOMS[id];
+      if (!imports.has(id)) imports.set(id, spec.load().catch(e => { imports.delete(id); throw e; }));
+      const m = await imports.get(id);
+      return opts => m[spec.fn]({ ...opts, atmosphere: () => runtime.atmosphere() });
+    },
+  });
+  handle = installAdapter({ player, root: ROOT.href, hereHref: HERE.href, runtime, lateMs,
+    afterJourney: e => rooms.offer(e), onInvalidate: () => rooms.cancel() });
+  Object.defineProperty(handle, "hall", { get: () => rooms.room });
   handle.runtime = { source: runtime.source, contract: runtime.contract, atmosphere: runtime.atmosphere() };
   handle.audioFocus = focus || {}; handle.audioStats = audioStats; // tests: acquisitions and active leases // tests read getActiveCount() to prove the lease is released
   handle.bootMs = Math.round(performance.now() - t0);
   window.__ptxAdapter = handle;
-  addEventListener("pagehide", (e) => { if (!e.persisted) runtime.dispose(); });
+  addEventListener("pagehide", (e) => { rooms.cancel(); if (!e.persisted) { rooms.dispose(); runtime.dispose(); } });
   handle.start();
+  if (handle.page.kind === "pillar") (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => rooms.warm(handle.page.id));
 }
