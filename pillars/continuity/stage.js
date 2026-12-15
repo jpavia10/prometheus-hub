@@ -10,10 +10,10 @@
     readouts(X) {
       const vState = X.unlocked ? "UNLOCKED" : X.vault ? "SEALED" : "UNSEEDED";
       return [
-        { v: `${X.pct}%`, k: "Binder readiness", tone: X.pct >= 80 ? "good" : "warn" },
+        { v: X.pct == null ? "locked" : `${X.pct}%`, k: "Binder readiness", tone: X.pct != null && X.pct >= 80 ? "good" : "warn" },
         { v: vState, k: "AES-256-GCM vault", tone: X.vault ? "good" : "" },
-        { v: "250k iter", k: "PBKDF2-SHA256 KDF" },
-        { v: X.sections.length, k: "Non-secret locators" },
+        { v: "PBKDF2", k: "Key stretching" },
+        { v: X.unlocked ? X.sections.length : "locked", k: "Binder locators" },
       ];
     },
     draw(g, S, I) {
@@ -23,7 +23,7 @@
       I.arc(g, cx, cy, R, 0, Math.PI * 2, A, 1.2, 0.24);
       I.arc(g, cx, cy, R * 0.68, 0, Math.PI * 2, col, 1.4, 0.28);
 
-      const readyFrac = Math.max(0.05, D.pct / 100);
+      const readyFrac = Math.max(0.05, (D.pct || 0) / 100);
       I.glow(g, col, 16);
       I.arc(g, cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * readyFrac, A, 2.8, 0.9);
       I.noGlow(g);
@@ -37,7 +37,7 @@
       }
 
       I.text(g, D.unlocked ? "UNLOCKED IN RAM" : D.vault ? "AES-GCM SEALED" : "UNINITIALIZED", cx, cy - 6, { size: 13, weight: 600, align: "center", color: "#ffffff" });
-      I.text(g, `${D.pct}% BINDER READY · ZERO PLAINTEXT`, cx, cy + 12, { size: 9, align: "center", color: A });
+      I.text(g, D.unlocked ? `${D.pct}% BINDER READY` : "VAULT SEALED IN THIS BROWSER", cx, cy + 12, { size: 9, align: "center", color: A });
     },
   });
 })();

@@ -146,6 +146,7 @@
   }
 
   let unlockedText = null;
+  let editorDirty = false;
   /* Bumped by every lock, seal, load and import (2026-12-10, SEC-01): an unlock still deriving its key when one of them happens is
      dropped, so locking can no longer be undone by a slow unlock finishing afterwards. */
   let vaultOp = 0;
@@ -154,14 +155,20 @@
     encryptText,
     decryptVault,
     data: () => {
-      const sections = S.list("sections"), vault = S.get("vault", null);
+      /* C06 (2026-12-14, V4.1 round 8): while locked, same-origin callers (stage readouts included)
+         get no section names/locators, no readiness, and no vault parameters — only that a sealed
+         vault exists. The checklist's own locked visibility is an owner classification decision
+         and is deliberately not changed here. */
+      const vault = S.get("vault", null);
+      if (unlockedText === null) return { sections: [], pct: null, vault: vault ? { sealed: true } : null, unlocked: false };
+      const sections = S.list("sections");
       const ready = sections.filter((s) => s.status === "ready").length;
       const pct = sections.length ? Math.round((ready / sections.length) * 100) : 0;
       return {
         sections,
         pct,
         vault: vault ? { v: vault.v, kdf: vault.kdf, iter: vault.iter, cipher: vault.cipher, updatedAt: vault.updatedAt } : null,
-        unlocked: unlockedText !== null,
+        unlocked: true,
       };
     },
   };
@@ -175,12 +182,12 @@
     </div>
     <section id="co-pane-vault" class="grid">
       <div class="glass span-7">
-        <h2>Zero-Knowledge WebCrypto Vault</h2>
+        <h2>Encrypted Vault (this browser)</h2>
         <div class="vault-banner" id="co-vstate">Checking vault status...</div>
         <form class="form" id="co-unlock-form" autocomplete="off">
           <label class="f wide">Passphrase (min 8 chars · never saved)<input name="pass" id="co-pass" type="password" minlength="8" required autocomplete="new-password" placeholder="Enter master passphrase to unlock or seal"></label>
           <button class="btn" id="co-btn-unlock" type="submit">Unlock Vault</button>
-          <button class="btn quiet" id="co-btn-lock" type="button" hidden>Lock &amp; Wipe Memory</button>
+          <button class="btn quiet" id="co-btn-lock" type="button" hidden>Lock &amp; Clear Editor</button>
         </form>
         <div id="co-editor" style="margin-top:12px">
           <label class="f wide" for="co-plain">Runbook / Legacy Instructions (encrypted only when you click Encrypt &amp; Seal)</label>
@@ -197,7 +204,7 @@
       <div class="glass lit span-5">
         <h2>Entropy Meter &amp; Recovery Sheet</h2>
         <p class="sub">Evaluates passphrase strength live in RAM + compiles a printable non-secret recovery sheet.</p>
-        <div id="co-meter" class="kv"><span>Passphrase entropy</span><b>0 bits (Type above to check)</b></div>
+        <div id="co-meter" class="kv"><span>Passphrase check</span><b>Type above to check length and common patterns</b></div>
         <div id="co-readiness" style="margin-top:8px"></div>
         <div class="row-actions" style="margin-top:12px">
           <button class="btn quiet small" id="co-print" type="button">Export Recovery Sheet (.txt)</button>
@@ -297,14 +304,15 @@
   if ($("#co-aq")) { $("#co-aq").addEventListener("input", paintAccounts); paintAccounts(); }
 
   function paint() {
-    const vault = S.get("vault", null), D = window.CONTINUITY.data();
+    const vault = S.get("vault", null), D = { sections: S.list("sections") };
     const banner = $("#co-vstate");
     if (unlockedText !== null) {
       banner.textContent = `UNLOCKED IN RAM · Edit above and click "Encrypt & Seal Vault" to re-encrypt before locking.`;
-      $("#co-plain").value = unlockedText;
+      /* C08: a repaint (checklist action, store event) must not discard unsaved edits. */
+      if (!editorDirty) $("#co-plain").value = unlockedText;
       $("#co-btn-lock").hidden = false;
     } else if (vault) {
-      banner.textContent = `SEALED ON DISK · ${vault.cipher} · ${vault.kdf} (${vault.iter.toLocaleString()} iterations) · Updated ${vault.updatedAt || "today"}`;
+      banner.textContent = `SEALED IN THIS BROWSER · Enter the passphrase to unlock.`;
       $("#co-btn-lock").hidden = true;
     } else {
       banner.textContent = `NO VAULT YET · Compose legacy runbook notes below, enter a passphrase (min 8 chars), and click "Encrypt & Seal Vault".`;
@@ -317,8 +325,8 @@
     if (prev && prev.vault) $("#co-btn-prev").title = `Kept ${String(prev.savedAt || "").slice(0, 10)} when the vault was last replaced (still encrypted)`;
 
     $("#co-envelope").replaceChildren(vault
-      ? h("div.mono-box", null, `Authenticated Envelope v${vault.v} · Salt(${vault.salt.slice(0, 12)}…) · IV(${vault.iv.slice(0, 10)}…) · Ciphertext(${vault.ct.length} b64 chars)`)
-      : h("p.stat-s", null, "Nothing encrypted yet. Zero plaintext secrets exist in localStorage."));
+      ? h("div.mono-box", null, "A sealed vault is stored in this browser. Its contents open only with the passphrase.")
+      : h("p.stat-s", null, "Nothing encrypted yet."));
 
     const secNo = (i) => "§ " + String(i + 1).padStart(2, "0");
 
@@ -375,21 +383,31 @@
     const rdBox = document.getElementById("co-readiness");
     if (rdBox) {
       rdBox.innerHTML = `<div class="kv"><span>Binder readiness</span><b>${ready} / ${D.sections.length} (${Math.round(ready / tot * 100)}%)</b></div>`
-        + `<div class="kv"><span>Cipher &amp; KDF</span><b>AES-256-GCM / PBKDF2 ${Math.round(((S.get("vault", null) || {}).iter || KDF_ITERATIONS) / 1000)}k</b></div>`
+        + `<div class="kv"><span>Encryption</span><b>AES-256-GCM, key stretched with PBKDF2</b></div>`
         + `<div class="kv"><span>Open items on the docket</span><b>${D.sections.length - ready} of ${D.sections.length} chapters</b></div>`;
     }
   }
 
+  const plainIn = document.getElementById("co-plain");
+  if (plainIn) plainIn.addEventListener("input", () => { editorDirty = unlockedText !== null && plainIn.value !== unlockedText; });
   const passIn = document.getElementById("co-pass");
   if (passIn) {
     passIn.addEventListener("input", () => {
+      /* C07: a character-pool bit count rated "Password123!" near-strong. Report only what can be
+         honestly checked here — length, character classes, and common/guessable patterns — with
+         no entropy-bit or time-to-crack promise. */
       const p = passIn.value || "";
-      let pool = 0;
-      if (/[a-z]/.test(p)) pool += 26; if (/[A-Z]/.test(p)) pool += 26;
-      if (/\d/.test(p)) pool += 10; if (/[^A-Za-z0-9]/.test(p)) pool += 32;
-      const bits = p.length && pool ? Math.round(p.length * Math.log2(pool)) : 0;
-      const tier = bits >= 80 ? "Strong (centuries+)" : bits >= 56 ? "Moderate (use longer phrase)" : "Weak";
-      $("#co-meter").innerHTML = `<span>Passphrase entropy (RAM only)</span><b>${bits} bits · ${tier}</b>`;
+      const classes = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((r) => r.test(p)).length;
+      const lower = p.toLowerCase();
+      const common = /(password|passw0rd|qwerty|letmein|welcome|admin|iloveyou|monkey|dragon|football|sunshine|master|shadow|superman|trustno1|123456|12345|1234|abcd|1111|0000)/.test(lower);
+      const repeated = /(.)\1\1/.test(p);
+      let score = p.length + classes * 2 - (common ? 14 : 0) - (repeated ? 4 : 0);
+      const tier = !p ? "Type above to check length and common patterns"
+        : common ? "Weak — contains a common, guessable pattern; use a longer unique phrase"
+        : score >= 24 ? "Longer and varied — still keep it unique to this vault"
+        : score >= 16 ? "Moderate — a longer phrase is better"
+        : "Weak — use a longer phrase";
+      $("#co-meter").innerHTML = `<span>Passphrase check (this page only)</span><b>${p.length} characters · ${classes} character class${classes === 1 ? "" : "es"} · ${tier}</b>`;
     });
   }
   const printBtn = document.getElementById("co-print");
@@ -398,19 +416,19 @@
       const vault = S.get("vault", null), secs = S.list("sections");
       const sheet = [
         `SOVEREIGN CONTINUITY RECOVERY SHEET — ${day()}`,
-        `IMPORTANT: This sheet holds ZERO secrets or passphrases.`,
+        `IMPORTANT: No passphrase or vault contents are on this sheet, but it lists where things are kept — store it like a sensitive document.`,
         ``,
-        `1. VAULT ENVELOPE METADATA`,
-        vault ? `Cipher: ${vault.cipher} | KDF: ${vault.kdf} (${vault.iter} iterations) | Salt: ${vault.salt} | Updated: ${vault.updatedAt}` : `Status: No vault sealed yet.`,
+        `1. VAULT`,
+        vault ? `A sealed vault exists in the browser where it was created (AES-256-GCM, PBKDF2 key stretching). It opens only with its passphrase; this sheet cannot open it.` : `Status: No vault sealed yet.`,
         ``,
-        `2. NON-SECRET PHYSICAL & DIGITAL LOCATORS`,
+        `2. PHYSICAL & DIGITAL LOCATORS`,
         ...secs.map((s, i) => `${i + 1}. [${s.status.toUpperCase()}] ${s.name} -> ${s.locator}`),
         ``,
         `3. DECRYPTION INSTRUCTIONS`,
         `Open Prometheus Hub -> Continuity Sovereign Vault, load .vault.json (or local browser storage), enter master passphrase.`
       ].join("\n");
       download(`continuity_recovery_sheet_${day()}.txt`, sheet);
-      toast("Downloaded non-secret recovery sheet");
+      toast("Downloaded recovery sheet — it lists locators, store it carefully");
     };
   }
 
@@ -418,6 +436,7 @@
   function lockVault(message) {
     vaultOp++;
     unlockedText = null;
+    editorDirty = false;
     $("#co-plain").value = "";
     $("#co-unlock-form").pass.value = "";
     if (message) toast(message);
@@ -455,6 +474,7 @@
       if (my !== vaultOp) return;
       if (!vaultUnchangedSince(vault)) { toast("The vault changed in another tab while unlocking: unlock again to see the current vault"); paint(); return; }
       unlockedText = text;
+      editorDirty = false;
       e.target.pass.value = "";
       toast("Vault decrypted into memory");
       paint();
@@ -506,7 +526,7 @@
     }
   });
 
-  $("#co-btn-lock").addEventListener("click", () => lockVault("Vault locked — plaintext wiped from DOM & memory"));
+  $("#co-btn-lock").addEventListener("click", () => lockVault("Vault locked — editor and passphrase fields cleared"));
 
   $("#co-btn-dl").addEventListener("click", () => {
     const vault = S.get("vault", null);
