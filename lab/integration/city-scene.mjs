@@ -7,6 +7,13 @@ export function scenePolicy(id,allowed=true){
  if(!allowed||!p||p.status==="planned"||p.privacy==="neutral-private-threshold")return {profile:p||null,mount:false};
  return {profile:p,mount:true};
 }
+// A foreground cinematic and the city compositor must never animate together.
+export function presentationView(readView,doc){
+ const view=readView();
+ if(!view)return null;
+ const covered=!!doc?.hidden||!!doc?.querySelector?.(".ptx-overlay,.ptx-veil,#first-fire[open]");
+ return {...view,show:!!view.show&&!covered};
+}
 export function attachCityScene({host,root,readView,mayRead=()=>true,mount=mountScene}){
  let current=null,abort=null,field=null,activeMount=null,generation=0,dead=false,failedScene=null;
  const style=(n,s)=>Object.assign(n.style,s);
@@ -44,7 +51,7 @@ export function attachCityScene({host,root,readView,mayRead=()=>true,mount=mount
   n.append(glass,layer,weather);root.insertBefore(n,root.querySelector("#glass")||root.querySelector("#pins")||null);
   host.runtime.interactions.engine.activateScene(profile);root.dataset.sharedAtmosphere="pending";
   Promise.resolve().then(()=>{if(ctrl.signal.aborted||!permitted())return null;return mount(n,{profile,world:host.runtime.world,signal:ctrl.signal,interactions:host.runtime.interactions.engine,assets:{glass,layer,weather,readView:()=>{if(!permitted())return null;try{const v=readView();return v?.id===profile.id&&v.show?v:null;}catch{return null;}},onGovernorTier:t=>{if(!dead&&g===generation&&permitted())host.setGovernorTier(t);}}});}).then(result=>{
-   if(!result){if(!dead&&g===generation){clear();host.setSceneProfile(null);root.dataset.sharedAtmosphere="unavailable";}return;}
+   if(!result){if(!dead&&g===generation){clear();host.setSceneProfile(null);if(!permitted()){root.dataset.sharedAtmosphere="locked";}else{failedScene=view.id;root.dataset.sharedAtmosphere="unavailable";}}return;}
    if(dead||g!==generation){result.dispose();return;}
    activeMount=result;project();
   }).catch(()=>{if(g===generation){clear();failedScene=view.id;root.dataset.sharedAtmosphere="unavailable";}});

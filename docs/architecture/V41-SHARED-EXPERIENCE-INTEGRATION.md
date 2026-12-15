@@ -76,3 +76,7 @@ Grok #122 exact head 05c2b88c38d37b530b078218d6905655367f0aad preserves all 16 s
 ## Shared privacy boundary reconciliation
 
 Carbon's catalog marks Continuity neutral-private-threshold; Grok's runtime had omitted it from the protected list. The shared candidate now rejects Continuity descriptor requests, pending/return/debug paths, protects departures from a private page and stops pending/active transitions on lock (including unavailable storage). Existing standalone art descriptors remain evidence only, not runtime permission. Four direct pure-policy assertions passed; two additional asynchronous fixtures submitted, full CI/browser proof pending. This is a conservative integration decision, not a change to Continuity vault or other protected app internals.
+
+## Shared compositor scheduling
+
+The city background now pauses behind Grok's foreground overlay/veil, First Fire, and hidden-document state. It resumes the existing mount instead of rebuilding it; late replacement art is observed even in static mode. Permission loss before the deferred mount clears the field without invoking the compositor. Seven isolated policy/lifecycle JS fixtures passed with synthetic DOM/abort/profile stubs. The actual browser and frame-budget checks remain outstanding. No production entrypoint or pillar UI was modified.
