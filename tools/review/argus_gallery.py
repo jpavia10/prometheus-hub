@@ -102,5 +102,15 @@ with sync_playwright() as p:
     assert pg.evaluate("""async()=>await new Promise((resolve,reject)=>{const q=indexedDB.open('prometheus-argus');q.onerror=reject;q.onsuccess=()=>{const db=q.result,t=db.transaction('photos','readonly'),r=t.objectStore('photos').get('protected-proof');t.oncomplete=()=>{db.close();resolve(r.result?.caption==='SYNTHETIC PROTECTED PHOTO')};t.onerror=reject;}})""")
     assert pg.evaluate("localStorage.getItem('prometheus.argus.idbMeta')===null && localStorage.getItem('prometheus.argus.idbSnapshot')===null")
     print("PASS legacy album and stage: no protected requests, neutral link, protected-labelled local row preserved")
+    # The real stage must redraw even in still mode as bounded thumbnails decode.
+    pg.evaluate("""async()=>{const canvas=document.createElement('canvas');canvas.width=80;canvas.height=60;canvas.getContext('2d').fillRect(0,0,80,60);const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));await new Promise((resolve,reject)=>{const q=indexedDB.open('prometheus-argus');q.onerror=reject;q.onsuccess=()=>{const db=q.result,t=db.transaction('photos','readwrite'),s=t.objectStore('photos');for(let i=0;i<30;i++)s.put({id:'stage-'+i,pillar:'Hearth',caption:'Synthetic stage '+i,width:80,height:60,blob});t.oncomplete=()=>{db.close();resolve()};t.onerror=reject;}});window.dispatchEvent(new Event('argus:changed'));}""")
+    pg.wait_for_function("""()=>JSON.stringify([...document.querySelectorAll('.pk-stage .pk-read b')].map(e=>e.textContent))===JSON.stringify(['30','24','14'])""")
+    assert not attempts
+    pg.evaluate("""()=>{const lock=document.createElement('div');lock.id='pk-lock';document.body.append(lock);window.dispatchEvent(new Event('pk:lock'));}""")
+    pg.wait_for_function("""()=>JSON.stringify([...document.querySelectorAll('.pk-stage .pk-read b')].map(e=>e.textContent))===JSON.stringify(['—','0','0'])""")
+    pg.evaluate("""()=>{document.querySelector('#pk-lock').remove();window.dispatchEvent(new Event('pk:lock'));}""")
+    pg.wait_for_function("""()=>JSON.stringify([...document.querySelectorAll('.pk-stage .pk-read b')].map(e=>e.textContent))===JSON.stringify(['30','24','14'])""")
+    assert not attempts
+    print("PASS stage: bounded 24 decoded thumbnails / 14 ring slots, still redraw and lock cleanup")
     ctx.close()
     browser.close()

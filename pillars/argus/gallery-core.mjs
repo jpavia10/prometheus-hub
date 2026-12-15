@@ -32,12 +32,12 @@ export function openArchive(factory=globalThis.indexedDB){
   req.onsuccess=()=>{const db=req.result;if(settled){db.close();return;}settled=true;if(!db.objectStoreNames.contains("photos")){db.close();return resolve(null);}db.onversionchange=()=>db.close();resolve(db);};
  });
 }
-export function scanIndex(db,limit=MAX_INDEX){
+export function scanIndex(db,limit=MAX_INDEX,shouldContinue=()=>true){
  if(!db)return Promise.resolve({rows:[],truncated:false,invalid:0});
  return new Promise((resolve,reject)=>{
   const tx=db.transaction("photos","readonly"),req=tx.objectStore("photos").openCursor();
   const rows=[],seen=new Set(),conflicts=new Set();let truncated=false,invalid=0;
-  req.onsuccess=()=>{const c=req.result;if(!c)return;if(c.value&&!policy.allowPhoto(c.value)){c.continue();return;}const m=metadata(c.value);if(!m){invalid++;c.continue();return;}if(seen.has(m.id)){conflicts.add(m.id);invalid++;c.continue();return;}
+  req.onsuccess=()=>{if(!shouldContinue()){try{tx.abort();}catch{}return;}const c=req.result;if(!c)return;if(c.value&&!policy.allowPhoto(c.value)){c.continue();return;}const m=metadata(c.value);if(!m){invalid++;c.continue();return;}if(seen.has(m.id)){conflicts.add(m.id);invalid++;c.continue();return;}
    if(rows.length>=limit){truncated=true;return;}seen.add(m.id);rows.push(m);c.continue();};
   tx.oncomplete=()=>resolve({rows:rows.filter(r=>!conflicts.has(r.id)),truncated,invalid:invalid+conflicts.size});
   tx.onerror=tx.onabort=()=>reject(Error("Photo metadata index could not be read."));
@@ -65,6 +65,10 @@ export function exactPhoto(db,id){
   };
   tx.onerror=tx.onabort=()=>reject(Error("Photo is unavailable."));
  });
+}
+/** Ring uses the same bounded preview policy as the gallery. No raw bytes retained in the index. */
+export function ringCandidates(rows){
+ return rows.filter(m=>m.hasBlob&&m.width&&m.height&&m.width*m.height<=MAX_PREVIEW_PIXELS&&m.bytes<=32*1024*1024).slice(0,PAGE_SIZE);
 }
 export async function thumbnail(row){
  const m=metadata(row);if(!m||!m.hasBlob||!supportedRaster(row.blob)||!m.width||!m.height||m.width*m.height>MAX_PREVIEW_PIXELS||m.bytes>32*1024*1024)return null;

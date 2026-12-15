@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {metadata,photoRef,photoId,filterPage,urlPool,PAGE_SIZE,exactPhoto,supportedRaster,openArchive} from "../../pillars/argus/gallery-core.mjs";
+import {metadata,photoRef,photoId,filterPage,urlPool,PAGE_SIZE,exactPhoto,supportedRaster,openArchive,ringCandidates,scanIndex} from "../../pillars/argus/gallery-core.mjs";
 test("large metadata collection can be navigated beyond first 400 without loading image bytes",()=>{
  const rows=Array.from({length:2401},(_,i)=>metadata({id:"p"+i,caption:"Photo "+i,pillar:i%2?"Hearth":"Other",pairId:"album",tags:["proof"]}));
  const result=filterPage(rows,{page:100});
@@ -65,4 +65,18 @@ test("explicit protected legacy labels are not exposed in the gallery or exact l
  assert.equal(JSON.stringify(original),before);
  const db={transaction(){const tx={objectStore:()=>({get:key=>({result:key==="hidden"?protectedRow:undefined})})};queueMicrotask(()=>tx.oncomplete());return tx;}};
  assert.equal(await exactPhoto(db,"hidden"),null);
+});
+
+test("signature ring uses bounded preview candidates without retaining original bytes",()=>{
+ const rows=Array.from({length:60},(_,i)=>({id:String(i),hasBlob:true,width:80,height:60,bytes:400}));
+ rows.unshift({id:"huge",hasBlob:true,width:100000,height:100000,bytes:400},{id:"unknown",hasBlob:true,width:null,height:10,bytes:400},{id:"oversized",hasBlob:true,width:80,height:60,bytes:33*1024*1024},{id:"empty",hasBlob:false,width:80,height:60,bytes:null});
+ const selected=ringCandidates(rows);
+ assert.equal(selected.length,24);assert.equal(selected[0].id,"0");assert.equal(selected.at(-1).id,"23");
+});
+test("metadata scan aborts before accessing a stale cursor value",async()=>{
+ let reads=0,aborts=0;const req={result:{get value(){reads++;throw Error("stale row accessed");}}};
+ const tx={objectStore:()=>({openCursor:()=>req}),abort(){aborts++;this.onabort();}};
+ const result=scanIndex({transaction:()=>tx},50000,()=>false);
+ req.onsuccess();await assert.rejects(result,/could not be read/);
+ assert.equal(reads,0);assert.equal(aborts,1);
 });
