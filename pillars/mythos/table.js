@@ -164,6 +164,8 @@
     if (path === "at") return v ? placeName(v) : "nowhere";
     if (path === "pending") return v ? (eventOf(v) || { title: v }).title : "answered";
     if (/^quest\./.test(path)) return v ? "done" : "open";
+    if (/^opened\./.test(path)) return v ? "open" : "not yet";
+    if (/^lost\./.test(path)) return v ? "lost" : "still possible";
     if (/^rule\./.test(path)) return v ? "spent" : "ready";
     if (/^held\./.test(path)) return holderName(v);
     if (/^due\./.test(path)) { const m = /^(\d+):(.+)$/.exec(v || ""); return m ? `${m[2]} on turn ${m[1]}` : "settled"; }
@@ -557,11 +559,12 @@
       })) : null);
     }
     if ((world.items || []).length) scene.append(packView(held, here, marks));
-    const qs = world.quests || [];
+    /* quests still waiting for their chance stay hidden on the table; a lost one stays, struck through, so the loss is seen */
+    const qstate = (q) => (E.questState ? E.questState(world, world, q) : (marks.done || []).includes(q.id) ? "done" : "open");
+    const qs = (world.quests || []).filter((q) => qstate(q) !== "waiting");
     if (qs.length) {
-      const done = new Set(marks.done || []);
-      scene.append(el("ul", { class: "lt-qstrip", "aria-label": "Quests" }, ...qs.map((q) => el("li", { class: "lt-q" + (done.has(q.id) ? " lt-q-done" : "") },
-        el("i", { class: "lt-qseal", "aria-hidden": "true" }), el("b", { text: q.title }), el("span", { text: done.has(q.id) ? "Done" : q.text || q.goal })))));
+      scene.append(el("ul", { class: "lt-qstrip", "aria-label": "Quests" }, ...qs.map((q) => { const st = qstate(q); return el("li", { class: "lt-q" + (st === "done" ? " lt-q-done" : st === "lost" ? " lt-q-lost" : "") },
+        el("i", { class: "lt-qseal", "aria-hidden": "true" }), el("b", { text: q.title }), el("span", { text: st === "done" ? "Done" : st === "lost" ? "Lost" : (q.text || q.goal) + (q.closes ? ` · lost if ${q.closes}` : "") })); })));
     }
   }
 
@@ -732,7 +735,8 @@
     const actorName = (id) => { const a = world.characters.find((c) => c.id === id) || (world.entities || []).find((e) => e.id === id); return a ? a.name : id; };
     items(".lt-agendas", "agendas", "Agenda", (a) => [el("b", { text: `${actorName(a.who)}: ${a.goal}` + ((marks.over || []).includes(a.id) ? " · over" : "") }),
       el("small", { text: `Acts ${/^(every|while|on|each)\b/i.test(a.when) ? a.when : "when " + a.when}: ${a.then}` + (a.until ? ` · ends when ${a.until}` : "") }), a.text ? el("span", { text: a.text }) : null]);
-    items(".lt-quests", "quests", "Quest", (q) => [el("b", { text: q.title + ((marks.done || []).includes(q.id) ? " · done" : "") }), el("small", { text: "Done when " + q.goal }), q.text ? el("span", { text: q.text }) : null]);
+    items(".lt-quests", "quests", "Quest", (q) => { const st = E.questState ? E.questState(world, world, q) : (marks.done || []).includes(q.id) ? "done" : "open";
+      return [el("b", { text: q.title + (st === "open" ? "" : ` · ${st === "waiting" ? "not open yet" : st}`) }), el("small", { text: "Done when " + q.goal + (q.opens ? ` · opens when ${q.opens}` : "") + (q.closes ? ` · lost if ${q.closes}` : "") }), q.text ? el("span", { text: q.text }) : null]; });
     items(".lt-rules", "rules", "Rule", (r) => [el("b", { text: r.name + (r.once ? ((marks.spent || []).includes(r.id) ? " · once, spent" : " · once") : "") }), el("small", { text: `When ${r.when}: ${r.then}` }), r.text ? el("span", { text: r.text }) : null]);
     items(".lt-events", "events", "Event", (e) => [el("b", { text: e.title + (marks.pending === e.id ? " · waiting" : "") }),
       el("small", { text: `${e.chance} in 100 each turn` + (e.when ? (E.isJourney && E.isJourney(e.when) ? " on the road" : ` while ${e.when}`) : "") + (e.then ? ` · then ${e.then}` : "") }),
@@ -807,6 +811,8 @@
     { kind: "Quest", title: "Add a quest", fields: [
       { k: "title", label: "Title", max: 80, ph: "Make landfall" },
       { k: "goal", label: "Done when", max: 200, ph: "at Ember Isle" },
+      { k: "opens", label: "Opens when (optional; hidden until then)", max: 200, ph: "fact: The map was found" },
+      { k: "closes", label: "Lost if, first (optional)", max: 200, ph: "fact: The ship sailed without us" },
       { k: "text", label: "What it's about (optional)", area: true, max: 500, wide: true, ph: "Find solid ground." }] },
     { kind: "Kind", title: "Add a kind to the codex", note: "A kind is anything this world has several of: guilds, moons, laws, ships, gods. Nothing is here until you add it.", fields: [
       { k: "label", label: "Name", max: 40, ph: "Guild" },
@@ -911,7 +917,7 @@
     if (kind === "Relation") { set("a", charName(it.a)); set("b", charName(it.b)); set("label", it.label); set("value", it.value); set("min", it.min); set("max", it.max); for (const s of f.form.querySelectorAll("select[data-chars]")) s.disabled = true; }
     if (kind === "Rule") { set("name", it.name); set("when", it.when); set("then", it.then); set("text", it.text); set("once", it.once); }
     if (kind === "Event") { set("title", it.title); set("chance", it.chance); set("text", it.text); set("when", it.when); set("then", it.then); f.choices.replaceChildren(...(it.choices || []).map(choiceRow)); if (!f.choices.children.length) f.choices.append(choiceRow()); }
-    if (kind === "Quest") { set("title", it.title); set("goal", it.goal); set("text", it.text); }
+    if (kind === "Quest") { set("title", it.title); set("goal", it.goal); set("opens", it.opens); set("closes", it.closes); set("text", it.text); }
     if (kind === "Kind") { set("label", it.label); set("text", it.text); }
     if (kind === "Agenda") { set("who", it.who); set("goal", it.goal); set("when", it.when); set("then", it.then); set("until", it.until); set("text", it.text); }
     if (kind === "Entity") { set("kind", it.kind); set("name", it.name); set("place", it.place ? placeName(it.place) : ""); set("text", it.text); for (const s of f.form.querySelectorAll("select[data-kinds]")) s.disabled = true; }

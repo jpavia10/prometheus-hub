@@ -119,7 +119,7 @@
     const gains = ints.filter((f) => GAIN.test(f.label) && room(f, +1));
     const toggles = world.fields.filter((f) => f.type === "boolean" && world.values[f.id] !== true && words(f.label).some((w) => lower(intent).includes(w.replace(/(ed|s)$/, ""))));
     const memory = (world.facts || []).slice().reverse().find((f) => (here && mentions(f, here.name)) || (actor && mentions(f, actor.name))) || null;
-    const quest = (world.quests || []).find((q) => !(marks.done || []).includes(q.id)) || null;
+    const quest = (world.quests || []).find((q) => (E.questState ? E.questState(world, world, q) === "open" : !(marks.done || []).includes(q.id))) || null;
     /* items: the one the intent names, and whatever lies here to be found */
     const isPlace = (id) => (world.places || []).some((p) => p.id === id);
     const items = (world.items || []).filter((x) => x.qty > 0);

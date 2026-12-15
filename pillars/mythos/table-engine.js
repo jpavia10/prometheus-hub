@@ -113,6 +113,8 @@
     if (Array.isArray(m.spent) && m.spent.length) out.spent = m.spent.slice().sort();
     if (Array.isArray(m.done) && m.done.length) out.done = m.done.slice().sort();
     if (Array.isArray(m.over) && m.over.length) out.over = m.over.slice().sort();
+    if (Array.isArray(m.opened) && m.opened.length) out.opened = m.opened.slice().sort();
+    if (Array.isArray(m.lost) && m.lost.length) out.lost = m.lost.slice().sort();
     if (plain(m.due)) {
       const keys = Object.keys(m.due).filter((k) => typeof m.due[k] === "string" && m.due[k]).sort();
       if (keys.length) { out.due = {}; for (const k of keys) out.due[k] = m.due[k]; }
@@ -138,7 +140,7 @@
      "quest.<id>" (a quest that's done). slot(w, path) reads, parses and writes the value behind a path. */
   const ID = /^[a-z0-9-]{1,64}$/;
   const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas"].some((k) => some(w[k]));
-  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda)\.[a-z0-9-]{1,64})$/;
+  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost)\.[a-z0-9-]{1,64})$/;
   const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile"];
   const lower = (s) => String(s).toLowerCase();
   function work(w) {
@@ -316,6 +318,13 @@
       const id = m[1], def = { id: "due", label: "Foretold", type: "string" };
       return { path, label: "Foretold", type: "string", def, parse: (raw) => (raw === "" ? { value: "" } : readDue(w, raw).error ? { error: "That isn't something that can be foretold here." } : { value: raw }),
         get: (s) => (s.marks && s.marks.due && s.marks.due[id]) || "", set: (s, v) => setDue(s, id, v) };
+    }
+    if ((m = /^(opened|lost)\.([a-z0-9-]{1,64})$/.exec(path))) {
+      const key = m[1], q = (w.quests || []).find((x) => x.id === m[2]);
+      if (!q || !has(q, key === "opened" ? "opens" : "closes")) return null;
+      const def = { id: "mark", label: `${q.title} (${key === "opened" ? "open" : "lost"})`, type: "boolean", default: false };
+      return { path, label: def.label, type: "boolean", def, parse: (raw) => parseValue(def, raw),
+        get: (s) => !!(s.marks && s.marks[key] && s.marks[key].includes(q.id)), set: (s, v) => setMember(s, key, q.id, v) };
     }
     if ((m = /^agenda\.([a-z0-9-]{1,64})$/.exec(path))) {
       const a = (w.agendas || []).find((x) => x.id === m[1]);
@@ -532,12 +541,22 @@
     return errs;
   }
   function checkQuest(q) {
-    if (!plain(q) || !ID.test(q.id) || !keysOnly(q, ["id", "title", "goal", "text"])) return ["A quest is damaged."];
+    if (!plain(q) || !ID.test(q.id) || !keysOnly(q, ["id", "title", "goal", "text", "opens", "closes"])) return ["A quest is damaged."];
     const errs = [];
     if (!okName(q.title)) errs.push("A quest needs a title of up to 80 characters.");
     if (!okName(q.goal, 200)) errs.push(`${q.title}: say what completes it.`);
     if (!optText(q, "text", LIMITS.placeText)) errs.push(`${q.title}: the description is limited to ${LIMITS.placeText} characters.`);
+    if (!optText(q, "opens", 200) || !optText(q, "closes", 200)) errs.push(`${q.title}: bad opening or closing condition.`);
     return errs;
+  }
+  /** R16 opportunities: where a quest stands in a state. "waiting" until its "opens" condition first holds, then "open"
+      until it is "done", or "lost" if its "closes" condition holds first. Each step is a recorded mark, so it undoes. */
+  function questState(w, s, q) {
+    const m = (s && s.marks) || {};
+    if ((m.done || []).includes(q.id)) return "done";
+    if ((m.lost || []).includes(q.id)) return "lost";
+    if (has(q, "opens") && !(m.opened || []).includes(q.id)) return "waiting";
+    return "open";
   }
   function checkItem(x) {
     if (!plain(x) || !ID.test(x.id) || !keysOnly(x, ["id", "name", "text", "holder", "qty"])) return ["An item is damaged."];
@@ -663,7 +682,7 @@
     }
     if (has(w, "marks")) {
       const m = w.marks, n = normMarks(m);
-      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done", "due", "over"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
+      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done", "due", "over", "opened", "lost"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
       else {
         if (n.at && !places.some((p) => p.id === n.at)) errs.push("The party is somewhere that isn't in the world.");
         if (n.pending && !(w.events || []).some((e) => e.id === n.pending && some(e.choices))) errs.push("The waiting event isn't in the world.");
@@ -671,6 +690,11 @@
         for (const id of n.done || []) if (!(w.quests || []).some((q) => q.id === id)) errs.push("A finished quest isn't in the world.");
         for (const id of n.over || []) if (!(w.agendas || []).some((a) => a.id === id)) errs.push("A finished pursuit isn't in the world.");
         if (new Set(n.over || []).size !== (n.over || []).length) errs.push("The world's marks repeat.");
+        for (const k of ["opened", "lost"]) {
+          for (const id of n[k] || []) if (!(w.quests || []).some((q) => q.id === id && (k === "opened" ? has(q, "opens") : has(q, "closes")))) errs.push("A quest's chance is marked but the quest has no such condition.");
+          if (new Set(n[k] || []).size !== (n[k] || []).length) errs.push("The world's marks repeat.");
+        }
+        for (const id of n.lost || []) if ((n.done || []).includes(id)) errs.push("A quest is both done and lost.");
         if (new Set(n.spent || []).size !== (n.spent || []).length || new Set(n.done || []).size !== (n.done || []).length) errs.push("The world's marks repeat.");
         if (n.due) {
           const ids = Object.keys(n.due);
@@ -703,7 +727,10 @@
         for (const k of ["then", "else"]) if (has(c, k)) add(`Event "${e.title}", "${c.label}"`, readList(w, c[k]));
       }
     }
-    for (const q of w.quests || []) add(`Quest "${q.title}"`, readCond(w, q.goal));
+    for (const q of w.quests || []) {
+      add(`Quest "${q.title}"`, readCond(w, q.goal));
+      for (const k of ["opens", "closes"]) if (has(q, k)) add(`Quest "${q.title}"`, readCond(w, q[k]));
+    }
     for (const a of w.agendas || []) {
       const who = `${actorName(w, a.who)}'s pursuit "${a.goal}"`;
       add(who, readTrigger(w, a.when));
@@ -1012,8 +1039,10 @@
         if (digest(st) !== e.digestBefore) return { error: `Revision ${e.rev} can't be traced back: its record doesn't rebuild the earlier definition.` };
         continue;
       }
+      /* read each change against the definition the world had at that point (st, with earlier definitions restored), so a
+         later definition change (a stat or a quest condition removed) doesn't strand the history before it */
       for (const c of e.changes) {
-        const sl = slot(w, c.field);
+        const sl = slot(st, c.field);
         if (!sl || sl.get(st) !== c.to) return { error: `Revision ${e.rev} records a change the state doesn't show.` };
         const back = sl.parse(c.from);
         if (back.error || back.value !== c.from) return { error: `Revision ${e.rev} records an earlier value that doesn't fit ${sl.label}.` };
@@ -1371,10 +1400,19 @@
         if (met()) { touch(sl); sl.set(st, true); beat("meanwhile", `${who} has what they were after: ${a.goal}.`); }
       }
       for (const q of world.quests || []) {
-        const sl = slot(world, "quest." + q.id);
-        if (sl.get(st) || !readCond(world, q.goal).test(st)) continue;
-        touch(sl); sl.set(st, true);
-        beat("quest", `Quest complete: ${q.title}.`);
+        if (questState(world, st, q) === "waiting") {
+          if (!readCond(world, q.opens).test(st)) continue;
+          const so = slot(world, "opened." + q.id); touch(so); so.set(st, true);
+          beat("quest", `A new chance: ${q.title}.${q.text ? " " + q.text : ""}`);
+        }
+        if (questState(world, st, q) !== "open") continue;
+        if (readCond(world, q.goal).test(st)) {
+          const sl = slot(world, "quest." + q.id); touch(sl); sl.set(st, true);
+          beat("quest", `Quest complete: ${q.title}.`);
+        } else if (has(q, "closes") && readCond(world, q.closes).test(st)) {
+          const sl = slot(world, "lost." + q.id); touch(sl); sl.set(st, true);
+          beat("quest", `The chance is gone: ${q.title}.`);
+        }
       }
       if (chose || (st.marks && st.marks.pending) || !some(world.events)) return;
       const open = world.events.filter((e) => !e.when || (isJourney(e.when) ? moved : readCond(world, e.when).test(st)));
@@ -1546,7 +1584,7 @@
   }
   function makeQuest(input, w, old) {
     const q = { id: old ? old.id : tidy(input.id) || newId("qu"), title: tidy(input.title), goal: tidy(input.goal) };
-    setOpt(q, "text", input.text);
+    setOpt(q, "text", input.text); setOpt(q, "opens", input.opens); setOpt(q, "closes", input.closes);
     return { item: q };
   }
   function makeItem(input, w, old) {
@@ -1582,7 +1620,7 @@
       items.splice(i, 1);
       if (kind.key === "places") for (const p of items) if (p.links) { p.links = p.links.filter((x) => x !== gone.id); if (!p.links.length) delete p.links; }
       if (kind.key === "rules" && marks.spent) next.marks = { ...marks, spent: marks.spent.filter((x) => x !== gone.id) };
-      if (kind.key === "quests" && marks.done) next.marks = { ...marks, done: marks.done.filter((x) => x !== gone.id) };
+      if (kind.key === "quests") { const mk = { ...(next.marks || {}) }; for (const k of ["done", "opened", "lost"]) if (mk[k]) mk[k] = mk[k].filter((x) => x !== gone.id); next.marks = mk; }
       if (kind.key === "agendas" && marks.over) next.marks = { ...marks, over: marks.over.filter((x) => x !== gone.id) };
       settle(next);
       if (items.length) next[kind.key] = items; else delete next[kind.key];
@@ -1596,6 +1634,8 @@
     if (items.some((x, j) => j !== i && x.id === made.item.id)) return { error: "That id is already used." };
     if (i >= 0) items[i] = made.item; else items.push(made.item);
     next[kind.key] = items;
+    /* a quest that loses its opening or closing condition forgets that it opened or was lost */
+    if (kind.key === "quests") { const mk = { ...(next.marks || {}) }; if (!made.item.opens && mk.opened) mk.opened = mk.opened.filter((x) => x !== made.item.id); if (!made.item.closes && mk.lost) mk.lost = mk.lost.filter((x) => x !== made.item.id); next.marks = mk; settle(next); }
     /* a rule that stops being "once" forgets that it fired */
     if (kind.key === "rules" && !made.item.once && marks.spent) { next.marks = { ...marks, spent: marks.spent.filter((x) => x !== made.item.id) }; settle(next); }
     return { note: `${verb === "add" ? "Added" : "Changed"} ${kind.name(made.item)}`, item: made.item };
@@ -1914,7 +1954,7 @@
     const marks = world.marks || {};
     const ev = marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null;
     const here = marks.at ? placeOf(world, marks.at) : null;
-    const open = (world.quests || []).filter((q) => !slot(world, "quest." + q.id).get(world)).map((q) => q.title);
+    const open = (world.quests || []).filter((q) => questState(world, world, q) === "open").map((q) => q.title);
     if (!since.length) return null;
     return { name: world.name, turns: world.turns, lastTurn: since[since.length - 1].turn, where: here ? here.name : "", since,
       waiting: ev ? { title: ev.title, choices: ev.choices.length } : null,
@@ -2033,7 +2073,7 @@
       for (const p of world.places) if (!here || (p.id !== here.id && !reachable(world, st, p.id))) out.push({ label: `Go to ${p.name}`, action: `go to ${p.name}`, kind: "travel", ...(cost ? { cost } : {}) });
     }
     if (here) for (const it of world.items || []) if (it.qty > 0 && it.holder === here.id) out.push({ label: `Pick up the ${it.name}`, action: `get the ${it.name}`, kind: "item" });
-    for (const q of world.quests || []) if (!(world.marks && (world.marks.done || []).includes(q.id))) out.push({ label: q.title, action: "", kind: "quest", hint: q.text || q.goal });
+    for (const q of world.quests || []) if (questState(world, world, q) === "open") out.push({ label: q.title, action: "", kind: "quest", hint: q.text || q.goal });
     return out.slice(0, limit);
   }
   /** What a model needs to know to tell this world's story, and the only grammar it may answer in. */
@@ -2048,7 +2088,7 @@
       characters: world.characters.map((c) => ({ name: c.name, facts: c.facts, stats: c.stats ? Object.fromEntries((world.charFields || []).map((f) => [f.label, c.stats[f.id]])) : undefined })),
       relations: (world.relations || []).map((r) => ({ between: [nameOf(world, r.a), nameOf(world, r.b)], label: r.label, value: r.value })),
       place: here ? { name: here.name, text: here.text, paths: (world.places || []).filter((p) => p.id !== here.id && !reachable(world, work(world), p.id)).map((p) => p.name), ...(journeyCost(world) ? { road: journeyCost(world) } : {}) } : null,
-      quests: (world.quests || []).map((q) => ({ title: q.title, done: (marks.done || []).includes(q.id) })),
+      quests: (world.quests || []).filter((q) => questState(world, world, q) !== "waiting").map((q) => ({ title: q.title, state: questState(world, world, q), done: questState(world, world, q) === "done", ...(q.closes && questState(world, world, q) === "open" ? { lostIf: q.closes } : {}) })),
       items: (world.items || []).map((x) => ({ name: x.name, count: x.qty, with: whereIs(world, x), text: x.text })),
       pursuits: (world.agendas || []).map((a) => ({ who: actorName(world, a.who), goal: a.goal, acts: a.when, does: a.then, until: a.until, over: !!(marks.over || []).includes(a.id) })),
       codex: (world.entities || []).map((e) => { const k = kindOf(world, e.kind); return { name: e.name, kind: k.label, text: e.text, at: e.place ? (placeOf(world, e.place) || {}).name : undefined,
@@ -2382,5 +2422,5 @@
 
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
-    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, isJourney, journeyCost };
+    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, isJourney, journeyCost };
 });

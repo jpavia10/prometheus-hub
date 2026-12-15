@@ -85,3 +85,15 @@ Work after R13 lands on `duet/mythos-integration` directly, so a fix is pushed o
 - The storyteller's brief lists each pursuit, whose it is and whether it's over.
 - Proof: `proofs/unit/mythos-meanwhile.test.mjs`; `mythos_r3.py` adds a pursuit in the world sheet and checks its beat
   appears in the preview and changes nothing until confirm.
+
+### R16 Opportunities
+
+- A quest can wait for its chance (`opens`: hidden from the table and the storyteller until it first holds) and be lost
+  if something else happens first (`closes`). Opening, completing and losing are recorded marks (`marks.opened`,
+  `marks.lost`) named in the turn's story ("A new chance: …", "The chance is gone: …"), so they preview, undo, replay and
+  branch. With omens ("in 2 turns: fact: The ship sailed") and pursuits, a choice now can open or shut a door later.
+- The teller, suggestions and recap only offer open quests; the table shows a lost one struck through.
+- Fixed on the way: the history check read each past change against the world's current definition, so removing a
+  stat (or a quest condition) after it had changed in play made the world refuse further changes. It now reads each
+  change against the definition the world had at that point. A regression test covers it.
+- Proof: `proofs/unit/mythos-opportunities.test.mjs`.
