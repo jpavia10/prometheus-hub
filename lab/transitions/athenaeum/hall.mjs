@@ -151,7 +151,7 @@ export function offerHall({ win = window, doc = document, atmosphere = () => nul
     if (!st.open) return; st.open = false; win.cancelAnimationFrame(raf); raf = 0;
     for (const f of off.splice(0)) f(); for (const el of inerted.splice(0)) el.removeAttribute("inert");
     if (st.root) { st.root.remove(); st.root = null; } pill.hidden = false;
-    if (!navigating) { try { (opener && opener.isConnected ? opener : pill).focus({ preventScroll: true }); } catch {} }
+    if (!navigating) { try { (opener && opener.isConnected && opener !== doc.body && opener !== doc.documentElement ? opener : pill).focus({ preventScroll: true }); } catch {} }
     on(pill, "click", open); // re-arm
   }
   on(pill, "click", open);
