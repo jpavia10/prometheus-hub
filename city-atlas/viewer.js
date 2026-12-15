@@ -59,8 +59,10 @@ function makePins(){
  }
 }
 let lantern,restoration;
+const sharedPreview=document.documentElement.hasAttribute("data-ptx-candidate");
 function position(){
  lantern?.project();
+ if(sharedPreview)window.__ptxSceneProject?.();
  const city=place==='city',stem=clamp(264*view.s,mobile()?112:137,mobile()?Math.min(240,W*.55):360),ss=stem/264;
  pins.classList.toggle('named',!city&&zoomLabels&&view.s>.77&&W>=640);
  for(let {b,x,y,k} of controls){let [u,v]=screen(view,x,y),c=b.classList.contains('command');let side=Math.max(44,75*view.s);
@@ -396,7 +398,12 @@ if(artVariant!==null)import('./lantern/preview.mjs').then(({preview})=>{
    readView:()=>({id:active||place,plate:plates.querySelector('[data-restored]')||frame,view,w:W,h:H,show:visible&&!entryMode,reduced:motion}),
    home:()=>go('hearth-district','hearth'),openApp:()=>{if(!busy&&!routing&&P.hearth.route)location.assign(P.hearth.route)}});
 }).catch(()=>{/* The original map, directory and pins are sufficient without this trial. */});
-const welcome=()=>{if(mobile()&&place==='city')message('Swipe sideways to explore · Tap a district')};
+// Lab-only read seam. No production runtime mount or second camera.
+if(sharedPreview){
+ window.__ptxAtlasView=Object.freeze({root:world,readView:()=>({id:active||place,plate:plates.querySelector('[data-restored]')||frame,view:{...view},w:W,h:H,reduced:motion,show:!world.classList.contains('depart')&&!$('atlas-shell').inert&&!window.FirstFire?.active})});
+ window.dispatchEvent(new CustomEvent('ptx:atlas-ready'));
+}
+const welcome=()=>{if(sharedPreview)window.__ptxSceneProject?.();if(mobile()&&place==='city')message('Swipe sideways to explore · Tap a district')};
 if(place!=='city'||!window.FirstFire?.play({city:frame,camera:()=>view,reduced:motion,onExit:welcome}))welcome();
 
 }catch(e){document.getElementById('atlas-status').textContent='City unavailable. Use the classic deck.';console.error('Atlas startup',e)}};

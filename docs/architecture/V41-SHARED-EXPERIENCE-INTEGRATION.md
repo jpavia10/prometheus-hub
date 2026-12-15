@@ -60,3 +60,7 @@ Verification: exact-head CI and browser walk pending. Test covers one host, cano
 ## Integration hardening checkpoint
 
 The host explicitly creates a session-only interaction engine rather than using the default storage-enabled engine, synchronizes audio-focus mute from the world snapshot, handles live reduced-motion/data-saver changes and disposes its interaction subscription and engine. The default muted state is intentional: a future real settings surface must explicitly authorize sound. Added assertions for mute, live accessibility changes, no persisted scene preference and disposal. Browser and full module execution remain CI-pending.
+
+## City compositor seam
+
+The isolated candidate now opts the existing camera into Carbon's actual compositor, mounting only one public scene at a time; generation and abort protect against a late mount. No individual app pages are changed. A narrowly guarded viewer hook exists on this draft branch and is inert without `data-ptx-candidate`; production `index.html` is unchanged. The host refuses location/weather reads until the local casual lock is open and clears qualified weather on relock; this is not a claim of encryption. Existing Hearth-only preview takes precedence. Protected and planned profiles do not mount atmospheric overlays. First Fire and camera departures hide/pause the overlay. Unit fixtures added; actual browser, visual and physical-device acceptance pending.

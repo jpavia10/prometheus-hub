@@ -13,12 +13,16 @@ export function readScopedPlace(storage){
     return Number.isFinite(lat)&&Math.abs(lat)<=90&&Number.isFinite(lon)&&Math.abs(lon)<=180?{lat,lon}:null;
   } catch {return null;}
 }
-export function createIntegrationHost({target,storage=null,doc=null,now=()=>Date.now(),reducedMotion=false,saveData=false,audioFocus}={}){
+export function createIntegrationHost({target,storage=null,doc=null,now=()=>Date.now(),reducedMotion=false,saveData=false,audioFocus,mayRead=()=>true}={}){
   if(!target)throw new TypeError("target required");
   if(target.PrometheusRuntime)throw new Error("A host runtime already exists");
-  const director=createWorldDirector({storage:null,now,reducedMotion,saveData});
+  const canRead=()=>{try{return mayRead()===true;}catch{return false;}};
+  const director=createWorldDirector({storage:null,now,reducedMotion,saveData,locked:!canRead()});
   let disposed=false;
-  const refresh=()=>{if(disposed)return null;const q=readQualifiedWeather(storage,readScopedPlace(storage),now());applyWeather(director.controller,q);return q;};
+  const refresh=()=>{if(disposed)return null;const allowed=canRead();
+    director.controller.setAccessibility({locked:!allowed});
+    const q=allowed?readQualifiedWeather(storage,readScopedPlace(storage),now()):readQualifiedWeather(null,null,now());
+    applyWeather(director.controller,q);return q;};
   refresh();
   // Lab preferences are session-only, including environmental interactions.
   const interactions=createEnvironmentalInteractionEngine({world:director.reader,storage:null,now});
@@ -32,6 +36,8 @@ export function createIntegrationHost({target,storage=null,doc=null,now=()=>Date
   try{host=installPrometheusRuntime({reader:director.reader,target,interactions,audioFocus:focus});}
   catch(e){unsubscribe();interactions.dispose();director.dispose();throw e;}
   const setAccessibility=patch=>{if(disposed)return null;const s=director.controller.setAccessibility(patch);syncMute(s);return s;};
+  const setSceneProfile=profile=>{if(disposed)return null;const s=director.controller.setSceneContext({pillarId:profile?.id||null,profile:profile||null});syncMute(s);return s;};
+  const setGovernorTier=tier=>{if(disposed)return null;return director.controller.setGovernorTier(tier);};
   const onStorage=e=>{if(e.key===null||e.key==="prom.deck.wx"||e.key==="prom.deck.profile")refresh();};
   const onVisible=()=>{if(!doc?.hidden)refresh();};
   const onHide=e=>{if(!e.persisted)dispose();};
@@ -39,5 +45,5 @@ export function createIntegrationHost({target,storage=null,doc=null,now=()=>Date
   target.addEventListener?.("storage",onStorage);target.addEventListener?.("pagehide",onHide);target.addEventListener?.("pageshow",onShow);
   doc?.addEventListener?.("visibilitychange",onVisible);
   function dispose(){if(disposed)return;disposed=true;target.removeEventListener?.("storage",onStorage);target.removeEventListener?.("pagehide",onHide);target.removeEventListener?.("pageshow",onShow);doc?.removeEventListener?.("visibilitychange",onVisible);unsubscribe();host.uninstall();interactions.dispose();director.dispose();}
-  return Object.freeze({runtime:host.runtime,refresh,setAccessibility,dispose});
+  return Object.freeze({runtime:host.runtime,refresh,setAccessibility,setSceneProfile,setGovernorTier,dispose});
 }
