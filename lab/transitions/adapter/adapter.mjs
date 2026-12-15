@@ -112,7 +112,7 @@ export function decideOnLoad({ page, navType, pending, ret, last, locked, firstF
 }
 
 /** Install on a page. Returns a small handle; window.__ptxAdapter mirrors it for tests. */
-export function installAdapter({ player, root, hereHref, runtime = null, win = window, doc = document, log: extLog = null, fetchImpl = (u, o) => fetch(u, o), lateMs = LATE_MS } = {}) {
+export function installAdapter({ player, root, hereHref, runtime = null, win = window, doc = document, log: extLog = null, fetchImpl = (u, o) => fetch(u, o), lateMs = LATE_MS, afterJourney = null } = {}) {
   const rootHref = new URL(root, win.location.href).href;
   const page = classify(win.location.href, rootHref);
   const ss = win.sessionStorage;
@@ -206,7 +206,7 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
     journey = st;
     log(kind, { id, descriptor: dd.id, descriptorMs });
     const done = player.go(dd, { navigate: null });
-    st.done = done.then((s) => { st.result = { ended: s && s.ended, plan: s && s.plan && s.plan.mode, level: s && s.plan && s.plan.level, playedMs: s && s.playedMs, firstFrameMs: s && s.firstFrameMs, maxFrameMs: s && s.maxFrameMs, mountMs: s && s.mountMs, governor: s && s.governor || null }; log("end", { id, kind, ...st.result }); return st.result; });
+    st.done = done.then((s) => { st.result = { ended: s && s.ended, plan: s && s.plan && s.plan.mode, level: s && s.plan && s.plan.level, playedMs: s && s.playedMs, firstFrameMs: s && s.firstFrameMs, maxFrameMs: s && s.maxFrameMs, mountMs: s && s.mountMs, governor: s && s.governor || null }; log("end", { id, kind, ...st.result }); if (afterJourney && !disposed && journey === st) { try { afterJourney({ kind, id, result: st.result, atmosphere }); } catch {} } return st.result; });
     return st;
   }
   function navType() { try { const n = win.performance.getEntriesByType("navigation")[0]; return n ? n.type : "navigate"; } catch { return "navigate"; } }

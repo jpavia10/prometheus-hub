@@ -24,11 +24,15 @@ if (typeof window !== "undefined" && enabled() && !window.__ptxAdapter) {
   const player = createTransitionPlayer({ level: get("level", "expressive"), mediaBase: get("media", null), sound: get("sound", "0") === "1" && shared, hooks });
   // prometheus.ptx.lateMs: test-only override of the "page already usable" cut-off (feature checks on a slow emulator).
   const lateMs = Math.min(20000, Math.max(500, +get("lateMs", "2500") || 2500));
-  const handle = installAdapter({ player, root: ROOT.href, hereHref: HERE.href, runtime, lateMs });
+  // Optional interior layer: after an Athenaeum arrival ends (played OR skipped) a small pill offers the reading room. Never automatic, never blocks.
+  let hall = null;
+  const afterJourney = ({ kind, id }) => { if (kind !== "arrival" || id !== "athenaeum" || get("athenaeum.hall", "offer") === "off") return;
+    import("../athenaeum/hall.mjs").then((m) => { if (window.__ptxAdapter && !hall) hall = m.offerHall({ atmosphere: () => runtime.atmosphere() }); handle.hall = hall; }).catch(() => {}); };
+  const handle = installAdapter({ player, root: ROOT.href, hereHref: HERE.href, runtime, lateMs, afterJourney });
   handle.runtime = { source: runtime.source, contract: runtime.contract, atmosphere: runtime.atmosphere() };
   handle.audioFocus = focus || {}; handle.audioStats = audioStats; // tests: acquisitions and active leases // tests read getActiveCount() to prove the lease is released
   handle.bootMs = Math.round(performance.now() - t0);
   window.__ptxAdapter = handle;
-  addEventListener("pagehide", (e) => { if (!e.persisted) runtime.dispose(); });
+  addEventListener("pagehide", (e) => { if (!e.persisted) { runtime.dispose(); if (hall) hall.dispose(); } });
   handle.start();
 }
