@@ -235,7 +235,7 @@ def run(base, out):
             p.fill("#lt-answer", "Sorry, I can't help with that."); p.click("[data-act=readanswer]"); p.wait_for_timeout(200)
             junk = p.evaluate("[...document.querySelectorAll('.lt-proposal .lt-errs li')].map((l) => l.textContent)")
             r["malformed_refused"] = {"unknown_field": bad, "no_json": junk}
-            r["malformed_refused_ok"] = any("Dragons" in x for x in bad) and any("JSON" in x for x in junk) and S()["rev"] == st["rev"]
+            r["malformed_refused_ok"] = any("Dragons" in x for x in bad) and any("JSON" in x for x in junk) and S()["rev"] == sa["rev"]
             r["malformed_kept_ok"] = any("Dragons" in x for x in bad) and any("JSON" in x for x in junk) and S()["rev"] == sa["rev"]
             p.fill("#lt-answer", 'Here:\n```json\n{"narration":"Gulls scatter over the water.","effects":["' + p.evaluate(FOOD_JS) + '",],"cues":[{"cue":"weather","params":{"kind":"rain"}},{"cue":"fireworks"}]}\n```')
             p.click("[data-act=readanswer]"); p.wait_for_selector(".lt-confirm", timeout=5000)
