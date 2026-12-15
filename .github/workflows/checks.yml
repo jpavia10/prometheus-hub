@@ -118,3 +118,4 @@ jobs:
             sleep 0.2
           done
           python3 -u tools/review/city_camera.py http://127.0.0.1:8378/
+          python3 -u tools/review/classic_boot.py http://127.0.0.1:8378/
