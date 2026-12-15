@@ -87,7 +87,8 @@ test("a failed apology leaves the grudge and the bond as they were", () => {
 test("the newest memory counts: a betrayal after amends opens the grudge again", () => {
   let { w } = told(seeded("Mara apologizes to Ilo", "success"), "Mara apologizes to Ilo");
   w = turn(w, "Ilo remembers: Mara deceived them");
-  assert.ok(offers(w).includes("Make amends with Ilo"));
+  /* R20: a grudge reopened after amends is offered as what it is, a repeat apology (see mythos-apology.test.mjs) */
+  assert.ok(offers(w).includes("Make amends with Ilo once more"));
   assert.ok(T.loom(w, "Mara comforts Ilo").why.some((x) => /bar is 2 higher/.test(x)));
 });
 
@@ -98,11 +99,10 @@ test("standing by someone after a grudge also outweighs it, as the newest memory
   assert.ok(T.loom(w, "Mara comforts Ilo").why.some((x) => /bar is 1 lower/.test(x)));
 });
 
-test("an apology with no grudge behind it is an ordinary kindness", () => {
+test("an apology with nothing to forgive is story only (R20: it used to be staked like an ordinary kindness)", () => {
   const s = T.loom(world(9, false), "Mara apologizes to Ilo");
-  const fx = s.effects.join(" | ");
-  assert.doesNotMatch(fx, /made amends/);
-  assert.match(fx, /stood by them/);
+  assert.deepEqual(s.effects, []);
+  assert.ok(s.why.some((x) => /nothing to forgive/.test(x)), s.why.join(" | "));
 });
 
 test("undoing the apology brings the grudge back", () => {

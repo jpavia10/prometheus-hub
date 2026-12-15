@@ -173,3 +173,34 @@ R18 engine's own record hashes, the eight migration fixtures and the unchanged c
   forms for knowledge (name, text, learned-when) and standings (holder, label, limits, deed lines like
   `taking from Old Shrine: -2`).
 - Proof: `proofs/unit/mythos-ripples.test.mjs`.
+
+### R20 What an apology means
+
+- Deeds between two people (an apology, comfort, kindness, a lie) are staked on how they stand with each other: bonds
+  and memories. They no longer win coin or spend supplies by chance; a material stake appears only when the player names
+  it ("Mara bargains with Ilo for Coin"). Lies keep their own logic (found out now or foretold), unchanged.
+- The offline storyteller reads an apology against what the world recorded, and says why line by line:
+  - the wrong, from the partner's memories: being deceived is harder to forgive than being let down (+1), and more than
+    one unmended wrong since they were last at peace adds to the bar;
+  - first offence or repeat: an apology after earlier amends were broken again is 2 harder; accepted, it is remembered
+    as "made amends again" and the bond doesn't rise; refused, the bond falls by 1. A refused first apology breaks
+    nothing;
+  - acceptance and the bond: after a deep rift (a bond at -3 or lower, or on a higher floor) an accepted apology only
+    begins the repair ("began to make amends"), the grudge stays open, and the next sincere try is 2 easier and can close
+    it. A softened grudge weighs 1, not 2, on other deeds between them;
+  - circumstances: owning up within a turn of the wrong is 1 easier and leaving it ten turns or more is 1 harder (the
+    turn is read from the kept log; undone turns don't count); saying it where it happened is 1 easier; still holding the
+    item the wrong was about is 2 harder; giving that item back is 3 easier, and any other item offered with the words
+    is 1 easier. Either changes hands only if the apology is accepted;
+  - nothing to forgive (no wrong remembered, already forgiven, only ever trusted, or no one named) is story only.
+- Everything is ordinary grammar ("check Heart vs N with Mara then give the Lantern to Ilo, Ilo remembers: Mara made
+  amends at Gull Dock, Mara and Ilo Trust +1 else …"), deterministic for the same world, revision and intent, and a bond
+  is never pushed past its own limits.
+- The people-in-scene offers follow the meaning: "Make amends with Ilo", "Give back the Lantern and make amends with
+  Ilo", "Try again to make amends with Ilo" (after a begun repair), "Make amends with Ilo once more" (after broken
+  amends). The model brief says the same in a sentence.
+- Remembered wrongs now also include betrayal, being lied to, cheated, tricked, robbed, stolen from and abandoned.
+- The engine is unchanged. `tell()` keeps up to 14 lines of `why` (was 8) so the reasons are never cut.
+- Proof: `proofs/unit/mythos-apology.test.mjs`. Two assertions in `mythos-amends.test.mjs` changed: a reopened grudge
+  after amends is offered as "Make amends with Ilo once more", and an apology with nothing to forgive is story only
+  (it used to be staked like a kindness). `docs/CAMPAIGN.md` is regenerated: the apology there no longer pays Coin.

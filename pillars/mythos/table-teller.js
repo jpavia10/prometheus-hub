@@ -68,20 +68,68 @@
     [/\b(?:burn|burns|burning)\s+(?:it\s+)?down\b|\bsets?\s+fire\b|\bsetting\s+fire\b/i, "set fires"], [/\b(?:tear|tears|tearing)\s+(?:it\s+)?down\b/i, "tore things down"],
     [/\b(?:loot|loots|looting|plunder|plunders|plundering|ransack|ransacks|ransacking)\b/i, "looted it"], [/\bdesecrat\w*/i, "desecrated it"], [/\bvandali[sz]\w*/i, "vandalised it"]];
   const HARMED = /\b(?:smashed things|wrecked things|set fires|tore things down|looted it|desecrated it|vandalised it)\b/i;
-  const GRUDGE = /\b(?:let (?:them|him|her) down|deceived (?:them|him|her))\b/i;
+  /* what one person holds against another, by kind: a lie or betrayal, a theft, or being let down */
+  const WRONGS = [
+    ["deceit", /\b(?:deceived|betrayed|lied to|cheated|tricked) (?:them|him|her)\b/i, "deceived"],
+    ["theft", /\b(?:stole\b[^.;]*?\bfrom|robbed) (?:them|him|her)\b/i, "robbed"],
+    ["letdown", /\b(?:let (?:them|him|her) down|abandoned (?:them|him|her))\b/i, "let down"]];
+  const GRUDGE = new RegExp(WRONGS.map(([, re]) => re.source).join("|"), "i");
+  const wrongOf = (m) => { const w = WRONGS.find(([, re]) => re.test(m)); return w ? w[0] : null; };
+  const WRONGED = Object.fromEntries(WRONGS.map(([k, , v]) => [k, v]));
   const TRUSTED = /\bstood by (?:them|him|her)\b/i;
   /* amends: an apology that lands closes an old grudge; it is remembered too, and the newest memory between two people
-     is the one that counts */
-  const AMENDS = /\b(?:apologi[sz](?:es|e|ing)|makes?\s+amends|making\s+amends|says?\s+sorry|saying\s+sorry|asks?\s+(?:for\s+)?(?:\S+\s+)?forgiveness|begs?\s+(?:\S+\s+)?forgiveness)\b/i;
+     is the one that counts. After a deep rift, an accepted apology only begins the repair; a second one can finish it. */
+  const AMENDS = /\b(?:apologi[sz](?:es|e|ing)|makes?\s+amends|making\s+amends|says?\s+sorry|saying\s+sorry|(?:asks?|asking|begs?|begging|seeks?|seeking)\s+(?:\S+\s+){0,3}?forgiveness)\b/i;
   const MENDED = /\bmade amends\b/i;
-  /** How b stands toward a, by the newest of b's memories of a that carries a feeling: "grudge", "trust", "mended" or null. */
-  function standing(world, b, a) {
-    const held = b && a && E.memoriesOf ? E.memoriesOf(world, b.name).filter((m) => mentions(m, a.name)) : [];
-    for (let i = held.length - 1; i >= 0; i--) {
-      if (GRUDGE.test(held[i])) return { kind: "grudge", memory: held[i] };
-      if (TRUSTED.test(held[i])) return { kind: "trust", memory: held[i] };
-      if (MENDED.test(held[i])) return { kind: "mended", memory: held[i] };
+  const BEGUN = /\bbegan to make amends\b/i;
+  /** When a fact entered the world, as a turn number, read from the kept log (undone revisions don't count); null when
+      the log no longer shows it (it was set up with the world, or is older than the kept log). The k-th copy from the
+      end of the facts is matched with the k-th addition from the end of the log. */
+  function whenAdded(world, fact, fromEnd) {
+    const undone = new Set((world.log || []).filter((e) => e.kind === "undo").map((e) => e.undoes));
+    const adds = [];
+    let turn = 0;
+    for (const e of world.log || []) {
+      if (e.kind === "undo" || undone.has(e.rev)) continue;
+      if (e.kind === "turn" && Number.isSafeInteger(e.turn)) turn = e.turn;
+      for (const f of e.factsAdded || []) if (f === fact) adds.push(turn);
     }
+    const i = adds.length - 1 - fromEnd;
+    return i >= 0 ? adds[i] : null;
+  }
+  /** ties(world, b, a): b's history with a, read only from what b remembers, oldest first.
+      { open: [wrongs since they were last at peace], begun, amends (times a made amends before), closure, kind, memory }
+      kind is how b stands toward a now: "grudge" (an open wrong), "trust", "mended" or null, as the newest memory says. */
+  function ties(world, b, a) {
+    const none = { open: [], begun: null, amends: 0, closure: null, kind: null, memory: null, history: [] };
+    if (!b || !a || !E.memoriesOf) return none;
+    const all = E.memoriesOf(world, b.name), facts = world.facts || [];
+    const history = [];
+    all.forEach((m, i) => {
+      if (!mentions(m, a.name)) return;
+      const kind = wrongOf(m) ? "wrong" : BEGUN.test(m) ? "begun" : MENDED.test(m) ? "mended" : TRUSTED.test(m) ? "trust" : null;
+      if (!kind) return;
+      const fact = `${b.name} remembers: ${m}`;
+      const later = all.slice(i + 1).filter((x) => x === m).length;
+      history.push({ m: m.replace(/[.!]$/, ""), kind, wrong: wrongOf(m), turn: facts.includes(fact) ? whenAdded(world, fact, later) : null });
+    });
+    let c = -1;
+    for (let i = history.length - 1; i >= 0; i--) if (history[i].kind === "mended" || history[i].kind === "trust") { c = i; break; }
+    const closure = c >= 0 ? history[c] : null;
+    const after = history.slice(c + 1);
+    const open = after.filter((x) => x.kind === "wrong");
+    const lastWrong = open.length ? after.lastIndexOf(open[open.length - 1]) : -1;
+    const begun = open.length ? after.slice(lastWrong + 1).filter((x) => x.kind === "begun").pop() || null : null;
+    const amends = history.slice(0, c + 1).filter((x) => x.kind === "mended").length;
+    const kind = open.length ? "grudge" : closure ? closure.kind : null;
+    return { open, begun, amends, closure, kind, memory: open.length ? open[open.length - 1].m : closure ? closure.m : null, history };
+  }
+  /** A deep rift: a bond at -3 or lower, or on its own floor when the floor is higher than that. */
+  const deepRift = (bond) => !!bond && (bond.value <= -3 || (Number.isFinite(bond.min) && bond.min > -3 && bond.value <= bond.min && bond.value < 0));
+  /** The item a wrong was about, if a memory of it names one that still exists. */
+  function takenIn(world, wrongs) {
+    const items = (world.items || []).filter((x) => x.qty > 0);
+    for (let i = wrongs.length - 1; i >= 0; i--) { const it = items.find((x) => mentions(wrongs[i].m, x.name)); if (it) return it; }
     return null;
   }
   const REST = /^(?:\S+\s+)?(?:rests?(?!\s+(?:her|his|their|its|my|our|a|an|the)\b)|camps?|sleeps?|makes?\s+camp|takes?\s+a\s+rest|beds?\s+down)\b|^(?:the party|the crew|we|everyone)\s+(?:rests?|camps?|sleeps?|makes?\s+camp)\b/i;
@@ -94,7 +142,8 @@
     const at = (c) => { const i = lower(intent).indexOf(lower(c.name)); return i < 0 ? 1e6 : i; };
     const named = cast.filter((c) => mentions(intent, c.name)).sort((x, y) => at(x) - at(y));
     const stats = (world.charFields || []).filter((f) => f.type === "int");
-    const kind = kindOf(intent);
+    /* an apology is a matter of the heart, however it is worded */
+    const kind = AMENDS.test(intent) ? "heart" : kindOf(intent);
     let stat = null;
     if (stats.length) stat = (kind && stats.find((f) => KINDS[kind].stat.test(f.label))) || null;
     const statOf = (c, f) => (c && c.stats && Number.isSafeInteger(c.stats[f.id]) ? c.stats[f.id] : 0);
@@ -107,10 +156,10 @@
     const partner = named.find((c) => !actor || c.id !== actor.id) || null;
     const bond = partner && actor ? (world.relations || []).find((r) => (r.a === actor.id && r.b === partner.id) || (r.a === partner.id && r.b === actor.id)) : null;
     /* what the partner remembers of the actor: a grudge makes it harder, trust makes it easier */
-    const stand = standing(world, partner, actor);
-    const grudge = stand && stand.kind === "grudge" ? stand.memory : null;
-    const trust = stand && stand.kind === "trust" ? stand.memory : null;
-    const mended = stand && stand.kind === "mended" ? stand.memory : null;
+    const tie = ties(world, partner, actor);
+    const grudge = tie.kind === "grudge" ? tie.memory : null;
+    const trust = tie.kind === "trust" ? tie.memory : null;
+    const mended = tie.kind === "mended" ? tie.memory : null;
     const travel = (E.suggestActions(world, 40) || []).filter((s) => s.kind === "travel");
     const goTo = travel.find((s) => mentions(intent, s.label.replace(/^Go to /, "")));
     const ints = world.fields.filter((f) => f.type === "int");
@@ -127,7 +176,7 @@
     const lying = here ? items.filter((x) => x.holder === here.id) : [];
     const carried = item && (!item.holder || !isPlace(item.holder)) ? item : null;
     const scarred = here && actor && E.memoriesOf ? E.memoriesOf(world, here.name).filter((m) => mentions(m, actor.name) && HARMED.test(m)).pop() || null : null;
-    return { mended, scarred, here, actor, item, carried, lying, itemHere: item && here && item.holder === here.id ? item : null, partner, bond, grudge, trust, stat, kind, goTo, costs, gains, toggles, memory, quest, statOf, pending: marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null };
+    return { tie, mended, scarred, here, actor, item, carried, lying, itemHere: item && here && item.holder === here.id ? item : null, partner, bond, grudge, trust, stat, kind, goTo, costs, gains, toggles, memory, quest, statOf, pending: marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null };
   }
 
   /* ---------- the offline storyteller ---------- */
@@ -175,6 +224,8 @@
       why.push(`The ${s.itemHere.name} lies right here, so ${a} simply takes it.`);
       return { narration: `${a} picks up the ${s.itemHere.name}.`, effects, facts, cues: [], why, source: "loom" };
     }
+    // an apology means what the two of them have been through: see apology() below
+    if (AMENDS.test(intent) && !DECEIT.test(intent)) return apology(world, s, intent, rnd, a, told);
     const giveTo = s.carried && /\b(?:give|hand|pass|toss)s?\b/i.test(intent) ? cast.find((c) => c.id !== s.carried.holder && mentions(intent, c.name) && (!s.actor || c.id !== s.actor.id || s.carried.holder)) : null;
     if (giveTo) {
       effects.push(`give the ${s.carried.name} to ${giveTo.name}`);
@@ -199,8 +250,14 @@
     if (consumes) { effects.push(`use the ${s.carried.name}`); why.push(`${cap(intent.split(/\s+/).find((w) => /^(drink|eat|burn|throw|spend|use|break)/i.test(w)) || "using")} the ${s.carried.name} spends one.`); }
     const found = s.itemHere || (s.kind === "mind" && s.lying.length ? s.lying[rnd(s.lying.length)] : null);
     if (found) { success.push(`get the ${found.name}`); why.push(`The ${found.name} lies here, so success finds it and puts it in the pack.`); }
-    const gain = found || s.toggles[0] ? null : s.gains.length ? s.gains[rnd(s.gains.length)] : null;
-    const cost = s.costs.length ? s.costs[rnd(s.costs.length)] : null;
+    /* a deed between two people (kindness, comfort, a lie) is staked on how they stand with each other: it wins or
+       spends something material only when the intent names it ("Mara bargains with Ilo for Coin") */
+    const social = !!(s.partner && s.actor && (s.kind === "heart" || DECEIT.test(intent)));
+    const named = (f) => mentions(intent, f.label);
+    const gains = social ? s.gains.filter(named) : s.gains, costs = social ? s.costs.filter(named) : s.costs;
+    const gain = found || s.toggles[0] ? null : gains.length ? gains[rnd(gains.length)] : null;
+    const cost = costs.length ? costs[rnd(costs.length)] : null;
+    if (social && (s.gains.length || s.costs.length) && !gain && !cost) why.push(`This is between ${a} and ${s.partner.name}, so what's at stake is how they stand with each other, not anything the world spends or pays.`);
     if (s.toggles[0]) { success.push(`${s.toggles[0].label} = yes`); why.push(`You named "${s.toggles[0].label}", so success makes it so.`); }
     else if (gain) { success.push(`${gain.label} +${1 + rnd(2)}`); why.push(`${gain.label} is something this world lets you gain.`); }
     /* hurrying hides the bill: a rushed failure costs more, but only turns later, so it's foretold instead of paid now */
@@ -217,18 +274,12 @@
       if (s.bond) failure.push(`${x} and ${b} ${s.bond.label} -2`);
       why.push(`A lie can work now and still come out: if it works, ${s.partner.name} learns of it in 3 turns${s.bond ? ` and their ${s.bond.label} falls by 2` : ""}; if it fails, at once.`);
     }
-    /* an apology to someone who holds a grudge: if it lands, the grudge is closed; if not, nothing new is broken */
-    const amends = !lie && s.partner && s.actor && s.grudge && AMENDS.test(intent);
-    if (amends) {
-      if (s.bond) success.push(`${s.actor.name} and ${s.partner.name} ${s.bond.label} +1`);
-      why.push(`${s.partner.name} holds a grudge against ${a}. If the apology lands, it is put to rest${s.bond ? ` and their ${s.bond.label} rises by 1` : ""}; if not, nothing more is broken between them.`);
-    } else if (!lie && s.bond) {
+    if (!lie && s.bond) {
       success.push(`${s.actor.name} and ${s.partner.name} ${s.bond.label} +1`); failure.push(`${s.actor.name} and ${s.partner.name} ${s.bond.label} -1`);
       why.push(`${s.partner.name} is part of it, so their ${s.bond.label} with ${a} moves either way.`);
     }
     /* the people involved remember how it went, wherever they go next */
-    if (amends) success.push(`${plainName(s.partner.name)} remembers: ${plainName(s.actor.name)} made amends${s.here ? ` at ${plainName(s.here.name)}` : ""}`);
-    else if (!lie && s.partner && s.actor && (s.kind === "heart" || s.bond)) {
+    if (!lie && s.partner && s.actor && (s.kind === "heart" || s.bond)) {
       const where = s.here ? ` at ${plainName(s.here.name)}` : "";
       success.push(`${plainName(s.partner.name)} remembers: ${plainName(s.actor.name)} stood by them${where}`);
       failure.push(`${plainName(s.partner.name)} remembers: ${plainName(s.actor.name)} let them down${where}`);
@@ -244,9 +295,11 @@
       success.push(`${s.actor.name} ${s.stat.label} +1`);
       why.push(`Nothing here is worth taking, so success sharpens ${a}'s ${s.stat.label}.`);
     }
-    const vs = 10 + rnd(5) - (s.carried ? 2 : 0) + (s.grudge ? 2 : s.trust ? -1 : 0) + (s.scarred ? 1 : 0);
+    /* a grudge makes anything between them harder; an apology that has begun to be accepted softens it */
+    const held = s.grudge ? (s.tie.begun ? 1 : 2) : 0;
+    const vs = 10 + rnd(5) - (s.carried ? 2 : 0) + (held || (s.trust ? -1 : 0)) + (s.scarred ? 1 : 0);
     if (s.scarred) why.push(`${s.here.name} remembers what ${a} did here, so the bar is 1 higher.`);
-    if (s.grudge) why.push(`${s.partner.name} remembers being let down by ${a}, so the bar is 2 higher.`);
+    if (s.grudge) why.push(`${s.partner.name} remembers being ${WRONGED[s.tie.open[s.tie.open.length - 1].wrong]} by ${a}${s.tie.begun ? `, though ${a} has begun to make amends` : ""}, so the bar is ${held} higher.`);
     else if (s.trust) why.push(`${s.partner.name} remembers ${a} standing by them, so the bar is 1 lower.`);
     if (s.carried) why.push(`The ${s.carried.name} helps, so the bar is 2 lower.`);
     const branch = (success.length ? ` then ${success.join(", ")}` : "") + (failure.length ? ` else ${failure.join(", ")}` : "");
@@ -259,6 +312,91 @@
       why.unshift(`Chance decides it: a d20 against ${vs}.`);
     } else why.unshift("Nothing in this world is at stake here, so it is told as story only.");
     return { narration: clean(parts.join(" "), 600), effects, facts, cues: [], why, source: "loom" };
+  }
+
+  /* ---------- an apology: what it means comes from what the two of them have been through ----------
+     Everything here is read from the world as it was recorded: what the partner remembers of the actor (the wrong and
+     its kind, whether amends were made before and broken again, whether a first apology already began the repair),
+     on which turn the wrong happened (from the log), their bond, where they stand, and what the actor carries. An
+     apology is staked on the relationship: an accepted one moves the bond and is remembered; it never pays or costs
+     anything material, and with nothing to forgive it is story only. */
+  function apology(world, s, intent, rnd, a, told) {
+    const why = [], effects = [], success = [], failure = [], parts = [];
+    const scene = s.here ? firstSentence(s.here.text) : "";
+    if (scene && rnd(2) === 0) parts.push(scene);
+    parts.push(told, pickOf(rnd, MOOD.heart).replace("{a}", a));
+    const story = (line) => { why.push(line); return { narration: clean(parts.join(" "), 600), effects, facts: [], cues: [], why, source: "loom" }; };
+    if (!s.partner || !s.actor) return story("No one here is named to hear it, so the apology is told as story only.");
+    const B = s.partner.name, tie = s.tie, bond = s.bond;
+    if (!tie.open.length) {
+      if (tie.kind === "mended") { parts.push(`${B} has already let the old hurt go.`); return story(`${B} already forgave ${a} (they remember: ${tie.memory}), so there is nothing left to put right, and it is told as story only.`); }
+      if (tie.kind === "trust") { parts.push(`${B} only remembers ${a} standing by them.`); return story(`${B} remembers ${a} standing by them and holds nothing against them, so the apology changes nothing and is told as story only.`); }
+      parts.push(`${B} has nothing to forgive.`);
+      return story(`${B} remembers no wrong done by ${a}, so there is nothing to forgive, and the apology is told as story only.`);
+    }
+    const wrong = tie.open[tie.open.length - 1], x = plainName(s.actor.name), b = plainName(B);
+    const repeat = tie.amends > 0, begun = !!tie.begun;
+    parts.push(`${B} hasn't forgotten: ${wrong.m}.`);
+    if (repeat) parts.push(`${a} has said sorry before.`);
+    if (begun) parts.push(`${B} has already begun to soften.`);
+    if (s.scarred) parts.push(`${s.here.name} remembers: ${s.scarred.replace(/[.!]$/, "")}.`);
+    if (bond) parts.push(deepRift(bond) ? `${B} won't come close.` : bond.value < 0 ? `${B} keeps a careful distance.` : `${B} listens.`);
+    /* the bar: each line says what moved it and why */
+    let bar = 10 + rnd(5);
+    const by = (n, line) => { bar += n; why.push(line); };
+    by(2, `${B} remembers being ${WRONGED[wrong.wrong]} by ${a}, so the bar is 2 higher.`);
+    if (tie.open.some((w) => w.wrong === "deceit")) by(1, "A lie is harder to forgive than being let down, so the bar is 1 higher still.");
+    if (tie.open.length > 1) { const n = Math.min(2, tie.open.length - 1); by(n, `It isn't the only wrong left unmended (${tie.open.length} since they were last at peace), so the bar is ${n} higher.`); }
+    if (repeat) by(2, `${a} made amends ${tie.amends === 1 ? "once" : `${tie.amends} times`} before and then wronged ${B} again, so sorry counts for less: the bar is 2 higher.`);
+    if (begun) by(-2, `${B} already accepted a first apology (they remember: ${tie.begun.m}), so this one meets them halfway: the bar is 2 lower.`);
+    const since = wrong.turn === null ? null : world.turns - wrong.turn;
+    if (since !== null && since <= 1) by(-1, `${since === 0 ? "It has only just happened" : "It happened only a turn ago"}, and owning up straight away makes the bar 1 lower.`);
+    else if (since !== null && since >= 10) by(1, `It was left to fester for ${since} turns, so the bar is 1 higher.`);
+    if (s.here && mentions(wrong.m, s.here.name)) by(-1, `${a} says it at ${s.here.name}, where it happened, so the bar is 1 lower.`);
+    if (s.scarred) by(1, `${s.here.name} remembers what ${a} did here, so the bar is 1 higher.`);
+    /* what the wrong was about, and anything offered with the words: a gift changes hands only if the apology is accepted */
+    const ours = (it) => !!it && it.qty > 0 && (!it.holder || it.holder === s.actor.id);
+    const movable = (it) => plainName(it.name) === it.name;
+    const taken = takenIn(world, tie.open), gift = ours(s.carried) ? s.carried : null;
+    if (gift && taken && gift.id === taken.id) {
+      by(-3, `${a} gives back the ${gift.name} the wrong was about, so the bar is 3 lower; if ${B} accepts, the ${gift.name} is theirs again.`);
+      if (movable(gift)) success.push(`give the ${gift.name} to ${b}`);
+    } else {
+      if (ours(taken)) by(2, `${a} still has the ${taken.name} the wrong was about, so the bar is 2 higher: giving it back would say more than words.`);
+      if (gift) {
+        by(-1, `${a} offers the ${gift.name} with the words; a gift helps a little (the bar is 1 lower) but doesn't buy forgiveness. If ${B} accepts, it goes to them.`);
+        if (movable(gift)) success.push(`give the ${gift.name} to ${b}`);
+      }
+    }
+    /* acceptance: a deep rift only begins to heal; amends made again count for less; a refused repeat costs trust */
+    const where = s.here ? ` at ${plainName(s.here.name)}` : "";
+    const up = bond && !repeat && !(Number.isFinite(bond.max) && bond.value >= bond.max);
+    const down = bond && repeat && !(Number.isFinite(bond.min) && bond.value <= bond.min);
+    const rise = up ? ` and their ${bond.label} rises by 1` : "";
+    if (deepRift(bond) && !begun) {
+      success.push(`${b} remembers: ${x} began to make amends${where}`);
+      why.push(`Their ${bond.label} is ${bond.value}, a deep rift: if ${B} accepts the words, the repair only begins${rise}, and the grudge stays open until a second sincere try.`);
+    } else if (repeat) {
+      success.push(`${b} remembers: ${x} made amends again${where}`);
+      why.push(`If ${B} accepts, the grudge is put to rest once more${bond ? `, but their ${bond.label} doesn't rise` : ""}: words broken once don't rebuild trust.`);
+    } else {
+      success.push(`${b} remembers: ${x} made amends${where}`);
+      why.push(`${B} holds a grudge against ${a}. If the apology lands, it is put to rest${rise}${begun ? ", finishing what the first apology began" : ""}; if not, nothing more is broken between them.`);
+    }
+    if (up) success.push(`${x} and ${b} ${bond.label} +1`);
+    if (down) { failure.push(`${x} and ${b} ${bond.label} -1`); why.push(`If ${B} won't accept it, ${a}'s word is worth less again: their ${bond.label} falls by 1.`); }
+    else if (repeat || (deepRift(bond) && !begun)) why.push(`If ${B} won't accept it, nothing more is broken between them.`);
+    const vs = Math.max(2, bar);
+    const branch = ` then ${success.join(", ")}` + (failure.length ? ` else ${failure.join(", ")}` : "");
+    const r2 = ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas"].some((k) => Array.isArray(world[k]) && world[k].length);
+    if (s.stat && r2) {
+      effects.push(`check ${s.stat.label} vs ${vs} with ${s.actor.name}${branch}`);
+      why.unshift(KINDS.heart.stat.test(s.stat.label) ? `An apology tests ${s.stat.label}: ${a} rolls it against ${vs}, and success means ${B} accepts the words.` : `${a}'s strongest stat is ${s.stat.label}, so that is what's tested, against ${vs}; success means ${B} accepts the words.`);
+    } else {
+      effects.push(`roll d20 vs ${vs}${branch}`);
+      why.unshift(`Whether ${B} accepts it is left to chance: a d20 against ${vs}.`);
+    }
+    return { narration: clean(parts.join(" "), 600), effects, facts: [], cues: [], why, source: "loom" };
   }
 
   /* rest: the most worn thing a rest restores comes back by up to 2, and one supply is spent if this world keeps any */
@@ -299,9 +437,16 @@
       .map((r) => ({ r, other: cast.find((c) => c.id === (r.a === me.id ? r.b : r.a)) })).filter((x) => x.other);
     for (const { r, other } of bonds.slice(0, 2)) {
       const b = plainName(other.name);
-      const st = standing(world, other, me);
-      if (st && st.kind === "grudge") add(`Make amends with ${b}`, `${a} apologizes to ${b}`, "heart", `${b} remembers being let down.`);
-      else if (r.value < 0) add(`Talk it out with ${b}`, `${a} talks with ${b}`, "heart", `Their ${r.label} is low.`);
+      const t = ties(world, other, me);
+      if (t.open.length) {
+        /* what an apology would mean decides how it is offered */
+        const wronged = WRONGED[t.open[t.open.length - 1].wrong], taken = takenIn(world, t.open);
+        if (taken && taken.qty > 0 && (!taken.holder || taken.holder === me.id) && plainName(taken.name) === taken.name)
+          add(`Give back the ${taken.name} and make amends with ${b}`, `${a} gives back the ${taken.name} to ${b} and apologizes`, "heart", `${b} remembers being ${wronged}, and ${a} still has the ${taken.name}.`);
+        else if (t.begun) add(`Try again to make amends with ${b}`, `${a} apologizes again to ${b}`, "heart", `${b} has begun to forgive, but not fully.`);
+        else if (t.amends) add(`Make amends with ${b} once more`, `${a} apologizes to ${b} once more`, "heart", `${a} made amends before and then wronged ${b} again.`);
+        else add(`Make amends with ${b}`, `${a} apologizes to ${b}`, "heart", `${b} remembers being ${wronged}.${deepRift(r) ? ` Their ${r.label} is so low that it can only begin the repair.` : ""}`);
+      } else if (r.value < 0) add(`Talk it out with ${b}`, `${a} talks with ${b}`, "heart", `Their ${r.label} is low.`);
       else add(`Comfort ${b}`, `${a} comforts ${b}`, "heart", `${b} is close by.`);
     }
     if (here && has("mind")) add(`Search ${plainName(here.name)}`, `${a} searches ${plainName(here.name)}`, "mind", "Someone sharp might find what lies here.");
@@ -341,7 +486,7 @@
       "- Use \"cues\" only with ids listed in the brief's \"cues\". Leave out anything else.",
       "- Respect each value's min and max. Don't invent fields, people, places or stats.",
       "- Only the forms under \"grammar\" exist in this world; the brief's \"cannot\" lists what no answer may do. The world's weather and light are its own, never the real world's.",
-      "- Let deeds have consequences that last: a lie or betrayal that works can come out later (\"in 3 turns: <person> remembers: <who> deceived them\"); harm done to a place can be remembered there (\"<place> remembers: <what happened>\"); rest can restore what is worn and spend a supply; a sincere apology to someone who holds a grudge can close it (\"<person> remembers: <who> made amends\"), and the newest memory between two people is the one that counts.",
+      "- Let deeds have consequences that last: a lie or betrayal that works can come out later (\"in 3 turns: <person> remembers: <who> deceived them\"); harm done to a place can be remembered there (\"<place> remembers: <what happened>\"); rest can restore what is worn and spend a supply; a sincere apology to someone who holds a grudge can close it (\"<person> remembers: <who> made amends\"), but after a deep rift it may only begin the repair (\"<person> remembers: <who> began to make amends\"), an apology after earlier amends were broken counts for less, and an apology with nothing to forgive changes nothing; the newest memory between two people is the one that counts. Deeds between people (comfort, apologies, kindness) move bonds and memories, not coin or supplies, unless the player names them.",
       brief.waiting ? `- An event is waiting: "${brief.waiting.event}". The only allowed effect is "choose N" for one of its choices.` : null,
       "",
       `The player's intent: ${clean(intent, 300) || "(none, so choose what happens next)"}`,
@@ -427,7 +572,7 @@
   /** tell(world, registry, suggestion) -> the engine's reading of a suggestion, plus everything set aside. */
   function tell(world, registry, sug, opts = {}) {
     const r = E.fromSuggestion(world, sug, registry, opts);
-    return { ...r, why: Array.isArray(sug.why) ? sug.why.slice(0, 8) : [], source: sug.source || opts.source || "paste" };
+    return { ...r, why: Array.isArray(sug.why) ? sug.why.slice(0, 14) : [], source: sug.source || opts.source || "paste" };
   }
 
   const PROVIDERS = [
