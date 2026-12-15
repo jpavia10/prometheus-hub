@@ -1,0 +1,1704 @@
+{
+ "base": "http://127.0.0.1:8390/",
+ "sizes": {
+  "phone": {
+   "stage": {
+    "board": 4,
+    "hud": 4,
+    "pips": 22,
+    "lamp": 1,
+    "coin": 1,
+    "portraits": 2,
+    "statPips": 6,
+    "cord": 1
+   },
+   "stage_ok": true,
+   "teller_offered": true,
+   "no_device_model_offered": true,
+   "offline_proposal": {
+    "ok": true,
+    "by": "The storyteller",
+    "why": 3
+   },
+   "nothing_saved_before_confirm": true,
+   "preview_clipped": {
+    "checked": 9,
+    "bad": [],
+    "sideways": false
+   },
+   "deterministic": true,
+   "offline_ok": true,
+   "arrival": {
+    "banner": "Glass Reef",
+    "cues": "transition.fade ui.banner map.focus card.event weather backdrop.scene light.candle",
+    "focus": "Glass Reef",
+    "backdrop": "night-sea"
+   },
+   "arrival_ok": true,
+   "event_card": [
+    [
+     "Reef the sails",
+     "70% to succeed"
+    ],
+    [
+     "Run before the wind",
+     ""
+    ]
+   ],
+   "turns": [
+    "Mara searches the dock for a clue",
+    "Ilo mends the hull with Mara",
+    "go to Glass Reef",
+    "Ilo comforts Mara",
+    "card",
+    "Mara reads the stars",
+    "card",
+    "light the lamp",
+    "card"
+   ],
+   "after_offline": {
+    "rev": 35,
+    "turns": 9,
+    "at": "Glass Reef",
+    "values": {
+     "hull": 2,
+     "food": 1,
+     "credits": 14,
+     "lamp_lit": true
+    }
+   },
+   "six_told_turns": true,
+   "memory": {
+    "token": [
+     "Remembers \u00b7 2 Ilo stood by them at Glass ReefIlo let them down at Gull Dock",
+     "Remembers Mara stood by them in the storm"
+    ],
+    "kept": [
+     "Mara stood by them in the storm"
+    ]
+   },
+   "memory_ok": true,
+   "omen": {
+    "strip": "Foretold1next turn fact: The gulls went quiet over the reef",
+    "due": [
+     [
+      1,
+      "fact: The gulls went quiet over the reef"
+     ]
+    ]
+   },
+   "omen_ok": true,
+   "deeds": [
+    [
+     "Mara",
+     [
+      "Comfort Ilo",
+      "Search Glass Reef",
+      "Mend the Hull"
+     ]
+    ],
+    [
+     "Ilo",
+     [
+      "Comfort Mara",
+      "Search Glass Reef",
+      "Mend the Hull"
+     ]
+    ]
+   ],
+   "deed_preview": {
+    "intent": "Mara comforts Ilo",
+    "ok": true,
+    "rev": 38
+   },
+   "deeds_ok": true,
+   "recap": {
+    "shown": true,
+    "turns": [
+     "Turn 10 Squall. Black clouds roll in over the reef.",
+     "Turn 11 Reef the sails.",
+     "Turn 12 Foretold, next turn: fact: The gulls went quiet over the reef."
+    ],
+    "kicker": "Last timeafter turn 12",
+    "after_continue": true
+   },
+   "recap_ok": true,
+   "brief_copied": true,
+   "malformed_refused": {
+    "unknown_field": [
+     "There's no field called \"Dragons\". Add it in World first."
+    ],
+    "no_json": [
+     "There's no JSON object in the answer."
+    ]
+   },
+   "malformed_refused_ok": true,
+   "malformed_kept_ok": true,
+   "pasted_aside": [
+    "The answer's JSON was slightly malformed (curly quotes or trailing commas) and was repaired.",
+    "Text around the JSON object was ignored.",
+    "\"fireworks\" was left out: not in the registry."
+   ],
+   "pasted_turn_ok": true,
+   "interrupted_kept": true,
+   "two_tabs_other_preview": {
+    "ok": true,
+    "errors": [],
+    "rev": 39,
+    "alert": ""
+   },
+   "two_tabs": {
+    "this": 40,
+    "other": 40,
+    "alert": "This world changed in another tab. It has been reloaded; preview your turn again."
+   },
+   "two_tabs_ok": true,
+   "damaged_save_kept": true,
+   "restored_after_damage": true,
+   "export_recovery": {
+    "deleted": true,
+    "rev": 40,
+    "turns": 14,
+    "history": []
+   },
+   "export_recovery_ok": true,
+   "pack_tiles": 2,
+   "pack_clipped": {
+    "checked": 6,
+    "bad": [],
+    "sideways": false
+   },
+   "pack": {
+    "tiles": 2,
+    "shown": true,
+    "holder": "Ilo",
+    "carries": [
+     "Carries Spyglass",
+     "Carries Lamp oil \u00d72"
+    ]
+   },
+   "pack_ok": true,
+   "genesis_clipped": {
+    "checked": 13,
+    "bad": [],
+    "sideways": false
+   },
+   "genesis_stars": 9,
+   "sky_live": [
+    "dusk",
+    "embers"
+   ],
+   "sky_clipped": {
+    "checked": 18,
+    "bad": [],
+    "sideways": false
+   },
+   "genesis_said": [
+    "Hollowmere",
+    "Rivers flow uphill, and the town keeps its light in jars.",
+    "Light: a number from 0 to 10, starts 6",
+    "Map found: yes or no, starts no",
+    "Everyone is tested on Nerve, Wits",
+    "Ione: the last ferryman",
+    "Wren: draws places before they exist",
+    "It begins at The Bell Market",
+    "A way leads on to The Salt Steps",
+    "Law: every turn, Light -1",
+    "Its sky: dusk, with embers"
+   ],
+   "genesis_world": {
+    "fields": [
+     "Light",
+     "Map found"
+    ],
+    "people": [
+     "Ione",
+     "Wren"
+    ],
+    "places": [
+     "The Bell Market",
+     "The Salt Steps"
+    ],
+    "rules": 1,
+    "events": 0,
+    "at": "The Bell Market",
+    "values": {
+     "light": 6,
+     "map_found": false
+    },
+    "history": []
+   },
+   "genesis_ok": true,
+   "genesis_told": true,
+   "road": {
+    "shown": "Each journey: Light -1",
+    "light": [
+     5,
+     3
+    ],
+    "at": "The Salt Steps"
+   },
+   "road_ok": true,
+   "codex": {
+    "values": {
+     "standing": 2
+    },
+    "place": "pl-123a8fdf1a8a8e0eaa",
+    "kinds": [
+     "Guild"
+    ],
+    "shown": "LamplightersGuild \u00b7 at The Bell MarketStanding2EditEditRemove"
+   },
+   "codex_ok": true,
+   "hand": [
+    [
+     "Light",
+     "\u22121"
+    ],
+    [
+     "Lamplighters Standing",
+     "+1"
+    ]
+   ],
+   "hand_ok": true,
+   "felt": {
+    "loss": true,
+    "delta": [
+     "\u22121"
+    ],
+    "lost": 1
+   },
+   "felt_ok": true,
+   "meanwhile": {
+    "shown": [
+     "MeanwhileLamplighters carry flame along the market stalls."
+    ],
+    "before": 2,
+    "after": 3
+   },
+   "meanwhile_ok": true,
+   "play_clipped": {
+    "checked": 20,
+    "bad": [],
+    "sideways": false
+   },
+   "ripples_blank": {
+    "scene": true,
+    "rest": 0,
+    "standings": 0,
+    "known": 0,
+    "sheet": [],
+    "standForm": false,
+    "hints": 0,
+    "offered": []
+   },
+   "ripples_blank_ok": true,
+   "ripples_secret_hidden_ok": true,
+   "rest_offer": {
+    "before_rule": 0,
+    "after_rule": 1,
+    "cost": "A rest: Strength +2"
+   },
+   "rest_only_declared_ok": true,
+   "ripples_clipped": {
+    "checked": 2,
+    "bad": [],
+    "sideways": false
+   },
+   "rest_preview": {
+    "intent": "rest",
+    "beats": [
+     [
+      "Rest",
+      "lt-beat lt-b-rest"
+     ],
+     [
+      "The world answers",
+      "lt-beat lt-b-rule"
+     ]
+    ],
+    "ok": true,
+    "unchanged": true
+   },
+   "rest_preview_ok": true,
+   "rest_beat": {
+    "beats": [
+     [
+      "Rest",
+      "lt-beat lt-b-rest"
+     ],
+     [
+      "The world answers",
+      "lt-beat lt-b-rule lt-pulsing"
+     ]
+    ],
+    "strength": [
+     3,
+     5
+    ],
+    "turns": [
+     1,
+     2
+    ]
+   },
+   "rest_beat_ok": true,
+   "standing": {
+    "beats": [
+     [
+      "Arrival",
+      "lt-beat lt-b-place"
+     ],
+     [
+      "Standing rises",
+      "lt-beat lt-b-standing lt-sd-up"
+     ]
+    ],
+    "stage": {
+     "label": "Old Shrine standing",
+     "value": "1",
+     "meter": 66.6667,
+     "gain": true,
+     "loss": false,
+     "deltas": [
+      "+1"
+     ]
+    },
+    "kept": 1
+   },
+   "standing_ok": true,
+   "knows": {
+    "strip": {
+     "head": "The party knows",
+     "items": [
+      "\u2727The Ninth Peal The bell answers only to the ninth peal."
+     ],
+     "fresh": 0
+    },
+    "beats": [
+     [
+      "The pack",
+      "lt-beat lt-b-item"
+     ],
+     [
+      "Learned",
+      "lt-beat lt-b-learned"
+     ],
+     [
+      "Standing falls",
+      "lt-beat lt-b-standing lt-sd-down"
+     ]
+    ],
+    "stage": {
+     "label": "Old Shrine standing",
+     "value": "-1",
+     "meter": 33.3333,
+     "gain": false,
+     "loss": false,
+     "deltas": []
+    },
+    "preview": {
+     "beats": [
+      [
+       "The pack",
+       "lt-beat lt-b-item"
+      ],
+      [
+       "Learned",
+       "lt-beat lt-b-learned"
+      ],
+      [
+       "Standing falls",
+       "lt-beat lt-b-standing lt-sd-down"
+      ]
+     ],
+     "known_before": 0,
+     "rev": 10
+    }
+   },
+   "knows_ok": true,
+   "ripples_still_ok": true,
+   "outside_writes": [],
+   "network_during_play": [],
+   "errors": [],
+   "controls_checked": 68,
+   "failed": []
+  },
+  "landscape": {
+   "stage": {
+    "board": 4,
+    "hud": 4,
+    "pips": 22,
+    "lamp": 1,
+    "coin": 1,
+    "portraits": 2,
+    "statPips": 6,
+    "cord": 1
+   },
+   "stage_ok": true,
+   "teller_offered": true,
+   "no_device_model_offered": true,
+   "offline_proposal": {
+    "ok": true,
+    "by": "The storyteller",
+    "why": 3
+   },
+   "nothing_saved_before_confirm": true,
+   "preview_clipped": {
+    "checked": 9,
+    "bad": [],
+    "sideways": false
+   },
+   "deterministic": true,
+   "offline_ok": true,
+   "arrival": {
+    "banner": "Squall",
+    "cues": "transition.fade ui.banner map.focus card.event weather backdrop.scene light.candle",
+    "focus": "Glass Reef",
+    "backdrop": "night-sea"
+   },
+   "arrival_ok": true,
+   "event_card": [
+    [
+     "Reef the sails",
+     "70% to succeed"
+    ],
+    [
+     "Run before the wind",
+     ""
+    ]
+   ],
+   "turns": [
+    "Mara searches the dock for a clue",
+    "Ilo mends the hull with Mara",
+    "go to Glass Reef",
+    "card",
+    "Ilo comforts Mara",
+    "card",
+    "Mara reads the stars",
+    "light the lamp",
+    "card"
+   ],
+   "after_offline": {
+    "rev": 35,
+    "turns": 9,
+    "at": "Glass Reef",
+    "values": {
+     "hull": 3,
+     "food": 3,
+     "credits": 15,
+     "lamp_lit": true
+    }
+   },
+   "six_told_turns": true,
+   "memory": {
+    "token": [
+     "Remembers \u00b7 2 Ilo stood by them at Glass ReefIlo let them down at Gull Dock",
+     "Remembers Mara stood by them in the storm"
+    ],
+    "kept": [
+     "Mara stood by them in the storm"
+    ]
+   },
+   "memory_ok": true,
+   "omen": {
+    "strip": "Foretold1next turn fact: The gulls went quiet over the reef",
+    "due": [
+     [
+      1,
+      "fact: The gulls went quiet over the reef"
+     ]
+    ]
+   },
+   "omen_ok": true,
+   "deeds": [
+    [
+     "Mara",
+     [
+      "Comfort Ilo",
+      "Search Glass Reef",
+      "Forage for Food"
+     ]
+    ],
+    [
+     "Ilo",
+     [
+      "Comfort Mara",
+      "Search Glass Reef",
+      "Forage for Food"
+     ]
+    ]
+   ],
+   "deed_preview": {
+    "intent": "Mara comforts Ilo",
+    "ok": true,
+    "rev": 39
+   },
+   "deeds_ok": true,
+   "recap": {
+    "shown": true,
+    "turns": [
+     "Turn 11 Reef the sails.",
+     "Turn 12 Foretold, next turn: fact: The gulls went quiet over the reef.",
+     "Turn 13 Reef the sails."
+    ],
+    "kicker": "Last timeafter turn 13",
+    "after_continue": true
+   },
+   "recap_ok": true,
+   "brief_copied": true,
+   "malformed_refused": {
+    "unknown_field": [
+     "There's no field called \"Dragons\". Add it in World first."
+    ],
+    "no_json": [
+     "There's no JSON object in the answer."
+    ]
+   },
+   "malformed_refused_ok": true,
+   "malformed_kept_ok": true,
+   "pasted_aside": [
+    "The answer's JSON was slightly malformed (curly quotes or trailing commas) and was repaired.",
+    "Text around the JSON object was ignored.",
+    "\"fireworks\" was left out: not in the registry."
+   ],
+   "pasted_turn_ok": true,
+   "interrupted_kept": true,
+   "two_tabs_other_preview": {
+    "ok": true,
+    "errors": [],
+    "rev": 40,
+    "alert": ""
+   },
+   "two_tabs": {
+    "this": 41,
+    "other": 41,
+    "alert": "This world changed in another tab. It has been reloaded; preview your turn again."
+   },
+   "two_tabs_ok": true,
+   "damaged_save_kept": true,
+   "restored_after_damage": true,
+   "export_recovery": {
+    "deleted": true,
+    "rev": 41,
+    "turns": 15,
+    "history": []
+   },
+   "export_recovery_ok": true,
+   "pack_tiles": 2,
+   "pack_clipped": {
+    "checked": 6,
+    "bad": [],
+    "sideways": false
+   },
+   "pack": {
+    "tiles": 2,
+    "shown": true,
+    "holder": "Ilo",
+    "carries": [
+     "Carries Spyglass",
+     "Carries Lamp oil \u00d72"
+    ]
+   },
+   "pack_ok": true,
+   "genesis_clipped": {
+    "checked": 13,
+    "bad": [],
+    "sideways": false
+   },
+   "genesis_stars": 9,
+   "sky_live": [
+    "dusk",
+    "embers"
+   ],
+   "sky_clipped": {
+    "checked": 18,
+    "bad": [],
+    "sideways": false
+   },
+   "genesis_said": [
+    "Hollowmere",
+    "Rivers flow uphill, and the town keeps its light in jars.",
+    "Light: a number from 0 to 10, starts 6",
+    "Map found: yes or no, starts no",
+    "Everyone is tested on Nerve, Wits",
+    "Ione: the last ferryman",
+    "Wren: draws places before they exist",
+    "It begins at The Bell Market",
+    "A way leads on to The Salt Steps",
+    "Law: every turn, Light -1",
+    "Its sky: dusk, with embers"
+   ],
+   "genesis_world": {
+    "fields": [
+     "Light",
+     "Map found"
+    ],
+    "people": [
+     "Ione",
+     "Wren"
+    ],
+    "places": [
+     "The Bell Market",
+     "The Salt Steps"
+    ],
+    "rules": 1,
+    "events": 0,
+    "at": "The Bell Market",
+    "values": {
+     "light": 6,
+     "map_found": false
+    },
+    "history": []
+   },
+   "genesis_ok": true,
+   "genesis_told": true,
+   "road": {
+    "shown": "Each journey: Light -1",
+    "light": [
+     5,
+     3
+    ],
+    "at": "The Salt Steps"
+   },
+   "road_ok": true,
+   "codex": {
+    "values": {
+     "standing": 2
+    },
+    "place": "pl-ea050ea72f42f064f2",
+    "kinds": [
+     "Guild"
+    ],
+    "shown": "LamplightersGuild \u00b7 at The Bell MarketStanding2EditEditRemove"
+   },
+   "codex_ok": true,
+   "hand": [
+    [
+     "Light",
+     "\u22121"
+    ],
+    [
+     "Lamplighters Standing",
+     "+1"
+    ]
+   ],
+   "hand_ok": true,
+   "felt": {
+    "loss": true,
+    "delta": [
+     "\u22121"
+    ],
+    "lost": 1
+   },
+   "felt_ok": true,
+   "meanwhile": {
+    "shown": [
+     "MeanwhileLamplighters carry flame along the market stalls."
+    ],
+    "before": 2,
+    "after": 3
+   },
+   "meanwhile_ok": true,
+   "play_clipped": {
+    "checked": 20,
+    "bad": [],
+    "sideways": false
+   },
+   "ripples_blank": {
+    "scene": true,
+    "rest": 0,
+    "standings": 0,
+    "known": 0,
+    "sheet": [],
+    "standForm": false,
+    "hints": 0,
+    "offered": []
+   },
+   "ripples_blank_ok": true,
+   "ripples_secret_hidden_ok": true,
+   "rest_offer": {
+    "before_rule": 0,
+    "after_rule": 1,
+    "cost": "A rest: Strength +2"
+   },
+   "rest_only_declared_ok": true,
+   "ripples_clipped": {
+    "checked": 2,
+    "bad": [],
+    "sideways": false
+   },
+   "rest_preview": {
+    "intent": "rest",
+    "beats": [
+     [
+      "Rest",
+      "lt-beat lt-b-rest"
+     ],
+     [
+      "The world answers",
+      "lt-beat lt-b-rule"
+     ]
+    ],
+    "ok": true,
+    "unchanged": true
+   },
+   "rest_preview_ok": true,
+   "rest_beat": {
+    "beats": [
+     [
+      "Rest",
+      "lt-beat lt-b-rest"
+     ],
+     [
+      "The world answers",
+      "lt-beat lt-b-rule lt-pulsing"
+     ]
+    ],
+    "strength": [
+     3,
+     5
+    ],
+    "turns": [
+     1,
+     2
+    ]
+   },
+   "rest_beat_ok": true,
+   "standing": {
+    "beats": [
+     [
+      "Arrival",
+      "lt-beat lt-b-place"
+     ],
+     [
+      "Standing rises",
+      "lt-beat lt-b-standing lt-sd-up"
+     ]
+    ],
+    "stage": {
+     "label": "Old Shrine standing",
+     "value": "1",
+     "meter": 66.6667,
+     "gain": true,
+     "loss": false,
+     "deltas": [
+      "+1"
+     ]
+    },
+    "kept": 1
+   },
+   "standing_ok": true,
+   "knows": {
+    "strip": {
+     "head": "The party knows",
+     "items": [
+      "\u2727The Ninth Peal The bell answers only to the ninth peal."
+     ],
+     "fresh": 0
+    },
+    "beats": [
+     [
+      "The pack",
+      "lt-beat lt-b-item"
+     ],
+     [
+      "Learned",
+      "lt-beat lt-b-learned"
+     ],
+     [
+      "Standing falls",
+      "lt-beat lt-b-standing lt-sd-down"
+     ]
+    ],
+    "stage": {
+     "label": "Old Shrine standing",
+     "value": "-1",
+     "meter": 33.3333,
+     "gain": false,
+     "loss": false,
+     "deltas": []
+    },
+    "preview": {
+     "beats": [
+      [
+       "The pack",
+       "lt-beat lt-b-item"
+      ],
+      [
+       "Learned",
+       "lt-beat lt-b-learned"
+      ],
+      [
+       "Standing falls",
+       "lt-beat lt-b-standing lt-sd-down"
+      ]
+     ],
+     "known_before": 0,
+     "rev": 10
+    }
+   },
+   "knows_ok": true,
+   "ripples_still_ok": true,
+   "outside_writes": [],
+   "network_during_play": [],
+   "errors": [],
+   "controls_checked": 68,
+   "failed": []
+  },
+  "laptop": {
+   "stage": {
+    "board": 4,
+    "hud": 4,
+    "pips": 22,
+    "lamp": 1,
+    "coin": 1,
+    "portraits": 2,
+    "statPips": 6,
+    "cord": 1
+   },
+   "stage_ok": true,
+   "teller_offered": true,
+   "no_device_model_offered": true,
+   "offline_proposal": {
+    "ok": true,
+    "by": "The storyteller",
+    "why": 3
+   },
+   "nothing_saved_before_confirm": true,
+   "preview_clipped": {
+    "checked": 9,
+    "bad": [],
+    "sideways": false
+   },
+   "deterministic": true,
+   "offline_ok": true,
+   "arrival": {
+    "banner": "Squall",
+    "cues": "transition.fade ui.banner map.focus card.event weather backdrop.scene light.candle",
+    "focus": "Glass Reef",
+    "backdrop": "night-sea"
+   },
+   "arrival_ok": true,
+   "event_card": [
+    [
+     "Reef the sails",
+     "70% to succeed"
+    ],
+    [
+     "Run before the wind",
+     ""
+    ]
+   ],
+   "turns": [
+    "Mara searches the dock for a clue",
+    "Ilo mends the hull with Mara",
+    "go to Glass Reef",
+    "card",
+    "Ilo comforts Mara",
+    "Mara reads the stars",
+    "light the lamp",
+    "card"
+   ],
+   "after_offline": {
+    "rev": 34,
+    "turns": 8,
+    "at": "Glass Reef",
+    "values": {
+     "hull": 4,
+     "food": 3,
+     "credits": 13,
+     "lamp_lit": true
+    }
+   },
+   "six_told_turns": true,
+   "memory": {
+    "token": [
+     "Remembers \u00b7 2 Ilo let them down at Glass ReefIlo let them down at Gull Dock",
+     "Remembers Mara stood by them in the storm"
+    ],
+    "kept": [
+     "Mara stood by them in the storm"
+    ]
+   },
+   "memory_ok": true,
+   "omen": {
+    "strip": "Foretold1next turn fact: The gulls went quiet over the reef",
+    "due": [
+     [
+      1,
+      "fact: The gulls went quiet over the reef"
+     ]
+    ]
+   },
+   "omen_ok": true,
+   "deeds": [
+    [
+     "Mara",
+     [
+      "Talk it out with Ilo",
+      "Search Glass Reef",
+      "Forage for Food"
+     ]
+    ],
+    [
+     "Ilo",
+     [
+      "Make amends with Mara",
+      "Search Glass Reef",
+      "Forage for Food"
+     ]
+    ]
+   ],
+   "deed_preview": {
+    "intent": "Mara talks with Ilo",
+    "ok": true,
+    "rev": 37
+   },
+   "deeds_ok": true,
+   "recap": {
+    "shown": true,
+    "turns": [
+     "Turn 9 Squall. Black clouds roll in over the reef.",
+     "Turn 10 Reef the sails.",
+     "Turn 11 Foretold, next turn: fact: The gulls went quiet over the reef."
+    ],
+    "kicker": "Last timeafter turn 11",
+    "after_continue": true
+   },
+   "recap_ok": true,
+   "brief_copied": true,
+   "malformed_refused": {
+    "unknown_field": [
+     "There's no field called \"Dragons\". Add it in World first."
+    ],
+    "no_json": [
+     "There's no JSON object in the answer."
+    ]
+   },
+   "malformed_refused_ok": true,
+   "malformed_kept_ok": true,
+   "pasted_aside": [
+    "The answer's JSON was slightly malformed (curly quotes or trailing commas) and was repaired.",
+    "Text around the JSON object was ignored.",
+    "\"fireworks\" was left out: not in the registry."
+   ],
+   "pasted_turn_ok": true,
+   "interrupted_kept": true,
+   "two_tabs_other_preview": {
+    "ok": true,
+    "errors": [],
+    "rev": 39,
+    "alert": ""
+   },
+   "two_tabs": {
+    "this": 40,
+    "other": 40,
+    "alert": "This world changed in another tab. It has been reloaded; preview your turn again."
+   },
+   "two_tabs_ok": true,
+   "damaged_save_kept": true,
+   "restored_after_damage": true,
+   "export_recovery": {
+    "deleted": true,
+    "rev": 40,
+    "turns": 14,
+    "history": []
+   },
+   "export_recovery_ok": true,
+   "pack_tiles": 2,
+   "pack_clipped": {
+    "checked": 6,
+    "bad": [],
+    "sideways": false
+   },
+   "pack": {
+    "tiles": 2,
+    "shown": true,
+    "holder": "Ilo",
+    "carries": [
+     "Carries Spyglass",
+     "Carries Lamp oil \u00d72"
+    ]
+   },
+   "pack_ok": true,
+   "genesis_clipped": {
+    "checked": 13,
+    "bad": [],
+    "sideways": false
+   },
+   "genesis_stars": 9,
+   "sky_live": [
+    "dusk",
+    "embers"
+   ],
+   "sky_clipped": {
+    "checked": 18,
+    "bad": [],
+    "sideways": false
+   },
+   "genesis_said": [
+    "Hollowmere",
+    "Rivers flow uphill, and the town keeps its light in jars.",
+    "Light: a number from 0 to 10, starts 6",
+    "Map found: yes or no, starts no",
+    "Everyone is tested on Nerve, Wits",
+    "Ione: the last ferryman",
+    "Wren: draws places before they exist",
+    "It begins at The Bell Market",
+    "A way leads on to The Salt Steps",
+    "Law: every turn, Light -1",
+    "Its sky: dusk, with embers"
+   ],
+   "genesis_world": {
+    "fields": [
+     "Light",
+     "Map found"
+    ],
+    "people": [
+     "Ione",
+     "Wren"
+    ],
+    "places": [
+     "The Bell Market",
+     "The Salt Steps"
+    ],
+    "rules": 1,
+    "events": 0,
+    "at": "The Bell Market",
+    "values": {
+     "light": 6,
+     "map_found": false
+    },
+    "history": []
+   },
+   "genesis_ok": true,
+   "genesis_told": true,
+   "road": {
+    "shown": "Each journey: Light -1",
+    "light": [
+     4,
+     2
+    ],
+    "at": "The Salt Steps"
+   },
+   "road_ok": true,
+   "codex": {
+    "values": {
+     "standing": 2
+    },
+    "place": "pl-326e8af0be8db06de6",
+    "kinds": [
+     "Guild"
+    ],
+    "shown": "LamplightersGuild \u00b7 at The Bell MarketStanding2EditEditRemove"
+   },
+   "codex_ok": true,
+   "hand": [
+    [
+     "Light",
+     "\u22121"
+    ],
+    [
+     "Lamplighters Standing",
+     "+1"
+    ]
+   ],
+   "hand_ok": true,
+   "felt": {
+    "loss": true,
+    "delta": [
+     "\u22121"
+    ],
+    "lost": 1
+   },
+   "felt_ok": true,
+   "meanwhile": {
+    "shown": [
+     "MeanwhileLamplighters carry flame along the market stalls."
+    ],
+    "before": 2,
+    "after": 3
+   },
+   "meanwhile_ok": true,
+   "play_clipped": {
+    "checked": 70,
+    "bad": [],
+    "sideways": false
+   },
+   "ripples_blank": {
+    "scene": true,
+    "rest": 0,
+    "standings": 0,
+    "known": 0,
+    "sheet": [],
+    "standForm": false,
+    "hints": 0,
+    "offered": []
+   },
+   "ripples_blank_ok": true,
+   "ripples_secret_hidden_ok": true,
+   "rest_offer": {
+    "before_rule": 0,
+    "after_rule": 1,
+    "cost": "A rest: Strength +2"
+   },
+   "rest_only_declared_ok": true,
+   "ripples_clipped": {
+    "checked": 2,
+    "bad": [],
+    "sideways": false
+   },
+   "rest_preview": {
+    "intent": "rest",
+    "beats": [
+     [
+      "Rest",
+      "lt-beat lt-b-rest"
+     ],
+     [
+      "The world answers",
+      "lt-beat lt-b-rule"
+     ]
+    ],
+    "ok": true,
+    "unchanged": true
+   },
+   "rest_preview_ok": true,
+   "rest_beat": {
+    "beats": [
+     [
+      "Rest",
+      "lt-beat lt-b-rest"
+     ],
+     [
+      "The world answers",
+      "lt-beat lt-b-rule lt-pulsing"
+     ]
+    ],
+    "strength": [
+     3,
+     5
+    ],
+    "turns": [
+     1,
+     2
+    ]
+   },
+   "rest_beat_ok": true,
+   "standing": {
+    "beats": [
+     [
+      "Arrival",
+      "lt-beat lt-b-place"
+     ],
+     [
+      "Standing rises",
+      "lt-beat lt-b-standing lt-sd-up"
+     ]
+    ],
+    "stage": {
+     "label": "Old Shrine standing",
+     "value": "1",
+     "meter": 66.6667,
+     "gain": true,
+     "loss": false,
+     "deltas": [
+      "+1"
+     ]
+    },
+    "kept": 1
+   },
+   "standing_ok": true,
+   "knows": {
+    "strip": {
+     "head": "The party knows",
+     "items": [
+      "\u2727The Ninth Peal The bell answers only to the ninth peal."
+     ],
+     "fresh": 0
+    },
+    "beats": [
+     [
+      "The pack",
+      "lt-beat lt-b-item"
+     ],
+     [
+      "Learned",
+      "lt-beat lt-b-learned"
+     ],
+     [
+      "Standing falls",
+      "lt-beat lt-b-standing lt-sd-down"
+     ]
+    ],
+    "stage": {
+     "label": "Old Shrine standing",
+     "value": "-1",
+     "meter": 33.3333,
+     "gain": false,
+     "loss": false,
+     "deltas": []
+    },
+    "preview": {
+     "beats": [
+      [
+       "The pack",
+       "lt-beat lt-b-item"
+      ],
+      [
+       "Learned",
+       "lt-beat lt-b-learned"
+      ],
+      [
+       "Standing falls",
+       "lt-beat lt-b-standing lt-sd-down"
+      ]
+     ],
+     "known_before": 0,
+     "rev": 10
+    }
+   },
+   "knows_ok": true,
+   "ripples_still_ok": true,
+   "outside_writes": [],
+   "network_during_play": [],
+   "errors": [],
+   "controls_checked": 118,
+   "failed": []
+  },
+  "ultrawide": {
+   "stage": {
+    "board": 4,
+    "hud": 4,
+    "pips": 22,
+    "lamp": 1,
+    "coin": 1,
+    "portraits": 2,
+    "statPips": 6,
+    "cord": 1
+   },
+   "stage_ok": true,
+   "teller_offered": true,
+   "no_device_model_offered": true,
+   "offline_proposal": {
+    "ok": true,
+    "by": "The storyteller",
+    "why": 3
+   },
+   "nothing_saved_before_confirm": true,
+   "preview_clipped": {
+    "checked": 9,
+    "bad": [],
+    "sideways": false
+   },
+   "deterministic": true,
+   "offline_ok": true,
+   "arrival": {
+    "banner": "Squall",
+    "cues": "transition.fade ui.banner map.focus card.event weather backdrop.scene light.candle",
+    "focus": "Glass Reef",
+    "backdrop": "night-sea"
+   },
+   "arrival_ok": true,
+   "event_card": [
+    [
+     "Reef the sails",
+     "70% to succeed"
+    ],
+    [
+     "Run before the wind",
+     ""
+    ]
+   ],
+   "turns": [
+    "Mara searches the dock for a clue",
+    "Ilo mends the hull with Mara",
+    "go to Glass Reef",
+    "card",
+    "Ilo comforts Mara",
+    "Mara reads the stars",
+    "card",
+    "light the lamp"
+   ],
+   "after_offline": {
+    "rev": 34,
+    "turns": 8,
+    "at": "Glass Reef",
+    "values": {
+     "hull": 7,
+     "food": 4,
+     "credits": 5,
+     "lamp_lit": false
+    }
+   },
+   "six_told_turns": true,
+   "memory": {
+    "token": [
+     "Remembers \u00b7 2 Ilo let them down at Glass ReefIlo stood by them at Gull Dock",
+     "Remembers Mara stood by them in the storm"
+    ],
+    "kept": [
+     "Mara stood by them in the storm"
+    ]
+   },
+   "memory_ok": true,
+   "omen": {
+    "strip": "Foretold1next turn fact: The gulls went quiet over the reef",
+    "due": [
+     [
+      1,
+      "fact: The gulls went quiet over the reef"
+     ]
+    ]
+   },
+   "omen_ok": true,
+   "deeds": [
+    [
+     "Mara",
+     [
+      "Comfort Ilo",
+      "Search Glass Reef",
+      "Forage for Food"
+     ]
+    ],
+    [
+     "Ilo",
+     [
+      "Make amends with Mara",
+      "Search Glass Reef",
+      "Forage for Food"
+     ]
+    ]
+   ],
+   "deed_preview": {
+    "intent": "Mara comforts Ilo",
+    "ok": true,
+    "rev": 38
+   },
+   "deeds_ok": true,
+   "recap": {
+    "shown": true,
+    "turns": [
+     "Turn 10 Reef the sails.",
+     "Turn 11 Foretold, next turn: fact: The gulls went quiet over the reef.",
+     "Turn 12 Reef the sails."
+    ],
+    "kicker": "Last timeafter turn 12",
+    "after_continue": true
+   },
+   "recap_ok": true,
+   "brief_copied": true,
+   "malformed_refused": {
+    "unknown_field": [
+     "There's no field called \"Dragons\". Add it in World first."
+    ],
+    "no_json": [
+     "There's no JSON object in the answer."
+    ]
+   },
+   "malformed_refused_ok": true,
+   "malformed_kept_ok": true,
+   "pasted_aside": [
+    "The answer's JSON was slightly malformed (curly quotes or trailing commas) and was repaired.",
+    "Text around the JSON object was ignored.",
+    "\"fireworks\" was left out: not in the registry."
+   ],
+   "pasted_turn_ok": true,
+   "interrupted_kept": true,
+   "two_tabs_other_preview": {
+    "ok": true,
+    "errors": [],
+    "rev": 40,
+    "alert": ""
+   },
+   "two_tabs": {
+    "this": 41,
+    "other": 41,
+    "alert": "This world changed in another tab. It has been reloaded; preview your turn again."
+   },
+   "two_tabs_ok": true,
+   "damaged_save_kept": true,
+   "restored_after_damage": true,
+   "export_recovery": {
+    "deleted": true,
+    "rev": 41,
+    "turns": 15,
+    "history": []
+   },
+   "export_recovery_ok": true,
+   "pack_tiles": 2,
+   "pack_clipped": {
+    "checked": 6,
+    "bad": [],
+    "sideways": false
+   },
+   "pack": {
+    "tiles": 2,
+    "shown": true,
+    "holder": "Ilo",
+    "carries": [
+     "Carries Spyglass",
+     "Carries Lamp oil \u00d72"
+    ]
+   },
+   "pack_ok": true,
+   "genesis_clipped": {
+    "checked": 13,
+    "bad": [],
+    "sideways": false
+   },
+   "genesis_stars": 9,
+   "sky_live": [
+    "dusk",
+    "embers"
+   ],
+   "sky_clipped": {
+    "checked": 18,
+    "bad": [],
+    "sideways": false
+   },
+   "genesis_said": [
+    "Hollowmere",
+    "Rivers flow uphill, and the town keeps its light in jars.",
+    "Light: a number from 0 to 10, starts 6",
+    "Map found: yes or no, starts no",
+    "Everyone is tested on Nerve, Wits",
+    "Ione: the last ferryman",
+    "Wren: draws places before they exist",
+    "It begins at The Bell Market",
+    "A way leads on to The Salt Steps",
+    "Law: every turn, Light -1",
+    "Its sky: dusk, with embers"
+   ],
+   "genesis_world": {
+    "fields": [
+     "Light",
+     "Map found"
+    ],
+    "people": [
+     "Ione",
+     "Wren"
+    ],
+    "places": [
+     "The Bell Market",
+     "The Salt Steps"
+    ],
+    "rules": 1,
+    "events": 0,
+    "at": "The Bell Market",
+    "values": {
+     "light": 6,
+     "map_found": false
+    },
+    "history": []
+   },
+   "genesis_ok": true,
+   "genesis_told": true,
+   "road": {
+    "shown": "Each journey: Light -1",
+    "light": [
+     5,
+     3
+    ],
+    "at": "The Salt Steps"
+   },
+   "road_ok": true,
+   "codex": {
+    "values": {
+     "standing": 2
+    },
+    "place": "pl-d62e17199c5f31cfb7",
+    "kinds": [
+     "Guild"
+    ],
+    "shown": "LamplightersGuild \u00b7 at The Bell MarketStanding2EditEditRemove"
+   },
+   "codex_ok": true,
+   "hand": [
+    [
+     "Light",
+     "\u22121"
+    ],
+    [
+     "Lamplighters Standing",
+     "+1"
+    ]
+   ],
+   "hand_ok": true,
+   "felt": {
+    "loss": true,
+    "delta": [
+     "\u22121"
+    ],
+    "lost": 1
+   },
+   "felt_ok": true,
+   "meanwhile": {
+    "shown": [
+     "MeanwhileLamplighters carry flame along the market stalls."
+    ],
+    "before": 2,
+    "after": 3
+   },
+   "meanwhile_ok": true,
+   "play_clipped": {
+    "checked": 89,
+    "bad": [],
+    "sideways": false
+   },
+   "ripples_blank": {
+    "scene": true,
+    "rest": 0,
+    "standings": 0,
+    "known": 0,
+    "sheet": [],
+    "standForm": false,
+    "hints": 0,
+    "offered": []
+   },
+   "ripples_blank_ok": true,
+   "ripples_secret_hidden_ok": true,
+   "rest_offer": {
+    "before_rule": 0,
+    "after_rule": 1,
+    "cost": "A rest: Strength +2"
+   },
+   "rest_only_declared_ok": true,
+   "ripples_clipped": {
+    "checked": 2,
+    "bad": [],
+    "sideways": false
+   },
+   "rest_preview": {
+    "intent": "rest",
+    "beats": [
+     [
+      "Rest",
+      "lt-beat lt-b-rest"
+     ],
+     [
+      "The world answers",
+      "lt-beat lt-b-rule"
+     ]
+    ],
+    "ok": true,
+    "unchanged": true
+   },
+   "rest_preview_ok": true,
+   "rest_beat": {
+    "beats": [
+     [
+      "Rest",
+      "lt-beat lt-b-rest"
+     ],
+     [
+      "The world answers",
+      "lt-beat lt-b-rule lt-pulsing"
+     ]
+    ],
+    "strength": [
+     3,
+     5
+    ],
+    "turns": [
+     1,
+     2
+    ]
+   },
+   "rest_beat_ok": true,
+   "standing": {
+    "beats": [
+     [
+      "Arrival",
+      "lt-beat lt-b-place"
+     ],
+     [
+      "Standing rises",
+      "lt-beat lt-b-standing lt-sd-up"
+     ]
+    ],
+    "stage": {
+     "label": "Old Shrine standing",
+     "value": "1",
+     "meter": 66.6667,
+     "gain": true,
+     "loss": false,
+     "deltas": [
+      "+1"
+     ]
+    },
+    "kept": 1
+   },
+   "standing_ok": true,
+   "knows": {
+    "strip": {
+     "head": "The party knows",
+     "items": [
+      "\u2727The Ninth Peal The bell answers only to the ninth peal."
+     ],
+     "fresh": 0
+    },
+    "beats": [
+     [
+      "The pack",
+      "lt-beat lt-b-item"
+     ],
+     [
+      "Learned",
+      "lt-beat lt-b-learned"
+     ],
+     [
+      "Standing falls",
+      "lt-beat lt-b-standing lt-sd-down"
+     ]
+    ],
+    "stage": {
+     "label": "Old Shrine standing",
+     "value": "-1",
+     "meter": 33.3333,
+     "gain": false,
+     "loss": false,
+     "deltas": []
+    },
+    "preview": {
+     "beats": [
+      [
+       "The pack",
+       "lt-beat lt-b-item"
+      ],
+      [
+       "Learned",
+       "lt-beat lt-b-learned"
+      ],
+      [
+       "Standing falls",
+       "lt-beat lt-b-standing lt-sd-down"
+      ]
+     ],
+     "known_before": 0,
+     "rev": 10
+    }
+   },
+   "knows_ok": true,
+   "ripples_still_ok": true,
+   "outside_writes": [],
+   "network_during_play": [],
+   "errors": [],
+   "controls_checked": 137,
+   "failed": []
+  }
+ },
+ "device_model": {
+  "offered": true,
+  "stop_kept": true,
+  "malformed": [
+   "There's no JSON object in the answer."
+  ],
+  "malformed_ok": true,
+  "by": "The model on this device",
+  "confirmed": true,
+  "errors": [],
+  "ok": true
+ },
+ "ok": true
+}
