@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-mythos-r3-ripples-20261215-0715",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49485955078",
+   "before": {
+    "ref": "main",
+    "commit": "23b8b795b46200208eef6dd3ecb0586a7b31014f"
+   },
+   "after": {
+    "ref": "duet/mythos-r3-ripples",
+    "commit": "261e25ccb73362c9e390357574dcd10a2bb653cd"
+   },
+   "taken": "2026-12-15T07:20:23Z"
+  },
+  {
    "label": "duet-mythos-rest-deed-20261215-0709",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49485421566",
