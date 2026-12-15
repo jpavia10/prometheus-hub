@@ -64,3 +64,7 @@ The host explicitly creates a session-only interaction engine rather than using 
 ## City compositor seam
 
 The isolated candidate now opts the existing camera into Carbon's actual compositor, mounting only one public scene at a time; generation and abort protect against a late mount. No individual app pages are changed. A narrowly guarded viewer hook exists on this draft branch and is inert without `data-ptx-candidate`; production `index.html` is unchanged. The host refuses location/weather reads until the local casual lock is open and clears qualified weather on relock; this is not a claim of encryption. Existing Hearth-only preview takes precedence. Protected and planned profiles do not mount atmospheric overlays. First Fire and camera departures hide/pause the overlay. Unit fixtures added; actual browser, visual and physical-device acceptance pending.
+
+## Lifecycle hardening
+
+Stop repeated same-scene failures, discard late mounts, check permission before camera reads, remove stale layers on missing view or destination change. Four direct JS fixtures passed with synthetic DOM, profile and abort stubs; real module/browser CI remains pending. Muse #121 also changes viewer.js; reconcile Finder before release.
