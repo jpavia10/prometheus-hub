@@ -340,7 +340,8 @@ test("Grok PR #83/#105/#108: atmosphereOfSnapshot matches schema, 6-stage contin
     assert.ok(key in hearthAtmo, `missing Grok env.style.atmosphere key: ${key}`);
   }
   assert.equal(hearthAtmo.pace, 1.0);
-  assert.equal(Array.isArray(hearthAtmo.tint) && hearthAtmo.tint.length === 3, true);
+  assert.equal(typeof hearthAtmo.tint === "string" && hearthAtmo.tint.startsWith("rgba("), true, "Grok tint must be CSS rgba string");
+  assert.equal(Array.isArray(hearthAtmo.tintRgb) && hearthAtmo.tintRgb.length === 3, true);
 
   // Work mode pace = 0.75, intensity <= 0.35
   const rev = director.controller.getPreferences().rev;
@@ -734,4 +735,83 @@ test("Shared Environmental Interaction Engine: all 6 kinds, shelter acoustic muf
   engine.dispose();
   assert.equal(engine.isDisposed(), true);
   assert.equal(engine.trigger("hearth", "lantern").ok, false);
+});
+
+
+// ============================================================================
+// Increment 2 (Wave 4): Cross-Tab Sync, Smooth Transitions, Abort Lease & Mythos R13 Parity
+// ============================================================================
+
+import { WORLD_SYNC_CHANNEL } from "../../kit/world-director.mjs";
+import { blendResolvedGrades } from "../../city-atlas/atmosphere/compositor.mjs";
+import { acquireTransitionAudioLease } from "../../kit/world-transition-bridge.mjs";
+import { resolveSceneGrade } from "../../city-atlas/atmosphere/grades.mjs";
+
+test("Cross-tab WorldDirector synchronization propagates mode/preview across tabs while isolating Mythos fictional cues", async (t) => {
+  assert.equal(WORLD_SYNC_CHANNEL, "prometheus.world.sync.v1");
+  const tabA = createWorldDirector({ storage: null, emitIntervalMs: 0, useBroadcastChannel: true });
+  const tabB = createWorldDirector({ storage: null, emitIntervalMs: 0, useBroadcastChannel: true });
+  t.after(() => {
+    tabA.dispose();
+    tabB.dispose();
+  });
+
+  // Switch Tab A to Work mode -> Tab B receives sync over BroadcastChannel
+  const revA = tabA.controller.getPreferences().rev;
+  tabA.controller.setPreferences({ mode: "work", intensity: 0.3 }, revA);
+  await new Promise((r) => setTimeout(r, 40));
+  assert.equal(tabB.reader.snapshot().mode, "work");
+  assert.ok(tabB.reader.snapshot().intensity <= 0.35);
+
+  // Switch Tab A to artistic rain preview -> Tab B mirrors preview
+  tabA.controller.setPreview({ variant: "rain", reason: "user-preview" });
+  await new Promise((r) => setTimeout(r, 40));
+  assert.equal(tabB.reader.snapshot().variant, "rain");
+
+  // Smooth weather grade transition helper blends continuously between clear day & rain
+  const gDay = resolveSceneGrade("hearth", "day", "day", "neutral");
+  const gRain = resolveSceneGrade("hearth", "rain", "dusk", "neutral");
+  const gMid = blendResolvedGrades(gDay, gRain, 0.5);
+  assert.ok(gMid.warmth > gDay.warmth && gMid.warmth < gRain.warmth);
+  assert.ok(gMid.wetSheen > gDay.wetSheen && gMid.wetSheen < gRain.wetSheen);
+
+  // Skipped/interrupted Grok transition releases cinematic audio lease immediately on AbortSignal
+  const focus = createAudioFocusCoordinator({ useBroadcastChannel: false });
+  t.after(() => focus.dispose());
+  const ambLease = focus.acquire({ ownerId: "amb", focusClass: "ambience" });
+  const ac = new AbortController();
+  const txLease = acquireTransitionAudioLease(focus, { ownerId: "grok-tx", durationMs: 4000, signal: ac.signal });
+  assert.equal(txLease.isReleased(), false);
+  assert.equal(ambLease.getDirective().status, "ducked");
+  ac.abort();
+  assert.equal(txLease.isReleased(), true);
+  assert.equal(ambLease.getDirective().status, "active");
+  ambLease.release();
+
+  // Duet Mythos R13 (722d275f): all 10 canonical backdrop.scene palettes + light.mood.tone + honesty report
+  for (const pal of ["night-sea", "dusk", "dawn", "storm", "forest", "cavern", "desert", "frost", "void", "gold-hall"]) {
+    const r = translateMythosTurnCues(
+      [
+        { cap: "backdrop.scene", args: { palette: pal, glow: 0.7 } },
+        { cap: "light.mood", args: { tone: "ember" } },
+      ],
+      tabA.reader.snapshot()
+    );
+    assert.equal(r.ok, true, `palette ${pal} must succeed`);
+    assert.equal(r.lightMood, "ember");
+    assert.equal(r.honesty.pretendedUnsupported, false);
+  }
+  const unsupportedTurn = translateMythosTurnCues(
+    [
+      { cap: "backdrop.scene", args: { palette: "cavern", glow: 0.6 } },
+      { cap: "weather", args: { kind: "meteor-swarm", strength: 0.9 } },
+      { cap: "hologram.dragon", args: { size: 5 } },
+    ],
+    tabA.reader.snapshot()
+  );
+  assert.equal(unsupportedTurn.ok, true);
+  assert.equal(unsupportedTurn.honesty.pretendedUnsupported, false);
+  assert.equal(unsupportedTurn.honesty.fallbackUsed, true);
+  assert.ok(unsupportedTurn.honesty.droppedCapabilities.includes("hologram.dragon"));
+  assert.ok(unsupportedTurn.honesty.droppedCapabilities.includes("weather:meteor-swarm"));
 });

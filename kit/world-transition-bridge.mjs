@@ -445,9 +445,18 @@ export function renderProceduralPortal(ctx, width, height, plan, progress = 0) {
  * so ambient sound ducks `-18 dB` (150ms attack) and recovers smoothly (400ms release) on completion or skip.
  * Includes an automatic safety release timer so skipped/aborted transitions never strand ducking.
  */
-export function acquireTransitionAudioLease(audioFocus = null, { ownerId = "grok-transition", durationMs = 1500, onUpdate } = {}) {
+export function acquireTransitionAudioLease(audioFocus = null, { ownerId = "grok-transition", durationMs = 1500, signal = null, onUpdate } = {}) {
   const coordinator = audioFocus || getSharedAudioFocus();
   const safeMs = Math.max(200, Math.min(16000, Number(durationMs) || 1500));
+  if (signal?.aborted) {
+    return Object.freeze({
+      id: "aborted",
+      focusClass: "cinematic",
+      getDirective: () => Object.freeze({ status: "muted", gainMultiplier: 0, rampMs: 0 }),
+      release() {},
+      isReleased: () => true,
+    });
+  }
   const lease = coordinator.acquire({
     ownerId,
     focusClass: "cinematic",
@@ -456,6 +465,7 @@ export function acquireTransitionAudioLease(audioFocus = null, { ownerId = "grok
 
   let released = false;
   let guardTimer = null;
+  const win = typeof window !== "undefined" ? window : null;
 
   function release() {
     if (released) return;
@@ -464,8 +474,13 @@ export function acquireTransitionAudioLease(audioFocus = null, { ownerId = "grok
       clearTimeout(guardTimer);
       guardTimer = null;
     }
+    signal?.removeEventListener?.("abort", release);
+    win?.removeEventListener?.("pagehide", release);
     lease.release();
   }
+
+  signal?.addEventListener?.("abort", release, { once: true });
+  win?.addEventListener?.("pagehide", release, { once: true });
 
   if (typeof setTimeout === "function") {
     guardTimer = setTimeout(release, safeMs + 250);

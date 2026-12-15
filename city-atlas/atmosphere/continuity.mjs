@@ -23,7 +23,15 @@ export const JOURNEY_CONTINUITY_TTL_MS = 15 * 60 * 1000;
 export const JOURNEY_STAGES = freeze(["city", "district", "exterior", "passage", "interior", "application"]);
 export const PRIVATE_THRESHOLD_IDS = new Set(["titan", "midas", "continuity", "fleet"]);
 
-const NEUTRAL_TINT = freeze([200, 206, 216]);
+const NEUTRAL_TINT_RGB = freeze([200, 206, 216]);
+const VARIANT_TINT_ALPHA = freeze({
+  dawn: 0.1,
+  day: 0,
+  dusk: 0.13,
+  night: 0.22,
+  rain: 0.16,
+  snow: 0.12,
+});
 
 function parseRgb(hex) {
   const clean = String(hex || "#c8ced8").replace(/^#/, "");
@@ -80,7 +88,8 @@ export function atmosphereOfSnapshot(worldSnapshot = null, sceneId = null, { sol
       motionAllowed: false,
       intensity: 0,
       pace: 0.75,
-      tint: NEUTRAL_TINT,
+      tint: null,
+      tintRgb: NEUTRAL_TINT_RGB,
     });
   }
 
@@ -97,7 +106,9 @@ export function atmosphereOfSnapshot(worldSnapshot = null, sceneId = null, { sol
   // Blend horizon & directional rim for an evocative, district-accurate journey tint
   const horizonRgb = parseRgb(grade.skyHorizon);
   const rimRgb = parseRgb(grade.rimColor);
-  const tint = mixRgb(horizonRgb, rimRgb, phase === "night" ? 0.32 : 0.45);
+  const tintRgb = mixRgb(horizonRgb, rimRgb, phase === "night" ? 0.32 : 0.45);
+  const baseA = VARIANT_TINT_ALPHA[variant] ?? 0.12;
+  const tint = baseA > 0 && intensity > 0 ? `rgba(${tintRgb[0]},${tintRgb[1]},${tintRgb[2]},${(baseA * intensity).toFixed(3)})` : null;
 
   return freeze({
     phase,
@@ -110,6 +121,7 @@ export function atmosphereOfSnapshot(worldSnapshot = null, sceneId = null, { sol
     intensity,
     pace,
     tint,
+    tintRgb,
   });
 }
 

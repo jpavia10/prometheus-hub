@@ -20,6 +20,7 @@ export const PILLAR_OVERRIDES = Object.freeze(["inherit", "off", "quiet", "immer
 
 export const PREFERENCES_STORAGE_KEY = "prometheus.world.preferences.v1";
 export const PREFERENCES_BACKUP_KEY = "prometheus.world.preferences.backup.v1";
+export const WORLD_SYNC_CHANNEL = "prometheus.world.sync.v1";
 export const DEFAULT_WEATHER_FRESH_MS = 60 * 60 * 1000; // 60 min V4.1 §4.1 ceiling
 export const DEFAULT_PREVIEW_IDLE_MS = 30 * 60 * 1000; // 30 min preview expiry
 export const MAX_EMIT_INTERVAL_MS = 250; // Coalesce semantic updates to <= 4/s
@@ -585,6 +586,73 @@ export function createWorldDirector(options = {}) {
   let pendingTimer = null;
   const listeners = new Set();
 
+  // Cross-tab world state & preference synchronization (never syncs Mythos fictional state)
+  const tabId = `wd-${Math.random().toString(36).slice(2, 10)}-${Date.now().toString(36)}`;
+  const useSyncChannel = options.useBroadcastChannel !== false;
+  let syncChannel = null;
+  if (useSyncChannel && typeof BroadcastChannel === "function") {
+    try {
+      syncChannel = new BroadcastChannel(WORLD_SYNC_CHANNEL);
+    } catch {
+      syncChannel = null;
+    }
+  }
+
+  function broadcastSync(msg) {
+    if (!syncChannel || disposed) return;
+    try {
+      syncChannel.postMessage({ ...msg, tabId, atMs: nowFn() });
+    } catch {
+      /* ignore closed channel */
+    }
+  }
+
+  function applyRemoteSync(data) {
+    if (disposed || !data || typeof data !== "object" || data.tabId === tabId) return;
+    if (data.type === "prefs" && data.prefs && typeof data.prefs === "object") {
+      const sanitized = sanitizePreferences(data.prefs);
+      if (sanitized.__unsupportedVersion !== undefined) return;
+      prefs = sanitized;
+      accessibility = { ...accessibility, muted: prefs.muted };
+      scheduleEmit(false);
+    } else if (data.type === "preview" && data.preview && typeof data.preview === "object") {
+      previewState = {
+        variant: WORLD_VARIANTS.includes(data.preview.variant) ? data.preview.variant : null,
+        instantMs: Number.isFinite(data.preview.instantMs) ? data.preview.instantMs : null,
+        reason: typeof data.preview.reason === "string" ? data.preview.reason.slice(0, 48) : "user-preview",
+        expiresAtMs: nowFn() + previewIdleMs,
+      };
+      scheduleEmit(false);
+    } else if (data.type === "clear-preview") {
+      previewState = null;
+      scheduleEmit(false);
+    }
+  }
+
+  if (syncChannel) {
+    syncChannel.onmessage = (ev) => applyRemoteSync(ev?.data);
+  }
+
+  const syncWindow = options.syncTarget !== undefined ? options.syncTarget : typeof window !== "undefined" ? window : null;
+  function onStorageSync(ev) {
+    if (disposed || !ev || ev.key !== PREFERENCES_STORAGE_KEY || !ev.newValue) return;
+    try {
+      const parsed = JSON.parse(ev.newValue);
+      const sanitized = sanitizePreferences(parsed);
+      if (sanitized.__unsupportedVersion === undefined && sanitized.rev !== prefs.rev) {
+        prefs = sanitized;
+        rawStored = ev.newValue;
+        accessibility = { ...accessibility, muted: prefs.muted };
+        scheduleEmit(false);
+      }
+    } catch {
+      /* ignore malformed remote storage */
+    }
+  }
+  if (storage && syncWindow && typeof syncWindow.addEventListener === "function") {
+    syncWindow.addEventListener("storage", onStorageSync);
+  }
+
   function computeSnapshot(sceneProfileOverride = null, pillarIdOverride = null) {
     const currentNow = nowFn();
     if (previewState && currentNow >= previewState.expiresAtMs) {
@@ -821,6 +889,7 @@ export function createWorldDirector(options = {}) {
 
     prefs = next;
     accessibility = { ...accessibility, muted: prefs.muted };
+    broadcastSync({ type: "prefs", prefs: next });
     scheduleEmit(false);
     return Object.freeze({
       ok: true,
@@ -879,6 +948,7 @@ export function createWorldDirector(options = {}) {
     setPreview(preview) {
       if (!preview) {
         previewState = null;
+        broadcastSync({ type: "clear-preview" });
       } else {
         previewState = {
           variant: WORLD_VARIANTS.includes(preview.variant) ? preview.variant : null,
@@ -886,12 +956,16 @@ export function createWorldDirector(options = {}) {
           reason: typeof preview.reason === "string" && /^[a-z0-9_-]{1,48}$/i.test(preview.reason) ? preview.reason : "user-preview",
           expiresAtMs: nowFn() + previewIdleMs,
         };
+        if (previewState.reason === "user-preview") {
+          broadcastSync({ type: "preview", preview: { variant: previewState.variant, instantMs: previewState.instantMs, reason: previewState.reason } });
+        }
       }
       scheduleEmit(false);
       return computeSnapshot();
     },
     clearPreview() {
       previewState = null;
+      broadcastSync({ type: "clear-preview" });
       scheduleEmit(false);
       return computeSnapshot();
     },
@@ -930,6 +1004,15 @@ export function createWorldDirector(options = {}) {
       clearTimeout(pendingTimer);
       pendingTimer = null;
     }
+    if (syncWindow && typeof syncWindow.removeEventListener === "function") {
+      syncWindow.removeEventListener("storage", onStorageSync);
+    }
+    try {
+      syncChannel?.close?.();
+    } catch {
+      /* ignore close error */
+    }
+    syncChannel = null;
     listeners.clear();
   }
 

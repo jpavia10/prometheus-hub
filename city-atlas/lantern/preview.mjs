@@ -54,7 +54,7 @@ export function readerFacade(reader) {
       ? s.effectIds.filter((id) => allowSet.has(id))
       : [];
     const base = {
-      version: s?.version,
+      version: s?.version ?? 1,
       variant: s?.variant,
       phase: s?.phase,
       mode: s?.mode,
@@ -62,13 +62,14 @@ export function readerFacade(reader) {
       ambience: s?.ambience,
       motionAllowed: s?.motionAllowed,
       intensity: s?.intensity,
+      muted: Boolean(s?.muted),
       effectIds: FREEZE(allowedEffects),
     };
     if (s?.season !== undefined) base.season = s.season;
     if (s?.source !== undefined) base.source = s.source;
     if (s?.observedAtMs !== undefined) base.observedAtMs = s.observedAtMs;
     if (s?.seedDay !== undefined) base.seedDay = s.seedDay;
-    if (s?.muted !== undefined) base.muted = s.muted;
+    if (s?.previewReason !== undefined) base.previewReason = s.previewReason;
     if (s?.atmosphere && typeof s.atmosphere === "object") {
       base.atmosphere = FREEZE({
         cloudCover: s.atmosphere.cloudCover,

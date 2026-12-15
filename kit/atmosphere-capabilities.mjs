@@ -262,7 +262,7 @@ const CAPABILITY_LIST = [
 export const CAPABILITIES_REGISTRY = deepFreeze({
   schemaVersion: 1,
   registryId: "prometheus.atmosphere.capabilities.v1",
-  engineVersion: "v4.1-wave3",
+  engineVersion: "v4.1-wave4",
   precedence: ["accessibility", "user-mode", "per-pillar", "global-atmosphere", "scene-default"],
   tierBudgets: {
     still: 6,
@@ -322,8 +322,9 @@ export const CAPABILITIES_REGISTRY = deepFreeze({
       "hearth",
     ],
     ambienceBeds: ["sea", "wind", "fire", "rain", "cave", "city", "silence"],
-    backdrops: ["default", "ember", "sea", "forest", "stone", "night", "dawn", "storm", "gold", "blood"],
+    backdrops: ["night-sea", "dusk", "dawn", "storm", "forest", "cavern", "desert", "frost", "void", "gold-hall"],
     lightMoods: ["warm", "cold", "eerie", "bright", "dark", "ember"],
+    lightMoodParam: "tone",
     weathers: ["none", "rain", "snow", "mist", "embers", "stars", "ash"],
   },
   safety: {
@@ -702,14 +703,23 @@ export function composeDynamicScene(request, worldSnapshot = null, options = {})
 }
 
 export const MYTHOS_BACKDROP_PALETTES = deepFreeze({
+  // Canonical Duet PR #85 / R13 (`722d275f`) backdrop.scene v2 palettes
+  "night-sea": { palette: "harbor", variant: "night" },
+  dusk: { palette: "theatre", variant: "dusk" },
+  dawn: { palette: "sanctum", variant: "dawn" },
+  storm: { palette: "harbor", variant: "rain" },
+  forest: { palette: "oldtown", variant: "dawn" },
+  cavern: { palette: "foundry", variant: "night" },
+  desert: { palette: "agora", variant: "day" },
+  frost: { palette: "sanctum", variant: "snow" },
+  void: { palette: "sanctum", variant: "night" },
+  "gold-hall": { palette: "acropolis", variant: "dusk" },
+  // Legacy & alias palettes
   default: { palette: "theatre", variant: "dusk" },
   ember: { palette: "foundry", variant: "night" },
   sea: { palette: "harbor", variant: "dusk" },
-  forest: { palette: "oldtown", variant: "dawn" },
   stone: { palette: "acropolis", variant: "day" },
   night: { palette: "sanctum", variant: "night" },
-  dawn: { palette: "sanctum", variant: "dawn" },
-  storm: { palette: "harbor", variant: "rain" },
   gold: { palette: "agora", variant: "dusk" },
   blood: { palette: "theatre", variant: "night" },
 });
@@ -785,16 +795,28 @@ export function translateMythosTurnCues(cues, worldSnapshot = null, options = {}
     });
   }
 
+  const knownCueCaps = new Set([
+    "atmosphere.scene",
+    "backdrop.scene",
+    "light.mood",
+    "light.candle",
+    "weather",
+    "sound.ambience",
+  ]);
+  const droppedCapabilities = [];
   const cueMap = Object.create(null);
   if (Array.isArray(cues)) {
     for (const entry of cues) {
       if (!entry || typeof entry !== "object") continue;
       const cap = typeof entry.cap === "string" ? entry.cap : typeof entry.id === "string" ? entry.id : "";
-      if (cap) cueMap[cap] = entry.args && typeof entry.args === "object" ? entry.args : entry;
+      if (!cap) continue;
+      if (!knownCueCaps.has(cap)) droppedCapabilities.push(cap);
+      else cueMap[cap] = entry.args && typeof entry.args === "object" ? entry.args : entry;
     }
   } else if (cues && typeof cues === "object") {
     for (const [k, v] of Object.entries(cues)) {
-      cueMap[k] = v;
+      if (!knownCueCaps.has(k)) droppedCapabilities.push(k);
+      else cueMap[k] = v;
     }
   }
 
@@ -813,11 +835,14 @@ export function translateMythosTurnCues(cues, worldSnapshot = null, options = {}
       : typeof backdropCue === "string"
         ? backdropCue.trim().toLowerCase()
         : "";
-  const moodKey = typeof moodCue?.mood === "string"
-    ? moodCue.mood.trim().toLowerCase()
-    : typeof moodCue === "string"
-      ? moodCue.trim().toLowerCase()
-      : "";
+  const backdropGlow = Number.isFinite(Number(backdropCue?.glow)) ? Math.max(0, Math.min(1, Number(backdropCue.glow))) : null;
+  const moodKey = typeof moodCue?.tone === "string"
+    ? moodCue.tone.trim().toLowerCase()
+    : typeof moodCue?.mood === "string"
+      ? moodCue.mood.trim().toLowerCase()
+      : typeof moodCue === "string"
+        ? moodCue.trim().toLowerCase()
+        : "";
   const weatherKey = typeof weatherCue?.kind === "string"
     ? weatherCue.kind.trim().toLowerCase()
     : typeof weatherCue?.weather === "string"
@@ -830,12 +855,17 @@ export function translateMythosTurnCues(cues, worldSnapshot = null, options = {}
   const backdropSpec = MYTHOS_BACKDROP_PALETTES[backdropKey] || null;
   const moodSpec = MYTHOS_LIGHT_MOODS[moodKey] || null;
   const weatherSpec = MYTHOS_WEATHERS[weatherKey] || MYTHOS_WEATHERS.none;
+  if (weatherKey && weatherKey !== "none" && !Object.prototype.hasOwnProperty.call(MYTHOS_WEATHERS, weatherKey)) {
+    droppedCapabilities.push(`weather:${weatherKey}`);
+  }
 
   const palette = backdropSpec?.palette || sceneSpec?.palette || "theatre";
   const variant = weatherSpec.variantOverride || sceneSpec?.variant || backdropSpec?.variant || moodSpec?.variantHint || "dusk";
   const intensity = Number.isFinite(Number(sceneCue?.intensity))
     ? Math.max(0, Math.min(1, Number(sceneCue.intensity)))
-    : moodSpec?.intensity ?? 0.72;
+    : backdropGlow !== null
+      ? Math.max(0.25, backdropGlow)
+      : moodSpec?.intensity ?? 0.72;
   const candleWarmth = Number.isFinite(Number(candleCue?.warmth))
     ? Math.max(0, Math.min(1, Number(candleCue.warmth)))
     : 0;
@@ -908,6 +938,14 @@ export function translateMythosTurnCues(cues, worldSnapshot = null, options = {}
     owner: "mythos",
   });
 
+  const allDropped = [...droppedCapabilities, ...(composition.unsupportedCapabilities || [])];
+  const honesty = deepFreeze({
+    renderedEffects: (composition.effects || []).map((e) => e.id),
+    droppedCapabilities: allDropped,
+    fallbackUsed: allDropped.length > 0 || Boolean(composition.textFallback),
+    pretendedUnsupported: false,
+  });
+
   return deepFreeze({
     ok: composition.ok,
     fictional: true,
@@ -915,11 +953,15 @@ export function translateMythosTurnCues(cues, worldSnapshot = null, options = {}
     mutatesWorldState: false,
     mutatesDomainRecords: false,
     scenePreset: scenePreset || backdropKey || weatherKey || "dusk",
-    backdrop: backdropKey || "default",
+    backdrop: backdropKey || "dusk",
     lightMood: moodKey || "warm",
     fictionalWeather: weatherKey in MYTHOS_WEATHERS ? weatherKey : "none",
     composition,
     ambience,
-    textFallback: composition.textFallback,
+    honesty,
+    textFallback:
+      allDropped.length > 0
+        ? `Unsupported cues dropped honestly (${allDropped.join(", ")}). ${composition.textFallback || ""}`.trim()
+        : composition.textFallback,
   });
 }

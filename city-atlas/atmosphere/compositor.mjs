@@ -694,6 +694,78 @@ export function paintSignsOfLife(c, profile, mask, grade, snapshot, timeMs, para
     }
   }
 
+  // Rare deterministic district atmospheric events (strictly within V4.1 actor caps; 0 in Work/RM)
+  if (renderedActors < cap) {
+    const dist = profile.districtId || profile.id;
+    const [W, H] = profile.logicalSize;
+    if (dist === "harbor" && snapshot.variant === "rain" && (snapshot.phase === "night" || snapshot.phase === "dusk")) {
+      // Distant offshore sheet-lightning reflection pulse (~every 19s for 0.38s; flash-safe < 1 Hz)
+      const local = (t + 7.4) % 19;
+      if (local < 0.38) {
+        const pulse = Math.sin((local / 0.38) * Math.PI);
+        c.globalCompositeOperation = "screen";
+        c.globalAlpha = pulse * 0.16 * power;
+        halo(c, W * 0.72 + parallax.farX, H * 0.24 + parallax.farY, W * 0.45, H * 0.22, [
+          [0, "#dcebff"],
+          [0.45, "#8cb6e866"],
+          [1, "#8cb6e800"],
+        ]);
+        renderedActors++;
+      }
+    } else if ((dist === "acropolis" || dist === "civic-forum") && (snapshot.variant === "dawn" || snapshot.variant === "day")) {
+      const wf = (mask.signsOfLife || []).find((a) => a.kind === "waterfall-spray");
+      if (wf) {
+        c.globalCompositeOperation = "screen";
+        c.globalAlpha = (0.09 + 0.04 * Math.sin(t * 0.5)) * power;
+        for (const [dr, col] of [[0, "#ffd2a6"], [5, "#c8f0d8"], [10, "#b8d4ff"]]) {
+          c.strokeStyle = col;
+          c.lineWidth = 3.2;
+          c.beginPath();
+          c.arc(wf.x, wf.y + 18, Math.max(24, (wf.rx || 48) * 0.72) + dr, Math.PI * 1.15, Math.PI * 1.85);
+          c.stroke();
+        }
+        renderedActors++;
+      }
+    } else if (
+      (dist === "hearth-district" || dist === "old-town") &&
+      (snapshot.variant === "dusk" || snapshot.variant === "night") &&
+      (snapshot.season === "spring" || snapshot.season === "summer") &&
+      (mask.foliageZones || []).length
+    ) {
+      const ffCount = Math.min(3, cap - renderedActors);
+      c.globalCompositeOperation = "screen";
+      for (let i = 0; i < ffCount; i++) {
+        const [fx, fy, rx, ry] = mask.foliageZones[i % mask.foliageZones.length];
+        const glow = Math.max(0, Math.sin(t * (1.35 + i * 0.45) + i * 2.4));
+        if (glow < 0.15) continue;
+        const px = fx + Math.sin(t * 0.6 + i * 3.1) * rx * 0.55;
+        const py = fy + Math.cos(t * 0.5 + i * 1.9) * ry * 0.45;
+        c.globalAlpha = glow * 0.65 * power;
+        halo(c, px, py, 9, 9, [
+          [0, "#fff4b8"],
+          [0.5, "#ffd06066"],
+          [1, "#ffd06000"],
+        ]);
+        renderedActors++;
+      }
+    } else if (dist === "foundry-quarter" && (mask.ripples || []).length) {
+      // Periodic molten furnace tap-glow surge (~every 16s) warming canal water
+      const local = (t + 4.1) % 16;
+      if (local < 2.4) {
+        const surge = Math.sin((local / 2.4) * Math.PI);
+        const [ru, rv, rw, rh] = mask.ripples[0];
+        c.globalCompositeOperation = "screen";
+        c.globalAlpha = surge * 0.22 * power;
+        halo(c, ru, rv + rh * 0.35, rw * 0.85, Math.max(24, rh * 0.55), [
+          [0, "#ffaa48"],
+          [0.55, "#e0481055"],
+          [1, "#c0280800"],
+        ]);
+        renderedActors++;
+      }
+    }
+  }
+
   c.restore();
   return renderedActors;
 }
@@ -954,6 +1026,49 @@ export function paintPrecipitationSheet(c, w, h, { snow = false, limited = false
   c.globalAlpha = 1;
 }
 
+export const WEATHER_TRANSITION_MS = 650;
+
+function hexToRgbTuple(hex) {
+  const clean = String(hex || "#808080").replace(/^#/, "");
+  const full = clean.length === 3 ? clean.replace(/(.)/g, "$1$1") : clean;
+  const n = parseInt(full.slice(0, 6), 16);
+  if (!Number.isFinite(n)) return [128, 128, 128];
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function mixHexColor(a, b, t) {
+  const [ar, ag, ab] = hexToRgbTuple(a);
+  const [br, bg, bb] = hexToRgbTuple(b);
+  const r = Math.round(ar + (br - ar) * t);
+  const g = Math.round(ag + (bg - ag) * t);
+  const bl = Math.round(ab + (bb - ab) * t);
+  return `#${((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1)}`;
+}
+
+/** Smoothly blend two resolved scene grades during weather/phase transitions (0ms instant in RM/Work). */
+export function blendResolvedGrades(fromG, toG, progress) {
+  if (!fromG || progress >= 1) return toG;
+  if (progress <= 0) return fromG;
+  const t = progress * progress * (3 - 2 * progress);
+  const lerpNum = (a, b) => (Number(a) || 0) + ((Number(b) || 0) - (Number(a) || 0)) * t;
+  return {
+    ...toG,
+    skyTop: mixHexColor(fromG.skyTop, toG.skyTop, t),
+    skyHorizon: mixHexColor(fromG.skyHorizon, toG.skyHorizon, t),
+    archTop: mixHexColor(fromG.archTop, toG.archTop, t),
+    archBottom: mixHexColor(fromG.archBottom, toG.archBottom, t),
+    rimColor: mixHexColor(fromG.rimColor, toG.rimColor, t),
+    hazeColor: mixHexColor(fromG.hazeColor, toG.hazeColor, t),
+    rimAlpha: lerpNum(fromG.rimAlpha, toG.rimAlpha),
+    hazeAlpha: lerpNum(fromG.hazeAlpha, toG.hazeAlpha),
+    warmth: lerpNum(fromG.warmth, toG.warmth),
+    skyStarAlpha: lerpNum(fromG.skyStarAlpha, toG.skyStarAlpha),
+    wetSheen: lerpNum(fromG.wetSheen, toG.wetSheen),
+    frostAlpha: lerpNum(fromG.frostAlpha, toG.frostAlpha),
+    phaseDim: lerpNum(fromG.phaseDim, toG.phaseDim),
+  };
+}
+
 /**
  * Mount a shared composable environmental scene (V4.1 §4.1 SceneMount contract).
  * Maintains at most 1 steady-state RAF loop (0 RAF when still/reduced-motion/work).
@@ -986,6 +1101,10 @@ export async function mountScene(container, context) {
   let prevPrecipKey = "";
   let prevPlateKey = "";
   let emissivePlate = null;
+  let gradeBlendFrom = null;
+  let gradeBlendStartMs = 0;
+  let lastTargetVariantKey = "";
+  let lastRenderedGrade = null;
   let unsub = null;
   let unsubInteractions = null;
   let io = null;
@@ -1058,7 +1177,22 @@ export async function mountScene(container, context) {
       const d = new Date(snap.instantMs);
       activeSolarHour = d.getHours() + d.getMinutes() / 60;
     }
-    const grade = resolveContinuousSceneGrade(profile.paletteId, snap.variant, snap.phase, snap.season, activeSolarHour);
+    const targetGrade = resolveContinuousSceneGrade(profile.paletteId, snap.variant, snap.phase, snap.season, activeSolarHour);
+    const variantTrackKey = `${snap.variant}/${snap.phase}/${snap.season}`;
+    if (lastTargetVariantKey && lastTargetVariantKey !== variantTrackKey && motionOn && activeSolarHour === null && lastRenderedGrade) {
+      gradeBlendFrom = lastRenderedGrade;
+      gradeBlendStartMs = nowMs;
+    } else if (!motionOn || activeSolarHour !== null) {
+      gradeBlendFrom = null;
+    }
+    lastTargetVariantKey = variantTrackKey;
+    let grade = targetGrade;
+    if (gradeBlendFrom && motionOn) {
+      const p = Math.max(0, Math.min(1, (nowMs - gradeBlendStartMs) / WEATHER_TRANSITION_MS));
+      grade = blendResolvedGrades(gradeBlendFrom, targetGrade, p);
+      if (p >= 1) gradeBlendFrom = null;
+    }
+    lastRenderedGrade = grade;
     const homeSignal = profile.isHomeLandmark ? deriveHomeSignal(snap) : null;
     const homePulseDelta = homeSignal && motionOn ? evaluateHomePulse(homeSignal, nowMs) : 0;
 

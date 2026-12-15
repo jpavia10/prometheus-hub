@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryId": "prometheus.atmosphere.capabilities.v1",
-  "engineVersion": "v4.1-wave3",
+  "engineVersion": "v4.1-wave4",
   "precedence": [
     "accessibility",
     "user-mode",
@@ -106,16 +106,16 @@
       "silence"
     ],
     "backdrops": [
-      "default",
-      "ember",
-      "sea",
-      "forest",
-      "stone",
-      "night",
+      "night-sea",
+      "dusk",
       "dawn",
       "storm",
-      "gold",
-      "blood"
+      "forest",
+      "cavern",
+      "desert",
+      "frost",
+      "void",
+      "gold-hall"
     ],
     "lightMoods": [
       "warm",
@@ -125,6 +125,7 @@
       "dark",
       "ember"
     ],
+    "lightMoodParam": "tone",
     "weathers": [
       "none",
       "rain",
