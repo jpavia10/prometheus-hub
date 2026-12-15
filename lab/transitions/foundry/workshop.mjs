@@ -7,17 +7,18 @@
 import { offerRoom } from "../athenaeum/hall.mjs";
 
 export const FOUNDRY_PREF_KEY = "prometheus.ptx.foundry.workshop"; // "off" | absent
-/** Stations = the app's views. href is the plain fallback (an in-page anchor); tab is the kit tab button the click also presses so the panel is visible. */
+/** Stations = the app's views. Each href is a plain in-page anchor (#pk-tab-N is the app's own tab id, also what the app's tab click writes to the URL). Without script the anchor still scrolls; with it, the click also presses the tab so its panel shows. */
 export const STATIONS = Object.freeze([
   Object.freeze({ id: "table", href: "#y-table", tab: null, label: "The Drafting Table", line: "Where an idea becomes a drawing." }),
-  Object.freeze({ id: "bench", href: "#pk-panel-1", tab: "pk-tab-1", label: "The Bench", line: "Builds in progress." }),
-  Object.freeze({ id: "wall", href: "#pk-panel-2", tab: "pk-tab-2", label: "The Wall", line: "Every drawing, pinned up." }),
-  Object.freeze({ id: "start", href: "#pk-panel-3", tab: "pk-tab-3", label: "Start a Build", line: "Light the forge." }),
-  Object.freeze({ id: "count", href: "#pk-panel-0", tab: "pk-tab-0", label: "The Honest Count", line: "Count what is real." }),
+  Object.freeze({ id: "bench", href: "#pk-tab-1", tab: "pk-tab-1", label: "The Bench", line: "Builds in progress." }),
+  Object.freeze({ id: "wall", href: "#pk-tab-2", tab: "pk-tab-2", label: "The Wall", line: "Every drawing, pinned up." }),
+  Object.freeze({ id: "start", href: "#pk-tab-3", tab: "pk-tab-3", label: "Start a Build", line: "Light the forge." }),
+  Object.freeze({ id: "count", href: "#pk-tab-0", tab: "pk-tab-0", label: "The Honest Count", line: "Count what is real." }),
 ]);
 export const PLAN_CHEST = Object.freeze({ id: "chest", href: "../athenaeum/", label: "The Plan Chest", line: "Every build starts as an idea you kept." });
 
-/** Press the kit tab behind a station so its panel is showing before the browser follows the anchor. Never throws, never required. */
+
+/** Press the app's tab behind a station so its panel is showing; returns true when it did (the room then cancels the plain anchor, since the app has already written the same hash). Never throws. */
 export function pressStation(id, doc) { const s = STATIONS.find((x) => x.id === id); if (!s || !s.tab) return false; const b = doc.getElementById(s.tab); if (!b || typeof b.click !== "function") return false; b.click(); return true; }
 
 function icon(ctx, id, x, y, w, h, near, u) { // one tool per station, drawn on its bench top, warmed by the work lamp

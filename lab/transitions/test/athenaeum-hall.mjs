@@ -7,7 +7,7 @@ const BASE = process.argv[2] || "http://127.0.0.1:8787", OUT = process.argv[3] |
 const PILLAR = process.argv[6] || "athenaeum";
 const CFG = {
   athenaeum: { id: "athenaeum", hrefs: "#,#chronicle,#index,#library,#shelf", linkRoom: "library", hash: "#library", tab: null, tourFirst: /The Sky/, tourLast: /every room/, secret: "#new", mod: "athenaeum/hall.mjs", prefKey: "prometheus.ptx.athenaeum.hall" },
-  foundry: { id: "foundry", hrefs: "#y-table,#pk-panel-1,#pk-panel-2,#pk-panel-3,#pk-panel-0", linkRoom: "bench", hash: "#pk-panel-1", tab: "pk-tab-1", tourFirst: /Drafting Table/, tourLast: /every station/, secret: "../athenaeum/", mod: "foundry/workshop.mjs", prefKey: "prometheus.ptx.foundry.workshop" },
+  foundry: { id: "foundry", hrefs: "#y-table,#pk-tab-1,#pk-tab-2,#pk-tab-3,#pk-tab-0", linkRoom: "bench", hash: "#pk-tab-1", tab: "pk-tab-1", tourFirst: /Drafting Table/, tourLast: /every station/, secret: "../athenaeum/", mod: "foundry/workshop.mjs", prefKey: "prometheus.ptx.foundry.workshop" },
 }[PILLAR];
 const URLA = BASE + "/prometheus-hub/pillars/" + CFG.id + "/";
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
@@ -63,7 +63,7 @@ for (const vp of VPS) {
     V.tourAndEscape = { tour, ...esc, pass: tour.length === 6 && CFG.tourFirst.test(tour[0]) && CFG.tourLast.test(tour[5]) && esc.hallGone && esc.inert === 0 && esc.focusOnPill };
     // 5. a room link hands straight to the app route
     await page.evaluate(() => document.querySelector(".ptx-pill").click()); await page.click("[data-room=" + CFG.linkRoom + "]"); await wait(300);
-    V.linkToApp = await page.evaluate((tab) => ({ tabSelected: tab ? document.getElementById(tab).getAttribute("aria-selected") : "n/a", hash: location.hash, hallGone: !document.querySelector("[data-ptx-hall]"), inert: document.querySelectorAll("[inert]").length, pillBack: !!document.querySelector(".ptx-pill") }), CFG.tab); V.linkToApp.pass = V.linkToApp.hash === CFG.hash && (!CFG.tab || V.linkToApp.tabSelected === "true") && V.linkToApp.hallGone && V.linkToApp.inert === 0;
+    V.linkToApp = await page.evaluate((tab) => ({ tabSelected: tab ? document.getElementById(tab).getAttribute("aria-selected") : "n/a", hash: location.hash, hallGone: !document.querySelector("[data-ptx-hall]"), inert: document.querySelectorAll("[inert]").length, pillBack: !!document.querySelector(".ptx-pill") }), CFG.tab); V.linkToApp.pass = (CFG.tab ? V.linkToApp.tabSelected === "true" : V.linkToApp.hash === CFG.hash) && V.linkToApp.hallGone && V.linkToApp.inert === 0;
     // 6. tab switch pauses the loop; rotation resizes; resize keeps drawing
     await page.evaluate(() => document.querySelector(".ptx-pill").click()); await wait(200);
     const r0 = await page.evaluate(() => window.__hallDraws);

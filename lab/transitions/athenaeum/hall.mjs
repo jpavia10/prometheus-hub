@@ -124,7 +124,7 @@ export function offerRoom(cfg, { win = window, doc = document, atmosphere = () =
     on(mote, "click", () => { mote_ = { ms: 700, found: true }; st.found = true; mote.setAttribute("data-found", ""); room.hidden = false; (room.querySelector("a")).focus(); redraw(); });
     on(root, "click", (e) => {
       const t = e.target.closest && e.target.closest("[data-act],a[data-room]"); if (!t) return;
-      if (t.matches("a[data-room]") && cfg.onRoom) { try { cfg.onRoom(t.getAttribute("data-room"), doc); } catch {} }
+      if (t.matches("a[data-room]") && cfg.onRoom) { try { if (cfg.onRoom(t.getAttribute("data-room"), doc) === true) e.preventDefault(); } catch {} }
       if (t.matches("a[data-room]") || t.getAttribute("data-act") === "app" || t.getAttribute("data-act") === "close") { close_(t.matches("a[data-room]")); return; }
       if (t.getAttribute("data-act") === "room-close") { room.hidden = true; mote.focus(); }
       if (t.getAttribute("data-act") === "tour") { st.tour = (st.tour + 1) % (ROOMS.length + 1); if (st.tour === ROOMS.length) { st.tour = -1; tour.textContent = cfg.tourLabel; say.textContent = cfg.done; lampTarget = { x: 0.5, y: 0.8 }; } else { const a = nav.querySelectorAll("a")[st.tour], r = rect(a), rr = ROOMS[st.tour]; tour.textContent = "Next room"; say.textContent = rr.label + ": " + rr.line; lampTarget = { x: (r.x + r.w / 2) / W, y: (r.y + r.h / 2) / H }; a.focus({ preventScroll: true }); } redraw(); if (animate && !raf) raf = win.requestAnimationFrame(step); }
