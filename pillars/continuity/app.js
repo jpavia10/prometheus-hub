@@ -435,7 +435,8 @@
   async function authenticateCandidate(candidate, what) {
     const pass = $("#co-unlock-form").pass.value;
     if (String(pass).length < 8) { need($("#co-pass"), `Enter the passphrase that opens ${what} above first — a vault is never replaced unauthenticated`); return false; }
-    try { await decryptVault(candidate, pass); return true; }
+    const my = vaultOp;
+    try { await decryptVault(candidate, pass); return my === vaultOp; }
     catch (_) { toast(`That passphrase does not open ${what}: nothing was changed`); return false; }
   }
 
@@ -463,15 +464,19 @@
     if (!text.trim()) return need($("#co-plain"), "Write the runbook notes to seal first");
     if (String(pass).length < 8) return need($("#co-pass"), "The passphrase needs at least 8 characters");
     const existing = S.get("vault", null);
-    vaultOp++;
+    const my = ++vaultOp;
     try {
       /* C01: sealing over an existing vault while locked requires the entered passphrase to open the
          current vault first. To change passphrase, unlock first, then seal with the new one. */
       if (existing && unlockedText === null) {
         try { await decryptVault(existing, pass); }
-        catch (_) { toast("That passphrase does not open the current vault, so it was not replaced. Unlock first to change passphrase."); return; }
+        catch (_) { if (my === vaultOp) toast("That passphrase does not open the current vault, so it was not replaced. Unlock first to change passphrase."); return; }
       }
+      /* C03: a hide/pagehide/lock during any await bumps vaultOp; a superseded seal aborts silently
+         and never writes. */
+      if (my !== vaultOp) return;
       const env = await encryptText(text, pass);
+      if (my !== vaultOp) return;
       const cur = S.get("vault", null);
       if (!keepPrevious(cur)) { toast("Could not keep a copy of the current vault, so nothing was sealed. Download it first."); return; }
       /* The text is cleared only once the sealed vault is saved, reads back the same, and that saved copy decrypts with this passphrase to
@@ -480,6 +485,7 @@
       if (!S.set("vault", env) || !sameVault(S.get("vault", null), env)) { putBack(); toast("This device would not save the vault: your text is still here, not sealed."); return; }
       let back = null;
       try { back = await decryptVault(S.get("vault", null), pass); } catch (_) { back = null; }
+      if (my !== vaultOp) return;
       if (back !== text) { putBack(); toast("The saved vault did not read back correctly: your text is still here, not sealed."); return; }
       if (window.PB && PB.events) PB.events.publish({ type: "continuity.sealed", pillar: "continuity", title: "Sovereign vault sealed" });
       lockVault("Encrypted with AES-256-GCM & locked");
@@ -593,14 +599,12 @@
     const host = $("#app");
     let idleTimer = 0;
     function scrubPlaintextRam() {
-      /* 2026-12-10: the auto-lock used to clear the fields but keep the decrypted text in memory, and the next repaint put it back */
-      if (unlockedText !== null) { lockVault("Continuity auto-locked: cleared the decrypted vault from memory."); return; }
-      document.querySelectorAll("textarea, input[type='password']").forEach((el) => {
-        if (el.id && /plain|secret|pass/i.test(el.id) && el.value) {
-          el.value = "";
-          toast("Continuity auto-locked: cleared decrypted RAM fields after inactivity.");
-        }
-      });
+      /* C03 (2026-12-14, V4.1 round 8): always lock, even while locked-with-a-pending-operation.
+         lockVault bumps vaultOp, which is what invalidates a pending unlock/seal/authentication;
+         the old scrub only locked when already unlocked, so a pending unlock completed into the
+         hidden page and a pending seal replaced the vault after the user hid it. */
+      const wasOpen = unlockedText !== null;
+      lockVault(wasOpen ? "Continuity auto-locked: cleared the decrypted vault from memory." : undefined);
     }
     function armIdleZeroizer() {
       clearTimeout(idleTimer);
@@ -608,6 +612,10 @@
     }
     ["pointerdown", "keydown", "input"].forEach((ev) => document.addEventListener(ev, armIdleZeroizer, { passive: true }));
     document.addEventListener("visibilitychange", () => { if (document.hidden) scrubPlaintextRam(); });
+    /* C03: pagehide (including bfcache entry) and a persisted pageshow restore both lock, so plaintext
+       neither sits in a frozen page nor resurrects when the browser restores it. */
+    window.addEventListener("pagehide", scrubPlaintextRam);
+    window.addEventListener("pageshow", (e) => { if (e.persisted) scrubPlaintextRam(); });
     armIdleZeroizer();
 
     if (!host || typeof host.appendChild !== "function" || $("#co-ice-v2")) return;
