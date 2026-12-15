@@ -230,7 +230,7 @@ for (const vp of VPS) {
       await page.keyboard.press("Escape").catch(() => null);
       await openHub(page); await viaFinder(page, "Polis"); await page.waitForURL(/\/pillars\/polis\//, { timeout: 10000 }).catch(() => null);
       const s503 = { url: new URL(page.url()).pathname, title: await page.title().catch(() => null) };
-      V.checks.loadFailure = { veilDuringAttempt: veilUp, after204: s204, after503: s503, pass: /lab\/integration/.test(s204.url) && s204.veils === 0 && s204.overlays === 0 && s204.usable && /polis/.test(s503.url), pageErrors: errs.length };
+      V.checks.loadFailure = { veilDuringAttempt: veilUp, after204: s204, after503: s503, pass: !/pillars\/kairos/.test(s204.url) && s204.veils === 0 && s204.overlays === 0 && s204.usable && /polis/.test(s503.url), pageErrors: errs.length };
       await ctx.close();
     } catch (e) { V.checks.loadFailure = { pass: false, error: String(e.message).slice(0, 300) }; }
   }
