@@ -1330,7 +1330,23 @@
     renderHead(); renderScene(); renderChronicle(); renderInspector(); renderWorlds(); renderEvent(); renderChips(); renderTeller(); renderProposal();
     renderMap(); renderTimeline(); inspectRev(pastRev);
     root.classList.toggle("lt-has-world", !!world);
+    fitDock();
   }
+  /* The composer rides above the dock, but never so tall that it covers the story's header (its Sound, Map and World
+     buttons) when the page is at the top. Where the screen is too short for both, the composer sits in the page instead. */
+  function fitDock() {
+    const head = $(".lt-head"), comp = $(".lt-compose");
+    if (!head || !comp) return;
+    const below = parseFloat(getComputedStyle(comp).bottom) || 0;
+    const top = head.hidden ? 0 : head.getBoundingClientRect().bottom + window.scrollY;
+    const room = Math.floor(window.innerHeight - below - top - 8);
+    root.classList.toggle("lt-dock-static", room < 240);
+    root.style.setProperty("--lt-room", `${Math.max(room, 240)}px`);
+  }
+  let fitQueued = false;
+  const fitSoon = () => { if (fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fitDock(); }); };
+  window.addEventListener("resize", fitSoon);
+  if (typeof ResizeObserver === "function") new ResizeObserver(fitSoon).observe($(".lt-head"));
 
   /* ---------- opening, reloading, other tabs ---------- */
   function open(id) {
