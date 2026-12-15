@@ -13,15 +13,20 @@ with sync_playwright() as p:
         external=[]
         origin=base.split("/pillars/")[0]+"/"
         page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(origin) else (external.append(r.request.url),r.abort()))
-        page.add_init_script("""()=>{
+        page.add_init_script("""(()=>{
           const now=Date.now()-60000, at=new Date(now).toISOString().slice(0,19);
           const fixture={at:now+1000,sampleTime:at,utcOffsetSeconds:0,lat:12,lon:34,now:{code:0,cloud:5,wind:10},alerts:[{headline:'SYNTHETIC PRIVATE ALERT'}]};
           if(!localStorage.getItem('prom.deck.wx'))localStorage.setItem('prom.deck.wx',JSON.stringify(fixture));
           if(!localStorage.getItem('prom.deck.profile'))localStorage.setItem('prom.deck.profile',JSON.stringify({data:{place:{lat:12,lon:34,label:'SYNTHETIC PRIVATE LOCATION'}}}));
-        }""")
+        })()""")
         page.goto(base,wait_until="load")
         status=page.locator("#ae-world-status")
-        page.wait_for_function("document.getElementById('ae-world-status')?.dataset.source==='actual'")
+        try:
+            page.wait_for_function("document.getElementById('ae-world-status')?.dataset.source==='actual'")
+        except Exception:
+            page.screenshot(path=str(out/f"failed-{w}x{h}.png"))
+            print("Synthetic qualification diagnostic:",page.evaluate("""()=>({source:document.getElementById('ae-world-status')?.dataset.source,detail:document.getElementById('ae-world-detail')?.textContent,cachePresent:!!localStorage.getItem('prom.deck.wx'),placeConfigured:!!window.PK?.devicePlace?.()})"""))
+            raise
         original=page.evaluate("localStorage.getItem('prom.deck.wx')")
         assert "Qualified cached clear" in status.inner_text()
         assert "SYNTHETIC PRIVATE" not in status.inner_text()
