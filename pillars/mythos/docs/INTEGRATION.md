@@ -272,3 +272,36 @@ R18 engine's own record hashes, the eight migration fixtures and the unchanged c
 - Rest beats read "Rest" and a hand edit's kept time reads "Kept time"; a hand edit now shows the beats it records.
 - The stage offers a Rest button, with what a rest costs, only in a world whose rules, pursuits or events answer a rest. A tap previews; nothing changes until confirmed. A blank world is offered none.
 
+
+### R23 Rest as a deed
+
+- **Resting is a happening.** `readHappening` reads `resting` (also `camping`, `making camp`, `a rest`, `the last rest`)
+  as a rest anywhere, key `rest`, and `resting at <place>` (or `in`) as a rest at that place, key `rest.<place>`. So
+  `turns since resting >= 2` and `turns since resting at Old Shrine == 1` are ordinary conditions: the time is kept in
+  `marks.time` (paths `time.rest`, `time.rest.<place>`) only when some condition watches it, crosses thresholds on its own
+  turn, branches with its age and is let go when nothing watches it, exactly as for arriving, leaving, learning and
+  completing. An event whose title is "Resting" keeps meaning itself (its title is read first), so no older world changes
+  meaning. The brief's `since` names it ("resting at Old Shrine").
+- **Resting is a deed.** A standing's deed line may be `resting at <place>: +1 — The keeper nods.` (or `resting`). It
+  answers once on a turn whose action is a rest (at that place, for `resting at`), in the first ripple with the action's
+  other deeds, so the world's rules, pursuits, quests and events can answer the new standing that same turn, and its beat
+  names the cause: "Old Shrine standing +1: the party rested at Old Shrine. The keeper nods." The second ripple (the
+  reactions' deeds) never counts the rest again.
+- **Using rest makes rest a verb.** A world that watches `turns since resting …` or has a rest deed answers a rest even
+  with no rest rule, pursuit or event, so `manifest()` offers `rest`, `suggestActions` offers "Rest" (with no cost when no
+  rest rule says one) and the brief adds `rest`. Anywhere else nothing changes: a blank world stays blank and a world that
+  uses none of it plays, hashes and records byte for byte as before (the R18 proof and `CAMPAIGN.md` are unchanged).
+- **Hand edits can't fake a rest.** A rest takes place only on a turn whose action was a rest. An author's edit (putting
+  the party at the shrine, say) keeps no rest time and moves no standing, and `time.rest…` can't be hand-edited. A world
+  record holding a rest time for a place that isn't there, or for a turn not yet played, is refused when read.
+- **A rest lasts one turn, on purpose.** Each turn is one recorded entry with its own seed, dice, omens, every-N rules,
+  pursuits, event draw and standings, and undo, `stateAt`, `branch` and `timeline` all count turns by entries. Folding
+  three rests into one entry would break that (an every-2-turns rule or an omen due on the middle turn would have no turn
+  of its own), and binding later turns to a rest promised earlier would leave an event drawn on the first night with
+  nowhere to be answered. So in a world that answers a rest, `rest 3`, `rest for three turns` or `camp for two nights` is
+  refused with the reason ("A rest lasts one turn, so the world can answer each turn on its own: rest, then rest again
+  next turn."); resting three times is three turns, each with its own named answers. In any other world those words stay
+  the story's own.
+- For the table (not changed here): a `time.rest…` chip reads like any other time chip; the standing form's deed hint can
+  add `resting at <place>`.
+- Proof: `proofs/unit/mythos-rest-deed.test.mjs`. No existing assertion changed; `capabilities.json` is unchanged.

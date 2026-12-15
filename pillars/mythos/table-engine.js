@@ -150,7 +150,7 @@
      "quest.<id>" (a quest that's done). slot(w, path) reads, parses and writes the value behind a path. */
   const ID = /^[a-z0-9-]{1,64}$/;
   const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings"].some((k) => some(w[k]));
-  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen|stand|known)\.[a-z0-9-]{1,64}|time\.(?:done|lost|opened|known|event|arrive|leave)\.[a-z0-9-]{1,64})$/;
+  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen|stand|known)\.[a-z0-9-]{1,64}|time\.(?:done|lost|opened|known|event|arrive|leave)\.[a-z0-9-]{1,64}|time\.rest(?:\.[a-z0-9-]{1,64})?)$/;
   const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile", "learned", "standing", "rest", "time"];
   const lower = (s) => String(s).toLowerCase();
   function work(w) {
@@ -309,6 +309,10 @@
   const TIME_KINDS = { done: "completing", lost: "losing", opened: "the chance of", known: "learning", event: "", arrive: "arriving at", leave: "leaving" };
   /** The happening a time key names, in words ("completing Mend the nets"), or null when it isn't in the world. */
   function happeningName(w, key) {
+    /* R23: a rest anywhere ("rest") or at one place ("rest.<place>") */
+    if (key === "rest") return "resting";
+    const r = /^rest\.([a-z0-9-]{1,64})$/.exec(key);
+    if (r) { const p = placeOf(w, r[1]); return p ? `resting at ${p.name}` : null; }
     const m = /^(done|lost|opened|known|event|arrive|leave)\.([a-z0-9-]{1,64})$/.exec(key);
     if (!m) return null;
     const id = m[2], it = ["done", "lost", "opened"].includes(m[1]) ? (w.quests || []).find((q) => q.id === id)
@@ -547,14 +551,24 @@
   const REST = /^(?:(?:on|each|every|after)\s+(?:a\s+)?(?:rest|camp)|(?:(?:when(?:ever)?|each time|every time)\s+)?(?:the party|the crew|everyone|we)\s+(?:rests?|(?:makes?|make)\s+camp|camps?))$/i;
   function isRest(when) { return REST.test(String(when == null ? "" : when).trim()); }
   const restWhen = (w, when) => isRest(when) && !findTarget(w, String(when).trim(), true);
-  /** Does this world answer a rest? Only then is "rest" a verb here; anywhere else it stays the story's own words. */
+  /** Does this world answer a rest? Only then is "rest" a verb here; anywhere else it stays the story's own words.
+      R23: a world also answers a rest when a condition watches "turns since resting …" or a standing's deed is a rest. */
   function restful(w) {
     if (!w) return false;
-    return (w.rules || []).some((r) => restWhen(w, r.when)) || (w.agendas || []).some((a) => restWhen(w, a.when)) || (w.events || []).some((e) => has(e, "when") && restWhen(w, e.when));
+    if ((w.rules || []).some((r) => restWhen(w, r.when)) || (w.agendas || []).some((a) => restWhen(w, a.when)) || (w.events || []).some((e) => has(e, "when") && restWhen(w, e.when))) return true;
+    const restKey = (k) => k === "rest" || /^rest\./.test(k);
+    if ((w.standings || []).some((sd) => (sd.deeds || []).some((d) => { const x = readDeed(w, d.on); return x.kind === "happen" && restKey(x.key); }))) return true;
+    for (const k of watchedKeys(w)) if (restKey(k)) return true;
+    return false;
   }
   /* the action: "rest", "the party rests a while", "we make camp for the night", "take a rest" */
   const REST_ACT = /^(?:(?:the party|the crew|everyone|we)\s+)?(?:rests?|takes?\s+a\s+rest|(?:makes?|make)\s+camp|camps?)(?:\s+(?:a while|for a while|awhile|for the night|the night|here|for now))?$/i;
   const restAct = (w, clause) => REST_ACT.test(String(clause).trim()) && restful(w) && !findTarget(w, String(clause).trim());
+  /* R23: "rest 3", "rest for three turns", "camp for two nights". A rest lasts one turn, so that each turn's answers (its
+     rules, pursuits, omens, events and standings) are drawn, named and recorded on their own; such a rest is refused with
+     that reason, only in a world that answers a rest. */
+  const REST_LONG = /^(?:(?:the party|the crew|everyone|we)\s+)?(?:rests?|takes?\s+a\s+rest|(?:makes?|make)\s+camp|camps?)\s+(?:for\s+)?(?:\d{1,4}|two|three|four|five|six|seven|eight|nine|ten|a few|several|many)(?:\s+(?:turns?|nights?|days?))?$/i;
+  const restLong = (w, clause) => REST_LONG.test(String(clause).trim()) && restful(w) && !findTarget(w, String(clause).trim());
   /** What each rest brings in this world: the changes its rest rules make, in their own words, or "" if none. */
   function restCost(w) {
     return (w && w.rules || []).filter((r) => restWhen(w, r.when) && !(r.once && ((w.marks && w.marks.spent) || []).includes(r.id))).map((r) => String(r.then).trim()).filter(Boolean).join("; ");
@@ -610,7 +624,9 @@
   }
 
   /** A happening whose time a world can keep: "arriving at <place>", "leaving <place>", "learning <something>",
-      "completing <quest>", "losing <quest>", "<quest> opened", or an event's title. -> { key } | { error } */
+      "completing <quest>", "losing <quest>", "<quest> opened", an event's title, or (R23) "resting" / "resting at <place>".
+      -> { key } | { error } */
+  const REST_HAPPENING = /^(?:resting|camping|making camp|(?:a|the(?:\s+last)?)\s+rest)(?:\s+(?:at|in)\s+(.+))?$/i;
   function readHappening(w, text) {
     const t = String(text == null ? "" : text).trim();
     let m;
@@ -628,7 +644,12 @@
     }
     const ev = eventByTitle(w, t) || ((m = /^(.+?)\s+(?:happened|happening|came)$/i.exec(t)) && eventByTitle(w, m[1]));
     if (ev) return { key: "event." + ev.id };
-    return { error: `"${t}" isn't something whose time this world keeps. Try "arriving at <place>", "completing <quest>", "learning <something>" or an event's title.` };
+    /* R23: "resting" (anywhere) or "resting at <place>", read after an event's own title so no older world changes meaning */
+    if ((m = REST_HAPPENING.exec(t))) {
+      if (!m[1]) return { key: "rest" };
+      if (some(w.places)) { const p = placeValue(w, m[1]); return p.error || !p.value ? p.error ? p : { error: "Say which place the party rests at." } : { key: "rest." + p.value }; }
+    }
+    return { error: `"${t}" isn't something whose time this world keeps. Try "arriving at <place>", "completing <quest>", "learning <something>", "resting" or an event's title.` };
   }
   /** "learn <something>" in a rule, an event, a choice, a pursuit or a foretold change. -> { id, name } | { error } | null */
   function readLearn(w, clause) {
@@ -661,13 +682,16 @@
     }
     const h = readHappening(w, t);
     if (!h.error) return { kind: "happen", key: h.key };
-    return { error: `"${t}" isn't a deed this world can notice. Try "taking from <place>", "<place> remembers <words>", "choosing <choice>", "completing <quest>", "losing <quest>", "arriving at <place>", "leaving <place>" or "learning <something>".` };
+    return { error: `"${t}" isn't a deed this world can notice. Try "taking from <place>", "<place> remembers <words>", "choosing <choice>", "completing <quest>", "losing <quest>", "arriving at <place>", "leaving <place>", "learning <something>" or "resting at <place>".` };
   }
   /* Did a happening take place between two states of one turn? (an event, by the list of events drawn in between) */
   const markIn = (s, k, id) => !!(s.marks && s.marks[k] && s.marks[k].includes(id));
-  function happened(key, a, b, drawn) {
-    const m = /^(done|lost|opened|known|event|arrive|leave)\.(.+)$/.exec(key), id = m[2];
+  function happened(key, a, b, drawn, rested) {
     const at = (s) => (s.marks && s.marks.at) || "";
+    /* R23: a rest takes place only on a turn whose action was a rest (never by a hand edit), at where the party is */
+    if (key === "rest") return !!rested;
+    if (key.startsWith("rest.")) return !!rested && at(b) === key.slice(5);
+    const m = /^(done|lost|opened|known|event|arrive|leave)\.(.+)$/.exec(key), id = m[2];
     if (m[1] === "event") return (drawn || []).includes(id);
     if (m[1] === "arrive") return at(b) === id && at(a) !== id;
     if (m[1] === "leave") return at(a) === id && at(b) !== id;
@@ -676,7 +700,7 @@
   const andList = (xs) => (xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]);
   /** Why a deed counts this turn, in words, or null when it wasn't done between `a` and `b`. Only recorded things count:
       an item that left a place, a memory written, the answer given, a mark set, an arrival or a departure. */
-  function deedCause(w, deed, a, b, factsFrom, picked, drawn) {
+  function deedCause(w, deed, a, b, factsFrom, picked, drawn, rested) {
     if (deed.kind === "take") {
       const gone = (w.items || []).filter((it) => {
         if (deed.item && it.id !== deed.item) return false;
@@ -691,7 +715,8 @@
       return hit ? hit.replace(/[.!]$/, "") : null;
     }
     if (deed.kind === "choose") return picked && lower(picked) === deed.label ? `the party chose “${picked}”` : null;
-    if (!happened(deed.key, a, b, drawn)) return null;
+    if (!happened(deed.key, a, b, drawn, rested)) return null;
+    if (deed.key === "rest") return "the party rested";
     const [kind, id] = deed.key.split(/\.(.+)/);
     const q = (w.quests || []).find((x) => x.id === id), p = placeOf(w, id), e = (w.events || []).find((x) => x.id === id);
     switch (kind) {
@@ -701,6 +726,7 @@
       case "known": return `the party learned ${knowledgeOf(w, id).name}`;
       case "arrive": return `the party came to ${p.name}`;
       case "leave": return `the party left ${p.name}`;
+      case "rest": return `the party rested at ${p.name}`;
       default: return `${e.title} happened`;
     }
   }
@@ -1660,6 +1686,7 @@
         rested = true;
         continue;
       }
+      if (restLong(world, clause)) { errors.push("A rest lasts one turn, so the world can answer each turn on its own: rest, then rest again next turn."); continue; }
       const e = readEffect(world, clause);
       if (e && e.error) { errors.push(e.error); continue; }
       if (e) {
@@ -1681,15 +1708,15 @@
     function stamp() {
       for (const key of watch) {
         const sl = slot(world, "time." + key);
-        if (sl && sl.get(st) !== turnNo && happened(key, world, st, drawn)) { touch(sl); sl.set(st, turnNo); }
+        if (sl && sl.get(st) !== turnNo && happened(key, world, st, drawn, rested)) { touch(sl); sl.set(st, turnNo); }
       }
     }
     /* each standing answers once to each of its deeds done since `base`, by the amount its author set, and says why */
-    function ripple(base, factsFrom, picked) {
+    function ripple(base, factsFrom, picked, restedNow) {
       for (const sd of world.standings) for (const d of sd.deeds || []) {
         const deed = readDeed(world, d.on);
         if (deed.error) continue;
-        const why = deedCause(world, deed, base, st, factsFrom, picked, drawn);
+        const why = deedCause(world, deed, base, st, factsFrom, picked, drawn, restedNow);
         if (!why) continue;
         const sl = slot(world, "stand." + sd.id), was = sl.get(st), r = apply({ kind: "delta", slot: sl, by: d.by }, st, { world, clamp: true });
         if (r.error) { errors.push(r.error); continue; }
@@ -1713,7 +1740,7 @@
          world's rules, pursuits, quests and events can answer it this same turn */
       discover(); stamp();
       const rippling = some(world.standings);
-      if (rippling) ripple(world, world.facts.length, chosen);
+      if (rippling) ripple(world, world.facts.length, chosen, rested); /* a rest is the action's own deed */
       const mid = rippling ? work(st) : null, midFacts = st.facts.length;
       for (const o of foretold(world)) {
         if (o.turn > turnNo) continue;
@@ -1764,7 +1791,7 @@
       discover(); stamp();
       draw(moved); stamp();
       /* and what the world's own reactions did (a quest won or lost, an event's effects) ripples last */
-      if (rippling) ripple(mid, midFacts, "");
+      if (rippling) ripple(mid, midFacts, "", false);
     }
     function draw(moved) {
       if (chose || (st.marks && st.marks.pending) || !some(world.events)) return;
