@@ -1237,15 +1237,18 @@
     fitDock();
   }
   /* The composer rides above the dock, but never so tall that it covers the story's header (its Sound, Map and World
-     buttons) when the page is at the top. Where the screen is too short for both, the composer sits in the page instead. */
+     buttons) when the page is at the top, or the middle of the screen. Where the screen is too short for that, the
+     composer sits in the page instead. */
   function fitDock() {
     const head = $(".lt-head"), comp = $(".lt-compose");
     if (!head || !comp) return;
     const below = parseFloat(getComputedStyle(comp).bottom) || 0;
     const top = head.hidden ? 0 : head.getBoundingClientRect().bottom + window.scrollY;
-    const room = Math.floor(window.innerHeight - below - top - 8);
-    root.classList.toggle("lt-dock-static", room < 240);
-    root.style.setProperty("--lt-room", `${Math.max(room, 240)}px`);
+    // the room under the header, and never past the middle of the screen, so whatever a player scrolls to the middle
+    // stays in reach above the composer
+    const room = Math.floor(Math.min(window.innerHeight - below - top - 8, window.innerHeight / 2 - below - 24));
+    root.classList.toggle("lt-dock-static", room < 200);
+    root.style.setProperty("--lt-room", `${Math.max(room, 200)}px`);
   }
   let fitQueued = false;
   const fitSoon = () => { if (fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fitDock(); }); };
