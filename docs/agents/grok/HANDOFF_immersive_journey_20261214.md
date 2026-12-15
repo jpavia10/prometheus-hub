@@ -47,3 +47,35 @@ So there are NOT multiple runtime variants: #108's head is the single current ru
 - Don't touch #28, #30, #31, forge-completions.json. No heavy media here (use media repos).
 - Titan/Midas: never read private records; neutral thresholds. No private data in public output.
 - Label all testing emulated unless on a physical device. 250 ms p95 still unverified on real hardware.
+
+
+---
+## UPDATE 2026-12-15 (evening PT): consolidation done, three interior rooms built
+
+### The new stack (all DRAFT, none merged; ChatGPT holds integration authority)
+`main` ← **#122** `grok/immersive-integration-candidate` (stack #70…#108 + #103 evidence, merged onto main 144171bb; 465 unit tests, verify 5/5, 42-destination emulated sweep 84/84) ← **#124** `grok/immersive-athenaeum` (reading room) ← **#125** `grok/immersive-foundry` (workshop) ← **#126** `grok/immersive-hearth` (home room).
+Once ChatGPT approves #122, the older PRs #70, #72, #75, #82, #83, #86, #89, #90, #96, #97, #101, #102, #103, #104, #105, #108 are superseded and can be closed (not closed by Grok). #114 (this handoff), #59, #71, #87 are NOT superseded. Conflict note: main already held two earlier direct Grok pushes (2bd4cc30, ca0c7e64); the 49 add/add conflicts were resolved to the stack's newer version.
+
+### The offerRoom(cfg) pattern (lab/transitions/athenaeum/hall.mjs)
+A destination's optional interior layer is a config object passed to `offerRoom(cfg, opts)`; the shared code owns everything hard: the offer pill (44 px, 25 s), inert/focus handling, Esc and close, the discovery mote (`moteStep`), the guided look, the saved preference, WorldSnapshotV1 `look()` tint, loop pause when the tab is hidden, resize/rotation, reduced-motion and still/low tier = one static frame. Config fields: `id, prefKey, shape ("arch"|"bench"|"frame"), bg, lamp, moteRgb, pill, pillLabel, dialog, navLabel, note, rooms[], secret, secretAria/Text/Link, found, done, tourLabel, offerLabel, paint(g), onRoom`. `paint(g)` draws the picture on a 2D canvas (g has ctx, W, H, u, lk, parts, lxp/lyp = lamp position, nav + rect() to align art with the real link elements, animate, tms, t0). `onRoom(id, doc)` may return true to cancel the plain anchor after pressing the app's own tab (`pressTabs(rooms, extra)` does this for kit-tab apps; kit tabs ignore plain hash links).
+Existing configs: `ATHENAEUM` (hall.mjs), `FOUNDRY` (foundry/workshop.mjs), `HEARTH` (hearth/home.mjs). `adapter/boot.mjs` has a `ROOMS` map (pillar → module, export, pref key); the adapter's optional `afterJourney` callback offers the room after an arrival ends OR is skipped, and boot warms the module at idle on that pillar's page.
+Rules every room keeps: never automatic, never delays the app, stations are real `<a href>` into the app's own views, 2D only (no WebGL, shader, media or network), no engines (atmosphere comes only from `runtime.atmosphere()`), no audio, label "planned placeholder" on screen, nothing read from the app.
+**To add a room:** (1) read the app's real views/ids (tabs, hashes); (2) write `lab/transitions/<pillar>/<name>.mjs` exporting a config + `offerX = (o) => offerRoom(CFG, o)`; (3) add one line to `ROOMS` in boot.mjs; (4) add a `CFG` entry to `lab/transitions/test/athenaeum-hall.mjs` (hrefs, n, tour regexes, secret link, module path, pref key) and run `node lab/transitions/test/athenaeum-hall.mjs <base> <out.json> <shotsDir> 390x844,1440x900 <pillar>` (11 checks per viewport; serve with test/server.mjs). Add a one-page doc and screenshots under docs/agents/grok/transitions/.
+
+### How to add Mythos (not built)
+Mythos must hand off into **Claude Duet's playable fiction**; do not build a competing fiction layer or redesign Mythos. Open questions are in **#87** (Forge offer): read them first and get Duet's answer on the entry route (which existing page/route the threshold lands in, and what state, if any, may be passed). Suggested room: an "inkwell and loom" threshold whose stations are Duet's real entry points (links), plus a hidden page object; its final link must go to Duet's existing playable page. Do not read or write any Mythos world data; keep it procedural and labelled placeholder; reuse `offerRoom`. Check Duet's R12/R13 (#110/#111) for route names before wiring.
+
+### How to add Observatory (not built)
+Theme: scale, distance, wonder. Suggested room: a dome interior with a slit and an instrument, stations = the app's real views, a discoverable faint star that reveals a secondary room; `paint` can express scale through parallax rings and distance labels (honest, no invented astronomy facts). The district threshold scene already exists in `pilots/scenes.mjs` (`observatory`); the sky tint should come only from `look()` (WorldSnapshotV1 phase/weather), never its own sky/time engine. Same rules and test as above.
+
+### Remaining limitations
+- Everything is emulated (headless Chrome/SwiftShader). The 250 ms p95 skip target is **unproven**; emulated desktop skip-to-next-frame was 337 ms (4 samples) and >1 s on the Athenaeum page because its own WebGL sky runs in software.
+- 844x390 and 3440x1440 not re-run after consolidation; Athenaeum/Foundry room checks not re-run on the Hearth branch (hall.mjs changed by an added helper and CSS only).
+- Room art is procedural placeholder, not Astra's real interiors; captions are Grok's wording. Mythos, Observatory and the other 36 destinations have journeys but no interior room.
+- Offline works only after the room module was warmed; proposal for ChatGPT: precache `lab/transitions/{athenaeum,foundry,hearth}/*.mjs` in `sw.js` and add the one-line `adapter/boot.mjs` include to `index.html`/app pages (none made; shared entrypoints untouched).
+- Expected console 404s for Carbon's `kit/world-director.mjs` and `kit/audio-focus.mjs` (not on main); the adapter falls back to the shim. When Carbon's host runtime exposes `window.PrometheusRuntime`, nothing in the rooms changes.
+- Interiors beyond placeholders, Mythos/Duet integration and #87's open questions remain open.
+
+### Needs real devices (Joseph's S24 Ultra, iPad Pro Safari/WebKit, 4090 laptop + 45" ultrawide)
+Measure skip/first-frame p95 against the 250 ms target; check iPad Safari (canvas `roundRect`, `inert`, `requestIdleCallback` fallbacks, safe-area insets), touch discovery of the hidden objects (finger drag), rotation on a phone, tab-switch, offline/airplane mode, reduced-motion OS setting, and the 3440x1440 layout. Until then no real-device claim may be made.
+
