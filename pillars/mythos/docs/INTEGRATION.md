@@ -130,3 +130,46 @@ Work after R13 lands on `duet/mythos-integration` directly, so a fix is pushed o
   worlds.
 - Proof: `proofs/unit/mythos-campaign.test.mjs` (including a device that already holds a player's world, which is
   byte-for-byte unchanged afterwards) and `proofs/unit/mythos-encounters.test.mjs`.
+
+### R19 Ripples
+
+A journey and the party's deeds now ripple into what the party knows, how places and groups regard it, and how long ago
+things happened. All three are parts a world opts into; a blank world has none of them (no reputation, no clock, nothing
+to learn), and a world that doesn't use them plays, hashes and records byte for byte as under R18 (proved against the
+R18 engine's own record hashes, the eight migration fixtures and the unchanged campaign transcript).
+
+- **Knowledge** (`knowledge: [{ id, name, text?, learned? }]`, ops `add/update/removeKnowledge`). Something the party can
+  come to know. It is learned only through the world itself: a rule, event, choice, pursuit or foretold change that says
+  `learn <name>`, or the first turn its `learned` condition holds (a discovery, e.g. `Old Shrine remembers prayed`).
+  The player or a storyteller saying `learn …` (directly, in a roll's branch or as an omen) is refused. Conditions read
+  `knows <name>` and `doesn't know <name>`, so quests can open, events appear and rules fire because of what was learned.
+  Each learning is a recorded mark (`known.<id>`, `marks.known`) with a "learned" beat in the story.
+- **Standing** (`standings: [{ id, who, label?, value, min?, max?, deeds?: [{ on, by, text? }] }]`, ops
+  `add/update/removeStanding`). How a place or codex entry regards the party, read as `<Who> standing` (or its own
+  label, e.g. `Netmenders fear`). It moves by the deeds its author named, read only from what the turn recorded:
+  `taking [<item>] from <place>`, `<place or name> remembers [<words>]`, `choosing <choice>`, `completing <quest>`,
+  `losing <quest>`, `arriving at <place>`, `leaving <place>`, `learning <something>`, or an event's title. Each deed
+  answers once a turn, clamped to the limits, with a "standing" beat that names the cause ("Old Shrine standing −2: the
+  Silver Bell was taken from Old Shrine."). The action's own deeds ripple right after arrival, so the world's rules
+  answer them in the same turn; deeds of the world's reactions (a quest won or lost, an event's effects) ripple last.
+  The world's own rules and events may also move a standing, and the author may correct it by an edit; the player and
+  storyteller can't (`Old Shrine standing +3` is refused). A place or entry holding a standing can't be removed first.
+- **Time** (`turns since <happening> >= N`, any comparison). The happenings are the same words as the deeds above. The
+  engine keeps the turn a happening last took place (`marks.time`, path `time.<kind>.<id>`) only for happenings some
+  condition of the world watches; dropping the last such condition lets the time go (kept in the define's record, so
+  history still walks back). Time crosses thresholds by itself, so `when turns since leaving Home >= 2` fires on its own
+  turn, and a quest can be lost three turns after a secret is learned. Branches keep each happening's age. A world's clock
+  stays its own field moved by its own journey rule; nothing imposes a calendar. Author edits don't stamp time.
+- Every ripple is an ordinary recorded change: it previews without committing, undoes as a new revision, replays to the
+  same record hashes, branches, and verifies through `verifyHistory`/`stateAt`. Damaged parts (unknown keys, a deed that
+  can't be read or moves nothing, a standing outside its limits or named like something else, knowledge or a time the
+  world doesn't have or doesn't watch, a time from an unplayed turn, an altered record) are refused when the world is read.
+- The manifest marks standings in `values` with `follows: "deeds"` and adds what can't be done ("move a standing" and
+  "make the party learn something" by saying so) only when the world has them. The storyteller's brief adds `knows`
+  (only what has been learned), `standings` (value, limits and the deeds that move them) and `since` (how many turns ago
+  each watched happening last took place), each only when present.
+- For the table (not changed here): label the new beat kinds (`learned`, `standing`) in the chronicle; show
+  `known.<id>` changes as "known / not yet" and `time.<…>` changes as "turn N" (or hide them); and add world-sheet
+  forms for knowledge (name, text, learned-when) and standings (holder, label, limits, deed lines like
+  `taking from Old Shrine: -2`).
+- Proof: `proofs/unit/mythos-ripples.test.mjs`.
