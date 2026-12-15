@@ -1,13 +1,14 @@
 """Synthetic local-photo archive: no owner data or external request permitted."""
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 base=sys.argv[1].rstrip("/")+"/pillars/argus/gallery/"
 out=Path("argus-gallery-proof");out.mkdir(exist_ok=True)
 with sync_playwright() as p:
     browser=p.chromium.launch()
     for w,h in [(390,844),(844,390),(1440,900),(3440,1440)]:
-        ctx=browser.new_context(viewport={"width":w,"height":h})
+        ctx=browser.new_context(viewport={"width":w,"height":h},service_workers="block")
         pg=ctx.new_page();errors=[];external=[]
         pg.on("pageerror",lambda e:errors.append(str(e)))
         pg.route("**/*",lambda route:route.continue_() if route.request.url.startswith(base.split("/pillars/")[0]+"/") else (external.append(route.request.url),route.abort()))
@@ -81,13 +82,15 @@ with sync_playwright() as p:
         ctx.close()
     # The existing album and rotating stage must never probe a protected app,
     # even if the obsolete Titan query override is supplied.
-    ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce")
+    ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce",service_workers="block")
     pg=ctx.new_page()
     attempts=[]
     origin=base.split("/pillars/")[0]+"/"
     def route_legacy(r):
         u=r.request.url
-        if "titan-reliquary" in u or "midas-ledger" in u or "protected-fixture.invalid" in u:
+        # Inspect the requested destination, not an inert query-string canary.
+        target=urlsplit(u)
+        if "titan-reliquary" in target.path or "midas-ledger" in target.path or target.hostname=="protected-fixture.invalid":
             attempts.append(u);r.abort();return
         if u.endswith("/corpus-data.js"):
             r.fulfill(status=200,content_type="application/javascript",body="window.ARGUS_CORPUS=null;");return
