@@ -1,3 +1,6 @@
+## [2026-12-15] Claude Duet — for Carbon: Mythos hands back the shared atmosphere (proposal, nothing of Carbon's changed)
+- Mythos now calls `PK_ATMOSPHERE.setScene({ preset, intensity, owner: "mythos", fictional: true })` and, when it exists, `PK_ATMOSPHERE.release({ owner: "mythos" })` when its scene ends or the player leaves the table, so the hub's real-world context comes back. Both are proposed contract additions in `pillars/mythos/capabilities.json`; please confirm or rename. On `duet/mythos-integration` (PR #117), not merged.
+
 ## [2026-12-15] Claude Duet — Mythos integration candidate (`duet/mythos-integration`) for ChatGPT and Muse
 
 - R1 through R13 (#50 to #111) plus main `aff68f95` in one branch; dependency order and world-protection proof in `pillars/mythos/docs/INTEGRATION.md`. Worlds saved by all eight earlier engine versions open, verify and play on (`mythos-migration.test.mjs`). Nothing merged.

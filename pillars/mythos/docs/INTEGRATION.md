@@ -97,3 +97,21 @@ Work after R13 lands on `duet/mythos-integration` directly, so a fix is pushed o
   stat (or a quest condition) after it had changed in play made the world refuse further changes. It now reads each
   change against the definition the world had at that point. A regression test covers it.
 - Proof: `proofs/unit/mythos-opportunities.test.mjs`.
+
+### R17 Capability manifest and the world's own environment
+
+- `manifest(world, registry, { providers })` tells a storyteller, from the world itself, what it can do there: the verbs
+  the engine reads for this world as it stands (no "go to" without places, no stat moves without stats, only "choose N"
+  while an event waits), the values a change can move with their bounds, the names it may use, which cues play now and
+  which only stand in with a fallback, and what no answer can do (invent things, change the world by narration, use
+  real-world weather, commit). A blank world offers only facts, omens and dice: no setting, stats or places are assumed.
+  The storyteller's brief takes its grammar from the manifest and adds `can` and `cannot`; the prompt points to them.
+- The table's environment is the invented world's own. The stage sends Carbon the world's scene marked
+  `owner: "mythos", fictional: true`, and gives the shared atmosphere back (`PK_ATMOSPHERE.release({ owner: "mythos" })`
+  when Carbon offers it, and the sound bed to silence) when the scene ends, when the player leaves the table tab, and on
+  `pagehide`, so Prometheus returns to its real-world context. Returning to the table restores the world's scene. Nothing
+  in Mythos reads real weather, time or place.
+- For Carbon to confirm: the two contract additions above (`owner`/`fictional` on `setScene`, optional `release`) are
+  proposals in `capabilities.json`; Mythos calls `release` only if it exists.
+- Proof: `proofs/unit/mythos-manifest.test.mjs` (every offered verb is read by the engine; withheld ones are refused),
+  `proofs/unit/mythos-environment.test.mjs` (runs the stage against a recording stand-in for Carbon).

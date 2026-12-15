@@ -340,6 +340,7 @@
       "- Every item of \"effects\" is one change, written exactly in one of the \"grammar\" forms, using only names that appear in the brief.",
       "- Use \"cues\" only with ids listed in the brief's \"cues\". Leave out anything else.",
       "- Respect each value's min and max. Don't invent fields, people, places or stats.",
+      "- Only the forms under \"grammar\" exist in this world; the brief's \"cannot\" lists what no answer may do. The world's weather and light are its own, never the real world's.",
       "- Let deeds have consequences that last: a lie or betrayal that works can come out later (\"in 3 turns: <person> remembers: <who> deceived them\"); harm done to a place can be remembered there (\"<place> remembers: <what happened>\"); rest can restore what is worn and spend a supply; a sincere apology to someone who holds a grudge can close it (\"<person> remembers: <who> made amends\"), and the newest memory between two people is the one that counts.",
       brief.waiting ? `- An event is waiting: "${brief.waiting.event}". The only allowed effect is "choose N" for one of its choices.` : null,
       "",

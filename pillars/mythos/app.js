@@ -140,7 +140,10 @@
     </section>`;
 
   function switchTab(next) {
+    const was = tab;
     tab = next;
+    /* the table's scene is the invented world's own: leaving the table gives the shared atmosphere back to Prometheus */
+    try { if (window.MYTHOS_STAGE && was === "table" && next !== "table") window.MYTHOS_STAGE.release(); else if (window.MYTHOS_STAGE && next === "table" && was !== "table") window.MYTHOS_STAGE.resume(); } catch (_) { /* the stage's own problem */ }
     app.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === next)));
     ["lore", "arcs", "motifs", "table"].forEach((k) => { $("#my-pane-" + k).hidden = k !== next; });
     document.body.classList.toggle("my-table", next === "table");   // the Living Table (table.js) widens on a desk and hides the stage on a phone

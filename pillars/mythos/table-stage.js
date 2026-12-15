@@ -7,7 +7,8 @@
    the tab is in the background, or the reader asked for reduced motion (then it draws one still frame).
    Sound is synthesized with Web Audio, off until the player turns it on, and the choice is kept only for this visit
    (no storage, so no write outside Mythos). Shared engines plug in through their own adapters when present:
-   Carbon's window.PK_ATMOSPHERE.setScene({ preset, intensity }) and setAmbience({ bed, level, owner }), and Grok's
+   Carbon's window.PK_ATMOSPHERE.setScene({ preset, intensity, owner, fictional }), release({ owner }) and
+   setAmbience({ bed, level, owner }), and Grok's
    window.PK_TRANSITIONS.play({ style }). None is required; until they exist the registry's fallbacks are used, and a
    cue with no fallback (a sound bed) is simply not played: Mythos never runs a competing atmosphere or audio engine.
    Each cue carries the registry's motion rule: "skip" cues don't play for a reader who asked for reduced motion,
@@ -17,7 +18,7 @@
   "use strict";
   const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let root = null, sky = null, ctx = null, weather = { kind: "none", strength: 0 }, parts = [], raf = 0, last = 0, seed = 1;
-  let audio = null, soundOn = false, lastScene = "", lastBed = "", focusPlace = "", bannerTimer = 0;
+  let audio = null, soundOn = false, lastScene = "", lastBed = "", focusPlace = "", bannerTimer = 0, lastCues = null, away = false;
 
   /* ---------- providers the page can see (Carbon's atmosphere, Grok's transitions) ---------- */
   function providers() {
@@ -149,9 +150,28 @@
     el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
     setTimeout(() => el.classList.remove(cls), ms);
   }
+  /* The table's weather, light and sound are the invented world's own. Mythos hands Carbon only the world's fictional
+     scene, marked as Mythos's, and gives the shared atmosphere back when the scene ends or the player leaves the table
+     (another tab of the pillar, another page, or the browser tab going away), so Prometheus returns to its real-world
+     context. Nothing here reads real weather, time or place, and nothing from them reaches the world. */
+  function releaseScene() {
+    lastScene = "";
+    try { if (window.PK_ATMOSPHERE && typeof window.PK_ATMOSPHERE.release === "function") window.PK_ATMOSPHERE.release({ owner: "mythos" }); } catch (_) { /* the provider's own problem */ }
+  }
+  function release() {
+    const bedWas = lastBed;
+    lastBed = "";
+    if (bedWas) { try { window.PK_ATMOSPHERE.setAmbience({ bed: "silence", level: 0, owner: "mythos" }); } catch (_) { /* the provider's own problem */ } }
+    if (lastScene || bedWas) releaseScene();
+    away = true;
+    setWeather("none", 0);
+  }
+  function resume() { away = false; if (lastCues) play(lastCues, { fresh: false }); }
   /** play(cues, { node, fresh }): cues from present(); node is the chronicle entry just saved, fresh is false on a plain load. */
   function play(cues, opt = {}) {
     if (!root) return;
+    lastCues = cues;
+    if (away) return;
     const by = (id) => cues.find((c) => c.id === id);
     const mood = by("light.mood"), candle = by("light.candle"), wx = by("weather"), scene = by("atmosphere.scene");
     const scenery = by("backdrop.scene"), bed = by("sound.ambience");
@@ -168,8 +188,8 @@
     if (wx) setWeather(wx.params.kind, wx.params.strength); else setWeather("none", 0);
     if (scene && scene.provider === "carbon") {
       const key = JSON.stringify(scene.params);
-      if (key !== lastScene) { lastScene = key; try { window.PK_ATMOSPHERE.setScene({ preset: scene.params.preset || "", intensity: scene.params.intensity }); } catch (_) { /* the provider's own problem */ } }
-    }
+      if (key !== lastScene) { lastScene = key; try { window.PK_ATMOSPHERE.setScene({ preset: scene.params.preset || "", intensity: scene.params.intensity, owner: "mythos", fictional: true }); } catch (_) { /* the provider's own problem */ } }
+    } else if (lastScene) releaseScene();
     markFocus(false);
     if (!opt.fresh) return;
     const node = opt.node, motion = !still();
@@ -239,6 +259,7 @@
     window.addEventListener("resize", () => { if (sky) { sky.width = 0; wake(); } });
     window.addEventListener("scroll", () => { if (still()) wake(); }, { passive: true });
     window.addEventListener("hashchange", () => setTimeout(wake, 50));
+    window.addEventListener("pagehide", release);
   }
-  window.MYTHOS_STAGE = { attach, play, providers, toggleSound, reset, get focus() { return focusPlace; }, get soundOn() { return soundOn; }, get weather() { return { ...weather }; }, tone };
+  window.MYTHOS_STAGE = { attach, play, providers, toggleSound, reset, release, resume, get away() { return away; }, get focus() { return focusPlace; }, get soundOn() { return soundOn; }, get weather() { return { ...weather }; }, tone };
 })();

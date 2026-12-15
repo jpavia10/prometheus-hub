@@ -26,7 +26,8 @@
   ],
   "adapters": {
     "note": "How shared engines plug in. Mythos only calls these when they exist on the page, never creates them, and treats any error as the provider's own. Proposed contracts for Carbon and Grok to confirm.",
-    "carbon": { "global": "PK_ATMOSPHERE", "detect": "typeof PK_ATMOSPHERE.setScene === 'function'", "calls": { "setScene": "({ preset: string, intensity: number 0..1 }) -> void" }, "owns": "the shared atmosphere" },
+    "carbon": { "global": "PK_ATMOSPHERE", "detect": "typeof PK_ATMOSPHERE.setScene === 'function'", "calls": { "setScene": "({ preset: string, intensity: number 0..1, owner: 'mythos', fictional: true }) -> void",
+    "release": "({ owner: 'mythos' }) -> void, optional: hands the shared atmosphere back to what Prometheus was showing (its real-world context) when the player leaves the table" }, "owns": "the shared atmosphere" },
     "carbon-audio": { "global": "PK_ATMOSPHERE", "detect": "typeof PK_ATMOSPHERE.setAmbience === 'function'", "calls": { "setAmbience": "({ bed: string, level: number 0..1, owner: 'mythos' }) -> void" }, "owns": "the shared audio-focus runtime and every continuous sound bed" },
     "grok": { "global": "PK_TRANSITIONS", "detect": "typeof PK_TRANSITIONS.play === 'function'", "calls": { "play": "({ style: string }) -> void" }, "owns": "cinematic transitions" }
   }

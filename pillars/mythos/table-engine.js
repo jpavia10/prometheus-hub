@@ -2076,12 +2076,71 @@
     for (const q of world.quests || []) if (questState(world, world, q) === "open") out.push({ label: q.title, action: "", kind: "quest", hint: q.text || q.goal });
     return out.slice(0, limit);
   }
+  /** manifest(world, registry, opts) -> what a storyteller may do in this world, read from the world itself.
+      Every form under "verbs" is one the engine reads for this world as it stands (a world with no places offers no
+      "go to"); "values" are the only things a change can move; "render" splits cues that play now from ones that would
+      only stand in with a fallback; "cannot" names what no answer can do. The engine, not the storyteller, owns what is
+      true: a storyteller narrates and proposes, and only the player's confirmation commits. */
+  function manifest(world, registry, opts = {}) {
+    const marks = world.marks || {}, pending = marks.pending ? (world.events || []).find((e) => e.id === marks.pending) : null;
+    const ts = targets(world).map((t) => ({ t, sl: slot(world, t.path) })).filter((x) => x.sl);
+    const types = new Set(ts.map((x) => x.sl.type));
+    const numeric = types.has("int") || types.has("number"), checkable = types.has("int") || (world.charFields || []).some((f) => f.type === "int");
+    const ints = (fs) => (fs || []).some((f) => f.type === "int" || f.type === "number");
+    const verbs = [];
+    const v = (form, does) => verbs.push({ form, does });
+    if (pending) v("choose N", `Pick choice N of the waiting event "${pending.title}".`);
+    else {
+      if (some(world.fields) || ts.length) {
+        if (numeric) v("<Field> +N / -N / = value", "Moves or sets a value.");
+        else v("<Field> = value", "Sets a value.");
+        v("set <Field> to <value>", "Sets a value.");
+        if (types.has("boolean")) v("toggle <Field>", "Flips a yes or no value.");
+        if (numeric) v("gain/lose N <Field>", "Adds to or takes from a number.");
+      }
+      if (some(world.characters) && ints(world.charFields)) v("<Name> <Stat> +N", "Moves one person's stat.");
+      if ((world.relations || []).length) v("<A> and <B> <Relation> +N", "Moves a bond between two.");
+      if ((world.entities || []).some((e) => ((kindOf(world, e.kind) || {}).fields || []).length)) v("<Codex entry> <Trait> +N / : value", "Moves or sets a codex entry's trait.");
+      if (some(world.places)) v("go to <Place>", "Travels; the road may cost what the world says it costs.");
+      if (some(world.items)) {
+        v("get/use/drop <Item>", "Moves or spends an item.");
+        if (some(world.characters)) v("give <Item> to <Name>", "Hands an item to someone.");
+      }
+      if (some(world.places) || some(world.characters) || some(world.entities)) v("<Place or Name> remembers: <what>", "Leaves a memory that later turns can read.");
+      v("fact: <new fact>", "Adds a fact to the world.");
+      v("in <N> turns: <one change> (it happens then, not now)", "Foretells one change.");
+      v("roll NdS[+M] [vs T then … else …]", "Rolls dice, with the world's own seed.");
+      if (checkable) v("check <Stat> vs T [with <Name>]", "Tests a whole-number stat.");
+    }
+    const values = ts.map(({ t, sl }) => { const d = sl.def || {}; return { name: t.names[0], type: sl.type, ...(Number.isFinite(d.min) ? { min: d.min } : {}), ...(Number.isFinite(d.max) ? { max: d.max } : {}), ...(Array.isArray(d.options) ? { options: d.options.slice() } : {}) }; });
+    const caps = checkRegistry(registry), seen = opts.providers || [];
+    const live = (c) => c.status === "available" || seen.includes(c.provider);
+    const all = caps ? [...caps.values()] : [];
+    const env = all.filter((c) => live(c) && ["particles", "light", "background", "ambience"].includes(c.kind)).map((c) => c.id);
+    return {
+      format: "prometheus.mythos.manifest", version: 1,
+      authority: "The engine owns what is true. You narrate and propose; nothing changes until the player confirms it.",
+      verbs, values,
+      names: { places: (world.places || []).map((p) => p.name), people: world.characters.map((c) => c.name), items: (world.items || []).map((x) => x.name), codex: (world.entities || []).map((e) => e.name) },
+      render: { now: all.filter(live).map((c) => c.id), later: all.filter((c) => !live(c)).map((c) => ({ id: c.id, ...(c.fallback ? { standsIn: c.fallback } : {}) })) },
+      environment: { fictional: true, cues: env, note: "This world's weather, light and sound are its own. Real-world weather, time and place are never read here and never decide what happens." },
+      limits: { effects: 8, facts: 4, cues: 6, narration: 600 },
+      cannot: [
+        "Invent a value, stat, place, person, item, codex entry or bond the world doesn't have. The player adds those.",
+        "Change anything through narration alone.",
+        "Use a cue that isn't in render.now, or an effect that isn't one of the verbs.",
+        "Bring in real-world weather, time, place or people.",
+        "Write anywhere outside this world, or commit a change: every change is a proposal the player confirms.",
+        ...(pending ? ["Do anything but choose while an event is waiting."] : []),
+      ],
+    };
+  }
   /** What a model needs to know to tell this world's story, and the only grammar it may answer in. */
   function modelBrief(world, registry, opts = {}) {
     const marks = world.marks || {}, here = marks.at ? placeOf(world, marks.at) : null;
     const pending = marks.pending ? world.events.find((e) => e.id === marks.pending) : null;
     const recent = world.log.filter((e) => e.kind === "turn").slice(-(opts.recent || 8)).map((e) => ({ turn: e.turn, action: e.action, story: (e.story || []).map((b) => b.text) }));
-    const caps = checkRegistry(registry);
+    const caps = checkRegistry(registry), man = manifest(world, registry, opts);
     return {
       world: { name: world.name, premise: world.premise, turns: world.turns },
       values: world.fields.map((f) => ({ name: f.label, type: f.type, value: world.values[f.id], min: f.min, max: f.max, options: f.options })),
@@ -2097,8 +2156,9 @@
       foretold: foretold(world).map((o) => ({ in: o.in, change: o.change })),
       waiting: pending ? { event: pending.title, text: pending.text, choices: pending.choices.map((c) => c.label) } : null,
       facts: world.facts.slice(-20), recent,
-      grammar: ["<Field> +N / -N / = value", "set <Field> to <value>", "toggle <Field>", "gain/lose N <Field>", "<Name> <Stat> +N", "<A> and <B> <Relation> +N", "<Codex entry> <Trait> +N / : value",
-        "go to <Place>", "get/use/drop <Item>", "give <Item> to <Name>", "fact: <new fact>", "<Place or Name> remembers: <what>", "in <N> turns: <one change> (it happens then, not now)", "roll NdS[+M] [vs T then … else …]", "check <Stat> vs T [with <Name>]", "choose N"],
+      grammar: man.verbs.map((x) => x.form),
+      can: { authority: man.authority, values: man.values, environment: man.environment, limits: man.limits, later: man.render.later },
+      cannot: man.cannot,
       cues: caps ? [...caps.values()].filter((c) => c.status === "available" || (opts.providers || []).includes(c.provider)).map((c) => ({ id: c.id, kind: c.kind, does: c.describe, lasts: c.lifetime, params: c.params })) : [],
       answer: { narration: "prose, no effects", effects: ["effect clauses from the grammar"], facts: ["new facts"], cues: [{ cue: "an id from cues", params: {} }] },
     };
@@ -2422,5 +2482,5 @@
 
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
-    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, isJourney, journeyCost };
+    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, manifest, isJourney, journeyCost };
 });

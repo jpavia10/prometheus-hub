@@ -399,7 +399,8 @@
    "global": "PK_ATMOSPHERE",
    "detect": "typeof PK_ATMOSPHERE.setScene === 'function'",
    "calls": {
-    "setScene": "({ preset: string, intensity: number 0..1 }) -> void"
+    "setScene": "({ preset: string, intensity: number 0..1, owner: 'mythos', fictional: true }) -> void",
+    "release": "({ owner: 'mythos' }) -> void, optional: hands the shared atmosphere back to what Prometheus was showing (its real-world context) when the player leaves the table"
    },
    "owns": "the shared atmosphere"
   },
