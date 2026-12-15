@@ -25,9 +25,11 @@ if (typeof window !== "undefined" && enabled() && !window.__ptxAdapter) {
   // prometheus.ptx.lateMs: test-only override of the "page already usable" cut-off (feature checks on a slow emulator).
   const lateMs = Math.min(20000, Math.max(500, +get("lateMs", "2500") || 2500));
   // Optional interior layer: after an Athenaeum arrival ends (played OR skipped) a small pill offers the reading room. Never automatic, never blocks.
-  let hall = null, hallImport = null; const loadHall = () => (hallImport = hallImport || import("../athenaeum/hall.mjs"));
-  const afterJourney = ({ kind, id }) => { if (kind !== "arrival" || id !== "athenaeum" || get("athenaeum.hall", "offer") === "off") return;
-    loadHall().then((m) => { if (window.__ptxAdapter && !hall) hall = m.offerHall({ atmosphere: () => runtime.atmosphere() }); handle.hall = hall; }).catch(() => {}); };
+  // Optional interior layers (reading room, workshop): offered after that destination's arrival ends (played OR skipped). Never automatic, never blocks.
+  const ROOMS = { athenaeum: { mod: "../athenaeum/hall.mjs", fn: "offerHall", pref: "athenaeum.hall" }, foundry: { mod: "../foundry/workshop.mjs", fn: "offerWorkshop", pref: "foundry.workshop" } };
+  let hall = null; const imports = {}; const loadRoom = (id) => (imports[id] = imports[id] || import(ROOMS[id].mod));
+  const afterJourney = ({ kind, id }) => { if (kind !== "arrival" || !ROOMS[id] || get(ROOMS[id].pref, "offer") === "off") return;
+    loadRoom(id).then((m) => { if (window.__ptxAdapter && !hall) hall = m[ROOMS[id].fn]({ atmosphere: () => runtime.atmosphere() }); handle.hall = hall; }).catch(() => {}); };
   const handle = installAdapter({ player, root: ROOT.href, hereHref: HERE.href, runtime, lateMs, afterJourney });
   handle.runtime = { source: runtime.source, contract: runtime.contract, atmosphere: runtime.atmosphere() };
   handle.audioFocus = focus || {}; handle.audioStats = audioStats; // tests: acquisitions and active leases // tests read getActiveCount() to prove the lease is released
@@ -36,5 +38,5 @@ if (typeof window !== "undefined" && enabled() && !window.__ptxAdapter) {
   addEventListener("pagehide", (e) => { if (!e.persisted) { runtime.dispose(); if (hall) hall.dispose(); } });
   handle.start();
   // Warm the small room module on the Athenaeum page itself at idle, so the offer also works if the network drops later. Failure is silent.
-  if (handle.page.kind === "pillar" && handle.page.id === "athenaeum" && get("athenaeum.hall", "offer") !== "off") (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => loadHall().catch(() => {}));
+  if (handle.page.kind === "pillar" && ROOMS[handle.page.id] && get(ROOMS[handle.page.id].pref, "offer") !== "off") (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => loadRoom(handle.page.id).catch(() => {}));
 }

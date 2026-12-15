@@ -81,7 +81,7 @@ export function offerRoom(cfg, { win = window, doc = document, atmosphere = () =
     const head = mk("header", {}, [mk("p", { cls: "h-note", text: cfg.note }), close]);
     const links = ROOMS.map((r) => mk("li", {}, [mk("a", { href: r.href, "data-room": r.id }, [mk("b", { text: r.label }), mk("span", { text: r.line })])]));
     const nav = mk("nav", { "aria-label": cfg.navLabel }, [mk("ul", {}, links)]);
-    const mote = mk("button", { type: "button", cls: "h-mote", "aria-label": cfg.secretAria }, [mk("i")]);
+    const mote = mk("button", { type: "button", cls: "h-mote", "aria-label": cfg.secretAria }, [mk("i", { style: "background:rgb(" + (cfg.moteRgb || "255,231,176") + ");box-shadow:0 0 14px 4px rgba(" + (cfg.moteRgb || "255,231,176") + ",.7)" })]);
     const room = mk("div", { cls: "h-room", role: "group", "aria-label": SECRET.label, hidden: "" }, [mk("h2", { text: SECRET.label }), mk("p", { text: cfg.secretText }),
       mk("a", { href: SECRET.href, cls: "h-back", "data-room": "desk", text: cfg.secretLink }), mk("button", { type: "button", "data-act": "room-close", text: "Close", style: "margin-left:8px" })]);
     const say = mk("p", { cls: "h-say", role: "status", "aria-live": "polite" });
@@ -106,7 +106,7 @@ export function offerRoom(cfg, { win = window, doc = document, atmosphere = () =
       const g = ctx.createRadialGradient(lxp, lyp, 0, lxp, lyp, u * 0.3); g.addColorStop(0, "rgba(" + cfg.lamp + ",0.5)"); g.addColorStop(1, "rgba(" + cfg.lamp + ",0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       // the loose page: only once found, or when the lantern is near it
       const mx = motePos.x * W, my = motePos.y * H, k = mote_.found ? 1 : Math.min(1, mote_.ms / 700) * 0.9;
-      if (k > 0) { const mg = ctx.createRadialGradient(mx, my, 0, mx, my, u * 0.05); mg.addColorStop(0, "rgba(255,236,190," + k + ")"); mg.addColorStop(1, "rgba(255,236,190,0)"); ctx.fillStyle = mg; ctx.fillRect(mx - u * 0.06, my - u * 0.06, u * 0.12, u * 0.12); }
+      if (k > 0) { const mg = ctx.createRadialGradient(mx, my, 0, mx, my, u * 0.05); mg.addColorStop(0, "rgba(" + (cfg.moteRgb || "255,236,190") + "," + k + ")"); mg.addColorStop(1, "rgba(" + (cfg.moteRgb || "255,236,190") + ",0)"); ctx.fillStyle = mg; ctx.fillRect(mx - u * 0.06, my - u * 0.06, u * 0.12, u * 0.12); }
     }
     let last = win.performance.now();
     function step(tms) {
