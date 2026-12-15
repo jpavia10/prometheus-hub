@@ -80,3 +80,7 @@ Carbon's catalog marks Continuity neutral-private-threshold; Grok's runtime had 
 ## Shared compositor scheduling
 
 The city background now pauses behind Grok's foreground overlay/veil, First Fire, and hidden-document state. It resumes the existing mount instead of rebuilding it; late replacement art is observed even in static mode. Permission loss before the deferred mount clears the field without invoking the compositor. Seven isolated policy/lifecycle JS fixtures passed with synthetic DOM/abort/profile stubs. The actual browser and frame-budget checks remain outstanding. No production entrypoint or pillar UI was modified.
+
+## Carbon b252aecb handoff — scoped mask integration
+
+Both Carbon branches verified at b252aecb. Imported the four mask/catalog/interaction files only, preserving the isolated host, canonical Aether qualifier and previous compositor. Direct execution of the actual JS modules against the atlas inventory confirmed 49/49 public reconciled masks, 3/3 neutral protected profiles and 51 provenance entries. This proves structural coverage, not correct artistic placement, image hash verification, browser output or production acceptance. The 36-frame Hearth gate and four-device visual review remain outstanding. Global audio/world auto-boot, director cross-tab sync, compositor new effects and shell default-on are deliberately held for independent lifecycle/privacy review. Existing shared host tests at 9ac91da passed 2/2 using actual repo modules under a synthetic event/timer harness, not a real browser.

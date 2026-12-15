@@ -71,7 +71,15 @@ export function discoverSceneInteractables(sceneIdOrProfile, explicitMask = null
         ? "Stoke Forge Furnace"
         : profile.districtId === "theatre"
           ? "Kindle Stage Braziers"
-          : "Stoke Hearth Fire";
+          : profile.districtId === "acropolis"
+            ? "Warm Reading Brazier"
+            : profile.districtId === "sanctum"
+              ? "Kindle Observatory Brazier"
+              : profile.districtId === "harbor"
+                ? "Kindle Quay Lanterns"
+                : profile.districtId === "civic-forum" || profile.districtId === "agora"
+                  ? "Kindle Courtyard Sconces"
+                  : "Stoke Hearth Fire";
     items.push(
       freeze({
         id: `${profile.id}:fireplace`,

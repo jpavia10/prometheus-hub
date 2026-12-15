@@ -19,6 +19,12 @@
  *   - `skyPolygon`, `waterZones`, `foliageZones`, `fogBands`, `smokeVents`, `role`
  */
 
+import {
+  RECONCILED_EXTERIOR_MASKS as RAW_RECONCILED_EXTERIOR_MASKS,
+  REMASTER_MANIFEST_PIN,
+  REMASTER_PROVENANCE as RAW_REMASTER_PROVENANCE,
+} from "./scene-masks-51.mjs";
+
 function deepFreeze(value) {
   if (value && typeof value === "object" && !Object.isFrozen(value)) {
     Object.values(value).forEach(deepFreeze);
@@ -26,6 +32,10 @@ function deepFreeze(value) {
   }
   return value;
 }
+
+export { REMASTER_MANIFEST_PIN };
+export const REMASTER_PROVENANCE = deepFreeze(RAW_REMASTER_PROVENANCE);
+export const RECONCILED_EXTERIOR_MASKS = deepFreeze(RAW_RECONCILED_EXTERIOR_MASKS);
 
 export const PILOT_MASKS = deepFreeze({
   // 1. CITY OVERVIEW (2896 x 1448) — preserves exact Astra Hearth balcony anchor [387, 588]
@@ -816,6 +826,8 @@ export const PILOT_MASKS = deepFreeze({
 });
 
 export const PILOT_IDS = Object.freeze(Object.keys(PILOT_MASKS));
+export const ALL_RECONCILED_MASKS = deepFreeze({ ...PILOT_MASKS, ...RECONCILED_EXTERIOR_MASKS });
+export const RECONCILED_IDS = Object.freeze(Object.keys(ALL_RECONCILED_MASKS));
 
 const ROLE_BY_PALETTE = Object.freeze({
   aegean: "hearth-amber",
@@ -839,7 +851,7 @@ const baselineCache = new Map();
  */
 export function deriveBaselineMask(profile) {
   if (!profile || profile.privacy === "neutral-private-threshold") return null;
-  if (PILOT_MASKS[profile.id]) return PILOT_MASKS[profile.id];
+  if (ALL_RECONCILED_MASKS[profile.id]) return ALL_RECONCILED_MASKS[profile.id];
   if (baselineCache.has(profile.id)) return baselineCache.get(profile.id);
 
   const [lw, lh] = profile.logicalSize || [1774, 887];
@@ -877,11 +889,11 @@ export function deriveBaselineMask(profile) {
   return derived;
 }
 
-/** Return pixel-verified pilot mask when available, otherwise universal baseline mask (null for private thresholds). */
+/** Return visually verified scene mask when available (49 public plates), otherwise baseline (null for private thresholds). */
 export function getSceneMask(profileOrId, catalogById = null) {
   const id = typeof profileOrId === "string" ? profileOrId : profileOrId?.id;
   if (!id) return null;
-  if (PILOT_MASKS[id]) return PILOT_MASKS[id];
+  if (ALL_RECONCILED_MASKS[id]) return ALL_RECONCILED_MASKS[id];
   const profile = typeof profileOrId === "object" ? profileOrId : catalogById?.[id];
   return deriveBaselineMask(profile);
 }
