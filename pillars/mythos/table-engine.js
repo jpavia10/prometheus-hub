@@ -10,6 +10,7 @@
        relations: [{ id, a, b, label, value, min?, max? }], rules: [{ id, name, when, then, once?, text? }],
        events: [{ id, title, text?, chance, when?, then?, choices?: [{ label, check?, then?, else? }] }],
        quests: [{ id, title, goal, text? }], marks: { at?, pending?, spent?, done? },
+       knowledge: [{ id, name, text?, learned? }], standings: [{ id, who, label?, value, min?, max?, deeds? }] (R19, see there),
        presentation: [{ when, cue, params? }] and origin (a branch's source); these last two are not part of the state. }
    Every change is a proposal first (step / proposeEdit), then commit(world, expectedRev, proposal) checks the base
    revision and returns the next world. A turn's proposal includes the world's own reaction (its rules, quests and
@@ -32,7 +33,7 @@
   const TYPES = ["string", "int", "number", "boolean", "enum"];
   const LIMITS = { fields: 24, options: 24, characters: 12, facts: 200, charFacts: 24, fact: 280, text: 500, action: 1000,
     premise: 2000, name: 160, label: 40, log: 500, worlds: 24, rolls: 6, dice: 20, sides: 1000, mod: 1000,
-    places: 60, placeText: 1000, relations: 40, rules: 40, events: 40, choices: 4, quests: 30, charFields: 12, items: 48, kinds: 12, kindFields: 12, entities: 60, agendas: 30, itemQty: 9999, cues: 24, story: 40, beat: 1200, changes: 64, prior: 16000, priorTotal: 262144 };
+    places: 60, placeText: 1000, relations: 40, rules: 40, events: 40, choices: 4, quests: 30, charFields: 12, items: 48, kinds: 12, kindFields: 12, entities: 60, agendas: 30, itemQty: 9999, cues: 24, knowledge: 40, standings: 24, deeds: 8, stamps: 300, story: 40, beat: 1200, changes: 64, prior: 16000, priorTotal: 262144 };
   const RESERVED_IDS = ["constructor", "prototype", "__proto__", "tostring", "valueof", "hasownproperty", "fact", "roll", "at", "pending", "char", "rel", "rule", "quest", "choose"];
   const RESERVED_LABELS = ["fact", "roll", "set", "toggle", "go", "travel", "move", "choose", "every turn"];
   const has = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
@@ -104,7 +105,8 @@
   function stateOf(w) {
     return { schemaVersion: w.schemaVersion, fields: w.fields, values: w.values, facts: w.facts, characters: w.characters,
       places: some(w.places), charFields: some(w.charFields), relations: some(w.relations), rules: some(w.rules), events: some(w.events),
-      quests: some(w.quests), marks: normMarks(w.marks), items: some(w.items), kinds: some(w.kinds), entities: some(w.entities), agendas: some(w.agendas) };
+      quests: some(w.quests), marks: normMarks(w.marks), items: some(w.items), kinds: some(w.kinds), entities: some(w.entities), agendas: some(w.agendas),
+      knowledge: some(w.knowledge), standings: some(w.standings) };
   }
   /* marks: where the party is, the event waiting for an answer, rules that fire once and have fired, quests done. */
   function normMarks(m) {
@@ -118,6 +120,11 @@
     if (Array.isArray(m.opened) && m.opened.length) out.opened = m.opened.slice().sort();
     if (Array.isArray(m.lost) && m.lost.length) out.lost = m.lost.slice().sort();
     if (Array.isArray(m.seen) && m.seen.length) out.seen = m.seen.slice().sort();
+    if (Array.isArray(m.known) && m.known.length) out.known = m.known.slice().sort();
+    if (plain(m.time)) {
+      const keys = Object.keys(m.time).filter((k) => Number.isSafeInteger(m.time[k])).sort();
+      if (keys.length) { out.time = {}; for (const k of keys) out.time[k] = m.time[k]; }
+    }
     if (plain(m.due)) {
       const keys = Object.keys(m.due).filter((k) => typeof m.due[k] === "string" && m.due[k]).sort();
       if (keys.length) { out.due = {}; for (const k of keys) out.due[k] = m.due[k]; }
@@ -128,7 +135,7 @@
   /* The parts of the state a definition change replaced, kept on its log entry so history can be walked back through it.
      Only parts that changed are kept; a change too large to keep (over LIMITS.prior, or past LIMITS.priorTotal for the whole log) is recorded without it, and history
      before it then can't be rebuilt, as in R1. */
-  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items", "kinds", "entities", "agendas"];
+  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items", "kinds", "entities", "agendas", "knowledge", "standings"];
   function priorOf(before, after) {
     const a = stateOf(before), b = stateOf(after), out = {};
     for (const k of PRIOR_KEYS) if (canonical(a[k] === undefined ? null : a[k]) !== canonical(b[k] === undefined ? null : b[k])) out[k] = a[k] === undefined ? null : clone(a[k]);
@@ -142,13 +149,14 @@
      (the event waiting for an answer), "char.<id>.<stat>", "rel.<id>", "rule.<id>" (a once-rule that has fired) or
      "quest.<id>" (a quest that's done). slot(w, path) reads, parses and writes the value behind a path. */
   const ID = /^[a-z0-9-]{1,64}$/;
-  const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas"].some((k) => some(w[k]));
-  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen)\.[a-z0-9-]{1,64})$/;
-  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile"];
+  const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings"].some((k) => some(w[k]));
+  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen|stand|known)\.[a-z0-9-]{1,64}|time\.(?:done|lost|opened|known|event|arrive|leave)\.[a-z0-9-]{1,64})$/;
+  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile", "learned", "standing"];
   const lower = (s) => String(s).toLowerCase();
   function work(w) {
     const st = { ...w, values: { ...w.values }, facts: w.facts.slice(), characters: w.characters.map((c) => (c.stats ? { ...c, stats: { ...c.stats } } : { ...c })) };
     if (w.relations) st.relations = w.relations.map((r) => ({ ...r }));
+    if (w.standings) st.standings = w.standings.map((r) => ({ ...r }));
     if (w.items) st.items = w.items.map((x) => ({ ...x }));
     if (w.entities) st.entities = w.entities.map((e) => (e.values ? { ...e, values: { ...e.values } } : { ...e }));
     const m = normMarks(w.marks);
@@ -161,6 +169,11 @@
     const list = ((s.marks && s.marks[k]) || []).filter((x) => x !== id);
     if (on) list.push(id);
     s.marks = { ...(s.marks || {}), [k]: list }; settle(s);
+  }
+  function setTime(s, key, v) {
+    const time = { ...((s.marks && s.marks.time) || {}) };
+    if (v === "" || v === undefined) delete time[key]; else time[key] = v;
+    s.marks = { ...(s.marks || {}), time }; settle(s);
   }
   function setDue(s, id, v) {
     const due = { ...((s.marks && s.marks.due) || {}) };
@@ -213,6 +226,8 @@
     if (/^fact\s*[:\-–—]\s*\S/i.test(c)) return { change: c };
     const mem = readMemory(w, c);
     if (mem) return mem.error ? mem : { change: c };
+    const ln = readLearn(w, c);
+    if (ln) return ln.error ? ln : { change: c };
     const e = readEffect(w, c);
     if (!e) return { error: `"${c}" isn't a change I can read, so it can't be foretold.` };
     if (e.error) return e;
@@ -266,6 +281,41 @@
   }
   function relDef(w, r) {
     return { id: "rel", label: `${nameOf(w, r.a)} & ${nameOf(w, r.b)} ${r.label}`, type: "int", default: 0, min: r.min, max: r.max };
+  }
+  /* ---------- R19 ripples: what the party knows, the standing it has earned, and how long ago things happened ----------
+     All three are optional parts a world opts into; a world without them reads, plays and hashes exactly as before.
+     knowledge: [{ id, name, text?, learned? }] is what the party can come to know. It is learned only through the world
+       itself: a rule, an event or a choice that says "learn <name>", or the first turn its "learned" condition holds (a
+       discovery). Never by the player or a storyteller saying so. Known things are marks.known; "knows <name>" reads them.
+     standings: [{ id, who, label?, value, min?, max?, deeds?: [{ on, by, text? }] }] is how a place or a codex entry (a
+       guild, a town) regards the party. It moves only by the deeds the author named ("taking from the Shrine: -2",
+       "completing Mend the nets: +1"), read from what each turn actually recorded, each with its cause named in the
+       story; and by the world's own rules, events and choices. It reads in conditions as "<Who> standing >= 2".
+     marks.time: { "<happening>": turn } keeps when a happening last took place, but only for happenings some condition
+       of the world watches ("turns since completing Mend the nets >= 3"), so a world that doesn't ask keeps no time. */
+  const knowledgeOf = (w, id) => (w.knowledge || []).find((k) => k.id === id) || null;
+  const bareName = (t) => lower(String(t).trim().replace(/^["“]|["”.!]$/g, "").trim());
+  /* a name as written, or without a leading "the" on either side ("the squall" finds "Squall") */
+  function byName(list, name, of) {
+    const n = bareName(name), bare = (x) => x.replace(/^the\s+/, "");
+    return (list || []).find((x) => lower(of(x)) === n) || (list || []).find((x) => bare(lower(of(x))) === bare(n)) || null;
+  }
+  const knownByName = (w, name) => byName(w.knowledge, name, (k) => k.name);
+  const questByTitle = (w, t) => byName(w.quests, t, (q) => q.title);
+  const eventByTitle = (w, t) => byName(w.events, t, (e) => e.title);
+  /* who holds a standing: a place or a codex entry */
+  const standerOf = (w, id) => placeOf(w, id) || (w.entities || []).find((e) => e.id === id) || null;
+  const standingName = (w, sd) => `${(standerOf(w, sd.who) || { name: sd.who }).name} ${sd.label || "standing"}`;
+  const TIME_KINDS = { done: "completing", lost: "losing", opened: "the chance of", known: "learning", event: "", arrive: "arriving at", leave: "leaving" };
+  /** The happening a time key names, in words ("completing Mend the nets"), or null when it isn't in the world. */
+  function happeningName(w, key) {
+    const m = /^(done|lost|opened|known|event|arrive|leave)\.([a-z0-9-]{1,64})$/.exec(key);
+    if (!m) return null;
+    const id = m[2], it = ["done", "lost", "opened"].includes(m[1]) ? (w.quests || []).find((q) => q.id === id)
+      : m[1] === "known" ? knowledgeOf(w, id) : m[1] === "event" ? (w.events || []).find((e) => e.id === id) : placeOf(w, id);
+    if (!it || (m[1] === "opened" && !has(it, "opens"))) return null;
+    const name = it.title || it.name;
+    return TIME_KINDS[m[1]] ? `${TIME_KINDS[m[1]]} ${name}` : name;
   }
   function slot(w, path) {
     if (typeof path !== "string" || !PATH.test(path)) return null;
@@ -336,6 +386,28 @@
       return { path, label: def.label, type: "boolean", def, parse: (raw) => parseValue(def, raw),
         get: (s) => !!(s.marks && s.marks.seen && s.marks.seen.includes(e.id)), set: (s, v) => setMember(s, "seen", e.id, v) };
     }
+    if ((m = /^known\.([a-z0-9-]{1,64})$/.exec(path))) {
+      const k = knowledgeOf(w, m[1]);
+      if (!k) return null;
+      const def = { id: "mark", label: `${k.name} (known)`, type: "boolean", default: false };
+      return { path, label: def.label, type: "boolean", def, parse: (raw) => parseValue(def, raw),
+        get: (s) => !!(s.marks && s.marks.known && s.marks.known.includes(k.id)), set: (s, v) => setMember(s, "known", k.id, v) };
+    }
+    if ((m = /^stand\.([a-z0-9-]{1,64})$/.exec(path))) {
+      const sd = (w.standings || []).find((x) => x.id === m[1]);
+      if (!sd) return null;
+      const def = { id: "stand", label: standingName(w, sd), type: "int", default: 0, min: sd.min, max: sd.max };
+      return { path, label: def.label, type: "int", def, standing: sd.id, parse: (raw) => parseValue(def, raw),
+        get: (s) => s.standings.find((x) => x.id === sd.id).value, set: (s, v) => { s.standings.find((x) => x.id === sd.id).value = v; } };
+    }
+    if ((m = /^time\.(.+)$/.exec(path))) {
+      const key = m[1], what = happeningName(w, key);
+      if (!what) return null;
+      const def = { id: "time", label: `Turn of ${what}`, type: "stamp" };
+      return { path, label: def.label, type: "stamp", def,
+        parse: (raw) => (raw === "" || Number.isSafeInteger(raw) ? { value: raw } : { error: "A turn is a whole number." }),
+        get: (s) => (s.marks && s.marks.time && has(s.marks.time, key) ? s.marks.time[key] : ""), set: (s, v) => setTime(s, key, v) };
+    }
     if ((m = /^agenda\.([a-z0-9-]{1,64})$/.exec(path))) {
       const a = (w.agendas || []).find((x) => x.id === m[1]);
       if (!a) return null;
@@ -376,6 +448,7 @@
     }
     for (const it of w.items || []) out.push({ names: [it.name, it.id], path: `item.${it.id}` });
     for (const e of w.entities || []) { const k = kindOf(w, e.kind); for (const kf of (k && k.fields) || []) out.push({ names: [`${e.name} ${kf.label}`, `${e.name}'s ${kf.label}`, `${e.name} ${kf.id}`], path: `ent.${e.id}.${kf.id}` }); }
+    for (const sd of w.standings || []) { const who = (standerOf(w, sd.who) || { name: sd.who }).name, l = sd.label || "standing"; out.push({ names: [`${who} ${l}`, `${who}'s ${l}`], path: `stand.${sd.id}` }); }
     for (const t of out) t.lc = t.names.map(lower);
     TARGETS.set(w, out);
     return out;
@@ -403,6 +476,20 @@
     let m;
     if (!t) return { error: "A condition is empty." };
     if (/^always$/i.test(t)) return { test: () => true };
+    /* R19: "knows <something>", "doesn't know <something>" and "turns since <happening> >= N". A world's own field or
+       trait whose name happens to begin the same way is read as itself first. */
+    if (some(w.knowledge) && (m = /^(?:(?:the party|we|everyone)\s+)?(knows?|(?:does\s+not|doesn['’]t|do\s+not|don['’]t)\s+know|not\s+knows?)\s+(.+)$/i.exec(t)) && !findTarget(w, t, true)) {
+      const k = knownByName(w, m[2]), yes = /^knows?$/i.test(m[1]);
+      if (!k) return { error: `Nothing called "${m[2].trim()}" can be learned in this world.` };
+      return { test: (s) => !!(s.marks && s.marks.known && s.marks.known.includes(k.id)) === yes };
+    }
+    if ((m = /^turns?\s+since\s+(.+?)\s*(<=|>=|!=|==|=|<|>)\s*(\d{1,4})$/i.exec(t)) && !findTarget(w, t, true)) {
+      const h = readHappening(w, m[1]);
+      if (h.error) return h;
+      const key = h.key, op = m[2], n = Number(m[3]);
+      /* how many turns ago it last happened; a happening the world hasn't seen (since it began watching) reads as false */
+      return { watch: key, test: (s) => { const at = s.marks && s.marks.time && s.marks.time[key]; return Number.isSafeInteger(at) && CMP[op]((s.turns || 0) - at, n); } };
+    }
     if ((m = /^at\s+(.+)$/i.exec(t)) && some(w.places)) {
       const p = placeValue(w, m[1]);
       return p.error ? p : { test: (s) => ((s.marks && s.marks.at) || "") === p.value, place: p.value };
@@ -480,6 +567,8 @@
       if (om) { if (om.error) return om; list.push({ omen: om }); continue; }
       const mem = readMemory(w, c);
       if (mem) { if (mem.error) return mem; list.push({ fact: mem.fact }); continue; }
+      const ln = readLearn(w, c);
+      if (ln) { if (ln.error) return ln; list.push({ learn: ln.id }); continue; }
       const e = readEffect(w, c);
       if (!e) return { error: `"${c}" isn't a change I can read.` };
       if (e.error) return e;
@@ -498,6 +587,123 @@
     const cf = (w.charFields || []).find((x) => lower(x.label) === lower(name) || x.id === lower(name));
     if (cf) return cf.type === "int" ? { stat: cf, vs } : { error: `${cf.label} isn't a whole number, so it can't be checked.` };
     return { error: `There's no stat called "${name}".` };
+  }
+
+  /** A happening whose time a world can keep: "arriving at <place>", "leaving <place>", "learning <something>",
+      "completing <quest>", "losing <quest>", "<quest> opened", or an event's title. -> { key } | { error } */
+  function readHappening(w, text) {
+    const t = String(text == null ? "" : text).trim();
+    let m;
+    const quest = (name, key, need) => { const q = questByTitle(w, name); if (!q) return { error: `There's no quest called "${name.trim()}".` };
+      if (need && !has(q, need)) return { error: `${q.title} has no ${need === "opens" ? "chance to wait for" : "way to be lost"}.` }; return { key: `${key}.${q.id}` }; };
+    if ((m = /^(?:arriving|arrival|coming)\s+(?:at|to|in)\s+(.+)$/i.exec(t)) && some(w.places)) { const p = placeValue(w, m[1]); return p.error ? p : { key: "arrive." + p.value }; }
+    if ((m = /^(?:leaving|departing(?:\s+from)?)\s+(.+)$/i.exec(t)) && some(w.places)) { const p = placeValue(w, m[1]); return p.error ? p : { key: "leave." + p.value }; }
+    if ((m = /^(?:learning|discovering)\s+(.+)$/i.exec(t)) && some(w.knowledge)) { const k = knownByName(w, m[1]); return k ? { key: "known." + k.id } : { error: `Nothing called "${m[1].trim()}" can be learned in this world.` }; }
+    if ((m = /^(?:completing|finishing)\s+(.+)$/i.exec(t))) return quest(m[1], "done");
+    if ((m = /^losing\s+(.+)$/i.exec(t))) return quest(m[1], "lost", "closes");
+    if ((m = /^(?:the chance of|opening)\s+(.+)$/i.exec(t))) return quest(m[1], "opened", "opens");
+    if ((m = /^(.+?)\s+(?:was\s+)?(done|completed|complete|finished|lost|opened)$/i.exec(t)) && questByTitle(w, m[1])) {
+      const v = lower(m[2]);
+      return quest(m[1], v === "lost" ? "lost" : v === "opened" ? "opened" : "done", v === "lost" ? "closes" : v === "opened" ? "opens" : null);
+    }
+    const ev = eventByTitle(w, t) || ((m = /^(.+?)\s+(?:happened|happening|came)$/i.exec(t)) && eventByTitle(w, m[1]));
+    if (ev) return { key: "event." + ev.id };
+    return { error: `"${t}" isn't something whose time this world keeps. Try "arriving at <place>", "completing <quest>", "learning <something>" or an event's title.` };
+  }
+  /** "learn <something>" in a rule, an event, a choice, a pursuit or a foretold change. -> { id, name } | { error } | null */
+  function readLearn(w, clause) {
+    if (!some(w.knowledge)) return null;
+    const m = /^(?:learn|discover|uncover)\s*:?\s+(.+)$/i.exec(String(clause == null ? "" : clause).trim());
+    if (!m) return null;
+    const k = knownByName(w, m[1]);
+    return k ? { id: k.id, name: k.name } : { error: `Nothing called "${m[1].trim()}" can be learned in this world.` };
+  }
+  /** A deed a standing answers to, read from what a turn actually recorded. -> { kind, ... } | { error } */
+  function readDeed(w, text) {
+    const t = String(text == null ? "" : text).trim().replace(/[.!]$/, "").trim();
+    let m;
+    if ((m = /^(?:taking|stealing|looting)\s+(?:(.+?)\s+)?from\s+(.+)$/i.exec(t)) && some(w.places)) {
+      const p = placeValue(w, m[2]);
+      if (p.error || !p.value) return p.error ? p : { error: "Say which place it's taken from." };
+      if (!m[1] || /^(?:anything|something|things|goods)$/i.test(m[1])) return { kind: "take", place: p.value };
+      const it = itemByName(w, m[1]);
+      return it ? { kind: "take", place: p.value, item: it.id } : { error: `There's no item called "${m[1].trim()}".` };
+    }
+    if ((m = /^choosing\s+(.+)$/i.exec(t))) {
+      const label = bareName(m[1]);
+      if (!(w.events || []).some((e) => (e.choices || []).some((c) => lower(c.label) === label))) return { error: `No event offers the choice "${m[1].trim()}".` };
+      return { kind: "choose", label };
+    }
+    if ((m = /^(.+?)\s+remembers?(?:\s*:?\s+(.+))?$/i.exec(t))) {
+      const who = memOwner(w, m[1]);
+      if (!who) return { error: `There's no place or person called "${m[1].trim()}" to remember anything.` };
+      return { kind: "memory", who: who.name, words: m[2] ? lower(m[2].trim()) : "" };
+    }
+    const h = readHappening(w, t);
+    if (!h.error) return { kind: "happen", key: h.key };
+    return { error: `"${t}" isn't a deed this world can notice. Try "taking from <place>", "<place> remembers <words>", "choosing <choice>", "completing <quest>", "losing <quest>", "arriving at <place>", "leaving <place>" or "learning <something>".` };
+  }
+  /* Did a happening take place between two states of one turn? (an event, by the list of events drawn in between) */
+  const markIn = (s, k, id) => !!(s.marks && s.marks[k] && s.marks[k].includes(id));
+  function happened(key, a, b, drawn) {
+    const m = /^(done|lost|opened|known|event|arrive|leave)\.(.+)$/.exec(key), id = m[2];
+    const at = (s) => (s.marks && s.marks.at) || "";
+    if (m[1] === "event") return (drawn || []).includes(id);
+    if (m[1] === "arrive") return at(b) === id && at(a) !== id;
+    if (m[1] === "leave") return at(a) === id && at(b) !== id;
+    return markIn(b, m[1], id) && !markIn(a, m[1], id);
+  }
+  const andList = (xs) => (xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]);
+  /** Why a deed counts this turn, in words, or null when it wasn't done between `a` and `b`. Only recorded things count:
+      an item that left a place, a memory written, the answer given, a mark set, an arrival or a departure. */
+  function deedCause(w, deed, a, b, factsFrom, picked, drawn) {
+    if (deed.kind === "take") {
+      const gone = (w.items || []).filter((it) => {
+        if (deed.item && it.id !== deed.item) return false;
+        const x = itemOf(a, it.id), y = itemOf(b, it.id);
+        return x.qty > 0 && x.holder === deed.place && y.qty > 0 && !placeOf(w, y.holder || "");
+      }).map((it) => `the ${it.name}`);
+      return gone.length ? `${andList(gone)} ${gone.length > 1 ? "were" : "was"} taken from ${placeOf(w, deed.place).name}` : null;
+    }
+    if (deed.kind === "memory") {
+      const head = lower(deed.who) + " remembers: ";
+      const hit = b.facts.slice(factsFrom).find((f) => lower(f).startsWith(head) && lower(f).slice(head.length).includes(deed.words));
+      return hit ? hit.replace(/[.!]$/, "") : null;
+    }
+    if (deed.kind === "choose") return picked && lower(picked) === deed.label ? `the party chose “${picked}”` : null;
+    if (!happened(deed.key, a, b, drawn)) return null;
+    const [kind, id] = deed.key.split(/\.(.+)/);
+    const q = (w.quests || []).find((x) => x.id === id), p = placeOf(w, id), e = (w.events || []).find((x) => x.id === id);
+    switch (kind) {
+      case "done": return `${q.title} was completed`;
+      case "lost": return `the chance of ${q.title} was lost`;
+      case "opened": return `the chance of ${q.title} came`;
+      case "known": return `the party learned ${knowledgeOf(w, id).name}`;
+      case "arrive": return `the party came to ${p.name}`;
+      case "leave": return `the party left ${p.name}`;
+      default: return `${e.title} happened`;
+    }
+  }
+  /** The happenings this world's conditions watch, so only those are given a time. Read fresh from the definition. */
+  function watchedKeys(w) {
+    const out = new Set(), see = (r) => { if (r && r.watch) out.add(r.watch); if (r && r.cond && r.cond.watch) out.add(r.cond.watch); };
+    try {
+      for (const r of w.rules || []) see(readTrigger(w, r.when));
+      for (const a of w.agendas || []) { see(readTrigger(w, a.when)); if (has(a, "until")) see(readCond(w, a.until)); }
+      for (const e of w.events || []) if (has(e, "when") && !isJourney(e.when)) see(readCond(w, e.when));
+      for (const q of w.quests || []) for (const k of ["goal", "opens", "closes"]) if (has(q, k)) see(readCond(w, q[k]));
+      for (const k of w.knowledge || []) if (has(k, "learned")) see(readCond(w, k.learned));
+      for (const c of w.presentation || []) if (!/^always$/i.test(c.when)) see(readCond(w, c.when));
+    } catch (_) { /* a damaged script is reported by validation */ }
+    return out;
+  }
+  /* a world keeps time only for what it watches: after a definition change, times nobody reads any more are let go */
+  function pruneTime(w) {
+    const t = w.marks && w.marks.time;
+    if (!t) return;
+    const watch = watchedKeys(w), keep = {};
+    for (const k of Object.keys(t)) if (watch.has(k)) keep[k] = t[k];
+    w.marks = { ...w.marks, time: keep }; settle(w);
   }
 
   /* ---------- R2 shapes ---------- */
@@ -615,6 +821,29 @@
     if (!optText(a, "text", LIMITS.text)) errs.push(`${a.goal || "A pursuit"}: its line is limited to ${LIMITS.text} characters.`);
     return errs;
   }
+  function checkKnowledge(k) {
+    if (!plain(k) || !ID.test(k.id) || !keysOnly(k, ["id", "name", "text", "learned"])) return ["Something to learn is damaged."];
+    const errs = [];
+    if (!okName(k.name) || /[;]/.test(k.name)) errs.push("Something to learn needs a name of up to 80 characters, without semicolons.");
+    if (!optText(k, "text", LIMITS.placeText)) errs.push(`${k.name || "Something to learn"}: the description is limited to ${LIMITS.placeText} characters.`);
+    if (!optText(k, "learned", 200)) errs.push(`${k.name || "Something to learn"}: bad condition for learning it.`);
+    return errs;
+  }
+  function checkStanding(sd) {
+    if (!plain(sd) || !ID.test(sd.id) || !keysOnly(sd, ["id", "who", "label", "value", "min", "max", "deeds"])) return ["A standing is damaged."];
+    const errs = [];
+    if (typeof sd.who !== "string" || !ID.test(sd.who)) errs.push("A standing belongs to a place or a codex entry.");
+    if (has(sd, "label") && (!okName(sd.label, LIMITS.label) || /[;,]/.test(sd.label))) errs.push(`A standing's name is up to ${LIMITS.label} characters, without commas.`);
+    for (const k of ["min", "max"]) if (has(sd, k) && !Number.isSafeInteger(sd[k])) errs.push("A standing's limits are whole numbers.");
+    if (!Number.isSafeInteger(sd.value) || (has(sd, "min") && sd.value < sd.min) || (has(sd, "max") && sd.value > sd.max)) errs.push("A standing's value doesn't fit its limits.");
+    if (Number.isSafeInteger(sd.min) && Number.isSafeInteger(sd.max) && sd.min > sd.max) errs.push("A standing's min is above its max.");
+    if (has(sd, "deeds")) {
+      if (!Array.isArray(sd.deeds) || !sd.deeds.length || sd.deeds.length > LIMITS.deeds) errs.push(`A standing answers to 1 to ${LIMITS.deeds} deeds (leave them out when there are none).`);
+      else for (const d of sd.deeds) if (!plain(d) || !keysOnly(d, ["on", "by", "text"]) || !okName(d.on, 200) || /;/.test(d.on) || !Number.isSafeInteger(d.by) || d.by === 0
+        || Math.abs(d.by) > LIMITS.mod || !optText(d, "text", LIMITS.text)) { errs.push("A standing's deed is damaged."); break; }
+    }
+    return errs;
+  }
   function checkCue(c) {
     if (!plain(c) || !keysOnly(c, ["when", "cue", "params"]) || !okName(c.when, 200) || typeof c.cue !== "string" || !/^[a-z][a-z0-9.-]{0,40}$/.test(c.cue)) return ["A presentation cue is damaged."];
     if (has(c, "params") && (!plain(c.params) || Object.keys(c.params).length > 8 || !Object.keys(c.params).every((k) => /^[a-z][a-zA-Z0-9]{0,23}$/.test(k) && prim(c.params[k]) && (typeof c.params[k] !== "string" || okText(c.params[k], 80))))) return [`The cue ${c.cue} has damaged settings.`];
@@ -643,6 +872,8 @@
     errs.push(...listErrs(w, "kinds", LIMITS.kinds, checkKind, "Kinds"));
     errs.push(...listErrs(w, "entities", LIMITS.entities, checkEntity, "Codex"));
     errs.push(...listErrs(w, "agendas", LIMITS.agendas, checkAgenda, "Pursuits"));
+    errs.push(...listErrs(w, "knowledge", LIMITS.knowledge, checkKnowledge, "Things to learn"));
+    errs.push(...listErrs(w, "standings", LIMITS.standings, checkStanding, "Standings"));
     if (errs.length) return errs;
     const places = w.places || [], cfs = w.charFields || [];
     if (new Set(places.map((p) => lower(p.name))).size !== places.length) errs.push("Two places share a name.");
@@ -684,6 +915,18 @@
       }
     }
     for (const a of w.agendas || []) if (!actorOf(w, a.who)) errs.push(`"${a.goal}" is pursued by someone who isn't in the world.`);
+    const lore = w.knowledge || [];
+    if (new Set(lore.map((k) => lower(k.name))).size !== lore.length) errs.push("Two things to learn share a name.");
+    if (some(w.standings)) {
+      const others = new Set(targets(w).filter((t) => !/^stand\./.test(t.path)).flatMap((t) => t.lc)), mine = new Set();
+      for (const sd of w.standings) {
+        if (!standerOf(w, sd.who)) { errs.push("A standing belongs to a place or codex entry that isn't in the world."); continue; }
+        const n = lower(standingName(w, sd));
+        if (mine.has(n)) errs.push(`${standingName(w, sd)} is defined twice.`);
+        if (others.has(n)) errs.push(`${standingName(w, sd)} is already the name of something else in this world.`);
+        mine.add(n);
+      }
+    }
     const pairs = new Set();
     for (const r of w.relations || []) {
       if (!w.characters.some((c) => c.id === r.a) || !w.characters.some((c) => c.id === r.b)) errs.push(`${r.label} joins someone who isn't in the world.`);
@@ -693,7 +936,7 @@
     }
     if (has(w, "marks")) {
       const m = w.marks, n = normMarks(m);
-      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done", "due", "over", "opened", "lost", "seen"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
+      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done", "due", "over", "opened", "lost", "seen", "known", "time"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
       else {
         if (n.at && !places.some((p) => p.id === n.at)) errs.push("The party is somewhere that isn't in the world.");
         if (n.pending && !(w.events || []).some((e) => e.id === n.pending && some(e.choices))) errs.push("The waiting event isn't in the world.");
@@ -708,6 +951,13 @@
           if (new Set(n[k] || []).size !== (n[k] || []).length) errs.push("The world's marks repeat.");
         }
         for (const id of n.lost || []) if ((n.done || []).includes(id)) errs.push("A quest is both done and lost.");
+        for (const id of n.known || []) if (!knowledgeOf(w, id)) errs.push("The party knows something that isn't in the world.");
+        if (new Set(n.known || []).size !== (n.known || []).length) errs.push("The world's marks repeat.");
+        if (n.time) {
+          /* a world keeps time only for happenings its own conditions watch, and never for a turn not yet played */
+          const keys = Object.keys(n.time), watch = watchedKeys(w);
+          if (keys.length > LIMITS.stamps || keys.some((k) => !watch.has(k) || !happeningName(w, k) || n.time[k] > w.turns)) errs.push("The world's record of when things happened is damaged.");
+        }
         if (new Set(n.spent || []).size !== (n.spent || []).length || new Set(n.done || []).size !== (n.done || []).length) errs.push("The world's marks repeat.");
         if (n.due) {
           const ids = Object.keys(n.due);
@@ -752,6 +1002,8 @@
       if (has(a, "until")) add(who, readCond(w, a.until));
     }
     for (const c of w.presentation || []) add(`Cue ${c.cue}`, readCond(w, c.when));
+    for (const k of w.knowledge || []) if (has(k, "learned")) add(`"${k.name}"`, readCond(w, k.learned));
+    for (const sd of w.standings || []) for (const d of sd.deeds || []) add(standingName(w, sd), readDeed(w, d.on));
     return errs;
   }
 
@@ -912,7 +1164,7 @@
     if (!Number.isSafeInteger(w.turns) || w.turns < 0) errors.push("The turn count must be a whole number.");
     if (!Array.isArray(w.log) || !w.log.length || w.log.length > LIMITS.log) errors.push(`The log keeps 1 to ${LIMITS.log} entries.`);
     for (const k of Object.keys(w)) if (!["id", "schemaVersion", "rev", "createdAt", "updatedAt", "visibility", "name", "premise", "seed", "fields", "values", "facts", "characters", "turns", "log",
-      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items", "kinds", "entities", "agendas"].includes(k)) errors.push(`Unknown world property ${k}.`);
+      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items", "kinds", "entities", "agendas", "knowledge", "standings"].includes(k)) errors.push(`Unknown world property ${k}.`);
     if (!errors.length) errors.push(...checkModel(w));
     /* the history is only worth checking once the current state itself is sound */
     if (!errors.length) errors.push(...historyChecked(w));
@@ -1229,8 +1481,10 @@
 
   /** step(world, action, seed) -> a proposal. Pure: the same world, action and seed always give the same proposal.
       After the action's own effects the world reacts, in this order: arriving somewhere, the world's rules, quests
-      that are now complete, and (unless the turn answered one) a chance of an event. Every reaction is part of the
-      proposal, so it is shown before anything is committed. */
+      that are now complete, and (unless the turn answered one) a chance of an event. R19 adds, where a world declares
+      them: discoveries and the standings' answer to the action's own deeds right after arriving (so rules can read them),
+      discoveries again before the event, and the standings' answer to the reactions' deeds last. Every reaction is part
+      of the proposal, so it is shown before anything is committed. */
   function step(world, action, seed) {
     const base = { kind: "turn", worldId: world && world.id, baseRev: world && world.rev, action: typeof action === "string" ? action.trim() : "", narration: "", changes: [], factsAdded: [], rolls: [], story: [], errors: [] };
     const v = validateWorld(world);
@@ -1240,6 +1494,8 @@
     if (!okText(text, LIMITS.action)) return { ...base, ok: false, errors: [`An action is limited to ${LIMITS.action} plain characters.`] };
     const s = Number.isSafeInteger(seed) ? seed >>> 0 : world.seed;
     const st = work(world), touched = new Map(), narration = [], errors = [], rolls = [], facts = [], story = [];
+    const turnNo = world.turns + 1;
+    st.turns = turnNo; /* the turn being played: "turns since …" counts to it (not part of the state or its digest) */
     const beat = (kind, t) => { if (t && story.length < LIMITS.story) story.push({ kind, text: String(t).slice(0, LIMITS.beat) }); };
     const touch = (sl) => { if (!touched.has(sl.path)) touched.set(sl.path, { slot: sl, from: sl.get(world) }); };
     const addFact = (fact) => {
@@ -1261,22 +1517,34 @@
       }
       return true;
     };
+    /* R19: what the party learns and the standing it has come only from the world itself, never from saying so */
+    const bySaying = (text) => { const r = readList(world, text); return !r.error && r.list.some((x) => x.learn || (x.op && x.op.slot.standing)); };
+    const notBySaying = (sl) => errors.push(`${sl.label} follows what the party does, so it can't be changed by saying so.`);
+    const KNOWN_ONLY = "What the party learns comes only from the world itself (a rule, an event, a choice or a discovery), so it can't be foretold by saying so.";
     const runEffects = (list, where) => {
       for (const c of list) {
         const om = readOmen(world, c);
-        if (om) { if (om.error) errors.push(om.error); else foretell(om); continue; }
+        if (om) { if (om.error) errors.push(om.error); else if (bySaying(om.change)) errors.push(KNOWN_ONLY); else foretell(om); continue; }
         const mem = readMemory(world, c);
         if (mem) { if (mem.error) errors.push(mem.error); else addFact(mem.fact); continue; }
         const e = readEffect(world, c);
         if (!e) { errors.push(`"${c}" isn't a change I can read${where ? " " + where : ""}.`); continue; }
         if (e.error) { errors.push(e.error); continue; }
+        if (e.op.slot.standing) { notBySaying(e.op.slot); continue; }
         doOp(e.op);
       }
+    };
+    const learn = (id) => {
+      const sl = slot(world, "known." + id);
+      if (sl.get(st)) return;
+      touch(sl); sl.set(st, true);
+      const k = knowledgeOf(world, id);
+      beat("learned", `Learned: ${k.name}.${k.text ? " " + k.text : ""}`);
     };
     const runList = (text, opts) => {
       const r = readList(world, text);
       if (r.error) { errors.push(r.error); return; }
-      for (const x of r.list) if (x.fact) addFact(x.fact); else if (x.omen) foretell(x.omen); else doOp(x.op, opts);
+      for (const x of r.list) if (x.fact) addFact(x.fact); else if (x.omen) foretell(x.omen); else if (x.learn) learn(x.learn); else doOp(x.op, opts);
     };
     let omens = 0;
     const foretell = (om) => {
@@ -1308,13 +1576,15 @@
     };
     const pendingAtStart = (st.marks && st.marks.pending) || "";
     const pendingEvent = pendingAtStart ? world.events.find((e) => e.id === pendingAtStart) : null;
-    let chose = false;
+    let chose = false, chosen = "";
     const clauses = text.split(/\s*(?:;|\n)\s*/).map((c) => c.trim().replace(/[.!]$/, "").trim()).filter(Boolean);
     for (const clause of clauses) {
       let m;
       if ((m = /^fact\s*[:\-–—]\s*(.+)$/i.exec(clause))) { addFact(m[1].trim()); continue; }
+      const ln = readLearn(world, clause);
+      if (ln && !ln.error) { errors.push(`${ln.name} is learned only through the world itself: a rule, an event, a choice or a discovery.`); continue; }
       const om = readOmen(world, clause);
-      if (om) { if (om.error) errors.push(om.error); else if (pendingEvent) errors.push(`First answer "${pendingEvent.title}": choose 1 to ${pendingEvent.choices.length}.`); else foretell(om); continue; }
+      if (om) { if (om.error) errors.push(om.error); else if (pendingEvent) errors.push(`First answer "${pendingEvent.title}": choose 1 to ${pendingEvent.choices.length}.`); else if (bySaying(om.change)) errors.push(KNOWN_ONLY); else foretell(om); continue; }
       const mem = readMemory(world, clause);
       if (mem) { if (mem.error) errors.push(mem.error); else addFact(mem.fact); continue; }
       if ((m = /^roll\s+(\d{0,2})d(\d{1,4})\s*(?:([+\-−])\s*(\d{1,4}))?(?:\s+(?:vs\.?|against|dc)\s*(\d{1,5}))?(?:\s+then\s+(.+?))?(?:\s+else\s+(.+))?$/i.exec(clause))) {
@@ -1350,6 +1620,7 @@
         const choice = n ? pendingEvent.choices[n - 1] : pendingEvent.choices.find((c) => lower(c.label).startsWith(lower(pick)));
         if (!choice) { errors.push(`"${pendingEvent.title}" has choices 1 to ${pendingEvent.choices.length}.`); continue; }
         chose = true;
+        chosen = choice.label;
         beat("choice", `${choice.label}.`);
         const ps = slot(world, "pending"); touch(ps); ps.set(st, "");
         let branch = choice.then;
@@ -1366,12 +1637,39 @@
       if (e && e.error) { errors.push(e.error); continue; }
       if (e) {
         if (pendingEvent) { errors.push(`First answer "${pendingEvent.title}": choose 1 to ${pendingEvent.choices.length}.`); continue; }
+        if (e.op.slot.standing) { notBySaying(e.op.slot); continue; }
         doOp(e.op);
         continue;
       }
       narration.push(clause);
     }
     if (pendingEvent && !chose && !errors.length) errors.push(`"${pendingEvent.title}" waits for an answer: choose 1 to ${pendingEvent.choices.length}.`);
+    /* R19: discoveries, time and standing. Each is a no-op in a world that doesn't declare it. */
+    const watch = watchedKeys(world), drawn = [];
+    function discover() {
+      for (const k of world.knowledge || []) if (has(k, "learned") && !slot(world, "known." + k.id).get(st) && readCond(world, k.learned).test(st)) learn(k.id);
+    }
+    /* a watched happening that has just taken place is given this turn's number (the last time it happened) */
+    function stamp() {
+      for (const key of watch) {
+        const sl = slot(world, "time." + key);
+        if (sl && sl.get(st) !== turnNo && happened(key, world, st, drawn)) { touch(sl); sl.set(st, turnNo); }
+      }
+    }
+    /* each standing answers once to each of its deeds done since `base`, by the amount its author set, and says why */
+    function ripple(base, factsFrom, picked) {
+      for (const sd of world.standings) for (const d of sd.deeds || []) {
+        const deed = readDeed(world, d.on);
+        if (deed.error) continue;
+        const why = deedCause(world, deed, base, st, factsFrom, picked, drawn);
+        if (!why) continue;
+        const sl = slot(world, "stand." + sd.id), was = sl.get(st), r = apply({ kind: "delta", slot: sl, by: d.by }, st, { world, clamp: true });
+        if (r.error) { errors.push(r.error); continue; }
+        touch(sl); sl.set(st, r.value);
+        const by = r.value - was;
+        beat("standing", `${sl.label} ${by ? (by > 0 ? "+" : "−") + Math.abs(by) : `stays at ${r.value}`}: ${why}.${d.text ? " " + d.text : ""}`);
+      }
+    }
     if (!errors.length) react();
     function react() {
       const at = slot(world, "at");
@@ -1383,7 +1681,12 @@
         const kept = memoriesOf(st, p.name).slice(-2);
         if (kept.length) beat("place", `${p.name} remembers: ${kept.join("; ")}.`);
       }
-      const turnNo = world.turns + 1;
+      /* R19: what the action itself did (an answer, an arrival, a taking, a memory, a discovery) ripples first, so the
+         world's rules, pursuits, quests and events can answer it this same turn */
+      discover(); stamp();
+      const rippling = some(world.standings);
+      if (rippling) ripple(world, world.facts.length, chosen);
+      const mid = rippling ? work(st) : null, midFacts = st.facts.length;
       for (const o of foretold(world)) {
         if (o.turn > turnNo) continue;
         const sl = slot(world, "due." + o.id); touch(sl); sl.set(st, "");
@@ -1399,6 +1702,7 @@
         if (r.once) { const sl = slot(world, "rule." + r.id); touch(sl); sl.set(st, true); }
         if (r.text) beat("rule", r.text);
       }
+      stamp();
       /* meanwhile: each open pursuit whose moment has come acts, by name; one whose goal is met ends for good */
       for (const a of world.agendas || []) {
         const sl = slot(world, "agenda." + a.id);
@@ -1412,6 +1716,7 @@
         runList(a.then, { clamp: true, forced: true });
         if (met()) { touch(sl); sl.set(st, true); beat("meanwhile", `${who}: the pursuit is over (${a.goal}).`); }
       }
+      stamp();
       for (const q of world.quests || []) {
         if (questState(world, st, q) === "waiting") {
           if (!readCond(world, q.opens).test(st)) continue;
@@ -1427,6 +1732,12 @@
           beat("quest", `The chance is gone: ${q.title}.`);
         }
       }
+      discover(); stamp();
+      draw(moved); stamp();
+      /* and what the world's own reactions did (a quest won or lost, an event's effects) ripples last */
+      if (rippling) ripple(mid, midFacts, "");
+    }
+    function draw(moved) {
       if (chose || (st.marks && st.marks.pending) || !some(world.events)) return;
       const open = world.events.filter((e) => !(e.once && slot(world, "seen." + e.id).get(st)) && (!e.when || (isJourney(e.when) ? moved : readCond(world, e.when).test(st))));
       if (!open.length) return;
@@ -1437,6 +1748,7 @@
       const ev = open.find((e) => (sum += e.chance) >= d);
       if (!ev) return;
       beat("event", ev.text ? `${ev.title}. ${ev.text}` : `${ev.title}.`);
+      drawn.push(ev.id);
       if (ev.once) { const sl = slot(world, "seen." + ev.id); touch(sl); sl.set(st, true); }
       if (ev.then) runList(ev.then, { clamp: true, forced: true });
       if (some(ev.choices)) { const ps = slot(world, "pending"); touch(ps); ps.set(st, ev.id); }
@@ -1456,7 +1768,7 @@
       proposal that is undoable like a turn. */
   function proposeEdit(world, path, raw) {
     const ok = world && Array.isArray(world.fields) && validateWorld(world).ok;
-    const sl = ok && !["pending"].includes(path) && !/^rule\./.test(String(path)) ? slot(world, path) : null;
+    const sl = ok && !["pending"].includes(path) && !/^(?:rule|time)\./.test(String(path)) ? slot(world, path) : null;
     const base = { kind: "edit", worldId: world && world.id, baseRev: world && world.rev, action: "", narration: "", changes: [], factsAdded: [], rolls: [], story: [], errors: [] };
     if (!sl) return { ...base, ok: false, errors: ["That field isn't in this world."] };
     const r = sl.parse(raw);
@@ -1551,6 +1863,8 @@
     Quest: { key: "quests", max: LIMITS.quests, prefix: "qu", name: (x) => x.title, check: checkQuest, make: makeQuest },
     Item: { key: "items", max: LIMITS.items, prefix: "it", name: (x) => x.name, check: checkItem, make: makeItem },
     Agenda: { key: "agendas", max: LIMITS.agendas, prefix: "ag", name: (x) => x.goal, check: checkAgenda, make: makeAgenda },
+    Knowledge: { key: "knowledge", max: LIMITS.knowledge, prefix: "kn", name: (x) => x.name, check: checkKnowledge, make: makeKnowledge },
+    Standing: { key: "standings", max: LIMITS.standings, prefix: "sd", name: (x, w) => `the standing ${standingName(w, x)}`, check: checkStanding, make: makeStanding },
   };
   const tidy = (v) => (v == null ? "" : String(v).trim());
   const setOpt = (o, k, v) => { const t = tidy(v); if (t) o[k] = t; else delete o[k]; };
@@ -1620,9 +1934,40 @@
     setOpt(a, "until", input.until); setOpt(a, "text", input.text);
     return { item: a };
   }
+  function makeKnowledge(input, w, old) {
+    const k = { id: old ? old.id : tidy(input.id) || newId("kn"), name: tidy(input.name === undefined && old ? old.name : input.name) };
+    setOpt(k, "text", input.text === undefined && old ? old.text : input.text);
+    setOpt(k, "learned", input.learned === undefined && old ? old.learned : input.learned);
+    return { item: k };
+  }
+  /* deeds come as [{ on, by, text? }] or as lines "taking from the Shrine: -2" */
+  function makeStanding(input, w, old) {
+    let who = old ? old.who : null;
+    if (!old) {
+      const t = tidy(input.who), p = placeValue(w, t), e = (w.entities || []).find((x) => x.id === t || lower(x.name) === lower(t));
+      who = t && !p.error && p.value ? p.value : e ? e.id : null;
+      if (!who) return { error: t ? `There's no place or codex entry called "${t}".` : "Say which place or codex entry holds the standing." };
+    }
+    const sd = { id: old ? old.id : tidy(input.id) || newId("sd"), who };
+    setOpt(sd, "label", input.label === undefined && old ? old.label : input.label);
+    const num = (v, d) => (v === undefined || v === null || tidy(v) === "" ? d : Number(tidy(v).replace(/^[−–]/, "-")));
+    sd.min = num(input.min, old ? old.min : -10); sd.max = num(input.max, old ? old.max : 10);
+    sd.value = num(input.value, old ? old.value : Math.max(sd.min, Math.min(sd.max, 0)));
+    for (const k of ["min", "max"]) if (sd[k] === undefined) delete sd[k];
+    const raw = input.deeds === undefined ? (old && old.deeds) || [] : Array.isArray(input.deeds) ? input.deeds : tidy(input.deeds).split(/\n+/).filter((x) => x.trim());
+    const deeds = [];
+    for (const d of raw) {
+      if (plain(d)) { const o = { on: tidy(d.on), by: Number(tidy(d.by).replace(/^[−–]/, "-")) }; setOpt(o, "text", d.text); deeds.push(o); continue; }
+      const m = /^(.+?)\s*:\s*([+\-−–]?\d{1,4})\s*$/.exec(tidy(d));
+      if (!m) return { error: `Write a deed as "taking from the Shrine: -2".` };
+      deeds.push({ on: m[1].trim(), by: Number(m[2].replace(/^[−–]/, "-")) });
+    }
+    if (deeds.length) sd.deeds = deeds;
+    return { item: sd };
+  }
   /** add/update/remove one item of a collection on a working copy of the world, keeping its references whole. */
   function defineItem(next, change) {
-    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest|Item|Agenda)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
+    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest|Item|Agenda|Knowledge|Standing)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
     const items = next[kind.key] || [];
     const i = verb === "add" ? -1 : items.findIndex((x) => x.id === change.id);
     if (verb !== "add" && i < 0) return { error: `That ${m[2].toLowerCase()} isn't in this world.` };
@@ -1631,6 +1976,7 @@
       const gone = items[i];
       if (kind.key === "places" && marks.at === gone.id) return { error: `The party is at ${gone.name}. Move them before removing it.` };
       if (kind.key === "places") { const lies = (next.items || []).find((x) => x.holder === gone.id); if (lies) return { error: `${lies.name} lies at ${gone.name}. Move it before removing the place.` }; }
+      if (kind.key === "places" && (next.standings || []).some((x) => x.who === gone.id)) return { error: `${gone.name} holds a standing toward the party. Remove that first.` };
       if (kind.key === "events" && marks.pending === gone.id) return { error: `"${gone.title}" is waiting for an answer.` };
       items.splice(i, 1);
       if (kind.key === "places") for (const p of items) if (p.links) { p.links = p.links.filter((x) => x !== gone.id); if (!p.links.length) delete p.links; }
@@ -1638,9 +1984,10 @@
       if (kind.key === "quests") { const mk = { ...(next.marks || {}) }; for (const k of ["done", "opened", "lost"]) if (mk[k]) mk[k] = mk[k].filter((x) => x !== gone.id); next.marks = mk; }
       if (kind.key === "agendas" && marks.over) next.marks = { ...marks, over: marks.over.filter((x) => x !== gone.id) };
       if (kind.key === "events" && marks.seen) next.marks = { ...marks, seen: marks.seen.filter((x) => x !== gone.id) };
+      if (kind.key === "knowledge" && marks.known) next.marks = { ...marks, known: marks.known.filter((x) => x !== gone.id) };
       settle(next);
       if (items.length) next[kind.key] = items; else delete next[kind.key];
-      return { note: `Removed ${kind.name(gone)}` };
+      return { note: `Removed ${kind.name(gone, next)}` };
     }
     if (verb === "add" && items.length >= kind.max) return { error: `Up to ${kind.max} ${kind.key}.` };
     const made = kind.make(plain(change.item) ? change.item : {}, next, i >= 0 ? items[i] : null);
@@ -1655,7 +2002,7 @@
     /* a rule that stops being "once" forgets that it fired */
     if (kind.key === "rules" && !made.item.once && marks.spent) { next.marks = { ...marks, spent: marks.spent.filter((x) => x !== made.item.id) }; settle(next); }
     if (kind.key === "events" && !made.item.once && marks.seen) { next.marks = { ...marks, seen: marks.seen.filter((x) => x !== made.item.id) }; settle(next); }
-    return { note: `${verb === "add" ? "Added" : "Changed"} ${kind.name(made.item)}`, item: made.item };
+    return { note: `${verb === "add" ? "Added" : "Changed"} ${kind.name(made.item, next)}`, item: made.item };
   }
 
   /** R14 Codex: kinds, their traits and the entries of each kind, changed on a working copy of the world. Like character
@@ -1752,6 +2099,7 @@
         if (i < 0) return { error: "That entry isn't in the codex." };
         const aim = (next.agendas || []).find((a) => a.who === change.id);
         if (aim) return { error: `${ents[i].name} is pursuing "${aim.goal}". Remove that first.` };
+        if ((next.standings || []).some((x) => x.who === change.id)) return { error: `${ents[i].name} holds a standing toward the party. Remove that first.` };
         const gone = ents.splice(i, 1)[0];
         done();
         return { note: `Removed ${gone.name}` };
@@ -1837,7 +2185,9 @@
       case "addEvent": case "updateEvent": case "removeEvent":
       case "addQuest": case "updateQuest": case "removeQuest":
       case "addItem": case "updateItem": case "removeItem":
-      case "addAgenda": case "updateAgenda": case "removeAgenda": {
+      case "addAgenda": case "updateAgenda": case "removeAgenda":
+      case "addKnowledge": case "updateKnowledge": case "removeKnowledge":
+      case "addStanding": case "updateStanding": case "removeStanding": {
         const r = defineItem(next, change);
         if (r.error) return { ok: false, code: r.code || "invalid", error: r.error };
         note = r.note;
@@ -1906,6 +2256,7 @@
       }
       default: return { ok: false, error: "Unknown change." };
     }
+    pruneTime(next);
     const at = opts.now || nowIso();
     const entry = { rev: world.rev + 1, kind: "define", at, note, digestBefore: digest(world), digestAfter: digest(next) };
     const prior = priorOf(world, next);
@@ -1942,13 +2293,15 @@
     const name = tidy(opts.name) || `${world.name} · from turn ${st.turns}`.slice(0, LIMITS.name);
     const w = { id: opts.id || newId("w"), schemaVersion: SCHEMA, rev: 1, createdAt: at, updatedAt: at, visibility: "private-local", name, premise: world.premise,
       seed: mix(world.seed, world.id, rev, "branch") };
-    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items", "kinds", "entities", "agendas"]) if (st[k] !== undefined) w[k] = clone(st[k]);
+    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items", "kinds", "entities", "agendas", "knowledge", "standings"]) if (st[k] !== undefined) w[k] = clone(st[k]);
     w.turns = 0;
     /* what was foretold keeps its distance: "3 turns from now" stays 3 turns from the branch's first turn */
     if (w.marks && w.marks.due) for (const id of Object.keys(w.marks.due)) {
       const d = /^(\d{1,7}):(.+)$/.exec(w.marks.due[id]);
       if (d) w.marks.due[id] = `${Math.max(1, Number(d[1]) - st.turns)}:${d[2]}`;
     }
+    /* and what already happened keeps its age: something 4 turns ago is still 4 turns ago on the branch */
+    if (w.marks && w.marks.time) for (const k of Object.keys(w.marks.time)) w.marks.time[k] -= st.turns;
     w.origin = { worldId: world.id, rev, digest: r.entry.digestAfter, name: world.name.slice(0, LIMITS.name), turn: st.turns };
     w.log = [sealed({ rev: 1, kind: "define", at, note: "World created", digestAfter: digest(w) }, [])];
     const chk = validateWorld(w);
@@ -2129,7 +2482,8 @@
       v("roll NdS[+M] [vs T then … else …]", "Rolls dice, with the world's own seed.");
       if (checkable) v("check <Stat> vs T [with <Name>]", "Tests a whole-number stat.");
     }
-    const values = ts.map(({ t, sl }) => { const d = sl.def || {}; return { name: t.names[0], type: sl.type, ...(Number.isFinite(d.min) ? { min: d.min } : {}), ...(Number.isFinite(d.max) ? { max: d.max } : {}), ...(Array.isArray(d.options) ? { options: d.options.slice() } : {}) }; });
+    const values = ts.map(({ t, sl }) => { const d = sl.def || {}; return { name: t.names[0], type: sl.type, ...(Number.isFinite(d.min) ? { min: d.min } : {}), ...(Number.isFinite(d.max) ? { max: d.max } : {}), ...(Array.isArray(d.options) ? { options: d.options.slice() } : {}),
+      ...(sl.standing ? { follows: "deeds" } : {}) }; });
     const caps = checkRegistry(registry), seen = opts.providers || [];
     const live = (c) => c.status === "available" || seen.includes(c.provider);
     const all = caps ? [...caps.values()] : [];
@@ -2149,6 +2503,8 @@
         "Bring in real-world weather, time, place or people.",
         "Write anywhere outside this world, or commit a change: every change is a proposal the player confirms.",
         ...(pending ? ["Do anything but choose while an event is waiting."] : []),
+        ...(some(world.standings) ? ["Move a standing (values marked follows: deeds) by saying so: it moves only by the deeds the world names, and by its own rules and events."] : []),
+        ...(some(world.knowledge) ? ["Make the party learn something by saying so: it is learned only through the world's own rules, events, choices and discoveries."] : []),
       ],
     };
   }
@@ -2171,6 +2527,7 @@
         traits: (k.fields || []).length ? Object.fromEntries(k.fields.map((f) => [f.label, e.values[f.id]])) : undefined }; }),
       memories: [...(world.places || []), ...world.characters, ...(world.entities || [])].map((o) => ({ who: o.name, remembers: memoriesOf(world, o.name).slice(-6) })).filter((x) => x.remembers.length),
       foretold: foretold(world).map((o) => ({ in: o.in, change: o.change })),
+      ...ripplesBrief(world),
       waiting: pending ? { event: pending.title, text: pending.text, choices: pending.choices.map((c) => c.label) } : null,
       facts: world.facts.slice(-20), recent,
       grammar: man.verbs.map((x) => x.form),
@@ -2179,6 +2536,17 @@
       cues: caps ? [...caps.values()].filter((c) => c.status === "available" || (opts.providers || []).includes(c.provider)).map((c) => ({ id: c.id, kind: c.kind, does: c.describe, lasts: c.lifetime, params: c.params })) : [],
       answer: { narration: "prose, no effects", effects: ["effect clauses from the grammar"], facts: ["new facts"], cues: [{ cue: "an id from cues", params: {} }] },
     };
+  }
+  /* R19 in the brief, each part only when the world has it: what the party knows (never what it hasn't learned yet), each
+     standing with the deeds that move it, and how long ago the happenings the world watches last took place. */
+  function ripplesBrief(world) {
+    const out = {}, marks = world.marks || {};
+    if (some(world.knowledge)) out.knows = world.knowledge.filter((k) => (marks.known || []).includes(k.id)).map((k) => ({ name: k.name, ...(k.text ? { text: k.text } : {}) }));
+    if (some(world.standings)) out.standings = world.standings.map((sd) => ({ name: standingName(world, sd), value: sd.value, ...(has(sd, "min") ? { min: sd.min } : {}), ...(has(sd, "max") ? { max: sd.max } : {}),
+      movedBy: (sd.deeds || []).map((d) => ({ deed: d.on, by: d.by })) }));
+    const time = marks.time || {}, keys = Object.keys(time).sort((a, b) => time[b] - time[a] || (a < b ? -1 : 1));
+    if (keys.length) out.since = keys.map((k) => ({ what: happeningName(world, k), turns: world.turns - time[k] })).filter((x) => x.what);
+    return out;
   }
   /** fromSuggestion(world, suggestion, registry) -> { ok, action, proposal, cues, dropped } | { ok:false, errors }. */
   function fromSuggestion(world, sug, registry, opts = {}) {
@@ -2499,5 +2867,6 @@
 
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
-    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, manifest, isJourney, journeyCost, SANDBOX };
+    stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, manifest, isJourney, journeyCost, SANDBOX,
+    readDeed, readHappening };
 });
