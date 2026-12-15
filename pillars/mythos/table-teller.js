@@ -72,7 +72,9 @@
   const WRONGS = [
     ["deceit", /\b(?:deceived|betrayed|lied to|cheated|tricked) (?:them|him|her)\b/i, "deceived"],
     ["theft", /\b(?:stole\b[^.;]*?\bfrom|robbed) (?:them|him|her)\b/i, "robbed"],
-    ["letdown", /\b(?:let (?:them|him|her) down|abandoned (?:them|him|her))\b/i, "let down"]];
+    ["letdown", /\b(?:let (?:them|him|her) down|abandoned (?:them|him|her))\b/i, "let down"],
+    /* R24: a promise broken, as the world recorded it (or as a memory an author wrote) */
+    ["promise", /\bbroke (?:a|the|their|his|her|its) (?:promise|word)\b/i, "let down"]];
   const GRUDGE = new RegExp(WRONGS.map(([, re]) => re.source).join("|"), "i");
   const wrongOf = (m) => { const w = WRONGS.find(([, re]) => re.test(m)); return w ? w[0] : null; };
   const WRONGED = Object.fromEntries(WRONGS.map(([k, , v]) => [k, v]));
@@ -113,6 +115,17 @@
       const later = all.slice(i + 1).filter((x) => x === m).length;
       history.push({ m: m.replace(/[.!]$/, ""), kind, wrong: wrongOf(m), turn: facts.includes(fact) ? whenAdded(world, fact, later) : null });
     });
+    /* R24: a promise a made to b and broke is a wrong b holds, on the turn it was broken, whether or not anyone wrote a
+       memory of it; it takes its place among the memories by turn, so amends made after it can put it to rest */
+    if (E.promisesOf) for (const v of E.promisesOf(world).filter((x) => x.state === "broken" && x.by === a.id && x.to === b.id && Number.isSafeInteger(x.at)).sort((x, y) => x.at - y.at)) {
+      const entry = { m: `${a.name} broke the promise ${v.words} (by turn ${v.due})`, kind: "wrong", wrong: "promise", turn: v.at, promise: v.id };
+      /* an author's own memory of the same breaking, on the same turn, is the same wrong: it isn't counted twice, and it
+         is told with what was promised */
+      const same = history.find((h) => h.wrong === "promise" && h.turn === v.at && !h.promise);
+      if (same) { Object.assign(same, { m: entry.m, promise: v.id }); continue; }
+      const i = history.findIndex((h) => h.turn !== null && h.turn > v.at);
+      if (i < 0) history.push(entry); else history.splice(i, 0, entry);
+    }
     let c = -1;
     for (let i = history.length - 1; i >= 0; i--) if (history[i].kind === "mended" || history[i].kind === "trust") { c = i; break; }
     const closure = c >= 0 ? history[c] : null;
@@ -223,6 +236,16 @@
       effects.push(`get the ${s.itemHere.name}`);
       why.push(`The ${s.itemHere.name} lies right here, so ${a} simply takes it.`);
       return { narration: `${a} picks up the ${s.itemHere.name}.`, effects, facts, cues: [], why, source: "loom" };
+    }
+    // R24: a promise is the world's to keep: told plainly, it goes to the engine as it is, and the engine reads every
+    // name, the condition and what keeping or breaking it does (or refuses it, with the reason)
+    const vow = E.readPromise ? E.readPromise(world, intent) : null;
+    if (vow) {
+      if (vow.error) return { error: vow.error };
+      effects.push(intent);
+      why.push("A promise needs no luck to make. The world keeps it when its condition holds, counts it broken if its turn ends without it, and only the world's own consequences follow.");
+      const named = (id) => { const x = cast.find((c) => c.id === id) || (world.places || []).find((p) => p.id === id) || (world.entities || []).find((e) => e.id === id); return x ? x.name : "them"; };
+      return { narration: `${vow.by ? named(vow.by) : "The party"} gives ${named(vow.to)} their word.`, effects, facts, cues: [], why, source: "loom" };
     }
     // an apology means what the two of them have been through: see apology() below
     if (AMENDS.test(intent) && !DECEIT.test(intent)) return apology(world, s, intent, rnd, a, told);
@@ -487,6 +510,7 @@
       "- Respect each value's min and max. Don't invent fields, people, places or stats.",
       "- Only the forms under \"grammar\" exist in this world; the brief's \"cannot\" lists what no answer may do. The world's weather and light are its own, never the real world's.",
       "- Let deeds have consequences that last: a lie or betrayal that works can come out later (\"in 3 turns: <person> remembers: <who> deceived them\"); harm done to a place can be remembered there (\"<place> remembers: <what happened>\"); rest can restore what is worn and spend a supply; a sincere apology to someone who holds a grudge can close it (\"<person> remembers: <who> made amends\"), but after a deep rift it may only begin the repair (\"<person> remembers: <who> began to make amends\"), an apology after earlier amends were broken counts for less, and an apology with nothing to forgive changes nothing; the newest memory between two people is the one that counts. Deeds between people (comfort, apologies, kindness) move bonds and memories, not coin or supplies, unless the player names them.",
+      brief.promises ? "- This world keeps promises (\"promises\" in the brief). One can be proposed as an effect, \"<Name> promises <Who> to <what> by turn N\" (or \"that <condition>\", \"within N turns\"), only to someone the brief names and only of something the world can check. The world alone keeps or breaks it, and only its own consequences follow; a promise broken to someone is a wrong they hold, which a later apology is weighed against." : null,
       brief.waiting ? `- An event is waiting: "${brief.waiting.event}". The only allowed effect is "choose N" for one of its choices.` : null,
       "",
       `The player's intent: ${clean(intent, 300) || "(none, so choose what happens next)"}`,

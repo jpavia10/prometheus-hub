@@ -305,3 +305,46 @@ R18 engine's own record hashes, the eight migration fixtures and the unchanged c
 - For the table (not changed here): a `time.rest…` chip reads like any other time chip; the standing form's deed hint can
   add `resting at <place>`.
 - Proof: `proofs/unit/mythos-rest-deed.test.mjs`. No existing assertion changed; `capabilities.json` is unchanged.
+
+### R24 Promises
+
+- **The world allows promises when it has kinds of promise.** `promiseKinds: [{ id, name, kept?, broken?, text? }]` is
+  defined like any item (`addPromiseKind` / `updatePromiseKind` / `removePromiseKind`, up to 8). `kept` and `broken` are
+  the author's consequences, read like an event's effects, where only `{to}` (who is owed the promise) and `{by}` (who
+  made it) stand in for names; a clause without them must read when the kind is saved. With no kinds a blank world stays
+  blank: no verb, no brief section, no state, and "promise …" stays the story's own words. A world without promises
+  hashes and records byte for byte as before (the R18 proof and `CAMPAIGN.md` are unchanged).
+- **Making one.** A told action, a choice's or event's effect, or a storyteller's proposed effect:
+  `[<Name>] promise(s)|swear(s)|vow(s) <Who> to <what> | that <condition> by turn N | within N turns [as <kind>]`.
+  The promisee may be a character, a place or a codex entry; the owner is the party or a named character. `that …` takes
+  any condition; `to bring/give/return <Item>` reads as `<Who> has <Item>`, `to come/go to <Place>` as `at <Place>`,
+  `to learn X` as `knows X`. The kind defaults to the first. Refused with the reason: an unknown owner, promisee or kind,
+  a goal the world can't check (and `turns since …`), no due turn, a due turn not after this one, a condition that
+  already holds, a promise to oneself, consequences that don't read for this promise (a standing the promisee lacks,
+  `{by}` with the party), more than 8 open, and a promise made by keeping or breaking another.
+- **Record.** `marks.vows[id] = "open|kept@T|broken@T|<due>|<kind>|<by>|<to>|<condition>|<words>"`, path `vow.<id>`
+  (beats `promise`, `kept`, `broken`). Up to 24 are kept; past that the oldest settled one is let go as a recorded change.
+  Undo, replay, `stateAt`, `verifyHistory` treat it like any change; a branch keeps each promise's distance to its due
+  turn. Vows can't be hand-edited, and an author's change can't remove the owner, promisee or kind of an open promise,
+  or make its condition unreadable.
+- **Judging.** From the turn after it is made, each turn after quests: kept the first turn its condition holds (beat
+  "Promise kept: Mara promised Sefa to bring the Ledger page, and now Sefa has Ledger page."), broken when its due turn
+  ends without it ("… by turn 6, and turn 6 ended without it."). Only the kind's own consequences run. Quests are looked
+  at again on that turn, so conditions `[<Who>] kept|broke|owes a promise to <Who>` can open or close a quest the same
+  turn, and events still answer after. The turn count never runs back, so an undo that reopens a promise past its turn
+  lets the next turn break it ("turn 6 went by without it").
+- **Teller.** A broken promise is a wrong in `ties()` (let down), ordered by its turn with remembered wrongs and not
+  counted twice when the author's consequence also wrote a memory, so `apology()` weighs it, `offers()` suggests amends,
+  and a held item the promise named is the thing to give back. `loom()` passes a told promise to the engine or gives its
+  reason; `prompt()` adds a line on promises when the brief has them.
+- **Brief / manifest.** Only when the world has kinds: the verb above, two `cannot` lines (keeping or breaking a promise
+  by saying so; promising what can't be checked), and `brief.promises { kinds, open[{by,to,what,kind,due,turnsLeft,
+  keptWhen}], settled }`. `fromSuggestion` validates a proposed promise and sets aside narration that would make one.
+- **Table.** A "Promises" strip on the stage (open promises with due turn and turns left, the last few kept/broken,
+  a fresh highlight that is off under reduced motion), a Promises section in the sheet listing kinds and every promise,
+  a "kind of promise" define form, `BEAT` labels Promised / Promise kept / Promise broken, `vow.` chips in plain words, and
+  hints for the new conditions.
+- **Not done.** A promise can't be made inside a roll or check branch, and its condition can't use `turns since`; there is
+  no standing deed for keeping a promise (use a kind's `kept` consequence); a promise made this turn is never judged
+  until the next.
+- Proof: `proofs/unit/mythos-promises.test.mjs`. No existing assertion changed; `capabilities.json` is unchanged.

@@ -11,6 +11,7 @@
        events: [{ id, title, text?, chance, when?, then?, choices?: [{ label, check?, then?, else? }] }],
        quests: [{ id, title, goal, text? }], marks: { at?, pending?, spent?, done? },
        knowledge: [{ id, name, text?, learned? }], standings: [{ id, who, label?, value, min?, max?, deeds? }] (R19, see there),
+       promiseKinds: [{ id, name, kept?, broken?, text? }] (R24: what keeping and breaking a promise does here, see there),
        presentation: [{ when, cue, params? }] and origin (a branch's source); these last two are not part of the state. }
    Every change is a proposal first (step / proposeEdit), then commit(world, expectedRev, proposal) checks the base
    revision and returns the next world. A turn's proposal includes the world's own reaction (its rules, quests and
@@ -33,7 +34,7 @@
   const TYPES = ["string", "int", "number", "boolean", "enum"];
   const LIMITS = { fields: 24, options: 24, characters: 12, facts: 200, charFacts: 24, fact: 280, text: 500, action: 1000,
     premise: 2000, name: 160, label: 40, log: 500, worlds: 24, rolls: 6, dice: 20, sides: 1000, mod: 1000,
-    places: 60, placeText: 1000, relations: 40, rules: 40, events: 40, choices: 4, quests: 30, charFields: 12, items: 48, kinds: 12, kindFields: 12, entities: 60, agendas: 30, itemQty: 9999, cues: 24, knowledge: 40, standings: 24, deeds: 8, stamps: 300, story: 40, beat: 1200, changes: 64, prior: 16000, priorTotal: 262144 };
+    places: 60, placeText: 1000, relations: 40, rules: 40, events: 40, choices: 4, quests: 30, charFields: 12, items: 48, kinds: 12, kindFields: 12, entities: 60, agendas: 30, itemQty: 9999, cues: 24, knowledge: 40, standings: 24, deeds: 8, promiseKinds: 8, vows: 24, openVows: 8, stamps: 300, story: 40, beat: 1200, changes: 64, prior: 16000, priorTotal: 262144 };
   const RESERVED_IDS = ["constructor", "prototype", "__proto__", "tostring", "valueof", "hasownproperty", "fact", "roll", "at", "pending", "char", "rel", "rule", "quest", "choose"];
   const RESERVED_LABELS = ["fact", "roll", "set", "toggle", "go", "travel", "move", "choose", "every turn"];
   const has = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
@@ -106,7 +107,7 @@
     return { schemaVersion: w.schemaVersion, fields: w.fields, values: w.values, facts: w.facts, characters: w.characters,
       places: some(w.places), charFields: some(w.charFields), relations: some(w.relations), rules: some(w.rules), events: some(w.events),
       quests: some(w.quests), marks: normMarks(w.marks), items: some(w.items), kinds: some(w.kinds), entities: some(w.entities), agendas: some(w.agendas),
-      knowledge: some(w.knowledge), standings: some(w.standings) };
+      knowledge: some(w.knowledge), standings: some(w.standings), promiseKinds: some(w.promiseKinds) };
   }
   /* marks: where the party is, the event waiting for an answer, rules that fire once and have fired, quests done. */
   function normMarks(m) {
@@ -129,13 +130,17 @@
       const keys = Object.keys(m.due).filter((k) => typeof m.due[k] === "string" && m.due[k]).sort();
       if (keys.length) { out.due = {}; for (const k of keys) out.due[k] = m.due[k]; }
     }
+    if (plain(m.vows)) {
+      const keys = Object.keys(m.vows).filter((k) => typeof m.vows[k] === "string" && m.vows[k]).sort();
+      if (keys.length) { out.vows = {}; for (const k of keys) out.vows[k] = m.vows[k]; }
+    }
     return Object.keys(out).length ? out : undefined;
   }
   function digest(w) { return sha256(canonical(stateOf(w))); }
   /* The parts of the state a definition change replaced, kept on its log entry so history can be walked back through it.
      Only parts that changed are kept; a change too large to keep (over LIMITS.prior, or past LIMITS.priorTotal for the whole log) is recorded without it, and history
      before it then can't be rebuilt, as in R1. */
-  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items", "kinds", "entities", "agendas", "knowledge", "standings"];
+  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds"];
   function priorOf(before, after) {
     const a = stateOf(before), b = stateOf(after), out = {};
     for (const k of PRIOR_KEYS) if (canonical(a[k] === undefined ? null : a[k]) !== canonical(b[k] === undefined ? null : b[k])) out[k] = a[k] === undefined ? null : clone(a[k]);
@@ -149,9 +154,9 @@
      (the event waiting for an answer), "char.<id>.<stat>", "rel.<id>", "rule.<id>" (a once-rule that has fired) or
      "quest.<id>" (a quest that's done). slot(w, path) reads, parses and writes the value behind a path. */
   const ID = /^[a-z0-9-]{1,64}$/;
-  const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings"].some((k) => some(w[k]));
-  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen|stand|known)\.[a-z0-9-]{1,64}|time\.(?:done|lost|opened|known|event|arrive|leave)\.[a-z0-9-]{1,64}|time\.rest(?:\.[a-z0-9-]{1,64})?)$/;
-  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile", "learned", "standing", "rest", "time"];
+  const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds"].some((k) => some(w[k]));
+  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen|stand|known|vow)\.[a-z0-9-]{1,64}|time\.(?:done|lost|opened|known|event|arrive|leave)\.[a-z0-9-]{1,64}|time\.rest(?:\.[a-z0-9-]{1,64})?)$/;
+  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile", "learned", "standing", "rest", "time", "promise", "kept", "broken"];
   const lower = (s) => String(s).toLowerCase();
   function work(w) {
     const st = { ...w, values: { ...w.values }, facts: w.facts.slice(), characters: w.characters.map((c) => (c.stats ? { ...c, stats: { ...c.stats } } : { ...c })) };
@@ -179,6 +184,11 @@
     const due = { ...((s.marks && s.marks.due) || {}) };
     if (v) due[id] = v; else delete due[id];
     s.marks = { ...(s.marks || {}), due }; settle(s);
+  }
+  function setVow(s, id, v) {
+    const vows = { ...((s.marks && s.marks.vows) || {}) };
+    if (v) vows[id] = v; else delete vows[id];
+    s.marks = { ...(s.marks || {}), vows }; settle(s);
   }
   const charOf = (s, id) => s.characters.find((x) => x.id === id);
   const nameOf = (w, id) => { const c = w.characters.find((x) => x.id === id); return c ? c.name : id; };
@@ -376,6 +386,14 @@
       return { path, label: "Foretold", type: "string", def, parse: (raw) => (raw === "" ? { value: "" } : readDue(w, raw).error ? { error: "That isn't something that can be foretold here." } : { value: raw }),
         get: (s) => (s.marks && s.marks.due && s.marks.due[id]) || "", set: (s, v) => setDue(s, id, v) };
     }
+    if ((m = /^vow\.([a-z0-9-]{1,64})$/.exec(path))) {
+      /* R24: one promise, open or settled; "" when there is none by that id */
+      const id = m[1], cur = w.marks && w.marks.vows && w.marks.vows[id], v = cur ? readVow(w, cur) : null, to = v && !v.error ? promiseeOf(w, v.to) : null;
+      const def = { id: "vow", label: to ? `Promise to ${to.name}` : "A promise", type: "string" };
+      return { path, label: def.label, type: "vow", def,
+        parse: (raw) => (raw === "" || (typeof raw === "string" && !readVow(w, raw).error) ? { value: raw } : { error: "That isn't a promise this world can keep." }),
+        get: (s) => (s.marks && s.marks.vows && s.marks.vows[id]) || "", set: (s, val) => setVow(s, id, val) };
+    }
     if ((m = /^(opened|lost)\.([a-z0-9-]{1,64})$/.exec(path))) {
       const key = m[1], q = (w.quests || []).find((x) => x.id === m[2]);
       if (!q || !has(q, key === "opened" ? "opens" : "closes")) return null;
@@ -487,6 +505,18 @@
       if (!k) return { error: `Nothing called "${m[2].trim()}" can be learned in this world.` };
       return { test: (s) => !!(s.marks && s.marks.known && s.marks.known.includes(k.id)) === yes };
     }
+    /* R24: "kept a promise to Sefa", "Mara broke a promise to Sefa", "owes a promise to Harbor Watch" (one still open) */
+    if (some(w.promiseKinds) && (m = /^(?:(.+?)\s+)?(kept|broke|owes?)\s+(?:a\s+|the\s+|their\s+|its\s+)?promises?\s+to\s+(.+)$/i.exec(t)) && !findTarget(w, t, true)) {
+      let by = null;
+      if (m[1]) {
+        if (PARTY.test(m[1].trim())) by = "";
+        else { const c = byName(w.characters, m[1], (x) => x.name); if (!c) return { error: `There's no one called "${m[1].trim()}".` }; by = c.id; }
+      }
+      const to = promiseeByName(w, m[3]);
+      if (!to) return { error: `There's no one or nowhere called "${m[3].trim()}" to be promised anything.` };
+      const want = /^kept$/i.test(m[2]) ? "kept" : /^broke$/i.test(m[2]) ? "broken" : "open";
+      return { test: (s) => promisesOf(w, s).some((v) => v.state === want && v.to === to.id && (by === null || v.by === by)) };
+    }
     if ((m = /^turns?\s+since\s+(.+?)\s*(<=|>=|!=|==|=|<|>)\s*(\d{1,4})$/i.exec(t)) && !findTarget(w, t, true)) {
       const h = readHappening(w, m[1]);
       if (h.error) return h;
@@ -586,7 +616,7 @@
     return c.error ? c : { kind: "edge", cond: c };
   }
   /** An effect list for a rule, an event or a choice: clauses joined by ";", each a change or "fact: …". */
-  function readList(w, text) {
+  function readList(w, text, opts = {}) {
     const list = [];
     for (const raw of String(text == null ? "" : text).split(/\s*;\s*/)) {
       const c = raw.trim().replace(/[.!]$/, "").trim();
@@ -603,6 +633,12 @@
       if (mem) { if (mem.error) return mem; list.push({ fact: mem.fact }); continue; }
       const ln = readLearn(w, c);
       if (ln) { if (ln.error) return ln; list.push({ learn: ln.id }); continue; }
+      const pr = readPromise(w, c);
+      if (pr) {
+        if (opts.inPromise) return { error: "Keeping or breaking a promise can't make another promise." };
+        if (pr.error) return pr;
+        list.push({ promise: pr }); continue;
+      }
       const e = readEffect(w, c);
       if (!e) return { error: `"${c}" isn't a change I can read.` };
       if (e.error) return e;
@@ -752,6 +788,149 @@
     w.marks = { ...w.marks, time: keep }; settle(w);
   }
 
+  /* ---------- R24 promises: what the party (or one of its people) gives its word to do ----------
+     A world allows promises only once its author defines at least one kind of promise (promiseKinds: [{ id, name,
+     kept?, broken?, text? }]); "kept" and "broken" are effect lists in the world's own grammar, where "{to}" stands for
+     the one promised and "{by}" for the one who promised. Nothing else happens when a promise is kept or broken: the
+     engine never invents a consequence. A promise made in play is recorded in marks.vows as one string per promise,
+     "<state>|<due>|<kind>|<by>|<to>|<condition>|<words>" (state "open", "kept@<turn>" or "broken@<turn>"; by is "" for
+     the party), so it previews, commits, undoes, replays, branches and verifies like any change. Each turn an open
+     promise whose condition holds is kept; one whose due turn ends without it is broken; either way a beat names the
+     cause and the kind's own consequences run. */
+  const kindOfPromise = (w, id) => (w.promiseKinds || []).find((k) => k.id === id) || null;
+  const promiseeOf = (w, id) => (w.characters || []).find((c) => c.id === id) || placeOf(w, id) || (w.entities || []).find((e) => e.id === id) || null;
+  const PARTY = /^(?:the party|the crew|we|us|i|everyone|all of us)$/i;
+  function promiseeByName(w, raw) {
+    const t = String(raw == null ? "" : raw).trim();
+    if (!t) return null;
+    const c = byName(w.characters, t, (x) => x.name);
+    if (c) return c;
+    const p = some(w.places) ? placeValue(w, t) : { error: true };
+    if (!p.error && p.value) return placeOf(w, p.value);
+    return byName(w.entities, t, (x) => x.name);
+  }
+  const VOW = /^(open|kept@(-?\d{1,7})|broken@(-?\d{1,7}))\|(-?\d{1,7})\|([a-z0-9-]{1,64})\|([a-z0-9-]{0,64})\|([a-z0-9-]{1,64})\|([^|\n]{1,200})\|([^|\n]{1,200})$/;
+  /** readVow(w, value, strict) -> { state, at, due, kind, by, to, cond, words } | { error }. Strict also checks that an
+      open promise still reads against this world: its kind, who made it, who is owed it, its condition, its consequences. */
+  function readVow(w, value, strict) {
+    const m = VOW.exec(String(value == null ? "" : value));
+    if (!m) return { error: "A promise is damaged." };
+    const state = m[1] === "open" ? "open" : m[1].startsWith("kept") ? "kept" : "broken";
+    const v = { state, at: m[2] !== undefined ? Number(m[2]) : m[3] !== undefined ? Number(m[3]) : null, due: Number(m[4]), kind: m[5], by: m[6], to: m[7], cond: m[8], words: m[9] };
+    if (!strict || state !== "open") return v;
+    const k = kindOfPromise(w, v.kind), to = promiseeOf(w, v.to);
+    if (!k) return { error: "A promise still open is of a kind this world no longer has." };
+    if (v.by && !(w.characters || []).some((c) => c.id === v.by)) return { error: "A promise still open was made by someone who isn't in the world." };
+    if (!to) return { error: "A promise still open is owed to someone or somewhere that isn't in the world." };
+    const c = vowCond(w, v.cond);
+    if (c.error) return { error: `The promise to ${to.name} (${v.words}) can't be checked any more: ${c.error}` };
+    const q = vowConsequences(w, k, v);
+    return q.error ? q : v;
+  }
+  /* what keeps a promise: an ordinary condition, read now; how long ago something happened can't be promised */
+  function vowCond(w, text) {
+    if (!okText(text, 200) || /[|\n]/.test(text)) return { error: "A promise's condition is limited to 200 plain characters." };
+    const c = readCond(w, text);
+    if (c.error) return c;
+    if (c.watch) return { error: "A promise can't be held to how long ago something happened." };
+    return c;
+  }
+  /** The kind's consequences for one promise, with {to} and {by} named. -> { kept, broken } (texts, "" when none) | { error } */
+  function vowConsequences(w, k, v) {
+    const out = { kept: "", broken: "" }, to = promiseeOf(w, v.to), by = v.by ? (w.characters || []).find((c) => c.id === v.by) : null;
+    for (const x of ["kept", "broken"]) {
+      if (!has(k, x)) continue;
+      if (/\{by\}/.test(k[x]) && !by) return { error: `${k.name} names who made the promise ({by}), so say who promises: "Mara promises ${to ? to.name : "…"} to …".` };
+      const text = k[x].replace(/\{to\}/g, to ? to.name : "").replace(/\{by\}/g, by ? by.name : "");
+      const r = readList(w, text, { inPromise: true });
+      if (r.error) return { error: `When ${k.name} is ${x === "kept" ? "kept" : "broken"}${to ? ` (to ${to.name})` : ""}: ${r.error}` };
+      out[x] = text;
+    }
+    return out;
+  }
+  /* what the words promise, as a condition in the world's own terms */
+  function vowGoal(w, mode, what, to) {
+    const tryCond = (cond) => { const c = vowCond(w, cond); return c.error ? c : { cond }; };
+    if (/^that$/i.test(mode)) { const r = tryCond(what); return r.error ? { error: `"${what}" isn't something this world can check: ${r.error}` } : r; }
+    let m, cond = null;
+    if ((m = /^(?:bring|give|return|deliver|hand(?:\s+over)?|carry)\s+(?:back\s+)?(.+?)(?:\s+(?:back\s+)?to\s+(.+))?$/i.exec(what)) && some(w.items)) {
+      const it = itemByName(w, m[1]);
+      if (it) {
+        const named = m[2] && !/^(?:them|him|her|it)$/i.test(m[2].trim()) ? m[2].trim() : null;
+        const who = named ? byName(w.characters, named, (c) => c.name) : (w.characters || []).find((c) => c.id === to.id) || null;
+        if (!who) return { error: named ? `There's no one called "${named}" to bring the ${it.name} to.` : `${to.name} can't hold the ${it.name}, so say who should have it: "to bring the ${it.name} to <name>".` };
+        cond = `${who.name} has ${it.name}`;
+      }
+    }
+    if (!cond && (m = /^(?:come|go|return|travel|get|sail|be|meet\s+(?:them|him|her))\s+(?:back\s+)?(?:to|at|in)\s+(.+)$/i.exec(what)) && some(w.places)) {
+      const p = placeValue(w, m[1]);
+      if (!p.error && p.value) cond = `at ${placeOf(w, p.value).name}`;
+    }
+    if (!cond && (m = /^(?:learn|discover|uncover|find out)\s+(.+)$/i.exec(what)) && some(w.knowledge)) { const k = knownByName(w, m[1]); if (k) cond = `knows ${k.name}`; }
+    if (!cond && !vowCond(w, what).error) cond = what;
+    if (!cond) return { error: `"${what}" isn't something this world can check, so it can't be promised. Try "to bring the <item> to <name>", "to come to <place>", "to learn <something>" or "that <condition>".` };
+    return tryCond(cond);
+  }
+  const PROMISE = /^(?:(.+?)\s+)?(?:promises?|swears?|vows?)\s+(?:to\s+)?(.+?)\s+(to|that)\s+(.+?)\s+(?:by\s+(?:the\s+end\s+of\s+)?turn\s+(\d{1,5})|(?:with)?in\s+(\d{1,3})\s+turns?)(?:\s+as\s+(?:an?\s+|the\s+)?(.+?))?$/i;
+  /** readPromise(w, "Mara promises Sefa to bring the Ledger page by turn 6") -> { kind, by, to, cond, words, due } |
+      { error } | null (not a promise, or a world that doesn't allow them). Every name, the condition and the kind's
+      consequences are read against the world, so a promise to no one, or of something the world can't check, is refused. */
+  function readPromise(w, clause) {
+    if (!w || !some(w.promiseKinds)) return null;
+    const t = String(clause == null ? "" : clause).trim().replace(/[.!]$/, "").trim();
+    const m = PROMISE.exec(t);
+    if (!m) {
+      /* "Mara promises Sefa to bring the Ledger page", with no turn: a promise the world could never call broken */
+      const n = /^(?:(.+?)\s+)?(?:promises?|swears?|vows?)\s+(?:to\s+)?(.+?)\s+(?:to|that)\s+\S/i.exec(t);
+      if (n && (!n[1] || PARTY.test(n[1].trim()) || byName(w.characters, n[1], (x) => x.name)) && promiseeByName(w, n[2])) return { error: "Say when the promise is due: add “by turn N” or “within N turns”." };
+      return null;
+    }
+    let by = "";
+    if (m[1] && !PARTY.test(m[1].trim())) {
+      const c = byName(w.characters, m[1], (x) => x.name);
+      if (!c) return { error: `There's no one called "${m[1].trim()}" to make that promise.` };
+      by = c.id;
+    }
+    const to = promiseeByName(w, m[2]);
+    if (!to) return { error: `There's no one or nowhere called "${m[2].trim()}" to promise.` };
+    if (to.id === by) return { error: "A promise is made to someone else." };
+    const kind = m[7] ? byName(w.promiseKinds, m[7], (k) => k.name) : w.promiseKinds[0];
+    if (!kind) return { error: `This world has no kind of promise called "${m[7].trim()}".` };
+    const what = m[4].trim(), words = `${lower(m[3])} ${what}`;
+    if (!okText(words, 200) || /[|]/.test(words)) return { error: "A promise is limited to 200 plain characters." };
+    const goal = vowGoal(w, m[3], what, to);
+    if (goal.error) return goal;
+    const due = m[5] ? { abs: Number(m[5]) } : { in: Number(m[6]) };
+    if (due.in !== undefined && (due.in < 1 || due.in > MAX_AHEAD)) return { error: `A promise can be due 1 to ${MAX_AHEAD} turns ahead.` };
+    const v = { kind: kind.id, by, to: to.id, cond: goal.cond, words, due };
+    const q = vowConsequences(w, kind, v);
+    return q.error ? q : v;
+  }
+  const vowNo = (id) => { const m = /^v(\d+)-(\d+)$/.exec(id); return m ? [Number(m[1]), Number(m[2])] : [0, 0]; };
+  const vowOrder = (a, b) => { const x = vowNo(a), y = vowNo(b); return x[0] - y[0] || x[1] - y[1] || (a < b ? -1 : a > b ? 1 : 0); };
+  /** promisesOf(world, state?) -> every promise the state records, oldest first, with names for people:
+      [{ id, state, at, due, in, kind, kindName, by, who, to, toName, cond, words }] */
+  function promisesOf(w, s) {
+    s = s || w;
+    const vows = (s && s.marks && s.marks.vows) || {};
+    return Object.keys(vows).sort(vowOrder).map((id) => {
+      const v = readVow(w, vows[id]);
+      if (v.error) return null;
+      const k = kindOfPromise(w, v.kind), to = promiseeOf(w, v.to), by = v.by ? (w.characters || []).find((c) => c.id === v.by) : null;
+      return { id, ...v, in: v.due - ((s && s.turns) || 0), kindName: k ? k.name : "promise", who: v.by ? (by ? by.name : "someone") : "the party", toName: to ? to.name : "someone" };
+    }).filter(Boolean);
+  }
+  /* a definition change can't take away what an open promise still needs: who made it, who is owed it, its kind */
+  function vowHold(before, next) {
+    for (const v of promisesOf(before)) {
+      if (v.state !== "open") continue;
+      if (!kindOfPromise(next, v.kind)) return `A promise of the kind ${v.kindName} is still open (${v.who} to ${v.toName}: ${v.words}). It has to be kept or broken first.`;
+      if (v.by && !(next.characters || []).some((c) => c.id === v.by)) return `${v.who} still owes ${v.toName} a promise (${v.words}). It has to be kept or broken first.`;
+      if (!promiseeOf(next, v.to)) return `${v.toName} is still owed a promise (${v.words}). It has to be kept or broken first.`;
+    }
+    return null;
+  }
+
   /* ---------- R2 shapes ---------- */
   const okName = (s, n = 80) => okText(s, n) && !!s.trim() && s === s.trim();
   const keysOnly = (o, allowed) => Object.keys(o).every((k) => allowed.includes(k));
@@ -890,6 +1069,17 @@
     }
     return errs;
   }
+  function checkPromiseKind(k) {
+    if (!plain(k) || !ID.test(k.id) || !keysOnly(k, ["id", "name", "kept", "broken", "text"])) return ["A kind of promise is damaged."];
+    const errs = [];
+    if (!okName(k.name, LIMITS.label) || /[;,|()]/.test(k.name)) errs.push(`A kind of promise needs a name of up to ${LIMITS.label} characters, without commas or brackets.`);
+    for (const x of ["kept", "broken"]) {
+      if (!optText(k, x, LIMITS.text)) errs.push(`${k.name || "A kind of promise"}: what ${x === "kept" ? "keeping" : "breaking"} it does is limited to ${LIMITS.text} characters.`);
+      else if (has(k, x) && /\{(?!to\}|by\})[^}]*\}/.test(k[x])) errs.push(`${k.name || "A kind of promise"}: only {to} and {by} stand in for names.`);
+    }
+    if (!optText(k, "text", LIMITS.text)) errs.push(`${k.name || "A kind of promise"}: its description is limited to ${LIMITS.text} characters.`);
+    return errs;
+  }
   function checkCue(c) {
     if (!plain(c) || !keysOnly(c, ["when", "cue", "params"]) || !okName(c.when, 200) || typeof c.cue !== "string" || !/^[a-z][a-z0-9.-]{0,40}$/.test(c.cue)) return ["A presentation cue is damaged."];
     if (has(c, "params") && (!plain(c.params) || Object.keys(c.params).length > 8 || !Object.keys(c.params).every((k) => /^[a-z][a-zA-Z0-9]{0,23}$/.test(k) && prim(c.params[k]) && (typeof c.params[k] !== "string" || okText(c.params[k], 80))))) return [`The cue ${c.cue} has damaged settings.`];
@@ -920,7 +1110,9 @@
     errs.push(...listErrs(w, "agendas", LIMITS.agendas, checkAgenda, "Pursuits"));
     errs.push(...listErrs(w, "knowledge", LIMITS.knowledge, checkKnowledge, "Things to learn"));
     errs.push(...listErrs(w, "standings", LIMITS.standings, checkStanding, "Standings"));
+    errs.push(...listErrs(w, "promiseKinds", LIMITS.promiseKinds, checkPromiseKind, "Kinds of promise"));
     if (errs.length) return errs;
+    if (some(w.promiseKinds) && new Set(w.promiseKinds.map((k) => lower(k.name))).size !== w.promiseKinds.length) errs.push("Two kinds of promise share a name.");
     const places = w.places || [], cfs = w.charFields || [];
     if (new Set(places.map((p) => lower(p.name))).size !== places.length) errs.push("Two places share a name.");
     for (const p of places) for (const l of p.links || []) if (!places.some((x) => x.id === l)) errs.push(`${p.name} has a path to a place that isn't there.`);
@@ -982,7 +1174,7 @@
     }
     if (has(w, "marks")) {
       const m = w.marks, n = normMarks(m);
-      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done", "due", "over", "opened", "lost", "seen", "known", "time"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
+      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done", "due", "over", "opened", "lost", "seen", "known", "time", "vows"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
       else {
         if (n.at && !places.some((p) => p.id === n.at)) errs.push("The party is somewhere that isn't in the world.");
         if (n.pending && !(w.events || []).some((e) => e.id === n.pending && some(e.choices))) errs.push("The waiting event isn't in the world.");
@@ -1005,6 +1197,21 @@
           if (keys.length > LIMITS.stamps || keys.some((k) => !watch.has(k) || !happeningName(w, k) || n.time[k] > w.turns)) errs.push("The world's record of when things happened is damaged.");
         }
         if (new Set(n.spent || []).size !== (n.spent || []).length || new Set(n.done || []).size !== (n.done || []).length) errs.push("The world's marks repeat.");
+        if (n.vows) {
+          /* R24: each promise reads; an open one still reads against this world and is not past its turn */
+          const ids = Object.keys(n.vows);
+          if (ids.length > LIMITS.vows || ids.some((id) => !ID.test(id))) errs.push("The world's promises are damaged.");
+          else {
+            let open = 0;
+            for (const id of ids) {
+              const v = readVow(w, n.vows[id], true);
+              if (v.error) { errs.push(v.error); break; }
+              /* an undo can reopen a promise whose turn has gone by; the next turn settles it */
+              if (v.state === "open") open++;
+            }
+            if (open > LIMITS.openVows) errs.push(`Up to ${LIMITS.openVows} promises can be open at once.`);
+          }
+        }
         if (n.due) {
           const ids = Object.keys(n.due);
           if (ids.length > MAX_DUE || ids.some((id) => !ID.test(id))) errs.push("The foretold changes are damaged.");
@@ -1050,6 +1257,12 @@
     for (const c of w.presentation || []) add(`Cue ${c.cue}`, readCond(w, c.when));
     for (const k of w.knowledge || []) if (has(k, "learned")) add(`"${k.name}"`, readCond(w, k.learned));
     for (const sd of w.standings || []) for (const d of sd.deeds || []) add(standingName(w, sd), readDeed(w, d.on));
+    /* R24: a kind's consequences are read in full when a promise is made (who is owed it is known then); the parts that
+       name no one ({to}, {by}) must read now */
+    for (const k of w.promiseKinds || []) for (const x of ["kept", "broken"]) if (has(k, x)) {
+      const fixed = k[x].split(/\s*;\s*/).filter((c) => !/\{(?:to|by)\}/.test(c)).join("; ");
+      if (fixed.trim()) add(`${k.name}, when ${x}`, readList(w, fixed, { inPromise: true }));
+    }
     return errs;
   }
 
@@ -1210,7 +1423,7 @@
     if (!Number.isSafeInteger(w.turns) || w.turns < 0) errors.push("The turn count must be a whole number.");
     if (!Array.isArray(w.log) || !w.log.length || w.log.length > LIMITS.log) errors.push(`The log keeps 1 to ${LIMITS.log} entries.`);
     for (const k of Object.keys(w)) if (!["id", "schemaVersion", "rev", "createdAt", "updatedAt", "visibility", "name", "premise", "seed", "fields", "values", "facts", "characters", "turns", "log",
-      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items", "kinds", "entities", "agendas", "knowledge", "standings"].includes(k)) errors.push(`Unknown world property ${k}.`);
+      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds"].includes(k)) errors.push(`Unknown world property ${k}.`);
     if (!errors.length) errors.push(...checkModel(w));
     /* the history is only worth checking once the current state itself is sound */
     if (!errors.length) errors.push(...historyChecked(w));
@@ -1591,7 +1804,30 @@
     const runList = (text, opts) => {
       const r = readList(world, text);
       if (r.error) { errors.push(r.error); return; }
-      for (const x of r.list) if (x.fact) addFact(x.fact); else if (x.omen) foretell(x.omen); else if (x.learn) learn(x.learn); else doOp(x.op, opts);
+      for (const x of r.list) if (x.fact) addFact(x.fact); else if (x.omen) foretell(x.omen); else if (x.learn) learn(x.learn); else if (x.promise) promise(x.promise); else doOp(x.op, opts);
+    };
+    /* R24: a promise is recorded open, with its due turn; it is judged from the next turn on, never on the turn it's made */
+    const made = new Set();
+    const promise = (pr) => {
+      const due = pr.due.abs !== undefined ? pr.due.abs : turnNo + pr.due.in;
+      if (due <= turnNo) { errors.push(`A promise is due on a later turn than this one (turn ${turnNo}).`); return; }
+      if (due - turnNo > MAX_AHEAD) { errors.push(`A promise can be due 1 to ${MAX_AHEAD} turns ahead.`); return; }
+      if (readCond(world, pr.cond).test(st)) { errors.push(`That already holds (${pr.cond}), so there's nothing to promise.`); return; }
+      const list = promisesOf(world, st);
+      if (list.filter((v) => v.state === "open").length >= LIMITS.openVows) { errors.push(`Up to ${LIMITS.openVows} promises can be open at once.`); return; }
+      if (list.length >= LIMITS.vows) {
+        /* the world keeps the last LIMITS.vows promises: the oldest settled one is let go, as a recorded change */
+        const old = list.find((v) => v.state !== "open");
+        const so = slot(world, "vow." + old.id); touch(so); so.set(st, "");
+      }
+      const taken = (id) => !!((st.marks && st.marks.vows && st.marks.vows[id]) || (world.marks && world.marks.vows && world.marks.vows[id]));
+      let n = 1;
+      while (taken(`v${world.rev + 1}-${n}`)) n++;
+      const id = `v${world.rev + 1}-${n}`, sl = slot(world, "vow." + id);
+      made.add(id);
+      touch(sl); sl.set(st, `open|${due}|${pr.kind}|${pr.by}|${pr.to}|${pr.cond}|${pr.words}`);
+      const v = promisesOf(world, st).find((x) => x.id === id);
+      beat("promise", `${v.who.charAt(0).toUpperCase() + v.who.slice(1)} promises ${v.toName} ${v.words}, by turn ${due}.`);
     };
     let omens = 0;
     const foretell = (om) => {
@@ -1632,6 +1868,8 @@
       if (ln && !ln.error) { errors.push(`${ln.name} is learned only through the world itself: a rule, an event, a choice or a discovery.`); continue; }
       const om = readOmen(world, clause);
       if (om) { if (om.error) errors.push(om.error); else if (pendingEvent) errors.push(`First answer "${pendingEvent.title}": choose 1 to ${pendingEvent.choices.length}.`); else if (bySaying(om.change)) errors.push(KNOWN_ONLY); else foretell(om); continue; }
+      const pr = readPromise(world, clause);
+      if (pr) { if (pr.error) errors.push(pr.error); else if (pendingEvent) errors.push(`First answer "${pendingEvent.title}": choose 1 to ${pendingEvent.choices.length}.`); else promise(pr); continue; }
       const mem = readMemory(world, clause);
       if (mem) { if (mem.error) errors.push(mem.error); else addFact(mem.fact); continue; }
       if ((m = /^roll\s+(\d{0,2})d(\d{1,4})\s*(?:([+\-−])\s*(\d{1,4}))?(?:\s+(?:vs\.?|against|dc)\s*(\d{1,5}))?(?:\s+then\s+(.+?))?(?:\s+else\s+(.+))?$/i.exec(clause))) {
@@ -1773,6 +2011,16 @@
         if (met()) { touch(sl); sl.set(st, true); beat("meanwhile", `${who}: the pursuit is over (${a.goal}).`); }
       }
       stamp();
+      quests();
+      /* R24: promises are judged after the quests, and a kept or broken one's consequences can open, win or lose a quest
+         this same turn */
+      if (keep()) { stamp(); quests(); }
+      discover(); stamp();
+      draw(moved); stamp();
+      /* and what the world's own reactions did (a quest won or lost, an event's effects) ripples last */
+      if (rippling) ripple(mid, midFacts, "", false);
+    }
+    function quests() {
       for (const q of world.quests || []) {
         if (questState(world, st, q) === "waiting") {
           if (!readCond(world, q.opens).test(st)) continue;
@@ -1788,10 +2036,26 @@
           beat("quest", `The chance is gone: ${q.title}.`);
         }
       }
-      discover(); stamp();
-      draw(moved); stamp();
-      /* and what the world's own reactions did (a quest won or lost, an event's effects) ripples last */
-      if (rippling) ripple(mid, midFacts, "", false);
+    }
+    /* each open promise made before this turn: kept if its condition holds now, broken if its due turn ends without it.
+       The beat names the cause, then the kind's own consequences (and nothing else) run. */
+    function keep() {
+      let any = false;
+      for (const v of promisesOf(world, st)) {
+        if (v.state !== "open" || made.has(v.id)) continue;
+        const k = kindOfPromise(world, v.kind), held = readCond(world, v.cond).test(st);
+        if (!held && turnNo < v.due) continue;
+        const sl = slot(world, "vow." + v.id);
+        touch(sl); sl.set(st, sl.get(st).replace(/^open/, `${held ? "kept" : "broken"}@${turnNo}`));
+        const who = v.who.charAt(0).toUpperCase() + v.who.slice(1);
+        if (held) beat("kept", `Promise kept: ${who} promised ${v.toName} ${v.words}, and now ${v.cond}.`);
+        else beat("broken", `Promise broken: ${who} promised ${v.toName} ${v.words} by turn ${v.due}, and turn ${v.due} ${v.due === turnNo ? "ended" : "went by"} without it.`);
+        const q = vowConsequences(world, k, v), then = q.error ? "" : q[held ? "kept" : "broken"];
+        if (q.error) errors.push(q.error);
+        else if (then) runList(then, { clamp: true, forced: true });
+        any = true;
+      }
+      return any;
     }
     function draw(moved) {
       if (chose || (st.marks && st.marks.pending) || !some(world.events)) return;
@@ -1827,7 +2091,7 @@
       edit: rules, pursuits, quests, discoveries, events and standings answer only turns, so a correction is never a deed. */
   function proposeEdit(world, path, raw) {
     const ok = world && Array.isArray(world.fields) && validateWorld(world).ok;
-    const sl = ok && !["pending"].includes(path) && !/^(?:rule|time)\./.test(String(path)) ? slot(world, path) : null;
+    const sl = ok && !["pending"].includes(path) && !/^(?:rule|time|vow)\./.test(String(path)) ? slot(world, path) : null;
     const base = { kind: "edit", worldId: world && world.id, baseRev: world && world.rev, action: "", narration: "", changes: [], factsAdded: [], rolls: [], story: [], errors: [] };
     if (!sl) return { ...base, ok: false, errors: ["That field isn't in this world."] };
     const r = sl.parse(raw);
@@ -1932,6 +2196,7 @@
     Agenda: { key: "agendas", max: LIMITS.agendas, prefix: "ag", name: (x) => x.goal, check: checkAgenda, make: makeAgenda },
     Knowledge: { key: "knowledge", max: LIMITS.knowledge, prefix: "kn", name: (x) => x.name, check: checkKnowledge, make: makeKnowledge },
     Standing: { key: "standings", max: LIMITS.standings, prefix: "sd", name: (x, w) => `the standing ${standingName(w, x)}`, check: checkStanding, make: makeStanding },
+    PromiseKind: { key: "promiseKinds", max: LIMITS.promiseKinds, prefix: "pk", name: (x) => `the kind of promise ${x.name}`, check: checkPromiseKind, make: makePromiseKind },
   };
   const tidy = (v) => (v == null ? "" : String(v).trim());
   const setOpt = (o, k, v) => { const t = tidy(v); if (t) o[k] = t; else delete o[k]; };
@@ -2007,6 +2272,12 @@
     setOpt(k, "learned", input.learned === undefined && old ? old.learned : input.learned);
     return { item: k };
   }
+  /* R24: a kind of promise, and what keeping and breaking one does ({to} and {by} stand for the names) */
+  function makePromiseKind(input, w, old) {
+    const k = { id: old ? old.id : tidy(input.id) || newId("pk"), name: tidy(input.name === undefined && old ? old.name : input.name) };
+    for (const x of ["kept", "broken", "text"]) setOpt(k, x, input[x] === undefined && old ? old[x] : input[x]);
+    return { item: k };
+  }
   /* deeds come as [{ on, by, text? }] or as lines "taking from the Shrine: -2" */
   function makeStanding(input, w, old) {
     let who = old ? old.who : null;
@@ -2052,7 +2323,7 @@
   }
   /** add/update/remove one item of a collection on a working copy of the world, keeping its references whole. */
   function defineItem(next, change) {
-    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest|Item|Agenda|Knowledge|Standing)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
+    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest|Item|Agenda|Knowledge|Standing|PromiseKind)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
     const items = next[kind.key] || [];
     const i = verb === "add" ? -1 : items.findIndex((x) => x.id === change.id);
     if (verb !== "add" && i < 0) return { error: `That ${m[2].toLowerCase()} isn't in this world.` };
@@ -2272,7 +2543,8 @@
       case "addItem": case "updateItem": case "removeItem":
       case "addAgenda": case "updateAgenda": case "removeAgenda":
       case "addKnowledge": case "updateKnowledge": case "removeKnowledge":
-      case "addStanding": case "updateStanding": case "removeStanding": {
+      case "addStanding": case "updateStanding": case "removeStanding":
+      case "addPromiseKind": case "updatePromiseKind": case "removePromiseKind": {
         const r = defineItem(next, change);
         if (r.error) return { ok: false, code: r.code || "invalid", error: r.error };
         note = r.note;
@@ -2341,6 +2613,8 @@
       }
       default: return { ok: false, error: "Unknown change." };
     }
+    const held = vowHold(world, next);
+    if (held) return { ok: false, code: "invalid", error: held };
     pruneTime(next);
     const at = opts.now || nowIso();
     const entry = { rev: world.rev + 1, kind: "define", at, note, digestBefore: digest(world), digestAfter: digest(next) };
@@ -2378,7 +2652,7 @@
     const name = tidy(opts.name) || `${world.name} · from turn ${st.turns}`.slice(0, LIMITS.name);
     const w = { id: opts.id || newId("w"), schemaVersion: SCHEMA, rev: 1, createdAt: at, updatedAt: at, visibility: "private-local", name, premise: world.premise,
       seed: mix(world.seed, world.id, rev, "branch") };
-    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items", "kinds", "entities", "agendas", "knowledge", "standings"]) if (st[k] !== undefined) w[k] = clone(st[k]);
+    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds"]) if (st[k] !== undefined) w[k] = clone(st[k]);
     w.turns = 0;
     /* what was foretold keeps its distance: "3 turns from now" stays 3 turns from the branch's first turn */
     if (w.marks && w.marks.due) for (const id of Object.keys(w.marks.due)) {
@@ -2387,6 +2661,11 @@
     }
     /* and what already happened keeps its age: something 4 turns ago is still 4 turns ago on the branch */
     if (w.marks && w.marks.time) for (const k of Object.keys(w.marks.time)) w.marks.time[k] -= st.turns;
+    /* R24: a promise keeps its distance too: due "2 turns from now" stays so, and one kept 3 turns ago still was */
+    if (w.marks && w.marks.vows) for (const id of Object.keys(w.marks.vows)) {
+      const v = /^(open|kept|broken)(?:@(-?\d+))?\|(-?\d+)\|(.*)$/.exec(w.marks.vows[id]);
+      if (v) w.marks.vows[id] = `${v[1]}${v[2] !== undefined ? "@" + (Number(v[2]) - st.turns) : ""}|${Number(v[3]) - st.turns}|${v[4]}`;
+    }
     w.origin = { worldId: world.id, rev, digest: r.entry.digestAfter, name: world.name.slice(0, LIMITS.name), turn: st.turns };
     w.log = [sealed({ rev: 1, kind: "define", at, note: "World created", digestAfter: digest(w) }, [])];
     const chk = validateWorld(w);
@@ -2559,6 +2838,8 @@
       if ((world.entities || []).some((e) => ((kindOf(world, e.kind) || {}).fields || []).length)) v("<Codex entry> <Trait> +N / : value", "Moves or sets a codex entry's trait.");
       if (some(world.places)) v("go to <Place>", "Travels; the road may cost what the world says it costs.");
       if (restful(world)) v("rest", "The party rests where it is for the turn; the world's own rest rules, pursuits and events answer. It can't be combined with travel.");
+      if (some(world.promiseKinds)) v("[<Name>] promise <Who> to <what> | that <condition> by turn N | within N turns [as <kind of promise>]",
+        "Records a promise to a person, place or codex entry. The world keeps it when its condition holds and counts it broken when its turn ends without it; what follows is the world's own.");
       if (some(world.items)) {
         v("get/use/drop <Item>", "Moves or spends an item.");
         if (some(world.characters)) v("give <Item> to <Name>", "Hands an item to someone.");
@@ -2592,6 +2873,7 @@
         ...(pending ? ["Do anything but choose while an event is waiting."] : []),
         ...(some(world.standings) ? ["Move a standing (values marked follows: deeds) by saying so: it moves only by the deeds the world names, and by its own rules and events."] : []),
         ...(some(world.knowledge) ? ["Make the party learn something by saying so: it is learned only through the world's own rules, events, choices and discoveries."] : []),
+        ...(some(world.promiseKinds) ? ["Keep or break a promise by saying so: it is kept only when its condition holds and broken only when its turn ends without it.", "Promise anything to someone the world doesn't have, or anything the world can't check."] : []),
       ],
     };
   }
@@ -2616,6 +2898,7 @@
       memories: [...(world.places || []), ...world.characters, ...(world.entities || [])].map((o) => ({ who: o.name, remembers: memoriesOf(world, o.name).slice(-6) })).filter((x) => x.remembers.length),
       foretold: foretold(world).map((o) => ({ in: o.in, change: o.change })),
       ...ripplesBrief(world),
+      ...promisesBrief(world),
       waiting: pending ? { event: pending.title, text: pending.text, choices: pending.choices.map((c) => c.label) } : null,
       facts: world.facts.slice(-20), recent,
       grammar: man.verbs.map((x) => x.form),
@@ -2636,6 +2919,17 @@
     if (keys.length) out.since = keys.map((k) => ({ what: happeningName(world, k), turns: world.turns - time[k] })).filter((x) => x.what);
     return out;
   }
+  /* R24 in the brief, only in a world that allows promises: its kinds (and what keeping or breaking one does), the
+     promises still open with how long is left, and the last few kept or broken. */
+  function promisesBrief(world) {
+    if (!some(world.promiseKinds)) return {};
+    const all = promisesOf(world), name = (v) => ({ by: v.who, to: v.toName, what: v.words, kind: v.kindName });
+    return { promises: {
+      kinds: world.promiseKinds.map((k) => ({ name: k.name, ...(k.kept ? { kept: k.kept } : {}), ...(k.broken ? { broken: k.broken } : {}), ...(k.text ? { text: k.text } : {}) })),
+      open: all.filter((v) => v.state === "open").map((v) => ({ ...name(v), due: v.due, turnsLeft: v.due - world.turns, keptWhen: v.cond })),
+      settled: all.filter((v) => v.state !== "open").slice(-6).map((v) => ({ ...name(v), [v.state]: v.at })),
+    } };
+  }
   /** fromSuggestion(world, suggestion, registry) -> { ok, action, proposal, cues, dropped } | { ok:false, errors }. */
   function fromSuggestion(world, sug, registry, opts = {}) {
     const errors = [];
@@ -2645,11 +2939,15 @@
     const facts = Array.isArray(sug.facts) ? sug.facts.filter((x) => typeof x === "string").map((x) => x.replace(/[;\n\r]+/g, ", ").trim()).filter(Boolean).slice(0, 4) : [];
     if (narration) {
       const clause = narration.replace(/[.!]$/, "").trim(), e = readEffect(world, clause) || readMemory(world, clause);
-      if (e || restAct(world, clause) || /^in\s+\d+\s+turns?\s*[:,]/i.test(clause) || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
+      const vowed = readPromise(world, clause);
+      if (e || restAct(world, clause) || (vowed && !vowed.error) || /^in\s+\d+\s+turns?\s*[:,]/i.test(clause) || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
     }
     for (const e of effects) {
       if (/;/.test(e)) { errors.push(`"${e}" holds more than one change.`); continue; }
       if (/^(roll|check|choose)\b/i.test(e) || /^fact\s*[:\-–—]/i.test(e) || restAct(world, e)) continue;
+      /* R24: a storyteller may propose a promise; the engine reads every name, the condition and the consequences */
+      const pr = readPromise(world, e);
+      if (pr) { if (pr.error) errors.push(pr.error); continue; }
       const om = readOmen(world, e);
       if (om) { if (om.error) errors.push(om.error); continue; }
       const mem = readMemory(world, e);
@@ -2956,5 +3254,5 @@
   return { SCHEMA, KEY, ACTIVE_KEY, TYPES, LIMITS, validateWorld, createWorld, makeField, parseValue, step, proposeEdit, commit, undo, undoTarget, define,
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
     stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, manifest, isJourney, journeyCost, isRest, restCost, SANDBOX,
-    readDeed, readHappening, deedLines, readDeedLines };
+    readDeed, readHappening, deedLines, readDeedLines, readPromise, promisesOf, readVow };
 });

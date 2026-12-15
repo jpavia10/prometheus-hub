@@ -932,3 +932,26 @@ details.lt-mem ul { margin: 2px 0 0; padding-left: 14px; display: grid; gap: 2px
 .lt-b-time { opacity: .75; font-size: .92em; }
 .lt-rest { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-top: .5rem; }
 .lt-rest-btn span { margin-right: .3rem; }
+
+/* R24 promises: what is owed sits beside what is known; a kept one settles green, a broken one ember, struck through */
+.lt-b-promise { border-color: var(--lavender); } .lt-b-promise span { color: var(--lavender); }
+.lt-b-promise span::before { content: "◇ "; }
+.lt-b-kept { border-color: var(--good); background: linear-gradient(90deg, rgba(159, 230, 194, .1), transparent 70%); } .lt-b-kept span { color: var(--good); }
+.lt-b-kept span::before { content: "◆ "; }
+.lt-b-broken { border-color: var(--lt-ember); background: linear-gradient(90deg, rgba(229, 154, 91, .12), transparent 70%); } .lt-b-broken span { color: var(--lt-ember); }
+.lt-b-broken span::before { content: "✕ "; }
+.lt-vows { padding: 10px 12px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--lavender) 40%, transparent); background: color-mix(in srgb, var(--lavender) 6%, transparent); }
+.lt-vows > small { display: block; font: 600 10.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--lavender); margin-bottom: 6px; }
+.lt-vows ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.lt-vow { font-size: 14px; line-height: 1.4; color: var(--lt-ink2); overflow-wrap: anywhere; border-radius: 8px; }
+.lt-vow b { color: var(--lt-parch); font-weight: 600; }
+.lt-vow small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.lt-vow-mark { font-style: normal; margin-right: 6px; color: var(--lavender); }
+.lt-vow.lt-soon small { color: var(--lt-ember); }
+.lt-vow-k { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.lt-vow-kept .lt-vow-mark, .lt-vow-kept .lt-vow-k { color: var(--good); }
+.lt-vow-broken .lt-vow-mark, .lt-vow-broken .lt-vow-k { color: var(--lt-ember); }
+.lt-vows .lt-vow-broken b { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--lt-ember) 70%, transparent); }
+.lt-v-fresh { animation: lt-v-glow 1.6s ease; }
+@keyframes lt-v-glow { 30% { background: color-mix(in srgb, var(--lavender) 18%, transparent); box-shadow: 0 0 22px color-mix(in srgb, var(--lavender) 35%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .lt-v-fresh { animation: none !important; } }

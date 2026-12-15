@@ -122,6 +122,7 @@
       <section class="lt-sec lt-r2 lt-sec-knowledge"><h3 class="lt-h3">What can be learned</h3><ul class="lt-items lt-knowledge"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-standings"><h3 class="lt-h3">Standing</h3><ul class="lt-items lt-standlist"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-since"><h3 class="lt-h3">Turns since</h3><ul class="lt-items lt-since"></ul></section>
+      <section class="lt-sec lt-r2 lt-sec-promises"><h3 class="lt-h3">Promises</h3><ul class="lt-items lt-promisekinds"></ul><ul class="lt-items lt-vowlist"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-rules"><h3 class="lt-h3">How the world answers</h3><ul class="lt-items lt-rules"></ul><ul class="lt-items lt-events"></ul></section>
       <section class="lt-sec"><h3 class="lt-h3">Facts</h3><ul class="lt-facts"></ul></section>
       <details class="lt-sec lt-define"><summary class="lt-h3">Add a field</summary><div class="lt-addfield"></div></details>
@@ -160,7 +161,7 @@
   if (ST) ST.attach(root);
 
   /* ---------- names for what a change touched ---------- */
-  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings"].some((k) => Array.isArray(w[k]) && w[k].length);
+  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds"].some((k) => Array.isArray(w[k]) && w[k].length);
   const placeName = (id, w = world) => { const p = w && (w.places || []).find((x) => x.id === id); return p ? p.name : id; };
   const eventOf = (id, w = world) => (w && (w.events || []).find((x) => x.id === id)) || null;
   const charName = (id, w = world) => { const c = w && w.characters.find((x) => x.id === id); return c ? c.name : id; };
@@ -179,7 +180,16 @@
     if (/^rule\./.test(path)) return v ? "spent" : "ready";
     if (/^held\./.test(path)) return holderName(v);
     if (/^due\./.test(path)) { const m = /^(\d+):(.+)$/.exec(v || ""); return m ? `${m[2]} on turn ${m[1]}` : "settled"; }
+    if (/^vow\./.test(path)) return vowWords(v);
     return show(v);
+  }
+  /* R24: a promise as the engine records it ("open|6|kind|by|to|condition|words"), in words */
+  function vowWords(v) {
+    const m = /^(open|kept|broken)(?:@(-?\d+))?\|(-?\d+)\|[^|]*\|[^|]*\|[^|]*\|[^|]*\|(.*)$/.exec(v || "");
+    if (!m) return "not made";
+    if (m[1] === "open") return `${m[4]}, by turn ${m[3]}`;
+    const t = Number(m[2]);
+    return `${m[1]} ${t >= 1 ? "on turn " + t : "before this branch"}`;
   }
   function holderName(v, w = world) {
     if (!v) return "the party";
@@ -210,7 +220,7 @@
     for (const e of w.entities || []) for (const k of Object.keys(e.values || {})) v[`e.${e.id}.${k}`] = e.values[k];
     for (const x of w.quests || []) q[x.id] = questOf(w, x);
     for (const sd of w.standings || []) v["s." + sd.id] = sd.value;
-    return { id: w.id, rev: w.rev, v, q, at: (w.marks || {}).at || "", k: ((w.marks || {}).known || []).slice() };
+    return { id: w.id, rev: w.rev, v, q, at: (w.marks || {}).at || "", k: ((w.marks || {}).known || []).slice(), p: { ...((w.marks || {}).vows || {}) } };
   }
   function feel() { felt = still() || !world ? null : snapshot(world); }
   /* the value a key had before the change, or null when it didn't move (or nothing is being felt) */
@@ -513,7 +523,7 @@
   /* ---------- the chronicle ---------- */
   function changeChip(c, undo, i) {
     const up = typeof c.from === "number" && typeof c.to === "number" ? (c.to > c.from ? "up" : "down") : "set";
-    return el("li", { class: "lt-chg lt-" + up + (undo ? " lt-back" : "") + (/^(quest|rule|due|known|time)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, style: i ? `--i:${i}` : null },
+    return el("li", { class: "lt-chg lt-" + up + (undo ? " lt-back" : "") + (/^(quest|rule|due|known|time|vow)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, style: i ? `--i:${i}` : null },
       el("span", { class: "lt-chg-l", text: c.label }), el("span", { class: "lt-chg-f", text: showVal(c.field, c.from) }),
       el("span", { class: "lt-arrow", "aria-label": "to", text: "→" }), el("b", { text: showVal(c.field, c.to) }));
   }
@@ -521,11 +531,11 @@
      limits, the pips it would win or lose. Same words as the chronicle's chips, so a confirmed turn reads the same. */
   const KIND_OF = (p) => (/^quest\./.test(p) ? "quest" : /^lost\./.test(p) ? "lost" : /^opened\./.test(p) ? "opened" : /^rel\./.test(p) ? "bond" : /^char\./.test(p) ? "stat"
     : /^(held|item)\./.test(p) ? "item" : p === "at" ? "place" : /^due\./.test(p) ? "omen" : p === "pending" ? "event" : /^ent\./.test(p) ? "codex"
-    : /^known\./.test(p) ? "known" : /^stand\./.test(p) ? "standing" : /^time\./.test(p) ? "time" : "count");
+    : /^known\./.test(p) ? "known" : /^stand\./.test(p) ? "standing" : /^time\./.test(p) ? "time" : /^vow\./.test(p) ? "promise" : "count");
   function outcomeCard(c, i) {
     const num = typeof c.from === "number" && typeof c.to === "number", up = num ? (c.to > c.from ? "up" : "down") : "set";
     const rg = num ? rangeOf(c.field) : null;
-    return el("li", { class: `lt-chg lt-card lt-${up}` + (/^(quest|rule|due|known|time)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, "data-kind": KIND_OF(c.field || ""), style: `--i:${i}` },
+    return el("li", { class: `lt-chg lt-card lt-${up}` + (/^(quest|rule|due|known|time|vow)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, "data-kind": KIND_OF(c.field || ""), style: `--i:${i}` },
       el("span", { class: "lt-chg-l", text: c.label }),
       num ? el("em", { class: "lt-chg-d", "aria-hidden": "true", text: signed(c.to - c.from) }) : null,
       el("span", { class: "lt-chg-row" }, el("span", { class: "lt-chg-f", text: showVal(c.field, c.from) }), el("span", { class: "lt-arrow", "aria-label": "to", text: "→" }), el("b", { text: showVal(c.field, c.to) })),
@@ -548,12 +558,12 @@
       el("span", { "aria-hidden": "true", text: "☾" }), r.label), r.cost ? el("small", { class: "lt-fine", text: `A rest: ${r.cost}` }) : null);
   }
   const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome", item: "The pack", omen: "Foretold", meanwhile: "Meanwhile",
-    learned: "Learned", standing: "Standing", rest: "Rest", time: "Kept time" };
+    learned: "Learned", standing: "Standing", rest: "Rest", time: "Kept time", promise: "Promised", kept: "Promise kept", broken: "Promise broken" };
   /* a standing beat reads "Old Shrine standing −2: the Silver Bell was taken from Old Shrine." (or "stays at 5" at its limit) */
   const standingWay = (text) => { const m = /^.+? ([+−-])\d+: /.exec(text || ""); return m ? (m[1] === "+" ? "up" : "down") : "held"; };
   function beatView(b) {
     const text = b.kind === "quest" ? b.text.replace(/^Quest complete:\s*/, "") : b.kind === "meanwhile" ? b.text.replace(/^Meanwhile,\s*/, "")
-      : b.kind === "learned" ? b.text.replace(/^Learned:\s*/, "") : b.text;
+      : b.kind === "learned" ? b.text.replace(/^Learned:\s*/, "") : b.kind === "kept" || b.kind === "broken" ? b.text.replace(/^Promise (?:kept|broken):\s*/, "") : b.text;
     if (b.kind === "standing") {
       const way = standingWay(b.text);
       return el("p", { class: "lt-beat lt-b-standing lt-sd-" + way }, el("span", { text: way === "up" ? "Standing rises" : way === "down" ? "Standing falls" : "Standing holds" }), text);
@@ -775,6 +785,26 @@
       el("ul", null, ...list.map((k) => el("li", { class: before && !before.includes(k.id) ? "lt-k-new" : null },
         el("i", { class: "lt-k-mark", "aria-hidden": "true", text: "✧" }), el("b", { text: k.name }), k.text ? el("span", { text: " " + k.text }) : null))));
   }
+  /* R24 promises on the stage: what is still owed, with its due turn, and the last few kept or broken. Only in a world
+     whose author defined a kind of promise. A promise just kept or broken glows once; with reduced motion it holds still. */
+  function promisesView() {
+    if (!(world.promiseKinds || []).length || !E.promisesOf) return null;
+    const all = E.promisesOf(world), open = all.filter((v) => v.state === "open"), done = all.filter((v) => v.state !== "open").slice(-3).reverse();
+    if (!open.length && !done.length) return null;
+    const before = felt && felt.id === world.id && felt.rev !== world.rev ? felt.p : null;
+    const fresh = (v) => !!before && before[v.id] !== (world.marks.vows || {})[v.id];
+    const who = (v) => v.who.charAt(0).toUpperCase() + v.who.slice(1);
+    const left = (v) => (v.in <= 0 ? "overdue" : v.in === 1 ? "due next turn" : `due turn ${v.due} · ${v.in} turns left`);
+    return el("div", { class: "lt-vows", role: "group", "aria-label": "Promises" }, el("small", { text: "Promises" }),
+      el("ul", null,
+        ...open.map((v) => el("li", { class: "lt-vow lt-vow-open" + (v.in <= 1 ? " lt-soon" : "") + (fresh(v) ? " lt-v-fresh" : ""), "data-vow": v.id },
+          el("i", { class: "lt-vow-mark", "aria-hidden": "true", text: "◇" }), el("b", { text: `${who(v)} to ${v.toName}` }), " ", v.words, el("small", { text: ` · ${left(v)}` }))),
+        ...done.map((v) => el("li", { class: `lt-vow lt-vow-${v.state}` + (fresh(v) ? " lt-v-fresh" : ""), "data-vow": v.id },
+          el("i", { class: "lt-vow-mark", "aria-hidden": "true", text: v.state === "kept" ? "◆" : "✕" }),
+          el("span", { class: "lt-vow-k", text: v.state === "kept" ? "Kept" : "Broken" }), " ", el("b", { text: `${who(v)} to ${v.toName}` }), " ", v.words,
+          el("small", { text: Number.isInteger(v.at) && v.at >= 1 ? ` · turn ${v.at}` : "" })))),
+      all.length - open.length > 3 ? el("p", { class: "lt-fine", text: `and ${all.length - open.length - 3} more kept or broken before` }) : null);
+  }
   function renderScene() {
     scene.replaceChildren();
     scene.hidden = !world || creating || !(r2(world) || world.fields.length || world.characters.length);
@@ -818,9 +848,10 @@
       stage.append(el("ul", { class: "lt-party", "aria-label": "The cast" }, ...world.characters.map((c) => personView(c, held))));
       if (rels.length) stage.append(el("ul", { class: "lt-bonds", "aria-label": "Bonds" }, ...rels.map(bondView)));
     }
-    const sds = standingsView(), kv = knownView();
+    const sds = standingsView(), kv = knownView(), vw = promisesView();
     if (sds) stage.append(sds);
     if (kv) stage.append(kv);
+    if (vw) stage.append(vw);
     if ((world.items || []).length) stage.append(packView(held, here, marks));
     /* quests still waiting for their chance stay hidden on the table; a lost one stays, struck through, so the loss is seen */
     const qs = (world.quests || []).filter((q) => questOf(world, q) !== "waiting");
@@ -1057,6 +1088,15 @@
     $(".lt-since").replaceChildren(...since.map((x) => el("li", { class: "lt-item" }, el("b", { text: x.what }),
       el("small", { text: x.turns === 0 ? "this turn" : x.turns === 1 ? "1 turn ago" : `${x.turns} turns ago` }))));
     $(".lt-sec-since").hidden = !since.length;
+    /* R24: the kinds of promise this world keeps (what keeping and breaking one does) and every promise it records */
+    items(".lt-promisekinds", "promiseKinds", "PromiseKind", (k) => [el("b", { text: k.name }),
+      el("small", { text: (k.kept ? `Kept: ${k.kept}` : "Kept: nothing follows but the record") + " · " + (k.broken ? `Broken: ${k.broken}` : "Broken: nothing follows but the record") }),
+      k.text ? el("span", { text: k.text }) : null]);
+    const vows = (world.promiseKinds || []).length && E.promisesOf ? E.promisesOf(world) : [];
+    $(".lt-vowlist").replaceChildren(...vows.map((v) => el("li", { class: "lt-item lt-vow-" + v.state },
+      el("b", { text: `${v.who.charAt(0).toUpperCase() + v.who.slice(1)} to ${v.toName}: ${v.words}` }),
+      el("small", { text: (v.state === "open" ? `Open, due turn ${v.due}` : `${v.state === "kept" ? "Kept" : "Broken"}${Number.isInteger(v.at) && v.at >= 1 ? " on turn " + v.at : ""}`) + ` · kept when ${v.cond} · ${v.kindName}` }))));
+    if ((world.promiseKinds || []).length) $(".lt-sec-promises").hidden = false;
     renderDefs();
     const add = $(".lt-addfield");
     if (!add.firstChild) {
@@ -1156,6 +1196,11 @@
       { k: "value", label: "Starts at", ph: "0", num: true },
       { k: "min", label: "Lowest", ph: "-10", num: true }, { k: "max", label: "Highest", ph: "10", num: true },
       { k: "deeds", label: "Deeds that move it, one per line", area: true, max: 2000, wide: true, ph: "taking from Old Shrine: -2\nchoosing Tell the truth: +1 — Word gets around." }] },
+    { kind: "PromiseKind", title: "Add a kind of promise", note: "Once this world has a kind of promise, a turn can make one: “Mara promises Sefa to bring the Ledger page by turn 6”, “promise Harbor Watch that Harbor Watch standing >= 2 within 3 turns”, or “… as an Oath” for a kind other than the first. A rule, an event or a choice can make one the same way. Each turn the world keeps a promise when its condition holds, and counts it broken when its turn ends without it. Only what you write here follows, in the world's own words, with {to} for the one promised and {by} for the one who promised. Rules, events and quests can ask “kept a promise to Sefa”, “broke a promise to Sefa” or “owes a promise to Sefa”.", fields: [
+      { k: "name", label: "Name", max: 40, ph: "Word" },
+      { k: "kept", label: "When kept (optional)", max: 500, wide: true, ph: "{by} and {to} Trust +1" },
+      { k: "broken", label: "When broken (optional)", max: 500, wide: true, ph: "{by} and {to} Trust -2; {to} remembers: {by} broke the promise" },
+      { k: "text", label: "What it means (optional)", area: true, max: 500, wide: true, ph: "Given lightly, remembered long." }] },
     { kind: "Look", title: "Light, scenery, weather and sound", note: "Cues come from the capability registry. Planned ones stand in with their fallback until their engine arrives, or wait silently if they have none. The look never changes the world itself." },
   ];
   const defForms = new Map();
@@ -1175,6 +1220,8 @@
     if (k && kind !== "Knowledge") asks.push(`knows ${k.name}`, `doesn't know ${k.name}`);
     if (sd) asks.push(`${standingLabel(sd)} >= 1`);
     if (happening) asks.push(`turns since ${happening} >= 3`);
+    const owed = (world.promiseKinds || []).length ? (world.characters[0] || (world.places || [])[0] || (world.entities || [])[0]) : null;
+    if (owed) asks.push(`kept a promise to ${owed.name}`, `broke a promise to ${owed.name}`);
     if (!asks.length) return "";
     const then = k && kind !== "Quest" && kind !== "Knowledge" ? ` ${kind === "Event" ? "Then, or a choice's Then," : kind === "Agenda" ? "What they do" : "Then"} can say “learn ${k.name}”.` : "";
     return `This world can also ask: ${asks.map((x) => `“${x}”`).join(", ")}.${then}`;
@@ -1186,6 +1233,7 @@
       f.det.hidden = (kind === "Relation" && world.characters.length < 2) || (kind === "Look" && !REG) || ((kind === "Trait" || kind === "Entity") && !(world.kinds || []).length);
       if (kind === "Agenda") f.det.hidden = !world.characters.length && !(world.entities || []).length;
       if (kind === "Standing") f.det.hidden = !(world.places || []).length && !(world.entities || []).length;
+      if (kind === "PromiseKind") f.det.hidden = !world.characters.length && !(world.places || []).length && !(world.entities || []).length;
       for (const sel of f.form.querySelectorAll("select[data-standers]")) {
         const v = sel.value;
         sel.replaceChildren(...(world.places || []).concat(world.entities || []).map((x) => el("option", { value: x.name, text: x.name })));
@@ -1272,6 +1320,7 @@
     if (kind === "Agenda") { set("who", it.who); set("goal", it.goal); set("when", it.when); set("then", it.then); set("until", it.until); set("text", it.text); }
     if (kind === "Entity") { set("kind", it.kind); set("name", it.name); set("place", it.place ? placeName(it.place) : ""); set("text", it.text); for (const s of f.form.querySelectorAll("select[data-kinds]")) s.disabled = true; }
     if (kind === "Knowledge") { set("name", it.name); set("learned", it.learned); set("text", it.text); }
+    if (kind === "PromiseKind") { set("name", it.name); set("kept", it.kept); set("broken", it.broken); set("text", it.text); }
     if (kind === "Standing") {
       set("who", standerName(it.who)); set("label", it.label); set("value", it.value); set("min", it.min); set("max", it.max);
       set("deeds", E.deedLines ? E.deedLines(it.deeds) : "");
@@ -1530,13 +1579,15 @@
       return;
     }
     const none = !p.changes.length && !p.rolls.length && !p.factsAdded.length && !(p.story || []).length;
-    const reacts = (p.story || []).some((b) => ["rule", "quest", "event", "meanwhile", "learned", "standing"].includes(b.kind));
+    const reacts = (p.story || []).some((b) => ["rule", "quest", "event", "meanwhile", "learned", "standing", "kept", "broken"].includes(b.kind));
     const ripples = (p.story || []).some((b) => b.kind === "learned" || b.kind === "standing");
+    const vowed = (p.story || []).some((b) => b.kind === "kept" || b.kind === "broken");
     prop.append(...[el("p", { class: "lt-tk", text: `If this happens · turn ${world.turns + 1}` }, tale ? el("em", { class: "lt-by", text: tellerName(tale.source) }) : null),
       ...turnBody(p, true),
       tale ? taleView(tale) : null,
       none ? el("p", { class: "lt-fine", text: "Story only. No field changes." }) : null,
-      reacts ? el("p", { class: "lt-fine", text: ripples ? "Includes how the world answers: what the party learns and how others come to regard it, named with their cause. Nothing is saved until you confirm."
+      reacts ? el("p", { class: "lt-fine", text: vowed ? "Includes how the world answers: a promise kept or broken, named with its cause, and only what this world says follows. Nothing is saved until you confirm."
+        : ripples ? "Includes how the world answers: what the party learns and how others come to regard it, named with their cause. Nothing is saved until you confirm."
         : "Includes how the world answers: its rules, quests, events and what others pursue meanwhile. Nothing is saved until you confirm." }) : null,
       el("div", { class: "lt-acts" },
         el("button", { class: "btn quiet small", type: "button", "data-act": "cancel" }, "Cancel"),
