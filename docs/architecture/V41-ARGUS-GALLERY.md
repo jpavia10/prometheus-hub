@@ -19,3 +19,8 @@ Prior push checks failed STAGE-1 because the protected-safe stage had only two r
 ## Main ancestry reconciliation
 
 Candidate tree reconciled against main 23b8b795. Exactly two overlapping files required resolution: sw.js and DEPLOY_STAMP.txt. Preserved current main worker behavior and all 534 existing shell entries, added five Argus entries and advanced the matching cache/stamp. All other Argus changes retained as original blobs; all unrelated files are from current main. This is a branch-only integration checkpoint, not a production merge or owner-data migration. Native CI still required.
+
+
+## Exact viewer release and direct gallery lock
+
+Run 49602056983 reached the first real photo reload and failed the immediate viewer URL release assertion after closing its dialog. Native close events can be queued after the dialog disappears; cleanup is now synchronous on explicit close/cancel/hash exit, idempotent for native close, and cannot invalidate a newly opened viewer. Refresh preserves the selected exact reference. The isolated gallery also adopts the existing casual passcode display gate: no IDB open before unlock, late scans fail closed, lock/pagehide clear rendered metadata and object URLs, and protected rows remain untouched. This is UI privacy, not encryption. Browser regression covers actual direct locked entry, unlock, exact photo and re-lock. No personal data accessed; native verification pending.
