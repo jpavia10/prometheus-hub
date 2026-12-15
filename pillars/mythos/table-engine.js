@@ -107,7 +107,8 @@
     return { schemaVersion: w.schemaVersion, fields: w.fields, values: w.values, facts: w.facts, characters: w.characters,
       places: some(w.places), charFields: some(w.charFields), relations: some(w.relations), rules: some(w.rules), events: some(w.events),
       quests: some(w.quests), marks: normMarks(w.marks), items: some(w.items), kinds: some(w.kinds), entities: some(w.entities), agendas: some(w.agendas),
-      knowledge: some(w.knowledge), standings: some(w.standings), promiseKinds: some(w.promiseKinds), markets: some(w.markets) };
+      knowledge: some(w.knowledge), standings: some(w.standings), promiseKinds: some(w.promiseKinds), markets: some(w.markets),
+      tracks: some(w.tracks) /* R27 */ };
   }
   /* marks: where the party is, the event waiting for an answer, rules that fire once and have fired, quests done. */
   function normMarks(m) {
@@ -140,7 +141,7 @@
   /* The parts of the state a definition change replaced, kept on its log entry so history can be walked back through it.
      Only parts that changed are kept; a change too large to keep (over LIMITS.prior, or past LIMITS.priorTotal for the whole log) is recorded without it, and history
      before it then can't be rebuilt, as in R1. */
-  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets"];
+  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets", "tracks"];
   function priorOf(before, after) {
     const a = stateOf(before), b = stateOf(after), out = {};
     for (const k of PRIOR_KEYS) if (canonical(a[k] === undefined ? null : a[k]) !== canonical(b[k] === undefined ? null : b[k])) out[k] = a[k] === undefined ? null : clone(a[k]);
@@ -155,8 +156,8 @@
      "quest.<id>" (a quest that's done). slot(w, path) reads, parses and writes the value behind a path. */
   const ID = /^[a-z0-9-]{1,64}$/;
   const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets"].some((k) => some(w[k]));
-  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen|stand|known|vow|stock)\.[a-z0-9-]{1,64}|time\.(?:done|lost|opened|known|event|arrive|leave)\.[a-z0-9-]{1,64}|time\.rest(?:\.[a-z0-9-]{1,64})?)$/;
-  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile", "learned", "standing", "rest", "time", "promise", "kept", "broken", "trade"];
+  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen|stand|known|vow|stock|env)\.[a-z0-9-]{1,64}|time\.(?:done|lost|opened|known|event|arrive|leave)\.[a-z0-9-]{1,64}|time\.rest(?:\.[a-z0-9-]{1,64})?)$/;
+  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile", "learned", "standing", "rest", "time", "promise", "kept", "broken", "trade", "environment"];
   const lower = (s) => String(s).toLowerCase();
   function work(w) {
     const st = { ...w, values: { ...w.values }, facts: w.facts.slice(), characters: w.characters.map((c) => (c.stats ? { ...c, stats: { ...c.stats } } : { ...c })) };
@@ -165,6 +166,7 @@
     if (w.items) st.items = w.items.map((x) => ({ ...x }));
     if (w.entities) st.entities = w.entities.map((e) => (e.values ? { ...e, values: { ...e.values } } : { ...e }));
     if (w.markets) st.markets = w.markets.map((mk) => ({ ...mk, goods: mk.goods.map((g) => ({ ...g })) }));
+    if (w.tracks) st.tracks = w.tracks.map((t) => ({ ...t })); /* R27 */
     const m = normMarks(w.marks);
     if (m) st.marks = clone(m); else delete st.marks;
     return st;
@@ -235,6 +237,7 @@
     if (!c || /[;\n]/.test(c) || !okText(c, LIMITS.fact)) return { error: "A foretold change is one change, in plain words." };
     if (/^in\s+\d/i.test(c)) return { error: "A foretold change can't foretell another." };
     if (tradeClause(w, c)) return { error: TRADE_NOW };
+    const ev = readEnvEffect(w, c); if (ev) return { error: ev.error || envSaid(trackOf(w, ev.track)) }; /* R27 */
     if (/^fact\s*[:\-–—]\s*\S/i.test(c)) return { change: c };
     const mem = readMemory(w, c);
     if (mem) return mem.error ? mem : { change: c };
@@ -425,6 +428,7 @@
         get: (s) => s.standings.find((x) => x.id === sd.id).value, set: (s, v) => { s.standings.find((x) => x.id === sd.id).value = v; } };
     }
     if ((m = /^stock\.([a-z0-9-]{1,64})$/.exec(path))) return stockSlot(w, path, m[1]);
+    if ((m = /^env\.([a-z0-9-]{1,64})$/.exec(path))) return envSlot(w, path, m[1]); /* R27 */
     if ((m = /^time\.(.+)$/.exec(path))) {
       const key = m[1], what = happeningName(w, key);
       if (!what) return null;
@@ -501,6 +505,7 @@
     let m;
     if (!t) return { error: "A condition is empty." };
     if (/^always$/i.test(t)) return { test: () => true };
+    const env = readEnvCond(w, t); if (env) return env; /* R27: "Weather is Storm" */
     /* R19: "knows <something>", "doesn't know <something>" and "turns since <happening> >= N". A world's own field or
        trait whose name happens to begin the same way is read as itself first. */
     if (some(w.knowledge) && (m = /^(?:(?:the party|we|everyone)\s+)?(knows?|(?:does\s+not|doesn['’]t|do\s+not|don['’]t)\s+know|not\s+knows?)\s+(.+)$/i.exec(t)) && !findTarget(w, t, true)) {
@@ -590,6 +595,7 @@
     if (!w) return false;
     if ((w.rules || []).some((r) => restWhen(w, r.when)) || (w.agendas || []).some((a) => restWhen(w, a.when)) || (w.events || []).some((e) => has(e, "when") && restWhen(w, e.when))) return true;
     if ((w.markets || []).some((mk) => has(mk, "restock") && restWhen(w, mk.restock))) return true; /* R25: a market that restocks on a rest */
+    if ((w.tracks || []).some((t) => has(t, "rest") || (t.on || []).some((x) => restWhen(w, x)))) return true; /* R27: a track a rest moves on */
     const restKey = (k) => k === "rest" || /^rest\./.test(k);
     if ((w.standings || []).some((sd) => (sd.deeds || []).some((d) => { const x = readDeed(w, d.on); return x.kind === "happen" && restKey(x.key); }))) return true;
     for (const k of watchedKeys(w)) if (restKey(k)) return true;
@@ -643,6 +649,8 @@
         if (pr.error) return pr;
         list.push({ promise: pr }); continue;
       }
+      const env = readEnvEffect(w, c); /* R27: "advance Tide", "Weather turns to Storm" */
+      if (env) { if (env.error) return env; list.push({ env }); continue; }
       const e = readEffect(w, c);
       if (!e) return { error: `"${c}" isn't a change I can read.` };
       if (e.error) return e;
@@ -1349,6 +1357,331 @@
     return out;
   }
 
+  /* ---------- R27 fictional environment: the world's own time of day, seasons, weather, tides ----------
+     tracks: [{ id, name, kind: "cycle" | "table", states: [{ id, name, text?, weight?, lasts?, cues? }], state, since,
+       every?, journey?, rest?, on?: [<when>], text? }]
+     A track is something about the invented world that changes by itself, in the world's own terms: a time of day, a
+     season, a weather, a tide. A cycle goes through its states in order; a table draws its next state by weight, with a
+     seeded draw of its own (never the turn's dice), so the same world, turn and seed always draw the same. It moves on:
+     - with time: a state lasts its own "lasts" (or the track's "every") turns, counted from the turn it began ("since");
+       a journey or a rest can take more than one turn of a track's time ("journey", "rest");
+     - on its own moments ("on": any rule's when, such as "on rest", "every journey", "every 3 turns", "while at Sea");
+     - by the world's own effects: a rule, event, choice, pursuit or kept or broken promise that says "advance Tide",
+       "redraw Weather" or "Weather turns to Storm".
+     Never by saying so: a told turn, a roll's branch or a storyteller's answer that tries is refused. The author may set a
+     track by hand (a recorded, undoable edit). Every move is an ordinary recorded change at env.<id>, valued
+     "<state id>@<turn it began>", with an "environment" beat that names the cause ("Night falls: 4 turns have passed since
+     Dusk."). Conditions read "<Track> is <State>" / "is not". Each state may name presentation cues (weather, light,
+     scenery, ambience); present() plays them through the registry, so an unsupported cue is never shown, and nothing here
+     reads real weather, time or place. A world without tracks keeps no trace of any of this. */
+  const ENV = { tracks: 8, states: 12, on: 4, cues: 4, lasts: 999, span: 99, steps: 12 };
+  const ENV_KINDS = ["particles", "light", "background", "ambience"];
+  const ENV_VALUE = /^([a-z0-9-]{1,64})@(-?\d{1,7})$/;
+  const trackOf = (w, id) => ((w && w.tracks) || []).find((t) => t.id === id) || null;
+  const trackByName = (w, name) => byName(w.tracks, name, (t) => t.name);
+  const envState = (t, id) => t.states.find((x) => x.id === id) || null;
+  const envLasts = (t, id) => { const x = envState(t, id); return x && has(x, "lasts") ? x.lasts : t.every; };
+  const envTimed = (t) => has(t, "every") || t.states.some((x) => has(x, "lasts"));
+  const envSaid = (t) => `${t.name} follows the world's own time and rules, so it can't be changed by saying so.`;
+  const envNames = (t) => andList(t.states.map((x) => x.name)).replace(/ and ([^,]*)$/, " or $1");
+  function checkTrack(t) {
+    if (!plain(t) || !ID.test(t.id) || !keysOnly(t, ["id", "name", "kind", "states", "state", "since", "every", "journey", "rest", "on", "text"])) return ["An environment track is damaged."];
+    const errs = [], who = okName(t.name, LIMITS.label) ? t.name : "An environment track";
+    if (!okName(t.name, LIMITS.label) || /[;,|@]/.test(t.name)) errs.push(`An environment track needs a name of up to ${LIMITS.label} characters, without commas.`);
+    if (!["cycle", "table"].includes(t.kind)) errs.push(`${who} is either a cycle or a table.`);
+    if (!optText(t, "text", LIMITS.text)) errs.push(`${who}: its description is limited to ${LIMITS.text} characters.`);
+    const bad = (k, max) => has(t, k) && (!Number.isSafeInteger(t[k]) || t[k] < 1 || t[k] > max);
+    if (bad("every", ENV.lasts)) errs.push(`${who}: each state lasts 1 to ${ENV.lasts} turns.`);
+    for (const k of ["journey", "rest"]) if (bad(k, ENV.span)) errs.push(`${who}: a ${k} takes 1 to ${ENV.span} turns of its time.`);
+    if (has(t, "on") && (!Array.isArray(t.on) || !t.on.length || t.on.length > ENV.on || !t.on.every((x) => okName(x, 200) && !/;/.test(x)))) errs.push(`${who}: 1 to ${ENV.on} moments that move it on (leave them out when there are none).`);
+    if (!Array.isArray(t.states) || t.states.length < 2 || t.states.length > ENV.states) return errs.concat([`${who} has 2 to ${ENV.states} states.`]);
+    for (const x of t.states) {
+      if (!plain(x) || !ID.test(x.id) || !keysOnly(x, ["id", "name", "text", "weight", "lasts", "cues"])) { errs.push(`${who}: a state is damaged.`); continue; }
+      if (!okName(x.name, LIMITS.label) || /[;,|@]/.test(x.name)) errs.push(`${who}: a state needs a name of up to ${LIMITS.label} characters, without commas.`);
+      if (!optText(x, "text", 200)) errs.push(`${who}, ${x.name}: what the story says is limited to 200 characters.`);
+      if (has(x, "weight") && (!Number.isSafeInteger(x.weight) || x.weight < 1 || x.weight > 100)) errs.push(`${who}, ${x.name}: a weight is 1 to 100.`);
+      if (has(x, "lasts") && (!Number.isSafeInteger(x.lasts) || x.lasts < 1 || x.lasts > ENV.lasts)) errs.push(`${who}, ${x.name}: it lasts 1 to ${ENV.lasts} turns.`);
+      if (has(x, "cues")) {
+        if (!Array.isArray(x.cues) || !x.cues.length || x.cues.length > ENV.cues) errs.push(`${who}, ${x.name}: 1 to ${ENV.cues} cues (leave them out when there are none).`);
+        else for (const c of x.cues) errs.push(...(plain(c) ? checkCue({ when: "always", ...c }) : ["A presentation cue is damaged."]).map((e) => `${who}, ${x.name}: ${e}`));
+      }
+    }
+    if (errs.length) return errs;
+    if (new Set(t.states.map((x) => x.id)).size !== t.states.length || new Set(t.states.map((x) => lower(x.name))).size !== t.states.length) errs.push(`${who}: two states share a name.`);
+    if (!envState(t, t.state)) errs.push(`${who} is in a state it doesn't have.`);
+    if (!Number.isSafeInteger(t.since) || Math.abs(t.since) > 9999999) errs.push(`${who}: the turn its state began is damaged.`);
+    return errs;
+  }
+  /* across the world: names stay unambiguous for conditions and effects, and no state began on a turn not yet played */
+  function checkTracks(w) {
+    const errs = [], mine = new Set();
+    const taken = new Set(targets(w).flatMap((x) => x.lc).concat([...(w.places || []), ...w.characters, ...(w.entities || []), ...(w.knowledge || [])].map((x) => lower(x.name))));
+    for (const t of w.tracks) {
+      const n = lower(t.name);
+      if (mine.has(n)) errs.push(`Two environment tracks are called ${t.name}.`);
+      if (taken.has(n)) errs.push(`${t.name} is already the name of something else in this world.`);
+      if (t.since > w.turns) errs.push(`${t.name}: its state began on a turn not yet played.`);
+      mine.add(n);
+    }
+    return errs;
+  }
+  function envScriptErrs(w) {
+    const errs = [];
+    for (const t of w.tracks || []) for (const x of t.on || []) { const r = readTrigger(w, x); if (r.error) errs.push(`${t.name}: ${r.error}`); }
+    return errs;
+  }
+  /** The slot of one track: its value is "<state id>@<turn it began>"; an author may set it by a state's name. */
+  function envSlot(w, path, id) {
+    const t = trackOf(w, id);
+    if (!t) return null;
+    const def = { id: "env", label: t.name, type: "env", options: t.states.map((x) => x.name) };
+    const parse = (raw) => {
+      const s = typeof raw === "string" ? raw.trim() : "", m = ENV_VALUE.exec(s);
+      if (m) return envState(t, m[1]) && Number(m[2]) <= (w.turns || 0) ? { value: s } : { error: `That isn't a state ${t.name} can be in here.` };
+      const x = byName(t.states, s, (y) => y.name);
+      /* set by hand, a state begins now; naming the state it is already in leaves it as it is */
+      return x ? { value: x.id === t.state ? `${t.state}@${t.since}` : `${x.id}@${w.turns || 0}` } : { error: `${t.name} can be ${envNames(t)}.` };
+    };
+    return { path, label: t.name, type: "env", def, track: t.id, parse,
+      show: (v) => { const m = ENV_VALUE.exec(String(v)), x = m && envState(t, m[1]); return x ? x.name : String(v); },
+      get: (s) => { const x = trackOf(s, t.id); return `${x.state}@${x.since}`; },
+      set: (s, v) => { const m = ENV_VALUE.exec(v), x = s.tracks.find((y) => y.id === t.id); x.state = m[1]; x.since = Number(m[2]); } };
+  }
+  /** "Weather is Storm", "the tide is not High", "Time of day = Night". A world's own field read the same way comes first. */
+  function readEnvCond(w, text) {
+    if (!some(w.tracks)) return null;
+    const lt = lower(text).replace(/^the\s+/, "");
+    for (const t of w.tracks.slice().sort((a, b) => b.name.length - a.name.length)) {
+      const n = lower(t.name).replace(/^the\s+/, "");
+      if (!lt.startsWith(n)) continue;
+      const m = /^\s*(is not|isn['’]t|is|==|=|!=)\s*(.+)$/.exec(lt.slice(n.length));
+      if (!m || findTarget(w, text, true)) continue;
+      const x = byName(t.states, m[2], (y) => y.name);
+      if (!x) return { error: `${t.name} can be ${envNames(t)}.` };
+      const yes = !/^(?:is not|isn|!=)/.test(m[1]);
+      return { test: (s) => { const y = trackOf(s, t.id); return !!y && (y.state === x.id) === yes; } };
+    }
+    return null;
+  }
+  /** "advance Tide", "advance the Weather by 2", "redraw Weather", "Weather turns to Storm", "set the Tide to Low".
+      -> { track, steps } | { track, to } | { error } | null. Read in the world's own effects; refused when told. */
+  function readEnvEffect(w, clause) {
+    if (!w || !some(w.tracks)) return null;
+    const c = String(clause == null ? "" : clause).trim().replace(/[.!]$/, "").trim();
+    let m, t;
+    if ((m = /^(?:advance|redraw|draw)\s+(?:the\s+)?(.+?)(?:\s+(?:by\s+)?(\d{1,2})(?:\s+(?:steps?|times?))?)?$/i.exec(c)) && (t = trackByName(w, m[1]))) {
+      const n = m[2] ? Number(m[2]) : 1;
+      return n >= 1 && n <= ENV.steps ? { track: t.id, steps: n } : { error: `${t.name} moves on 1 to ${ENV.steps} steps at a time.` };
+    }
+    if ((m = /^(?:the\s+)?(.+?)\s+(?:turns?|changes?|shifts?|becomes?|goes)\s+to\s+(.+)$/i.exec(c) || /^set\s+(?:the\s+)?(.+?)\s+to\s+(.+)$/i.exec(c)) && (t = trackByName(w, m[1]))) {
+      const x = byName(t.states, m[2], (y) => y.name);
+      return x ? { track: t.id, to: x.id } : { error: `${t.name} can be ${envNames(t)}.` };
+    }
+    return null;
+  }
+  /* the next state: a cycle's next in order, or a table's weighted draw (d of total, for the beat) */
+  function envNext(t, cur, roll) {
+    if (t.kind === "table") {
+      const total = t.states.reduce((n, x) => n + (x.weight || 1), 0), d = 1 + Math.floor(roll() * total);
+      let sum = 0;
+      return { state: t.states.find((x) => (sum += x.weight || 1) >= d), d, total };
+    }
+    const i = t.states.findIndex((x) => x.id === cur);
+    return { state: t.states[(i + 1) % t.states.length] };
+  }
+  function envBeat(t, from, nx, why) {
+    const was = envState(t, from), to = nx.state, drawn = nx.total ? `, drawn ${nx.d} of ${nx.total}` : "";
+    if (to.id === from) return `${t.name} holds at ${to.name}: ${why}${drawn}.`;
+    const head = to.text ? to.text.replace(/[.!]+$/, "") : `${t.name} turns from ${was ? was.name : from} to ${to.name}`;
+    return `${head}: ${why}${drawn}.`;
+  }
+  const envRoll = (w, t, ctx) => () => rng(mix(ctx.seed, w.id, w.rev, "env", t.id, ctx.draws++))();
+  /** A turn's passing for every track: time first (a journey or a rest may take longer), then its own moments.
+      ctx: { seed, turn, draws, apply(slot, value, beats) } from step(). */
+  function envTurn(w, st, ctx, moved, rested) {
+    for (const t of w.tracks || []) {
+      const sl = slot(w, "env." + t.id), cur = trackOf(st, t.id), roll = envRoll(w, t, ctx), beats = [];
+      let state = cur.state, since = cur.since;
+      const put = (nx, why) => { beats.push(envBeat(t, state, nx, why)); state = nx.state.id; };
+      if (envTimed(t)) {
+        const span = moved ? t.journey || 1 : rested ? t.rest || 1 : 1;
+        let note = span > 1 ? `; the ${moved ? "journey" : "rest"} took ${span} turns` : "", dur, n = 0;
+        since -= span - 1;
+        while ((dur = envLasts(t, state)) && ctx.turn - since >= dur && n++ < ENV.steps) {
+          const was = envState(t, state).name;
+          since += dur;
+          put(envNext(t, state, roll), `${dur} turn${dur === 1 ? " has" : "s have"} passed since ${was}${note}`);
+          note = "";
+        }
+      }
+      for (const on of t.on || []) {
+        const tr = readTrigger(w, on);
+        if (tr.error) continue;
+        const fires = tr.kind === "every" ? ctx.turn % tr.n === 0 : tr.kind === "journey" ? moved : tr.kind === "rest" ? rested : tr.kind === "while" ? tr.cond.test(st) : !tr.cond.test(w) && tr.cond.test(st);
+        if (!fires) continue;
+        since = ctx.turn;
+        put(envNext(t, state, roll), tr.kind === "journey" ? "the party travelled" : tr.kind === "rest" ? "the party rested" : tr.kind === "every" ? (tr.n === 1 ? "a turn has passed" : `every ${tr.n} turns`)
+          : tr.kind === "while" ? on : `now ${on}`);
+        break;
+      }
+      const v = `${state}@${since}`;
+      if (v !== sl.get(st) || beats.length) ctx.apply(sl, v, beats);
+    }
+  }
+  /* who in the world moved a track, read from the effect list that did it */
+  function envSource(w, text) {
+    const r = (w.rules || []).find((x) => x.then === text);
+    if (r) return `so the rule “${r.name}” says`;
+    const a = (w.agendas || []).find((x) => x.then === text);
+    if (a) return `${actorName(w, a.who)} saw to it`;
+    for (const e of w.events || []) {
+      if (e.then === text) return `as ${e.title} came`;
+      for (const c of e.choices || []) if (c.then === text || c.else === text) return `after “${c.label}”`;
+    }
+    return "as the world's own rules say";
+  }
+  /** One effect from the world's own rules, events, choices, pursuits or promises: advance, redraw or turn to a state. */
+  function envMove(w, st, ctx, op, text) {
+    const t = trackOf(w, op.track), sl = slot(w, "env." + t.id), cur = trackOf(st, t.id), roll = envRoll(w, t, ctx), why = envSource(w, text), beats = [];
+    let state = cur.state;
+    if (op.to) {
+      if (op.to === state) return;
+      beats.push(envBeat(t, state, { state: envState(t, op.to) }, why)); state = op.to;
+    } else for (let i = 0; i < op.steps; i++) { const nx = envNext(t, state, roll); beats.push(envBeat(t, state, nx, why)); state = nx.state.id; }
+    ctx.apply(sl, `${state}@${ctx.turn}`, beats);
+  }
+  /** The cues the tracks' current states ask for; ones the registry lists as available come first, so a planned cue's
+      fallback never takes the place of the real one. */
+  function envCues(w, registry) {
+    const caps = checkRegistry(registry), out = [];
+    for (const t of w.tracks || []) { const x = envState(t, t.state); for (const c of (x && x.cues) || []) out.push({ cue: c.cue, params: c.params, source: "environment" }); }
+    const rank = (c) => { const cap = caps && caps.get(c.cue); return cap && cap.status === "available" ? 0 : 1; };
+    return out.map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((x) => x[0]);
+  }
+  /** Checks a track's cues against the capability registry: each must be in it, be weather, light, scenery or
+      ambience, and use only settings the registry gives, within their limits. -> [errors] */
+  function envCueErrors(t, registry) {
+    const caps = checkRegistry(registry), errs = [];
+    if (!caps || !t) return errs;
+    for (const x of t.states || []) for (const c of (x && x.cues) || []) {
+      const cap = caps.get(c.cue), at = `${t.name}, ${x.name}`;
+      if (!cap) { errs.push(`${at}: there's no cue called ${c.cue}.`); continue; }
+      if (!ENV_KINDS.includes(cap.kind)) { errs.push(`${at}: ${c.cue} isn't weather, light, scenery or ambience.`); continue; }
+      for (const [k, v] of Object.entries(c.params || {})) {
+        const spec = plain(cap.params) ? cap.params[k] : null;
+        if (!spec) errs.push(`${at}: ${c.cue} has no setting called ${k}.`);
+        else if (spec.type === "enum" && !(spec.options || []).includes(v)) errs.push(`${at}: ${c.cue} ${k} is one of ${(spec.options || []).join(", ")}.`);
+        else if (spec.type === "number" && (typeof v !== "number" || (typeof spec.min === "number" && v < spec.min) || (typeof spec.max === "number" && v > spec.max))) errs.push(`${at}: ${c.cue} ${k} is a number from ${spec.min} to ${spec.max}.`);
+        else if (spec.type === "string" && typeof v !== "string") errs.push(`${at}: ${c.cue} ${k} is a word.`);
+      }
+    }
+    return errs;
+  }
+  /* how a track moves on, in words */
+  function envMoves(t) {
+    const out = [];
+    if (has(t, "every")) out.push(`each state lasts ${t.every} turn${t.every === 1 ? "" : "s"}${t.states.some((x) => has(x, "lasts")) ? " unless it says otherwise" : ""}`);
+    else for (const x of t.states) if (has(x, "lasts")) out.push(`${x.name} lasts ${x.lasts} turn${x.lasts === 1 ? "" : "s"}`);
+    if (envTimed(t) && has(t, "journey")) out.push(`a journey takes ${t.journey} turns of it`);
+    if (envTimed(t) && has(t, "rest")) out.push(`a rest takes ${t.rest} turns of it`);
+    for (const x of t.on || []) out.push(/^(?:every|on|each|after|while|when)\b/i.test(x) ? x : `when ${x}`);
+    out.push("and by the world's own rules");
+    return out;
+  }
+  /** Each track as it stands, for the table and the storyteller: the state now, how long it has held and what comes next. */
+  function environmentOf(world) {
+    return (world.tracks || []).map((t) => {
+      const x = envState(t, t.state), lasts = envLasts(t, t.state), i = t.states.indexOf(x);
+      return { id: t.id, name: t.name, kind: t.kind, now: x.name, text: x.text || "", since: t.since, held: (world.turns || 0) - t.since, states: t.states.map((y) => y.name),
+        ...(t.kind === "cycle" ? { next: t.states[(i + 1) % t.states.length].name } : {}), ...(lasts ? { changesIn: Math.max(1, lasts - ((world.turns || 0) - t.since)) } : {}),
+        moves: envMoves(t), cues: (x.cues || []).map((c) => c.cue) };
+    });
+  }
+  function envManifest(world) {
+    return some(world.tracks) ? { tracks: world.tracks.map((t) => ({ name: t.name, kind: t.kind, now: envState(t, t.state).name, states: t.states.map((x) => x.name), moves: envMoves(t),
+      reads: `${t.name} is ${t.states[0].name}` })) } : {};
+  }
+  function envBrief(world) {
+    return some(world.tracks) ? { environment: environmentOf(world).map((e) => ({ track: e.name, now: e.now, ...(e.text ? { text: e.text } : {}), turnsSoFar: e.held,
+      ...(e.next ? { next: e.next } : { next: "drawn by weight" }), ...(e.changesIn ? { changesIn: e.changesIn } : {}), movesOn: e.moves })) } : {};
+  }
+  const ENV_CANNOT = "Change an environment track (a time of day, a season, the weather, a tide) by saying so, in narration or an effect: it moves only with time, journeys and rests, and by the world's own rules. Conditions may read it (\"Weather is Storm\").";
+  /* the world sheet writes states one to a line: "Night, lasts 4, cue light.mood tone=dark — Night falls." */
+  function stateLines(t) {
+    return ((t && t.states) || []).map((x) => [x.name, has(x, "lasts") ? `lasts ${x.lasts}` : "", has(x, "weight") ? `weight ${x.weight}` : "",
+      ...(x.cues || []).map((c) => `cue ${c.cue}${Object.entries(c.params || {}).map(([k, v]) => ` ${k}=${v}`).join("")}`)].filter(Boolean).join(", ") + (x.text ? ` — ${x.text}` : "")).join("\n");
+  }
+  function readStateLines(text) {
+    const states = [];
+    for (const line of String(text == null ? "" : text).split(/\n+/)) {
+      const l = line.trim();
+      if (!l) continue;
+      const cut = /^(.*?)\s+[—–|]\s*(.*)$/.exec(l) || /^(.*?)\s+-\s+(.*)$/.exec(l);
+      const parts = (cut ? cut[1] : l).split(/\s*,\s*/), x = { name: parts[0].trim() };
+      for (const p of parts.slice(1)) {
+        let m;
+        if ((m = /^lasts\s+(\d{1,4})(?:\s+turns?)?$/i.exec(p))) x.lasts = Number(m[1]);
+        else if ((m = /^weight\s+(\d{1,3})$/i.exec(p))) x.weight = Number(m[1]);
+        else if ((m = /^cue\s+([a-z][a-z0-9.-]{0,40})(?:\s+(.*))?$/i.exec(p))) {
+          const params = {};
+          for (const kv of String(m[2] || "").trim().split(/\s+(?=[a-z][a-zA-Z0-9]{0,23}\s*=)/).filter(Boolean)) {
+            const q = /^([a-z][a-zA-Z0-9]{0,23})\s*=\s*(.+)$/.exec(kv.trim());
+            if (!q) return { error: `Write a cue's settings as “kind=rain strength=0.8” (“${kv}” isn't one).` };
+            const v = q[2].trim();
+            params[q[1]] = /^-?\d+(?:\.\d+)?$/.test(v) ? Number(v) : v === "true" ? true : v === "false" ? false : v;
+          }
+          (x.cues = x.cues || []).push(Object.keys(params).length ? { cue: m[1].toLowerCase(), params } : { cue: m[1].toLowerCase() });
+        } else return { error: `Write a state as “Night, lasts 4, cue light.mood tone=dark — Night falls.” (“${p}” isn't something a state can have).` };
+      }
+      if (cut && cut[2].trim()) x.text = cut[2].trim();
+      states.push(x);
+    }
+    return { states };
+  }
+  /* states come as [{ name, … }] or as lines; a state keeps its id (and the track its state) across a redefinition */
+  function makeTrack(input, w, old) {
+    const pick = (k) => (input[k] === undefined && old ? old[k] : input[k]);
+    const kind = lower(tidy(pick("kind")) || "cycle");
+    const t = { id: old ? old.id : tidy(input.id) || newId("tk"), name: tidy(pick("name")), kind: /table|draw|weigh|random/.test(kind) ? "table" : /cycle|order|turn/.test(kind) ? "cycle" : kind };
+    const raw = pick("states"), rs = Array.isArray(raw) ? { states: raw } : readStateLines(raw);
+    if (rs.error) return rs;
+    const used = new Set(), states = [];
+    for (const s of rs.states) {
+      if (!plain(s)) return { error: "A state is damaged." };
+      const name = tidy(s.name), was = old && old.states.find((y) => lower(y.name) === lower(name));
+      let id = tidy(s.id) || (was && was.id) || lower(name).normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "state";
+      for (let n = 2; used.has(id); n++) id = `${id.replace(/-\d+$/, "")}-${n}`;
+      used.add(id);
+      const x = { id, name };
+      setOpt(x, "text", s.text);
+      for (const k of ["weight", "lasts"]) if (s[k] !== undefined && s[k] !== null && tidy(s[k]) !== "") x[k] = Number(tidy(s[k]));
+      if (Array.isArray(s.cues) && s.cues.length) x.cues = s.cues.map((c) => (plain(c) && plain(c.params) && Object.keys(c.params).length ? { cue: c.cue, params: { ...c.params } } : { cue: plain(c) ? c.cue : c }));
+      states.push(x);
+    }
+    t.states = states;
+    if (old) {
+      const keep = states.find((x) => x.id === old.state);
+      if (!keep) { const o = envState(old, old.state); return { error: `${old.name} is ${o ? o.name : "in that state"} now, so that state can't go. Set ${old.name} to another state by hand first.` }; }
+      t.state = keep.id; t.since = old.since;
+    } else {
+      const start = tidy(input.start), x = start ? byName(states, start, (y) => y.name) : states[0];
+      if (start && !x) return { error: `${t.name || "The track"} has no state called "${start}".` };
+      t.state = x ? x.id : ""; t.since = w.turns || 0;
+    }
+    for (const k of ["every", "journey", "rest"]) { const v = pick(k); if (v !== undefined && v !== null && tidy(v) !== "") t[k] = Number(tidy(v)); }
+    const on = pick("on"), lines = Array.isArray(on) ? on.map(tidy).filter(Boolean) : tidy(on).split(/\n+/).map((x) => x.trim()).filter(Boolean);
+    if (lines.length) t.on = lines;
+    setOpt(t, "text", pick("text"));
+    return { item: t };
+  }
+  /** add/update/remove a track; with opts.registry its cues are checked against the capability registry */
+  function defineTrack(next, change, opts) {
+    const r = defineItem(next, change);
+    if (r.error || !r.item || !opts.registry) return r;
+    const bad = envCueErrors(r.item, opts.registry);
+    return bad.length ? { error: bad[0] } : r;
+  }
+
   /* ---------- R2 shapes ---------- */
   const okName = (s, n = 80) => okText(s, n) && !!s.trim() && s === s.trim();
   const keysOnly = (o, allowed) => Object.keys(o).every((k) => allowed.includes(k));
@@ -1530,6 +1863,7 @@
     errs.push(...listErrs(w, "standings", LIMITS.standings, checkStanding, "Standings"));
     errs.push(...listErrs(w, "promiseKinds", LIMITS.promiseKinds, checkPromiseKind, "Kinds of promise"));
     errs.push(...listErrs(w, "markets", TRADE.markets, checkMarket, "Markets"));
+    errs.push(...listErrs(w, "tracks", ENV.tracks, checkTrack, "Environment tracks")); /* R27 */
     if (errs.length) return errs;
     if (some(w.promiseKinds) && new Set(w.promiseKinds.map((k) => lower(k.name))).size !== w.promiseKinds.length) errs.push("Two kinds of promise share a name.");
     const places = w.places || [], cfs = w.charFields || [];
@@ -1585,6 +1919,7 @@
       }
     }
     if (some(w.markets)) errs.push(...checkMarkets(w));
+    if (some(w.tracks)) errs.push(...checkTracks(w)); /* R27 */
     const pairs = new Set();
     for (const r of w.relations || []) {
       if (!w.characters.some((c) => c.id === r.a) || !w.characters.some((c) => c.id === r.b)) errs.push(`${r.label} joins someone who isn't in the world.`);
@@ -1684,6 +2019,7 @@
       if (fixed.trim()) add(`${k.name}, when ${x}`, readList(w, fixed, { inPromise: true }));
     }
     errs.push(...tradeScriptErrs(w));
+    errs.push(...envScriptErrs(w)); /* R27 */
     return errs;
   }
 
@@ -1844,7 +2180,7 @@
     if (!Number.isSafeInteger(w.turns) || w.turns < 0) errors.push("The turn count must be a whole number.");
     if (!Array.isArray(w.log) || !w.log.length || w.log.length > LIMITS.log) errors.push(`The log keeps 1 to ${LIMITS.log} entries.`);
     for (const k of Object.keys(w)) if (!["id", "schemaVersion", "rev", "createdAt", "updatedAt", "visibility", "name", "premise", "seed", "fields", "values", "facts", "characters", "turns", "log",
-      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets"].includes(k)) errors.push(`Unknown world property ${k}.`);
+      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets", "tracks"].includes(k)) errors.push(`Unknown world property ${k}.`);
     if (!errors.length) errors.push(...checkModel(w));
     /* the history is only worth checking once the current state itself is sound */
     if (!errors.length) errors.push(...historyChecked(w));
@@ -2207,6 +2543,7 @@
       for (const [sl, v] of r.moves) { touch(sl); sl.set(st, v); }
       beat("trade", dealBeat(world, st, d));
     };
+    const envCtx = { seed: s, turn: turnNo, draws: 0, apply: (sl, v, texts) => { touch(sl); sl.set(st, v); for (const x of texts) beat("environment", x); } }; /* R27 */
     /* R19: what the party learns and the standing it has come only from the world itself, never from saying so */
     const bySaying = (text) => { const r = readList(world, text); return !r.error && r.list.some((x) => x.learn || (x.op && x.op.slot.standing)); };
     const notBySaying = (sl) => errors.push(`${sl.label} follows what the party does, so it can't be changed by saying so.`);
@@ -2218,6 +2555,7 @@
         const mem = readMemory(world, c);
         if (mem) { if (mem.error) errors.push(mem.error); else addFact(mem.fact); continue; }
         if (tradeClause(world, c)) { errors.push(TRADE_NOW); continue; }
+        const ev = readEnvEffect(world, c); if (ev) { errors.push(ev.error || envSaid(trackOf(world, ev.track))); continue; } /* R27 */
         const e = readEffect(world, c);
         if (!e) { errors.push(`"${c}" isn't a change I can read${where ? " " + where : ""}.`); continue; }
         if (e.error) { errors.push(e.error); continue; }
@@ -2235,7 +2573,7 @@
     const runList = (text, opts) => {
       const r = readList(world, text);
       if (r.error) { errors.push(r.error); return; }
-      for (const x of r.list) if (x.fact) addFact(x.fact); else if (x.omen) foretell(x.omen); else if (x.learn) learn(x.learn); else if (x.promise) promise(x.promise); else doOp(x.op, opts);
+      for (const x of r.list) if (x.fact) addFact(x.fact); else if (x.omen) foretell(x.omen); else if (x.learn) learn(x.learn); else if (x.promise) promise(x.promise); else if (x.env) envMove(world, st, envCtx, x.env, text); else doOp(x.op, opts);
     };
     /* R24: a promise is recorded open, with its due turn; it is judged from the next turn on, never on the turn it's made */
     const made = new Set();
@@ -2364,6 +2702,7 @@
         else trade(tr);
         continue;
       }
+      const ev = readEnvEffect(world, clause); if (ev) { errors.push(ev.error || envSaid(trackOf(world, ev.track))); continue; } /* R27: never by saying so */
       const e = readEffect(world, clause);
       if (e && e.error) { errors.push(e.error); continue; }
       if (e) {
@@ -2413,6 +2752,7 @@
         const kept = memoriesOf(st, p.name).slice(-2);
         if (kept.length) beat("place", `${p.name} remembers: ${kept.join("; ")}.`);
       }
+      if (some(world.tracks)) envTurn(world, st, envCtx, moved, rested); /* R27: time passes for the world's own environment */
       /* R19: what the action itself did (an answer, an arrival, a taking, a memory, a discovery) ripples first, so the
          world's rules, pursuits, quests and events can answer it this same turn */
       discover(); stamp();
@@ -2546,7 +2886,7 @@
     const r = sl.parse(raw);
     if (r.error) return { ...base, action: `${sl.label} = ${raw}`, ok: false, errors: [r.error] };
     const cur = sl.get(world);
-    const shown = sl.type === "place" ? (r.value ? placeOf(world, r.value).name : "nowhere") : typeof r.value === "boolean" ? (r.value ? "yes" : "no") : r.value;
+    const shown = sl.show ? sl.show(r.value) : sl.type === "place" ? (r.value ? placeOf(world, r.value).name : "nowhere") : typeof r.value === "boolean" ? (r.value ? "yes" : "no") : r.value;
     const p = { ...base, action: `${sl.label} = ${shown}`, changes: r.value === cur ? [] : [{ field: sl.path, label: sl.label, from: cur, to: r.value }] };
     if (!p.changes.length) return { ...p, ok: false, errors: [`${sl.label} is already ${shown}.`] };
     const after = applyChanges(world, p.changes), story = [];
@@ -2647,6 +2987,7 @@
     Standing: { key: "standings", max: LIMITS.standings, prefix: "sd", name: (x, w) => `the standing ${standingName(w, x)}`, check: checkStanding, make: makeStanding },
     PromiseKind: { key: "promiseKinds", max: LIMITS.promiseKinds, prefix: "pk", name: (x) => `the kind of promise ${x.name}`, check: checkPromiseKind, make: makePromiseKind },
     Market: { key: "markets", max: TRADE.markets, prefix: "mk", name: (x, w) => `trade at ${traderName(w, x)}`, check: checkMarket, make: makeMarket },
+    Track: { key: "tracks", max: ENV.tracks, prefix: "tk", name: (x) => `the environment track ${x.name}`, check: checkTrack, make: makeTrack }, /* R27 */
   };
   const tidy = (v) => (v == null ? "" : String(v).trim());
   const setOpt = (o, k, v) => { const t = tidy(v); if (t) o[k] = t; else delete o[k]; };
@@ -2773,7 +3114,7 @@
   }
   /** add/update/remove one item of a collection on a working copy of the world, keeping its references whole. */
   function defineItem(next, change) {
-    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest|Item|Agenda|Knowledge|Standing|PromiseKind|Market)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
+    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest|Item|Agenda|Knowledge|Standing|PromiseKind|Market|Track)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
     const items = next[kind.key] || [];
     const i = verb === "add" ? -1 : items.findIndex((x) => x.id === change.id);
     if (verb !== "add" && i < 0) return { error: `That ${m[2].toLowerCase()} isn't in this world.` };
@@ -3005,6 +3346,7 @@
         note = r.note;
         break;
       }
+      case "addTrack": case "updateTrack": case "removeTrack": { const r = defineTrack(next, change, opts); if (r.error) return { ok: false, code: "invalid", error: r.error }; note = r.note; break; } /* R27 */
       case "addKind": case "updateKind": case "removeKind":
       case "addTrait": case "updateTrait": case "removeTrait":
       case "addEntity": case "updateEntity": case "removeEntity": {
@@ -3107,7 +3449,7 @@
     const name = tidy(opts.name) || `${world.name} · from turn ${st.turns}`.slice(0, LIMITS.name);
     const w = { id: opts.id || newId("w"), schemaVersion: SCHEMA, rev: 1, createdAt: at, updatedAt: at, visibility: "private-local", name, premise: world.premise,
       seed: mix(world.seed, world.id, rev, "branch") };
-    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets"]) if (st[k] !== undefined) w[k] = clone(st[k]);
+    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets", "tracks"]) if (st[k] !== undefined) w[k] = clone(st[k]);
     w.turns = 0;
     /* what was foretold keeps its distance: "3 turns from now" stays 3 turns from the branch's first turn */
     if (w.marks && w.marks.due) for (const id of Object.keys(w.marks.due)) {
@@ -3121,6 +3463,7 @@
       const v = /^(open|kept|broken)(?:@(-?\d+))?\|(-?\d+)\|(.*)$/.exec(w.marks.vows[id]);
       if (v) w.marks.vows[id] = `${v[1]}${v[2] !== undefined ? "@" + (Number(v[2]) - st.turns) : ""}|${Number(v[3]) - st.turns}|${v[4]}`;
     }
+    if (w.tracks) for (const t of w.tracks) t.since -= st.turns; /* R27: a state keeps its age on the branch */
     w.origin = { worldId: world.id, rev, digest: r.entry.digestAfter, name: world.name.slice(0, LIMITS.name), turn: st.turns };
     w.log = [sealed({ rev: 1, kind: "define", at, note: "World created", digestAfter: digest(w) }, [])];
     const chk = validateWorld(w);
@@ -3233,6 +3576,7 @@
     if (judged.length && judged[judged.length - 1].outcome === "failure") req.push({ cue: "effect.quake", params: { strength: 0.35 }, source: "dice" });
     else if (judged.length) req.push({ cue: "effect.ripple", params: { color: "cyan" }, source: "dice" });
     if (entry && entry.kind === "undo") req.push({ cue: "transition.rewind", source: "undo" });
+    req.push(...envCues(world, registry)); /* R27: the tracks' own states, before the world's general look */
     for (const c of world.presentation || []) {
       const cond = /^always$/i.test(c.when) ? { test: () => true } : readCond(world, c.when);
       if (!cond.error && cond.test(world)) req.push({ cue: c.cue, params: c.params, source: "world" });
@@ -3323,7 +3667,7 @@
       verbs, values,
       names: { places: (world.places || []).map((p) => p.name), people: world.characters.map((c) => c.name), items: (world.items || []).map((x) => x.name), codex: (world.entities || []).map((e) => e.name) },
       render: { now: all.filter(live).map((c) => c.id), later: all.filter((c) => !live(c)).map((c) => ({ id: c.id, ...(c.fallback ? { standsIn: c.fallback } : {}) })) },
-      environment: { fictional: true, cues: env, note: "This world's weather, light and sound are its own. Real-world weather, time and place are never read here and never decide what happens." },
+      environment: { fictional: true, cues: env, note: "This world's weather, light and sound are its own. Real-world weather, time and place are never read here and never decide what happens.", ...envManifest(world) },
       limits: { effects: 8, facts: 4, cues: 6, narration: 600 },
       cannot: [
         "Invent a value, stat, place, person, item, codex entry or bond the world doesn't have. The player adds those.",
@@ -3335,6 +3679,7 @@
         ...(some(world.standings) ? ["Move a standing (values marked follows: deeds) by saying so: it moves only by the deeds the world names, and by its own rules and events."] : []),
         ...(some(world.knowledge) ? ["Make the party learn something by saying so: it is learned only through the world's own rules, events, choices and discoveries."] : []),
         ...(some(world.promiseKinds) ? ["Keep or break a promise by saying so: it is kept only when its condition holds and broken only when its turn ends without it.", "Promise anything to someone the world doesn't have, or anything the world can't check."] : []),
+        ...(some(world.tracks) ? [ENV_CANNOT] : []),
         ...(some(world.markets) ? ["Set a price, a market's stock or what it deals in, or trade where no market is: prices and stock are the market's own, moved only by trades, its restock and the price shifts its author wrote."] : []),
       ],
     };
@@ -3362,6 +3707,7 @@
       ...ripplesBrief(world),
       ...promisesBrief(world),
       ...(some(world.markets) ? { trade: tradeBrief(world) } : {}),
+      ...envBrief(world),
       waiting: pending ? { event: pending.title, text: pending.text, choices: pending.choices.map((c) => c.label) } : null,
       facts: world.facts.slice(-20), recent,
       grammar: man.verbs.map((x) => x.form),
@@ -3405,9 +3751,11 @@
       const vowed = readPromise(world, clause);
       if (e || restAct(world, clause) || (vowed && !vowed.error) || tradeClause(world, clause) || /^in\s+\d+\s+turns?\s*[:,]/i.test(clause) || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
     }
+    if (narration && readEnvEffect(world, narration.replace(/[.!]$/, "").trim())) errors.push("The narration would change the world by itself, so it was set aside."); /* R27 */
     for (const e of effects) {
       if (/;/.test(e)) { errors.push(`"${e}" holds more than one change.`); continue; }
       if (/^(roll|check|choose)\b/i.test(e) || /^fact\s*[:\-–—]/i.test(e) || restAct(world, e)) continue;
+      const ev = readEnvEffect(world, e); if (ev) { errors.push(ev.error || envSaid(trackOf(world, ev.track))); continue; } /* R27 */
       /* R24: a storyteller may propose a promise; the engine reads every name, the condition and the consequences */
       const pr = readPromise(world, e);
       if (pr) { if (pr.error) errors.push(pr.error); continue; }
@@ -3720,5 +4068,6 @@
     replay, digest, sha256, canonical, createStore, importWorld, exportWorld, placeField, verifyHistory, idbLedger, CLAIM_TTL, SETTLE,
     stateAt, branch, timeline, present, resolveCues, suggestActions, modelBrief, fromSuggestion, readCond, readTrigger, readCheck, BEATS, whereIs, itemByName, readMemory, memoriesOf, readOmen, foretold, recap, questState, manifest, isJourney, journeyCost, isRest, restCost, SANDBOX,
     readDeed, readHappening, deedLines, readDeedLines, readPromise, promisesOf, readVow,
-    readTrade, tradeHere, goodsLines, readGoodsLines, priceLines, readPriceLines };
+    readTrade, tradeHere, goodsLines, readGoodsLines, priceLines, readPriceLines,
+    readEnvEffect, environmentOf, envCueErrors, stateLines, readStateLines };
 });

@@ -956,6 +956,23 @@ details.lt-mem ul { margin: 2px 0 0; padding-left: 14px; display: grid; gap: 2px
 @keyframes lt-v-glow { 30% { background: color-mix(in srgb, var(--lavender) 18%, transparent); box-shadow: 0 0 22px color-mix(in srgb, var(--lavender) 35%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .lt-v-fresh { animation: none !important; } }
 
+/* R27 the world's own environment: a quiet strip of its time, season, weather or tide, in the world's own words.
+   Only a world with a track shows it. A state that just changed glows once; reduced motion holds it still. */
+.lt-env { padding: 10px 12px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--cyan) 30%, transparent); background: linear-gradient(120deg, color-mix(in srgb, var(--cyan) 6%, transparent), transparent 75%); }
+.lt-env > small { display: block; font: 600 10.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
+.lt-env ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.lt-env-t { font-size: 14px; line-height: 1.4; color: var(--lt-ink2); overflow-wrap: anywhere; border-radius: 8px; }
+.lt-env-n { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.lt-env-t b { color: var(--lt-parch); font-weight: 600; }
+.lt-env-t small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.lt-env-new { animation: lt-env-glow 1.8s ease; }
+@keyframes lt-env-glow { 30% { background: color-mix(in srgb, var(--cyan) 16%, transparent); box-shadow: 0 0 22px color-mix(in srgb, var(--cyan) 30%, transparent); } }
+.lt-b-environment { border-color: color-mix(in srgb, var(--cyan) 60%, transparent); } .lt-b-environment span { color: var(--cyan); }
+.lt-b-environment span::before { content: "◐ "; }
+.lt-b-environment.lt-env-holds { opacity: .8; }
+.lt-chg[data-path^="env."] { border-style: dotted; }
+@media (prefers-reduced-motion: reduce) { .lt-env-new { animation: none !important; } }
+
 /* R25 trade: a market panel where the party is, its goods priced in the world's own things; a stall under lamplight.
    Only a world with a market shows it. Counts tick only when motion is allowed; reduced motion holds everything still. */
 .lt-markets { display: grid; gap: 10px; }

@@ -395,3 +395,60 @@ R18 engine's own record hashes, the eight migration fixtures and the unchanged c
   good has one price in one countable, with no lot sizes; an item lying at the place can't be bought into; the teller
   loom doesn't propose trades on its own.
 - Proof: `proofs/unit/mythos-trade.test.mjs`. No existing assertion changed; `capabilities.json` is unchanged.
+
+### R27 Fictional environment
+
+- **Author-defined tracks, nothing by default.** A world may have up to 8 `tracks` (`addTrack` / `updateTrack` /
+  `removeTrack`, ITEMS kind `Track`): a time of day, a season, the weather, a tide, whatever the author names. Each is a
+  `cycle` (states in order, wrapping) or a weighted `table` (a seeded draw by `weight`), with up to 12 states. A state
+  can last its own number of turns (`lasts`), carry a line the beat speaks ("Night falls") and up to 4 presentation
+  cues. A track moves `every` N turns, may spend `journey` turns on a journey and `rest` turns on a rest, and may also
+  move on up to 4 `on` triggers (any rule trigger: `on rest`, `every 3 turns`, `when at Cove`…). A blank world has no
+  tracks, no day, night or season, and its manifest says nothing about them.
+- **Recorded like any change.** A track's state lives at path `env.<trackId>` as `<stateId>@<sinceTurn>`; every move is
+  a change with an `environment` beat that names its cause: "Night falls: 1 turn has passed since Dusk.", "Time of day
+  turns from Day to Dusk: 2 turns have passed since Day; the journey took 3 turns.", "Weather holds at Clear: the party
+  rested, drawn 2 of 4.", "Weather turns from Clear to Storm: so the rule “Bell” says." Draws use their own seeded stream
+  (`mix(seed, world, rev, "env", track, n)`), so turn dice are untouched and the same world and actions give the same
+  record. Undo, `stateAt`, `branch` (which copies tracks and keeps each state's age), `replay` and `verifyHistory`
+  cover tracks. The author can set a track by hand (an edit, undoable); setting it to the state it is in changes nothing.
+- **Read by conditions, moved only by the world.** Conditions read `<Track> is [not] <State>` (also `=` / `!=`) anywhere
+  a condition is read; the track moves before the turn's rules, so "while Time of day is Night: Oil -1" fires the turn
+  night falls. A rule's own effect may move a track (`advance Weather`, `Weather turns to Storm`, `set Tide to High`),
+  but a told action, a told effect, an omen and a storyteller's narration or effects can't: "Weather follows the world's
+  own time and rules, so it can't be changed by saying so." `manifest()` lists tracks, their states, how they move and
+  the condition that reads them, plus that line under `cannot`, only for a world with tracks; `modelBrief` adds
+  `environment`; `fromSuggestion` sets aside narration that reads as a track change.
+- **Presentation from the world, never from outside it.** A state's cues must be registry cues of kind weather
+  (`weather`), light (`light.mood`, `light.candle`), scenery (`backdrop.scene`) or ambience (`atmosphere.scene`), with
+  only the settings and limits the registry gives; `define` refuses anything else when it has the registry (the table
+  always passes it), with a reason ("Tide, Slack: dice.tumble isn't weather, light, scenery or ambience."). `present()`
+  adds the current states' cues before the world's own presentation cues, so they go through the same resolution
+  (first cue of an id wins, planned cues fall back) and the stage plays them through its existing fictional-environment
+  path. Neither the engine, the stage nor the table reads `navigator.geolocation`, a clock-based day/night or a weather
+  service; a proof runs both with a trapped `navigator` and `fetch`.
+- **Stable for everyone else.** `stateOf` adds `tracks` only when a world has them, so worlds without tracks hash,
+  record and replay byte for byte as before (the R18 proof passes; `CAMPAIGN.md` is unchanged).
+- **Table.** The stage shows an environment strip ("The world around": each track's state, its line, and when it next
+  changes), with a soft glow on a track that just moved; the glow is off under `prefers-reduced-motion`. Environment
+  beats are labelled "The world turns" ("It holds" for a draw that kept the state). The world sheet has an Environment
+  section (each track, its states and how it moves, Redefine, and Edit to set it by hand from its states) and an "Add an
+  environment track" form whose states are written one to a line (`Night, lasts 3, weight 2, cue light.mood tone=dark —
+  Night falls`), round-tripping through `stateLines` / `readStateLines`. Redefining keeps state ids by name and refuses
+  removing the state a track is in. The ripple hint offers "<Track> is <State>" and a rule effect for a track.
+- **Hooks (one line each outside the R27 block in table-engine.js):** `stateOf`, `PRIOR_KEYS`, `PATH`, `BEATS`, `work`,
+  `slot`, `readCond`, `restful`, `readList`, `checkModel`, `checkScripts`, `validateInner`, `step` (env context, refusing
+  told env effects, `envTurn` before discoveries), `readOmenChange`, `proposeEdit`, `ITEMS` / `defineItem` / `define`, `branch`, `present`,
+  `manifest`, `modelBrief`, `fromSuggestion`, exports (`readEnvEffect`, `environmentOf`, `envCueErrors`, `stateLines`,
+  `readStateLines`). In table.js: the inspector section, `BEAT.environment`, the strip in `renderScene`, the Track form
+  in `DEFS`, and `define` called with the registry.
+- **For Carbon (report only; `capabilities.json` and `capabilities.js` are unchanged).** Tracks can name
+  `atmosphere.scene`, which is planned for Carbon and falls back to the table's own weather today. For it to carry a
+  track's scene, Carbon would need to publish its `preset` vocabulary (it is a free string in the registry now, so the
+  engine can only check its length) and implement `PK_ATMOSPHERE.release`, so a world's night or storm is handed back
+  when the scene ends. `sound.ambience` is kind `sound`, so a track can't name it; if Carbon audio wants track-driven
+  ambient beds, the registry would need to say whether `sound.ambience` counts as ambience.
+- Not done: environment changes aren't foretold by omens; a journey's time is per track, not per road; the teller loom
+  doesn't mention tracks on its own; a track's `on` triggers move it at most once a turn (the first that fires), and an
+  edge trigger (`when …`) compares the state before the turn with the state after the turn's own effects, before rules.
+- Proof: `proofs/unit/mythos-environment-tracks.test.mjs`. No existing assertion changed.
