@@ -44,8 +44,8 @@ KEY = "prometheus.mythos.worlds"
 INTENTS = ["Mara searches the dock for a clue", "Ilo mends the hull with Mara", "go to Glass Reef", "Ilo comforts Mara",
            "Mara reads the stars", "light the lamp"]
 
-STATE_JS = """(() => { const w = window.MYTHOS_TABLE.world; if (!w) return null; const at = (w.places || []).find((p) => p.id === w.marks.at);
-  const ev = w.marks.pending && (w.events || []).find((e) => e.id === w.marks.pending);
+STATE_JS = """(() => { const w = window.MYTHOS_TABLE.world; if (!w) return null; const m = w.marks || {}, at = (w.places || []).find((p) => p.id === m.at);
+  const ev = m.pending && (w.events || []).find((e) => e.id === m.pending);
   return { name: w.name, rev: w.rev, turns: w.turns, at: at ? at.name : null, pending: ev ? ev.title : null, values: w.values,
     digest: window.MYTHOS_WORLD.digest(w), history: window.MYTHOS_WORLD.verifyHistory(w), proposal: !!window.MYTHOS_TABLE.proposal,
     worlds: (JSON.parse(localStorage.getItem('prometheus.mythos.worlds') || '{"worlds":[]}').worlds || []).length }; })()"""
