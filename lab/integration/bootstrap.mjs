@@ -28,11 +28,13 @@ if(document.documentElement.hasAttribute("data-ptx-candidate")){
       window.__ptxSceneProject=()=>scene?.project();
       scene.project();
     };
+    const onLockStorage=e=>{if(e.key===null||e.key==="prometheus.lock.hash"||e.key==="prometheus.lock.open")syncLock();};
+    window.addEventListener("storage",onLockStorage);
     window.addEventListener("ptx:atlas-ready",attach);window.addEventListener("pk:lock",syncLock);
     document.addEventListener("visibilitychange",syncLock);window.addEventListener("pageshow",syncLock);
     attach();
     motion.addEventListener?.("change",sync);connection?.addEventListener?.("change",sync);
-    const cleanup=e=>{if(!e.persisted){observer.disconnect();plateObserver?.disconnect();scene?.dispose();document.removeEventListener("visibilitychange",syncLock);window.removeEventListener("pageshow",syncLock);delete window.__ptxSceneProject;window.removeEventListener("ptx:atlas-ready",attach);window.removeEventListener("pk:lock",syncLock);motion.removeEventListener?.("change",sync);connection?.removeEventListener?.("change",sync);window.removeEventListener("pagehide",cleanup);}};
+    const cleanup=e=>{if(!e.persisted){observer.disconnect();plateObserver?.disconnect();scene?.dispose();document.removeEventListener("visibilitychange",syncLock);window.removeEventListener("pageshow",syncLock);delete window.__ptxSceneProject;window.removeEventListener("ptx:atlas-ready",attach);window.removeEventListener("pk:lock",syncLock);window.removeEventListener("storage",onLockStorage);motion.removeEventListener?.("change",sync);connection?.removeEventListener?.("change",sync);window.removeEventListener("pagehide",cleanup);}};
     window.addEventListener("pagehide",cleanup);
   }catch(e){console.warn("Shared preview host unavailable; transition adapter may use its labelled fallback.");}
   await import("../transitions/adapter/boot.mjs");
