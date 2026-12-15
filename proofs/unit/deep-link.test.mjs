@@ -85,7 +85,8 @@ test('real atlas: every district and pillar ID is deep-linkable', async () => {
 test('viewer wiring: URL is written on navigation and read before first paint restore', async () => {
   const viewer = await readFile(new URL('../../city-atlas/viewer.js', import.meta.url), 'utf8');
   assert.match(viewer, /import\('\.\/deep-link\.mjs'\)/);
-  assert.match(viewer, /pushState\(n,'',url\)/);
+  assert.match(viewer, /pushState\(n,'',historyUrl\(url\)\)/);
+  assert.match(viewer, /replaceState\(historyState\(\),'',historyUrl\(\)\)/);
   assert.match(viewer, /parseSearch\(location\.search,atlas\)/);
   const sw = await readFile(new URL('../../sw.js', import.meta.url), 'utf8');
   assert.ok(sw.includes('"./city-atlas/deep-link.mjs"'), 'deep-link module is precached for offline refresh');

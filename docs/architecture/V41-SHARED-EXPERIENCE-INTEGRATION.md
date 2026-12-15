@@ -125,3 +125,8 @@ The first actual-app gate stopped on the initial arrival timeout (49600353644); 
 ## Exact browser evidence: lab pathname and init callback
 
 Run 49601784669 attempted all six actual-app journeys. It showed the lab's history rewriting its pathname to `/`, and ultrawide arrivals being correctly declined at 9.4–9.8 seconds (late guard), despite the fixture's intended 15-second test-only cutoff. The init script was an uninvoked arrow function; its settings and diagnostics were never run. Both defects are corrected: the viewer uses the explicit current pathname for history changes despite `<base href>`, and the fixture invokes the setup, checks its incoming note and waits for committed history state rather than racing camera completion. Production late cutoff remains 2.5 seconds; the fixture is not a performance acceptance claim. Real browser re-verification required.
+
+
+## Verified end-to-end arrival and return
+
+Exact head fa4920cd, Worlds restoration run 49604380362: six of six actual app journeys passed on portrait and ultrawide, plus six room lifecycle cases, 102 verified derivative decodes and controlled offline re-entry. Full local browser and camera jobs also passed in run 49604381803. The only failing unit was the old source-wiring assertion expecting a query-only history push, which the prior fix deliberately replaced. Update it to require the explicit pathname helper for both push and replace, retaining the existing real-route and offline tests. Incorporate the two current-main Forge registry blobs without altering candidate behavior. No production merge or aesthetic acceptance.
