@@ -78,11 +78,53 @@
   /* A version 1 vault exactly as encryptText writes it (2026-12-10, SEC-01: a load used to take any file with a salt, an IV and a
      ciphertext, and decrypt trusted the file's iteration count). Returns what is wrong, or null. */
   const b64len = (x) => typeof x === "string" && x.length % 4 === 0 && /^[A-Za-z0-9+/]*={0,2}$/.test(x) ? x.length / 4 * 3 - (x.endsWith("==") ? 2 : x.endsWith("=") ? 1 : 0) : -1;
+  const ENVELOPE_KEYS = ["v", "kdf", "iter", "cipher", "salt", "iv", "ct", "updatedAt"];
   function envelopeProblem(v) {
     if (!v || typeof v !== "object" || Array.isArray(v)) return "Not a Continuity vault file";
+    /* C02 (2026-12-14, V4.1 round 8): exact key allowlist. Extra fields were accepted and persisted
+       inside the stored envelope, so plaintext could ride into localStorage in an unknown field.
+       Reject extras outright rather than normalizing them away silently. */
+    const keys = Object.keys(v);
+    if (keys.length !== ENVELOPE_KEYS.length || !ENVELOPE_KEYS.every((k) => Object.prototype.hasOwnProperty.call(v, k)))
+      return "Not a version 1 Continuity vault (unexpected or missing envelope fields)";
     if (v.v !== 1 || v.kdf !== "PBKDF2-SHA256" || v.cipher !== "AES-256-GCM") return "Not a version 1 Continuity vault (AES-256-GCM, PBKDF2-SHA256)";
     if (!Number.isInteger(v.iter) || v.iter < 100000 || v.iter > 2000000) return "The vault's key-stretching count is out of range";
     if (b64len(v.salt) !== 16 || b64len(v.iv) !== 12 || b64len(v.ct) < 16) return "The vault's salt, IV or ciphertext is malformed";
+    if (typeof v.updatedAt !== "string" || !/^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/.test(v.updatedAt))
+      return "The vault's updated date is malformed";
+    return null;
+  }
+
+  /* C02 import allowlist: only the keys this pillar declares, each type-checked, before anything is
+     written. vaultPrev is stripped (never imported) for compatibility with older exports; every other
+     unknown key rejects the whole import. Returns an error string, or null when data is importable. */
+  const IMPORT_KEYS = ["vault", "sections", "legacySetup", "binderSeedV1"];
+  const SECTION_KEYS = ["id", "name", "status", "locator", "at"];
+  function importDataProblem(data) {
+    if (!data || typeof data !== "object" || Array.isArray(data)) return "This file carries no Continuity data";
+    for (const k of Object.keys(data)) {
+      if (k === "vaultPrev") continue;
+      if (!IMPORT_KEYS.includes(k)) return `This file carries an unknown Continuity key (${k}): nothing was imported`;
+    }
+    if (data.vault != null) { const bad = envelopeProblem(data.vault); if (bad) return `The file's vault is not usable (${bad}): nothing was imported`; }
+    if (data.sections != null) {
+      if (!Array.isArray(data.sections)) return "The file's binder sections are malformed: nothing was imported";
+      for (const sec of data.sections) {
+        if (!sec || typeof sec !== "object" || Array.isArray(sec)) return "The file's binder sections are malformed: nothing was imported";
+        if (!Object.keys(sec).every((k) => SECTION_KEYS.includes(k))) return "A binder section carries unknown fields: nothing was imported";
+        if (typeof sec.name !== "string" || !sec.name || sec.name.length > 200) return "A binder section name is malformed: nothing was imported";
+        if (typeof sec.locator !== "string" || sec.locator.length > 500) return "A binder section locator is malformed: nothing was imported";
+        if (!["ready", "partial", "missing"].includes(sec.status)) return "A binder section status is malformed: nothing was imported";
+        if (sec.id != null && typeof sec.id !== "string") return "A binder section id is malformed: nothing was imported";
+        if (sec.at != null && typeof sec.at !== "string") return "A binder section date is malformed: nothing was imported";
+      }
+    }
+    if (data.legacySetup != null) {
+      if (typeof data.legacySetup !== "object" || Array.isArray(data.legacySetup)) return "The file's legacy setup marks are malformed: nothing was imported";
+      if (!Object.entries(data.legacySetup).every(([k, v]) => k.length <= 100 && typeof v === "string" && v.length <= 100))
+        return "The file's legacy setup marks are malformed: nothing was imported";
+    }
+    if (data.binderSeedV1 != null && typeof data.binderSeedV1 !== "boolean") return "The file's binder seed flag is malformed: nothing was imported";
     return null;
   }
 
@@ -505,26 +547,44 @@
     }
   });
 
-  $("#export").onclick = () => download(`continuity_meta_${day()}.json`, S.dump());
+  /* C02/C06: the export is scoped to declared keys only — S.dump() carried vaultPrev and any unknown
+     planted key under a "meta" filename. The vault ciphertext is included, and the name says so. */
+  $("#export").onclick = () => {
+    const data = {};
+    for (const k of IMPORT_KEYS) { const v = S.get(k, null); if (v != null) data[k] = v; }
+    download(`continuity_export_with_vault_${day()}.json`, { pillar: "continuity", exported: new Date().toISOString(), data });
+  };
   $("#import").onclick = async () => { const f = await pickFile(); if (!f) return; try {
     const obj = JSON.parse(await f.text());
-    /* an export carries the vault: a malformed one is refused, and the vault it replaces is kept as the previous vault (2026-12-10) */
-    if (obj && obj.data && typeof obj.data === "object") {
-      delete obj.data.vaultPrev;
-      if (obj.data.vault != null) {
-        const bad = envelopeProblem(obj.data.vault);
-        if (bad) throw new Error(`The file's vault is not usable (${bad}): nothing was imported`);
-        const cur = S.get("vault", null);
-        if (!cur || !sameVault(cur, obj.data.vault)) {
-          if (!(await authenticateCandidate(obj.data.vault, "the vault in this file"))) { toast("Nothing was imported"); return; }
-        }
-        if (cur && !sameVault(cur, obj.data.vault)) {
-          if (!window.confirm("This file holds a different sealed vault. Import it and replace the one on this device? The current one is kept, still encrypted, and \"Put back the previous vault\" restores it.")) { toast("Nothing was imported"); return; }
-          if (!keepPrevious(cur)) throw new Error("Could not keep a copy of the current vault: nothing was imported");
-        }
+    if (!obj || obj.pillar !== "continuity" || !obj.data || typeof obj.data !== "object" || Array.isArray(obj.data))
+      throw new Error("This file is not a continuity export.");
+    /* C02: allowlist + typed validation of every key before any write; vaultPrev is stripped, never imported. */
+    const problem = importDataProblem(obj.data);
+    if (problem) throw new Error(problem);
+    const data = {};
+    for (const k of IMPORT_KEYS) if (obj.data[k] != null) data[k] = obj.data[k];
+    /* an export carries the vault: it must authenticate (C01), and the vault it replaces is kept as the previous vault */
+    if (data.vault != null) {
+      const cur = S.get("vault", null);
+      if (!cur || !sameVault(cur, data.vault)) {
+        if (!(await authenticateCandidate(data.vault, "the vault in this file"))) { toast("Nothing was imported"); return; }
+      }
+      if (cur && !sameVault(cur, data.vault)) {
+        if (!window.confirm("This file holds a different sealed vault. Import it and replace the one on this device? The current one is kept, still encrypted, and \"Put back the previous vault\" restores it.")) { toast("Nothing was imported"); return; }
+        if (!keepPrevious(cur)) throw new Error("Could not keep a copy of the current vault: nothing was imported");
       }
     }
-    S.load(obj); toast("Imported"); lockVault(); } catch (e) { toast(e.message); } };
+    /* C08: a write this device refuses (quota) must never toast "Imported". Snapshot, write only the
+       allowlisted keys, read every key back, and roll back to the snapshot on any mismatch. */
+    const before = {};
+    for (const k of Object.keys(data)) before[k] = S.get(k, null);
+    S.load({ pillar: "continuity", data });
+    const failed = Object.keys(data).filter((k) => !sameVault(S.get(k, null), data[k]));
+    if (failed.length) {
+      for (const k of Object.keys(data)) S.set(k, before[k]);
+      throw new Error(`This device would not save the import (${failed.join(", ")}): nothing was imported`);
+    }
+    toast("Imported"); lockVault(); } catch (e) { toast(e.message); } };
 
   paint();
 
