@@ -14,6 +14,8 @@ test("import allowlist rejects unknown keys and type-checks sections", () => {
 });
 test("import readback failure rolls back instead of toasting Imported", () => {
   assert.match(app, /would not save the import/);
+  assert.match(app,/transaction\.commit\(before,data\)/);
+  assert.doesNotMatch(app,/S\.load\(\{ pillar: "continuity", data \}\)/);
   assert.ok(app.indexOf("would not save the import") < app.indexOf('toast("Imported")'));
 });
 test("export is scoped and honestly named", () => {

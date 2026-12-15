@@ -114,13 +114,12 @@
 
   /* Declared store keys per pillar (V4.1 Continuity boundary): dump/load are allowlisted, never
      prefix-wide or property-arbitrary. Continuity's meta dump carries declared metadata only —
-     never vault/vaultPrev or unknown keys; its import may carry the vault (the app shape-checks
-     the envelope and keeps the displaced vault as vaultPrev) plus the same metadata, nothing else.
+     never vault/vaultPrev or unknown keys; its generic import accepts only the same metadata. The app authenticates and commits vault transfers separately.
      Pillars without a declaration keep prefix dump/load, minus protected-token subkeys. */
   const STORE_KEYS = {
     continuity: {
       dump: ["sections", "binderSeedV1", "legacySetup"],
-      load: ["vault", "sections", "binderSeedV1", "legacySetup"],
+      load: ["sections", "binderSeedV1", "legacySetup"], // authenticated vault replacement belongs to the Continuity app only
     },
   };
 

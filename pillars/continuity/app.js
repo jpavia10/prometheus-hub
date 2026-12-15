@@ -603,28 +603,27 @@
     if (problem) throw new Error(problem);
     const data = {};
     for (const k of IMPORT_KEYS) if (obj.data[k] != null) data[k] = obj.data[k];
-    /* an export carries the vault: it must authenticate (C01), and the vault it replaces is kept as the previous vault */
-    let importExpected = S.get("vault", null);
-    if (data.vault != null) {
-      const cur = importExpected;
-      if (!cur || !sameVault(cur, data.vault)) {
-        if (!(await authenticateCandidate(data.vault, "the vault in this file"))) { toast("Nothing was imported"); return; }
-      }
-      if (cur && !sameVault(cur, data.vault)) {
-        if (!window.confirm("This file holds a different sealed vault. Import it and replace the one on this device? The current one is kept, still encrypted, and \"Put back the previous vault\" restores it.")) { toast("Nothing was imported"); return; }
-        if (!keepPrevious(cur)) throw new Error("Could not keep a copy of the current vault: nothing was imported");
+    // Capture exact local bytes before awaiting authentication. Refuse stale or
+    // unreadable storage; the generic store loader cannot write a vault.
+    const transaction=ContinuityImportStorage.create(localStorage),before=transaction.capture();
+    const importExpected=before.vault===null?null:JSON.parse(before.vault);
+    if(data.vault!=null){
+      const cur=importExpected;
+      if(cur&&sameVault(cur,data.vault)){delete data.vault;}
+      else{
+        if(cur&&envelopeProblem(cur))throw new Error("Current vault format requires recovery review; nothing was imported");
+        if(!(await authenticateCandidate(data.vault,"the vault in this file"))){toast("Nothing was imported");return;}
+        if(cur){
+          if(!window.confirm("This file holds a different sealed vault. Import it and replace the one on this device? The current one is kept, still encrypted, and \"Put back the previous vault\" restores it.")){toast("Nothing was imported");return;}
+          data.vaultPrev={savedAt:new Date().toISOString(),vault:cur};
+        }
       }
     }
-    /* C08: a write this device refuses (quota) must never toast "Imported". Snapshot, write only the
-       allowlisted keys, read every key back, and roll back to the snapshot on any mismatch. */
-    if (data.vault != null && !vaultUnchangedSince(importExpected)) throw new Error("The vault changed in another tab: nothing was imported");
-    const before = {};
-    for (const k of Object.keys(data)) before[k] = S.get(k, null);
-    S.load({ pillar: "continuity", data });
-    const failed = Object.keys(data).filter((k) => !sameVault(S.get(k, null), data[k]));
-    if (failed.length) {
-      for (const k of Object.keys(data)) S.set(k, before[k]);
-      throw new Error(`This device would not save the import (${failed.join(", ")}): nothing was imported`);
+    if(data.vault!=null&&!vaultUnchangedSince(importExpected))throw new Error("The vault changed in another tab: nothing was imported");
+    const outcome=transaction.commit(before,data);
+    if(!outcome.ok){
+      if(!outcome.rollbackComplete)throw new Error("This device would not save the import and could not verify rollback. Stop and use the encrypted recovery copy; newer or uncertain bytes were not overwritten.");
+      throw new Error("This device would not save the import, or another writer changed it. No verified import was applied.");
     }
     toast("Imported"); lockVault(); } catch (e) { toast(e.message); } };
 

@@ -313,3 +313,16 @@ test("kit store: continuity dump/load allowlist, honest write failure, quarantin
   assert.equal(q.filter((x) => x.key === "prometheus.continuity.sections").length, 1, "oversized raw deduped");
   assert.ok(q.every((x) => typeof x.hash === "string" && x.hash.length >= 8), "quarantine entries carry a hash");
 });
+
+
+test("generic Continuity store loader cannot replace vault without the app authentication path",async()=>{
+ const {readFile}=await import("node:fs/promises"),{default:vm}=await import("node:vm");
+ const source=await readFile(new URL("../../kit/kit.js",import.meta.url),"utf8");
+ const start=source.indexOf("  function store(pillar) {"),end=source.indexOf("  function download(",start);
+ const rules=source.slice(source.indexOf("  const STORE_KEYS ="),start);
+ const device=new Map([["prometheus.continuity.vault","original"]]);const localStorage={getItem:k=>device.get(k)??null,setItem:(k,v)=>device.set(k,v)};
+ const ctx=vm.createContext({localStorage,window:{dispatchEvent(){}},CustomEvent:function(){},toast(){},quarantine(){},isProtectedKey:()=>false});
+ const store=vm.runInContext(rules+source.slice(start,end)+"\nstore",ctx);
+ assert.throws(()=>store("continuity").load({pillar:"continuity",data:{vault:{ct:"fixture"},sections:[]}}),/refused/);
+ assert.equal(device.get("prometheus.continuity.vault"),"original");assert.equal(device.has("prometheus.continuity.sections"),false);
+});

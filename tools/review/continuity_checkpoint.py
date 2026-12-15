@@ -155,6 +155,7 @@ def import_write_failure(page,seen,env):
     settle(page)
     check("multi-key import write failure preserves previous metadata bytes",page.evaluate("localStorage.getItem('prometheus.continuity.sections')==='[]'"))
     check("multi-key import write failure preserves vault",raw(page)==before)
+    check("failed metadata key was not created",page.evaluate("localStorage.getItem('prometheus.continuity.legacySetup')===null"))
     locked_scan(page,seen,"failed metadata transaction")
 def pending_unlock(page,seen,env):
     gate(page,"decrypt");unlock(page)
