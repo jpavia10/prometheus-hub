@@ -46,3 +46,23 @@ test("locked preview does not read location or weather; unlocking qualifies and 
   unlocked=false;reads.length=0;host.refresh();assert.deepEqual(reads,[]);assert.equal(host.runtime.world.snapshot().source,"fallback");assert.equal(host.runtime.world.snapshot().mode,"scene-free");
  }finally{host.dispose();}
 });
+
+
+test("host relocks on cross-tab storage and local lock events without private reads or override",()=>{
+ const now=Date.parse("2026-12-14T20:00:00Z"),target=new EventTarget(),reads=[],mutes=[];
+ let unlocked=true;
+ const storage={getItem(k){reads.push(k);if(k==="prom.deck.profile")return JSON.stringify({data:{place:{lat:12,lon:34}}});if(k==="prom.deck.wx")return JSON.stringify({lat:12,lon:34,at:now,sampleTime:"2026-12-14T19:50",utcOffsetSeconds:0,now:{code:0}});return null;}};
+ const host=createIntegrationHost({target,storage,now:()=>now,mayRead:()=>unlocked,audioFocus:{setMuted(v){mutes.push(v);},acquire(){}}});
+ try{
+  assert.equal(host.runtime.world.snapshot().source,"actual");
+  unlocked=false;reads.length=0;mutes.length=0;
+  const change=new Event("storage");Object.defineProperty(change,"key",{value:"prometheus.lock.hash"});target.dispatchEvent(change);
+  assert.deepEqual(reads,[]);assert.equal(mutes.at(-1),true);
+  assert.equal(host.runtime.world.snapshot().mode,"scene-free");assert.equal(host.runtime.world.snapshot().source,"fallback");
+  host.setAccessibility({locked:false,reducedMotion:false});assert.equal(host.runtime.world.snapshot().mode,"scene-free");
+  unlocked=true;target.dispatchEvent(new Event("pk:lock"));assert.equal(host.runtime.world.snapshot().source,"actual");
+  unlocked=false;reads.length=0;target.dispatchEvent(new Event("pk:lock"));assert.deepEqual(reads,[]);
+  assert.equal(host.runtime.world.snapshot().source,"fallback");
+ }finally{host.dispose();}
+ assert.equal(mutes.at(-1),true);reads.length=0;target.dispatchEvent(new Event("pk:lock"));assert.deepEqual(reads,[]);
+});
