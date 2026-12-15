@@ -24,6 +24,8 @@ on:
       - 'lab/transitions/foundry/**'
       - 'lab/transitions/hearth/**'
       - 'tools/review/interior_lifecycle.py'
+      - 'tools/review/interior_app_journey.py'
+      - 'lab/integration/**'
       - 'kit/media/**'
       - 'tools/review/atlas_pack.py'
       - 'proofs/unit/restoration.test.mjs'
@@ -53,6 +55,7 @@ jobs:
       - run: python3 tools/review/atlas_pack.py --pack .worlds-fixture --verify
       - run: node --test proofs/unit/grok-athenaeum-hall.test.mjs proofs/unit/grok-interior-lifecycle.test.mjs proofs/unit/mythos-atmosphere-release.test.mjs
       - run: python3 tools/review/interior_lifecycle.py
+      - run: python3 tools/review/interior_app_journey.py
 
   live-media:
     runs-on: ubuntu-latest

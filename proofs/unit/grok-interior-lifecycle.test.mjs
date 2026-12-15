@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createInteriorCoordinator,interiorUnlocked} from "../../lab/transitions/adapter/interior-lifecycle.mjs";
+import {createInteriorCoordinator,interiorUnlocked,previewAppId} from "../../lab/transitions/adapter/interior-lifecycle.mjs";
 import {HEARTH} from "../../lab/transitions/hearth/home.mjs";
 import {FOUNDRY} from "../../lab/transitions/foundry/workshop.mjs";
 import {ATHENAEUM} from "../../lab/transitions/athenaeum/hall.mjs";
@@ -38,4 +38,14 @@ test("secret destinations keep their configured identity and real tab mapping",(
  assert.deepEqual(calls,["t-house"]);assert.equal(FOUNDRY.secret.id,"chest");assert.equal(ATHENAEUM.secret.id,"desk");
  const source=fs.readFileSync(new URL("../../lab/transitions/athenaeum/hall.mjs",import.meta.url),"utf8");
  assert.match(source,/"data-room": SECRET.id/);assert.match(source,/"aria-modal": "true"/);
+});
+
+test("actual-app preview allowlist excludes protected, arbitrary and malformed paths",()=>{
+ for(const id of ["athenaeum","foundry","hearth"]){
+   assert.equal(previewAppId("/prometheus-hub/pillars/"+id+"/","/prometheus-hub/"),id);
+   assert.equal(previewAppId("/pillars/"+id+"/index.html","/"),id);
+ }
+ for(const path of ["/pillars/titan/","/pillars/midas/","/pillars/continuity/","/pillars/kin/","/pillars/hearth/other.html","/pillars/%68earth/","/else/pillars/hearth/","/pillars/hearth/../midas/"])
+   assert.equal(previewAppId(path,"/"),null);
+ assert.equal(previewAppId("/prometheus-hub2/pillars/hearth/","/prometheus-hub/"),null);
 });

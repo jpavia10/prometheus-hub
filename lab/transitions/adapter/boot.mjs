@@ -5,18 +5,20 @@
    (lab/integration/, <html data-ptx-candidate>) or localStorage "prometheus.ptx" === "1".
    Settings (localStorage): prometheus.ptx.level = direct|expressive|immersive, prometheus.ptx.media = media origin override,
    prometheus.ptx.sound = "1" to allow synthesized transition sound (audio focus still decides). */
-import { createInteriorCoordinator, interiorUnlocked } from "./interior-lifecycle.mjs";
+import { createInteriorCoordinator, interiorUnlocked, previewAppId } from "./interior-lifecycle.mjs";
 const HERE = new URL("../", import.meta.url);   // .../lab/transitions/
 const ROOT = new URL("../../", HERE);           // Hub root
 function get(k, d) { try { const v = localStorage.getItem("prometheus.ptx" + (k ? "." + k : "")); return v == null ? d : v; } catch { return d; } }
-const enabled = () => document.documentElement.hasAttribute("data-ptx-candidate") || get("", "0") === "1";
+const isolated = () => document.documentElement.hasAttribute("data-ptx-candidate") ||
+  (document.documentElement.hasAttribute("data-ptx-app-preview") && !!previewAppId(location.pathname, ROOT.pathname));
+const enabled = () => isolated() || get("", "0") === "1";
 
 if (typeof window !== "undefined" && enabled() && !window.__ptxAdapter) {
   window.__ptxHook = window.__ptxHook || { version: 1, superseded: "adapter" }; // the older hook.mjs stays inert if also present
   const t0 = performance.now();
   const [{ installAdapter }, { createTransitionPlayer }, rt] = await Promise.all([import("./adapter.mjs"), import("../player.mjs"), import("./runtime.mjs").catch(() => null)]);
   // Shared-runtime contract (WorldSnapshotV1 + audio focus) is optional: without runtime.mjs the player decides alone.
-  const runtime = rt ? await rt.connectRuntime({ root: ROOT, allowModules: !document.documentElement.hasAttribute("data-ptx-candidate") && get("runtime", "auto") !== "shim" }) : { source: { world: "none", audio: "none" }, contract: null, hooks: undefined, atmosphere: () => null, dispose() {} };
+  const runtime = rt ? await rt.connectRuntime({ root: ROOT, allowModules: !isolated() && get("runtime", "auto") !== "shim" }) : { source: { world: "none", audio: "none" }, contract: null, hooks: undefined, atmosphere: () => null, dispose() {} };
   // Audio needs BOTH the person's opt-in and a real shared coordinator (host or Carbon); otherwise it fails silent.
   const af = runtime.hooks && runtime.hooks.audioFocus, audioStats = { acquired: 0 };
   const shared = !!af && (runtime.source.audio === "host" || runtime.source.audio === "carbon");

@@ -110,3 +110,8 @@ Source #126 ad97810c contains the Athenaeum, Foundry and Hearth placeholder room
 ## Mythos scene release compatibility
 
 The exact Mythos #117 table-stage.js (e7f89616) calls PK_ATMOSPHERE.release({owner:'mythos'}) when a visual cue disappears, independently of the active sound bed. Carbon previously lacked that method. Implemented owner-checked visual-only release, retaining clearFictional as the explicit combined reset. Independent execution of the actual two source modules with synthetic DOM/storage-free state reproduced the pre-fix lingering scene and verified the corrected cue removal, exit, resume, owner rejection and real-snapshot isolation. No Mythos branch or production page changed. General CI and a persistent regression fixture are separate verification.
+
+
+## Actual application journey review seam
+
+The three optional rooms previously passed synthetic application-shell browser scenarios. Added an explicit, path-allowlisted application preview bootstrap for the actual Athenaeum, Foundry and Hearth pages. No production includes or persisted preview flags. It consumes the existing host director and audio focus; isolated fallback cannot create a competing director. The real Chromium fixture enters through the candidate city's directory, exterior and threshold, uses the real app's optional room and station, then verifies restored city state and return journey on two viewports. External media and protected paths are blocked, service workers are disabled in this fixture, and a test-only late cutoff accommodates CI. Native browser CI and physical-device visual review are separate gates.

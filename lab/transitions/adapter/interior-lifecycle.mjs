@@ -1,6 +1,12 @@
 /* Optional interiors are a presentation layer, not a second world engine.
    No private record reads; the existing casual passcode is not encryption. */
 export const ROOM_IDS = Object.freeze(["athenaeum", "foundry", "hearth"]);
+/** Exact same-origin application pathname, never a protected or arbitrary URL. */
+export function previewAppId(pathname, rootPath) {
+  if (typeof pathname !== "string" || typeof rootPath !== "string" || !rootPath.startsWith("/") || !rootPath.endsWith("/") || !pathname.startsWith(rootPath)) return null;
+  const m = /^pillars\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(pathname.slice(rootPath.length));
+  return m && ROOM_IDS.includes(m[1]) ? m[1] : null;
+}
 export function interiorUnlocked(win, doc) {
   try {
     return !doc.getElementById("pk-lock") &&
