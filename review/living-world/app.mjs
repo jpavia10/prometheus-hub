@@ -147,10 +147,10 @@ for (const id of Object.keys(BESPOKE_LABELS)) {
 sceneSel.append(bespokeGroup);
 
 const baseGroup = document.createElement("optgroup");
-baseGroup.label = "Remaining 32 Active Destinations (Universal Baseline & Private Thresholds)";
+baseGroup.label = "29 Visually Reconciled Exteriors + 3 Protected Neutral Thresholds (51 Remasters Complete)";
 for (const prof of SCENE_CATALOG.list) {
   if (prof.kind === "exterior" && !PILOT_IDS.includes(prof.id)) {
-    const tag = prof.privacy === "neutral-private-threshold" ? " (Protected Neutral)" : ` (${prof.districtId})`;
+    const tag = prof.privacy === "neutral-private-threshold" ? " (Protected Neutral)" : ` (${prof.districtId} · Reconciled)`;
     baseGroup.append(new Option(`${prof.id}${tag}`, prof.id));
   }
 }

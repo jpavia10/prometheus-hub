@@ -1,9 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { SCENE_CATALOG, getSceneProfile, validateSceneStateMatrix } from "../../city-atlas/atmosphere/catalog.mjs";
-import { PILOT_MASKS, PILOT_IDS, deriveBaselineMask, getSceneMask } from "../../city-atlas/atmosphere/pilot-masks.mjs";
+import {
+  PILOT_MASKS,
+  PILOT_IDS,
+  RECONCILED_EXTERIOR_MASKS,
+  ALL_RECONCILED_MASKS,
+  RECONCILED_IDS,
+  REMASTER_MANIFEST_PIN,
+  REMASTER_PROVENANCE,
+  deriveBaselineMask,
+  getSceneMask,
+} from "../../city-atlas/atmosphere/pilot-masks.mjs";
 import { BASE_GRADES, DISTRICT_PALETTES, resolveSceneGrade } from "../../city-atlas/atmosphere/grades.mjs";
 import { WORLD_VARIANTS } from "../../kit/world-director.mjs";
 
@@ -115,12 +126,68 @@ test("All 20 bespoke pilot masks + universal 42-exterior baseline masks are deep
   assert.equal(privateNull, 3);
 });
 
+test("All 51 published remasters (+ City Overview = 52 plates) are reconciled with verified manifest pin & pixel-bounded masks", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.resolve("kit/media/manifest.json"), "utf8"));
+  const remasters = manifest.assets.filter((a) => a.id.startsWith("worlds/remaster-"));
+  assert.equal(remasters.length, 51);
+  const digest = crypto.createHash("sha256").update(JSON.stringify(remasters), "utf8").digest("hex");
+  assert.equal(REMASTER_MANIFEST_PIN, "92a9fb69b7756cc6a5f40761fb7372e1d52028dee7e444d13471dc84341daff2");
+  assert.equal(digest, REMASTER_MANIFEST_PIN, "REMASTER_MANIFEST_PIN must match exact SHA-256 of 51 remasters");
+
+  // Provenance covers all 51 published remasters (48 public visual masks + 3 neutral-private-threshold gateways)
+  assert.equal(Object.keys(REMASTER_PROVENANCE).length, 51);
+  assert.equal(Object.keys(RECONCILED_EXTERIOR_MASKS).length, 29);
+  assert.equal(RECONCILED_IDS.length, 49, "1 City + 9 Districts + 39 Public Exteriors = 49 reconciled visual masks");
+
+  let publicReconciled = 0;
+  let privateNeutral = 0;
+  for (const row of remasters) {
+    const id = row.atlas.id;
+    const prov = REMASTER_PROVENANCE[id];
+    assert.ok(prov && prov.remasterId === row.id, `Missing/mismatched provenance for ${id}`);
+    const profile = getSceneProfile(id);
+    assert.ok(profile, `Missing catalog profile for remaster ${id}`);
+    const mask = getSceneMask(profile);
+    if (profile.privacy === "neutral-private-threshold") {
+      assert.equal(prov.classification, "neutral-private-threshold");
+      assert.equal(mask, null, `${id} protected gateway must remain strictly null`);
+      privateNeutral++;
+    } else {
+      assert.equal(prov.classification, "bespoke-visual-mask");
+      assert.ok(mask && Object.isFrozen(mask), `${id} must have deeply frozen reconciled mask`);
+      assert.notEqual(mask.derivedBaseline, true, `${id} must NOT fall back to unmeasured derivedBaseline`);
+      const [W, H] = profile.logicalSize;
+      assert.ok(mask.depthPlanes.horizonY > 0 && mask.depthPlanes.horizonY < H, `${id}: invalid horizonY`);
+      assert.ok(mask.depthPlanes.midgroundY > mask.depthPlanes.horizonY && mask.depthPlanes.midgroundY < H, `${id}: invalid midgroundY`);
+      assert.ok(mask.audioAnchor[0] > 0 && mask.audioAnchor[0] < W && mask.audioAnchor[1] > 0 && mask.audioAnchor[1] < H, `${id}: audioAnchor OOB`);
+      assert.ok(Array.isArray(mask.candles) && mask.candles.length >= 1, `${id}: expected at least 1 architectural light anchor`);
+      for (const [x, y, r] of mask.candles) {
+        assert.ok(x > 0 && x < W && y > 0 && y < H && r > 0, `${id}: candle [${x},${y},${r}] OOB`);
+      }
+      for (const [x, y, rx, ry] of mask.foliageZones || []) {
+        assert.ok(x >= 0 && x <= W && y >= 0 && y <= H && rx > 0 && ry > 0, `${id}: foliage OOB`);
+      }
+      for (const [x, y, r, rise] of mask.smokeVents || []) {
+        assert.ok(x >= 0 && x <= W && y >= 0 && y <= H && r > 0 && rise > 0, `${id}: smokeVent OOB`);
+      }
+      for (const actor of mask.signsOfLife || []) {
+        assert.ok(actor.x >= 0 && actor.x <= W && actor.y >= 0 && actor.y <= H, `${id}: signOfLife OOB`);
+      }
+      publicReconciled++;
+    }
+  }
+  assert.equal(publicReconciled, 48);
+  assert.equal(privateNeutral, 3);
+  assert.ok(ALL_RECONCILED_MASKS.city && Object.isFrozen(ALL_RECONCILED_MASKS.city));
+});
+
 test("V4.1 §4.2 asset byte budgets: grade presets <= 64 KB and logical hybrid masks well under 56 MB cap", () => {
   const gradesBytes = fs.statSync(path.resolve("city-atlas/atmosphere/grades.mjs")).size;
   const masksBytes = fs.statSync(path.resolve("city-atlas/atmosphere/pilot-masks.mjs")).size;
+  const masks51Bytes = fs.statSync(path.resolve("city-atlas/atmosphere/scene-masks-51.mjs")).size;
   const catalogBytes = fs.statSync(path.resolve("city-atlas/atmosphere/catalog.mjs")).size;
   assert.ok(gradesBytes <= 64 * 1024, `grades.mjs ${gradesBytes}B exceeds 64 KB budget`);
-  assert.ok(masksBytes + catalogBytes <= 512 * 1024, `masks+catalog ${masksBytes + catalogBytes}B exceeds budget`);
+  assert.ok(masksBytes + masks51Bytes + catalogBytes <= 512 * 1024, `masks+51+catalog ${masksBytes + masks51Bytes + catalogBytes}B exceeds budget`);
 
   // Verify district palettes produce distinct nuanced grades rather than identical flat tints
   const obsNight = resolveSceneGrade("sanctum", "night", "night", "winter");

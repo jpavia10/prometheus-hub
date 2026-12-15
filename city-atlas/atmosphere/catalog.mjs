@@ -11,7 +11,7 @@
  */
 
 import { WORLD_VARIANTS } from "../../kit/world-director.mjs";
-import { PILOT_IDS } from "./pilot-masks.mjs";
+import { PILOT_IDS, ALL_RECONCILED_MASKS, RECONCILED_IDS } from "./pilot-masks.mjs";
 import { resolveSceneGrade } from "./grades.mjs";
 
 const freeze = Object.freeze;
@@ -141,11 +141,18 @@ function defaultEffectsFor(sceneId, kind, privacy, districtId) {
   } else if (sceneId === "bastion") {
     base.push("water", "fog", "foliage", "stars", "signs-of-life");
   } else {
-    // Active universal baseline exteriors inherit coherent district fog + subtle light shafts
+    // Reconciled public exteriors derive supported effects honestly from their visually verified scene mask
+    const mask = ALL_RECONCILED_MASKS[sceneId];
     base.push("fog");
-    if (districtId === "harbor" || districtId === "sanctum" || districtId === "civic-forum") base.push("stars");
+    if (mask?.waterZones?.some((z) => !z.wetOnly)) base.push("water");
+    if (mask?.foliageZones?.length) base.push("foliage");
+    if (mask?.smokeVents?.length) base.push("steam");
+    if (mask?.signsOfLife?.length) base.push("signs-of-life");
+    if (mask?.skyPolygon || districtId === "harbor" || districtId === "sanctum" || districtId === "civic-forum") {
+      base.push("stars");
+    }
   }
-  return freeze(base);
+  return freeze([...new Set(base)]);
 }
 
 function buildSceneProfile({
@@ -164,9 +171,15 @@ function buildSceneProfile({
   staticFallback,
 }) {
   const isPilot = PILOT_IDS.includes(id);
+  const isReconciled = RECONCILED_IDS.includes(id);
   const anchor = PILOT_ANCHORS[id];
   const homeUV = anchor ? toUV(logicalSize, anchor.rect) : freeze([0.5, 0.5, 0.08, 0.14]);
   const allowedEffects = defaultEffectsFor(id, kind, privacy, districtId);
+  const maskRefs = isPilot
+    ? freeze({ lights: `city-atlas/lantern/masks.mjs#${id}`, hybrid: `city-atlas/atmosphere/pilot-masks.mjs#${id}` })
+    : isReconciled
+      ? freeze({ hybrid: `city-atlas/atmosphere/scene-masks-51.mjs#${id}` })
+      : freeze({});
   return freeze({
     version: 1,
     id,
@@ -176,7 +189,7 @@ function buildSceneProfile({
     paletteId,
     assetRef,
     logicalSize: freeze([...logicalSize]),
-    maskRefs: isPilot ? freeze({ lights: `city-atlas/lantern/masks.mjs#${id}`, hybrid: `city-atlas/atmosphere/pilot-masks.mjs#${id}` }) : freeze({}),
+    maskRefs,
     allowedEffects,
     defaultAmbience: privacy === "neutral-private-threshold" ? "off" : "quiet",
     maxIntensity: privacy === "neutral-private-threshold" ? 0 : 0.84,
