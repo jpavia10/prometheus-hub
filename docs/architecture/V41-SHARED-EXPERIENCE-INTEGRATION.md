@@ -84,3 +84,9 @@ The city background now pauses behind Grok's foreground overlay/veil, First Fire
 ## Carbon b252aecb handoff — scoped mask integration
 
 Both Carbon branches verified at b252aecb. Imported the four mask/catalog/interaction files only, preserving the isolated host, canonical Aether qualifier and previous compositor. Direct execution of the actual JS modules against the atlas inventory confirmed 49/49 public reconciled masks, 3/3 neutral protected profiles and 51 provenance entries. This proves structural coverage, not correct artistic placement, image hash verification, browser output or production acceptance. The 36-frame Hearth gate and four-device visual review remain outstanding. Global audio/world auto-boot, director cross-tab sync, compositor new effects and shell default-on are deliberately held for independent lifecycle/privacy review. Existing shared host tests at 9ac91da passed 2/2 using actual repo modules under a synthetic event/timer harness, not a real browser.
+
+## Independent mask provenance and repeatable verifier
+
+Exact manifest remaster-array SHA-256 independently reproduced (92a9fb69b7756cc6a5f40761fb7372e1d52028dee7e444d13471dc84341daff2); 51 rows, 48 public remasters, 3 protected null, 445 finite in-bounds anchors on public remasters. Nine district provenance rows incorrectly said exterior; corrected metadata to district and extended test to enforce catalog kind, pin, anchors and depth. No artwork bytes changed.
+
+Run `node tools/review/verify-shared-world.mjs` for scoped units, protected-data guard and static SW audit. Optional `--hearth` runs the strict 36-frame legacy opt-in browser gate (requires Python Playwright + Chromium); captures are not the new shared candidate. The script requires every frame and both app handoffs, and returns nonzero on failures. Verifier added but not executed end-to-end here; browser/device review pending.

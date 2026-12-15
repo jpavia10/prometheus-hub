@@ -12,7 +12,7 @@ export const REMASTER_MANIFEST_PIN = "92a9fb69b7756cc6a5f40761fb7372e1d52028dee7
 export const REMASTER_PROVENANCE = Object.freeze({
   "acropolis": {
     "remasterId": "worlds/remaster-acropolis@1",
-    "atlasKind": "exterior",
+    "atlasKind": "district",
     "classification": "bespoke-visual-mask"
   },
   "athenaeum": {
@@ -37,7 +37,7 @@ export const REMASTER_PROVENANCE = Object.freeze({
   },
   "agora": {
     "remasterId": "worlds/remaster-agora@1",
-    "atlasKind": "exterior",
+    "atlasKind": "district",
     "classification": "bespoke-visual-mask"
   },
   "kairos": {
@@ -62,7 +62,7 @@ export const REMASTER_PROVENANCE = Object.freeze({
   },
   "civic-forum": {
     "remasterId": "worlds/remaster-civic-forum@1",
-    "atlasKind": "exterior",
+    "atlasKind": "district",
     "classification": "bespoke-visual-mask"
   },
   "polis": {
@@ -92,7 +92,7 @@ export const REMASTER_PROVENANCE = Object.freeze({
   },
   "foundry-quarter": {
     "remasterId": "worlds/remaster-foundry-quarter@1",
-    "atlasKind": "exterior",
+    "atlasKind": "district",
     "classification": "bespoke-visual-mask"
   },
   "foundry": {
@@ -122,7 +122,7 @@ export const REMASTER_PROVENANCE = Object.freeze({
   },
   "harbor": {
     "remasterId": "worlds/remaster-harbor@1",
-    "atlasKind": "exterior",
+    "atlasKind": "district",
     "classification": "bespoke-visual-mask"
   },
   "titan": {
@@ -152,7 +152,7 @@ export const REMASTER_PROVENANCE = Object.freeze({
   },
   "hearth-district": {
     "remasterId": "worlds/remaster-hearth-district@1",
-    "atlasKind": "exterior",
+    "atlasKind": "district",
     "classification": "bespoke-visual-mask"
   },
   "hearth": {
@@ -187,7 +187,7 @@ export const REMASTER_PROVENANCE = Object.freeze({
   },
   "old-town": {
     "remasterId": "worlds/remaster-old-town@1",
-    "atlasKind": "exterior",
+    "atlasKind": "district",
     "classification": "bespoke-visual-mask"
   },
   "kin": {
@@ -212,7 +212,7 @@ export const REMASTER_PROVENANCE = Object.freeze({
   },
   "sanctum": {
     "remasterId": "worlds/remaster-sanctum@1",
-    "atlasKind": "exterior",
+    "atlasKind": "district",
     "classification": "bespoke-visual-mask"
   },
   "observatory": {
@@ -232,7 +232,7 @@ export const REMASTER_PROVENANCE = Object.freeze({
   },
   "theatre": {
     "remasterId": "worlds/remaster-theatre@1",
-    "atlasKind": "exterior",
+    "atlasKind": "district",
     "classification": "bespoke-visual-mask"
   },
   "dionysia": {
