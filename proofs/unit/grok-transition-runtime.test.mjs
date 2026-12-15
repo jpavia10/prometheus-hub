@@ -19,3 +19,27 @@ test("runtime contract: atmosphere from a WorldSnapshotV1, shim shape, pass-thro
   assert.deepEqual(host.source, { world: "host", audio: "host" }); assert.equal(host.atmosphere().variant, "dusk");
   assert.equal(CONTRACT.audioClass, "cinematic");
 });
+
+
+test("partial host and isolated candidate do not construct fallback directors",async()=>{
+ let imports=0;
+ const importer=async()=>{imports++;throw new Error("must not import");};
+ const world=createShimReader({win:null});
+ const partial=await connectRuntime({root:ROOT,win:{PrometheusRuntime:{world}},importer});
+ assert.deepEqual(partial.source,{world:"host",audio:"shim"});assert.equal(partial.hooks.audioFocus.isMuted(),true);
+ const isolated=await connectRuntime({root:ROOT,win:{},importer,allowModules:false});
+ assert.deepEqual(isolated.source,{world:"shim",audio:"shim"});assert.equal(imports,0);
+});
+
+test("standalone fallback is storage-free and a late host wins before director creation",async()=>{
+ const world=createShimReader({win:null}),audioFocus=createShimAudioFocus();
+ let creates=0,options;
+ const wd={createWorldDirector(o){creates++;options=o;return{createSceneReader:()=>world,dispose(){}};}};
+ const af={getSharedAudioFocus:()=>audioFocus};
+ const win={};
+ const importer=async url=>url.includes("world-director")?wd:af;
+ const standalone=await connectRuntime({root:ROOT,win,importer});
+ assert.deepEqual(standalone.source,{world:"carbon",audio:"carbon"});assert.equal(options.storage,null);standalone.dispose();
+ const late=await connectRuntime({root:ROOT,win,importer:async url=>{win.PrometheusRuntime={world,audioFocus};return importer(url);}});
+ assert.deepEqual(late.source,{world:"host",audio:"host"});assert.equal(creates,1);late.dispose();
+});
