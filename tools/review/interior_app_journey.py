@@ -95,15 +95,18 @@ def main():
                         page.wait_for_url("**/lab/integration/**")
                         page.wait_for_function("window.__ptxAdapter && !document.getElementById('atlas-shell').inert",timeout=30000)
                         page.wait_for_function("window.__ptxAdapter?.journey?.kind==='return' && window.__ptxAdapter.journey.result",timeout=15000)
-                        assert page.evaluate("history.state.pillar") == id
-                        assert page.evaluate("history.state.place") == district
+                        # Player completion starts its 280ms opacity-out; verify actual
+                        # DOM teardown separately rather than racing that animation.
+                        state=page.evaluate("history.state")
+                        assert state and state.get("pillar")==id and state.get("place")==district and state.get("entry") is True, state
+                        page.wait_for_function("!document.querySelector('.ptx-overlay,.ptx-veil')",timeout=2000)
                         assert page.locator(".ptx-overlay,.ptx-veil").count()==0
                         assert not protected,protected
                         assert not errors,errors
                         print(f"PASS {id} {w}x{h}: city/exterior/threshold, host arrival, room station, actual app, restored city return",flush=True)
                     except Exception as e:
                         try:
-                            diagnostic=page.evaluate("""()=>({path:location.pathname,mark:document.documentElement.hasAttribute('data-ptx-app-preview'),incoming:window.__reviewIncoming,host:!!window.PrometheusRuntime,adapter:!!window.__ptxAdapter,events:window.__ptxAdapter?.events?.slice(-12),journey:window.__ptxAdapter?.journey?.result,room:!!document.querySelector('.ptx-pill')})""")
+                            diagnostic=page.evaluate("""()=>({path:location.pathname,search:location.search,state:history.state,overlays:document.querySelectorAll('.ptx-overlay,.ptx-veil').length,mark:document.documentElement.hasAttribute('data-ptx-app-preview'),incoming:window.__reviewIncoming,host:!!window.PrometheusRuntime,adapter:!!window.__ptxAdapter,events:window.__ptxAdapter?.events?.slice(-12),journey:window.__ptxAdapter?.journey?.result,room:!!document.querySelector('.ptx-pill')})""")
                         except Exception:
                             diagnostic={"unavailable":True}
                         failures.append((id,w,h))
