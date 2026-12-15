@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "carbon-v41-living-world-runtime-20261215-0612",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49465702382",
+   "before": {
+    "ref": "main",
+    "commit": "23b8b795b46200208eef6dd3ecb0586a7b31014f"
+   },
+   "after": {
+    "ref": "carbon/v41-living-world-runtime",
+    "commit": "b252aecb7b09d33fa88e89e12da28be17f29a54d"
+   },
+   "taken": "2026-12-15T06:16:35Z"
+  },
+  {
    "label": "duet-mythos-integration-20261215-0501",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/49462476125",
