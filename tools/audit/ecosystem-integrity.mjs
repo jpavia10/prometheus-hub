@@ -65,7 +65,7 @@ export function runEcosystemIntegrity() {
     }
   }
   const protectedExcludedKeys = [];
-  const protectedRe = /^(?:(?:prometheus(?:-hub)?\.|prom\.deck\.)?(?:titan|midas)(?:[._:-]|$)|tr_)/;
+  const protectedRe = /^(?:(?:[^._:-]*[._:-]+)*(?:[Tt][Ii][Tt][Aa][Nn]|[Mm][Ii][Dd][Aa][Ss]|[Vv][Aa][Uu][Ll][Tt]|[Dd][Ee][Cc][Rr][Yy][Pp][Tt][Ee][Dd])(?:[._:-]|$)|[Tt][Rr](?:[._:-]|$)|(?:prometheus(?:-hub)?\.|prom\.deck\.)[Tt][Rr](?:[._:-]|$))/;
   const unbackedKeys = [];
   for (const [k, files] of [...lsKeys.entries()].sort()) {
     if (protectedRe.test(k)) {
