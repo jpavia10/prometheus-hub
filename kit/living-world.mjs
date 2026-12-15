@@ -198,6 +198,7 @@ function mountThresholdChrome({
     "font:500 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(4,7,14,.48);backdrop-filter:blur(8px)}" +
     ".pk-lw-fab:focus-visible,.pk-lw-pop :focus-visible{outline:2px solid #ffde95;outline-offset:2px}" +
     "body:has(.pk-dock) .pk-lw-fab{bottom:calc(74px + env(safe-area-inset-bottom))}" +
+    "body.ath .pk-lw-fab{bottom:calc(96px + env(safe-area-inset-bottom))}" +
     "body:has(.pk-palette-back:not([hidden])) .pk-lw-fab,body:has(.pk-palette-back:not([hidden])) .pk-lw-pop{display:none}" +
     "@media(max-width:639px){.pk-lw-fab{padding:0;width:44px}.pk-lw-fab-txt{display:none}}" +
     ".pk-lw-pop{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(66px + env(safe-area-inset-bottom));z-index:46;" +
@@ -205,6 +206,7 @@ function mountThresholdChrome({
     "border:1px solid rgba(222,185,117,.42);background:rgba(14,20,28,.96);color:#eae5d9;" +
     "box-shadow:0 14px 36px rgba(4,7,14,.72);font:14px/1.45 system-ui,-apple-system,sans-serif;backdrop-filter:blur(12px)}" +
     "body:has(.pk-dock) .pk-lw-pop{bottom:calc(126px + env(safe-area-inset-bottom))}" +
+    "body.ath .pk-lw-pop{bottom:calc(148px + env(safe-area-inset-bottom))}" +
     ".pk-lw-pop[hidden]{display:none}" +
     ".pk-lw-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}" +
     ".pk-lw-head h3{margin:0;font-size:15px;font-weight:600;color:#ffe6ae}" +
@@ -452,9 +454,16 @@ export function getOrBootLivingWorld({
     controller: director.controller,
     storage,
   });
-  // Refresh asynchronously via canonical PR #107 adapter if present, otherwise honest artistic fallback
-  Promise.resolve()
-    .then(() => aetherBridge.refresh(Date.now(), { activateArtisticFallback: true, clearPreviewOnLive: false }))
+  // Activate explicit artistic fallback cleanly when canonical PR #107 adapter is absent (zero speculative 404s)
+  aetherBridge.ready
+    .then(() => {
+      if (!disposed && !aetherBridge.usingCanonicalAdapter() && !startPreview) {
+        director.controller.setPreview({
+          variant: director.reader.snapshot().variant,
+          reason: "canonical-aether-adapter-unavailable",
+        });
+      }
+    })
     .catch(() => {});
 
   const reader = director.createSceneReader();

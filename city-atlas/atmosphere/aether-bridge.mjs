@@ -45,6 +45,9 @@ export function loadCanonicalAetherAdapter(customLoader = null) {
       .then((mod) => (isCanonicalAdapter(mod) ? mod : null))
       .catch(() => null);
   }
+  if (typeof globalThis !== "undefined" && isCanonicalAdapter(globalThis.PrometheusAetherAdapter)) {
+    return Promise.resolve(globalThis.PrometheusAetherAdapter);
+  }
   if (!defaultCanonicalPromise) {
     defaultCanonicalPromise = import(/* webpackIgnore: true */ "../../pillars/aether/world-adapter.mjs")
       .then((mod) => (isCanonicalAdapter(mod) ? mod : null))
@@ -164,6 +167,7 @@ export function connectAetherWeatherBridge({
   doc = typeof globalThis !== "undefined" ? globalThis.document : null,
   adapterLoader = null,
   artisticFallbackVariant = null,
+  eagerProbe = false,
 } = {}) {
   let disposed = false;
   let canonicalMod = null;
@@ -206,9 +210,10 @@ export function connectAetherWeatherBridge({
   }
 
   function onStorage(ev) {
-    if (disposed || !canonicalMod) return;
+    if (disposed) return;
     if (!ev || ev.key === null || ev.key === AETHER_CACHE_KEY || ev.key === DECK_PROFILE_KEY) {
-      applyWithLoaded(Date.now());
+      if (canonicalMod) applyWithLoaded(Date.now());
+      else refresh(Date.now());
     }
   }
 
@@ -224,8 +229,22 @@ export function connectAetherWeatherBridge({
     doc.addEventListener("visibilitychange", onVisibility);
   }
 
-  // Probe canonical PR #107 module asynchronously on connect
-  const ready = refresh(Date.now());
+  // Only probe canonical PR #107 module eagerly when an adapter/cache exists or explicitly requested
+  // (avoids noisy HTTP 404 console errors on fresh loads before PR #107 merges into main).
+  let hasCacheKey = false;
+  if (!adapterLoader && storage && typeof storage.getItem === "function") {
+    try {
+      hasCacheKey = Boolean(storage.getItem(AETHER_CACHE_KEY));
+    } catch {
+      hasCacheKey = false;
+    }
+  }
+  const shouldAutoProbe =
+    typeof adapterLoader === "function" ||
+    Boolean(eagerProbe) ||
+    hasCacheKey ||
+    (typeof globalThis !== "undefined" && isCanonicalAdapter(globalThis.PrometheusAetherAdapter));
+  const ready = shouldAutoProbe ? refresh(Date.now()) : Promise.resolve(lastQualification);
 
   function dispose() {
     if (disposed) return;

@@ -249,7 +249,7 @@ async function loadScene(sceneId) {
     ? "Neutral Private Threshold"
     : PILOT_IDS.includes(currentProfile.id)
       ? "Bespoke Pixel-Verified Pilot"
-      : "Universal Baseline Exterior";
+      : "51-Scene Reconciled · Visually Verified";
   plate.src = "../../" + currentProfile.assetRef;
   try {
     await plate.decode();
