@@ -15,7 +15,7 @@ if (typeof window !== "undefined" && enabled() && !window.__ptxAdapter) {
   const t0 = performance.now();
   const [{ installAdapter }, { createTransitionPlayer }, rt] = await Promise.all([import("./adapter.mjs"), import("../player.mjs"), import("./runtime.mjs").catch(() => null)]);
   // Shared-runtime contract (WorldSnapshotV1 + audio focus) is optional: without runtime.mjs the player decides alone.
-  const runtime = rt ? await rt.connectRuntime({ root: ROOT, allowModules: get("runtime", "auto") !== "shim" }) : { source: { world: "none", audio: "none" }, contract: null, hooks: undefined, atmosphere: () => null, dispose() {} };
+  const runtime = rt ? await rt.connectRuntime({ root: ROOT, allowModules: !document.documentElement.hasAttribute("data-ptx-candidate") && get("runtime", "auto") !== "shim" }) : { source: { world: "none", audio: "none" }, contract: null, hooks: undefined, atmosphere: () => null, dispose() {} };
   // Audio needs BOTH the person's opt-in and a real shared coordinator (host or Carbon); otherwise it fails silent.
   const af = runtime.hooks && runtime.hooks.audioFocus, audioStats = { acquired: 0 };
   const shared = !!af && (runtime.source.audio === "host" || runtime.source.audio === "carbon");
