@@ -33,7 +33,7 @@
       <h1>Where we come from, <em>and what is next.</em></h1>
       <p class="lede">The family tree as a research record: every ancestor with the documents that prove them, the conflicts weighed, the questions still open. Then the kids' schedule, school paperwork and trips. Your additions stay on this device; export the tree as GEDCOM to keep a copy anywhere.</p>
     </section>
-    <section class="pk-stage" data-stage-slot aria-hidden="true" style="--stage-reads:163px"><div class="pk-stage-frame"></div><div class="pk-stage-reads"></div></section>
+    <!-- Mixed stage intentionally suspended: household and lineage must remain separate. Source retained for review. -->
     <nav id="kin-workspaces" aria-label="Kin workspaces"><div class="kin-switch"><button type="button" data-mode="household" aria-pressed="false">Household</button><button type="button" data-mode="lineage" aria-pressed="false">Lineage research</button><button type="button" data-mode="other" aria-pressed="false" hidden>Other tools</button></div><p class="sub" data-mode-description>Choose an existing workspace.</p></nav>
     <main id="app"></main>
     <footer class="foot">
@@ -60,7 +60,7 @@
   <script src="lineage/lineage.js"></script>
   <script src="kin-observatory.js"></script>
   <script src="../../kit/stage.js"></script>
-  <script src="stage.js"></script>
+  <!-- Mixed stage.js is retained but not initialized on the workspace route. -->
   <script src="../../kit/refs.js"></script>
   <script src="research-r11.js"></script>
   <script src="research-r9.js"></script>
