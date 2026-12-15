@@ -727,12 +727,14 @@
     scene.replaceChildren();
     scene.hidden = !world || creating || !(r2(world) || world.fields.length || world.characters.length);
     if (scene.hidden) return;
+    const stage = el("div", { class: "lt-stage" });
+    scene.append(stage);
     const marks = world.marks || {}, here = marks.at ? (world.places || []).find((p) => p.id === marks.at) : null;
     const sug = E.suggestActions(world, 12);
     if ((world.places || []).length) {
       const paths = sug.filter((s) => s.kind === "travel"), moved = felt && felt.id === world.id && felt.rev !== world.rev && felt.at !== (marks.at || "");
       const others = here ? (world.entities || []).filter((e) => e.place === here.id) : [];
-      scene.append(el("div", { class: "lt-place" + (moved ? " lt-arriving" : "") },
+      stage.append(el("div", { class: "lt-place" + (moved ? " lt-arriving" : "") },
         el("p", { class: "lt-kicker", text: here ? "The party is at" : "The party is nowhere yet" }),
         el("h3", { class: "lt-place-name", text: here ? here.name : "Choose where to begin" }),
         here && here.text ? el("p", { class: "lt-place-text", text: here.text }) : null,
@@ -751,24 +753,24 @@
         paths.length && marks.pending ? el("p", { class: "lt-fine lt-blocked", text: `Answer “${(eventOf(marks.pending) || { title: "the event" }).title}” before moving on.` }) : null));
     } else {
       const fs = foretoldStrip();
-      if (fs) scene.append(el("div", { class: "lt-place lt-place-none" }, fs));
+      if (fs) stage.append(el("div", { class: "lt-place lt-place-none" }, fs));
     }
     const board = boardView(false);
-    if (board) scene.append(board);
+    if (board) stage.append(board);
     const mw = meanwhileView();
-    if (mw) scene.append(mw);
+    if (mw) stage.append(mw);
     const held = (world.items || []).filter((x) => x.qty > 0);
     if (world.characters.length) {
       const rels = world.relations || [];
-      scene.append(el("ul", { class: "lt-party", "aria-label": "The cast" }, ...world.characters.map((c) => personView(c, held))),
+      stage.append(el("ul", { class: "lt-party", "aria-label": "The cast" }, ...world.characters.map((c) => personView(c, held))),
         rels.length ? el("ul", { class: "lt-bonds", "aria-label": "Bonds" }, ...rels.map(bondView)) : null);
     }
-    if ((world.items || []).length) scene.append(packView(held, here, marks));
+    if ((world.items || []).length) stage.append(packView(held, here, marks));
     /* quests still waiting for their chance stay hidden on the table; a lost one stays, struck through, so the loss is seen */
     const qs = (world.quests || []).filter((q) => questOf(world, q) !== "waiting");
     if (qs.length) {
       const prev = felt && felt.id === world.id && felt.rev !== world.rev ? felt.q : null;
-      scene.append(el("ul", { class: "lt-qstrip", "aria-label": "Quests" }, ...qs.map((q) => {
+      stage.append(el("ul", { class: "lt-qstrip", "aria-label": "Quests" }, ...qs.map((q) => {
         const st = questOf(world, q), fresh = prev && prev[q.id] && prev[q.id] !== st;
         return el("li", { class: "lt-q" + (st === "done" ? " lt-q-done" : st === "lost" ? " lt-q-lost" : "") + (fresh && st === "done" ? " lt-q-sealing" : fresh && st === "lost" ? " lt-q-striking" : fresh ? " lt-q-opening" : "") },
           el("i", { class: "lt-qseal", "aria-hidden": "true" }), el("b", { text: q.title }), el("span", { text: st === "done" ? "Done" : st === "lost" ? "Lost" : (q.text || q.goal) + (q.closes ? ` · lost if ${q.closes}` : "") }));

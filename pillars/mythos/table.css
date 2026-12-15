@@ -366,14 +366,6 @@ body.my-table .pk-stage { display: none; }   /* the table is the instrument whil
   .lt-atlas-open .lt-atlas { top: calc(var(--pk-bar, 54px) + 12px); right: 12px; bottom: 12px; width: min(560px, calc(100vw - 24px)); padding: 16px; border-radius: 22px;
     background: rgba(7, 10, 18, .96); border: 1px solid rgba(159, 212, 230, .3); box-shadow: -30px 0 80px -30px #000; animation: lt-in .3s cubic-bezier(.2, .8, .2, 1); }
   .lt-atlas-open .lt-atlas .lt-close { display: inline-flex !important; }
-  /* the stage: the place and what the world counts side by side, then who is here, the pack and the quests across */
-  .lt-scene { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
-  .lt-scene > * { grid-column: 1 / -1; }
-  .lt-scene > .lt-place { grid-column: 1; grid-row: span 2; }
-  .lt-scene > .lt-board, .lt-scene > .lt-meanwhile { grid-column: 2; }
-  .lt-scene > .lt-qstrip { flex-wrap: wrap; }
-  .lt-scene:not(:has(> .lt-board, > .lt-meanwhile)) > .lt-place { grid-column: 1 / -1; grid-row: auto; }
-  .lt-scene:not(:has(> .lt-place)) > .lt-board, .lt-scene:not(:has(> .lt-place)) > .lt-meanwhile { grid-column: 1 / -1; }
   .lt-choices { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   .lt-defform .lt-crow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -852,10 +844,20 @@ details.lt-mem ul { margin: 2px 0 0; padding-left: 14px; display: grid; gap: 2px
   .lt-party { grid-template-columns: minmax(0, 1fr); }
   .lt-token > .lt-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (min-width: 900px) {
-  .lt-scene { padding: 20px; }
-  .lt-scene > .lt-board { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+@media (min-width: 900px) { .lt-scene { padding: 20px; } }
+/* the stage lays itself out by its own width, not the screen's: the place and what the world counts side by side once
+   there is room, then who is here, the pack and the quests across */
+.lt-scene { container: lt-scene / inline-size; }
+.lt-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+.lt-stage > .lt-qstrip { flex-wrap: wrap; }
+@container lt-scene (min-width: 600px) {
+  .lt-stage > * { grid-column: 1 / -1; }
+  .lt-stage:has(> .lt-place):has(> .lt-board, > .lt-meanwhile) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+  .lt-stage:has(> .lt-board, > .lt-meanwhile) > .lt-place { grid-column: 1; grid-row: span 2; }
+  .lt-stage:has(> .lt-place) > .lt-board, .lt-stage:has(> .lt-place) > .lt-meanwhile { grid-column: 2; }
+  .lt-stage:has(> .lt-place) > .lt-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@container lt-scene (min-width: 1000px) { .lt-stage:has(> .lt-place) > .lt-board { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
 @media (min-width: 2400px) {
   .lt-res-v { font-size: 28px; } .lt-res-l { font-size: 12px; }
   .lt-card b { font-size: 19px; } .lt-card { font-size: 14px; }
