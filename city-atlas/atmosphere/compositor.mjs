@@ -22,6 +22,7 @@ import { deriveHomeSignal, evaluateHomePulse } from "../../kit/city-signals.mjs"
 import { resolveContinuousSceneGrade, LIGHTING_ROLES } from "./grades.mjs";
 import { deriveContinuityScale } from "./catalog.mjs";
 import { getSceneMask } from "./pilot-masks.mjs";
+import { getDistrictPersonality, evaluatePersonalityModulation } from "./personalities.mjs";
 
 const freeze = Object.freeze;
 
@@ -433,15 +434,18 @@ export function paintDepthAtmosphere(c, profile, mask, grade, snapshot, timeMs, 
     }
   }
 
-  // 3. Drifting broad sunlit cloud shadows (subtle atmospheric breathing across rooftops & slopes at 1.08x near plane)
+  // 3. Drifting broad sunlit cloud shadows (velocity scaled by district altitude personality)
+  const personality = getDistrictPersonality(profile);
+  const pMod = evaluatePersonalityModulation(personality, grade, t, motion);
   if (
     motion &&
     (effects.has("cloud-shadows") || effects.has("air")) &&
     (snapshot.variant === "day" || snapshot.variant === "dawn" || snapshot.variant === "dusk") &&
-    (atmo.cloudCover ?? 0.28) > 0.08
+    (atmo.cloudCover ?? 0.28) > 0.08 &&
+    personality.cloudSpeed > 0
   ) {
     const cloudCover = Math.min(0.85, atmo.cloudCover ?? 0.28);
-    const windSpeed = Math.max(4, atmo.windSpeedKph ?? 10);
+    const windSpeed = Math.max(4, atmo.windSpeedKph ?? 10) * personality.cloudSpeed;
     const driftSpan = W * 1.5;
     c.globalCompositeOperation = "source-over";
     for (let i = 0; i < 2; i++) {
@@ -458,6 +462,64 @@ export function paintDepthAtmosphere(c, profile, mask, grade, snapshot, timeMs, 
         [0.55, "#101a2c44"],
         [1, "#101a2c00"],
       ]);
+    }
+  }
+
+  // 4. District-distinct architectural shadow geometry (zero ctx.filter, restrained alpha <= 0.085)
+  if (
+    (effects.has("depth") || effects.has("air")) &&
+    (snapshot.variant === "day" || snapshot.variant === "dawn" || snapshot.variant === "dusk") &&
+    pMod.shadowStrength > 0
+  ) {
+    const slant = Math.tan(pMod.shadowAngleRad) * (H * 0.42);
+    c.globalCompositeOperation = "source-over";
+    if (pMod.shadowStyle === "colonnade-raking" || pMod.shadowStyle === "travertine-long") {
+      const cols = pMod.shadowStyle === "colonnade-raking" ? 4 : 3;
+      const baseA = Math.min(0.075, pMod.shadowStrength * 0.18 * power);
+      for (let i = 0; i < cols; i++) {
+        const sx = W * (0.16 + i * (0.68 / cols)) + parallax.nearX * 0.25;
+        const sw = W * (pMod.shadowStyle === "colonnade-raking" ? 0.045 : 0.085);
+        const sg = c.createLinearGradient(sx, midgroundY * 0.85, sx + slant, H);
+        sg.addColorStop(0, "rgba(18,22,34,0)");
+        sg.addColorStop(0.4, "rgba(18,22,34,0.85)");
+        sg.addColorStop(1, "rgba(18,22,34,0)");
+        c.globalAlpha = baseA;
+        c.fillStyle = sg;
+        c.beginPath();
+        c.moveTo(sx, midgroundY * 0.85);
+        c.lineTo(sx + sw, midgroundY * 0.85);
+        c.lineTo(sx + sw + slant, H);
+        c.lineTo(sx + slant, H);
+        c.closePath?.();
+        c.fill();
+      }
+    } else if (pMod.shadowStyle === "sundial-gnomon") {
+      // Agora / Kairos moving solar gnomon shadow aligned to solarAzimuthDeg
+      const gx = W * 0.5;
+      const gy = H * 0.64;
+      const len = W * 0.24;
+      const tipX = gx + Math.sin(pMod.shadowAngleRad * 1.45) * len;
+      const tipY = gy + Math.cos(pMod.shadowAngleRad * 0.8) * (H * 0.2);
+      c.globalAlpha = Math.min(0.08, pMod.shadowStrength * 0.19 * power);
+      c.fillStyle = "#141826";
+      c.beginPath();
+      c.moveTo(gx - 18, gy);
+      c.lineTo(gx + 18, gy);
+      c.lineTo(tipX, tipY);
+      c.closePath?.();
+      c.fill();
+    } else if (pMod.shadowStyle === "dappled-canopy" && (mask.foliageZones || []).length) {
+      // Hearth dappled maple & courtyard leaf shadow drift beneath verified canopies
+      c.globalAlpha = Math.min(0.068, pMod.shadowStrength * 0.19 * power);
+      for (let i = 0; i < Math.min(4, mask.foliageZones.length); i++) {
+        const [fx, fy, rx, ry] = mask.foliageZones[i];
+        const sway = motion ? Math.sin(t * 0.72 + i * 1.9) * 14 : 0;
+        halo(c, fx + slant * 0.28 + sway, Math.min(H * 0.92, fy + ry * 0.95), rx * 0.78, ry * 0.42, [
+          [0, "#141820aa"],
+          [0.6, "#14182038"],
+          [1, "#14182000"],
+        ]);
+      }
     }
   }
 
@@ -650,10 +712,12 @@ export function paintLivingLayers(c, profile, mask, grade, snapshot, timeMs, den
   const seed = computeDeterministicSeed(profile.id, snapshot.seedDay || "2026-12-14", "living-v1");
   const power = Math.min(1, (snapshot.intensity || 0) / 0.84);
   const paths = compileMaskPaths(mask);
+  const personality = getDistrictPersonality(profile);
+  const pMod = evaluatePersonalityModulation(personality, grade, t, motion);
 
   c.save();
 
-  // 1. Astronomical starfield — clipped strictly to skyPolygon, gentle 0.96x far-plane parallax
+  // 1. Astronomical starfield — clipped strictly to skyPolygon, clarity scaled by district altitude personality
   if (
     effects.has("stars") &&
     grade.skyStarAlpha > 0.05 &&
@@ -661,7 +725,7 @@ export function paintLivingLayers(c, profile, mask, grade, snapshot, timeMs, den
     (atmo.cloudCover ?? 0.15) < 0.65
   ) {
     const cloudFade = 1 - Math.min(1, (atmo.cloudCover ?? 0.15) / 0.65);
-    const starVis = grade.skyStarAlpha * cloudFade * power;
+    const starVis = Math.min(1, grade.skyStarAlpha * pMod.starBoost * cloudFade * power);
     if (starVis > 0.04) {
       c.save();
       c.clip(paths.sky);
@@ -682,19 +746,20 @@ export function paintLivingLayers(c, profile, mask, grade, snapshot, timeMs, den
     }
   }
 
-  // 2. Depth-aware atmospheric mist & marine sea fog (clamped to fogBands with depth parallax)
+  // 2. Depth-aware atmospheric mist & marine sea fog (altitude & drift tuned by district personality)
   if (effects.has("fog") && (mask.fogBands || []).length) {
-    const fogStrength = Math.max(grade.hazeAlpha, atmo.fogDensity ?? 0) * power;
+    const fogStrength = Math.max(grade.hazeAlpha, atmo.fogDensity ?? 0) * pMod.fogAlphaMult * power;
     if (fogStrength > 0.06) {
       const horizonY = mask.depthPlanes?.horizonY ?? H * 0.25;
+      const thermalRise = pMod.fogAltitude === "thermal-plume" || pMod.fogAltitude === "canal-surface";
       for (let i = 0; i < mask.fogBands.length; i++) {
         const [fx, fy, rx, ry, density] = mask.fogBands[i];
         const isNear = fy > horizonY * 1.8;
         const pxShift = isNear ? parallax.nearX * 0.55 : parallax.farX * 0.75;
         const pyShift = isNear ? parallax.nearY * 0.45 : parallax.farY * 0.6;
-        const driftX = motion ? Math.sin(t * 0.14 + i * 2.1 + seed * 0.001) * (24 + windNorm * 34) : 0;
-        const driftY = motion ? Math.cos(t * 0.11 + i) * 7 : 0;
-        c.globalAlpha = Math.min(0.42, fogStrength * density * 0.65);
+        const driftX = motion ? Math.sin(t * 0.14 * pMod.fogDriftScale + i * 2.1 + seed * 0.001) * (24 + windNorm * 34) * pMod.fogDriftScale : 0;
+        const driftY = motion ? (thermalRise ? -Math.abs(Math.sin(t * 0.22 + i)) * 18 : Math.cos(t * 0.11 + i) * 7) : 0;
+        c.globalAlpha = Math.min(0.46, fogStrength * density * 0.65);
         halo(c, fx + driftX + pxShift, fy + driftY + pyShift, rx, ry, [
           [0, `${grade.hazeColor}a8`],
           [0.55, `${grade.hazeColor}40`],
@@ -742,11 +807,13 @@ export function paintLivingLayers(c, profile, mask, grade, snapshot, timeMs, den
         c.fillStyle = glint;
         for (let i = 0; i < bars; i++) {
           const frac = i / bars;
-          const wave = i * 1.739 + u * 0.03 + (motion ? t * (1.8 + windNorm * 1.1) : 0);
+          const waveSpeed = (1.1 + pMod.waterFreq * 0.65) + windNorm * 0.9;
+          const wave = i * (pMod.waterWaveStyle === "venetian-ribbon" ? 1.25 : 1.739) + u * 0.03 + (motion ? t * waveSpeed : 0);
+          const ribbonStretch = pMod.waterWaveStyle === "venetian-ribbon" ? 1.18 : pMod.waterWaveStyle === "mirror-still" ? 0.62 : 1.0;
           c.globalAlpha = (isRain ? 0.56 : 0.62) * reflectionGain * (1 - frac * 0.86) * (0.58 + 0.4 * Math.sin(wave));
-          const xShift = rw * (0.46 + 0.13 * Math.sin(wave * 1.4));
-          const span = rw * (0.76 + 0.24 * Math.cos(wave * 0.9));
-          const thick = 0.7 + 0.95 * Math.cos(wave) ** 2;
+          const xShift = rw * (0.46 + 0.13 * pMod.waterAmp * Math.sin(wave * 1.4));
+          const span = rw * (0.76 + 0.24 * pMod.waterAmp * Math.cos(wave * 0.9)) * ribbonStretch;
+          const thick = 0.7 + 0.95 * (pMod.waterWaveStyle === "harbor-swell" ? 1.35 : 1.0) * Math.cos(wave) ** 2;
           c.fillRect(u - xShift, v + rh * frac, span, thick);
         }
       }
@@ -785,7 +852,66 @@ export function paintLivingLayers(c, profile, mask, grade, snapshot, timeMs, den
   }
 
   // 7. Bounded architectural & natural signs of life (0 in Work mode or reduced motion)
-  const activeActors = paintSignsOfLife(c, profile, mask, grade, snapshot, timeMs, parallax, densityScale);
+  let activeActors = paintSignsOfLife(c, profile, mask, grade, snapshot, timeMs, parallax, densityScale);
+
+  // 8. District-signature physical accents (strictly within V4.1 actor budget; 0 in Work/RM)
+  const cap = snapshot.tier === "high" ? Math.max(2, Math.round(ACTOR_CAP_HIGH * densityScale)) : Math.max(1, Math.round(ACTOR_CAP_LOW * densityScale));
+  if (motion && activeActors < cap) {
+    // Foundry rhythmic forge-bellows under-arch furnace glow
+    if (pMod.bellowsPulse > 0 && personality.bellowsHz > 0) {
+      const anchor = (mask.signsOfLife || []).find((a) => a.kind === "fire-flicker") || (mask.spill ? { x: mask.spill[1], y: mask.spill[2] } : null);
+      if (anchor) {
+        c.globalCompositeOperation = "screen";
+        c.globalAlpha = Math.min(0.32, (0.1 + pMod.bellowsPulse * 0.22) * power * Math.max(0.45, grade.warmth));
+        halo(c, anchor.x, anchor.y, 175 + pMod.bellowsPulse * 48, 115 + pMod.bellowsPulse * 34, [
+          [0, "#ff923ccc"],
+          [0.5, "#e0481444"],
+          [1, "#c82d0800"],
+        ]);
+        activeActors++;
+      }
+    }
+    // Sanctum / Agora specular brass dome & clockwork catchlight glint
+    if (pMod.moteStyle === "brass-glint" && pMod.glintAlpha > 0.15 && activeActors < cap) {
+      const gx = W * 0.5 + parallax.farX * 0.3;
+      const gy = H * 0.34 + parallax.farY * 0.3;
+      c.globalCompositeOperation = "screen";
+      c.globalAlpha = pMod.glintAlpha * 0.42 * power;
+      halo(c, gx, gy, 36, 12, [
+        [0, "#fff8de"],
+        [0.5, "#f2d69966"],
+        [1, "#f2d69900"],
+      ]);
+      halo(c, gx, gy, 10, 34, [
+        [0, "#fff8de"],
+        [0.5, "#f2d69955"],
+        [1, "#f2d69900"],
+      ]);
+      activeActors++;
+    }
+    // Old Town gentle drifting jacaranda/blossom motes in daylight & dusk breeze
+    if (
+      pMod.moteStyle === "jacaranda-drift" &&
+      (snapshot.variant === "day" || snapshot.variant === "dawn" || snapshot.variant === "dusk") &&
+      (mask.foliageZones || []).length &&
+      activeActors < cap
+    ) {
+      const blossomCount = Math.min(3, cap - activeActors);
+      c.globalCompositeOperation = "screen";
+      for (let i = 0; i < blossomCount; i++) {
+        const [fx, fy, rx, ry] = mask.foliageZones[i % mask.foliageZones.length];
+        const cyc = (t * (0.16 + i * 0.04) + i * 0.37) % 1;
+        const bx = fx + Math.sin(cyc * 7 + i * 2) * rx * 0.65 + cyc * windX * 85;
+        const by = fy + cyc * (ry * 1.4 + 45);
+        c.globalAlpha = Math.sin(cyc * Math.PI) * 0.48 * power;
+        c.fillStyle = i % 2 === 0 ? "#d9b8ff" : "#ffe0b2";
+        c.beginPath();
+        c.ellipse?.(bx, by, 2.6, 1.4, cyc * 3.1, 0, Math.PI * 2);
+        c.fill();
+        activeActors++;
+      }
+    }
+  }
 
   c.restore();
   return activeActors;
@@ -833,7 +959,7 @@ export function paintPrecipitationSheet(c, w, h, { snow = false, limited = false
  * Maintains at most 1 steady-state RAF loop (0 RAF when still/reduced-motion/work).
  */
 export async function mountScene(container, context) {
-  const { profile, world, signal, assets } = context || {};
+  const { profile, world, signal, assets, interactions: interactionEngine = null } = context || {};
   if (!container || !profile || !world || !assets) {
     throw new TypeError("mountScene requires container, profile, world, and assets");
   }
@@ -861,6 +987,7 @@ export async function mountScene(container, context) {
   let prevPlateKey = "";
   let emissivePlate = null;
   let unsub = null;
+  let unsubInteractions = null;
   let io = null;
   let resizeObs = null;
 
@@ -942,10 +1069,13 @@ export async function mountScene(container, context) {
     const cw = Math.max(1, Math.round(w * ratio));
     const ch = Math.max(1, Math.round(h * ratio));
 
+    const iState = interactionEngine ? interactionEngine.getSceneState(profile.id) : null;
     const staticKey = [
       v.s, v.x, v.y, w, h, cw, ch, snap.variant, snap.phase, snap.season, snap.intensity, snap.mode,
       snap.tier, motionOn, effectiveLimited, (snap.effectIds || []).join(","), plate?.src, plate?.naturalWidth,
       gov.dprScale, gov.densityScale, activeSolarHour === null ? "" : Math.round(activeSolarHour * 20),
+      iState?.lanternLevel || "", iState?.windowLevel || "", iState?.sheltered ? "S" : "",
+      iState?.beaconAligned ? "B" : "", Math.round((iState?.fireplaceBoost || 0) * 100),
     ].join("/");
 
     const animated = canAnimate(snap, reduced);
@@ -1036,29 +1166,85 @@ export async function mountScene(container, context) {
     }
 
     if (effects.has("window") && mask && !mask.derivedBaseline) {
-      const gain = Math.min(1, grade.warmth + homePulseDelta);
+      const winGain = iState ? iState.windowGain : 1.0;
+      const gain = Math.min(1.25, (grade.warmth + homePulseDelta) * winGain);
       if (emissivePlate) {
         ctxA.globalCompositeOperation = "screen";
-        ctxA.globalAlpha = power * gain;
+        ctxA.globalAlpha = Math.min(1, power * gain);
         ctxA.drawImage(emissivePlate, 0, 0, ...profile.logicalSize);
       } else {
-        paintArchitecturalLights(ctxA, profile, mask, grade, power * gain);
+        paintArchitecturalLights(ctxA, profile, mask, grade, Math.min(1, power * gain));
+      }
+      // Incremental lantern brightness & stoked hearth warmth (zero emissivePlate rebuilds)
+      if (iState && (iState.lanternGain > 1.05 || iState.fireplaceBoost > 0.01 || iState.beaconAligned)) {
+        const role = LIGHTING_ROLES[mask.role || grade.defaultRole] || LIGHTING_ROLES["hearth-amber"];
+        ctxA.save();
+        ctxA.globalCompositeOperation = "screen";
+        if (iState.lanternGain > 1.05) {
+          const boostA = Math.min(0.45, (iState.lanternGain - 1.0) * 1.15 * power);
+          for (const [cx, cy, cr] of mask.candles || []) {
+            ctxA.globalAlpha = boostA;
+            halo(ctxA, cx, cy, cr * 10.5, cr * 10.5, [
+              [0, `${role.core}e8`],
+              [0.45, `${role.mid}66`],
+              [1, `${role.outer}00`],
+            ]);
+          }
+        }
+        if (iState.fireplaceBoost > 0.01) {
+          const fireAnchor = (mask.signsOfLife || []).find((a) => a.kind === "fire-flicker") ||
+            (mask.candles?.[0] ? { x: mask.candles[0][0], y: mask.candles[0][1], radius: 48 } : null);
+          if (fireAnchor) {
+            ctxA.globalAlpha = Math.min(0.52, iState.fireplaceBoost * 1.55 * power);
+            halo(ctxA, fireAnchor.x, fireAnchor.y, (fireAnchor.radius || 48) * 2.4, (fireAnchor.radius || 48) * 2.2, [
+              [0, "#fff8d4"],
+              [0.38, "#ffaa4499"],
+              [1, "#ff681800"],
+            ]);
+          }
+        }
+        if (iState.beaconAligned) {
+          const [W, H] = profile.logicalSize;
+          const lh = (mask.signsOfLife || []).find((a) => a.kind === "lighthouse-beam" || a.kind === "lighthouse-sweep");
+          const bx = lh ? lh.x : W * 0.52;
+          const by = lh ? lh.y : H * 0.34;
+          ctxA.globalAlpha = 0.34 * power;
+          halo(ctxA, bx, by, 72, 26, [
+            [0, "#fffbe0"],
+            [0.5, "#ffd88466"],
+            [1, "#ffd88400"],
+          ]);
+        }
+        ctxA.restore();
       }
     }
 
     if (mask) {
       lastActiveActors = paintLivingLayers(ctxA, profile, mask, grade, paintSnap, nowMs, gov.densityScale, homePulseDelta, parallax);
-      // Bounded non-identifying owner interaction reactions (hearth ember swell / water ripple ring; 0 in Work/RM)
-      if (motionOn && interactions.length) {
+      // Bounded non-identifying owner interaction reactions (local + shared interaction engine impulses; 0 in Work/RM)
+      const combinedImpulses = [];
+      if (motionOn) {
         interactions = interactions.filter((it) => nowMs - it.atMs < it.durMs);
+        for (const it of interactions) combinedImpulses.push({ ...it, ageMs: nowMs - it.atMs });
+        if (iState?.impulses?.length) {
+          const wallNow = Date.now();
+          for (const it of iState.impulses) {
+            const ageMs = wallNow - it.atMs;
+            if (ageMs >= 0 && ageMs < it.durMs) combinedImpulses.push({ ...it, ageMs });
+          }
+        }
+      } else if (interactions.length) {
+        interactions = [];
+      }
+      if (motionOn && combinedImpulses.length) {
         ctxA.save();
         ctxA.globalCompositeOperation = "screen";
-        for (const it of interactions) {
-          const p = Math.max(0, Math.min(1, (nowMs - it.atMs) / it.durMs));
+        for (const it of combinedImpulses) {
+          const p = Math.max(0, Math.min(1, it.ageMs / it.durMs));
           const fade = Math.sin(p * Math.PI);
           if (it.type === "ember") {
-            ctxA.globalAlpha = fade * 0.18 * power;
-            halo(ctxA, it.x, it.y - p * 14, 58 + p * 26, 62 + p * 22, [
+            ctxA.globalAlpha = fade * 0.22 * power;
+            halo(ctxA, it.x, it.y - p * 14, 62 + p * 28, 66 + p * 24, [
               [0, "#fff5cc"],
               [0.45, "#ffb45488"],
               [1, "#ff7c2800"],
@@ -1081,25 +1267,48 @@ export async function mountScene(container, context) {
             ctxA.beginPath();
             ctxA.ellipse?.(it.x, it.y, rx, ry, 0, 0, Math.PI * 2);
             ctxA.stroke();
+          } else if (it.type === "beacon") {
+            const rx = 28 + p * 110;
+            ctxA.globalAlpha = fade * 0.36 * power;
+            halo(ctxA, it.x, it.y, rx, rx * 0.42, [
+              [0, "#fffbe8"],
+              [0.45, "#ffd98a66"],
+              [1, "#ffd98a00"],
+            ]);
           }
         }
         ctxA.restore();
-      } else if (!motionOn && interactions.length) {
-        interactions = [];
       }
     } else {
       lastActiveActors = 0;
     }
     ctxA.restore();
 
-    // 4. Precipitation layer (GPU-translated seamless double sheet)
+    // Subtle overhead porch/portico shelter eave vignette when sheltered (also visible in static reduced motion)
+    if (iState?.sheltered) {
+      ctxA.save();
+      ctxA.globalCompositeOperation = "source-over";
+      const eave = ctxA.createLinearGradient(0, 0, 0, h * 0.24);
+      eave.addColorStop(0, "rgba(18, 14, 12, 0.42)");
+      eave.addColorStop(0.55, "rgba(28, 22, 18, 0.16)");
+      eave.addColorStop(1, "rgba(28, 22, 18, 0)");
+      ctxA.fillStyle = eave;
+      ctxA.fillRect(0, 0, w, h * 0.24);
+      ctxA.restore();
+      container.dataset.sheltered = "true";
+    } else {
+      delete container.dataset.sheltered;
+    }
+
+    // 4. Precipitation layer (GPU-translated seamless double sheet; hushed by 55% when under architectural shelter)
     const precipOn = effects.has("precipitation") && (snap.variant === "rain" || snap.variant === "snow");
-    const precipKey = [cw, ch, snap.variant, precipOn, motionOn, power.toFixed(2), effectiveLimited, gov.densityScale].join("/");
+    const precipOpacity = iState?.sheltered ? (snap.intensity || 0) * 0.45 : snap.intensity || 0;
+    const precipKey = [cw, ch, snap.variant, precipOn, motionOn, power.toFixed(2), effectiveLimited, gov.densityScale, Boolean(iState?.sheltered)].join("/");
     if (precipKey !== prevPrecipKey && weather) {
       prevPrecipKey = precipKey;
       weather.getAnimations?.().forEach((a) => a.cancel());
       weather.hidden = !precipOn;
-      weather.style.opacity = String(snap.intensity);
+      weather.style.opacity = String(+precipOpacity.toFixed(3));
       if (precipOn) {
         const snow = snap.variant === "snow";
         const res = Math.min(1.2, ratio, Math.sqrt(820000 / Math.max(1, w * h)));
@@ -1212,6 +1421,8 @@ export async function mountScene(container, context) {
     stopLoop();
     unsub?.();
     unsub = null;
+    unsubInteractions?.();
+    unsubInteractions = null;
     io?.disconnect?.();
     io = null;
     resizeObs?.disconnect?.();
@@ -1262,6 +1473,14 @@ export async function mountScene(container, context) {
       resizeObs.observe(container);
     }
     unsub = world.subscribe(() => renderFrame(performance.now(), true));
+    if (interactionEngine && typeof interactionEngine.subscribe === "function") {
+      unsubInteractions = interactionEngine.subscribe((st) => {
+        if (!dead && (!st || st.sceneId === profile.id)) {
+          prevStaticKey = "";
+          renderFrame(performance.now(), true);
+        }
+      });
+    }
   }
 
   /**
@@ -1271,6 +1490,10 @@ export async function mountScene(container, context) {
    */
   function notifyInteraction({ u, v, kind = "pointer" } = {}) {
     if (dead || paused || offscreen || contextLost || !mask || profile.privacy === "neutral-private-threshold") return false;
+    if (interactionEngine && kind === "click" && Number.isFinite(u) && Number.isFinite(v)) {
+      const res = interactionEngine.triggerAtPoint(profile, { u, v });
+      if (res?.ok) return true;
+    }
     const snap = world.snapshot();
     const reduced = Boolean(mediaQuery.matches || navigator?.connection?.saveData);
     if (!snap || reduced || !snap.motionAllowed || snap.mode === "work" || snap.mode === "scene-free" || snap.tier === "still") {

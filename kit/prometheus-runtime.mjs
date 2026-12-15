@@ -37,6 +37,11 @@ import {
   renderProceduralPortal,
   acquireTransitionAudioLease,
 } from "./world-transition-bridge.mjs";
+import {
+  INTERACTION_KINDS,
+  discoverSceneInteractables,
+  createEnvironmentalInteractionEngine,
+} from "../city-atlas/atmosphere/interactions.mjs";
 
 const freeze = Object.freeze;
 
@@ -255,11 +260,14 @@ export function installPrometheusRuntime({
   reader,
   audioFocus = getSharedAudioFocus(),
   ambience = null,
+  interactions = null,
   onMythosScene = null,
   onMythosAmbience = null,
   target = typeof globalThis !== "undefined" ? globalThis : null,
 } = {}) {
   const safeWorld = freezeReadOnlyReader(reader);
+  const ownsInteractions = !interactions;
+  const interactionEngine = interactions || createEnvironmentalInteractionEngine({ world: safeWorld, ambience });
   const continuity = freeze({
     stages: JOURNEY_STAGES,
     recordHop: (hop, storage) => recordJourneyHop({ ...hop, snapshot: hop?.snapshot || safeWorld.snapshot() }, storage),
@@ -289,6 +297,12 @@ export function installPrometheusRuntime({
     atmosphereOf: (sceneId = null, opts = {}) => atmosphereOfSnapshot(safeWorld.snapshot(), sceneId, opts),
     prewarm: prewarmDestinationAtmosphere,
     continuity,
+    interactions: freeze({
+      engine: interactionEngine,
+      kinds: INTERACTION_KINDS,
+      discover: discoverSceneInteractables,
+      createEngine: createEnvironmentalInteractionEngine,
+    }),
     transitionBridge,
     capabilities: CAPABILITIES_REGISTRY,
   });
@@ -312,6 +326,7 @@ export function installPrometheusRuntime({
   function uninstall() {
     if (disposed || !target) return;
     disposed = true;
+    if (ownsInteractions) interactionEngine.dispose();
     if (target.PrometheusRuntime === runtime) {
       if (prevRuntime === undefined) delete target.PrometheusRuntime;
       else target.PrometheusRuntime = prevRuntime;

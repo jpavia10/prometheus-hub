@@ -9,6 +9,8 @@ import { PILOT_IDS, getSceneMask } from "../../city-atlas/atmosphere/pilot-masks
 import { mountScene } from "../../city-atlas/atmosphere/compositor.mjs";
 import { createAmbienceEngine } from "../../city-atlas/atmosphere/ambience.mjs";
 import { connectAetherWeatherBridge } from "../../city-atlas/atmosphere/aether-bridge.mjs";
+import { getDistrictPersonality } from "../../city-atlas/atmosphere/personalities.mjs";
+import { createEnvironmentalInteractionEngine } from "../../city-atlas/atmosphere/interactions.mjs";
 
 const BESPOKE_LABELS = {
   hearth: "Hearth Exterior (Flagship Home)",
@@ -114,6 +116,10 @@ const intSlider = document.getElementById("lw-intensity");
 const intOut = document.getElementById("lw-int-out");
 const audioBtn = document.getElementById("lw-audio-btn");
 const duckBtn = document.getElementById("lw-duck-btn");
+const interactBtns = document.getElementById("lw-interact-btns");
+const interactSaveBtn = document.getElementById("lw-interact-save");
+const interactResetBtn = document.getElementById("lw-interact-reset");
+const interactOut = document.getElementById("lw-interact-out");
 const transToSel = document.getElementById("lw-trans-to");
 const transPlayBtn = document.getElementById("lw-trans-play");
 const transSkipBtn = document.getElementById("lw-trans-skip");
@@ -164,7 +170,12 @@ const aetherBridge = connectAetherWeatherBridge({ controller: director.controlle
 const world = director.createSceneReader();
 const focus = getSharedAudioFocus();
 const ambience = createAmbienceEngine({ focus });
-const hostRuntime = installPrometheusRuntime({ reader: world, audioFocus: focus, ambience });
+const interactionEngine = createEnvironmentalInteractionEngine({
+  world,
+  ambience,
+  preferencesController: director.controller,
+});
+const hostRuntime = installPrometheusRuntime({ reader: world, audioFocus: focus, ambience, interactions: interactionEngine });
 
 let currentProfile = getSceneProfile(initialScene);
 let activeMount = null;
@@ -191,10 +202,43 @@ function readView() {
   };
 }
 
+function renderInteractionControls() {
+  if (!interactBtns) return;
+  const personality = getDistrictPersonality(currentProfile);
+  const items = interactionEngine.listInteractables(currentProfile);
+  const iState = interactionEngine.getSceneState(currentProfile.id);
+  interactBtns.innerHTML = "";
+  if (!items.length) {
+    if (interactOut) interactOut.textContent = `${personality.label} · Neutral threshold (0 interactive overrides).`;
+    return;
+  }
+  for (const item of items) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lw-action";
+    btn.dataset.interactKind = item.kind;
+    btn.textContent = item.label;
+    if (item.kind === "shelter") btn.setAttribute("aria-pressed", String(Boolean(iState.sheltered)));
+    if (item.kind === "beacon") btn.setAttribute("aria-pressed", String(Boolean(iState.beaconAligned)));
+    btn.onclick = () => {
+      const res = interactionEngine.trigger(currentProfile, item.kind);
+      if (interactOut && res?.announcement) interactOut.textContent = res.announcement;
+      renderInteractionControls();
+      refreshTelemetry(world.snapshot());
+    };
+    interactBtns.append(btn);
+  }
+  if (interactOut && !iState.lastAnnouncement) {
+    interactOut.textContent = `${personality.label} · lanterns: ${iState.lanternLevel}, windows: ${iState.windowLevel}${iState.sheltered ? ", sheltered" : ""}`;
+  }
+}
+
 async function loadScene(sceneId) {
   currentProfile = getSceneProfile(sceneId) || getSceneProfile("hearth");
   if (sceneSel.value !== currentProfile.id) sceneSel.value = currentProfile.id;
   director.controller.setSceneContext({ pillarId: currentProfile.id, profile: currentProfile });
+  interactionEngine.activateScene(currentProfile);
+  renderInteractionControls();
   homeBadge.hidden = !currentProfile.isHomeLandmark;
   const isPrivate = currentProfile.privacy === "neutral-private-threshold";
   sceneBadge.textContent = isPrivate
@@ -225,6 +269,7 @@ async function remount() {
     world,
     signal: ctrl.signal,
     audioFocus: null,
+    interactions: interactionEngine,
     assets: {
       glass,
       layer,
@@ -493,6 +538,22 @@ duckBtn.onclick = () => {
   refreshTelemetry(world.snapshot());
 };
 
+if (interactSaveBtn) {
+  interactSaveBtn.onclick = () => {
+    const res = interactionEngine.saveScenePreference(currentProfile);
+    if (interactOut) interactOut.textContent = res.state?.lastAnnouncement || "Protected threshold cannot save overrides.";
+    renderInteractionControls();
+  };
+}
+if (interactResetBtn) {
+  interactResetBtn.onclick = () => {
+    const st = interactionEngine.restoreDefaults(currentProfile);
+    if (interactOut) interactOut.textContent = st.lastAnnouncement || "Restored defaults.";
+    renderInteractionControls();
+    refreshTelemetry(world.snapshot());
+  };
+}
+
 transPlayBtn.onclick = () => playPortalTransition(transToSel.value);
 transSkipBtn.onclick = () => {
   if (activePortalCancel) activePortalCancel();
@@ -529,6 +590,7 @@ lossBtn.onclick = () => {
 window.__livingWorldDebug = {
   director,
   aetherBridge,
+  interactionEngine,
   world,
   ambience,
   hostRuntime,

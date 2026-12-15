@@ -517,3 +517,186 @@ test("Duet Mythos PR #85 v2: all 7 ambience beds (incl. mythos-cave), 10 backdro
   focus.dispose();
   director.dispose();
 });
+
+
+// ============================================================================
+// Increment 3: Distinct District Environmental Personalities & Shared Interaction Engine
+// ============================================================================
+
+import {
+  DISTRICT_PERSONALITIES,
+  getDistrictPersonality,
+  evaluatePersonalityModulation,
+} from "../../city-atlas/atmosphere/personalities.mjs";
+import {
+  INTERACTION_KINDS,
+  INTERACTION_PREFS_KEY,
+  discoverSceneInteractables,
+  createEnvironmentalInteractionEngine,
+} from "../../city-atlas/atmosphere/interactions.mjs";
+import { getSceneProfile } from "../../city-atlas/atmosphere/catalog.mjs";
+
+test("District Personalities: City + all 9 districts resolve distinct physical compositions (Sanctum != Foundry, Hearth != Harbor)", () => {
+  const districts = [
+    "city",
+    "sanctum",
+    "foundry-quarter",
+    "hearth-district",
+    "harbor",
+    "acropolis",
+    "civic-forum",
+    "agora",
+    "old-town",
+    "theatre",
+  ];
+  const signatures = new Set();
+  for (const id of districts) {
+    const p = getDistrictPersonality(getSceneProfile(id));
+    assert.ok(DISTRICT_PERSONALITIES[p.id], `missing personality for ${id}`);
+    signatures.add(`${p.shadowStyle}|${p.fogAltitude}|${p.waterWaveStyle}|${p.moteStyle}|${p.bellowsHz}`);
+  }
+  assert.equal(signatures.size, districts.length, "all 10 world/district personalities must have distinct physical signatures");
+
+  // Sanctum vs Foundry physical contrast
+  const sanctum = getDistrictPersonality(getSceneProfile("observatory"));
+  const foundry = getDistrictPersonality(getSceneProfile("foundry"));
+  assert.notEqual(sanctum.fogAltitude, foundry.fogAltitude);
+  assert.notEqual(sanctum.waterWaveStyle, foundry.waterWaveStyle);
+  assert.ok(sanctum.starClarityBoost > foundry.starClarityBoost);
+  assert.equal(sanctum.bellowsHz, 0);
+  assert.ok(foundry.bellowsHz > 0);
+
+  // Hearth vs Harbor physical contrast
+  const hearth = getDistrictPersonality(getSceneProfile("hearth"));
+  const harbor = getDistrictPersonality(getSceneProfile("harbor"));
+  assert.notEqual(hearth.shadowStyle, harbor.shadowStyle);
+  assert.notEqual(hearth.waterWaveStyle, harbor.waterWaveStyle);
+  assert.ok(harbor.waterFreq > hearth.waterFreq);
+  assert.ok(harbor.fogDriftScale > hearth.fogDriftScale);
+
+  // Protected neutral threshold has zero animated modulation
+  const titan = getDistrictPersonality(getSceneProfile("titan"));
+  assert.equal(titan.id, "neutral-threshold");
+  assert.equal(titan.shadowStrength, 0);
+
+  const fMod = evaluatePersonalityModulation(foundry, { solarAzimuthDeg: 245 }, 2.2, true);
+  assert.ok(fMod.bellowsPulse > 0);
+  const aMod = evaluatePersonalityModulation(getDistrictPersonality(getSceneProfile("kairos")), { solarAzimuthDeg: 110 }, 0, false);
+  assert.equal(aMod.shadowStyle, "sundial-gnomon");
+  assert.ok(aMod.shadowAngleRad < 0, "morning east sun casts west-leaning gnomon shadow");
+});
+
+test("Shared Environmental Interaction Engine: all 6 kinds, shelter acoustic muffle, save/restore, reduced motion, protected rejection, dispose", (t) => {
+  assert.deepEqual([...INTERACTION_KINDS], ["lantern", "fireplace", "window", "water", "shelter", "beacon"]);
+
+  const director = createWorldDirector({ initialPreview: { variant: "rain" }, storage: null });
+  const focus = createAudioFocusCoordinator({ useBroadcastChannel: false });
+  const ambience = createAmbienceEngine({ focus });
+  const storage = makeMemoryStorage();
+  const fakeWin = {};
+
+  const engine = createEnvironmentalInteractionEngine({
+    world: director.createSceneReader(),
+    ambience,
+    preferencesController: director.controller,
+    storage,
+  });
+  const installed = installPrometheusRuntime({
+    reader: director.createSceneReader(),
+    audioFocus: focus,
+    ambience,
+    interactions: engine,
+    target: fakeWin,
+  });
+  t.after(() => {
+    installed.uninstall();
+    engine.dispose();
+    ambience.dispose();
+    focus.dispose();
+    director.dispose();
+  });
+
+  // Exposed on window.PrometheusRuntime.interactions
+  assert.equal(fakeWin.PrometheusRuntime.interactions.engine, engine);
+  assert.equal(typeof fakeWin.PrometheusRuntime.interactions.discover, "function");
+
+  // Hearth discovers fireplace, lantern, window, shelter (plus water on Harbor, beacon on Observatory)
+  const hearthItems = discoverSceneInteractables("hearth");
+  const hearthKinds = new Set(hearthItems.map((it) => it.kind));
+  assert.ok(hearthKinds.has("lantern") && hearthKinds.has("window") && hearthKinds.has("shelter"));
+  assert.ok(discoverSceneInteractables("harbor").some((it) => it.kind === "water"));
+  assert.ok(discoverSceneInteractables("observatory").some((it) => it.kind === "beacon"));
+
+  // Protected thresholds expose 0 interactables and reject all triggers + saves
+  for (const priv of ["titan", "midas", "continuity"]) {
+    assert.equal(discoverSceneInteractables(priv).length, 0);
+    assert.equal(engine.trigger(priv, "lantern").ok, false);
+    assert.equal(engine.saveScenePreference(priv).ok, false);
+  }
+  assert.equal(storage.getWriteCount(), 0);
+
+  // Exercise fireplace, lantern, window, water, shelter, beacon
+  let subCalls = 0;
+  const unsub = engine.subscribe(() => subCalls++);
+
+  const fp = engine.trigger("hearth", "fireplace");
+  assert.equal(fp.ok, true);
+  assert.equal(fp.animated, true);
+  assert.ok(fp.state.fireplaceBoost > 0);
+
+  const lt = engine.trigger("hearth", "lantern");
+  assert.equal(lt.state.lanternLevel, "bright");
+  assert.equal(lt.state.lanternGain, 1.28);
+
+  const wn = engine.trigger("hearth", "window");
+  assert.equal(wn.state.windowLevel, "radiant");
+  assert.equal(wn.state.windowGain, 1.22);
+
+  const wt = engine.trigger("harbor", "water");
+  assert.equal(wt.ok, true);
+  assert.equal(wt.animated, true);
+
+  const sh = engine.trigger("hearth", "shelter");
+  assert.equal(sh.ok, true);
+  assert.equal(sh.state.sheltered, true);
+  assert.equal(ambience.isSheltered(), true);
+  assert.equal(ambience.getEffectiveCutoffHz(), 1750);
+
+  const bc = engine.trigger("observatory", "beacon");
+  assert.equal(bc.ok, true);
+  assert.equal(bc.state.beaconAligned, true);
+
+  // Explicit Save Preference -> persists ONLY non-identifying public fields
+  const saved = engine.saveScenePreference("hearth");
+  assert.equal(saved.ok, true);
+  assert.equal(saved.persisted, true);
+  const rawSaved = storage.getItem(INTERACTION_PREFS_KEY);
+  assert.ok(rawSaved);
+  const parsed = JSON.parse(rawSaved);
+  assert.deepEqual(Object.keys(parsed.hearth).sort(), ["lanternLevel", "sheltered", "windowLevel"]);
+  assert.equal(parsed.hearth.lanternLevel, "bright");
+  assert.equal(parsed.hearth.sheltered, true);
+
+  // Reduced-motion alternative: 0 animated particles, instant calm static shift + accessible announcement
+  director.controller.setAccessibility({ reducedMotion: true });
+  const rmFire = engine.trigger("hearth", "fireplace");
+  assert.equal(rmFire.ok, true);
+  assert.equal(rmFire.animated, false);
+  assert.equal(rmFire.state.impulses.length, 0);
+  assert.ok(rmFire.announcement.toLowerCase().includes("reduced-motion"));
+  director.controller.setAccessibility({ reducedMotion: false });
+
+  // Restore defaults clears saved preference and resets shelter muffle
+  const restored = engine.restoreDefaults("hearth");
+  assert.equal(restored.lanternLevel, "warm");
+  assert.equal(restored.windowLevel, "cozy");
+  assert.equal(restored.sheltered, false);
+  assert.equal(ambience.isSheltered(), false);
+  assert.equal(storage.getItem(INTERACTION_PREFS_KEY), null);
+  assert.ok(subCalls >= 6);
+
+  unsub();
+  engine.dispose();
+  assert.equal(engine.isDisposed(), true);
+  assert.equal(engine.trigger("hearth", "lantern").ok, false);
+});
