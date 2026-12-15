@@ -160,11 +160,15 @@ sceneSel.value = initialScene;
 const matrixCheck = validateSceneStateMatrix();
 tCat.textContent = `${matrixCheck.scenes} scenes · ${matrixCheck.checkedStates} states · ${CAPABILITIES_REGISTRY.capabilities.length} caps (${matrixCheck.ok ? "PASS" : "ERR"})`;
 
+const rmMedia = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
 const director = createWorldDirector({
   initialPreview: { variant: initialVariant },
-  reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+  reducedMotion: Boolean(rmMedia?.matches),
   saveData: Boolean(navigator?.connection?.saveData),
   emitIntervalMs: 40,
+});
+rmMedia?.addEventListener?.("change", (ev) => {
+  director.controller.setAccessibility({ reducedMotion: Boolean(ev.matches) });
 });
 const aetherBridge = connectAetherWeatherBridge({ controller: director.controller });
 const world = director.createSceneReader();

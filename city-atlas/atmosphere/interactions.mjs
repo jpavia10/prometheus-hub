@@ -283,8 +283,12 @@ export function createEnvironmentalInteractionEngine({
 
   function readWorldBounds() {
     const snap = world?.snapshot?.() || null;
+    const osReduced =
+      typeof globalThis !== "undefined" &&
+      typeof globalThis.matchMedia === "function" &&
+      Boolean(globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches);
     const sceneFree = Boolean(snap && (snap.mode === "scene-free" || snap.ambience === "off"));
-    const reduced = Boolean(snap && (snap.reducedMotion || !snap.motionAllowed || snap.tier === "still"));
+    const reduced = Boolean(osReduced || (snap && (snap.reducedMotion || !snap.motionAllowed || snap.tier === "still")));
     const isWork = Boolean(snap && snap.mode === "work");
     return { snap, sceneFree, reduced, isWork };
   }
