@@ -393,11 +393,16 @@ if(new URLSearchParams(location.search).get('worlds')==='preview'){
 }
 // Isolated lighting preview. Only after the standard city unlock.
 const artVariant=new URLSearchParams(location.search).get('hearth-light');
-if(artVariant!==null)import('./lantern/preview.mjs').then(({preview})=>{
- lantern=preview({root:world,initial:artVariant,emblem:icon(P.hearth),
-   readView:()=>({id:active||place,plate:plates.querySelector('[data-restored]')||frame,view,w:W,h:H,show:visible&&!entryMode,reduced:motion}),
-   home:()=>go('hearth-district','hearth'),openApp:()=>{if(!busy&&!routing&&P.hearth.route)location.assign(P.hearth.route)}});
-}).catch(()=>{/* The original map, directory and pins are sufficient without this trial. */});
+if(artVariant!==null){
+ const status=document.documentElement.dataset;
+ status.hearthLight='loading';
+ import('./lantern/preview.mjs').then(({preview})=>{
+  lantern=preview({root:world,initial:artVariant,emblem:icon(P.hearth),
+    readView:()=>({id:active||place,plate:plates.querySelector('[data-restored]')||frame,view,w:W,h:H,show:visible&&!entryMode,reduced:motion}),
+    home:()=>go('hearth-district','hearth'),openApp:()=>{if(!busy&&!routing&&P.hearth.route)location.assign(P.hearth.route)}});
+  status.hearthLight='ready';
+ }).catch(()=>{status.hearthLight='failed';/* The original map, directory and pins remain usable. */});
+}
 // Lab-only read seam. No production runtime mount or second camera.
 if(sharedPreview){
  window.__ptxAtlasView=Object.freeze({root:world,readView:()=>({id:active||place,plate:plates.querySelector('[data-restored]')||frame,view:{...view},w:W,h:H,reduced:motion,show:!world.classList.contains('depart')&&!$('atlas-shell').inert&&!window.FirstFire?.active})});

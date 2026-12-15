@@ -5,6 +5,18 @@ on:
       - 'city-atlas/restoration.mjs'
       - 'city-atlas/viewer.js'
       - 'city-atlas/lantern/**'
+      - 'city-atlas/atmosphere/**'
+      - 'city-atlas/route.js'
+      - 'sw.js'
+      - 'DEPLOY_STAMP.txt'
+      - 'kit/world-director.mjs'
+      - 'kit/audio-focus.mjs'
+      - 'kit/prometheus-runtime.mjs'
+      - 'kit/atmosphere-capabilities.mjs'
+      - 'kit/world-transition-bridge.mjs'
+      - 'kit/city-signals.mjs'
+      - 'pillars/aether/world-adapter.mjs'
+      - 'proofs/unit/shared-experience-offline.test.mjs'
       - 'kit/media/**'
       - 'tools/review/atlas_pack.py'
       - 'proofs/unit/restoration.test.mjs'
@@ -29,7 +41,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --test proofs/unit/restoration.test.mjs proofs/unit/hearth-light.test.mjs
+      - run: node --test proofs/unit/restoration.test.mjs proofs/unit/hearth-light.test.mjs proofs/unit/shared-experience-offline.test.mjs
       - run: pip install --quiet playwright pillow && python -m playwright install --with-deps chromium
       - run: python3 tools/review/atlas_pack.py --pack .worlds-fixture --verify
 
