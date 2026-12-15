@@ -395,6 +395,7 @@ def run(base, out):
             # the preview is a hand of outcome cards: the guild's Standing rises by one, and Light falls by one if any is left
             r["hand"] = p.evaluate("[...document.querySelectorAll('.lt-proposal .lt-hand .lt-card')].map((c) => [c.querySelector('.lt-chg-l').textContent, (c.querySelector('.lt-chg-d') || {}).textContent || ''])")
             r["hand_ok"] = ["Lamplighters Standing", "+1"] in r["hand"] and (sm["values"]["light"] == 0 or ["Light", "−1"] in r["hand"])
+            p.locator(".lt-proposal .lt-hand").scroll_into_view_if_needed(); p.wait_for_timeout(700)  # the hand is dealt in, then shown
             p.screenshot(path=f"{out}/{name}-11-meanwhile-preview.png")
             p.click(".lt-confirm"); settle(sm["rev"])
             # and once confirmed the stage feels it: Light's token drains and says by how much (reduced motion aside)

@@ -497,7 +497,10 @@ textarea.lt-g-in { resize: vertical; }
 .lt-g-truth { font-style: italic; }
 .lt-g-start .btn, .lt-g-begin { min-width: 180px; min-height: 48px; }
 .lt-or { margin: 18px 0 6px; text-align: center; font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
-@media (min-width: 900px) {
+/* the two-column genesis needs room of its own: by the width it is given, not the screen's (beside the worlds list and
+   the inspector at 1440 the story column is narrow, and a squeezed card hid its own controls) */
+.lt-create { container: lt-create / inline-size; }
+@container lt-create (min-width: 720px) {
   .lt-genesis:not([data-step=void]) { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); align-items: start; padding: 26px; }
   .lt-genesis:not([data-step=void]) .lt-cosmos { position: sticky; top: 12px; padding-right: 18px; border-right: 1px solid rgba(240, 201, 138, .14); }
   .lt-genesis:not([data-step=void]) .lt-stars { flex-direction: column; align-items: flex-start; }
@@ -650,8 +653,9 @@ textarea.lt-g-in { resize: vertical; }
 .lt-others small { color: var(--muted); font-size: 12px; } .lt-others em { font-style: normal; font-weight: 600; color: var(--cyan); font-variant-numeric: tabular-nums; }
 
 /* ---------- sigils: a person's or a thing's token, an initial on a steady colour from its name ---------- */
-.lt-sigil { --hue: 36; background: radial-gradient(circle at 35% 28%, hsl(var(--hue) 90% 92%), hsl(var(--hue) 62% 66%) 52%, hsl(calc(var(--hue) + 20) 55% 38%));
-  box-shadow: 0 0 0 2px hsl(var(--hue) 70% 70% / .3), 0 6px 18px -6px hsl(var(--hue) 70% 60% / .75); color: hsl(var(--hue) 60% 12%); }
+/* the hue comes from the token it sits on (or its own style); amber when nothing names one */
+.lt-sigil { background: radial-gradient(circle at 35% 28%, hsl(var(--hue, 36) 90% 92%), hsl(var(--hue, 36) 62% 66%) 52%, hsl(calc(var(--hue, 36) + 20) 55% 38%));
+  box-shadow: 0 0 0 2px hsl(var(--hue, 36) 70% 70% / .3), 0 6px 18px -6px hsl(var(--hue, 36) 70% 60% / .75); color: hsl(var(--hue, 36) 60% 12%); }
 .lt-sigil.lt-mini { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; font: 600 12px Georgia, serif; font-style: normal; }
 .lt-glyph { background: linear-gradient(135deg, hsl(var(--hue, 36) 90% 90%), hsl(var(--hue, 36) 60% 64%) 50%, hsl(calc(var(--hue, 36) + 20) 55% 40%)); color: hsl(var(--hue, 36) 60% 12%); }
 
@@ -816,8 +820,9 @@ details.lt-mem ul { margin: 2px 0 0; padding-left: 14px; display: grid; gap: 2px
 .lt-card .lt-pips i.lt-lost { background: transparent; box-shadow: inset 0 0 0 1px rgba(229, 154, 91, .9); }
 .lt-card .lt-pips i.lt-won { box-shadow: 0 0 10px rgba(159, 230, 194, .7); }
 .lt-proposal .lt-fact { border-style: dashed; }
-.lt-dealt .lt-card { animation: lt-deal-card .5s cubic-bezier(.2, .9, .25, 1.1) both; animation-delay: calc(var(--i, 0) * 70ms); }
-@keyframes lt-deal-card { from { opacity: 0; transform: translateY(18px) rotate(-3deg) scale(.94); } }
+/* dealt quickly, and never fully hidden: a card mid-deal is still readable */
+.lt-dealt .lt-card { animation: lt-deal-card .34s cubic-bezier(.2, .9, .25, 1.1) both; animation-delay: calc(min(var(--i, 0), 6) * 45ms); }
+@keyframes lt-deal-card { from { opacity: .35; transform: translateY(14px) rotate(-2deg) scale(.96); } }
 
 /* a confirmed turn's chips land one after another */
 .lt-fresh .lt-chgs .lt-chg { animation: lt-chip-in .45s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(.25s + var(--i, 0) * 80ms); }
@@ -872,4 +877,15 @@ details.lt-mem ul { margin: 2px 0 0; padding-left: 14px; display: grid; gap: 2px
   .lt-delta { display: none; }
   .lt-gauge i, .lt-bond, .lt-lamp { transition: none !important; }
   .lt-choice:hover, .lt-choice:focus-visible { transform: none; }
+}
+
+/* the composer by its own width: beside the worlds list and the inspector (1440) the story column is narrow, and the
+   words being written get their own row instead of a sliver beside the buttons */
+.lt-compose { container: lt-compose / inline-size; }
+@media (min-width: 900px) {
+  @container lt-compose (max-width: 600px) {
+    .lt-form { flex-wrap: wrap; }
+    .lt-input { flex: 1 1 100%; }
+    .lt-form .lt-acts { flex: 1 1 100%; justify-content: flex-end; }
+  }
 }
