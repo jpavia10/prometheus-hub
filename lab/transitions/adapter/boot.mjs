@@ -26,7 +26,7 @@ if (typeof window !== "undefined" && enabled() && !window.__ptxAdapter) {
   const lateMs = Math.min(20000, Math.max(500, +get("lateMs", "2500") || 2500));
   // Optional interior layer: after an Athenaeum arrival ends (played OR skipped) a small pill offers the reading room. Never automatic, never blocks.
   // Optional interior layers (reading room, workshop): offered after that destination's arrival ends (played OR skipped). Never automatic, never blocks.
-  const ROOMS = { athenaeum: { mod: "../athenaeum/hall.mjs", fn: "offerHall", pref: "athenaeum.hall" }, foundry: { mod: "../foundry/workshop.mjs", fn: "offerWorkshop", pref: "foundry.workshop" } };
+  const ROOMS = { athenaeum: { mod: "../athenaeum/hall.mjs", fn: "offerHall", pref: "athenaeum.hall" }, foundry: { mod: "../foundry/workshop.mjs", fn: "offerWorkshop", pref: "foundry.workshop" }, hearth: { mod: "../hearth/home.mjs", fn: "offerHome", pref: "hearth.home" } };
   let hall = null; const imports = {}; const loadRoom = (id) => (imports[id] = imports[id] || import(ROOMS[id].mod));
   const afterJourney = ({ kind, id }) => { if (kind !== "arrival" || !ROOMS[id] || get(ROOMS[id].pref, "offer") === "off") return;
     loadRoom(id).then((m) => { if (window.__ptxAdapter && !hall) hall = m[ROOMS[id].fn]({ atmosphere: () => runtime.atmosphere() }); handle.hall = hall; }).catch(() => {}); };

@@ -38,6 +38,7 @@ export function moteStep(st, near, dtMs, needMs = 700) {
   return ms >= needMs ? { ms: needMs, found: true } : { ms, found: false };
 }
 
+const CSS_FRAME = ".ptx-hall.h-frame nav a{border-radius:4px;border:5px solid rgba(120,78,44,.95);width:clamp(130px,18vw,200px);height:clamp(96px,22vh,170px);background:rgba(30,18,10,.55);box-shadow:inset 0 0 0 1px rgba(255,214,150,.25)}.ptx-hall.h-frame nav a:hover,.ptx-hall.h-frame nav a:focus-visible{border-color:#d9a05b;background:rgba(70,40,16,.55)}@media (max-aspect-ratio:1/1){.ptx-hall.h-frame nav a{width:42vw;height:clamp(92px,17vh,150px)}}";
 const CSS_BENCH = ".ptx-hall.h-bench nav a{border-radius:6px;width:clamp(130px,18vw,200px);height:clamp(84px,20vh,150px);border-color:rgba(255,170,90,.5);background:rgba(20,12,8,.4)}.ptx-hall.h-bench nav a:hover,.ptx-hall.h-bench nav a:focus-visible{border-color:#ffb066;background:rgba(60,30,10,.4)}@media (max-aspect-ratio:1/1){.ptx-hall.h-bench nav a{width:42vw;height:clamp(84px,14vh,130px)}}";
 const CSS = ".ptx-hall{position:fixed;inset:0;z-index:2147482000;background:#05070e;color:#eef1f7;font:400 15px/1.35 Outfit,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;touch-action:none}" +
   ".ptx-hall canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.ptx-hall .h-tint{position:absolute;inset:0;pointer-events:none}" +
@@ -57,6 +58,9 @@ const CSS = ".ptx-hall{position:fixed;inset:0;z-index:2147482000;background:#050
   ".ptx-hall .h-say{position:relative;z-index:2;margin:0;padding:0 64px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px}.ptx-hall label{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:13px}" +
   ".ptx-pill{position:fixed;z-index:2147481000;left:max(14px,env(safe-area-inset-left));bottom:max(76px,calc(env(safe-area-inset-bottom) + 64px));min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(238,225,196,.5);background:rgba(8,12,24,.82);color:#f3efe4;font:500 14px/1 Outfit,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}";
 
+/** Station factory for apps whose views are kit tabs: returns onRoom(id, doc) that presses the tab behind a room (extra maps an id, e.g. the secret room, to a tab). True = handled (the room cancels the anchor). */
+export function pressTabs(rooms, extra = {}) { const tabs = Object.assign(Object.fromEntries(rooms.map((r) => [r.id, r.tab])), extra); return (id, doc) => { const t = tabs[id], b = t && doc.getElementById(t); if (!b || typeof b.click !== "function") return false; b.click(); return true; }; }
+
 /** Offer the reading room. Returns { open, close, dispose, state }. Safe to call when the doc is not the Athenaeum (returns null). */
 export function offerRoom(cfg, { win = window, doc = document, atmosphere = () => null, offerMs = 25000, autoOpen = false } = {}) {
   const ROOMS = cfg.rooms, SECRET = cfg.secret;
@@ -68,7 +72,7 @@ export function offerRoom(cfg, { win = window, doc = document, atmosphere = () =
   const mk = (tag, props = {}, kids = []) => { const e = doc.createElement(tag); for (const [k, v] of Object.entries(props)) { if (k === "text") e.textContent = v; else if (k === "cls") e.className = v; else e.setAttribute(k, v); } for (const c of kids) e.append(c); return e; };
   const pill = mk("button", { type: "button", cls: "ptx-pill", "aria-label": cfg.pillLabel, text: cfg.pill });
   const sty = mk("style", { "data-ptx-hall-style": "" }); sty.textContent = CSS;
-  st.pill = pill; sty.textContent += CSS_BENCH; doc.head.append(sty); doc.body.append(pill);
+  st.pill = pill; sty.textContent += CSS_BENCH + CSS_FRAME; doc.head.append(sty); doc.body.append(pill);
   timer = win.setTimeout(() => { if (!st.open && pill.isConnected) pill.remove(); }, offerMs);
 
   function open() {

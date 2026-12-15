@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /* Interior-layer checks: Athenaeum reading room and Foundry workshop (Grok, 15 Dec 2026). Same 11 checks, per pillar. EMULATED: headless Chrome (SwiftShader), emulated viewports; not a physical device.
-   Usage: node lab/transitions/test/athenaeum-hall.mjs [base=http://127.0.0.1:8787] [out.json] [shotsDir] [viewports=390x844,1440x900] [pillar=athenaeum|foundry]
+   Usage: node lab/transitions/test/athenaeum-hall.mjs [base=http://127.0.0.1:8787] [out.json] [shotsDir] [viewports=390x844,1440x900] [pillar=athenaeum|foundry|hearth]
    Needs lab/transitions/test/server.mjs serving a root with prometheus-hub/ and prometheus-media-transitions/. */
 import { chromium } from "playwright-core"; import fs from "node:fs";
 const BASE = process.argv[2] || "http://127.0.0.1:8787", OUT = process.argv[3] || "athenaeum-hall.json", SHOTS = process.argv[4] || "", VPS = (process.argv[5] || "390x844,1440x900").split(",");
 const PILLAR = process.argv[6] || "athenaeum";
 const CFG = {
   athenaeum: { id: "athenaeum", hrefs: "#,#chronicle,#index,#library,#shelf", linkRoom: "library", hash: "#library", tab: null, tourFirst: /The Sky/, tourLast: /every room/, secret: "#new", mod: "athenaeum/hall.mjs", prefKey: "prometheus.ptx.athenaeum.hall" },
+  hearth: { id: "hearth", n: 4, hrefs: "#t-house,#t-phases,#t-inv,#t-upkeep", linkRoom: "phases", hash: "#t-phases", tab: "t-phases", tourFirst: /The House/, tourLast: /every room/, secret: "#h-3d-host", mod: "hearth/home.mjs", prefKey: "prometheus.ptx.hearth.home" },
   foundry: { id: "foundry", hrefs: "#y-table,#pk-tab-1,#pk-tab-2,#pk-tab-3,#pk-tab-0", linkRoom: "bench", hash: "#pk-tab-1", tab: "pk-tab-1", tourFirst: /Drafting Table/, tourLast: /every station/, secret: "../athenaeum/", mod: "foundry/workshop.mjs", prefKey: "prometheus.ptx.foundry.workshop" },
 }[PILLAR];
 const URLA = BASE + "/prometheus-hub/pillars/" + CFG.id + "/";
@@ -57,10 +58,10 @@ for (const vp of VPS) {
     if (SHOTS) await page.screenshot({ path: SHOTS + "/hall-room-" + vp + ".png" });
     // 4. guided look steps through the rooms, Esc closes the secret room then the hall, focus returns
     await page.evaluate(() => document.querySelector("[data-act=room-close]").click());
-    const tour = []; for (let i = 0; i < 6; i++) { await page.evaluate(() => document.querySelector("[data-act=tour]").click()); tour.push(await page.evaluate(() => document.querySelector(".h-say").textContent)); }
+    const tour = []; for (let i = 0; i < (CFG.n || 5) + 1; i++) { await page.evaluate(() => document.querySelector("[data-act=tour]").click()); tour.push(await page.evaluate(() => document.querySelector(".h-say").textContent)); }
     await page.keyboard.press("Escape");
     const esc = await page.evaluate(() => ({ hallGone: !document.querySelector("[data-ptx-hall]"), inert: document.querySelectorAll("[inert]").length, focusOnPill: document.activeElement && document.activeElement.classList.contains("ptx-pill") }));
-    V.tourAndEscape = { tour, ...esc, pass: tour.length === 6 && CFG.tourFirst.test(tour[0]) && CFG.tourLast.test(tour[5]) && esc.hallGone && esc.inert === 0 && esc.focusOnPill };
+    V.tourAndEscape = { tour, ...esc, pass: tour.length === (CFG.n || 5) + 1 && CFG.tourFirst.test(tour[0]) && CFG.tourLast.test(tour[(CFG.n || 5)]) && esc.hallGone && esc.inert === 0 && esc.focusOnPill };
     // 5. a room link hands straight to the app route
     await page.evaluate(() => document.querySelector(".ptx-pill").click()); await page.click("[data-room=" + CFG.linkRoom + "]"); await wait(300);
     V.linkToApp = await page.evaluate((tab) => ({ tabSelected: tab ? document.getElementById(tab).getAttribute("aria-selected") : "n/a", hash: location.hash, hallGone: !document.querySelector("[data-ptx-hall]"), inert: document.querySelectorAll("[inert]").length, pillBack: !!document.querySelector(".ptx-pill") }), CFG.tab); V.linkToApp.pass = (CFG.tab ? V.linkToApp.tabSelected === "true" : V.linkToApp.hash === CFG.hash) && V.linkToApp.hallGone && V.linkToApp.inert === 0;
