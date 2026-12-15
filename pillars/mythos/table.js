@@ -88,6 +88,7 @@
       <section class="lt-scene" aria-label="The scene" hidden></section>
       <ol class="lt-chron" aria-label="Chronicle"></ol>
       <div class="lt-compose">
+        <div class="lt-hudwrap" hidden></div>
         <div class="lt-event" role="group" hidden></div>
         <div class="lt-proposal" hidden></div>
         <div class="lt-chips" role="group" aria-label="Quick changes"></div>
@@ -179,6 +180,80 @@
     return "at " + placeName(v, w);
   }
   const statLine = (c, w = world) => (w.charFields || []).map((f) => `${f.label} ${show(c.stats ? c.stats[f.id] : "")}`).join(" · ");
+  const actorOf = (id, w = world) => { const a = w.characters.find((c) => c.id === id) || (w.entities || []).find((e) => e.id === id); return a ? a.name : id; };
+  const initial = (s) => (String(s || "").trim().match(/[\p{L}\p{N}]/u) || ["?"])[0].toUpperCase();
+  /* a steady colour for a name, so a person's token looks the same every visit (no pictures, nothing fetched) */
+  const hueOf = (s) => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.codePointAt(0)) % 360; return h; };
+  const signed = (d) => (d > 0 ? "+" : "−") + String(Math.round(Math.abs(d) * 100) / 100);
+
+  /* ---------- feeling a turn: what the last confirmed change moved, played once on the stage ----------
+     A snapshot of the countable things is taken just before a change is saved; the next render compares it with the
+     saved world and lets counters tick, meters fill or drain, bonds warm or cool and quests seal. Presentation only:
+     nothing here is saved, and with reduced motion no snapshot is taken, so everything holds still. */
+  let felt = null;
+  const questOf = (w, q) => (E.questState ? E.questState(w, w, q) : ((w.marks || {}).done || []).includes(q.id) ? "done" : "open");
+  function snapshot(w) {
+    if (!w) return null;
+    const v = {}, q = {};
+    for (const f of w.fields) v["f." + f.id] = w.values[f.id];
+    for (const c of w.characters) for (const f of w.charFields || []) v[`c.${c.id}.${f.id}`] = c.stats ? c.stats[f.id] : undefined;
+    for (const r of w.relations || []) v["r." + r.id] = r.value;
+    for (const x of w.items || []) v["i." + x.id] = x.qty;
+    for (const e of w.entities || []) for (const k of Object.keys(e.values || {})) v[`e.${e.id}.${k}`] = e.values[k];
+    for (const x of w.quests || []) q[x.id] = questOf(w, x);
+    return { id: w.id, rev: w.rev, v, q, at: (w.marks || {}).at || "" };
+  }
+  function feel() { felt = still() || !world ? null : snapshot(world); }
+  /* the value a key had before the change, or null when it didn't move (or nothing is being felt) */
+  function was(key, now) {
+    if (!felt || !world || felt.id !== world.id || felt.rev === world.rev || !(key in felt.v)) return null;
+    const b = felt.v[key];
+    return b === now || b === undefined ? null : b;
+  }
+  /* a whole number counting from its old value to its new one */
+  function tick(node, from, to) {
+    if (!Number.isInteger(from) || !Number.isInteger(to) || from === to) return;
+    const t0 = performance.now(), dur = Math.min(900, 260 + 60 * Math.abs(to - from));
+    node.textContent = String(from);
+    const f = (t) => { const k = Math.min(1, (t - t0) / dur); node.textContent = String(Math.round(from + (to - from) * k)); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }
+  /* a floating +2 or −1 over a token, and a flash in the direction it moved */
+  function flare(host, from, to) {
+    if (typeof from !== "number" || typeof to !== "number" || from === to) return;
+    host.classList.add(to > from ? "lt-gain" : "lt-loss");
+    const d = el("i", { class: "lt-delta", "aria-hidden": "true", text: signed(to - from) });
+    host.append(d);
+    setTimeout(() => d.remove(), 1900);
+  }
+  /* a meter: pips when the range is short and whole, a bar otherwise. With `from`, the pips won or lost are marked and
+     the bar slides from the old value to the new one. */
+  function gauge(lo, hi, v, from, whole) {
+    if (typeof lo !== "number" || typeof hi !== "number" || typeof v !== "number" || hi <= lo) return null;
+    const base = lo < 0 && hi > 0 ? 0 : lo, span = hi - base;
+    if (whole && span > 0 && span <= 12) {
+      const on = Math.max(0, Math.min(span, v - base)), had = typeof from === "number" ? Math.max(0, Math.min(span, from - base)) : on;
+      return el("span", { class: "lt-pips" + (v < base ? " lt-under" : ""), "aria-hidden": "true" }, ...Array.from({ length: span }, (_, i) =>
+        el("i", { class: (i < on ? "on" : "") + (i >= had && i < on ? " lt-won" : i >= on && i < had ? " lt-lost" : ""), style: `--d:${Math.abs(i - Math.min(had, on)) * 70}ms` })));
+    }
+    const pct = (x) => Math.max(0, Math.min(100, ((x - lo) / (hi - lo)) * 100));
+    const fill = el("i", { style: `width:${pct(typeof from === "number" ? from : v)}%` });
+    if (typeof from === "number") requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = pct(v) + "%"; }));
+    return el("span", { class: "lt-meter lt-gauge", "aria-hidden": "true" }, fill);
+  }
+  /* the limits of whatever a change path points at, for its meter */
+  function rangeOf(path, w = world) {
+    let m, f = null;
+    if ((f = w.fields.find((x) => x.id === path))) return f.type === "int" || f.type === "number" ? { lo: f.min, hi: f.max, whole: f.type === "int" } : null;
+    if ((m = /^char\.[^.]+\.(.+)$/.exec(path))) { f = (w.charFields || []).find((x) => x.id === m[1]); return f && f.type === "int" ? { lo: f.min, hi: f.max, whole: true } : null; }
+    if ((m = /^rel\.(.+)$/.exec(path))) { const r = (w.relations || []).find((x) => x.id === m[1]); return r ? { lo: typeof r.min === "number" ? r.min : -10, hi: typeof r.max === "number" ? r.max : 10, whole: true } : null; }
+    if ((m = /^ent\.([^.]+)\.(.+)$/.exec(path))) {
+      const e = (w.entities || []).find((x) => x.id === m[1]), k = e && (w.kinds || []).find((x) => x.id === e.kind);
+      f = k && (k.fields || []).find((x) => x.id === m[2]);
+      return f && f.type === "int" ? { lo: f.min, hi: f.max, whole: true } : null;
+    }
+    return null;
+  }
 
   /* ---------- the creation form (MYTHOS-01) ---------- */
   function fieldRow(values = {}) {
@@ -426,11 +501,24 @@
   }
 
   /* ---------- the chronicle ---------- */
-  function changeChip(c, undo) {
+  function changeChip(c, undo, i) {
     const up = typeof c.from === "number" && typeof c.to === "number" ? (c.to > c.from ? "up" : "down") : "set";
-    return el("li", { class: "lt-chg lt-" + up + (undo ? " lt-back" : "") + (/^(quest|rule|due)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field },
+    return el("li", { class: "lt-chg lt-" + up + (undo ? " lt-back" : "") + (/^(quest|rule|due)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, style: i ? `--i:${i}` : null },
       el("span", { class: "lt-chg-l", text: c.label }), el("span", { class: "lt-chg-f", text: showVal(c.field, c.from) }),
       el("span", { class: "lt-arrow", "aria-label": "to", text: "→" }), el("b", { text: showVal(c.field, c.to) }));
+  }
+  /* the preview's hand: each change it would make dealt as a card, with how far it moves and, where the thing has
+     limits, the pips it would win or lose. Same words as the chronicle's chips, so a confirmed turn reads the same. */
+  const KIND_OF = (p) => (/^quest\./.test(p) ? "quest" : /^lost\./.test(p) ? "lost" : /^opened\./.test(p) ? "opened" : /^rel\./.test(p) ? "bond" : /^char\./.test(p) ? "stat"
+    : /^(held|item)\./.test(p) ? "item" : p === "at" ? "place" : /^due\./.test(p) ? "omen" : p === "pending" ? "event" : /^ent\./.test(p) ? "codex" : "count");
+  function outcomeCard(c, i) {
+    const num = typeof c.from === "number" && typeof c.to === "number", up = num ? (c.to > c.from ? "up" : "down") : "set";
+    const rg = num ? rangeOf(c.field) : null;
+    return el("li", { class: `lt-chg lt-card lt-${up}` + (/^(quest|rule|due)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, "data-kind": KIND_OF(c.field || ""), style: `--i:${i}` },
+      el("span", { class: "lt-chg-l", text: c.label }),
+      num ? el("em", { class: "lt-chg-d", "aria-hidden": "true", text: signed(c.to - c.from) }) : null,
+      el("span", { class: "lt-chg-row" }, el("span", { class: "lt-chg-f", text: showVal(c.field, c.from) }), el("span", { class: "lt-arrow", "aria-label": "to", text: "→" }), el("b", { text: showVal(c.field, c.to) })),
+      rg ? gauge(rg.lo, rg.hi, c.to, c.from, rg.whole) : null);
   }
   function diceView(r) {
     if (r.why === "fate") return el("p", { class: "lt-fate", text: `Fate rolled ${r.total}` });
@@ -445,47 +533,89 @@
     const text = b.kind === "quest" ? b.text.replace(/^Quest complete:\s*/, "") : b.kind === "meanwhile" ? b.text.replace(/^Meanwhile,\s*/, "") : b.text;
     return el("p", { class: "lt-beat lt-b-" + b.kind }, el("span", { text: BEAT[b.kind] || b.kind }), text);
   }
-  function turnBody(e) {
+  function turnBody(e, hand) {
     const story = e.story || [], checks = story.filter((b) => b.kind === "check");
+    const changes = e.changes && e.changes.length
+      ? (hand ? el("ul", { class: "lt-chgs lt-hand", "aria-label": "What would change" }, ...e.changes.map((c, i) => outcomeCard(c, i)))
+        : el("ul", { class: "lt-chgs", "aria-label": "Changes" }, ...e.changes.map((c, i) => changeChip(c, false, i))))
+      : null;
+    const facts = (e.factsAdded || []).map((f) => el("p", { class: "lt-fact" }, el("span", { text: "New truth" }), f));
     return [
       e.narration ? el("p", { class: "lt-prose", text: e.narration.replace(/([^.!?…"”])$/, "$1.") }) : null,
       ...story.filter((b) => b.kind === "choice").map(beatView),
       ...(e.rolls || []).filter((r) => r.why !== "fate").map(diceView),
+      hand ? changes : null, hand ? facts : null,
       ...story.filter((b) => b.kind !== "choice" && b.kind !== "check").map(beatView),
       ...(e.rolls || []).filter((r) => r.why === "fate").map(diceView),
       checks.length && !(e.rolls || []).some((r) => r.why && r.why !== "fate") ? checks.map(beatView) : null,
-      e.changes && e.changes.length ? el("ul", { class: "lt-chgs", "aria-label": "Changes" }, ...e.changes.map((c) => changeChip(c))) : null,
-      ...(e.factsAdded || []).map((f) => el("p", { class: "lt-fact" }, el("span", { text: "New truth" }), f)),
+      hand ? null : changes, hand ? null : facts,
     ].flat().filter(Boolean);
   }
+  /* the first turn's hint names only what this world already has, so a blank world stays blank */
+  function firstHint() {
+    if ((world.places || []).length) return "Take a path in the scene above, or write what happens.";
+    const n = world.fields.find((f) => f.type === "int" || f.type === "number");
+    if (n) return `Write what happens. Add a change after a semicolon, like “; ${n.label} -1”, or tap a quick change below.`;
+    return "Write what happens, or say what is true with “fact: …”.";
+  }
+  /* The chronicle keeps the last few turns in view, like a game's log; the rest of the story folds behind one button,
+     and a run of changes to the world's definition reads as one line rather than a column of them. */
+  let chronAll = false;
+  const KEEP = 4;
   function renderChronicle() {
     chron.replaceChildren();
+    chron.classList.toggle("lt-all", chronAll);
     if (!world) return;
     const undone = new Map(world.log.filter((e) => e.kind === "undo").map((e) => [e.undoes, e.rev]));
+    const rows = [];
+    let defs = [];
+    const flushDefs = () => {
+      if (!defs.length) return;
+      const last = defs[defs.length - 1];
+      rows.push(defs.length === 1
+        ? el("li", { class: "lt-note lt-define-note", "data-rev": last.rev }, el("span", { text: "The world changed" }), " ", last.note + ".")
+        : el("li", { class: "lt-note lt-define-note", "data-rev": last.rev }, el("details", { class: "lt-defs-run" },
+          el("summary", null, el("span", { text: "The world changed" }), ` ${defs.length} changes`),
+          el("ul", null, ...defs.map((d) => el("li", { text: d.note + "." }))))));
+      defs = [];
+    };
+    const append = (li) => { flushDefs(); rows.push(li); };
     for (const e of world.log) {
       if (e.kind === "turn") {
         const by = undone.get(e.rev);
-        chron.append(el("li", { class: "lt-turn" + (by ? " lt-undone" : "") + ((e.story || []).some((b) => b.kind === "event") ? " lt-has-event" : ""), "data-rev": e.rev },
+        append(el("li", { class: "lt-turn" + (by ? " lt-undone" : "") + ((e.story || []).some((b) => b.kind === "event") ? " lt-has-event" : ""), "data-rev": e.rev },
           el("p", { class: "lt-tk" }, el("span", { text: "Turn " + e.turn }), by ? el("em", { text: "undone" }) : null),
           ...turnBody(e),
           !e.narration && !(e.changes || []).length && !(e.rolls || []).length && !(e.factsAdded || []).length && !(e.story || []).length ? el("p", { class: "lt-prose", text: e.action }) : null));
       } else if (e.kind === "edit") {
-        chron.append(el("li", { class: "lt-note" + (undone.get(e.rev) ? " lt-undone" : ""), "data-rev": e.rev }, el("span", { text: "Set by hand" }), el("ul", { class: "lt-chgs" }, ...e.changes.map((c) => changeChip(c)))));
+        append(el("li", { class: "lt-note" + (undone.get(e.rev) ? " lt-undone" : ""), "data-rev": e.rev }, el("span", { text: "Set by hand" }), el("ul", { class: "lt-chgs" }, ...e.changes.map((c) => changeChip(c)))));
       } else if (e.kind === "undo") {
         const t = world.log.find((x) => x.rev === e.undoes);
-        chron.append(el("li", { class: "lt-note lt-undo-note", "data-rev": e.rev }, el("span", { text: "Undid " + (t && t.kind === "turn" ? "turn " + t.turn : "a hand edit") }),
+        append(el("li", { class: "lt-note lt-undo-note", "data-rev": e.rev }, el("span", { text: "Undid " + (t && t.kind === "turn" ? "turn " + t.turn : "a hand edit") }),
           e.changes.length ? el("ul", { class: "lt-chgs" }, ...e.changes.map((c) => changeChip(c, true))) : null,
           e.factsRemoved && e.factsRemoved.length ? el("p", { class: "lt-fine", text: "Took back: " + e.factsRemoved.join("; ") }) : null));
       } else if (e.note === "World created") {
-        chron.append(el("li", { class: "lt-open", "data-rev": e.rev },
+        append(el("li", { class: "lt-open", "data-rev": e.rev },
           el("p", { class: "lt-tk", text: world.origin ? "A new branch" : "The table is set" }),
           el("p", { class: "lt-prose", text: world.premise || "An empty world. Say what is true, then play." }),
           world.origin ? el("p", { class: "lt-fine", text: `Branched from ${world.origin.name} at turn ${world.origin.turn} (revision ${world.origin.rev}). The original is unchanged.` }) : null,
-          world.turns === 0 && !world.origin ? el("p", { class: "lt-fine", text: r2(world) ? "Try a path in the scene above, or write what the crew does." : "Try: “I step onto the causeway; Torches -1”, or tap a quick change below." }) : null));
+          world.turns === 0 && !world.origin ? el("p", { class: "lt-fine", text: firstHint() }) : null));
       } else if (e.kind === "define" && world.turns > 0) {
-        chron.append(el("li", { class: "lt-note lt-define-note", "data-rev": e.rev }, el("span", { text: "The world changed" }), " ", e.note + "."));
+        defs.push(e);
       }
     }
+    flushDefs();
+    /* fold everything before the last few turns (an undo counts as one) */
+    let seen = 0, cut = -1;
+    for (let i = rows.length - 1; i >= 0; i--) if (rows[i].matches(".lt-turn, .lt-undo-note") && ++seen === KEEP) { cut = i; break; }
+    if (cut > 0) {
+      const old = rows.slice(0, cut), n = old.filter((li) => li.matches(".lt-turn")).length;
+      for (const li of old) li.classList.add("lt-old");
+      chron.append(el("li", { class: "lt-fold" }, el("button", { class: "lt-fold-btn", type: "button", "data-act": "fold", "aria-expanded": chronAll ? "true" : "false" },
+        el("span", { "aria-hidden": "true", text: chronAll ? "▴" : "▾" }),
+        chronAll ? "Fold the earlier story" : n ? `The story so far · ${n} earlier turn${n === 1 ? "" : "s"}` : "The story so far")));
+    }
+    chron.append(...rows);
   }
 
   /* ---------- last time: a short recap when a world with turns is opened, gone after the next change or Continue ---------- */
@@ -502,70 +632,149 @@
       ...r.soon.map((o) => ["Foretold", `${when(o.in)}, ${o.change}`]),
       r.quests.length ? ["Still open", r.quests.join(" · ") + (r.moreQuests ? ` and ${r.moreQuests} more` : "")] : null,
     ].filter(Boolean);
-    box.append(
+    box.append(...[
       el("p", { class: "lt-tk" }, el("span", { text: "Last time" }), el("em", { text: `after turn ${r.lastTurn}` })),
       el("ol", { class: "lt-recap-turns" }, ...r.since.map((t) => el("li", null, el("b", { text: "Turn " + t.turn }), " ", t.line))),
       facts.length ? el("dl", { class: "lt-recap-facts" }, ...facts.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })])) : null,
-      el("button", { class: "btn small lt-recap-go", type: "button", "data-act": "recap" }, "Continue"));
+      el("button", { class: "btn small lt-recap-go", type: "button", "data-act": "recap" }, "Continue")].filter(Boolean));
   }
 
-  /* ---------- the scene: where the party is, its paths, the cast and the quests ---------- */
+  /* ---------- the scene: the stage. Where the party is, who is there, what is at stake, and what the world keeps count of ---------- */
   /* what was set in motion and when it lands: the player can see it coming, and the turn count makes it plain */
   function foretoldStrip() {
     const list = E.foretold ? E.foretold(world) : [];
     if (!list.length) return null;
     const when = (n) => (n <= 1 ? "next turn" : `in ${n} turns`);
     return el("div", { class: "lt-foretold", role: "group", "aria-label": "Foretold" }, el("small", { text: "Foretold" }),
-      el("ul", null, ...list.slice(0, 4).map((o) => el("li", null, el("b", { text: when(o.in) }), " ", o.change))),
+      el("ul", null, ...list.slice(0, 4).map((o) => el("li", { class: o.in <= 1 ? "lt-soon" : null },
+        el("i", { class: "lt-count", "aria-hidden": "true", text: String(Math.max(1, o.in)) }), el("b", { text: when(o.in) }), " ", o.change))),
       list.length > 4 ? el("p", { class: "lt-fine", text: `and ${list.length - 4} more` }) : null);
+  }
+  /* one thing the world keeps count of, as a token: a meter of pips or a bar when it has limits, a coin when it doesn't,
+     a lamp for yes or no, a tag for words. Feels the last change: the number ticks and the meter fills or drains. */
+  function resToken(f, compact) {
+    const v = world.values[f.id], from = was("f." + f.id, v), num = f.type === "int" || f.type === "number";
+    const ranged = num && typeof f.min === "number" && typeof f.max === "number";
+    const kind = f.type === "boolean" ? (v ? "lt-res-yes" : "lt-res-no") : ranged ? "lt-res-meter" : num ? "lt-res-coin" : "lt-res-tag";
+    const val = el("em", { class: "lt-res-v", text: show(v) });
+    const li = el("li", { class: "lt-res " + kind, "data-field": f.id },
+      f.type === "boolean" ? el("i", { class: "lt-lamp", "aria-hidden": "true" }) : num && !ranged ? el("i", { class: "lt-coin", "aria-hidden": "true" }) : null,
+      el("span", { class: "lt-res-l", text: f.label }), val,
+      ranged && !compact ? el("small", { class: "lt-res-of", text: `of ${f.max}` }) : null,
+      ranged ? gauge(f.min, f.max, v, from, f.type === "int") : null);
+    if (from !== null) { if (num) { tick(val, from, v); flare(li, from, v); } else li.classList.add("lt-flip"); }
+    return li;
+  }
+  function boardView(compact) {
+    const fs = world.fields.filter((f) => f.type !== "string" || !E.placeField || !E.placeField(world) || E.placeField(world).id !== f.id || !(world.places || []).length);
+    if (!fs.length) return null;
+    return el("ul", { class: "lt-board" + (compact ? " lt-hud" : ""), "aria-label": compact ? "The count, at a glance" : "What the world keeps count of" }, ...fs.map((f) => resToken(f, compact)));
+  }
+  function statView(c, f) {
+    const v = c.stats ? c.stats[f.id] : undefined, from = was(`c.${c.id}.${f.id}`, v);
+    const val = el("em", { text: show(v) });
+    const s = el("span", { class: "lt-stat" + (typeof v === "number" && v < 0 ? " lt-neg" : "") }, el("small", { text: f.label }), val,
+      f.type === "int" && typeof f.max === "number" && f.max > 0 ? gauge(typeof f.min === "number" ? f.min : 0, f.max, v, from, true) : null);
+    if (from !== null) { tick(val, from, v); flare(s, from, v); }
+    return s;
+  }
+  function memView(c) {
+    const mem = E.memoriesOf(world, c.name);
+    if (!mem.length) return null;
+    const last = mem[mem.length - 1];
+    if (mem.length === 1) return el("span", { class: "lt-mem" }, el("span", { class: "lt-mem-k", text: "Remembers" }), " ", last);
+    return el("details", { class: "lt-mem" }, el("summary", null, el("span", { class: "lt-mem-k", text: `Remembers · ${mem.length}` }), " ", last),
+      el("ul", null, ...mem.slice(0, -1).reverse().map((m) => el("li", { text: m }))));
+  }
+  function personView(c, held) {
+    const carries = held.filter((x) => x.holder === c.id);
+    return el("li", { class: "lt-token", "data-char": c.id, style: `--hue:${hueOf(c.name)}` },
+      el("i", { class: "lt-sigil", "aria-hidden": "true", text: initial(c.name) }),
+      el("b", { text: c.name }),
+      c.facts && c.facts.length ? el("span", { class: "lt-role", text: c.facts[0] }) : null,
+      (world.charFields || []).length ? el("span", { class: "lt-stats" }, ...(world.charFields || []).map((f) => statView(c, f))) : null,
+      carries.length ? el("span", { class: "lt-carries" }, "Carries ", carries.map((x) => x.name + (x.qty > 1 ? ` ×${x.qty}` : "")).join(", ")) : null,
+      memView(c),
+      offerView(c));
+  }
+  function bondView(r) {
+    const lo = typeof r.min === "number" ? r.min : -10, hi = typeof r.max === "number" ? r.max : 10, from = was("r." + r.id, r.value);
+    const warm = (x) => (hi === lo ? 0.5 : Math.max(0, Math.min(1, (x - lo) / (hi - lo))));
+    const tie = el("span", { class: "lt-tie", "aria-hidden": "true" },
+      el("i", { class: "lt-sigil lt-mini", style: `--hue:${hueOf(charName(r.a))}`, text: initial(charName(r.a)) }), el("i", { class: "lt-cord" }),
+      el("i", { class: "lt-sigil lt-mini", style: `--hue:${hueOf(charName(r.b))}`, text: initial(charName(r.b)) }));
+    const li = el("li", { class: "lt-bond" + (r.value < 0 ? " lt-neg" : ""), style: `--lt-warm:${warm(from === null ? r.value : from).toFixed(3)}` }, tie,
+      el("span", { class: "lt-bond-t", text: `${charName(r.a)} & ${charName(r.b)} · ${r.label} ${r.value}` }),
+      gauge(lo, hi, r.value, from, false) || el("span", { class: "lt-meter", "aria-hidden": "true" }, el("i", { style: "width:50%" })));
+    if (from !== null) {
+      li.classList.add(r.value > from ? "lt-warming" : "lt-cooling");
+      requestAnimationFrame(() => requestAnimationFrame(() => li.style.setProperty("--lt-warm", warm(r.value).toFixed(3))));
+      flare(li, from, r.value);
+    }
+    return li;
+  }
+  /* who else pursues something here, between the party's turns */
+  function meanwhileView() {
+    const over = (world.marks || {}).over || [], live = (world.agendas || []).filter((a) => !over.includes(a.id));
+    if (!live.length) return null;
+    return el("div", { class: "lt-meanwhile", role: "group", "aria-label": "Meanwhile" }, el("small", { text: "Meanwhile" }),
+      el("ul", null, ...live.slice(0, 4).map((a) => el("li", { style: `--hue:${hueOf(actorOf(a.who))}` },
+        el("i", { class: "lt-sigil lt-mini", "aria-hidden": "true", text: initial(actorOf(a.who)) }),
+        el("span", null, el("strong", { text: actorOf(a.who) }), " wants to ", a.goal.replace(/^to\s+/i, ""), el("small", { text: ` · acts ${/^(every|while|on|each)\b/i.test(a.when) ? a.when : "when " + a.when}` }))))),
+      live.length > 4 ? el("p", { class: "lt-fine", text: `and ${live.length - 4} more` }) : null);
   }
   function renderScene() {
     scene.replaceChildren();
-    const has = world && (r2(world) || world.characters.length > 1);
-    scene.hidden = !world || creating || !r2(world);
-    if (!has || scene.hidden) return;
+    scene.hidden = !world || creating || !(r2(world) || world.fields.length || world.characters.length);
+    if (scene.hidden) return;
+    const stage = el("div", { class: "lt-stage" });
+    scene.append(stage);
     const marks = world.marks || {}, here = marks.at ? (world.places || []).find((p) => p.id === marks.at) : null;
     const sug = E.suggestActions(world, 12);
     if ((world.places || []).length) {
-      const paths = sug.filter((s) => s.kind === "travel");
-      scene.append(el("div", { class: "lt-place" },
+      const paths = sug.filter((s) => s.kind === "travel"), moved = felt && felt.id === world.id && felt.rev !== world.rev && felt.at !== (marks.at || "");
+      const others = here ? (world.entities || []).filter((e) => e.place === here.id) : [];
+      stage.append(el("div", { class: "lt-place" + (moved ? " lt-arriving" : "") },
         el("p", { class: "lt-kicker", text: here ? "The party is at" : "The party is nowhere yet" }),
         el("h3", { class: "lt-place-name", text: here ? here.name : "Choose where to begin" }),
         here && here.text ? el("p", { class: "lt-place-text", text: here.text }) : null,
+        others.length ? el("ul", { class: "lt-others", "aria-label": "Also here" }, ...others.slice(0, 6).map((e) => el("li", { style: `--hue:${hueOf(e.name)}` },
+          el("i", { class: "lt-sigil lt-mini", "aria-hidden": "true", text: initial(e.name) }), e.name,
+          ...Object.keys(e.values || {}).slice(0, 2).map((k) => { const kf = ((world.kinds || []).find((x) => x.id === e.kind) || { fields: [] }).fields.find((x) => x.id === k);
+            const v = e.values[k], from = was(`e.${e.id}.${k}`, v), n = el("em", { text: show(v) }); if (from !== null) tick(n, from, v);
+            return el("small", null, " " + (kf ? kf.label : k) + " ", n); })))) : null,
         here && E.memoriesOf(world, here.name).length ? el("div", { class: "lt-remembers" }, el("small", { text: "This place remembers" }),
           el("ul", null, ...E.memoriesOf(world, here.name).slice(-3).map((m) => el("li", { text: m })))) : null,
         foretoldStrip(),
         paths.length ? el("div", { class: "lt-paths", role: "group", "aria-label": "Paths from here" },
           ...paths.map((s) => el("button", { class: "lt-path", type: "button", "data-go": s.action, disabled: marks.pending ? true : null }, el("span", { "aria-hidden": "true", text: "➝" }), s.label.replace(/^Go to /, "")))) :
           el("p", { class: "lt-fine", text: marks.pending ? `Answer “${(eventOf(marks.pending) || { title: "the event" }).title}” before moving on.` : "No paths lead on from here." }),
-        paths.length && paths[0].cost ? el("p", { class: "lt-fine lt-road", text: `Each journey: ${paths[0].cost}` }) : null));
+        paths.length && paths[0].cost ? el("p", { class: "lt-fine lt-road", text: `Each journey: ${paths[0].cost}` }) : null,
+        paths.length && marks.pending ? el("p", { class: "lt-fine lt-blocked", text: `Answer “${(eventOf(marks.pending) || { title: "the event" }).title}” before moving on.` }) : null));
+    } else {
+      const fs = foretoldStrip();
+      if (fs) stage.append(el("div", { class: "lt-place lt-place-none" }, fs));
     }
+    const board = boardView(false);
+    if (board) stage.append(board);
+    const mw = meanwhileView();
+    if (mw) stage.append(mw);
     const held = (world.items || []).filter((x) => x.qty > 0);
     if (world.characters.length) {
       const rels = world.relations || [];
-      scene.append(el("ul", { class: "lt-party", "aria-label": "The cast" }, ...world.characters.map((c) => {
-        const carries = held.filter((x) => x.holder === c.id);
-        return el("li", { class: "lt-token" },
-          el("i", { class: "lt-sigil", "aria-hidden": "true", text: c.name.trim().charAt(0).toUpperCase() }),
-          el("b", { text: c.name }),
-          (world.charFields || []).length ? el("span", { class: "lt-stats" }, ...(world.charFields || []).map((f) => el("span", null, el("small", { text: f.label }), show(c.stats[f.id])))) : null,
-          carries.length ? el("span", { class: "lt-carries" }, "Carries ", carries.map((x) => x.name + (x.qty > 1 ? ` ×${x.qty}` : "")).join(", ")) : null,
-          E.memoriesOf(world, c.name).length ? el("span", { class: "lt-mem", title: E.memoriesOf(world, c.name).join("\n") }, "Remembers ", E.memoriesOf(world, c.name).slice(-1)[0]) : null,
-          offerView(c));
-      })),
-      rels.length ? el("ul", { class: "lt-bonds", "aria-label": "Bonds" }, ...rels.map((r) => {
-        const lo = typeof r.min === "number" ? r.min : -10, hi = typeof r.max === "number" ? r.max : 10, pct = hi === lo ? 50 : Math.round(((r.value - lo) / (hi - lo)) * 100);
-        return el("li", { class: "lt-bond" + (r.value < 0 ? " lt-neg" : "") }, el("span", { text: `${charName(r.a)} & ${charName(r.b)} · ${r.label} ${r.value}` }),
-          el("span", { class: "lt-meter", "aria-hidden": "true" }, el("i", { style: `width:${Math.max(0, Math.min(100, pct))}%` })));
-      })) : null);
+      stage.append(el("ul", { class: "lt-party", "aria-label": "The cast" }, ...world.characters.map((c) => personView(c, held))));
+      if (rels.length) stage.append(el("ul", { class: "lt-bonds", "aria-label": "Bonds" }, ...rels.map(bondView)));
     }
-    if ((world.items || []).length) scene.append(packView(held, here, marks));
+    if ((world.items || []).length) stage.append(packView(held, here, marks));
     /* quests still waiting for their chance stay hidden on the table; a lost one stays, struck through, so the loss is seen */
-    const qstate = (q) => (E.questState ? E.questState(world, world, q) : (marks.done || []).includes(q.id) ? "done" : "open");
-    const qs = (world.quests || []).filter((q) => qstate(q) !== "waiting");
+    const qs = (world.quests || []).filter((q) => questOf(world, q) !== "waiting");
     if (qs.length) {
-      scene.append(el("ul", { class: "lt-qstrip", "aria-label": "Quests" }, ...qs.map((q) => { const st = qstate(q); return el("li", { class: "lt-q" + (st === "done" ? " lt-q-done" : st === "lost" ? " lt-q-lost" : "") },
-        el("i", { class: "lt-qseal", "aria-hidden": "true" }), el("b", { text: q.title }), el("span", { text: st === "done" ? "Done" : st === "lost" ? "Lost" : (q.text || q.goal) + (q.closes ? ` · lost if ${q.closes}` : "") })); })));
+      const prev = felt && felt.id === world.id && felt.rev !== world.rev ? felt.q : null;
+      stage.append(el("ul", { class: "lt-qstrip", "aria-label": "Quests" }, ...qs.map((q) => {
+        const st = questOf(world, q), fresh = prev && prev[q.id] && prev[q.id] !== st;
+        return el("li", { class: "lt-q" + (st === "done" ? " lt-q-done" : st === "lost" ? " lt-q-lost" : "") + (fresh && st === "done" ? " lt-q-sealing" : fresh && st === "lost" ? " lt-q-striking" : fresh ? " lt-q-opening" : "") },
+          el("i", { class: "lt-qseal", "aria-hidden": "true" }), el("b", { text: q.title }), el("span", { text: st === "done" ? "Done" : st === "lost" ? "Lost" : (q.text || q.goal) + (q.closes ? ` · lost if ${q.closes}` : "") }));
+      })));
     }
   }
 
@@ -588,12 +797,14 @@
       if (here) acts.push(act("Leave here", `drop the ${x.name}`));
       for (const c of world.characters.slice(0, 4)) if (!who || c.id !== who.id) acts.push(act(`To ${c.name}`, `give the ${x.name} to ${c.name}`, { "aria-label": `Give the ${x.name} to ${c.name}` }));
       if (who) acts.push(act("To the pack", `give the ${x.name} to the party`));
-      return el("li", null, el("details", { class: "lt-itile" },
-        el("summary", null, el("i", { class: "lt-glyph", "aria-hidden": "true", text: x.name.trim().charAt(0).toUpperCase() }),
+      const from = was("i." + x.id, x.qty);
+      const tileEl = el("li", { class: from !== null ? (x.qty > from ? "lt-gain" : "lt-loss") : null }, el("details", { class: "lt-itile" },
+        el("summary", null, el("i", { class: "lt-glyph", "aria-hidden": "true", style: `--hue:${hueOf(x.name)}`, text: initial(x.name) }),
           el("b", { text: x.name }), x.qty > 1 ? el("span", { class: "lt-qty", text: "×" + x.qty }) : null,
           el("small", { text: who ? who.name + " carries it" : x.text ? x.text.slice(0, 60) : "In the pack" })),
         x.text && who ? el("p", { class: "lt-fine", text: x.text }) : null,
         el("div", { class: "lt-iacts", role: "group", "aria-label": `What to do with the ${x.name}` }, ...acts)));
+      return tileEl;
     };
     return el("div", { class: "lt-pack" },
       el("p", { class: "lt-kicker", text: "The pack" }),
@@ -609,6 +820,25 @@
     const r = E.readCheck(world, ch.check);
     return !r.error && !!r.stat;
   }
+  /* the chance a choice's check succeeds: a d20 plus the stat (the best of the party, or whoever tries) against its number */
+  function oddsOf(ch, who) {
+    if (!ch || !ch.check) return null;
+    const r = E.readCheck(world, ch.check);
+    if (r.error) return null;
+    let mod;
+    if (r.slot) mod = r.slot.get(world);
+    else {
+      const cs = world.characters.filter((c) => !who || c.name === who);
+      if (!cs.length) return null;
+      mod = Math.max(...cs.map((c) => c.stats[r.stat.id]));
+    }
+    if (!Number.isSafeInteger(mod)) return null;
+    return Math.max(0, Math.min(20, 21 - (r.vs - mod))) * 5;
+  }
+  function oddsView(p) {
+    const tone = p >= 70 ? "lt-good" : p >= 40 ? "lt-even" : "lt-hard";
+    return el("span", { class: "lt-odds " + tone }, el("i", { class: "lt-odds-bar", "aria-hidden": "true" }, el("i", { style: `width:${p}%` })), el("span", { text: `${p}% to succeed` }));
+  }
   function renderEvent() {
     evBox.replaceChildren();
     const ev = world && world.marks && world.marks.pending ? eventOf(world.marks.pending) : null;
@@ -620,10 +850,22 @@
     const who = ev.choices.some(partyCheck) && world.characters.length > 1
       ? el("select", { class: "lt-who", "aria-label": "Who tries" }, el("option", { value: "", text: "The best of the party" }), ...world.characters.map((c) => el("option", { value: c.name, text: c.name })))
       : null;
+    const cards = ev.choices.map((c, i) => {
+      const odds = oddsOf(c, "");
+      return el("button", { class: "lt-choice" + (c.check ? " lt-risky" : " lt-sure"), type: "button", "data-choice": String(i + 1), "data-party": partyCheck(c) ? "1" : null },
+        el("b", { text: c.label }), c.check ? el("small", { text: c.check.replace(/\s+vs\s+/i, " against ") }) : el("small", { text: "No roll" }),
+        odds !== null ? oddsView(odds) : null);
+    });
+    if (who) who.addEventListener("change", () => {
+      ev.choices.forEach((c, i) => {
+        if (!partyCheck(c)) return;
+        const o = oddsOf(c, who.value), old = cards[i].querySelector(".lt-odds");
+        if (old && o !== null) old.replaceWith(oddsView(o));
+      });
+    });
     evBox.append(el("p", { class: "lt-kicker", text: "Something happens" }), el("h3", { class: "lt-ev-title", id, text: ev.title }),
       ev.text ? el("p", { class: "lt-ev-text", text: ev.text }) : null,
-      el("div", { class: "lt-choices" }, ...ev.choices.map((c, i) => el("button", { class: "lt-choice", type: "button", "data-choice": String(i + 1), "data-party": partyCheck(c) ? "1" : null },
-        el("b", { text: c.label }), c.check ? el("small", { text: c.check.replace(/\s+vs\s+/i, " against ") }) : el("small", { text: "No roll" })))),
+      el("div", { class: "lt-choices", "data-n": String(ev.choices.length) }, ...cards),
       who ? el("label", { class: "lt-who-l" }, "Who tries", who) : null);
   }
   function chooseAction(n) {
@@ -651,7 +893,9 @@
       const p = E.proposeEdit(world, sl.path, ctl.value);
       if (!p.ok) { err.textContent = p.errors[0]; ctl.focus(); return; }
       const c = p.changes[0];
+      feel();
       apply(p).then((r) => {
+        if (!r) felt = null;
         if (r) { render(); stage(r.entry); say(`${sl.label} is now ${showVal(c.field, c.to)}.`); if (done) done(); }
         else err.textContent = failed ? failed.error : "Not saved.";
       });
@@ -1160,22 +1404,23 @@
     if (!proposal) return;
     const p = proposal;
     if (!p.ok) {
-      prop.append(el("p", { class: "lt-tk", text: tale ? `${tellerName(tale.source)} suggested something this world can't do` : "That turn can't happen yet" }),
+      prop.append(...[el("p", { class: "lt-tk", text: tale ? `${tellerName(tale.source)} suggested something this world can't do` : "That turn can't happen yet" }),
         el("ul", { class: "lt-errs" }, ...p.errors.map((x) => el("li", { text: x }))),
         tale && tale.action ? el("p", { class: "lt-fine" }, "It said: ", el("code", { text: tale.action })) : null,
-        el("div", { class: "lt-acts" }, el("button", { class: "btn quiet small", type: "button", "data-act": "cancel" }, "Change it")));
+        el("div", { class: "lt-acts" }, el("button", { class: "btn quiet small", type: "button", "data-act": "cancel" }, "Change it"))].filter(Boolean));   // native append would print "null"
       return;
     }
     const none = !p.changes.length && !p.rolls.length && !p.factsAdded.length && !(p.story || []).length;
     const reacts = (p.story || []).some((b) => ["rule", "quest", "event", "meanwhile"].includes(b.kind));
-    prop.append(...[el("p", { class: "lt-tk", text: `Preview · turn ${world.turns + 1}` }, tale ? el("em", { class: "lt-by", text: tellerName(tale.source) }) : null),
-      ...turnBody(p),
+    prop.append(...[el("p", { class: "lt-tk", text: `If this happens · turn ${world.turns + 1}` }, tale ? el("em", { class: "lt-by", text: tellerName(tale.source) }) : null),
+      ...turnBody(p, true),
       tale ? taleView(tale) : null,
       none ? el("p", { class: "lt-fine", text: "Story only. No field changes." }) : null,
       reacts ? el("p", { class: "lt-fine", text: "Includes how the world answers: its rules, quests, events and what others pursue meanwhile. Nothing is saved until you confirm." }) : null,
       el("div", { class: "lt-acts" },
         el("button", { class: "btn quiet small", type: "button", "data-act": "cancel" }, "Cancel"),
         el("button", { class: "btn lt-confirm", type: "button", "data-act": "confirm" }, "Confirm turn"))].filter(Boolean));   // native append would print "null"
+    prop.classList.toggle("lt-dealt", !still());
   }
   function preview() {
     if (!world) return;
@@ -1233,8 +1478,9 @@
   function confirmTurn() {
     if (!proposal || !proposal.ok || busy) return;
     const n = world.turns + 1;
+    feel();
     apply(proposal).then((r) => {
-      if (!r) return;
+      if (!r) { felt = null; return; }
       const told = tale;
       proposal = null; tale = null; input.value = ""; grow();
       render();
@@ -1254,8 +1500,9 @@
     if (t.error) { say(t.error); return; }
     const r = E.undo(world, world.rev);
     if (!r.ok) { alertMsg(r.error); return; }
+    feel();
     save(r.world, world.rev).then((ok) => {
-      if (!ok) return;
+      if (!ok) { felt = null; return; }
       proposal = null;
       render(); stage(r.entry, chron.lastElementChild);
       say(t.entry.kind === "turn" ? `Undid turn ${t.entry.turn}. Saved as revision ${world.rev}.` : `Undid the hand edit. Saved as revision ${world.rev}.`);
@@ -1431,10 +1678,18 @@
     for (const s of [".lt-head", ".lt-chron", ".lt-compose"]) $(s).hidden = mode !== "play";
     renderRecap(mode);
     if (mode === "create") renderCreate();
-    renderHead(); renderScene(); renderChronicle(); renderInspector(); renderWorlds(); renderEvent(); renderChips(); renderTeller(); renderProposal();
+    renderHead(); renderScene(); renderHud(mode); renderChronicle(); renderInspector(); renderWorlds(); renderEvent(); renderChips(); renderTeller(); renderProposal();
     renderMap(); renderTimeline(); inspectRev(pastRev);
+    felt = null;   // felt once, by this render
     root.classList.toggle("lt-has-world", !!world);
     fitDock();
+  }
+  /* the count at a glance, held in the composer so a turn's cost is seen where the turn is written */
+  function renderHud(mode) {
+    const box = $(".lt-hudwrap");
+    const b = mode === "play" && world ? boardView(true) : null;
+    box.replaceChildren(...(b ? [b] : []));
+    box.hidden = !b;
   }
   /* The composer rides above the dock, but never so tall that it covers the story's header (its Sound, Map and World
      buttons) when the page is at the top, or the middle of the screen. Where the screen is too short for that, the
@@ -1460,7 +1715,7 @@
     const r = store.load(id);
     if (!r.ok) { alertMsg(r.error); return; }
     halt(); tale = null;
-    world = r.world; proposal = null; failed = null; creating = false; pastRev = null; alertMsg(null); recapOn = true;
+    world = r.world; proposal = null; failed = null; creating = false; pastRev = null; alertMsg(null); recapOn = true; chronAll = false;
     store.setActive(world.id);
     closeSheet(); render(); stage(null);
   }
@@ -1553,6 +1808,7 @@
     else if (act === "readanswer") readAnswer();
     else if (act === "undo") doUndo();
     else if (act === "recap") { recapOn = false; renderRecap("play"); input.focus(); }
+    else if (act === "fold") { chronAll = !chronAll; renderChronicle(); const f = $(".lt-fold-btn"); if (f) f.focus({ preventScroll: true }); }
     else if (act === "sheet") openSheet();
     else if (act === "atlas") openAtlas();
     else if (act === "close") closeSheet();

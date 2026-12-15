@@ -117,6 +117,15 @@ def run(base, out):
             p.get_by_role("button", name="Open the example world", exact=True).click()
             p.wait_for_function("!!(window.MYTHOS_TABLE.world && document.querySelector('.lt-place-name'))", timeout=10000); p.wait_for_timeout(300)
             s0 = S()
+            # the stage: the count as tokens and meters (in the scene and at a glance in the composer), the cast as
+            # portraits with pips, the bond as a cord between two tokens
+            r["stage"] = p.evaluate("""(() => { const q = (s) => document.querySelectorAll(s).length;
+              return { board: q('.lt-scene .lt-board .lt-res'), hud: q('.lt-compose .lt-hud .lt-res'), pips: q('.lt-scene .lt-res .lt-pips i'), lamp: q('.lt-scene .lt-res-no .lt-lamp'),
+                coin: q('.lt-scene .lt-res-coin'), portraits: q('.lt-token .lt-sigil'), statPips: q('.lt-token .lt-stat .lt-pips'), cord: q('.lt-bond .lt-cord') }; })()""")
+            st0 = r["stage"]
+            r["stage_ok"] = st0["board"] == 4 and st0["hud"] == 4 and st0["pips"] >= 10 and st0["lamp"] == 1 and st0["coin"] == 1 and st0["portraits"] >= 2 and st0["statPips"] >= 2 and st0["cord"] == 1
+            p.locator(".lt-scene").evaluate("(e) => e.scrollIntoView({ block: 'start' })"); p.wait_for_timeout(250)
+            p.screenshot(path=f"{out}/{name}-0-stage.png")
             r["teller_offered"] = p.locator(".lt-tell:visible").count() == 1 and p.locator(".lt-tpick").count() >= 2
             r["no_device_model_offered"] = p.locator("[data-teller=device]").count() == 0 and p.evaluate("typeof window.LanguageModel === 'undefined' || true")
 
@@ -127,6 +136,11 @@ def run(base, out):
             def answer_card():
                 st = S()
                 if not st["pending"]: return False
+                if "event_card" not in r:
+                    # the event's choices are dealt as cards; a check shows its odds before anything is rolled
+                    p.locator(".lt-event").scroll_into_view_if_needed(); p.wait_for_timeout(900)
+                    r["event_card"] = p.evaluate("[...document.querySelectorAll('.lt-event .lt-choice')].map((c) => [c.querySelector('b').textContent, (c.querySelector('.lt-odds') || {}).textContent || ''])")
+                    p.screenshot(path=f"{out}/{name}-2f-event.png")
                 p.locator(".lt-event .lt-choice").first.click(); p.wait_for_selector(".lt-confirm", timeout=5000)
                 p.click(".lt-confirm"); settle(st["rev"]); return True
 
@@ -211,6 +225,7 @@ def run(base, out):
                 and r["recap"]["after_continue"] and S()["rev"] == sr["rev"]
 
             # another AI: copy the brief, refuse malformed answers with reasons, repair a fenced one, name the dropped cue
+            sa = S()  # the world as it stands right before the refused answers (several turns are kept after st above)
             p.click("[data-act=teller][data-teller=paste]"); p.wait_for_selector("#lt-answer", timeout=5000)
             p.click("[data-act=copybrief]"); p.wait_for_timeout(300)
             brief = p.evaluate("navigator.clipboard.readText().catch(() => '')") or p.evaluate("(document.querySelector('.lt-brief') || {}).value || ''")
@@ -221,6 +236,7 @@ def run(base, out):
             junk = p.evaluate("[...document.querySelectorAll('.lt-proposal .lt-errs li')].map((l) => l.textContent)")
             r["malformed_refused"] = {"unknown_field": bad, "no_json": junk}
             r["malformed_refused_ok"] = any("Dragons" in x for x in bad) and any("JSON" in x for x in junk) and S()["rev"] == st["rev"]
+            r["malformed_kept_ok"] = any("Dragons" in x for x in bad) and any("JSON" in x for x in junk) and S()["rev"] == sa["rev"]
             p.fill("#lt-answer", 'Here:\n```json\n{"narration":"Gulls scatter over the water.","effects":["' + p.evaluate(FOOD_JS) + '",],"cues":[{"cue":"weather","params":{"kind":"rain"}},{"cue":"fireworks"}]}\n```')
             p.click("[data-act=readanswer]"); p.wait_for_selector(".lt-confirm", timeout=5000)
             aside = p.evaluate("[...document.querySelectorAll('.lt-aside li')].map((l) => l.textContent)")
@@ -378,8 +394,18 @@ def run(base, out):
             p.fill("#lt-action", "fact: The bells ring the hour"); p.click(".lt-go"); p.wait_for_selector(".lt-confirm", timeout=5000)
             shown = p.evaluate("[...document.querySelectorAll('.lt-proposal .lt-b-meanwhile')].map((b) => b.textContent)")
             unsaved = p.evaluate("window.MYTHOS_TABLE.world.entities[0].values.standing")
+            # the preview is a hand of outcome cards: the guild's Standing rises by one, and Light falls by one if any is left
+            r["hand"] = p.evaluate("[...document.querySelectorAll('.lt-proposal .lt-hand .lt-card')].map((c) => [c.querySelector('.lt-chg-l').textContent, (c.querySelector('.lt-chg-d') || {}).textContent || ''])")
+            r["hand_ok"] = ["Lamplighters Standing", "+1"] in r["hand"] and (sm["values"]["light"] == 0 or ["Light", "−1"] in r["hand"])
+            p.locator(".lt-proposal .lt-hand").scroll_into_view_if_needed(); p.wait_for_timeout(700)  # the hand is dealt in, then shown
             p.screenshot(path=f"{out}/{name}-11-meanwhile-preview.png")
             p.click(".lt-confirm"); settle(sm["rev"])
+            # and once confirmed the stage feels it: Light's token drains and says by how much (reduced motion aside)
+            r["felt"] = p.evaluate("""(() => { const t = document.querySelector('.lt-scene .lt-res[data-field=light]');
+              return { loss: !!t && t.classList.contains('lt-loss'), delta: t ? [...t.querySelectorAll('.lt-delta')].map((d) => d.textContent) : [], lost: t ? t.querySelectorAll('.lt-pips .lt-lost').length : 0 }; })()""")
+            r["felt_ok"] = sm["values"]["light"] == 0 or (r["felt"]["loss"] and r["felt"]["delta"] == ["−1"] and r["felt"]["lost"] == 1)
+            p.locator(".lt-scene").evaluate("(e) => e.scrollIntoView({ block: 'start' })"); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-12-stage-felt.png")
             after = p.evaluate("window.MYTHOS_TABLE.world.entities[0].values.standing")
             r["meanwhile"] = {"shown": shown, "before": unsaved, "after": after}
             r["meanwhile_ok"] = any("Lamplighters carry flame along the market stalls" in x for x in shown) and unsaved == 2 and after == 3
@@ -395,7 +421,8 @@ def run(base, out):
             r["outside_writes"], r["network_during_play"], r["errors"] = changed, during, errors
             checks = ["teller_offered", "no_device_model_offered", "offline_ok", "nothing_saved_before_confirm", "deterministic", "six_told_turns",
                       "brief_copied", "malformed_refused_ok", "pasted_turn_ok", "interrupted_kept", "two_tabs_ok", "damaged_save_kept",
-                      "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "recap_ok", "genesis_ok", "genesis_told", "road_ok", "codex_ok", "meanwhile_ok"]
+                      "restored_after_damage", "export_recovery_ok", "pack_ok", "arrival_ok", "memory_ok", "omen_ok", "deeds_ok", "recap_ok", "genesis_ok", "genesis_told", "road_ok", "codex_ok", "meanwhile_ok",
+                      "stage_ok", "hand_ok", "felt_ok", "malformed_kept_ok"]
             clip = [x for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped") for x in r[k]["bad"]]
             side = any(r[k].get("sideways") for k in ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped"))
             failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \
