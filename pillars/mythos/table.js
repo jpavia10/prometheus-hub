@@ -118,6 +118,7 @@
       <section class="lt-sec lt-r2 lt-sec-items"><h3 class="lt-h3">Items</h3><ul class="lt-items lt-itemlist"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-codex"><h3 class="lt-h3">Codex</h3><ul class="lt-items lt-kinds"></ul><ul class="lt-items lt-codex"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-agendas"><h3 class="lt-h3">Meanwhile</h3><ul class="lt-items lt-agendas"></ul></section>
+      <section class="lt-sec lt-r2 lt-sec-motives"><h3 class="lt-h3">Motives</h3><ul class="lt-items lt-motivelist"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-quests"><h3 class="lt-h3">Quests</h3><ul class="lt-items lt-quests"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-knowledge"><h3 class="lt-h3">What can be learned</h3><ul class="lt-items lt-knowledge"></ul></section>
       <section class="lt-sec lt-r2 lt-sec-standings"><h3 class="lt-h3">Standing</h3><ul class="lt-items lt-standlist"></ul></section>
@@ -164,7 +165,7 @@
   if (ST) ST.attach(root);
 
   /* ---------- names for what a change touched ---------- */
-  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "laws", "tracks"].some((k) => Array.isArray(w[k]) && w[k].length);
+  const r2 = (w) => !!w && ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "laws", "tracks", "motives"].some((k) => Array.isArray(w[k]) && w[k].length);
   const placeName = (id, w = world) => { const p = w && (w.places || []).find((x) => x.id === id); return p ? p.name : id; };
   const eventOf = (id, w = world) => (w && (w.events || []).find((x) => x.id === id)) || null;
   const charName = (id, w = world) => { const c = w && w.characters.find((x) => x.id === id); return c ? c.name : id; };
@@ -180,6 +181,7 @@
     if (/^seen\./.test(path)) return v ? "happened" : "not yet";
     if (/^known\./.test(path)) return v ? "known" : "not yet";
     if (/^mind\./.test(path)) return v ? "knows" : "not yet"; /* R30 */
+    if (/^motive\./.test(path)) return v ? "ended" : "open"; /* R31 */
     if (/^time\./.test(path)) return Number.isInteger(v) ? (v >= 1 ? `turn ${v}` : "before turn 1") : "not yet";
     if (/^rule\./.test(path)) return v ? "spent" : "ready";
     if (/^stock\./.test(path)) return Number.isInteger(v) ? `${v} left` : show(v);
@@ -541,7 +543,7 @@
   /* ---------- the chronicle ---------- */
   function changeChip(c, undo, i) {
     const up = typeof c.from === "number" && typeof c.to === "number" ? (c.to > c.from ? "up" : "down") : "set";
-    return el("li", { class: "lt-chg lt-" + up + (undo ? " lt-back" : "") + (/^(quest|rule|due|known|mind|time|vow|broke|honoured)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, style: i ? `--i:${i}` : null },
+    return el("li", { class: "lt-chg lt-" + up + (undo ? " lt-back" : "") + (/^(quest|rule|due|known|mind|time|vow|broke|honoured|motive)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, style: i ? `--i:${i}` : null },
       el("span", { class: "lt-chg-l", text: c.label }), el("span", { class: "lt-chg-f", text: showVal(c.field, c.from) }),
       el("span", { class: "lt-arrow", "aria-label": "to", text: "→" }), el("b", { text: showVal(c.field, c.to) }));
   }
@@ -549,11 +551,11 @@
      limits, the pips it would win or lose. Same words as the chronicle's chips, so a confirmed turn reads the same. */
   const KIND_OF = (p) => (/^quest\./.test(p) ? "quest" : /^lost\./.test(p) ? "lost" : /^opened\./.test(p) ? "opened" : /^rel\./.test(p) ? "bond" : /^char\./.test(p) ? "stat"
     : /^(held|item)\./.test(p) ? "item" : p === "at" ? "place" : /^due\./.test(p) ? "omen" : p === "pending" ? "event" : /^ent\./.test(p) ? "codex"
-    : /^(known|mind)\./.test(p) ? "known" : /^stand\./.test(p) ? "standing" : /^time\./.test(p) ? "time" : /^vow\./.test(p) ? "promise" : /^stock\./.test(p) ? "stock" : /^(broke|honoured)\./.test(p) ? "law" : /^env\./.test(p) ? "environment" : "count");
+    : /^(known|mind)\./.test(p) ? "known" : /^stand\./.test(p) ? "standing" : /^time\./.test(p) ? "time" : /^vow\./.test(p) ? "promise" : /^stock\./.test(p) ? "stock" : /^(broke|honoured)\./.test(p) ? "law" : /^env\./.test(p) ? "environment" : /^motive\./.test(p) ? "motive" : "count");
   function outcomeCard(c, i) {
     const num = typeof c.from === "number" && typeof c.to === "number", up = num ? (c.to > c.from ? "up" : "down") : "set";
     const rg = num ? rangeOf(c.field) : null;
-    return el("li", { class: `lt-chg lt-card lt-${up}` + (/^(quest|rule|due|known|mind|time|vow|broke|honoured)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, "data-kind": KIND_OF(c.field || ""), style: `--i:${i}` },
+    return el("li", { class: `lt-chg lt-card lt-${up}` + (/^(quest|rule|due|known|mind|time|vow|broke|honoured|motive)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, "data-kind": KIND_OF(c.field || ""), style: `--i:${i}` },
       el("span", { class: "lt-chg-l", text: c.label }),
       num ? el("em", { class: "lt-chg-d", "aria-hidden": "true", text: signed(c.to - c.from) }) : null,
       el("span", { class: "lt-chg-row" }, el("span", { class: "lt-chg-f", text: showVal(c.field, c.from) }), el("span", { class: "lt-arrow", "aria-label": "to", text: "→" }), el("b", { text: showVal(c.field, c.to) })),
@@ -577,7 +579,7 @@
   }
   const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome", item: "The pack", omen: "Foretold", meanwhile: "Meanwhile",
     learned: "Learned", standing: "Standing", rest: "Rest", time: "Kept time", promise: "Promised", kept: "Promise kept", broken: "Promise broken", trade: "Trade",
-    breach: "Law broken", honoured: "Custom honoured", unseen: "Unseen", environment: "The world turns", told: "Told" };
+    breach: "Law broken", honoured: "Custom honoured", unseen: "Unseen", environment: "The world turns", told: "Told", motive: "Motive", resolved: "Motive resolved" };
   /* a standing beat reads "Old Shrine standing −2: the Silver Bell was taken from Old Shrine." (or "stays at 5" at its limit) */
   const standingWay = (text) => { const m = /^.+? ([+−-])\d+: /.exec(text || ""); return m ? (m[1] === "+" ? "up" : "down") : "held"; };
   function beatView(b) {
@@ -592,6 +594,9 @@
       const way = /^Bought /.test(b.text) ? "buy" : /^Sold /.test(b.text) ? "sell" : "restock";
       return el("p", { class: "lt-beat lt-b-trade lt-tr-" + way }, el("span", { text: way === "buy" ? "Bought" : way === "sell" ? "Sold" : "Restocked" }), text);
     }
+    /* R31: a motive fulfilled, a fear come true, or one set aside for now */
+    if (b.kind === "resolved") { const way = / sets aside /.test(b.text) ? "aside" : /^What .+ feared has come/.test(b.text) ? "feared" : "fulfilled";
+      return el("p", { class: "lt-beat lt-b-resolved lt-mo-" + way }, el("span", { text: way === "aside" ? "Set aside" : way === "feared" ? "Fear come true" : "Wish fulfilled" }), text); }
     /* R27: "Night falls: 4 turns have passed since Dusk." or "Weather holds at Clear: …, drawn 2 of 4." */
     if (b.kind === "environment") return el("p", { class: "lt-beat lt-b-environment" + (/^.+? holds at /.test(b.text) ? " lt-env-holds" : "") }, el("span", { text: /^.+? holds at /.test(b.text) ? "It holds" : BEAT.environment }), text);
     return el("p", { class: "lt-beat lt-b-" + b.kind }, el("span", { text: BEAT[b.kind] || b.kind }), text);
@@ -761,6 +766,14 @@
     if (!k.length) return null;
     return el("span", { class: "lt-mind" }, el("span", { class: "lt-mem-k", text: "Knows" }), " ", k.slice(0, 4).join(", ") + (k.length > 4 ? ` and ${k.length - 4} more` : ""));
   }
+  /* R31: what this person wants or fears, open motives only, strongest first; only in a world with motives */
+  function motiveView(p) {
+    const all = (world.motives || []).length && E.motivesOf ? E.motivesOf(world).filter((x) => x.whoId === p.id && (x.state === "open" || x.state === "met")) : [];
+    if (!all.length) return null;
+    const top = all.map((x, i) => ({ x, i })).sort((a, b) => b.x.weight - a.x.weight || a.i - b.i).map((y) => y.x);
+    const segs = top.slice(0, 2).flatMap((x, i) => [i ? " · " : null, el("span", { class: "lt-mem-k", text: x.aim === "wants" ? "Wants" : "Fears" }), " " + x.what]).filter(Boolean);
+    return el("span", { class: "lt-want" }, ...segs, top.length > 2 ? ` and ${top.length - 2} more` : "");
+  }
   function personView(c, held) {
     const carries = held.filter((x) => x.holder === c.id);
     return el("li", { class: "lt-token", "data-char": c.id, style: `--hue:${hueOf(c.name)}` },
@@ -770,6 +783,7 @@
       (world.charFields || []).length ? el("span", { class: "lt-stats" }, ...(world.charFields || []).map((f) => statView(c, f))) : null,
       carries.length ? el("span", { class: "lt-carries" }, "Carries ", carries.map((x) => x.name + (x.qty > 1 ? ` ×${x.qty}` : "")).join(", ")) : null,
       mindView(c),
+      motiveView(c),
       memView(c),
       offerView(c));
   }
@@ -895,7 +909,7 @@
           el("i", { class: "lt-sigil lt-mini", "aria-hidden": "true", text: initial(e.name) }), e.name,
           ...Object.keys(e.values || {}).slice(0, 2).map((k) => { const kf = ((world.kinds || []).find((x) => x.id === e.kind) || { fields: [] }).fields.find((x) => x.id === k);
             const v = e.values[k], from = was(`e.${e.id}.${k}`, v), n = el("em", { text: show(v) }); if (from !== null) tick(n, from, v);
-            return el("small", null, " " + (kf ? kf.label : k) + " ", n); }), mindView(e)))) : null,
+            return el("small", null, " " + (kf ? kf.label : k) + " ", n); }), mindView(e), motiveView(e)))) : null,
         here && E.memoriesOf(world, here.name).length ? el("div", { class: "lt-remembers" }, el("small", { text: "This place remembers" }),
           el("ul", null, ...E.memoriesOf(world, here.name).slice(-3).map((m) => el("li", { text: m })))) : null,
         foretoldStrip(),
@@ -1181,6 +1195,13 @@
     const actorName = (id) => { const a = world.characters.find((c) => c.id === id) || (world.entities || []).find((e) => e.id === id); return a ? a.name : id; };
     items(".lt-agendas", "agendas", "Agenda", (a) => [el("b", { text: `${actorName(a.who)}: ${a.goal}` + ((marks.over || []).includes(a.id) ? " · over" : "") }),
       el("small", { text: `Acts ${/^(every|while|on|each)\b/i.test(a.when) ? a.when : "when " + a.when}: ${a.then}` + (a.until ? ` · ends when ${a.until}` : "") }), a.text ? el("span", { text: a.text }) : null]);
+    /* R31: each motive, whose it is, its state, and what its holder does for it */
+    const moNow = E.motivesOf ? E.motivesOf(world) : [];
+    items(".lt-motivelist", "motives", "Motive", (mo) => { const x = moNow.find((y) => y.id === mo.id) || { state: "open" };
+      return [el("b", { text: `${actorName(mo.who)} ${mo.aim} ${mo.what}` + ({ open: "", quiet: " · set aside", met: " · ends next turn", ended: " · ended" }[x.state] || "") + (mo.weight > 1 ? ` · weight ${mo.weight}` : "") }),
+        el("small", { text: (mo.does ? `Acts ${mo.when ? (/^(every|while|on|each)\b/i.test(mo.when) ? mo.when : "when " + mo.when) : "every turn"}: ${mo.does}` : "Acts only through what asks of it") + (mo.unless ? ` · set aside while ${mo.unless}` : "") }),
+        mo.text ? el("span", { text: mo.text }) : null]; },
+    null, (mo, li) => editBtn(li, { path: "motive." + mo.id, label: `${actorName(mo.who)} ${mo.aim} ${mo.what} (ended)`, type: "boolean", def: { label: `${mo.aim} ${mo.what}` }, value: (marks.ended || []).includes(mo.id) }));
     items(".lt-quests", "quests", "Quest", (q) => { const st = E.questState ? E.questState(world, world, q) : (marks.done || []).includes(q.id) ? "done" : "open";
       return [el("b", { text: q.title + (st === "open" ? "" : ` · ${st === "waiting" ? "not open yet" : st}`) }), el("small", { text: "Done when " + q.goal + (q.opens ? ` · opens when ${q.opens}` : "") + (q.closes ? ` · lost if ${q.closes}` : "") }), q.text ? el("span", { text: q.text }) : null]; });
     items(".lt-rules", "rules", "Rule", (r) => [el("b", { text: r.name + (r.once ? ((marks.spent || []).includes(r.id) ? " · once, spent" : " · once") : "") }), el("small", { text: `When ${r.when}: ${r.then}` }), r.text ? el("span", { text: r.text }) : null]);
@@ -1257,7 +1278,7 @@
     ul.closest(".lt-sec").hidden = false;
     for (const it of list) {
       const li = el("li", { class: "lt-item", "data-id": it.id }, ...body(it).filter(Boolean));
-      const name = key === "standings" ? standingLabel(it) : key === "markets" ? `trade at ${standerName(it.who)}` : it.name || it.title || it.label;
+      const name = key === "standings" ? standingLabel(it) : key === "markets" ? `trade at ${standerName(it.who)}` : key === "motives" ? `${actorOf(it.who)} ${it.aim} ${it.what}` : it.name || it.title || it.label;
       li.append(el("span", { class: "lt-fb" },
         valueBtn ? valueBtn(it, li) : null,
         el("button", { class: "lt-link", type: "button", "aria-label": `Change ${kind.toLowerCase()} ${name}`, onclick: () => openDef(kind, it) }, valueBtn ? "Redefine" : "Edit"),
@@ -1320,6 +1341,15 @@
       { k: "then", label: "What they do", max: 500, wide: true, ph: "Chainwardens Hold +1" },
       { k: "until", label: "Ends when (optional)", max: 200, ph: "Chainwardens Hold >= 3" },
       { k: "text", label: "What the story says (optional)", area: true, max: 500, wide: true, ph: "tighten their grip on the harbor chain" }] },
+    { kind: "Motive", title: "Add a motive", note: "What someone wants or fears: an item (wants The Lock key), something to learn (wants to learn The sluice hours) or a condition (fears Tollkeepers standing <= -2). In its words a bare “knows …” or “has …” is that person's. It ends for good, with a line in the story, once it comes about; conditions can ask “Orrin wants The Lock key”. With “What they do” they act on it, at most once a turn, by the world's own draw (weighted), and the story names who and why.", fields: [
+      { k: "who", label: "Whose", actors: true },
+      { k: "aim", label: "Wants or fears", opts: [["wants", "wants"], ["fears", "fears"]] },
+      { k: "what", label: "What", max: 200, wide: true, ph: "The Lock key" },
+      { k: "unless", label: "Set aside while (optional)", max: 200, wide: true, ph: "knows The sluice hours" },
+      { k: "does", label: "What they do (optional)", max: 500, wide: true, ph: "Orrin tells Sefa about The sluice hours" },
+      { k: "when", label: "When they act (optional)", max: 200, ph: "every 2 turns" },
+      { k: "weight", label: "Weight (1 to 9)", ph: "1", num: true },
+      { k: "text", label: "What the story says (optional)", area: true, max: 500, wide: true, ph: "Orrin leans in and lowers their voice" }] },
     { kind: "Knowledge", title: "Add something to learn", note: "Something the party can come to know: a secret, a name, a way through. It is learned only through the world itself: a rule, an event or a choice whose Then says “learn The Tide's Hour”, or the first turn “Learned when” is true (a discovery). A turn that just says so is refused. Conditions can then ask “knows …”, “doesn't know …” and “turns since learning … >= 3”. A person can know it too: a Then that says “Sefa learns The Tide's Hour”, or a turn where someone who knows it tells them (“Mara tells Sefa about The Tide's Hour”); ask “Sefa knows …”.", fields: [
       { k: "name", label: "Name", max: 80, ph: "The Tide's Hour" },
       { k: "learned", label: "Learned when (optional, a discovery)", max: 200, wide: true, ph: "Old Shrine remembers prayed" },
@@ -1397,6 +1427,7 @@
     for (const [kind, f] of defForms) {
       f.det.hidden = (kind === "Relation" && world.characters.length < 2) || (kind === "Look" && !REG) || ((kind === "Trait" || kind === "Entity") && !(world.kinds || []).length);
       if (kind === "Agenda") f.det.hidden = !world.characters.length && !(world.entities || []).length;
+      if (kind === "Motive") f.det.hidden = !world.characters.length && !(world.entities || []).length; /* R31 */
       if (kind === "Standing") f.det.hidden = !(world.places || []).length && !(world.entities || []).length;
       if (kind === "PromiseKind") f.det.hidden = !world.characters.length && !(world.places || []).length && !(world.entities || []).length;
       if (kind === "Market") {
@@ -1499,6 +1530,7 @@
     if (kind === "Event") { set("once", it.once); set("title", it.title); set("chance", it.chance); set("text", it.text); set("when", it.when); set("then", it.then); f.choices.replaceChildren(...(it.choices || []).map(choiceRow)); if (!f.choices.children.length) f.choices.append(choiceRow()); }
     if (kind === "Quest") { set("title", it.title); set("goal", it.goal); set("opens", it.opens); set("closes", it.closes); set("text", it.text); }
     if (kind === "Kind") { set("label", it.label); set("text", it.text); }
+    if (kind === "Motive") { set("who", it.who); set("aim", it.aim); set("what", it.what); set("unless", it.unless); set("does", it.does); set("when", it.when); set("weight", it.weight); set("text", it.text); } /* R31 */
     if (kind === "Agenda") { set("who", it.who); set("goal", it.goal); set("when", it.when); set("then", it.then); set("until", it.until); set("text", it.text); }
     if (kind === "Entity") { set("kind", it.kind); set("name", it.name); set("place", it.place ? placeName(it.place) : ""); set("text", it.text); for (const s of f.form.querySelectorAll("select[data-kinds]")) s.disabled = true; }
     if (kind === "Knowledge") { set("name", it.name); set("learned", it.learned); set("text", it.text); }
@@ -1517,7 +1549,7 @@
     }
     if (kind === "Track") { set("name", it.name); set("kind", it.kind); set("states", E.stateLines ? E.stateLines(it) : ""); set("every", it.every); set("journey", it.journey); set("rest", it.rest); set("on", (it.on || []).join("\n")); set("text", it.text); }
     if (kind === "Item") { set("name", it.name); set("qty", it.qty); set("holder", it.holder ? (world.characters.find((c) => c.id === it.holder) || {}).name || placeName(it.holder) : ""); set("text", it.text); }
-    f.sum.textContent = `Change ${kind === "Standing" ? standingLabel(it) : kind === "Market" ? "trade at " + standerName(it.who) : it.name || it.title || it.label}`;
+    f.sum.textContent = `Change ${kind === "Standing" ? standingLabel(it) : kind === "Market" ? "trade at " + standerName(it.who) : kind === "Motive" ? `${actorOf(it.who)} ${it.aim} ${it.what}` : it.name || it.title || it.label}`;
     f.submit.textContent = "Save changes"; f.cancel.hidden = false;
     f.det.open = true;
     if (narrow() && !sheet) openSheet();
