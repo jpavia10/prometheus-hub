@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "prometheus.destination-design-catalogue.schema.v1",
+  "title": "Prometheus destination design catalogue v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "complements",
+    "designContract",
+    "styleFamilies",
+    "primitives",
+    "order",
+    "destinations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "const": "prometheus.destination-design-catalogue"
+    },
+    "complements": {
+      "type": "object",
+      "required": [
+        "driveFileId",
+        "sha256"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "primitives": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "inspect-object",
+          "poi",
+          "door",
+          "examine",
+          "discovery",
+          "narrative",
+          "secret-passage",
+          "mechanism",
+          "reward-visual"
+        ]
+      },
+      "minItems": 9,
+      "maxItems": 9
+    },
+    "order": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]+$"
+      },
+      "minItems": 42,
+      "maxItems": 42
+    },
+    "destinations": {
+      "type": "object",
+      "minProperties": 42,
+      "maxProperties": 42,
+      "additionalProperties": {
+        "$ref": "#/$defs/destination"
+      }
+    }
+  },
+  "$defs": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 40,
+      "maxLength": 900
+    },
+    "destination": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "districtId",
+        "v41",
+        "exterior",
+        "identity",
+        "journey",
+        "reducedMotionAlternative",
+        "palette",
+        "boundaries"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2
+        },
+        "v41Title": {
+          "type": "string"
+        },
+        "districtId": {
+          "enum": [
+            "sanctum",
+            "acropolis",
+            "civic-forum",
+            "hearth-district",
+            "agora",
+            "old-town",
+            "theatre",
+            "foundry-quarter",
+            "harbor"
+          ]
+        },
+        "v41": {
+          "type": "object",
+          "required": [
+            "ordinal",
+            "tier",
+            "status",
+            "privacyClass",
+            "refs"
+          ],
+          "properties": {
+            "ordinal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 42
+            },
+            "tier": {
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "G"
+              ]
+            },
+            "status": {
+              "enum": [
+                "LINKED",
+                "NEW",
+                "PROTECTED"
+              ]
+            },
+            "privacyClass": {
+              "enum": [
+                "Public",
+                "Private-Local",
+                "Encrypted-Vault",
+                "Protected-Gateway"
+              ]
+            },
+            "refs": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "exterior": {
+          "type": "object",
+          "required": [
+            "landmark",
+            "entry"
+          ],
+          "properties": {
+            "landmark": {
+              "type": "string"
+            },
+            "entry": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        },
+        "identity": {
+          "type": "object",
+          "required": [
+            "emotionalCharacter",
+            "architecturalThreshold",
+            "signatureVisual",
+            "signatureSound"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "emotionalCharacter": {
+              "$ref": "#/$defs/text"
+            },
+            "architecturalThreshold": {
+              "$ref": "#/$defs/text"
+            },
+            "signatureVisual": {
+              "$ref": "#/$defs/text"
+            },
+            "signatureSound": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "journey": {
+          "type": "object",
+          "required": [
+            "entryTransition",
+            "environmentalInteraction",
+            "applicationTransition",
+            "returnExperience"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "entryTransition": {
+              "type": "object",
+              "required": [
+                "styleFamily",
+                "description"
+              ],
+              "properties": {
+                "styleFamily": {
+                  "enum": [
+                    "celestial-lens",
+                    "library-portico",
+                    "council-threshold",
+                    "warm-house-light",
+                    "clock-courier",
+                    "stone-arch",
+                    "curtain-stage",
+                    "forge-workbench",
+                    "water-gangway"
+                  ]
+                },
+                "pilotStyleRef": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "$ref": "#/$defs/text"
+                }
+              }
+            },
+            "environmentalInteraction": {
+              "type": "object",
+              "required": [
+                "primitives",
+                "axes",
+                "description"
+              ],
+              "properties": {
+                "primitives": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "items": {
+                    "enum": [
+                      "inspect-object",
+                      "poi",
+                      "door",
+                      "examine",
+                      "discovery",
+                      "narrative",
+                      "secret-passage",
+                      "mechanism",
+                      "reward-visual"
+                    ]
+                  }
+                },
+                "description": {
+                  "$ref": "#/$defs/text"
+                },
+                "axes": {
+                  "type": "object",
+                  "required": [
+                    "trigger",
+                    "medium",
+                    "reveal"
+                  ],
+                  "properties": {
+                    "trigger": {
+                      "type": "string",
+                      "pattern": "^[a-z]+$"
+                    },
+                    "medium": {
+                      "type": "string",
+                      "pattern": "^[a-z]+$"
+                    },
+                    "reveal": {
+                      "type": "string",
+                      "pattern": "^[a-z]+$"
+                    }
+                  }
+                }
+              }
+            },
+            "applicationTransition": {
+              "$ref": "#/$defs/text"
+            },
+            "returnExperience": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "reducedMotionAlternative": {
+          "$ref": "#/$defs/text"
+        },
+        "palette": {
+          "type": "object",
+          "required": [
+            "accent"
+          ],
+          "properties": {
+            "accent": {
+              "$ref": "#/$defs/hex"
+            },
+            "accentRole": {
+              "type": "string"
+            }
+          }
+        },
+        "boundaries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      }
+    }
+  }
+}

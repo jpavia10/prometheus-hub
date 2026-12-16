@@ -1,0 +1,244 @@
+{
+ "emulated": true,
+ "browser": "157.0.8103.78",
+ "started": "2026-12-15T04:46:52.511Z",
+ "viewports": {
+  "390x844": {
+   "skipThenOffer": {
+    "syncGone": true,
+    "syncMs": 1,
+    "overlayGone": true,
+    "nextFrameMs": 1136,
+    "note": "nextFrameMs includes the app's own software-GL sky frame under emulation",
+    "usable": true,
+    "pillVisible": true,
+    "overlays": 0,
+    "hall": false,
+    "errs": 0,
+    "fails": [
+     "404 /prometheus-hub/kit/audio-focus.mjs"
+    ],
+    "pass": true
+   },
+   "open": {
+    "webglContextsCreatedByOpen": 0,
+    "openMs": 16,
+    "drawn": true,
+    "links": [
+     "#t-house",
+     "#t-phases",
+     "#t-inv",
+     "#t-upkeep"
+    ],
+    "tint": "rgba(255, 122, 64, 0.118)",
+    "placeholderLabel": true,
+    "focusInHall": true,
+    "appInert": true,
+    "linksOk": true,
+    "pass": true
+   },
+   "discover": {
+    "found": true,
+    "say": "You found a key on a hook: a hidden room.",
+    "shown": true,
+    "link": "#h-3d-host",
+    "placeholder": true,
+    "pass": true
+   },
+   "tourAndEscape": {
+    "tour": [
+     "The House: Every room, as it stands.",
+     "Renovations: What you are changing.",
+     "Inventory: What you own.",
+     "Upkeep: What needs looking after.",
+     "That is every room. Pick one, or go to the app."
+    ],
+    "hallGone": true,
+    "inert": 0,
+    "focusOnPill": true,
+    "pass": true
+   },
+   "linkToApp": {
+    "tabSelected": "true",
+    "hash": "#t-phases",
+    "hallGone": true,
+    "inert": 0,
+    "pillBack": true,
+    "pass": true
+   },
+   "tabAndRotate": {
+    "rafPausedWhileHidden": true,
+    "running": true,
+    "rot": {
+     "canvasW": 1688,
+     "cssW": 844,
+     "links": 4
+    },
+    "pass": true
+   },
+   "rapid": {
+    "overlays": 0,
+    "halls": 0,
+    "pills": 1,
+    "inert": 0,
+    "pass": true
+   },
+   "errors": [],
+   "errorsPass": true,
+   "reducedMotion": {
+    "plan": "fade",
+    "hallDrawsWhileOpen": 0,
+    "found": true,
+    "drawn": true,
+    "mediaRequestsAfterOpen": 0,
+    "errs": 0,
+    "fails": [
+     "404 /prometheus-hub/kit/audio-focus.mjs"
+    ],
+    "rafWhileOpenIsHallDraws": true,
+    "pass": true
+   },
+   "offline": {
+    "links": 4,
+    "drawn": true,
+    "uncaught": 0,
+    "pass": true
+   },
+   "hallModuleUnavailable": {
+    "pill": false,
+    "overlays": 0,
+    "appUsable": true,
+    "pass": true
+   },
+   "preference": {
+    "shim": {
+     "tintStyle": "background: rgba(18, 34, 84, 0.184);",
+     "src": "shim"
+    },
+    "pill": false,
+    "pref": "off",
+    "pass": true
+   }
+  },
+  "1440x900": {
+   "skipThenOffer": {
+    "syncGone": true,
+    "syncMs": 1,
+    "overlayGone": true,
+    "nextFrameMs": 937,
+    "note": "nextFrameMs includes the app's own software-GL sky frame under emulation",
+    "usable": true,
+    "pillVisible": true,
+    "overlays": 0,
+    "hall": false,
+    "errs": 0,
+    "fails": [
+     "404 /prometheus-hub/kit/audio-focus.mjs"
+    ],
+    "pass": true
+   },
+   "open": {
+    "webglContextsCreatedByOpen": 0,
+    "openMs": 12,
+    "drawn": true,
+    "links": [
+     "#t-house",
+     "#t-phases",
+     "#t-inv",
+     "#t-upkeep"
+    ],
+    "tint": "rgba(255, 122, 64, 0.118)",
+    "placeholderLabel": true,
+    "focusInHall": true,
+    "appInert": true,
+    "linksOk": true,
+    "pass": true
+   },
+   "discover": {
+    "found": true,
+    "say": "You found a key on a hook: a hidden room.",
+    "shown": true,
+    "link": "#h-3d-host",
+    "placeholder": true,
+    "pass": true
+   },
+   "tourAndEscape": {
+    "tour": [
+     "The House: Every room, as it stands.",
+     "Renovations: What you are changing.",
+     "Inventory: What you own.",
+     "Upkeep: What needs looking after.",
+     "That is every room. Pick one, or go to the app."
+    ],
+    "hallGone": true,
+    "inert": 0,
+    "focusOnPill": true,
+    "pass": true
+   },
+   "linkToApp": {
+    "tabSelected": "true",
+    "hash": "#t-phases",
+    "hallGone": true,
+    "inert": 0,
+    "pillBack": true,
+    "pass": true
+   },
+   "tabAndRotate": {
+    "rafPausedWhileHidden": true,
+    "running": false,
+    "rot": {
+     "canvasW": 900,
+     "cssW": 900,
+     "links": 4
+    },
+    "pass": true
+   },
+   "rapid": {
+    "overlays": 0,
+    "halls": 0,
+    "pills": 1,
+    "inert": 0,
+    "pass": true
+   },
+   "errors": [],
+   "errorsPass": true,
+   "reducedMotion": {
+    "plan": "fade",
+    "hallDrawsWhileOpen": 1,
+    "found": true,
+    "drawn": true,
+    "mediaRequestsAfterOpen": 0,
+    "errs": 0,
+    "fails": [
+     "404 /prometheus-hub/kit/audio-focus.mjs"
+    ],
+    "rafWhileOpenIsHallDraws": true,
+    "pass": true
+   },
+   "offline": {
+    "links": 4,
+    "drawn": true,
+    "uncaught": 0,
+    "pass": true
+   },
+   "hallModuleUnavailable": {
+    "pill": false,
+    "overlays": 0,
+    "appUsable": true,
+    "pass": true
+   },
+   "preference": {
+    "shim": {
+     "tintStyle": "background: rgba(18, 34, 84, 0.184);",
+     "src": "shim"
+    },
+    "pill": false,
+    "pref": "off",
+    "pass": true
+   }
+  }
+ },
+ "unexpectedFailedRequests": [],
+ "finished": "2026-12-15T04:49:20.002Z",
+ "pass": true
+}

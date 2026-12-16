@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mechanism: a sun-ring door that opens to a reveal (Grok interaction lab)</title>
+<meta name="description" content="Isolated demo of the interactive-mechanism and door primitives. Self-contained SVG and JS, no external assets, fictional content only.">
+<style>
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:local("Outfit"),url("../../../../../kit/fonts/outfit-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url("../../../../../kit/fonts/outfit-latin-500-normal.woff2") format("woff2")}
+:root{--ink:#10161C;--deep:#0A0F14;--slate:#19232A;--pearl:#EAE5D9;--mute:#B4C0C6;--accent:#BF9964;font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(130% 90% at 50% 25%,#18222B 0%,var(--ink) 55%,var(--deep) 100%);color:var(--pearl)}
+body{min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{padding:12px 16px 4px;max-width:1900px;width:100%;margin:0 auto}
+h1{font-size:clamp(18px,2.2vw,28px);font-weight:500;margin:0 0 2px}
+.sub{margin:0;color:var(--mute);font-size:14px;line-height:1.45;max-width:72ch}
+main{flex:1;display:grid;gap:12px;padding:8px 8px 16px;max-width:1900px;width:100%;margin:0 auto;grid-template-columns:1fr;align-content:start}
+.stage{position:relative;width:100%;display:grid;place-items:center;touch-action:none}
+svg{display:block;width:min(100%,calc((100dvh - 220px)*0.77),900px);height:auto;max-height:none;overflow:visible;user-select:none;-webkit-user-select:none}
+.panel{background:linear-gradient(180deg,#19232Acc,#141c22cc);border:1px solid #ffffff14;border-radius:14px;padding:14px 16px;display:grid;gap:10px;align-content:start}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:48px;min-width:48px;padding:0 16px;border-radius:12px;border:1px solid #ffffff22;background:var(--slate);color:var(--pearl);font:inherit;font-size:15px;cursor:pointer}
+button:hover{background:#22303a}
+button:focus-visible{outline:2px solid var(--pearl);outline-offset:2px}
+[role=slider]:focus,[role=slider]:focus-visible{outline:none}
+button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.status{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;line-height:1.4}
+.status li{display:flex;gap:8px;align-items:center;min-height:32px}
+.status .d{width:10px;height:10px;border-radius:50%;border:1px solid var(--mute);flex:none}
+.status .ok .d{background:var(--accent);border-color:var(--accent)}
+.note{font-size:14px;line-height:1.5;color:var(--mute);margin:0}
+.reveal{min-height:3em;font-size:15px;line-height:1.5;border-left:2px solid var(--accent);padding:2px 0 2px 12px;opacity:0;transition:opacity .8s}
+.reveal.on{opacity:1}
+.tag{display:inline-block;font-size:12px;color:var(--mute);border:1px solid #ffffff22;border-radius:99px;padding:2px 10px;margin:0 4px 4px 0}
+.ring{cursor:grab}
+.leafL,.leafR,.medal,.chamber-glow{will-change:transform,opacity}
+.rm *{transition:none!important;animation:none!important}
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+  main{grid-template-columns:minmax(0,1fr) minmax(320px,440px);align-items:center}
+  svg{width:min(100%,calc((100dvh - 130px)*0.77),1000px)}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .sub{display:none}header{padding-top:6px}
+  main{grid-template-columns:minmax(0,1fr) minmax(260px,360px);padding-top:2px;align-items:center}
+  svg{width:min(100%,calc(100dvh - 34px));overflow:hidden}
+  h1{font-size:15px}header{padding:4px 12px 0}main{padding-top:0}
+  .panel{max-height:calc(100dvh - 60px);overflow:auto;padding:8px 12px;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){.reveal{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mechanism: a sun-ring door that opens to a reveal</h1>
+  <p class="sub">Turn the three rings until each bright notch meets the pearl marker at the top. The door opens onto a room behind it. Every part is optional: the button below opens it without the puzzle. All content is invented for this demo.</p>
+</header>
+<main>
+  <div class="stage" id="stage">
+    <svg id="svg" viewBox="0 0 1000 1300" role="group" aria-label="A tall arched door with a three-ring sun lock at its centre. Behind it, an unseen room.">
+      <defs>
+        <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#202b33"/><stop offset=".5" stop-color="#1a242b"/><stop offset="1" stop-color="#232f38"/></linearGradient>
+        <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6c45"/><stop offset=".5" stop-color="#cfae7b"/><stop offset="1" stop-color="#6e5535"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".62" r=".65"><stop offset="0" stop-color="#EAE5D9" stop-opacity=".95"/><stop offset=".35" stop-color="#cfc4ad" stop-opacity=".55"/><stop offset="1" stop-color="#10161C" stop-opacity="0"/></radialGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3640"/><stop offset="1" stop-color="#0d1318"/></linearGradient>
+        <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAE5D9" stop-opacity=".38"/><stop offset="1" stop-color="#EAE5D9" stop-opacity="0"/></linearGradient>
+        <path id="port" d="M40,1260 V560 A460,460 0 0 1 960,560 V1260 Z"/>
+        <clipPath id="clipPort"><use href="#port"/></clipPath>
+        <clipPath id="clipL"><rect x="0" y="0" width="500" height="1300"/></clipPath>
+        <clipPath id="clipR"><rect x="500" y="0" width="500" height="1300"/></clipPath>
+      </defs>
+      <use href="#port" fill="#0b1015" stroke="#BF9964" stroke-opacity=".5" stroke-width="6" transform="translate(0,0)"/>
+      <g clip-path="url(#clipPort)">
+        <g id="chamber">
+          <rect x="0" y="0" width="1000" height="1300" fill="#0e151b"/>
+          <g id="layBack"><ellipse cx="500" cy="760" rx="430" ry="520" fill="url(#glow)" class="chamber-glow"/></g>
+          <g id="layMid">
+            <use href="#port" transform="translate(500 1260) scale(.78) translate(-500 -1260)" fill="#141d24" stroke="#9c8a69" stroke-opacity=".5" stroke-width="5"/>
+            <use href="#port" transform="translate(500 1260) scale(.58) translate(-500 -1260)" fill="#192530" stroke="#b9a782" stroke-opacity=".55" stroke-width="5"/>
+            <use href="#port" transform="translate(500 1260) scale(.4) translate(-500 -1260)" fill="#202e3a" stroke="#d6c9ac" stroke-opacity=".6" stroke-width="5"/>
+            <polygon points="330,200 420,200 560,1260 250,1260" fill="url(#shaft)" opacity=".55"/>
+            <polygon points="600,260 650,260 800,1260 640,1260" fill="url(#shaft)" opacity=".4"/>
+          </g>
+          <g id="layFront">
+            <path d="M40,1260 L960,1260 L960,1020 L40,1020 Z" fill="url(#floor)" opacity=".92"/>
+            <g stroke="#EAE5D9" stroke-opacity=".08" stroke-width="2"><path d="M500,1020 L200,1260M500,1020 L360,1260M500,1020 L500,1260M500,1020 L640,1260M500,1020 L800,1260"/><path d="M60,1100H940M80,1170H920"/></g>
+            <g id="orrery" transform="translate(500 905)">
+              <ellipse rx="150" ry="36" fill="none" stroke="#EAE5D9" stroke-opacity=".7" stroke-width="3"/>
+              <ellipse rx="96" ry="24" fill="none" stroke="#cfae7b" stroke-opacity=".9" stroke-width="3"/>
+              <ellipse rx="52" ry="13" fill="none" stroke="#EAE5D9" stroke-opacity=".8" stroke-width="3"/>
+              <circle r="16" fill="#EAE5D9"/><circle id="planetA" cx="150" cy="0" r="9" fill="#cfae7b"/><circle id="planetB" cx="-96" cy="0" r="7" fill="#EAE5D9"/><circle id="planetC" cx="0" cy="13" r="5" fill="#9fb3bd"/>
+              <path d="M-30,60 L30,60 L16,0 L-16,0Z" fill="#2a3640" stroke="#9c8a69" stroke-opacity=".6" transform="translate(0,2)"/>
+            </g>
+            <g id="dust" fill="#EAE5D9"></g>
+          </g>
+        </g>
+      </g>
+      <g id="leaves">
+        <g class="leafL" id="leafL" clip-path="url(#clipL)"><g id="leafLin" style="transform-origin:40px 650px"><g clip-path="url(#clipPort)"><use href="#port" fill="url(#wood)"/><g id="trimL"></g></g></g></g>
+        <g class="leafR" id="leafR" clip-path="url(#clipR)"><g id="leafRin" style="transform-origin:960px 650px"><g clip-path="url(#clipPort)"><use href="#port" fill="url(#wood)"/><g id="trimR"></g></g></g></g>
+      </g>
+      <g id="medal" class="medal" style="transform-origin:500px 700px">
+        <circle cx="500" cy="700" r="452" fill="#0c1218" stroke="url(#bronze)" stroke-width="8"/>
+        <g id="rings"></g>
+        <circle cx="500" cy="700" r="62" fill="url(#bronze)" stroke="#2a2118" stroke-width="3"/>
+        <circle cx="500" cy="700" r="40" fill="#cdbf9f" fill-opacity=".9"/><circle cx="500" cy="700" r="20" fill="#0c1218"/>
+        <path d="M500,244 L520,214 L480,214 Z" fill="#EAE5D9" stroke="#0c1218" stroke-width="2"/>
+        <circle id="sweep" cx="500" cy="700" r="452" fill="none" stroke="#EAE5D9" stroke-width="5" stroke-linecap="round" stroke-dasharray="2840" stroke-dashoffset="2840" transform="rotate(-90 500 700)" opacity="0"/>
+      </g>
+    </svg>
+  </div>
+  <section class="panel" aria-label="Door controls and text equivalents">
+    <ul class="status" id="status" aria-label="Ring state"></ul>
+    <div class="btns">
+      <button id="skip" type="button">Open without the puzzle</button>
+      <button id="reset" type="button">Close and reset</button>
+      <button id="snd" type="button" aria-pressed="false">Sound: off</button>
+      <button id="rm" type="button" aria-pressed="false">Reduce motion</button>
+    </div>
+    <div class="reveal" id="reveal" role="status" aria-live="polite"></div>
+    <p class="note"><span class="tag">demo</span><span class="tag">interactive geometry, not prerecorded</span><span class="tag">no external assets</span><span class="tag">fictional room</span></p>
+    <p class="note">Keyboard: Tab to a ring, then Left and Right turn it (Shift for fine steps, Page Up and Down for big ones).</p>
+  </section>
+</main>
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg", CX=500, CY=700;
+var $=function(i){return document.getElementById(i);};
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+var RINGS=[{name:"Outer ring",r1:440,r0:316,teeth:44,ang:137},{name:"Middle ring",r1:312,r0:190,teeth:30,ang:251},{name:"Inner ring",r1:186,r0:66,teeth:20,ang:64}];
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, sound=false, opened=false, busy=false;
+var lat=window.__lat=[]; function probe(e){var t0=e.timeStamp;requestAnimationFrame(function(){var mc=new MessageChannel();mc.port1.onmessage=function(){lat.push({type:e.type,ms:performance.now()-t0});if(lat.length>600)lat.shift();};mc.port2.postMessage(0);});}
+["pointerdown","pointermove","keydown","click"].forEach(function(t){document.addEventListener(t,probe,{capture:true,passive:true});});
+// door trim: rivets, panels
+["trimL","trimR"].forEach(function(id,s){var g=$(id);
+  for(var y=300;y<=1220;y+=90){var x=s?940-0:60;el("circle",{cx:s?930:70,cy:y,r:7,fill:"#8a6c45",opacity:.7},g);}
+  for(var i=0;i<5;i++){var x0=s?560+i*0:70;}
+  el("path",{d:s?"M540,160V1240M650,260V1240M760,330V1240M870,420V1240":"M460,160V1240M350,260V1240M240,330V1240M130,420V1240",stroke:"#BF9964","stroke-opacity":.18,"stroke-width":3,fill:"none"},g);
+});
+// rings
+var ringG=$("rings"), ringEls=[];
+RINGS.forEach(function(R,i){
+  var g=el("g",{"class":"ring",tabindex:0,role:"slider","aria-label":R.name+": turn until the bright notch meets the marker at the top","aria-valuemin":0,"aria-valuemax":359,"aria-valuenow":R.ang},ringG);
+  var rm=(R.r1+R.r0)/2, w=R.r1-R.r0;
+  el("circle",{cx:CX,cy:CY,r:rm,fill:"none",stroke:i%2?"#1f2a33":"#18222a","stroke-width":w-6},g);
+  el("circle",{cx:CX,cy:CY,r:R.r1-3,fill:"none",stroke:"#BF9964","stroke-opacity":.55,"stroke-width":3},g);
+  for(var t=0;t<R.teeth;t++){var a=t/R.teeth*Math.PI*2;var x1=CX+Math.cos(a)*(R.r1-6),y1=CY+Math.sin(a)*(R.r1-6),x2=CX+Math.cos(a)*(R.r1-24),y2=CY+Math.sin(a)*(R.r1-24);el("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:"#9c8a69","stroke-opacity":.55,"stroke-width":i===2?6:5,"stroke-linecap":"round"},g);}
+  // engraved arcs, different per ring
+  for(var k=0;k<3+i;k++){var a0=(k*2.1+i*0.7)%6.28,a1=a0+0.9;var rr=rm-8;el("path",{d:"M"+(CX+Math.cos(a0)*rr)+","+(CY+Math.sin(a0)*rr)+" A"+rr+","+rr+" 0 0 1 "+(CX+Math.cos(a1)*rr)+","+(CY+Math.sin(a1)*rr),stroke:"#EAE5D9","stroke-opacity":.25,"stroke-width":4,fill:"none","stroke-linecap":"round"},g);}
+  // the notch: bright lens at angle 0 (top)
+  var ny=CY-rm+4; el("path",{d:"M"+CX+","+(ny-22)+" L"+(CX+13)+","+ny+" L"+CX+","+(ny+22)+" L"+(CX-13)+","+ny+"Z",fill:"#EAE5D9",stroke:"#0c1218","stroke-width":2,"class":"notch"},g);
+  el("circle",{cx:CX,cy:CY-rm+4,r:5,fill:"#0c1218"},g);
+  var focus=el("circle",{cx:CX,cy:CY,r:R.r1-2,fill:"none",stroke:"#EAE5D9","stroke-width":5,opacity:0,"class":"fr"},g);
+  R.g=g;R.focus=focus;R.aligned=false;R.drag=null;ringEls.push(g);
+  g.addEventListener("focus",function(){focus.setAttribute("opacity",.8);});g.addEventListener("blur",function(){focus.setAttribute("opacity",0);});
+});
+function setAng(i,a){var R=RINGS[i];R.ang=((a%360)+360)%360;R.g.setAttribute("transform","rotate("+R.ang+" "+CX+" "+CY+")");R.g.setAttribute("aria-valuenow",Math.round(R.ang));}
+function dist(a){a=((a%360)+360)%360;return Math.min(a,360-a);}
+var statusEl=$("status"), revealEl=$("reveal");
+function drawStatus(){statusEl.innerHTML="";RINGS.forEach(function(R){var li=document.createElement("li");li.className=R.aligned?"ok":"";li.innerHTML='<span class="d"></span>'+R.name+": "+(R.aligned?"notch on the marker":"turned "+Math.round(R.ang)+"° from the marker");statusEl.appendChild(li);});}
+// sound (off by default): tiny synthesized tick and a low thud, no samples
+var AC=null;function tone(f,d,v,type){if(!sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+function checkAligned(i,final){var R=RINGS[i],was=R.aligned,d=dist(R.ang);
+  if(final&&d<=7){setAng(i,0);R.aligned=true;}else if(!final&&d<=3){setAng(i,0);R.aligned=true;}else if(d>7)R.aligned=false;
+  if(R.aligned&&!was){tone(660+i*90,.18,.08,"triangle");R.g.querySelector(".notch").setAttribute("fill","#ffffff");}
+  if(!R.aligned&&was)R.g.querySelector(".notch").setAttribute("fill","#EAE5D9");
+  drawStatus();
+  if(RINGS.every(function(r){return r.aligned;})&&!opened&&!busy)openDoor(false);
+}
+function pt(e){var s=$("svg"),p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var m=s.getScreenCTM().inverse();return p.matrixTransform(m);}
+var svg=$("svg"), active=null;
+svg.addEventListener("pointerdown",function(e){
+  if(opened||busy)return;var p=pt(e),dx=p.x-CX,dy=p.y-CY,r=Math.sqrt(dx*dx+dy*dy);if(r>452||r<62)return;
+  var i=RINGS.findIndex(function(R){return r<=R.r1+3&&r>R.r0-3;});if(i<0)return;
+  svg.setPointerCapture(e.pointerId);RINGS[i].g.focus({preventScroll:true});
+  active={i:i,id:e.pointerId,a0:Math.atan2(dy,dx)*180/Math.PI,base:RINGS[i].ang};e.preventDefault();
+});
+svg.addEventListener("pointermove",function(e){
+  if(!active||e.pointerId!==active.id){parallax(e);return;}
+  var p=pt(e),a=Math.atan2(p.y-CY,p.x-CX)*180/Math.PI;setAng(active.i,active.base+(a-active.a0));checkAligned(active.i,false);
+});
+function end(e){if(active&&e.pointerId===active.id){var i=active.i;active=null;checkAligned(i,true);}}
+svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
+ringEls.forEach(function(g,i){g.addEventListener("keydown",function(e){
+  if(opened||busy)return;var s=e.shiftKey?1:6,k=e.key,d=0;
+  if(k==="ArrowRight"||k==="ArrowUp")d=s;else if(k==="ArrowLeft"||k==="ArrowDown")d=-s;else if(k==="PageUp")d=30;else if(k==="PageDown")d=-30;else if(k==="Home"){setAng(i,0);checkAligned(i,true);e.preventDefault();return;}else return;
+  e.preventDefault();setAng(i,RINGS[i].ang+d);checkAligned(i,e.shiftKey?true:false);if(!RINGS[i].aligned)checkAligned(i,true);
+});});
+// the opening
+function anim(ms,fn,done){if(reduce){fn(1);done&&done();return;}var t0=performance.now();(function f(){var t=Math.min(1,(performance.now()-t0)/ms);fn(t);if(t<1)requestAnimationFrame(f);else done&&done();})();}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+function openDoor(skipped){
+  if(opened||busy)return;busy=true;
+  if(skipped){RINGS.forEach(function(R,i){setAng(i,0);R.aligned=true;});drawStatus();}
+  var sw=$("sweep");sw.setAttribute("opacity",1);
+  anim(skipped?200:700,function(t){sw.setAttribute("stroke-dashoffset",2840*(1-t));},function(){
+    tone(110,.9,.2,"sine");
+    anim(1700,function(t){var e=ease(t);
+      $("leafLin").style.transform="scaleX("+(1-0.9*e)+")";$("leafRin").style.transform="scaleX("+(1-0.9*e)+")";
+      $("leafL").style.opacity=1-0.35*e;$("leafR").style.opacity=1-0.35*e;
+      $("medal").style.opacity=1-e;$("medal").style.transform="scale("+(1+0.12*e)+")";
+    },function(){opened=true;busy=false;$("medal").style.visibility="hidden";
+      revealEl.textContent="The Orrery Room. A small invented room: three bronze rings turn on a stand, echoing the lock you just solved. Move the pointer, or drag, across the room to look around. Nothing here refers to anything real, and nothing was saved.";revealEl.classList.add("on");startDust();});
+  });
+}
+function closeDoor(){
+  opened=false;busy=false;stopDust();
+  $("leafLin").style.transform="scaleX(1)";$("leafRin").style.transform="scaleX(1)";$("leafL").style.opacity=1;$("leafR").style.opacity=1;
+  var m=$("medal");m.style.visibility="visible";m.style.opacity=1;m.style.transform="scale(1)";$("sweep").setAttribute("opacity",0);$("sweep").setAttribute("stroke-dashoffset",2840);
+  var start=[137,251,64];RINGS.forEach(function(R,i){R.aligned=false;setAng(i,start[i]);R.g.querySelector(".notch").setAttribute("fill","#EAE5D9");});
+  ["layBack","layMid","layFront"].forEach(function(id){$(id).style.transform="translate(0,0)";});
+  revealEl.classList.remove("on");revealEl.textContent="";drawStatus();
+}
+// parallax and dust only after opening
+var depth={layBack:6,layMid:16,layFront:34};
+function parallax(e){if(!opened||reduce)return;var p=pt(e),nx=(p.x-500)/500,ny=(p.y-650)/650;for(var id in depth){$(id).style.transform="translate("+(-nx*depth[id])+"px,"+(-ny*depth[id]*0.4)+"px)";}}
+var dustRaf=0,motes=[];
+function startDust(){var g=$("dust");g.innerHTML="";motes=[];for(var i=0;i<34;i++){var c=el("circle",{r:1.5+Math.random()*2,opacity:.15+Math.random()*.35},g);motes.push({c:c,x:120+Math.random()*760,y:300+Math.random()*900,vx:(Math.random()-.5)*.1,vy:-.1-Math.random()*.2});c.setAttribute("cx",motes[i].x);c.setAttribute("cy",motes[i].y);}
+  if(reduce)return;(function f(){motes.forEach(function(m){m.x+=m.vx;m.y+=m.vy;if(m.y<250){m.y=1200;}m.c.setAttribute("cx",m.x);m.c.setAttribute("cy",m.y);});var t=performance.now()/1000;$("planetA").setAttribute("cx",150*Math.cos(t*0.5));$("planetA").setAttribute("cy",36*Math.sin(t*0.5));$("planetB").setAttribute("cx",-96*Math.cos(t*0.8));$("planetB").setAttribute("cy",-24*Math.sin(t*0.8));$("planetC").setAttribute("cx",52*Math.cos(t*1.2));$("planetC").setAttribute("cy",13*Math.sin(t*1.2));dustRaf=requestAnimationFrame(f);})();}
+function stopDust(){cancelAnimationFrame(dustRaf);}
+$("skip").addEventListener("click",function(){if(!opened)openDoor(true);});
+$("reset").addEventListener("click",closeDoor);
+$("snd").addEventListener("click",function(){sound=!sound;this.setAttribute("aria-pressed",String(sound));this.textContent="Sound: "+(sound?"on":"off");tone(440,.1,.06);});
+$("rm").addEventListener("click",function(){reduce=!reduce;document.documentElement.classList.toggle("rm",reduce);this.setAttribute("aria-pressed",String(reduce));});
+if(reduce){document.documentElement.classList.add("rm");$("rm").setAttribute("aria-pressed","true");}
+function fit(){var short=innerHeight<=480&&innerWidth>innerHeight;$("svg").setAttribute("viewBox",short?"20 205 960 960":"0 0 1000 1300");}
+addEventListener("resize",fit);fit();
+RINGS.forEach(function(R,i){setAng(i,R.ang);});drawStatus();
+window.__demo={name:"mechanism-door",ready:true,get opened(){return opened;},rings:RINGS};
+})();
+</script>
+</body>
+</html>

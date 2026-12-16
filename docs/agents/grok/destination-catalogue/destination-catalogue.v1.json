@@ -1,0 +1,2777 @@
+{
+  "schemaVersion": 1,
+  "id": "prometheus.destination-design-catalogue",
+  "title": "Prometheus destination design catalogue (companion to V4.1)",
+  "status": "proposal-for-review",
+  "author": "grok",
+  "authoredAt": "2026-12-14",
+  "complements": {
+    "doc": "Prometheus Renaissance Master Implementation Manual V4.1",
+    "driveFileId": "1TJDOG0GKyEusABk77h1j8s3sEoubl2Bk",
+    "sha256": "32693e0d89ce6d35012d4a4352f5ece1247c58987d51957e8929a96f8e99b88c",
+    "note": "Companion only. V4.1 remains the master specification; nothing here is execution authority, a nomination, or a release scope (V4.1 How to use, authority 1). Candidate design identities for the 42 destinations."
+  },
+  "sourceCommit": "43dc1cccfef436d64858b235763b5a94ad653ed4",
+  "idSources": [
+    "city-atlas/atlas.json pillars and districts (spatial roster, 42 ids)",
+    "V4.1 §9.1 locator table (stable ids, tier, privacy class)",
+    "V4.1 §9.2 canonical city order"
+  ],
+  "designContract": {
+    "ground": "cool midnight",
+    "ink": "#10161C",
+    "pearl": "#EAE5D9",
+    "accentBase": "#BF9964",
+    "font": "Outfit",
+    "neon": "none permitted",
+    "note": "Accent hex values are muted by construction; the validator rejects saturated colours."
+  },
+  "experienceLevels": {
+    "direct": "No transition. Immediate application navigation. Always available, always the default for deep links, Finder and Work mode.",
+    "expressive": "Brief, polished arrival (about 0.6 to 1.4 seconds) using the entry transition description reduced to its essential gesture; skippable at any frame.",
+    "immersive": "Full authored journey, only when Joseph explicitly chooses to explore; skippable at any frame."
+  },
+  "styleFamilies": {
+    "celestial-lens": {
+      "district": "sanctum",
+      "motif": "Sanctum: lens, aperture and night-instrument framing (V4.1 §8.2 district motifs).",
+      "source": "V4.1 §8.2 First Fire creative direction and optional cinematic grammar"
+    },
+    "library-portico": {
+      "district": "acropolis",
+      "motif": "Acropolis: portico, pediment and mosaic framing.",
+      "source": "V4.1 §8.2 First Fire creative direction and optional cinematic grammar"
+    },
+    "council-threshold": {
+      "district": "civic-forum",
+      "motif": "Civic Forum: formal threshold, occlusion and a stone hush; private rooms visually neutral.",
+      "source": "V4.1 §8.2 First Fire creative direction and optional cinematic grammar"
+    },
+    "warm-house-light": {
+      "district": "hearth-district",
+      "motif": "Hearth District: lamplight that spills from a doorway into the viewer.",
+      "source": "V4.1 §8.2 First Fire creative direction and optional cinematic grammar"
+    },
+    "clock-courier": {
+      "district": "agora",
+      "motif": "Agora: clock and courier movement, rhythmic and lateral.",
+      "source": "V4.1 §8.2 First Fire creative direction and optional cinematic grammar"
+    },
+    "stone-arch": {
+      "district": "old-town",
+      "motif": "Old Town: arch, courtyard and shadow.",
+      "source": "V4.1 §8.2 First Fire creative direction and optional cinematic grammar"
+    },
+    "curtain-stage": {
+      "district": "theatre",
+      "motif": "Theatre District: curtain, beam and stage reveal.",
+      "source": "V4.1 §8.2 First Fire creative direction and optional cinematic grammar"
+    },
+    "forge-workbench": {
+      "district": "foundry-quarter",
+      "motif": "Foundry Quarter: workbench, mechanism and heat, sparks used sparingly.",
+      "source": "V4.1 §8.2 First Fire creative direction and optional cinematic grammar"
+    },
+    "water-gangway": {
+      "district": "harbor",
+      "motif": "Harbor: water, gangway, fog and navigation light.",
+      "source": "V4.1 §8.2 First Fire creative direction and optional cinematic grammar"
+    }
+  },
+  "pilotStyleRefs": {
+    "note": "Labels for the three pilots being built on branch grok/transition-system by another worker. This catalogue references them as styles only and implements none of them. Names are provisional until that branch merges.",
+    "titan": "grok/transition-system: Titan pilot",
+    "athenaeum": "grok/transition-system: Athenaeum pilot",
+    "foundry": "grok/transition-system: Foundry pilot"
+  },
+  "primitives": [
+    "inspect-object",
+    "poi",
+    "door",
+    "examine",
+    "discovery",
+    "narrative",
+    "secret-passage",
+    "mechanism",
+    "reward-visual"
+  ],
+  "primitivesRef": "docs/agents/grok/interaction-vocabulary/INTERACTION_VOCABULARY.md",
+  "excludedMechanics": [
+    "currencies",
+    "login or daily rewards",
+    "scores and points",
+    "collectibles",
+    "streaks",
+    "achievements",
+    "leaderboards",
+    "timers with consequence"
+  ],
+  "boundariesInForce": {
+    "titan": "Protected-Gateway. Never read, embed, preview or probe the app or collection.",
+    "midas": "Protected-Gateway. No financial state of any kind appears in scene.",
+    "kin": "Genealogy records off-limits. No person, photograph, source or lineage claim anywhere in scene.",
+    "fleet": "Paused. Not a destination; no entry exists and none is implied.",
+    "money": "Retired, redirected. Not a destination.",
+    "privateRooms": "Private threshold and locked rooms always neutral (V4.1 §8.1)."
+  },
+  "districts": [
+    {
+      "id": "sanctum",
+      "name": "Sanctum",
+      "landmark": "The copper dome",
+      "pillarIds": [
+        "observatory",
+        "aether",
+        "elysium"
+      ],
+      "styleFamily": "celestial-lens",
+      "v41Ref": "§8 district table"
+    },
+    {
+      "id": "acropolis",
+      "name": "Acropolis",
+      "landmark": "The library pediment",
+      "pillarIds": [
+        "athenaeum",
+        "academia",
+        "archimedes",
+        "aesthetica"
+      ],
+      "styleFamily": "library-portico",
+      "v41Ref": "§8 district table"
+    },
+    {
+      "id": "civic-forum",
+      "name": "Civic Forum",
+      "landmark": "The council portico",
+      "pillarIds": [
+        "polis",
+        "records",
+        "privacy",
+        "continuity",
+        "aegis"
+      ],
+      "styleFamily": "council-threshold",
+      "v41Ref": "§8 district table"
+    },
+    {
+      "id": "hearth-district",
+      "name": "Hearth District",
+      "landmark": "The hillside house",
+      "pillarIds": [
+        "hearth",
+        "garage",
+        "bastion",
+        "demeter",
+        "ambrosia",
+        "artemis"
+      ],
+      "styleFamily": "warm-house-light",
+      "v41Ref": "§8 district table"
+    },
+    {
+      "id": "agora",
+      "name": "Agora",
+      "landmark": "The market portico",
+      "pillarIds": [
+        "kairos",
+        "hermes",
+        "presence",
+        "selling"
+      ],
+      "styleFamily": "clock-courier",
+      "v41Ref": "§8 district table"
+    },
+    {
+      "id": "old-town",
+      "name": "Old Town",
+      "landmark": "The flowering courtyard",
+      "pillarIds": [
+        "kin",
+        "chronicle",
+        "apollo",
+        "argus"
+      ],
+      "styleFamily": "stone-arch",
+      "v41Ref": "§8 district table"
+    },
+    {
+      "id": "theatre",
+      "name": "Theatre District",
+      "landmark": "The stage pediment",
+      "pillarIds": [
+        "dionysia",
+        "orpheus",
+        "calliope",
+        "games",
+        "mythos",
+        "piano"
+      ],
+      "styleFamily": "curtain-stage",
+      "v41Ref": "§8 district table"
+    },
+    {
+      "id": "foundry-quarter",
+      "name": "Foundry Quarter",
+      "landmark": "The middle slipway",
+      "pillarIds": [
+        "foundry",
+        "forge",
+        "daedalus",
+        "atlas",
+        "iris"
+      ],
+      "styleFamily": "forge-workbench",
+      "v41Ref": "§8 district table"
+    },
+    {
+      "id": "harbor",
+      "name": "Harbor",
+      "landmark": "The flagship",
+      "pillarIds": [
+        "titan",
+        "midas",
+        "icarus",
+        "odyssey",
+        "quartermaster"
+      ],
+      "styleFamily": "water-gangway",
+      "v41Ref": "§8 district table"
+    }
+  ],
+  "excludedFromCatalogue": {
+    "hub": "The desk itself; not one of the 42.",
+    "money": "Retired.",
+    "fleet": "Paused (Fleet Command)."
+  },
+  "order": [
+    "observatory",
+    "aether",
+    "elysium",
+    "athenaeum",
+    "academia",
+    "archimedes",
+    "aesthetica",
+    "polis",
+    "records",
+    "privacy",
+    "continuity",
+    "aegis",
+    "hearth",
+    "garage",
+    "bastion",
+    "demeter",
+    "ambrosia",
+    "artemis",
+    "kairos",
+    "hermes",
+    "presence",
+    "selling",
+    "kin",
+    "chronicle",
+    "apollo",
+    "argus",
+    "dionysia",
+    "orpheus",
+    "calliope",
+    "games",
+    "mythos",
+    "piano",
+    "foundry",
+    "forge",
+    "daedalus",
+    "atlas",
+    "iris",
+    "titan",
+    "midas",
+    "icarus",
+    "odyssey",
+    "quartermaster"
+  ],
+  "destinations": {
+    "observatory": {
+      "id": "observatory",
+      "name": "Observatory",
+      "v41Title": "Observatory",
+      "districtId": "sanctum",
+      "v41": {
+        "ordinal": 1,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 01",
+          "§9.2 brief 01 (observatory)",
+          "§8 district table: Sanctum",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Observatory door",
+        "entry": "The split bronze doors below the dome",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Patient, unhurried attention: the held breath of someone waiting for something to cross the sky.",
+        "architecturalThreshold": "Split bronze doors under the ribbed copper dome; the dome's observing slit and the door seam share one meridian line.",
+        "signatureVisual": "A hairline meridian of pearl light that crosses the floor, bends over the threshold and aims at the sun or moon position computed for the scene's own fictional latitude (never the owner's location).",
+        "signatureSound": "Brass-bearing rumble of a dome turning, then near silence; one sustained string harmonic whose pitch drifts very slowly as the lens 'focuses'."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "celestial-lens",
+          "pilotStyleRef": null,
+          "description": "Camera climbs the west steps while the dome rotates until its slit sits exactly over the door seam; the doors then iris apart like a telescope shutter and the viewport is taken through the aperture."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "mechanism",
+            "discovery"
+          ],
+          "axes": {
+            "trigger": "crank",
+            "medium": "brass",
+            "reveal": "iris"
+          },
+          "description": "Turn a hand crank at the base to rotate the dome slit. When the slit aligns with a faint star, a pearl constellation line resolves and its label (from a public star catalogue, cited in the caption) appears; the crank is also a keyboard-operable slider."
+        },
+        "applicationTransition": "The aperture widens to the full viewport and the app header develops out of it like a photographic plate coming up in the tray.",
+        "returnExperience": "The iris closes, the dome stays parked at the last angle the visitor chose, and the meridian line is still drawn on the exterior steps."
+      },
+      "reducedMotionAlternative": "Dome pre-parked on the door seam; a 150 ms crossfade through the open aperture to the app; meridian rendered as a static line; crank replaced by a labelled slider.",
+      "palette": {
+        "accent": "#B98F5B",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No real observing targets, subjects or sources appear in the scene; only the app shows them."
+      ]
+    },
+    "aether": {
+      "id": "aether",
+      "name": "Aether",
+      "v41Title": "Aether",
+      "districtId": "sanctum",
+      "v41": {
+        "ordinal": 2,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 02",
+          "§9.2 brief 02 (aether)",
+          "§8 district table: Sanctum",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Armillary sphere",
+        "entry": "The instrument case under the armillary sphere",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Meteorological awe tempered by calm: wind, air and fire read as instruments, never as alarms.",
+        "architecturalThreshold": "An instrument case beneath a large armillary sphere; the case lid is the door.",
+        "signatureVisual": "An armillary whose five rings are glass layers; air-quality haze, wind lines and cloud drift are drawn between them as pearl-white parallax strata that come into register when seen from the doorway.",
+        "signatureSound": "Wind across brass tubing tuned to a quiet fifth; a faint pressure hum that deepens only when the scene's artistic weather state is stormy, labelled artistic, not a forecast."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "celestial-lens",
+          "pilotStyleRef": null,
+          "description": "The armillary rings slow and tilt into a single flat plane, forming a circular frame; the camera passes through the frame as the case lid lifts, with each ring peeling away as a layer of glass in front of the lens."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "inspect-object",
+            "discovery"
+          ],
+          "axes": {
+            "trigger": "tilt",
+            "medium": "glass",
+            "reveal": "lift"
+          },
+          "description": "Drag any ring to tilt it; when all rings are nearly coplanar the case lid unlatches. A tilted ring casts a long shadow arc across the case that doubles as a sundial reading for the scene's own clock."
+        },
+        "applicationTransition": "The glass strata slide sideways off the lens one at a time and the instrument panel settles behind the last pane as if mounted in the case.",
+        "returnExperience": "Rings drift back to a slightly different tilt than before, so the sphere is never in the same pose twice, and the lid closes with a soft click."
+      },
+      "reducedMotionAlternative": "Rings shown coplanar and static; lid open; 150 ms dissolve into the app; sundial arc drawn as a still line.",
+      "palette": {
+        "accent": "#7E9FA3",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Scene weather is explicitly artistic. It must not be presented as actual conditions (V4.1 §8.2)."
+      ]
+    },
+    "elysium": {
+      "id": "elysium",
+      "name": "Retreat",
+      "v41Title": "Retreat / Elysium",
+      "districtId": "sanctum",
+      "v41": {
+        "ordinal": 3,
+        "tier": "C",
+        "status": "NEW",
+        "privacyClass": "Public",
+        "refs": [
+          "§9.1 ledger row 03",
+          "§9.2 brief 03 (elysium)",
+          "§8 district table: Sanctum",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Retreat portico",
+        "entry": "The poolside temple doors",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Unburdened stillness: a place that asks nothing and measures nothing.",
+        "architecturalThreshold": "Poolside temple doors whose inverted twin appears in a mirror-still pool.",
+        "signatureVisual": "A black-glass pool that holds the exact inverse of the temple; a single drifting petal makes the one ripple whose rings refract the sky into slow pearl nacre.",
+        "signatureSound": "No music: wind chimes of a pentatonic set played by the air, spaced far apart, with long silences that are part of the design."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "celestial-lens",
+          "pilotStyleRef": null,
+          "description": "The camera lowers to the waterline and the visitor enters through the reflection: the pool surface becomes the sky, the temple's inverted twin becomes the way forward, and the whole frame turns over slowly like a coin settling."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "poi",
+            "reward-visual"
+          ],
+          "axes": {
+            "trigger": "dwell",
+            "medium": "water",
+            "reveal": "dissolve"
+          },
+          "description": "Rest a finger or cursor on the water and the ripple rings spread; where rings cross, the sky refraction briefly shows a different hour of the day. No goal, no counter, nothing to finish."
+        },
+        "applicationTransition": "The reflected temple rights itself as the visitor surfaces, and the app emerges as if lit from beneath the water.",
+        "returnExperience": "The pool returns to perfect stillness over about three seconds; the petal has drifted to the far steps."
+      },
+      "reducedMotionAlternative": "Static pool at the last ripple state; one 200 ms crossfade; no sky-refraction change; chimes off unless the visitor unmutes.",
+      "palette": {
+        "accent": "#8FA8B5",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Must never nag, reward, track time spent, or add obligations (V4.1 §9.1 Retreat purpose: rest without compulsory productivity)."
+      ]
+    },
+    "athenaeum": {
+      "id": "athenaeum",
+      "name": "Athenaeum",
+      "v41Title": "Athenaeum",
+      "districtId": "acropolis",
+      "v41": {
+        "ordinal": 4,
+        "tier": "A",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 04",
+          "§9.2 brief 04 (athenaeum)",
+          "§8 district table: Acropolis",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Library doors",
+        "entry": "The studded bronze doors",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Reverent curiosity: the quiet thrill of knowing the answer is somewhere in the building.",
+        "architecturalThreshold": "Studded bronze library doors beneath the pediment; each stud is a node in a faint pearl pattern across both leaves.",
+        "signatureVisual": "A page of a public-domain illuminated manuscript catches raking light so its gold leaf flashes and its marginal drolleries step out of the vellum; no invented text anywhere.",
+        "signatureSound": "Page turns on heavy vellum, a low cello pedal tone, and the soft carpeted reverb of a long reading room."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "library-portico",
+          "pilotStyleRef": "grok/transition-system: Athenaeum pilot (manuscript thresholds to intellectual space); style label only",
+          "description": "The studs lift as specks of light and connect into a constellation of the exact stud pattern; the doors swing inward and the constellation lines become the ribs of a vaulted ceiling over the first corridor."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "examine",
+            "secret-passage",
+            "narrative"
+          ],
+          "axes": {
+            "trigger": "nudge",
+            "medium": "paper",
+            "reveal": "swing"
+          },
+          "description": "Tilt a displayed folio under raking light to reveal a watermark and a pen-flourish. One bookcase in the lobby leans slightly out of true; nudging it swings it open to a short lit passage that holds a single captioned object with a sourced note, clearly labelled."
+        },
+        "applicationTransition": "The vault ribs dissolve to the app's ruled-page layout; the first corridor's nearest book spine becomes the app's first entry.",
+        "returnExperience": "The bookcase has re-latched but one volume now sits a finger-width proud, marking where the visitor last passed."
+      },
+      "reducedMotionAlternative": "Doors shown ajar as a still; 150 ms crossfade into the app; folio shown at fixed raking angle; secret passage reachable by a list item labelled 'Reading-room annex'.",
+      "palette": {
+        "accent": "#BF9964",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Athenaeum is the sole first interior pilot (V4.1 C1); this entry establishes language only and does not construct or approve the interior.",
+        "No fabricated historical content; any caption must be sourced or labelled fictional."
+      ]
+    },
+    "academia": {
+      "id": "academia",
+      "name": "Learning",
+      "v41Title": "Learning / Academia",
+      "districtId": "acropolis",
+      "v41": {
+        "ordinal": 5,
+        "tier": "C",
+        "status": "NEW",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 05",
+          "§9.2 brief 05 (academia)",
+          "§8 district table: Acropolis",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Lecture steps",
+        "entry": "The door at the rear of the lecture steps",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Encouraging effort: stairs you climb to be taught, with no one watching your pace.",
+        "architecturalThreshold": "A rear door at the top of broad lecture steps; the visitor must climb past the lectern to find it.",
+        "signatureVisual": "Chalk geometry that completes itself: a public-domain Euclidean construction drawn stroke by stroke in pearl chalk on slate, left slightly smudged by an eraser.",
+        "signatureSound": "Chalk on slate and the echoing step of a single walker; a ruler tapped twice when a diagram completes."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "library-portico",
+          "pilotStyleRef": null,
+          "description": "Each step the camera climbs lights a chalk diagram on its riser; at the top the diagrams assemble into one proof sketched in chalk stroke by stroke, and its last stroke draws the door frame."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "poi",
+            "narrative"
+          ],
+          "axes": {
+            "trigger": "tap",
+            "medium": "chalk",
+            "reveal": "draw"
+          },
+          "description": "Tap a step to see its ghost diagram with a one-line caption (the construction's public source cited). Climbing is optional because the door is also reachable from a visible list."
+        },
+        "applicationTransition": "The chalk door frame fills with slate and the app's first lesson card is chalked into place like a lecture heading.",
+        "returnExperience": "The proof stays on the steps in its half-erased state; a faint chalk-dust haze hangs over the last step visited."
+      },
+      "reducedMotionAlternative": "Steps and diagrams shown static with the door drawn; 150 ms crossfade; captions on tap, no motion.",
+      "palette": {
+        "accent": "#A9A28C",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No grades, streaks, completion percentages or leaderboards; learning progress belongs only to the app."
+      ]
+    },
+    "archimedes": {
+      "id": "archimedes",
+      "name": "Science",
+      "v41Title": "Science / Archimedes",
+      "districtId": "acropolis",
+      "v41": {
+        "ordinal": 6,
+        "tier": "C",
+        "status": "NEW",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 06",
+          "§9.2 brief 06 (archimedes)",
+          "§8 district table: Acropolis",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Hydraulic rotunda",
+        "entry": "The waterwheel service door",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Delight in causality: pull a lever and see the whole machine understand.",
+        "architecturalThreshold": "A waterwheel service door at the rear of the hydraulic rotunda, hidden behind a working sluice.",
+        "signatureVisual": "A transparent gear train whose water line, cams and paddle shadows are all rendered as real lines of motion with no decorative rotation.",
+        "signatureSound": "Rushing water, wooden gear teeth clacking in a rhythm that speeds up as the wheel does, and a final dull thunk as the door seats."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "library-portico",
+          "pilotStyleRef": null,
+          "description": "The camera follows a channel of water along the rotunda wall; the sluice is lifted, the great wheel starts, and its turning gear train rolls the service door open like a gate on a track."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "mechanism"
+          ],
+          "axes": {
+            "trigger": "lift",
+            "medium": "water",
+            "reveal": "slide"
+          },
+          "description": "Lift the sluice (drag, key or tap): water speed sets wheel speed, and a pearl dye bead shows the flow path. When the wheel reaches a steady turn a cam knocks the door's latch free."
+        },
+        "applicationTransition": "The water line in the glass tubes climbs to the app's top edge, and the gear train collapses to a single diagram that becomes the app's first experiment panel.",
+        "returnExperience": "The wheel coasts to a stop with the sluice a hand-width open, leaving a slow trickle that keeps the channel wet."
+      },
+      "reducedMotionAlternative": "Wheel drawn mid-turn as a still; door open; the sluice is a labelled switch; 150 ms crossfade.",
+      "palette": {
+        "accent": "#7FA69A",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Physical behaviour shown must be physically plausible; it is illustration, not a validated simulation."
+      ]
+    },
+    "aesthetica": {
+      "id": "aesthetica",
+      "name": "Design",
+      "v41Title": "Design / Aesthetica",
+      "districtId": "acropolis",
+      "v41": {
+        "ordinal": 7,
+        "tier": "C",
+        "status": "NEW",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 07",
+          "§9.2 brief 07 (aesthetica)",
+          "§8 district table: Acropolis",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Mosaic gallery",
+        "entry": "The mosaic threshold beside the urn display",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Discerning delight: the pleasure of looking closely and finding the thing you did not know you wanted.",
+        "architecturalThreshold": "A mosaic doorway beside an urn display; the threshold itself is the final panel of a pattern.",
+        "signatureVisual": "Mosaic tesserae with a nacre sheen, so each tile shifts hue by view angle in pearl-to-bone tones, never saturated; the signature is the moiré where two tilings overlap.",
+        "signatureSound": "Tiny ceramic tinks as tiles settle and a tuning-fork tone for each symmetry axis found."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "library-portico",
+          "pilotStyleRef": null,
+          "description": "The tesserae of the floor re-sort themselves into a kaleidoscopic tessellation that unfolds across the walls and carries the camera forward through its symmetric folds, ending on a doorway made of the last pattern's centre tile."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "inspect-object",
+            "discovery",
+            "reward-visual"
+          ],
+          "axes": {
+            "trigger": "align",
+            "medium": "ceramic",
+            "reveal": "fold"
+          },
+          "description": "Rotate the display urn under raking light to read its painted frieze (generated, labelled as such). Tiles near the door shimmer when the pointer passes over the symmetry axis; align both axes and the tessellation folds open."
+        },
+        "applicationTransition": "The tessellation scales up until a single tile fills the viewport, then that tile becomes the app's gallery canvas.",
+        "returnExperience": "The mosaic keeps one newly rotated tile out of phase so the floor has a small, quiet difference after each visit."
+      },
+      "reducedMotionAlternative": "A still frame of the finished tessellation; 150 ms crossfade; shimmer replaced by a visible axis marker.",
+      "palette": {
+        "accent": "#B7968C",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Never show real saved boards or private inspiration images in scene; Design (Aesthetica) is curation, not Atelier's asset versioning."
+      ]
+    },
+    "polis": {
+      "id": "polis",
+      "name": "Polis",
+      "v41Title": "Polis",
+      "districtId": "civic-forum",
+      "v41": {
+        "ordinal": 8,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 08",
+          "§9.2 brief 08 (polis)",
+          "§8 district table: Civic Forum",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Council hall",
+        "entry": "The doors between the standards",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Sober fairness: the weight of rules that apply equally to everyone.",
+        "architecturalThreshold": "Council hall doors between two tall standards; the standards hang on either side like parted curtains.",
+        "signatureVisual": "Stone columns whose shadows fall across the council floor as a sundial of public hours; a carved frieze of figures holding scales, all faceless.",
+        "signatureSound": "The echo of a single footstep in a large stone hall and, once only, a distant gavel-like knock of wood on stone."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "council-threshold",
+          "pilotStyleRef": null,
+          "description": "A slow tracking shot down the aisle between the standards; as the camera passes, the banners billow inward and meet behind it, closing the street out; the doors open on a long band of light along the floor."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "poi",
+            "narrative"
+          ],
+          "axes": {
+            "trigger": "tap",
+            "medium": "fabric",
+            "reveal": "part"
+          },
+          "description": "Read the frieze panel by panel; each panel's caption is a clearly fictional civic maxim (labelled fictional). Tapping the standards ruffles them to show what they hide: a carved lintel with no text."
+        },
+        "applicationTransition": "The floor light rises to a plane and becomes the app's neutral reading surface; no scene is shown behind private civic documents.",
+        "returnExperience": "Standards sway and settle; the floor sundial shows the same hour as the scene clock, so the exterior and the return agree."
+      },
+      "reducedMotionAlternative": "Doors ajar still image; 150 ms crossfade; frieze captions as an alt list.",
+      "palette": {
+        "accent": "#8C9AAF",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No real jurisdictions, officials or policy claims appear in the scene."
+      ]
+    },
+    "records": {
+      "id": "records",
+      "name": "Records",
+      "v41Title": "Records",
+      "districtId": "civic-forum",
+      "v41": {
+        "ordinal": 9,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 09",
+          "§9.2 brief 09 (records)",
+          "§8 district table: Civic Forum",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Archive arcade",
+        "entry": "The arch behind the nearest clerk",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Orderly reassurance: the relief of knowing exactly where something is.",
+        "architecturalThreshold": "An archway behind the nearest clerk's table, at the end of a colonnade of floor-to-ceiling drawers.",
+        "signatureVisual": "A pneumatic tube system whose canisters carry a single sealed pearl-grey folder at a time along brass pipes overhead; folders are always sealed and unreadable.",
+        "signatureSound": "Card-catalogue shuffles, the whoosh and thud of a pneumatic canister, and rubber stamp taps."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "council-threshold",
+          "pilotStyleRef": null,
+          "description": "The camera runs along the drawer-lined arcade; brass drawer labels flip like a departure board and align into one index card, which slides out and becomes the arch's keystone as the archway opens."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "mechanism",
+            "poi"
+          ],
+          "axes": {
+            "trigger": "pull",
+            "medium": "paper",
+            "reveal": "slide"
+          },
+          "description": "Pull a drawer: its label flips to show a fictional index heading (labelled fictional) and the canister overhead descends to the clerk's table. The drawer that holds the keystone card opens the arch."
+        },
+        "applicationTransition": "The index card enlarges until its ruled lines become the app's list rows.",
+        "returnExperience": "The drawer you pulled is closed, but its brass label has been left rotated a quarter-turn, a small private mark that only the exterior shows."
+      },
+      "reducedMotionAlternative": "Static arcade; 150 ms crossfade; drawers listed as text; no canister animation.",
+      "palette": {
+        "accent": "#A09A8C",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Folders and labels are generic and fictional; no file name, count or document type from the owner's records may appear."
+      ]
+    },
+    "privacy": {
+      "id": "privacy",
+      "name": "Privacy",
+      "v41Title": "Privacy",
+      "districtId": "civic-forum",
+      "v41": {
+        "ordinal": 10,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 10",
+          "§9.2 brief 10 (privacy)",
+          "§8 district table: Civic Forum",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Blue garden gate",
+        "entry": "The blue door in the courtyard wall",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Calm vigilance: a door that stays shut until you decide, and a courtyard that never watches you.",
+        "architecturalThreshold": "A blue door set in a high courtyard wall behind a garden gate.",
+        "signatureVisual": "A frosted-glass pane in the gate that clears only where the visitor is touching it, making the courtyard a place you reveal on your own terms.",
+        "signatureSound": "The outside world's ambience ducks to near silence on entry; a latch, then soft leaf rustle; the absence of city sound is the signature."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "council-threshold",
+          "pilotStyleRef": null,
+          "description": "The gate swings only after a deliberate hold; the camera enters the garden and the world's sounds drop away behind it, as if a heavy curtain fell; the blue door's frame fills the view and opens inward on a hush."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "door"
+          ],
+          "axes": {
+            "trigger": "hold",
+            "medium": "glass",
+            "reveal": "clear"
+          },
+          "description": "The garden gate requires a deliberate press-and-hold (about 700 ms) or the Enter key held, with a list equivalent, so entering is always intentional and never accidental."
+        },
+        "applicationTransition": "The frosted pane clears fully and fades to the app's neutral settled surface; the scene is never visible behind private information.",
+        "returnExperience": "The blue door closes on its own and the courtyard sound returns gradually over about two seconds."
+      },
+      "reducedMotionAlternative": "Gate shown open; 150 ms crossfade; hold-to-open replaced by a labelled button 'Open the gate'.",
+      "palette": {
+        "accent": "#6F8FB0",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "The scene must never show or imply any detail of what is exposed or reviewed; the exterior is neutral."
+      ]
+    },
+    "continuity": {
+      "id": "continuity",
+      "name": "Continuity",
+      "v41Title": "Continuity",
+      "districtId": "civic-forum",
+      "v41": {
+        "ordinal": 11,
+        "tier": "A",
+        "status": "LINKED",
+        "privacyClass": "Encrypted-Vault",
+        "refs": [
+          "§9.1 ledger row 11",
+          "§9.2 brief 11 (continuity)",
+          "§8 district table: Civic Forum",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Bell tower",
+        "entry": "The lantern-lit arch under the bells",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Solemn tenderness: something kept safe for the people who come after.",
+        "architecturalThreshold": "A lantern-lit arch beneath a bell tower; the arch is the vault door.",
+        "signatureVisual": "A relay of small lanterns passed hand to hand along an arcade; the last lantern is left unlit at the arch's foot so the vault always feels waiting.",
+        "signatureSound": "One deep bell tone with a very long decay, optional and silent by default; otherwise the soft wind in the arcade."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "council-threshold",
+          "pilotStyleRef": null,
+          "description": "Lanterns along the street light in a slow relay toward the tower; the bell's rope drops into reach, and when it is rung the arch's iron grille lifts into the stone above the light."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "mechanism"
+          ],
+          "axes": {
+            "trigger": "pull",
+            "medium": "rope",
+            "reveal": "lift"
+          },
+          "description": "Pull the bell rope (drag, tap or keyboard) to ring it once; the vault door grille lifts as the sound dies away. The vault lock still owns boot: no preview of anything beyond."
+        },
+        "applicationTransition": "The unlit lantern ignites when the vault is unlocked and its light becomes the only light of the app's landing; locked state shows nothing but the arch.",
+        "returnExperience": "The grille lowers, the lantern stays lit for exactly one bell decay, then dims; no telemetry about what the vault holds."
+      },
+      "reducedMotionAlternative": "Arch shown open; 150 ms crossfade; bell absent unless unmuted.",
+      "palette": {
+        "accent": "#9C8FA5",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Encrypted-Vault class: the scene is neutral until unlocked and never previews contents (V4.1 §9.1).",
+        "No emergency or inheritance detail is shown in any transition."
+      ]
+    },
+    "aegis": {
+      "id": "aegis",
+      "name": "Aegis",
+      "v41Title": "Aegis",
+      "districtId": "civic-forum",
+      "v41": {
+        "ordinal": 12,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 12",
+          "§9.2 brief 12 (aegis)",
+          "§8 district table: Civic Forum",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Bronze medallion vault",
+        "entry": "The round relief on the bronze vault",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Guarded assurance: protection you can feel working, a weight that settles into place when it is right.",
+        "architecturalThreshold": "A round relief medallion set in a bronze vault door; the medallion is the lock.",
+        "signatureVisual": "Rings of bronze engraved with interlocking geometric tracery; as each seats, a hairline of pearl light runs between them that completes a shield outline.",
+        "signatureSound": "Heavy tumbler clicks in a descending interval and the muffled boom of a thick door seating."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "council-threshold",
+          "pilotStyleRef": null,
+          "description": "Concentric rings of the medallion turn one by one like a combination dial; as each ring seats, the surrounding stone relief reads as a larger shield, and the camera falls into the bore of the medallion as the vault door swings."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "mechanism",
+            "reward-visual"
+          ],
+          "axes": {
+            "trigger": "turn",
+            "medium": "bronze",
+            "reveal": "swing"
+          },
+          "description": "Turn the outer ring by drag, arrows or tap; each ring clicks into place when aligned with the tracery, and the final one unlocks the door."
+        },
+        "applicationTransition": "The bore of the medallion widens into the app's frame; the ring tracery persists as a faint border line.",
+        "returnExperience": "Rings reset to a fresh, slightly different pre-set so the dial is never identical, and the relief polishes slightly where the visitor's pointer touched."
+      },
+      "reducedMotionAlternative": "Medallion shown aligned; 150 ms crossfade; rings controlled by a single 'Unlock' button.",
+      "palette": {
+        "accent": "#A78B6C",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No policy, renewal or claim detail is shown in any scene or transition."
+      ]
+    },
+    "hearth": {
+      "id": "hearth",
+      "name": "Hearth",
+      "v41Title": "Hearth",
+      "districtId": "hearth-district",
+      "v41": {
+        "ordinal": 13,
+        "tier": "A",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 13",
+          "§9.2 brief 13 (hearth)",
+          "§8 district table: Hearth District",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Family house",
+        "entry": "The doorway directly under the balcony",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Homecoming: the specific warmth of arriving after dark to a lit window.",
+        "architecturalThreshold": "The doorway directly beneath the balcony of the family house.",
+        "signatureVisual": "Lit windows that reveal generic room silhouettes only (a table, a chair, a stair), never real rooms or rooms of the owner's home.",
+        "signatureSound": "A latch, a floorboard, distant kettle-like murmur and the soft tick of cooling stone; no voices."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "warm-house-light",
+          "pilotStyleRef": null,
+          "description": "Windows light one after another along the facade in a wayfinding sequence while the camera approaches; warm light spills from the doorway onto the stones and the visitor walks into it as if returning."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "poi",
+            "door"
+          ],
+          "axes": {
+            "trigger": "tap",
+            "medium": "light",
+            "reveal": "spill"
+          },
+          "description": "Tap a lit window to see a short, fictional glimpse of its room. The door is opened with a plain handle that responds to the pointer; windows have list equivalents."
+        },
+        "applicationTransition": "The doorway light fills the screen and settles to the app's neutral warm surface.",
+        "returnExperience": "One more window is lit on the exterior than before the visit, chosen from a fixed, non-private rotation."
+      },
+      "reducedMotionAlternative": "Windows static, door ajar; 150 ms crossfade; glimpses as text captions.",
+      "palette": {
+        "accent": "#C4A27A",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Lit-window wayfinding must never reflect private data such as renovation, absence, occupancy or inventory (V4.1 §4.6, §8.2)."
+      ]
+    },
+    "garage": {
+      "id": "garage",
+      "name": "Garage",
+      "v41Title": "Garage",
+      "districtId": "hearth-district",
+      "v41": {
+        "ordinal": 14,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 14",
+          "§9.2 brief 14 (garage)",
+          "§8 district table: Hearth District",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Carriage house",
+        "entry": "The carriage opening inside the shutters",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Tinkerer's anticipation: a place that smells of oil and possibility.",
+        "architecturalThreshold": "The carriage opening behind folding shutters of the carriage house.",
+        "signatureVisual": "A cloth-draped machine on a turntable that the light slowly reveals; a hand-lettered tool board where each outline is a different tool (generic silhouettes).",
+        "signatureSound": "Roller shutter clack, cooling-metal tick, and a drip echoing off concrete."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "warm-house-light",
+          "pilotStyleRef": null,
+          "description": "Shutters fold back with a clatter and raking light crosses the floor, picking out a turntable under a dust cloth; the camera tracks down the lit stripe into the bay."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "inspect-object",
+            "poi"
+          ],
+          "axes": {
+            "trigger": "pull",
+            "medium": "fabric",
+            "reveal": "unveil"
+          },
+          "description": "Pull the cloth to reveal an unspecified fictional machine; rotate the turntable and inspect it under raking light to find a small cutaway through the engine cover."
+        },
+        "applicationTransition": "The light stripe widens into the app's working surface and the tool board outlines become the app's tool icons for a moment.",
+        "returnExperience": "The cloth is left half-off on the exterior's turntable; the shutters are left at the height the visitor opened them."
+      },
+      "reducedMotionAlternative": "Shutters up; cloth off; 150 ms crossfade; rotation stepped by buttons.",
+      "palette": {
+        "accent": "#8C8F94",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No real vehicle, plate, VIN or service data is shown in any scene."
+      ]
+    },
+    "bastion": {
+      "id": "bastion",
+      "name": "Bastion",
+      "v41Title": "Bastion",
+      "districtId": "hearth-district",
+      "v41": {
+        "ordinal": 15,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 15",
+          "§9.2 brief 15 (bastion)",
+          "§8 district table: Hearth District",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Watch house",
+        "entry": "The round-topped oak door",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Steadfast readiness: someone has already thought about the bad night, and it is handled.",
+        "architecturalThreshold": "A round-topped oak door in the watch house, barred from inside.",
+        "signatureVisual": "A beacon brazier on the roof whose light is a low, steady amber (never flashing) and a wall of labelled generic shelves and rope coils.",
+        "signatureSound": "Wind pushing against shutters, a deep wooden latch, and a very low distant drum-beat of two beats that settles to silence."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "warm-house-light",
+          "pilotStyleRef": null,
+          "description": "A weathervane swings to face the camera; the oak bar lifts on its own pivot with a long wooden groan and the door opens onto a brazier-lit room of stacked provisions."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "mechanism",
+            "poi"
+          ],
+          "axes": {
+            "trigger": "lift",
+            "medium": "oak",
+            "reveal": "swing"
+          },
+          "description": "Lift the oak bar by dragging it up on its pivot; spin the weathervane to see which way the scene wind blows (artistic). The bar is a plain toggle button for keyboard use."
+        },
+        "applicationTransition": "The brazier light grows to a calm amber wash that becomes the app's backdrop; shelves become the app's list grid.",
+        "returnExperience": "The bar is dropped back across the door and the weathervane stays pointing where the visitor left it."
+      },
+      "reducedMotionAlternative": "Door open still; bar shown lifted; 150 ms crossfade; wind absent.",
+      "palette": {
+        "accent": "#9A7F63",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No actual inventory, supply counts, readiness state or emergency plan is ever conveyed in the scene."
+      ]
+    },
+    "demeter": {
+      "id": "demeter",
+      "name": "Garden",
+      "v41Title": "Garden / Demeter",
+      "districtId": "hearth-district",
+      "v41": {
+        "ordinal": 16,
+        "tier": "C",
+        "status": "NEW",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 16",
+          "§9.2 brief 16 (demeter)",
+          "§8 district table: Hearth District",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Terraced garden",
+        "entry": "The arched gate below the garden",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Slow patience: the quiet confidence that growth happens without being watched.",
+        "architecturalThreshold": "An arched gate of climbing vine at the foot of the garden terraces, the lowest of five stepped beds.",
+        "signatureVisual": "Terraces whose plants move in true breeze, with a specific hidden bud that only opens if the visitor lingers for a few seconds.",
+        "signatureSound": "Bees, irrigation trickle over stone, and wind through leaves, never louder than a whisper."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "warm-house-light",
+          "pilotStyleRef": null,
+          "description": "The camera climbs the terraces as the seasons turn faster than real time, bud to bloom to seed, until the gate arch is a living frame of climbing vine opening onto the first bed."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "discovery",
+            "reward-visual"
+          ],
+          "axes": {
+            "trigger": "dwell",
+            "medium": "leaf",
+            "reveal": "bloom"
+          },
+          "description": "Linger near a bud for about four seconds and it opens into a detailed bloom; leaving lets it fold again. No count of blooms, no collection log."
+        },
+        "applicationTransition": "The garden's soil texture becomes the app's background grain and the opened bloom becomes the app's header ornament.",
+        "returnExperience": "The terrace shows the same season it had; the bloom stays half-open for a few seconds after you leave."
+      },
+      "reducedMotionAlternative": "Bloom shown open as a still; 150 ms crossfade; lingering reward replaced by a labelled 'Open the bud' control.",
+      "palette": {
+        "accent": "#7E9A72",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Scene may never reflect real plants, beds or care schedules; fictional species only."
+      ]
+    },
+    "ambrosia": {
+      "id": "ambrosia",
+      "name": "Kitchen",
+      "v41Title": "Kitchen / Ambrosia",
+      "districtId": "hearth-district",
+      "v41": {
+        "ordinal": 17,
+        "tier": "C",
+        "status": "NEW",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 17",
+          "§9.2 brief 17 (ambrosia)",
+          "§8 district table: Hearth District",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Bread oven",
+        "entry": "The work counter beside the brick oven",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Appetite and comfort: the generous smell of something that is almost ready.",
+        "architecturalThreshold": "A work counter of scarred oak beside the great brick bread oven, flour on every surface.",
+        "signatureVisual": "A brick oven whose mouth glows deep amber (muted), a crust scored in a specific, readable pattern, steam curling as pearl smoke.",
+        "signatureSound": "Fire crackle, a dough thud, a knife tapping a crust, and a long contented exhale of the oven door."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "warm-house-light",
+          "pilotStyleRef": null,
+          "description": "The camera is pulled in by the oven's warm glow; the oven door swings and a rising column of pearl steam covers the screen then clears, and the visitor is standing behind the counter with flour-dusted light."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "inspect-object",
+            "mechanism"
+          ],
+          "axes": {
+            "trigger": "rotate",
+            "medium": "bread",
+            "reveal": "steam"
+          },
+          "description": "Rotate a loaf on the counter under raking light to read its scoring; open the oven door with a drag to reveal the rest of the row. The scoring pattern always belongs to a fictional bakery stamp."
+        },
+        "applicationTransition": "Steam rises from the counter to cover the scene and resolves to the app's recipe card layout.",
+        "returnExperience": "The oven door has been closed with a new loaf set on the counter, steam still rising for a moment."
+      },
+      "reducedMotionAlternative": "Oven open still with steam frozen; 150 ms crossfade; rotation stepped by buttons.",
+      "palette": {
+        "accent": "#B28A66",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No real recipes, meal records or dietary data are shown; Kitchen is not Apollo."
+      ]
+    },
+    "artemis": {
+      "id": "artemis",
+      "name": "Animals",
+      "v41Title": "Animals / Artemis",
+      "districtId": "hearth-district",
+      "v41": {
+        "ordinal": 18,
+        "tier": "C",
+        "status": "NEW",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 18",
+          "§9.2 brief 18 (artemis)",
+          "§8 district table: Hearth District",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Stable yard",
+        "entry": "The gate beside the stable post",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Quiet affection: the gentlest kind of company, in a barn at first light.",
+        "architecturalThreshold": "A weathered gate beside the stable post, opening onto a cobbled yard still in morning shadow.",
+        "signatureVisual": "Cold morning light with breath mist and hay motes; a row of hand-painted stall plates with fictional animal names and a single lantern swaying.",
+        "signatureSound": "Soft hoof shifts, a distant snort, a bucket handle and the creak of a stall gate, never barks or cries."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "warm-house-light",
+          "pilotStyleRef": null,
+          "description": "Breath-mist drifts across the lens as the camera passes through the gate; hay motes catch the low sun and the stable door opens at the sound of a bucket handle."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "poi",
+            "narrative"
+          ],
+          "axes": {
+            "trigger": "tap",
+            "medium": "lantern",
+            "reveal": "dissolve"
+          },
+          "description": "Tap a lantern to see it sway and show a stall plate's one-line fictional story (clearly labelled fictional). No animals appear in close-up; the scene is about the place."
+        },
+        "applicationTransition": "Mist clears from the lens and the app's care cards appear on the stable door as if painted.",
+        "returnExperience": "The lantern still swings gently and a fresh handprint of breath mist fades from the gate."
+      },
+      "reducedMotionAlternative": "Gate open still; 150 ms crossfade; mist static; lantern story as text.",
+      "palette": {
+        "accent": "#8F8A73",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No real animals, names, photos, vet or care records appear in the scene."
+      ]
+    },
+    "kairos": {
+      "id": "kairos",
+      "name": "Kairos",
+      "v41Title": "Kairos",
+      "districtId": "agora",
+      "v41": {
+        "ordinal": 19,
+        "tier": "A",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 19",
+          "§9.2 brief 19 (kairos)",
+          "§8 district table: Agora",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Clock tower",
+        "entry": "The double door under the clock",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Gentle urgency: time handled with elegance, never pressure, a held note rather than an alarm.",
+        "architecturalThreshold": "The double doors set directly beneath the clock tower face, flanked by louvred windows onto the mechanism.",
+        "signatureVisual": "A clock face you can see through: escapement, pendulum and stacked brass wheels behind louvred glass, and a real-time shadow hand that tracks the actual device clock.",
+        "signatureSound": "A steady, quiet tick, and an optional single chime on the hour (muted by default)."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "clock-courier",
+          "pilotStyleRef": null,
+          "description": "The camera tilts up the tower as the clock hand passes noon; the doors swing apart in time with its tick and the escapement wheels fill the view as the visitor passes between them."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "mechanism",
+            "reward-visual"
+          ],
+          "axes": {
+            "trigger": "nudge",
+            "medium": "brass",
+            "reveal": "part"
+          },
+          "description": "Nudge the pendulum to swing it; when the weight catches the exact beat of the escapement, a thin pearl light sweeps across the doors and they open."
+        },
+        "applicationTransition": "The clock face expands to fill the viewport and the hour marks become the app's day-grid lines.",
+        "returnExperience": "The doors close on the tick and the pendulum continues swinging, so the exterior always shows time passing."
+      },
+      "reducedMotionAlternative": "Static clock face at the current minute; 150 ms crossfade; pendulum stepped by button.",
+      "palette": {
+        "accent": "#B59B6C",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Scene reads only the device clock; no calendar entries, deadlines or events may influence or appear in scene."
+      ]
+    },
+    "hermes": {
+      "id": "hermes",
+      "name": "Hermes",
+      "v41Title": "Hermes",
+      "districtId": "agora",
+      "v41": {
+        "ordinal": 20,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 20",
+          "§9.2 brief 20 (hermes)",
+          "§8 district table: Agora",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Courier loggia",
+        "entry": "The desk behind the loaded packhorse",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Brisk discretion: the trusted messenger who says nothing about what he carries.",
+        "architecturalThreshold": "A scarred writing desk on the loggia floor, half hidden behind a loaded packhorse and its saddle bags.",
+        "signatureVisual": "Rows of pigeonholes with wax-sealed folders, all unreadable and perfectly aligned, and one brass winged heel fixed above the desk.",
+        "signatureSound": "Hooves on cobbles, a satchel buckle, a wax seal being pressed."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "clock-courier",
+          "pilotStyleRef": null,
+          "description": "Hoofbeats on cobbles draw the camera along a line of sealed satchels; the packhorse steps aside to reveal the desk and the visitor passes through the gap as if cleared by the courier."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "door",
+            "poi"
+          ],
+          "axes": {
+            "trigger": "unbuckle",
+            "medium": "leather",
+            "reveal": "fan"
+          },
+          "description": "Unbuckle a satchel to watch folders fan open; they are always blank pearl paper with a seal. The packhorse's tail swishes to hint at the hidden door beside it."
+        },
+        "applicationTransition": "Seals break one by one and the paper's blank surface becomes the app's reading pane.",
+        "returnExperience": "The satchel is re-buckled; a single folder remains sticking out as if awaiting a reply, always the same blank decorative one."
+      },
+      "reducedMotionAlternative": "Horse and desk still with the gap open; 150 ms crossfade; folder fan as a still.",
+      "palette": {
+        "accent": "#8EA1A3",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No message text, sender, subject line or count may appear in any scene or transition."
+      ]
+    },
+    "presence": {
+      "id": "presence",
+      "name": "Sylade",
+      "v41Title": "Sylade",
+      "districtId": "agora",
+      "v41": {
+        "ordinal": 21,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Public",
+        "refs": [
+          "§9.1 ledger row 21",
+          "§9.2 brief 21 (presence)",
+          "§8 district table: Agora",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Public rostrum",
+        "entry": "The entrance behind the speaker",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Composed, public-facing confidence: standing in the light on your own terms.",
+        "architecturalThreshold": "A narrow door in the back wall of the public rostrum, reachable only by stepping behind the speaker.",
+        "signatureVisual": "A rostrum lit by a single pool of light with an audience rendered as abstract draped shapes; a banner behind carries a blank shield.",
+        "signatureSound": "A settled murmur that quiets as the visitor reaches the rostrum, followed by a room tone."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "clock-courier",
+          "pilotStyleRef": null,
+          "description": "The camera starts in the empty seats and rises to the rostrum; stepping behind the speaker the lights shift so the audience becomes a hush of faceless pearl shapes, and the door in the back wall appears."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "narrative",
+            "poi"
+          ],
+          "axes": {
+            "trigger": "step",
+            "medium": "light",
+            "reveal": "turn"
+          },
+          "description": "Step to the rostrum to change the viewpoint to the speaker's; the empty hall reveals what the public sees. Only the public-allowlist content may be previewed in the scene."
+        },
+        "applicationTransition": "The pool of light grows to cover the viewport and the app opens as the public preview.",
+        "returnExperience": "The audience shapes rise to their feet and sit again, a reminder of publicness; no real signals of attendance."
+      },
+      "reducedMotionAlternative": "Rostrum still; 150 ms crossfade; viewpoint swap as a button.",
+      "palette": {
+        "accent": "#A89AB4",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Public class only; allowlisted content only. The scene never mentions or imitates any real audience or analytics."
+      ]
+    },
+    "selling": {
+      "id": "selling",
+      "name": "Marketplace",
+      "v41Title": "Marketplace",
+      "districtId": "agora",
+      "v41": {
+        "ordinal": 22,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 22",
+          "§9.2 brief 22 (selling)",
+          "§8 district table: Agora",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Market stall",
+        "entry": "The balance on the counter",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Lively fairness: a trade conducted in the open between people who have all the facts.",
+        "architecturalThreshold": "The balance scales on a market stall counter; the trap beneath the counter is the way in.",
+        "signatureVisual": "A brass balance whose pans cast slightly different caustics on the awning when they sway, and a rainbow of dyed canvas bolts in muted pigments.",
+        "signatureSound": "Brass chain chime, canvas flap, and a distant call of an unintelligible vendor."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "clock-courier",
+          "pilotStyleRef": null,
+          "description": "The camera drops down behind the counter as the pans of the brass balance settle exactly level; the settling lets a floor panel lift and the visitor descends into the stall's cellar storeroom."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "mechanism",
+            "secret-passage"
+          ],
+          "axes": {
+            "trigger": "level",
+            "medium": "brass",
+            "reveal": "drop"
+          },
+          "description": "Place weights on the pans until they level; when level, a brass catch trips and the cellar hatch opens. No money or listings are shown; weights are generic."
+        },
+        "applicationTransition": "The level balance becomes the app's header bar and the awning's canvas fades to a plain surface.",
+        "returnExperience": "The balance stays level, and the hatch is left open one hand-width until the next visit."
+      },
+      "reducedMotionAlternative": "Balance level; hatch open still; 150 ms crossfade; weights replaced by a single 'Level the scales' button.",
+      "palette": {
+        "accent": "#B29A76",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No real listing, price, buyer, order or shipment data is shown anywhere in the scene."
+      ]
+    },
+    "kin": {
+      "id": "kin",
+      "name": "Kin",
+      "v41Title": "Kin",
+      "districtId": "old-town",
+      "v41": {
+        "ordinal": 23,
+        "tier": "A",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 23",
+          "§9.2 brief 23 (kin)",
+          "§8 district table: Old Town",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Family courtyard",
+        "entry": "The arcade behind the family table",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Kinship warmth: a long table with the sense that everyone who belongs is already on their way.",
+        "architecturalThreshold": "A shaded stone arcade at the back of the courtyard, hidden by the long family table and its overhanging tree.",
+        "signatureVisual": "A long stone table with empty place settings and a tree's shadow on the courtyard wall, drawn as an abstract branching shadow, never as an actual family tree.",
+        "signatureSound": "Fountain, courtyard doves and the distant, unintelligible murmur of a family kitchen; no recognizable voices."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "stone-arch",
+          "pilotStyleRef": null,
+          "description": "The camera walks the length of the long table past empty place settings; dappled light through a tree shifts across the stones until the shadows part to make a dark archway behind the last chair."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "poi",
+            "discovery"
+          ],
+          "axes": {
+            "trigger": "brush",
+            "medium": "shadow",
+            "reveal": "part"
+          },
+          "description": "Brush the dappled shadows on the wall with the pointer to move them; held still on one point they open into a doorway-shaped light. No person, name, photo, date or relationship is ever depicted."
+        },
+        "applicationTransition": "The tree shadow darkens and spreads across the viewport; the app opens inside it like stepping beneath leaves.",
+        "returnExperience": "The shadows return to a fresh pattern and a single place setting is moved slightly."
+      },
+      "reducedMotionAlternative": "Table and arcade shown as a still with the arch open; 150 ms crossfade into the app; dappled shadows drawn static and never animated.",
+      "palette": {
+        "accent": "#B8997F",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Kin's genealogy records are off-limits to this catalogue: no person, source, photo, lineage claim or tree appears in any scene.",
+        "The shadow motif is abstract decoration, not the real tree."
+      ]
+    },
+    "chronicle": {
+      "id": "chronicle",
+      "name": "Life story",
+      "v41Title": "Life story / Chronicle",
+      "districtId": "old-town",
+      "v41": {
+        "ordinal": 24,
+        "tier": "C",
+        "status": "NEW",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 24",
+          "§9.2 brief 24 (chronicle)",
+          "§8 district table: Old Town",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "House of stories",
+        "entry": "The door below the tree relief",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Reflective gravity: a life seen as a thing with grain and weather.",
+        "architecturalThreshold": "A low oak door beneath a large carved tree-ring relief, in the wall of the House of Stories.",
+        "signatureVisual": "A carved cross-section of a tree whose rings are slowly visible as growth lines; specific rings carry tiny weathering and one has a crack that is the door's seam.",
+        "signatureSound": "Pen on paper, a breath in a quiet room, and a long slow low note like a hand on the top of a barrel."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "stone-arch",
+          "pilotStyleRef": null,
+          "description": "The camera moves in on the carved relief until the concentric rings fill the screen; the rings rotate backward like a lens and the rings' centre pulls away to become the door's keyhole."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "examine",
+            "secret-passage"
+          ],
+          "axes": {
+            "trigger": "rub",
+            "medium": "wood",
+            "reveal": "open"
+          },
+          "description": "Rub the relief with the pointer to read the ring pattern as relief carving under raking light; a particular ring's crack catches light and opens a small hidden niche."
+        },
+        "applicationTransition": "The ring centre dilates until the whole view is a warm wood grain that becomes the app's writing surface.",
+        "returnExperience": "The carving shows one extra faint ring after each visit, always generated, never tied to dates or events."
+      },
+      "reducedMotionAlternative": "Relief still with the door open; 150 ms crossfade; niche as list item.",
+      "palette": {
+        "accent": "#9B8A7C",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Private autobiography class: no life event, date, person or quote appears in any scene or transition."
+      ]
+    },
+    "apollo": {
+      "id": "apollo",
+      "name": "Apollo",
+      "v41Title": "Apollo",
+      "districtId": "old-town",
+      "v41": {
+        "ordinal": 25,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 25",
+          "§9.2 brief 25 (apollo)",
+          "§8 district table: Old Town",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Bath colonnade",
+        "entry": "The entrance beside the pool",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Restorative warmth: the body let go, in steam and sunlit stone.",
+        "architecturalThreshold": "The entrance beside the bath pool, where two columns frame the water.",
+        "signatureVisual": "A sun-disc mosaic lying beneath warm pool water, seen only when the steam clears, the water light bending its rays across the columns.",
+        "signatureSound": "Echoing drips, low water slap, a distant warm exhale of a heated room."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "stone-arch",
+          "pilotStyleRef": null,
+          "description": "Steam rolls across the colonnade and fills the lens; as it clears, the sun-disc mosaic under the water is revealed and the camera glides over it towards the doors."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "discovery",
+            "reward-visual"
+          ],
+          "axes": {
+            "trigger": "wipe",
+            "medium": "steam",
+            "reveal": "clear"
+          },
+          "description": "Wipe the steam with the pointer or finger to reveal the mosaic below; steam returns slowly. Nothing about health, fitness or nutrition influences the scene."
+        },
+        "applicationTransition": "Steam closes over the view and the app opens as clear glass, as if wiped clean.",
+        "returnExperience": "A few drops fall from the columns and the water surface rings once before settling."
+      },
+      "reducedMotionAlternative": "Mosaic shown clear; 150 ms crossfade; wipe replaced by a 'Clear the steam' button.",
+      "palette": {
+        "accent": "#B7A27F",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No health, fitness, nutrition or body data may ever drive or appear in the scene."
+      ]
+    },
+    "argus": {
+      "id": "argus",
+      "name": "Argus",
+      "v41Title": "Argus",
+      "districtId": "old-town",
+      "v41": {
+        "ordinal": 26,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 26",
+          "§9.2 brief 26 (argus)",
+          "§8 district table: Old Town",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Portrait arcade",
+        "entry": "The studio opening behind the portrait easels",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Watchful curiosity: a hundred eyes that look at the pictures, never at you.",
+        "architecturalThreshold": "An opening in the back wall of a portrait arcade, behind a row of easels.",
+        "signatureVisual": "Easels bearing abstract synthetic portraits (never real faces); every canvas has a peacock-feather eye that disperses pearl light into faint hues as the viewing angle changes.",
+        "signatureSound": "Brush on canvas, a shutter's soft click, and a wooden easel creaking."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "stone-arch",
+          "pilotStyleRef": null,
+          "description": "The camera moves down a row of easels whose painted eyes seem to track it; the peacock-feather pattern on the final canvas opens as an iris, and the opening behind reveals the gallery studio."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "examine",
+            "secret-passage"
+          ],
+          "axes": {
+            "trigger": "tilt",
+            "medium": "paint",
+            "reveal": "iris"
+          },
+          "description": "Tilt a canvas with the pointer to see its eye shift as a parallax effect; the last canvas's eye is a hidden door handle. Painted gazes never track the viewer's actual face or camera."
+        },
+        "applicationTransition": "The iris opens until its pearl dispersion fills the viewport and resolves into the app's gallery grid.",
+        "returnExperience": "The easels turn a few degrees on exit, so the arcade looks subtly arranged by someone."
+      },
+      "reducedMotionAlternative": "Studio opening still; 150 ms crossfade; canvases viewed one by one with arrows.",
+      "palette": {
+        "accent": "#9D93A8",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Scene uses only synthetic or rights-approved public imagery; no real photographs, family or private images are shown (V4.1 §8)."
+      ]
+    },
+    "dionysia": {
+      "id": "dionysia",
+      "name": "Cinema",
+      "v41Title": "Cinema / Dionysia",
+      "districtId": "theatre",
+      "v41": {
+        "ordinal": 27,
+        "tier": "C",
+        "status": "NEW",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 27",
+          "§9.2 brief 27 (dionysia)",
+          "§8 district table: Theatre District",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Red-bannered stage",
+        "entry": "The opening between the red banners",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "The hush before the lights: anticipation at its most delicious.",
+        "architecturalThreshold": "A wide opening between two hanging red banners, with the stage beyond it and the projector booth above.",
+        "signatureVisual": "A projector beam full of drifting dust motes in which shadow-puppet silhouettes cross, cast on the back wall of a stage; no real film or title is ever shown.",
+        "signatureSound": "Sprocket flutter, a house-light hum falling to silence, and the soft thud of heavy velvet."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "curtain-stage",
+          "pilotStyleRef": null,
+          "description": "House lights dim as the banners draw back; a projector beam cuts through dust and the camera rides the beam down the aisle onto the stage as the beam's cone becomes a doorway."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "mechanism",
+            "discovery"
+          ],
+          "axes": {
+            "trigger": "lever",
+            "medium": "velvet",
+            "reveal": "rise"
+          },
+          "description": "Pull a lever to raise either banner; hold hands or fingers in the beam to cast puppet shadows on the back wall that the scene's silhouettes answer."
+        },
+        "applicationTransition": "The beam narrows to a single frame that expands to fill the viewport as the app's player bay.",
+        "returnExperience": "The beam goes dark; a single ghost light stays on the stage."
+      },
+      "reducedMotionAlternative": "Banners parted still; 150 ms crossfade; shadows as a static image; no flicker.",
+      "palette": {
+        "accent": "#9C6F72",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No real film, title, poster or watchlist entry appears in any scene.",
+        "No flashing; the beam never flickers above 3 Hz."
+      ]
+    },
+    "orpheus": {
+      "id": "orpheus",
+      "name": "Music",
+      "v41Title": "Music / Orpheus",
+      "districtId": "theatre",
+      "v41": {
+        "ordinal": 28,
+        "tier": "C",
+        "status": "NEW",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 28",
+          "§9.2 brief 28 (orpheus)",
+          "§8 district table: Theatre District",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Harp terrace",
+        "entry": "The curtain beside the harp",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Longing and consolation: the moment a melody makes you stop what you were doing.",
+        "architecturalThreshold": "A heavy velvet curtain beside a standing harp on an open terrace above the city.",
+        "signatureVisual": "A harp whose strings are drawn as pearl rays of light; each ray carries a faint ripple that is its note, travelling out over the terrace like a wave.",
+        "signatureSound": "Pluck of a single harp string, a gentle mode that never resolves, and a long resonant decay."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "curtain-stage",
+          "pilotStyleRef": null,
+          "description": "Strings of the harp light as hairline rays that fan across the terrace; the camera passes along the rays as the curtain beside it parts like a stage."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "examine",
+            "mechanism"
+          ],
+          "axes": {
+            "trigger": "pluck",
+            "medium": "string",
+            "reveal": "part"
+          },
+          "description": "Pluck strings by drag or tap; each plays a different note of a fixed mode and sends its ray ripple over the curtain; the sixth string in sequence parts the curtain."
+        },
+        "applicationTransition": "The rays converge to a point and spread as the app's waveform and playback surface.",
+        "returnExperience": "The harp's last-plucked string continues to hum faintly for a few seconds as the exterior returns."
+      },
+      "reducedMotionAlternative": "Harp shown at rest with the curtain open; 150 ms crossfade; plucking by labelled buttons, sound only on request.",
+      "palette": {
+        "accent": "#A38E73",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No real recordings, artist or library data. All audio is original synthesis. Music is not Piano practice."
+      ]
+    },
+    "calliope": {
+      "id": "calliope",
+      "name": "Reading",
+      "v41Title": "Reading / Calliope",
+      "districtId": "theatre",
+      "v41": {
+        "ordinal": 29,
+        "tier": "C",
+        "status": "NEW",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 29",
+          "§9.2 brief 29 (calliope)",
+          "§8 district table: Theatre District",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Reading loggia",
+        "entry": "The bookcase arch facing the canal",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Hushed absorption: the world rippling softly on the ceiling while you read.",
+        "architecturalThreshold": "A tall arched bookcase in the wall of an open loggia whose columns face a canal.",
+        "signatureVisual": "Moving canal reflections rippling across a painted coffered ceiling and a long reading table; the single book whose spine is brighter than all others.",
+        "signatureSound": "Canal lapping, a distant unintelligible narrator's murmur, and a leather spine rasp."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "curtain-stage",
+          "pilotStyleRef": null,
+          "description": "The canal light dances across a coffered ceiling as the camera drifts; one volume's spine catches the reflected glint and, as it is pulled, the bookcase swings into the loggia wall."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "secret-passage",
+            "poi"
+          ],
+          "axes": {
+            "trigger": "pull",
+            "medium": "book",
+            "reveal": "swing"
+          },
+          "description": "Find the one book whose spine catches the light and pull it to swing the bookcase; the glint is also described in text for keyboard and screen reader users."
+        },
+        "applicationTransition": "The canal's reflections slow and settle into the app's soft reading surface.",
+        "returnExperience": "The bookcase closes and the one book stays slightly out, glinting."
+      },
+      "reducedMotionAlternative": "Bookcase open still; 150 ms crossfade; reflections static; book as a focusable item.",
+      "palette": {
+        "accent": "#8A9BA0",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No real titles, authors or reading history; any spine text is fictional and labelled."
+      ]
+    },
+    "games": {
+      "id": "games",
+      "name": "Games",
+      "v41Title": "Games / Ludus",
+      "districtId": "theatre",
+      "v41": {
+        "ordinal": 30,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 30",
+          "§9.2 brief 30 (games)",
+          "§8 district table: Theatre District",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Chess mosaic",
+        "entry": "The corner of the mosaic board",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Playful tension: a sly invitation to a game where nothing is at stake but the pleasure of the next move.",
+        "architecturalThreshold": "The corner of a giant chess-mosaic board outside the pavilion.",
+        "signatureVisual": "A board of mosaic tiles in cool stone and slate, with a giant carved piece whose shadow slides across the squares like a sundial.",
+        "signatureSound": "Wood on stone, a soft marble click as pieces settle, and the long hush of a courtyard waiting for a move."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "curtain-stage",
+          "pilotStyleRef": null,
+          "description": "The camera rises above the mosaic board to a top-down view; a single piece slides across the squares and the square it vacates folds down into a staircase that leads into the pavilion."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "mechanism",
+            "discovery"
+          ],
+          "axes": {
+            "trigger": "slide",
+            "medium": "stone",
+            "reveal": "fold"
+          },
+          "description": "Slide the carved piece to the highlighted square to fold the staircase open. The puzzle has no win state, timer, counter or penalty and offers a one-tap 'Open' alternative."
+        },
+        "applicationTransition": "The board's checker pattern expands to the viewport and becomes the app's menu tiles.",
+        "returnExperience": "The piece now stands on a different square, so the board is arranged differently on the exterior."
+      },
+      "reducedMotionAlternative": "Staircase open; 150 ms crossfade; puzzle replaced with an 'Open the stair' button.",
+      "palette": {
+        "accent": "#8F8F9C",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No scores, ratings, streaks, achievements or session history are shown or implied."
+      ]
+    },
+    "mythos": {
+      "id": "mythos",
+      "name": "Mythos",
+      "v41Title": "Mythos",
+      "districtId": "theatre",
+      "v41": {
+        "ordinal": 31,
+        "tier": "A",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 31",
+          "§9.2 brief 31 (mythos)",
+          "§8 district table: Theatre District",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Storytelling tower",
+        "entry": "The opening below the star cloth",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Awe and possibility: a sky stitched out of stories that have not been told yet.",
+        "architecturalThreshold": "The opening below the star cloth that hangs in the storytelling tower.",
+        "signatureVisual": "Star cloths with hand-stitched fictional constellations and a loom shuttle crossing them; a different constellation is stitched on each cloth, always fictional and labelled.",
+        "signatureSound": "Loom shuttle, whispered unintelligible fragments, and a low chime of stars stitching."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "curtain-stage",
+          "pilotStyleRef": null,
+          "description": "The camera rises through the tower, past hanging star cloths whose stitched constellations are drawn for worlds that do not exist; one cloth parts and the opening beneath it leads in."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "narrative",
+            "discovery"
+          ],
+          "axes": {
+            "trigger": "tug",
+            "medium": "fabric",
+            "reveal": "lift"
+          },
+          "description": "Tug a star cloth to make a constellation lift off as a story seed card (clearly labelled fictional) that can be dismissed. Mythos R1's world engine owns canon; this scene only offers decorative seeds."
+        },
+        "applicationTransition": "The cloth drops across the viewport and its stitched stars become the app's blank canvas dots.",
+        "returnExperience": "The cloth sways back and a new constellation is partly stitched, never the same."
+      },
+      "reducedMotionAlternative": "Star cloth already parted and shown as a still; 150 ms crossfade into the app; constellation seeds offered as a plain list.",
+      "palette": {
+        "accent": "#9C8CB4",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Complements Mythos R1 (Claude Duet): never redesigns or reads canon, characters or worlds.",
+        "Fiction never mutates real records (V4.1 §8.2)."
+      ]
+    },
+    "piano": {
+      "id": "piano",
+      "name": "Piano",
+      "v41Title": "Piano",
+      "districtId": "theatre",
+      "v41": {
+        "ordinal": 32,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 32",
+          "§9.2 brief 32 (piano)",
+          "§8 district table: Theatre District",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Instrument workshop",
+        "entry": "The open keyboard case",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Intimate concentration: the moment between the first breath and the first note.",
+        "architecturalThreshold": "The lid of an open grand keyboard case on the workshop floor, hammers and strings visible inside.",
+        "signatureVisual": "A piano's inner action drawn in slow motion: hammers, dampers, strings, with sympathetic resonance shown as faint trembling lines on neighbouring strings.",
+        "signatureSound": "A single soft A, left to resonate with sympathetic ringing, and the felt thump of damper return."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "curtain-stage",
+          "pilotStyleRef": null,
+          "description": "The camera slides across the fallboard and drops into the case; felt hammers rise one by one like a theatre audience standing, and the key under the visitor's finger is the doorway."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "inspect-object",
+            "mechanism"
+          ],
+          "axes": {
+            "trigger": "press",
+            "medium": "felt",
+            "reveal": "rise"
+          },
+          "description": "Rotate the action under raking light; press a key to see its hammer travel. The press is a plain visual-sound pairing without any measurement of ability."
+        },
+        "applicationTransition": "The lifted hammers settle into the five lines of the app staff, and the string shadows become its ledger lines.",
+        "returnExperience": "The key you pressed stays down slightly, then rises, like an aftertouch."
+      },
+      "reducedMotionAlternative": "Action shown at rest; 150 ms crossfade; key press shows a still hammer position and sound only on request.",
+      "palette": {
+        "accent": "#A3917B",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No practice data, streaks or progress; it complements, but never duplicates, Orpheus."
+      ]
+    },
+    "foundry": {
+      "id": "foundry",
+      "name": "Foundry",
+      "v41Title": "Foundry",
+      "districtId": "foundry-quarter",
+      "v41": {
+        "ordinal": 33,
+        "tier": "A",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 33",
+          "§9.2 brief 33 (foundry)",
+          "§8 district table: Foundry Quarter",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Shipwright slipway",
+        "entry": "The central gangplank",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Creative momentum: the sense that an idea is leaning on the door to become a thing, and the door is open.",
+        "architecturalThreshold": "The central gangplank of the shipwright's slipway, over a half-built hull.",
+        "signatureVisual": "A half-built hull drawn with its lofting lines still visible on the slipway floor, as if the diagram is trying to stand up out of the drawing.",
+        "signatureSound": "Adze on timber, caulking mallet cadence, and the deep creak of a hull on blocks."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "forge-workbench",
+          "pilotStyleRef": "grok/transition-system: Foundry pilot (technical diagram to physical workshop); style label only",
+          "description": "The camera starts inside a blueprint of pearl lines that fill the viewport, then the lines thicken into timber, the hull ribs rise, and the camera crosses the gangplank onto the real slipway."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "mechanism",
+            "poi"
+          ],
+          "axes": {
+            "trigger": "knock",
+            "medium": "timber",
+            "reveal": "rise"
+          },
+          "description": "Knock out a wedge to slide a rib into place; each seated rib draws the next in pearl line. Nothing is graded and the hull can be left unfinished."
+        },
+        "applicationTransition": "The hull's keel line becomes the app's baseline and the ribs are the first project column.",
+        "returnExperience": "The hull has one more rib standing and a new set of chalk marks on the planks."
+      },
+      "reducedMotionAlternative": "Hull still with ribs in; 150 ms crossfade; wedge as a labelled button.",
+      "palette": {
+        "accent": "#B38A5E",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No project or invention data appears in the scene; Foundry's own environmental identity is coordinated with Carbon and Neon."
+      ]
+    },
+    "forge": {
+      "id": "forge",
+      "name": "Forge",
+      "v41Title": "Forge",
+      "districtId": "foundry-quarter",
+      "v41": {
+        "ordinal": 34,
+        "tier": "A",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 34",
+          "§9.2 brief 34 (forge)",
+          "§8 district table: Foundry Quarter",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Blacksmith bay",
+        "entry": "The workbench in the left bay",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Disciplined heat: force made patient, then exact, a held breath before the hammer falls.",
+        "architecturalThreshold": "A workbench in the left bay of the blacksmith shop, next to the hearth.",
+        "signatureVisual": "An unfinished blade with a folded steel pattern and a tempering colour line travelling along its edge in straw, bronze and blue-grey tones.",
+        "signatureSound": "Hammer cadence in a steady 3:2 rhythm, a quench hiss, and a bellows breath, with sparks used rarely."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "forge-workbench",
+          "pilotStyleRef": null,
+          "description": "A single hammer stroke on an anvil flashes the whole frame in warm amber, then the camera advances along the bench; the strike's shockwave ripples a doorway of heated air in front of the left bay."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "examine",
+            "reward-visual"
+          ],
+          "axes": {
+            "trigger": "strike",
+            "medium": "steel",
+            "reveal": "flash"
+          },
+          "description": "Tilt the blade under raking light to read its pattern and temper line; strike the anvil once for a spark shower no larger than a handful."
+        },
+        "applicationTransition": "The heated-air doorway cools to the app's reading surface, and the anvil's strike becomes the app's save sound.",
+        "returnExperience": "The blade's temper line has advanced one finger-width; the hearth glow dims to embers."
+      },
+      "reducedMotionAlternative": "Blade at fixed tilt; 150 ms crossfade; no flash; strikes via button.",
+      "palette": {
+        "accent": "#B07A4F",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No assignment, AI review or task data is shown; Forge is not Foundry."
+      ]
+    },
+    "daedalus": {
+      "id": "daedalus",
+      "name": "Technology",
+      "v41Title": "Technology / Daedalus",
+      "districtId": "foundry-quarter",
+      "v41": {
+        "ordinal": 35,
+        "tier": "C",
+        "status": "NEW",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 35",
+          "§9.2 brief 35 (daedalus)",
+          "§8 district table: Foundry Quarter",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Mechanism workshop",
+        "entry": "The bench beneath the large wheel",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Tinkerer's glee: the pleasure of a mechanism that rewards patience.",
+        "architecturalThreshold": "The bench beneath the large wheel in the mechanism workshop.",
+        "signatureVisual": "A wall of clockwork automata with exposed escapements and a pair of wax-and-wood wings hung on the far wall.",
+        "signatureSound": "Fine clockwork ticking, little motors, and a quiet brass chime when a mechanism engages."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "forge-workbench",
+          "pilotStyleRef": null,
+          "description": "The camera is drawn to a great wheel whose spokes turn into clockwork gear teeth; the gear train drives a series of small automata that point, bow and gesture the camera to the bench."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "mechanism",
+            "discovery"
+          ],
+          "axes": {
+            "trigger": "align",
+            "medium": "brass",
+            "reveal": "unfold"
+          },
+          "description": "Align a linkage by dragging a pin between two gear tracks until the automata move in unison. Pins snap magnetically; nothing is scored."
+        },
+        "applicationTransition": "The gear train collapses to a single diagram that becomes the app's inventory schematic.",
+        "returnExperience": "One automaton keeps turning slowly as the exterior returns, and a single gear tooth has rotated to a new position."
+      },
+      "reducedMotionAlternative": "Gear train frozen aligned; 150 ms crossfade; pin alignment as a labelled switch.",
+      "palette": {
+        "accent": "#8F9A95",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No actual device, serial or configuration is shown."
+      ]
+    },
+    "atlas": {
+      "id": "atlas",
+      "name": "Atlas",
+      "v41Title": "Atlas",
+      "districtId": "foundry-quarter",
+      "v41": {
+        "ordinal": 36,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 36",
+          "§9.2 brief 36 (atlas)",
+          "§8 district table: Foundry Quarter",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Paymaster’s desk",
+        "entry": "The desk below the canvas shade",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Steady dependability: the reassurance of a desk where the numbers have always been kept honestly.",
+        "architecturalThreshold": "A plain wooden desk under a canvas shade in the paymaster yard, with a ledger shelf behind it.",
+        "signatureVisual": "A canvas shade lit from behind so woven threads read as a faint grid and a wall calendar of unmarked days that looks the same every visit.",
+        "signatureSound": "Pen scratch, abacus beads, and canvas fluttering in the wind."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "forge-workbench",
+          "pilotStyleRef": null,
+          "description": "The canvas shade ripples as the camera crosses the yard; a gust lifts it to reveal a wall calendar of unmarked days and the desk beneath it."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "poi",
+            "discovery"
+          ],
+          "axes": {
+            "trigger": "pull",
+            "medium": "canvas",
+            "reveal": "lift"
+          },
+          "description": "Let the wind lift the canvas by pulling its cord; the calendar behind is empty and decorative. A pen on the desk can be tipped to roll toward the door."
+        },
+        "applicationTransition": "The calendar's grid lines straighten into the app's period table and the canvas texture fades.",
+        "returnExperience": "The cord is left slightly slack and the shade bellies in the wind."
+      },
+      "reducedMotionAlternative": "Shade lifted still; 150 ms crossfade; cord as a labelled 'Raise the shade' button.",
+      "palette": {
+        "accent": "#9A9283",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No pay, time-off, employer or workplace date appears in the scene."
+      ]
+    },
+    "iris": {
+      "id": "iris",
+      "name": "Atelier",
+      "v41Title": "Atelier / Iris",
+      "districtId": "foundry-quarter",
+      "v41": {
+        "ordinal": 37,
+        "tier": "C",
+        "status": "NEW",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 37",
+          "§9.2 brief 37 (iris)",
+          "§8 district table: Foundry Quarter",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Painter’s loft",
+        "entry": "The balcony door beside the easel",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Colour-drunk concentration: looking so hard that the light starts to separate.",
+        "architecturalThreshold": "A glazed balcony door in the loft wall beside the easel, standing a little ajar to the open air.",
+        "signatureVisual": "A prism on the windowsill disperses pearl light into restrained bands of dusty rose, ochre and slate (no saturated colour) that sweep across paired canvases.",
+        "signatureSound": "Brush on canvas, tapped glass, and a quiet metal clink of a palette knife."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "forge-workbench",
+          "pilotStyleRef": null,
+          "description": "A prism on the sill splits the window light into a muted spectrum that sweeps across the loft; the camera follows the band to the balcony door as the spectrum folds into its frame."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "examine",
+            "reward-visual"
+          ],
+          "axes": {
+            "trigger": "sweep",
+            "medium": "glass",
+            "reveal": "wipe"
+          },
+          "description": "Sweep the light band across two canvases to reveal their differences like a before-and-after wipe; both canvases are synthetic."
+        },
+        "applicationTransition": "The spectrum collapses to a single line that becomes the app's compare divider.",
+        "returnExperience": "The prism band lands on a different spot on the floor, leaving a faint ghost of the last spectrum on the canvases."
+      },
+      "reducedMotionAlternative": "Spectrum static on both canvases; 150 ms crossfade; wipe as a slider.",
+      "palette": {
+        "accent": "#8F9AAE",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Only synthetic or rights-approved public imagery in the scene; Atelier is asset comparison, not curation."
+      ]
+    },
+    "titan": {
+      "id": "titan",
+      "name": "Titan",
+      "v41Title": "Titan",
+      "districtId": "harbor",
+      "v41": {
+        "ordinal": 38,
+        "tier": "G",
+        "status": "PROTECTED",
+        "privacyClass": "Protected-Gateway",
+        "refs": [
+          "§9.1 ledger row 38",
+          "§9.2 brief 38 (titan)",
+          "§8 district table: Harbor",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Mint vault",
+        "entry": "The door beneath the relief coin",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Quiet reverence for craft and time: the weight of an object that has outlasted its makers.",
+        "architecturalThreshold": "A carved doorway in the mint vault wall, topped by a large relief coin set into the lintel.",
+        "signatureVisual": "A neutral, generated coin relief whose engraved inscription is abstract; macro raking light reveals the metal's grain and tool marks without depicting any real coin or the collection.",
+        "signatureSound": "Restrained bronze resonance, a vault door's distant tumblers, and a single faint struck-metal tone."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "water-gangway",
+          "pilotStyleRef": "grok/transition-system: Titan pilot (coin relief to vault threshold); style label only",
+          "description": "The relief coin on the lintel catches raking light so its rim and ridges glint; the camera dives into the coin's rim as the relief rolls into the door's arch and the door opens like a coin turned to its edge."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "examine",
+            "discovery"
+          ],
+          "axes": {
+            "trigger": "rotate",
+            "medium": "metal",
+            "reveal": "roll"
+          },
+          "description": "Rotate the neutral coin relief under raking light to read its relief and rim. The coin is fictional and generic; the interaction ends at the exterior, nothing is read from the real collection."
+        },
+        "applicationTransition": "The edge-on coin grows to fill the viewport and becomes the exact gateway button's frame to the protected Titan route.",
+        "returnExperience": "The coin's relief sits at a new angle in the lintel, still generic and still unnamed."
+      },
+      "reducedMotionAlternative": "Static coin relief; 150 ms crossfade to the gateway; rotation stepped by buttons.",
+      "palette": {
+        "accent": "#B59461",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Protected-Gateway: this scene never reads, embeds, previews or probes the Titan app or collection.",
+        "The coin shown is generic or fictional; no real piece, valuation or record is depicted."
+      ]
+    },
+    "midas": {
+      "id": "midas",
+      "name": "Midas",
+      "v41Title": "Midas",
+      "districtId": "harbor",
+      "v41": {
+        "ordinal": 39,
+        "tier": "G",
+        "status": "PROTECTED",
+        "privacyClass": "Protected-Gateway",
+        "refs": [
+          "§9.1 ledger row 39",
+          "§9.2 brief 39 (midas)",
+          "§8 district table: Harbor",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Counting house",
+        "entry": "The entrance below the three arches",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Measured calm: the mood of a room where nothing is rushed because everything is counted.",
+        "architecturalThreshold": "A stone entrance below three round arches of the counting house, each arch carrying its own long shadow.",
+        "signatureVisual": "Three arches whose shadows pass across the floor and meet in one line only at a particular angle of light; ledger-like stone slabs but no numbers.",
+        "signatureSound": "A page turn, distant water slap, and a bare stone room tone."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "water-gangway",
+          "pilotStyleRef": null,
+          "description": "The sun passes through each of the three arches in sequence like a slow tide table; the camera glides below them as the shadows align and the middle door appears."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "poi",
+            "door"
+          ],
+          "axes": {
+            "trigger": "tilt",
+            "medium": "stone",
+            "reveal": "align"
+          },
+          "description": "Tilt the light angle by dragging the pointer; at the alignment a fourth shadow forms a doorway. The alignment never encodes any value."
+        },
+        "applicationTransition": "The three shadows converge to a single line that becomes the gateway's header rule.",
+        "returnExperience": "The arches' shadows have moved slightly as the day's light advances."
+      },
+      "reducedMotionAlternative": "Shadows shown aligned as a still; 150 ms crossfade to the gateway; no animation at all while the gateway loads.",
+      "palette": {
+        "accent": "#A89368",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Protected-Gateway: no balance, figure, account or financial state may appear; the scene never reads Midas.",
+        "The interior stays neutral and launches the protected route only."
+      ]
+    },
+    "icarus": {
+      "id": "icarus",
+      "name": "Icarus",
+      "v41Title": "Icarus",
+      "districtId": "harbor",
+      "v41": {
+        "ordinal": 40,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 40",
+          "§9.2 brief 40 (icarus)",
+          "§8 district table: Harbor",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Signal tower",
+        "entry": "The watch stair at the base of the signal tower",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Vigilant humility: reaching high, keeping a clear view of the sun.",
+        "architecturalThreshold": "A stone watch stair winding around the base of the signal tower toward its shuttered lantern.",
+        "signatureVisual": "A signal lantern with brass shutters that cast a rotating fan of pearl light over the harbor; an unhurried wax-white feather drifting down.",
+        "signatureSound": "Wind in rope, shutter clacks, a low gull cry, and in the far distance the faint bell of a harbour buoy."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "water-gangway",
+          "pilotStyleRef": null,
+          "description": "A signal lantern atop the tower opens its shutters in a decorative code and the camera climbs the watch stair spiral toward it; at the top a single feather drifts past the lens."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "mechanism",
+            "reward-visual"
+          ],
+          "axes": {
+            "trigger": "crank",
+            "medium": "brass",
+            "reveal": "fan"
+          },
+          "description": "Work the shutter handle to steer the fan of light across the harbor; the signals are decorative and never encode market data. The feather spins to rest when the fan crosses it."
+        },
+        "applicationTransition": "The lantern's fan narrows to a single beam and the app's journal opens in its light.",
+        "returnExperience": "The feather lands on the stair and stays until the next visit."
+      },
+      "reducedMotionAlternative": "Lantern fan fixed at one angle; 150 ms crossfade to the app; shutters operated only by a labelled button.",
+      "palette": {
+        "accent": "#A0A4A8",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "Trading journal only: no market data, symbols or trading controls appear; the scene is decorative."
+      ]
+    },
+    "odyssey": {
+      "id": "odyssey",
+      "name": "Odyssey",
+      "v41Title": "Odyssey",
+      "districtId": "harbor",
+      "v41": {
+        "ordinal": 41,
+        "tier": "A",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 41",
+          "§9.2 brief 41 (odyssey)",
+          "§8 district table: Harbor",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Flagship",
+        "entry": "The gangway at the gilded rail",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Departure longing: the pull of the unvisited, and the pleasure of provisioning for it.",
+        "architecturalThreshold": "The gangway rising to the gilded rail of the flagship, moored at the stone quay in a bank of sea fog.",
+        "signatureVisual": "A gilded rail along the bow with a chart table holding an inked sea chart of an invented sea; fog banks drifting across the deck.",
+        "signatureSound": "Rigging creaks, water against the hull, and an optional single low horn."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "water-gangway",
+          "pilotStyleRef": null,
+          "description": "Sea fog parts as the camera crosses the gangway; the gangway lifts behind it and the deck's chart table unrolls a sea chart that the camera dives into like a window."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "narrative",
+            "discovery"
+          ],
+          "axes": {
+            "trigger": "cast",
+            "medium": "rope",
+            "reveal": "unfurl"
+          },
+          "description": "Cast off the stern line to feel the deck sway; open the chart table to unroll an invented chart that draws a route as you trace it. No real location or trip is shown."
+        },
+        "applicationTransition": "The chart expands to the viewport and its inked lines become the app's itinerary rails.",
+        "returnExperience": "The gangway is lowered again and the chart is rolled; the exterior ship sits slightly differently against the quay."
+      },
+      "reducedMotionAlternative": "Ship still at the quay with gangway lowered; 150 ms crossfade into the app; the chart is a static image with a text caption.",
+      "palette": {
+        "accent": "#8BA3A8",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No real destination, itinerary, date, companion or absence signal appears in any scene."
+      ]
+    },
+    "quartermaster": {
+      "id": "quartermaster",
+      "name": "Quartermaster",
+      "v41Title": "Quartermaster",
+      "districtId": "harbor",
+      "v41": {
+        "ordinal": 42,
+        "tier": "B",
+        "status": "LINKED",
+        "privacyClass": "Private-Local",
+        "refs": [
+          "§9.1 ledger row 42",
+          "§9.2 brief 42 (quartermaster)",
+          "§8 district table: Harbor",
+          "§8.2 district motif grammar",
+          "§3.1 craft tokens"
+        ]
+      },
+      "exterior": {
+        "landmark": "Bonded warehouse",
+        "entry": "The warehouse arch behind the bales",
+        "source": "city-atlas/atlas.json"
+      },
+      "identity": {
+        "emotionalCharacter": "Orderly plenty: the quiet satisfaction of a store that has been kept ready without anyone making a fuss.",
+        "architecturalThreshold": "A wide stone arch at the rear of the bonded warehouse, hidden behind a wall of stacked bales and crates.",
+        "signatureVisual": "Stacked crates stencilled with generic marks, chalk tallies on a beam, and a hoist rope with a block-and-tackle mechanism.",
+        "signatureSound": "Crates thudding, rope on pulley, and a heavy timber door rolling."
+      },
+      "journey": {
+        "entryTransition": {
+          "styleFamily": "water-gangway",
+          "pilotStyleRef": null,
+          "description": "A block-and-tackle lifts a crate overhead and swings it clear to reveal the arch behind it as the camera slides along the stacked bales and passes beneath the hanging crate."
+        },
+        "environmentalInteraction": {
+          "primitives": [
+            "mechanism",
+            "secret-passage"
+          ],
+          "axes": {
+            "trigger": "haul",
+            "medium": "rope",
+            "reveal": "swing"
+          },
+          "description": "Haul the rope to lift the crate and swing it clear; the arch behind it is the entry. Counts and marks are generic, not stock."
+        },
+        "applicationTransition": "The crate's stencilled mark enlarges to the app's header and the bales become its list rows.",
+        "returnExperience": "The crate is lowered at a new spot and the tallies read the same."
+      },
+      "reducedMotionAlternative": "Crate already lifted and arch open as a still; 150 ms crossfade into the app; the rope operated by a labelled button.",
+      "palette": {
+        "accent": "#9C8E78",
+        "accentRole": "replaces only the accent token (V4.1 §3.1); semantic and contrast tokens unchanged"
+      },
+      "boundaries": [
+        "No real inventory, shipments, carrier or delivery data is shown."
+      ]
+    }
+  }
+}

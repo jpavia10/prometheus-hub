@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Points of interest: a quay you can read, with optional stories (Grok interaction lab)</title>
+<meta name="description" content="Isolated demo of the point-of-interest, optional-narrative and visual-discovery-reward primitives. Self-contained, fictional content only.">
+<style>
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:local("Outfit"),url("../../../../../kit/fonts/outfit-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url("../../../../../kit/fonts/outfit-latin-500-normal.woff2") format("woff2")}
+:root{--ink:#10161C;--deep:#0A0F14;--slate:#19232A;--pearl:#EAE5D9;--mute:#B4C0C6;--accent:#BF9964;font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(130% 90% at 50% 25%,#18222B 0%,var(--ink) 55%,var(--deep) 100%);color:var(--pearl)}
+body{min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{padding:12px 16px 4px;max-width:3600px;width:100%;margin:0 auto}
+h1{font-size:clamp(18px,2.2vw,28px);font-weight:500;margin:0 0 2px}
+.sub{margin:0;color:var(--mute);font-size:14px;line-height:1.45;max-width:76ch}
+main{flex:1;display:grid;gap:12px;padding:8px 16px 16px;max-width:3600px;width:100%;margin:0 auto;grid-template-columns:minmax(0,1fr);align-content:start}
+.stagewrap{position:relative;min-width:0}
+.stage{position:relative;width:100%;height:min(48dvh,calc(100vw * .8));min-height:300px;overflow:hidden;border-radius:14px;border:1px solid #ffffff14;touch-action:pan-y;cursor:grab;background:#0d1520}
+.stage:focus-visible{outline:2px solid var(--pearl);outline-offset:3px}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nav{position:absolute;bottom:10px;display:flex;gap:8px;z-index:2}
+.nav.l{left:10px}.nav.r{right:10px}
+.nav button{background:#10161Ccc;backdrop-filter:blur(4px)}
+.panel{background:linear-gradient(180deg,#19232Acc,#141c22cc);border:1px solid #ffffff14;border-radius:14px;padding:14px 16px;display:grid;gap:10px;align-content:start;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:48px;min-width:48px;padding:0 16px;border-radius:12px;border:1px solid #ffffff22;background:var(--slate);color:var(--pearl);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+button:hover{background:#22303a}
+button:focus-visible,[role=button]:focus-visible,summary:focus-visible{outline:2px solid var(--pearl);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+h2{font-size:18px;font-weight:500;margin:0}
+.line{margin:0;font-size:15px;line-height:1.55}
+.story{border-left:2px solid var(--accent);padding:2px 0 2px 12px;font-size:15px;line-height:1.6;color:var(--pearl)}
+.story[hidden]{display:none}
+.fict{display:inline-block;font-size:12px;color:var(--accent);border:1px solid #bf996466;border-radius:99px;padding:1px 10px;margin-bottom:4px}
+.note{font-size:14px;line-height:1.5;color:var(--mute);margin:0}
+.tag{display:inline-block;font-size:12px;color:var(--mute);border:1px solid #ffffff22;border-radius:99px;padding:2px 10px;margin:0 4px 4px 0}
+ul.places{list-style:none;margin:0;padding:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+ul.places button{width:100%}
+details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-size:15px}
+.poi{cursor:pointer}
+.poi .hit{fill:transparent}
+.poi .ring{fill:none;stroke:#EAE5D9;stroke-opacity:.0;stroke-width:3}
+.poi:focus{outline:none}
+.poi:focus-visible .ring,.poi.sel .ring{stroke-opacity:.95}
+.poi.seen .core{fill-opacity:1}
+.glint{animation:gl 3.4s ease-in-out infinite}
+@keyframes gl{0%,100%{opacity:.35}50%{opacity:.95}}
+.rm .glint{animation:none;opacity:.7}
+.rm *{transition:none!important}
+@media (min-width:1000px) and (min-aspect-ratio:3/2){
+  main{grid-template-columns:minmax(0,1fr) minmax(340px,460px);align-items:start}
+  .stage{height:min(calc(100dvh - 140px),calc((100vw - 520px) * .42))}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .sub{display:none}header{padding-top:6px}
+  main{grid-template-columns:minmax(0,1fr) minmax(280px,380px);padding-top:2px;align-items:start}
+  .stage{height:calc(100dvh - 56px);min-height:0}
+  .panel{max-height:calc(100dvh - 56px);overflow:auto;padding:8px 12px;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){.glint{animation:none;opacity:.7}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Points of interest: a quay you can read, with optional stories</h1>
+  <p class="sub">Drag to look along the quay, or use the arrows. Touch any glint to inspect it. The short line is always enough; the story is yours to open. The place and every story are invented for this demo. Opening a story quietly draws a thread to the thing it mentions, with no counter and nothing to complete.</p>
+</header>
+<main>
+  <div class="stagewrap">
+    <div class="stage" id="stage" tabindex="0" role="group" aria-label="Panorama of an invented quay. Arrow keys look left and right. The places are also listed below the picture.">
+      <svg id="svg" preserveAspectRatio="xMinYMid slice" aria-hidden="false"></svg>
+      <div class="nav l"><button id="pl" type="button" aria-label="Look left">&#9664;</button></div>
+      <div class="nav r"><button id="pr" type="button" aria-label="Look right">&#9654;</button></div>
+    </div>
+  </div>
+  <section class="panel" aria-label="Inspector">
+    <div id="insp" role="region" aria-live="polite" aria-label="Selected place">
+      <h2 id="ititle">The Lantern Quay (invented)</h2>
+      <p class="line" id="iline">A harbour front lit by lanterns, drawn for this demo. Touch a glint to look closer.</p>
+      <div class="btns" id="ibtns" hidden>
+        <button id="story" type="button" aria-expanded="false">Read the story (optional)</button>
+        <button id="close" type="button">Close</button>
+      </div>
+      <div class="story" id="itext" hidden></div>
+    </div>
+    <details>
+      <summary>Places on the quay (text equivalent)</summary>
+      <ul class="places" id="places"></ul>
+    </details>
+    <div class="btns"><button id="rm" type="button" aria-pressed="false">Reduce motion</button></div>
+    <p class="note"><span class="tag">demo</span><span class="tag">interactive geometry, not prerecorded</span><span class="tag">no external assets</span><span class="tag">fictional place and stories</span></p>
+  </section>
+</main>
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg", $=function(i){return document.getElementById(i);};
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function rnd(i){var x=Math.sin(i*91.7+13.3)*43758.5453;return x-Math.floor(x);}
+var W=2400,H=1000,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var lat=window.__lat=[]; function probe(e){var t0=e.timeStamp;requestAnimationFrame(function(){var mc=new MessageChannel();mc.port1.onmessage=function(){lat.push({type:e.type,ms:performance.now()-t0});if(lat.length>600)lat.shift();};mc.port2.postMessage(0);});}
+["pointerdown","pointermove","keydown","click"].forEach(function(t){document.addEventListener(t,probe,{capture:true,passive:true});});
+var svg=$("svg"),stage=$("stage");
+var defs=el("defs",{},svg);
+var g1=el("linearGradient",{id:"sky",x1:0,y1:0,x2:0,y2:1},defs);el("stop",{offset:0,"stop-color":"#0a111a"},g1);el("stop",{offset:.55,"stop-color":"#16222d"},g1);el("stop",{offset:1,"stop-color":"#2a3944"},g1);
+var g2=el("linearGradient",{id:"sea",x1:0,y1:0,x2:0,y2:1},defs);el("stop",{offset:0,"stop-color":"#1a2731"},g2);el("stop",{offset:1,"stop-color":"#080d12"},g2);
+var g3=el("radialGradient",{id:"lg"},defs);el("stop",{offset:0,"stop-color":"#EAD9B4","stop-opacity":.7},g3);el("stop",{offset:1,"stop-color":"#BF9964","stop-opacity":0},g3);
+// layers: parallax factor k (apparent motion = k * pan)
+var L=[{k:.15},{k:.4},{k:.7},{k:1}];L.forEach(function(l){l.g=el("g",{},svg);});
+// sky (extends beyond 2400 so parallax never exposes an edge)
+el("rect",{x:-1200,y:-100,width:W+2400,height:640,fill:"url(#sky)"},L[0].g);
+for(var i=0;i<90;i++)el("circle",{cx:-600+rnd(i)*(W+1200),cy:20+rnd(i+300)*340,r:.8+rnd(i+700)*1.8,fill:"#EAE5D9",opacity:.18+rnd(i+900)*.5},L[0].g);
+el("circle",{cx:1500,cy:150,r:52,fill:"#dfe6ea",opacity:.85},L[0].g);el("circle",{cx:1522,cy:138,r:46,fill:"#14202b"},L[0].g);
+// far hills and skyline
+var far="M-1200,560 ";for(var x=-1200;x<=W+1200;x+=120)far+="L"+x+","+(480+Math.sin(x/230)*40+rnd(x)*30)+" ";far+="L"+(W+1200)+",600 L-1200,600Z";el("path",{d:far,fill:"#121c26"},L[1].g);
+for(var b=0;b<40;b++){var bx=-500+b*95+rnd(b)*30,bh=90+rnd(b+40)*170;el("rect",{x:bx,y:560-bh,width:50+rnd(b+80)*40,height:bh+40,fill:"#16222d",opacity:.9},L[1].g);}
+// mid city: houses, lit windows, a tower, a dome
+for(var m=0;m<26;m++){var mx=-300+m*108+rnd(m+200)*20,mh=150+rnd(m+250)*190,mw=72+rnd(m+300)*40;
+  el("rect",{x:mx,y:640-mh,width:mw,height:mh+60,fill:"#1b2935"},L[2].g);
+  el("path",{d:"M"+(mx-4)+","+(640-mh)+" L"+(mx+mw/2)+","+(640-mh-28)+" L"+(mx+mw+4)+","+(640-mh)+"Z",fill:"#243545"},L[2].g);
+  for(var wy=0;wy<Math.floor(mh/46);wy++)for(var wx=0;wx<2;wx++)if(rnd(m*31+wy*7+wx)>.45)el("rect",{x:mx+14+wx*mw/2.2,y:640-mh+16+wy*44,width:12,height:18,fill:"#EAD9B4",opacity:.6+rnd(m+wy)*.3},L[2].g);}
+// foreground: quay deck and sea
+el("rect",{x:-1200,y:760,width:W+2400,height:300,fill:"url(#sea)"},L[3].g);
+el("rect",{x:-1200,y:700,width:W+2400,height:70,fill:"#202d37"},L[3].g);el("rect",{x:-1200,y:700,width:W+2400,height:6,fill:"#3a4b58"},L[3].g);
+for(var p=0;p<14;p++)el("rect",{x:-200+p*190,y:706,width:10,height:60,fill:"#17222b"},L[3].g);
+for(var r=0;r<34;r++)el("path",{d:"M"+(-300+r*90+rnd(r)*30)+","+(790+rnd(r+9)*180)+" h"+(40+rnd(r+4)*70),stroke:"#EAE5D9","stroke-opacity":.07+rnd(r+99)*.1,"stroke-width":2,fill:"none"},L[3].g);
+// POIs
+var POIS=[
+ {id:"vane",x:360,y:420,t:"The copper weathervane",s:"A copper ship, turned slightly against the wind, on the highest roof on the quay.",story:"The roofers called it the ship that never left. It points where the wind is going, not where it comes from, and the harbour master says that is why the old tide clock keeps better time than the bell.",to:"clock"},
+ {id:"bell",x:790,y:560,t:"The lantern bell",s:"A brass bell hung inside a cage of lantern glass, unrung.",story:"Each lantern on the quay was lit from this one. The bell is not rung for storms any more; it hums if the air is very still, and the lamp-lighters take that as a sign of snow.",to:"stair"},
+ {id:"chair",x:1190,y:690,t:"The ferryman's chair",s:"A worn wooden chair on the deck, facing the water, with a coat hook but no coat.",story:"No one remembers whose chair it was. A kettle once stood by it and a hat on the hook; both were taken away to be mended and never came back, so now the chair keeps its own company, and watches the reflection of the lamp.",to:"lamp"},
+ {id:"mirror",x:1000,y:850,t:"A reflection that disagrees",s:"In the water below the quay, one lantern is reflected a little to the left of where it hangs.",story:"The pilots say the water remembers the lantern's old place before the quay was rebuilt. It is a trick of the swell, of course, but the children bow to it, and the ferryman's chair is set so that its reflection falls on that exact spot.",to:"chair"},
+ {id:"clock",x:1560,y:430,t:"The tide clock mural",s:"A painted clock face on a warehouse wall with a single hand and no numerals.",story:"The hand does not tell the hour, it tells how high the water will stand at noon. The painter left no numerals because she said the sea would not read them. It is repainted each spring by whoever last climbed the stair.",to:"vane"},
+ {id:"stair",x:1880,y:640,t:"The salt stair",s:"Stone steps that descend into the sea, white at the edges where the salt has dried.",story:"The lowest dry step changes with the moon. Someone chalks a small mark on it at dusk, always a leaf, and the next tide takes it away. Nobody has admitted to doing it, and nobody has ever seen it being done.",to:"bell"},
+ {id:"lamp",x:2180,y:520,t:"The harbour lamp",s:"A tall lamp on the last mole, burning a low steady flame behind thick glass.",story:"It is kept lit for ships that no longer call here. The lamp-lighter reasons that a light left burning is the same as a promise left unbroken, and that keeping it costs less than being wrong.",to:"mirror"}
+];
+var byId={};POIS.forEach(function(p){byId[p.id]=p;});
+var threads=el("g",{},L[3].g);
+var poiLayer=el("g",{},L[3].g);
+POIS.forEach(function(p){
+  var g=el("g",{"class":"poi",tabindex:0,role:"button","aria-label":p.t+": "+p.s},poiLayer);
+  p.g=g;p.hit=el("circle",{cx:p.x,cy:p.y,r:60,"class":"hit"},g);
+  el("circle",{cx:p.x,cy:p.y,r:46,fill:"url(#lg)","class":"glint"},g);
+  p.core=el("circle",{cx:p.x,cy:p.y,r:9,fill:"#EAD9B4","fill-opacity":.8,"class":"core"},g);
+  el("circle",{cx:p.x,cy:p.y,r:30,"class":"ring"},g);
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();select(p,true);}});
+});
+// view / pan
+var view={x:0,vw:W,scale:1,max:0};
+function layout(){var b=stage.getBoundingClientRect();var sc=b.height/H;view.scale=sc;view.vw=b.width/sc;view.max=Math.max(0,W-view.vw);if(view.x>view.max)view.x=view.max;
+  var hr=Math.max(60,26/sc);POIS.forEach(function(p){p.hit.setAttribute("r",hr);});apply();}
+function apply(){svg.setAttribute("viewBox",view.x+" 0 "+view.vw+" "+H);L.forEach(function(l){l.g.setAttribute("transform","translate("+(view.x*(1-l.k))+",0)");});
+  $("pl").style.visibility=view.x<=1?"hidden":"visible";$("pr").style.visibility=view.x>=view.max-1?"hidden":"visible";
+  if(view.max===0){$("pl").style.visibility=$("pr").style.visibility="hidden";}}
+function panTo(x,smooth){x=Math.max(0,Math.min(view.max,x));if(!smooth||reduce){view.x=x;apply();return;}var x0=view.x,t0=performance.now();(function f(){var t=Math.min(1,(performance.now()-t0)/450),e=t*t*(3-2*t);view.x=x0+(x-x0)*e;apply();if(t<1)requestAnimationFrame(f);})();}
+var drag=null,moved=0;
+stage.addEventListener("pointerdown",function(e){drag={id:e.pointerId,x:e.clientX,vx:view.x};moved=0;});
+stage.addEventListener("pointermove",function(e){if(!drag||e.pointerId!==drag.id)return;var dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));if(moved>8){stage.setPointerCapture(e.pointerId);panTo(drag.vx-dx/view.scale,false);}});
+function endDrag(e){if(drag&&e.pointerId===drag.id){drag=null;}}
+stage.addEventListener("pointerup",endDrag);stage.addEventListener("pointercancel",endDrag);
+stage.addEventListener("keydown",function(e){if(e.target!==stage)return;if(e.key==="ArrowRight"){e.preventDefault();panTo(view.x+300/1,true);}if(e.key==="ArrowLeft"){e.preventDefault();panTo(view.x-300,true);}});
+stage.addEventListener("wheel",function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();panTo(view.x+e.deltaX/view.scale,false);}},{passive:false});
+$("pl").addEventListener("click",function(){panTo(view.x-view.vw*.6,true);});
+$("pr").addEventListener("click",function(){panTo(view.x+view.vw*.6,true);});
+// selection
+var cur=null,seen={},lines={};
+function select(p,fromList){
+  if(moved>8&&!fromList)return;
+  if(cur)cur.g.classList.remove("sel");cur=p;p.g.classList.add("sel");p.g.classList.add("seen");
+  $("ititle").textContent=p.t;$("iline").textContent=p.s;$("ibtns").hidden=false;
+  var st=$("story");st.setAttribute("aria-expanded","false");st.textContent="Read the story (optional)";$("itext").hidden=true;$("itext").innerHTML="";
+  var c=p.x-view.vw/2;if(p.x<view.x+60||p.x>view.x+view.vw-60||fromList)panTo(c,true);
+  window.__demo.selected=p.id;
+}
+POIS.forEach(function(p){p.g.addEventListener("click",function(){select(p,false);});});
+$("story").addEventListener("click",function(){var p=cur;if(!p)return;var open=$("itext").hidden;$("itext").hidden=!open;this.setAttribute("aria-expanded",String(open));this.textContent=open?"Hide the story":"Read the story (optional)";
+  if(open){$("itext").innerHTML='<span class="fict">Invented story</span><br>';$("itext").appendChild(document.createTextNode(p.story));
+    var key=p.id+">"+p.to;if(!lines[key]){var q=byId[p.to];var path=el("path",{d:"M"+p.x+","+p.y+" Q"+((p.x+q.x)/2)+","+(Math.min(p.y,q.y)-120)+" "+q.x+","+q.y,fill:"none",stroke:"#EAE5D9","stroke-opacity":.55,"stroke-width":3,"stroke-linecap":"round","stroke-dasharray":"2 9"},threads);lines[key]=path;
+      if(!reduce){var len=path.getTotalLength();path.style.transition="none";path.setAttribute("stroke-dasharray",len+" "+len);path.setAttribute("stroke-dashoffset",len);path.getBoundingClientRect();path.style.transition="stroke-dashoffset 1.6s ease";path.setAttribute("stroke-dashoffset",0);setTimeout(function(){path.setAttribute("stroke-dasharray","2 9");path.removeAttribute("stroke-dashoffset");},1700);}}
+    window.__demo.threads=Object.keys(lines).length;}
+});
+$("close").addEventListener("click",function(){var p=cur;if(!p)return;p.g.classList.remove("sel");cur=null;$("ibtns").hidden=true;$("itext").hidden=true;$("ititle").textContent="The Lantern Quay (invented)";$("iline").textContent="Touch a glint to look closer.";p.g.focus({preventScroll:true});});
+var ul=$("places");POIS.forEach(function(p){var li=document.createElement("li"),b=document.createElement("button");b.type="button";b.textContent=p.t;b.addEventListener("click",function(){select(p,true);});li.appendChild(b);ul.appendChild(li);});
+$("rm").addEventListener("click",function(){reduce=!reduce;document.documentElement.classList.toggle("rm",reduce);this.setAttribute("aria-pressed",String(reduce));});
+if(reduce){document.documentElement.classList.add("rm");$("rm").setAttribute("aria-pressed","true");}
+window.addEventListener("resize",layout);layout();
+window.__demo={name:"poi-discovery",ready:true,selected:null,threads:0,view:view,pois:POIS.length};
+})();
+</script>
+</body>
+</html>
