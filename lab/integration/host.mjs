@@ -47,7 +47,17 @@ export function createIntegrationHost({target,storage=null,doc=null,now=()=>Date
   };
   const preview=variant=>disposed||!canRead()?null:director.controller.setPreview(variant?{variant}:null);
   const setAccessibility=patch=>{if(disposed)return null;const s=director.controller.setAccessibility({...patch,locked:!canRead()||patch?.locked===true});syncMute(s);return s;};
-  const setSceneProfile=profile=>{if(disposed)return null;const s=director.controller.setSceneContext({pillarId:profile?.id||null,profile:profile||null});syncMute(s);return s;};
+  // The illustrated table has a separate, fictional clock. Clear both fields on exit.
+  const setSceneProfile=(profile,fiction=null)=>{
+    if(disposed)return null;
+    const table=profile?.id==="interior:mythos"&&profile.fictional===true;
+    const s=director.controller.setSceneContext({
+      pillarId:profile?.id||null,profile:profile||null,
+      fictionalInstantMs:table?Date.UTC(2000,0,1,22):null,
+      fictionalWeather:table&&["rain","snow"].includes(fiction)?fiction:table?"clear":null
+    });
+    syncMute(s);return s;
+  };
   const setGovernorTier=tier=>{if(disposed)return null;return director.controller.setGovernorTier(tier);};
   const onStorage=e=>{if(e.key===null||e.key==="prom.deck.wx"||e.key==="prom.deck.profile"||e.key==="prometheus.lock.hash"||e.key==="prometheus.lock.open")refresh();};
   const onVisible=()=>{if(!doc?.hidden)refresh();};

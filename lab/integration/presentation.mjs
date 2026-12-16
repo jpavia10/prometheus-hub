@@ -9,12 +9,12 @@ export const lightOf = search => {
 };
 
 // Per-document shell controls. No playback or audio download before a gesture.
-export function bindPresentation(host,mayRead){
+export function bindPresentation(host,mayRead,fictional=false){
   const {world,audioFocus}=host.runtime;
-  const zone=Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  const zone=fictional?"UTC":Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
   host.setPresentation({zone,intensity:.55,muted:true});
   const light=lightOf(location.search);
-  if(light)host.preview(light);
+  if(light&&!fictional)host.preview(light);
   let current=null,sound=null,enabled=false;
   function mute(){
     if(!enabled)return;
@@ -27,7 +27,7 @@ export function bindPresentation(host,mayRead){
     if(s.muted||!mayRead()||document.hidden)mute();
     else sound.update(s,current?.audioProfile);
   });
-  const timer=setInterval(()=>{if(!document.hidden&&mayRead())host.refresh()},60000);
+  const timer=fictional?null:setInterval(()=>{if(!document.hidden&&mayRead())host.refresh()},60000);
   function project(view,profile=null,mask=null){
     const previous=current;
     current=view?.show&&mayRead()?(profile||getSceneProfile(view.id)):null;
@@ -50,7 +50,7 @@ export function bindPresentation(host,mayRead){
     return enabled;
   }
   function choose(value){
-    if(value&&!WORLD_VARIANTS.includes(value))return;
+    if(fictional||(value&&!WORLD_VARIANTS.includes(value)))return;
     host.preview(value||null);
     const url=new URL(location.href);
     if(value)url.searchParams.set("light",value);else url.searchParams.delete("light");

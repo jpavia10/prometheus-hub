@@ -58,7 +58,9 @@ def run(browser, root):
             page.wait_for_function("()=>document.querySelector('#art').naturalWidth===1774")
             if id not in NEUTRAL:
                 page.wait_for_selector('#room[data-world="active"]')
-                assert page.evaluate('window.PrometheusRuntime.world.snapshot().variant')=="rain"
+                if id=="mythos":
+                    assert page.evaluate("()=>{const s=PrometheusRuntime.world.snapshot();return [s.timeMode,s.source,s.weather]}")==["fictional","fictional","clear"]
+                else:assert page.evaluate('window.PrometheusRuntime.world.snapshot().variant')=="rain"
             else:
                 assert page.evaluate('!window.PrometheusRuntime')
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
@@ -68,6 +70,8 @@ def run(browser, root):
                 button=page.locator("#objects button").nth(i)
                 button.click()
                 assert button.get_attribute("aria-pressed")=="true"
+                if id=="mythos":
+                    assert page.evaluate("PrometheusRuntime.world.snapshot().weather")==["clear","rain","snow"][i]
             page.locator("#reset").click()
             page.locator("#objects button").first.click()
             if w in (390,1440,3440):capture(page,id+str(w))
@@ -81,7 +85,7 @@ def run(browser, root):
                 assert not page.locator("#compare").is_visible()
                 assert page.locator("#open").is_visible()==bool(ATLAS['pillars'][id].get("route") and id not in ("titan","midas"))
         print("room",id,"x",len(SIZES),flush=True)
-    for id,idx,check in [("athenaeum",0,"#new"),("athenaeum",1,"#library"),("observatory",0,"#o-chart"),("aether",1,"#pass"),("hearth",1,"#t-phases"),("hermes",1,"#t-search"),("kairos",0,"#t-week")]:
+    for id,idx,check in [("athenaeum",0,"#new"),("athenaeum",1,"#library"),("observatory",0,"#o-chart"),("aether",1,"#pass"),("hearth",1,"#t-phases"),("hermes",1,"#t-search"),("kairos",0,"#t-week"),("argus",1,"#t-add"),("apollo",1,"#t-trend"),("quartermaster",1,"#t-calc"),("icarus",2,"#t-rules")]:
         district=ATLAS["pillars"][id]["district"]
         for w,h in [SIZES[0],SIZES[-1]]:
             page.set_viewport_size(dict(width=w,height=h))

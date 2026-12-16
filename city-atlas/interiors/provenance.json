@@ -401,6 +401,45 @@
       ]
     },
     {
+      "id": "atlas",
+      "district": "foundry-quarter",
+      "title": "The paymaster’s counter",
+      "original": {
+        "name": "atlas-original.png",
+        "size": 3107226,
+        "sha256": "3286486e840746e89b5f29778715ec14fc315523b8b1f1b50ffcdcda47f3e30d",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "atlas-8192.png",
+        "size": 35623730,
+        "sha256": "4485ebeb209525d1a44006f5cb688ad2964a059989b2e50e90d0d54d01595588",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "atlas.webp",
+          "size": 425074,
+          "sha256": "89c530f162484391fcc2c321044b7bd50884bf090c86f7b6a8667f4e3a4b6519",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "atlas-low.webp",
+          "size": 100378,
+          "sha256": "53ba21ea44eb05920b2e1c23e78e6ab70ef5a4cfb5b846e90dc22b150467ee41",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
       "id": "bastion",
       "district": "hearth-district",
       "title": "The watch house",
@@ -433,6 +472,45 @@
           "name": "bastion-low.webp",
           "size": 76830,
           "sha256": "4e184a9a7c8f3653a55bc817032bd0ecabfe4d8bc3fc6e5a733ebb367e7645a5",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "calliope",
+      "district": "theatre",
+      "title": "The poet’s loggia",
+      "original": {
+        "name": "calliope-original.png",
+        "size": 3228666,
+        "sha256": "e6808e396447d8730cd0b21784ec86b2de85f1ebb5733840814e27ed2d8bc22f",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "calliope-8192.png",
+        "size": 36943213,
+        "sha256": "e832c05205d970a4454d4483023d98e1cbaf7b72ae823e0f728be9dd7cb7626e",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "calliope.webp",
+          "size": 449206,
+          "sha256": "789313e4075c6f1782eda6be998cd6b09265b9286ce4c41be808426605e79dfd",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "calliope-low.webp",
+          "size": 100222,
+          "sha256": "9a5baa73912c1af2cc04574836a09acd0687594ac47aff82ea0fb684d4eb61b6",
           "format": "WEBP",
           "width": 896,
           "height": 448
@@ -518,6 +596,45 @@
       ]
     },
     {
+      "id": "daedalus",
+      "district": "foundry-quarter",
+      "title": "The inventor’s mill",
+      "original": {
+        "name": "daedalus-original.png",
+        "size": 3089381,
+        "sha256": "b1242796afe9a4557b01e9e7a6923101d41702f14891271a735882715784ac71",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "daedalus-8192.png",
+        "size": 34661236,
+        "sha256": "34888476075a899c763ceb09a1d371589f1f5cba372035eb7cc67e877a1ea534",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "daedalus.webp",
+          "size": 408252,
+          "sha256": "901f325dc87626f22ba34881efb7a2775941fa33b491ba85e7c206123b2ae5dd",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "daedalus-low.webp",
+          "size": 92928,
+          "sha256": "e40113944fa41f2a3ec207630af9071fcd6fc256a5c708fba5a537902de49214",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
       "id": "demeter",
       "district": "hearth-district",
       "title": "The hillside nursery",
@@ -557,6 +674,45 @@
       ]
     },
     {
+      "id": "dionysia",
+      "district": "theatre",
+      "title": "The velvet circle",
+      "original": {
+        "name": "dionysia-original.png",
+        "size": 3174542,
+        "sha256": "625c8603cd03b83fba4058130c46fe51d136913175f156345846c0adca3472d3",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "dionysia-8192.png",
+        "size": 36151889,
+        "sha256": "5463f0cd9ef9febafc6759390decea79af6812f4c9baf1d461055a253f07d4f5",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "dionysia.webp",
+          "size": 422380,
+          "sha256": "6bbc5aa0ba3f7ba32614963c58ad09cde8f8f69a10b2d99477865870f7b8e880",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "dionysia-low.webp",
+          "size": 94468,
+          "sha256": "91509aa98410137dc576681ff2012ca3c3eb3d99ee1763fb9b719fc07fe08e6d",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
       "id": "elysium",
       "district": "sanctum",
       "title": "The still garden",
@@ -589,6 +745,123 @@
           "name": "elysium-low.webp",
           "size": 87604,
           "sha256": "29724cf3717c209357f2913dcf61f3ce29af2f1bdea5d821c9ec66cbcc853355",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "forge",
+      "district": "foundry-quarter",
+      "title": "The iron vine",
+      "original": {
+        "name": "forge-original.png",
+        "size": 3008291,
+        "sha256": "4fee8ed429303916e483ce0b28b707f62a68d12ea02f97d2f51cb6fe31db4b0d",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "forge-8192.png",
+        "size": 33919029,
+        "sha256": "dd3ca72d0f87469daec35e4968347794dd90a5606b1f37b2926f94ac17d3a86b",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "forge.webp",
+          "size": 381178,
+          "sha256": "616ed2ba0c552e436ca60ab2e67926fb5dc93acce66762f28b0c4b5d2be01981",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "forge-low.webp",
+          "size": 87188,
+          "sha256": "5e5139f40f5d1a1ccad60482d238ce90c61251b998d9caa433660c2d237acf71",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "foundry",
+      "district": "foundry-quarter",
+      "title": "The shipwright’s loft",
+      "original": {
+        "name": "foundry-original.png",
+        "size": 3161773,
+        "sha256": "527feae1063be3b7098f5acc6b98971d920d43c34b54d1fdeea2056abd4fcfcb",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "foundry-8192.png",
+        "size": 35596286,
+        "sha256": "32949d9ebbec3208714d7e945bc8bb41e8ce0480ba73242ecfd25a713599452a",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "foundry.webp",
+          "size": 430110,
+          "sha256": "fe00faa786e7a6b532c013ead542bfe40754ff764854f85ec46bea5927f15607",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "foundry-low.webp",
+          "size": 100934,
+          "sha256": "8fd33bc85e63b260a39432778d12432dd3d6ac600d9191bc5f8ff64b91ada3be",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "games",
+      "district": "theatre",
+      "title": "The games loggia",
+      "original": {
+        "name": "games-original.png",
+        "size": 3067624,
+        "sha256": "8fb4d10f51bc43cc0549fd282d09217f951c101ad4c69a07a19db52483d41f11",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "games-8192.png",
+        "size": 34855662,
+        "sha256": "4ba0acb8bd173be7bf01d0fcb7593fff91c7622004c7e331436d06a70f7917b2",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "games.webp",
+          "size": 400188,
+          "sha256": "fc98d82311d68f4ea27ef832d287b7322e43f633d62cdf51c55f44b783a37906",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "games-low.webp",
+          "size": 95152,
+          "sha256": "f0c9ac78503a07cae7f9b8135d24094cb3eba0cfe5dd0d7ad92d9d12e826e461",
           "format": "WEBP",
           "width": 896,
           "height": 448
@@ -713,6 +986,84 @@
       ]
     },
     {
+      "id": "icarus",
+      "district": "harbor",
+      "title": "The signal tower",
+      "original": {
+        "name": "icarus-original.png",
+        "size": 3044011,
+        "sha256": "6082e72a9ce915e10a11dee3b2a8782a6e45e16ecdd70e95fa06742f1491d277",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "icarus-8192.png",
+        "size": 34126811,
+        "sha256": "9bb485f640ded81382baaaa7581f7c970ddc10b0d1bf49035d7bd3552ffad84b",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "icarus.webp",
+          "size": 367896,
+          "sha256": "d2aaf43c0ebf3cc0d334902b1726f8c70473fac6b51044aca90f6e4ccc2123ff",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "icarus-low.webp",
+          "size": 82942,
+          "sha256": "c784e75d505fa41755694ee789b1a15cdf184f8df804e8b30a0061310af2e666",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "iris",
+      "district": "foundry-quarter",
+      "title": "The harbor painter",
+      "original": {
+        "name": "iris-original.png",
+        "size": 3137735,
+        "sha256": "b92ddca986b4d4339dcb592b44be4444697f6c6f599300794ba5474df99b82a7",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "iris-8192.png",
+        "size": 35402794,
+        "sha256": "9d6d48e1044d0e7036bd97e4ae05e4af4227fdc28f9cb9ff01b754d716651d9c",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "iris.webp",
+          "size": 428250,
+          "sha256": "ddb02c930edb83db3156fc125469ce88d5b4c66862005f2f5de0a26f916f85dc",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "iris-low.webp",
+          "size": 101032,
+          "sha256": "ebed558e4eeb48a8fff3830252acce86f24a39f44ad0ed2420ac183abf31ced0",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
       "id": "kairos",
       "district": "agora",
       "title": "The hour keeper",
@@ -791,6 +1142,84 @@
       ]
     },
     {
+      "id": "midas",
+      "district": "harbor",
+      "title": "The laurel doors",
+      "original": {
+        "name": "midas-original.png",
+        "size": 2894829,
+        "sha256": "61cbfff66690285f611a0cce68c0da293acbbb1b1a9b8f4460076d67a42b6207",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "midas-8192.png",
+        "size": 31751877,
+        "sha256": "4219ac3605e9992c5dcbcdaf95fb1d82e72c5bbd25356b42f9f13bb885cd0574",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "midas.webp",
+          "size": 323648,
+          "sha256": "d6c6bd97e809f591b3409cb0d79431e182cc625a85f429dc33ab774c60f4aa19",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "midas-low.webp",
+          "size": 69394,
+          "sha256": "ea39fc66e0902f5f8da272f6bd54073a478e046b523d262ba356c7b4ab81a2c0",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "mythos",
+      "district": "theatre",
+      "title": "The world in miniature",
+      "original": {
+        "name": "mythos-original.png",
+        "size": 2935522,
+        "sha256": "ddd8b77f8f01babfb2eb53a59dbaa31c4e9bf59eb184fabbf54fc3520f5b0539",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "mythos-8192.png",
+        "size": 33620814,
+        "sha256": "9a8ce8b8a579edcaaccb68d768fa227f37edcedd971eb7f220e550784f06db8d",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "mythos.webp",
+          "size": 364456,
+          "sha256": "86d4afc47fa70f6b969d66448a77ee1148442eb6d46b6d2e53bdec3a7f5f9909",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "mythos-low.webp",
+          "size": 77022,
+          "sha256": "93202deabf1fa777253c627b2d75cea97ab0ed32d9070b81285e6998806a8b22",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
       "id": "observatory",
       "district": "sanctum",
       "title": "The meridian dome",
@@ -823,6 +1252,123 @@
           "name": "observatory-low.webp",
           "size": 64334,
           "sha256": "bc3b7a0d141c54b1d2fd5f6ed9ad402d5baa173dcc85a7cbacb4369b9355375a",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "odyssey",
+      "district": "harbor",
+      "title": "The navigator’s cabin",
+      "original": {
+        "name": "odyssey-original.png",
+        "size": 3152233,
+        "sha256": "e27c2b8e4eb48a6c6c41ca49ecc35458c1dd8b268b3e44c6ba69b5bc5d76592b",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "odyssey-8192.png",
+        "size": 36272146,
+        "sha256": "ecfb3100b7595db86be4f653fda714319a3c48d34bfba6ff0beab5d9d97cd8be",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "odyssey.webp",
+          "size": 432876,
+          "sha256": "656b647e31f5d9d211b035ce29a712ea158ac6d564bc7bdc8f1dc41db013de8b",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "odyssey-low.webp",
+          "size": 97290,
+          "sha256": "1c297e6b687eee75f0014216154a092adffdf4dfb9653bca3f13fb4521ddab5b",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "orpheus",
+      "district": "theatre",
+      "title": "The harp terrace",
+      "original": {
+        "name": "orpheus-original.png",
+        "size": 3096589,
+        "sha256": "fe9d176b58c05fb3b50a94fe27c8834f4485ca0dfc8972cda91c717c6fb73afd",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "orpheus-8192.png",
+        "size": 35930465,
+        "sha256": "73fdbf844b2ac2d717252643df43713514d338f932611d57f2aab581107c7379",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "orpheus.webp",
+          "size": 419452,
+          "sha256": "b0ad3c813ced317953de479f31091eb1181324b6005bc3bcdfa2de050a3ab37d",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "orpheus-low.webp",
+          "size": 98556,
+          "sha256": "d55a6b3c2c8f11bcb84f95c73e7bff7f8601151f9788c234fd50521984a08faa",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "piano",
+      "district": "theatre",
+      "title": "The painted keyboard",
+      "original": {
+        "name": "piano-original.png",
+        "size": 2895839,
+        "sha256": "0f5ae6d9b45f9a094cd3a1638859ed5a39a2013529af6d875b73322df50b9099",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "piano-8192.png",
+        "size": 33048972,
+        "sha256": "ed51e6e0ecfe4e5c6ab35392fdda770ca453a916321887d89d3e4b14e11a0bbc",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "piano.webp",
+          "size": 346430,
+          "sha256": "1a03c2a6384c0f0b241ddf0ee2cac36a22b92bda2083f19684259283fb4fc65d",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "piano-low.webp",
+          "size": 79762,
+          "sha256": "89931b553b632d246b0f7499c5ef312845bdda2a31e548b03ab0d7963eb40c50",
           "format": "WEBP",
           "width": 896,
           "height": 448
@@ -947,6 +1493,45 @@
       ]
     },
     {
+      "id": "quartermaster",
+      "district": "harbor",
+      "title": "The receiving hall",
+      "original": {
+        "name": "quartermaster-original.png",
+        "size": 3268752,
+        "sha256": "e4391bc21c486c182fb7931c51a60a4b4cdecbc9425104b81ba43a1162d878fc",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "quartermaster-8192.png",
+        "size": 36489501,
+        "sha256": "69e4a0021c18a2c1d4c81ff3239c20c917ad051eeebd53901d017cef619cc2e1",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "quartermaster.webp",
+          "size": 446494,
+          "sha256": "88cfd2b1a16f03dddd509208b061827ba0212834e0f10499856e7a2e39d090f7",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "quartermaster-low.webp",
+          "size": 101378,
+          "sha256": "4de5f2c595fa9b09bb9f00af9e706f0c7129614cea5009a28a1d5175fe1d2be1",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
       "id": "records",
       "district": "civic-forum",
       "title": "The registry arcade",
@@ -1018,6 +1603,45 @@
           "name": "selling-low.webp",
           "size": 99360,
           "sha256": "6304c8218f8d49a7b662264b31f877c72ca1ee5e2ea216cb3ab8b1b9927b3434",
+          "format": "WEBP",
+          "width": 896,
+          "height": 448
+        }
+      ]
+    },
+    {
+      "id": "titan",
+      "district": "harbor",
+      "title": "The bronze treasury",
+      "original": {
+        "name": "titan-original.png",
+        "size": 3053371,
+        "sha256": "68dac65e62d6f9e84b112010f7f7c5bce88630803e4686bf0cd5da4bbd938b74",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887
+      },
+      "archivalEnlargement": {
+        "name": "titan-8192.png",
+        "size": 33424400,
+        "sha256": "464335573929dba3c844710f7008321d309109c9aa108974ce4a2f4fdfc8a1bb",
+        "format": "PNG",
+        "width": 8192,
+        "height": 4096
+      },
+      "runtime": [
+        {
+          "name": "titan.webp",
+          "size": 358496,
+          "sha256": "a60ae204c93c3a89865f991c924162995ed4c84f3f78d9c57d944bcb39d08deb",
+          "format": "WEBP",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "name": "titan-low.webp",
+          "size": 75434,
+          "sha256": "9bcb64bc2d8ca1842ccbd78c59b8b463ded43120aec219a87ac07cc48163c9a3",
           "format": "WEBP",
           "width": 896,
           "height": 448

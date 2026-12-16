@@ -33,6 +33,7 @@ function frame(){
 }
 function choose(i,focus=false){
   selected=i;
+  session?.cue(i);
   const item=room.objects[i];
   target=item;
   if(focus)zoom=Math.max(1.22,zoom);
@@ -95,6 +96,7 @@ function events(){
   $("split").oninput=e=>$("compare").style.setProperty("--split",e.target.value+"%");
   $("pair").onclick=()=>compare(true);$("done").onclick=()=>compare(false);
   $("variant").value=light();
+  $("variant").parentElement.hidden=!!room.fiction||!!room.neutral;
   $("variant").onchange=e=>{
     query.set("light",e.target.value);session?.controls.choose(light());navigate();gallery.close();frame();
   };
@@ -144,7 +146,7 @@ async function environment(){
   const {mask}=descriptor;
   const profile=Object.freeze({...descriptor.profile,audioProfile:getSceneProfile(place.district).audioProfile});
   const ctrl=new AbortController();
-  const host=createIntegrationHost({target:window,doc:document,storage:localStorage,mayRead:permitted,reducedMotion:isStill(),saveData:!!navigator.connection?.saveData});
+  const host=createIntegrationHost({target:window,doc:document,storage:room.fiction?null:localStorage,mayRead:permitted,reducedMotion:isStill(),saveData:!!navigator.connection?.saveData});
   let mount,controls;
   const visible=()=>permitted()&&!document.hidden&&!stopped;
   const camera=()=>{
@@ -161,8 +163,10 @@ async function environment(){
     if(session?.dispose===dispose)session=null;
   };
   try{
-    host.setSceneProfile(profile);controls=bindPresentation(host,permitted);
-    session={camera,sync,controls,dispose};
+    controls=bindPresentation(host,permitted,!!room.fiction);
+    const cue=i=>{if(room.fiction){host.setSceneProfile(profile,room.fiction[i]);mount?.project();}};
+    host.setSceneProfile(profile,room.fiction?.[selected]);
+    session={camera,sync,controls,dispose,cue};
     $("apertures").style.clipPath=room.openings?'path("'+room.openings+'")':"inset(100%)";
     mount=await mountScene($("effects"),{world:host.runtime.world,profile,signal:ctrl.signal,
       assets:{interiorMask:mask,glass:$("shade"),layer:$("light"),weather:$("weather"),

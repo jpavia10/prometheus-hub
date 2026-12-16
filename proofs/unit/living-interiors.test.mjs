@@ -77,3 +77,35 @@ test("flame base is invariant during camera-independent wind and phase changes",
   roots=[];tips=[];paintWick(c,wick,1,-1,.6);
   assert.deepEqual(at,wick.slice(0,2));assert.deepEqual(roots,initial);assert.notDeepEqual(tips,top);
 });
+test("table preview uses fictional weather and clears it on exit, even under an atlas preview",async()=>{
+  const {createIntegrationHost}=await import("../../lab/integration/host.mjs");
+  const host=createIntegrationHost({target:{},audioFocus:{setMuted(){}},storage:null,now:()=>Date.UTC(2026,6,1,12)});
+  try{
+    const profile=describeRoom("mythos",getSceneProfile("interior:mythos")).profile;
+    host.preview("rain");
+    host.setPresentation({zone:"UTC"});
+    for(const [value,expected] of [[null,"clear"],["rain","rain"],["snow","snow"],["unknown","clear"]]){
+      const s=host.setSceneProfile(profile,value);
+      assert.equal(s.timeMode,"fictional");assert.equal(s.source,"fictional");
+      assert.equal(s.weather,expected);
+    }
+    const out=host.setSceneProfile(getSceneProfile("city"));
+    assert.equal(out.source,"artistic");assert.equal(out.variant,"rain");
+  }finally{host.dispose();}
+});
+test("room art and published derivatives match the complete canonical roster",async()=>{
+  const {createHash}=await import("node:crypto");
+  const rows=JSON.parse(read("city-atlas/interiors/provenance.json")).plates;
+  assert.deepEqual([...ROOM_IDS].sort(),Object.keys(atlas.pillars).sort());
+  assert.deepEqual(rows.map(r=>r.id),[...ROOM_IDS].sort());
+  for (const row of rows){
+    assert.equal(row.district,atlas.pillars[row.id].district);
+    assert.equal(row.title,roomFor(row.id).title);
+    assert.deepEqual(row.runtime.map(r=>r.name),[row.id+".webp",row.id+"-low.webp"]);
+    for (const file of row.runtime){
+      const bytes=read("city-atlas/interiors/plates/"+file.name);
+      assert.equal(bytes.length,file.size);
+      assert.equal(createHash("sha256").update(bytes).digest("hex"),file.sha256);
+    }
+  }
+});
