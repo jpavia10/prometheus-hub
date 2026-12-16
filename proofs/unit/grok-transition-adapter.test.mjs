@@ -1,7 +1,7 @@
 /* Unit tests for the transition integration adapter and runtime-contract adapter (Grok, 14 Dec 2026). Pure functions only. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classify, descriptorPath, takeNote, putNote, decorate, decideOnLoad, genericDescriptor, LATE_MS, KEYS } from "../../lab/transitions/adapter/adapter.mjs";
+import { classify, descriptorPath, takeNote, putNote, noteReferenceTime, decorate, decideOnLoad, genericDescriptor, LATE_MS, KEYS } from "../../lab/transitions/adapter/adapter.mjs";
 import { validateDescriptor, planTransition } from "../../lab/transitions/plan.mjs";
 import fs from "node:fs";
 
@@ -68,4 +68,19 @@ test("decorate: forward keeps the descriptor valid and paced; return is procedur
     assert.deepEqual(d, load(descriptorPath(id)), "never mutates");
   }
   assert.deepEqual(validateDescriptor(genericDescriptor("kairos", "Kairos | Prometheus")), []);
+});
+
+
+test("return note freshness uses new navigation start, but BFCache uses current wall time", () => {
+  const s = mem(), departure = 10000, navStart = 10100, slowLoad = 20100;
+  putNote(s, KEYS.last, { id: "hearth" }, departure);
+  const last = takeNote(s, KEYS.last, noteReferenceTime(slowLoad, navStart));
+  assert.equal(last.id, "hearth");
+  assert.equal(decideOnLoad({ page: { kind: "hub" }, navType: "back_forward", last }).play, "return");
+  putNote(s, KEYS.last, { id: "hearth" }, departure);
+  assert.equal(takeNote(s, KEYS.last, noteReferenceTime(slowLoad, navStart, true)), null, "restored document rejects stale note");
+  putNote(s, KEYS.ret, { from: "hearth" }, departure);
+  assert.equal(takeNote(s, KEYS.ret, noteReferenceTime(26000, 19000)), null, "stale at navigation start is still rejected");
+  assert.equal(noteReferenceTime(slowLoad, NaN), slowLoad);
+  assert.equal(noteReferenceTime(slowLoad, slowLoad + 3000), slowLoad);
 });

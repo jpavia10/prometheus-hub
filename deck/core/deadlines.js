@@ -7,6 +7,7 @@
       interface, no backdrop) so its deadlines reach the bus without a visit. One frame at a time, pages come from the offline cache.
    3. keepData(): asks the browser to keep this site's storage (navigator.storage.persist) so it is not cleared under storage pressure. */
 
+import {boundedResource} from "./boot-resources.js";
 const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const KINDS = new Set(["federal holiday", "tax deadline", "clock change"]);
 
@@ -14,17 +15,31 @@ const KINDS = new Set(["federal holiday", "tax deadline", "clock change"]);
     30 California / Kern rows pushed after), loaded once as a script from this site (the offline cache serves it too). */
 function kairosFixed() {
   if (Array.isArray(window.KAIROS_FIXED)) return Promise.resolve(window.KAIROS_FIXED);
-  return new Promise((ok) => {
-    const s = document.createElement("script"); s.src = "./pillars/kairos/fixed-dates.js"; s.async = true;
-    s.onload = () => ok(Array.isArray(window.KAIROS_FIXED) ? window.KAIROS_FIXED : []); s.onerror = () => ok([]);
+  return boundedResource(signal=>new Promise(ok=>{
+    const s=document.createElement("script");
+    s.src="./pillars/kairos/fixed-dates.js";s.async=true;
+    let finished=false;
+    const end=value=>{
+      if(finished)return;finished=true;
+      signal.removeEventListener("abort",abort);
+      s.onload=s.onerror=null;s.remove();ok(value);
+    };
+    const abort=()=>end([]);
+    s.onload=()=>end(Array.isArray(window.KAIROS_FIXED)?window.KAIROS_FIXED:[]);
+    s.onerror=abort;
+    if(signal.aborted){abort();return;}
+    signal.addEventListener("abort",abort,{once:true});
     document.head.appendChild(s);
-  });
+  }),[]);
 }
 
 /** The core's fixed dates plus Kairos's, deduplicated. Rows whose kind is an agency name become kind "deadline" with that agency kept. */
 export async function referenceDeadlines() {
-  const core = await fetch("./deck/data/fixed-dates.json").then((r) => (r.ok ? r.json() : [])).catch(() => []);
-  const kai = await kairosFixed().catch(() => []);
+  const [raw,kai]=await Promise.all([
+    boundedResource(signal=>fetch("./deck/data/fixed-dates.json",{signal}).then(r=>r.ok?r.json():[]),[]),
+    kairosFixed().catch(()=>[]),
+  ]);
+  const core=Array.isArray(raw)?raw:[];
   const seen = new Set(); const out = [];
   for (const r of [...core, ...kai]) {
     if (!r || !/^\d{4}-\d{2}-\d{2}$/.test(r.date || "") || !r.name) continue;

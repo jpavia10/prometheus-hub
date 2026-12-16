@@ -64,6 +64,10 @@ export function takeNote(store, key, now = Date.now(), want = null) {
   if (want && n.id !== want) return null;
   return n;
 }
+/** New documents use the current navigation start; BFCache restores use the current wall clock. */
+export function noteReferenceTime(now, timeOrigin, restored = false) {
+  return !restored && Number.isFinite(timeOrigin) && timeOrigin > 0 && timeOrigin <= now ? Math.round(timeOrigin) : now;
+}
 export function putNote(store, key, data, now = Date.now()) { try { store.setItem(key, JSON.stringify({ ...data, t: now })); return true; } catch { return false; } }
 
 /** Decorate a descriptor for this journey: direction, atmosphere (from the runtime contract) and pacing. Never mutates. */
@@ -191,7 +195,7 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
   if (page.kind === "pillar" && isJourneyId(page.id)) on(win, "pagehide", () => { if (blocked()) clearNotes(); else putNote(ss, KEYS.last, { id: page.id }); });
   on(win, "pagehide", () => invalidate("pagehide"));
   // Restored from the back/forward cache: drop any veil left from the departure, then maybe play the way home.
-  on(win, "pageshow", (e) => { hideVeil(); if (e.persisted) { log("bfcache-restore", {}); onLoad("back_forward"); } });
+  on(win, "pageshow", (e) => { hideVeil(); if (e.persisted) { log("bfcache-restore", {}); onLoad("back_forward", true); } });
 
   // ---- 2. Arrival / return ----
   let journey = null;
@@ -229,13 +233,17 @@ export function installAdapter({ player, root, hereHref, runtime = null, win = w
   function navType() { try { const n = win.performance.getEntriesByType("navigation")[0]; return n ? n.type : "navigate"; } catch { return "navigate"; } }
   function locked() { try { return !!doc.getElementById?.("pk-lock") || (!!win.localStorage.getItem("prometheus.lock.hash") && win.sessionStorage.getItem("prometheus.lock.open") !== "1"); } catch { return true; } }
   function firstFire() { const ff = win.FirstFire; if (ff && ff.active) return true; try { return !win.localStorage.getItem(FIRST_FIRE_SEEN) && !(win.navigator.connection && win.navigator.connection.saveData); } catch { return false; } }
-  function onLoad(type = navType()) {
+  function onLoad(type = navType(), restored = false) {
     if (blocked()) { neutralize("protected"); return null; }
     const now = Date.now();
     // A pending note must have been fresh when THIS navigation started (not when a slow page finally ran its scripts).
     const pending = page.kind === "pillar" ? takeNote(ss, KEYS.pending, type === "back_forward" ? now : Math.round(win.performance.timeOrigin), page.id) : null;
-    const ret = page.kind === "hub" ? takeNote(ss, KEYS.ret, now) : null;
-    const last = page.kind === "hub" ? takeNote(ss, KEYS.last, now) : null;
+    // A full history navigation can take longer than FRESH_MS to load the Hub.
+    // Qualify the departure note at navigation start, not script execution.
+    // A restored document still has its OLD timeOrigin, so use now for BFCache.
+    const reference = noteReferenceTime(now, win.performance.timeOrigin, restored);
+    const ret = page.kind === "hub" ? takeNote(ss, KEYS.ret, reference) : null;
+    const last = page.kind === "hub" ? takeNote(ss, KEYS.last, reference) : null;
     const dec = decideOnLoad({ page, navType: type, pending, ret, last, locked: locked(), firstFire: firstFire(), sinceNavStartMs: win.performance.now(), lateMs });
     log("load", { page: page.kind + (page.id ? ":" + page.id : ""), navType: type, decision: dec.play || "none", why: dec.why || null, pending: !!pending, returnNote: !!ret, lastNote: !!last, sinceNavStartMs: Math.round(win.performance.now()) });
     if (dec.play === "arrival") return play("arrival", dec.id, { from: dec.from, how: pending && pending.how, tapToScriptMs: pending ? now - pending.t : null, tapToNavStartMs: pending ? Math.round(win.performance.timeOrigin - pending.t) : null });
