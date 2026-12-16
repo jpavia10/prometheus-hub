@@ -6,7 +6,11 @@
    keeps the world's own time, a market whose price follows a standing, a kind of promise, a law the watch can only
    enforce at slack water, something to learn and somewhere to rest; the party promises, rests, keeps its word, buys what
    the storyteller offers at the engine's price and takes a key unseen. A second branch from that point breaks its word,
-   is seen taking the key and pays the full price.
+   is seen taking the key and pays the full price. Then people get minds and motives (R30, R31): Orrin wants to learn the
+   sluice hours, Sefa works them out at the quay and tells him (a telling the engine checks), and his wish is fulfilled;
+   the Tollkeepers fear their standing falling. In the hasty branch the same people diverge: the law is broken in sight,
+   the Tollkeepers act on their fear as their author wrote, a telling by someone who doesn't know yet is refused, and
+   Orrin is never told.
    Isolation: everything is saved under the sandbox keys (prometheus.mythos.sandbox.*), never the player's own worlds.
    runCampaign({ storage }) returns the transcript and the worlds; run directly, it prints the transcript as Markdown.
    Synthetic data only. */
@@ -38,7 +42,7 @@ export function runCampaign({ storage = memoryStorage(), seed = 11 } = {}) {
     if (!p.ok) fail(`${action}: ${(p.errors || []).join(" | ")}`);
     const r = M.commit(w, w.rev, p, { now: now() });
     if (!r.ok) fail(`${action}: ${r.error}`);
-    note(stage, action, { story: (r.entry.story || []).map((b) => b.text), changes: (r.entry.changes || []).map((c) => `${c.label}: ${c.from} → ${c.to}`), rev: r.world.rev });
+    note(stage, action, { story: (r.entry.story || []).map((b) => b.text), kinds: (r.entry.story || []).map((b) => b.kind), changes: (r.entry.changes || []).map((c) => `${c.label}: ${c.from} → ${c.to}`), rev: r.world.rev });
     return save(r.world);
   };
   const tell = (w, intent, stage) => {
@@ -51,6 +55,16 @@ export function runCampaign({ storage = memoryStorage(), seed = 11 } = {}) {
     note(stage, `(told) ${intent}`, { story: (r.entry.story || []).map((b) => b.text), changes: (r.entry.changes || []).map((c) => `${c.label}: ${c.from} → ${c.to}`), why: s.why, rev: r.world.rev,
       outcome: ((t.proposal.rolls || []).find((x) => x.outcome) || {}).outcome || null });
     return save(r.world);
+  };
+
+  /* the minds and motives the player adds (R30, R31), the same in the main world and in the hasty branch; every id fixed */
+  const mindsAndMotives = (x) => {
+    x = define(x, { op: "addRule", item: { id: "ru-marks", name: "The sluice marks", when: "at Low Quay", then: "Sefa learns The sluice hours", once: true,
+      text: "Sefa holds the key's tide table against the marks cut in the quay's sluice gate." } });
+    x = define(x, { op: "addMotive", item: { id: "mo-orrin", who: "Orrin", motive: "wants to learn The sluice hours" } });
+    x = define(x, { op: "addMotive", item: { id: "mo-toll", who: "Tollkeepers", motive: "fears Tollkeepers Standing <= -3", when: "Archive Law is broken",
+      unless: "fact: The Tollkeepers bar the lower locks", does: "fact: The Tollkeepers bar the lower locks", text: "they bar the lower locks before more is lost" } });
+    return save(x);
   };
 
   /* 1. a blank world: nothing but a name until the player defines it */
@@ -147,6 +161,18 @@ export function runCampaign({ storage = memoryStorage(), seed = 11 } = {}) {
   w = play(w, "go to Sunken Archive", "travel with the tide");
   w = play(w, "get the Lock key", "a law, a theft and something learned");
 
+  /* 9. minds and motives (R30, R31): the party's people come to know things of their own, and people want and fear
+     things. Orrin wants to learn the sluice hours; Sefa works them out at the quay and tells him, a telling the engine
+     checks; the Tollkeepers fear their standing falling and, the turn their law is broken in sight, act on that fear as
+     their author wrote. The same definitions go into the hasty branch below, where the law is broken and the fear acts. */
+  w = mindsAndMotives(w);
+  note("people with minds and motives", "Sefa can work out the sluice hours at the quay; Orrin wants to learn them; the Tollkeepers fear their standing falling.",
+    { minds: M.mindsOf(w).map((x) => `${x.who}: ${x.knows.join(", ") || "nothing yet"}`), motives: M.motivesOf(w).map((x) => `${x.who} ${x.motive} (${x.state})`) });
+  const minded = { rev: w.rev, digest: M.digest(w) };
+  w = play(w, "go to Glass Market", "minds: back through the market");
+  w = play(w, "go to Low Quay", "minds: Sefa works it out");
+  w = play(w, "Sefa tells Orrin about The sluice hours", "minds: a telling, and a wish fulfilled");
+
   /* 6. branch from the decision and play the other choice */
   let b = M.branch(w, decision.rev, { id: "w-hollowmere-kept", name: "Hollowmere · the page kept", now: now() });
   if (!b.ok) fail(b.error);
@@ -162,6 +188,7 @@ export function runCampaign({ storage = memoryStorage(), seed = 11 } = {}) {
   if (!c.ok) fail(c.error);
   c = save(c.world);
   note("branch from the widened world", `Branched from revision ${widened.rev}.`, { matches: M.digest(c) === widened.digest || null });
+  c = mindsAndMotives(c);
   c = play(c, "Sefa promises Glass Market to come to Glass Market within 1 turn", "branch: a promise made in haste");
   c = play(c, "fact: Sefa lingers on the quay", "branch: a promise broken");
   c = play(c, "go to Glass Market", "branch: a market that remembers");
@@ -169,7 +196,11 @@ export function runCampaign({ storage = memoryStorage(), seed = 11 } = {}) {
   c = play(c, "get the Lock key", "branch: a law broken in sight");
   c = play(c, "go to Glass Market", "branch: back to the market");
   c = play(c, "buy Lamp oil at Glass Market", "branch: the full price");
-  return { log, w, b, c, store, blank, decision, closed, undone, widened, offered, undoneTo: before };
+  { const tried = "Sefa tells Orrin about The sluice hours", p = M.step(c, tried);
+    if (p.ok) fail("a telling by someone who doesn't know was allowed");
+    note("branch: a telling refused", tried, { refused: p.errors }); }
+  c = play(c, "go to Low Quay", "branch: Sefa works it out, and no one stops to tell Orrin");
+  return { log, w, b, c, store, blank, decision, closed, undone, widened, offered, minded, undoneTo: before };
 }
 
 /* run directly: print the transcript as Markdown for reviewers */
@@ -181,6 +212,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     for (const s of e.story || []) out.push(`- ${s}`);
     if ((e.changes || []).length) out.push("", "Changes: " + e.changes.join("; "));
     if (e.outcome) out.push("", `The dice: ${e.outcome}.`);
+    const para = (t) => out.push(...(out[out.length - 1] === "" ? [] : [""]), t);
+    if ((e.minds || []).length) para("Who knows what: " + e.minds.join("; "));
+    if ((e.motives || []).length) para("Motives: " + e.motives.join("; "));
+    if ((e.refused || []).length) para("Refused: " + e.refused.join(" "));
     out.push("");
   }
   process.stdout.write(out.join("\n"));
