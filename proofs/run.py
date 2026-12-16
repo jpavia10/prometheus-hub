@@ -36,7 +36,18 @@ with sync_playwright() as p:
     c2 = b.new_context(viewport={"width": 384, "height": 832}, timezone_id="America/Los_Angeles", locale="en-US"); p2 = c2.new_page(); p2.on("pageerror", lambda e: errs.append("core: " + str(e)))
     if MOCK:
         p2.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); p2.route("https://api.weather.gov/**", lambda route, request: route.abort()); p2.route("**/titan-reliquary/**", lambda route, request: route.abort())
-    p2.goto(f"{URL}?now={NOW}&home=orbit#/", wait_until="load"); p2.wait_for_selector(".realm .rl-pl", timeout=20000); p2.wait_for_selector(".wx-chip", timeout=20000); p2.wait_for_timeout(900)
+    core_requests=[]
+    p2.on("requestfailed",lambda req:core_requests.append({"path":req.url.split("?")[0],"failure":req.failure}))
+    p2.on("response",lambda resp:core_requests.append({"path":resp.url.split("?")[0],"status":resp.status}) if resp.status>=400 else None)
+    try:
+        p2.goto(f"{URL}?now={NOW}&home=orbit#/", wait_until="load"); p2.wait_for_selector(".realm .rl-pl", timeout=20000); p2.wait_for_selector(".wx-chip", timeout=20000); p2.wait_for_timeout(900)
+    except Exception as exc:
+        try:
+            diagnostic=p2.evaluate("""()=>({path:location.pathname,ready:document.documentElement.classList.contains('ready'),deck:!!window.__deck,boot:!!document.querySelector('#boot'),city:!!document.querySelector('#atlas-shell'),locked:!!document.querySelector('#pk-lock'),controller:!!navigator.serviceWorker?.controller})""")
+        except Exception:diagnostic={"unavailable":True}
+        proof("CORE-BOOT","Classic route and deck startup complete",False,json.dumps({"error":str(exc)[:600],"document":diagnostic,"scriptErrors":errs[:8],"failedRequests":core_requests[-20:]}))
+        if OUT:json.dump({"url":URL,"ran":datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"),"clock":NOW,"results":results,"incomplete":True},open(OUT,"w"),indent=1)
+        raise
     ci = p2.evaluate("""async () => { if (document.fonts && document.fonts.ready) await document.fonts.ready;
       const view = document.querySelector('#view'); const card = document.querySelector('.context-card'); const dockTop = document.querySelector('.dock').getBoundingClientRect().top;
       return { ids: [...document.querySelectorAll('.realm .rl-pl')].map((x) => x.dataset.pillar),

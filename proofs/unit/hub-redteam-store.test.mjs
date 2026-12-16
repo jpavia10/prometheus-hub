@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { boundedResource } from '../../deck/core/boot-resources.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 function storage(seed={}, fail=()=>false) {
   const m=new Map(Object.entries(seed));
@@ -11,8 +12,10 @@ function storage(seed={}, fail=()=>false) {
 }
 function load(file,names,localStorage,sessionStorage=storage()) {
   const src=fs.readFileSync(path.join(root,file),'utf8').replace(/\bexport\s+(?=(const|function|async function)\b)/g,'');
-  const ctx=vm.createContext({localStorage,sessionStorage,console});
-  return vm.runInContext(src+'\n;({'+names+'})',ctx,{filename:file});
+  // The VM exercises real storage logic; provide the exact new resource dependency.
+  const moduleSrc = file === 'deck/core/reach.js' ? src.replace('import {boundedResource} from "./boot-resources.js";', '') : src;
+  const ctx=vm.createContext({boundedResource, localStorage,sessionStorage,console});
+  return vm.runInContext(moduleSrc+'\n;({'+names+'})',ctx,{filename:file});
 }
 const backup=keys=>({format:'prometheus-device',keys});
 const cap=(data,schema=1)=>({app:'prometheus-deck',format:1,kind:'capability',capability:'a',schema,data});
