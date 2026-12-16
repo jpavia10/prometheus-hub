@@ -59,19 +59,19 @@ export const ROOMS = deepFreeze({
   polis:interior("The council floor","Relief map and sealed scroll","Open council colonnade",
     "M239 225Q260 105 344 216V310H239Z M473 264Q495 175 543 255V418H473Z M880 0H1410L1430 19L1002 87Z",[
     [1014,604,"City model","Open the civic watchlist and its sources.", ""],
-    [398,716,"Sealed petition","Follow a public proposal through its sources and dates.", ""],
+    [398,716,"Sealed petition","Open the public hearing notebook.", "#po-nform"],
     [1444,433,"The rostrum","Look for the line of sight from the furthest chair to the speaker."]
   ],{lamps:[[555,639,13,69]],reflective:["bronze relief","polished limestone"],audio:[556,638]}),
   records:interior("The registry arcade","Open file drawer","Vine-framed mountain arch",
     "M243 117H342V290H210V185Z M1548 296L1596 252L1680 279V362L1548 386Z",[
     [869,512,"Index drawer","Open the document register.", ""],
-    [441,413,"Reading stand","Compare the stand with the press at the far end of the arcade."],
+    [441,413,"Reading stand","File a document and its source.", "#r-form"],
     [1381,359,"Book press","Follow the screw from the handle to the flat platen."]
   ],{lamps:[[682,315,9,29]],reflective:["reading stand","brass pulls"],audio:[675,322]}),
   privacy:interior("The blue gate","Citrus and shadow","Enclosed courtyard","",[
     [891,468,"Blue gate","Open the privacy workspace.", ""],
     [309,642,"Fountain","Find the reflection of the carved spout inside the basin."],
-    [1500,684,"The brass key","The key is decorative. Access settings live in the application."]
+    [1500,684,"The brass key","Open the account register in Privacy.", "#v-acct-form"]
   ],{foliage:[[1279,148,146,72,"garden"]],pools:["M209 650L330 628L484 643L414 665L270 667Z"],glints:[[338,641,83,18]],flows:[[300,454,300,640,3]],reflective:["fountain"],audio:[300,640]}),
   continuity:interior("The bell chamber","Closed chest","Sheltered stair",
     "M1388 537V185Q1517 -67 1717 148V528Z",[
@@ -81,8 +81,8 @@ export const ROOMS = deepFreeze({
   aegis:interior("The sun seal","Bound registers","Medallion door",
     "M62 255L234 184V493L62 536Z M765 25H1110L1096 74H790Z",[
     [928,421,"Sun medallion","Open Aegis to review coverage.", ""],
-    [194,710,"Blue register","Check the policy terms inside the application.", ""],
-    [418,620,"Ochre register","Review warranties inside the application.", ""]
+    [194,710,"Blue register","Add policy details in Aegis.", "#g-pol"],
+    [418,620,"Ochre register","Review warranties from Hearth and Records.", "#g-war"]
   ],{reflective:["bronze door"],audio:[172,381]}),
   hearth:interior("The miniature house","Armchair and architectural model","Stair and garden threshold",
     "M589 249Q677 83 860 191V346L807 464H600Z",[
@@ -93,14 +93,14 @@ export const ROOMS = deepFreeze({
   garage:interior("The wheelwright","Carriage wheel and tool bench","Carriage house doors",
     "M1529 152V69H1746V394H1529Z M1016 70H1099V147H1016Z",[
     [825,439,"Service wheel","Open the vehicle service workspace.", ""],
-    [1487,609,"Maintenance book","Inspect the maintenance log inside Garage.", ""],
+    [1487,609,"Maintenance book","Record completed maintenance.", "#g-log"],
     [167,314,"Carriage","Follow the brass coachwork and the grain of the wheel. The carriage is illustrative."]
   ],{lamps:[[1717,581,7,22]],reflective:["brass hub","lantern glass"],audio:[1544,409]}),
   bastion:interior("The watch house","Preparedness chest","Mountain lookout",
     "M602 165H725V405H602Z M819 169H962V403H819Z M1044 187H1184V400H1044Z",[
     [871,661,"Supply chest","Check preparedness in Bastion.", ""],
     [159,284,"Pass map","Explore the illustrated terrain. The sky here is decorative."],
-    [1435,213,"Wall lantern","Notice how the light falls on the reserve jars."]
+    [1435,213,"Wall lantern","Check a readiness list against your gear.", "#b-scen"]
   ],{lamps:[[1436,224,8,32],[1109,633,9,26]],reflective:["water flask","lantern glass"],audio:[874,325]}),
   demeter:interior("The hillside nursery","Raised herb bed","Vine lattice and hill temples",
     "M857 234L1070 166V369H859Z M1158 207Q1217 95 1301 174V416H1158Z",[
@@ -141,7 +141,7 @@ export const ROOMS = deepFreeze({
   selling:interior("The merchant’s stall","Nested weights and balance","Arcaded market and fountain",
     "M591 111L1151 81L1214 125L1225 229L933 244L829 194L609 235Z",[
     [885,427,"Brass balance","Open the selling workspace.", ""],
-    [341,714,"Inventory book","Review items inside Selling.", ""],
+    [341,714,"Inventory book","Add an item and estimate fees.", "#s-form"],
     [1161,399,"Fountain","Follow the two thin curtains of water behind the balance."]
   ],{lamps:[[1434,306,10,16]],pools:["M1098 442H1215L1277 447L1113 451Z"],glints:[[1160,444,51,6]],flows:[[1118,364,1112,435,4],[1204,365,1215,439,4]],reflective:["scale pans","bronze weights","fountain"],audio:[1160,426]}),
   kin:interior("The jacaranda court","Branching album and family table","Courtyard tree and sea arch",
