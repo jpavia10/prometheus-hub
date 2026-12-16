@@ -110,7 +110,7 @@
       places: some(w.places), charFields: some(w.charFields), relations: some(w.relations), rules: some(w.rules), events: some(w.events),
       quests: some(w.quests), marks: normMarks(w.marks), items: some(w.items), kinds: some(w.kinds), entities: some(w.entities), agendas: some(w.agendas),
       knowledge: some(w.knowledge), standings: some(w.standings), promiseKinds: some(w.promiseKinds), markets: some(w.markets), laws: some(w.laws),
-      tracks: some(w.tracks) /* R27 */ };
+      tracks: some(w.tracks) /* R27 */, motives: some(w.motives) /* R31 */ };
   }
   /* marks: where the party is, the event waiting for an answer, rules that fire once and have fired, quests done. */
   function normMarks(m) {
@@ -139,6 +139,7 @@
     }
     if (plain(m.broke)) { const keys = Object.keys(m.broke).filter((k) => Number.isSafeInteger(m.broke[k])).sort(); if (keys.length) { out.broke = {}; for (const k of keys) out.broke[k] = m.broke[k]; } } /* R26 */
     if (Array.isArray(m.honoured) && m.honoured.length) out.honoured = m.honoured.slice().sort(); /* R26 */
+    if (Array.isArray(m.ended) && m.ended.length) out.ended = m.ended.slice().sort(); /* R31: motives that have ended */
     if (plain(m.vows)) {
       const keys = Object.keys(m.vows).filter((k) => typeof m.vows[k] === "string" && m.vows[k]).sort();
       if (keys.length) { out.vows = {}; for (const k of keys) out.vows[k] = m.vows[k]; }
@@ -149,7 +150,7 @@
   /* The parts of the state a definition change replaced, kept on its log entry so history can be walked back through it.
      Only parts that changed are kept; a change too large to keep (over LIMITS.prior, or past LIMITS.priorTotal for the whole log) is recorded without it, and history
      before it then can't be rebuilt, as in R1. */
-  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets", "laws", "tracks"];
+  const PRIOR_KEYS = ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets", "laws", "tracks", "motives"];
   function priorOf(before, after) {
     const a = stateOf(before), b = stateOf(after), out = {};
     for (const k of PRIOR_KEYS) if (canonical(a[k] === undefined ? null : a[k]) !== canonical(b[k] === undefined ? null : b[k])) out[k] = a[k] === undefined ? null : clone(a[k]);
@@ -164,8 +165,8 @@
      "quest.<id>" (a quest that's done). slot(w, path) reads, parses and writes the value behind a path. */
   const ID = /^[a-z0-9-]{1,64}$/;
   const r2 = (w) => ["places", "charFields", "relations", "rules", "events", "quests", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets", "laws"].some((k) => some(w[k]));
-  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen|stand|known|vow|stock|broke|honoured|env)\.[a-z0-9-]{1,64}|mind\.[a-z0-9-]{1,64}\.[a-z0-9-]{1,64}|time\.(?:done|lost|opened|known|event|arrive|leave|law)\.[a-z0-9-]{1,64}|time\.rest(?:\.[a-z0-9-]{1,64})?)$/;
-  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile", "learned", "standing", "rest", "time", "promise", "kept", "broken", "trade", "breach", "honoured", "unseen", "environment", "told"];
+  const PATH = /^(?:[a-z][a-z0-9_]{0,31}|(?:char|ent)\.[a-z0-9-]{1,64}\.[a-z][a-z0-9_]{0,31}|(?:rel|rule|quest|item|held|due|agenda|opened|lost|seen|stand|known|vow|stock|broke|honoured|env|motive)\.[a-z0-9-]{1,64}|mind\.[a-z0-9-]{1,64}\.[a-z0-9-]{1,64}|time\.(?:done|lost|opened|known|event|arrive|leave|law)\.[a-z0-9-]{1,64}|time\.rest(?:\.[a-z0-9-]{1,64})?)$/;
+  const BEATS = ["place", "rule", "quest", "event", "choice", "check", "outcome", "item", "omen", "meanwhile", "learned", "standing", "rest", "time", "promise", "kept", "broken", "trade", "breach", "honoured", "unseen", "environment", "told", "motive", "resolved"];
   const lower = (s) => String(s).toLowerCase();
   function work(w) {
     const st = { ...w, values: { ...w.values }, facts: w.facts.slice(), characters: w.characters.map((c) => (c.stats ? { ...c, stats: { ...c.stats } } : { ...c })) };
@@ -427,6 +428,129 @@
     w.marks = { ...w.marks, minds }; settle(w);
   }
   const mindSaid = (ln) => `What ${ln.whoName} knows comes only from the world itself (a rule, an event or a choice) or from being told by someone who knows it ("<Name> tells ${ln.whoName} about ${ln.name}"), so it can't be learned by saying so.`;
+  /* ---------- R31 motives: what a person wants or fears, in the author's own words ----------
+     Opt-in: a world without motives keeps no motives and no marks.ended, so it reads, plays and hashes exactly as before.
+     motives: [{ id, who, aim: "wants"|"fears", what, weight?, unless?, when?, does?, text? }]. who is a person (one of the
+     party's characters or a codex entry). what is what the motive is about, and it must name what the world has: an item
+     ("wants The Lock key": that person holds it), something to learn ("wants to learn The sluice hours": that person
+     knows it), or a condition ("fears Tollkeepers standing <= -2", "wants that fact: the gate is open"). In a motive's own
+     words a bare "knows …", "doesn't know …" or "has …" is its holder's. A motive is open while what it names doesn't
+     hold; it is set aside (quiet) while its "unless" holds ("unless knows The sluice hours"); and it ends for good, with
+     a "resolved" beat and a recorded mark (marks.ended, path "motive.<id>"), on the turn what it names comes about: a want
+     fulfilled, or a fear come true. "Orrin wants The Lock key" / "Orrin fears …" / "Orrin doesn't want …" read in any
+     condition (a pursuit's "while Orrin wants The Lock key", a rule, an event's when), true while that motive is open.
+     A motive with "does" also acts: once per turn at most for each person, at most MOTIVE.acts people a turn, on its own
+     "when" (every turn when it has none), the world picks one of that person's open, ready motives by a draw seeded like
+     every other (weighted by "weight", 1 to 9), and does exactly what its author wrote ("does", in the world's grammar,
+     where a telling is the holder's own and is checked as R30 checks any: "Orrin tells Sefa about The sluice hours"),
+     with a "motive" beat that names who, which motive and what. Nothing else happens that the author didn't write.
+     A motive can't be given, changed or ended by saying so: not by a turn's words nor by a storyteller. */
+  const MOTIVE = { motives: 40, perPerson: 6, acts: 3, weight: 9 };
+  const MOTIVE_COND = /^(.+?)\s+(wants|fears|(?:does\s+not|doesn['’]t|no\s+longer)\s+(?:want|fear)s?)\s+(.+)$/i;
+  const motiveOf = (w, id) => (w.motives || []).find((x) => x.id === id) || null;
+  const motiveWords = (w, mo) => `${actorName(w, mo.who)} ${mo.aim} ${mo.what}`;
+  /** The motive a person holds with these words ("wants", "The Lock key"), or null. */
+  function motiveByWords(w, who, aim, what) {
+    const mine = (w.motives || []).filter((mo) => mo.who === who && mo.aim === aim);
+    const hit = byName(mine, what, (mo) => mo.what);
+    if (hit || !mine.length) return hit;
+    /* the same aim in other words: "to have the Lock key" is "the Lock key", "The sluice hours" is "to learn The sluice hours" */
+    const key = (mo) => { const g = motiveGoal(w, mo); return g.error || !g.kind ? null : g.kind + "|" + lower(g.name); }, k = key({ who, aim, what });
+    return k ? mine.find((mo) => key(mo) === k) || null : null;
+  }
+  let motiveDepth = 0; /* while a motive's own aim or "unless" is read, no motive can be read inside it */
+  const inMotive = (f) => { motiveDepth++; try { return f(); } finally { motiveDepth--; } };
+  /* in a motive's own words, a bare "knows …", "doesn't know …" or "has …" is its holder's */
+  function ownCond(w, mo, text) {
+    const t = String(text == null ? "" : text).trim(), p = personOf(w, mo.who);
+    return p && /^(?:knows|(?:does\s+not|doesn['’]t)\s+know|has|holds|carries)\s+/i.test(t) ? `${p.name} ${t}` : t;
+  }
+  /** motiveGoal(w, motive) -> { test(state), kind, name } | { error }: what a motive is about, read against the world. */
+  function motiveGoal(w, mo) {
+    return inMotive(() => {
+      const p = personOf(w, mo.who);
+      if (!p) return { error: "A motive belongs to someone who isn't in the world." };
+      const t = String(mo.what == null ? "" : mo.what).trim().replace(/[.!]$/, "").trim();
+      let m;
+      if (!t) return { error: "Say what the motive is about." };
+      if ((m = /^that\s+(.+)$/i.exec(t))) return readCond(w, ownCond(w, mo, m[1]));
+      const learn = /^to\s+(?:learn|know|discover|find\s+out)(?:\s+about)?\s+(.+)$/i.exec(t), bare = !/^to\s/i.test(t);
+      if (learn || (bare && some(w.knowledge) && knownByName(w, t))) {
+        const k = knownByName(w, learn ? learn[1] : t);
+        if (!k) return { error: `Nothing called "${(learn ? learn[1] : t).trim()}" can be learned in this world.` };
+        return { test: (s) => mindKnows(s, p.id, k.id), kind: "know", name: k.name };
+      }
+      const hold = /^to\s+(?:have|get|hold|keep|own|carry)\s+(.+)$/i.exec(t);
+      const itemNamed = (x) => itemByName(w, x) || byName(w.items, x, (y) => y.name);
+      if (hold || (bare && itemNamed(t))) {
+        const it = itemNamed(hold ? hold[1] : t);
+        if (!it) return { error: `There's no item called "${hold[1].trim()}".` };
+        if (!(w.characters || []).some((c) => c.id === p.id)) return { error: `Only the party's own people hold items, so write what ${p.name} wants of the ${it.name} as a condition ("that …").` };
+        return { test: (s) => { const x = itemOf(s, it.id); return !!x && x.qty > 0 && x.holder === p.id; }, kind: "have", name: it.name };
+      }
+      const c = readCond(w, ownCond(w, mo, t));
+      return c.error && /isn't a condition I can read/.test(c.error) ? { error: `"${t}" isn't an item, something to learn or a condition this world can read.` } : c;
+    });
+  }
+  const motiveUnless = (w, mo) => inMotive(() => readCond(w, ownCond(w, mo, mo.unless)));
+  /** "open" (what it names doesn't hold), "quiet" (its "unless" holds), "met" (what it names holds; it ends on the next
+      turn) or "ended" (recorded). */
+  function motiveState(w, mo, s) {
+    if (((s && s.marks && s.marks.ended) || []).includes(mo.id)) return "ended";
+    const g = motiveGoal(w, mo);
+    if (g.error) return "quiet"; /* a damaged motive is reported by validation and never acts */
+    if (g.test(s)) return "met";
+    if (has(mo, "unless")) { const u = motiveUnless(w, mo); if (!u.error && u.test(s)) return "quiet"; }
+    return "open";
+  }
+  /** What a motive does when it acts, read against the world: tellings (the holder's own) and effect lists. */
+  function readMotiveDoes(w, mo) {
+    const p = personOf(w, mo.who), parts = [];
+    if (!p) return { error: "A motive belongs to someone who isn't in the world." };
+    for (const raw of String(mo.does == null ? "" : mo.does).split(/\s*;\s*/)) {
+      const c = raw.trim().replace(/[.!]$/, "").trim();
+      if (!c) continue;
+      const tl = readTell(w, c);
+      if (tl) {
+        if (tl.error) return tl;
+        if (tl.by !== p.id) return { error: `What ${p.name} does for a motive is ${p.name}'s own, so a telling in it reads "${p.name} tells <Name> about <something>".` };
+        parts.push({ tell: tl, words: c }); continue;
+      }
+      if (readPromise(w, c)) return { error: "A motive can't make a promise: a promise is given in a turn, by the party or one of its people." };
+      const l = readList(w, c);
+      if (l.error) return l;
+      parts.push({ list: c, words: c });
+    }
+    return parts.length ? { parts } : { error: "Say what they do for it." };
+  }
+  /** motivesOf(world, state?) -> each motive, by name, with its state. [] in a world without motives. */
+  function motivesOf(world, s) {
+    s = s || world;
+    if (!some(world.motives)) return [];
+    return world.motives.map((mo) => ({ id: mo.id, whoId: mo.who, who: actorName(world, mo.who), aim: mo.aim, what: mo.what, motive: `${mo.aim} ${mo.what}`, state: motiveState(world, mo, s),
+      weight: mo.weight || 1, ...(has(mo, "unless") ? { unless: mo.unless } : {}), ...(has(mo, "when") ? { when: mo.when } : {}), ...(has(mo, "does") ? { does: mo.does } : {}), ...(has(mo, "text") ? { text: mo.text } : {}) }));
+  }
+  /* A turn's words or a storyteller's that would give, change or end a motive: "Orrin no longer wants The Lock key",
+     "Orrin gives up on The sluice hours", "Orrin now fears …", or "Orrin wants <something the world has>" where Orrin
+     holds no such motive. Restating a motive Orrin holds, or wanting something the world doesn't have, stays narration. */
+  const MOTIVE_SAID = /^(.+?)\s+(no\s+longer\s+(?:wants?|fears?)|(?:stops?|ceases?|quits?)\s+(?:wanting|fearing)|gives?\s+up(?:\s+on)?(?:\s+(?:wanting|fearing))?|(?:now|also|suddenly|newly|comes?\s+to)\s+(?:wants?|fears?)|begins?\s+to\s+(?:want|fear)|(?:wants?|fears?))\s+(.+)$/i;
+  function motiveClaim(w, clause) {
+    if (!w || !some(w.motives)) return null;
+    const t = String(clause == null ? "" : clause).trim().replace(/[.!]$/, "").trim(), m = MOTIVE_SAID.exec(t);
+    if (!m || findTarget(w, t)) return null;
+    const p = personByName(w, m[1]);
+    if (!p) return null;
+    const verb = lower(m[2]).replace(/\s+/g, " "), aim = /fear/.test(verb) ? "fears" : "wants", what = m[3].trim(), mo = motiveByWords(w, p.id, aim, what);
+    const said = `What ${p.name} wants or fears is the world's own, written by its author; it ends only when what it names comes about in the world, so it can't be given, changed or ended by saying so.`;
+    if (/^(?:wants?|fears?)$/.test(verb)) {
+      if (mo) return null; /* the story may say what a person wants */
+      const g = motiveGoal(w, { who: p.id, aim, what });
+      return g.error ? null : said;
+    }
+    if (/^(?:no longer|stops?|ceases?|quits?|gives? up)/.test(verb)) return mo || motiveByWords(w, p.id, aim === "wants" ? "fears" : "wants", what) ? said : null;
+    const g = motiveGoal(w, { who: p.id, aim, what });
+    return mo || !g.error ? said : null;
+  }
 
   function slot(w, path) {
     if (typeof path !== "string" || !PATH.test(path)) return null;
@@ -544,6 +668,13 @@
       return { path, label: def.label, type: "boolean", def, parse: (raw) => parseValue(def, raw),
         get: (s) => !!(s.marks && s.marks.over && s.marks.over.includes(a.id)), set: (s, v) => setMember(s, "over", a.id, v) };
     }
+    if ((m = /^motive\.([a-z0-9-]{1,64})$/.exec(path))) { /* R31: a motive that has ended */
+      const mo = motiveOf(w, m[1]);
+      if (!mo) return null;
+      const def = { id: "mark", label: `${motiveWords(w, mo)} (ended)`, type: "boolean", default: false };
+      return { path, label: def.label, type: "boolean", def, parse: (raw) => parseValue(def, raw),
+        get: (s) => !!(s.marks && s.marks.ended && s.marks.ended.includes(mo.id)), set: (s, v) => setMember(s, "ended", mo.id, v) };
+    }
     if ((m = /^(rule|quest)\.([a-z0-9-]{1,64})$/.exec(path))) {
       const rule = m[1] === "rule", it = ((rule ? w.rules : w.quests) || []).find((x) => x.id === m[2]);
       if (!it || (rule && it.once !== true)) return null;
@@ -622,6 +753,16 @@
         const k = knownByName(w, m[3]), yes = /^knows$/i.test(m[2]);
         if (!k) return { error: `Nothing called "${m[3].trim()}" can be learned in this world.` };
         return { test: (s) => mindKnows(s, p.id, k.id) === yes };
+      }
+    }
+    /* R31: "Orrin wants The Lock key", "Orrin fears …", "Orrin doesn't want …": true while that motive is open */
+    if (some(w.motives) && (m = MOTIVE_COND.exec(t)) && !findTarget(w, t, true)) {
+      const p = personByName(w, m[1]);
+      if (p) {
+        if (motiveDepth) return { error: "What a motive is about, and its \"unless\", can't depend on a motive." };
+        const aim = /fear/i.test(m[2]) ? "fears" : "wants", yes = /^(?:wants|fears)$/i.test(m[2]), mo = motiveByWords(w, p.id, aim, m[3]);
+        if (!mo) return { error: `${p.name} has no motive "${aim} ${m[3].trim()}" in this world.` };
+        return { test: (s) => (motiveState(w, mo, s) === "open") === yes };
       }
     }
     /* R24: "kept a promise to Sefa", "Mara broke a promise to Sefa", "owes a promise to Harbor Watch" (one still open) */
@@ -927,6 +1068,7 @@
       for (const c of w.presentation || []) if (!/^always$/i.test(c.when)) see(readCond(w, c.when));
       for (const mk of w.markets || []) { if (has(mk, "restock")) see(readTrigger(w, mk.restock)); for (const pr of mk.prices || []) see(readCond(w, pr.when)); }
       for (const l of w.laws || []) if (has(l, "witness")) see(readCond(w, l.witness)); /* R26 */
+      for (const mo of w.motives || []) { see(motiveGoal(w, mo)); if (has(mo, "unless")) see(motiveUnless(w, mo)); if (has(mo, "when")) see(readTrigger(w, mo.when)); } /* R31 */
     } catch (_) { /* a damaged script is reported by validation */ }
     return out;
   }
@@ -1849,6 +1991,8 @@
     if (r) return `so the rule “${r.name}” says`;
     const a = (w.agendas || []).find((x) => x.then === text);
     if (a) return `${actorName(w, a.who)} saw to it`;
+    const mo = (w.motives || []).find((x) => has(x, "does") && x.does.split(/\s*;\s*/).some((c) => c.trim().replace(/[.!]$/, "").trim() === text)); /* R31 */
+    if (mo) return `${actorName(w, mo.who)} saw to it (${mo.aim} ${mo.what})`;
     for (const e of w.events || []) {
       if (e.then === text) return `as ${e.title} came`;
       for (const c of e.choices || []) if (c.then === text || c.else === text) return `after “${c.label}”`;
@@ -2184,6 +2328,20 @@
     if (!optText(a, "text", LIMITS.text)) errs.push(`${a.goal || "A pursuit"}: its line is limited to ${LIMITS.text} characters.`);
     return errs;
   }
+  /* R31: a motive's shape; what it is about, its "unless", "when" and "does" are read against the world in checkScripts */
+  function checkMotive(mo) {
+    if (!plain(mo) || !ID.test(mo.id) || !keysOnly(mo, ["id", "who", "aim", "what", "weight", "unless", "when", "does", "text"])) return ["A motive is damaged."];
+    const errs = [], name = typeof mo.what === "string" ? mo.what : "A motive";
+    if (typeof mo.who !== "string" || !ID.test(mo.who)) errs.push("A motive belongs to someone.");
+    if (mo.aim !== "wants" && mo.aim !== "fears") errs.push(`${name}: a motive is something someone wants or fears.`);
+    if (!okName(mo.what, 200) || /;/.test(mo.what)) errs.push("A motive says what it is about, in up to 200 characters, without semicolons.");
+    if (has(mo, "weight") && (!Number.isSafeInteger(mo.weight) || mo.weight < 1 || mo.weight > MOTIVE.weight)) errs.push(`${name}: a motive's weight is a whole number from 1 to ${MOTIVE.weight}.`);
+    for (const k of ["unless", "when"]) if (!optText(mo, k, 200) || (has(mo, k) && /;/.test(mo[k]))) errs.push(`${name}: bad "${k}".`);
+    if (!optText(mo, "does", LIMITS.text)) errs.push(`${name}: what they do for it is limited to ${LIMITS.text} characters.`);
+    if (!optText(mo, "text", LIMITS.text)) errs.push(`${name}: its line is limited to ${LIMITS.text} characters.`);
+    if (has(mo, "when") && !has(mo, "does")) errs.push(`${name}: "when" says when they act on it, so say what they do.`);
+    return errs;
+  }
   function checkKnowledge(k) {
     if (!plain(k) || !ID.test(k.id) || !keysOnly(k, ["id", "name", "text", "learned"])) return ["Something to learn is damaged."];
     const errs = [];
@@ -2252,6 +2410,7 @@
     errs.push(...listErrs(w, "markets", TRADE.markets, checkMarket, "Markets"));
     errs.push(...listErrs(w, "laws", LAW.laws, checkLaw, "Laws and customs"));
     errs.push(...listErrs(w, "tracks", ENV.tracks, checkTrack, "Environment tracks")); /* R27 */
+    errs.push(...listErrs(w, "motives", MOTIVE.motives, checkMotive, "Motives")); /* R31 */
     if (errs.length) return errs;
     if (some(w.promiseKinds) && new Set(w.promiseKinds.map((k) => lower(k.name))).size !== w.promiseKinds.length) errs.push("Two kinds of promise share a name.");
     const places = w.places || [], cfs = w.charFields || [];
@@ -2294,6 +2453,17 @@
       }
     }
     for (const a of w.agendas || []) if (!actorOf(w, a.who)) errs.push(`"${a.goal}" is pursued by someone who isn't in the world.`);
+    if (some(w.motives)) { /* R31: each motive is someone's, at most MOTIVE.perPerson each, never the same one twice */
+      const count = {}, seen = new Set();
+      for (const mo of w.motives) {
+        if (!personOf(w, mo.who)) { errs.push(`"${mo.aim} ${mo.what}" is held by someone who isn't in the world.`); continue; }
+        count[mo.who] = (count[mo.who] || 0) + 1;
+        const g = motiveGoal(w, mo), k = `${mo.who}|${mo.aim}|${g.kind && !g.error ? g.kind + "|" + lower(g.name) : bareName(mo.what).replace(/^the\s+/, "")}`;
+        if (seen.has(k)) errs.push(`${motiveWords(w, mo)} is defined twice.`);
+        seen.add(k);
+      }
+      for (const who of Object.keys(count)) if (count[who] > MOTIVE.perPerson) errs.push(`${actorName(w, who)} holds up to ${MOTIVE.perPerson} motives.`);
+    }
     const lore = w.knowledge || [];
     if (new Set(lore.map((k) => lower(k.name))).size !== lore.length) errs.push("Two things to learn share a name.");
     if (some(w.standings)) {
@@ -2318,7 +2488,7 @@
     }
     if (has(w, "marks")) {
       const m = w.marks, n = normMarks(m);
-      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done", "due", "over", "opened", "lost", "seen", "known", "time", "vows", "broke", "honoured", "minds"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
+      if (!plain(m) || !keysOnly(m, ["at", "pending", "spent", "done", "due", "over", "opened", "lost", "seen", "known", "time", "vows", "broke", "honoured", "minds", "ended"]) || !n || canonical(n) !== canonical(m)) errs.push("The world's marks are damaged.");
       else {
         if (n.at && !places.some((p) => p.id === n.at)) errs.push("The party is somewhere that isn't in the world.");
         if (n.pending && !(w.events || []).some((e) => e.id === n.pending && some(e.choices))) errs.push("The waiting event isn't in the world.");
@@ -2328,6 +2498,8 @@
         for (const id of n.seen || []) if (!(w.events || []).some((e) => e.id === id && e.once === true)) errs.push("An event marked as happened isn't a once-only event in the world.");
         if (new Set(n.seen || []).size !== (n.seen || []).length) errs.push("The world's marks repeat.");
         if (new Set(n.over || []).size !== (n.over || []).length) errs.push("The world's marks repeat.");
+        for (const id of n.ended || []) if (typeof id !== "string" || !motiveOf(w, id)) errs.push("A motive marked as ended isn't in the world."); /* R31 */
+        if (new Set(n.ended || []).size !== (n.ended || []).length) errs.push("The world's marks repeat.");
         for (const k of ["opened", "lost"]) {
           for (const id of n[k] || []) if (!(w.quests || []).some((q) => q.id === id && (k === "opened" ? has(q, "opens") : has(q, "closes")))) errs.push("A quest's chance is marked but the quest has no such condition.");
           if (new Set(n[k] || []).size !== (n[k] || []).length) errs.push("The world's marks repeat.");
@@ -2404,6 +2576,13 @@
       const l = readList(w, a.then); add(who, l);
       if (!l.error && !l.list.length) errs.push(`${who} does nothing.`);
       if (has(a, "until")) add(who, readCond(w, a.until));
+    }
+    for (const mo of w.motives || []) { /* R31 */
+      const who = `${motiveWords(w, mo)}`;
+      add(who, motiveGoal(w, mo));
+      if (has(mo, "unless")) add(`${who}, unless`, motiveUnless(w, mo));
+      if (has(mo, "when")) add(`${who}, when`, readTrigger(w, mo.when));
+      if (has(mo, "does")) add(`${who}, does`, readMotiveDoes(w, mo));
     }
     for (const c of w.presentation || []) add(`Cue ${c.cue}`, readCond(w, c.when));
     for (const k of w.knowledge || []) if (has(k, "learned")) add(`"${k.name}"`, readCond(w, k.learned));
@@ -2577,7 +2756,7 @@
     if (!Number.isSafeInteger(w.turns) || w.turns < 0) errors.push("The turn count must be a whole number.");
     if (!Array.isArray(w.log) || !w.log.length || w.log.length > LIMITS.log) errors.push(`The log keeps 1 to ${LIMITS.log} entries.`);
     for (const k of Object.keys(w)) if (!["id", "schemaVersion", "rev", "createdAt", "updatedAt", "visibility", "name", "premise", "seed", "fields", "values", "facts", "characters", "turns", "log",
-      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets", "laws", "tracks"].includes(k)) errors.push(`Unknown world property ${k}.`);
+      "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "origin", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets", "laws", "tracks", "motives"].includes(k)) errors.push(`Unknown world property ${k}.`);
     if (!errors.length) errors.push(...checkModel(w));
     /* the history is only worth checking once the current state itself is sound */
     if (!errors.length) errors.push(...historyChecked(w));
@@ -2944,6 +3123,7 @@
     };
     /* R30: one telling, checked against the state as this turn has left it so far, with a beat that names it */
     const told = []; /* who told whom what this turn, for a standing's or a law's "telling …" */
+    const toldLater = []; /* R31: tellings a motive made among the world's reactions, for the reactions' own deeds */
     const tellIt = (tl) => {
       const why = tellRefusal(world, st, tl);
       if (why) { errors.push(why); return; }
@@ -3064,6 +3244,7 @@
       let m;
       if ((m = /^fact\s*[:\-–—]\s*(.+)$/i.exec(clause))) { addFact(m[1].trim()); continue; }
       const claim = lawClaim(world, clause); if (claim) { errors.push(lawClaimError(claim)); continue; } /* R26 */
+      const said = motiveClaim(world, clause); if (said) { errors.push(said); continue; } /* R31 */
       const ln = readLearn(world, clause);
       if (ln && !ln.error) { errors.push(learnSaid(ln)); continue; }
       const tl = readTell(world, clause); /* R30: a telling, the one way a person comes to know something by a turn's own action */
@@ -3241,15 +3422,77 @@
         if (met()) { touch(sl); sl.set(st, true); beat("meanwhile", `${who}: the pursuit is over (${a.goal}).`); }
       }
       stamp();
+      if (some(world.motives)) { motivesAct(moved); stamp(); } /* R31: people act on what they want or fear */
       quests();
       /* R24: promises are judged after the quests, and a kept or broken one's consequences can open, win or lose a quest
          this same turn */
       if (keep()) { stamp(); quests(); }
       discover(); stamp();
       draw(moved); stamp();
-      if (lawful) { lawsJudge(world, lawMid, st, { factsFrom: lawFacts, picked: "", drawn, rested: false, traded: [], told: [], turn: turnNo }, lawIO); stamp(); } /* R26: and the reactions' deeds */
-      /* and what the world's own reactions did (a quest won or lost, an event's effects) ripples last */
-      if (rippling) ripple(mid, midFacts, "", false, []);
+      if (some(world.motives)) { endMotives(); asideMotives(); stamp(); } /* R31: a motive whose aim came about this turn ends */
+      if (lawful) { lawsJudge(world, lawMid, st, { factsFrom: lawFacts, picked: "", drawn, rested: false, traded: [], told: toldLater, turn: turnNo }, lawIO); stamp(); } /* R26: and the reactions' deeds */
+      /* and what the world's own reactions did (a quest won or lost, an event's effects, a motive's telling) ripples last */
+      if (rippling) ripple(mid, midFacts, "", false, toldLater);
+    }
+    /* R31: motives. A motive whose aim has come about ends for good, with a beat that says what came about. */
+    function endMotives() {
+      for (const mo of world.motives || []) {
+        const sl = slot(world, "motive." + mo.id);
+        if (sl.get(st)) continue;
+        const g = motiveGoal(world, mo);
+        if (g.error || !g.test(st)) continue;
+        touch(sl); sl.set(st, true);
+        const who = actorName(world, mo.who);
+        const cond = mo.what.replace(/^that\s+/i, ""), it = g.kind === "have" ? (/^the\s/i.test(g.name) ? g.name : `the ${g.name}`) : "";
+        beat("resolved", mo.aim === "fears" ? `What ${who} feared has come: ${cond}.`
+          : `${who} no longer wants ${mo.what}: ${g.kind === "have" ? `${who} now holds ${it}` : g.kind === "know" ? `${who} now knows ${g.name}` : "it has come about"}.`);
+      }
+    }
+    /* a motive set aside by its "unless" this turn, or taken up again, says so */
+    function asideMotives() {
+      for (const mo of world.motives || []) {
+        if (!has(mo, "unless")) continue;
+        const was = motiveState(world, mo, world), now = motiveState(world, mo, st), who = actorName(world, mo.who);
+        if (was === "open" && now === "quiet") beat("resolved", `${who} sets aside ${mo.aim === "wants" ? "wanting" : "fearing"} ${mo.what}, for now: ${ownCond(world, mo, mo.unless)}.`);
+        else if (was === "quiet" && now === "open") beat("motive", `${who} ${mo.aim} ${mo.what} again.`);
+      }
+    }
+    /* each person with an open motive that is ready acts on one of them, at most MOTIVE.acts people in a turn (who comes
+       first turns with each turn); when a person has more than one, the world's seeded draw picks, by weight */
+    function motivesAct(moved) {
+      endMotives();
+      const fires = (t) => t.kind === "every" ? turnNo % t.n === 0 : t.kind === "journey" ? moved : t.kind === "rest" ? rested : t.kind === "while" ? t.cond.test(st) : !t.cond.test(world) && t.cond.test(st);
+      const ready = (mo) => {
+        if (!has(mo, "does") || motiveState(world, mo, st) !== "open") return false;
+        if (has(mo, "when")) { const t = readTrigger(world, mo.when); if (t.error || !fires(t)) return false; }
+        const d = readMotiveDoes(world, mo);
+        return !d.error && d.parts.every((x) => !x.tell || !tellRefusal(world, st, x.tell));
+      };
+      const holders = [...world.characters, ...(world.entities || [])].filter((p) => world.motives.some((mo) => mo.who === p.id && has(mo, "does")));
+      let acts = 0;
+      for (let i = 0; i < holders.length && acts < MOTIVE.acts; i++) {
+        const p = holders[(i + turnNo - 1) % holders.length], open = world.motives.filter((mo) => mo.who === p.id && ready(mo));
+        if (!open.length) continue;
+        let pick = open[0], note = "";
+        if (open.length > 1) {
+          const total = open.reduce((a, mo) => a + (mo.weight || 1), 0), d = Math.floor(rng(mix(s, world.id, world.rev, "motive", p.id))() * total);
+          let sum = 0;
+          pick = open.find((mo) => (sum += mo.weight || 1) > d);
+          note = ` (drawn from ${open.length} of ${p.name}'s motives, weighing ${pick.weight || 1} in ${total})`;
+        }
+        acts++;
+        const parts = readMotiveDoes(world, pick).parts, words = pick.text ? pick.text.replace(/[.!?]+$/, "") : parts.map((x) => x.words).join("; ");
+        beat("motive", pick.text ? `${p.name} ${pick.aim} ${pick.what}, so ${words}${note}.` : `${p.name} ${pick.aim} ${pick.what}, and acts on it: ${words}${note}.`);
+        for (const x of parts) {
+          if (!x.tell) { runList(x.list, { clamp: true, forced: true }); continue; }
+          const why = tellRefusal(world, st, x.tell);
+          if (why) { beat("motive", `${p.name} can't after all: ${why}`); continue; }
+          const sl = slot(world, `mind.${x.tell.to}.${x.tell.id}`); touch(sl); sl.set(st, true);
+          beat("told", `${x.tell.byName} tells ${x.tell.toName} about ${x.tell.name}.`);
+          toldLater.push(x.tell);
+        }
+      }
+      endMotives();
     }
     function quests() {
       for (const q of world.quests || []) {
@@ -3431,6 +3674,7 @@
     Market: { key: "markets", max: TRADE.markets, prefix: "mk", name: (x, w) => `trade at ${traderName(w, x)}`, check: checkMarket, make: makeMarket },
     Law: { key: "laws", max: LAW.laws, prefix: "lw", name: (x) => x.name, check: checkLaw, make: makeLaw },
     Track: { key: "tracks", max: ENV.tracks, prefix: "tk", name: (x) => `the environment track ${x.name}`, check: checkTrack, make: makeTrack }, /* R27 */
+    Motive: { key: "motives", max: MOTIVE.motives, prefix: "mo", name: (x, w) => `the motive: ${motiveWords(w, x)}`, check: checkMotive, make: makeMotive }, /* R31 */
   };
   const tidy = (v) => (v == null ? "" : String(v).trim());
   const setOpt = (o, k, v) => { const t = tidy(v); if (t) o[k] = t; else delete o[k]; };
@@ -3500,6 +3744,22 @@
     setOpt(a, "until", input.until); setOpt(a, "text", input.text);
     return { item: a };
   }
+  /* R31: { who, motive: "wants The Lock key" } or { who, aim, what }, with weight, unless, when, does and text */
+  function makeMotive(input, w, old) {
+    const t = tidy(input.who === undefined && old ? old.who : input.who);
+    const who = (w.characters || []).find((c) => c.id === t || lower(c.name) === lower(t)) || (w.entities || []).find((e) => e.id === t || lower(e.name) === lower(t));
+    if (!who) return { error: t ? `There's no one called "${t}" to hold that motive.` : "Say whose motive it is." };
+    let aim = tidy(input.aim === undefined && old ? old.aim : input.aim), what = tidy(input.what === undefined && old ? old.what : input.what);
+    const line = /^(wants?|fears?)\s+(.+)$/i.exec(tidy(input.motive));
+    if (line) { aim = /^f/i.test(line[1]) ? "fears" : "wants"; what = line[2].trim().replace(/[.!]$/, "").trim(); }
+    else if (/^wants?$/i.test(aim)) aim = "wants"; else if (/^fears?$/i.test(aim)) aim = "fears";
+    if (aim !== "wants" && aim !== "fears") return { error: "A motive is something someone wants or fears: \"wants The Lock key\", \"fears Tollkeepers standing <= -2\"." };
+    const mo = { id: old ? old.id : tidy(input.id) || newId("mo"), who: who.id, aim, what };
+    const wt = input.weight === undefined && old ? old.weight : input.weight;
+    if (wt !== undefined && wt !== null && tidy(wt) !== "") { const n = Number(tidy(wt)); if (!Number.isSafeInteger(n) || n < 1 || n > MOTIVE.weight) return { error: `A motive's weight is a whole number from 1 to ${MOTIVE.weight}.` }; if (n !== 1) mo.weight = n; }
+    for (const k of ["unless", "when", "does", "text"]) setOpt(mo, k, input[k] === undefined && old ? old[k] : input[k]);
+    return { item: mo };
+  }
   function makeKnowledge(input, w, old) {
     const k = { id: old ? old.id : tidy(input.id) || newId("kn"), name: tidy(input.name === undefined && old ? old.name : input.name) };
     setOpt(k, "text", input.text === undefined && old ? old.text : input.text);
@@ -3557,7 +3817,7 @@
   }
   /** add/update/remove one item of a collection on a working copy of the world, keeping its references whole. */
   function defineItem(next, change) {
-    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest|Item|Agenda|Knowledge|Standing|PromiseKind|Market|Law|Track)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
+    const m = /^(add|update|remove)(Place|Relation|Rule|Event|Quest|Item|Agenda|Knowledge|Standing|PromiseKind|Market|Law|Track|Motive)$/.exec(change.op), verb = m[1], kind = ITEMS[m[2]];
     const items = next[kind.key] || [];
     const i = verb === "add" ? -1 : items.findIndex((x) => x.id === change.id);
     if (verb !== "add" && i < 0) return { error: `That ${m[2].toLowerCase()} isn't in this world.` };
@@ -3575,6 +3835,7 @@
       if (kind.key === "rules" && marks.spent) next.marks = { ...marks, spent: marks.spent.filter((x) => x !== gone.id) };
       if (kind.key === "quests") { const mk = { ...(next.marks || {}) }; for (const k of ["done", "opened", "lost"]) if (mk[k]) mk[k] = mk[k].filter((x) => x !== gone.id); next.marks = mk; }
       if (kind.key === "agendas" && marks.over) next.marks = { ...marks, over: marks.over.filter((x) => x !== gone.id) };
+      if (kind.key === "motives" && marks.ended) next.marks = { ...marks, ended: marks.ended.filter((x) => x !== gone.id) }; /* R31 */
       if (kind.key === "events" && marks.seen) next.marks = { ...marks, seen: marks.seen.filter((x) => x !== gone.id) };
       if (kind.key === "knowledge" && marks.known) next.marks = { ...marks, known: marks.known.filter((x) => x !== gone.id) };
       settle(next);
@@ -3582,7 +3843,8 @@
       return { note: `Removed ${kind.name(gone, next)}` };
     }
     if (verb === "add" && items.length >= kind.max) return { error: `Up to ${kind.max} ${kind.key}.` };
-    const made = kind.make(plain(change.item) ? change.item : {}, next, i >= 0 ? items[i] : null);
+    const old0 = i >= 0 ? items[i] : null;
+    const made = kind.make(plain(change.item) ? change.item : {}, next, old0);
     if (made.error) return made;
     const errs = kind.check(made.item);
     if (errs.length) return { error: errs[0] };
@@ -3594,6 +3856,8 @@
     /* a rule that stops being "once" forgets that it fired */
     if (kind.key === "rules" && !made.item.once && marks.spent) { next.marks = { ...marks, spent: marks.spent.filter((x) => x !== made.item.id) }; settle(next); }
     if (kind.key === "events" && !made.item.once && marks.seen) { next.marks = { ...marks, seen: marks.seen.filter((x) => x !== made.item.id) }; settle(next); }
+    /* R31: a motive that now belongs to someone else, or is about something else, hasn't ended */
+    if (kind.key === "motives" && i >= 0 && marks.ended && (old0.who !== made.item.who || old0.aim !== made.item.aim || old0.what !== made.item.what)) { next.marks = { ...marks, ended: marks.ended.filter((x) => x !== made.item.id) }; settle(next); }
     return { note: `${verb === "add" ? "Added" : "Changed"} ${kind.name(made.item, next)}`, item: made.item };
   }
 
@@ -3691,6 +3955,8 @@
         if (i < 0) return { error: "That entry isn't in the codex." };
         const aim = (next.agendas || []).find((a) => a.who === change.id);
         if (aim) return { error: `${ents[i].name} is pursuing "${aim.goal}". Remove that first.` };
+        const moved = (next.motives || []).find((x) => x.who === change.id); /* R31 */
+        if (moved) return { error: `${ents[i].name} ${moved.aim} ${moved.what}. Remove that motive first.` };
         if ((next.standings || []).some((x) => x.who === change.id)) return { error: `${ents[i].name} holds a standing toward the party. Remove that first.` };
         if (tradeBlock(next, "who", change.id)) return { error: tradeBlock(next, "who", change.id) };
         if (lawBlock(next, change.id)) return { error: lawBlock(next, change.id) }; /* R26 */
@@ -3764,6 +4030,8 @@
         if (kept) return { ok: false, code: "invalid", error: `${next.characters[i].name} holds the ${kept.name}. Give it to someone else first.` };
         const aim = (next.agendas || []).find((a) => a.who === change.id);
         if (aim) return { ok: false, code: "invalid", error: `${next.characters[i].name} is pursuing "${aim.goal}". Remove that first.` };
+        const moved = (next.motives || []).find((x) => x.who === change.id); /* R31 */
+        if (moved) return { ok: false, code: "invalid", error: `${next.characters[i].name} ${moved.aim} ${moved.what}. Remove that motive first.` };
         note = `Removed ${next.characters[i].name}`; next.characters.splice(i, 1);
         break;
       }
@@ -3785,7 +4053,8 @@
       case "addStanding": case "updateStanding": case "removeStanding":
       case "addPromiseKind": case "updatePromiseKind": case "removePromiseKind":
       case "addMarket": case "updateMarket": case "removeMarket":
-      case "addLaw": case "updateLaw": case "removeLaw": {
+      case "addLaw": case "updateLaw": case "removeLaw":
+      case "addMotive": case "updateMotive": case "removeMotive": { /* R31 */
         const r = defineItem(next, change);
         if (r.error) return { ok: false, code: r.code || "invalid", error: r.error };
         note = r.note;
@@ -3896,7 +4165,7 @@
     const name = tidy(opts.name) || `${world.name} · from turn ${st.turns}`.slice(0, LIMITS.name);
     const w = { id: opts.id || newId("w"), schemaVersion: SCHEMA, rev: 1, createdAt: at, updatedAt: at, visibility: "private-local", name, premise: world.premise,
       seed: mix(world.seed, world.id, rev, "branch") };
-    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets", "laws", "tracks"]) if (st[k] !== undefined) w[k] = clone(st[k]);
+    for (const k of ["fields", "values", "facts", "characters", "places", "charFields", "relations", "rules", "events", "quests", "marks", "presentation", "items", "kinds", "entities", "agendas", "knowledge", "standings", "promiseKinds", "markets", "laws", "tracks", "motives"]) if (st[k] !== undefined) w[k] = clone(st[k]);
     w.turns = 0;
     /* what was foretold keeps its distance: "3 turns from now" stays 3 turns from the branch's first turn */
     if (w.marks && w.marks.due) for (const id of Object.keys(w.marks.due)) {
@@ -4117,6 +4386,7 @@
       verbs, values,
       names: { places: (world.places || []).map((p) => p.name), people: world.characters.map((c) => c.name), items: (world.items || []).map((x) => x.name), codex: (world.entities || []).map((e) => e.name) },
       ...(some(world.knowledge) ? { minds: mindsOf(world).map((x) => ({ who: x.who, knows: x.knows })) } : {}), /* R30: names only */
+      ...(some(world.motives) ? { motives: motivesOf(world).map((x) => ({ who: x.who, motive: x.motive, state: x.state })) } : {}), /* R31: names only */
       render: { now: all.filter(live).map((c) => c.id), later: all.filter((c) => !live(c)).map((c) => ({ id: c.id, ...(c.fallback ? { standsIn: c.fallback } : {}) })) },
       environment: { fictional: true, cues: env, note: "This world's weather, light and sound are its own. Real-world weather, time and place are never read here and never decide what happens.", ...envManifest(world) },
       limits: { effects: 8, facts: 4, cues: 6, narration: 600 },
@@ -4133,6 +4403,7 @@
         ...(some(world.promiseKinds) ? ["Keep or break a promise by saying so: it is kept only when its condition holds and broken only when its turn ends without it.", "Promise anything to someone the world doesn't have, or anything the world can't check."] : []),
         ...(some(world.laws) ? ["Break or honour a law or custom by saying so: it is broken or honoured only by the deeds its author named, done where it holds (and seen, where it says so); what follows is the author's own."] : []),
         ...(some(world.tracks) ? [ENV_CANNOT] : []),
+        ...(some(world.motives) ? ["Give anyone a motive, change one or end one by saying so, in narration or an effect: what a person wants or fears is the author's, and a motive ends only when what it names comes about in the world. A person acts on a motive only as its author wrote, on the world's own draw."] : []), /* R31 */
         ...(some(world.markets) ? ["Set a price, a market's stock or what it deals in, or trade where no market is: prices and stock are the market's own, moved only by trades, its restock and the price shifts its author wrote."] : []),
       ],
     };
@@ -4159,6 +4430,8 @@
       foretold: foretold(world).map((o) => ({ in: o.in, change: o.change })),
       ...ripplesBrief(world),
       ...(man.minds ? { minds: man.minds } : {}), /* R30: what each person knows, by name */
+      ...(some(world.motives) ? { motives: motivesOf(world).map((x) => ({ who: x.who, motive: x.motive, state: x.state, ...(x.weight > 1 ? { weight: x.weight } : {}),
+        ...(x.unless ? { unless: x.unless } : {}), ...(x.does ? { does: x.text || x.does } : {}) })) } : {}), /* R31: what each person wants or fears, by name */
       ...promisesBrief(world),
       ...lawsBrief(world),
       ...(some(world.markets) ? { trade: tradeBrief(world) } : {}),
@@ -4204,13 +4477,14 @@
     if (narration) {
       const clause = narration.replace(/[.!]$/, "").trim(), e = readEffect(world, clause) || readMemory(world, clause);
       const vowed = readPromise(world, clause), learned = readLearn(world, clause);
-      if (e || restAct(world, clause) || (vowed && !vowed.error) || tradeClause(world, clause) || lawClaim(world, clause) || readTell(world, clause) || (learned && !learned.error) /* R30 */ || /^in\s+\d+\s+turns?\s*[:,]/i.test(clause) || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
+      if (e || restAct(world, clause) || (vowed && !vowed.error) || tradeClause(world, clause) || lawClaim(world, clause) || readTell(world, clause) || (learned && !learned.error) /* R30 */ || motiveClaim(world, clause) /* R31 */ || /^in\s+\d+\s+turns?\s*[:,]/i.test(clause) || /^(fact\s*[:\-–—]|roll\s|check\s|choose\s)/i.test(clause)) errors.push("The narration would change the world by itself, so it was set aside.");
     }
     if (narration && readEnvEffect(world, narration.replace(/[.!]$/, "").trim())) errors.push("The narration would change the world by itself, so it was set aside."); /* R27 */
     for (const e of effects) {
       if (/;/.test(e)) { errors.push(`"${e}" holds more than one change.`); continue; }
       if (/^(roll|check|choose)\b/i.test(e) || /^fact\s*[:\-–—]/i.test(e) || restAct(world, e)) continue;
       if (lawClaim(world, e)) { errors.push(lawClaimError(lawClaim(world, e))); continue; } /* R26 */
+      const said = motiveClaim(world, e); if (said) { errors.push(said); continue; } /* R31 */
       const ev = readEnvEffect(world, e); if (ev) { errors.push(ev.error || envSaid(trackOf(world, ev.track))); continue; } /* R27 */
       /* R24: a storyteller may propose a promise; the engine reads every name, the condition and the consequences */
       const pr = readPromise(world, e);
@@ -4532,5 +4806,6 @@
     readTrade, tradeHere, goodsLines, readGoodsLines, priceLines, readPriceLines,
     readLawDeed, lawsHere, lawLines,
     readEnvEffect, environmentOf, envCueErrors, stateLines, readStateLines,
-    readTell, readLearn, mindsOf };
+    readTell, readLearn, mindsOf,
+    motivesOf, motiveClaim, MOTIVE };
 });

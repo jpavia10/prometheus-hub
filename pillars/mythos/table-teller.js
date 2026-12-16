@@ -209,6 +209,15 @@
     return `${actor} sets out to ${intent.charAt(0).toLowerCase() + intent.slice(1)}.`;
   }
 
+  /** R31: "Orrin still wants The Lock key." for the actor's strongest open motive, read only from the model brief, and only
+      in a world with motives. It is prose: it proposes nothing, and no motive is given, changed or ended by it. */
+  function motiveLine(world, actor) {
+    if (!actor || !(world.motives || []).length || !E.modelBrief) return "";
+    const mine = (E.modelBrief(world, null).motives || []).map((x, i) => ({ x, i })).filter((y) => y.x.who === actor.name && y.x.state === "open");
+    if (!mine.length) return "";
+    const top = mine.sort((a, b) => (b.x.weight || 1) - (a.x.weight || 1) || a.i - b.i)[0].x;
+    return `${actor.name} still ${top.motive.replace(/[.!]$/, "")}.`;
+  }
   /** loom(world, intent) -> a suggestion { narration, effects, facts, cues, why } or { error }. Deterministic. */
   function loom(world, intent) {
     intent = clean(intent, 300).replace(/[.!?]+$/, "");
@@ -277,6 +286,8 @@
     else if (s.trust) parts.push(`${s.partner.name} remembers: ${s.trust.replace(/[.!]$/, "")}.`);
     else if (s.mended) parts.push(`${s.partner.name} has let the old hurt go.`);
     if (s.scarred) parts.push(`${s.here.name} remembers: ${s.scarred.replace(/[.!]$/, "")}.`);
+    const want = motiveLine(world, s.actor); /* R31: what the one acting wants or fears most, in prose only, from the brief */
+    if (want) parts.push(want);
     if (s.bond) parts.push(s.bond.value < 0 ? `${s.partner.name} keeps a careful distance.` : s.bond.value >= 3 ? `${s.partner.name} is right there with them.` : `${s.partner.name} watches to see how it goes.`);
     const success = [], failure = [];
     const consumes = s.carried && /\b(?:drink|drinks|eat|eats|burn|burns|throw|throws|spend|spends|use up|uses up|break|breaks)\b/i.test(intent);
@@ -634,6 +645,7 @@
       brief.promises ? "- This world keeps promises (\"promises\" in the brief). One can be proposed as an effect, \"<Name> promises <Who> to <what> by turn N\" (or \"that <condition>\", \"within N turns\"), only to someone the brief names and only of something the world can check. The world alone keeps or breaks it, and only its own consequences follow; a promise broken to someone is a wrong they hold, which a later apology is weighed against." : null,
       brief.trade ? "- This world has markets (\"trade\" in the brief). A trade can be proposed as an effect, \"buy [N] <Good> [at <Market>]\", \"sell [N] <Good> [at <Market>]\" or \"trade N <Thing> for <Good> [at <Market>]\" (the forms under \"grammar\"), only with a market marked \"here\" and only for what it sells or buys, at its own price, if the party can pay. Prices, stock and what a market deals in are its own; a trade is never told in narration, foretold or left to a roll." : null,
       brief.minds && brief.minds.length ? "- People here know things of their own (\"minds\" in the brief). Someone can pass on what they know only as an effect, \"<Name> tells <Name> about <something>\", when both are present; it is never told in narration, and no one comes to know anything by an effect that says they learn it." : null,
+      brief.motives && brief.motives.length ? "- People here want or fear things (\"motives\" in the brief). Let them colour how people speak and act in the narration, but never give anyone a motive, change one or end one, in narration or as an effect: a motive is the author's, it ends only when what it names comes about in the world, and people act on one only as the world draws it." : null,
       brief.laws ? "- This world has laws and customs (\"laws\" in the brief). Never declare one broken or honoured, in narration or as an effect: the world judges the party's deeds against them where they hold and names what follows. A character may warn of one or tempt the party to break it." : null,
       brief.waiting ? `- An event is waiting: "${brief.waiting.event}". The only allowed effect is "choose N" for one of its choices.` : null,
       "",
