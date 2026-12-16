@@ -62,7 +62,11 @@ export function validateManifest(m) {
     ids.add(a.id);
     if (!packs.has(a.id.split("/")[0])) errors.push(`${at}: pack '${a.id.split("/")[0]}' is not declared`);
     if (a.access !== "public") errors.push(`${at}: only public media can be listed`);
-    if (!MIME.has(a.mime)) errors.push(`${at}: mime '${a.mime}' is not allowed`);
+    // The sole JSON exception is the bounded, public, non-executable aperture map.
+    const cues = a.id === "worlds/interior-cues@1" && a.mime === "application/json"
+      && a.variants?.length === 1 && a.variants[0].bytes <= 32768
+      && a.variants[0].url === "https://jpavia10.github.io/prometheus-media-worlds/a/" + a.variants[0].sha256 + ".json";
+    if (!MIME.has(a.mime) && !cues) errors.push(`${at}: mime '${a.mime}' is not allowed`);
     if (!a.license || !a.source) errors.push(`${at}: needs license and source (provenance)`);
     if (!(a.variants || []).length) errors.push(`${at}: needs at least one quality variant`);
     const home = (packs.get(a.id.split("/")[0]) || {}).base;

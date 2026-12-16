@@ -1,12 +1,16 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync as read,statSync} from "node:fs";
+import {readFileSync as read,existsSync} from "node:fs";
 import {ROOM_IDS,roomFor,describeRoom} from "../../city-atlas/interiors/registry.mjs";
 import {entrance,actionHref,roomCamera} from "../../city-atlas/interiors/navigation.mjs";
 import {getSceneProfile} from "../../city-atlas/atmosphere/catalog.mjs";
 import {getSceneMask} from "../../city-atlas/atmosphere/pilot-masks.mjs";
 import {clipWater,paintWick} from "../../city-atlas/atmosphere/compositor.mjs";
 import {lightOf} from "../../lab/integration/presentation.mjs";
+import {interiorRows,tiers} from "../../city-atlas/interiors/media.mjs";
+import {validateManifest} from "../../kit/media/media.mjs";
+const manifest=JSON.parse(read("kit/media/manifest.json"));
+const fixture={openings:"",lamps:[],foliage:[],glints:[],pools:[],flows:[]};
 const atlas=JSON.parse(read("city-atlas/atlas.json"));
 test("each room has a known atlas location, labels, bounded assets and safe destinations",()=>{
   assert.equal(Object.keys(atlas.pillars).length,42);
@@ -20,23 +24,19 @@ test("each room has a known atlas location, labels, bounded assets and safe dest
     assert.equal(base.status,"planned");
     assert.ok(Object.isFrozen(room.objects));
     assert.ok(room.objects.length>=2);
-    const render=describeRoom(id,base);
+    assert.equal(describeRoom(id,base),null);
+    assert.equal(room.openings,undefined);
+    const render=describeRoom(id,base,fixture);
     if(["continuity","titan","midas"].includes(id))assert.equal(render,null);
     else if(!room.neutral)assert.equal(render.profile.id,base.id);
-    assert.equal(describeRoom(id,getSceneProfile("city")),null);
-    assert.equal(describeRoom(id,{...base,privacy:"neutral-private-threshold"}),null);
+    assert.equal(describeRoom(id,getSceneProfile("city"),fixture),null);
+    assert.equal(describeRoom(id,{...base,privacy:"neutral-private-threshold"},fixture),null);
     const params=new URL(entrance(p,"dawn"),"https://localhost/").searchParams;
     assert.equal(params.get("pillar"),id);assert.equal(params.get("place"),p.district);
     for(const [x,y,name,help,fragment] of room.objects){
       assert.ok(x>=0&&x<=1774&&y>=0&&y<=887&&name&&help,id);
       if(!p.route||fragment===undefined)assert.equal(actionHref(p,fragment),null);
       else assert.ok(actionHref(p,fragment)?.startsWith("../../pillars/"),id);
-    }
-    for(const [suffix,cap] of [["",780000],["-low",180000]]){
-      const path="city-atlas/interiors/plates/"+id+suffix+".webp";
-      assert.equal(read(path).subarray(8,12).toString(),"WEBP");
-      assert.ok(statSync(path).size<cap,id);
-      assert.ok(!read("sw.js","utf8").includes(path),"do not precache plates");
     }
   }
 });
@@ -81,7 +81,7 @@ test("table preview uses fictional weather and clears it on exit, even under an 
   const {createIntegrationHost}=await import("../../lab/integration/host.mjs");
   const host=createIntegrationHost({target:{},audioFocus:{setMuted(){}},storage:null,now:()=>Date.UTC(2026,6,1,12)});
   try{
-    const profile=describeRoom("mythos",getSceneProfile("interior:mythos")).profile;
+    const profile=describeRoom("mythos",getSceneProfile("interior:mythos"),fixture).profile;
     host.preview("rain");
     host.setPresentation({zone:"UTC"});
     for(const [value,expected] of [[null,"clear"],["rain","rain"],["snow","snow"],["unknown","clear"]]){
@@ -93,19 +93,51 @@ test("table preview uses fictional weather and clears it on exit, even under an 
     assert.equal(out.source,"artistic");assert.equal(out.variant,"rain");
   }finally{host.dispose();}
 });
-test("room art and published derivatives match the complete canonical roster",async()=>{
-  const {createHash}=await import("node:crypto");
-  const rows=JSON.parse(read("city-atlas/interiors/provenance.json")).plates;
+test("canonical room roster matches the pinned Worlds catalog and only the catalog",async()=>{
+  const pack=await interiorRows(manifest);
+  const {plates:rows,cues}=JSON.parse(read("city-atlas/interiors/provenance.json"));
   assert.deepEqual([...ROOM_IDS].sort(),Object.keys(atlas.pillars).sort());
   assert.deepEqual(rows.map(r=>r.id),[...ROOM_IDS].sort());
-  for (const row of rows){
+  assert(!existsSync("city-atlas/interiors/plates"));
+  assert.equal(pack.size,43);
+  assert.deepEqual(cues,pack.get("worlds/interior-cues@1").variants[0]);
+  assert(cues.bytes<=32768);
+  for(const row of rows){
     assert.equal(row.district,atlas.pillars[row.id].district);
     assert.equal(row.title,roomFor(row.id).title);
-    assert.deepEqual(row.runtime.map(r=>r.name),[row.id+".webp",row.id+"-low.webp"]);
-    for (const file of row.runtime){
-      const bytes=read("city-atlas/interiors/plates/"+file.name);
-      assert.equal(bytes.length,file.size);
-      assert.equal(createHash("sha256").update(bytes).digest("hex"),file.sha256);
+    assert.equal(row.asset,"worlds/interior-"+row.id+"@1");
+    assert.deepEqual(row.runtime.map(r=>r.quality),["low","standard","high"]);
+    for(const [i,file] of row.runtime.entries()){
+      assert.equal(file.name,file.sha256+".webp");
+      assert(file.size<[180000,420000,780000][i]);
+      assert.equal(file.width,[896,1280,1774][i]);
+      assert.equal(file.height*2,file.width);
+      const url="https://jpavia10.github.io/prometheus-media-worlds/a/"+file.name;
+      assert.deepEqual(pack.get(row.asset).variants[i],{quality:file.quality,sha256:file.sha256,
+        width:file.width,height:file.height,bytes:file.size,url});
+      assert(!read("sw.js","utf8").includes(file.name));
     }
+  }
+});
+test("JSON exception is bounded to a single immutable cue asset, mutations fail closed",async()=>{
+  for(const change of [
+    row=>row.id="worlds/other@1",row=>row.variants[0].bytes=32769,
+    row=>row.variants[0].url+="?q=1",row=>row.variants.push(row.variants[0])
+  ]){
+    const copy=structuredClone(manifest);
+    change(copy.assets.find(a=>a.id==="worlds/interior-cues@1"));
+    assert(validateManifest(copy).length>0);
+  }
+  const copy=structuredClone(manifest);
+  copy.assets.find(a=>a.id==="worlds/interior-cues@1").variants[0].bytes++;
+  assert.deepEqual(validateManifest(copy),[]);
+  await assert.rejects(interiorRows(copy),/Unknown interior revision/);
+});
+test("direct selection accounts for phone rotation and constrained data",()=>{
+  assert.deepEqual(tiers({width:1440,height:900}),["high","low"]);
+  assert.deepEqual(tiers({width:390,height:844}),["standard","low"]);
+  assert.deepEqual(tiers({width:1100,height:520,touch:true}),["standard","low"]);
+  for(const connection of [{metered:true},{saveData:true},{effectiveType:"3g"}]){
+    assert.deepEqual(tiers({width:3440,connection}),["low"]);
   }
 });

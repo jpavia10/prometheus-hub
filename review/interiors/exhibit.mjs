@@ -1,3 +1,4 @@
+import {openArtwork} from "../../city-atlas/interiors/media.mjs";
 import {createWorldDirector,WORLD_VARIANTS} from "../../kit/world-director.mjs";
 import {mountScene} from "../../city-atlas/atmosphere/compositor.mjs";
 import {getSceneProfile} from "../../city-atlas/atmosphere/catalog.mjs";
@@ -9,16 +10,15 @@ async function readPlates(){
   $("payload").remove();
   if(embedded)return embedded;
   const atlas=await (await fetch("../../city-atlas/atlas.json")).json();
-  const small=!!navigator.connection?.saveData;
   return atlas.districts.flatMap(d=>d.pillars.filter(roomFor).map(id=>({
     id,district:d.name,name:atlas.pillars[id].name,
-    interior:"../../city-atlas/interiors/plates/"+id+(small?"-low":"")+".webp",
     exterior:"../../"+atlas.pillars[id].exterior.image
   })));
 }
 
 function exhibit(entries){
   const scene=$("scene"),paint=$("paint"),choice=$("choice"),art=$("art"),lighting=$("lighting");
+  let picture,descriptor;
   let pos=0,zoom=1,dx=0,dy=0,drag,px,py,serial=0,active,stop,fit=false,comparing=false,paused=false;
   let variant="dusk",groupName="",group;
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
@@ -68,7 +68,7 @@ function exhibit(entries){
   }
   function illuminate(){
     const id=entries[pos].id, r=roomFor(id);
-    const profile=describeRoom(id,getSceneProfile("interior:"+id))?.profile;
+    const profile=descriptor?.profile;
     controller.setSceneContext({pillarId:profile?.id||null,profile:profile||null,
       fictionalInstantMs:r.fiction?Date.UTC(2000,0,1,22):null,
       fictionalWeather:r.fiction?lighting.value:null});
@@ -79,7 +79,10 @@ function exhibit(entries){
   function pick(n){
     pos=(n+entries.length)%entries.length;
     const e=entries[pos],room=roomFor(e.id),ticket=++serial;
-    stop?.abort();active?.dispose();active=null;stop=new AbortController();
+    stop?.abort();active?.dispose();active=null;
+    picture?.release?.();picture=null;descriptor=null;
+    art.removeAttribute("src");
+    const request=stop=new AbortController();
     $("effects").hidden=true;
     choice.value=e.id;
     $("roll").textContent=String(pos+1).padStart(2,"0")+" / "+entries.length;
@@ -92,20 +95,37 @@ function exhibit(entries){
     if(!room.neutral&&!room.fiction)lighting.value=variant;
     lighting.disabled=!!room.neutral;
     dx=dy=0;zoom=1;
-    const descriptor=describeRoom(e.id,getSceneProfile("interior:"+e.id));
-    art.alt=room.foreground+" · "+room.distance;art.src=e.interior;
-    pair(comparing);motion();illuminate();
-    art.decode().then(async()=>{
-      if(ticket!==serial||!descriptor)return;
+    art.alt=room.foreground+" · "+room.distance;
+    pair(comparing);motion();
+    const deadline=setTimeout(()=>request.abort(),8000);
+    async function render(){
+      const frame=e.interior?{url:e.interior,cues:e.cues}:await openArtwork(e.id,request.signal);
+      if(ticket!==serial||request.signal.aborted){frame.release?.();return;}
+      picture=frame;
+      art.src=frame.url;
+      await art.decode();
+      if(ticket!==serial)return;
+      clearTimeout(deadline);
+      descriptor=describeRoom(e.id,getSceneProfile("interior:"+e.id),frame.cues);
+      illuminate();
+      if(!descriptor){
+        if(!room.neutral)$("state").textContent="Still artwork · lighting unavailable";
+        lighting.disabled=true;return;
+      }
       const {mask,profile}=descriptor;
-      $("aperture").style.clipPath=room.openings?'path("'+room.openings+'")':"inset(100%)";
+      $("aperture").style.clipPath=mask.skyPolygon?'path("'+mask.skyPolygon+'")':"inset(100%)";
       const mount=await mountScene($("effects"),{world:director.reader,profile,signal:stop.signal,assets:{
         interiorMask:mask,glass:$("glass"),layer:$("light"),weather:$("weather"),onGovernorTier:t=>controller.setGovernorTier(t),
         readView:()=>ticket===serial?{w:1774,h:887,view:{s:1,x:887,y:443.5},plate:art,reduced:paused||reduce.matches,show:true}:null
       }});
       if(ticket!==serial){mount.dispose();return;}
       active=mount;active.project();
-    }).catch(()=>{if(ticket===serial)$("state").textContent=art.naturalWidth?"Still view · effects unavailable":"Artwork unavailable offline."});
+    }
+    render().catch(()=>{
+      if(ticket!==serial)return;
+      lighting.disabled=true;
+      $("state").textContent=art.naturalWidth?"Still view · effects unavailable":"Artwork unavailable offline.";
+    }).finally(()=>clearTimeout(deadline));
   }
   function change(k){zoom=Math.min(3,Math.max(1,zoom*k));fit=false;layout()}
   $("pair").onclick=()=>pair(!comparing);
@@ -138,7 +158,7 @@ function exhibit(entries){
   });
   new ResizeObserver(layout).observe(scene);
   document.addEventListener("visibilitychange",()=>document.hidden?active?.pause():active?.resume());
-  addEventListener("pagehide",e=>{if(!e.persisted){stop.abort();active?.dispose();director.dispose()}});
+  addEventListener("pagehide",e=>{if(!e.persisted){serial++;stop.abort();active?.dispose();picture?.release?.();director.dispose()}});
   const first=new URLSearchParams(location.search).get("room")||"athenaeum";
   pick(Math.max(0,entries.findIndex(e=>e.id===first)));
 }

@@ -2,6 +2,10 @@ name: Worlds restoration proof
 on:
   pull_request:
     paths:
+      - 'city-atlas/interiors/**'
+      - 'review/interiors/**'
+      - 'tools/review/living_*.py'
+      - 'proofs/unit/living-interiors.test.mjs'
       - 'city-atlas/restoration.mjs'
       - 'city-atlas/viewer.js'
       - 'city-atlas/lantern/**'
@@ -43,7 +47,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: jpavia10/prometheus-media-worlds
-          ref: e88258cf71e9165560243d310455f03e714fe488
+          ref: 0aab4b8c2a7828d3be75302c11cd0ad2a1b99b0c
           path: .worlds-fixture
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -59,6 +63,13 @@ jobs:
       - run: python3 tools/review/interior_lifecycle.py
       - run: python3 tools/review/interior_atmosphere.py
       - run: python3 tools/review/interior_app_journey.py
+      - name: Check interior manifest, gallery, delivery faults and offline return
+        env:
+          WORLDS: .worlds-fixture
+        run: |
+          node --test proofs/unit/living-interiors.test.mjs
+          python3 tools/review/living_media.py
+          python3 tools/review/living_city_offline.py
 
   live-media:
     runs-on: ubuntu-latest

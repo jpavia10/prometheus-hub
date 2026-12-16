@@ -3905,6 +3905,1407 @@
     "desktopRef": "91cbcdb5a95ca733aa7e4dc1d7a4aa018cf970d8",
     "desktopPath": "city-atlas/exteriors/piano.webp"
    }
+  },
+  {
+   "id": "worlds/interior-academia@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 3cd49fafde97494e8ca67cf4703da60376536bf737d61213b19035b8013522c0. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "fea01ec5713f247d1779ba9d1d8f60295d2ec5e2c7f9196b04457b8118983451",
+     "bytes": 90992,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/fea01ec5713f247d1779ba9d1d8f60295d2ec5e2c7f9196b04457b8118983451.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "695d3eacbf86be6005e20c0bcb752e69b992587da39d824977bfe1040f5004c7",
+     "bytes": 203160,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/695d3eacbf86be6005e20c0bcb752e69b992587da39d824977bfe1040f5004c7.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "40e334f3368519a085ebf73765f537536850ca669bad02b1cab677d410328038",
+     "bytes": 401352,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/40e334f3368519a085ebf73765f537536850ca669bad02b1cab677d410328038.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-aegis@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 a89ef16ed3f58868aeed516b3847613dbf4f9afbbcef77d4459542cd0bb0d2e0. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "ba76e7e8b880a059db15fe460e382d8eb7519352cf7406c40afc40ba88480974",
+     "bytes": 93556,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ba76e7e8b880a059db15fe460e382d8eb7519352cf7406c40afc40ba88480974.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "9564719cbcc4f0f936905314337bd7caaf33e48670d48992b8540d608864840a",
+     "bytes": 220552,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/9564719cbcc4f0f936905314337bd7caaf33e48670d48992b8540d608864840a.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "9b5f8c1d2138eb59c7d79ab06ff7cdd26d360a31406c031bdb3d5b7f5ca55eaa",
+     "bytes": 435774,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/9b5f8c1d2138eb59c7d79ab06ff7cdd26d360a31406c031bdb3d5b7f5ca55eaa.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-aesthetica@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 541e2b2ba3b7f38255ff77fa8adddc23b1c26c06cc8a2d5586512e642bf38215. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "784d83a28286c61b2eee19c82081610763d034fd056b0a10cd6d75688b4eec2b",
+     "bytes": 111112,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/784d83a28286c61b2eee19c82081610763d034fd056b0a10cd6d75688b4eec2b.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "e623f28fd1ed5e5ccfd4aea414cf8d92b8af25cd6edfc67d1a2a82775040d036",
+     "bytes": 251618,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/e623f28fd1ed5e5ccfd4aea414cf8d92b8af25cd6edfc67d1a2a82775040d036.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "443ed1c4511628a501eb75d2b58dd9bed955feea500e91015c9422c9d0f5efe4",
+     "bytes": 483312,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/443ed1c4511628a501eb75d2b58dd9bed955feea500e91015c9422c9d0f5efe4.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-aether@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 3254b5d2f34b1b74fe47a05c7fb65d124285e64bb08087852a0bdb28ffe2c1be. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "a57aa16df800e02fe541b66d502292908d7d6e56c7619bfdaef635b969eaa1f5",
+     "bytes": 102666,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/a57aa16df800e02fe541b66d502292908d7d6e56c7619bfdaef635b969eaa1f5.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "a65df19ed6cf1f300e5ea57d219a9b3762985acc5892fbc3c762ae474683e8de",
+     "bytes": 232284,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/a65df19ed6cf1f300e5ea57d219a9b3762985acc5892fbc3c762ae474683e8de.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "d5a0cc3ee29c2e3f3d566cf48268c4e02749022090e1ef45e4a9288cd03ed74e",
+     "bytes": 445860,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d5a0cc3ee29c2e3f3d566cf48268c4e02749022090e1ef45e4a9288cd03ed74e.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-ambrosia@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 aa78e4884c9e79ab12db7308d6e6ca95fade8307b445012149415b274699340c. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "7ed3a7647d380c92f9bc63d014fd43b331a85a7d9686988555dc080f9a84767a",
+     "bytes": 96164,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/7ed3a7647d380c92f9bc63d014fd43b331a85a7d9686988555dc080f9a84767a.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "c76466aaadae5213c07a940092d758efc3654a5620fe99ad551763e68fa55239",
+     "bytes": 215684,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/c76466aaadae5213c07a940092d758efc3654a5620fe99ad551763e68fa55239.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "e64e081abc0bb9ee46c24504663c9735116c224754f74db25752b3d064d69537",
+     "bytes": 409996,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/e64e081abc0bb9ee46c24504663c9735116c224754f74db25752b3d064d69537.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-apollo@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 bb7c35b4db8ed6f055a27d1f5b45e4b0f2a9c3928f819798642ed2bb17e8fbf1. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "dcf63e00bcc20d98d1e780cc1e0d4df0e24b45b08ee15e5185d55f687218d94c",
+     "bytes": 82008,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/dcf63e00bcc20d98d1e780cc1e0d4df0e24b45b08ee15e5185d55f687218d94c.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "c91a90ceb873c6aa3f65ee605ac2240b75c72e605c2af8e460b04ab458e5f7eb",
+     "bytes": 184968,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/c91a90ceb873c6aa3f65ee605ac2240b75c72e605c2af8e460b04ab458e5f7eb.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "a291457db62c535a33d5b91b101d9d1cc5eea6275dfc73d744edc27d05adfe9d",
+     "bytes": 347746,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/a291457db62c535a33d5b91b101d9d1cc5eea6275dfc73d744edc27d05adfe9d.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-archimedes@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 5852f93ed62baebb3b3fe131e19368521aba0ce3cb4e35bba20b0518ca8fd186. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "179002ea0ebec50366b23f645f548594997e04b43a73753d90ca987741081097",
+     "bytes": 100542,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/179002ea0ebec50366b23f645f548594997e04b43a73753d90ca987741081097.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "52ac863090328945ec323f78e9155107b73f6a5ba8cb51d6803d1b3071b2718b",
+     "bytes": 226760,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/52ac863090328945ec323f78e9155107b73f6a5ba8cb51d6803d1b3071b2718b.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "973c35fb474420b42dd81b88db2868e17cb107c407f8d6165b039a610ae25115",
+     "bytes": 446876,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/973c35fb474420b42dd81b88db2868e17cb107c407f8d6165b039a610ae25115.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-argus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 390fa1c264eae4742c133697552275da86d030db4ea813741ab63edfbc7b5f13. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "b2cc3f9c557c77cdc33f712c113c15dec8156ea00e5710f549299252a60c22ee",
+     "bytes": 99938,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/b2cc3f9c557c77cdc33f712c113c15dec8156ea00e5710f549299252a60c22ee.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "c0b2b26cd142aaec70053ead5e665b9a1bd71f5fe4f4d7ac42d2b16a63ff67e1",
+     "bytes": 223862,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/c0b2b26cd142aaec70053ead5e665b9a1bd71f5fe4f4d7ac42d2b16a63ff67e1.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "8932006d0046cb6c960ffefdb011c4c93461a901280c2a60bea6818ca77b3c6c",
+     "bytes": 427628,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/8932006d0046cb6c960ffefdb011c4c93461a901280c2a60bea6818ca77b3c6c.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-artemis@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 bae8a31bfb9c645f35cc62a4013c12a8c3cd0b68316d19c9170b54f066ee9e50. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "5dfedd61380eada00fc4aa8f6fb339a03d3c7b9580c97551ab8193656cd2fd86",
+     "bytes": 94226,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/5dfedd61380eada00fc4aa8f6fb339a03d3c7b9580c97551ab8193656cd2fd86.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "12a6b1d4cbe8e8c0727cd4644c03b6de5ba06579c075642a38358dd5488ea740",
+     "bytes": 217152,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/12a6b1d4cbe8e8c0727cd4644c03b6de5ba06579c075642a38358dd5488ea740.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "6b07cf524ca9020036f20ffa919476877a8cace3fde1658404f99782e948ea59",
+     "bytes": 421124,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/6b07cf524ca9020036f20ffa919476877a8cace3fde1658404f99782e948ea59.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-athenaeum@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 e0f660ea729843ed32882ab5e5b2a00b2bd2257c2f734f14d231aa2f3acedfbd. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "fd691dff4ff3a533b6c410d1cabf1cf56669d87b9661db4a62406e0c13ac0112",
+     "bytes": 98166,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/fd691dff4ff3a533b6c410d1cabf1cf56669d87b9661db4a62406e0c13ac0112.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "30ef45ea1d12de8e93826d1ce7d389d1b2329c4383600880bf38a4c694743eb8",
+     "bytes": 221628,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/30ef45ea1d12de8e93826d1ce7d389d1b2329c4383600880bf38a4c694743eb8.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "aa82a69c8d54c179a618921ed2af705d4000ab7072d1de4a3462031eb1f2e563",
+     "bytes": 424950,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/aa82a69c8d54c179a618921ed2af705d4000ab7072d1de4a3462031eb1f2e563.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-atlas@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 3286486e840746e89b5f29778715ec14fc315523b8b1f1b50ffcdcda47f3e30d. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "53ba21ea44eb05920b2e1c23e78e6ab70ef5a4cfb5b846e90dc22b150467ee41",
+     "bytes": 100378,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/53ba21ea44eb05920b2e1c23e78e6ab70ef5a4cfb5b846e90dc22b150467ee41.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "716d6c7dced9013ddf7cd14b972dbd18c7f54fdcc4a86f24c3fc1eb48bb3f826",
+     "bytes": 224070,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/716d6c7dced9013ddf7cd14b972dbd18c7f54fdcc4a86f24c3fc1eb48bb3f826.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "89c530f162484391fcc2c321044b7bd50884bf090c86f7b6a8667f4e3a4b6519",
+     "bytes": 425074,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/89c530f162484391fcc2c321044b7bd50884bf090c86f7b6a8667f4e3a4b6519.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-bastion@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 d89bfbeda08ffd61943755cd6c3e596a541595d1a858b41c4cba9e0b1b7b0113. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "4e184a9a7c8f3653a55bc817032bd0ecabfe4d8bc3fc6e5a733ebb367e7645a5",
+     "bytes": 76830,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/4e184a9a7c8f3653a55bc817032bd0ecabfe4d8bc3fc6e5a733ebb367e7645a5.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "6e4110de5c1cd88416b577c2adc3e1666d7404896a1bc918994149940b747282",
+     "bytes": 186924,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/6e4110de5c1cd88416b577c2adc3e1666d7404896a1bc918994149940b747282.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "6d2e396b88451c127e6285d8fce3d22b85af9dba1f77e557d74fd5c86044f610",
+     "bytes": 383360,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/6d2e396b88451c127e6285d8fce3d22b85af9dba1f77e557d74fd5c86044f610.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-calliope@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 e6808e396447d8730cd0b21784ec86b2de85f1ebb5733840814e27ed2d8bc22f. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "9a5baa73912c1af2cc04574836a09acd0687594ac47aff82ea0fb684d4eb61b6",
+     "bytes": 100222,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/9a5baa73912c1af2cc04574836a09acd0687594ac47aff82ea0fb684d4eb61b6.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "9812fb83aa2c5645daa146f1adb3ebe19843a421820804e49a1730a83443c8b3",
+     "bytes": 228454,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/9812fb83aa2c5645daa146f1adb3ebe19843a421820804e49a1730a83443c8b3.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "789313e4075c6f1782eda6be998cd6b09265b9286ce4c41be808426605e79dfd",
+     "bytes": 449206,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/789313e4075c6f1782eda6be998cd6b09265b9286ce4c41be808426605e79dfd.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-chronicle@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 bf23423a5b83d15327151ceb6a0bb1d0686e808e7bf566b970ad962a196661d6. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "321c34024fdf675374bf9b123da298d338d2d998efac72cc76a84e1da53e529b",
+     "bytes": 107440,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/321c34024fdf675374bf9b123da298d338d2d998efac72cc76a84e1da53e529b.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "125b992bab0a90a0b4561d02aca027058470bbf7337e5c333ea4f3484c9c5a42",
+     "bytes": 246842,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/125b992bab0a90a0b4561d02aca027058470bbf7337e5c333ea4f3484c9c5a42.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "24c8537cd84556bfddea877cebf2a1e1b57b4aaaa1c53bc13aaeb4f6b02c9046",
+     "bytes": 463698,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/24c8537cd84556bfddea877cebf2a1e1b57b4aaaa1c53bc13aaeb4f6b02c9046.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-continuity@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 ba59affecee621a5d8d0ad1ac6ef9004c8d965c6483bdee2d5e9fc5ab637469f. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "da134cbf5a137e74113668b9738a5071f1423c5f1cc1d378d9ba74c2fa3f4fec",
+     "bytes": 68602,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/da134cbf5a137e74113668b9738a5071f1423c5f1cc1d378d9ba74c2fa3f4fec.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "93a5a3aba92f1a84750a5ac1858d3b177bcf71bbdad930f3f1f51b9e7369ec0d",
+     "bytes": 166932,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/93a5a3aba92f1a84750a5ac1858d3b177bcf71bbdad930f3f1f51b9e7369ec0d.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "5440e4a7379e82fa9673049f4239ff5fb289c3897b1aba7b11f1d776c82732d2",
+     "bytes": 339112,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/5440e4a7379e82fa9673049f4239ff5fb289c3897b1aba7b11f1d776c82732d2.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-daedalus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 b1242796afe9a4557b01e9e7a6923101d41702f14891271a735882715784ac71. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "e40113944fa41f2a3ec207630af9071fcd6fc256a5c708fba5a537902de49214",
+     "bytes": 92928,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/e40113944fa41f2a3ec207630af9071fcd6fc256a5c708fba5a537902de49214.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "7c7967757b808867a9ad81f89a031e693d055f13a763035864375720e61dbf92",
+     "bytes": 207356,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/7c7967757b808867a9ad81f89a031e693d055f13a763035864375720e61dbf92.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "901f325dc87626f22ba34881efb7a2775941fa33b491ba85e7c206123b2ae5dd",
+     "bytes": 408252,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/901f325dc87626f22ba34881efb7a2775941fa33b491ba85e7c206123b2ae5dd.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-demeter@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 b8fdd6c4ae3a8ba82217f0548ed2fec8f0fadd60fa2fcdf8855c04417d3afab1. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "014aee8dcdb08312615628dcd621f7ae736605a2776baeca1c6117f675c10c0f",
+     "bytes": 117568,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/014aee8dcdb08312615628dcd621f7ae736605a2776baeca1c6117f675c10c0f.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "1c04ac253ceca98d4451e7bb388bc8b2a3190ad5805ec3d0d3529371c95dd5d6",
+     "bytes": 266216,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/1c04ac253ceca98d4451e7bb388bc8b2a3190ad5805ec3d0d3529371c95dd5d6.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "5f1b18e956c0668a06559a8a23afa84ac7cd370a436b3d5f2a3e680230ec6311",
+     "bytes": 505818,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/5f1b18e956c0668a06559a8a23afa84ac7cd370a436b3d5f2a3e680230ec6311.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-dionysia@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 625c8603cd03b83fba4058130c46fe51d136913175f156345846c0adca3472d3. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "91509aa98410137dc576681ff2012ca3c3eb3d99ee1763fb9b719fc07fe08e6d",
+     "bytes": 94468,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/91509aa98410137dc576681ff2012ca3c3eb3d99ee1763fb9b719fc07fe08e6d.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "ea0d14f39f3640736421802672c0fdff30f14a66dad0a61c782e50a7d003ed61",
+     "bytes": 217720,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ea0d14f39f3640736421802672c0fdff30f14a66dad0a61c782e50a7d003ed61.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "6bbc5aa0ba3f7ba32614963c58ad09cde8f8f69a10b2d99477865870f7b8e880",
+     "bytes": 422380,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/6bbc5aa0ba3f7ba32614963c58ad09cde8f8f69a10b2d99477865870f7b8e880.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-elysium@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 8dad7cd737e0d5c6e72aa082f2a58932ad3ad80c5d87d073e284d6d3fda1d456. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "29724cf3717c209357f2913dcf61f3ce29af2f1bdea5d821c9ec66cbcc853355",
+     "bytes": 87604,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/29724cf3717c209357f2913dcf61f3ce29af2f1bdea5d821c9ec66cbcc853355.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "3b720c8f18feb44a8f0b60ae57ea506d342e0498979eacac71b91c585ae8d0b3",
+     "bytes": 197068,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/3b720c8f18feb44a8f0b60ae57ea506d342e0498979eacac71b91c585ae8d0b3.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "00b4aa2c12367fc1b8a2c3160aff839ef30beb16018af66a84ba6677823ab1ef",
+     "bytes": 389058,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/00b4aa2c12367fc1b8a2c3160aff839ef30beb16018af66a84ba6677823ab1ef.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-forge@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 4fee8ed429303916e483ce0b28b707f62a68d12ea02f97d2f51cb6fe31db4b0d. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "5e5139f40f5d1a1ccad60482d238ce90c61251b998d9caa433660c2d237acf71",
+     "bytes": 87188,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/5e5139f40f5d1a1ccad60482d238ce90c61251b998d9caa433660c2d237acf71.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "d7d92ad4a6e89804d6726f57dcd3b4292d29eab6f78a2138446200e0516a72f3",
+     "bytes": 197792,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d7d92ad4a6e89804d6726f57dcd3b4292d29eab6f78a2138446200e0516a72f3.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "616ed2ba0c552e436ca60ab2e67926fb5dc93acce66762f28b0c4b5d2be01981",
+     "bytes": 381178,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/616ed2ba0c552e436ca60ab2e67926fb5dc93acce66762f28b0c4b5d2be01981.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-foundry@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 527feae1063be3b7098f5acc6b98971d920d43c34b54d1fdeea2056abd4fcfcb. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "8fd33bc85e63b260a39432778d12432dd3d6ac600d9191bc5f8ff64b91ada3be",
+     "bytes": 100934,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/8fd33bc85e63b260a39432778d12432dd3d6ac600d9191bc5f8ff64b91ada3be.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "8f15a4b1469d42327a3f3fe28088f28a485bd3d5a31cca345b85a9eb99518571",
+     "bytes": 224700,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/8f15a4b1469d42327a3f3fe28088f28a485bd3d5a31cca345b85a9eb99518571.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "fe00faa786e7a6b532c013ead542bfe40754ff764854f85ec46bea5927f15607",
+     "bytes": 430110,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/fe00faa786e7a6b532c013ead542bfe40754ff764854f85ec46bea5927f15607.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-games@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 8fb4d10f51bc43cc0549fd282d09217f951c101ad4c69a07a19db52483d41f11. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "f0c9ac78503a07cae7f9b8135d24094cb3eba0cfe5dd0d7ad92d9d12e826e461",
+     "bytes": 95152,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/f0c9ac78503a07cae7f9b8135d24094cb3eba0cfe5dd0d7ad92d9d12e826e461.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "3f675300dd0500f01f3ed4bd7189bce4d11336239620c4b81d74420a43ac1335",
+     "bytes": 209442,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/3f675300dd0500f01f3ed4bd7189bce4d11336239620c4b81d74420a43ac1335.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "fc98d82311d68f4ea27ef832d287b7322e43f633d62cdf51c55f44b783a37906",
+     "bytes": 400188,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/fc98d82311d68f4ea27ef832d287b7322e43f633d62cdf51c55f44b783a37906.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-garage@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 450425023d88a504614209f10a7d71841fc9f34ea0ca3ab503ab64eca6adb459. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "503364b938b3aeeff61adae61ea14ab2c3774e388e1e2f896cca8ba7ee1cfdea",
+     "bytes": 104126,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/503364b938b3aeeff61adae61ea14ab2c3774e388e1e2f896cca8ba7ee1cfdea.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "59751d9a33aba38df85b8b3197d85b9139768006a0852e030b49cc7394775097",
+     "bytes": 232518,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/59751d9a33aba38df85b8b3197d85b9139768006a0852e030b49cc7394775097.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "29bc87b35265fcab66c39d08f5182fc50ba8c34942dc6464c34823c5317c0752",
+     "bytes": 444766,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/29bc87b35265fcab66c39d08f5182fc50ba8c34942dc6464c34823c5317c0752.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-hearth@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 9350f87fc216a3e00a0c3e89cfb3d0799cb171f5cf20f3a924b6fc676625287e. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "73a9492cb26bb695742e48f980b262937c5b5fbbcc85ba63ace61f0704d1e299",
+     "bytes": 84698,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/73a9492cb26bb695742e48f980b262937c5b5fbbcc85ba63ace61f0704d1e299.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "30c1bc55943e63c6b081e234429c7625d356a5bf2623e4daedeeff0bb9a9be3a",
+     "bytes": 197264,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/30c1bc55943e63c6b081e234429c7625d356a5bf2623e4daedeeff0bb9a9be3a.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "f786c7a4f725061ec3d3c0c8af55a85896bd4174b1bdd9e615ec41a3e0269f92",
+     "bytes": 398168,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/f786c7a4f725061ec3d3c0c8af55a85896bd4174b1bdd9e615ec41a3e0269f92.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-hermes@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 12097ac4bd9edf68d8ed7344d55205d8f71e10da15e5745e44b3e7c8f1d62cac. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "59ffef560919b2e61251d5dd0becfe6a5d56123b0079019776a45f5348efdb4e",
+     "bytes": 103972,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/59ffef560919b2e61251d5dd0becfe6a5d56123b0079019776a45f5348efdb4e.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "01da4d39287d625e1d5b595810c8e89125f4df9b421481c8c47b5c80470e3ad9",
+     "bytes": 229872,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/01da4d39287d625e1d5b595810c8e89125f4df9b421481c8c47b5c80470e3ad9.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "b3c4f61f6e507099f167622212a44105f45aeda72d8404754098b1cbbf8e0a36",
+     "bytes": 447524,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/b3c4f61f6e507099f167622212a44105f45aeda72d8404754098b1cbbf8e0a36.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-icarus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 6082e72a9ce915e10a11dee3b2a8782a6e45e16ecdd70e95fa06742f1491d277. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "c784e75d505fa41755694ee789b1a15cdf184f8df804e8b30a0061310af2e666",
+     "bytes": 82942,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/c784e75d505fa41755694ee789b1a15cdf184f8df804e8b30a0061310af2e666.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "4f1887553d68e3ff8caabeed51e8386d14e4a3862af0df6562840f3971de48e7",
+     "bytes": 191126,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/4f1887553d68e3ff8caabeed51e8386d14e4a3862af0df6562840f3971de48e7.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "d2aaf43c0ebf3cc0d334902b1726f8c70473fac6b51044aca90f6e4ccc2123ff",
+     "bytes": 367896,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d2aaf43c0ebf3cc0d334902b1726f8c70473fac6b51044aca90f6e4ccc2123ff.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-iris@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 b92ddca986b4d4339dcb592b44be4444697f6c6f599300794ba5474df99b82a7. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "ebed558e4eeb48a8fff3830252acce86f24a39f44ad0ed2420ac183abf31ced0",
+     "bytes": 101032,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ebed558e4eeb48a8fff3830252acce86f24a39f44ad0ed2420ac183abf31ced0.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "69e6b40e079e98d410ffcade6eb568e0d968c1459529f7b26e8f1385d275ddd3",
+     "bytes": 224036,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/69e6b40e079e98d410ffcade6eb568e0d968c1459529f7b26e8f1385d275ddd3.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "ddb02c930edb83db3156fc125469ce88d5b4c66862005f2f5de0a26f916f85dc",
+     "bytes": 428250,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ddb02c930edb83db3156fc125469ce88d5b4c66862005f2f5de0a26f916f85dc.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-kairos@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 300ee1dcd1aa8998cdf251a7f662b9d4bdf21f5595eb7ef06539d139c1b412e9. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "df795e77b50dd17cea8b4f0cd2353329adbf7d923f20405ea8d62a28424a6ed0",
+     "bytes": 82822,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/df795e77b50dd17cea8b4f0cd2353329adbf7d923f20405ea8d62a28424a6ed0.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "57beaa4cb8fad82021ea7e49e872674c1987e11c3b8e9e5b611de26656d69145",
+     "bytes": 187740,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/57beaa4cb8fad82021ea7e49e872674c1987e11c3b8e9e5b611de26656d69145.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "0e2e5114cab296c91f005fd1177c066c6c37553ae269e2ee175f31816ebad1bf",
+     "bytes": 351592,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/0e2e5114cab296c91f005fd1177c066c6c37553ae269e2ee175f31816ebad1bf.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-kin@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 2099719a1f35b27436578039d633bcd0a9bba9aeaf9256fb882cd2733bd50d43. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "570a2301a554ad0a77abca296639a37fd8810139d1eb5a443450a4481cfba409",
+     "bytes": 111318,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/570a2301a554ad0a77abca296639a37fd8810139d1eb5a443450a4481cfba409.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "d3c5aac9c951c26d5b27ddbf7b8b9f9d451fdcfde9c63f08f1886bed1a893deb",
+     "bytes": 257232,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d3c5aac9c951c26d5b27ddbf7b8b9f9d451fdcfde9c63f08f1886bed1a893deb.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "cc4056f533a7ad13c5e223e0899d6a5e1b64aa210fed8eca21a46a6c2c501325",
+     "bytes": 503340,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/cc4056f533a7ad13c5e223e0899d6a5e1b64aa210fed8eca21a46a6c2c501325.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-midas@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 61cbfff66690285f611a0cce68c0da293acbbb1b1a9b8f4460076d67a42b6207. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "ea39fc66e0902f5f8da272f6bd54073a478e046b523d262ba356c7b4ab81a2c0",
+     "bytes": 69394,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ea39fc66e0902f5f8da272f6bd54073a478e046b523d262ba356c7b4ab81a2c0.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "ccd0147f43311d155179dfcea9445ddcf37755e400880abd74284a6df98ad43e",
+     "bytes": 164972,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ccd0147f43311d155179dfcea9445ddcf37755e400880abd74284a6df98ad43e.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "d6c6bd97e809f591b3409cb0d79431e182cc625a85f429dc33ab774c60f4aa19",
+     "bytes": 323648,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d6c6bd97e809f591b3409cb0d79431e182cc625a85f429dc33ab774c60f4aa19.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-mythos@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 ddd8b77f8f01babfb2eb53a59dbaa31c4e9bf59eb184fabbf54fc3520f5b0539. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "93202deabf1fa777253c627b2d75cea97ab0ed32d9070b81285e6998806a8b22",
+     "bytes": 77022,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/93202deabf1fa777253c627b2d75cea97ab0ed32d9070b81285e6998806a8b22.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "7b4c6558bc20bfe5cadb69a66ebfa8d5c96e71950b5acdfa9d205a43a499ce84",
+     "bytes": 187192,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/7b4c6558bc20bfe5cadb69a66ebfa8d5c96e71950b5acdfa9d205a43a499ce84.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "86d4afc47fa70f6b969d66448a77ee1148442eb6d46b6d2e53bdec3a7f5f9909",
+     "bytes": 364456,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/86d4afc47fa70f6b969d66448a77ee1148442eb6d46b6d2e53bdec3a7f5f9909.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-observatory@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 691374f7ce6e3a44503fd2ecbfba7095f9bb843a437add53de3909468ab2fa99. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "bc3b7a0d141c54b1d2fd5f6ed9ad402d5baa173dcc85a7cbacb4369b9355375a",
+     "bytes": 64334,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/bc3b7a0d141c54b1d2fd5f6ed9ad402d5baa173dcc85a7cbacb4369b9355375a.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "ca6f188adb28938e53dd64ced262ee26829fd1b07259ba1ec33d10b0653c0e53",
+     "bytes": 153936,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ca6f188adb28938e53dd64ced262ee26829fd1b07259ba1ec33d10b0653c0e53.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "3fe432f373d87581234956d220d7d8de46d788595dd20b27c5d60206e281f6b5",
+     "bytes": 295684,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/3fe432f373d87581234956d220d7d8de46d788595dd20b27c5d60206e281f6b5.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-odyssey@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 e27c2b8e4eb48a6c6c41ca49ecc35458c1dd8b268b3e44c6ba69b5bc5d76592b. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "1c297e6b687eee75f0014216154a092adffdf4dfb9653bca3f13fb4521ddab5b",
+     "bytes": 97290,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/1c297e6b687eee75f0014216154a092adffdf4dfb9653bca3f13fb4521ddab5b.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "180d006eff3e52ea865ebba17a2668e35d3322db36af272188447d5437a22d65",
+     "bytes": 221554,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/180d006eff3e52ea865ebba17a2668e35d3322db36af272188447d5437a22d65.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "656b647e31f5d9d211b035ce29a712ea158ac6d564bc7bdc8f1dc41db013de8b",
+     "bytes": 432876,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/656b647e31f5d9d211b035ce29a712ea158ac6d564bc7bdc8f1dc41db013de8b.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-orpheus@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 fe9d176b58c05fb3b50a94fe27c8834f4485ca0dfc8972cda91c717c6fb73afd. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "d55a6b3c2c8f11bcb84f95c73e7bff7f8601151f9788c234fd50521984a08faa",
+     "bytes": 98556,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d55a6b3c2c8f11bcb84f95c73e7bff7f8601151f9788c234fd50521984a08faa.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "35eec3bba138610b3897ff7a78d07626f20b5a871c49d0d189151f3aab09686e",
+     "bytes": 221180,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/35eec3bba138610b3897ff7a78d07626f20b5a871c49d0d189151f3aab09686e.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "b0ad3c813ced317953de479f31091eb1181324b6005bc3bcdfa2de050a3ab37d",
+     "bytes": 419452,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/b0ad3c813ced317953de479f31091eb1181324b6005bc3bcdfa2de050a3ab37d.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-piano@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 0f5ae6d9b45f9a094cd3a1638859ed5a39a2013529af6d875b73322df50b9099. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "89931b553b632d246b0f7499c5ef312845bdda2a31e548b03ab0d7963eb40c50",
+     "bytes": 79762,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/89931b553b632d246b0f7499c5ef312845bdda2a31e548b03ab0d7963eb40c50.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "db59280d1a1a64a979e3fa511dce78e790dcc35e25998bc05306a173d48ecf16",
+     "bytes": 177300,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/db59280d1a1a64a979e3fa511dce78e790dcc35e25998bc05306a173d48ecf16.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "1a03c2a6384c0f0b241ddf0ee2cac36a22b92bda2083f19684259283fb4fc65d",
+     "bytes": 346430,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/1a03c2a6384c0f0b241ddf0ee2cac36a22b92bda2083f19684259283fb4fc65d.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-polis@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 ad6fb651193164cf5ee566156144d8259548c4250c04543e259c4b7ad742d20d. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "10f9ee496273d122ef6e8491a8cfcb5f9fd3925fcbf0bf491d57f51704f7a274",
+     "bytes": 86936,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/10f9ee496273d122ef6e8491a8cfcb5f9fd3925fcbf0bf491d57f51704f7a274.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "29c042a884f645265227764e4db2d3cbe061b73b3612bcfc03beb81805e5266a",
+     "bytes": 202450,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/29c042a884f645265227764e4db2d3cbe061b73b3612bcfc03beb81805e5266a.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "83a424631011db5c9aeeeca49f5b32ef4272926a0df7e221a7b02bf278fe4574",
+     "bytes": 384732,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/83a424631011db5c9aeeeca49f5b32ef4272926a0df7e221a7b02bf278fe4574.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-presence@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 6376caf944ada3e84b43b8c990e244dfc53738bab50aa2a3e30d32de7e372e90. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "6202d17944d3dd0cabb8cfd7d60866afb55b267afafb7c5c200c5a4543b06b9b",
+     "bytes": 89674,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/6202d17944d3dd0cabb8cfd7d60866afb55b267afafb7c5c200c5a4543b06b9b.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "963f38097b94a65d84c26ee0b1d795bf4c8428972c1587823771b0db814eb0f7",
+     "bytes": 200258,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/963f38097b94a65d84c26ee0b1d795bf4c8428972c1587823771b0db814eb0f7.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "72b724cb2134a6279558bd67fe6f41950f34ab45af775c713aedb4c7977f3555",
+     "bytes": 381928,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/72b724cb2134a6279558bd67fe6f41950f34ab45af775c713aedb4c7977f3555.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-privacy@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 bbe8a80903e78a17fb29ee6490fbdfaff37ea61fabdd42bcb8d34db872305df4. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "9fae92b218131c09821ba0464930c5d6d9a8543ea81c5ac7c9f5bea754a2c4b5",
+     "bytes": 114386,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/9fae92b218131c09821ba0464930c5d6d9a8543ea81c5ac7c9f5bea754a2c4b5.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "ed51ae545531ac1930a0bf66cf65b33903f0854d7c70cb16f67b9fe588af8a80",
+     "bytes": 255884,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/ed51ae545531ac1930a0bf66cf65b33903f0854d7c70cb16f67b9fe588af8a80.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "b432f7f99a2ca5e9654d2e6c2f5733dc73c573c50e92bbdccb339639c0df4025",
+     "bytes": 500380,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/b432f7f99a2ca5e9654d2e6c2f5733dc73c573c50e92bbdccb339639c0df4025.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-quartermaster@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 e4391bc21c486c182fb7931c51a60a4b4cdecbc9425104b81ba43a1162d878fc. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "4de5f2c595fa9b09bb9f00af9e706f0c7129614cea5009a28a1d5175fe1d2be1",
+     "bytes": 101378,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/4de5f2c595fa9b09bb9f00af9e706f0c7129614cea5009a28a1d5175fe1d2be1.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "a98197bceb51e42a7492436a28f15c4e198b89c829f6560484d3d4820d591753",
+     "bytes": 229220,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/a98197bceb51e42a7492436a28f15c4e198b89c829f6560484d3d4820d591753.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "88cfd2b1a16f03dddd509208b061827ba0212834e0f10499856e7a2e39d090f7",
+     "bytes": 446494,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/88cfd2b1a16f03dddd509208b061827ba0212834e0f10499856e7a2e39d090f7.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-records@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 e5d432d7bd5c0b12fd32b991438bdc83ab2c7a62a0619de08e50bea778059768. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "27a91746da84311fb783d49e03b895f93c15a65ce5350c52b29d182cf8d52bbd",
+     "bytes": 97794,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/27a91746da84311fb783d49e03b895f93c15a65ce5350c52b29d182cf8d52bbd.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "964d902e3c18a2a776135d39de6991e30b3e78fd1bcba4ad5bd1a5e606ac95aa",
+     "bytes": 223152,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/964d902e3c18a2a776135d39de6991e30b3e78fd1bcba4ad5bd1a5e606ac95aa.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "80dc1dae9a2c61ab9e011c3636155f303896da8adf03abd427d9042cc497ba71",
+     "bytes": 433492,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/80dc1dae9a2c61ab9e011c3636155f303896da8adf03abd427d9042cc497ba71.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-selling@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 3319d0c3c8b15bec853e4361109571ac49bfae9cec3f60426cb373eb2ccd9ffc. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "6304c8218f8d49a7b662264b31f877c72ca1ee5e2ea216cb3ab8b1b9927b3434",
+     "bytes": 99360,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/6304c8218f8d49a7b662264b31f877c72ca1ee5e2ea216cb3ab8b1b9927b3434.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "e9716577e1182cf000b2470a10d0a77123a4c17c0f0f85a35297695069a5805f",
+     "bytes": 228086,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/e9716577e1182cf000b2470a10d0a77123a4c17c0f0f85a35297695069a5805f.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "d725e515f97bfa4f041023e98bb8a77255488c00c9497a757c28590dedb8fab3",
+     "bytes": 443962,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/d725e515f97bfa4f041023e98bb8a77255488c00c9497a757c28590dedb8fab3.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-titan@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's AI-generated Prometheus artwork. Provider terms apply.",
+   "source": "Prometheus V4.1 original interior art, 1774 x 887 PNG, SHA-256 68dac65e62d6f9e84b112010f7f7c5bce88630803e4686bf0cd5da4bbd938b74. Public study pending review.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "9bcb64bc2d8ca1842ccbd78c59b8b463ded43120aec219a87ac07cc48163c9a3",
+     "bytes": 75434,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/9bcb64bc2d8ca1842ccbd78c59b8b463ded43120aec219a87ac07cc48163c9a3.webp",
+     "width": 896,
+     "height": 448
+    },
+    {
+     "quality": "standard",
+     "sha256": "9ee2fe3151643193c5f1f67faeb2bcfc73822d7e29412034a292c9b0ecaa94a3",
+     "bytes": 178898,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/9ee2fe3151643193c5f1f67faeb2bcfc73822d7e29412034a292c9b0ecaa94a3.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "high",
+     "sha256": "a60ae204c93c3a89865f991c924162995ed4c84f3f78d9c57d944bcb39d08deb",
+     "bytes": 358496,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/a60ae204c93c3a89865f991c924162995ed4c84f3f78d9c57d944bcb39d08deb.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/interior-cues@1",
+   "access": "public",
+   "mime": "application/json",
+   "license": "Prometheus project artwork metadata for use with the accompanying images.",
+   "source": "Authored point and path cues for the original 42 panoramas. Approximate placement in native pixels, no measured depth.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "aa5ae303cfa3c093c4363b825b0b0a65acc2fbcbe0374e7bad9e183c63649c25",
+     "bytes": 11124,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/aa5ae303cfa3c093c4363b825b0b0a65acc2fbcbe0374e7bad9e183c63649c25.json"
+    }
+   ]
   }
  ],
  "transitions": [],

@@ -1,3 +1,4 @@
+import {openArtwork} from "./media.mjs";
 import {ROOM_IDS,roomFor,describeRoom} from "./registry.mjs";
 import {entrance,actionHref,roomCamera} from "./navigation.mjs";
 import {interiorUnlocked} from "../../lab/transitions/adapter/interior-lifecycle.mjs";
@@ -9,6 +10,7 @@ const permitted=()=>interiorUnlocked(window,document);
 const motion=matchMedia("(prefers-reduced-motion: reduce)");
 const view=$("view"), gallery=$("gallery"), plane=$("plane"), art=$("art");
 let atlas,place,session,stopped=false,selected=0,zoom=1,target=room?.entry,cam,loaded=false;
+let picture,request;
 let still=false,quiet=false,drag=null,trial=0;
 const $btn=(label,handler)=>{
   const b=document.createElement("button");
@@ -136,12 +138,12 @@ function events(){
 
 async function environment(){
   const serial=++trial;
-  if(room.neutral||stopped||!loaded||!permitted())return;
+  if(!picture?.cues||room.neutral||stopped||!loaded||!permitted())return;
   const [{createIntegrationHost},{bindPresentation},{getSceneProfile},{mountScene}]=await Promise.all([
     import("../../lab/integration/host.mjs"),import("../../lab/integration/presentation.mjs"),
     import("../atmosphere/catalog.mjs"),import("../atmosphere/compositor.mjs")]);
   if(serial!==trial||stopped||!permitted())return;
-  const descriptor=describeRoom(id,getSceneProfile("interior:"+id));
+  const descriptor=describeRoom(id,getSceneProfile("interior:"+id),picture.cues);
   if(!descriptor)return;
   const {mask}=descriptor;
   const profile=Object.freeze({...descriptor.profile,audioProfile:getSceneProfile(place.district).audioProfile});
@@ -167,7 +169,7 @@ async function environment(){
     const cue=i=>{if(room.fiction){host.setSceneProfile(profile,room.fiction[i]);mount?.project();}};
     host.setSceneProfile(profile,room.fiction?.[selected]);
     session={camera,sync,controls,dispose,cue};
-    $("apertures").style.clipPath=room.openings?'path("'+room.openings+'")':"inset(100%)";
+    $("apertures").style.clipPath=mask.skyPolygon?'path("'+mask.skyPolygon+'")':"inset(100%)";
     mount=await mountScene($("effects"),{world:host.runtime.world,profile,signal:ctrl.signal,
       assets:{interiorMask:mask,glass:$("shade"),layer:$("light"),weather:$("weather"),
         onGovernorTier:host.setGovernorTier,readView:()=>visible()?{w:1774,h:887,view:{s:1,x:887,y:443.5},plate:art,reduced:isStill(),show:true}:null}});
@@ -186,9 +188,10 @@ function guard(){
   const ok=permitted();
   $("locked").hidden=ok||!!document.getElementById("pk-lock");
   $("room").inert=!ok;
-  if(!ok){trial++;gallery.close();session?.dispose();$("room").hidden=true;return;}
+  if(!ok){trial++;gallery.close();session?.dispose();releasePicture();$("room").hidden=true;return;}
   $("room").hidden=false;
   if(!place&&!stopped)start().catch(unavailable);
+  else if(place&&!stopped&&!loaded&&!request)showPicture();
   else if(!session&&loaded&&!stopped)startEffects();
   else session?.camera();
 }
@@ -216,17 +219,43 @@ async function start(){
   });
   events();navigate();choose(0);
   art.alt=room.foreground+" · "+room.distance;
-  const low=!!navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType);
-  for(const suffix of low?["-low"]:["","-low"]){
-    art.src="plates/"+id+suffix+".webp";
-    try{await art.decode();if(art.naturalWidth){loaded=true;break;}}catch{}
-  }
-  if(!loaded){$("notice").textContent="Artwork unavailable · object links still work";art.hidden=true;return;}
-  frame();startEffects();
+  if(permitted()&&!stopped)showPicture();
+}
+function releasePicture(){
+  request?.abort();request=null;
+  picture?.release();picture=null;loaded=false;
+  art.removeAttribute("src");art.hidden=true;
+  $("effects").hidden=true;
+  delete $("room").dataset.world;
+  for(const k of ["variant","audio","still"])$(k).disabled=true;
+}
+async function showPicture(){
+  const ticket=request=new AbortController();
+  const deadline=setTimeout(()=>ticket.abort(),8000);
+  $("notice").textContent="";
+  try{
+    const next=await openArtwork(id,ticket.signal);
+    if(ticket!==request||!permitted()||stopped){next.release();return;}
+    picture=next;
+    art.src=picture.url;
+    await art.decode();
+    if(ticket!==request)return;
+    ticket.signal.throwIfAborted();
+    art.hidden=false;loaded=true;$("pair").disabled=false;
+    art.dataset.tier=picture.quality;
+    art.dataset.source=picture.source;
+    if(!room.neutral&&!picture.cues)$("notice").textContent="Still artwork · lighting unavailable";
+    frame();startEffects();
+  }catch{
+    if(ticket!==request)return;
+    picture?.release();picture=null;
+    $("notice").textContent="Artwork unavailable · object links still work";art.hidden=true;
+    $("pair").disabled=true;
+  }finally{clearTimeout(deadline);}
 }
 addEventListener("pk:lock",guard);
 addEventListener("storage",e=>{if(!e.key||e.key==="prometheus.lock.hash")guard();});
-addEventListener("pagehide",()=>{stopped=true;trial++;session?.dispose();});
+addEventListener("pagehide",e=>{stopped=true;trial++;session?.dispose();if(!e.persisted||!loaded)releasePicture();});
 addEventListener("pageshow",e=>{if(e.persisted){stopped=false;guard();}});
 document.addEventListener("visibilitychange",()=>session?.camera());
 new MutationObserver(()=>{if(!permitted()||$("room").hidden)guard();}).observe(document.body,{childList:true});

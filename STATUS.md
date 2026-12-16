@@ -218,3 +218,8 @@ They are still mostly forms waiting for data; that is the next phase, one pillar
 - Two things answer to "time" and to "payoff" right now (the pillar page and the new console). Which one each pillar becomes is the owner's call when that pillar is developed.
 - The hub shows what is on the device and what the pillars publish; it ships no sample data on the first screen (a sample deck exists only for the proofs and under System).
 - `Gemini STATUS_CLEAN_SLATE_v2` marked everything DONE. That file is wrong and its package is not deployed.
+
+
+### 16 December 2026 · Astra · shared preview under review
+
+Hub #120 now pairs the opt-in root atlas with Worlds #3 at `0aab4b8c2a7828d3be75302c11cd0ad2a1b99b0c`. All 42 panoramas are in the preview. Local Chromium opened 62 actions across 26 applications in two layouts. The remaining gateways and proposed places keep their status. See `docs/architecture/V41-LIVING-CITY-REVIEW.md` for the media handoff and outstanding gates. Production, independent acceptance and physical testing remain open.

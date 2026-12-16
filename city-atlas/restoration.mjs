@@ -36,8 +36,15 @@ const device=()=>({width:innerWidth,height:innerHeight,touch:matchMedia('(pointe
   dpr:devicePixelRatio||1,saveData:navigator.connection?.saveData,
   metered:navigator.connection?.metered,effectiveType:navigator.connection?.effectiveType});
 
-export async function acquire(row,v,signal){
-  const extension=row.mime==='image/webp'?'.webp':'.jpg';
+// The exterior preview and the interior viewer share a single verified reader.
+// A direct room request can use the low tier on a constrained connection.
+// Exterior upgrades and background downloads stay disabled in that case.
+export async function readAsset(row,v,signal,{cachedOnly=false}={}){
+  const cues=row.id==='worlds/interior-cues@1' && row.mime==='application/json';
+  const room=/^worlds\/interior-[a-z0-9-]+@1$/.test(row.id) && row.mime==='image/webp';
+  if(!cues && !['image/webp','image/jpeg'].includes(row.mime))throw Error('Unsupported media type');
+  if(cues && v.bytes>32768)throw Error('Cue map too large');
+  const extension=cues?'.json':row.mime==='image/webp'?'.webp':'.jpg';
   const relative='a/'+v.sha256+extension;
   if(v.url!==base+relative||v.bytes>3*1024*1024)throw Error('Unapproved media address');
   const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
@@ -46,10 +53,12 @@ export async function acquire(row,v,signal){
   // Reverify warm data with the same bounded byte reader as network data.
   // This namespace never touches legacy media, user data or pinned downloads.
   let cache,stored,bytes;
-  try{cache=await caches.open(name);stored=await cache.match(key);}catch{/* Volatile preview only. */}
+  try{cache=await caches.open(cues?'prometheus-interior-cues-v1':room?'prometheus-interior-plates-v1':name);stored=await cache.match(key);}catch{/* Volatile preview only. */}
   const read=async (url,options)=>{
     if(url!==v.url)throw Error('Unexpected URL');
-    if(!stored&&(navigator.onLine===false||navigator.connection?.saveData||navigator.connection?.metered))
+    const constrained=navigator.connection?.saveData||navigator.connection?.metered;
+    const lightRequest=cues || (room && v.quality==='low' && v.bytes<=180000);
+    if(!stored&&(cachedOnly||navigator.onLine===false||(constrained&&!lightRequest)))
       throw Error('Offline or constrained');
     const response=stored||await fetch(local?'/prometheus-media-worlds/'+relative:url,
       {...options,mode:'same-origin'});
@@ -64,6 +73,27 @@ export async function acquire(row,v,signal){
     throw e;
   }
   signal.throwIfAborted();
+  async function remember(){
+    try{
+      if(!stored&&cache){
+        const keys=await cache.keys(),limit=cues?1:cap;
+        signal.throwIfAborted();
+        for(const old of keys.slice(0,Math.max(0,keys.length-limit+1)))await cache.delete(old);
+        signal.throwIfAborted();
+        await cache.put(key,new Response(bytes,{headers:{'Content-Type':row.mime}}));
+      }
+    }catch(error){
+      signal.throwIfAborted();
+      // Exterior upgrades keep their already decoded fallback on quota failure.
+      // A room has no underlying drawing, so keep the verified volatile frame.
+      if(!room&&!cues)throw error;
+    }
+  }
+  return {bytes,remember,stored};
+}
+
+export async function acquire(row,v,signal,options){
+  const {bytes,remember,stored}=await readAsset(row,v,signal,options);
   const url=URL.createObjectURL(bytes);
   const image=new Image();image.decoding='async';image.src=url;
   try {
@@ -71,13 +101,7 @@ export async function acquire(row,v,signal){
     signal.throwIfAborted();
     if(image.naturalWidth!==v.width||image.naturalHeight!==v.height||v.width!==2*v.height)
       throw Error('Frame mismatch');
-    if(!stored&&cache){
-      const keys=await cache.keys();
-      signal.throwIfAborted();
-      for(const old of keys.slice(0,Math.max(0,keys.length-cap+1)))await cache.delete(old);
-      signal.throwIfAborted();
-      await cache.put(key,new Response(bytes,{headers:{'Content-Type':row.mime}}));
-    }
+    await remember();
     signal.throwIfAborted();
     return {url,image,source:stored?'cache':'network',release:()=>URL.revokeObjectURL(url)};
   }catch(e){URL.revokeObjectURL(url);throw e;}

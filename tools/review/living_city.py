@@ -2,16 +2,23 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import json, os, threading
+import json, os, threading, re
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 ATLAS = json.loads((ROOT / "city-atlas/atlas.json").read_text())
-ROOMS = sorted(f.stem for f in (ROOT / "city-atlas/interiors/plates").glob("*.webp") if not f.stem.endswith("-low"))
+ROOMS = sorted(ATLAS["pillars"])
+WORLDS = Path(os.environ.get("WORLDS",ROOT.parent / "worlds")).resolve()
 SIZES = [(390,844),(844,390),(1440,900),(3440,1440)]
 NEUTRAL = {"continuity","titan","midas"}
 
 class Handler(SimpleHTTPRequestHandler):
+    def translate_path(self,path):
+        # Optional sibling checkout. No external redirects or arbitrary file proxy.
+        if re.fullmatch(r"/prometheus-media-worlds/a/[0-9a-f]{64}\.(?:webp|jpg|json)",path):
+            p=WORLDS/"a"/path.split("/")[-1]
+            if p.resolve().parent==WORLDS/"a":return str(p)
+        return super().translate_path(path)
     def log_message(self,*a):
         pass
 
@@ -32,7 +39,7 @@ def run(browser, root):
     page.goto(root+"?arrival=skip")
     page.wait_for_selector("#atlas-shell:not([inert])")
     assert page.evaluate("!window.PrometheusRuntime")
-    assert not page.evaluate("performance.getEntriesByType('resource').some(e=>e.name.includes('/interiors/plates/'))")
+    assert not page.evaluate("performance.getEntriesByType('resource').some(e=>e.name.includes('/prometheus-media-worlds/a/')&&e.name.endsWith('.webp'))")
     def scene(query, identity):
         page.goto(root+"?arrival=skip&living=preview&"+query)
         page.wait_for_function("id=>window.__ptxAtlasView?.readView().id===id",arg=identity)
@@ -55,7 +62,7 @@ def run(browser, root):
         for w,h in SIZES:
             page.set_viewport_size(dict(width=w,height=h))
             page.goto(root+"city-atlas/interiors/?room="+id+"&light=rain")
-            page.wait_for_function("()=>document.querySelector('#art').naturalWidth===1774")
+            page.wait_for_function("w=>document.querySelector('#art').naturalWidth===w",arg=1280 if w<1000 else 1774)
             if id not in NEUTRAL:
                 page.wait_for_selector('#room[data-world="active"]')
                 if id=="mythos":
@@ -64,7 +71,11 @@ def run(browser, root):
             else:
                 assert page.evaluate('!window.PrometheusRuntime')
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-            assert page.evaluate("performance.getEntriesByType('resource').filter(e=>e.name.includes('/interiors/plates/')).length===1")
+            page.wait_for_function("!!document.querySelector('#art').dataset.source")
+            source=page.locator("#art").get_attribute("data-source")
+            assert source in ("network","cache")
+            transfers=page.evaluate("performance.getEntriesByType('resource').filter(e=>e.name.includes('/prometheus-media-worlds/a/')&&e.name.endsWith('.webp')).length")
+            assert transfers==int(source=="network"),(id,w,source,transfers)
             assert page.evaluate("![...document.querySelectorAll('#objects button,header a,header button')].some(b=>b.offsetHeight<48||b.offsetWidth<48)")
             for i in range(page.locator("#objects button").count()):
                 button=page.locator("#objects button").nth(i)

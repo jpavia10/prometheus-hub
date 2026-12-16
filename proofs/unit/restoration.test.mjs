@@ -23,7 +23,9 @@ test('pinned worlds and original plates resolve the same 9 district and 42 exter
 });
 
 test('tampered dimensions, duplicate and missing art are rejected before retrieval',async()=>{
-  for(const mutate of [m=>m.assets.at(-1).variants[1].width++,m=>m.assets.pop(),m=>m.assets.push(m.assets.at(-1))]){
+  const i=catalog.assets.findIndex(a=>a.id==='worlds/remaster-hearth@1');
+  assert.ok(i>=0);
+  for(const mutate of [m=>m.assets[i].variants[1].width++,m=>m.assets.splice(i,1),m=>m.assets.push(m.assets[i])]){
     const m=structuredClone(catalog);mutate(m);
     await assert.rejects(indexRows(m));
   }

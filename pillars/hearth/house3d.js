@@ -65,12 +65,15 @@
   load.textContent = "Open 3D house";
   load.addEventListener("click", ensureHouse, { once: true });
   host.replaceChildren(load);
-  if ("IntersectionObserver" in window) {
+  // A still or metered visit should never start the model on scroll.
+  const manual = matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    navigator.connection?.saveData || navigator.connection?.metered;
+  if (!manual && "IntersectionObserver" in window) {
     observer = new IntersectionObserver(entries => {
       if (entries.some(e => e.isIntersecting) && !host.closest("[hidden]")) ensureHouse();
     }, { rootMargin: "96px 0px" });
     observer.observe(host);
-  } else ensureHouse();
+  } else if (!manual) ensureHouse();
 
   let pending = 0;
   addEventListener("pk:store", () => {   // a room measured or added in Hearth: rebuild once things settle
