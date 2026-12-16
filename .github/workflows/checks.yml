@@ -5,6 +5,11 @@ name: checks
 on:
   pull_request:
   push:
+# Cancel only obsolete work for the same workflow, event and ref.
+# Keep push and PR checks distinct; never cancel an in-progress main run here.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 permissions:
   contents: read
 jobs:
@@ -113,3 +118,4 @@ jobs:
             sleep 0.2
           done
           python3 -u tools/review/city_camera.py http://127.0.0.1:8378/
+          python3 -u tools/review/classic_boot.py http://127.0.0.1:8378/
