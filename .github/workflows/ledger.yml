@@ -18,22 +18,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Read the Drive ledger into the mirror
-        id: sync
-        run: echo "result=$(python3 tools/forge/sync_ledger.py docs/agents/completions.json | tail -1)" >> "$GITHUB_OUTPUT"
-      - name: Rebuild the Forge's snapshot (every queue, Titan's loop and projects, scores, the ledger)
-        id: build
-        run: echo "result=$(python3 tools/forge/build.py | tail -1)" >> "$GITHUB_OUTPUT"
-      - name: Commit when it changed
-        if: steps.sync.outputs.result == 'changed' || steps.build.outputs.result == 'changed'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/agents/completions.json docs/agents/forge.json
-          git commit -m "forge: snapshot rebuilt ($(python3 -c "import json;d=json.load(open('docs/agents/forge.json'));t=d['totals'];print(f\"{t['todo']} to do, {t['delivered']} delivered, ledger {d['sources']['ledger']['entries']}\")"))"
-          for i in 1 2 3; do git push origin "HEAD:${{ github.ref_name }}" && exit 0; git pull --rebase origin "${{ github.ref_name }}"; done
-          exit 1
+      - name: Rebuild and publish from current main
+        run: bash tools/forge/rebuild_and_push.sh

@@ -1,0 +1,17 @@
+{
+  "manifest": 1,
+  "id": "iris",
+  "name": "Iris Atelier",
+  "state": "proposed",
+  "implementationStatus": "placeholder",
+  "route": "pillars/iris/",
+  "mission": "Make, compare and approve generated images, video and sound, with where each one came from.",
+  "signature": "Reserved: The comparison easel",
+  "owns": [],
+  "reads": [],
+  "publishes": [],
+  "search": [],
+  "commands": [],
+  "records": [],
+  "events": []
+}

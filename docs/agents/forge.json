@@ -1,8 +1,8 @@
 {
- "built": "2026-12-13T15:59:15Z",
- "checked": "2026-12-13T19:11:16Z",
+ "built": "2026-12-15T20:45:20Z",
+ "checked": "2026-12-16T01:04:42Z",
  "version": 2,
- "today": "2026-12-13",
+ "today": "2026-12-15",
  "sources": {
   "queues": {
    "read": 28,
@@ -15,16 +15,16 @@
   "titan_projects": true,
   "workboard": true,
   "ledger": {
-   "entries": 352,
-   "synced": "2026-12-12T20:06:25Z"
+   "entries": 365,
+   "synced": "2026-12-15T20:45:20Z"
   },
   "titan_scores": 203,
   "hub_scores": 709,
   "pending_scores": 3
  },
  "totals": {
-  "todo": 43,
-  "late": 2,
+  "todo": 41,
+  "late": 4,
   "due7": 31,
   "delivered": 3,
   "queued": 17,
@@ -33,19 +33,19 @@
  },
  "per": {
   "Gemini": {
-   "todo": 18,
-   "late": 0,
-   "due7": 16,
+   "todo": 16,
+   "late": 2,
+   "due7": 13,
    "delivered": 0,
    "queued": 9,
-   "done7": 71,
+   "done7": 21,
    "withdrawn": 67,
    "suspended": 86,
    "items": 85,
    "floor": 0,
    "by": {
     "hub": 5,
-    "titan": 12,
+    "titan": 10,
     "tproj": 1,
     "board": 0
    },
@@ -77,7 +77,7 @@
    "done7": 88,
    "withdrawn": 61,
    "suspended": 54,
-   "items": 12,
+   "items": 7,
    "floor": 0,
    "by": {
     "hub": 2,
@@ -110,7 +110,7 @@
    "due7": 5,
    "delivered": 3,
    "queued": 2,
-   "done7": 4,
+   "done7": 1,
    "withdrawn": 44,
    "suspended": 79,
    "items": 12,
@@ -143,7 +143,7 @@
   "ChatGPT": {
    "todo": 7,
    "late": 0,
-   "due7": 6,
+   "due7": 7,
    "delivered": 0,
    "queued": 2,
    "done7": 1,
@@ -179,7 +179,7 @@
   "Carbon": {
    "todo": 3,
    "late": 0,
-   "due7": 1,
+   "due7": 2,
    "delivered": 0,
    "queued": 0,
    "done7": 0,
@@ -204,7 +204,7 @@
   "Astra": {
    "todo": 1,
    "late": 0,
-   "due7": 0,
+   "due7": 1,
    "delivered": 0,
    "queued": 2,
    "done7": 0,
@@ -415,10 +415,10 @@
    }
   },
   "Titan": {
-   "todo": 23,
+   "todo": 21,
    "delivered": 0,
    "by": {
-    "Gemini": 13,
+    "Gemini": 11,
     "Grok": 2,
     "Muse": 3,
     "ChatGPT": 4,
@@ -448,7 +448,7 @@
    "delivered": 0,
    "by": {}
   },
-  "Agora": {
+  "Marketplace": {
    "todo": 0,
    "delivered": 0,
    "by": {}
@@ -546,7 +546,7 @@
   "Hephaestus Hearth",
   "Garage",
   "Apollo Temple",
-  "Agora",
+  "Marketplace",
   "Records",
   "Icarus Stake",
   "Hermes Post",
@@ -6275,7 +6275,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/hearth/docs/agents/QUEUE_gemini.md"
    },
-   "late": false
+   "late": true
   },
   {
    "ai": "Gemini",
@@ -10630,7 +10630,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-01",
    "title": "Selling Pipeline: Marketplace fees as of December 2026",
@@ -10662,7 +10662,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-02",
    "title": "Selling Pipeline: USPS Ground Advantage and Priority Mail retail rates 2026",
@@ -10694,7 +10694,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-03",
    "title": "Selling Pipeline: 20 features the best reselling and listing tools have",
@@ -10728,7 +10728,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-04",
    "title": "Selling Pipeline: marketplace fees as of today",
@@ -10761,7 +10761,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-05",
    "title": "Selling Pipeline: the function spec, written as the build plan",
@@ -10796,7 +10796,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-06",
    "title": "Selling: 2026 shipping and seller-fee tables (USPS Ground Advantage and Priority, eBay, Mercari, Facebook)",
@@ -10830,7 +10830,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-07",
    "title": "Selling: USPS retail prices after the holiday price ends (from 2027-01-18)",
@@ -10864,7 +10864,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-08",
    "title": "Selling: eBay's 2026 final value fees for coins, bullion and paper money, with the bullion exception",
@@ -10896,7 +10896,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-09",
    "title": "Selling: eBay's coin and bullion item specifics and photo rules, category by category",
@@ -10928,7 +10928,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-10",
    "title": "Agora: when a California seller needs a seller's permit, and who collects the tax on marketplaces",
@@ -10961,7 +10961,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-11",
    "title": "Agora: the Form 1099-K thresholds for 2026 and 2027",
@@ -10993,7 +10993,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-12",
    "title": "Agora: PCGS and NGC coin grading fees and service tiers for 2027",
@@ -11026,7 +11026,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-13",
    "title": "Agora: mailing coins and bullion: USPS rules for Registered Mail, insurance limits and declared value",
@@ -11059,7 +11059,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-14",
    "title": "Agora: how the big online bullion dealers price their buybacks (APMEX, JM Bullion, SD Bullion)",
@@ -11092,7 +11092,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-15",
    "title": "Agora: when an occasional seller in California needs a seller's permit, and what marketplaces collect for you (CDTFA)",
@@ -11125,7 +11125,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-16",
    "title": "Agora: eBay's fees for coins and paper money in 2027 (final value fee, per-order fee, caps)",
@@ -11158,7 +11158,7 @@
   {
    "ai": "Gemini",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GEM-17",
    "title": "Selling: APMEX's two sell-back rows (packaging, insurance) read again and quoted as the page has them today",
@@ -11191,7 +11191,7 @@
   {
    "ai": "Grok",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GRK-01",
    "title": "Selling Pipeline: second reader on Gemini's 'Marketplace fees as of December 2026'",
@@ -11225,7 +11225,7 @@
   {
    "ai": "Grok",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GRK-03",
    "title": "Selling Pipeline: second reader on Gemini's 'the function spec, written as the build plan'",
@@ -11260,7 +11260,7 @@
   {
    "ai": "Grok",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GRK-04",
    "title": "Agora: What changed in '2026 shipping and seller fees' against today's pages",
@@ -11294,7 +11294,7 @@
   {
    "ai": "Grok",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GRK-05",
    "title": "Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027",
@@ -11326,7 +11326,7 @@
   {
    "ai": "Grok",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GRK-06",
    "title": "Agora: eBay, USPS and PayPal seller changes announced in the last 30 days that take effect in 2027 (round 2: 8 to 18 Dec)",
@@ -11359,7 +11359,7 @@
   {
    "ai": "Grok",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GRK-07",
    "title": "Agora: What changed in '2026 shipping and seller fees' against today's pages (round 2: the rows you did not read on 7 Dec)",
@@ -11394,7 +11394,7 @@
   {
    "ai": "Grok",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GRK-08",
    "title": "Agora: What changed in 'When an occasional seller in California needs a seller's permit, and what marketplaces collect for you (CDTFA)' against today's pages",
@@ -11428,7 +11428,7 @@
   {
    "ai": "Grok",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GRK-09",
    "title": "Agora: What changed in 'eBay's 2026 final value fees for coins and bullion' against today's pages",
@@ -11462,7 +11462,7 @@
   {
    "ai": "Muse",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-MUS-01",
    "title": "Selling Pipeline: second reader on Gemini's 'USPS Ground Advantage and Priority Mail retail rates 2026'",
@@ -11496,7 +11496,7 @@
   {
    "ai": "Muse",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-MUS-02",
    "title": "Selling Pipeline: second reader on Gemini's 'marketplace fees as of today'",
@@ -11530,7 +11530,7 @@
   {
    "ai": "Muse",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-MUS-03",
    "title": "Selling: second reader on Gemini's this year's postage and marketplace fees",
@@ -11565,7 +11565,7 @@
   {
    "ai": "Muse",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-MUS-04",
    "title": "Agora: Audit 'California sales tax for a seller' against today's pages",
@@ -11599,7 +11599,7 @@
   {
    "ai": "Muse",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-MUS-05",
    "title": "Agora: second reader on Gemini's PCGS and NGC coin grading fees and service tiers for 2027 (SEL-GEM-12)",
@@ -11633,7 +11633,7 @@
   {
    "ai": "Muse",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-MUS-06",
    "title": "Agora: the signature-experience brief Carbon will build from",
@@ -11667,7 +11667,7 @@
   {
    "ai": "Muse",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-MUS-07",
    "title": "Agora: Audit 'Grading fees: PCGS and NGC' against today's pages",
@@ -11701,7 +11701,7 @@
   {
    "ai": "Muse",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-MUS-08",
    "title": "Agora: Audit 'Mailing coins: Registered and insured mail' against today's pages",
@@ -11735,7 +11735,7 @@
   {
    "ai": "Muse",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-MUS-09",
    "title": "Agora: Audit 'Selling bullion back: APMEX, JM Bullion, SD Bullion' against today's pages",
@@ -11769,7 +11769,7 @@
   {
    "ai": "Muse",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-MUS-10",
    "title": "Agora on a phone: a walk through every section, 8 findings",
@@ -11803,7 +11803,7 @@
   {
    "ai": "Muse",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-MUS-11",
    "title": "Agora: Audit 'Selling bullion back: APMEX, JM Bullion, SD Bullion' against today's pages (round 2: 12 to 19 Dec)",
@@ -11838,7 +11838,7 @@
   {
    "ai": "Muse",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-MUS-12",
    "title": "Agora: Audit 'Mailing coins: Registered and insured mail' against today's pages (round 2: 12 to 19 Dec)",
@@ -11873,7 +11873,7 @@
   {
    "ai": "ChatGPT",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GPT-01",
    "title": "Agora: find real defects in its code, each one proven (6 confirmed)",
@@ -11908,7 +11908,7 @@
   {
    "ai": "ChatGPT",
    "src": "hub",
-   "where": "Agora",
+   "where": "Marketplace",
    "pid": "selling",
    "id": "SEL-GPT-02",
    "title": "Agora: phone walk-through, 10 findings with exact steps",
@@ -33415,7 +33415,7 @@
     ],
     "link": "https://github.com/jpavia10/prometheus-hub/blob/main/pillars/kin/docs/agents/QUEUE_gemini.md"
    },
-   "late": false
+   "late": true
   },
   {
    "ai": "Gemini",
@@ -43780,138 +43780,6 @@
    "src": "titan",
    "where": "Titan",
    "pid": "titan",
-   "id": "HW-gemini-verify-20261206-1",
-   "title": "Verify facts others wrote · 1 item",
-   "status": "todo",
-   "due": "2026-12-13",
-   "items": 1,
-   "closed": "",
-   "review": "",
-   "delivered": null,
-   "detail": {
-    "why": "Generated by Titan's research loop from a gap in the collection data.",
-    "make": "changes_gemini_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
-    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
-    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-gemini-verify-20261206-1.jsonl",
-    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_gemini.md"
-   },
-   "late": false
-  },
-  {
-   "ai": "Gemini",
-   "src": "titan",
-   "where": "Titan",
-   "pid": "titan",
-   "id": "HW-gemini-verify-20261207-1",
-   "title": "Verify facts others wrote · 7 items",
-   "status": "todo",
-   "due": "2026-12-14",
-   "items": 7,
-   "closed": "",
-   "review": "",
-   "delivered": null,
-   "detail": {
-    "why": "Generated by Titan's research loop from a gap in the collection data.",
-    "make": "changes_gemini_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
-    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
-    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-gemini-verify-20261207-1.jsonl",
-    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_gemini.md"
-   },
-   "late": false
-  },
-  {
-   "ai": "Gemini",
-   "src": "titan",
-   "where": "Titan",
-   "pid": "titan",
-   "id": "HW-gemini-cite-20261207-1",
-   "title": "Cite catalogue facts · 1 item",
-   "status": "todo",
-   "due": "2026-12-14",
-   "items": 1,
-   "closed": "",
-   "review": "",
-   "delivered": null,
-   "detail": {
-    "why": "Generated by Titan's research loop from a gap in the collection data.",
-    "make": "changes_gemini_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
-    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
-    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-gemini-cite-20261207-1.jsonl",
-    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_gemini.md"
-   },
-   "late": false
-  },
-  {
-   "ai": "Gemini",
-   "src": "titan",
-   "where": "Titan",
-   "pid": "titan",
-   "id": "HW-gemini-verify-20261207-2",
-   "title": "Verify facts others wrote · 5 items",
-   "status": "todo",
-   "due": "2026-12-14",
-   "items": 5,
-   "closed": "",
-   "review": "",
-   "delivered": null,
-   "detail": {
-    "why": "Generated by Titan's research loop from a gap in the collection data.",
-    "make": "changes_gemini_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
-    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
-    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-gemini-verify-20261207-2.jsonl",
-    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_gemini.md"
-   },
-   "late": false
-  },
-  {
-   "ai": "Gemini",
-   "src": "titan",
-   "where": "Titan",
-   "pid": "titan",
-   "id": "HW-gemini-read-mint-20261207-1",
-   "title": "Read mint marks from photos · 1 item",
-   "status": "todo",
-   "due": "2026-12-14",
-   "items": 1,
-   "closed": "",
-   "review": "",
-   "delivered": null,
-   "detail": {
-    "why": "Generated by Titan's research loop from a gap in the collection data.",
-    "make": "changes_gemini_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
-    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
-    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-gemini-read-mint-20261207-1.jsonl",
-    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_gemini.md"
-   },
-   "late": false
-  },
-  {
-   "ai": "Gemini",
-   "src": "titan",
-   "where": "Titan",
-   "pid": "titan",
-   "id": "HW-gemini-verify-20261207-3",
-   "title": "Verify facts others wrote · 1 item",
-   "status": "todo",
-   "due": "2026-12-14",
-   "items": 1,
-   "closed": "",
-   "review": "",
-   "delivered": null,
-   "detail": {
-    "why": "Generated by Titan's research loop from a gap in the collection data.",
-    "make": "changes_gemini_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
-    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
-    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-gemini-verify-20261207-3.jsonl",
-    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_gemini.md"
-   },
-   "late": false
-  },
-  {
-   "ai": "Gemini",
-   "src": "titan",
-   "where": "Titan",
-   "pid": "titan",
    "id": "HW-gemini-fill-20261208-1",
    "title": "Fill Phase 2 facts · 1 item",
    "status": "todo",
@@ -44040,24 +43908,90 @@
    "late": false
   },
   {
-   "ai": "Grok",
+   "ai": "Gemini",
    "src": "titan",
    "where": "Titan",
    "pid": "titan",
-   "id": "HW-grok-arbitrate-20261206-1",
-   "title": "Third reader on disagreements · 7 items",
+   "id": "HW-gemini-read-mint-20261214-1",
+   "title": "Read mint marks from photos · 1 item",
    "status": "todo",
-   "due": "2026-12-13",
-   "items": 7,
+   "due": "2026-12-21",
+   "items": 1,
    "closed": "",
    "review": "",
    "delivered": null,
    "detail": {
     "why": "Generated by Titan's research loop from a gap in the collection data.",
-    "make": "changes_grok_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
+    "make": "changes_gemini_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
     "folder": "Titan Reliquary/collection-incoming (AI change files)/",
-    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-grok-arbitrate-20261206-1.jsonl",
-    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_grok.md"
+    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-gemini-read-mint-20261214-1.jsonl",
+    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "titan",
+   "where": "Titan",
+   "pid": "titan",
+   "id": "HW-gemini-verify-20261214-1",
+   "title": "Verify facts others wrote · 13 items",
+   "status": "todo",
+   "due": "2026-12-21",
+   "items": 13,
+   "closed": "",
+   "review": "",
+   "delivered": null,
+   "detail": {
+    "why": "Generated by Titan's research loop from a gap in the collection data.",
+    "make": "changes_gemini_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
+    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
+    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-gemini-verify-20261214-1.jsonl",
+    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "titan",
+   "where": "Titan",
+   "pid": "titan",
+   "id": "HW-gemini-cite-20261214-1",
+   "title": "Cite catalogue facts · 1 item",
+   "status": "todo",
+   "due": "2026-12-21",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "delivered": null,
+   "detail": {
+    "why": "Generated by Titan's research loop from a gap in the collection data.",
+    "make": "changes_gemini_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
+    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
+    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-gemini-cite-20261214-1.jsonl",
+    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_gemini.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Gemini",
+   "src": "titan",
+   "where": "Titan",
+   "pid": "titan",
+   "id": "HW-gemini-verify-20261215-1",
+   "title": "Verify facts others wrote · 1 item",
+   "status": "todo",
+   "due": "2026-12-22",
+   "items": 1,
+   "closed": "",
+   "review": "",
+   "delivered": null,
+   "detail": {
+    "why": "Generated by Titan's research loop from a gap in the collection data.",
+    "make": "changes_gemini_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
+    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
+    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-gemini-verify-20261215-1.jsonl",
+    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_gemini.md"
    },
    "late": false
   },
@@ -44079,6 +44013,28 @@
     "make": "changes_grok_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
     "folder": "Titan Reliquary/collection-incoming (AI change files)/",
     "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-grok-arbitrate-20261210-1.jsonl",
+    "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_grok.md"
+   },
+   "late": false
+  },
+  {
+   "ai": "Grok",
+   "src": "titan",
+   "where": "Titan",
+   "pid": "titan",
+   "id": "HW-grok-arbitrate-20261214-1",
+   "title": "Third reader on disagreements · 2 items",
+   "status": "todo",
+   "due": "2026-12-21",
+   "items": 2,
+   "closed": "",
+   "review": "",
+   "delivered": null,
+   "detail": {
+    "why": "Generated by Titan's research loop from a gap in the collection data.",
+    "make": "changes_grok_{YYYYMMDD-HHMM}.jsonl (the answer sheet, filled)",
+    "folder": "Titan Reliquary/collection-incoming (AI change files)/",
+    "sheet": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/homework/sheets/HW-grok-arbitrate-20261214-1.jsonl",
     "link": "https://github.com/jpavia10/titan-reliquary/blob/main/docs/agents/QUEUE_grok.md"
    },
    "late": false
@@ -49436,7 +49392,7 @@
    "accepted": 0,
    "sent_back": true,
    "score": 4.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Gemini",
@@ -49556,7 +49512,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 9.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Gemini",
@@ -50096,7 +50052,7 @@
    "accepted": 1,
    "sent_back": false,
    "score": 8.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Gemini",
@@ -50528,7 +50484,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 9.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Gemini",
@@ -52004,7 +51960,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Muse",
@@ -52136,7 +52092,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Gemini",
@@ -52148,7 +52104,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Gemini",
@@ -52160,7 +52116,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Gemini",
@@ -52880,7 +52836,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Grok",
@@ -52892,7 +52848,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "ChatGPT",
@@ -53816,7 +53772,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Gemini",
@@ -54500,7 +54456,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Muse",
@@ -54512,7 +54468,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Grok",
@@ -54704,7 +54660,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Grok",
@@ -55424,7 +55380,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Muse",
@@ -56048,7 +56004,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Grok",
@@ -57044,7 +57000,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Muse",
@@ -57056,7 +57012,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "Muse",
@@ -57068,7 +57024,7 @@
    "accepted": 2,
    "sent_back": false,
    "score": 10.0,
-   "pillar": "Agora"
+   "pillar": "Marketplace"
   },
   {
    "ai": "ChatGPT",
@@ -57390,7 +57346,7 @@
     {
      "date": "2026-12-12",
      "score": 10.0,
-     "pillar": "Agora",
+     "pillar": "Marketplace",
      "sent_back": false,
      "task": "SEL-MUS-07",
      "what": "selling_muse_r10-grading-check_20261212-0354.md"
@@ -57398,7 +57354,7 @@
     {
      "date": "2026-12-12",
      "score": 10.0,
-     "pillar": "Agora",
+     "pillar": "Marketplace",
      "sent_back": false,
      "task": "SEL-MUS-08",
      "what": "selling_muse_r10-usps-coins-check_20261212-0354.md"
@@ -57499,7 +57455,7 @@
      {
       "date": "2026-12-11",
       "score": 10.0,
-      "pillar": "Agora",
+      "pillar": "Marketplace",
       "sent_back": false,
       "task": "SEL-GEM-15",
       "what": "selling_gemini_sales-tax_20261211-1800.json"
@@ -57631,7 +57587,7 @@
      {
       "date": "2026-12-12",
       "score": 10.0,
-      "pillar": "Agora",
+      "pillar": "Marketplace",
       "sent_back": false,
       "task": "SEL-GRK-08",
       "what": "selling_grok_r11-sales-tax-check_20261211-1931.md"
@@ -57715,7 +57671,7 @@
      {
       "date": "2026-12-12",
       "score": 10.0,
-      "pillar": "Agora",
+      "pillar": "Marketplace",
       "sent_back": false,
       "task": "SEL-MUS-09",
       "what": "selling_muse_r10-buyback-check_20261212-0355.md"
@@ -57723,7 +57679,7 @@
      {
       "date": "2026-12-12",
       "score": 10.0,
-      "pillar": "Agora",
+      "pillar": "Marketplace",
       "sent_back": false,
       "task": "SEL-MUS-07",
       "what": "selling_muse_r10-grading-check_20261212-0354.md"
@@ -57731,7 +57687,7 @@
      {
       "date": "2026-12-12",
       "score": 10.0,
-      "pillar": "Agora",
+      "pillar": "Marketplace",
       "sent_back": false,
       "task": "SEL-MUS-08",
       "what": "selling_muse_r10-usps-coins-check_20261212-0354.md"
@@ -58187,96 +58143,24 @@
     "on_time_rate": 1.0
    },
    "Agora": {
-    "scores_n": 20,
-    "avg": 9.45,
+    "scores_n": 1,
+    "avg": 9.0,
     "last10": [
      {
-      "date": "2026-12-10",
-      "score": 10.0,
+      "date": "2026-11-24",
+      "score": 9.0,
       "pillar": "Agora",
       "sent_back": false,
-      "task": "SEL-GRK-04",
-      "what": "selling_grok_r4-fees-check_20261207-1753.md"
-     },
-     {
-      "date": "2026-12-11",
-      "score": 10.0,
-      "pillar": "Agora",
-      "sent_back": false,
-      "task": "SEL-GEM-15",
-      "what": "selling_gemini_sales-tax_20261211-1800.json"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Agora",
-      "sent_back": false,
-      "task": "SEL-MUS-05",
-      "what": "selling_muse_grading-fees-check_20261211-1812.md"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Agora",
-      "sent_back": false,
-      "task": "SEL-MUS-06",
-      "what": "selling_muse_signature-brief_20261211-1812.md"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Agora",
-      "sent_back": false,
-      "task": "SEL-GRK-07",
-      "what": "selling_grok_r4-fees-check_20261211-0952.md"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Agora",
-      "sent_back": false,
-      "task": "SEL-MUS-04",
-      "what": "selling_muse_r9-salestax-check_20261207-1802.md"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Agora",
-      "sent_back": false,
-      "task": "SEL-GRK-08",
-      "what": "selling_grok_r11-sales-tax-check_20261211-1931.md"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Agora",
-      "sent_back": false,
-      "task": "SEL-MUS-09",
-      "what": "selling_muse_r10-buyback-check_20261212-0355.md"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Agora",
-      "sent_back": false,
-      "task": "SEL-MUS-07",
-      "what": "selling_muse_r10-grading-check_20261212-0354.md"
-     },
-     {
-      "date": "2026-12-12",
-      "score": 10.0,
-      "pillar": "Agora",
-      "sent_back": false,
-      "task": "SEL-MUS-08",
-      "what": "selling_muse_r10-usps-coins-check_20261212-0354.md"
+      "task": "none",
+      "what": "supplemental, offered to the owner: selling_gemini_supp-margin-dimweight-model_2"
      }
     ],
-    "last10_avg": 10.0,
-    "sent_back": 1,
-    "sent_back_rate": 0.05,
-    "on_time": 20,
-    "on_time_of": 20,
-    "on_time_rate": 1.0
+    "last10_avg": 9.0,
+    "sent_back": 0,
+    "sent_back_rate": 0.0,
+    "on_time": 0,
+    "on_time_of": 0,
+    "on_time_rate": null
    },
    "Apollo Temple": {
     "scores_n": 16,
@@ -59750,6 +59634,98 @@
     "on_time_of": 18,
     "on_time_rate": 1.0
    },
+   "Marketplace": {
+    "scores_n": 19,
+    "avg": 9.47,
+    "last10": [
+     {
+      "date": "2026-12-10",
+      "score": 10.0,
+      "pillar": "Marketplace",
+      "sent_back": false,
+      "task": "SEL-GRK-04",
+      "what": "selling_grok_r4-fees-check_20261207-1753.md"
+     },
+     {
+      "date": "2026-12-11",
+      "score": 10.0,
+      "pillar": "Marketplace",
+      "sent_back": false,
+      "task": "SEL-GEM-15",
+      "what": "selling_gemini_sales-tax_20261211-1800.json"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 10.0,
+      "pillar": "Marketplace",
+      "sent_back": false,
+      "task": "SEL-MUS-05",
+      "what": "selling_muse_grading-fees-check_20261211-1812.md"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 10.0,
+      "pillar": "Marketplace",
+      "sent_back": false,
+      "task": "SEL-MUS-06",
+      "what": "selling_muse_signature-brief_20261211-1812.md"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 10.0,
+      "pillar": "Marketplace",
+      "sent_back": false,
+      "task": "SEL-GRK-07",
+      "what": "selling_grok_r4-fees-check_20261211-0952.md"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 10.0,
+      "pillar": "Marketplace",
+      "sent_back": false,
+      "task": "SEL-MUS-04",
+      "what": "selling_muse_r9-salestax-check_20261207-1802.md"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 10.0,
+      "pillar": "Marketplace",
+      "sent_back": false,
+      "task": "SEL-GRK-08",
+      "what": "selling_grok_r11-sales-tax-check_20261211-1931.md"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 10.0,
+      "pillar": "Marketplace",
+      "sent_back": false,
+      "task": "SEL-MUS-09",
+      "what": "selling_muse_r10-buyback-check_20261212-0355.md"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 10.0,
+      "pillar": "Marketplace",
+      "sent_back": false,
+      "task": "SEL-MUS-07",
+      "what": "selling_muse_r10-grading-check_20261212-0354.md"
+     },
+     {
+      "date": "2026-12-12",
+      "score": 10.0,
+      "pillar": "Marketplace",
+      "sent_back": false,
+      "task": "SEL-MUS-08",
+      "what": "selling_muse_r10-usps-coins-check_20261212-0354.md"
+     }
+    ],
+    "last10_avg": 10.0,
+    "sent_back": 1,
+    "sent_back_rate": 0.0526,
+    "on_time": 20,
+    "on_time_of": 20,
+    "on_time_rate": 1.0
+   },
    "Midas Ledger": {
     "scores_n": 25,
     "avg": 8.24,
@@ -60850,41 +60826,9 @@
      "on_time_rate": 1.0
     },
     "Agora": {
-     "scores_n": 10,
-     "avg": 8.9,
+     "scores_n": 1,
+     "avg": 9.0,
      "last10": [
-      {
-       "date": "2026-11-20",
-       "score": 4.0,
-       "pillar": "Agora",
-       "sent_back": true,
-       "task": "SEL-GEM-05",
-       "what": "selling_gemini_function-spec_20261116-2040.md"
-      },
-      {
-       "date": "2026-11-21",
-       "score": 9.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-GEM-05",
-       "what": "selling_gemini_function-spec_20261120-2310.md"
-      },
-      {
-       "date": "2026-11-22",
-       "score": 8.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-GEM-06",
-       "what": "selling_gemini_fees-2026_20261121-1209.json"
-      },
-      {
-       "date": "2026-11-23",
-       "score": 9.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-GEM-08",
-       "what": "selling_gemini_ebay-coins_20261123-1048.json"
-      },
       {
        "date": "2026-11-24",
        "score": 9.0,
@@ -60892,54 +60836,14 @@
        "sent_back": false,
        "task": "none",
        "what": "supplemental, offered to the owner: selling_gemini_supp-margin-dimweight-model_2"
-      },
-      {
-       "date": "2026-12-06",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-GEM-10",
-       "what": "selling_gemini_ca-sales-tax_20261202-2125.json"
-      },
-      {
-       "date": "2026-12-10",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-GEM-12",
-       "what": "selling_gemini_grading-fees_20261208-0158.json"
-      },
-      {
-       "date": "2026-12-10",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-GEM-13",
-       "what": "selling_gemini_usps-coins_20261208-0158.json"
-      },
-      {
-       "date": "2026-12-10",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-GEM-14",
-       "what": "selling_gemini_buyback_20261208-0158.json"
-      },
-      {
-       "date": "2026-12-11",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-GEM-15",
-       "what": "selling_gemini_sales-tax_20261211-1800.json"
       }
      ],
-     "last10_avg": 8.9,
-     "sent_back": 1,
-     "sent_back_rate": 0.1,
-     "on_time": 10,
-     "on_time_of": 10,
-     "on_time_rate": 1.0
+     "last10_avg": 9.0,
+     "sent_back": 0,
+     "sent_back_rate": 0.0,
+     "on_time": 0,
+     "on_time_of": 0,
+     "on_time_rate": null
     },
     "Apollo Temple": {
      "scores_n": 8,
@@ -62333,6 +62237,90 @@
      "on_time_of": 8,
      "on_time_rate": 1.0
     },
+    "Marketplace": {
+     "scores_n": 9,
+     "avg": 8.89,
+     "last10": [
+      {
+       "date": "2026-11-20",
+       "score": 4.0,
+       "pillar": "Marketplace",
+       "sent_back": true,
+       "task": "SEL-GEM-05",
+       "what": "selling_gemini_function-spec_20261116-2040.md"
+      },
+      {
+       "date": "2026-11-21",
+       "score": 9.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-GEM-05",
+       "what": "selling_gemini_function-spec_20261120-2310.md"
+      },
+      {
+       "date": "2026-11-22",
+       "score": 8.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-GEM-06",
+       "what": "selling_gemini_fees-2026_20261121-1209.json"
+      },
+      {
+       "date": "2026-11-23",
+       "score": 9.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-GEM-08",
+       "what": "selling_gemini_ebay-coins_20261123-1048.json"
+      },
+      {
+       "date": "2026-12-06",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-GEM-10",
+       "what": "selling_gemini_ca-sales-tax_20261202-2125.json"
+      },
+      {
+       "date": "2026-12-10",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-GEM-12",
+       "what": "selling_gemini_grading-fees_20261208-0158.json"
+      },
+      {
+       "date": "2026-12-10",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-GEM-13",
+       "what": "selling_gemini_usps-coins_20261208-0158.json"
+      },
+      {
+       "date": "2026-12-10",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-GEM-14",
+       "what": "selling_gemini_buyback_20261208-0158.json"
+      },
+      {
+       "date": "2026-12-11",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-GEM-15",
+       "what": "selling_gemini_sales-tax_20261211-1800.json"
+      }
+     ],
+     "last10_avg": 8.89,
+     "sent_back": 1,
+     "sent_back_rate": 0.1111,
+     "on_time": 10,
+     "on_time_of": 10,
+     "on_time_rate": 1.0
+    },
     "Midas Ledger": {
      "scores_n": 19,
      "avg": 7.74,
@@ -63271,50 +63259,6 @@
      "on_time_of": 6,
      "on_time_rate": 1.0
     },
-    "Agora": {
-     "scores_n": 4,
-     "avg": 10.0,
-     "last10": [
-      {
-       "date": "2026-12-10",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-GRK-05",
-       "what": "selling_grok_fee-changes_20261207-1809.json"
-      },
-      {
-       "date": "2026-12-10",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-GRK-04",
-       "what": "selling_grok_r4-fees-check_20261207-1753.md"
-      },
-      {
-       "date": "2026-12-12",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-GRK-07",
-       "what": "selling_grok_r4-fees-check_20261211-0952.md"
-      },
-      {
-       "date": "2026-12-12",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-GRK-08",
-       "what": "selling_grok_r11-sales-tax-check_20261211-1931.md"
-      }
-     ],
-     "last10_avg": 10.0,
-     "sent_back": 0,
-     "sent_back_rate": 0.0,
-     "on_time": 4,
-     "on_time_of": 4,
-     "on_time_rate": 1.0
-    },
     "Apollo Temple": {
      "scores_n": 2,
      "avg": 10.0,
@@ -64171,6 +64115,50 @@
      "on_time_of": 4,
      "on_time_rate": 1.0
     },
+    "Marketplace": {
+     "scores_n": 4,
+     "avg": 10.0,
+     "last10": [
+      {
+       "date": "2026-12-10",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-GRK-05",
+       "what": "selling_grok_fee-changes_20261207-1809.json"
+      },
+      {
+       "date": "2026-12-10",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-GRK-04",
+       "what": "selling_grok_r4-fees-check_20261207-1753.md"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-GRK-07",
+       "what": "selling_grok_r4-fees-check_20261211-0952.md"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-GRK-08",
+       "what": "selling_grok_r11-sales-tax-check_20261211-1931.md"
+      }
+     ],
+     "last10_avg": 10.0,
+     "sent_back": 0,
+     "sent_back_rate": 0.0,
+     "on_time": 4,
+     "on_time_of": 4,
+     "on_time_rate": 1.0
+    },
     "Mythos": {
      "scores_n": 6,
      "avg": 10.0,
@@ -64840,66 +64828,6 @@
        "sent_back": false,
        "task": "AET-MUS-10",
        "what": "aether_muse_r9-outlook-check_20261212-0355.md"
-      }
-     ],
-     "last10_avg": 10.0,
-     "sent_back": 0,
-     "sent_back_rate": 0.0,
-     "on_time": 6,
-     "on_time_of": 6,
-     "on_time_rate": 1.0
-    },
-    "Agora": {
-     "scores_n": 6,
-     "avg": 10.0,
-     "last10": [
-      {
-       "date": "2026-12-12",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-MUS-05",
-       "what": "selling_muse_grading-fees-check_20261211-1812.md"
-      },
-      {
-       "date": "2026-12-12",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-MUS-06",
-       "what": "selling_muse_signature-brief_20261211-1812.md"
-      },
-      {
-       "date": "2026-12-12",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-MUS-04",
-       "what": "selling_muse_r9-salestax-check_20261207-1802.md"
-      },
-      {
-       "date": "2026-12-12",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-MUS-09",
-       "what": "selling_muse_r10-buyback-check_20261212-0355.md"
-      },
-      {
-       "date": "2026-12-12",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-MUS-07",
-       "what": "selling_muse_r10-grading-check_20261212-0354.md"
-      },
-      {
-       "date": "2026-12-12",
-       "score": 10.0,
-       "pillar": "Agora",
-       "sent_back": false,
-       "task": "SEL-MUS-08",
-       "what": "selling_muse_r10-usps-coins-check_20261212-0354.md"
       }
      ],
      "last10_avg": 10.0,
@@ -65924,6 +65852,66 @@
        "sent_back": false,
        "task": "GAM-MUS-07",
        "what": "games_muse_r6-gta6-check_20261212-0358.md"
+      }
+     ],
+     "last10_avg": 10.0,
+     "sent_back": 0,
+     "sent_back_rate": 0.0,
+     "on_time": 6,
+     "on_time_of": 6,
+     "on_time_rate": 1.0
+    },
+    "Marketplace": {
+     "scores_n": 6,
+     "avg": 10.0,
+     "last10": [
+      {
+       "date": "2026-12-12",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-MUS-05",
+       "what": "selling_muse_grading-fees-check_20261211-1812.md"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-MUS-06",
+       "what": "selling_muse_signature-brief_20261211-1812.md"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-MUS-04",
+       "what": "selling_muse_r9-salestax-check_20261207-1802.md"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-MUS-09",
+       "what": "selling_muse_r10-buyback-check_20261212-0355.md"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-MUS-07",
+       "what": "selling_muse_r10-grading-check_20261212-0354.md"
+      },
+      {
+       "date": "2026-12-12",
+       "score": 10.0,
+       "pillar": "Marketplace",
+       "sent_back": false,
+       "task": "SEL-MUS-08",
+       "what": "selling_muse_r10-usps-coins-check_20261212-0354.md"
       }
      ],
      "last10_avg": 10.0,

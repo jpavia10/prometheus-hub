@@ -1,31 +1,24 @@
-# The First Fire · Cosmos
+# The First Fire · Parallax
 
-One stolen spark contains an entire city. It burns in the Titan’s hand, vanishes into his eye and becomes the impossible architecture inside it. Forty-two pieces of that world break apart to expose the bronze flame on the gate. At the threshold, the actual skyline takes over.
+A branch preview of the arrival against the merged portrait camera. Cosmos at 27b1a95505fe09399a3a5e52af2ed532cabafccc is the direct creative baseline. The open hand and gate are retained. A stolen star appears as a reflection in stone. It unfolds into a civic orrery. Three aqueducts invert, reconverge and break into forty-two pieces that reveal the actual gate.
 
-## Running it
+## Play
 
-Open the Hub root with `?arrival=play`. Unlock normally. Use the speaker for the score, Skip or Escape to leave, or Space away from the sound control. Use D → Replay The First Fire from the city. Use `?arrival=skip` for direct entry. Hash routes, legacy utilities, the passcode and restored district routes still take precedence.
+Open the root with `?arrival=play` and unlock normally. Tap the speaker for the optional music and effects. Skip, Escape, Space away from the speaker, history navigation or hiding the tab releases the city. Press D in the city and choose Replay The First Fire. Use `?arrival=skip` for direct access. The v2 bit is retained from Cosmos. Reduced motion and Save-Data take priority, even on the play link. Manual replay under either cap is a still.
 
-| Time | Direction and sound |
-| --- | --- |
-| 0–3.21 s | The open hand. Inclined orbital filaments condense into an ember. The pitch bands close in and collapse. |
-| 3.21–6.68 s | Pressure wave, marble and cold fragments. Two pitches pan to the opening eyes. Follow the hot one. |
-| 6.68–9.34 s | Nested aqueducts counter-rotate around nine lights. Red banners unwind to a rising arpeggio. |
-| 9.34–11.05 s | The last exposure splits into 42 fragments. Glass gives way to a low bronze strike. |
-| 11.05–18 s | Two hinged leaves swing into the chamber. Cross the sill as the bells resolve. Pan toward the visitor’s actual camera and settle before the dissolve. |
+| Time | Picture and sound |
+|---|---|
+| 0–3.21 s | An ember lights the palm. The ascending pitch implodes into the marble strike. |
+| 3.21–6.30 s | Heavy lids reveal two quartz inlays. Follow the right-hand reflection into the pupil. |
+| 6.30–9.70 s | Nine pitched attacks unfold three tiers of moving architecture. The background falls away to expose the structure before the sun returns. |
+| 9.70–11.96 s | The 42 panes hang, tumble and pass over the bronze seal. A second bass impact and a fan of glass sound across the stereo field. |
+| 11.96–18 s | Bronze leaves open into the live atlas. The chord resolves as the camera settles. The transparent tail starts only after the final camera movement. |
 
-The rendering is real-time Canvas 2D. Three generated art plates, projected trajectories, clipped apertures, rotating shells and perspective-scaled textured shards create an illusion of depth. The gate keeps the earlier pinhole projection. These are fixed camera paths and layered illustrations. There is no freely navigable 3D reconstruction or streamed movie. The only clock is elapsed time. The optional original stereo AAC score combines pitched oscillators, filtered noise, synthesized bells and convolution, including the original gate theme. It follows the playback position even if enabled partway through.
+## Implementation and limitations
 
-## Integration
-
-- Keep the live atlas, its camera and the lock boot path. The current viewer calls FirstFire.prepare after unlock, FirstFire.play with the decoded city and camera getter and the same API on manual replay. The final projection uses AtlasCamera.canvasCity with logical and backing pixel sizes. The city is already mounted beneath the dialog.
-- The only new persistent state is the local completion or explicit skip bit `prometheus.atlas.firstFire.v2`. It gives v1 visitors one new first viewing. The previous bit and existing sound preference are preserved. No external services, dependencies, telemetry or new routes.
-- Reduced motion and data saving suppress automatic playback. Manual replay with reduced motion decodes only the four gate layers and shows a silent still. Turning on reduced motion exits the film. Skip works even while decoding. History, page hide and missing artwork release the modal. Decode timeout is 4.6 seconds. Playback watchdog is 22 seconds.
-- The shell includes the three new WebPs alongside the earlier silent assets. Audio loads only on request or if the visitor already enabled town sound. The new track has a different URL to avoid stale audio in the long-lived media cache.
-- Nominal render budgets remain 2.4 MP on narrow screens and 5.3 MP elsewhere. Sustained slow frames lower resolution. Fracture uses one temporary backing canvas. Full-resolution plates and 42 clipped draws make this the most expensive transition. Check an actual phone for heat and frame pacing before claiming device performance.
-
-## Review
-
-Run `node --test proofs/unit/*.test.mjs` and `python3 tools/review/shoot.py --site . --out /tmp/fire --label cosmos --first-fire` in a Chromium Playwright environment. Inspect the manifest and the phone and desktop shots. This branch opts into that review on push. Check the motion with `tools/review/city_camera.py` during integration. Verify Skip during loading, muted or blocked audio, replay from an off-centre camera, the static gate and focus on the city. Leave app storage intact.
-
-The release changes scene.js, arrival.js, this file, origin.webp, titan.webp, world.webp, cosmos.m4a, the cache and stamp, the lifecycle tests and the visual review hooks. Arrival CSS, the four gate textures and the previous score are retained. Atlas imagery, navigation and coordinates are outside this change.
+- The original origin, world and titan WebP plates are inherited verbatim from Cosmos. Two original generated still details depict the open socket and one translucent bay. The socket was referenced to a 420 × 210 crop at (848,180) of the Titan. The 1774 × 887 and 1254 × 1254 new sources have 1410 × 705 and 780 × 780 WebP derivatives, respectively, encoded with sharp at quality 90.
+- Canvas 2D draws the plates, the eye composite, a perspective mesh of hinged bays with a separate water surface, and shards of a frozen exposure. The foreground uses mathematical 3D projection and painter sorting. The city behind it is illustrated. The eyelids use a feathered registration and vertical scale. The shards use a painted bevel. Watch for face intersections near inversion, the pupil edge in extreme close-up and changing detail during automatic resolution reduction. The district seals in the outer ring use atlas paths in atlas order.
+- No camera, route, destination, world director or media pack changes. Existing art stays in place. No new district or exterior images. The shell cache bump covers the cinematic stills and code. The persistent media cache is untouched. These stills have distinct names from any changed material. Integrators must reconcile the two shell lines and release stamp with intervening work.
+- The score is generated locally from code by a disposable worker. No music file or third-party requests are needed. Run `require('./city-atlas/first-fire/score.js')(true)` in Node for separate float stereo pairs music, fx and the post-limiter mix at 32 kHz. Synthesis takes time after the first tap. Playback seeks to the current picture when ready. The film exports start with sound. The app starts silent.
+- Use `node --test proofs/unit/{first-fire,city-camera}.test.mjs` and `python3 tools/review/shoot.py --first-fire --site . --out /tmp/fire --label parallax` with Playwright Chromium. The controlled pass records both requested and painted times. Separate silent WebM files capture real page speed. JSON contains raw submission times, paint CPU time, canvas size, audio starts, long tasks, timing of skip to next animation frame and any test errors. Review these fields even if the screenshot workflow is green. Device profiles emulate Chromium. Frame submissions do not establish display cadence, physical device heat or perceptual approval.
+- Integration is an alternative to merging #37. Keep the original five PRs for comparison. Rollback by reverting this candidate and advancing the shell cache name in the next release. No storage migration.

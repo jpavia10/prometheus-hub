@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~midas.water-gangway.v1",
+  "origin": {
+    "scene": "exterior:midas",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "midas",
+    "scene": "exterior:midas",
+    "route": "https://jpavia10.github.io/midas-ledger/",
+    "routeKind": "external-gateway",
+    "note": "Protected gateway: threshold gesture only; navigates to the public address and reads nothing from the app. Landmark: The entrance below the three arches."
+  },
+  "style": {
+    "signature": "water-gangway",
+    "family": "water-gangway",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The sun passes through each of the three arches in sequence like a slow tide table; the camera glides below them as the shadows align and the middle door appears.",
+    "pilot": "district",
+    "params": {
+      "family": "water-gangway",
+      "accent": "#A89368",
+      "focal": {
+        "x": 0.343,
+        "y": 0.396
+      },
+      "emblem": "M3 8q9-6 18 0-9 6-18 0Zm0 0v10q9 6 18 0V8M3 13q9 6 18 0",
+      "seed": 8920,
+      "scene": "midas",
+      "name": "Midas",
+      "interior": "planned"
+    },
+    "interaction": "tilt (pointer or tilt steers pilots/scenes.mjs#midas; never required; tap/key skips)"
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "HORIZON"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.water-gangway"
+      ]
+    },
+    "immersive": {
+      "durationMs": 3400,
+      "layers": [
+        "plate",
+        "procedural:district.water-gangway"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-midas@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.343,
+        "y": 0.396
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-midas@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.343,
+        "y": 0.396
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Midas"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 4900,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "Protected: any future interior stays neutral and launches the gateway."
+  }
+}

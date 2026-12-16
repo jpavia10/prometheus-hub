@@ -1,0 +1,23 @@
+{
+  "actor": "muse",
+  "type": "review-revise",
+  "at": "2026-12-14T15:00:00Z",
+  "reason": "Replace with review explanation",
+  "evidence": [
+    {
+      "ref": "Exact public commit or artifact",
+      "observation": "Actually observed result"
+    }
+  ],
+  "score": 70,
+  "criteria": [
+    {
+      "id": "CHECK-1",
+      "pass": false,
+      "evidence": "Actual failing observation"
+    }
+  ],
+  "blockers": [
+    "Concrete failure"
+  ]
+}

@@ -1,0 +1,36 @@
+name: City Finder proof
+on:
+  pull_request:
+    paths:
+      - 'city-atlas/finder.js'
+      - 'city-atlas/viewer.js'
+      - 'index.html'
+      - 'sw.js'
+      - 'proofs/unit/city-finder.test.mjs'
+      - 'tools/review/city_finder.py'
+      - '.github/workflows/city-finder.yml'
+# Cancel only obsolete work for the same workflow, event and ref.
+# Keep push and PR checks distinct; never cancel an in-progress main run here.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+permissions:
+  contents: read
+jobs:
+  finder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test proofs/unit/city-finder.test.mjs
+      - run: pip install --quiet playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8378 --bind 127.0.0.1 >/tmp/finder.log 2>&1 &
+          for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8378/ >/dev/null && break; sleep 0.2; done
+          python3 tools/review/city_finder.py http://127.0.0.1:8378/

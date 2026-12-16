@@ -1,0 +1,17 @@
+{
+  "manifest": 1,
+  "id": "aesthetica",
+  "name": "Aesthetica Gallery",
+  "state": "proposed",
+  "implementationStatus": "placeholder",
+  "route": "pillars/aesthetica/",
+  "mission": "Explore and curate aesthetic ideas and exhibitions.",
+  "signature": "Reserved: The gallery",
+  "owns": [],
+  "reads": [],
+  "publishes": [],
+  "search": [],
+  "commands": [],
+  "records": [],
+  "events": []
+}

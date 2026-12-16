@@ -1,0 +1,17 @@
+{
+  "manifest": 1,
+  "id": "ambrosia",
+  "name": "Ambrosia Kitchen",
+  "state": "proposed",
+  "implementationStatus": "placeholder",
+  "route": "pillars/ambrosia/",
+  "mission": "Cook, discover and preserve recipes.",
+  "signature": "Reserved: The recipe book",
+  "owns": [],
+  "reads": [],
+  "publishes": [],
+  "search": [],
+  "commands": [],
+  "records": [],
+  "events": []
+}

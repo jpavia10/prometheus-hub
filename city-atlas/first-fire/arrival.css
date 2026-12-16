@@ -10,7 +10,7 @@
 #first-fire button {
   position: absolute; top: calc(12px + env(safe-area-inset-top));
   display: inline-flex; gap: 9px; align-items: center; justify-content: center;
-  color: #ffebbf; min-height: 46px; min-width: 46px;
+  color: #ffebbf; min-height: 48px; min-width: 48px;
   border-radius: 25px; background: #09090687; padding: 0 16px;
   border: 1px solid #d9ba784a; font: 500 11px/1.25 system-ui, sans-serif;
   letter-spacing: .17em; text-transform: uppercase; text-shadow: 0 1px 6px #090708;
@@ -28,3 +28,7 @@
 #first-fire svg {display:block; width:18px; height:18px; flex-shrink:0}
 #first-fire .ff-leave svg {width:20px}
 @media (max-height:480px) { #first-fire button {top:calc(5px + env(safe-area-inset-top))} }
+
+@media (max-width:760px) and (orientation:portrait) {
+  #first-fire button { top:auto; bottom:max(18px,calc(10px + env(safe-area-inset-bottom))) }
+}

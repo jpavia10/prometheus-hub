@@ -1,0 +1,18 @@
+name: Forge ledger retry proof
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ledger.yml'
+      - '.github/workflows/ledger-retry-proof.yml'
+      - 'tools/forge/rebuild_and_push.sh'
+      - 'tools/forge/test_rebuild_and_push.py'
+permissions:
+  contents: read
+jobs:
+  race:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n tools/forge/rebuild_and_push.sh
+      - run: python3 tools/forge/test_rebuild_and_push.py

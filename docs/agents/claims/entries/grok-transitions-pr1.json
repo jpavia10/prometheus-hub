@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "grok-transitions-pr1",
+  "worker": "grok-transition-executor-20261214",
+  "branch": "grok/transition-system",
+  "base": "45e36027a4d8d3b98e296dc88cfdd906e787fd3a",
+  "packageIds": [],
+  "paths": [
+    "lab/transitions/",
+    "docs/agents/grok/transitions/",
+    "proofs/unit/grok-transitions.test.mjs",
+    "kit/media/manifest.json"
+  ],
+  "createdAt": "2026-12-14T18:29:40Z",
+  "reviewBy": "2026-12-15T18:29:40Z",
+  "status": "active",
+  "release": null
+}

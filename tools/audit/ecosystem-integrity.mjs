@@ -64,8 +64,15 @@ export function runEcosystemIntegrity() {
       lsKeys.get(k).add(rel);
     }
   }
+  const protectedExcludedKeys = [];
+  const protectedRe = /^(?:(?:[^._:-]*[._:-]+)*(?:[Tt][Ii][Tt][Aa][Nn]|[Mm][Ii][Dd][Aa][Ss]|[Vv][Aa][Uu][Ll][Tt]|[Dd][Ee][Cc][Rr][Yy][Pp][Tt][Ee][Dd])(?:[._:-]|$)|[Tt][Rr](?:[._:-]|$)|(?:prometheus(?:-hub)?\.|prom\.deck\.)[Tt][Rr](?:[._:-]|$))/;
   const unbackedKeys = [];
   for (const [k, files] of [...lsKeys.entries()].sort()) {
+    if (protectedRe.test(k)) {
+      if(backupRegex.test(k)) unbackedKeys.push({key:k,issue:"protected_key_in_backup",files:[...files].sort()});
+      else protectedExcludedKeys.push({key:k,files:[...files].sort()});
+      continue;
+    }
     if (!backupRegex.test(k) && !k.startsWith("pk:")) {
       unbackedKeys.push({ key: k, files: [...files].sort() });
     }
@@ -120,7 +127,7 @@ export function runEcosystemIntegrity() {
   return {
     checkedAt: new Date().toISOString(),
     registryParity: { localDirs: localDirs.length, mismatches: idFolderMismatches },
-    backupAudit: { backupPattern: backupRegex.source, totalKeysScanned: lsKeys.size, unbackedKeys },
+    backupAudit: { backupPattern: backupRegex.source, totalKeysScanned: lsKeys.size, protectedExcludedKeys, unbackedKeys },
     serviceWorker: { shellCount: sw.shellCount, missingFromSwCount: sw.missingFromSw.length, missingOnDiskCount: sw.missingOnDisk.length, brokenHtmlRefsCount: sw.brokenHtmlRefs.length },
     jsonValidation: { scanned: jsonFiles.length, errorCount: jsonErrors.length, errors: jsonErrors },
     hearthCanonical: {

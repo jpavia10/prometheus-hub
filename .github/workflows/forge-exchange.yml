@@ -1,0 +1,21 @@
+name: Forge exchange contract
+on:
+  pull_request:
+    paths:
+      - 'docs/agents/exchange/**'
+      - 'pillars/forge/exchange/**'
+      - 'tools/forge/exchange.mjs'
+      - 'proofs/unit/forge-exchange.test.mjs'
+      - '.github/workflows/forge-exchange.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/forge/exchange.mjs validate
+      - run: node --test proofs/unit/forge-exchange.test.mjs

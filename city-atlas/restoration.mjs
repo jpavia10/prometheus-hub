@@ -1,0 +1,163 @@
+// Opt-in post-decode upgrade. Keep the base painting, route and camera owned
+// by viewer.js. The Hub manifest pins the pack, even for a loopback mirror.
+import {assetKey, cacheVariant, pickVariant, validateManifest} from '../kit/media/media.mjs';
+const origin='https://jpavia10.github.io';
+const base=origin+'/prometheus-media-worlds/';
+const pin='92a9fb69b7756cc6a5f40761fb7372e1d52028dee7e444d13471dc84341daff2';
+const name='prometheus-atlas-preview-v1';
+const cap=8; // Unpinned preview entries only. At most 8 × 3 MiB in one tab.
+const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+
+export async function indexRows(manifest) {
+  if(validateManifest(manifest).length)throw Error('Invalid media manifest');
+  const rows=manifest.assets.filter(a=>a.id.startsWith('worlds/remaster-'));
+  if(rows.length!==51||hex(await crypto.subtle.digest('SHA-256',
+      new TextEncoder().encode(JSON.stringify(rows))))!==pin)throw Error('Unrecognized restoration');
+  return new Map(rows.map(a=>[a.atlas.id,a]));
+}
+let listing;
+async function catalog(signal){
+  if(listing)return listing;
+  const r=await fetch(new URL('../kit/media/manifest.json',import.meta.url),{signal,
+    mode:'same-origin',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+  if(!r.ok||!r.headers.get('content-type')?.startsWith('application/json'))throw Error('Missing catalog');
+  const rows=await indexRows(await r.json());
+  signal.throwIfAborted();
+  return listing=rows;
+}
+
+export function selection(row,device) {
+  if(!row||device.saveData||device.metered)return null;
+  // Use the short side for a rotated handset, even at 3x DPR.
+  const width=device.touch?Math.min(device.width,device.height):device.width;
+  return pickVariant(row,{...device,width});
+}
+const device=()=>({width:innerWidth,height:innerHeight,touch:matchMedia('(pointer: coarse)').matches,
+  dpr:devicePixelRatio||1,saveData:navigator.connection?.saveData,
+  metered:navigator.connection?.metered,effectiveType:navigator.connection?.effectiveType});
+
+export async function acquire(row,v,signal){
+  const extension=row.mime==='image/webp'?'.webp':'.jpg';
+  const relative='a/'+v.sha256+extension;
+  if(v.url!==base+relative||v.bytes>3*1024*1024)throw Error('Unapproved media address');
+  const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+  if(!local&&location.origin!==origin)throw Error('Unsupported preview host');
+  const key=assetKey({...v,access:'public'});
+  // Reverify warm data with the same bounded byte reader as network data.
+  // This namespace never touches legacy media, user data or pinned downloads.
+  let cache,stored,bytes;
+  try{cache=await caches.open(name);stored=await cache.match(key);}catch{/* Volatile preview only. */}
+  const read=async (url,options)=>{
+    if(url!==v.url)throw Error('Unexpected URL');
+    if(!stored&&(navigator.onLine===false||navigator.connection?.saveData||navigator.connection?.metered))
+      throw Error('Offline or constrained');
+    const response=stored||await fetch(local?'/prometheus-media-worlds/'+relative:url,
+      {...options,mode:'same-origin'});
+    if(response.headers.get('content-type')?.split(';')[0]!==row.mime)throw Error('Wrong media type');
+    return response;
+  };
+  try{
+    await cacheVariant(v,{mime:row.mime,signal,allowedOrigins:[origin],fetcher:read,
+      cache:{match:()=>null,put:async(_,response)=>{bytes=await response.blob();}}});
+  }catch(e){
+    if(stored&&!signal.aborted)await cache.delete(key).catch(()=>{});
+    throw e;
+  }
+  signal.throwIfAborted();
+  const url=URL.createObjectURL(bytes);
+  const image=new Image();image.decoding='async';image.src=url;
+  try {
+    await image.decode();
+    signal.throwIfAborted();
+    if(image.naturalWidth!==v.width||image.naturalHeight!==v.height||v.width!==2*v.height)
+      throw Error('Frame mismatch');
+    if(!stored&&cache){
+      const keys=await cache.keys();
+      signal.throwIfAborted();
+      for(const old of keys.slice(0,Math.max(0,keys.length-cap+1)))await cache.delete(old);
+      signal.throwIfAborted();
+      await cache.put(key,new Response(bytes,{headers:{'Content-Type':row.mime}}));
+    }
+    signal.throwIfAborted();
+    return {url,image,source:stored?'cache':'network',release:()=>URL.revokeObjectURL(url)};
+  }catch(e){URL.revokeObjectURL(url);throw e;}
+}
+
+// At most one in-flight upgrade. A direct route through a district should
+// not download the district during its intermediate animation.
+export function attach({current,present}){
+  const status=document.documentElement.dataset;
+  let pending,timer,shown,selected;
+  // Owner-visible preview status (D4): the dataset alone read as "preview
+  // broken" on the city (no remaster row) and hid silent fallbacks.
+  let chip=document.getElementById?.('worlds-preview-status');
+  if(!chip&&document.createElement&&document.body){
+    chip=document.createElement('div');
+    chip.id='worlds-preview-status';
+    chip.setAttribute('role','status');
+    chip.setAttribute('aria-live','polite');
+    chip.style.cssText='position:fixed;z-index:6;left:50%;transform:translateX(-50%);'+
+      'top:calc(env(safe-area-inset-top,0px) + 64px);pointer-events:none;'+
+      'background:#0b131bee;border:1px solid #cba56588;border-radius:20px;'+
+      'color:#f7d697;font:500 13px system-ui,sans-serif;letter-spacing:.03em;'+
+      'padding:8px 14px;white-space:nowrap;max-width:94vw';
+    chip.hidden=true;
+    document.body.append(chip);
+  }
+  const label=text=>{
+    if(!chip)return;
+    if(text){chip.textContent=text;chip.hidden=false;}
+    else chip.hidden=true;
+  };
+  function stop(){
+    clearTimeout(timer);pending?.abort();pending=null;
+  }
+  function release(){
+    stop();shown?.release();shown=null;selected=null;
+    delete status.restoration;
+    label(null);
+  }
+  function consider(){
+    const {id,base:frame}=current();
+    if(selected===frame)return;
+    release();
+    if(!frame)return;
+    if(id==='city'){label('Worlds preview · enter a district');return;}
+    selected=frame;
+    const options=device();
+    if(options.saveData||options.metered||/2g|3g/.test(options.effectiveType)){
+      status.restoration='constrained';
+      label('Remaster unavailable — original plate');return;
+    }
+    label('Worlds preview · loading remaster…');
+    const run=pending=new AbortController();
+    status.restoration='base';
+    async function upgrade(){
+      if(run.signal.aborted||document.hidden||current().base!==frame)return;
+      if(current().moving){timer=setTimeout(upgrade,180);return;}
+      const deadline=setTimeout(()=>run.abort(),4400);
+      let next;
+      try{
+        const row=(await catalog(run.signal)).get(id);
+        const v=selection(row,device());
+        if(!v){label('Remaster unavailable — original plate');return;}
+        next=await acquire(row,v,run.signal);
+        run.signal.throwIfAborted();
+        if(current().base!==frame||current().moving||document.hidden||device().saveData)return;
+        present(next.image);
+        shown=next;next=null;
+        status.restoration=id+'/'+v.quality+'/'+shown.source;
+        label(null);
+      }catch{
+        if(selected===frame){
+          status.restoration='fallback';
+          label('Remaster unavailable — original plate');
+        }
+      }finally{
+        clearTimeout(deadline);next?.release();
+      }
+    }
+    timer=setTimeout(upgrade,150);
+  }
+  return {consider,stop,release};
+}

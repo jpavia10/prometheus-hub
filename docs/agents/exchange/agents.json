@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "about": "Known participants, not a connection or availability monitor. Additional stable agent IDs may participate.",
+  "agents": [
+    {
+      "id": "chatgpt",
+      "label": "ChatGPT",
+      "environment": "ChatGPT",
+      "activation": "manual",
+      "availability": "not-checked"
+    },
+    {
+      "id": "astra",
+      "label": "Astra",
+      "environment": "ChatGPT Work",
+      "activation": "manual",
+      "availability": "not-checked"
+    },
+    {
+      "id": "claude",
+      "label": "Claude",
+      "environment": "Claude",
+      "activation": "manual",
+      "availability": "not-checked"
+    },
+    {
+      "id": "gemini",
+      "label": "Gemini",
+      "environment": "Gemini",
+      "activation": "manual",
+      "availability": "not-checked"
+    },
+    {
+      "id": "muse",
+      "label": "Muse",
+      "environment": "Owner-selected",
+      "activation": "manual",
+      "availability": "not-checked"
+    },
+    {
+      "id": "grok",
+      "label": "Grok",
+      "environment": "Grok",
+      "activation": "manual",
+      "availability": "not-checked"
+    },
+    {
+      "id": "carbon",
+      "label": "Carbon",
+      "environment": "Antigravity",
+      "activation": "manual",
+      "availability": "not-checked",
+      "cadence": "occasional",
+      "note": "Owner reports access to Carbon only through Antigravity. Preserve existing Carbon homework; no standing assignment or automatic refill. Confirm tools and availability each session."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Canonical remaster and First Fire source disposition — 2026-12-15
+
+Current Hub baseline 2814cce7d1f484c251befbb03c23a5afad8b19cd; canonical media repository main 76420c62c5f10f849956a349e31f58d1bd559ac4, pack.json blob 5362c6fcc77cda1fea8f80bee8f0135c2a567978. Hub kit/media/manifest.json blob a4006cb4c6391ba09ec2f6254c4077282aa0f68b contains all 51 remaster asset objects byte-for-byte equivalent as parsed JSON.
+
+Independent source comparison: original #38/#39/#40/#41 manifests contain 4/11/17/19 rows, respectively, all 51 distinct IDs. For each, source SHA-256, master SHA-256, high derivative SHA-256, byte count, dimensions, anchor, registration, original commit/path and master filename match the canonical pack. All 102 derivative paths exist in the media repository tree with expected sizes (153286415 bytes total). This tree/metadata check is not a new binary download/hash verification. The original four manifests are retained verbatim here; source PRs and original binary history remain reachable as parents. No old binary replaces the current lazy restoration pipeline, which was released via #48.
+
+Cosmos #37 27b1a95505fe09399a3a5e52af2ed532cabafccc is explicitly named the direct creative baseline in main's current Parallax README. Its origin, titan and world WebP blob IDs match main. Main has newer scene, reduced-motion/save-data/skip behavior and explicit-consent worker audio. Do not revert to the old Cosmos runtime or publish its retired audio merely to close a PR. Preserve that exact source revision and history; artistic acceptance of Parallax remains separate.
+
+Original-master gate remains OPEN: the Drive archive folder and nine district subfolders were locatable, but no nested files were returned by the current Drive search. This does not prove absence or recovery. No original PNG bytes, ZIP reconstruction, archive hash, dimensions, or shared-access acceptance were established by this check. FX-20261214-ASTRA-8K-MASTERS remains the separate recovery task. Derivatives are never substituted for masters.
+
+Added a local regression test against the checked-in canonical Hub manifest; fresh CI required. No runtime, protected data, cache or deployment-stamp changes.

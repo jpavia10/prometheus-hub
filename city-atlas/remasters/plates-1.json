@@ -1,0 +1,123 @@
+{
+  "edition": "First Fire • restoration 01",
+  "logicalSize": [
+    1774,
+    887
+  ],
+  "method": "Registered new close-up studies over the inherited landscape and transferred detail from those studies, eight surface materials and local matching patches. The 8192 × 4096 composites retain the original wide field. Local material and ornament differences are intentional. 4096 × 2048 WebP / JPEG derivatives are loaded on demand. No changes to click geometry.",
+  "records": [
+    {
+      "id": "sanctum",
+      "path": "city-atlas/scenes/sanctum.jpg",
+      "sourceSha256": "21ff6f334ac9acc529c19f1ae826e248a1e5e070236cb82e5314a4ccc7e1145e",
+      "masterSha256": "9700d476bf4461dd239e74f08e8a99eed7bdc3fee6313e0528e2017a85c9391b",
+      "webSha256": "bb4272c5c3458df8a3f9c2fc28acead59dbcbcddbc20e11529845bc317bf7285",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        397,
+        230
+      ],
+      "registration": [
+        [
+          223,
+          56,
+          348
+        ],
+        [
+          1033,
+          121,
+          384
+        ]
+      ],
+      "bytes": 2486280
+    },
+    {
+      "id": "observatory",
+      "path": "city-atlas/exteriors/observatory.webp",
+      "sourceSha256": "b3ac1c640dcd2905694c4f66a92bc416059b79b9e9e94ae7b0d7b5c12eb4b817",
+      "masterSha256": "f99f0e02bc43293b66c30e56238fdc0181764bcc7d241991f9201e2e86b55dcb",
+      "webSha256": "220d66c35c8b8df104b2f197dd128bcd6d95c8d2e79347362d42fb6609582963",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        702,
+        634
+      ],
+      "registration": [
+        [
+          561,
+          493,
+          282
+        ]
+      ],
+      "bytes": 2435500
+    },
+    {
+      "id": "aether",
+      "path": "city-atlas/exteriors/aether.webp",
+      "sourceSha256": "2090c213c59b9a7452a285b2e47039305f85656e05672230d4720f8898a09a4c",
+      "masterSha256": "e80ef7acec1eb5e62e8999e077b94f2928d7b3635e01959c406397c57299f3d3",
+      "webSha256": "d3c1b3893f1090c5e8e385d648e52fc1400182bcbf46fa82c83a8ed522d84f4f",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        770,
+        699
+      ],
+      "registration": [
+        [
+          629,
+          558,
+          282
+        ]
+      ],
+      "bytes": 2497050
+    },
+    {
+      "id": "elysium",
+      "path": "city-atlas/exteriors/elysium.webp",
+      "sourceSha256": "46438271753c45df2e6ba63ea30e95d6e6d86bb078aeb8332bd622a5d1ae7024",
+      "masterSha256": "a668b8f0d6fc53fd48d7e1b17e39776bdb512296d5f6a9e1a66970bbe370d581",
+      "webSha256": "cff83269cd9bd6524bb4ce8e72d3d54fb3f3705fb26f37bbb8cdb9b470a82bfe",
+      "masterDimensions": [
+        8192,
+        4096
+      ],
+      "webDimensions": [
+        4096,
+        2048
+      ],
+      "anchor": [
+        1072,
+        491
+      ],
+      "registration": [
+        [
+          931,
+          350,
+          282
+        ]
+      ],
+      "bytes": 2377380
+    }
+  ]
+}

@@ -7,18 +7,19 @@
   const ask = new URLSearchParams(location.search).get('arrival');
   const bundle = window.FirstFireBundle || {};
   const read = key => { try { return localStorage.getItem(key)==='1'; } catch { return false; } };
-  let active = null, initial, sound = read('prom.deck.townSound');
+  const rememberSeen = () => { try { localStorage.setItem(seenKey,'1'); } catch {} };
+  let active = null, initial;
   function shouldPlay(state) {
     if (window.__prometheusLegacyRoute || location.hash || ask==='skip' || motion.matches) return false;
     if (state?.prometheusAtlas && state.place !== 'city') return false;
-    return ask==='play' || (!read(seenKey) && !navigator.connection?.saveData);
+    return !navigator.connection?.saveData && (ask==='play' || !read(seenKey));
   }
   function artwork(still=false) {
     const layers=['bronze','gate','glints','title'];
-    if (!still) layers.push('origin','titan','world');
+    if (!still) layers.push('origin','titan','world','opal','arcade');
     return Promise.all(layers.map(async name => {
       const image = new Image();
-      image.decoding = 'async';
+      image.decoding = 'async';image.fetchPriority='low';
       image.src = bundle[name] || src+name+'.webp';
       await image.decode();
       return [name,image];
@@ -26,6 +27,9 @@
   }
   // Called only by the existing atlas unlock path. Start transfers alongside the city.
   function prepare(state) {
+    // An explicit skip is a completed choice: remember it so returning from
+    // an app (plain URL) does not replay the ceremony (D2).
+    if (ask==='skip') rememberSeen();
     if (shouldPlay(state) && window.FirstFireScene) initial = artwork();
   }
   const svg = paths => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
@@ -37,7 +41,7 @@
     }
     const dialog=document.createElement('dialog');
     if (!dialog.showModal) return false;
-    const still = reduced || motion.matches;
+    const still = reduced || motion.matches || !!navigator.connection?.saveData;
     dialog.id='first-fire';
     dialog.setAttribute('aria-label','Prometheus · The First Fire');
     dialog.innerHTML = '<canvas aria-hidden="true"></canvas><span class="ff-wick" aria-hidden="true"></span>'+
@@ -56,26 +60,67 @@
       active=null;
       clearTimeout(timeout); cancelAnimationFrame(raf);
       life.abort();
-      if(track) { track.pause(); track.removeAttribute('src'); track.load(); }
+      releaseAudio();
       if(dialog.open) dialog.close();
       dialog.remove();
       canvas.width=canvas.height=1;
       renderer?.dispose();
-      if(remember) { try { localStorage.setItem(seenKey,'1'); } catch {} }
+      if(remember) rememberSeen();
       document.getElementById('world')?.focus({preventScroll:true});
       onExit();
     }
-    function syncAudio() {
-      if (!track || done) return;
-      if (!sound) { track.pause(); voice.setAttribute('aria-pressed','false'); return; }
-      const seek=()=>{ if(!done && start!=null) track.currentTime=Math.max(0,(performance.now()-start)/1000); };
-      const mute=()=>{if(!done) voice.setAttribute('aria-pressed','false');};
-      try {
-        if(!track.getAttribute('src')) track.src=bundle.score || src+'cosmos.m4a';
-        if(track.readyState) seek();
-        else track.addEventListener('loadedmetadata',seek,{once:true,signal:life.signal});
-        track.play().then(()=>{if(!done && !track.paused) voice.setAttribute('aria-pressed','true');}).catch(mute);
-      } catch { mute(); }
+    // No audio context, worker or preference until an explicit tap. On a
+    // slow device the worker can finish late. Always start on picture time.
+    let synth,ac,master,buffer,playing=false,serial=0;
+    function releaseAudio(){
+      serial++;
+      synth?.terminate();synth=null;
+      if(ac) {
+        try{track?.stop();}catch{}
+        ac.close().catch(()=>{});
+      }
+      track=ac=master=buffer=null;
+    }
+    function unavailable(){
+      releaseAudio();playing=false;voice.hidden=true;voice.setAttribute('aria-pressed','false');
+    }
+    function rescore(){
+      if(done||!playing||!ac||!buffer||start==null||track||ac.state!=='running')return;
+      const offset=Math.max(0,(performance.now()-start)/1000);
+      if(offset>=buffer.duration)return;
+      track=ac.createBufferSource();track.buffer=buffer;
+      track.connect(master);
+      master.gain.setValueAtTime(0,ac.currentTime);
+      master.gain.linearRampToValueAtTime(1,ac.currentTime+.028);
+      track.start(0,offset);
+    }
+    function toggle(){
+      playing=!playing;
+      const generation=++serial;
+      voice.setAttribute('aria-pressed',String(playing));
+      try{
+        if(!playing){
+          if(track){track.stop();track.disconnect();track=null;}
+          if(ac)ac.suspend().catch(()=>{});
+          return;
+        }
+        if(!ac){
+          ac=new AudioContext();
+          master=ac.createGain();master.connect(ac.destination);
+          synth=new Worker(bundle.synth || src+'score.js');
+          synth.onerror=unavailable;
+          synth.onmessage=({data})=>{
+            if(done||!ac)return;
+            try{
+              buffer=ac.createBuffer(2,data.mix[0].length,data.rate);
+              for(let c=0;c<2;c++)buffer.copyToChannel(data.mix[c],c);
+              synth.terminate();synth=null;rescore();
+            }catch{unavailable();}
+          };
+          synth.postMessage('play');
+        }
+        ac.resume().then(()=>{if(generation===serial)rescore();}).catch(()=>{if(generation===serial)unavailable();});
+      }catch{unavailable();}
     }
     function resize() {
       const w=Math.max(1,innerWidth), h=Math.max(1,innerHeight);
@@ -88,11 +133,16 @@
     function tick(now) {
       if(done) return;
       try {
-        if(start==null) {start=now;last=now;if(sound&&!still) syncAudio();}
+        if(start==null) {start=now;last=now;rescore();}
         const t=still ? window.FirstFireScene.still : Math.max(0,(now-start)/1000);
         if(t>=window.FirstFireScene.duration) return finish();
-        if(now-last>52) slow++; else slow=Math.max(0,slow-1);
-        if(slow>=6 && factor>.62) {factor*=.78;slow=0;}
+        if(now-last>40) slow++; else slow=Math.max(0,slow-1);
+        if(slow>=8 && !still && t<15.6) {
+          const floor=innerWidth>2400?.44:.60;
+          factor=Math.max(floor,factor*.80);slow=0;
+        }
+        // Reacquire full backing resolution on the settled city, before fade.
+        if(t>=16.87)factor=1;
         last=now;
         resize();
         canvas.style.opacity=String(renderer.paint(t,{...camera(),cssW:Math.max(1,canvas.clientWidth||innerWidth),cssH:Math.max(1,canvas.clientHeight||innerHeight)}));
@@ -113,9 +163,9 @@
           e.preventDefault(); finish();
         }
       },true);
-      watch(window,'popstate',()=>finish(false));
-      watch(window,'pagehide',()=>finish(false));
-      watch(document,'visibilitychange',()=>{if(document.hidden)finish(false);});
+      watch(window,'popstate',()=>finish());
+      watch(window,'pagehide',()=>finish());
+      watch(document,'visibilitychange',()=>{if(document.hidden)finish();});
       watch(motion,'change',e=>{if(e.matches)finish();});
       watch(window,'resize',()=>{if(still&&renderer)tick(performance.now());});
       timeout=setTimeout(()=>finish(false),4600);
@@ -127,12 +177,8 @@
         clearTimeout(timeout);
         if(!still) {
           timeout=setTimeout(()=>finish(false),(window.FirstFireScene.duration+4)*1000);
-          if (typeof Audio!=='undefined') {
-            track=new Audio();
-            track.preload='none';
-            voice.hidden=false;
-            watch(track,'error',()=>{voice.hidden=true;});
-            watch(voice,'click',()=>{sound=voice.getAttribute('aria-pressed')!=='true';syncAudio();});
+          if (typeof AudioContext!=='undefined' && typeof Worker!=='undefined') {
+            voice.hidden=false;watch(voice,'click',toggle);
           }
         }
         raf=requestAnimationFrame(tick);
