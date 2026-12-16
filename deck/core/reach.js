@@ -2,6 +2,7 @@
    (pillars/<id>/pillar.json, format in docs/architecture/MANIFEST.md): which stored lists hold records worth finding, which fields to
    read, the address that opens one record, the commands it offers and the events it publishes. The hub reads storage directly and
    never loads a pillar's code; the pillar's record stays the authority and every result opens it there. */
+import {boundedResource} from "./boot-resources.js";
 export const MANIFESTS = [
   "pillars/kairos/pillar.json", "pillars/hearth/pillar.json", "pillars/garage/pillar.json",
   "pillars/apollo/pillar.json", "pillars/selling/pillar.json",
@@ -14,10 +15,14 @@ export const MANIFESTS = [
   "pillars/continuity/pillar.json", "pillars/atlas/pillar.json", "pillars/aegis/pillar.json",
   "pillars/quartermaster/pillar.json",
 ];
-let loaded = [];
+let loaded = [], manifestEpoch=0;
 export function loadManifests() {
-  return Promise.all(MANIFESTS.map((u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
-    .then((l) => { loaded = l.filter((m) => m && m.manifest === 1 && m.id && m.route); return loaded; });
+  const epoch=++manifestEpoch;
+  return Promise.all(MANIFESTS.map((u) => boundedResource(signal=>fetch(u,{signal}).then(r=>r.ok?r.json():null),null)))
+    .then(l=>{
+      if(epoch===manifestEpoch)loaded=l.filter(m=>m&&m.manifest===1&&m.id&&m.route);
+      return loaded;
+    });
 }
 export const manifests = () => loaded;
 const ls = () => (typeof globalThis.localStorage !== "undefined" ? globalThis.localStorage : null);

@@ -3,7 +3,7 @@
    Pictures, fonts, sounds and models (2026-11-25, c9, the phone pass): from their own cache at once, refreshed behind for next time.
    That cache outlives builds (its name does not start "prometheus-hub-"), so a new build no longer re-downloads every painting, and on a
    phone a page no longer waits on the network for its font and its painting (the late font was reflowing the text). */
-var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-cont1-continuity-combined-hold1-import-rollback1";
+var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-cont1-continuity-combined-hold1-import-rollback1-recovery-proof1";
 var MEDIA = "prometheus-media-v1", MEDIA_RE = /\.(webp|png|jpe?g|gif|svg|woff2?|webm|m4a|mp3|glb)$/i;
 var PILLAR_IDS = [
   "kairos", "hearth", "garage", "apollo", "selling", "records", "icarus", "hermes",
@@ -11,6 +11,7 @@ var PILLAR_IDS = [
   "observatory", "kin", "sylade", "aether", "polis", "mythos", "continuity", "atlas", "aegis", "quartermaster"
 ];
 var SHELL = [
+  "./deck/core/boot-resources.js",
   "./pillars/continuity/vault-storage.js",
   "./city-atlas/restoration.mjs", "./kit/media/manifest.json", "./kit/media/media.mjs", "./city-atlas/lantern/light.mjs", "./city-atlas/lantern/masks.mjs", "./city-atlas/lantern/preview.mjs",
   "./kit/placeholder.css", "./pillars/dionysia/", "./pillars/dionysia/index.html", "./pillars/dionysia/pillar.json", "./pillars/orpheus/", "./pillars/orpheus/index.html", "./pillars/orpheus/pillar.json", "./pillars/daedalus/", "./pillars/daedalus/index.html", "./pillars/daedalus/pillar.json", "./pillars/chronicle/", "./pillars/chronicle/index.html", "./pillars/chronicle/pillar.json", "./pillars/demeter/", "./pillars/demeter/index.html", "./pillars/demeter/pillar.json", "./pillars/ambrosia/", "./pillars/ambrosia/index.html", "./pillars/ambrosia/pillar.json", "./pillars/academia/", "./pillars/academia/index.html", "./pillars/academia/pillar.json", "./pillars/artemis/", "./pillars/artemis/index.html", "./pillars/artemis/pillar.json", "./pillars/archimedes/", "./pillars/archimedes/index.html", "./pillars/archimedes/pillar.json", "./pillars/aesthetica/", "./pillars/aesthetica/index.html", "./pillars/aesthetica/pillar.json", "./pillars/elysium/", "./pillars/elysium/index.html", "./pillars/elysium/pillar.json", "./pillars/calliope/", "./pillars/calliope/index.html", "./pillars/calliope/pillar.json", "./pillars/iris/", "./pillars/iris/index.html", "./pillars/iris/pillar.json",

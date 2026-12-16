@@ -51,7 +51,11 @@
     const untilIso = until.toISOString().slice(0, 10);
     return { canShred: daysUntil(untilIso, today) < 0, keepUntilLabel: `Keep until ${untilIso} (${rule.keep_years} yrs from ${rule.starts_from || "document date"})`, rule };
   }
-  const R = { classify, daysUntil, shredStatus };
+function rankDocs(docs,q,related=()=>[]){const query=String(q||"").trim().toLowerCase();if(!query)return [...docs];const terms=query.split(/\s+/);return docs.map((d,index)=>{const title=String(d.title||"").toLowerCase(),serial=String(d.serial||"").toLowerCase(),hay=[title,d.issuer,d.serial,d.where,d.category,d.date,d.due,...(Array.isArray(d.tags)?d.tags:[]),...related(d)].join(" ").toLowerCase();return {d,index,score:serial&&serial===query?0:title===query?0:title.startsWith(query)?1:title.includes(query)?2:terms.every(t=>hay.includes(t))?3:Infinity};}).filter(x=>Number.isFinite(x.score)).sort((a,b)=>a.score-b.score||a.index-b.index).map(x=>x.d);}
+function fileKind(mime,bytes){const head=bytes.subarray(0,16),starts=(arr)=>arr.every((x,i)=>head[i]===x);if(mime==="application/pdf"&&starts([37,80,68,70,45]))return "pdf";if(mime==="image/png"&&starts([137,80,78,71,13,10,26,10]))return "png";if(mime==="image/jpeg"&&starts([255,216,255]))return "jpeg";if(mime==="text/plain"&&!bytes.includes(0))return "text";return null;}
+function sameAttachment(a,b){return !!a&&!!b&&a.sha256===b.sha256&&a.size===b.size&&a.kind===b.kind&&/^[a-f0-9]{64}$/.test(a.sha256);}
+function editDoc(rows,original,patch){if(!Array.isArray(rows)||!original||typeof original.id!=="string")throw Error("Unreadable catalogue.");const hits=rows.filter(x=>x?.id===original.id);if(hits.length!==1||JSON.stringify(hits[0])!==JSON.stringify(original))throw Error("Document changed; reopen its current record.");const title=String(patch.title||"").trim();if(!title||title.length>120)throw Error("Enter a title, at most 120 characters.");return rows.map(x=>x.id===original.id?{...x,title,where:String(patch.where||"").slice(0,160),notes:String(patch.notes||"").slice(0,200),visibility:(typeof x.visibility==="string"&&x.visibility?x.visibility:"private-local"),revision:(Number.isSafeInteger(x.revision)&&x.revision>=0?x.revision:0)+1}:x);}
+  const R = { classify, daysUntil, shredStatus, rankDocs, fileKind, sameAttachment, editDoc };
   if (typeof window !== "undefined") window.RECORDS = R;
   if (typeof globalThis !== "undefined") globalThis.RECORDS = R;
 })();

@@ -36,7 +36,18 @@ with sync_playwright() as p:
     c2 = b.new_context(viewport={"width": 384, "height": 832}, timezone_id="America/Los_Angeles", locale="en-US"); p2 = c2.new_page(); p2.on("pageerror", lambda e: errs.append("core: " + str(e)))
     if MOCK:
         p2.route("https://api.open-meteo.com/**", lambda route, request: route.abort()); p2.route("https://api.weather.gov/**", lambda route, request: route.abort()); p2.route("**/titan-reliquary/**", lambda route, request: route.abort())
-    p2.goto(f"{URL}?now={NOW}&home=orbit#/", wait_until="load"); p2.wait_for_selector(".realm .rl-pl", timeout=20000); p2.wait_for_selector(".wx-chip", timeout=20000); p2.wait_for_timeout(900)
+    core_requests=[]
+    p2.on("requestfailed",lambda req:core_requests.append({"path":req.url.split("?")[0],"failure":req.failure}))
+    p2.on("response",lambda resp:core_requests.append({"path":resp.url.split("?")[0],"status":resp.status}) if resp.status>=400 else None)
+    try:
+        p2.goto(f"{URL}?now={NOW}&home=orbit#/", wait_until="load"); p2.wait_for_selector(".realm .rl-pl", timeout=20000); p2.wait_for_selector(".wx-chip", timeout=20000); p2.wait_for_timeout(900)
+    except Exception as exc:
+        try:
+            diagnostic=p2.evaluate("""()=>({path:location.pathname,ready:document.documentElement.classList.contains('ready'),deck:!!window.__deck,boot:!!document.querySelector('#boot'),city:!!document.querySelector('#atlas-shell'),locked:!!document.querySelector('#pk-lock'),controller:!!navigator.serviceWorker?.controller})""")
+        except Exception:diagnostic={"unavailable":True}
+        proof("CORE-BOOT","Classic route and deck startup complete",False,json.dumps({"error":str(exc)[:600],"document":diagnostic,"scriptErrors":errs[:8],"failedRequests":core_requests[-20:]}))
+        if OUT:json.dump({"url":URL,"ran":datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"),"clock":NOW,"results":results,"incomplete":True},open(OUT,"w"),indent=1)
+        raise
     ci = p2.evaluate("""async () => { if (document.fonts && document.fonts.ready) await document.fonts.ready;
       const view = document.querySelector('#view'); const card = document.querySelector('.context-card'); const dockTop = document.querySelector('.dock').getBoundingClientRect().top;
       return { ids: [...document.querySelectorAll('.realm .rl-pl')].map((x) => x.dataset.pillar),
@@ -960,6 +971,7 @@ with sync_playwright() as p:
     import tempfile, subprocess, hashlib, base64, os as _os
     tmpv = tempfile.mkdtemp(prefix="proofs-vault-"); VK = "prometheus.continuity.vault"
     cv = b.new_context(viewport={"width": 384, "height": 832}); pv = cv.new_page(); badv = []; dlg = {"accept": False, "seen": []}
+    cv.route("**/binder-seed.js", lambda route: route.fulfill(status=200, content_type="application/javascript", body="window.CONTINUITY_BINDER=[];"))
     pv.on("pageerror", lambda e: badv.append(str(e)[:120]))
     pv.on("dialog", lambda d: (dlg["seen"].append(d.message[:40]), d.accept() if dlg["accept"] else d.dismiss()))
     # WebCrypto (crypto.subtle) needs a secure origin: https, localhost or 127.0.0.1. CI serves http://prometheus.test, which is not one,
@@ -1011,11 +1023,23 @@ with sync_playwright() as p:
     pv.evaluate("""(k) => { const o = window.__realSet; let once = true; Storage.prototype.setItem = function (key, v) { if (key === k && once) { once = false; const e = JSON.parse(v); e.ct = (e.ct[0] === 'A' ? 'B' : 'A') + e.ct.slice(1); v = JSON.stringify(e); } return o.call(this, key, v); }; }""", VK)
     vseal("text that came back changed", "proof-pass-1"); pv.wait_for_timeout(3500); s_bent = vstate(); v_after_bent = getv()
     pv.evaluate("() => { Storage.prototype.setItem = window.__realSet; }")
+    # A read-back mismatch is ambiguous: preserve the live bytes and the independently
+    # authenticated recovery copy, rather than blindly restoring over a possible other writer.
+    previous_after_bent = pv.evaluate("JSON.parse(localStorage.getItem('prometheus.continuity.vaultPrev') || 'null')")
+    prev_matches = bool(previous_after_bent and previous_after_bent.get("vault") == json.loads(v1))
+    vseal("third vault text", "proof-pass-1"); pv.wait_for_timeout(2500)
+    reseal_refused = getv() == v_after_bent and vstate()["plain"] == "third vault text"
+    # Recover through the authenticated UI, not direct storage mutation.
+    pv.fill("#co-pass", "proof-pass-1"); dlg["accept"] = True
+    if pv.evaluate("!document.querySelector('#co-btn-prev').hidden"):
+        pv.click("#co-btn-prev")
+        pv.wait_for_function("(expected) => JSON.parse(localStorage.getItem('prometheus.continuity.vault') || 'null')?.ct === expected.ct", arg=json.loads(v1), timeout=15000)
+    recovered = getv() == v1
     vseal("third vault text", "proof-pass-1"); pv.wait_for_function("document.querySelector('#co-vstate').dataset.state === 'sealed' && !document.querySelector('#co-plain').value", timeout=15000)
     back = pv.evaluate("CONTINUITY.decryptVault(JSON.parse(localStorage.getItem('prometheus.continuity.vault')), 'proof-pass-1')")
-    proof("VAULT-3", "Continuity: sealing keeps your text until the saved vault reads back and decrypts to it; a failed or bent save leaves the text and the old vault as they were",
-          s_fail["plain"] == "text the device would not keep" and v_after_fail == v1 and s_bent["plain"] == "text that came back changed" and v_after_bent == v1 and back == "third vault text" and not badv,
-          f"write refused: text kept {s_fail['plain'] == 'text the device would not keep'}, vault unchanged {v_after_fail == v1}; read-back changed: text kept {s_bent['plain'] == 'text that came back changed'}, vault unchanged {v_after_bent == v1}; normal seal decrypts: {back == 'third vault text'}; errors {badv or 'none'}")
+    proof("VAULT-3", "Continuity: quota refusal preserves the vault; ambiguous readback preserves the recovery copy and refuses reseal until authenticated recovery; normal seal succeeds",
+          s_fail["plain"] == "text the device would not keep" and v_after_fail == v1 and s_bent["plain"] == "text that came back changed" and v_after_bent != v1 and prev_matches and reseal_refused and recovered and back == "third vault text" and not badv,
+          f"quota kept text/vault: {s_fail['plain'] == 'text the device would not keep' and v_after_fail == v1}; ambiguous bytes retained: {v_after_bent != v1}; prior copy matches: {prev_matches}; reseal refused: {reseal_refused}; authenticated recovery: {recovered}; normal seal decrypts: {back == 'third vault text'}; errors {badv or 'none'}")
     cv.close()
 
     PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")
