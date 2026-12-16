@@ -9,6 +9,11 @@ on:
       - 'proofs/unit/city-finder.test.mjs'
       - 'tools/review/city_finder.py'
       - '.github/workflows/city-finder.yml'
+# Cancel only obsolete work for the same workflow, event and ref.
+# Keep push and PR checks distinct; never cancel an in-progress main run here.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 permissions:
   contents: read
 jobs:

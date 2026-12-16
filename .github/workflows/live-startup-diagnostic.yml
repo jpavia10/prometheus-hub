@@ -1,0 +1,32 @@
+name: Read-only live startup diagnostic
+on:
+  pull_request:
+    paths:
+      - 'tools/review/live_classic_boot.py'
+      - '.github/workflows/live-startup-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-startup-diagnostic-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  live-startup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet playwright && python -m playwright install --with-deps chromium
+      - run: python3 tools/review/live_classic_boot.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-classic-startup-diagnostic
+          path: live-classic-startup-diagnostic.json
+          if-no-files-found: error
+          retention-days: 7
