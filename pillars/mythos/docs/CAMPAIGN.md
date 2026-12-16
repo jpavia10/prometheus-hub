@@ -168,6 +168,45 @@ Changes: Place: p-market → p-archive; Tide: slack@11 → flood@13; Lamp oil: 1
 
 Changes: Where the Lock key is: p-archive → ; The sluice hours (known): false → true; The key's bow (spent): false → true
 
+## People with minds and motives
+
+**Sefa can work out the sluice hours at the quay; Orrin wants to learn them; the Tollkeepers fear their standing falling.**
+
+Who knows what: Sefa: nothing yet; Orrin: nothing yet
+
+Motives: Orrin wants to learn The sluice hours (open); Tollkeepers fears Tollkeepers Standing <= -3 (open)
+
+## Minds: back through the market
+
+**go to Glass Market**
+
+- Glass Market. Stalls on rafts, lashed together under green panes.
+- The canals lie still and every lantern shows: 2 turns have passed since Flood.
+- The lamp burns lower as the punt moves.
+
+Changes: Place: p-archive → p-market; Tide: flood@13 → slack@15; Hour: 5 → 6
+
+## Minds: Sefa works it out
+
+**go to Low Quay**
+
+- Low Quay. Tarred posts and the smell of lamp smoke.
+- The lamp burns lower as the punt moves.
+- Sefa learns The sluice hours.
+- Sefa holds the key's tide table against the marks cut in the quay's sluice gate.
+
+Changes: Place: p-market → p-quay; Hour: 6 → 7; Sefa knows The sluice hours: false → true; The sluice marks (spent): false → true
+
+## Minds: a telling, and a wish fulfilled
+
+**Sefa tells Orrin about The sluice hours**
+
+- Sefa tells Orrin about The sluice hours.
+- The water climbs the quay steps and the mist comes with it: 2 turns have passed since Slack.
+- Orrin no longer wants to learn The sluice hours: Orrin now knows The sluice hours.
+
+Changes: Orrin knows The sluice hours: false → true; Tide: slack@15 → flood@17; Orrin wants to learn The sluice hours (ended): false → true
+
 ## Branch from the decision
 
 **Branched from revision 25.**
@@ -254,6 +293,8 @@ Changes: Place: p-market → p-archive; Tide: flood@2 → slack@4; Hour: 4 → 5
 - Archive Law is broken: the Lock key was taken from Sunken Archive. What follows: Tollkeepers Standing -2.
 - Learned: The sluice hours. When the Tollkeepers open the lower locks.
 - Sefa reads the tide table scratched on the key.
+- Tollkeepers fears Tollkeepers Standing <= -3, so they bar the lower locks before more is lost.
+- Tollkeepers sets aside fearing Tollkeepers Standing <= -3, for now: fact: The Tollkeepers bar the lower locks.
 
 Changes: Where the Lock key is: p-archive → ; Archive Law (last broken):  → 5; Tollkeepers Standing: 2 → 0; The sluice hours (known): false → true; The key's bow (spent): false → true
 
@@ -274,3 +315,21 @@ Changes: Place: p-archive → p-market; Tide: slack@4 → flood@6; Hour: 5 → 6
 - Bought Lamp oil at Glass Market for 2 Coin. Glass Market has 2 left.
 
 Changes: Coin: 7 → 5; Lamp oil: 0 → 1; Glass Market Lamp oil for sale: 3 → 2
+
+## Branch: a telling refused
+
+**Sefa tells Orrin about The sluice hours**
+
+Refused: Sefa doesn't know The sluice hours, so there's nothing to tell. The party does: "tell Orrin about The sluice hours".
+
+## Branch: Sefa works it out, and no one stops to tell Orrin
+
+**go to Low Quay**
+
+- Low Quay. Tarred posts and the smell of lamp smoke.
+- The canals lie still and every lantern shows: 2 turns have passed since Flood.
+- The lamp burns lower as the punt moves.
+- Sefa learns The sluice hours.
+- Sefa holds the key's tide table against the marks cut in the quay's sluice gate.
+
+Changes: Place: p-market → p-quay; Tide: flood@6 → slack@8; Lamp oil: 1 → 0; Hour: 6 → 7; Sefa knows The sluice hours: false → true; The sluice marks (spent): false → true

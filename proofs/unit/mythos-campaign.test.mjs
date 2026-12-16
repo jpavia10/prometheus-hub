@@ -126,3 +126,42 @@ test("a branch from the widened world diverges in every system: a broken word, a
   assert.equal(M.digest(M.stateAt(w, widened.rev).state), widened.digest);
   assert.deepEqual(M.verifyHistory(c), []);
 });
+
+test("minds and motives: Sefa works out the sluice hours, tells Orrin and fulfils his wish; the hasty branch diverges on both", () => {
+  const { log, w, c, minded } = runCampaign();
+  const people = at(log, "people with minds and motives");
+  assert.deepEqual(people.minds, ["Sefa: nothing yet", "Orrin: nothing yet"]);
+  assert.deepEqual(people.motives, ["Orrin wants to learn The sluice hours (open)", "Tollkeepers fears Tollkeepers Standing <= -3 (open)"]);
+  /* the world teaches Sefa, by its own rule at the quay */
+  const learn = at(log, "minds: Sefa works it out");
+  assert.ok(learn.story.includes("Sefa learns The sluice hours.") && learn.changes.includes("Sefa knows The sluice hours: false → true"));
+  /* Sefa tells Orrin as the turn's own action, a "told" beat; Orrin's wish ends the same turn with a "resolved" beat */
+  const told = at(log, "minds: a telling, and a wish fulfilled");
+  assert.equal(told.text, "Sefa tells Orrin about The sluice hours");
+  assert.equal(told.story[told.kinds.indexOf("told")], "Sefa tells Orrin about The sluice hours.");
+  assert.equal(told.story[told.kinds.indexOf("resolved")], "Orrin no longer wants to learn The sluice hours: Orrin now knows The sluice hours.");
+  assert.ok(told.changes.includes("Orrin knows The sluice hours: false → true") && told.changes.includes("Orrin wants to learn The sluice hours (ended): false → true"));
+  /* in the main world the law was never broken in sight, so the Tollkeepers' fear is open and has never acted */
+  const state = (x, id) => M.motivesOf(x).find((m) => m.id === id).state;
+  assert.equal(state(w, "mo-orrin"), "ended");
+  assert.equal(state(w, "mo-toll"), "open");
+  assert.ok(!log.filter((e) => !/^branch/.test(e.stage)).some((e) => (e.kinds || []).includes("motive")));
+  assert.ok(!w.facts.includes("The Tollkeepers bar the lower locks"));
+  assert.deepEqual(M.mindsOf(w).map((x) => [x.who, x.knows]), [["Sefa", ["The sluice hours"]], ["Orrin", ["The sluice hours"]]]);
+  /* the hasty branch: the law broken in sight sets off the Tollkeepers' fear, which does what its author wrote, once */
+  const seen = at(log, "branch: a law broken in sight");
+  assert.equal(seen.story[seen.kinds.indexOf("motive")], "Tollkeepers fears Tollkeepers Standing <= -3, so they bar the lower locks before more is lost.");
+  assert.ok(seen.story.includes("Tollkeepers sets aside fearing Tollkeepers Standing <= -3, for now: fact: The Tollkeepers bar the lower locks."));
+  assert.equal(log.filter((e) => (e.kinds || []).includes("motive")).length, 1);
+  assert.ok(c.facts.includes("The Tollkeepers bar the lower locks"));
+  assert.equal(state(c, "mo-toll"), "quiet");
+  /* a telling by someone who doesn't know yet is refused; Sefa learns at the quay, but no one tells Orrin */
+  assert.match(at(log, "branch: a telling refused").refused.join(" "), /^Sefa doesn't know The sluice hours, so there's nothing to tell/);
+  assert.ok(at(log, "branch: Sefa works it out, and no one stops to tell Orrin").story.includes("Sefa learns The sluice hours."));
+  assert.deepEqual(M.mindsOf(c).map((x) => [x.who, x.knows]), [["Sefa", ["The sluice hours"]], ["Orrin", []]]);
+  assert.equal(state(c, "mo-orrin"), "open");
+  /* both worlds verify, and the main world's own history still holds the moment the minds were defined */
+  assert.equal(M.digest(M.stateAt(w, minded.rev).state), minded.digest);
+  assert.deepEqual(M.verifyHistory(w), []);
+  assert.deepEqual(M.verifyHistory(c), []);
+});

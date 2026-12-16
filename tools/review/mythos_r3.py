@@ -792,6 +792,74 @@ def run(base, out):
             # the stage shows each world's own state, read back to back in the same minute: Day in one, Night in the
             # other, so neither came from the real clock
             r["env_shown_ok"] = law_ok(day0, "Day") and law_ok(night0, "Night") and law_ok(day["after"], "Day") and law_ok(night["after"], "Night")
+            # R30/R31 minds and motives on the table, in a fresh world of its own (the worlds above are left as they are),
+            # the shape of the campaign's act: something to learn, a rule that teaches Mara when she reads the chart, and
+            # Sefa wanting to learn it. All through the world sheet's forms (the character form for Sefa) and typed turns.
+            # Mara's token shows "Knows …" once the world teaches her; a telling typed as the turn's own action previews and
+            # logs a "Told" beat, and Sefa's wish ends with "Wish fulfilled"; Mara's own motive, with what she does for it,
+            # acts by itself the next turn with a "Motive" beat. Synthetic names only.
+            MINDS_JS = """(() => { const w = window.MYTHOS_TABLE.world, E = window.MYTHOS_WORLD, o = {};
+              for (const c of w.characters) { const t = document.querySelector('.lt-scene .lt-party .lt-token[data-char="' + c.id + '"]');
+                o[c.name] = t ? { mind: (t.querySelector('.lt-mind') || {}).textContent || null, want: (t.querySelector('.lt-want') || {}).textContent || null,
+                  keys: [...t.querySelectorAll('.lt-mind .lt-mem-k, .lt-want .lt-mem-k')].map((k) => k.textContent) } : null; }
+              return { tokens: o, minds: E.mindsOf(w).map((x) => [x.who, x.knows]), motives: E.motivesOf(w).map((x) => [x.who, x.motive, x.state]) }; })()"""
+
+            def typed_turn(action):
+                s_t = S()
+                p.fill("#lt-action", action); p.click(".lt-go"); p.wait_for_selector(".lt-confirm", timeout=5000)
+                prev = {"beats": p.evaluate(BEATS_JS, ".lt-proposal"), "rev": S()["rev"], "ok": p.evaluate("!!(window.MYTHOS_TABLE.proposal && window.MYTHOS_TABLE.proposal.ok)")}
+                p.click(".lt-confirm"); settle(s_t["rev"]); p.wait_for_timeout(300)
+                return {"preview": prev, "rev": s_t["rev"], "beats": p.evaluate(BEATS_JS, LAST), "after": p.evaluate(MINDS_JS), "history": S()["history"]}
+
+            p.evaluate("document.querySelector('[data-act=new]').click()"); p.wait_for_selector(".lt-newworld", timeout=5000)
+            nw = p.locator(".lt-newworld")
+            nw.locator("[name=name]").fill("Lantern Minds")
+            nw.locator("[name=cname]").fill("Mara")
+            mk = nw.locator("button[type=submit]")
+            mk.evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150); mk.click()
+            p.wait_for_function(f"{W} && {W}.name === 'Lantern Minds' && {W}.characters.length === 1", timeout=10000); p.wait_for_timeout(300)
+            p.evaluate("(() => { const f = document.querySelector('form.lt-addchar'); f.elements.name.value = 'Sefa'; f.elements.facts.value = ''; f.requestSubmit(); })()")
+            p.wait_for_function(f"{W}.characters.length === 2", timeout=10000); p.wait_for_timeout(250)
+            ldef("Knowledge", {"name": "The Tide's Hour", "learned": "", "text": "The causeway opens at the slack."}, f"({W}.knowledge || []).length === 1")
+            ldef("Rule", {"name": "Mara's chart", "when": "fact: Mara reads the chart", "then": "Mara learns The Tide's Hour", "text": ""}, f"({W}.rules || []).length === 1")
+            cid = lambda n: p.evaluate("(n) => window.MYTHOS_TABLE.world.characters.find((c) => c.name === n).id", n)
+            ldef("Motive", {"who": cid("Sefa"), "aim": "wants", "what": "to learn The Tide's Hour"}, f"({W}.motives || []).length === 1")
+            m0 = p.evaluate(MINDS_JS)
+            learn = typed_turn("fact: Mara reads the chart")
+            p.locator(".lt-scene .lt-party").evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+            r["minds_clipped"] = p.evaluate(CLIP_JS, ".lt-scene")
+            p.screenshot(path=f"{out}/{name}-29-minds-knows.png")
+            r["minds_knows"] = {"before": m0, "turn": learn}
+            mara0, mara1 = (m0["tokens"].get("Mara") or {}), (learn["after"]["tokens"].get("Mara") or {})
+            r["minds_knows_shown_ok"] = mara0.get("mind") is None and m0["minds"] == [["Mara", []], ["Sefa", []]] \
+                and any(b[0] == "Learned" for b in learn["beats"]) and mara1.get("mind") == "Knows The Tide's Hour" and "Knows" in mara1.get("keys", []) \
+                and learn["after"]["minds"] == [["Mara", ["The Tide's Hour"]], ["Sefa", []]] and learn["history"] == []
+            sefa0 = learn["after"]["tokens"].get("Sefa") or {}
+            r["motives_wants_shown_ok"] = sefa0.get("want") == "Wants to learn The Tide's Hour" and "Wants" in sefa0.get("keys", []) \
+                and m0["motives"] == [["Sefa", "wants to learn The Tide's Hour", "open"]] and (m0["tokens"].get("Sefa") or {}).get("want") == "Wants to learn The Tide's Hour"
+            # a telling, typed as the turn's own action: previewed (nothing changes until it is confirmed), then a "Told"
+            # beat in the log, and Sefa's wish ends the same turn
+            told = typed_turn("Mara tells Sefa about The Tide's Hour")
+            p.locator(".lt-chron > li:last-child").evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-30-minds-told.png")
+            r["minds_told"] = told
+            sefa1 = told["after"]["tokens"].get("Sefa") or {}
+            r["minds_told_ok"] = told["preview"]["ok"] and told["preview"]["rev"] == told["rev"] and any(b[0] == "Told" for b in told["preview"]["beats"]) \
+                and any(b[0] == "Told" and "lt-b-told" in b[1] for b in told["beats"]) and sefa1.get("mind") == "Knows The Tide's Hour" \
+                and told["after"]["minds"] == [["Mara", ["The Tide's Hour"]], ["Sefa", ["The Tide's Hour"]]] and told["history"] == []
+            # Mara's own motive acts by itself on the next turn, as written, and is fulfilled by what it did
+            ldef("Motive", {"who": cid("Mara"), "aim": "wants", "what": "that fact: The lamps are lit", "does": "fact: The lamps are lit"}, f"({W}.motives || []).length === 2")
+            m2 = p.evaluate(MINDS_JS)
+            acted = typed_turn("fact: The tide comes in")
+            p.locator(".lt-chron > li:last-child").evaluate("(e) => e.scrollIntoView({ block: 'center' })"); p.wait_for_timeout(150)
+            p.screenshot(path=f"{out}/{name}-31-motive-acts.png")
+            r["motives"] = {"defined": m2, "turn": acted}
+            r["motives_beat_ok"] = any(b[0] == "Wish fulfilled" and "lt-mo-fulfilled" in b[1] for b in told["beats"]) \
+                and (m2["tokens"].get("Mara") or {}).get("want") == "Wants that fact: The lamps are lit" and not (m2["tokens"].get("Sefa") or {}).get("want") \
+                and any(b[0] == "Motive" for b in acted["preview"]["beats"]) and any(b[0] == "Motive" and "lt-b-motive" in b[1] for b in acted["beats"]) \
+                and any(b[0] == "Wish fulfilled" and "lt-b-resolved" in b[1] for b in acted["beats"]) \
+                and acted["after"]["motives"] == [["Sefa", "wants to learn The Tide's Hour", "ended"], ["Mara", "wants that fact: The lamps are lit", "ended"]] \
+                and not (acted["after"]["tokens"].get("Mara") or {}).get("want") and acted["history"] == []
             geo = p.evaluate("window.__geoCalls")
             r["geolocation"] = {"page": geo, "context": len(geo_seen)}
             r["no_geolocation_ok"] = geo == 0 and not geo_seen
@@ -805,8 +873,9 @@ def run(base, out):
                       "stage_ok", "hand_ok", "felt_ok", "malformed_kept_ok",
                       "ripples_blank_ok", "ripples_secret_hidden_ok", "rest_only_declared_ok", "rest_preview_ok", "rest_beat_ok", "standing_ok", "knows_ok", "ripples_still_ok",
                       "trade_blank_ok", "trade_defined_ok", "trade_offered_ok", "trade_offer_preview_ok", "promise_ok", "trade_preview_ok", "trade_paid_ok", "promise_kept_ok",
-                      "laws_day_breach_ok", "laws_night_unseen_ok", "env_shown_ok", "no_geolocation_ok"]
-            CLIPS = ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped", "ripples_clipped", "trade_clipped", "laws_clipped")
+                      "laws_day_breach_ok", "laws_night_unseen_ok", "env_shown_ok",
+                      "minds_knows_shown_ok", "motives_wants_shown_ok", "minds_told_ok", "motives_beat_ok", "no_geolocation_ok"]
+            CLIPS = ("preview_clipped", "pack_clipped", "genesis_clipped", "sky_clipped", "play_clipped", "ripples_clipped", "trade_clipped", "laws_clipped", "minds_clipped")
             clip = [x for k in CLIPS for x in r[k]["bad"]]
             side = any(r[k].get("sideways") for k in CLIPS)
             failed = [k for k in checks if not r.get(k)] + (["clipped: " + "; ".join(clip[:6])] if clip else []) + (["sideways scroll"] if side else []) \
