@@ -1,0 +1,338 @@
+{
+ "label": "astra/first-fire-cosmos",
+ "commit": "4e0161d1bdce4fa5dbba05f54104d58c12d4da92",
+ "taken": "2026-12-16T01:38:03Z",
+ "clock": "2026-12-12T16:30",
+ "devices": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "phone": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "shots": [
+  {
+   "route": "first-fire-origin",
+   "title": "First Fire \u00b7 2.87 s before capture",
+   "path": "index.html",
+   "device": "desktop",
+   "file": "first-fire-origin-desktop.png",
+   "lastRenderBeforeCapture": 2.874,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-witness",
+   "title": "First Fire \u00b7 5.94 s before capture",
+   "path": "index.html",
+   "device": "desktop",
+   "file": "first-fire-witness-desktop.png",
+   "lastRenderBeforeCapture": 5.944,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-world",
+   "title": "First Fire \u00b7 8.29 s before capture",
+   "path": "index.html",
+   "device": "desktop",
+   "file": "first-fire-world-desktop.png",
+   "lastRenderBeforeCapture": 8.294,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-glass",
+   "title": "First Fire \u00b7 10.88 s before capture",
+   "path": "index.html",
+   "device": "desktop",
+   "file": "first-fire-glass-desktop.png",
+   "lastRenderBeforeCapture": 10.883,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-seal",
+   "title": "First Fire \u00b7 11.92 s before capture",
+   "path": "index.html",
+   "device": "desktop",
+   "file": "first-fire-seal-desktop.png",
+   "lastRenderBeforeCapture": 11.923,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-doors",
+   "title": "First Fire \u00b7 14.66 s before capture",
+   "path": "index.html",
+   "device": "desktop",
+   "file": "first-fire-doors-desktop.png",
+   "lastRenderBeforeCapture": 14.665,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-city",
+   "title": "The First Fire \u00b7 Arrival",
+   "path": "index.html",
+   "device": "desktop",
+   "file": "first-fire-city-desktop.png",
+   "lastRenderBeforeCapture": 17.985,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk",
+   "title": "The desk (town home)",
+   "path": "index.html#/",
+   "device": "desktop",
+   "file": "desk-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk-orrery",
+   "title": "The desk (orrery; ?home=reactor; 'orbit' is the town, Astra caught this)",
+   "path": "index.html?home=reactor#/",
+   "device": "desktop",
+   "file": "desk-orrery-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "hearth",
+   "title": "Hephaestus Hearth",
+   "path": "pillars/hearth/",
+   "device": "desktop",
+   "file": "hearth-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "athenaeum",
+   "title": "Athenaeum",
+   "path": "pillars/athenaeum/",
+   "device": "desktop",
+   "file": "athenaeum-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "foundry",
+   "title": "Foundry",
+   "path": "pillars/foundry/",
+   "device": "desktop",
+   "file": "foundry-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "forge",
+   "title": "Forge",
+   "path": "pillars/forge/",
+   "device": "desktop",
+   "file": "forge-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "garage",
+   "title": "Garage",
+   "path": "pillars/garage/",
+   "device": "desktop",
+   "file": "garage-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "odyssey",
+   "title": "Odyssey",
+   "path": "pillars/odyssey/",
+   "device": "desktop",
+   "file": "odyssey-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "kin",
+   "title": "Kin",
+   "path": "pillars/kin/",
+   "device": "desktop",
+   "file": "kin-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "mythos",
+   "title": "Mythos",
+   "path": "pillars/mythos/",
+   "device": "desktop",
+   "file": "mythos-desktop.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-origin",
+   "title": "First Fire \u00b7 2.82 s before capture",
+   "path": "index.html",
+   "device": "phone",
+   "file": "first-fire-origin-phone.png",
+   "lastRenderBeforeCapture": 2.82,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-witness",
+   "title": "First Fire \u00b7 5.92 s before capture",
+   "path": "index.html",
+   "device": "phone",
+   "file": "first-fire-witness-phone.png",
+   "lastRenderBeforeCapture": 5.919,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-world",
+   "title": "First Fire \u00b7 8.31 s before capture",
+   "path": "index.html",
+   "device": "phone",
+   "file": "first-fire-world-phone.png",
+   "lastRenderBeforeCapture": 8.31,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-glass",
+   "title": "First Fire \u00b7 10.88 s before capture",
+   "path": "index.html",
+   "device": "phone",
+   "file": "first-fire-glass-phone.png",
+   "lastRenderBeforeCapture": 10.878,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-seal",
+   "title": "First Fire \u00b7 11.90 s before capture",
+   "path": "index.html",
+   "device": "phone",
+   "file": "first-fire-seal-phone.png",
+   "lastRenderBeforeCapture": 11.901,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-doors",
+   "title": "First Fire \u00b7 14.64 s before capture",
+   "path": "index.html",
+   "device": "phone",
+   "file": "first-fire-doors-phone.png",
+   "lastRenderBeforeCapture": 14.637,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "first-fire-city",
+   "title": "The First Fire \u00b7 Arrival",
+   "path": "index.html",
+   "device": "phone",
+   "file": "first-fire-city-phone.png",
+   "lastRenderBeforeCapture": 17.997,
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk",
+   "title": "The desk (town home)",
+   "path": "index.html#/",
+   "device": "phone",
+   "file": "desk-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "desk-orrery",
+   "title": "The desk (orrery; ?home=reactor; 'orbit' is the town, Astra caught this)",
+   "path": "index.html?home=reactor#/",
+   "device": "phone",
+   "file": "desk-orrery-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "hearth",
+   "title": "Hephaestus Hearth",
+   "path": "pillars/hearth/",
+   "device": "phone",
+   "file": "hearth-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "athenaeum",
+   "title": "Athenaeum",
+   "path": "pillars/athenaeum/",
+   "device": "phone",
+   "file": "athenaeum-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "foundry",
+   "title": "Foundry",
+   "path": "pillars/foundry/",
+   "device": "phone",
+   "file": "foundry-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "forge",
+   "title": "Forge",
+   "path": "pillars/forge/",
+   "device": "phone",
+   "file": "forge-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "garage",
+   "title": "Garage",
+   "path": "pillars/garage/",
+   "device": "phone",
+   "file": "garage-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "odyssey",
+   "title": "Odyssey",
+   "path": "pillars/odyssey/",
+   "device": "phone",
+   "file": "odyssey-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "kin",
+   "title": "Kin",
+   "path": "pillars/kin/",
+   "device": "phone",
+   "file": "kin-phone.png",
+   "ready": true,
+   "errors": []
+  },
+  {
+   "route": "mythos",
+   "title": "Mythos",
+   "path": "pillars/mythos/",
+   "device": "phone",
+   "file": "mythos-phone.png",
+   "ready": true,
+   "errors": []
+  }
+ ]
+}
