@@ -72,7 +72,7 @@ function position(){
  b.hidden=(c&&!here()&&y<90)||(!visible&&!c)||(active&&!city&&active!==k.id)||u<-90||u>W+90||v<-40||v>H+40;
  }
  head.hidden=here()&&!active;
- if(finderButton)finderButton.hidden=!(finderPreview&&head.hidden); 
+ if(finderButton)finderButton.hidden=!(finderPreview&&city&&!window.FirstFire?.active); 
  if(!city&&active&&entryMode){const node=pins.querySelector('.on');if(node){let r=node.getBoundingClientRect(),f=info.getBoundingClientRect();if(r.bottom>f.top&&r.left<f.right&&r.right>f.left)node.hidden=true}}
 }
 function update(){
@@ -396,7 +396,7 @@ if(artVariant!==null)import('./lantern/preview.mjs').then(({preview})=>{
    readView:()=>({id:active||place,plate:plates.querySelector('[data-restored]')||frame,view,w:W,h:H,show:visible&&!entryMode,reduced:motion}),
    home:()=>go('hearth-district','hearth'),openApp:()=>{if(!busy&&!routing&&P.hearth.route)location.assign(P.hearth.route)}});
 }).catch(()=>{/* The original map, directory and pins are sufficient without this trial. */});
-const welcome=()=>{if(mobile()&&place==='city')message('Swipe sideways to explore · Tap a district')};
+const welcome=()=>{position();if(mobile()&&place==='city')message('Swipe sideways to explore · Tap a district')};
 if(place!=='city'||!window.FirstFire?.play({city:frame,camera:()=>view,reduced:motion,onExit:welcome}))welcome();
 
 }catch(e){document.getElementById('atlas-status').textContent='City unavailable. Use the classic deck.';console.error('Atlas startup',e)}};
