@@ -238,6 +238,11 @@
       const named = (id) => { const x = cast.find((c) => c.id === id) || (world.places || []).find((p) => p.id === id) || (world.entities || []).find((e) => e.id === id); return x ? x.name : "them"; };
       return { narration: `${vow.by ? named(vow.by) : "The party"} gives ${named(vow.to)} their word.`, effects, facts, cues: [], why, source: "loom" };
     }
+    // R30: a telling is the one way a person comes to know something by a turn's own action. Told plainly ("Mara tells
+    // Sefa about The Tide's Hour"), it goes to the engine as it is, which checks that the teller knows it, the one told
+    // doesn't yet and both are here (or refuses, with why). Only a world with something to learn reads one.
+    const tl = E.readTell ? E.readTell(world, intent) : null;
+    if (tl) return telling(world, intent, tl);
     // travel is a plain move; the world's own rules and events answer it
     if (s.goTo) {
       const where = s.goTo.label.replace(/^Go to /, "");
@@ -462,6 +467,17 @@
     return { narration: `The party ${TRADE_DOES[verb] || "trades"} ${intent.replace(/^\S+\s+/, "")}.`, effects: [intent], facts: [], cues: [], why, source: "loom" };
   }
 
+  /* R30: a telling, read by the engine. No luck and no narration that teaches: the narration only sets the scene, and
+     the told words go to the engine as they are, as the effect. */
+  function telling(world, intent, tl) {
+    if (tl.error) return { error: tl.error };
+    const p = E.step(world, intent);
+    if (!p.ok) return { error: (p.errors || [])[0] || "That can't be told here." };
+    const by = tl.by ? tl.byName : "The party";
+    return { narration: `${by} draws ${tl.toName} aside and speaks quietly.`, effects: [intent], facts: [], cues: [],
+      why: [`A telling needs no luck: ${tl.by ? tl.byName : "the party"} knows ${tl.name}, ${tl.toName} doesn't yet, and both are here. Only ${tl.toName} comes to know it.`], source: "loom" };
+  }
+
   /* R24/R25 offers, only in a world that has markets or kinds of promise, and only what the engine would take right
      now: every intent here is previewed by the engine (step) before it is offered. */
   const previews = (world, action) => { try { return E.step(world, action).ok === true; } catch (_) { return false; } };
@@ -519,6 +535,29 @@
     return out;
   }
 
+  /* R30: what this person knows that someone present doesn't yet: "Tell Sefa about The Tide's Hour", the other people of
+     the party first, then codex entries standing here. Only in a world with something to learn, only once the person
+     knows something of their own, and only what the engine would take now (each intent is previewed). */
+  function tellOffers(world, me, a, max) {
+    if (!E.readTell || !E.mindsOf || !(world.knowledge || []).length) return [];
+    const mine = (E.mindsOf(world).find((x) => x.id === me.id) || { knows: [] }).knows;
+    if (!mine.length) return [];
+    const at = (world.marks || {}).at || "", places = (world.places || []).length;
+    const whom = [...(world.characters || []).filter((c) => c.id !== me.id),
+      ...(world.entities || []).filter((e) => (places ? !!at && e.place === at : true))].filter((x) => plainName(x.name) === x.name);
+    const out = [];
+    for (const name of mine) {
+      if (plainName(name) !== name) continue;
+      for (const to of whom) {
+        if (out.length >= max) return out;
+        const intent = `${a} tells ${to.name} about ${name}`, tl = E.readTell(world, intent);
+        if (!tl || tl.error || !previews(world, intent)) continue;
+        out.push({ label: `Tell ${to.name} about ${name}`, intent, kind: "tell", why: `${a} knows ${name}; ${to.name} doesn't yet.` });
+      }
+    }
+    return out;
+  }
+
   /* ---------- what a person in the scene could do: a few told intents built from the world as it stands ----------
      offers(world, charId) -> [{ label, intent, kind, why }]. Each intent goes to the storyteller like typed words, so
      nothing here changes the world; it only reads the scene: where they are, who they're bound to, what they remember. */
@@ -563,9 +602,9 @@
     if (!here && has("mind")) add("Look around", `${a} looks around`, "mind", "");
     /* R24/R25: trades and promises, only where the world has them and the engine would take them now. One of each is
        kept within the limit (after the person's own first offers), the rest follow if there is room. */
-    const extra = [...tradeOffers(world), ...promiseOffers(world, me, a, 2)].filter((o) => !out.some((x) => x.intent === o.intent));
+    const extra = [...tradeOffers(world), ...promiseOffers(world, me, a, 2), ...tellOffers(world, me, a, 2)].filter((o) => !out.some((x) => x.intent === o.intent));
     if (!extra.length) return out.slice(0, max);
-    const keep = [extra.find((o) => o.kind === "buy") || extra.find((o) => o.kind === "sell"), extra.find((o) => o.kind === "promise")].filter(Boolean).slice(0, max);
+    const keep = [extra.find((o) => o.kind === "buy") || extra.find((o) => o.kind === "sell"), extra.find((o) => o.kind === "promise"), extra.find((o) => o.kind === "tell")].filter(Boolean).slice(0, max);
     return [...out.slice(0, max - keep.length), ...keep, ...extra.filter((o) => !keep.includes(o))].slice(0, max);
   }
 
@@ -594,6 +633,7 @@
       "- Let deeds have consequences that last: a lie or betrayal that works can come out later (\"in 3 turns: <person> remembers: <who> deceived them\"); harm done to a place can be remembered there (\"<place> remembers: <what happened>\"); rest can restore what is worn and spend a supply; a sincere apology to someone who holds a grudge can close it (\"<person> remembers: <who> made amends\"), but after a deep rift it may only begin the repair (\"<person> remembers: <who> began to make amends\"), an apology after earlier amends were broken counts for less, and an apology with nothing to forgive changes nothing; the newest memory between two people is the one that counts. Deeds between people (comfort, apologies, kindness) move bonds and memories, not coin or supplies, unless the player names them.",
       brief.promises ? "- This world keeps promises (\"promises\" in the brief). One can be proposed as an effect, \"<Name> promises <Who> to <what> by turn N\" (or \"that <condition>\", \"within N turns\"), only to someone the brief names and only of something the world can check. The world alone keeps or breaks it, and only its own consequences follow; a promise broken to someone is a wrong they hold, which a later apology is weighed against." : null,
       brief.trade ? "- This world has markets (\"trade\" in the brief). A trade can be proposed as an effect, \"buy [N] <Good> [at <Market>]\", \"sell [N] <Good> [at <Market>]\" or \"trade N <Thing> for <Good> [at <Market>]\" (the forms under \"grammar\"), only with a market marked \"here\" and only for what it sells or buys, at its own price, if the party can pay. Prices, stock and what a market deals in are its own; a trade is never told in narration, foretold or left to a roll." : null,
+      brief.minds && brief.minds.length ? "- People here know things of their own (\"minds\" in the brief). Someone can pass on what they know only as an effect, \"<Name> tells <Name> about <something>\", when both are present; it is never told in narration, and no one comes to know anything by an effect that says they learn it." : null,
       brief.laws ? "- This world has laws and customs (\"laws\" in the brief). Never declare one broken or honoured, in narration or as an effect: the world judges the party's deeds against them where they hold and names what follows. A character may warn of one or tempt the party to break it." : null,
       brief.waiting ? `- An event is waiting: "${brief.waiting.event}". The only allowed effect is "choose N" for one of its choices.` : null,
       "",
