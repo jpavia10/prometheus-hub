@@ -1,0 +1,3 @@
+# Forge offer consolidation — HOLD
+
+Eight historical unaccepted offers from #77, #71, #87 and #59 are preserved byte-for-byte; current main task records and their projection rows are preserved, including the delivered placeholder task. The combined index uses source-derived zero-revision offer rows sorted by ID. Native protocol validation must run before release. The new combined branch is not a dispatch: all eight offers remain historical proposals, some cite already superseded PRs and require sender/integrator reconciliation before any merge. Do not assign completed work again or claim receipt, delivery or acceptance. #59 design files are separately preserved in #120. No task events are added and no source scope is rewritten.

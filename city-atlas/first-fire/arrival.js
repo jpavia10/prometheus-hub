@@ -7,6 +7,7 @@
   const ask = new URLSearchParams(location.search).get('arrival');
   const bundle = window.FirstFireBundle || {};
   const read = key => { try { return localStorage.getItem(key)==='1'; } catch { return false; } };
+  const rememberSeen = () => { try { localStorage.setItem(seenKey,'1'); } catch {} };
   let active = null, initial;
   function shouldPlay(state) {
     if (window.__prometheusLegacyRoute || location.hash || ask==='skip' || motion.matches) return false;
@@ -26,6 +27,9 @@
   }
   // Called only by the existing atlas unlock path. Start transfers alongside the city.
   function prepare(state) {
+    // An explicit skip is a completed choice: remember it so returning from
+    // an app (plain URL) does not replay the ceremony (D2).
+    if (ask==='skip') rememberSeen();
     if (shouldPlay(state) && window.FirstFireScene) initial = artwork();
   }
   const svg = paths => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
@@ -61,7 +65,7 @@
       dialog.remove();
       canvas.width=canvas.height=1;
       renderer?.dispose();
-      if(remember) { try { localStorage.setItem(seenKey,'1'); } catch {} }
+      if(remember) rememberSeen();
       document.getElementById('world')?.focus({preventScroll:true});
       onExit();
     }
@@ -159,9 +163,9 @@
           e.preventDefault(); finish();
         }
       },true);
-      watch(window,'popstate',()=>finish(false));
-      watch(window,'pagehide',()=>finish(false));
-      watch(document,'visibilitychange',()=>{if(document.hidden)finish(false);});
+      watch(window,'popstate',()=>finish());
+      watch(window,'pagehide',()=>finish());
+      watch(document,'visibilitychange',()=>{if(document.hidden)finish();});
       watch(motion,'change',e=>{if(e.matches)finish();});
       watch(window,'resize',()=>{if(still&&renderer)tick(performance.now());});
       timeout=setTimeout(()=>finish(false),4600);

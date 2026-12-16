@@ -1,0 +1,121 @@
+{
+ "$schema": "../schema/transition-descriptor.v1.schema.json",
+ "descriptor": "prometheus.transition",
+ "version": 1,
+ "id": "tx.city~titan.relief-descent.v1",
+ "origin": {
+  "scene": "city",
+  "anchor": "WORLD"
+ },
+ "destination": {
+  "pillar": "titan",
+  "scene": "exterior:titan",
+  "route": "https://jpavia10.github.io/titan-reliquary/",
+  "routeKind": "external-gateway",
+  "note": "Protected gateway: public URL only; no reads of Titan data, storage or network."
+ },
+ "style": {
+  "signature": "relief-descent",
+  "family": "coin-threshold",
+  "grammar": [
+   "approach",
+   "landmark-match",
+   "threshold",
+   "arrival"
+  ],
+  "motif": "rotation + raking light; coin rim becomes the threshold ring",
+  "params": {
+   "interior": "planned"
+  },
+  "acts": [
+   "threshold",
+   "passage",
+   "interior-preview",
+   "open"
+  ],
+  "interaction": "pointer/tilt steers the scene (never required; tap/key skips)"
+ },
+ "anchors": {
+  "entry": "WORLD",
+  "exit": "IRIS"
+ },
+ "levels": {
+  "direct": {
+   "durationMs": 0
+  },
+  "expressive": {
+   "durationMs": 1300,
+   "layers": [
+    "procedural:titan.relief"
+   ]
+  },
+  "immersive": {
+   "durationMs": 7600,
+   "layers": [
+    "plate",
+    "video",
+    "procedural:titan.relief"
+   ]
+  }
+ },
+ "variants": {
+  "portrait": {
+   "video": "transitions/titan-vault-descent-portrait@1",
+   "plate": "transitions/plate-titan-vault-9x16@1",
+   "poster": "transitions/titan-vault-descent-portrait-poster-last@1",
+   "fit": "cover-focal",
+   "focal": {
+    "x": 0.5,
+    "y": 0.45
+   }
+  },
+  "landscape": {
+   "video": "transitions/titan-coin-dive@1",
+   "plate": "transitions/plate-titan-vault-16x9@1",
+   "poster": "transitions/plate-titan-vault-16x9@1",
+   "fit": "cover-focal",
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "ultrawide": {
+   "inherit": "landscape",
+   "fit": "contain-with-wings"
+  }
+ },
+ "accessibility": {
+  "reducedMotion": "poster-crossfade",
+  "reducedMotionMs": 240,
+  "flashSafe": true,
+  "announce": "Opening Titan Reliquary"
+ },
+ "audio": {
+  "default": "off",
+  "source": "synth",
+  "synth": "titan.bronze",
+  "peakGain": 0.18
+ },
+ "resources": {
+  "maxBytes": 7000000,
+  "requiresWebGL": false,
+  "prefetch": "on-intent",
+  "readsDestinationData": false
+ },
+ "fallback": {
+  "order": [
+   "procedural",
+   "poster",
+   "instant"
+  ],
+  "assetTimeoutMs": 1200,
+  "hardCapMs": 9000,
+  "offline": "procedural"
+ },
+ "provenance": "lab/transitions/PROVENANCE.md#titan",
+ "interior": {
+  "status": "planned",
+  "preview": "procedural-placeholder",
+  "note": "Protected: any future interior stays neutral and launches the gateway; the transition preview shows an empty vault only."
+ }
+}

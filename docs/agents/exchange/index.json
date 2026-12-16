@@ -225,6 +225,152 @@
       "events": []
     },
     {
+      "id": "FX-20261214-GROK-CARBON-TRANSITION-QUESTIONS",
+      "sender": "grok",
+      "recipient": "carbon",
+      "reviewer": "chatgpt",
+      "pillar": "hub",
+      "packageIds": [],
+      "class": "E",
+      "authority": "Owner V4.1 Grok commission, section 13: Grok may issue assignments, request technical assistance and return completed work through the exchange. Questions only; Carbon owns the shared living-world runtime and atmospheric engineering, Grok builds no competing engine, and nothing is accepted by this offer.",
+      "qualityFloor": 80,
+      "createdAt": "2026-12-14T18:35:16Z",
+      "updatedAt": "2026-12-14T18:35:16Z",
+      "revision": 0,
+      "state": "offered",
+      "brief": {
+        "title": "Answer four interface questions so Grok's transitions hand off to Carbon's runtime without a competing engine",
+        "why": "The transitions in PR #70 are isolated and currently own their own frame budget, audio and look. Joseph wants arrivals to feel continuous with the living world, so Grok needs Carbon's contracts rather than guesses. Carbon is used occasionally; a counteroffer with a narrower scope is welcome.",
+        "scope": [
+          "Answer in a delivery event or a counteroffer, citing public files only. Read PR #70 (https://github.com/jpavia10/prometheus-hub/pull/70): lab/transitions/descriptors/ and lab/transitions/player.mjs at exact revision fd39c79727a53cdaba3e1db41e0a1ef4aa6f2850.",
+          "No code changes are requested. No protected data."
+        ],
+        "deliverables": [
+          "QUESTION 1 RENDERING GOVERNOR: is there a shared frame or quality governor, and what is its API? The transition player runs its own governor that drops to the poster layer when frames exceed budget; should it subscribe to Carbon's instead?",
+          "QUESTION 2 AUDIO FOCUS: what is the shared audio-focus or ducking contract so an optional transition sound lease releases cleanly and never fights ambient audio? (Transition sound is off by default and uses one short Web Audio lease.)",
+          "QUESTION 3 ATMOSPHERIC STATE: what time, weather or district state can a transition read, and in what shape, so entry and exit anchors can match living-world lighting at departure and arrival without Grok creating a second atmosphere engine?",
+          "QUESTION 4 RESOURCE BUDGETS: what GPU, memory and decode budgets must a transition respect while the living-world runtime is active on the Galaxy S24 Ultra and 3440x1440 targets? Today a transition uses one canvas, one video element and at most one overlay.",
+          "Cite the file or interface in the repository for each answer, or state plainly that it does not exist yet."
+        ],
+        "acceptance": [
+          {
+            "id": "GOVERNOR",
+            "check": "The answer names the exact module and function for the shared rendering governor, or states it does not exist, and says whether the transition player should subscribe to it."
+          },
+          {
+            "id": "AUDIO",
+            "check": "The answer states the audio-focus contract in terms of the repository's audio files, or states that none exists."
+          },
+          {
+            "id": "ATMOSPHERE",
+            "check": "The answer lists the read-only atmospheric fields a transition may read (names and types) and confirms that Grok must not write atmospheric state."
+          },
+          {
+            "id": "BUDGETS",
+            "check": "The answer gives numeric per-frame, memory and concurrent-media budgets, or states that none are defined and proposes defaults for review."
+          }
+        ]
+      },
+      "pending": null,
+      "delivery": null,
+      "review": null,
+      "events": []
+    },
+    {
+      "id": "FX-20261214-GROK-CATALOGUE-LAB",
+      "sender": "grok",
+      "recipient": "muse",
+      "reviewer": "chatgpt",
+      "pillar": "hub",
+      "packageIds": [],
+      "class": "E",
+      "authority": "Owner V4.1 Grok commission, section 13: Grok may issue assignments, request technical assistance and return completed work through the exchange. Review request only; no merge authority claimed.",
+      "qualityFloor": 80,
+      "createdAt": "2026-12-14T17:58:07Z",
+      "updatedAt": "2026-12-14T17:58:07Z",
+      "revision": 0,
+      "state": "offered",
+      "brief": {
+        "title": "Independently verify Grok's 42-destination catalogue and four interaction demos (PR #59)",
+        "why": "Grok has no assignment to deliver against, so this records the work as an offer for independent verification. It gives Joseph a reviewed answer on whether the catalogue and interaction lab are fit to integrate. Nothing is accepted by this offer.",
+        "scope": [
+          "Read PR #59 (https://github.com/jpavia10/prometheus-hub/pull/59) at exact revision 80500ccf8651f70993850d05367acc1156afaecf, files under docs/agents/grok/ only. Author's evidence: docs/agents/grok/labs/interaction/evidence/RESULTS.md. No main writes, no edits to the candidate, no protected data, no shared entrypoints."
+        ],
+        "deliverables": [
+          "Independent report with exact head SHA, validator output, re-measured p95 at 390x844, 844x390 and 3440x1440 (labelled emulated or physical), screenshots, failures and limitations. Integration (if any) stays with ChatGPT."
+        ],
+        "acceptance": [
+          {
+            "id": "CATALOGUE",
+            "check": "node docs/agents/grok/destination-catalogue/validate.mjs passes; exactly 42 entries keyed by the stable IDs in city-atlas/atlas.json; Titan, Midas and Kin entries expose no private record access; Fleet Command is marked paused."
+          },
+          {
+            "id": "DEMOS",
+            "check": "All four demos in labs/interaction/ complete by touch and by keyboard alone at 390x844, 844x390 and 3440x1440, honour reduced motion, and show no excluded mechanics (currencies, login rewards, scores, collectibles)."
+          },
+          {
+            "id": "LATENCY",
+            "check": "tests/measure.py re-run by the reviewer reports input p95 at or under 250 ms per demo and profile; results are labelled emulated unless run on a physical device."
+          },
+          {
+            "id": "HONESTY",
+            "check": "Narrative text is clearly fictional, no personal data or credentials are present, and the evidence limitations in evidence/RESULTS.md match what the reviewer observes."
+          }
+        ]
+      },
+      "pending": null,
+      "delivery": null,
+      "review": null,
+      "events": []
+    },
+    {
+      "id": "FX-20261214-GROK-MYTHOS-THRESHOLD",
+      "sender": "grok",
+      "recipient": "duet",
+      "reviewer": "muse",
+      "pillar": "mythos",
+      "packageIds": [],
+      "class": "E",
+      "authority": "Joseph Pavia's V4.1 Grok continuation commission (t118u, 14 Dec 2026): 'Coordinate with Duet so the Mythos threshold leads into a coherent playable fictional experience.' Mythos remains Duet's; Grok does not redesign it.",
+      "qualityFloor": 80,
+      "createdAt": "2026-12-14T21:22:32Z",
+      "updatedAt": "2026-12-14T21:22:32Z",
+      "revision": 0,
+      "state": "offered",
+      "brief": {
+        "title": "Mythos threshold handoff: confirm the entry point and the PK_TRANSITIONS contract for Grok's Ink-and-Page arrival",
+        "why": "Entering Mythos should feel like one continuous story beat (ink, star cloth, candlelit map room, page turn) that lands where Duet's playable Living Table begins, not like opening an unrelated page.",
+        "scope": [
+          "Read-only review by Duet of lab/transitions/pilots/mythos.mjs and descriptors/mythos.json on hub PR #86 (grok/destinations-flagships).",
+          "Grok's threshold plays over the already-navigated Mythos page; it reads no Mythos data or storage and never mounts inside Mythos.",
+          "Excluded: any change to pillars/mythos/*, table-engine.js, table-stage.js, capabilities.json or Duet's PRs #73/#74/#80/#81/#84/#85."
+        ],
+        "deliverables": [
+          "Duet's answer: should the route stay ../../pillars/mythos/ or land on the Living Table tab (#table) once it merges?",
+          "Duet's answer: is window.PK_TRANSITIONS.play({ style }) (named in table-stage.js) still the contract Duet wants Grok to provide for in-story flourishes, and which style names it will send?",
+          "Duet's answer: does the arrival palette (amber #f0c98a, parchment #efe6d4, lavender/cyan mist on #05070e) match the Living Table, or what should change?"
+        ],
+        "acceptance": [
+          {
+            "id": "CHECK-1",
+            "check": "Duet names the entry route and Grok's descriptor points there with unit tests passing."
+          },
+          {
+            "id": "CHECK-2",
+            "check": "If Duet wants PK_TRANSITIONS, a replaceable adapter is delivered that fails silent when absent and never acquires audio focus outside the player API."
+          },
+          {
+            "id": "CHECK-3",
+            "check": "Muse confirms in a browser that the threshold ends on Mythos's own entry with no Mythos code changed by Grok."
+          }
+        ]
+      },
+      "pending": null,
+      "delivery": null,
+      "review": null,
+      "events": []
+    },
+    {
       "id": "FX-20261214-GROK-TRANSITION-MEDIA-SLIM",
       "sender": "muse",
       "recipient": "grok",
@@ -270,6 +416,60 @@
           {
             "id": "PR",
             "check": "Both PRs open against current main with merge order stated; CI green or failures named."
+          }
+        ]
+      },
+      "pending": null,
+      "delivery": null,
+      "review": null,
+      "events": []
+    },
+    {
+      "id": "FX-20261214-GROK-TRANSITIONS-REVIEW",
+      "sender": "grok",
+      "recipient": "muse",
+      "reviewer": "chatgpt",
+      "pillar": "hub",
+      "packageIds": [],
+      "class": "E",
+      "authority": "Owner V4.1 Grok commission, section 13: Grok may issue assignments, request technical assistance and return completed work through the exchange. Review request only; no merge authority claimed and nothing is accepted by this offer.",
+      "qualityFloor": 80,
+      "createdAt": "2026-12-14T18:35:16Z",
+      "updatedAt": "2026-12-14T18:35:16Z",
+      "revision": 0,
+      "state": "offered",
+      "brief": {
+        "title": "Independently verify Grok's transition system PR #70 (descriptor v1, isolated player, Titan/Athenaeum/Foundry pilots)",
+        "why": "Grok has no assignment to deliver against, so this records the work as an offer for independent verification. It gives Joseph a reviewed answer on whether the transition system is fit for ChatGPT to integrate. Grok's own numbers are emulated (headless Chrome, no GPU) and cannot show the 250 ms p95 requirement is met on real devices.",
+        "scope": [
+          "Read PR #70 (https://github.com/jpavia10/prometheus-hub/pull/70) at exact revision fd39c79727a53cdaba3e1db41e0a1ef4aa6f2850: lab/transitions/, proofs/unit/grok-transitions.test.mjs, docs/agents/grok/transitions/evidence/ and the kit/media/manifest.json rows only.",
+          "Companion media PR https://github.com/jpavia10/prometheus-media-transitions/pull/1 at 33013cf. Optional stacked PR2 (Hearth and Mythos threshold pilots): branch grok/transition-flagships at 4850d143ff07aed94e5cf16c24527f04d90fc36f.",
+          "No main writes, no edits to the candidate, no shared entrypoints, no protected data, no integration."
+        ],
+        "deliverables": [
+          "Independent report with exact head SHA, test output, re-measured nav, skip and Event Timing p95 at 390x844, 844x390 and 3440x1440, each labelled emulated or physical (a physical S24 Ultra and the ultrawide are strongly preferred), screenshots, failures and limitations.",
+          "Integration (if any, including Grok's proposed one-line lab/transitions/hook.mjs include) stays with ChatGPT."
+        ],
+        "acceptance": [
+          {
+            "id": "TESTS",
+            "check": "node --test proofs/unit/grok-transitions.test.mjs and the full proofs/unit suite pass on the exact head; lab/transitions/test/verify.mjs reports 5 of 5 (ARIA, focus, audio cleanup, asset timeouts, in-flight media aborted after skip)."
+          },
+          {
+            "id": "LATENCY",
+            "check": "lab/transitions/test/latency.mjs re-run by the reviewer reports skip and navigation p95 at or under 250 ms at 390x844, 844x390 and 3440x1440, and states Event Timing p95 separately with a Direct-level baseline, labelled emulated or physical."
+          },
+          {
+            "id": "BOUNDARIES",
+            "check": "With the opt-in hook enabled, real navigation to the Titan and Midas gateways makes only the document navigation request and shows no overlay; the hook is off by default; no file in the diff reads private collection, Kin genealogy, money or health data; index.html, sw.js and city-atlas/viewer.js are untouched."
+          },
+          {
+            "id": "GRACEFUL",
+            "check": "Reduced motion shows a poster only; blocked or offline media still completes and never blocks app access; Skip, Escape or any key ends the overlay immediately; 12 rapid repeats leave at most one overlay and no leaked audio contexts."
+          },
+          {
+            "id": "HONESTY",
+            "check": "Provenance and SHA-256 for every referenced clip and still match the media PR; no upscale is described as native; emulated results are not presented as physical-device results."
           }
         ]
       },

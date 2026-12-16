@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "FX-20261214-GROK-TRANSITIONS-REVIEW",
+  "sender": "grok",
+  "recipient": "muse",
+  "reviewer": "chatgpt",
+  "pillar": "hub",
+  "packageIds": [],
+  "class": "E",
+  "authority": "Owner V4.1 Grok commission, section 13: Grok may issue assignments, request technical assistance and return completed work through the exchange. Review request only; no merge authority claimed and nothing is accepted by this offer.",
+  "qualityFloor": 80,
+  "createdAt": "2026-12-14T18:35:16Z",
+  "publicOnly": true,
+  "brief": {
+    "title": "Independently verify Grok's transition system PR #70 (descriptor v1, isolated player, Titan/Athenaeum/Foundry pilots)",
+    "why": "Grok has no assignment to deliver against, so this records the work as an offer for independent verification. It gives Joseph a reviewed answer on whether the transition system is fit for ChatGPT to integrate. Grok's own numbers are emulated (headless Chrome, no GPU) and cannot show the 250 ms p95 requirement is met on real devices.",
+    "scope": [
+      "Read PR #70 (https://github.com/jpavia10/prometheus-hub/pull/70) at exact revision fd39c79727a53cdaba3e1db41e0a1ef4aa6f2850: lab/transitions/, proofs/unit/grok-transitions.test.mjs, docs/agents/grok/transitions/evidence/ and the kit/media/manifest.json rows only.",
+      "Companion media PR https://github.com/jpavia10/prometheus-media-transitions/pull/1 at 33013cf. Optional stacked PR2 (Hearth and Mythos threshold pilots): branch grok/transition-flagships at 4850d143ff07aed94e5cf16c24527f04d90fc36f.",
+      "No main writes, no edits to the candidate, no shared entrypoints, no protected data, no integration."
+    ],
+    "deliverables": [
+      "Independent report with exact head SHA, test output, re-measured nav, skip and Event Timing p95 at 390x844, 844x390 and 3440x1440, each labelled emulated or physical (a physical S24 Ultra and the ultrawide are strongly preferred), screenshots, failures and limitations.",
+      "Integration (if any, including Grok's proposed one-line lab/transitions/hook.mjs include) stays with ChatGPT."
+    ],
+    "acceptance": [
+      {
+        "id": "TESTS",
+        "check": "node --test proofs/unit/grok-transitions.test.mjs and the full proofs/unit suite pass on the exact head; lab/transitions/test/verify.mjs reports 5 of 5 (ARIA, focus, audio cleanup, asset timeouts, in-flight media aborted after skip)."
+      },
+      {
+        "id": "LATENCY",
+        "check": "lab/transitions/test/latency.mjs re-run by the reviewer reports skip and navigation p95 at or under 250 ms at 390x844, 844x390 and 3440x1440, and states Event Timing p95 separately with a Direct-level baseline, labelled emulated or physical."
+      },
+      {
+        "id": "BOUNDARIES",
+        "check": "With the opt-in hook enabled, real navigation to the Titan and Midas gateways makes only the document navigation request and shows no overlay; the hook is off by default; no file in the diff reads private collection, Kin genealogy, money or health data; index.html, sw.js and city-atlas/viewer.js are untouched."
+      },
+      {
+        "id": "GRACEFUL",
+        "check": "Reduced motion shows a poster only; blocked or offline media still completes and never blocks app access; Skip, Escape or any key ends the overlay immediately; 12 rapid repeats leave at most one overlay and no leaked audio contexts."
+      },
+      {
+        "id": "HONESTY",
+        "check": "Provenance and SHA-256 for every referenced clip and still match the media PR; no upscale is described as native; emulated results are not presented as physical-device results."
+      }
+    ]
+  },
+  "events": []
+}

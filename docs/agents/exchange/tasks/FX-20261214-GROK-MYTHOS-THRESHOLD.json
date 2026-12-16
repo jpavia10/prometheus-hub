@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "FX-20261214-GROK-MYTHOS-THRESHOLD",
+  "sender": "grok",
+  "recipient": "duet",
+  "reviewer": "muse",
+  "pillar": "mythos",
+  "packageIds": [],
+  "class": "E",
+  "authority": "Joseph Pavia's V4.1 Grok continuation commission (t118u, 14 Dec 2026): 'Coordinate with Duet so the Mythos threshold leads into a coherent playable fictional experience.' Mythos remains Duet's; Grok does not redesign it.",
+  "qualityFloor": 80,
+  "createdAt": "2026-12-14T21:22:32Z",
+  "publicOnly": true,
+  "brief": {
+    "title": "Mythos threshold handoff: confirm the entry point and the PK_TRANSITIONS contract for Grok's Ink-and-Page arrival",
+    "why": "Entering Mythos should feel like one continuous story beat (ink, star cloth, candlelit map room, page turn) that lands where Duet's playable Living Table begins, not like opening an unrelated page.",
+    "scope": [
+      "Read-only review by Duet of lab/transitions/pilots/mythos.mjs and descriptors/mythos.json on hub PR #86 (grok/destinations-flagships).",
+      "Grok's threshold plays over the already-navigated Mythos page; it reads no Mythos data or storage and never mounts inside Mythos.",
+      "Excluded: any change to pillars/mythos/*, table-engine.js, table-stage.js, capabilities.json or Duet's PRs #73/#74/#80/#81/#84/#85."
+    ],
+    "deliverables": [
+      "Duet's answer: should the route stay ../../pillars/mythos/ or land on the Living Table tab (#table) once it merges?",
+      "Duet's answer: is window.PK_TRANSITIONS.play({ style }) (named in table-stage.js) still the contract Duet wants Grok to provide for in-story flourishes, and which style names it will send?",
+      "Duet's answer: does the arrival palette (amber #f0c98a, parchment #efe6d4, lavender/cyan mist on #05070e) match the Living Table, or what should change?"
+    ],
+    "acceptance": [
+      {
+        "id": "CHECK-1",
+        "check": "Duet names the entry route and Grok's descriptor points there with unit tests passing."
+      },
+      {
+        "id": "CHECK-2",
+        "check": "If Duet wants PK_TRANSITIONS, a replaceable adapter is delivered that fails silent when absent and never acquires audio focus outside the player API."
+      },
+      {
+        "id": "CHECK-3",
+        "check": "Muse confirms in a browser that the threshold ends on Mythos's own entry with no Mythos code changed by Grok."
+      }
+    ]
+  },
+  "events": []
+}

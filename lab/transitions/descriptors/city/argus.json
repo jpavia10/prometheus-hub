@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/transition-descriptor.v1.schema.json",
+  "descriptor": "prometheus.transition",
+  "version": 1,
+  "id": "tx.city~argus.stone-arch.v1",
+  "origin": {
+    "scene": "exterior:argus",
+    "anchor": "WORLD"
+  },
+  "destination": {
+    "pillar": "argus",
+    "scene": "exterior:argus",
+    "route": "../../pillars/argus/",
+    "routeKind": "hub-page",
+    "note": "Threshold gesture only; shows no Argus data. Landmark: The studio opening behind the portrait easels."
+  },
+  "style": {
+    "signature": "stone-arch",
+    "family": "stone-arch",
+    "grammar": [
+      "approach",
+      "landmark-match",
+      "threshold",
+      "arrival"
+    ],
+    "motif": "The camera moves down a row of easels whose painted eyes seem to track it; the peacock-feather pattern on the final canvas opens as an iris, and the opening behind reveals the gallery studio.",
+    "pilot": "district",
+    "params": {
+      "family": "stone-arch",
+      "accent": "#9D93A8",
+      "focal": {
+        "x": 0.224,
+        "y": 0.766
+      },
+      "emblem": "M1 12q11-17 22 0-11 17-22 0Zm15 0a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z",
+      "seed": 9022,
+      "scene": "argus",
+      "name": "Argus",
+      "interior": "planned"
+    },
+    "interaction": "tilt (pointer or tilt steers pilots/scenes.mjs#argus; never required; tap/key skips)"
+  },
+  "anchors": {
+    "entry": "WORLD",
+    "exit": "SHAFT"
+  },
+  "levels": {
+    "direct": {
+      "durationMs": 0
+    },
+    "expressive": {
+      "durationMs": 1100,
+      "layers": [
+        "procedural:district.stone-arch"
+      ]
+    },
+    "immersive": {
+      "durationMs": 3400,
+      "layers": [
+        "plate",
+        "procedural:district.stone-arch"
+      ]
+    }
+  },
+  "variants": {
+    "portrait": {
+      "plate": "worlds/remaster-argus@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.224,
+        "y": 0.766
+      }
+    },
+    "landscape": {
+      "plate": "worlds/remaster-argus@1",
+      "fit": "cover-focal",
+      "focal": {
+        "x": 0.224,
+        "y": 0.766
+      }
+    },
+    "ultrawide": {
+      "inherit": "landscape",
+      "fit": "contain-with-wings"
+    }
+  },
+  "accessibility": {
+    "reducedMotion": "poster-crossfade",
+    "reducedMotionMs": 220,
+    "flashSafe": true,
+    "announce": "Opening Argus"
+  },
+  "audio": {
+    "default": "off",
+    "source": "none"
+  },
+  "resources": {
+    "maxBytes": 900000,
+    "requiresWebGL": false,
+    "prefetch": "on-intent",
+    "readsDestinationData": false
+  },
+  "fallback": {
+    "order": [
+      "procedural",
+      "poster",
+      "instant"
+    ],
+    "assetTimeoutMs": 900,
+    "hardCapMs": 4900,
+    "offline": "procedural"
+  },
+  "provenance": "lab/transitions/PROVENANCE.md#district-pilot",
+  "interior": {
+    "status": "planned",
+    "preview": "procedural-placeholder",
+    "note": "V4.1: 42 interiors are outstanding; the arrival scene is a labelled placeholder preview, not a built interior."
+  }
+}

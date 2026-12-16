@@ -11,12 +11,12 @@
    Nothing here talks to a server. window.PB = { deadlines:{...}, money:{...}, meta:{...}, events:{...}, dumpAll, loadAll } */
 (function () {
   "use strict";
-  const LS = typeof localStorage !== "undefined" ? localStorage : null;
+  const LS = () => (typeof localStorage !== "undefined" ? localStorage : null); // resolved per call, not bound at import
   const mem = new Map();
   /* A write that storage refuses (full, or blocked) lands in memory; reads look there first, so the page keeps what it just wrote
      instead of reading back the older stored copy (2026-11-20, Gemini trial 4 #9). A later successful write clears it. */
-  const get = (k) => { if (mem.has(k)) return mem.get(k); try { return LS ? LS.getItem(k) : null; } catch (_) { return null; } };
-  const set = (k, v) => { try { if (LS) { LS.setItem(k, v); mem.delete(k); } else mem.set(k, v); } catch (_) { mem.set(k, v); } };
+  const get = (k) => { if (mem.has(k)) return mem.get(k); try { const ls = LS(); return ls ? ls.getItem(k) : null; } catch (_) { return null; } };
+  const set = (k, v) => { try { const ls = LS(); if (ls) { ls.setItem(k, v); mem.delete(k); } else mem.set(k, v); } catch (_) { mem.set(k, v); } };
   const read = (k, dflt) => { const v = get(k); if (v == null) return dflt; try { return JSON.parse(v); } catch (_) { return dflt; } };
   const write = (k, v) => set(k, JSON.stringify(v));
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -111,8 +111,31 @@
   };
   migrateEvents();
 
-  const BACKUP_RE = /^(?!(?:prometheus(?:-hub)?\.|prom\.deck\.)(?:titan|midas)(?:[._:-]|$))(?:prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/; // V4.1: protected gateways are outside both backup adapters
-  const PROTECTED_RE = /^(?:(?:prometheus(?:-hub)?\.|prom\.deck\.)?(?:titan|midas)(?:[._:-]|$)|tr_)/;
+  const BACKUP_RE = /^(?!(?:prometheus(?:-hub)?\.|prom\.deck\.|hearth\.|kin\.)(?:[^._:-]*[._:-]+)*(?:[Tt][Ii][Tt][Aa][Nn]|[Mm][Ii][Dd][Aa][Ss]|[Vv][Aa][Uu][Ll][Tt]|[Dd][Ee][Cc][Rr][Yy][Pp][Tt][Ee][Dd])(?:[._:-]|$))(?!(?:prometheus(?:-hub)?\.|prom\.deck\.)[Tt][Rr](?:[._:-]|$))(?:prometheus\.|prometheus-hub\.|prom\.deck\.|hearth\.|kin\.)/; // V4.1: protected gateways + bridge aliases are outside both backup adapters
+  const PROTECTED_RE = /^(?:(?:[^._:-]*[._:-]+)*(?:[Tt][Ii][Tt][Aa][Nn]|[Mm][Ii][Dd][Aa][Ss]|[Vv][Aa][Uu][Ll][Tt]|[Dd][Ee][Cc][Rr][Yy][Pp][Tt][Ee][Dd])(?:[._:-]|$)|[Tt][Rr](?:[._:-]|$)|(?:prometheus(?:-hub)?\.|prom\.deck\.)[Tt][Rr](?:[._:-]|$))/;
+  /* Embedded protected payloads inside ordinary values: bridge envelopes and protected-source bus titles never round-trip. */
+  function scrubEmbedded(key, value) {
+    if (typeof value !== "string") return { value, scrubbed: 0 };
+    let parsed; try { parsed = JSON.parse(value); } catch (_) { return { value, scrubbed: 0 }; }
+    let scrubbed = 0;
+    const walk = (node) => {
+      if (Array.isArray(node)) { node.forEach(walk); return; }
+      if (!node || typeof node !== "object") return;
+      if (node.schema === "prometheus-bridge" && (node.source === "titan" || node.source === "midas")) {
+        if ("summary" in node) { delete node.summary; node.redacted = true; scrubbed++; }
+      }
+      if (/^prometheus\.bus\./.test(key) && (node.source === "titan" || node.source === "midas") && node.title) {
+        node.title = "Protected item \u00b7 open in owner app"; scrubbed++;
+      }
+      for (const [k, v] of Object.entries(node)) {
+        if ((k.toLowerCase() === "titan" || k.toLowerCase() === "midas") && v && typeof v === "object") { node[k] = { redacted: true }; scrubbed++; }
+        else walk(v);
+      }
+    };
+    walk(parsed);
+    return scrubbed ? { value: JSON.stringify(parsed), scrubbed } : { value, scrubbed: 0 };
+  }
+  
   function checksumKeys(keysObj) {
     const sorted = Object.keys(keysObj || {}).sort();
     let h = 0x811c9dc5;
@@ -128,8 +151,8 @@
   function dumpAll() {
     const keys = {};
     const mine = (k) => Boolean(k && BACKUP_RE.test(k));
-    const collect = (k) => { if (mine(k)) { const v = get(k); if (v != null) keys[k] = v; } };
-    if (LS) { for (let i = 0; i < LS.length; i++) collect(LS.key(i)); } else for (const k of mem.keys()) collect(k);
+    const collect = (k) => { if (mine(k)) { const v = get(k); if (v != null) keys[k] = scrubEmbedded(k, v).value; } };
+    const ls = LS(); if (ls) { for (let i = 0; i < ls.length; i++) collect(ls.key(i)); } else for (const k of mem.keys()) collect(k);
     let idb = {};
     try {
       const snap = keys["prometheus.argus.idbSnapshot"] || keys["prometheus.argus.idbMeta"];
@@ -149,12 +172,12 @@
     const expected = checksumKeys(obj.keys);
     const checksumMatch = obj.checksum ? obj.checksum === expected : true;
     const argusBinaryWarning = Boolean((obj.idb && obj.idb["prometheus-argus/photos"]) || obj.keys["prometheus.argus.idbMeta"]);
-    return { valid: checksumMatch, checksumMatch, expectedChecksum: expected, wouldRestore, wouldSkip, protectedSkipped: entries.filter(([k])=>PROTECTED_RE.test(k)).length, argusBinaryWarning };
+    return { valid: checksumMatch, checksumMatch, expectedChecksum: expected, wouldRestore, wouldSkip, protectedSkipped: wouldSkip, embeddedScrubbed: entries.filter(([k])=>BACKUP_RE.test(k)).reduce((n,[k,v])=>n+scrubEmbedded(k,v).scrubbed,0), argusBinaryWarning };
   }
   function loadAll(obj) {
     if (!obj || (obj.schema !== "prometheus-backup" && obj.format !== "prometheus-device") || !obj.keys) throw new Error("not a prometheus-backup file");
     const mine = (k) => Boolean(k && BACKUP_RE.test(k));
-    for (const [k, v] of Object.entries(obj.keys)) if (mine(k)) set(k, v);
+    for (const [k, v] of Object.entries(obj.keys)) if (mine(k)) set(k, scrubEmbedded(k, v).value);
     return Object.keys(obj.keys).filter(mine).length;
   }
 
