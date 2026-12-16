@@ -70,6 +70,7 @@ document.body.classList.toggle("ath-flat", !sky.ok);
 
 /* ---- data in, sky out ---- */
 function rebuild() {
+  KN = null; KNbad = false;
   all = S.list("ideas"); live = all.filter((i) => !i.archived); shelf = S.list("shelf");
   edges = relate(live); drawn = skeleton(live.length, edges); groups = clusters(live, edges); const pos = layout(live, drawn); sp = span(live, TODAY);
   const crowd = Math.max(1, Math.cbrt(live.length / 14));                          // a fuller sky gets smaller stars, so hundreds stay separate points of light
@@ -335,8 +336,8 @@ $("#ath-find").addEventListener("click", () => openFind("")); $("#ath-more").add
 function setMode(m, quiet) {
   if (!sky.ok && (m === "sky")) m = "index";
   const changed = st.mode !== m; st.mode = m; document.body.dataset.mode = m; modes.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mode === m)));
-  pageIndex.hidden = m !== "index"; pageShelf.hidden = m !== "shelf"; pageLib.hidden = m !== "library"; rail.hidden = m !== "chronicle"; timebar.hidden = m !== "sky"; hud.hidden = m !== "sky"; spark.hidden = m === "shelf" || m === "chronicle";
-  sky.pause(m === "index" || m === "shelf" || m === "library"); sky.setArm(m === "chronicle");
+  pageIndex.hidden = m !== "index"; pageShelf.hidden = m !== "shelf"; pageLib.hidden = m !== "library"; rail.hidden = m !== "chronicle"; timebar.hidden = m !== "sky"; hud.hidden = m !== "sky"; spark.hidden = m === "shelf" || m === "chronicle" || m === "questions";
+  sky.pause(m === "questions" || m === "index" || m === "shelf" || m === "library"); sky.setArm(m === "chronicle");
   if (changed || !quiet) { if (m === "sky") { sky.flyHome("sky"); } if (m === "chronicle") { stop(); setT(1); rideTo(Math.max(0, railAt)); } }
   if (m === "index") paintIndex(); if (m === "shelf") paintShelf(); if (m === "library") paintLib();
 }
@@ -364,8 +365,58 @@ function reviewRoute(relation, status, reason) {
 function paintLib() { paintLibrary(pageLib, { knowledge, reviewRoute, h, fill, fmt, toast, calm: CALM, permalink: (id) => { const u = location.origin + location.pathname + "#library/" + encodeURIComponent(id); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Link copied."), () => toast(u, 6000)); }, go: (x, r) => go(x, r === undefined ? !!st.sel : r), PILLARS, st, live, chron, shelf, today: TODAY, addQuote: (t, who) => { const rec = S.add("shelf", { title: t, author: who, kind: "quote", status: "done", chain: "" }); emit("shelf.added", rec.id, rec.title); shelf = S.list("shelf"); toast("Quote kept."); paintLib(); } }); }
 function closeRecord() { if (st.pushed) { st.pushed = false; history.back(); return; } go(st.mode === "sky" ? "" : st.mode, true); }
 function go(hash, replace) { const url = location.pathname + location.search + (hash ? "#" + hash : ""); if (replace) history.replaceState(history.state, "", url); else { history.pushState({ ath: 1 }, "", url); st.pushed = true; } route(); }
+// The desk borrows this app's knowledge snapshot and its existing editors.
+// Named selections, searches and pins are kept in memory only.
+const deskRoot=$("#questions"), shell=document.querySelector(".shell");
+let desk, openingDesk=0;
+const permitted=()=>{
+  try{return !document.getElementById("pk-lock") &&
+    (!localStorage.getItem("prometheus.lock.hash")||sessionStorage.getItem("prometheus.lock.open")==="1");}
+  catch{return false;}
+};
+function leaveDesk(clear=false){
+  openingDesk++;
+  desk?.hide(clear);deskRoot.hidden=true;shell.inert=false;
+  if(clear){KN=null;KNbad=false;}
+}
+async function enterDesk(){
+  const token=++openingDesk;
+  stop();closeFind();hideSheet();st.sel=null;setMode("questions",true);
+  shell.inert=true;sky.pause(true);deskRoot.hidden=false;
+  if(!permitted()){
+    desk?.hide(true);deskRoot.hidden=false;
+    deskRoot.replaceChildren(h("p",null,"Unlock Prometheus to read your ideas."),h("a",{href:"../../"},"Return to the city"));
+    return;
+  }
+  try{
+    const {createDesk}=await import("./question-desk.mjs");
+    if(token!==openingDesk||!permitted())return;
+    desk ||= createDesk({root:deskRoot,h,knowledge,go,permitted});
+    desk.show();
+  }catch{
+    if(token!==openingDesk)return;
+    deskRoot.replaceChildren(h("p",null,"The question catalog is unavailable."),h("a",{href:"#library"},"Open Library"));
+  }
+}
+function guardDesk(){
+  if(!permitted()){
+    if(desk)leaveDesk(true);
+    if(location.hash==="#questions")enterDesk();
+  }else if(location.hash==="#questions"&&!deskRoot.querySelector(".qd-layout"))enterDesk();
+}
+addEventListener("pk:lock",guardDesk);
+addEventListener("storage",e=>{
+  if(!e.key||e.key==="prometheus.lock.hash")guardDesk();
+  if(e.key?.startsWith("prometheus.athenaeum.")&&location.hash==="#questions"&&permitted()){
+    desk?.hide();rebuild();enterDesk();
+  }
+});
+new MutationObserver(guardDesk).observe(document.body,{childList:true});
+addEventListener("pageshow",e=>{if(e.persisted)guardDesk();});
 function route(force) {
   const raw = location.hash.replace(/^#/, ""); if (!force && raw === routed) return; routed = raw; const [a, b] = raw.split("/");
+  if (raw === "questions") { enterDesk(); return; }
+  if (st.mode === "questions") leaveDesk();
   if (a === "idea" && b) { const k = live.findIndex((i) => i.id === decodeURIComponent(b)); if (k >= 0) { if (st.mode !== "index" || !sky.ok) setMode(sky.ok ? "sky" : "index", true); return showIdea(k); } }
   if (a === "event" && b) { const k = chron.findIndex((e) => e.id === b); if (k >= 0) { setMode("chronicle", true); return showEvent(k, true); } if (!chron.length) return; }
   if (a === "new") { if (st.mode !== "index") setMode("sky", true); st.sel = { kind: "new" }; sky.focus(null); openSheet("new", capture(), "full"); setTimeout(() => { const t = sheetBody.querySelector("input"); if (t) t.focus(); }, CALM ? 0 : 350); return; }
@@ -390,6 +441,10 @@ function resurfaceDormantGem() {
 }
 
 document.addEventListener("keydown", (e) => {
+  if (st.mode === "questions") {
+    if (e.key === "Escape" && permitted() && !e.defaultPrevented) desk?.escape();
+    return;
+  }
   if (e.key === "Escape") { if (!finder.hidden) return closeFind(); if (st.sel) return closeRecord(); }
   if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "") || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key; if (k === "/") { e.preventDefault(); openFind(""); } else if (k === "n" || k === "N") { e.preventDefault(); go("new", !!st.sel); }

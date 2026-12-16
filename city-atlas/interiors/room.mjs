@@ -33,8 +33,17 @@ function frame(){
   });
   session?.camera();
 }
+// Retain only the public object ordinal and the preview light. No personal
+// values or storage keys enter the URL, including on a non-bfcache return.
+function rememberSelection(){
+  const q=new URLSearchParams({room:id});
+  if(selected)q.set("object",String(selected+1));
+  if(light())q.set("light",light());
+  try{history.replaceState(history.state,"","?"+q);}catch{/* History unavailable. */}
+}
 function choose(i,focus=false){
   selected=i;
+  if(focus)rememberSelection();
   session?.cue(i);
   const item=room.objects[i];
   target=item;
@@ -100,7 +109,7 @@ function events(){
   $("variant").value=light();
   $("variant").parentElement.hidden=!!room.fiction||!!room.neutral;
   $("variant").onchange=e=>{
-    query.set("light",e.target.value);session?.controls.choose(light());navigate();gallery.close();frame();
+    query.set("light",e.target.value);rememberSelection();session?.controls.choose(light());navigate();gallery.close();frame();
   };
   $("audio").onclick=()=>{
     const on=session?.controls.toggleSound();
@@ -217,7 +226,9 @@ async function start(){
     m.setAttribute("aria-label",o[2]);m.tabIndex=-1;
     marks.push(m);buttons.push(b);$("objects").append(b);$("marks").append(m);
   });
-  events();navigate();choose(0);
+  events();navigate();
+  const n=query.get("object");
+  choose(/^[1-9]\d?$/.test(n)&&Number(n)<=room.objects.length?Number(n)-1:0);
   art.alt=room.foreground+" · "+room.distance;
   if(permitted()&&!stopped)showPicture();
 }

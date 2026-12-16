@@ -34,6 +34,7 @@ def run(browser, url, width, height):
                     page.wait_for_selector('[data-tab="'+frag[1:]+'"][aria-selected="true"]')
                 elif key=="athenaeum" and frag:
                     if frag=="#new":page.wait_for_selector("input:visible")
+                    elif frag=="#questions":page.wait_for_selector("#questions .qd-route")
                     else:page.locator('.ath-modes [aria-selected="true"]').filter(has_text=frag[1:].title()).wait_for()
                 elif frag:page.wait_for_selector(frag)
                 else:page.wait_for_function("document.body.innerText.length>40")
@@ -43,6 +44,7 @@ def run(browser, url, width, height):
                 page.go_back(wait_until="domcontentloaded")
                 page.wait_for_selector('#room[data-world="active"]')
                 assert "?room="+key in page.url
+                assert page.locator("#objects button").nth(i).get_attribute("aria-pressed")=="true"
                 print("PASS",key,i,frag or "home",width,flush=True)
             except Exception as e:
                 errors.append([key,i,frag,width,str(e)[:230],page.url])

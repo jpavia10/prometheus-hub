@@ -104,6 +104,7 @@ export function paintLibrary(page, ctx) {
   const timeline = h("div.lib-time", { role: "group", "aria-label": "When ideas came up, by month" }, ...months.map(([k, n]) => h("button.lib-bar" + (f.month === k ? ".on" : ""), { type: "button", title: `${MON(k)}: ${n}`, "aria-label": `${MON(k)}: ${n} ideas`, onclick: () => { f.month = f.month === k ? "" : k; paintLibrary(page, ctx); } }, h("i", { style: `height:${Math.max(6, Math.round((n / maxM) * 100))}%` }), h("span", null, MON(k)))));
   const qs = K ? K.questions().sort((a, b) => b.routes.length - a.routes.length || a.title.localeCompare(b.title)) : [];
   const qSec = !qs.length ? null : h("section.lib-questions", { "aria-label": "Questions" }, h("h2", null, "Questions"),
+    h("button.ath-chip", { type: "button", onclick: () => ctx.go("questions") }, "Read at the question desk"),
     h("p.lib-lede", null, `${qs.length} questions that run through the ideas, each a way in. They are proposals by ChatGPT: keep a route that fits, set aside one that does not. Nothing here changes an idea, and a route set aside stays on record.`),
     ...qs.map((q) => h("details.lib-q", { id: "lib-q-" + q.id.split("/").pop(), ...(f.openQ === q.id ? { open: "" } : {}) },
       h("summary", null, h("span", null, q.title), h("b", null, q.routes.filter((r) => r.status !== "rejected").length)),
