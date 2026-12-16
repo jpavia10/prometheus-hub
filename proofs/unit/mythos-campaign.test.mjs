@@ -150,8 +150,8 @@ test("minds and motives: Sefa works out the sluice hours, tells Orrin and fulfil
   assert.deepEqual(M.mindsOf(w).map((x) => [x.who, x.knows]), [["Sefa", ["The sluice hours"]], ["Orrin", ["The sluice hours"]]]);
   /* the hasty branch: the law broken in sight sets off the Tollkeepers' fear, which does what its author wrote, once */
   const seen = at(log, "branch: a law broken in sight");
-  assert.equal(seen.story[seen.kinds.indexOf("motive")], "Tollkeepers fears Tollkeepers Standing <= -3, so they bar the lower locks before more is lost.");
-  assert.ok(seen.story.includes("Tollkeepers sets aside fearing Tollkeepers Standing <= -3, for now: fact: The Tollkeepers bar the lower locks."));
+  assert.equal(seen.story[seen.kinds.indexOf("motive")], "Tollkeepers, fearing Tollkeepers Standing <= -3: they bar the lower locks before more is lost.");
+  assert.ok(seen.story.includes("Tollkeepers: fearing Tollkeepers Standing <= -3 is set aside for now, because The Tollkeepers bar the lower locks."));
   assert.equal(log.filter((e) => (e.kinds || []).includes("motive")).length, 1);
   assert.ok(c.facts.includes("The Tollkeepers bar the lower locks"));
   assert.equal(state(c, "mo-toll"), "quiet");

@@ -3434,6 +3434,10 @@
       /* and what the world's own reactions did (a quest won or lost, an event's effects, a motive's telling) ripples last */
       if (rippling) ripple(mid, midFacts, "", false, toldLater);
     }
+    /* how a motive's words read in the story: "that fact: The lamps are lit" reads "that the lamps are lit" */
+    function saidMotive(t) {
+      return String(t).replace(/^(that\s+)?fact:\s*/i, (m0, th) => th || "").replace(/^(that\s+)(The|A|An)\b/, (m0, th, a) => th + a.toLowerCase());
+    }
     /* R31: motives. A motive whose aim has come about ends for good, with a beat that says what came about. */
     function endMotives() {
       for (const mo of world.motives || []) {
@@ -3443,9 +3447,9 @@
         if (g.error || !g.test(st)) continue;
         touch(sl); sl.set(st, true);
         const who = actorName(world, mo.who);
-        const cond = mo.what.replace(/^that\s+/i, ""), it = g.kind === "have" ? (/^the\s/i.test(g.name) ? g.name : `the ${g.name}`) : "";
+        const cond = saidMotive(mo.what).replace(/^that\s+/i, ""), it = g.kind === "have" ? (/^the\s/i.test(g.name) ? g.name : `the ${g.name}`) : "";
         beat("resolved", mo.aim === "fears" ? `What ${who} feared has come: ${cond}.`
-          : `${who} no longer wants ${mo.what}: ${g.kind === "have" ? `${who} now holds ${it}` : g.kind === "know" ? `${who} now knows ${g.name}` : "it has come about"}.`);
+          : `${who} no longer wants ${saidMotive(mo.what)}: ${g.kind === "have" ? `${who} now holds ${it}` : g.kind === "know" ? `${who} now knows ${g.name}` : "it has come about"}.`);
       }
     }
     /* a motive set aside by its "unless" this turn, or taken up again, says so */
@@ -3453,8 +3457,9 @@
       for (const mo of world.motives || []) {
         if (!has(mo, "unless")) continue;
         const was = motiveState(world, mo, world), now = motiveState(world, mo, st), who = actorName(world, mo.who);
-        if (was === "open" && now === "quiet") beat("resolved", `${who} sets aside ${mo.aim === "wants" ? "wanting" : "fearing"} ${mo.what}, for now: ${ownCond(world, mo, mo.unless)}.`);
-        else if (was === "quiet" && now === "open") beat("motive", `${who} ${mo.aim} ${mo.what} again.`);
+        const ing = `${mo.aim === "wants" ? "wanting" : "fearing"} ${saidMotive(mo.what)}`;
+        if (was === "open" && now === "quiet") beat("resolved", `${who}: ${ing} is set aside for now, because ${saidMotive(ownCond(world, mo, mo.unless))}.`);
+        else if (was === "quiet" && now === "open") beat("motive", `${who}: ${ing} again.`);
       }
     }
     /* each person with an open motive that is ready acts on one of them, at most MOTIVE.acts people in a turn (who comes
@@ -3482,7 +3487,8 @@
         }
         acts++;
         const parts = readMotiveDoes(world, pick).parts, words = pick.text ? pick.text.replace(/[.!?]+$/, "") : parts.map((x) => x.words).join("; ");
-        beat("motive", pick.text ? `${p.name} ${pick.aim} ${pick.what}, so ${words}${note}.` : `${p.name} ${pick.aim} ${pick.what}, and acts on it: ${words}${note}.`);
+        /* "Tollkeepers, fearing …" reads for a person and for a group alike */
+        beat("motive", `${p.name}, ${pick.aim === "wants" ? "wanting" : "fearing"} ${saidMotive(pick.what)}${note}: ${words}.`);
         for (const x of parts) {
           if (!x.tell) { runList(x.list, { clamp: true, forced: true }); continue; }
           const why = tellRefusal(world, st, x.tell);

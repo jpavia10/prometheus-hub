@@ -210,12 +210,12 @@ test("a motive ends when what it names comes about: a want fulfilled, a fear com
   let w = sluice();
   let t = turn(w, "go to Sluice"); w = t.w;
   /* Orrin fears the Tollkeepers' anger, so pays them on arriving; the story says who, which motive and what */
-  assert.deepEqual(beats(t.p, "motive"), ["Orrin fears Tollkeepers standing <= -2, so Orrin slips a coin into the toll box."]);
+  assert.deepEqual(beats(t.p, "motive"), ["Orrin, fearing Tollkeepers standing <= -2: Orrin slips a coin into the toll box."]);
   assert.ok(t.p.changes.some((c) => c.field === "coin" && c.from === 5 && c.to === 4));
   /* reading the notice teaches Orrin the hours; Orrin's want that Sefa know them makes Orrin tell Sefa, a checked
      telling; Sefa's own want to learn them is then fulfilled, and so is Orrin's */
   t = turn(w, "choose Read it"); w = t.w;
-  assert.deepEqual(beats(t.p, "motive"), ["Orrin wants that Sefa knows The sluice hours, and acts on it: Orrin tells Sefa about The sluice hours."]);
+  assert.deepEqual(beats(t.p, "motive"), ["Orrin, wanting that Sefa knows The sluice hours: Orrin tells Sefa about The sluice hours."]);
   assert.deepEqual(beats(t.p, "told"), ["Orrin tells Sefa about The sluice hours."]);
   assert.deepEqual(beats(t.p, "resolved"), ["Sefa no longer wants to learn The sluice hours: Sefa now knows The sluice hours.",
     "Orrin no longer wants that Sefa knows The sluice hours: it has come about."]);
@@ -238,9 +238,9 @@ test("knowing feeds a motive: \"unless knows …\" sets it aside, with a beat, a
   let t = turn(w, "go to Sluice"); w = t.w;
   /* two of Orrin's motives are ready (the key, and the fear on arriving): the world's draw picks one, by weight */
   assert.equal(beats(t.p, "motive").length, 1, "one motive a turn for each person");
-  assert.match(beats(t.p, "motive")[0], /\(drawn from 2 of Orrin's motives, weighing 1 in 2\)\.$/);
+  assert.match(beats(t.p, "motive")[0], /\(drawn from 2 of Orrin's motives, weighing 1 in 2\): /);
   t = turn(w, "choose Read it"); w = t.w;
-  assert.ok(beats(t.p, "resolved").includes("Orrin sets aside wanting the Lock key, for now: Orrin knows The sluice hours."));
+  assert.ok(beats(t.p, "resolved").includes("Orrin: wanting the Lock key is set aside for now, because Orrin knows The sluice hours."));
   assert.equal(states(w)["mo-key"], "quiet");
   assert.equal(cond(w, "Orrin wants the Lock key"), false, "a motive set aside isn't wanted now");
   assert.equal(w.marks.ended.includes("mo-key"), false, "set aside isn't ended");
@@ -270,7 +270,7 @@ test("people act on motives by the world's own draw: once a turn each, a few peo
   const t = turn(w, "fact: teach");
   const acts = beats(t.p, "motive");
   assert.equal(acts.length, M.MOTIVE.acts, "at most three people act in a turn");
-  const who = acts.map((b) => b.split(" ")[0]);
+  const who = acts.map((b) => b.split(",")[0]);
   assert.equal(new Set(who).size, acts.length, "no one acts twice");
   /* only what the authors wrote happened */
   const facts = ["teach", "Orrin eyes the Lock key", "Sefa counts the coins", "Old Pell mutters about the nets", "The tollkeepers watch the key"];
@@ -281,8 +281,8 @@ test("people act on motives by the world's own draw: once a turn each, a few peo
   /* whoever comes first moves on with each turn, so the cap doesn't silence the same person */
   const seen = new Set(who);
   let v = t.w;
-  for (let i = 0; i < 3; i++) { const r = turn(v, "fact: on " + i); for (const b of beats(r.p, "motive")) seen.add(b.split(" ")[0]); v = r.w; }
-  assert.deepEqual([...seen].sort(), ["Old", "Orrin", "Sefa", "Tollkeepers"]);
+  for (let i = 0; i < 3; i++) { const r = turn(v, "fact: on " + i); for (const b of beats(r.p, "motive")) seen.add(b.split(",")[0]); v = r.w; }
+  assert.deepEqual([...seen].sort(), ["Old Pell", "Orrin", "Sefa", "Tollkeepers"]);
   /* Orrin's draw follows the weights: the key (9) far more often than the telling (1), and a telling only when allowed */
   let key = 0, tell = 0;
   const one = defineAll(town(), [{ op: "removeMotive", id: "mo-s" }, { op: "removeMotive", id: "mo-t" }, { op: "removeMotive", id: "mo-p" }]);
@@ -317,7 +317,7 @@ test("a telling a motive makes is checked as any: the teller must know, the one 
   /* Pell knows now, but Pell is on the Quay and the party at the Sluice */
   assert.ok(!beats(t.p, "motive").some((b) => /Old Pell/.test(b)));
   t = turn(w, "go to Quay"); w = t.w;
-  assert.deepEqual(beats(t.p, "motive").filter((b) => /Old Pell/.test(b)), ["Old Pell wants that Orrin knows The toll rate, and acts on it: Old Pell tells Orrin about The toll rate."]);
+  assert.deepEqual(beats(t.p, "motive").filter((b) => /Old Pell/.test(b)), ["Old Pell, wanting that Orrin knows The toll rate: Old Pell tells Orrin about The toll rate."]);
   assert.deepEqual(w.marks.minds["c-orrin"], ["kn-rate"]);
   assert.ok(w.marks.ended.includes("mo-pell"));
 });
@@ -452,7 +452,7 @@ test("damaged motives are refused when a world is read", () => {
   bad("ended out of order", (w) => { w.marks.ended = ["mo-share", "mo-hours"]; });
   bad("ended that isn't a list", (w) => { w.marks.ended = "mo-hours"; });
   bad("a recorded ending altered", (w) => { const e = w.log.findLast((x) => x.kind === "turn"); e.changes.find((c) => c.field === "motive.mo-hours").to = "yes"; });
-  bad("a motive beat forged", (w) => { const e = w.log.findLast((x) => x.kind === "turn"); e.story.push({ kind: "motive", text: "Sefa wants the Lock key, so Sefa takes it." }); });
+  bad("a motive beat forged", (w) => { const e = w.log.findLast((x) => x.kind === "turn"); e.story.push({ kind: "motive", text: "Sefa, wanting the Lock key: Sefa takes it." }); });
   const w = clone(base); w.marks.ended = ["mo-ghost"];
   assert.equal(M.step(w, "fact: x").ok, false, "a damaged world isn't played");
   assert.equal(M.importWorld ? M.importWorld(JSON.stringify({ format: "prometheus.mythos.world", world: w })).ok : false, false);

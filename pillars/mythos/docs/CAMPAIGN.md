@@ -293,8 +293,8 @@ Changes: Place: p-market → p-archive; Tide: flood@2 → slack@4; Hour: 4 → 5
 - Archive Law is broken: the Lock key was taken from Sunken Archive. What follows: Tollkeepers Standing -2.
 - Learned: The sluice hours. When the Tollkeepers open the lower locks.
 - Sefa reads the tide table scratched on the key.
-- Tollkeepers fears Tollkeepers Standing <= -3, so they bar the lower locks before more is lost.
-- Tollkeepers sets aside fearing Tollkeepers Standing <= -3, for now: fact: The Tollkeepers bar the lower locks.
+- Tollkeepers, fearing Tollkeepers Standing <= -3: they bar the lower locks before more is lost.
+- Tollkeepers: fearing Tollkeepers Standing <= -3 is set aside for now, because The Tollkeepers bar the lower locks.
 
 Changes: Where the Lock key is: p-archive → ; Archive Law (last broken):  → 5; Tollkeepers Standing: 2 → 0; The sluice hours (known): false → true; The key's bow (spent): false → true
 
