@@ -179,6 +179,7 @@
     if (/^lost\./.test(path)) return v ? "lost" : "still possible";
     if (/^seen\./.test(path)) return v ? "happened" : "not yet";
     if (/^known\./.test(path)) return v ? "known" : "not yet";
+    if (/^mind\./.test(path)) return v ? "knows" : "not yet"; /* R30 */
     if (/^time\./.test(path)) return Number.isInteger(v) ? (v >= 1 ? `turn ${v}` : "before turn 1") : "not yet";
     if (/^rule\./.test(path)) return v ? "spent" : "ready";
     if (/^stock\./.test(path)) return Number.isInteger(v) ? `${v} left` : show(v);
@@ -540,7 +541,7 @@
   /* ---------- the chronicle ---------- */
   function changeChip(c, undo, i) {
     const up = typeof c.from === "number" && typeof c.to === "number" ? (c.to > c.from ? "up" : "down") : "set";
-    return el("li", { class: "lt-chg lt-" + up + (undo ? " lt-back" : "") + (/^(quest|rule|due|known|time|vow|broke|honoured)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, style: i ? `--i:${i}` : null },
+    return el("li", { class: "lt-chg lt-" + up + (undo ? " lt-back" : "") + (/^(quest|rule|due|known|mind|time|vow|broke|honoured)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, style: i ? `--i:${i}` : null },
       el("span", { class: "lt-chg-l", text: c.label }), el("span", { class: "lt-chg-f", text: showVal(c.field, c.from) }),
       el("span", { class: "lt-arrow", "aria-label": "to", text: "→" }), el("b", { text: showVal(c.field, c.to) }));
   }
@@ -548,11 +549,11 @@
      limits, the pips it would win or lose. Same words as the chronicle's chips, so a confirmed turn reads the same. */
   const KIND_OF = (p) => (/^quest\./.test(p) ? "quest" : /^lost\./.test(p) ? "lost" : /^opened\./.test(p) ? "opened" : /^rel\./.test(p) ? "bond" : /^char\./.test(p) ? "stat"
     : /^(held|item)\./.test(p) ? "item" : p === "at" ? "place" : /^due\./.test(p) ? "omen" : p === "pending" ? "event" : /^ent\./.test(p) ? "codex"
-    : /^known\./.test(p) ? "known" : /^stand\./.test(p) ? "standing" : /^time\./.test(p) ? "time" : /^vow\./.test(p) ? "promise" : /^stock\./.test(p) ? "stock" : /^(broke|honoured)\./.test(p) ? "law" : /^env\./.test(p) ? "environment" : "count");
+    : /^(known|mind)\./.test(p) ? "known" : /^stand\./.test(p) ? "standing" : /^time\./.test(p) ? "time" : /^vow\./.test(p) ? "promise" : /^stock\./.test(p) ? "stock" : /^(broke|honoured)\./.test(p) ? "law" : /^env\./.test(p) ? "environment" : "count");
   function outcomeCard(c, i) {
     const num = typeof c.from === "number" && typeof c.to === "number", up = num ? (c.to > c.from ? "up" : "down") : "set";
     const rg = num ? rangeOf(c.field) : null;
-    return el("li", { class: `lt-chg lt-card lt-${up}` + (/^(quest|rule|due|known|time|vow|broke|honoured)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, "data-kind": KIND_OF(c.field || ""), style: `--i:${i}` },
+    return el("li", { class: `lt-chg lt-card lt-${up}` + (/^(quest|rule|due|known|mind|time|vow|broke|honoured)\.|^pending$/.test(c.field || "") ? " lt-mark" : ""), "data-path": c.field, "data-kind": KIND_OF(c.field || ""), style: `--i:${i}` },
       el("span", { class: "lt-chg-l", text: c.label }),
       num ? el("em", { class: "lt-chg-d", "aria-hidden": "true", text: signed(c.to - c.from) }) : null,
       el("span", { class: "lt-chg-row" }, el("span", { class: "lt-chg-f", text: showVal(c.field, c.from) }), el("span", { class: "lt-arrow", "aria-label": "to", text: "→" }), el("b", { text: showVal(c.field, c.to) })),
@@ -576,7 +577,7 @@
   }
   const BEAT = { place: "Arrival", rule: "The world answers", quest: "Quest complete", event: "Something happens", choice: "You choose", check: "Check", outcome: "Outcome", item: "The pack", omen: "Foretold", meanwhile: "Meanwhile",
     learned: "Learned", standing: "Standing", rest: "Rest", time: "Kept time", promise: "Promised", kept: "Promise kept", broken: "Promise broken", trade: "Trade",
-    breach: "Law broken", honoured: "Custom honoured", unseen: "Unseen", environment: "The world turns" };
+    breach: "Law broken", honoured: "Custom honoured", unseen: "Unseen", environment: "The world turns", told: "Told" };
   /* a standing beat reads "Old Shrine standing −2: the Silver Bell was taken from Old Shrine." (or "stays at 5" at its limit) */
   const standingWay = (text) => { const m = /^.+? ([+−-])\d+: /.exec(text || ""); return m ? (m[1] === "+" ? "up" : "down") : "held"; };
   function beatView(b) {
@@ -749,6 +750,17 @@
     return el("details", { class: "lt-mem" }, el("summary", null, el("span", { class: "lt-mem-k", text: `Remembers · ${mem.length}` }), " ", last),
       el("ul", null, ...mem.slice(0, -1).reverse().map((m) => el("li", { text: m }))));
   }
+  /* R30: who knows a thing of their own, for the sheet's list of what can be learned */
+  function knownBy(k) {
+    const by = E.mindsOf ? E.mindsOf(world).filter((x) => x.knows.includes(k.name)).map((x) => x.who) : [];
+    return by.length ? el("small", { class: "lt-known-by", text: "Also known by " + by.join(", ") }) : null;
+  }
+  /* R30: what this person knows of their own, a short list; only in a world with something to learn, and only once they know something */
+  function mindView(p) {
+    const k = (world.knowledge || []).length && E.mindsOf ? (E.mindsOf(world).find((x) => x.id === p.id) || { knows: [] }).knows : [];
+    if (!k.length) return null;
+    return el("span", { class: "lt-mind" }, el("span", { class: "lt-mem-k", text: "Knows" }), " ", k.slice(0, 4).join(", ") + (k.length > 4 ? ` and ${k.length - 4} more` : ""));
+  }
   function personView(c, held) {
     const carries = held.filter((x) => x.holder === c.id);
     return el("li", { class: "lt-token", "data-char": c.id, style: `--hue:${hueOf(c.name)}` },
@@ -757,6 +769,7 @@
       c.facts && c.facts.length ? el("span", { class: "lt-role", text: c.facts[0] }) : null,
       (world.charFields || []).length ? el("span", { class: "lt-stats" }, ...(world.charFields || []).map((f) => statView(c, f))) : null,
       carries.length ? el("span", { class: "lt-carries" }, "Carries ", carries.map((x) => x.name + (x.qty > 1 ? ` ×${x.qty}` : "")).join(", ")) : null,
+      mindView(c),
       memView(c),
       offerView(c));
   }
@@ -882,7 +895,7 @@
           el("i", { class: "lt-sigil lt-mini", "aria-hidden": "true", text: initial(e.name) }), e.name,
           ...Object.keys(e.values || {}).slice(0, 2).map((k) => { const kf = ((world.kinds || []).find((x) => x.id === e.kind) || { fields: [] }).fields.find((x) => x.id === k);
             const v = e.values[k], from = was(`e.${e.id}.${k}`, v), n = el("em", { text: show(v) }); if (from !== null) tick(n, from, v);
-            return el("small", null, " " + (kf ? kf.label : k) + " ", n); })))) : null,
+            return el("small", null, " " + (kf ? kf.label : k) + " ", n); }), mindView(e)))) : null,
         here && E.memoriesOf(world, here.name).length ? el("div", { class: "lt-remembers" }, el("small", { text: "This place remembers" }),
           el("ul", null, ...E.memoriesOf(world, here.name).slice(-3).map((m) => el("li", { text: m })))) : null,
         foretoldStrip(),
@@ -1179,7 +1192,8 @@
        each happening the world watches last took place. The author may correct a standing or what is known by hand, as
        a recorded edit; play can't. */
     items(".lt-knowledge", "knowledge", "Knowledge", (k) => [el("b", { text: k.name + ((marks.known || []).includes(k.id) ? " · known" : " · not yet") }),
-      el("small", { text: k.learned ? "Learned when " + k.learned : "Learned through a rule, an event or a choice that says “learn " + k.name + "”" }), k.text ? el("span", { text: k.text }) : null],
+      el("small", { text: k.learned ? "Learned when " + k.learned : "Learned through a rule, an event or a choice that says “learn " + k.name + "”" }), k.text ? el("span", { text: k.text }) : null,
+      knownBy(k)],
     null, (k, li) => editBtn(li, { path: "known." + k.id, label: `${k.name} (known)`, type: "boolean", def: { label: k.name }, value: (marks.known || []).includes(k.id) }));
     items(".lt-standlist", "standings", "Standing", (sd) => [el("b", { text: `${standingLabel(sd)} ${sd.value}` + (typeof sd.min === "number" && typeof sd.max === "number" ? ` (${sd.min} to ${sd.max})` : "") }),
       (sd.deeds || []).length ? el("ul", { class: "lt-deedlist" }, ...sd.deeds.map((d) => el("li", null, el("span", { text: d.on }), " ", el("b", { class: d.by > 0 ? "lt-up" : "lt-down", text: signed(d.by) }), d.text ? el("small", { text: " " + d.text }) : null)))
@@ -1306,7 +1320,7 @@
       { k: "then", label: "What they do", max: 500, wide: true, ph: "Chainwardens Hold +1" },
       { k: "until", label: "Ends when (optional)", max: 200, ph: "Chainwardens Hold >= 3" },
       { k: "text", label: "What the story says (optional)", area: true, max: 500, wide: true, ph: "tighten their grip on the harbor chain" }] },
-    { kind: "Knowledge", title: "Add something to learn", note: "Something the party can come to know: a secret, a name, a way through. It is learned only through the world itself: a rule, an event or a choice whose Then says “learn The Tide's Hour”, or the first turn “Learned when” is true (a discovery). A turn that just says so is refused. Conditions can then ask “knows …”, “doesn't know …” and “turns since learning … >= 3”.", fields: [
+    { kind: "Knowledge", title: "Add something to learn", note: "Something the party can come to know: a secret, a name, a way through. It is learned only through the world itself: a rule, an event or a choice whose Then says “learn The Tide's Hour”, or the first turn “Learned when” is true (a discovery). A turn that just says so is refused. Conditions can then ask “knows …”, “doesn't know …” and “turns since learning … >= 3”. A person can know it too: a Then that says “Sefa learns The Tide's Hour”, or a turn where someone who knows it tells them (“Mara tells Sefa about The Tide's Hour”); ask “Sefa knows …”.", fields: [
       { k: "name", label: "Name", max: 80, ph: "The Tide's Hour" },
       { k: "learned", label: "Learned when (optional, a discovery)", max: 200, wide: true, ph: "Old Shrine remembers prayed" },
       { k: "text", label: "What the party learns (optional)", area: true, max: 1000, wide: true, ph: "The causeway opens at the slack." }] },
