@@ -16,10 +16,11 @@ python3 tools/review/living_media.py
 python3 tools/review/living_city_offline.py
 python3 tools/review/living_city.py
 python3 tools/review/living_object_routes.py
+python3 tools/review/question_desk.py
 python3 tools/review/atlas_pack.py --pack "$WORLDS" --verify
 ```
 
-Set CAPTURE to a private directory for review images. CHROMIUM optionally selects an installed executable for the four living scripts. Use a clean browser profile. Never publish captures of personal application data.
+Set CAPTURE to a private directory for review images. CHROMIUM optionally selects an installed executable for the browser checks. Use a clean browser profile. Never publish captures of personal application data.
 
 - Open `/?living=preview&arrival=skip&light=dusk`. Open a district, approach an entrance and choose Step inside. The direct application route remains available. Removing the preview parameter restores the ordinary entry.
 - Open `/city-atlas/interiors/?room=athenaeum` for the first interactive pilot. Try the writing desk, stacks, chronology, zoom, arrow keys, Escape, return path and Gallery. The full roster here is a review program. Application availability comes from the atlas.
@@ -43,6 +44,12 @@ Set CAPTURE to a private directory for review images. CHROMIUM optionally select
 The room index describes 125 inspection targets. A description, working deep link or backstage demonstration does not establish completion of a pillar. Three gateways and thirteen proposed destinations have no room-to-app action. Existing registry warnings about unregistered directories remain separate from the 42-place art roster.
 
 Local Chromium checks exercised the real service worker, motion preference, pan, image resampling, six lighting choices, sound opt-in and mute, offline reload after rotation, missing artwork and return to the entrance. The gallery checked all 42 pictures, rapid selection and a limit of eight warm images plus one cue map. Fault tests cover Save-Data, damaged image and cue bytes, MIME errors, a changed manifest, cache corruption, storage quota denial and redirect refusal. Unit run for the migration passed 577 of 577. No physical phone, OLED, final frame-rate or independent art verdict.
+
+## Reading and editing in Athenaeum
+
+Open the third object in the Athenaeum room. Pick a question, examine a source, pin it and compare another passage. Escape closes comparison first and restores list focus and scroll when leaving the passage. The native editor now checks the stored result of capture and append. A stale draft stays open if the underlying idea has changed. No migration is required.
+
+The local browser run exercised the 62 app actions in both layouts and returned to the selected objects. The dedicated desk check passed in the four viewports above and in an installed, offline worker with the painting unavailable. It creates and revises one synthetic idea, checks the unchanged origin and other records, then discards the profile. 581 unit checks passed locally. Broader sign-off remains open.
 
 ## Promotion and rollback
 

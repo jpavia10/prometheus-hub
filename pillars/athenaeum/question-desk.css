@@ -69,6 +69,6 @@
 #questions .qd-weave{width:100%;height:18px;display:block;opacity:.88;margin-bottom:5px;border-radius:2px}
 #questions .qd-label{max-width:min(440px,100%);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#eed39b;font-size:14px}
 #questions .qd-page h2:focus{outline:none}
-#questions .qd-page h2:focus-visible{border-left:3px solid #976720;padding-left:12px}
+#questions .qd-page h2:focus-visible{box-shadow:-5px 0 #976720}
 @media(max-height:550px){#questions .qd-weave{display:none}}
 @media(max-width:949px){#questions .qd-actions{position:relative}#questions .qd-label{flex-basis:100%}}

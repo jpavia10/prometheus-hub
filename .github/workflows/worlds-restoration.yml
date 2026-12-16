@@ -70,6 +70,7 @@ jobs:
           node --test proofs/unit/living-interiors.test.mjs
           python3 tools/review/living_media.py
           python3 tools/review/living_city_offline.py
+          python3 tools/review/question_desk.py
 
   live-media:
     runs-on: ubuntu-latest

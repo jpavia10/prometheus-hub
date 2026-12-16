@@ -33,3 +33,7 @@ Tracks concrete engineering assignments across Sprints 0–9. Historical queues 
 ### 16 December 2026 · Astra · shared preview under review
 
 Hub #120 now pairs the opt-in root atlas with Worlds #3 at `0aab4b8c2a7828d3be75302c11cd0ad2a1b99b0c`. All 42 panoramas are in the preview. Local Chromium opened 62 actions across 26 applications in two layouts. The remaining gateways and proposed places keep their status. See `docs/architecture/V41-LIVING-CITY-REVIEW.md` for the media handoff and outstanding gates. Production, independent acceptance and physical testing remain open.
+
+### 16 December 2026 · Astra · Athenaeum question desk
+
+Under review in #120. Repeat tools/review/question_desk.py in a clean profile. Local runs passed the installed-worker offline round trip and the online reading and revision workflow at 390, 844, 1440 and 3440 px. Physical and independent review remain open.

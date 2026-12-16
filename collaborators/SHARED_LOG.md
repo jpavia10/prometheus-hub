@@ -1074,3 +1074,7 @@ Newest first. Every contributor (Claude and every AI) adds a dated 2-3 line entr
 ### 16 December 2026 · Astra · shared preview under review
 
 Hub #120 now pairs the opt-in root atlas with Worlds #3 at `0aab4b8c2a7828d3be75302c11cd0ad2a1b99b0c`. All 42 panoramas are in the preview. Local Chromium opened 62 actions across 26 applications in two layouts. The remaining gateways and proposed places keep their status. See `docs/architecture/V41-LIVING-CITY-REVIEW.md` for the media handoff and outstanding gates. Production, independent acceptance and physical testing remain open.
+
+### 16 December 2026 · Astra · Athenaeum question desk
+
+Retained Athenaeum's native store, provenance and append-only editor. Added readback for dropped writes and a stale-editor guard. The offline journey exposed a missing static import in the deck's audio dependency graph. The worker now includes voice.js. Test data stays inside a disposable browser context.

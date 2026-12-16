@@ -45,3 +45,30 @@ test("the three editions retain their original route ordering, reference and evi
   assert(graph.paths.length>0 && graph.paths.length<=4);
   assert(compare(K,rows[0].id,rows[1].id,false).paths.every(p=>p.steps.every(s=>s.relation.status!=="proposed")));
 });
+
+import {appendIdea,captureIdea} from "../../pillars/athenaeum/js/editor.mjs";
+function testStore(items,writable=true){
+  let data=structuredClone(items);
+  return {get:()=>structuredClone(data),add:(key,v)=>{
+    const row={...v,id:"new-idea"};if(writable)data.push(row);return row;
+  },set:(key,v)=>{if(writable)data=structuredClone(v);return writable;}};
+}
+test("quota denial leaves both originals and drafts untouched and never yields a receipt",()=>{
+  const a={id:"a",title:"Solar orchard",body:"Initial observation.",chain:[]};
+  const store=testStore([a],false),K=openKnowledge({vault:[a]});
+  assert.throws(()=>appendIdea(store,K,a,"Another noon.",false,"2026-12-16"),/verify/);
+  assert.throws(()=>captureIdea(store,K,{title:"Test",body:"New thought",tags:"sun",status:"live"},"2026-12-16"),/verify/);
+  assert.deepEqual(store.get(),[a]);assert.deepEqual(a.chain,[]);
+});
+test("a stale editor never overwrites an incoming edit and preserves changes to unrelated ideas",()=>{
+  const a={id:"x:y",title:"Solar orchard",body:"Initial observation.",chain:[]};
+  const K=openKnowledge({vault:[a]}),another={id:"new-from-another-tab",title:"Other data",chain:[]};
+  const store=testStore([a,another]);
+  const next=appendIdea(store,K,a,"New position",true,"2026-12-16");
+  assert.equal(next.chain[0].kind,"position-change");
+  assert.equal(next.chain[0].by,"owner");assert.ok(next.chain[0].id);
+  assert.equal(next.body,a.body);assert.deepEqual(a.chain,[]);
+  assert.throws(()=>appendIdea(store,K,a,"Stale",false,"2026-12-16"),/changed elsewhere/);
+  assert.deepEqual(store.get(),[next,another]);
+  assert.throws(()=>appendIdea(testStore([a,a]),K,a,"Duplicate",false,"2026-12-16"),/changed elsewhere/);
+});

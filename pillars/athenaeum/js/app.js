@@ -6,6 +6,7 @@ import { createSky } from "./sky.js";
 import { relate, skeleton, clusters, layout, span, tOf, dateAt, provenance, refinementBy, author, mentions, arm, stats } from "./model.js";
 import { PILLARS } from "../../../deck/pillars.js";
 import { paintLibrary } from "./library.js";
+import { captureIdea, appendIdea } from "./editor.mjs";
 import { openKnowledge } from "./knowledge-api.mjs";
 import { tick, blip, soundOn, setSound } from "../../../deck/core/fx.js";
 
@@ -141,7 +142,13 @@ function codex(k) {
   const ta = h("textarea", { rows: "2", maxlength: "2000", placeholder: "What did it become?", "aria-label": "A refinement" }), pick = h("select", { "aria-label": "Another idea" }, ...others.map((o) => h("option", { value: o.id }, short(o.title))));
   // "This changes my mind" (11 Dec 2026): a change of position is the owner's own record, never inferred from a later refinement
   const turn = h("input", { type: "checkbox", "aria-label": "This changes my mind" });
-  const add = () => { const t = ta.value.trim(); if (!t) return ta.focus(); const changed = turn.checked; i.chain.push({ date: TODAY, text: t, by: "owner", ...(changed ? { kind: "position-change" } : {}) }); i.lastResurfaced = TODAY; save(); emit("idea.refined", i.id, i.title); rebuild(); const k2 = live.findIndex((x) => x.id === i.id); sky.ignite(k2); blip(); showIdea(k2, true); toast(changed ? "Kept as a change of mind. What you thought before stays as it was." : "Appended. Nothing above it changed."); };
+  const add = () => {
+    const t = ta.value.trim(); if (!t) return ta.focus();
+    if (!permitted()) return toast("Unlock Prometheus to save.");
+    const changed = turn.checked;
+    try { appendIdea(S,knowledge(),i,t,changed,TODAY); }
+    catch(e) { toast(e.message); ta.focus(); return; }
+    emit("idea.refined", i.id, i.title); rebuild(); const k2 = live.findIndex((x) => x.id === i.id); sky.ignite(k2); blip(); showIdea(k2, true); toast(changed ? "Kept as a change of mind. What you thought before stays as it was." : "Appended. Nothing above it changed."); };
   const whoSaid = (c) => { const r = refinementBy(i, c); return r === "you" ? (c.kind === "position-change" ? "you changed your mind" : "you") : r === "ai" ? "proposed by " + author(c.by).label : "from the import"; };
   const chainDates = (i.chain || []).map((c) => c.date).filter(Boolean).sort(), lastD = chainDates.length ? chainDates[chainDates.length - 1] : i.created,
     threadDays = Math.max(0, Math.round((new Date(String(lastD).slice(0, 10) + "T12:00:00") - new Date(String(i.created).slice(0, 10) + "T12:00:00")) / 864e5));
@@ -229,7 +236,10 @@ function capture() {
   const title = h("input", { name: "title", required: true, maxlength: "120", placeholder: "Name it", "aria-label": "Title" }), body = h("textarea", { name: "body", required: true, maxlength: "2000", rows: "5", placeholder: "The idea, in your words", "aria-label": "The idea" }), tags = h("input", { name: "tags", maxlength: "120", placeholder: "tags, separated by commas", "aria-label": "Tags" }), why = h("input", { name: "why", maxlength: "240", placeholder: "Why it matters (optional)", "aria-label": "Why it matters" }), status = h("select", { name: "status", "aria-label": "Status" }, ...["live", "parked", "merged", "done"].map((x) => h("option", null, x)));
   try { const hand = JSON.parse(sessionStorage.getItem("prometheus.handoff") || "null"); if (hand && hand.pillar === "athenaeum" && hand.text) { sessionStorage.removeItem("prometheus.handoff"); title.value = String(hand.text).slice(0, 120); body.value = String(hand.text).slice(0, 2000); } } catch (e) { /* nothing was handed over */ }   // words typed on the hub ("idea: ...") arrive here, still to be kept by hand
   const form = h("form.ath-form", { onsubmit: (e) => { e.preventDefault(); const t = title.value.trim(), b = body.value.trim(); if (!t) return need(title, "Name the idea first"); if (!b) return need(body, "Write the idea itself: it is what gets kept");
-    const rec = S.add("ideas", { title: t, body: b, tags: tags.value.split(",").map((x) => x.trim().toLowerCase().replace(/\s+/g, "-")).filter(Boolean), created: TODAY, chain: [], lastResurfaced: null, archived: false, origin: "typed", ...(why.value.trim() ? { why: why.value.trim() } : {}), status: status.value });
+    if (!permitted()) return toast("Unlock Prometheus to save.");
+    let rec;
+    try { rec=captureIdea(S,knowledge(),{title:t,body:b,tags:tags.value,why:why.value,status:status.value},TODAY); }
+    catch(e) { toast(e.message); title.focus(); return; }
     emit("idea.captured", rec.id, rec.title); st.cluster = -1; stop(); setT(1); rebuild(); const k = live.findIndex((x) => x.id === rec.id); st.pushed = false; history.replaceState(null, "", location.pathname + location.search + "#idea/" + encodeURIComponent(rec.id)); routed = null; setMode("sky", true); showIdea(k); sky.ignite(k); blip(); toast("Kept. A new star."); } },
     h("label", null, h("span", null, "Title"), title), h("label", null, h("span", null, "The idea"), body), h("label", null, h("span", null, "Why it matters"), why), h("div.ath-two", null, h("label", null, h("span", null, "Tags"), tags), h("label", null, h("span", null, "Status"), status)),
     tally.size ? h("div.ath-tags", null, ...[...tally.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([t]) => h("button.ath-tag", { type: "button", onclick: () => { const cur = tags.value.split(",").map((x) => x.trim()).filter(Boolean); if (!cur.includes(t)) cur.push(t); tags.value = cur.join(", "); } }, "+ " + nice(t)))) : null,
