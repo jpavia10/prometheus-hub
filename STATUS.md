@@ -227,3 +227,7 @@ Hub #120 now pairs the opt-in root atlas with Worlds #3 at `0aab4b8c2a7828d3be75
 ### 16 December 2026 · Astra · Athenaeum question desk
 
 Local preview only. From the Athenaeum room, the third object opens the question desk. Capture a new idea, find it, append a change of position and compare it with its original wording. The desk keeps pins and searches in memory.
+
+### 16 December 2026 · Astra · Theatre and fictional sky
+
+Preview only. Gallery → Story sky in Mythos and revised Theatre masks use the same shared compositor. No held application is enabled by this change.

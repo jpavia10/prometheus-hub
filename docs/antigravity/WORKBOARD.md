@@ -37,3 +37,7 @@ Hub #120 now pairs the opt-in root atlas with Worlds #3 at `0aab4b8c2a7828d3be75
 ### 16 December 2026 · Astra · Athenaeum question desk
 
 Under review in #120. Repeat tools/review/question_desk.py in a clean profile. Local runs passed the installed-worker offline round trip and the online reading and revision workflow at 390, 844, 1440 and 3440 px. Physical and independent review remain open.
+
+### 16 December 2026 · Astra · Theatre and fictional sky
+
+Open for integration and independent art review. See docs/architecture/V41-LIVING-CITY-REVIEW.md for the pinned R33 fixture and Theatre pixel checks. The local suite passed 586 unit tests. Verify the exact submitted revision and live media before release.

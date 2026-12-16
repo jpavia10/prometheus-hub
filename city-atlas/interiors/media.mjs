@@ -2,14 +2,14 @@ import {acquire,readAsset} from "../restoration.mjs";
 import {validateManifest} from "../../kit/media/media.mjs";
 import {ROOM_IDS,roomFor} from "./registry.mjs";
 
-const pin="a4443968e49944927f3f76c8644a83735c4ecfdd03bcd0a140ed670ef0c4b6f4";
+const pin="cfe0a3d78ee87824432934d7bf9d0192af0d967cd30d22e2015220abc5063c4b";
 export async function interiorRows(manifest){
   if(validateManifest(manifest).length)throw Error("Invalid manifest");
   const rows=manifest.assets.filter(a=>a.id.startsWith("worlds/interior-"));
   const bytes=new TextEncoder().encode(JSON.stringify(rows));
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),
     b=>b.toString(16).padStart(2,"0")).join("");
-  if(rows.length!==ROOM_IDS.length+1||hash!==pin)throw Error("Unknown interior revision");
+  if(rows.length!==ROOM_IDS.length+2||hash!==pin)throw Error("Unknown interior revision");
   return new Map(rows.map(row=>[row.id,row]));
 }
 let index,maskMap;
@@ -25,7 +25,7 @@ async function catalog(signal){
 }
 async function masks(id,rows,signal){
   if(!maskMap){
-    const row=rows.get("worlds/interior-cues@1");
+    const row=rows.get("worlds/interior-cues@2");
     const data=await readAsset(row,row.variants[0],signal);
     const value=JSON.parse(await data.bytes.text());
     if(value.schema!=="prometheus.interior-cues/1"||value.logicalSize.join(",")!=="1774,887"

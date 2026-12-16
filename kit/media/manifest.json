@@ -5306,6 +5306,21 @@
      "url": "https://jpavia10.github.io/prometheus-media-worlds/a/aa5ae303cfa3c093c4363b825b0b0a65acc2fbcbe0374e7bad9e183c63649c25.json"
     }
    ]
+  },
+  {
+   "id": "worlds/interior-cues@2",
+   "access": "public",
+   "mime": "application/json",
+   "license": "Prometheus project artwork metadata for use with the accompanying images.",
+   "source": "V2. Native-coordinate review of the six Theatre panoramas, including apertures, water, stone exclusions, drips, foliage and lamp wicks. Artist estimates only. Other districts carry forward v1.",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "cba4da94cb4a21d13def8056504cb1265fc5b23dc57d48c219f121c1d02cfe5a",
+     "bytes": 14120,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/cba4da94cb4a21d13def8056504cb1265fc5b23dc57d48c219f121c1d02cfe5a.json"
+    }
+   ]
   }
  ],
  "transitions": [],

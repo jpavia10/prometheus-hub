@@ -5,6 +5,11 @@ on:
       - 'city-atlas/interiors/**'
       - 'review/interiors/**'
       - 'tools/review/living_*.py'
+      - 'tools/review/theatre_masks.py'
+      - 'tools/review/question_desk.py'
+      - 'tools/review/mythos_table.py'
+      - 'proofs/unit/story-room.test.mjs'
+      - 'kit/mythos-room.mjs'
       - 'proofs/unit/living-interiors.test.mjs'
       - 'city-atlas/restoration.mjs'
       - 'city-atlas/viewer.js'
@@ -47,7 +52,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: jpavia10/prometheus-media-worlds
-          ref: 0aab4b8c2a7828d3be75302c11cd0ad2a1b99b0c
+          ref: 9c418a20616433ba864a7837ef7a817b307d7d5b
           path: .worlds-fixture
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -71,6 +76,23 @@ jobs:
           python3 tools/review/living_media.py
           python3 tools/review/living_city_offline.py
           python3 tools/review/question_desk.py
+          python3 tools/review/theatre_masks.py
+      - name: Read the three pinned Living Table fixtures for the browser proof
+        uses: actions/checkout@v4
+        with:
+          ref: 56acb66b0b9ee8fef2d9d5e0b2273201cc4e48bd
+          path: .story-fixture
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /pillars/mythos/table-engine.js
+            /pillars/mythos/table-stage.js
+            /pillars/mythos/capabilities.json
+      - name: Exercise a synthetic story without opening a real save
+        env:
+          WORLDS: .worlds-fixture
+          MYTHOS_FIXTURE: .story-fixture/pillars/mythos
+        run: python3 tools/review/mythos_table.py
 
   live-media:
     runs-on: ubuntu-latest

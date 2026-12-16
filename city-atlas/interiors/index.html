@@ -9,7 +9,7 @@
 <aside id="locked" hidden>Access unavailable. <a href="../../">Return to Prometheus</a></aside>
 <main id="room" inert>
   <div id="view" tabindex="0" role="region" aria-label="Pan the room with arrow keys. Plus and minus zoom.">
-    <div id="plane"><img id="art" alt=""><div id="effects" aria-hidden="true"><div id="shade"><div></div><div></div></div><canvas id="light"></canvas><div id="apertures"><canvas id="weather"></canvas></div></div></div>
+    <div id="plane"><img id="art" alt=""><div id="effects" aria-hidden="true"><div id="shade"><div></div><div></div></div><canvas id="light"></canvas><div id="apertures"><canvas id="clouds" hidden width="1" height="1"></canvas><canvas id="weather"></canvas></div></div></div>
     <div id="marks"></div>
   </div>
   <header>
@@ -39,6 +39,7 @@
   <form method="dialog"><h2 id="heading">Explore Prometheus</h2><button>Close</button></form>
   <div id="settings">
     <label>Lighting<select id="variant"><option value="">Local clock</option><option value="dawn">Dawn</option><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option><option value="rain">Rain</option><option value="snow">Snow</option></select></label>
+    <label hidden>Story sky<select id="story"><option value="">Follow the selected object</option></select></label>
     <button id="audio" aria-pressed="false">Sound off</button>
     <button id="still" aria-pressed="false">Pause motion</button>
     <button id="pair">Compare exterior</button>

@@ -47,6 +47,9 @@ export function clipWater(ctx, mask, rainy) {
   const path = rainy ? paths?.wet : paths?.water;
   if (!path) return false;
   ctx.clip(path);
+  // Intersect the shoreline with the complement of the foreground rocks.
+  // A rock extending beyond the shore must never add a patch of water.
+  if(paths.islands)ctx.clip(paths.islands,"evenodd");
   return true;
 }
 
@@ -92,6 +95,7 @@ function compileMaskPaths(mask) {
     windows: (mask.windows || []).map((p) => new Path2D(p)),
     spill: mask.spill?.[0] ? new Path2D(mask.spill[0]) : null,
     // Compile both variants once. Wet paving never shimmers in fair weather.
+    islands: mask.islands?.length ? new Path2D("M0 0H1774V887H0Z "+mask.islands.join(" ")) : null,
     water: waterPath(mask, false),
     wet: waterPath(mask, true),
     frost: mask.frost ? new Path2D(mask.frost) : null,
@@ -800,6 +804,8 @@ export function paintLivingLayers(c, profile, mask, grade, snapshot, timeMs, den
   if (effects.has("fog") && (mask.fogBands || []).length) {
     const fogStrength = Math.max(grade.hazeAlpha, atmo.fogDensity ?? 0) * pMod.fogAlphaMult * power;
     if (fogStrength > 0.06) {
+      c.save();
+      if(mask.clipFogToSky&&paths?.sky)c.clip(paths.sky);
       const horizonY = mask.depthPlanes?.horizonY ?? H * 0.25;
       const thermalRise = pMod.fogAltitude === "thermal-plume" || pMod.fogAltitude === "canal-surface";
       for (let i = 0; i < mask.fogBands.length; i++) {
@@ -816,6 +822,7 @@ export function paintLivingLayers(c, profile, mask, grade, snapshot, timeMs, den
           [1, `${grade.hazeColor}00`],
         ]);
       }
+      c.restore();
     }
   }
 
@@ -994,20 +1001,33 @@ export function paintLivingLayers(c, profile, mask, grade, snapshot, timeMs, den
 }
 
 /** Paint repeating dual-depth wind-angled precipitation sheet for GPU-composited seamless scrolling. */
-export function paintPrecipitationSheet(c, w, h, { snow = false, limited = false, windSpeedKph = 12, densityScale = 1.0, seed = 581 } = {}) {
+export function paintPrecipitationSheet(c, w, h, { snow = false, limited = false, windSpeedKph = 12, densityScale = 1.0, seed = 581, rainColumns = null } = {}) {
   const rand = seededPrng(seed);
   const baseCount = Math.min(limited ? 75 : 290, Math.round((w * h) / 2800) + 52);
   const count = Math.max(24, Math.round(baseCount * densityScale));
   const slant = Math.min(0.55, 0.2 + (windSpeedKph / 50) * 0.35);
+  // The sheet is static and translated by the compositor. Distribute its
+  // existing particle budget across visible apertures, by width. The fixed
+  // plate clip excludes mouldings, foliage, furniture and the foreground.
+  const span=rainColumns?.reduce((n,[a,b])=>n+b-a,0)||0;
+  function sampleX(u){
+    if(!span)return u*w;
+    let offset=u*span;
+    for(const [a,b] of rainColumns){
+      if(offset<b-a)return a+offset;
+      offset-=b-a;
+    }
+    return rainColumns[0][0];
+  }
 
   for (let i = 0; i < count; i++) {
-    const x = rand() * w;
+    const x = sampleX(rand());
     const y = rand() * h;
-    const z = rand() ** 3;
+    const z = rand() ** (span?1.8:3);
     for (const shift of [0, h]) {
       c.save();
       c.translate(0, shift);
-      c.globalAlpha = 0.2 + z * 0.56;
+      c.globalAlpha = (span ? 0.32 : 0.2) + z * 0.56;
       if (snow) {
         const r = 0.75 + 2.9 * z;
         halo(c, x, y, r, r, [
@@ -1020,14 +1040,59 @@ export function paintPrecipitationSheet(c, w, h, { snow = false, limited = false
         c.beginPath();
         c.moveTo(x, y);
         c.lineTo(x - s * slant, y + s);
-        c.strokeStyle = "#dce7fc99";
-        c.lineWidth = 0.55 + 0.58 * z;
+        c.strokeStyle = span ? "#e6efffc9" : "#dce7fc99";
+        c.lineWidth = (span ? 0.74 : 0.55) + 0.58 * z;
         c.stroke();
       }
       c.restore();
     }
   }
   c.globalAlpha = 1;
+}
+
+// Low-frequency cloud light just outside an aperture. Tile two copies of a
+// periodic field and let the existing animation lifecycle move the texture.
+// The opening itself remains fixed in the coordinate system of the artwork.
+export function paintCloudBank(ctx, {variant, phase, seed, limited}) {
+  const {canvas}=ctx;
+  const w=limited?144:288,h=limited?72:144;
+  canvas.width=2*w;canvas.height=h;
+  const image=ctx.createImageData(w,h), data=image.data;
+  const rand=seededPrng(seed);
+  const octaves=[6,12,24,48].map(nx=>{
+    const ny=nx;
+    const knots=Float32Array.from({length:nx*(ny+1)},rand);
+    const smooth=f=>f*f*(3-2*f);
+    const mix=(a,b,f)=>a+(b-a)*f;
+    return (x,y)=>{
+      const u=x*nx,v=y*ny,i=Math.floor(u),j=Math.floor(v)*nx;
+      const a=i%nx,b=(i+1)%nx,t=smooth(u-i);
+      return mix(mix(knots[j+a],knots[j+b],t),
+        mix(knots[j+nx+a],knots[j+nx+b],t),smooth(v%1));
+    };
+  });
+  const snow=variant==="snow",rain=variant==="rain";
+  const night=phase==="night";
+  const cold=snow||rain;
+  const colors=snow?[[87,118,160],[211,233,248]]:
+    rain?(night?[[8,15,40],[71,92,130]]:[[28,46,73],[144,156,183]]):
+    phase==="dawn"?[[72,108,166],[255,181,123]]:
+    phase==="dusk"?[[68,47,126],[246,121,83]]:[[46,117,178],[205,231,253]];
+  const [top,base]=colors;
+  for(let j=0;j<h;j++){
+    const y=j/h,fade=Math.max(0,Math.min(1,(.52-y)/.26));
+    if(!fade)break;
+    for(let i=0;i<w;i++){
+      const x=i/w;
+      const v=octaves[0](x,y)*.52+octaves[1](x,y)*.27+octaves[2](x,y)*.14+octaves[3](x,y)*.07;
+      const light=Math.min(1,Math.max(0,(v-.5)*(cold?1.4:.7)+Math.min(.84,y*2.45)));
+      const k=(j*w+i)*4;
+      for(let ch=0;ch<3;ch++)data[k+ch]=top[ch]+(base[ch]-top[ch])*light;
+      data[k+3]=255*fade*Math.min(1,(cold ? .67 : .56)+.37*v);
+    }
+  }
+  ctx.putImageData(image,0,0);
+  ctx.putImageData(image,w,0);
 }
 
 /**
@@ -1040,7 +1105,7 @@ export async function mountScene(container, context) {
     throw new TypeError("mountScene requires container, profile, world, and assets");
   }
 
-  const { glass, layer, weather, readView, locateHome, onGovernorTier } = assets;
+  const { glass, layer, weather, clouds, readView, locateHome, onGovernorTier } = assets;
   const ctxA = layer?.getContext?.("2d") || null;
   const ctxB = weather?.getContext?.("2d") || null;
   const mask = profile.kind === "interior" && profile.privacy === "decor-public"
@@ -1061,7 +1126,7 @@ export async function mountScene(container, context) {
   let solarHourOverride = null;
   let interactions = []; // Bounded <= 2 non-identifying local pointer reactions (ember swell / water ripple; zero storage/PII)
   let prevStaticKey = "";
-  let prevPrecipKey = "";
+  let prevPrecipKey = "", cloudKey = "";
   let prevPlateKey = "";
   let emissivePlate = null;
   let unsub = null;
@@ -1092,7 +1157,7 @@ export async function mountScene(container, context) {
   }
 
   function animations() {
-    return [...(weather?.getAnimations?.() || []), ...(glass?.lastElementChild?.getAnimations?.() || [])];
+    return [...(clouds?.getAnimations?.() || []), ...(weather?.getAnimations?.() || []), ...(glass?.lastElementChild?.getAnimations?.() || [])];
   }
   function clearAnimations() { animations().forEach((a) => a.cancel()); }
   function readCurrentView() { try { return readView?.() || null; } catch { return null; } }
@@ -1101,7 +1166,7 @@ export async function mountScene(container, context) {
       Number.isFinite(v.view?.s) && v.view.s > 0 && Number.isFinite(v.view?.x) && Number.isFinite(v.view?.y);
   }
   function hidePresentation() {
-    prevStaticKey = ""; prevPrecipKey = ""; lastActiveActors = 0;
+    prevStaticKey = ""; prevPrecipKey = ""; cloudKey = ""; lastActiveActors = 0;
     clearAnimations(); stopLoop(); container.hidden = true; locateHome?.(null);
   }
 
@@ -1385,6 +1450,25 @@ export async function mountScene(container, context) {
 
     // 4. Precipitation layer (GPU-translated seamless double sheet; hushed by 55% when under architectural shelter)
     const precipOn = effects.has("precipitation") && (snap.variant === "rain" || snap.variant === "snow");
+    const daylight=profile.fictional&&snap.source==="fictional"&&snap.phase!=="night"&&effects.has("window");
+    const showBank=clouds&&mask?.rainColumns?.length&&mask.skyPolygon&&(precipOn||daylight);
+    const wind=snap.atmosphere?.windSpeedKph??12;
+    const direction=(snap.atmosphere?.windDirectionDeg??250)>180?1:-1;
+    const nextBank=showBank?[snap.variant,snap.phase,snap.seedDay,effectiveLimited,motionOn,direction,Math.round(wind)].join("/"):"";
+    if(clouds&&nextBank!==cloudKey){
+      cloudKey=nextBank;
+      clouds.getAnimations?.().forEach(a=>a.cancel());
+      const ctx=showBank?clouds.getContext("2d"):null;
+      clouds.hidden=!ctx;
+      if(ctx){
+        paintCloudBank(ctx,{variant:snap.variant,phase:snap.phase,limited:effectiveLimited,
+          seed:computeDeterministicSeed(profile.id,snap.seedDay,"aperture")});
+        if(motionOn)clouds.animate?.([{transform:"translateX(-50%)"},{transform:"translateX(0)"}],
+          {duration:Math.round(225000/(1+Math.min(60,wind)/27)),iterations:Infinity,
+           direction:direction>0?"normal":"reverse",easing:"linear"});
+      }else clouds.width=clouds.height=1;
+    }
+    if(showBank)clouds.style.opacity=String(Math.min(.95,power*1.48));
     const precipOpacity = iState?.sheltered ? (snap.intensity || 0) * 0.45 : snap.intensity || 0;
     const precipKey = [cw, ch, snap.variant, precipOn, motionOn, power.toFixed(2), effectiveLimited, gov.densityScale, Boolean(iState?.sheltered)].join("/");
     if (precipKey !== prevPrecipKey && weather) {
@@ -1403,6 +1487,7 @@ export async function mountScene(container, context) {
         paintPrecipitationSheet(ctxB, w, h, {
           snow,
           limited: effectiveLimited,
+          rainColumns: mask?.rainColumns,
           windSpeedKph: snap.atmosphere?.windSpeedKph ?? (snow ? 14 : 24),
           densityScale: gov.densityScale,
           seed: computeDeterministicSeed(profile.id, snap.seedDay || "2026-12-14", "precip"),
@@ -1519,7 +1604,9 @@ export async function mountScene(container, context) {
     layer?.removeEventListener?.("contextlost", onContextLost);
     layer?.removeEventListener?.("contextrestored", onContextRestored);
     weather?.removeEventListener?.("contextlost", onContextLost);
+    clouds?.removeEventListener?.("contextlost", onContextLost);
     weather?.removeEventListener?.("contextrestored", onContextRestored);
+    clouds?.removeEventListener?.("contextrestored", onContextRestored);
     lostContexts.clear();
     signal?.removeEventListener?.("abort", dispose);
     clearAnimations();
@@ -1530,6 +1617,7 @@ export async function mountScene(container, context) {
     }
     if (layer) layer.width = layer.height = 1;
     if (weather) weather.width = weather.height = 1;
+    if (clouds) clouds.width=clouds.height=1;
   }
 
   if (signal?.aborted) {
@@ -1541,7 +1629,9 @@ export async function mountScene(container, context) {
     layer?.addEventListener?.("contextlost", onContextLost);
     layer?.addEventListener?.("contextrestored", onContextRestored);
     weather?.addEventListener?.("contextlost", onContextLost);
+    clouds?.addEventListener?.("contextlost", onContextLost);
     weather?.addEventListener?.("contextrestored", onContextRestored);
+    clouds?.addEventListener?.("contextrestored", onContextRestored);
     if (typeof IntersectionObserver === "function") {
       io = new IntersectionObserver((entries) => {
         const vis = entries.some((e) => e.isIntersecting);

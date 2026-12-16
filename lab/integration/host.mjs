@@ -1,5 +1,6 @@
 /* Shared integration host: one director, one audio-focus coordinator.
    No writes to personal records, no provider calls, presentation preferences are session-only. */
+import {createTableProjection} from "../../kit/mythos-room.mjs";
 import {createWorldDirector} from "../../kit/world-director.mjs";
 import {createEnvironmentalInteractionEngine} from "../../city-atlas/atmosphere/interactions.mjs";
 import {getSharedAudioFocus} from "../../kit/audio-focus.mjs";
@@ -13,17 +14,21 @@ export function readScopedPlace(storage){
     return Number.isFinite(lat)&&Math.abs(lat)<=90&&Number.isFinite(lon)&&Math.abs(lon)<=180?{lat,lon}:null;
   } catch {return null;}
 }
-export function createIntegrationHost({target,storage=null,doc=null,now=()=>Date.now(),reducedMotion=false,saveData=false,audioFocus,mayRead=()=>true}={}){
+export function createIntegrationHost({target,storyRoom=false,storage=null,doc=null,now=()=>Date.now(),reducedMotion=false,saveData=false,audioFocus,mayRead=()=>true}={}){
   if(!target)throw new TypeError("target required");
   if(target.PrometheusRuntime)throw new Error("A host runtime already exists");
   const canRead=()=>{try{return mayRead()===true;}catch{return false;}};
   const director=createWorldDirector({storage:null,now,reducedMotion,saveData,locked:!canRead()});
   let disposed=false;
+  const table=createTableProjection({
+    permitted:()=>!disposed&&canRead(),
+    project:ctx=>director.controller.setSceneContext(ctx)
+  });
   const focus=audioFocus||getSharedAudioFocus();
   const syncMute=s=>focus.setMuted?.(s.muted!==false);
   const refresh=()=>{if(disposed)return null;const allowed=canRead();
     // Lock and silence synchronously, even if director notification is coalesced.
-    if(!allowed)syncMute(director.controller.setAccessibility({locked:true}));
+    if(!allowed){table.leave();syncMute(director.controller.setAccessibility({locked:true}));}
     const q=allowed?readQualifiedWeather(storage,readScopedPlace(storage),now()):readQualifiedWeather(null,null,now());
     applyWeather(director.controller,q);
     syncMute(director.controller.setAccessibility({locked:!allowed}));return q;};
@@ -34,7 +39,7 @@ export function createIntegrationHost({target,storage=null,doc=null,now=()=>Date
   syncMute(director.reader.snapshot());
   const unsubscribe=director.reader.subscribe(syncMute);
   let host;
-  try{host=installPrometheusRuntime({reader:director.reader,target,interactions,audioFocus:focus});}
+  try{host=installPrometheusRuntime({reader:director.reader,target,interactions,audioFocus:focus,scopeMythos:storyRoom?table.bind:null,onMythosScene:storyRoom?table.render:null});}
   catch(e){unsubscribe();interactions.dispose();director.dispose();throw e;}
   // Controller stays in the shell. Neither the public runtime nor room scripts
   // receive the preference writer or the original storage object.
@@ -50,11 +55,11 @@ export function createIntegrationHost({target,storage=null,doc=null,now=()=>Date
   // The illustrated table has a separate, fictional clock. Clear both fields on exit.
   const setSceneProfile=(profile,fiction=null)=>{
     if(disposed)return null;
-    const table=profile?.id==="interior:mythos"&&profile.fictional===true;
+    if(profile?.id==="interior:mythos"&&profile.fictional===true)return table.enter(profile,fiction);
+    table.leave();
     const s=director.controller.setSceneContext({
       pillarId:profile?.id||null,profile:profile||null,
-      fictionalInstantMs:table?Date.UTC(2000,0,1,22):null,
-      fictionalWeather:table&&["rain","snow"].includes(fiction)?fiction:table?"clear":null
+      fictionalInstantMs:null,fictionalWeather:null
     });
     syncMute(s);return s;
   };
@@ -66,6 +71,6 @@ export function createIntegrationHost({target,storage=null,doc=null,now=()=>Date
   const onLock=()=>refresh();
   target.addEventListener?.("pk:lock",onLock);target.addEventListener?.("storage",onStorage);target.addEventListener?.("pagehide",onHide);target.addEventListener?.("pageshow",onShow);
   doc?.addEventListener?.("visibilitychange",onVisible);
-  function dispose(){if(disposed)return;disposed=true;focus.setMuted?.(true);target.removeEventListener?.("pk:lock",onLock);target.removeEventListener?.("storage",onStorage);target.removeEventListener?.("pagehide",onHide);target.removeEventListener?.("pageshow",onShow);doc?.removeEventListener?.("visibilitychange",onVisible);unsubscribe();host.uninstall();interactions.dispose();director.dispose();}
+  function dispose(){if(disposed)return;disposed=true;table.leave();focus.setMuted?.(true);target.removeEventListener?.("pk:lock",onLock);target.removeEventListener?.("storage",onStorage);target.removeEventListener?.("pagehide",onHide);target.removeEventListener?.("pageshow",onShow);doc?.removeEventListener?.("visibilitychange",onVisible);unsubscribe();host.uninstall();interactions.dispose();director.dispose();}
   return Object.freeze({runtime:host.runtime,refresh,setAccessibility,setSceneProfile,setGovernorTier,setPresentation,preview,dispose});
 }

@@ -40,7 +40,7 @@ const device=()=>({width:innerWidth,height:innerHeight,touch:matchMedia('(pointe
 // A direct room request can use the low tier on a constrained connection.
 // Exterior upgrades and background downloads stay disabled in that case.
 export async function readAsset(row,v,signal,{cachedOnly=false}={}){
-  const cues=row.id==='worlds/interior-cues@1' && row.mime==='application/json';
+  const cues=row.id==='worlds/interior-cues@2' && row.mime==='application/json';
   const room=/^worlds\/interior-[a-z0-9-]+@1$/.test(row.id) && row.mime==='image/webp';
   if(!cues && !['image/webp','image/jpeg'].includes(row.mime))throw Error('Unsupported media type');
   if(cues && v.bytes>32768)throw Error('Cue map too large');

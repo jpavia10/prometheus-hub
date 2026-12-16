@@ -99,8 +99,8 @@ test("canonical room roster matches the pinned Worlds catalog and only the catal
   assert.deepEqual([...ROOM_IDS].sort(),Object.keys(atlas.pillars).sort());
   assert.deepEqual(rows.map(r=>r.id),[...ROOM_IDS].sort());
   assert(!existsSync("city-atlas/interiors/plates"));
-  assert.equal(pack.size,43);
-  assert.deepEqual(cues,pack.get("worlds/interior-cues@1").variants[0]);
+  assert.equal(pack.size,44);
+  assert.deepEqual(cues,pack.get("worlds/interior-cues@2").variants[0]);
   assert(cues.bytes<=32768);
   for(const row of rows){
     assert.equal(row.district,atlas.pillars[row.id].district);
@@ -119,17 +119,17 @@ test("canonical room roster matches the pinned Worlds catalog and only the catal
     }
   }
 });
-test("JSON exception is bounded to a single immutable cue asset, mutations fail closed",async()=>{
+test("JSON exception is bounded to the two pinned cue revisions, mutations fail closed",async()=>{
   for(const change of [
     row=>row.id="worlds/other@1",row=>row.variants[0].bytes=32769,
     row=>row.variants[0].url+="?q=1",row=>row.variants.push(row.variants[0])
   ]){
     const copy=structuredClone(manifest);
-    change(copy.assets.find(a=>a.id==="worlds/interior-cues@1"));
+    change(copy.assets.find(a=>a.id==="worlds/interior-cues@2"));
     assert(validateManifest(copy).length>0);
   }
   const copy=structuredClone(manifest);
-  copy.assets.find(a=>a.id==="worlds/interior-cues@1").variants[0].bytes++;
+  copy.assets.find(a=>a.id==="worlds/interior-cues@2").variants[0].bytes++;
   assert.deepEqual(validateManifest(copy),[]);
   await assert.rejects(interiorRows(copy),/Unknown interior revision/);
 });

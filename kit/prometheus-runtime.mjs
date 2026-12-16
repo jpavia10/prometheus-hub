@@ -130,7 +130,8 @@ export function createMythosAtmosphereAdapter({ reader, ambience = null, onScene
 
   function setScene({ preset = "", intensity = 0.65 } = {}) {
     const cleanPreset = typeof preset === "string" ? preset.trim().toLowerCase().slice(0, 40) : "";
-    const mapped = MYTHOS_SCENE_PRESETS[cleanPreset] || MYTHOS_SCENE_PRESETS[""];
+    if (!Object.hasOwn(MYTHOS_SCENE_PRESETS, cleanPreset)) return fictionalScene;
+    const mapped = MYTHOS_SCENE_PRESETS[cleanPreset];
     const { isOff, maxIntensity } = currentBounds();
     const clampedIntensity = isOff ? 0 : +Math.min(maxIntensity, clamp01(intensity, 0.65)).toFixed(3);
 
@@ -271,6 +272,7 @@ export function installPrometheusRuntime({
   audioFocus = getSharedAudioFocus(),
   ambience = null,
   interactions = null,
+  scopeMythos = null,
   onMythosScene = null,
   onMythosAmbience = null,
   target = typeof globalThis !== "undefined" ? globalThis : null,
@@ -317,13 +319,14 @@ export function installPrometheusRuntime({
     capabilities: CAPABILITIES_REGISTRY,
   });
 
-  const pkAtmosphere = createMythosAtmosphereAdapter({
+  const adapter = createMythosAtmosphereAdapter({
     reader: safeWorld,
     ambience,
     onSceneChange: onMythosScene,
     onAmbienceChange: onMythosAmbience,
   });
 
+  const pkAtmosphere = scopeMythos ? scopeMythos(adapter) : adapter;
   const prevRuntime = target ? target.PrometheusRuntime : undefined;
   const prevPk = target ? target.PK_ATMOSPHERE : undefined;
 

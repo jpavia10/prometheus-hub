@@ -45,6 +45,7 @@ function choose(i,focus=false){
   selected=i;
   if(focus)rememberSelection();
   session?.cue(i);
+  $("story").value="";
   const item=room.objects[i];
   target=item;
   if(focus)zoom=Math.max(1.22,zoom);
@@ -97,6 +98,10 @@ function events(){
       (place.route?"":" · proposed destination");
     $("audio").setAttribute("aria-pressed",String(!!session?.controls.isAudible()));
     $("audio").textContent=session?.controls.isAudible()?"Mute sound":"Enable sound";
+    if(room.fiction&&session){
+      $("story").value=window.PK_ATMOSPHERE?.getState()?.scene.preset||"";
+      $("source").textContent+=" · Story sky is a preview. Your save stays unchanged.";
+    }
     gallery.showModal();
   };
   $("quiet").onclick=()=>{quietMode(true);$("show").focus();};
@@ -110,6 +115,16 @@ function events(){
   $("variant").parentElement.hidden=!!room.fiction||!!room.neutral;
   $("variant").onchange=e=>{
     query.set("light",e.target.value);rememberSelection();session?.controls.choose(light());navigate();gallery.close();frame();
+  };
+  $("story").onchange=e=>{
+    if(!room.fiction||!session||!permitted())return;
+    const preset=e.target.value;
+    const scene=window.PK_ATMOSPHERE?.setScene({owner:"mythos",fictional:true,preset,intensity:0.55});
+    if(!scene)return;
+    gallery.close();
+    if(scene.active)$("line").textContent=$("story").selectedOptions[0].textContent+" over the table. Preview only.";
+    else $("line").textContent=room.objects[selected][3];
+    $("options").focus();
   };
   $("audio").onclick=()=>{
     const on=session?.controls.toggleSound();
@@ -157,8 +172,8 @@ async function environment(){
   const {mask}=descriptor;
   const profile=Object.freeze({...descriptor.profile,audioProfile:getSceneProfile(place.district).audioProfile});
   const ctrl=new AbortController();
-  const host=createIntegrationHost({target:window,doc:document,storage:room.fiction?null:localStorage,mayRead:permitted,reducedMotion:isStill(),saveData:!!navigator.connection?.saveData});
-  let mount,controls;
+  const host=createIntegrationHost({target:window,doc:document,storyRoom:!!room.fiction,storage:room.fiction?null:localStorage,mayRead:permitted,reducedMotion:isStill(),saveData:!!navigator.connection?.saveData});
+  let mount,controls,offStory;
   const visible=()=>permitted()&&!document.hidden&&!stopped;
   const camera=()=>{
     if(!visible()){mount?.pause();controls?.project(null);return;}
@@ -170,6 +185,7 @@ async function environment(){
     mount?.project();camera();
   };
   const dispose=()=>{
+    offStory?.();$("story").parentElement.hidden=true;
     ctrl.abort();mount?.dispose();controls?.dispose();host.dispose();$("effects").hidden=true;
     if(session?.dispose===dispose)session=null;
   };
@@ -180,13 +196,29 @@ async function environment(){
     session={camera,sync,controls,dispose,cue};
     $("apertures").style.clipPath=mask.skyPolygon?'path("'+mask.skyPolygon+'")':"inset(100%)";
     mount=await mountScene($("effects"),{world:host.runtime.world,profile,signal:ctrl.signal,
-      assets:{interiorMask:mask,glass:$("shade"),layer:$("light"),weather:$("weather"),
+      assets:{interiorMask:mask,glass:$("shade"),layer:$("light"),weather:$("weather"),clouds:$("clouds"),
         onGovernorTier:host.setGovernorTier,readView:()=>visible()?{w:1774,h:887,view:{s:1,x:887,y:443.5},plate:art,reduced:isStill(),show:true}:null}});
     if(ctrl.signal.aborted){mount?.dispose();return;}
     motion.addEventListener("change",sync,{signal:ctrl.signal});
     navigator.connection?.addEventListener("change",sync,{signal:ctrl.signal});
     sync();
     for(const k of ["variant","audio","still"])$(k).disabled=false;
+    if(room.fiction){
+      const story=$("story"),caps=window.PK_ATMOSPHERE?.getCapabilities();
+      if(caps?.available){
+        story.replaceChildren(story.options[0],...caps.presets.map(k=>new Option(caps.labels[k],k)));
+        story.value="";
+        story.parentElement.hidden=false;
+        offStory=host.runtime.world.subscribe(()=>{
+          const scene=window.PK_ATMOSPHERE?.getState()?.scene;
+          if(!scene||ctrl.signal.aborted)return;
+          const k=scene.active?scene.preset:"";
+          story.value=k;
+          const line=k?caps.labels[k]+" over the table. Preview only.":room.objects[selected][3];
+          if($("line").textContent!==line)$("line").textContent=line;
+        });
+      }
+    }
     $("room").dataset.world="active";
   }catch(e){dispose();throw e;}
 }

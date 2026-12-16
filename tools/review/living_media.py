@@ -60,7 +60,7 @@ def check(browser,url):
         if case=='quota':q.add_init_script("Cache.prototype.put=async()=>{throw new DOMException('quota','QuotaExceededError')}")
         if case=='bad-manifest':
             bad=json.loads(json.dumps(manifest))
-            next(a for a in bad['assets'] if a['id']=='worlds/interior-cues@1')['variants'][0]['bytes']+=1
+            next(a for a in bad['assets'] if a['id']=='worlds/interior-cues@2')['variants'][0]['bytes']+=1
             q.route('**/kit/media/manifest.json',lambda r:r.fulfill(json=bad))
         def intercept(route):
             path=urlparse(route.request.url).path

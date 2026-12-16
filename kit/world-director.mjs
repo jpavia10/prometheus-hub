@@ -766,8 +766,11 @@ export function createWorldDirector(options = {}) {
       timeMode = "real";
     }
 
-    const civil = resolveCivilClock(instantMs, prefs.zone, options.solarBands || null);
-    const season = resolveSeason(civil.seedDay, {
+    // A fictional instant is a story clock. Device zone, skyline and
+    // observed weather must never reinterpret it, even for a partial cue.
+    const civil = isFictionalScene ? resolveCivilClock(instantMs, "UTC") :
+      resolveCivilClock(instantMs, prefs.zone, options.solarBands || null);
+    const season = resolveSeason(civil.seedDay, isFictionalScene ? {} : {
       hemisphere: prefs.hemisphere,
       override: prefs.seasonOverride,
     });
@@ -780,7 +783,7 @@ export function createWorldDirector(options = {}) {
     let atmosphere;
     let phase = civil.phase;
 
-    if (isFictionalScene && sceneContext.fictionalWeather) {
+    if (isFictionalScene) {
       weather = WORLD_WEATHERS.includes(sceneContext.fictionalWeather) ? sceneContext.fictionalWeather : "clear";
       source = "fictional";
       observedAtMs = null;

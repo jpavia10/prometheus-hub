@@ -1078,3 +1078,7 @@ Hub #120 now pairs the opt-in root atlas with Worlds #3 at `0aab4b8c2a7828d3be75
 ### 16 December 2026 · Astra · Athenaeum question desk
 
 Retained Athenaeum's native store, provenance and append-only editor. Added readback for dropped writes and a stale-editor guard. The offline journey exposed a missing static import in the deck's audio dependency graph. The worker now includes voice.js. Test data stays inside a disposable browser context.
+
+### 16 December 2026 · Astra · Theatre and fictional sky
+
+Worlds #3 at `9c418a20616433ba864a7837ef7a817b307d7d5b` adds the v2 map without changing any image. The held #127 fixture exercises R33's real stage in a disposable profile. The Mythos app, vault and owner release gates stay separate.
