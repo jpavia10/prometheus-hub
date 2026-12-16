@@ -100,6 +100,74 @@ Changes: Place: p-quay → p-market; Lamp oil: 1 → 0; Hour: 3 → 4
 **Undid the trip; now revision 31.**
 
 
+## The player widens the world
+
+**A tide with its own time, a market, a kind of promise, a law, something to learn and somewhere to rest.**
+
+
+## A promise
+
+**Sefa promises Glass Market to come to Glass Market within 3 turns**
+
+- Sefa promises Glass Market to come to Glass Market, by turn 12.
+
+Changes: A promise:  → open|12|pk-word|c-sefa|p-market|at Glass Market|to come to Glass Market
+
+## A rest by the brazier
+
+**rest**
+
+- The party rests at Low Quay.
+- The water climbs the quay steps and the mist comes with it: 2 turns have passed since Slack; the rest took 2 turns.
+- Low Quay standing +1: the party rested at Low Quay. The quay folk make room by their brazier.
+
+Changes: Tide: slack@8 → flood@9; Low Quay standing: 0 → 1
+
+## A promise kept
+
+**go to Glass Market**
+
+- Glass Market. Stalls on rafts, lashed together under green panes.
+- The canals lie still and every lantern shows: 2 turns have passed since Flood.
+- The lamp burns lower as the punt moves.
+- Promise kept: Sefa promised Glass Market to come to Glass Market, and now at Glass Market.
+
+Changes: Place: p-quay → p-market; Tide: flood@9 → slack@11; Lamp oil: 1 → 0; Hour: 3 → 4; Promise to Glass Market: open|12|pk-word|c-sefa|p-market|at Glass Market|to come to Glass Market → kept@11|12|pk-word|c-sefa|p-market|at Glass Market|to come to Glass Market; Glass Market standing: 0 → 1
+
+## What the storyteller offers
+
+**Buy Lamp oil for 1 Coin; Promise Orrin the Lock key; Promise Glass Market to learn The sluice hours**
+
+
+## A trade at the engine's price
+
+**(told) buy Lamp oil at Glass Market**
+
+- Bought Lamp oil at Glass Market for 1 Coin (usually 2 Coin: 1 less while Glass Market standing >= 1). Glass Market has 2 left.
+
+Changes: Coin: 7 → 6; Lamp oil: 0 → 1; Glass Market Lamp oil for sale: 3 → 2
+
+## Travel with the tide
+
+**go to Sunken Archive**
+
+- Sunken Archive. Shelves under a foot of still water.
+- The water climbs the quay steps and the mist comes with it: 2 turns have passed since Slack.
+- The lamp burns lower as the punt moves.
+
+Changes: Place: p-market → p-archive; Tide: slack@11 → flood@13; Lamp oil: 1 → 0; Hour: 4 → 5
+
+## A law, a theft and something learned
+
+**get the Lock key**
+
+- Lock key goes into the pack.
+- Unseen: the Lock key was taken from Sunken Archive. Archive Law holds only when Tide is Slack, so it isn't broken.
+- Learned: The sluice hours. When the Tollkeepers open the lower locks.
+- Sefa reads the tide table scratched on the key.
+
+Changes: Where the Lock key is: p-archive → ; The sluice hours (known): false → true; The key's bow (spent): false → true
+
 ## Branch from the decision
 
 **Branched from revision 25.**
@@ -136,3 +204,73 @@ Changes: Place: p-market → p-quay; Lamp oil: 2 → 1; Hour: 2 → 3
 - The lamp burns lower as the punt moves.
 
 Changes: Place: p-quay → p-market; Foretold: 3:fact: Tollkeepers search the Low Quay → ; Lamp oil: 1 → 0; Hour: 3 → 4
+
+## Branch from the widened world
+
+**Branched from revision 40.**
+
+
+## Branch: a promise made in haste
+
+**Sefa promises Glass Market to come to Glass Market within 1 turn**
+
+- Sefa promises Glass Market to come to Glass Market, by turn 2.
+
+Changes: A promise:  → open|2|pk-word|c-sefa|p-market|at Glass Market|to come to Glass Market
+
+## Branch: a promise broken
+
+**fact: Sefa lingers on the quay**
+
+- The water climbs the quay steps and the mist comes with it: 2 turns have passed since Slack.
+- Promise broken: Sefa promised Glass Market to come to Glass Market by turn 2, and turn 2 ended without it.
+
+Changes: Tide: slack@0 → flood@2; Promise to Glass Market: open|2|pk-word|c-sefa|p-market|at Glass Market|to come to Glass Market → broken@2|2|pk-word|c-sefa|p-market|at Glass Market|to come to Glass Market; Glass Market standing: 0 → -2
+
+## Branch: a market that remembers
+
+**go to Glass Market**
+
+- Glass Market. Stalls on rafts, lashed together under green panes.
+- The lamp burns lower as the punt moves.
+
+Changes: Place: p-quay → p-market; Lamp oil: 1 → 0; Hour: 3 → 4
+
+## Branch: travel at slack water
+
+**go to Sunken Archive**
+
+- Sunken Archive. Shelves under a foot of still water.
+- The canals lie still and every lantern shows: 2 turns have passed since Flood.
+- The lamp burns lower as the punt moves.
+
+Changes: Place: p-market → p-archive; Tide: flood@2 → slack@4; Hour: 4 → 5
+
+## Branch: a law broken in sight
+
+**get the Lock key**
+
+- Lock key goes into the pack.
+- Archive Law is broken: the Lock key was taken from Sunken Archive. What follows: Tollkeepers Standing -2.
+- Learned: The sluice hours. When the Tollkeepers open the lower locks.
+- Sefa reads the tide table scratched on the key.
+
+Changes: Where the Lock key is: p-archive → ; Archive Law (last broken):  → 5; Tollkeepers Standing: 2 → 0; The sluice hours (known): false → true; The key's bow (spent): false → true
+
+## Branch: back to the market
+
+**go to Glass Market**
+
+- Glass Market. Stalls on rafts, lashed together under green panes.
+- The water climbs the quay steps and the mist comes with it: 2 turns have passed since Slack.
+- The lamp burns lower as the punt moves.
+
+Changes: Place: p-archive → p-market; Tide: slack@4 → flood@6; Hour: 5 → 6
+
+## Branch: the full price
+
+**buy Lamp oil at Glass Market**
+
+- Bought Lamp oil at Glass Market for 2 Coin. Glass Market has 2 left.
+
+Changes: Coin: 7 → 5; Lamp oil: 0 → 1; Glass Market Lamp oil for sale: 3 → 2

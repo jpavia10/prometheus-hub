@@ -2,7 +2,11 @@
    offline storyteller only. It starts from a genuinely blank world, which the player then defines; it introduces people,
    explores, discovers, decides, spends, travels, and lives with what that decision sets off turns later (a pursuit, a
    foretold change, an opportunity that opens and is lost, a grudge and an apology); it saves, closes, reopens and plays
-   on; and it branches from the decision to play the other choice.
+   on; and it branches from the decision to play the other choice. Then the player widens the world (R29): a tide that
+   keeps the world's own time, a market whose price follows a standing, a kind of promise, a law the watch can only
+   enforce at slack water, something to learn and somewhere to rest; the party promises, rests, keeps its word, buys what
+   the storyteller offers at the engine's price and takes a key unseen. A second branch from that point breaks its word,
+   is seen taking the key and pays the full price.
    Isolation: everything is saved under the sandbox keys (prometheus.mythos.sandbox.*), never the player's own worlds.
    runCampaign({ storage }) returns the transcript and the worlds; run directly, it prints the transcript as Markdown.
    Synthetic data only. */
@@ -112,6 +116,37 @@ export function runCampaign({ storage = memoryStorage(), seed = 11 } = {}) {
   const before = M.digest(M.stateAt(w, w.rev - 1).state);
   { const u = M.undo(w, w.rev, { now: now() }); if (!u.ok) fail(u.error); w = save(u.world); note("undo as a new revision", `Undid the trip; now revision ${w.rev}.`, { rev: w.rev }); }
 
+  const undone = { rev: w.rev, at: w.marks.at, digest: M.digest(w) };
+
+  /* 7. the player widens the world: a tide that keeps its own time, a market that remembers promises, a law the
+     Tollkeepers can only enforce at slack water, something to learn and somewhere to rest. Nothing here reads the real
+     world: the tide is Hollowmere's own. */
+  w = define(w, { op: "addTrack", item: { id: "tk-tide", name: "Tide", kind: "cycle", every: 2, rest: 2,
+    states: "Slack, cue light.mood tone=cold — The canals lie still and every lantern shows.\nFlood, cue weather kind=mist strength=0.5 — The water climbs the quay steps and the mist comes with it." } });
+  w = define(w, { op: "addStanding", item: { id: "sd-market", who: "Glass Market", min: -3, max: 3 } });
+  w = define(w, { op: "addStanding", item: { id: "sd-quay", who: "Low Quay", min: -3, max: 3, deeds: [{ on: "resting at Low Quay", by: 1, text: "The quay folk make room by their brazier." }] } });
+  w = define(w, { op: "addPromiseKind", item: { id: "pk-word", name: "Word", kept: "Glass Market standing +1", broken: "Glass Market standing -2", text: "A promise made in front of the stallholders." } });
+  w = define(w, { op: "addMarket", item: { id: "mk-glass", who: "Glass Market", goods: [
+    { id: "gd-oil", side: "sells", what: "Lamp oil", price: 2, in: "Coin", stock: 3 }, { id: "gd-page", side: "buys", what: "Ledger page", price: 6, in: "Coin" }], prices: "Lamp oil price -1 when Glass Market standing >= 1" } });
+  w = define(w, { op: "addItem", item: { id: "i-key", name: "Lock key", holder: "Sunken Archive", text: "A brass key with a tide table scratched on its bow." } });
+  w = define(w, { op: "addKnowledge", item: { id: "kn-sluice", name: "The sluice hours", text: "When the Tollkeepers open the lower locks." } });
+  w = define(w, { op: "addRule", item: { id: "ru-key", name: "The key's bow", when: "has Lock key", then: "learn The sluice hours", once: true, text: "Sefa reads the tide table scratched on the key." } });
+  w = define(w, { op: "addLaw", item: { id: "lw-archive", name: "Archive Law", who: "Tollkeepers", rule: "forbids", deeds: "taking from Sunken Archive", at: "Sunken Archive",
+    witness: "Tide is Slack", broken: "Tollkeepers Standing -2", text: "Nothing leaves the archive. The watch only sees it at slack water." } });
+  note("the player widens the world", "A tide with its own time, a market, a kind of promise, a law, something to learn and somewhere to rest.",
+    { environment: M.environmentOf(w).map((e) => `${e.name}: ${e.now}`) });
+  const widened = { rev: w.rev, digest: M.digest(w) };
+  w = play(w, "Sefa promises Glass Market to come to Glass Market within 3 turns", "a promise");
+  w = play(w, "rest", "a rest by the brazier");
+  w = play(w, "go to Glass Market", "a promise kept");
+  const offered = T.offers(w, "c-sefa").filter((o) => ["buy", "sell", "promise"].includes(o.kind));
+  note("what the storyteller offers", offered.map((o) => o.label).join("; "), { offers: offered.map((o) => ({ kind: o.kind, label: o.label, intent: o.intent })) });
+  const buy = offered.find((o) => o.kind === "buy");
+  if (!buy) fail("no trade was offered at the market");
+  w = tell(w, buy.intent, "a trade at the engine's price");
+  w = play(w, "go to Sunken Archive", "travel with the tide");
+  w = play(w, "get the Lock key", "a law, a theft and something learned");
+
   /* 6. branch from the decision and play the other choice */
   let b = M.branch(w, decision.rev, { id: "w-hollowmere-kept", name: "Hollowmere · the page kept", now: now() });
   if (!b.ok) fail(b.error);
@@ -120,7 +155,21 @@ export function runCampaign({ storage = memoryStorage(), seed = 11 } = {}) {
   b = play(b, "choose 2", "branch: the other choice");
   b = play(b, "go to Low Quay", "branch: travel");
   b = play(b, "go to Glass Market", "branch: delayed repercussions");
-  return { log, w, b, store, blank, decision, closed, undoneTo: before };
+
+  /* 8. branch from the widened world and keep no promise: no rest, a broken word, a key taken in sight of the watch at
+     slack water, and the full price at a market that remembers the broken word */
+  let c = M.branch(w, widened.rev, { id: "w-hollowmere-hasty", name: "Hollowmere · the hasty night", now: now() });
+  if (!c.ok) fail(c.error);
+  c = save(c.world);
+  note("branch from the widened world", `Branched from revision ${widened.rev}.`, { matches: M.digest(c) === widened.digest || null });
+  c = play(c, "Sefa promises Glass Market to come to Glass Market within 1 turn", "branch: a promise made in haste");
+  c = play(c, "fact: Sefa lingers on the quay", "branch: a promise broken");
+  c = play(c, "go to Glass Market", "branch: a market that remembers");
+  c = play(c, "go to Sunken Archive", "branch: travel at slack water");
+  c = play(c, "get the Lock key", "branch: a law broken in sight");
+  c = play(c, "go to Glass Market", "branch: back to the market");
+  c = play(c, "buy Lamp oil at Glass Market", "branch: the full price");
+  return { log, w, b, c, store, blank, decision, closed, undone, widened, offered, undoneTo: before };
 }
 
 /* run directly: print the transcript as Markdown for reviewers */

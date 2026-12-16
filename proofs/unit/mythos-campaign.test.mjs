@@ -44,14 +44,14 @@ test("the loop: blank world, defined by the player, explored, decided, spent, tr
 });
 
 test("save, close, reopen and play on; undo is a new revision; history verifies", () => {
-  const { log, w, closed } = runCampaign();
+  const { log, w, closed, undone } = runCampaign();
   const r = at(log, "save, close, reopen");
   assert.equal(r.same, true);
   assert.deepEqual(r.history, []);
   /* the once-only runner doesn't come back, and the undo puts the party back on the quay */
   assert.ok(!at(log, "continue after reopening").story.some((x) => /runner/.test(x)));
-  assert.equal(w.rev, closed.rev + 2);
-  assert.equal(w.marks.at, "p-quay");
+  assert.equal(undone.rev, closed.rev + 2);
+  assert.equal(undone.at, "p-quay");
   assert.deepEqual(M.verifyHistory(w), []);
 });
 
@@ -68,7 +68,7 @@ test("a branch from the decision plays the other choice, and the original is unt
 
 test("the campaign never writes the player's worlds: it lives under the sandbox keys only", () => {
   const dev = playersDevice();
-  const { w, b } = runCampaign({ storage: dev.storage });
+  const { w, b, c } = runCampaign({ storage: dev.storage });
   assert.ok(dev.storage.writes.length > 10);
   assert.ok(dev.storage.writes.every((k) => k.startsWith("prometheus.mythos.sandbox.")), dev.storage.writes.join(","));
   assert.equal(dev.storage.getItem("prometheus.mythos.worlds"), dev.own);
@@ -76,11 +76,53 @@ test("the campaign never writes the player's worlds: it lives under the sandbox 
   const mine = M.createStore(dev.storage).list();
   assert.deepEqual(mine.worlds.map((x) => x.id), ["w-own"]);
   const sandbox = M.createStore(dev.storage, { ...M.SANDBOX }).list();
-  assert.deepEqual(sandbox.worlds.map((x) => x.id).sort(), [w.id, b.id].sort());
+  assert.deepEqual(sandbox.worlds.map((x) => x.id).sort(), [w.id, b.id, c.id].sort());
 });
 
 test("the same campaign is the same every time", () => {
   const a = runCampaign(), c = runCampaign();
   assert.equal(M.digest(a.w), M.digest(c.w));
   assert.equal(M.digest(a.b), M.digest(c.b));
+  assert.equal(M.digest(a.c), M.digest(c.c));
+});
+
+test("the widened world: a promise kept moves the market, the storyteller offers the engine's price, and the tide hides a theft", () => {
+  const { log, w, offered } = runCampaign();
+  assert.deepEqual(at(log, "the player widens the world").environment, ["Tide: Slack"], "the tide is the world's own, starting at its first state");
+  assert.ok(at(log, "a promise").story.some((x) => /^Sefa promises Glass Market/.test(x)));
+  const rest = at(log, "a rest by the brazier");
+  assert.ok(rest.story.some((x) => /the rest took 2 turns/.test(x)) && rest.changes.includes("Low Quay standing: 0 → 1"));
+  const kept = at(log, "a promise kept");
+  assert.ok(kept.story.some((x) => /^Promise kept/.test(x)) && kept.changes.includes("Glass Market standing: 0 → 1"));
+  /* offers come from the engine's own reading: the discounted price, and promises the world can check */
+  const buy = offered.find((o) => o.kind === "buy");
+  assert.equal(buy.intent, "buy Lamp oil at Glass Market");
+  assert.match(buy.label, /1 Coin/);
+  assert.ok(offered.some((o) => o.kind === "promise"));
+  const bought = at(log, "a trade at the engine's price");
+  assert.ok(bought.changes.includes("Coin: 7 → 6") && bought.story.some((x) => /1 less while Glass Market standing >= 1/.test(x)));
+  /* at flood the watch can't see the archive: the key is taken unseen, and what it teaches is learned all the same */
+  const theft = at(log, "a law, a theft and something learned");
+  assert.ok(theft.story.some((x) => /^Unseen: the Lock key/.test(x)) && !theft.story.some((x) => /Archive Law is broken/.test(x)));
+  assert.ok(theft.story.includes("Learned: The sluice hours. When the Tollkeepers open the lower locks."));
+  assert.ok(M.promisesOf(w).some((v) => v.state === "kept"));
+  assert.deepEqual(M.verifyHistory(w), []);
+});
+
+test("a branch from the widened world diverges in every system: a broken word, a law broken in sight, the full price", () => {
+  const { log, w, c, widened } = runCampaign();
+  assert.ok(at(log, "branch: a promise broken").changes.includes("Glass Market standing: 0 → -2"));
+  const seen = at(log, "branch: a law broken in sight");
+  assert.ok(seen.story.some((x) => /^Archive Law is broken/.test(x)) && seen.changes.includes("Tollkeepers Standing: 2 → 0"));
+  assert.ok(at(log, "branch: the full price").changes.includes("Coin: 7 → 5"));
+  /* the two worlds now disagree on each of these, and the original is untouched by the branch */
+  const stand = (x, id) => x.standings.find((s) => s.id === id).value;
+  assert.equal(stand(w, "sd-market"), 1);
+  assert.equal(stand(c, "sd-market"), -2);
+  assert.equal(stand(w, "sd-quay"), 1);
+  assert.equal(stand(c, "sd-quay"), 0);
+  assert.ok(M.promisesOf(c).some((v) => v.state === "broken") && !M.promisesOf(w).some((v) => v.state === "broken"));
+  assert.ok(c.marks.broke && "lw-archive" in c.marks.broke && !(w.marks.broke && "lw-archive" in w.marks.broke));
+  assert.equal(M.digest(M.stateAt(w, widened.rev).state), widened.digest);
+  assert.deepEqual(M.verifyHistory(c), []);
 });

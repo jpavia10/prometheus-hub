@@ -556,3 +556,9 @@ R18 engine's own record hashes, the eight migration fixtures and the unchanged c
 - Found while building R28: a roll's branch split on every "and", so "roll d20 vs 12 then Mara and Sefa Trust +1" was refused and the storyteller's bond offers failed in worlds without whole-number stats.
 - A roll's branch now keeps a part whole when it reads whole (a change, a memory, an omen) and splits on "and" only otherwise. "Coin +1 and Oil -1" still splits as before, so history recorded earlier replays the same.
 - Proof: `proofs/unit/mythos-roll-bond.test.mjs` (fails on the old engine, passes now).
+
+### R29: the sample campaign uses every system
+- Hollowmere now goes on after the reopen and undo: the player widens the world (a Tide track, a standing for the Glass Market and the Low Quay, a kind of promise, a market whose oil is 1 Coin cheaper while the Market thinks well of the party, a law the Tollkeepers can only enforce at slack water, a Lock key and what it teaches). The party promises, rests by the brazier, keeps its word, buys the oil the storyteller offers at the engine's price, and takes the key at flood, unseen.
+- A second branch from the widened world breaks its word, takes the key at slack water in sight of the watch and pays the full price. The two worlds then disagree on standings, the promise, the breach and Coin, and the original's history is unchanged.
+- Everything is still saved under the sandbox keys only. Market goods are given fixed ids so the campaign stays identical run to run.
+- Engine untouched. Proof: `proofs/unit/mythos-campaign.test.mjs` (two new tests; the reopen test now reads the state right after the undo, since the campaign plays on). `pillars/mythos/docs/CAMPAIGN.md` regenerated.
